@@ -102,6 +102,27 @@ pub(crate) fn learning(
     now: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
+    let (activated, signing) = learning_identity(now, now)?;
+    let create = |name: &str| {
+        OpenOptions::new()
+            .create_new(true)
+            .read(true)
+            .write(true)
+            .open(path.join(name))
+    };
+    let binding = digest("native-ledger-binding");
+    let ledger = DurableLedger::create(create("ledger")?, binding, /*max_records*/ 64)?;
+    let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
+    let witness = configure_witness(writable, binding)?;
+    let parent = open_directory(path)?;
+    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
+    Ok((writer, signing))
+}
+
+pub(crate) fn learning_identity(
+    now: u64,
+    activated_at: u64,
+) -> TestResult<(ActivatedLearningTrustV1, Signing)> {
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
         SigningKey::from_bytes(&[22; 32]),
@@ -169,24 +190,15 @@ pub(crate) fn learning(
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
-    let activated =
-        activate_learning_trust(&root, distribution.clone(), /*previous*/ None, now)?;
+    let activated = activate_learning_trust(
+        &root,
+        distribution.clone(),
+        /*previous*/ None,
+        activated_at,
+    )?;
     let verifier = Arc::new(activated.verifier().clone());
-    let create = |name: &str| {
-        OpenOptions::new()
-            .create_new(true)
-            .read(true)
-            .write(true)
-            .open(path.join(name))
-    };
-    let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger")?, binding, /*max_records*/ 64)?;
-    let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
-    let witness = configure_witness(writable, binding)?;
-    let parent = open_directory(path)?;
-    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
     Ok((
-        writer,
+        activated,
         Signing {
             now,
             verifier,

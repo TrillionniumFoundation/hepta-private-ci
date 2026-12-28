@@ -30,6 +30,7 @@ use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 #[path = "native_terminal_owners_test_support.rs"]
 mod owners;
 pub(crate) use owners::digest;
+pub(crate) use owners::open_directory;
 
 pub(crate) enum WitnessMode {
     Writable,
@@ -88,6 +89,18 @@ pub(super) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> (Arc<IntuitionPolicyLearningSink>, Signing) {
+    let (writer, signing) = new_owner(path, mode, now).expect("fixture learning owner");
+    (
+        Arc::new(IntuitionPolicyLearningSink::new(writer)),
+        Signing(signing),
+    )
+}
+
+fn new_owner(
+    path: &Path,
+    mode: WitnessMode,
+    now: u64,
+) -> owners::TestResult<(codex_hepta_learning_ledger::LedgerWriter, owners::Signing)> {
     // Windows cannot recover a read-only witness: its mandatory sync needs a
     // writable handle. Bootstrap the real owner normally, then reuse the
     // qualification-only write failure at its witness advance boundary. Unix
@@ -112,15 +125,11 @@ pub(super) fn learning(
             Ok(witness)
         },
         now,
-    )
-    .expect("fixture learning owner");
+    )?;
     if fail_witness_write {
         writer.qualification_fail_next_witness_write();
     }
-    (
-        Arc::new(IntuitionPolicyLearningSink::new(writer)),
-        Signing(signing),
-    )
+    Ok((writer, signing))
 }
 
 pub(crate) struct Fixture {
@@ -139,6 +148,81 @@ pub(crate) struct Fixture {
 
 impl Fixture {
     pub async fn new(mode: WitnessMode) -> Self {
+        Self::with_learning(|path, now| learning(path, mode, now)).await
+    }
+
+    pub async fn recovered(path: &Path, issued: u64, mode: WitnessMode) -> Self {
+        use codex_hepta_learning_ledger::DurableLedger;
+        use codex_hepta_learning_ledger::LedgerRecovery;
+        use codex_hepta_learning_ledger::LedgerWitnessStore;
+        use codex_hepta_learning_ledger::LedgerWriter;
+        use std::fs::File;
+        use std::fs::OpenOptions;
+        Self::with_learning(|_, now| {
+            let binding = digest("native-ledger-binding");
+            let open = |name: &str| {
+                OpenOptions::new()
+                    .read(true)
+                    .write(true)
+                    .open(path.join(name))
+                    .expect("existing learning file")
+            };
+            let file = match mode {
+                WitnessMode::Writable => open("witness"),
+                WitnessMode::ReadOnly => File::open(path.join("witness")).expect("read witness"),
+            };
+            let witness = LedgerWitnessStore::recover(file, binding).expect("recover witness");
+            let prior = witness.frontier().expect("trusted frontier");
+            let ledger = DurableLedger::recover(
+                open("ledger"),
+                binding,
+                64,
+                if prior.anchor.sequence == 0 {
+                    // A failed first witness has never acknowledged a record.
+                    // Use the same exact genesis case as historical_append_tests.
+                    assert!(prior.anchor.chain_digest.is_zero());
+                    LedgerRecovery::Unacknowledged
+                } else {
+                    LedgerRecovery::Acknowledged(prior.anchor)
+                },
+            )
+            .expect("recover ledger");
+            let (trust, signing) =
+                owners::learning_identity(issued, now).expect("original test trust");
+            let dir = owners::open_directory(path).expect("existing durable directory");
+            let writer = LedgerWriter::from_durable(ledger, witness, trust, &dir, &dir)
+                .expect("recovered production writer");
+            (
+                Arc::new(IntuitionPolicyLearningSink::new(writer)),
+                Signing(signing),
+            )
+        })
+        .await
+    }
+
+    async fn with_learning(
+        prepare: impl FnOnce(&Path, u64) -> (Arc<IntuitionPolicyLearningSink>, Signing),
+    ) -> Self {
+        match Self::try_with_learning::<std::convert::Infallible>(|p, t| Ok(prepare(p, t))).await {
+            Ok(fixture) => fixture,
+            Err(impossible) => match impossible {},
+        }
+    }
+
+    pub(super) async fn journaled(mode: WitnessMode) -> owners::TestResult<Self> {
+        Self::try_with_learning(|path, now| {
+            let (writer, signing) = new_owner(path, mode, now)?;
+            let journal = crate::OrdinaryDecisionJournalV1::new(writer.binding_digest(), 1)?;
+            let sink =
+                IntuitionPolicyLearningSink::with_decision_journal(writer, Arc::new(journal))?;
+            Ok((Arc::new(sink), Signing(signing)))
+        })
+        .await
+    }
+
+    async fn try_with_learning<E>(
+        prepare: impl FnOnce(&Path, u64) -> Result<(Arc<IntuitionPolicyLearningSink>, Signing), E>,
+    ) -> Result<Self, E> {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -187,7 +271,7 @@ impl Fixture {
         .expect("real config");
         let identity = config.identity().clone();
         let now = owners::now_ms().expect("native millisecond clock");
-        let (learning, signing) = learning(&canonical.join("learning"), mode, now);
+        let (learning, signing) = prepare(&canonical.join("learning"), now)?;
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
             policy_digest: digest("native-policy"),
@@ -278,7 +362,7 @@ impl Fixture {
             )
             .expect("running");
         state.refresh_generation().expect("current generation");
-        Self {
+        Ok(Self {
             root,
             registry,
             identity,
@@ -290,7 +374,7 @@ impl Fixture {
             handle,
             cancellation: CancellationToken::new(),
             owner: Some(owner),
-        }
+        })
     }
 
     pub fn start(&mut self) -> JoinHandle<Result<(), crate::AgentdError>> {

@@ -4,7 +4,6 @@ use pretty_assertions::assert_eq;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn original_default_capture_and_cold_history_preserve_final_use_fences() -> Result<()> {
-    use std::os::unix::fs::PermissionsExt;
     use std::sync::Arc;
 
     use codex_hepta_agentd::test_support::CognitiveTestHost;
@@ -37,10 +36,7 @@ async fn original_default_capture_and_cold_history_preserve_final_use_fences() -
 
     // Use a short private root for Darwin's canonical Unix socket pathname,
     // retaining independent sibling paths for agent state and the worker journal.
-    let temporary = tempfile::Builder::new()
-        .prefix("hw")
-        .permissions(std::fs::Permissions::from_mode(0o700))
-        .tempdir_in("/tmp")?;
+    let temporary = crate::native_app_server::test_process::host_tempdir("hw")?;
     let root = temporary.path().join("h");
     let agent_id = codex_hepta_contracts::AgentId::parse(AGENT_ID)?;
     // This is a physical Agentd/App Server integration test: a real

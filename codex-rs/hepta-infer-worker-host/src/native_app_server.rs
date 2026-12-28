@@ -237,6 +237,10 @@ pub use durable_learning::NativeDurableCaptureRecoveryV1;
 pub use durable_learning::NativeDurableCaptureV1;
 pub use durable_learning::NativeDurableLearningRunOutputV1;
 pub use durable_learning::NativeDurableTerminalLearningV1;
+#[path = "ordinary_learning_host.rs"]
+mod ordinary;
+pub use ordinary::OrdinaryDecisionSubmissionV1;
+pub use ordinary::OrdinaryLearningHostV1;
 
 use tokio::time::Instant;
 use tokio::time::timeout;

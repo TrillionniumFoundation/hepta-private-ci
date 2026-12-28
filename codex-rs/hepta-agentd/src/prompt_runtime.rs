@@ -337,22 +337,30 @@ impl AgentdPromptRuntimeOwner {
     }
 
     pub fn host(self: &Arc<Self>) -> Result<PromptRuntimeHost, AgentdPromptRuntimeError> {
-        let prepare_owner = Arc::clone(self);
-        let dispatch_owner = Arc::clone(self);
-        let record_owner = Arc::clone(self);
+        let owner = Arc::clone(self);
+        Self::host_with_owner(move || Ok(Arc::clone(&owner)))
+    }
+
+    fn host_with_owner<F>(resolve: F) -> Result<PromptRuntimeHost, AgentdPromptRuntimeError>
+    where
+        F: Fn() -> Result<Arc<Self>, PromptRuntimeHostError> + Clone + Send + Sync + 'static,
+    {
+        let prepare_owner = resolve.clone();
+        let dispatch_owner = resolve.clone();
+        let record_owner = resolve;
         PromptRuntimeHost::new(
             PROMPT_RUNTIME_CAPABILITY_ID,
             move |request: PromptRuntimePrepareRequest| -> PromptRuntimePrepareFuture {
-                let owner = Arc::clone(&prepare_owner);
-                Box::pin(async move { owner.prepare(request) })
+                let resolve = prepare_owner.clone();
+                Box::pin(async move { resolve()?.prepare(request) })
             },
             move |record: PromptRuntimeDispatchRecordV1| -> PromptRuntimeDispatchFuture {
-                let owner = Arc::clone(&dispatch_owner);
-                Box::pin(async move { owner.record_dispatch(record) })
+                let resolve = dispatch_owner.clone();
+                Box::pin(async move { resolve()?.record_dispatch(record) })
             },
             move |record: PromptRuntimeTerminalRecordV1| -> PromptRuntimeRecordFuture {
-                let owner = Arc::clone(&record_owner);
-                Box::pin(async move { owner.record(record) })
+                let resolve = record_owner.clone();
+                Box::pin(async move { resolve()?.record(record) })
             },
         )
         .map_err(|error| AgentdPromptRuntimeError::Adapter(error.to_string()))
@@ -590,6 +598,36 @@ impl AgentdPromptPipelineOwner {
     #[must_use]
     pub fn runtime_owner(&self) -> Arc<AgentdPromptRuntimeOwner> {
         Arc::clone(&self.runtime)
+    }
+
+    // A detached App Server extension may retain a callback past drain. Resolve
+    // at poll time, against this pipeline alone. A call already executing keeps
+    // its own strong reference until the durable operation has returned.
+    fn app_server_resolver(
+        self: &Arc<Self>,
+    ) -> impl Fn() -> Result<Arc<AgentdPromptRuntimeOwner>, PromptRuntimeHostError>
+    + Clone
+    + Send
+    + Sync
+    + 'static {
+        let pipeline = Arc::downgrade(self);
+        move || {
+            pipeline
+                .upgrade()
+                .map(|owner| owner.runtime_owner())
+                .ok_or_else(|| {
+                    PromptRuntimeHostError::new(
+                        "agentd_prompt_runtime_owner_closed",
+                        "the embedding prompt pipeline has closed",
+                    )
+                })
+        }
+    }
+
+    pub(crate) fn app_server_host(
+        self: &Arc<Self>,
+    ) -> Result<PromptRuntimeHost, AgentdPromptRuntimeError> {
+        AgentdPromptRuntimeOwner::host_with_owner(self.app_server_resolver())
     }
 
     /// Enumerate candidates from this owner's exact current durable registry.

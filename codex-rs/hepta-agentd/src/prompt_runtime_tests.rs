@@ -706,3 +706,60 @@ fn owner_remains_send_sync_with_fault_injection() {
 
 #[path = "prompt_optimizer_product_tests.rs"]
 mod product_tests;
+
+#[test]
+fn retained_extension_cannot_pin_the_previous_writer_or_follow_a_reopen()
+-> Result<(), Box<dyn std::error::Error>> {
+    let dir = tempfile::tempdir()?;
+    let root = dir.path().canonicalize()?;
+    let registry = root.join("prompt-registry");
+    let runtime = root.join("prompt-runtime");
+    let open = || {
+        AgentdPromptPipelineOwner::open_state_dirs(
+            &registry,
+            &runtime,
+            AGENTD_PROMPT_REGISTRY_MAX_RECORDS,
+        )
+    };
+    let owner = Arc::new(open()?);
+    let retained = owner.app_server_host()?;
+    let resolve = owner.app_server_resolver();
+    let in_flight = resolve().map_err(|_| "prompt owner must resolve before shutdown")?;
+    stage_raw(&in_flight, "thread:one", "turn:one", attachment());
+    drop(owner);
+    assert!(resolve().is_err());
+    assert!(matches!(
+        AgentdPromptRuntimeOwner::open_state_dir(&runtime),
+        Err(AgentdPromptRuntimeError::StateLocked)
+    ));
+    drop(in_flight);
+    let next = Arc::new(open()?);
+    assert_eq!(next.runtime_owner().staged_count()?, 1);
+    assert!(resolve().is_err());
+    assert!(next.app_server_resolver()().is_ok());
+    drop(retained);
+    assert!(matches!(
+        AgentdPromptRuntimeOwner::open_state_dir(&runtime),
+        Err(AgentdPromptRuntimeError::StateLocked)
+    ));
+    Ok(())
+}
+
+#[test]
+fn standalone_host_still_owns_its_runtime() -> Result<(), Box<dyn std::error::Error>> {
+    let dir = tempfile::tempdir()?;
+    let runtime = dir.path().canonicalize()?.join("prompt-runtime");
+    let owner = Arc::new(AgentdPromptRuntimeOwner::open_state_dir(&runtime)?);
+    let retained = owner.host()?;
+    drop(owner);
+    assert!(matches!(
+        AgentdPromptRuntimeOwner::open_state_dir(&runtime),
+        Err(AgentdPromptRuntimeError::StateLocked)
+    ));
+    drop(retained);
+    assert_eq!(
+        AgentdPromptRuntimeOwner::open_state_dir(&runtime)?.staged_count()?,
+        0
+    );
+    Ok(())
+}

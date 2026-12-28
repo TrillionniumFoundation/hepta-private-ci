@@ -51,6 +51,8 @@ pub enum SharedTerminalRuntimeRequestV1 {
         signed: Box<super::SignedNativeTerminalOutcomeV1>,
     },
     Snapshot,
+    /// Only a synced ticket may enter this path. It is consumed by value.
+    ReservedDecision(Box<crate::OrdinaryReservedDecisionV1>),
     Decision {
         predecessor: Digest32,
         decision: Box<ProductionDecisionV2>,
@@ -60,6 +62,10 @@ pub enum SharedTerminalRuntimeRequestV1 {
         predecessor: Digest32,
         outcome: Box<AuthenticatedOutcomeV1>,
         evidence: Box<SignedLearningEvidenceV1>,
+    },
+    BoundHistoricalDecision {
+        ledger: codex_hepta_types::Digest32,
+        original: Box<super::NativeTerminalDecisionV1>,
     },
     HistoricalDecision {
         predecessor: Digest32,
@@ -201,6 +207,11 @@ impl SharedTerminalRuntimeErrorV1 {
             }) => Some(
                 SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(receipt.clone()),
             ),
+            Self::LearningOwner(AgentdIntuitionPolicyError::DecisionJournalAfterCommit {
+                receipt,
+            }) => Some(SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(
+                receipt.clone(),
+            )),
             Self::CaptureRefused(_)
             | Self::Busy
             | Self::ModelCapacity
@@ -267,6 +278,14 @@ impl SharedTerminalRuntimeHandleV1 {
         // Bound caller-owned vectors before admitting them to the 64-slot queue.
         // Raw coordinates are a fixed array; model references remain opaque and
         // process-local, with no JSON model or token deserialization surface.
+        if let SharedTerminalRuntimeRequestV1::BoundHistoricalDecision { ledger, original } =
+            &request
+            && (ledger.is_zero() || !(1..=128).contains(&original.decision.candidate_ids.len()))
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "bound Decision inputs",
+            ));
+        }
         if let SharedTerminalRuntimeRequestV1::LoadPenPhase { manifest, .. } = &request
             && (!(1..=64).contains(&manifest.source_dataset_digests.len())
                 || !(1..=1024).contains(&manifest.lineage_digests.len())

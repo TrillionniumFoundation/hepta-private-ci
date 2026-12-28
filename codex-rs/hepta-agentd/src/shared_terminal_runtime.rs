@@ -304,6 +304,22 @@ impl SharedTerminalRuntimeOwnerV1 {
         use SharedTerminalRuntimeRequestV1 as Request;
         let clock = SharedTerminalClockV1::NativeMilliseconds;
         let learning = Arc::clone(&self.learning);
+        let append = |pending,
+                      original: NativeTerminalDecisionV1|
+         -> Result<Reply, SharedTerminalRuntimeErrorV1> {
+            let result =
+                learning.with_writer(|writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                    Self::require_admission(state, cancellation)?;
+                    Ok(writer.append_decision(
+                        original.predecessor,
+                        original.decision,
+                        &original.evidence,
+                        clock.now()?,
+                    )?)
+                })?;
+            let receipt = crate::ordinary_decision::retain_terminal(pending, result)?;
+            Ok(Reply::Append(Box::new(receipt)))
+        };
         let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
             learning
                 .with_writer(|writer| {
@@ -349,18 +365,28 @@ impl SharedTerminalRuntimeOwnerV1 {
                 decision,
                 evidence,
             } => {
-                let receipt = learning.with_writer(
-                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
-                        Self::require_admission(state, cancellation)?;
-                        Ok(writer.append_decision(
-                            predecessor,
-                            *decision,
-                            &evidence,
-                            clock.now()?,
-                        )?)
+                // Use exactly the same reserved generator evidence as policy
+                // admission. The reservation I/O runs outside the writer lock.
+                Self::require_admission(state, cancellation)?;
+                let pending = crate::ordinary_decision::start(
+                    learning.decision_journal(),
+                    predecessor,
+                    Some(&decision),
+                    Some(&evidence),
+                )?;
+                append(
+                    pending,
+                    NativeTerminalDecisionV1 {
+                        predecessor,
+                        decision: *decision,
+                        evidence: *evidence,
                     },
-                )??;
-                Reply::Append(Box::new(receipt))
+                )?
+            }
+            Request::ReservedDecision(ticket) => {
+                Self::require_admission(state, cancellation)?;
+                let (pending, original) = ticket.claim(learning.decision_journal())?;
+                append(Some(pending), original)?
             }
             Request::Outcome {
                 predecessor,
@@ -380,6 +406,24 @@ impl SharedTerminalRuntimeOwnerV1 {
                         },
                     )??;
                 Reply::Append(Box::new(receipt))
+            }
+            Request::BoundHistoricalDecision { ledger, original } => {
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        if ledger.is_zero() || writer.binding_digest() != ledger {
+                            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                                "Decision ledger owner",
+                            ));
+                        }
+                        Ok(writer.historical_decision_receipt(
+                            original.predecessor,
+                            &original.decision,
+                            &original.evidence,
+                        )?)
+                    },
+                )??;
+                Reply::HistoricalAppend(receipt.map(Box::new))
             }
             Request::HistoricalDecision {
                 predecessor,
