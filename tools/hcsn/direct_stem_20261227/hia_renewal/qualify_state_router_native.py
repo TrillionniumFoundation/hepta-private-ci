@@ -25,15 +25,18 @@ def metrics():
     return dict(stage_attempts=0, stages_returned=0, nonzero_function_edits=0,
         transition_attempts=0, transitions_returned=0, local_blocks_in_returned_transitions=0,
         oracle_block_attempts=0, oracle_blocks_returned=0, probabilities_in_returned_oracle_blocks=0,
-        independently_checked_blocks=0, advance_wall_ns=0, advance_process_cpu_ns=0,
-        oracle_compute_wall_ns=0, oracle_compute_process_cpu_ns=0, output_selected_interval_orders={})
+        independently_checked_blocks=0, integer_check_attempts=0, integer_checks_returned=0,
+        advance_wall_ns=0, advance_process_cpu_ns=0,
+        independent_verification_wall_ns=0, independent_verification_process_cpu_ns=0, output_selected_interval_orders={})
 
 
 def observed_counts(counts):
     return dict(counts, unfinished_transition_internal_work=None if
         counts["transition_attempts"] != counts["transitions_returned"] else 0,
         unfinished_oracle_probability_work=None if
-        counts["oracle_block_attempts"] != counts["oracle_blocks_returned"] else 0)
+        counts["oracle_block_attempts"] != counts["oracle_blocks_returned"] else 0,
+        unfinished_integer_check_work=None if
+        counts["integer_check_attempts"] != counts["integer_checks_returned"] else 0)
 
 
 def independent_check(step, block, journal, counts):
@@ -49,7 +52,13 @@ def independent_check(step, block, journal, counts):
         p = image.probability.word
         mixed = tuple((p*step.value_state[2*row.support[0]+r]+
                        (Q-p)*step.value_state[2*row.support[1]+r]+Q//2)//Q for r in range(2))
-        expected = exact_integer_step(mixed, step.executed.parameters.coefficients[block.cell])
+        coefficients = step.executed.parameters.coefficients[block.cell]
+        journal.append("independent_integer_request", dict(index=step.index, cell=block.cell,
+                                                          mixed=mixed, coefficients=coefficients))
+        counts["integer_check_attempts"] += 1
+        expected = exact_integer_step(mixed, coefficients)
+        counts["integer_checks_returned"] += 1
+        journal.append("independent_integer_returned", dict(index=step.index, cell=block.cell, result=expected))
         error = max(max(abs(F(word, Q)-lo), abs(F(word, Q)-hi))
                     for word, (lo, hi) in zip(block.result, image.intervals))
         checks = dict(probability_word=block.probability.word == p,
@@ -59,8 +68,8 @@ def independent_check(step, block, journal, counts):
             published_coordinate=step.next_state[2*block.cell:2*block.cell+2] == expected,
             physical_error=error <= router.EPSILON)
     finally:
-        counts["oracle_compute_wall_ns"] += time.perf_counter_ns()-began
-        counts["oracle_compute_process_cpu_ns"] += time.process_time_ns()-cpu
+        counts["independent_verification_wall_ns"] += time.perf_counter_ns()-began
+        counts["independent_verification_process_cpu_ns"] += time.process_time_ns()-cpu
     record = dict(index=step.index, cell=block.cell, independent=image, mixed=mixed,
                   exact_expected=expected, physical_error_upper=error, checks=checks)
     journal.append("independent_block_returned", record)
@@ -174,7 +183,9 @@ def execute(owner, workers, journal, trace, points, counts):
             and terminal["interval_readback_consistent"], "separate finite terminal gates")
     require(updates == [64]*4 and counts["nonzero_function_edits"] == 64
             and terminal_snapshot.active.generation == 64 and len(versions.identities) == 65
-            and counts["independently_checked_blocks"] == 256, "registered main denominator")
+            and counts["independently_checked_blocks"] == 256
+            and counts["integer_check_attempts"] == counts["integer_checks_returned"] == 256,
+            "registered main denominator")
     require(all(worker.backend.calls == 2*contract.transitions for worker in workers),
             "main backend complete-pair scalar count")
     return dict(transitions=contract.transitions, updates_by_cell=updates, terminal=terminal,
@@ -305,6 +316,11 @@ def qualify(output, source_commit, mode, scheduler, failure_probe=False):
             main_native_scalar_calls=512 if mode == "native" and not failure_probe else 0,
             separate_probe_native_scalar_calls=2 if mode == "native" and failure_probe else 0,
             main_reference_backend_pairs=256 if mode == "integer_reference" and not failure_probe else 0,
+            reference_backend_host_local_evaluations=256 if mode == "integer_reference" and not failure_probe else 0,
+            independent_expected_host_local_evaluations=counts["integer_checks_returned"],
+            fixed_point_host_local_evaluations=0 if failure_probe else
+                points.metrics["local_evaluations_in_returned_picard_outputs"],
+            host_count_scope="integer evaluator calls; owner inline rounding arithmetic is in measured phase costs",
             phases_overlap=True, backend_cost_includes_native_prefix_retention=mode == "native",
             physical_parallel_execution=False, host_router_and_mixer=True, new_native_codegen=False,
             manually_scheduled_function_edits=True, online_learned_weights=False,

@@ -117,6 +117,7 @@ def inspect_case(process, commit):
                 (256 if process["scheduler"] == "serial" else 128)
                 and observed["local_blocks_in_returned_transitions"] == 256
                 and observed["independently_checked_blocks"] == 256
+                and observed["integer_check_attempts"] == observed["integer_checks_returned"] == 256
                 and report["fixed_point"]["metrics"]["local_evaluations_in_returned_picard_outputs"] == 1024,
                 "fixed registered main denominator")
         require(report["terminal"]["terminal_target_pass"] and
@@ -127,6 +128,8 @@ def inspect_case(process, commit):
     return dict(label=process["label"], native_scalar_invocations=actual,
         fixed_point_host_local_evaluations=0 if probe else 1024,
         main_backend_pairs=0 if probe else 256,
+        reference_backend_host_local_evaluations=256 if mode == "integer_reference" and not probe else 0,
+        independent_expected_host_local_evaluations=report["independent_expected_host_local_evaluations"],
         qualification_bytes=len(raw), qualification_sha256=hashlib.sha256(raw).hexdigest(),
         semantic_entries=len(semantic["entries"]), passed=True)
 
@@ -146,7 +149,8 @@ def run(output, commit):
         durable_json(output/"SUITE_PLAN.json", dict(schema="hepta.hcsn.state-router.hybrid-suite-plan.v1",
             source_commit=commit, cases=CASES, sources=sources,
             main_native_scalar_calls=1024, separate_failure_probe_native_scalar_calls=2,
-            fixed_point_host_local_evaluations=4096, source_root=str(root),
+            fixed_point_host_local_evaluations=4096, reference_backend_host_local_evaluations=512,
+            independent_expected_host_local_evaluations=1024, source_root=str(root),
             python=sys.version, platform=platform.platform(), fresh_child_per_case=True,
             case_failure="stop; retain pending case list; never rerun to replace failure",
             same_host_suite=True, performance_speedup_claim=False))
@@ -171,7 +175,9 @@ def run(output, commit):
             require(comparison["complete_semantic_objects_equal"], "full semantic trace mismatch")
         require(sum(check["native_scalar_invocations"] for check in checks[:4]) == 1024
                 and checks[4]["native_scalar_invocations"] == 2
-                and sum(check["fixed_point_host_local_evaluations"] for check in checks) == 4096,
+                and sum(check["fixed_point_host_local_evaluations"] for check in checks) == 4096
+                and sum(check["reference_backend_host_local_evaluations"] for check in checks) == 512
+                and sum(check["independent_expected_host_local_evaluations"] for check in checks) == 1024,
                 "separate suite cost denominators")
         require(source_package(root, commit) == sources, "suite source changed")
         after = resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -182,7 +188,10 @@ def run(output, commit):
             child_user_cpu_seconds=after.ru_utime-before.ru_utime,
             child_system_cpu_seconds=after.ru_stime-before.ru_stime,
             main_native_scalar_calls=1024, separate_failure_probe_native_scalar_calls=2,
-            fixed_point_host_local_evaluations=4096, native_calls_in_development_tests=0,
+            fixed_point_host_local_evaluations=4096, reference_backend_host_local_evaluations=512,
+            independent_expected_host_local_evaluations=1024, host_local_evaluations_in_counted_functions=5632,
+            host_count_scope="integer evaluator calls; other arithmetic remains in complete measured costs",
+            native_calls_in_development_tests=0,
             external_model_tokens=None, external_costs_complete=False,
             training_speed_claim=False, semantic_utility_measured=False)
         durable_json(output/"SUITE.json", result)

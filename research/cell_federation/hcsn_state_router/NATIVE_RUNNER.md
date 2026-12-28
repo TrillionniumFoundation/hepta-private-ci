@@ -22,7 +22,12 @@ change function versions, not trained foundation weights or inferred teacher sta
 | Separate native B=2 failed-batch probe | 0 published | 1 returned, then second worker unavailable | 2 | 0 |
 
 The primary totals are 1024 native scalar calls and 4096 fixed-point host local
-evaluations. The two extra failed-batch scalar calls are separately reported.
+evaluations. Independent trajectory checking additionally calls the host integer
+local evaluator 1024 times across the four main cases. The two reference backends
+add 512 such evaluations. These three categories total 5632 function calls; 4096
+is not a count of all host local work. Owner inline rounding formulas and other
+arithmetic are retained in measured phase costs outside this function-call count.
+The two extra failed-batch native scalar calls are separately reported.
 Each main case has 64 real updates per Cell and 64 manually scheduled nonzero
 bias edits. Batch workers execute sequentially and publish once; this does not
 measure physical parallelism. The two schedulers have different read/version

@@ -6,7 +6,9 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
+from . import qualify_state_router_native as qualifier
 from .native_renewal import durable_json
 from .qualify_edit_admission import plain
 from .qualify_state_router_native import expected_failure_probe, independent_check, metrics, observed_counts
@@ -94,6 +96,15 @@ class HybridQualifierTests(unittest.TestCase):
         self.assertEqual(counts["oracle_blocks_returned"], 7)
         self.assertEqual(counts["independently_checked_blocks"], 6)
         self.assertEqual([worker.backend.calls for worker in workers], [6, 6])
+        self.assertEqual(counts["integer_check_attempts"], 7)
+        self.assertEqual(counts["integer_checks_returned"], 7)
+        with patch.object(qualifier, "exact_integer_step", side_effect=RuntimeError("fixture_integer_interrupted")):
+            with self.assertRaisesRegex(RuntimeError, "fixture_integer_interrupted"):
+                independent_check(steps[-1], block, journal, counts)
+        self.assertEqual(counts["integer_check_attempts"], 8)
+        self.assertEqual(counts["integer_checks_returned"], 7)
+        self.assertIsNone(observed_counts(counts)["unfinished_integer_check_work"])
+        self.assertIs(owner.snapshot(), published)
         self.evidence["observed"] = observed_counts(counts)
         self.finish()
 
