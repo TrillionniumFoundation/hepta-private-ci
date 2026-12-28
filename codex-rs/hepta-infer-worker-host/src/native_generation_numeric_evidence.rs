@@ -183,7 +183,8 @@ impl NativeGenerationStepInputsV1 {
             "model_output_digest": receipt.model_output_digest.to_string(),
             "checkpoint_after": receipt.checkpoint_after.to_string(),
         });
-        let mut document = json!({
+        let binding = final_use.binding();
+        let document = json!({
             "schema": "hepta.native-generation.ndu-final-use.v1",
             "native_request_id": query.request_id(),
             "owner_record_digest": native_ndu_record_digest_v1(final_use.native_record())?
@@ -192,59 +193,39 @@ impl NativeGenerationStepInputsV1 {
             "binding_digest": self.binding_digest.to_string(),
             "source": source, "cell_owner": cell_owner,
             "cell_numbers": cell_numbers, "cell_observed_cost": cell_cost,
-        });
-        let object = document.as_object_mut().expect("literal object");
-        let binding = final_use.binding();
-        object.insert("final_use".into(), json!({
-            "subject_id": binding.subject_id, "destination_id": binding.destination_id,
-            "request_digest": codex_hepta_types::Digest32::from_array(binding.request_sha256).to_string(),
-            "scope_digest": codex_hepta_types::Digest32::from_array(binding.scope_sha256).to_string(),
-            "payload_digest": codex_hepta_types::Digest32::from_array(binding.payload_sha256).to_string(),
-            "observed_now_ms": final_use.now_ms().to_string(),
-            "current_use_digest": use_at.digest()?.to_string(),
-        }));
-        object.insert(
-            "fixed_numeric_model_digest".into(),
-            self.policy
+            "final_use": {
+                "subject_id": binding.subject_id, "destination_id": binding.destination_id,
+                "request_digest": codex_hepta_types::Digest32::from_array(binding.request_sha256).to_string(),
+                "scope_digest": codex_hepta_types::Digest32::from_array(binding.scope_sha256).to_string(),
+                "payload_digest": codex_hepta_types::Digest32::from_array(binding.payload_sha256).to_string(),
+                "observed_now_ms": final_use.now_ms().to_string(),
+                "current_use_digest": use_at.digest()?.to_string(),
+            },
+            "fixed_numeric_model_digest": self.policy
                 .consequence_model_digest()
                 .map(|d| json!(d.to_string()))
                 .unwrap_or(Value::Null),
-        );
-        object.insert(
-            "source_identity".into(),
-            identity(self.cell.source_identity()),
-        );
-        object.insert(
-            "source_template".into(),
-            identity(self.policy.source_template()),
-        );
-        object.insert("utility_profile".into(), utility_profile);
-        object.insert("evaluation_policy".into(), evaluation_policy);
-        object.insert("scalarization".into(), scalarization.unwrap_or(Value::Null));
-        object.insert(
-            "contribution_set".into(),
-            json!({
+            "source_identity": identity(self.cell.source_identity()),
+            "source_template": identity(self.policy.source_template()),
+            "utility_profile": utility_profile,
+            "evaluation_policy": evaluation_policy,
+            "scalarization": scalarization.unwrap_or(Value::Null),
+            "contribution_set": {
                 "objective_digest": self.contributions.objective_digest.to_string(),
                 "generation": self.contributions.generation.get().to_string(),
                 "contributions": contributions,
-            }),
-        );
-        object.insert("evaluation".into(), evaluation);
-        object.insert(
-            "evaluation_digests".into(),
-            json!({
+            },
+            "evaluation": evaluation,
+            "evaluation_digests": {
                 "v1": base.evaluation_digest.to_string(),
                 "policy": self.evaluation.evaluation_policy_digest.to_string(),
                 "v2": self.evaluation.evaluation_digest_v2.to_string(),
                 "advisory_recommendation": base.advisory_recommendation.as_ref()
                     .map(|id| id.as_str()),
-            }),
-        );
-        object.insert(
-            "numeric_producer".into(),
-            self.numeric_evidence.clone().unwrap_or(Value::Null),
-        );
-        object.insert("physical_generation_cost".into(), Value::Null);
+            },
+            "numeric_producer": self.numeric_evidence.clone().unwrap_or(Value::Null),
+            "physical_generation_cost": Value::Null,
+        });
         let encoded = serde_json::to_string(&document)?;
         if encoded.len() > MAX_NATIVE_NDU_EVIDENCE_BYTES_V1 {
             return Err("complete native numeric evidence exceeds journal cap".into());

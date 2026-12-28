@@ -160,9 +160,15 @@ impl HttpConnectProxy {
 
     pub fn observations(&self) -> io::Result<(Vec<SocketAddr>, usize, Vec<String>)> {
         Ok((
-            self.connect_targets.lock().map_err(|error| io::Error::other(error.to_string()))?.clone(),
+            self.connect_targets
+                .lock()
+                .map_err(|error| io::Error::other(error.to_string()))?
+                .clone(),
             self.forwarded_requests.load(Ordering::SeqCst),
-            self.errors.lock().map_err(|error| io::Error::other(error.to_string()))?.clone(),
+            self.errors
+                .lock()
+                .map_err(|error| io::Error::other(error.to_string()))?
+                .clone(),
         ))
     }
 }
