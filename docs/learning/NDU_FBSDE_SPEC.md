@@ -1178,6 +1178,17 @@ features are its next input boundary. Whole-encoder training additionally
 requires a parameter/tape/VJP interface: the existing shared encoder driver
 exposes encoding only. Real-data improvement remains an empirical gate.
 
+The [real-capture estimand analysis](../../experiments/multimodal_output_portfolio/REAL_CAPTURE_ESTIMAND.md)
+fixes the interpretation of the first captured-feature pilot. With one action,
+a parameter-independent law and one fixed clock, J=Phi_E(mean g) is strictly
+increasing in the mean assessment. Its exact argmax set is unchanged and its
+real gradient differs by a common positive scalar. A matched-step mean-loss
+baseline is therefore required before attributing gains to portfolio control.
+The analysis also gives an exact two-context controlled-clock contrast and
+specifies separate future data, feasible resource limits and contextual
+comparison policies. Actual Q32/f32 words and the original conditioning order
+remain part of each implementation's qualification.
+
 ### Circuit-level controls and continuation semantics
 
 In the augmented control model, include activation/routing, resource allocation,
