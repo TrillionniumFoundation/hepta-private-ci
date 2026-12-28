@@ -286,10 +286,10 @@ impl LearningArtifactOwnerService {
         let registry = host.recover_current_registry(config.now)?;
         if complete_provenance
             && let Some(current) = host.discover_current_head(config.now)?
-                && (!independently_anchored || current.signed.binding != config.storage_binding)
-            {
-                return Err(LearningArtifactOwnerServiceError::InvalidConfiguration);
-            }
+            && (!independently_anchored || current.signed.binding != config.storage_binding)
+        {
+            return Err(LearningArtifactOwnerServiceError::InvalidConfiguration);
+        }
         let recovery = host.recovery_required_operations()?;
         let recovery = host.reconcile_retired_operations(
             recovery,
