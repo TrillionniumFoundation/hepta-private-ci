@@ -748,9 +748,11 @@ async fn remote_control_transport_manages_virtual_clients_and_routes_messages() 
         })
     );
 
+    let write_tracker = crate::OutgoingWriteTracker::default();
+    let (write_complete_tx, write_complete_rx) = oneshot::channel();
     writer
-        .send(QueuedOutgoingMessage::new(
-            OutgoingMessage::AppServerNotification(ServerNotificationEnvelope {
+        .send(QueuedOutgoingMessage {
+            message: OutgoingMessage::AppServerNotification(ServerNotificationEnvelope {
                 notification: ServerNotification::ConfigWarning(ConfigWarningNotification {
                     summary: "test".to_string(),
                     details: None,
@@ -759,7 +761,8 @@ async fn remote_control_transport_manages_virtual_clients_and_routes_messages() 
                 }),
                 emitted_at_ms: Some(1_234),
             }),
-        ))
+            write_complete_tx: Some(write_tracker.track(Some(write_complete_tx))),
+        })
         .await
         .expect("remote writer should accept outgoing message");
     assert_eq!(
@@ -777,6 +780,19 @@ async fn remote_control_transport_manages_virtual_clients_and_routes_messages() 
                 "emittedAtMs": 1_234,
             }
         })
+    );
+
+    timeout(Duration::from_secs(/*secs*/ 5), write_complete_rx)
+        .await
+        .expect("original remote writer acknowledgement deadline")
+        .expect("actual remote socket write completes original caller");
+    assert!(
+        timeout(
+            Duration::from_secs(/*secs*/ 5),
+            write_tracker.wait_for_all_writes(),
+        )
+        .await
+        .expect("remote writer drain deadline")
     );
 
     send_client_event(

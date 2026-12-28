@@ -151,7 +151,7 @@ async fn send_message_to_connection(
     let writer = connection_state.writer.clone();
     let queued_message = QueuedOutgoingMessage {
         message,
-        write_complete_tx,
+        write_complete_tx: write_complete_tx.map(Into::into),
     };
     if connection_state.can_disconnect() {
         match writer.try_send(queued_message) {

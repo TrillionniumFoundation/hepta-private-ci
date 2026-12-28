@@ -406,3 +406,7 @@ async fn run_websocket_inbound_loop<M, StreamError>(
         }
     }
 }
+
+#[cfg(test)]
+#[path = "websocket_write_completion_tests.rs"]
+mod write_completion_tests;

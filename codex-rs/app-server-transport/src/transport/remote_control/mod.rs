@@ -21,6 +21,7 @@ use self::server_api::refresh_remote_control_server;
 use crate::transport::remote_control::websocket::RemoteControlChannels;
 use crate::transport::remote_control::websocket::RemoteControlStatusPublisher;
 use crate::transport::remote_control::websocket::RemoteControlWebsocket;
+use crate::write_completion::OutgoingWriteCompletion;
 
 pub use self::protocol::ClientId;
 use self::protocol::RemoteControlPairingStatusCode;
@@ -100,7 +101,7 @@ pub(super) struct QueuedServerEnvelope {
     pub(super) event: ServerEvent,
     pub(super) client_id: ClientId,
     pub(super) stream_id: StreamId,
-    pub(super) write_complete_tx: Option<oneshot::Sender<()>>,
+    pub(super) write_complete_tx: Option<OutgoingWriteCompletion>,
 }
 
 #[derive(Clone)]

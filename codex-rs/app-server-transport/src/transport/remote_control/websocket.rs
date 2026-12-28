@@ -1031,17 +1031,21 @@ impl RemoteControlWebsocket {
                         continue;
                     }
                 };
-                let mut payloads = Vec::with_capacity(server_envelopes.len());
-                for server_envelope in server_envelopes {
-                    let payload = match serde_json::to_string(&server_envelope) {
-                        Ok(payload) => payload,
-                        Err(err) => {
-                            error!("failed to serialize remote-control server event: {err}");
-                            continue;
-                        }
-                    };
-                    state.outbound_buffer.insert(&server_envelope);
-                    payloads.push(payload);
+                let payloads = match server_envelopes
+                    .iter()
+                    .map(serde_json::to_string)
+                    .collect::<Result<Vec<_>, _>>()
+                {
+                    Ok(payloads) => payloads,
+                    Err(err) => {
+                        // A partial encoding must not acknowledge the whole
+                        // original event or enter a partial replay record.
+                        error!("failed to serialize remote-control server event: {err}");
+                        continue;
+                    }
+                };
+                for server_envelope in &server_envelopes {
+                    state.outbound_buffer.insert(server_envelope);
                 }
                 state
                     .next_seq_id_by_stream

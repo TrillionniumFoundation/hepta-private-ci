@@ -1,12 +1,12 @@
 use std::fmt;
 
+use crate::write_completion::OutgoingWriteCompletion;
 use codex_app_server_protocol::ClientResponsePayload;
 use codex_app_server_protocol::JSONRPCErrorError;
 use codex_app_server_protocol::RequestId;
 use codex_app_server_protocol::ServerNotificationEnvelope;
 use codex_app_server_protocol::ServerRequest;
 use serde::Serialize;
-use tokio::sync::oneshot;
 
 /// Stable identifier for a transport connection.
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
@@ -46,7 +46,7 @@ pub struct OutgoingError {
 #[derive(Debug)]
 pub struct QueuedOutgoingMessage {
     pub message: OutgoingMessage,
-    pub write_complete_tx: Option<oneshot::Sender<()>>,
+    pub write_complete_tx: Option<OutgoingWriteCompletion>,
 }
 
 impl QueuedOutgoingMessage {
