@@ -2,6 +2,9 @@
 from dataclasses import FrozenInstanceError
 from fractions import Fraction as F
 import unittest
+import json
+import threading
+from queue import Queue
 from unittest.mock import patch
 
 from research.cell_federation.circuit_admission.affine_admission import admit_affine_edit
@@ -160,6 +163,98 @@ class CircuitTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "circuit_poisoned"):
                     owner.advance(state_ages=(0,)*8, parameter_age=0, expected=after)
                 self.assertEqual(len(backend.requests), 1)
+
+    def test_real_thread_contention_serializes_stale_stage_and_advance(self):
+        entered, release = threading.Event(), threading.Event()
+        outcomes, trace = Queue(), Queue()
+        finished = {name: threading.Event() for name in ("current", "stale-stage", "stale-advance")}
+
+        class ObservedLock:
+            def __init__(self):
+                self.inner = threading.Lock()
+                self.blocked = {name: threading.Event() for name in ("stale-stage", "stale-advance")}
+
+            def __enter__(self):
+                if not self.inner.acquire(blocking=False):
+                    name = threading.current_thread().name
+                    trace.put(dict(event="actual_lock_contention", thread=name))
+                    if name in self.blocked:
+                        self.blocked[name].set()
+                    if not self.inner.acquire(timeout=5):
+                        raise TimeoutError("bounded_owner_lock_wait")
+                return self
+
+            def __exit__(self, *unused):
+                self.inner.release()
+
+        class PausedReference(RecordingReference):
+            def step(self, state, coefficients, *, location):
+                trace.put(dict(event="backend_entered", state=state, coefficients=coefficients,
+                               location=location))
+                entered.set()
+                if not release.wait(5):
+                    raise TimeoutError("bounded_backend_pause")
+                trace.put(dict(event="backend_released"))
+                return super().step(state, coefficients, location=location)
+
+        backend = PausedReference()
+        owner = CircuitEditSession(backend)
+        owner.stage(edit_peer(identity_peers(), 0, 1), expected=owner.snapshot())
+        before = owner.snapshot()
+        observed_lock = ObservedLock()
+        owner._lock = observed_lock  # Instrument the actual mutex, without replacing its exclusion.
+
+        def run(name, invoke):
+            try:
+                outcomes.put((name, invoke()))
+            except BaseException as error:
+                outcomes.put((name, error))
+            finally:
+                trace.put(dict(event="request_finished", thread=name))
+                finished[name].set()
+
+        operations = {
+            "current": lambda: owner.advance(state_ages=(0,)*8, parameter_age=0, expected=before),
+            "stale-stage": lambda: owner.stage(edit_peer(identity_peers(), 1, 2), expected=before),
+            "stale-advance": lambda: owner.advance(state_ages=(0,)*8, parameter_age=0, expected=before),
+        }
+        threads = {name: threading.Thread(target=run, args=(name, invoke), name=name)
+                   for name, invoke in operations.items()}
+        started = []
+        try:
+            threads["current"].start()
+            started.append(threads["current"])
+            self.assertTrue(entered.wait(5))
+            for name in ("stale-stage", "stale-advance"):
+                threads[name].start()
+                started.append(threads[name])
+            for name in ("stale-stage", "stale-advance"):
+                self.assertTrue(observed_lock.blocked[name].wait(5))
+                self.assertFalse(finished[name].is_set())
+        finally:
+            release.set()
+            for thread in started:
+                thread.join(timeout=5)
+        self.assertTrue(all(not thread.is_alive() for thread in started))
+        observed = dict(outcomes.get_nowait() for _ in range(3))
+        self.assertEqual(observed["current"].index, 0)
+        for name in ("stale-stage", "stale-advance"):
+            self.assertIsInstance(observed[name], ValueError)
+            self.assertEqual(str(observed[name]), "stale_circuit_snapshot")
+        after = owner.snapshot()
+        self.assertEqual(len(backend.requests), 1)
+        self.assertEqual(after.transition, 1)
+        self.assertEqual(after.active.affine.generation, 1)
+        self.assertIsNone(after.staged)
+        self.assertEqual(after.state, observed["current"].next_state)
+        self.assertFalse(after.poisoned)
+        events = []
+        while not trace.empty():
+            events.append(trace.get_nowait())
+        print(json.dumps(dict(case="actual_thread_owner_contention", wait_timeout_seconds=5,
+                              backend_step_requests=len(backend.requests), before_state=before.state,
+                              after_state=after.state, before_clock=before.transition,
+                              after_clock=after.transition, events=events), sort_keys=True))
 
     def test_mixer_half_down_fault_is_rejected_before_backend(self):
         backend = RecordingReference()
