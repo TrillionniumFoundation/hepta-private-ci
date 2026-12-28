@@ -885,7 +885,28 @@ pub fn bind_ndu_plan_evaluation_v1(
     Ok(evaluation)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "finalize_native.rs"]
+mod finalize_native;
+
 pub fn finalize_plan(
+    snapshot: &GlobalStateSnapshotV1,
+    prepared: &PreparedPlanInputV1,
+    evaluation: &NduPlanEvaluationV1,
+    now_micros: u64,
+) -> Result<FeasiblePlanReceiptV1, PlannerError> {
+    #[cfg(feature = "hia-native")]
+    {
+        finalize_native::finalize(snapshot, prepared, evaluation, now_micros)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        finalize_plan_rust(snapshot, prepared, evaluation, now_micros)
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn finalize_plan_rust(
     snapshot: &GlobalStateSnapshotV1,
     prepared: &PreparedPlanInputV1,
     evaluation: &NduPlanEvaluationV1,
@@ -1205,6 +1226,7 @@ fn candidate_within_resources(
         .all(|(axis, cost)| available.get(axis).is_some_and(|limit| cost <= limit)))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn validate_evaluation_candidate_set(
     prepared: &PreparedPlanInputV1,
     evaluation: &NduPlanEvaluationV1,
@@ -1469,3 +1491,7 @@ fn push_len(bytes: &mut Vec<u8>, value: usize) {
 #[cfg(test)]
 #[path = "planner_tests.rs"]
 mod tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "finalize_native_tests.rs"]
+mod finalize_native_tests;

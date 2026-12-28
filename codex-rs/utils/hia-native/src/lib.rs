@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "control-finalize",
     feature = "federation-terminal-plan",
     feature = "intuition-calibrated",
     feature = "intuition-encoding",
@@ -682,3 +683,8 @@ pub use federation_terminal_plan::federation_terminal_plan;
 mod intuition_encoding;
 #[cfg(feature = "intuition-encoding")]
 pub use intuition_encoding::intuition_encoding;
+
+#[cfg(feature = "control-finalize")]
+mod control_finalize;
+#[cfg(feature = "control-finalize")]
+pub use control_finalize::control_finalize;
