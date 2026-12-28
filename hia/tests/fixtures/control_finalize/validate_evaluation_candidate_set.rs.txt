@@ -1,0 +1,16 @@
+fn validate_evaluation_candidate_set(
+    prepared: &PreparedPlanInputV1,
+    evaluation: &NduPlanEvaluationV1,
+) -> Result<(), PlannerError> {
+    let expected: BTreeSet<_> = prepared
+        .feasible_candidates
+        .iter()
+        .map(|candidate| candidate.candidate_id.clone())
+        .collect();
+    let mut actual: BTreeSet<_> = evaluation.evaluated_candidate_ids.iter().cloned().collect();
+    actual.extend(evaluation.rejected_candidate_ids.iter().cloned());
+    if expected != actual {
+        return Err(PlannerError::EvaluationCandidateSetMismatch);
+    }
+    Ok(())
+}
