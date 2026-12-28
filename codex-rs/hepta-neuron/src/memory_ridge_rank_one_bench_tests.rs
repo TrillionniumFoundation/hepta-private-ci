@@ -146,8 +146,8 @@ pub(super) fn oracle(h: usize, n: usize) -> Vec<i16> {
 }
 
 enum Arm {
-    Fresh(MemoryCellRidgeStateV1),
-    Cached(MemoryCellRidgeRankOneStateV1),
+    Fresh(Box<MemoryCellRidgeStateV1>),
+    Cached(Box<MemoryCellRidgeRankOneStateV1>),
 }
 
 impl Arm {
@@ -417,9 +417,11 @@ fn run_arm(
     let mut journal = ArmJournal::begin(control, repetition, cached);
     let base = MemoryCellRidgeStateV1::new(anchor, config()).unwrap();
     let mut arm = if cached {
-        Arm::Cached(MemoryCellRidgeRankOneStateV1::from_state(base).unwrap())
+        Arm::Cached(Box::new(
+            MemoryCellRidgeRankOneStateV1::from_state(base).unwrap(),
+        ))
     } else {
-        Arm::Fresh(base)
+        Arm::Fresh(Box::new(base))
     };
     let initialization = match &arm {
         Arm::Fresh(_) => serde_json::Value::Null,

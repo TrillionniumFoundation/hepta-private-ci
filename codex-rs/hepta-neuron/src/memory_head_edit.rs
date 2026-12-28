@@ -133,7 +133,16 @@ pub fn compile_memory_cell_weight_edit_v1(
         request,
         prepared,
         &float_proposal.parameters,
-        |_| {},
+        |event| match event {
+            FinalizationEvent::CandidateBytes(bytes) => debug_assert!(!bytes.is_empty()),
+            FinalizationEvent::HeadBound(bound) => {
+                debug_assert_eq!(bound.raw_logit_delta_bound_q24.len(), artifact.output_bits);
+            }
+            FinalizationEvent::IntegerRow(row) => {
+                debug_assert_eq!(row.source_logits_q24.len(), artifact.output_bits);
+                debug_assert_eq!(row.candidate_logits_q24.len(), row.target_logits_q24.len());
+            }
+        },
     )?;
     Ok(CompiledMemoryCellEditV1 {
         request_digest: finished.request_digest,
@@ -337,7 +346,7 @@ pub(super) fn prepare_memory_cell_edit(
 }
 
 /// Borrowed observations of work actually completed by integer finalization.
-/// Production uses a no-op observer; the finite experiment retains failures.
+/// Debug builds check shapes. The finite experiment also retains failures.
 pub(super) enum FinalizationEvent<'a> {
     CandidateBytes(&'a [u8]),
     HeadBound(&'a MemoryCellHeadEditBoundV1),

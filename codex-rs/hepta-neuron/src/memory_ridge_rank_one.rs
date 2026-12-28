@@ -327,16 +327,16 @@ fn rank_update(
         let s = finite(vector[index] / pivot)?;
         lower[index * p + index] = r;
         diagonal_steps += 1;
-        for row in index + 1..p {
+        for (row, entry) in vector.iter_mut().enumerate().skip(index + 1) {
             let position = row * p + index;
-            let term = finite(s * vector[row])?;
+            let term = finite(s * *entry)?;
             let numerator = if removal {
                 finite(lower[position] - term)?
             } else {
                 finite(lower[position] + term)?
             };
             lower[position] = finite(numerator / c)?;
-            vector[row] = finite(c * vector[row] - s * lower[position])?;
+            *entry = finite(c * *entry - s * lower[position])?;
             off_diagonal_steps += 1;
         }
     }

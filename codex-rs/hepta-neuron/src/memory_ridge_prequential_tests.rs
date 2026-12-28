@@ -6,6 +6,38 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::time::Instant;
 
+// Normal test runs need a fresh private directory too. Only an explicitly
+// configured root is retained as evidence. The directory is created exactly
+// once and the guard outlives all open files, including on Windows.
+struct EphemeralRoot(PathBuf);
+
+impl EphemeralRoot {
+    fn create() -> Self {
+        let pid = std::process::id();
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .expect("system clock")
+            .as_nanos();
+        let root = std::env::temp_dir().join(format!("hepta-p01-{pid}-{stamp}"));
+        let mut builder = fs::DirBuilder::new();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::DirBuilderExt;
+            builder.mode(0o700);
+        }
+        builder.create(&root).expect("exclusive temporary P01 root");
+        Self(root)
+    }
+}
+
+impl Drop for EphemeralRoot {
+    fn drop(&mut self) {
+        if let Err(error) = fs::remove_dir_all(&self.0) {
+            eprintln!("P01 temporary cleanup failed: {error}");
+        }
+    }
+}
+
 struct Journal {
     directory: PathBuf,
     file: fs::File,
@@ -16,10 +48,8 @@ struct Journal {
 }
 
 impl Journal {
-    fn begin() -> Self {
-        let root = std::env::var("HEPTA_PREQUENTIAL_EVIDENCE_ROOT")
-            .expect("original evidence root required for this control");
-        let directory = PathBuf::from(root).join("P01");
+    fn begin(root: &std::path::Path) -> Self {
+        let directory = root.join("P01");
         fs::create_dir_all(directory.parent().unwrap()).unwrap();
         fs::create_dir(&directory).expect("new exclusive original control directory");
         let file = fs::OpenOptions::new()
@@ -128,7 +158,16 @@ impl Drop for Journal {
 fn p01_actual_prequential_quantization_can_defeat_exact_ftrl_transfer() {
     let _trace = TraceScope::begin("P01");
     let _rank_trace = RankTraceScope::begin("P01");
-    let mut journal = Journal::begin();
+    let retained = std::env::var_os("HEPTA_PREQUENTIAL_EVIDENCE_ROOT").map(PathBuf::from);
+    let scratch;
+    let root = if let Some(path) = retained.as_ref() {
+        assert!(!path.as_os_str().is_empty(), "empty P01 evidence root");
+        path
+    } else {
+        scratch = EphemeralRoot::create();
+        &scratch.0
+    };
+    let mut journal = Journal::begin(root);
     let anchor = artifact((1, 1, 1), &[0, 0], &[0, 0]);
     let mut active = anchor.clone();
     let mut state = MemoryCellRidgeRankOneStateV1::from_state(
