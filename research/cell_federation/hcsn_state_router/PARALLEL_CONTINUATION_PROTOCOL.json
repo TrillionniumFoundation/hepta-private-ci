@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.hcsn.process-three-probe-continuation-protocol.v1",
+  "status": "prospective; original main never rerun",
+  "original": {
+    "main_source_commit": "7ffa72b513ad05dc38b872f08d0aab4eba1fbf08",
+    "evidence_commit": "f8e0f73a71cf2e81959055098edefb51d09817d4",
+    "evidence_archive_bytes": 17476990,
+    "evidence_archive_sha256": "d6ad22f4316f12ff27baa92837dfaba31a060e365fb50bf033c2c3bff0d7a6f6",
+    "execution_archive_bytes": 9046140,
+    "execution_archive_sha256": "80d0ac9b72d037727f2d6e2d994dc60a2f9d52d5cbbea59fad2e4f064e55bcaf",
+    "execution_archive_members": 102,
+    "main_source_package_sha256": "7424f2dbfc5840b7c65acad07fd1db7e52b187e7d8cfe218f08143753b5bca15",
+    "main_source_files": 64,
+    "main_source_manifest_sha256": "de44f4ab5411a13169c20039a92a4c8c6b0445f2fa6963dc151819967bab5b0b",
+    "original_suite_passed": false,
+    "original_suite_exit_code": 1,
+    "main_child_passed": true,
+    "actual_main_native_scalar_returns": 512,
+    "actual_main_independent_integer_checks": 256,
+    "actual_atomic_publications": 128,
+    "semantic_entries": 388,
+    "logical_sha256": "9ed7d5cc28f154024560bf0cf46f4efed16878431584c8b2ce0acd6656185f61",
+    "semantic_index_sha256": "8f9e3a2cca05657f1531d7c8efb99039cb53aef943af19f10aa0ff7295985e86",
+    "unattempted_faults": [
+      "missing",
+      "duplicate",
+      "timeout"
+    ],
+    "failure_cause": "outer inspector compared sharded index bytes to full canonical logical digest"
+  },
+  "permitted_change": {
+    "correction_source_commit": "6689527b070744aaa79f9e54c3fd669643c49037",
+    "changed_original_path": "tools/hcsn/direct_stem_20261227/hia_renewal/run_state_router_process_suite.py",
+    "corrected_runner_sha256": "695d520c5857acc9559495ad6a103aba8edbc26102de10f290966ff5528a28c4",
+    "correction": "encoded(logical); separately retain semantic index and logical byte counts/digests",
+    "other_original_source_files_unchanged": 63,
+    "original_mathematical_source_files_unchanged": 44,
+    "worker_owner_wire_pool_qualifier_and_functions_unchanged": true,
+    "additional_files": "only this continuation protocol/document, orchestrator/controls, prior readback controls/note",
+    "source_commit_and_complete_manifest_frozen_before_execution": true
+  },
+  "unchanged_science": {
+    "original_parallel_protocol_sha256": "4caea7f7c96a62e85cc5db92c133fd1df6286ae4f1039f15b32892462dc83646",
+    "original_mathematical_protocol_commit": "062a93a145c9dc7fd1fd40042a7a7f68ecd238b8",
+    "N": 4,
+    "B": 2,
+    "H": 2,
+    "D": 2,
+    "P_age": 2,
+    "Q": 16777216,
+    "alpha": "27/32",
+    "epsilon": "5/67108864",
+    "target": "1/16",
+    "native_artifact_sha256": "2f2ee4cbc8bb4f4cd9b1c4589057ca07f61b5c16e79a02ab7efc84ddd642e028",
+    "new_native_codegen": false,
+    "host_router_and_mixer": true,
+    "manual_bias_amount": "1/1024",
+    "parameter_edit_learned": false
+  },
+  "remaining_cases": [
+    {
+      "index": 1,
+      "fault": "missing",
+      "expected_refusal": "process_EOF_before_response",
+      "native_scalar_calls": 2,
+      "worker_pair_evaluations": [
+        1,
+        0
+      ],
+      "owner_publications": 0
+    },
+    {
+      "index": 2,
+      "fault": "duplicate",
+      "expected_refusal": "process_envelope_identity",
+      "native_scalar_calls": 2,
+      "worker_pair_evaluations": [
+        1,
+        0
+      ],
+      "owner_publications": 0
+    },
+    {
+      "index": 3,
+      "fault": "timeout",
+      "expected_refusal": "process_response_timeout",
+      "native_scalar_calls": 2,
+      "worker_pair_evaluations": [
+        1,
+        0
+      ],
+      "owner_publications": 0
+    }
+  ],
+  "bounds": {
+    "new_main_runs": 0,
+    "planned_new_fault_cases": 3,
+    "planned_new_case_processes": 3,
+    "planned_new_worker_processes": 6,
+    "maximum_new_native_scalar_invocations": 6,
+    "planned_new_native_scalar_returns": 6,
+    "new_independent_integer_checks": 0,
+    "new_reference_backend_evaluations": 0,
+    "new_fixed_point_local_evaluations": 0,
+    "new_owner_contract_constructions": 3,
+    "profile_prepare_calls_per_construct": 4,
+    "worker_max_tasks_per_case": 1,
+    "worker_startup_seconds": 30,
+    "owner_batch_seconds": 2,
+    "worker_shutdown_seconds": 5,
+    "case_seconds": 600,
+    "timeout_fault_seconds_after_first_worker": 0.25,
+    "timeout_deadline": "min(original batch deadline, now+250ms)",
+    "no_sleep_busywork_warmup_or_retry": true,
+    "stop_at_first_unexpected_case_failure": true,
+    "incomplete_current_case_native_work": "retain actual prefixes; absent responses do not mean zero work",
+    "whole_artifact_control_limit_bytes": 1048576,
+    "semantic_shards_and_existing_journal_bounds_unchanged": true
+  },
+  "mandatory_checks": [
+    "Pin complete original first-run archive and all 102 member bindings; preserve failed suite and unattempted order.",
+    "Compare all 63 unchanged old files byte-for-byte to executing package; require corrected runner exact registered SHA.",
+    "Read old main 388 semantic entries posthoc with corrected inspector; retain both index/logical hashes; no Cell calls.",
+    "For each fault: freeze identical prestate/full parameter version and retain worker0 two real scalar returns before injecting worker1.",
+    "Require original state/clock/active/staged/history object preservation, poison only, zero publication, refused retry.",
+    "Retain each raw command/ready/result/sealed stream and native request/return prefix, including zero-work worker1 header/terminal.",
+    "Require each actual qualification, source binding, bounded final readback, and fixed call denominators before next case.",
+    "Final source and both input archive bytes recheck; failure keeps subsequent cases unattempted.",
+    "Aggregate old main512 and new probes6 only with separate source/outcome columns; original suite remains failed."
+  ],
+  "reporting": {
+    "original_main_and_continuation_sources_separate": true,
+    "original_suite_never_relabelled_successful": true,
+    "posthoc_main_readback_is_new_experiment": false,
+    "old_main_work_not_counted_as_new": true,
+    "main_overlap_not_remeasured": true,
+    "native_instruction_overlap_claim": false,
+    "training_speedup_claim": false,
+    "semantic_learning_claim": false,
+    "foundation_weights_trained": false,
+    "costs": "retain posthoc readback/source validation, every child/worker/native prefix phase, all failures and outer totals; nested scopes not summed"
+  }
+}
