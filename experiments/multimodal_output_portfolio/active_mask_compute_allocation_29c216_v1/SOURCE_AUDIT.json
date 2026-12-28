@@ -1,0 +1,196 @@
+{
+  "schema": "active-mask.source-audit.v1",
+  "baseline_manifest": {
+    "path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/SOURCE_MANIFEST.json",
+    "bytes": 43555,
+    "sha256": "a293a7dc5233ed8d21eb196d7de9b07366ed5496bf2db4ea1b9c602701f055e4"
+  },
+  "read_scope": [
+    {
+      "source_id": "S01",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/source/gain_primitive.py",
+      "retained_original": "evidence/sources/S01_gain_primitive.py",
+      "bytes": 16994,
+      "sha256": "93de23f52ac48a22bddda2984b1c4cc76dd4a07626377f1e6165623409a758f4",
+      "full_text_read": true,
+      "locations": "forward 59-144; validate146-169; vjp171-232; successor234-244"
+    },
+    {
+      "source_id": "S02",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/source/gain_contract.py",
+      "retained_original": "evidence/sources/S02_gain_contract.py",
+      "bytes": 4485,
+      "sha256": "9c481aecb318d646dcc0a86e2c6529992817ed91247455a528d4a884ced655ed",
+      "full_text_read": true,
+      "locations": "work/reserve/resource constants; full source"
+    },
+    {
+      "source_id": "S03",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/source/gain_experiment.py",
+      "retained_original": "evidence/sources/S03_gain_experiment.py",
+      "bytes": 10802,
+      "sha256": "bea9974c780721e103a639979e3376d0899f5dbf1e04ebdb98e7a07006886d0f",
+      "full_text_read": true,
+      "locations": "warmup20-74; case execution78-145; fixed matrix148-166"
+    },
+    {
+      "source_id": "S04",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/dependencies/paired/dependencies/base/core/modal_execution.py",
+      "retained_original": "evidence/sources/S04_modal_execution.py",
+      "bytes": 18609,
+      "sha256": "c0cda20fe93d70e1de67cff2f9c37b9dfa440b99ca9ec9b8e3ddd3d94de5cd0a",
+      "full_text_read": true,
+      "locations": "common_static168-185; static_subsets188-213; emit263-278; pullback301-342"
+    },
+    {
+      "source_id": "S05",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/dependencies/h2/h2_engine.py",
+      "retained_original": "evidence/sources/S05_h2_engine.py",
+      "bytes": 17622,
+      "sha256": "4a46ced01cf7d266073c5fb4d7fb095da7c31f470567954228f210bf7c2a86ba",
+      "full_text_read": true,
+      "locations": "root83-91; decision94-108; child111-138; full offline153-242"
+    },
+    {
+      "source_id": "S06",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/dependencies/h2/h2_raw.py",
+      "retained_original": "evidence/sources/S06_h2_raw.py",
+      "bytes": 9670,
+      "sha256": "5635e563e2b163eaf882d9ae8aa08f28d35ecd0b4f4aa7b6c02adafcb380a201",
+      "full_text_read": true,
+      "locations": "candidate55-60; raw carry115-133; raw pullback136-164"
+    },
+    {
+      "source_id": "S07",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/dependencies/paired/dependencies/base/core/modal_actuators.py",
+      "retained_original": "evidence/sources/S07_modal_actuators.py",
+      "bytes": 18626,
+      "sha256": "00571bc0fbbbf0fb4aa2494b74677fef55d2bf57db74a56de0ab21fba0713eab",
+      "full_text_read": true,
+      "locations": "initial_output128-133; forward176-240; pullback287-337"
+    },
+    {
+      "source_id": "S08",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/dependencies/paired/dependencies/base/vendor/natural400_learned_composed.py",
+      "retained_original": "evidence/sources/S08_natural400_learned_composed.py",
+      "bytes": 4360,
+      "sha256": "450bf638677400a9f2197a900b213948e1d516925e8851352bc5ba9205f81a32",
+      "full_text_read": true,
+      "locations": "full source; forward63-78"
+    },
+    {
+      "source_id": "S09",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/source/gain_parent.py",
+      "retained_original": "evidence/sources/S09_gain_parent.py",
+      "bytes": 5516,
+      "sha256": "884ec45721a9333bf0f814e26c6ae29acb6c2542858f0e04529a7fbdc4940df1",
+      "full_text_read": true,
+      "locations": "full source; parent identity, state/cache, raw and output domain"
+    },
+    {
+      "source_id": "S10",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/source/gain_retention.py",
+      "retained_original": "evidence/sources/S10_gain_retention.py",
+      "bytes": 19835,
+      "sha256": "ba2048fa71bcc1d5885e5b39204cada11668de9a1459f64056572d8119c52e9d",
+      "full_text_read": true,
+      "locations": "full source; original return before checks, dense/stencil and CAS"
+    },
+    {
+      "source_id": "S11",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/source/gain_dense.py",
+      "retained_original": "evidence/sources/S11_gain_dense.py",
+      "bytes": 7058,
+      "sha256": "71865c3c5f457057a5c2ea57f78d3b613d246c53c24f60777b5c00f40c499abf",
+      "full_text_read": true,
+      "locations": "full source; all scalar tuple instances/words"
+    },
+    {
+      "source_id": "S12",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/source/verify_saved.py",
+      "retained_original": "evidence/sources/S12_verify_saved.py",
+      "bytes": 17834,
+      "sha256": "d6ec6c8d07b59139f9db11fd457edcec362e6fd5e4f356e331b6b7f7df04a522",
+      "full_text_read": true,
+      "locations": "full source; old all-four actual counts and joins"
+    },
+    {
+      "source_id": "S13",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/dependencies/paired/dependencies/base/research/mm4_fees.py",
+      "retained_original": "evidence/sources/S13_mm4_fees.py",
+      "bytes": 4476,
+      "sha256": "5fefc6924a1c6cbe59dfb6685f58735b2e77ca1da92cbf57291989632a6a35a5",
+      "full_text_read": true,
+      "locations": "full source; normative whole-block prices and sunk common fees"
+    },
+    {
+      "source_id": "S14",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/dependencies/paired/dependencies/base/core/modal_path_budget.py",
+      "retained_original": "evidence/sources/S14_modal_path_budget.py",
+      "bytes": 2678,
+      "sha256": "219ba3435bf34bbc84da4d5eab03ecd208ae0405b6183e0d93316753ec7b7b86",
+      "full_text_read": true,
+      "locations": "full source; prefix/controller/finish/branch"
+    },
+    {
+      "source_id": "S15",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/dependencies/h2/h2_budget.py",
+      "retained_original": "evidence/sources/S15_h2_budget.py",
+      "bytes": 2184,
+      "sha256": "7ac8428066066189777c97bee022843069faf1cfdbdc10ce4b7341ff6ca54bbd",
+      "full_text_read": true,
+      "locations": "full source; selected path vs offline enumeration"
+    },
+    {
+      "source_id": "S16",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/dependencies/h2/h2_calls.py",
+      "retained_original": "evidence/sources/S16_h2_calls.py",
+      "bytes": 985,
+      "sha256": "9771e33f6019c0300137633cbaffbdd238e9f23d1aaca3b3a90fe20b47cbc8b7",
+      "full_text_read": true,
+      "locations": "full source; durable request/return/failure"
+    },
+    {
+      "source_id": "S17",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/dependencies/paired/dependencies/base/vendor/learned_mass_readout.py",
+      "retained_original": "evidence/sources/S17_learned_mass_readout.py",
+      "bytes": 9223,
+      "sha256": "9522da2c72fdc7d9d205e4f544181542ce7d1c74eb1ecc5683591c7285a0947c",
+      "full_text_read": true,
+      "locations": "full source; actual full400 readout and VJP"
+    },
+    {
+      "source_id": "S18",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/source/gain_probe.py",
+      "retained_original": "evidence/sources/S18_gain_probe.py",
+      "bytes": 2269,
+      "sha256": "1cc13316306d654f55746419ba4effd2b46df41ea0a561a6cb4aa45f46774dc6",
+      "full_text_read": true,
+      "locations": "full source; target-free scalar probe and independent seeds"
+    },
+    {
+      "source_id": "S19",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/source/gain_directions.py",
+      "retained_original": "evidence/sources/S19_gain_directions.py",
+      "bytes": 4970,
+      "sha256": "757f511ccf42f0ae92032f4144105f4043d3ee0ebb51f1b2a213b697806045c1",
+      "full_text_read": true,
+      "locations": "full source; fixed directions/central comparison and scope"
+    },
+    {
+      "source_id": "S20",
+      "original_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/dependencies/paired/dependencies/base/vendor/natural400_common.py",
+      "retained_original": "evidence/sources/S20_natural400_common.py",
+      "bytes": 1156,
+      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97",
+      "full_text_read": true,
+      "locations": "full source; immutable owned copy and F64 check"
+    }
+  ],
+  "complete_source_bodies": 20,
+  "source_bytes": 179352,
+  "baseline_unmodified": true,
+  "missing_attempted_path": "/workspace/scratch/29c21622cfa1/ndu_joint_raw_gain_v1r1/dependencies/h2/h2_reverse.py",
+  "full_H2_reverse_audit_claimed": false,
+  "science_or_model_execution": 0
+}

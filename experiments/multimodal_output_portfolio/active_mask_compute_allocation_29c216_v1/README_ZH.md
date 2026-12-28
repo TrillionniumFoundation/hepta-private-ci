@@ -1,0 +1,1 @@
+本包只交付已读源码证据、真实 active-mask 的局部公式/接口/费用设计和预算合同。DESIGN_ZH.md 不超过500行。source/allocation_contract.py 仅 AST/compile；没有调用其中函数，没有实现或启动新的 candidate producer。任何未来科学必须另封完整 producer/reader/outer/source/normal 及真实输入。原 source 和失败历史保持原字。

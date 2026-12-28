@@ -1,0 +1,32 @@
+{
+  "schema": "active-mask.finite-resource-design.v1",
+  "enforced_caps_design_not_measured": true,
+  "cpu_quota_percent": 100,
+  "address_space_bytes": 3221225472,
+  "forward_phase_bytes": 67108864,
+  "forward_phases": 76,
+  "reverse_phase_bytes": 33554432,
+  "reverse_phases": 32,
+  "shared_admission_bytes": 268435456,
+  "whole_evidence_bytes": 6442450944,
+  "control_bytes": 134217728,
+  "archive_bytes": 7516192768,
+  "required_free_disk_bytes": 17179869184,
+  "max_logical_captures": 8192,
+  "max_forward_captures": 64,
+  "max_reverse_captures": 32,
+  "shared_closing_capture_reserve": 1024,
+  "math_CPU_seconds": 3600,
+  "whole_wall_seconds": 4800,
+  "closing_absolute": "min(entry+4800,math_end+600)",
+  "inert_reader_wall_seconds": 1200,
+  "stream_bytes_each": 8388608,
+  "unverified": [
+    "new producer exact logical capture matrix",
+    "new writer complete node-byte bound and actual fit",
+    "actual elapsed time/peak RSS",
+    "independent full reader"
+  ],
+  "overrun": "failure with retained prefix, no automatic cap expansion or retry",
+  "science_run_authorized_by_this_package": false
+}
