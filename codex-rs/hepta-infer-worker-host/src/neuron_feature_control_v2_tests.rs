@@ -319,9 +319,9 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
     assert_eq!(worker.metrics.recorded_sequence(), 2);
     assert_eq!(control.get("request").cloned(), original);
     assert!(!receipt.authority.grants_any());
-    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     drop(worker);
     drop(control);
+    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     drop(authority);
     let authority = fixture.authority();
     let mut worker = fixture.worker(&authority);
@@ -342,6 +342,7 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
             .unwrap_err(),
         FinalUseError::AlreadyClaimed
     );
+    drop(control);
     assert_eq!(
         fs::read(fixture.root.path().join("control")).expect("bytes"),
         bytes
