@@ -8,11 +8,14 @@ fn word(bytes: &[u8], index: usize) -> u64 {
 }
 
 pub(super) fn invalid(input: &NeuronTickInputV1) -> bool {
+    let Ok(feature_count) = u64::try_from(input.feature_vector_q24.len()) else {
+        return true;
+    };
     let values = [
         1,
         input.logical_sequence,
         input.monotonic_time_micros,
-        u64::try_from(input.feature_vector_q24.len()).expect("feature length fits u64"),
+        feature_count,
         u64::from(input.checkpoint_digest.is_zero()),
         u64::from(input.objective_digest.is_zero()),
         u64::from(input.ndu_snapshot_digest.is_zero()),
