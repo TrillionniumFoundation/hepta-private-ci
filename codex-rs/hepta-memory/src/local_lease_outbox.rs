@@ -10,6 +10,8 @@
 
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
+use std::collections::HashMap;
+use std::collections::HashSet;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
@@ -4241,12 +4243,13 @@ async fn verify_operation_ledger(
     .map_err(crate::cognitive_store::unavailable)?;
 
     // These indexes borrow only the complete rows verified in this snapshot.
-    // Retain the first matching ID, as the ordered slice lookup did.
-    let mut events_by_id = BTreeMap::new();
+    // Retain the first matching ID, as the ordered slice lookup did. Neither
+    // index is iterated: the SQL rows remain checked in their original order.
+    let mut events_by_id = HashMap::with_capacity(events.len());
     for event in events {
         events_by_id.entry(event.event_id.as_str()).or_insert(event);
     }
-    let mut outboxes_by_id = BTreeMap::new();
+    let mut outboxes_by_id = HashMap::with_capacity(outbox_rows.len());
     for outbox in outbox_rows {
         outboxes_by_id
             .entry(outbox.outbox_id.as_str())
@@ -5057,7 +5060,9 @@ fn verify_event_outbox_pairing(
     events: &[EventRow],
     outbox_rows: &[OutboxRow],
 ) -> Result<(), LocalLeaseOutboxError> {
-    let mut admissions = BTreeMap::new();
+    // Only keyed lookup and cardinality use these snapshot-local collections.
+    // The original event/outbox slices still determine every check's order.
+    let mut admissions = HashMap::with_capacity(outbox_rows.len());
     for event in events.iter().filter(|event| event.kind == "admitted") {
         if admissions
             .insert(event.occurrence_key.as_str(), event)
@@ -5070,7 +5075,7 @@ fn verify_event_outbox_pairing(
         }
     }
 
-    let mut paired_occurrences = BTreeSet::new();
+    let mut paired_occurrences = HashSet::with_capacity(outbox_rows.len());
     for outbox in outbox_rows {
         let Some(event) = admissions.get(outbox.occurrence_key.as_str()) else {
             return Err(corrupt(format!(
