@@ -1,5 +1,6 @@
 //! One operation-local subprocess exchange for the existing PoN adapter.
 //! No durable owner, retry identity, endpoint choice, or execution authority.
+use std::convert::Infallible;
 use std::io;
 use std::process::Command;
 use std::process::Stdio;
@@ -34,13 +35,30 @@ async fn read_bounded(mut stream: impl AsyncRead + Unpin, limit: usize) -> io::R
 }
 
 pub(super) async fn run(
-    mut command: Command,
+    command: Command,
     payload: &[u8],
     deadline: Instant,
     output_limit: usize,
 ) -> Outcome {
+    match run_at_contact(command, payload, deadline, output_limit, || {
+        Ok::<(), Infallible>(())
+    })
+    .await
+    {
+        Ok(outcome) => outcome,
+        Err(error) => match error {},
+    }
+}
+
+pub(super) async fn run_at_contact<E>(
+    mut command: Command,
+    payload: &[u8],
+    deadline: Instant,
+    output_limit: usize,
+    at_contact: impl FnOnce() -> Result<(), E> + Send,
+) -> Result<Outcome, E> {
     if Instant::now() >= deadline {
-        return Outcome::BeforeStart;
+        return Ok(Outcome::BeforeStart);
     }
     // The sealed ELF identity does not cover ambient loader configuration or
     // inherited credentials. This private PoN path takes all runtime inputs
@@ -55,9 +73,14 @@ pub(super) async fn run(
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
+    at_contact()?;
+    // Trust/readiness checks can themselves outlive the original deadline.
+    if Instant::now() >= deadline {
+        return Ok(Outcome::BeforeStart);
+    }
     let mut child = match command.spawn() {
         Ok(child) => child,
-        Err(_) => return Outcome::BeforeStart,
+        Err(_) => return Ok(Outcome::BeforeStart),
     };
     // These futures are polled together and dropped together. There are no
     // detached pipe threads whose blocking join can escape the original limit.
@@ -95,7 +118,7 @@ pub(super) async fn run(
     if let Ok(Ok(stdout)) = result
         && Instant::now() < deadline
     {
-        return Outcome::Complete(stdout);
+        return Ok(Outcome::Complete(stdout));
     }
     // Timeout/output failure is post-entry Unknown, never NotDispatched. This
     // cleanup grace grants no extra execution-success deadline. If the kernel
@@ -104,8 +127,12 @@ pub(super) async fn run(
     // direct-child cleanup, not a claim of arbitrary descendant supervision.
     let _ = child.start_kill();
     let _ = tokio::time::timeout(Duration::from_millis(250), child.wait()).await;
-    Outcome::Unknown
+    Ok(Outcome::Unknown)
 }
+
+#[cfg(all(test, unix))]
+#[path = "automation_effect_host_pon_contact_tests.rs"]
+mod contact_tests;
 
 #[cfg(all(
     test,

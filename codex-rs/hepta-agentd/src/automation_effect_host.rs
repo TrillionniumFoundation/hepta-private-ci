@@ -195,6 +195,15 @@ impl std::fmt::Debug for AgentdAutomationEffectHost {
     }
 }
 
+struct EffectHostInput<'a> {
+    store: &'a AutomationStore,
+    intent: &'a AuthorizedEffectIntent,
+    wire_payload: &'a [u8],
+    signed_grant: &'a SignedFinalUseGrant,
+    command_id: &'a str,
+    now_ms: u64,
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct AutomationEffectHostFileV1 {
@@ -364,7 +373,71 @@ impl AgentdAutomationEffectHost {
         command_id: &str,
         now_ms: u64,
     ) -> Result<TaskFlowStepReceipt, AgentdError> {
+        self.execute_at_boundary(
+            EffectHostInput {
+                store,
+                intent,
+                wire_payload,
+                signed_grant,
+                command_id,
+                now_ms,
+            },
+            &|| Ok(()),
+        )
+        .await
+    }
+
+    pub(crate) async fn execute_ordinary(
+        &self,
+        state: &crate::AgentdState,
+        store: &AutomationStore,
+        intent: &AuthorizedEffectIntent,
+        wire_payload: &[u8],
+        signed_grant: &SignedFinalUseGrant,
+        command_id: &str,
+    ) -> Result<TaskFlowStepReceipt, AgentdError> {
+        let boundary = || {
+            self.require_live_state(state)?;
+            self.refresh_revocations()
+        };
+        self.execute_at_boundary(
+            EffectHostInput {
+                store,
+                intent,
+                wire_payload,
+                signed_grant,
+                command_id,
+                now_ms: crate::state::unix_now_ms()?,
+            },
+            &boundary,
+        )
+        .await
+    }
+
+    fn require_live_state(&self, state: &crate::AgentdState) -> Result<(), AgentdError> {
+        if state.identity().agent_id != self.agent_id || !state.automation_admission_ready()? {
+            return Err(AgentdError::GenerationFenced(
+                "automation effect requires its current ready Agentd owner".to_string(),
+            ));
+        }
+        Ok(())
+    }
+
+    async fn execute_at_boundary(
+        &self,
+        input: EffectHostInput<'_>,
+        before_dispatch: &(dyn Fn() -> Result<(), AgentdError> + Sync),
+    ) -> Result<TaskFlowStepReceipt, AgentdError> {
+        let EffectHostInput {
+            store,
+            intent,
+            wire_payload,
+            signed_grant,
+            command_id,
+            now_ms,
+        } = input;
         self.validate_intent(intent, wire_payload)?;
+        before_dispatch()?;
         if !matches!(&self.adapter, EffectProvider::Hcsn(_)) {
             self.refresh_revocations()?;
         }
@@ -439,6 +512,7 @@ impl AgentdAutomationEffectHost {
             adapter: adapter.clone(),
             provider_scope: self.provider_scope.clone(),
             destination_id: self.destination_id.clone(),
+            before_dispatch,
         };
         let request = AuthorizedEffectExecutionRequest {
             intent,
@@ -483,6 +557,36 @@ impl AgentdAutomationEffectHost {
         step_id: &str,
         attempt: u32,
         now_ms: u64,
+    ) -> Result<AgentdAutomationEffectReconcileOutcome, AgentdError> {
+        self.reconcile_at_boundary(store, run_id, step_id, attempt, now_ms, &|| Ok(()))
+            .await
+    }
+
+    pub(crate) async fn reconcile_ordinary(
+        &self,
+        state: &crate::AgentdState,
+        store: &AutomationStore,
+        run_id: &str,
+        step_id: &str,
+        attempt: u32,
+        now_ms: u64,
+    ) -> Result<AgentdAutomationEffectReconcileOutcome, AgentdError> {
+        let boundary = || {
+            self.require_live_state(state)?;
+            self.refresh_revocations()
+        };
+        self.reconcile_at_boundary(store, run_id, step_id, attempt, now_ms, &boundary)
+            .await
+    }
+
+    async fn reconcile_at_boundary(
+        &self,
+        store: &AutomationStore,
+        run_id: &str,
+        step_id: &str,
+        attempt: u32,
+        now_ms: u64,
+        before_contact: &(dyn Fn() -> Result<(), AgentdError> + Sync),
     ) -> Result<AgentdAutomationEffectReconcileOutcome, AgentdError> {
         let pending = store
             .authorized_taskflow_effect_attempt(run_id, step_id, attempt)
@@ -549,8 +653,14 @@ impl AgentdAutomationEffectHost {
                     {
                         let intent = self.provider_intent(&pending)?;
                         adapter
-                            .current_chain_observation(&intent, retained_wire.as_deref())
+                            .current_chain_observation_at_contact(
+                                &intent,
+                                retained_wire.as_deref(),
+                                before_contact,
+                            )
                             .await
+                            .ok()
+                            .flatten()
                     } else {
                         None
                     };
@@ -567,6 +677,7 @@ impl AgentdAutomationEffectHost {
         let adapter = match &self.adapter {
             EffectProvider::Adapter(adapter) => adapter,
             EffectProvider::Hcsn(provider) => {
+                before_contact()?;
                 #[cfg(target_os = "linux")]
                 let trust = self
                     .pq_gate
@@ -622,8 +733,12 @@ impl AgentdAutomationEffectHost {
         };
         let provider_intent = self.provider_intent(&pending)?;
         match adapter
-            .lookup_for_reconciliation(&provider_intent, retained_wire.as_deref())
-            .await
+            .lookup_for_reconciliation_at_contact(
+                &provider_intent,
+                retained_wire.as_deref(),
+                before_contact,
+            )
+            .await?
         {
             ProviderEffectLookup::Ack(ack) => {
                 let Some(receipt) = terminal_receipt_from_ack(&ack) else {
@@ -646,8 +761,14 @@ impl AgentdAutomationEffectHost {
                     })? {
                     AuthorizedEffectRecoveryResult::Observed(receipt) => {
                         let chain = adapter
-                            .current_chain_observation(&provider_intent, retained_wire.as_deref())
-                            .await;
+                            .current_chain_observation_at_contact(
+                                &provider_intent,
+                                retained_wire.as_deref(),
+                                before_contact,
+                            )
+                            .await
+                            .ok()
+                            .flatten();
                         Ok(AgentdAutomationEffectReconcileOutcome::observed(
                             receipt, chain,
                         ))
@@ -798,13 +919,14 @@ impl AgentdAutomationEffectHost {
     }
 }
 
-struct AgentdAuthorizedEffectDriver {
+struct AgentdAuthorizedEffectDriver<'a> {
     adapter: AgentdProviderEffectAdapter,
     provider_scope: String,
     destination_id: String,
+    before_dispatch: &'a (dyn Fn() -> Result<(), AgentdError> + Sync),
 }
 
-impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver {
+impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver<'_> {
     fn provider_effect_key(
         &self,
         intent: &AuthorizedEffectIntent,
@@ -830,37 +952,46 @@ impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver {
         let provider_intent = ProviderEffectIntent::new(key, request.intent.payload_digest.clone());
         let adapter = self.adapter.clone();
         let wire_payload = request.wire_payload.to_vec();
-        let spawn = thread::Builder::new()
-            .name("hepta-automation-provider-effect".to_string())
-            .spawn(move || {
-                let runtime = match tokio::runtime::Builder::new_current_thread()
-                    .enable_all()
-                    .build()
-                {
-                    Ok(runtime) => runtime,
-                    Err(_) => return ProviderThreadOutcome::BeforeContact,
-                };
-                ProviderThreadOutcome::Dispatch(
-                    runtime
-                        .block_on(adapter.dispatch_with_payload(&provider_intent, &wire_payload)),
-                )
-            })
-            .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)?;
-        match spawn.join() {
-            Ok(ProviderThreadOutcome::BeforeContact) => {
-                Err(AuthorizedEffectDriverError::BeforeProviderContact)
+        let before_dispatch = self.before_dispatch;
+        thread::scope(|scope| {
+            let spawn = thread::Builder::new()
+                .name("hepta-automation-provider-effect".to_string())
+                .spawn_scoped(scope, move || {
+                    let runtime = match tokio::runtime::Builder::new_current_thread()
+                        .enable_all()
+                        .build()
+                    {
+                        Ok(runtime) => runtime,
+                        Err(_) => return ProviderThreadOutcome::BeforeContact,
+                    };
+                    match runtime.block_on(adapter.dispatch_with_payload_at_contact(
+                        &provider_intent,
+                        &wire_payload,
+                        before_dispatch,
+                    )) {
+                        Ok(dispatch) => ProviderThreadOutcome::Dispatch(dispatch),
+                        Err(_) => ProviderThreadOutcome::BeforeContact,
+                    }
+                })
+                .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)?;
+            match spawn.join() {
+                Ok(ProviderThreadOutcome::BeforeContact) => {
+                    Err(AuthorizedEffectDriverError::BeforeProviderContact)
+                }
+                Ok(ProviderThreadOutcome::Dispatch(ProviderEffectDispatch::NotDispatched {
+                    ..
+                })) => Err(AuthorizedEffectDriverError::BeforeProviderContact),
+                Ok(ProviderThreadOutcome::Dispatch(dispatch)) => {
+                    Ok(receipt_from_dispatch(&dispatch))
+                }
+                Err(_) => Ok(AuthorizedEffectProviderReceipt {
+                    outcome: AuthorizedEffectOutcome::Indeterminate,
+                    receipt_digest: Sha256Digest::for_bytes(
+                        b"hepta.agentd.provider-effect.worker-panic.v1",
+                    ),
+                }),
             }
-            Ok(ProviderThreadOutcome::Dispatch(ProviderEffectDispatch::NotDispatched {
-                ..
-            })) => Err(AuthorizedEffectDriverError::BeforeProviderContact),
-            Ok(ProviderThreadOutcome::Dispatch(dispatch)) => Ok(receipt_from_dispatch(&dispatch)),
-            Err(_) => Ok(AuthorizedEffectProviderReceipt {
-                outcome: AuthorizedEffectOutcome::Indeterminate,
-                receipt_digest: Sha256Digest::for_bytes(
-                    b"hepta.agentd.provider-effect.worker-panic.v1",
-                ),
-            }),
-        }
+        })
     }
 }
 
