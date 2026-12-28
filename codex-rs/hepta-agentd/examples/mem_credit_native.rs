@@ -54,14 +54,14 @@ fn generation(value: u64) -> Generation {
     Generation::new(value).expect("fixture generation")
 }
 
-fn live(o: &mut Owner, port: Port<'_>) {
+fn live(o: &mut Owner, port: Port<'_>) -> anyhow::Result<()> {
     let start = Clock.now_micros().expect("uptime");
     let w =
         CellMemCreditWindowV1::new(Clock.epoch(), start, start + 60_000_000).expect("fixed window");
-    let first = Fixture::new(Fixture::head(0));
-    let last = Fixture::new(Fixture::head(Q));
-    let mut a = MemDirectParameterV1::bind(first.loaded()).expect("signed A");
-    let mut b = MemDirectParameterV1::bind(last.loaded()).expect("signed B");
+    let first = Fixture::new(Fixture::head(0))?;
+    let last = Fixture::new(Fixture::head(Q))?;
+    let mut a = MemDirectParameterV1::bind(first.loaded()?).expect("signed A");
+    let mut b = MemDirectParameterV1::bind(last.loaded()?).expect("signed B");
     for (fixture, bound) in [(&first, &a), (&last, &b)] {
         assert_eq!(fixture.head_bytes, bound.parameters().head_bytes());
         assert_eq!(
@@ -99,8 +99,8 @@ fn live(o: &mut Owner, port: Port<'_>) {
     assert_eq!(port.index.get(), 19);
 
     // Make both live parameter bindings stale before delivering either label.
-    first.published.advance_current();
-    last.published.advance_current();
+    first.published.advance_current()?;
+    last.published.advance_current()?;
     for parent in [&mut a, &mut b] {
         assert_eq!(
             parent.require_current(),
@@ -140,6 +140,7 @@ fn live(o: &mut Owner, port: Port<'_>) {
         .expect("duplicate write"),
         wa
     );
+    Ok(())
 }
 
 fn check_record(record: &CellMemCreditCandidateV1, expected: i64, credit: i64) -> Value {
@@ -218,7 +219,7 @@ fn verify(o: &mut Owner, mut port: Port<'_>) -> Value {
         "transport_ns":usage.returned_transport_wall_nanos(), "adoption":false})
 }
 
-fn main() {
+fn main() -> anyhow::Result<()> {
     let args: Vec<_> = std::env::args_os().collect();
     assert_eq!(
         args.len(),
@@ -245,15 +246,16 @@ fn main() {
         assert!(!port.bridge.exists() && !port.libraries.exists());
     }
     if !dual {
-        let report = series::run(root, port, running);
+        let report = series::run(root, port, running)?;
         println!("{report}");
-        return;
+        return Ok(());
     }
     let mut o = owner::open(root, 21);
     if args[1] == "live" {
-        live(&mut o, port);
+        live(&mut o, port)?;
     }
     let report = verify(&mut o, port);
     assert_eq!(index.get(), if args[1] == "live" { 21 } else { 0 });
     println!("{report}");
+    Ok(())
 }

@@ -33,45 +33,38 @@ mod artifacts;
 mod fixture;
 
 use fixture::Fixture;
+use artifacts::FixtureResult as _;
 
 const Q: i64 = 1 << 24;
 const CELL: &str = "direct-parameter-fixture";
-
-fn id(value: &str) -> StableId {
-    StableId::new(value).expect("fixture identifier")
-}
 
 fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-fn generation(value: u64) -> Generation {
-    Generation::new(value).expect("fixture generation")
-}
-
-fn decode(bytes: &[u8]) -> LoadedSequenceHeadV1 {
-    let mut file = tempfile::tempfile().expect("candidate decoder input");
-    file.write_all(bytes).expect("complete returned bytes");
-    LoadedSequenceHeadV1::load(file, Digest32::of_bytes(bytes)).expect("original numerical decoder")
+fn decode(bytes: &[u8]) -> anyhow::Result<LoadedSequenceHeadV1> {
+    let mut file = tempfile::tempfile().fixture_result("candidate decoder input")?;
+    file.write_all(bytes).fixture_result("complete returned bytes")?;
+    LoadedSequenceHeadV1::load(file, Digest32::of_bytes(bytes)).fixture_result("original numerical decoder")
 }
 
 #[test]
-fn owned_source_keeps_original_append_and_replay_receipts() {
-    let fixture = Fixture::new(Fixture::head(/*bias*/ 8));
+fn owned_source_keeps_original_append_and_replay_receipts() -> anyhow::Result<()> {
+    let fixture = Fixture::new(Fixture::head(/*bias*/ 8))?;
     let original = fixture.receipt.clone();
     let replay = fixture
         .parameters
         .lock()
-        .expect("original owner")
+        .fixture_result("original owner")?
         .replay_receipt(&original)
-        .expect("actual owner replay");
+        .fixture_result("actual owner replay")?;
     let mut encoded = Vec::new();
     let mut identities = Vec::new();
     for receipt in [original.clone(), replay] {
-        let loaded = fixture.load_receipt(receipt.clone()).expect("real closure");
+        let loaded = fixture.load_receipt(receipt.clone())?.fixture_result("real closure")?;
         assert_eq!(loaded.selection_receipt(), &receipt);
         assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);
-        let bound = MemDirectParameterV1::bind(loaded).expect("actual owned adapter");
+        let bound = MemDirectParameterV1::bind(loaded).fixture_result("actual owned adapter")?;
         let material = bound.parameters();
         assert_eq!(material.head_bytes(), fixture.head_bytes.as_slice());
         assert_eq!(
@@ -80,7 +73,7 @@ fn owned_source_keeps_original_append_and_replay_receipts() {
         );
         assert_eq!(material.bundle_digest(), fixture.bundle.bundle_digest);
         assert_eq!(material.parameter_scope(), &fixture.scope);
-        let wire: Value = serde_json::from_slice(material.source_material()).expect("source wire");
+        let wire: Value = serde_json::from_slice(material.source_material()).fixture_result("source wire")?;
         assert_eq!(
             wire["selection_receipt"],
             json!({
@@ -99,7 +92,7 @@ fn owned_source_keeps_original_append_and_replay_receipts() {
             fixture
                 .definition
                 .semantic_digest()
-                .expect("complete definition")
+                .fixture_result("complete definition")?
                 .to_string()
         );
         assert_eq!(
@@ -107,7 +100,7 @@ fn owned_source_keeps_original_append_and_replay_receipts() {
             fixture
                 .compatibility
                 .digest()
-                .expect("complete compatibility")
+                .fixture_result("complete compatibility")?
                 .to_string()
         );
         encoded.push(wire);
@@ -124,20 +117,21 @@ fn owned_source_keeps_original_append_and_replay_receipts() {
     let mut altered = original;
     altered.predecessor_head_digest = digest("wrong original predecessor");
     assert!(matches!(
-        fixture.load_receipt(altered),
+        fixture.load_receipt(altered)?,
         Err(AgentdCellParameterErrorV1::Closure(
             CellParameterClosureErrorV1::Bundle(CellParameterBundleErrorV1::ReceiptMismatch)
         ))
     ));
+    Ok(())
 }
 
 #[test]
-fn current_change_fails_closed_and_keeps_original_material() {
-    let fixture = Fixture::new(Fixture::head(/*bias*/ 8));
-    let not_yet_bound = fixture.loaded();
-    let mut bound = MemDirectParameterV1::bind(fixture.loaded()).expect("original binding");
+fn current_change_fails_closed_and_keeps_original_material() -> anyhow::Result<()> {
+    let fixture = Fixture::new(Fixture::head(/*bias*/ 8))?;
+    let not_yet_bound = fixture.loaded()?;
+    let mut bound = MemDirectParameterV1::bind(fixture.loaded()?).fixture_result("original binding")?;
     let original = bound.parameters().clone();
-    fixture.published.advance_current();
+    fixture.published.advance_current()?;
     assert!(matches!(
         MemDirectParameterV1::bind(not_yet_bound),
         Err(MemDirectParameterErrorV1::Parameter(
@@ -162,34 +156,36 @@ fn current_change_fails_closed_and_keeps_original_material() {
     );
     assert_eq!(format!("{:?}", bound.currentness_error()), first_error);
     assert_eq!(bound.parameters(), &original);
+    Ok(())
 }
 
 #[test]
-fn real_owner_head_cell_and_direct_numeric_domains_are_checked() {
+fn real_owner_head_cell_and_direct_numeric_domains_are_checked() -> anyhow::Result<()> {
     let mut other_cell = Fixture::head(/*bias*/ 8);
     other_cell["cell_id"] = json!("different-head-cell");
-    let fixture = Fixture::new(other_cell);
+    let fixture = Fixture::new(other_cell)?;
     assert!(matches!(
-        MemDirectParameterV1::bind(fixture.loaded()),
+        MemDirectParameterV1::bind(fixture.loaded()?),
         Err(MemDirectParameterErrorV1::Binding)
     ));
     for bias in [1, Q + 4] {
         // Both are accepted by the original generic head decoder; the actual
         // direct-writer boundary must reject grid/range without changing it.
-        let fixture = Fixture::new(Fixture::head(bias));
+        let fixture = Fixture::new(Fixture::head(bias))?;
         assert!(matches!(
-            MemDirectParameterV1::bind(fixture.loaded()),
+            MemDirectParameterV1::bind(fixture.loaded()?),
             Err(MemDirectParameterErrorV1::InvalidNumericDomain)
         ));
     }
+    Ok(())
 }
 
 #[test]
-fn different_parents_keep_distinct_material_and_reject_misbound_bias() {
-    let first = Fixture::new(Fixture::head(/*bias*/ 8));
-    let second = Fixture::new(Fixture::head(/*bias*/ 12));
-    let a = MemDirectParameterV1::bind(first.loaded()).expect("first real parent");
-    let b = MemDirectParameterV1::bind(second.loaded()).expect("second real parent");
+fn different_parents_keep_distinct_material_and_reject_misbound_bias() -> anyhow::Result<()> {
+    let first = Fixture::new(Fixture::head(/*bias*/ 8))?;
+    let second = Fixture::new(Fixture::head(/*bias*/ 12))?;
+    let a = MemDirectParameterV1::bind(first.loaded()?).fixture_result("first real parent")?;
+    let b = MemDirectParameterV1::bind(second.loaded()?).fixture_result("second real parent")?;
     assert_ne!(a.parameters().identity(), b.parameters().identity());
     assert_ne!(
         a.parameters().source_material(),
@@ -227,31 +223,32 @@ fn different_parents_keep_distinct_material_and_reject_misbound_bias() {
         p.head_bytes().to_vec(),
         /*bias_q24*/ 12,
     )
-    .expect("structural constructor does not decode opaque head bytes");
+    .fixture_result("structural constructor does not decode opaque head bytes")?;
     assert!(matches!(
         MemDirectCandidateEncoderV1.encode_checked(
             &misbound, /*cumulative_credit_q24*/ 0, /*eta_q24*/ 0
         ),
         Err(MemDirectParameterErrorV1::Binding)
     ));
+    Ok(())
 }
 
 #[test]
-fn checked_candidates_preserve_parent_fields_and_cumulative_two_rne() {
-    let fixture = Fixture::new(Fixture::head(/*bias*/ 0));
-    let bound = MemDirectParameterV1::bind(fixture.loaded()).expect("real parent");
+fn checked_candidates_preserve_parent_fields_and_cumulative_two_rne() -> anyhow::Result<()> {
+    let fixture = Fixture::new(Fixture::head(/*bias*/ 0))?;
+    let bound = MemDirectParameterV1::bind(fixture.loaded()?).fixture_result("real parent")?;
     let original = bound.parameters().clone();
     let before_parameters = fixture
         .parameters
         .lock()
-        .expect("original owner")
+        .fixture_result("original owner")?
         .records()
         .to_vec();
     let before_registry = fixture
         .published
         .artifacts
         .lock()
-        .expect("artifact owner")
+        .fixture_result("artifact owner")?
         .registry()
         .snapshot();
     // Numerical fixtures only: no committed native credit is claimed here.
@@ -269,23 +266,23 @@ fn checked_candidates_preserve_parent_fields_and_cumulative_two_rne() {
         let cumulative = credits
             .into_iter()
             .try_fold(0_i128, i128::checked_add)
-            .expect("bounded fixture cumulative credit");
+            .fixture_result("bounded fixture cumulative credit")?;
         let bytes = MemDirectCandidateEncoderV1
             .encode_checked(
                 bound.parameters(),
                 cumulative,
-                u32::try_from(eta).expect("fixture step"),
+                u32::try_from(eta).fixture_result("fixture step")?,
             )
-            .expect("bounded candidate");
+            .fixture_result("bounded candidate")?;
         let mut expected: Value =
-            serde_json::from_slice(&fixture.head_bytes).expect("original JSON");
+            serde_json::from_slice(&fixture.head_bytes).fixture_result("original JSON")?;
         expected["bias_q24"] = json!(expected_bias);
         assert_eq!(
-            serde_json::from_slice::<Value>(&bytes).expect("actual candidate JSON"),
+            serde_json::from_slice::<Value>(&bytes).fixture_result("actual candidate JSON")?,
             expected
         );
-        let expected_bytes = serde_json::to_vec(&expected).expect("expected complete fields");
-        assert_eq!(decode(&bytes).head(), decode(&expected_bytes).head());
+        let expected_bytes = serde_json::to_vec(&expected).fixture_result("expected complete fields")?;
+        assert_eq!(decode(&bytes)?.head(), decode(&expected_bytes)?.head());
         assert_eq!(bound.parameters(), &original);
     }
     assert!(matches!(
@@ -301,7 +298,7 @@ fn checked_candidates_preserve_parent_fields_and_cumulative_two_rne() {
         Err(MemDirectParameterErrorV1::ArithmeticOverflow)
     ));
     assert_eq!(
-        fixture.parameters.lock().expect("original owner").records(),
+        fixture.parameters.lock().fixture_result("original owner")?.records(),
         before_parameters.as_slice()
     );
     assert_eq!(
@@ -309,10 +306,11 @@ fn checked_candidates_preserve_parent_fields_and_cumulative_two_rne() {
             .published
             .artifacts
             .lock()
-            .expect("artifact owner")
+            .fixture_result("artifact owner")?
             .registry()
             .snapshot(),
         before_registry
     );
     assert_eq!(bound.parameters(), &original);
+    Ok(())
 }
