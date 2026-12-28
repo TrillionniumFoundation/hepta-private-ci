@@ -299,9 +299,7 @@ pub async fn independent_leases(r: &Ready) -> TestResult {
             gen4_reuse::owners(&f.c.memory, &f.c.fresh, &f.third, leases),
             memory::replay_budget(),
             |_| {
-                let revoked = target
-                    .admin
-                    .revoke(&name, 1, [i as u8 + 1; 32]);
+                let revoked = target.admin.revoke(&name, 1, [i as u8 + 1; 32]);
                 assert!(revoked.is_ok(), "original registry revocation: {revoked:?}");
                 71 + i
             },

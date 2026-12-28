@@ -1,6 +1,6 @@
 //! Literal source and independently published parameters for causal integration.
-use super::*;
 use super::artifacts::FixtureResult as _;
+use super::*;
 use codex_hepta_infer_core::sequence_feature_v3::*;
 use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
 use codex_hepta_infer_worker_host::*;
@@ -127,14 +127,19 @@ impl Case {
                 numeric_profile: identity.base.quantization_digest,
                 output_schema,
                 state_schema: definition.state_schema_digest,
-                state_semantics: definition.native.digest().fixture_result("literal state policy")?,
+                state_semantics: definition
+                    .native
+                    .digest()
+                    .fixture_result("literal state policy")?,
             },
             // First compatibility publication at this already-admitted runtime
             // generation; no trained predecessor or learning success is claimed.
             training_lineage: None,
             rollback_predecessor: None,
         };
-        definition.bundle_digest = compatibility.digest().fixture_result("full compatibility binding")?;
+        definition.bundle_digest = compatibility
+            .digest()
+            .fixture_result("full compatibility binding")?;
         Ok(Self {
             published,
             parameters,

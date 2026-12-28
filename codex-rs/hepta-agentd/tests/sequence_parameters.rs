@@ -131,7 +131,8 @@ impl AgentdSelectedEvaluationPortV1 for SelectedFixtureEvaluator {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn real_published_head_numbers_change_committed_features_and_agentd_consumption() -> anyhow::Result<()> {
+async fn real_published_head_numbers_change_committed_features_and_agentd_consumption()
+-> anyhow::Result<()> {
     let mut consumed = Vec::new();
     for (weight, expected, expected_candidate) in [
         (Q24, 10_485_760_i64, "action.read"),
@@ -271,7 +272,8 @@ async fn real_published_head_numbers_change_committed_features_and_agentd_consum
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn changed_current_before_ready_dispatch_keeps_original_attempt_and_cell_files() -> anyhow::Result<()> {
+async fn changed_current_before_ready_dispatch_keeps_original_attempt_and_cell_files()
+-> anyhow::Result<()> {
     let directory = authority_test_directory().expect("Cell files");
     let expiry = wall_clock_ms().expect("source clock") + 60_000;
     let (value, trust) = signed::signed_fixture();
@@ -324,7 +326,8 @@ async fn changed_current_before_ready_dispatch_keeps_original_attempt_and_cell_f
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn changed_current_after_dispatch_preserves_ack_and_cold_replay_without_scoring() -> anyhow::Result<()> {
+async fn changed_current_after_dispatch_preserves_ack_and_cold_replay_without_scoring()
+-> anyhow::Result<()> {
     let directory = authority_test_directory().expect("Cell files");
     let expiry = wall_clock_ms().expect("original source clock") + 60_000;
     let (value, trust) = signed::signed_fixture();
@@ -421,7 +424,8 @@ async fn changed_current_after_dispatch_preserves_ack_and_cold_replay_without_sc
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn pending_original_attempt_survives_current_change_without_reacquisition() -> anyhow::Result<()> {
+async fn pending_original_attempt_survives_current_change_without_reacquisition()
+-> anyhow::Result<()> {
     let directory = authority_test_directory().expect("Cell files");
     let expiry = wall_clock_ms().expect("original source clock") + 60_000;
     let (value, trust) = signed::signed_fixture();
