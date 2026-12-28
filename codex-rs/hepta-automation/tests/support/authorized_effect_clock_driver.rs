@@ -141,6 +141,7 @@ impl FileDriver {
             clock.unavailable(/*value*/ true);
         }
         AuthorizedEffectProviderReceipt {
+            provider_ack: None,
             outcome: AuthorizedEffectOutcome::Indeterminate,
             receipt_digest: Sha256Digest::for_bytes(
                 b"actual file entry with deliberately uncertain terminal ACK",

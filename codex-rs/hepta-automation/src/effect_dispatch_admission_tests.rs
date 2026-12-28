@@ -154,6 +154,7 @@ async fn rejected_recovery_fence_cannot_append_or_poison_provider_evidence() {
                 /*attempt*/ 1,
                 &wrong_fence,
                 AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                    provider_ack: None,
                     outcome: AuthorizedEffectOutcome::Succeeded,
                     receipt_digest: Sha256Digest::for_bytes(b"wrong-owner-receipt"),
                 }),
@@ -355,6 +356,7 @@ async fn legacy_multiple_admitted_effects_retain_their_recovery_fence_and_eviden
         (
             2,
             AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(b"provider-success-2"),
             }),
@@ -477,6 +479,7 @@ async fn cancellation_waits_for_projection_of_persisted_terminal_provider_eviden
             ),
             EffectDispatchObservationKind::Succeeded => (
                 AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                    provider_ack: None,
                     outcome: AuthorizedEffectOutcome::Succeeded,
                     receipt_digest: evidence,
                 }),
@@ -484,6 +487,7 @@ async fn cancellation_waits_for_projection_of_persisted_terminal_provider_eviden
             ),
             EffectDispatchObservationKind::Failed => (
                 AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                    provider_ack: None,
                     outcome: AuthorizedEffectOutcome::Failed,
                     receipt_digest: evidence,
                 }),
@@ -593,6 +597,7 @@ async fn reconciled_provider_absence_allows_a_new_fenced_owner() {
     admitted_attempt(&store, &fence).await;
     for recovery in [
         AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+            provider_ack: None,
             outcome: AuthorizedEffectOutcome::Indeterminate,
             receipt_digest: Sha256Digest::for_bytes(b"provider-unknown"),
         }),
@@ -684,6 +689,7 @@ async fn legacy_two_non_absent_observations_keep_the_original_recovery_owner() {
                     attempt,
                     &fence,
                     AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                        provider_ack: None,
                         outcome: AuthorizedEffectOutcome::Succeeded,
                         receipt_digest: evidence.clone(),
                     }),

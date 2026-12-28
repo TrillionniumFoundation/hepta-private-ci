@@ -97,6 +97,7 @@ pub use authorized_effect::AuthorizedEffectDependency;
 pub use authorized_effect::AuthorizedEffectDriver;
 pub use authorized_effect::AuthorizedEffectDriverError;
 pub use authorized_effect::AuthorizedEffectError;
+pub use authorized_effect::AuthorizedEffectExecutionInput;
 pub use authorized_effect::AuthorizedEffectExecutionRequest;
 pub use authorized_effect::AuthorizedEffectFuture;
 pub use authorized_effect::AuthorizedEffectIntent;

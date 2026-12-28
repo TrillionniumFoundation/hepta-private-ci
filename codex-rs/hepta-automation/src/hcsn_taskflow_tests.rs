@@ -92,6 +92,8 @@ fn dispatch(
     payload: &[u8],
 ) -> Result<AuthorizedEffectProviderReceipt, AuthorizedEffectDriverError> {
     driver.dispatch(&AuthorizedEffectRequest {
+        owner_agent_id: &codex_hepta_contracts::AgentId::new("fixture-owner").expect("fixture owner"),
+        exact_recovery: false,
         provider_effect_key: None,
         operation_intent: &intent.operation_intent_v1().expect("operation"),
         intent,
@@ -105,6 +107,10 @@ fn dispatch(
 
 fn pending(intent: &AuthorizedEffectIntent) -> AuthorizedEffectPending {
     AuthorizedEffectPending {
+        owner_agent_id: codex_hepta_contracts::AgentId::new("fixture-owner").expect("fixture owner"),
+        exact_recovery: false,
+        wire_payload: None,
+        provider_ack: None,
         provider_effect_key: None,
         run_id: intent.run_id.clone(),
         step_id: intent.step_id.clone(),
@@ -212,6 +218,8 @@ fn payload_scope_and_binding_mismatches_never_contact_supervisor() {
     binding.payload_sha256[0] ^= 1;
     assert_eq!(
         driver.dispatch(&AuthorizedEffectRequest {
+            owner_agent_id: &codex_hepta_contracts::AgentId::new("fixture-owner").expect("fixture owner"),
+            exact_recovery: false,
             provider_effect_key: None,
             operation_intent: &intent.operation_intent_v1().expect("operation"),
             intent: &intent,

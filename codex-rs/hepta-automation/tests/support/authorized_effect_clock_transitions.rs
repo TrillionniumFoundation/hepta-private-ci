@@ -274,6 +274,7 @@ async fn effect_clock_admission_wins_before_generic_transition_or_step_receipt()
                 effect.attempt,
                 &fence(),
                 AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                    provider_ack: None,
                     outcome: AuthorizedEffectOutcome::Succeeded,
                     receipt_digest: Sha256Digest::for_bytes(
                         &std::fs::read(&witness).expect("original witness"),

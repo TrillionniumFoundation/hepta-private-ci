@@ -985,6 +985,7 @@ impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver<'_> {
                     Ok(receipt_from_dispatch(&dispatch))
                 }
                 Err(_) => Ok(AuthorizedEffectProviderReceipt {
+                    provider_ack: None,
                     outcome: AuthorizedEffectOutcome::Indeterminate,
                     receipt_digest: Sha256Digest::for_bytes(
                         b"hepta.agentd.provider-effect.worker-panic.v1",
@@ -1012,6 +1013,7 @@ fn receipt_from_dispatch(dispatch: &ProviderEffectDispatch) -> AuthorizedEffectP
         ProviderEffectDispatch::NotDispatched { .. } => AuthorizedEffectOutcome::Indeterminate,
     };
     AuthorizedEffectProviderReceipt {
+        provider_ack: None,
         outcome,
         receipt_digest: serialized_observation_digest(
             b"hepta.agentd.provider-effect.dispatch.v1\0",
@@ -1027,6 +1029,7 @@ fn terminal_receipt_from_ack(ack: &ProviderEffectAck) -> Option<AuthorizedEffect
         ProviderEffectAckStatus::Accepted => return None,
     };
     Some(AuthorizedEffectProviderReceipt {
+        provider_ack: None,
         outcome,
         receipt_digest: serialized_observation_digest(
             b"hepta.agentd.provider-effect.lookup.v1\0",

@@ -141,6 +141,7 @@ async fn effect_clock_expiry_after_driver_entry_preserves_uncertainty_and_origin
             effect.attempt,
             &fence(),
             AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(
                     &std::fs::read(&witness).expect("original provider witness"),
@@ -245,6 +246,7 @@ async fn effect_clock_unavailable_after_contact_does_not_fabricate_absence_or_re
             effect.attempt,
             &fence(),
             AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(
                     &std::fs::read(&witness).expect("original owner output witness"),
