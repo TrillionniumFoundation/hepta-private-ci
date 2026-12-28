@@ -1,0 +1,147 @@
+{
+  "source": "4ee4e2b78dfc7393ea7d2182959eeedc5c594850",
+  "tree": "0aac32e957dc3c2b3d2522ddf41d02b53acf25e3",
+  "codex_rs": "f2e6e41d97538458219fe93c2f4db61ebbc9c083",
+  "program": "codex_hepta_agentd-4fea2822e538115e",
+  "sha256": "8982470f6865d2830d77c5a545a687b4b77eb5bc4f76d3d83a85859de371083a",
+  "bytes": 378007376,
+  "cli": "8ead81dc0ed0e3c1a314d2a837c65e4909ba3458f94c155d499437cfe724790f",
+  "focus": {
+    "blank41FocusA": {
+      "exit": 100,
+      "seconds": 6532.2,
+      "log_sha256": "2a5b212ef050e8a680aa0732700889643e58c9bd379bc6dbd5546633638569a9",
+      "passed": 1,
+      "warnings": 96
+    },
+    "blank51FocusA": {
+      "exit": 100,
+      "seconds": 25.47,
+      "log_sha256": "7e1f35196d1c035e1d5067d316bf1d260489be634845ef768f2c65ef4dfd6f4d",
+      "passed": 13,
+      "warnings": 96
+    },
+    "blank51VarA": {
+      "exit": 100,
+      "seconds": 65.01,
+      "log_sha256": "42dcfc34dcfd42646082d676e523a29c4c5097faed5046e206550f51ff67622f",
+      "passed": 25,
+      "warnings": 96
+    },
+    "blank51RamA": {
+      "exit": 0,
+      "seconds": 14.25,
+      "log_sha256": "ca6cccbce96676fb819c4a51a4ec3d7f58b876f78ac126ba04fae02ee6c28e4f",
+      "passed": 26,
+      "warnings": 96
+    },
+    "blank51RamB": {
+      "exit": 0,
+      "seconds": 5.4,
+      "log_sha256": "ad9fa9e7d71d27679536a65a4c14c8fb8fb39df4e4eeb331daf32e514c86dd68",
+      "passed": 26,
+      "warnings": 96
+    },
+    "blank52PinA": {
+      "exit": 0,
+      "seconds": 391.84,
+      "log_sha256": "57cc179add14ef971942e0dbe94bbf5d815832056e38cc64cc15fa24932ec94c",
+      "passed": 26,
+      "warnings": 96
+    },
+    "blank52PinB": {
+      "exit": 0,
+      "seconds": 4.72,
+      "log_sha256": "37245480e1905f8d199c553c12a390c773828ebfbe51412f878519a2c0bc2425",
+      "passed": 26,
+      "warnings": 96
+    }
+  },
+  "prior": {
+    "codex_rs": "da06448b6692978420687bc6badb710a25c29d5c",
+    "sha256": "a1af41fb13beecc5acf49494907cf7128b361743c6a8dd4b5f37eb4d518751b6",
+    "bytes": 377905272,
+    "relay": {
+      "channel": "d7b1aa6d0abbd0df90a49f77a207b0042e39e344733efc1098ad4a8d3d1781c9",
+      "complete": false,
+      "failure": "ValueError",
+      "images": true,
+      "ix": 4,
+      "label": "Sk41BlankTiny",
+      "marks": [
+        [
+          "batch",
+          2,
+          7370042
+        ],
+        [
+          "B",
+          2,
+          800590125
+        ],
+        [
+          "B",
+          2,
+          845530292
+        ]
+      ],
+      "package": "Sk32Measure",
+      "program": "codex_hepta_agentd-4fea2822e538115e",
+      "startup_ns": 391138916,
+      "status": {
+        "actor": {
+          "before": [
+            {
+              "cpu.max": "25000 100000",
+              "memory.max": "2147483648",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            {
+              "memory.peak": 23580672,
+              "memory.swap.peak": 0,
+              "nr_periods": 3,
+              "nr_throttled": 0,
+              "pids.peak": 1,
+              "throttled_usec": 0,
+              "usage_usec": 62255
+            }
+          ]
+        },
+        "scorer": {
+          "before": [
+            {
+              "cpu.max": "25000 100000",
+              "memory.max": "2147483648",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            {
+              "memory.peak": 23740416,
+              "memory.swap.peak": 0,
+              "nr_periods": 3,
+              "nr_throttled": 3,
+              "pids.peak": 1,
+              "throttled_usec": 99229,
+              "usage_usec": 75795
+            }
+          ]
+        }
+      },
+      "streams": {
+        "actor": [
+          1,
+          1125,
+          "c524007421a7fe7ae44eb763c8905f5155002c85dd8b89e20e4d37ec754f7307"
+        ],
+        "scorer": [
+          1,
+          833,
+          "07b6a785fc4fa0d0fb70a2aab22144b644f4e5f163b962b018445d8b3eb6c53b"
+        ]
+      },
+      "total_ns": 3721103583
+    },
+    "error": "stack overflow in both test processes"
+  }
+}
