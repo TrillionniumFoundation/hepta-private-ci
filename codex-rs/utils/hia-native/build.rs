@@ -257,6 +257,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_SUPERVISOR_RESTART").is_some() {
         link_native("supervisor_restart");
     }
+    if std::env::var_os("CARGO_FEATURE_SUPERVISOR_LIFECYCLE").is_some() {
+        link_native("supervisor_lifecycle");
+    }
     if std::env::var_os("CARGO_FEATURE_APP_THREAD_STATUS").is_some() {
         link_native("app_thread_status");
     }

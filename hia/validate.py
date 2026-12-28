@@ -1124,6 +1124,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             if script in ("test_hia_bridge_feature_routes.py",
                           "test_build_receipt.py", "test_seek_sequence.py",
                           "test_fd_transfer_build.py", "test_fd_sync_build.py", "test_supervisor_restart_abi.py",
+                          "test_supervisor_lifecycle_abi.py",
                           "test_agent_run_deadline_abi.py",
                           "test_neuron_plasticity_abi.py",
                           "test_neuron_temporal_credit_abi.py",

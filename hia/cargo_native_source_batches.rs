@@ -166,10 +166,10 @@ fn hia_admit_source_layout_batches(
     aggregate: &str,
 ) {
     let mode = "\"native-hia-source-package-layout-v1\"";
-    let count =
-        usize::try_from(hia_producer_number(producer, "batch_count")).expect("layout batch count");
+    let count = usize::try_from(hia_producer_number(producer, "batch_count"))
+        .unwrap_or_else(|error| panic!("layout batch count: {error:?}"));
     let total = usize::try_from(hia_producer_number(producer, "module_count"))
-        .expect("layout module count");
+        .unwrap_or_else(|error| panic!("layout module count: {error:?}"));
     assert!((2..=total).contains(&count));
     for (key, value) in [
         (
@@ -200,7 +200,7 @@ fn hia_admit_source_layout_batches(
     let keys: std::collections::BTreeSet<_> = (0..count)
         .map(|index| format!("package_{index:06}_recipe_sha256"))
         .collect();
-    let mut fields = keys.clone();
+    let mut fields = keys;
     fields.extend(
         [
             "schema",
@@ -292,7 +292,7 @@ fn hia_admit_source_layout_batches(
             .into_iter()
             .map(|(name, _)| {
                 name.strip_suffix(".hepta")
-                    .expect("layout HIA source suffix")
+                    .unwrap_or_else(|| panic!("layout HIA source suffix"))
                     .to_owned()
             })
             .collect();

@@ -365,7 +365,9 @@ fn hia_source_layout_wire(
             .get(at..at + 8)
             .unwrap_or_else(|| panic!("layout word extent"))
             .try_into()
-            .unwrap();
+            .unwrap_or_else(|error| {
+                panic!("called `Result::unwrap()` on an `Err` value: {error:?}")
+            });
         usize::try_from(u64::from_le_bytes(bytes)).unwrap_or_else(|_| panic!("layout host extent"))
     }
     assert!(metadata.len() >= 32 && layout.len() >= 32 && (24..=67108864).contains(&wire.len()));
@@ -418,7 +420,9 @@ fn hia_source_layout_wire(
         assert_eq!(&output[56 + name_bytes..62 + name_bytes], b".hepta");
         assert!(output[62 + name_bytes..].iter().all(|b| *b == 0));
         assert_eq!(&wire[covered..start], &output[32..62 + name_bytes]);
-        let name = std::str::from_utf8(name).unwrap();
+        let name = std::str::from_utf8(name).unwrap_or_else(|error| {
+            panic!("called `Result::unwrap()` on an `Err` value: {error:?}")
+        });
         assert!(
             names.insert(name.to_owned()),
             "source layout duplicate module"
@@ -779,7 +783,7 @@ fn hia_producer_fields(text: &str) -> std::collections::BTreeSet<String> {
         if let Some(field) = line.strip_prefix("  \"") {
             let (key, _) = field
                 .split_once("\": ")
-                .expect("producer JSON field syntax");
+                .unwrap_or_else(|| panic!("producer JSON field syntax"));
             assert!(!key.is_empty() && key.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_'));
             assert!(
                 fields.insert(key.to_owned()),
@@ -801,17 +805,17 @@ fn hia_producer_container(text: &str, key: &str, open: char, close: char) -> Str
     let begin = lines
         .iter()
         .position(|line| *line == prefix)
-        .expect("producer container start");
+        .unwrap_or_else(|| panic!("producer container start"));
     let end_marker = format!("  {close}");
     let end_comma = format!("  {close},");
     let end = (begin + 1..lines.len())
         .find(|index| lines[*index] == end_marker || lines[*index] == end_comma)
-        .expect("producer container end");
+        .unwrap_or_else(|| panic!("producer container end"));
     let body: Vec<_> = lines[begin + 1..end]
         .iter()
         .map(|line| {
             line.strip_prefix("  ")
-                .expect("producer container indentation")
+                .unwrap_or_else(|| panic!("producer container indentation"))
         })
         .collect();
     format!("{open}\n{}\n{close}", body.join("\n"))
@@ -827,16 +831,20 @@ fn hia_producer_strings(text: &str, key: &str) -> Vec<String> {
         .iter()
         .enumerate()
         .map(|(index, line)| {
-            let value = line.strip_prefix("  ").expect("producer array indentation");
+            let value = line
+                .strip_prefix("  ")
+                .unwrap_or_else(|| panic!("producer array indentation"));
             let value = if index + 1 < lines.len() - 2 {
-                value.strip_suffix(',').expect("producer array comma")
+                value
+                    .strip_suffix(',')
+                    .unwrap_or_else(|| panic!("producer array comma"))
             } else {
                 value
             };
             let value = value
                 .strip_prefix('"')
                 .and_then(|value| value.strip_suffix('"'))
-                .expect("producer array string");
+                .unwrap_or_else(|| panic!("producer array string"));
             assert!(
                 value
                     .bytes()
@@ -909,17 +917,23 @@ fn hia_producer_selection_json(text: &str) -> String {
                 match *self
                     .bytes
                     .get(self.at)
-                    .expect("unterminated producer selection string")
+                    .unwrap_or_else(|| panic!("unterminated producer selection string"))
                 {
                     b'"' => {
                         self.at += 1;
                         return std::str::from_utf8(&self.bytes[start..self.at])
-                            .expect("producer selection string UTF8")
+                            .unwrap_or_else(|error| {
+                                panic!("producer selection string UTF8: {error:?}")
+                            })
                             .to_owned();
                     }
                     b'\\' => {
                         self.at += 1;
-                        match *self.bytes.get(self.at).expect("producer selection escape") {
+                        match *self
+                            .bytes
+                            .get(self.at)
+                            .unwrap_or_else(|| panic!("producer selection escape"))
+                        {
                             b'"' | b'\\' | b'/' | b'b' | b'f' | b'n' | b'r' | b't' => self.at += 1,
                             b'u' => {
                                 self.at += 1;
@@ -1035,17 +1049,18 @@ fn hia_producer_pack_checked(path: &std::path::Path, expected: &str) -> Vec<u8> 
     use std::io::Read;
     const LIMIT: u64 = 64 * 1024 * 1024;
     println!("cargo:rerun-if-changed={}", path.display());
-    let metadata = std::fs::symlink_metadata(path).expect("producer pack metadata");
+    let metadata = std::fs::symlink_metadata(path)
+        .unwrap_or_else(|error| panic!("producer pack metadata: {error:?}"));
     assert!(
         metadata.is_file() && (24..=LIMIT).contains(&metadata.len()),
         "producer pack bound"
     );
     let mut raw = Vec::new();
     std::fs::File::open(path)
-        .expect("producer pack open")
+        .unwrap_or_else(|error| panic!("producer pack open: {error:?}"))
         .take(LIMIT + 1)
         .read_to_end(&mut raw)
-        .expect("producer pack read");
+        .unwrap_or_else(|error| panic!("producer pack read: {error:?}"));
     assert_eq!(
         raw.len() as u64,
         metadata.len(),
@@ -1058,11 +1073,18 @@ fn hia_producer_pack_checked(path: &std::path::Path, expected: &str) -> Vec<u8> 
 fn hia_producer_unpack(raw: &[u8]) -> Vec<(String, Vec<u8>)> {
     fn word(raw: &[u8], at: usize) -> usize {
         let bytes: [u8; 8] = raw
-            .get(at..at.checked_add(8).expect("producer word extent"))
-            .expect("producer word bytes")
+            .get(
+                at..at
+                    .checked_add(8)
+                    .unwrap_or_else(|| panic!("producer word extent")),
+            )
+            .unwrap_or_else(|| panic!("producer word bytes"))
             .try_into()
-            .unwrap();
-        usize::try_from(u64::from_le_bytes(bytes)).expect("producer host extent")
+            .unwrap_or_else(|error| {
+                panic!("called `Result::unwrap()` on an `Err` value: {error:?}")
+            });
+        usize::try_from(u64::from_le_bytes(bytes))
+            .unwrap_or_else(|error| panic!("producer host extent: {error:?}"))
     }
     assert!(
         (24..=67108864).contains(&raw.len()) && &raw[..8] == b"HIAREL01",
@@ -1085,10 +1107,17 @@ fn hia_producer_unpack(raw: &[u8]) -> Vec<(String, Vec<u8>)> {
             (1..=127).contains(&name_bytes) && (1..=1048576).contains(&bytes) && mode == 256,
             "producer original member bounds"
         );
-        let end_name = at.checked_add(name_bytes).expect("producer name overflow");
-        let end = end_name.checked_add(bytes).expect("producer data overflow");
-        let name = std::str::from_utf8(raw.get(at..end_name).expect("producer name extent"))
-            .expect("producer ASCII name");
+        let end_name = at
+            .checked_add(name_bytes)
+            .unwrap_or_else(|| panic!("producer name overflow"));
+        let end = end_name
+            .checked_add(bytes)
+            .unwrap_or_else(|| panic!("producer data overflow"));
+        let name = std::str::from_utf8(
+            raw.get(at..end_name)
+                .unwrap_or_else(|| panic!("producer name extent")),
+        )
+        .unwrap_or_else(|error| panic!("producer ASCII name: {error:?}"));
         assert!(
             name.as_bytes()[0].is_ascii_alphanumeric()
                 && name
@@ -1100,7 +1129,7 @@ fn hia_producer_unpack(raw: &[u8]) -> Vec<(String, Vec<u8>)> {
         rows.push((
             name.to_owned(),
             raw.get(end_name..end)
-                .expect("producer member extent")
+                .unwrap_or_else(|| panic!("producer member extent"))
                 .to_vec(),
         ));
         at = end;
@@ -1227,9 +1256,9 @@ fn hia_admit_producer_batches(
         "duplicate locked producer module"
     );
     let total = usize::try_from(hia_producer_number(receipt, "module_count"))
-        .expect("producer module count");
-    let count =
-        usize::try_from(hia_producer_number(receipt, "batch_count")).expect("producer batch count");
+        .unwrap_or_else(|error| panic!("producer module count: {error:?}"));
+    let count = usize::try_from(hia_producer_number(receipt, "batch_count"))
+        .unwrap_or_else(|error| panic!("producer batch count: {error:?}"));
     assert_eq!(total, expected.len(), "producer locked module count");
     assert!((2..=total).contains(&count), "producer batch count bounds");
     assert_eq!(
@@ -1313,10 +1342,12 @@ fn hia_admit_producer_batches(
         })
         .collect();
     hia_admit_producer_selection(
-        std::str::from_utf8(&common_bytes["selection.json"]).expect("producer selection UTF8"),
+        std::str::from_utf8(&common_bytes["selection.json"])
+            .unwrap_or_else(|error| panic!("producer selection UTF8: {error:?}")),
         receipt,
     );
-    let cold = std::str::from_utf8(&common_bytes["cold.json"]).expect("producer cold UTF8");
+    let cold = std::str::from_utf8(&common_bytes["cold.json"])
+        .unwrap_or_else(|error| panic!("producer cold UTF8: {error:?}"));
     hia_archive_expect(cold, "schema", "\"hepta.hia.selfhost-cold-replay.v1\"");
     hia_archive_expect(cold, "status", "\"COLD_SELFHOST_REPLAY_PASS\"");
     hia_archive_expect(cold, "returncode", "0");
@@ -1344,8 +1375,8 @@ fn hia_admit_producer_batches(
         hia_producer_container(cold, "checks", '{', '}'),
         hia_producer_object(&checks)
     );
-    let manifest =
-        std::str::from_utf8(&common_bytes["manifest.json"]).expect("producer manifest UTF8");
+    let manifest = std::str::from_utf8(&common_bytes["manifest.json"])
+        .unwrap_or_else(|error| panic!("producer manifest UTF8: {error:?}"));
     for (key, value) in [
         ("schema", "\"hepta.hia.source-build-bootstrap.v1\""),
         ("status", "\"NATIVE_SOURCE_BUILDER_BUILT\""),
@@ -1449,7 +1480,9 @@ fn hia_admit_producer_batches(
         let mut source_hashes = BTreeMap::new();
         let mut object_hashes = BTreeMap::new();
         for (label, source) in requests {
-            let name = label.strip_suffix(".hepta").expect("producer source label");
+            let name = label
+                .strip_suffix(".hepta")
+                .unwrap_or_else(|| panic!("producer source label"));
             assert!(
                 (1..=117).contains(&name.len())
                     && name.as_bytes()[0].is_ascii_lowercase()
@@ -1465,7 +1498,7 @@ fn hia_admit_producer_batches(
             );
             let object = results
                 .get(&format!("{name}.hepta.bin"))
-                .expect("producer returned object");
+                .unwrap_or_else(|| panic!("producer returned object"));
             assert!(
                 object.len() >= 64
                     && object[..7] == *b"\x7fELF\x02\x01\x01"
@@ -1508,11 +1541,11 @@ fn hia_admit_producer_batches(
             let newline = current
                 .iter()
                 .position(|byte| *byte == b'\n')
-                .expect("producer current HIA header");
+                .unwrap_or_else(|| panic!("producer current HIA header"));
             let namespace = current[..newline]
                 .iter()
                 .rposition(|byte| *byte == b' ')
-                .expect("producer current HIA namespace");
+                .unwrap_or_else(|| panic!("producer current HIA namespace"));
             let mut prepared = current[..namespace].to_vec();
             prepared.extend_from_slice(b" selfhost_elf\n");
             prepared.extend_from_slice(&current[newline + 1..]);

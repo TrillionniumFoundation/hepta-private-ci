@@ -635,3 +635,8 @@ pub use agent_run_start_cancel::agent_run_start_cancel;
 mod compact_capacity;
 #[cfg(feature = "compact-capacity")]
 pub use compact_capacity::compact_capacity;
+
+#[cfg(feature = "supervisor-lifecycle")]
+mod supervisor_lifecycle;
+#[cfg(feature = "supervisor-lifecycle")]
+pub use supervisor_lifecycle::supervisor_lifecycle;

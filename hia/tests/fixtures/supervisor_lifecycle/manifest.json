@@ -1,0 +1,48 @@
+{
+  "schema": "codex.hia.supervisor-lifecycle-original.v1",
+  "revision": "8005ef6c0433a18e2977fb4e70a38b16fa60e3c1",
+  "tree": "44407084879bc60ff32aafb9b4dc6d1a5d9146f6",
+  "sources": {
+    "tick": {
+      "source_path": "codex-rs/hepta-supervisor/src/tick.rs",
+      "fixture_path": "hia/tests/fixtures/supervisor_lifecycle/original_tick.rs.txt",
+      "bytes": 15843,
+      "sha256": "66e5d5387d32e4666c1a87a7cab4c138adebd4543cebcd793fc55ef484fdfa75",
+      "git_blob": "22172d21a28075bb8cc2b7274687e60b51b0be18"
+    },
+    "runtime": {
+      "source_path": "codex-rs/hepta-supervisor/src/runtime.rs",
+      "fixture_path": "hia/tests/fixtures/supervisor_lifecycle/original_runtime.rs.txt",
+      "bytes": 7449,
+      "sha256": "671b3bb123ac3278279bc892a75c99051b510ba21284ad0de6ba5277d9c6601f",
+      "git_blob": "041be7a8c0606a826ea8b633975b9fa9a25993c5"
+    }
+  },
+  "sections": {
+    "tick_runtime": {
+      "fixture_path": "hia/tests/fixtures/supervisor_lifecycle/original_tick_runtime.rs.txt",
+      "bytes": 8049,
+      "sha256": "bbe21edc420e757dde44da36f1106476222e029e7bd422e7c2bbcba01697150c",
+      "git_blob": "dcb00bb0b929222f6a2d97e9142c6dee2beee3dc"
+    },
+    "finalize_exit": {
+      "fixture_path": "hia/tests/fixtures/supervisor_lifecycle/original_finalize_exit.rs.txt",
+      "bytes": 2318,
+      "sha256": "dde9c8a3d3c07733aacb751d2550036633b0ef1e2564593953095ecf283d5558",
+      "git_blob": "2b3610daa963721b0da338e2464f9758b4cfb18f"
+    },
+    "restart_ready": {
+      "fixture_path": "hia/tests/fixtures/supervisor_lifecycle/original_restart_ready.rs.txt",
+      "bytes": 216,
+      "sha256": "1638dc3d73142a6d0ba9fc9bdb6fe9678c2fd2575bd9ff677ac6b127ca74e55b",
+      "git_blob": "e74afbfc68936c52ed239616ed46f3634ac7b238"
+    },
+    "deadline": {
+      "fixture_path": "hia/tests/fixtures/supervisor_lifecycle/original_deadline.rs.txt",
+      "bytes": 220,
+      "sha256": "0ac41662d72d0e8989db4eb608bead53745c6c00eccad32682cf173ea8d1d754",
+      "git_blob": "89c0a6ff57f1b3fa99b189dff48c187d728d6f09"
+    }
+  },
+  "scope": "Complete original tick_runtime and finalize_exit methods, exact pending-restart predicate and deadline helper. Recording effect owners do not implement lifecycle decisions. No whole-owner or original driver/persistence qualification is transferred."
+}
