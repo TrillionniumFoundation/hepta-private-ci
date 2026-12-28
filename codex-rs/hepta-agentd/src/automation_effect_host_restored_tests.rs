@@ -178,7 +178,7 @@ pub(crate) mod tests {
             fs::set_permissions(&host_file, fs::Permissions::from_mode(0o600))
                 .unwrap_or_else(|_| panic!("host file permissions"));
 
-            let host = AgentdAutomationEffectHost::open(&self.identity, &host_file)
+            let host = AgentdAutomationEffectHost::open_classical_qualification(&self.identity, &host_file)
                 .unwrap_or_else(|_| panic!("effect host"));
             (host, final_use_signer, host_file)
         }
@@ -837,7 +837,7 @@ pub(crate) mod tests {
             report_stage("verify no provider contact: complete");
             report_stage("drop and reopen original host: begin");
             drop(host);
-            let reopened = AgentdAutomationEffectHost::open(&fixture.identity, &host_file)
+            let reopened = AgentdAutomationEffectHost::open_classical_qualification(&fixture.identity, &host_file)
                 .expect("reopen original authority");
             report_stage("drop and reopen original host: complete");
             report_stage("check reopened authority: begin");

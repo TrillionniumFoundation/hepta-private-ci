@@ -133,7 +133,16 @@ enum EffectProvider {
     Hcsn(hcsn::HcsnProvider),
 }
 
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum EffectHostEntry {
+    OrdinaryPq,
+    #[cfg(test)]
+    ClassicalQualification,
+}
+
 enum AutomationEffectHostFile {
+    #[cfg(target_os = "linux")]
+    OrdinaryPq(Vec<u8>),
     Http(AutomationEffectHostFileV1),
     Pon(AutomationEffectHostFileV3),
     Hcsn(Box<hcsn::HcsnHostFileV2>),
@@ -248,7 +257,36 @@ struct AutomationEffectHostFileV1 {
 
 impl AgentdAutomationEffectHost {
     pub(crate) fn open(identity: &AgentdIdentity, path: &Path) -> Result<Self, AgentdError> {
-        let config = match read_host_file(path)? {
+        Self::open_with_entry(identity, path, EffectHostEntry::OrdinaryPq)
+    }
+
+    #[cfg(test)]
+    fn open_classical_qualification(
+        identity: &AgentdIdentity,
+        path: &Path,
+    ) -> Result<Self, AgentdError> {
+        Self::open_with_entry(identity, path, EffectHostEntry::ClassicalQualification)
+    }
+
+    fn open_with_entry(
+        identity: &AgentdIdentity,
+        path: &Path,
+        entry: EffectHostEntry,
+    ) -> Result<Self, AgentdError> {
+        let config = read_host_file(path)?;
+        if entry == EffectHostEntry::OrdinaryPq
+            && matches!(
+                &config,
+                AutomationEffectHostFile::Http(_) | AutomationEffectHostFile::Pon(_)
+            )
+        {
+            return Err(AgentdError::Invalid(
+                "ordinary automation effects require explicit PQ host schema 4".into(),
+            ));
+        }
+        let config = match config {
+            #[cfg(target_os = "linux")]
+            AutomationEffectHostFile::OrdinaryPq(bytes) => return pq::open(identity, &bytes),
             AutomationEffectHostFile::Http(config) => config,
             AutomationEffectHostFile::Pon(config) => return Self::open_pon(identity, config),
             AutomationEffectHostFile::Hcsn(config) => return Self::open_hcsn(identity, *config),
@@ -365,12 +403,6 @@ impl AgentdAutomationEffectHost {
             retain_predispatch_fixture: false,
             adapter: EffectProvider::Adapter(AgentdProviderEffectAdapter::Http(adapter)),
         })
-    }
-
-    #[cfg(all(test, target_os = "linux"))]
-    fn open_ordinary_pq(identity: &AgentdIdentity, path: &Path) -> Result<Self, AgentdError> {
-        let bytes = read_protected_file(path, 256 * 1024, "PQ automation effect host file")?;
-        pq::open(identity, &bytes)
     }
 
     fn uses_original_recovery(&self) -> bool {
@@ -1343,6 +1375,20 @@ fn read_host_file(path: &Path) -> Result<AutomationEffectHostFile, AgentdError> 
     let schema = value
         .get("schema_version")
         .and_then(serde_json::Value::as_u64);
+    if schema == Some(4) {
+        // Pass the same bounded snapshot to the strict typed decoder so it
+        // still rejects duplicate fields, including schema and provider keys.
+        #[cfg(target_os = "linux")]
+        {
+            return Ok(AutomationEffectHostFile::OrdinaryPq(bytes));
+        }
+        #[cfg(not(target_os = "linux"))]
+        {
+            return Err(AgentdError::Invalid(
+                "ordinary PQ automation effect hosts require Linux".into(),
+            ));
+        }
+    }
     if value.get("provider").is_some() {
         if value.get("provider_kind").is_some()
             || value.get("provider").and_then(serde_json::Value::as_str) != Some("hcsn_process_v1")
@@ -1370,7 +1416,7 @@ fn read_host_file(path: &Path) -> Result<AutomationEffectHostFile, AgentdError> 
             )),
         };
     }
-    // The larger signed HCSN inventory never enlarges the HTTP or PoN bound.
+    // Signed PQ/HCSN files never enlarge the legacy HTTP or PoN bound.
     if bytes.len() as u64 > MAX_AUTOMATION_EFFECT_HOST_FILE_BYTES {
         return Err(AgentdError::Invalid(
             "automation effect host file is empty or too large".to_string(),
@@ -1867,7 +1913,7 @@ mod tests {
         fs::set_permissions(&host_file, fs::Permissions::from_mode(0o600))
             .context("host file permissions")?;
 
-        let host = AgentdAutomationEffectHost::open(&fixture.identity, &host_file)
+        let host = AgentdAutomationEffectHost::open_classical_qualification(&fixture.identity, &host_file)
             .context("effect host")?;
         Ok((host, final_use_signer, revocations_file))
     }
@@ -2038,7 +2084,7 @@ mod tests {
         fs::set_permissions(&host_file, fs::Permissions::from_mode(0o600))
             .context("host file permissions")?;
 
-        let host = AgentdAutomationEffectHost::open(&fixture.identity, &host_file)
+        let host = AgentdAutomationEffectHost::open_classical_qualification(&fixture.identity, &host_file)
             .context("effect host")?;
         let grant = signed_final_use(&intent, now_ms, &final_use_signer)?;
         let trusted_head = host.authority.revocation_head().expect("trusted head");

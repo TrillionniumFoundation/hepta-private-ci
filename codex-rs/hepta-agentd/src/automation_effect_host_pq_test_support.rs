@@ -350,7 +350,7 @@ impl PqFixture {
     }
 
     pub(super) fn open(&self) -> Result<AgentdAutomationEffectHost, AgentdError> {
-        AgentdAutomationEffectHost::open_ordinary_pq(&self.owner.identity, &self.host_path)
+        AgentdAutomationEffectHost::open(&self.owner.identity, &self.host_path)
     }
 
     pub(super) fn scope(&self) -> anyhow::Result<Sha256Digest> {
