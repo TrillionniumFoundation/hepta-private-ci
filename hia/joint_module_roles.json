@@ -3215,7 +3215,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "Existing calibrated Intuition numeric reduction after separately qualified ordered request admission: legal/veto, OOD and confidence screening; exact signed Q32 utility/confidence/canonical tie order; counter probability and draw admission; original risk/disposition precedence; complete candidate, abstain and slow-path propensities. Intelligence and Agentd forward their opt-in feature to the existing Intuition call chain. Identity, artifact verification, canonical receipt bytes, random stream source and DENY_ALL authority stay in the host. No persistent owner or new external effect is claimed.",
+      "production_entry": "Existing calibrated Intuition numeric reduction after separately qualified ordered request admission: legal/veto, OOD and confidence screening; exact signed Q32 utility/confidence/canonical tie order; counter probability and draw admission; original risk/disposition precedence; complete candidate, abstain and slow-path propensities. Intelligence and Agentd forward their opt-in feature to the existing Intuition call chain. Identity, artifact verification, standard hashing, random stream source and DENY_ALL authority stay in the host; canonical preimages are owned by the separately linked intuition_encoding module. No persistent owner or new external effect is claimed.",
       "consumer_packages": [
         {
           "package": "codex-hepta-intuition",
@@ -4238,6 +4238,54 @@
       "source_sha256": "e70ce6224528eec951b48690f0400cd9b33ebbb6e3f02f5b09199486af7f3421",
       "authored_from_revision": "aa76d309903ba14918963855d06795622dceeb3d",
       "abi_contract": "hia/memory_engram_expansion.buffer_contract.json",
+      "historical_qualification_transferred": false
+    },
+    {
+      "module": "intuition_encoding",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_encoding.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Canonical candidate-set/order and request preimages plus actual V1/V2/V3/V4 decision receipt framing on the existing calibrated and production call chain. HIA owns domains, original field order, ID length prefixes, big-endian integer bytes and variant encoding. Receipt lists use bounded transport chunks without a 128-item semantic cap. Rust retains typed transport, inverse-only rejection of inconsistent output, the original standard hash, profile/artifact admission, RNG provenance, writers and DENY_ALL authority. No whole Intuition owner migration or product release is claimed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-encoding"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-encoding"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-encoding"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_encoding_abi.py",
+      "source_revision": null,
+      "source_git_blob": "c7820f192ed0dc1d5c1285722041a603eedc6852",
+      "source_sha256": "06fe5fa58455114d4ef7558ea86a23285464c4f140737be1c1f9f18d538e3d06",
+      "authored_from_revision": "f7134ce85523c2b7839941c9b14e3e6b90d2640f",
+      "abi_contract": "hia/intuition_encoding.buffer_contract.json",
       "historical_qualification_transferred": false
     }
   ],

@@ -251,6 +251,10 @@ pub(crate) fn decide_calibrated_with_routing(
     })
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "calibrated_encoding_native.rs"]
+pub(crate) mod encoding_native;
+
 type Reduction = (
     CalibratedDispositionV1,
     Vec<CalibratedCandidatePropensityV1>,
@@ -569,20 +573,27 @@ fn output_distribution(
 pub fn canonical_candidate_set_digest_v1(
     candidates: &[CalibratedActionCandidateV1],
 ) -> Result<Digest32, CalibratedError> {
-    validate_candidate_count(candidates.len())?;
-    let mut bytes = b"hepta.intuition.calibrated-candidate-set.v1".to_vec();
-    push_len(&mut bytes, candidates.len())?;
-    for candidate in candidates {
-        push_id(&mut bytes, &candidate.candidate_id)?;
-        bytes.push(u8::from(candidate.legal));
-        bytes.push(u8::from(candidate.hard_veto));
-        bytes.extend_from_slice(&candidate.utility.raw().to_be_bytes());
-        bytes.extend_from_slice(&candidate.calibrated_confidence.raw().to_be_bytes());
-        bytes.extend_from_slice(&candidate.ood_score.raw().to_be_bytes());
-        bytes.extend_from_slice(&candidate.assignment_probability.raw().to_be_bytes());
-        bytes.extend_from_slice(candidate.support_digest.as_array());
+    #[cfg(feature = "hia-native")]
+    {
+        encoding_native::candidates(candidates, true)
     }
-    Ok(Digest32::of_bytes(&bytes))
+    #[cfg(not(feature = "hia-native"))]
+    {
+        validate_candidate_count(candidates.len())?;
+        let mut bytes = b"hepta.intuition.calibrated-candidate-set.v1".to_vec();
+        push_len(&mut bytes, candidates.len())?;
+        for candidate in candidates {
+            push_id(&mut bytes, &candidate.candidate_id)?;
+            bytes.push(u8::from(candidate.legal));
+            bytes.push(u8::from(candidate.hard_veto));
+            bytes.extend_from_slice(&candidate.utility.raw().to_be_bytes());
+            bytes.extend_from_slice(&candidate.calibrated_confidence.raw().to_be_bytes());
+            bytes.extend_from_slice(&candidate.ood_score.raw().to_be_bytes());
+            bytes.extend_from_slice(&candidate.assignment_probability.raw().to_be_bytes());
+            bytes.extend_from_slice(candidate.support_digest.as_array());
+        }
+        Ok(Digest32::of_bytes(&bytes))
+    }
 }
 
 /// Compute the exact candidate-order digest. Candidate order remains separately
@@ -590,13 +601,20 @@ pub fn canonical_candidate_set_digest_v1(
 pub fn canonical_candidate_order_digest_v1(
     candidates: &[CalibratedActionCandidateV1],
 ) -> Result<Digest32, CalibratedError> {
-    validate_candidate_count(candidates.len())?;
-    let mut bytes = b"hepta.intuition.calibrated-candidate-order.v1".to_vec();
-    push_len(&mut bytes, candidates.len())?;
-    for candidate in candidates {
-        push_id(&mut bytes, &candidate.candidate_id)?;
+    #[cfg(feature = "hia-native")]
+    {
+        encoding_native::candidates(candidates, false)
     }
-    Ok(Digest32::of_bytes(&bytes))
+    #[cfg(not(feature = "hia-native"))]
+    {
+        validate_candidate_count(candidates.len())?;
+        let mut bytes = b"hepta.intuition.calibrated-candidate-order.v1".to_vec();
+        push_len(&mut bytes, candidates.len())?;
+        for candidate in candidates {
+            push_id(&mut bytes, &candidate.candidate_id)?;
+        }
+        Ok(Digest32::of_bytes(&bytes))
+    }
 }
 
 pub(crate) fn validate_candidate_count(count: usize) -> Result<(), CalibratedError> {
@@ -632,49 +650,57 @@ pub(crate) fn digest_receipt_with_risk(
     slow_path_probability: ProbabilityQ32,
     encoded_risk: RiskClass,
 ) -> Result<Digest32, CalibratedError> {
-    let mut bytes = b"hepta.intuition.calibrated-decision.v1".to_vec();
-    push_id(&mut bytes, &request.decision_id)?;
-    for digest in [
-        request.objective_digest,
-        request.objective_class_digest,
-        request.state_digest,
-        request.policy_digest,
-        request.completeness.receipt_digest,
-        request.calibration.artifact_digest,
-        request.ood.artifact_digest,
-    ] {
-        bytes.extend_from_slice(digest.as_array());
+    #[cfg(feature = "hia-native")]
+    {
+        encoding_native::receipt(request, disposition, propensities, abstain_probability, slow_path_probability, encoded_risk)
     }
-    bytes.extend_from_slice(&request.policy_generation.to_be_bytes());
-    bytes.extend_from_slice(&request.sequence.to_be_bytes());
-    bytes.extend_from_slice(&request.minimum_confidence.raw().to_be_bytes());
-    bytes.extend_from_slice(&request.maximum_ece_ppm.to_be_bytes());
-    bytes.extend_from_slice(&request.maximum_ood_false_acceptance_ppm.to_be_bytes());
-    bytes.push(risk_code(encoded_risk));
-    match disposition {
-        CalibratedDispositionV1::Selected(candidate_id) => {
-            bytes.push(0);
-            push_id(&mut bytes, candidate_id)?;
+    #[cfg(not(feature = "hia-native"))]
+    {
+        let mut bytes = b"hepta.intuition.calibrated-decision.v1".to_vec();
+        push_id(&mut bytes, &request.decision_id)?;
+        for digest in [
+            request.objective_digest,
+            request.objective_class_digest,
+            request.state_digest,
+            request.policy_digest,
+            request.completeness.receipt_digest,
+            request.calibration.artifact_digest,
+            request.ood.artifact_digest,
+        ] {
+            bytes.extend_from_slice(digest.as_array());
         }
-        CalibratedDispositionV1::SlowPath(reason) => {
-            bytes.push(1);
-            bytes.push(slow_path_code(*reason));
+        bytes.extend_from_slice(&request.policy_generation.to_be_bytes());
+        bytes.extend_from_slice(&request.sequence.to_be_bytes());
+        bytes.extend_from_slice(&request.minimum_confidence.raw().to_be_bytes());
+        bytes.extend_from_slice(&request.maximum_ece_ppm.to_be_bytes());
+        bytes.extend_from_slice(&request.maximum_ood_false_acceptance_ppm.to_be_bytes());
+        bytes.push(risk_code(encoded_risk));
+        match disposition {
+            CalibratedDispositionV1::Selected(candidate_id) => {
+                bytes.push(0);
+                push_id(&mut bytes, candidate_id)?;
+            }
+            CalibratedDispositionV1::SlowPath(reason) => {
+                bytes.push(1);
+                bytes.push(slow_path_code(*reason));
+            }
+            CalibratedDispositionV1::Abstained(reason) => {
+                bytes.push(2);
+                bytes.push(abstention_code(*reason));
+            }
         }
-        CalibratedDispositionV1::Abstained(reason) => {
-            bytes.push(2);
-            bytes.push(abstention_code(*reason));
+        push_len(&mut bytes, propensities.len())?;
+        for propensity in propensities {
+            push_id(&mut bytes, &propensity.candidate_id)?;
+            bytes.extend_from_slice(&propensity.probability.raw().to_be_bytes());
         }
+        bytes.extend_from_slice(&abstain_probability.raw().to_be_bytes());
+        bytes.extend_from_slice(&slow_path_probability.raw().to_be_bytes());
+        Ok(Digest32::of_bytes(&bytes))
     }
-    push_len(&mut bytes, propensities.len())?;
-    for propensity in propensities {
-        push_id(&mut bytes, &propensity.candidate_id)?;
-        bytes.extend_from_slice(&propensity.probability.raw().to_be_bytes());
-    }
-    bytes.extend_from_slice(&abstain_probability.raw().to_be_bytes());
-    bytes.extend_from_slice(&slow_path_probability.raw().to_be_bytes());
-    Ok(Digest32::of_bytes(&bytes))
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), CalibratedError> {
     let raw = value.as_str().as_bytes();
     let length = u32::try_from(raw.len()).map_err(|_| CalibratedError::Arithmetic)?;
@@ -683,12 +709,14 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), CalibratedError>
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn push_len(bytes: &mut Vec<u8>, value: usize) -> Result<(), CalibratedError> {
     let value = u32::try_from(value).map_err(|_| CalibratedError::Arithmetic)?;
     bytes.extend_from_slice(&value.to_be_bytes());
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 const fn risk_code(value: RiskClass) -> u8 {
     match value {
         RiskClass::Low => 0,
@@ -697,6 +725,7 @@ const fn risk_code(value: RiskClass) -> u8 {
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 const fn slow_path_code(value: SlowPathReasonV1) -> u8 {
     match value {
         SlowPathReasonV1::HighRisk => 0,
@@ -706,6 +735,7 @@ const fn slow_path_code(value: SlowPathReasonV1) -> u8 {
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 const fn abstention_code(value: AbstentionReasonV1) -> u8 {
     match value {
         AbstentionReasonV1::NoLegalCandidate => 0,

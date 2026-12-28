@@ -1,0 +1,8 @@
+const fn slow_path_code(value: SlowPathReasonV1) -> u8 {
+    match value {
+        SlowPathReasonV1::HighRisk => 0,
+        SlowPathReasonV1::OutOfDistribution => 1,
+        SlowPathReasonV1::LowConfidence => 2,
+        SlowPathReasonV1::Unsupported => 3,
+    }
+}
