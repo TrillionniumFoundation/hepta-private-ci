@@ -30,6 +30,9 @@ mod pen;
 mod policy_handoff;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
+#[path = "shared_terminal_direct_pair_runtime.rs"]
+mod direct_pair;
+pub use direct_pair::AgentdDirectPairTaskRequestV1;
 use protocol::Command;
 pub use protocol::SharedTerminalRuntimeErrorV1;
 pub use protocol::SharedTerminalRuntimeHandleV1;
@@ -44,6 +47,10 @@ pub use native_capture::*;
 
 const MAX_TERMINAL_RUNTIME_QUEUE: usize = 64;
 const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
+
+#[cfg(test)]
+#[path = "shared_terminal_direct_pair_lifetime_test_support.rs"]
+pub(crate) mod direct_pair_lifetime_test_support;
 
 #[cfg(test)]
 #[path = "hcsn_pen_runtime_tests.rs"]
@@ -81,6 +88,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     artifacts,
                     receiver,
                     identity: Arc::new(()),
+                    direct_pair_lifetime: Arc::new(()),
                     models: Vec::new(),
                 },
             },
@@ -113,6 +121,8 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     artifacts: LearningArtifactOwnerService,
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
+    // Unlike the model namespace, no returned model handle owns this lifetime.
+    direct_pair_lifetime: Arc<()>,
     models: Vec<ResidentModel>,
 }
 
@@ -203,7 +213,8 @@ impl SharedTerminalRuntimeOwnerV1 {
                             SharedTerminalRuntimeReplyV1::PolicyAdopted(receipt) => {
                                 Some(SharedTerminalRuntimeRecoveryV1::PolicyAdopted(*receipt))
                             }
-                            SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                            SharedTerminalRuntimeReplyV1::DirectPairHost(_)
+                            | SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
                             | SharedTerminalRuntimeReplyV1::RetainedPolicyDecision(_)
                             | SharedTerminalRuntimeReplyV1::Snapshot(_)
                             | SharedTerminalRuntimeReplyV1::Dataset(_)
@@ -246,7 +257,7 @@ impl SharedTerminalRuntimeOwnerV1 {
     async fn execute(
         &mut self,
         request: SharedTerminalRuntimeRequestV1,
-        state: &AgentdState,
+        state: &Arc<AgentdState>,
         cancellation: &CancellationToken,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
         use SharedTerminalRuntimeReplyV1 as Reply;
@@ -264,6 +275,9 @@ impl SharedTerminalRuntimeOwnerV1 {
                 .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
         };
         Ok(match request {
+            Request::OpenDirectPair { tasks } => Reply::DirectPairHost(Box::new(
+                self.open_direct_pair_host(tasks, state, cancellation).await?,
+            )),
             Request::PrepareNativeTerminal {
                 policy_id,
                 observation,

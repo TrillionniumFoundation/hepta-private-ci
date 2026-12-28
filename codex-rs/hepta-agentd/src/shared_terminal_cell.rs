@@ -158,6 +158,9 @@ pub struct SharedTerminalModelV1 {
     loaded: LoadedTabularOperatorV1,
 }
 
+#[path = "shared_terminal_direct_pair_source.rs"]
+mod direct_pair_source;
+
 /// Native consumer configuration, supplied by the existing owner composition.
 /// Caller identity is not inferred from Memory prose or a supplied model payload.
 pub struct AgentdSharedReplayHostV1 {

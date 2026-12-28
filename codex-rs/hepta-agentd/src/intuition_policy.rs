@@ -48,6 +48,10 @@ use codex_hepta_types::StableId;
 mod capture;
 #[path = "intuition_policy_owner.rs"]
 mod owner;
+#[path = "intuition_policy_direct_pair.rs"]
+mod direct_pair;
+pub use direct_pair::AgentdDirectPairMemoryHostV1;
+pub use direct_pair::AgentdDirectPairTrustOwnerV1;
 pub use owner::AgentdIntuitionPolicyHandoffReceiptV1;
 pub use owner::AgentdIntuitionPolicyOwnerV1;
 pub use owner::AgentdIntuitionPolicyRevisionV1;
@@ -101,6 +105,24 @@ struct IntuitionPolicyLearningOwner {
     selected_policy: Option<Weak<AgentdIntuitionPolicyHostV1>>,
 }
 
+impl IntuitionPolicyLearningOwner {
+    // The append path and read-only direct-pair path use the same exact fence
+    // under this owner's writer mutex. Neither takes a second selection lock.
+    fn require_current_policy_host(
+        &self,
+        policy_host: &AgentdIntuitionPolicyHostV1,
+    ) -> Result<(), AgentdIntuitionPolicyError> {
+        if let Some(selection_owner) = &self.policy_owner
+            && (selection_owner.upgrade().is_none()
+                || self.selected_policy.as_ref()
+                    .is_none_or(|selected| !std::ptr::eq(selected.as_ptr(), policy_host)))
+        {
+            return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
+        }
+        Ok(())
+    }
+}
+
 impl IntuitionPolicyLearningSink {
     #[must_use]
     pub fn new(writer: LedgerWriter) -> Self {
@@ -145,15 +167,7 @@ impl IntuitionPolicyLearningSink {
             .writer
             .lock()
             .map_err(|_| AgentdIntuitionPolicyError::LearningLockPoisoned)?;
-        if let Some(selection_owner) = &owner.policy_owner
-            && (selection_owner.upgrade().is_none()
-                || owner
-                    .selected_policy
-                    .as_ref()
-                    .is_none_or(|selected| !std::ptr::eq(selected.as_ptr(), policy_host)))
-        {
-            return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
-        }
+        owner.require_current_policy_host(policy_host)?;
         let now = clock()?;
         let IntuitionPolicyLearningOwner {
             writer, originals, ..
