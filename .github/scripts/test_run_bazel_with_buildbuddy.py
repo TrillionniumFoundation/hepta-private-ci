@@ -610,7 +610,6 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                         ["test-bazel", *args],
                     )
 
-
     def test_private_native_v8_preserves_complete_artifact_configuration(self) -> None:
         environment = {
             "GITHUB_ACTIONS": "true",
@@ -677,7 +676,6 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                             ],
                         )
 
-
     def test_private_native_v8_failure_is_propagated_without_wrapper_retry(
         self,
     ) -> None:
@@ -722,7 +720,6 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
         self.assertIn("--config=buildbuddy-generic-native", command)
         self.assertIn("--disk_cache=/restored/native", command)
         self.assertEqual(command[-4:-1], args[-3:])
-
 
     def test_v8_native_failures_do_not_enter_the_existing_macos_rbe_retry(self) -> None:
         bash = shutil.which("bash")
@@ -786,7 +783,6 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                         self.assertNotIn("shutdown", calls[0])
                     else:
                         self.assertIn("shutdown", calls[1])
-
 
     def test_generic_mapping_outage_discards_partial_targets_for_local_retry(
         self,
@@ -861,7 +857,6 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     output.getvalue().splitlines(), [] if expected else [b"//:first"]
                 )
 
-
     def test_source_failure_on_either_stream_prevents_generic_cache_fallback(
         self,
     ) -> None:
@@ -901,7 +896,6 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     if stream == "stdout":
                         expected.append(diagnostic)
                     self.assertEqual(output.getvalue().decode().splitlines(), expected)
-
 
     def test_generic_outage_retries_complete_native_windows_build_without_key(
         self,
@@ -950,7 +944,6 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
         remote.assert_called_once()
         native.assert_called_once()
 
-
     def test_generic_cache_fallback_does_not_change_explicit_remote_options(
         self,
     ) -> None:
@@ -989,7 +982,6 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     run_native.assert_not_called()
                 retry.assert_not_called()
                 self.assertIn(option, command)
-
 
     def test_private_native_disk_cache_precedes_program_arguments(self) -> None:
         for runner_os in ("Linux", "macOS"):
@@ -1030,7 +1022,6 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                         )
                         self.assertIn("--config=ci-v8-native", actual[:separator])
 
-
     def test_private_native_disk_cache_preserves_explicit_caller_policy(self) -> None:
         env = {
             "GITHUB_ACTIONS": "true",
@@ -1051,7 +1042,6 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     args, env
                 )
                 self.assertEqual(actual, args)
-
 
     def test_native_disk_cache_requires_private_unix_action_execution(self) -> None:
         env = {
@@ -1092,7 +1082,6 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     any(arg.startswith("--disk_cache=") for arg in actual), actual
                 )
 
-
     def test_general_and_native_cache_defaults_preserve_one_effective_caller_cache(
         self,
     ) -> None:
@@ -1122,13 +1111,18 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                 )
                 separator = actual.index("--")
                 self.assertEqual(
-                    [arg for arg in actual[:separator] if arg.startswith("--disk_cache=")],
+                    [
+                        arg
+                        for arg in actual[:separator]
+                        if arg.startswith("--disk_cache=")
+                    ],
                     [expected],
                 )
                 self.assertEqual(
                     actual[separator:],
                     ["--", "--disk_cache=/application/value"],
                 )
+
 
 if __name__ == "__main__":
     unittest.main()
