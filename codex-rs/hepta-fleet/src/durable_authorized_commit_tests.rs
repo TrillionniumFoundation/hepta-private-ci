@@ -220,6 +220,14 @@ impl Fixture {
         &self,
     ) -> impl Future<Output = Result<FleetOperationReceiptV1, DurableFleetError>> + Send + 'static
     {
+        self.mutation_with_authority_revision(/*expected_authority_revision*/ 1)
+    }
+
+    fn mutation_with_authority_revision(
+        &self,
+        expected_authority_revision: u64,
+    ) -> impl Future<Output = Result<FleetOperationReceiptV1, DurableFleetError>> + Send + 'static
+    {
         let (store, authority, grant, mutation) = (
             self.store.clone(),
             self.authority.clone(),
@@ -229,9 +237,7 @@ impl Fixture {
         async move {
             match mutation {
                 Mutation::Issue => store
-                    .issue_authorized(
-                        &authority, "boundary", /*expected_authority_revision*/ 1, grant,
-                    )
+                    .issue_authorized(&authority, "boundary", expected_authority_revision, grant)
                     .await
                     .map(|receipt| receipt.operation),
                 Mutation::Renew | Mutation::Revoke => {
@@ -246,7 +252,7 @@ impl Fixture {
                         .mutate_lease_authorized(
                             &authority,
                             "boundary",
-                            /*expected_authority_revision*/ 1,
+                            expected_authority_revision,
                             &grant,
                             disposition,
                         )
@@ -257,7 +263,7 @@ impl Fixture {
                         .stage_local_renewal_authorized(
                             &authority,
                             "boundary",
-                            /*expected_authority_revision*/ 1,
+                            expected_authority_revision,
                             "execution",
                             LocalRenewalRequestV1 {
                                 expected_grant: &grant,
@@ -417,12 +423,39 @@ async fn revocation_while_waiting_for_sql_writer_denies_every_actual_mutation()
             Poll::Ready(())
         })
         .await;
-        fixture
+        let revocation = fixture
             .registry
             .revoke("boundary", /*expected_revision*/ 1, [7; 32])?;
+        assert_eq!(revocation.previous_lease_revision, 1);
+        assert_eq!(revocation.lease_revision, 2);
+        let retained = fixture
+            .registry
+            .read_revocation("boundary")?
+            .ok_or("successful revoke must retain its original tombstone")?;
+        assert_eq!(
+            retained.revocation.lease_revision,
+            revocation.lease_revision
+        );
+        assert_eq!(retained.revocation.reason_sha256, [7; 32]);
         held.rollback().await?;
+        // The original request still names revision 1. Revoke durably advances
+        // it to 2, and the existing contract checks revision before tombstones.
         assert_eq!(
             tokio::time::timeout(Duration::from_secs(5), caller).await?,
+            Err(DurableFleetError::Authority(
+                DurableFleetAuthorityErrorV2::Authority(AuthorityLeaseError::RevisionMismatch)
+            ))
+        );
+        fixture.assert_original_state().await?;
+        // A request that names the actual new revision must also be refused.
+        // Exercise the same real mutation path, so a stale-revision denial
+        // cannot stand in for a functioning revocation gate.
+        assert_eq!(
+            tokio::time::timeout(
+                Duration::from_secs(5),
+                fixture.mutation_with_authority_revision(revocation.lease_revision),
+            )
+            .await?,
             Err(DurableFleetError::Authority(
                 DurableFleetAuthorityErrorV2::Authority(AuthorityLeaseError::Revoked)
             ))
