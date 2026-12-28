@@ -85,8 +85,10 @@ class QueryControl:
         return allocation
 
     def prepare(self):
+        self.reserve("fixture_ledger_create_requests", 1)
         self.event("fixture_ledger_create_request", dict(path=str(self.directory/"RISK.sqlite")))
         self.ledger = RiskLedger.create(self.directory/"RISK.sqlite", risk_plan(self.case))
+        self.returned("fixture_ledger_create_returns")
         self.event("fixture_ledger_create_return", dict(created=True, query_owner_not_created_yet=True))
         self.reserve_fixture("seed")
         planned = endpoint(0)
@@ -252,20 +254,20 @@ class QueryControl:
         view = save("final_owner", lambda: self.capture("final")) if self.owner is not None else None
         if self.owner is not None:
             save("owner_events", lambda: write_new(self.directory/"OWNER.jsonl",
-                b"\n".join(self.owner.events())+b"\n", MAX_BINARY))
+                b"".join(raw+b"\n" for raw in self.owner.events()), MAX_BINARY))
         for name, registry in (("MODEL", self.registry),
                                ("INPUT", None if self.inputs is None else self.inputs.registry)):
             if registry is not None:
                 save(name+"_events", lambda name=name, registry=registry:
                     write_new(self.directory/(name+".jsonl"),
-                              b"\n".join(registry.events())+b"\n", MAX_BINARY))
+                              b"".join(raw+b"\n" for raw in registry.events()), MAX_BINARY))
                 save(name+"_final", lambda name=name, registry=registry:
                     publish_json(self.directory/(name+"_FINAL.json"), dict(status=registry.status())))
         risk_events = save("risk_event_decode", lambda: tuple(decoded(raw)
             for raw in self.risk.events())) if self.risk is not None else ()
         if self.risk is not None:
             save("risk_events", lambda: write_new(self.directory/"RISK.jsonl",
-                b"\n".join(self.risk.events())+b"\n", MAX_BINARY))
+                b"".join(raw+b"\n" for raw in self.risk.events()), MAX_BINARY))
             save("risk_final", lambda: publish_json(self.directory/"RISK_FINAL.json", self.risk.status()))
         workers = []
         for worker in self.workers:
