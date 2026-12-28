@@ -350,7 +350,9 @@ fn decode_values(header: &[u8], bytes: &[u8], count: usize) -> Result<Vec<f64>, 
         return Err(HcsnHybridErrorV2::InvalidWire);
     }
     bytes[header.len()..]
-        .chunks_exact(8)
+        .as_chunks::<8>()
+        .0
+        .iter()
         .map(|chunk| {
             let mut raw = [0; 8];
             raw.copy_from_slice(chunk);

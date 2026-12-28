@@ -2813,6 +2813,10 @@ required = []
 forbidden = []
 [[protected_file.required_function_order]]
 function = "fn start_canonical_intelligence("
+sequence = ["if published.identity() != self.identity()", "return Err(AgentdError::Invalid(", "self.start_canonical_intelligence_source(CanonicalRunStartSource::Published(published))", ".await"]
+top_level = ["if published.identity() != self.identity()", "self.start_canonical_intelligence_source(CanonicalRunStartSource::Published(published))"]
+[[protected_file.required_function_order]]
+function = "fn start_canonical_intelligence_source("
 sequence = ["let custody = physical_custody.or(invocation_custody)", "deadline.min(invocation_context.deadline())", ".run_retained_owner_work_until(deadline, move ||", "custody.state.finish_canonical_semantic_owner_work(", "custody.state.finish_registered_software_owner_work(", "drop(custody)"]
 
 [[protected_file]]

@@ -1,0 +1,25 @@
+{
+  "base": "9a2f34c346489f6d591feb31c5702d6afd9bef7d",
+  "incoming": "3363031d1916096f143522bca3b35ccab42d9da4",
+  "merge": "normal two-parent merge",
+  "resolution": {
+    "scripts/format.py": "Retain the canonical is_starlark_path predicate already shared by full and changed modes; it excludes JSON case-insensitively and preserves existing immutable fixtures and non-Starlark records. No source selection, frozen-input verification, tool arguments or path boundary was removed.",
+    "scripts/test_hepta_format_scope.py": "Retain both new original tests, including all named source variants and case-insensitive JSON rejection."
+  },
+  "validation": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts",
+      "-p",
+      "test_hepta_format_scope.py"
+    ],
+    "tests": 68,
+    "passed": 68,
+    "log_sha256": "f58dafb1665d623ea915d764b2d57c712931ce20fa0d9a76acc480b05e99aa27",
+    "source_tree_scope": "Relevant original immutable fixtures and registered custody indexes were hydrated with exact Git bytes. This is scoped formatter testing, not full repository qualification."
+  }
+}

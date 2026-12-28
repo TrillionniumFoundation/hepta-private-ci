@@ -14,6 +14,7 @@ use crate::FleetMutationKindV1;
 use crate::FleetMutationOutcomeV1;
 use crate::FleetOperationReceiptV1;
 use crate::durable_grant_tx::select_grant_tx;
+use crate::durable_grants::PreparedFleetCommit;
 use crate::durable_grants::renew_grant_tx;
 use crate::durable_receipt::increment_counter_tx;
 use crate::durable_receipt::insert_receipt_tx;
@@ -89,34 +90,45 @@ impl DurableFleetStore {
             .lease_generation
             .checked_add(1)
             .ok_or_else(|| DurableFleetError::Invalid("lease generation overflow".into()))?;
-        let witness = renew_grant_tx(
-            &mut tx,
+        let operation_id = operation_id("local_renew", &current.allocation_id, generation);
+        let expires_at_ms = request.expires_at_ms;
+        let prepared = PreparedFleetCommit {
+            transaction: tx,
+            binding: FleetAuthorityPort::binding_for_renew(&current, expires_at_ms)?,
+            operation_id: operation_id.clone(),
+            subject_id: current.allocation_id.clone(),
+        };
+        let execution_id = execution_id.to_string();
+        self.commit_authorized(
             authority,
             authority_lease_id,
             expected_authority_revision,
-            &current,
-            request.expires_at_ms,
-            now_ms,
+            prepared,
+            move |owner, mut tx, witness| async move {
+                let now_ms = owner.owner_now_ms()?;
+                Self::advance_clock_tx(&mut tx, now_ms).await?;
+                renew_grant_tx(&mut tx, &current, expires_at_ms, now_ms, &witness).await?;
+                let receipt = FleetOperationReceiptV1 {
+                    operation_id,
+                    kind: FleetMutationKindV1::Renew,
+                    subject_id: current.allocation_id,
+                    outcome: FleetMutationOutcomeV1::Updated,
+                    semantic_digest: current.semantic_digest,
+                    authority_witness: Some(witness),
+                    committed_at_ms: now_ms,
+                };
+                insert_receipt_tx(&mut tx, &receipt).await?;
+                sqlx::query("UPDATE fleet_execution_holds SET local_renewal_pending_operation_id = ? WHERE execution_id = ?")
+                    .bind(&receipt.operation_id).bind(&execution_id)
+                    .execute(&mut *tx).await.map_err(sqlx_error)?;
+                increment_counter_tx(&mut tx, "local_renew", "success").await?;
+                match tx.commit().await {
+                    Ok(()) => Ok(receipt),
+                    Err(_) => Err(owner.indeterminate(receipt.operation_id, receipt.subject_id)),
+                }
+            },
         )
-        .await?;
-        let receipt = FleetOperationReceiptV1 {
-            operation_id: operation_id("local_renew", &current.allocation_id, generation),
-            kind: FleetMutationKindV1::Renew,
-            subject_id: current.allocation_id,
-            outcome: FleetMutationOutcomeV1::Updated,
-            semantic_digest: current.semantic_digest,
-            authority_witness: Some(witness),
-            committed_at_ms: now_ms,
-        };
-        insert_receipt_tx(&mut tx, &receipt).await?;
-        sqlx::query("UPDATE fleet_execution_holds SET local_renewal_pending_operation_id = ? WHERE execution_id = ?")
-            .bind(&receipt.operation_id).bind(execution_id)
-            .execute(&mut *tx).await.map_err(sqlx_error)?;
-        increment_counter_tx(&mut tx, "local_renew", "success").await?;
-        match tx.commit().await {
-            Ok(()) => Ok(receipt),
-            Err(_) => Err(self.indeterminate(receipt.operation_id, receipt.subject_id)),
-        }
+        .await
     }
 
     /// Read the original pending receipt, including its authority witness.

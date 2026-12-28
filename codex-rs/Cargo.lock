@@ -3908,17 +3908,22 @@ dependencies = [
 name = "codex-hepta-fleet"
 version = "0.0.0"
 dependencies = [
+ "aws-lc-rs",
  "codex-hepta-contracts",
  "codex-hepta-paths",
+ "codex-state",
  "codex-utils-path",
  "ed25519-dalek",
+ "libc",
  "pretty_assertions",
  "rustix 1.1.6",
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "sqlx",
  "tempfile",
  "thiserror 2.0.21",
+ "tokio",
  "toml 0.9.11+spec-1.1.0",
 ]
 

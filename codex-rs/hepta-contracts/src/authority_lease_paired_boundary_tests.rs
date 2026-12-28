@@ -2,7 +2,7 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
-fn enrollment(f: &Fixture) -> AuthorityLease {
+fn enrollment(f: &Fixture) -> Result<AuthorityLease, AuthorityLeaseError> {
     let record = AuthorityLease {
         lease_id: "paired-enrollment".into(),
         binding: AuthorityLeaseBinding {
@@ -12,16 +12,16 @@ fn enrollment(f: &Fixture) -> AuthorityLease {
         ..f.new.clone()
     };
     f.registry
-        .put_lease(record.clone(), /*expected_revision*/ 0)
-        .unwrap();
-    record
+        .put_lease(record.clone(), /*expected_revision*/ 0)?;
+    Ok(record)
 }
 
 #[test]
-fn paired_four_records_hold_enrollment_revocation_until_actual_boundary_returns() {
+fn paired_four_records_hold_enrollment_revocation_until_actual_boundary_returns()
+-> Result<(), AuthorityLeaseError> {
     let f = Fixture::new().unwrap();
     let parent = issuer(&f, 3_000).unwrap();
-    let enrolled = enrollment(&f);
+    let enrolled = enrollment(&f)?;
     let tokens = (
         f.token(&f.old).unwrap(),
         f.token(&f.new).unwrap(),
@@ -75,15 +75,17 @@ fn paired_four_records_hold_enrollment_revocation_until_actual_boundary_returns(
             .unwrap_err(),
         AuthorityLeaseError::Revoked
     );
+    Ok(())
 }
 
 #[test]
-fn paired_four_records_reject_foreign_tokens_role_aliases_and_stale_enrollment() {
+fn paired_four_records_reject_foreign_tokens_role_aliases_and_stale_enrollment()
+-> Result<(), AuthorityLeaseError> {
     let f = Fixture::new().unwrap();
     let parent = issuer(&f, 3_000).unwrap();
-    let enrolled = enrollment(&f);
+    let enrolled = enrollment(&f)?;
     let foreign = Fixture::new().unwrap();
-    let foreign_enrollment = enrollment(&foreign);
+    let foreign_enrollment = enrollment(&foreign)?;
     let verifier = f.registry.verifier();
     fn rejected(
         _: &AuthorityLease,
@@ -148,15 +150,17 @@ fn paired_four_records_reject_foreign_tokens_role_aliases_and_stale_enrollment()
         ),
         Err(AuthorityLeaseError::RevisionMismatch)
     );
+    Ok(())
 }
 
 #[test]
-fn paired_four_records_revalidate_each_role_after_tokens_were_issued() {
+fn paired_four_records_revalidate_each_role_after_tokens_were_issued()
+-> Result<(), AuthorityLeaseError> {
     for role in 0..4 {
         for revoke in [false, true] {
             let f = Fixture::new().unwrap();
             let parent = issuer(&f, 3_000).unwrap();
-            let enrolled = enrollment(&f);
+            let enrolled = enrollment(&f)?;
             let mut records = [parent, f.old.clone(), f.new.clone(), enrolled];
             if !revoke {
                 records[role].revision = 2;
@@ -203,4 +207,5 @@ fn paired_four_records_revalidate_each_role_after_tokens_were_issued() {
             assert_eq!(result, Err(expected));
         }
     }
+    Ok(())
 }

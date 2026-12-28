@@ -172,6 +172,10 @@ mod pft_sidecars;
 
 #[path = "owner_manifest_provenance.rs"]
 mod manifest_provenance;
+#[path = "owner_manifest_provenance_restore.rs"]
+mod manifest_provenance_restore;
+pub use manifest_provenance_restore::ManifestProvenanceRestorePlanV1;
+pub use manifest_provenance_restore::ManifestProvenanceRestoreReceiptV1;
 
 #[path = "owner_revocation.rs"]
 mod dataset_revocation_transaction;

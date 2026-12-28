@@ -1,0 +1,633 @@
+{
+  "read_only_source_head": "0a5496dfed0ce22b8c77bbb53c614002dfc4e9db",
+  "dependency_cycles_from_fleet": [],
+  "rustfmt_job": "1a2bb03cdad-49c7-3f38",
+  "rustfmt_returncode": 0,
+  "rust_compile_or_tests_executed": false,
+  "files": {
+    "codex-rs/hepta-fleet/src/error.rs": {
+      "before_sha256": "97e38e135623a79c08a2ac4faeb21f7b99ca60c96526803fa6b9401c1328733d",
+      "after_sha256": "97e38e135623a79c08a2ac4faeb21f7b99ca60c96526803fa6b9401c1328733d",
+      "changed": false,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    "codex-rs/hepta-fleet/src/lib.rs": {
+      "before_sha256": "685fd29a25e3626b668db14f52cd030f22cc09aeffe27dcb85871c2d4343cc1e",
+      "after_sha256": "685fd29a25e3626b668db14f52cd030f22cc09aeffe27dcb85871c2d4343cc1e",
+      "changed": false,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    "codex-rs/hepta-fleet/src/registry.rs": {
+      "before_sha256": "4ae8362213dcfce35c0faa470b12ee363b6c07ae81b0837818a68c012fd10506",
+      "after_sha256": "4ae8362213dcfce35c0faa470b12ee363b6c07ae81b0837818a68c012fd10506",
+      "changed": false,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    "codex-rs/hepta-fleet/src/release.rs": {
+      "before_sha256": "a7d4d9a2f621c4fd5e2b8b5fc790e07b1bae1bd35127329520d5da65f1586499",
+      "after_sha256": "a7d4d9a2f621c4fd5e2b8b5fc790e07b1bae1bd35127329520d5da65f1586499",
+      "changed": false,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    "codex-rs/hepta-fleet/src/release_launch_read_tests.rs": {
+      "before_sha256": "b6625f93f09c996768a0cda99b2e4fd5c3d5eee13115a2403e8b506543f9527d",
+      "after_sha256": "b6625f93f09c996768a0cda99b2e4fd5c3d5eee13115a2403e8b506543f9527d",
+      "changed": false,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    "codex-rs/hepta-fleet/src/release_launch_admission_tests.rs": {
+      "before_sha256": "6588d3b047d0628a0dd99ed5d82ec30581cba947dfdfb2f7f66bb38924e1e31e",
+      "after_sha256": "160b739c3af633d43edc4ae6969893db807ed0f11a488be526b641c93cd66153",
+      "changed": true,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    }
+  },
+  "static_external_module_closure": {
+    "note": "Syntax-level external-module inventory across all cfg states, not a Rust typecheck or platform test count. Inline modules remain in their parent file.",
+    "rooted_files": {
+      "lib.rs": {
+        "children": [
+          "authority_port.rs",
+          "durable_authority_port_v2.rs",
+          "lease_ledger.rs",
+          "resource_lease_ledger_v2.rs",
+          "revocation_control.rs",
+          "allocation.rs",
+          "allocation_digest.rs",
+          "allocation_model.rs",
+          "allocation_validation.rs",
+          "capacity_observer.rs",
+          "capacity_refresh.rs",
+          "durable_execution.rs",
+          "durable_execution_history.rs",
+          "durable_grant_tx.rs",
+          "durable_grants.rs",
+          "durable_local_renewal.rs",
+          "durable_metrics.rs",
+          "durable_model.rs",
+          "durable_process_proof.rs",
+          "durable_product.rs",
+          "durable_receipt.rs",
+          "durable_revocation.rs",
+          "durable_root_process_proof.rs",
+          "durable_rows.rs",
+          "durable_schema.rs",
+          "durable_store.rs",
+          "durable_workspace.rs",
+          "error.rs",
+          "execution_observation.rs",
+          "lease_model.rs",
+          "manifest_readonly.rs",
+          "model.rs",
+          "module_catalog.rs",
+          "registry.rs",
+          "release.rs",
+          "resource.rs",
+          "resource_observation_port.rs",
+          "allocation_tests.rs"
+        ],
+        "test_names": []
+      },
+      "authority_port.rs": {
+        "children": [],
+        "test_names": [
+          "invalid_fixture_host_never_authorizes_allocation",
+          "allocation_issue_consumes_exact_live_kernel_authority_lease",
+          "an_earlier_caller_time_cannot_extend_the_allocation_window",
+          "allocation_binding_changes_when_owner_mutation_semantics_change"
+        ]
+      },
+      "durable_authority_port_v2.rs": {
+        "children": [
+          "durable_authority_port_v2_tests.rs"
+        ],
+        "test_names": []
+      },
+      "durable_authority_port_v2_tests.rs": {
+        "children": [],
+        "test_names": [
+          "allocation_issue_consumes_exact_live_kernel_authority_lease",
+          "allocation_binding_changes_for_every_resource_axis"
+        ]
+      },
+      "lease_ledger.rs": {
+        "children": [
+          "lease_ledger_tests.rs"
+        ],
+        "test_names": []
+      },
+      "lease_ledger_tests.rs": {
+        "children": [],
+        "test_names": [
+          "conserves_capacity_and_reuses_identical_grant",
+          "renewal_and_revocation_are_generation_fenced",
+          "active_renewal_keeps_capacity_and_exact_replay",
+          "expired_renewal_readmits_at_and_after_expiry",
+          "expired_renewal_preserves_state_when_any_axis_is_full",
+          "expired_renewal_resource_addition_overflow_preserves_state",
+          "generation_exhaustion_preserves_renew_and_revoke_state",
+          "final_generation_revocation_keeps_replay_and_fences"
+        ]
+      },
+      "resource_lease_ledger_v2.rs": {
+        "children": [
+          "resource_lease_ledger_v2_tests.rs"
+        ],
+        "test_names": []
+      },
+      "resource_lease_ledger_v2_tests.rs": {
+        "children": [],
+        "test_names": [
+          "conserves_capacity_and_reuses_identical_grant",
+          "renewal_and_revocation_are_generation_fenced",
+          "expired_history_never_consumes_active_grant_capacity",
+          "newer_host_generation_fences_old_reservations",
+          "owner_clock_rollback_fails_closed",
+          "generation_overflow_keeps_grant_capacity_and_original_expiry"
+        ]
+      },
+      "revocation_control.rs": {
+        "children": [],
+        "test_names": [
+          "missing_node_moves_from_catchup_to_quarantine_and_stale",
+          "exact_ack_makes_node_ready_and_duplicate_is_idempotent",
+          "new_head_forces_catchup_and_same_revision_drift_conflicts"
+        ]
+      },
+      "allocation.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "allocation_digest.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "allocation_model.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "allocation_validation.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "capacity_observer.rs": {
+        "children": [],
+        "test_names": [
+          "linux_memory_parser_uses_available_not_total",
+          "pressure_is_bounded"
+        ]
+      },
+      "capacity_refresh.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "durable_execution.rs": {
+        "children": [
+          "durable_execution_tests.rs"
+        ],
+        "test_names": []
+      },
+      "durable_execution_tests.rs": {
+        "children": [],
+        "test_names": [
+          "incarnation_is_ordered_not_hashed_and_rejects_retired_boot_replay",
+          "independent_connections_cannot_allocate_duplicate_incarnations",
+          "native_boot_registration_survives_owner_restart",
+          "capacity_pressure_is_not_a_fatal_integrity_failure",
+          "process_group_proof_does_not_confuse_leader_exit_with_empty_group",
+          "missing_or_unprotected_containment_is_not_stop_evidence",
+          "prepared_launch_keeps_capacity_after_expiry_and_reopen",
+          "unobserved_gauges_remain_unknown_and_zero_requires_an_observation"
+        ]
+      },
+      "durable_execution_history.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "durable_grant_tx.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "durable_grants.rs": {
+        "children": [
+          "durable_authorized_commit.rs"
+        ],
+        "test_names": []
+      },
+      "durable_authorized_commit.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "durable_local_renewal.rs": {
+        "children": [
+          "durable_local_renewal_tests.rs"
+        ],
+        "test_names": []
+      },
+      "durable_local_renewal_tests.rs": {
+        "children": [],
+        "test_names": [
+          "commit_before_observation_survives_reopen_and_blocks_next_renewal",
+          "acknowledged_upkeep_is_bounded_and_generic_receipts_survive_retirement",
+          "v2_active_hold_migrates_additively_without_losing_identity_or_receipts",
+          "independent_connections_cannot_overwrite_a_pending_obligation",
+          "corrupt_original_receipt_keeps_pending_id_and_fails_closed"
+        ]
+      },
+      "durable_metrics.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "durable_model.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "durable_process_proof.rs": {
+        "children": [
+          "durable_process_proof_tests.rs"
+        ],
+        "test_names": []
+      },
+      "durable_process_proof_tests.rs": {
+        "children": [],
+        "test_names": [
+          "observer_clock_floor_rejects_rollback_without_publishing_time",
+          "durable_owner_shim_preserves_pool_budget_and_rejects_reopen_clock_rollback"
+        ]
+      },
+      "durable_product.rs": {
+        "children": [],
+        "test_names": [
+          "stop_intent_is_idempotent_and_does_not_release_capacity",
+          "principal_lookup_rejects_ambiguous_live_ownership"
+        ]
+      },
+      "durable_receipt.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "durable_revocation.rs": {
+        "children": [
+          "durable_revocation_tests.rs"
+        ],
+        "test_names": []
+      },
+      "durable_revocation_tests.rs": {
+        "children": [],
+        "test_names": [
+          "retries_keep_receipt_while_updating_acknowledgements_and_epochs",
+          "legacy_receipt_upgrade_retains_original_time_and_allows_a_new_epoch",
+          "unrecoverable_legacy_binding_does_not_rewrite_persisted_history"
+        ]
+      },
+      "durable_root_process_proof.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "durable_rows.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "durable_schema.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "durable_store.rs": {
+        "children": [
+          "durable_store_tests.rs",
+          "durable_clock_race_tests.rs"
+        ],
+        "test_names": []
+      },
+      "durable_store_tests.rs": {
+        "children": [
+          "durable_authorized_commit_tests.rs",
+          "capacity_refresh_tests.rs"
+        ],
+        "test_names": [
+          "durable_grant_survives_reopen_and_revoke_releases_capacity",
+          "expiry_and_host_generation_fence_are_durable",
+          "workspace_overlap_and_clock_rollback_fail_closed",
+          "independent_owner_clock_floor_bounds_permit_reads_without_publishing_time"
+        ]
+      },
+      "durable_authorized_commit_tests.rs": {
+        "children": [
+          "durable_replay_binding_tests.rs"
+        ],
+        "test_names": [
+          "caller_cancellation_keeps_each_real_commit_inside_the_original_revoke_mutex",
+          "every_actual_commit_rechecks_owner_time_after_preparation",
+          "revocation_while_waiting_for_sql_writer_denies_every_actual_mutation",
+          "actual_deferred_sqlite_commit_failure_requires_original_operation_readback"
+        ]
+      },
+      "durable_replay_binding_tests.rs": {
+        "children": [],
+        "test_names": [
+          "original_renewal_readback_binds_the_entire_request_after_later_mutation_and_revocation",
+          "original_revoke_readback_survives_grant_retirement_without_accepting_another_scope"
+        ]
+      },
+      "capacity_refresh_tests.rs": {
+        "children": [],
+        "test_names": [
+          "same_boot_pressure_refresh_preserves_live_grants_and_exact_receipts_after_reload",
+          "boot_change_fences_grant_but_never_releases_unconfirmed_execution_occupancy",
+          "actual_local_observer_renews_one_registered_boot_and_rejects_generation_drift",
+          "legacy_mixed_snapshot_generations_recover_once_without_adopting_old_grants",
+          "recent_snapshot_retention_keeps_current_receipt_and_excludes_effect_receipts"
+        ]
+      },
+      "durable_clock_race_tests.rs": {
+        "children": [],
+        "test_names": [
+          "waiting_writer_samples_after_lock_and_preserves_real_rollback_rejection",
+          "observation_ttl_is_revalidated_after_waiting_for_writer_lock",
+          "opening_existing_store_samples_inside_schema_writer_transaction",
+          "concurrent_memory_frontier_advance_resamples_clock_after_cas_race",
+          "workspace_retry_and_reopen_return_the_persisted_creation_time"
+        ]
+      },
+      "durable_workspace.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "error.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "execution_observation.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "lease_model.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "manifest_readonly.rs": {
+        "children": [],
+        "test_names": [
+          "direct_manifest_read_preserves_registry_and_ignores_unrelated_peers",
+          "missing_manifest_does_not_create_a_registry"
+        ]
+      },
+      "model.rs": {
+        "children": [],
+        "test_names": [
+          "windows_canonicalization_may_only_change_the_drive_or_unc_prefix",
+          "windows_workspace_binding_accepts_a_physical_drive_path"
+        ]
+      },
+      "module_catalog.rs": {
+        "children": [],
+        "test_names": [
+          "canonical_catalog_is_bounded_and_acyclic",
+          "forty_first_optional_module_can_be_added_and_removed",
+          "removing_a_dependency_is_not_mistaken_for_safe_optional_removal",
+          "dynamic_manifests_keep_cycle_duplicate_and_resource_checks",
+          "unknown_state_never_falls_back_to_stateless_bootstrap",
+          "every_explicit_state_spelling_remains_readable",
+          "two_modules_cannot_claim_one_domain_even_with_the_same_team_owner"
+        ]
+      },
+      "registry.rs": {
+        "children": [
+          "registry_manifest_cache.rs",
+          "release_digest_cache.rs",
+          "registry_tests.rs",
+          "registry_isolation_tests.rs"
+        ],
+        "test_names": []
+      },
+      "registry_manifest_cache.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "release_digest_cache.rs": {
+        "children": [
+          "release_program_hash.rs",
+          "release_digest_prefix.rs",
+          "release_launch_prepared.rs",
+          "release_read_test_trace.rs",
+          "release_digest_cache_tests.rs"
+        ],
+        "test_names": []
+      },
+      "release_program_hash.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "release_digest_prefix.rs": {
+        "children": [
+          "release_digest_prefix_tests.rs"
+        ],
+        "test_names": []
+      },
+      "release_digest_prefix_tests.rs": {
+        "children": [],
+        "test_names": [
+          "ordinary_prefix_reads_all_bytes_and_keeps_original_domains",
+          "root_prefix_clones_exact_original_hash_without_program_reads",
+          "prefix_finalization_rejects_changed_inode_manifest_and_custody",
+          "committed_prefix_retains_actual_fd_and_rejects_change_before_spawn",
+          "pinned_prefix_survives_bounded_cache_pressure_and_full_reads_remain_valid",
+          "admitted_prefix_after_eviction_reads_original_bytes_instead_of_failing",
+          "ordinary_prefix_commit_rejects_file_manifest_and_permission_mutations"
+        ]
+      },
+      "release_launch_prepared.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "release_read_test_trace.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "release_digest_cache_tests.rs": {
+        "children": [],
+        "test_names": [
+          "ordinary_paths_always_read_program_bytes_without_root_cache_authority",
+          "root_custody_hit_keeps_opened_offset_while_manifest_change_reads_again",
+          "same_length_same_mtime_mutation_and_inode_replacement_require_full_reads",
+          "unsafe_parent_and_hardlink_metadata_cannot_reuse_root_custody_hit",
+          "many_independent_actual_programs_keep_digest_memory_bounded",
+          "deferred_cold_or_changed_identity_reads_no_program_bytes"
+        ]
+      },
+      "registry_tests.rs": {
+        "children": [],
+        "test_names": [
+          "two_agents_reload_with_isolated_paths_and_generations",
+          "stale_generation_is_rejected_without_appending_state",
+          "corrupt_lifecycle_state_fails_closed",
+          "crash_leftovers_are_ignored_but_published_state_reloads",
+          "overlapping_workspace_bindings_are_rejected",
+          "concurrent_open_atomically_migrates_legacy_matrix_private_roots",
+          "workspace_sweep_agrees_with_pairwise_oracle_for_nested_and_sibling_paths",
+          "fresh_agent_roots_satisfy_private_owner_contract",
+          "registered_cognitive_root_opens_with_the_native_private_owner",
+          "opening_private_matrix_roots_preserves_their_metadata",
+          "opening_matrix_roots_tightens_modes_and_clears_special_bits",
+          "fresh_agent_roots_satisfy_private_owner_contract"
+        ]
+      },
+      "registry_isolation_tests.rs": {
+        "children": [],
+        "test_names": [
+          "local_read_ignores_corrupt_peers_but_global_audit_still_rejects_them",
+          "local_read_observes_a_new_generation_without_cached_authority",
+          "local_read_still_rejects_its_own_corrupt_lifecycle_and_missing_manifest",
+          "local_read_rejects_a_symlinked_control_file",
+          "warmed_manifest_reads_observe_changed_bytes_with_the_same_length_and_mtime",
+          "warmed_manifest_reads_revalidate_the_workspace_filesystem",
+          "warmed_manifest_reads_revalidate_private_directory_permissions",
+          "warmed_global_reads_reject_a_new_workspace_overlap"
+        ]
+      },
+      "release.rs": {
+        "children": [
+          "release_publication_macos.rs",
+          "release_launch_catalog.rs",
+          "release_launch_read.rs",
+          "release_copy_tests.rs"
+        ],
+        "test_names": [
+          "catalog_resolves_only_digest_bound_per_agent_allowances",
+          "schema_v2_bundle_binds_both_exact_programs_and_closed_world",
+          "strict_schema_v1_catalog_and_allowance_remain_agentd_only_compatible",
+          "program_mutation_is_detected_and_release_state_survives_reopen",
+          "release_entry_presence_distinguishes_absence_and_retained_objects",
+          "release_entry_presence_preserves_metadata_errors",
+          "real_revocation_is_idempotent_and_remains_denied_after_reopen",
+          "revocation_directory_denies_without_repair_or_deletion",
+          "dangling_revocation_entry_cannot_restore_a_previous_allowance",
+          "looping_revocation_entry_is_denied_without_following_the_target",
+          "dangling_allowance_entry_is_rejected_without_replacing_it"
+        ]
+      },
+      "release_publication_macos.rs": {
+        "children": [],
+        "test_names": [
+          "publication_checks_complete_manifest_before_sealing",
+          "exclusive_publication_preserves_an_occupied_slot_and_seals_only_its_own_directory"
+        ]
+      },
+      "release_launch_catalog.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "release_launch_read.rs": {
+        "children": [
+          "release_launch_read_tests.rs"
+        ],
+        "test_names": []
+      },
+      "release_launch_read_tests.rs": {
+        "children": [
+          "release_launch_admission_tests.rs"
+        ],
+        "test_names": [
+          "prevalidation_and_physical_launch_each_read_all_bytes_without_cross_request_cache",
+          "ordinary_launch_rejects_changed_bytes_after_independent_prevalidation",
+          "owning_launch_fd_rejects_replaced_file_before_context_commit_and_wrong_role",
+          "intermediate_descriptor_uses_owning_read_and_final_resolve_independently_reads_all_bytes",
+          "descriptor_pin_does_not_authorize_revocation_or_another_release",
+          "descriptor_pin_rejects_same_length_mutation_and_changed_parent_namespace",
+          "descriptor_pin_rejects_replaced_program_or_manifest_with_identical_bytes",
+          "prepared_start_captures_no_bytes_and_final_verification_reads_the_original_fd_completely",
+          "prepared_bad_bytes_never_become_a_verified_read",
+          "prepared_start_rejects_same_length_write_or_identical_file_replacement",
+          "prepared_start_rejects_current_revocation_other_release_and_parent_substitution",
+          "prepared_start_rejects_actual_uid_change_before_physical_use"
+        ]
+      },
+      "release_launch_admission_tests.rs": {
+        "children": [],
+        "test_names": [
+          "prepared_and_pinned_readers_reject_all_retained_revocation_entries",
+          "prevalidated_allowance_rejects_existing_dangling_entry_without_replacement"
+        ]
+      },
+      "release_copy_tests.rs": {
+        "children": [],
+        "test_names": [
+          "readonly_source_is_copied_synced_and_preserved_on_duplicate_install",
+          "unsealed_release_root_is_not_admitted_or_replaced_after_reopen",
+          "unsealed_final_name_never_grants_admission_even_after_reopen",
+          "unsealed_release_root_cannot_be_resolved_or_first_allowed_after_reopen"
+        ]
+      },
+      "resource.rs": {
+        "children": [
+          "resource_tests.rs"
+        ],
+        "test_names": []
+      },
+      "resource_tests.rs": {
+        "children": [],
+        "test_names": [
+          "mapping_is_explicit_versioned_and_digest_bound",
+          "optional_axis_compatibility_fails_closed",
+          "checked_arithmetic_preserves_entire_vector"
+        ]
+      },
+      "resource_observation_port.rs": {
+        "children": [],
+        "test_names": []
+      },
+      "allocation_tests.rs": {
+        "children": [],
+        "test_names": [
+          "weighted_allocation_reserves_minimums_and_conserves_capacity",
+          "all_v1_resource_axes_are_bounded_by_their_host_capacity",
+          "input_permutations_produce_the_same_order_and_digests",
+          "discrete_fairness_is_capacity_monotone_and_uses_minimum_normalized_share",
+          "impossible_minimums_fail_atomically",
+          "hostile_identity_binding_and_resource_inputs_are_rejected",
+          "pilot_host_and_request_cardinality_limits_fail_closed",
+          "content_digest_has_independent_golden_and_binds_input_semantics",
+          "maximum_u64_capacity_is_allocated_without_overflow",
+          "result_is_explicitly_local_unverified_and_deny_all"
+        ]
+      }
+    },
+    "unresolved_external_modules": [],
+    "retained_files_outside_lib_closure": [
+      "bin/hepta-fleet-leased.rs"
+    ]
+  },
+  "current_gate_preservation": {
+    "release.rs:#[cfg(test)]\nmod tests {": {
+      "byte_identical": true,
+      "sha256": "595882837ea57d65cf135caf2e47947774f01ce9d124a55a193aff5791950862"
+    },
+    "release.rs:fn release_entry_exists(": {
+      "byte_identical": true,
+      "sha256": "22d75de3f61c257a089606526ece83edcb180358fb947024bc431a9680c8fcd1"
+    },
+    "release.rs:fn write_new_json<": {
+      "byte_identical": true,
+      "sha256": "237e406c99d69f998176a4ff11a8c749671ad395f49dda9321804849572b47ae"
+    },
+    "release.rs:pub fn resolve_release_binding(": {
+      "byte_identical": true,
+      "sha256": "f970b7c54992f32d77402e95dceb3061cc304b20ea1bb57fa9d828ab123f6570"
+    },
+    "registry.rs:pub fn load_agent_for_spawn(": {
+      "byte_identical": true,
+      "sha256": "5e18c937cd1da4bbae2f7e4e35a9d136d390a59ac2402e6160c4628504afb367"
+    },
+    "registry.rs:pub(crate) fn preserve_root_reader_mode(": {
+      "byte_identical": true,
+      "sha256": "0a435b51c2e58f8617b9a24cb2398b89a378d7ba3de74e05747bf85ff99ad1e9"
+    }
+  },
+  "retained_launch_reader_tests_original_prefix_unchanged": true,
+  "candidate_parent": "271b77edd71d7690b4b597a2bffeb387728aadd4",
+  "cargo_and_bazel_lock_generation": "pending coordinated native generation",
+  "sql_blobs": {
+    "codex-rs/hepta-fleet/src/durable_schema.sql": "920ab7793fc5d433e6ecd7593a969620f4decc15",
+    "codex-rs/hepta-fleet/src/durable_execution_schema.sql": "0e6674bd67d2472b0831a071b5f3ef2fb9a855b7"
+  }
+}

@@ -345,6 +345,8 @@ pub use owner_host::DatasetRevocationPublicationReceiptV1;
 pub use owner_host::LearningArtifactOwnerHost;
 #[cfg(target_os = "linux")]
 pub use owner_host::LearningArtifactReadViewV1;
+pub use owner_host::ManifestProvenanceRestorePlanV1;
+pub use owner_host::ManifestProvenanceRestoreReceiptV1;
 pub use owner_host::OriginalArtifactPublicationReadbackErrorV1;
 pub use owner_host::OriginalArtifactPublicationReadbackV1;
 pub use owner_host::OriginalArtifactRegistryDurableV1;

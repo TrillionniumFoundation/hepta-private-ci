@@ -119,6 +119,8 @@ mod original_read_view;
 pub(crate) use durable_withdrawals::DurableWithdrawalFloor;
 #[path = "owner_service_revocation.rs"]
 mod dataset_revocation_service;
+#[path = "owner_service_provenance_restore.rs"]
+mod provenance_restore;
 
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
@@ -282,12 +284,11 @@ impl LearningArtifactOwnerService {
         host.reconcile_readable_acknowledgements()?;
         host.reconcile_readable_dataset_acknowledgements()?;
         let registry = host.recover_current_registry(config.now)?;
-        if complete_provenance {
-            if let Some(current) = host.discover_current_head(config.now)?
-                && (!independently_anchored || current.signed.binding != config.storage_binding)
-            {
-                return Err(LearningArtifactOwnerServiceError::InvalidConfiguration);
-            }
+        if complete_provenance
+            && let Some(current) = host.discover_current_head(config.now)?
+            && (!independently_anchored || current.signed.binding != config.storage_binding)
+        {
+            return Err(LearningArtifactOwnerServiceError::InvalidConfiguration);
         }
         let recovery = host.recovery_required_operations()?;
         let recovery = host.reconcile_retired_operations(

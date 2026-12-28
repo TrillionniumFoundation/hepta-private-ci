@@ -1,0 +1,928 @@
+{
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "snapshot": "0a5496dfed0ce22b8c77bbb53c614002dfc4e9db",
+  "tree": "eb6173642339682a05423a92725429d969467b37",
+  "host": "pocket4",
+  "source_checkout": "/home/alex/hepta-rust-consolidation-9d500bb94167/qa-full-0a549",
+  "job_id": "1a2bad32143-49c7-391e",
+  "script": "qa/rust-consolidation/diagnose_callers_snapshot.py",
+  "execution": {
+    "exit_code": 1,
+    "timed_out": false,
+    "cancelled": false,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 19059,
+    "stderr_bytes": 0
+  },
+  "scope": "Immutable, verified Git blobs through the unchanged original verifier for every boundary; a diagnostic, not the normal filesystem CI proof receipt",
+  "complete_result": {
+    "boundaries": 93,
+    "failures": [
+      {
+        "boundary": "memory_production_writer_open",
+        "error": "memory_production_writer_open: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-memory/src/cognitive_legacy_transition.rs']"
+      },
+      {
+        "boundary": "learning_artifact_verified_current_view",
+        "error": "learning_artifact_verified_current_view: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-intelligence/src/cell_ridge_artifact_owner.rs', 'codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v3.rs']"
+      },
+      {
+        "boundary": "http_provider_effect_adapter",
+        "error": "http_provider_effect_adapter: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-agentd/src/automation_effect_host_pq.rs']"
+      },
+      {
+        "boundary": "authority_lease_verify_use",
+        "error": "authority_lease_verify_use: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-fleet/src/durable_authority_port_v2.rs']"
+      },
+      {
+        "boundary": "authority_lease_dispatch_witness",
+        "error": "authority_lease_dispatch_witness: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-fleet/src/durable_authority_port_v2.rs']"
+      },
+      {
+        "boundary": "learning_original_ledger_dataset_freeze",
+        "error": "learning_original_ledger_dataset_freeze: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-bellman-operator/src/authoritative/dataset_bound.rs', 'codex-rs/hepta-bellman-operator/src/authoritative/terminal_v3.rs', 'codex-rs/hepta-learning-ledger/src/review_host/mod.rs']"
+      },
+      {
+        "boundary": "learning_original_ledger_dataset_records",
+        "error": "learning_original_ledger_dataset_records: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs', 'codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs', 'codex-rs/hepta-agentd/src/shared_ridge_source.rs', 'codex-rs/hepta-bellman-operator/src/authoritative/dataset_bound.rs', 'codex-rs/hepta-bellman-operator/src/authoritative/owner_terminal.rs']"
+      }
+    ],
+    "independent_boundaries": 41,
+    "independent_differences": [
+      {
+        "boundary": "authority_lease_verify_use",
+        "missing": [],
+        "unexpected": [
+          "codex-rs/hepta-fleet/src/durable_authority_port_v2.rs"
+        ]
+      },
+      {
+        "boundary": "authority_lease_dispatch_witness",
+        "missing": [],
+        "unexpected": [
+          "codex-rs/hepta-fleet/src/durable_authority_port_v2.rs"
+        ]
+      }
+    ],
+    "normal_ci_proof_receipt": false,
+    "other_checks": {
+      "privileged_inventory": {
+        "items": [
+          "agentd_production_operation_runtime",
+          "agentd_production_writer_guarded_recovery",
+          "agentd_production_writer_host",
+          "authority_lease_delivery",
+          "authority_lease_delivery_witness",
+          "authority_lease_dispatch_raw",
+          "authority_lease_dispatch_witness",
+          "authority_lease_epoch_advance",
+          "authority_lease_open_state",
+          "authority_lease_prune",
+          "authority_lease_put",
+          "authority_lease_replace_existing",
+          "authority_lease_revoke",
+          "authority_lease_verify_use",
+          "automation_taskflow_provider_effect_bridge",
+          "bao_final_use_consumer",
+          "bao_final_use_host_new",
+          "bao_registered_consumer_new",
+          "bao_registered_final_use_host",
+          "bao_registered_revocation_update",
+          "cell_completed_evaluation_readback",
+          "cell_learning_evaluation_original_readback",
+          "cell_learning_evaluation_receipt_prepare",
+          "cell_q24_model_material_owner_commit",
+          "cell_q24_model_material_owner_create",
+          "cell_q24_model_material_owner_readback",
+          "cell_q24_model_material_owner_recover",
+          "cell_q24_original_dataset_freeze",
+          "cell_q24_original_dataset_recovery_create",
+          "cell_q24_original_dataset_recovery_recover",
+          "cell_q24_original_dataset_recovery_restore",
+          "cell_q24_original_dataset_recovery_retain",
+          "cell_q24_original_dataset_revalidate",
+          "cell_q24_original_source_receipt_attest_dataset",
+          "cell_q24_original_source_receipt_attest_experience",
+          "cell_q24_original_source_receipt_create",
+          "cell_q24_original_source_receipt_readback_dataset",
+          "cell_q24_original_source_receipt_readback_experience",
+          "cell_q24_original_source_receipt_recover",
+          "cell_q24_original_training_batch_binding",
+          "cell_q24_original_training_observation",
+          "circuit_original_source_observer_run_readback",
+          "circuit_original_source_run_readback",
+          "cognitive_production_mutation_capability",
+          "cognitive_store_recovery_guarded_open",
+          "cognitive_store_recovery_open",
+          "final_use_approval_trust",
+          "final_use_approval_verify",
+          "final_use_async_dispatch_fence",
+          "final_use_claim",
+          "final_use_claim_batch_raw",
+          "final_use_claim_raw",
+          "final_use_controlled_claim",
+          "final_use_controlled_open",
+          "final_use_controlled_refresh",
+          "final_use_delivery",
+          "final_use_delivery_raw",
+          "final_use_delivery_witness",
+          "final_use_dispatch",
+          "final_use_dispatch_raw",
+          "final_use_dispatch_witness",
+          "final_use_effect_witness",
+          "final_use_guarded_batch_effect",
+          "final_use_guarded_effect",
+          "final_use_open_state",
+          "final_use_open_state_with_issuer_keys",
+          "final_use_revocation_convergence_trust",
+          "final_use_revocation_convergence_verify",
+          "final_use_revocation_feed_apply",
+          "final_use_revocation_feed_open_authority",
+          "final_use_revocation_feed_refresh_authority",
+          "final_use_revocation_feed_trust",
+          "final_use_revocation_update",
+          "http_provider_effect_adapter",
+          "learning_artifact_owner_bootstrap",
+          "learning_artifact_owner_restart",
+          "learning_artifact_verified_current_view",
+          "learning_evidence_original_owner_constructor",
+          "learning_evidence_original_owner_readback",
+          "learning_original_evaluation_key",
+          "learning_original_evaluation_receipt_attest",
+          "learning_original_evaluation_receipt_create",
+          "learning_original_evaluation_receipt_readback",
+          "learning_original_evaluation_receipt_recover",
+          "learning_original_ledger_dataset_freeze",
+          "learning_original_ledger_dataset_records",
+          "learning_original_training_stage_source_attestation",
+          "learning_original_training_stage_source_execute",
+          "learning_original_training_stage_source_readback",
+          "memory_production_writer_open",
+          "provider_effect_coordinator",
+          "root_learning_original_stage_assembly",
+          "supervisor_authorized_boot"
+        ],
+        "status": "PASS"
+      },
+      "protected_files": {
+        "error": "codex-rs/hepta-agentd/src/state.rs:fn start_canonical_intelligence(: required code order missing: ['let custody = physical_custody.or(invocation_custody)', 'deadline.min(invocation_context.deadline())', '.run_retained_owner_work_until(deadline, move ||', 'custody.state.finish_canonical_semantic_owner_work(', 'custody.state.finish_registered_software_owner_work(', 'drop(custody)']",
+        "status": "FAIL"
+      }
+    },
+    "passed_boundaries": [
+      "supervisor_authorized_boot",
+      "cognitive_store_recovery_open",
+      "cognitive_production_mutation_capability",
+      "agentd_production_writer_host",
+      "agentd_production_operation_runtime",
+      "learning_artifact_owner_bootstrap",
+      "learning_artifact_owner_restart",
+      "provider_effect_coordinator",
+      "final_use_open_state",
+      "final_use_open_state_with_issuer_keys",
+      "final_use_claim",
+      "final_use_controlled_open",
+      "final_use_delivery",
+      "final_use_delivery_witness",
+      "final_use_dispatch",
+      "final_use_dispatch_witness",
+      "final_use_dispatch_raw",
+      "final_use_approval_trust",
+      "final_use_approval_verify",
+      "final_use_revocation_feed_trust",
+      "final_use_revocation_feed_open_authority",
+      "final_use_revocation_feed_refresh_authority",
+      "final_use_revocation_feed_apply",
+      "final_use_revocation_convergence_trust",
+      "final_use_revocation_convergence_verify",
+      "bao_final_use_consumer",
+      "bao_registered_consumer_new",
+      "bao_final_use_host_new",
+      "bao_registered_revocation_update",
+      "bao_registered_final_use_host",
+      "authority_lease_open_state",
+      "authority_lease_put",
+      "authority_lease_replace_existing",
+      "authority_lease_revoke",
+      "authority_lease_prune",
+      "authority_lease_epoch_advance",
+      "authority_lease_delivery",
+      "authority_lease_delivery_witness",
+      "cognitive_store_recovery_guarded_open",
+      "agentd_production_writer_guarded_recovery",
+      "automation_taskflow_provider_effect_bridge",
+      "final_use_guarded_effect",
+      "cell_learning_evaluation_receipt_prepare",
+      "learning_original_evaluation_key",
+      "cell_learning_evaluation_original_readback",
+      "learning_evidence_original_owner_constructor",
+      "root_learning_original_stage_assembly",
+      "final_use_guarded_batch_effect",
+      "final_use_effect_witness",
+      "final_use_claim_raw",
+      "final_use_controlled_claim",
+      "final_use_controlled_refresh",
+      "final_use_delivery_raw",
+      "final_use_revocation_update",
+      "authority_lease_dispatch_raw",
+      "final_use_async_dispatch_fence",
+      "cell_q24_model_material_owner_create",
+      "cell_q24_model_material_owner_recover",
+      "cell_q24_model_material_owner_commit",
+      "cell_q24_model_material_owner_readback",
+      "cell_q24_original_training_observation",
+      "learning_evidence_original_owner_readback",
+      "cell_completed_evaluation_readback",
+      "learning_original_evaluation_receipt_create",
+      "learning_original_evaluation_receipt_recover",
+      "learning_original_evaluation_receipt_attest",
+      "learning_original_evaluation_receipt_readback",
+      "cell_q24_original_dataset_freeze",
+      "cell_q24_original_dataset_revalidate",
+      "cell_q24_original_training_batch_binding",
+      "learning_original_training_stage_source_execute",
+      "learning_original_training_stage_source_readback",
+      "learning_original_training_stage_source_attestation",
+      "circuit_original_source_run_readback",
+      "circuit_original_source_observer_run_readback",
+      "cell_q24_original_dataset_recovery_create",
+      "cell_q24_original_dataset_recovery_recover",
+      "cell_q24_original_dataset_recovery_retain",
+      "cell_q24_original_dataset_recovery_restore",
+      "cell_q24_original_source_receipt_create",
+      "cell_q24_original_source_receipt_recover",
+      "cell_q24_original_source_receipt_attest_experience",
+      "cell_q24_original_source_receipt_readback_experience",
+      "cell_q24_original_source_receipt_attest_dataset",
+      "cell_q24_original_source_receipt_readback_dataset",
+      "final_use_claim_batch_raw"
+    ],
+    "phase": "complete",
+    "revision": "0a5496dfed0ce22b8c77bbb53c614002dfc4e9db",
+    "skipped_typed_boundaries": [],
+    "tracked_rust": 12858
+  },
+  "events": [
+    {
+      "immutable_blobs_verified": true,
+      "phase": "snapshot",
+      "revision": "0a5496dfed0ce22b8c77bbb53c614002dfc4e9db",
+      "tracked_rust": 12858
+    },
+    {
+      "boundary": "supervisor_authorized_boot",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "memory_production_writer_open",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "memory_production_writer_open",
+      "error": "memory_production_writer_open: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-memory/src/cognitive_legacy_transition.rs']",
+      "phase": "boundary_failure"
+    },
+    {
+      "boundary": "cognitive_store_recovery_open",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cognitive_production_mutation_capability",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "agentd_production_writer_host",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "agentd_production_operation_runtime",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_artifact_owner_bootstrap",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_artifact_owner_restart",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_artifact_verified_current_view",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_artifact_verified_current_view",
+      "error": "learning_artifact_verified_current_view: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-intelligence/src/cell_ridge_artifact_owner.rs', 'codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v3.rs']",
+      "phase": "boundary_failure"
+    },
+    {
+      "boundary": "provider_effect_coordinator",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "http_provider_effect_adapter",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "http_provider_effect_adapter",
+      "error": "http_provider_effect_adapter: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-agentd/src/automation_effect_host_pq.rs']",
+      "phase": "boundary_failure"
+    },
+    {
+      "boundary": "final_use_open_state",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_open_state_with_issuer_keys",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_claim",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_controlled_open",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_delivery",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_delivery_witness",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_dispatch",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_dispatch_witness",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_dispatch_raw",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_approval_trust",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_approval_verify",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_revocation_feed_trust",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_revocation_feed_open_authority",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_revocation_feed_refresh_authority",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_revocation_feed_apply",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_revocation_convergence_trust",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_revocation_convergence_verify",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "bao_final_use_consumer",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "bao_registered_consumer_new",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "bao_final_use_host_new",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "bao_registered_revocation_update",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "bao_registered_final_use_host",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "authority_lease_open_state",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "authority_lease_put",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "authority_lease_replace_existing",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "authority_lease_revoke",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "authority_lease_prune",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "authority_lease_epoch_advance",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "authority_lease_verify_use",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "authority_lease_verify_use",
+      "error": "authority_lease_verify_use: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-fleet/src/durable_authority_port_v2.rs']",
+      "phase": "boundary_failure"
+    },
+    {
+      "boundary": "authority_lease_delivery",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "authority_lease_delivery_witness",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "authority_lease_dispatch_witness",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "authority_lease_dispatch_witness",
+      "error": "authority_lease_dispatch_witness: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-fleet/src/durable_authority_port_v2.rs']",
+      "phase": "boundary_failure"
+    },
+    {
+      "boundary": "cognitive_store_recovery_guarded_open",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "agentd_production_writer_guarded_recovery",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "automation_taskflow_provider_effect_bridge",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_guarded_effect",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_learning_evaluation_receipt_prepare",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_original_evaluation_key",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_learning_evaluation_original_readback",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_evidence_original_owner_constructor",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "root_learning_original_stage_assembly",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_guarded_batch_effect",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_effect_witness",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_claim_raw",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_controlled_claim",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_controlled_refresh",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_delivery_raw",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_revocation_update",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "authority_lease_dispatch_raw",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_async_dispatch_fence",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_model_material_owner_create",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_model_material_owner_recover",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_model_material_owner_commit",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_model_material_owner_readback",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_training_observation",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_evidence_original_owner_readback",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_completed_evaluation_readback",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_original_evaluation_receipt_create",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_original_evaluation_receipt_recover",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_original_evaluation_receipt_attest",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_original_evaluation_receipt_readback",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_dataset_freeze",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_dataset_revalidate",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_training_batch_binding",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_original_training_stage_source_execute",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_original_training_stage_source_readback",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_original_training_stage_source_attestation",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_original_ledger_dataset_freeze",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_original_ledger_dataset_freeze",
+      "error": "learning_original_ledger_dataset_freeze: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-bellman-operator/src/authoritative/dataset_bound.rs', 'codex-rs/hepta-bellman-operator/src/authoritative/terminal_v3.rs', 'codex-rs/hepta-learning-ledger/src/review_host/mod.rs']",
+      "phase": "boundary_failure"
+    },
+    {
+      "boundary": "learning_original_ledger_dataset_records",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "learning_original_ledger_dataset_records",
+      "error": "learning_original_ledger_dataset_records: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs', 'codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs', 'codex-rs/hepta-agentd/src/shared_ridge_source.rs', 'codex-rs/hepta-bellman-operator/src/authoritative/dataset_bound.rs', 'codex-rs/hepta-bellman-operator/src/authoritative/owner_terminal.rs']",
+      "phase": "boundary_failure"
+    },
+    {
+      "boundary": "circuit_original_source_run_readback",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "circuit_original_source_observer_run_readback",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_dataset_recovery_create",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_dataset_recovery_recover",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_dataset_recovery_retain",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_dataset_recovery_restore",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_source_receipt_create",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_source_receipt_recover",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_source_receipt_attest_experience",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_source_receipt_readback_experience",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_source_receipt_attest_dataset",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "cell_q24_original_source_receipt_readback_dataset",
+      "phase": "boundary_start"
+    },
+    {
+      "boundary": "final_use_claim_batch_raw",
+      "phase": "boundary_start"
+    },
+    {
+      "boundaries": 93,
+      "failures": [
+        {
+          "boundary": "memory_production_writer_open",
+          "error": "memory_production_writer_open: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-memory/src/cognitive_legacy_transition.rs']"
+        },
+        {
+          "boundary": "learning_artifact_verified_current_view",
+          "error": "learning_artifact_verified_current_view: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-intelligence/src/cell_ridge_artifact_owner.rs', 'codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v3.rs']"
+        },
+        {
+          "boundary": "http_provider_effect_adapter",
+          "error": "http_provider_effect_adapter: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-agentd/src/automation_effect_host_pq.rs']"
+        },
+        {
+          "boundary": "authority_lease_verify_use",
+          "error": "authority_lease_verify_use: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-fleet/src/durable_authority_port_v2.rs']"
+        },
+        {
+          "boundary": "authority_lease_dispatch_witness",
+          "error": "authority_lease_dispatch_witness: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-fleet/src/durable_authority_port_v2.rs']"
+        },
+        {
+          "boundary": "learning_original_ledger_dataset_freeze",
+          "error": "learning_original_ledger_dataset_freeze: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-bellman-operator/src/authoritative/dataset_bound.rs', 'codex-rs/hepta-bellman-operator/src/authoritative/terminal_v3.rs', 'codex-rs/hepta-learning-ledger/src/review_host/mod.rs']"
+        },
+        {
+          "boundary": "learning_original_ledger_dataset_records",
+          "error": "learning_original_ledger_dataset_records: caller set mismatch; missing=[], unexpected=['codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs', 'codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs', 'codex-rs/hepta-agentd/src/shared_ridge_source.rs', 'codex-rs/hepta-bellman-operator/src/authoritative/dataset_bound.rs', 'codex-rs/hepta-bellman-operator/src/authoritative/owner_terminal.rs']"
+        }
+      ],
+      "independent_boundaries": 41,
+      "independent_differences": [
+        {
+          "boundary": "authority_lease_verify_use",
+          "missing": [],
+          "unexpected": [
+            "codex-rs/hepta-fleet/src/durable_authority_port_v2.rs"
+          ]
+        },
+        {
+          "boundary": "authority_lease_dispatch_witness",
+          "missing": [],
+          "unexpected": [
+            "codex-rs/hepta-fleet/src/durable_authority_port_v2.rs"
+          ]
+        }
+      ],
+      "normal_ci_proof_receipt": false,
+      "other_checks": {
+        "privileged_inventory": {
+          "items": [
+            "agentd_production_operation_runtime",
+            "agentd_production_writer_guarded_recovery",
+            "agentd_production_writer_host",
+            "authority_lease_delivery",
+            "authority_lease_delivery_witness",
+            "authority_lease_dispatch_raw",
+            "authority_lease_dispatch_witness",
+            "authority_lease_epoch_advance",
+            "authority_lease_open_state",
+            "authority_lease_prune",
+            "authority_lease_put",
+            "authority_lease_replace_existing",
+            "authority_lease_revoke",
+            "authority_lease_verify_use",
+            "automation_taskflow_provider_effect_bridge",
+            "bao_final_use_consumer",
+            "bao_final_use_host_new",
+            "bao_registered_consumer_new",
+            "bao_registered_final_use_host",
+            "bao_registered_revocation_update",
+            "cell_completed_evaluation_readback",
+            "cell_learning_evaluation_original_readback",
+            "cell_learning_evaluation_receipt_prepare",
+            "cell_q24_model_material_owner_commit",
+            "cell_q24_model_material_owner_create",
+            "cell_q24_model_material_owner_readback",
+            "cell_q24_model_material_owner_recover",
+            "cell_q24_original_dataset_freeze",
+            "cell_q24_original_dataset_recovery_create",
+            "cell_q24_original_dataset_recovery_recover",
+            "cell_q24_original_dataset_recovery_restore",
+            "cell_q24_original_dataset_recovery_retain",
+            "cell_q24_original_dataset_revalidate",
+            "cell_q24_original_source_receipt_attest_dataset",
+            "cell_q24_original_source_receipt_attest_experience",
+            "cell_q24_original_source_receipt_create",
+            "cell_q24_original_source_receipt_readback_dataset",
+            "cell_q24_original_source_receipt_readback_experience",
+            "cell_q24_original_source_receipt_recover",
+            "cell_q24_original_training_batch_binding",
+            "cell_q24_original_training_observation",
+            "circuit_original_source_observer_run_readback",
+            "circuit_original_source_run_readback",
+            "cognitive_production_mutation_capability",
+            "cognitive_store_recovery_guarded_open",
+            "cognitive_store_recovery_open",
+            "final_use_approval_trust",
+            "final_use_approval_verify",
+            "final_use_async_dispatch_fence",
+            "final_use_claim",
+            "final_use_claim_batch_raw",
+            "final_use_claim_raw",
+            "final_use_controlled_claim",
+            "final_use_controlled_open",
+            "final_use_controlled_refresh",
+            "final_use_delivery",
+            "final_use_delivery_raw",
+            "final_use_delivery_witness",
+            "final_use_dispatch",
+            "final_use_dispatch_raw",
+            "final_use_dispatch_witness",
+            "final_use_effect_witness",
+            "final_use_guarded_batch_effect",
+            "final_use_guarded_effect",
+            "final_use_open_state",
+            "final_use_open_state_with_issuer_keys",
+            "final_use_revocation_convergence_trust",
+            "final_use_revocation_convergence_verify",
+            "final_use_revocation_feed_apply",
+            "final_use_revocation_feed_open_authority",
+            "final_use_revocation_feed_refresh_authority",
+            "final_use_revocation_feed_trust",
+            "final_use_revocation_update",
+            "http_provider_effect_adapter",
+            "learning_artifact_owner_bootstrap",
+            "learning_artifact_owner_restart",
+            "learning_artifact_verified_current_view",
+            "learning_evidence_original_owner_constructor",
+            "learning_evidence_original_owner_readback",
+            "learning_original_evaluation_key",
+            "learning_original_evaluation_receipt_attest",
+            "learning_original_evaluation_receipt_create",
+            "learning_original_evaluation_receipt_readback",
+            "learning_original_evaluation_receipt_recover",
+            "learning_original_ledger_dataset_freeze",
+            "learning_original_ledger_dataset_records",
+            "learning_original_training_stage_source_attestation",
+            "learning_original_training_stage_source_execute",
+            "learning_original_training_stage_source_readback",
+            "memory_production_writer_open",
+            "provider_effect_coordinator",
+            "root_learning_original_stage_assembly",
+            "supervisor_authorized_boot"
+          ],
+          "status": "PASS"
+        },
+        "protected_files": {
+          "error": "codex-rs/hepta-agentd/src/state.rs:fn start_canonical_intelligence(: required code order missing: ['let custody = physical_custody.or(invocation_custody)', 'deadline.min(invocation_context.deadline())', '.run_retained_owner_work_until(deadline, move ||', 'custody.state.finish_canonical_semantic_owner_work(', 'custody.state.finish_registered_software_owner_work(', 'drop(custody)']",
+          "status": "FAIL"
+        }
+      },
+      "passed_boundaries": [
+        "supervisor_authorized_boot",
+        "cognitive_store_recovery_open",
+        "cognitive_production_mutation_capability",
+        "agentd_production_writer_host",
+        "agentd_production_operation_runtime",
+        "learning_artifact_owner_bootstrap",
+        "learning_artifact_owner_restart",
+        "provider_effect_coordinator",
+        "final_use_open_state",
+        "final_use_open_state_with_issuer_keys",
+        "final_use_claim",
+        "final_use_controlled_open",
+        "final_use_delivery",
+        "final_use_delivery_witness",
+        "final_use_dispatch",
+        "final_use_dispatch_witness",
+        "final_use_dispatch_raw",
+        "final_use_approval_trust",
+        "final_use_approval_verify",
+        "final_use_revocation_feed_trust",
+        "final_use_revocation_feed_open_authority",
+        "final_use_revocation_feed_refresh_authority",
+        "final_use_revocation_feed_apply",
+        "final_use_revocation_convergence_trust",
+        "final_use_revocation_convergence_verify",
+        "bao_final_use_consumer",
+        "bao_registered_consumer_new",
+        "bao_final_use_host_new",
+        "bao_registered_revocation_update",
+        "bao_registered_final_use_host",
+        "authority_lease_open_state",
+        "authority_lease_put",
+        "authority_lease_replace_existing",
+        "authority_lease_revoke",
+        "authority_lease_prune",
+        "authority_lease_epoch_advance",
+        "authority_lease_delivery",
+        "authority_lease_delivery_witness",
+        "cognitive_store_recovery_guarded_open",
+        "agentd_production_writer_guarded_recovery",
+        "automation_taskflow_provider_effect_bridge",
+        "final_use_guarded_effect",
+        "cell_learning_evaluation_receipt_prepare",
+        "learning_original_evaluation_key",
+        "cell_learning_evaluation_original_readback",
+        "learning_evidence_original_owner_constructor",
+        "root_learning_original_stage_assembly",
+        "final_use_guarded_batch_effect",
+        "final_use_effect_witness",
+        "final_use_claim_raw",
+        "final_use_controlled_claim",
+        "final_use_controlled_refresh",
+        "final_use_delivery_raw",
+        "final_use_revocation_update",
+        "authority_lease_dispatch_raw",
+        "final_use_async_dispatch_fence",
+        "cell_q24_model_material_owner_create",
+        "cell_q24_model_material_owner_recover",
+        "cell_q24_model_material_owner_commit",
+        "cell_q24_model_material_owner_readback",
+        "cell_q24_original_training_observation",
+        "learning_evidence_original_owner_readback",
+        "cell_completed_evaluation_readback",
+        "learning_original_evaluation_receipt_create",
+        "learning_original_evaluation_receipt_recover",
+        "learning_original_evaluation_receipt_attest",
+        "learning_original_evaluation_receipt_readback",
+        "cell_q24_original_dataset_freeze",
+        "cell_q24_original_dataset_revalidate",
+        "cell_q24_original_training_batch_binding",
+        "learning_original_training_stage_source_execute",
+        "learning_original_training_stage_source_readback",
+        "learning_original_training_stage_source_attestation",
+        "circuit_original_source_run_readback",
+        "circuit_original_source_observer_run_readback",
+        "cell_q24_original_dataset_recovery_create",
+        "cell_q24_original_dataset_recovery_recover",
+        "cell_q24_original_dataset_recovery_retain",
+        "cell_q24_original_dataset_recovery_restore",
+        "cell_q24_original_source_receipt_create",
+        "cell_q24_original_source_receipt_recover",
+        "cell_q24_original_source_receipt_attest_experience",
+        "cell_q24_original_source_receipt_readback_experience",
+        "cell_q24_original_source_receipt_attest_dataset",
+        "cell_q24_original_source_receipt_readback_dataset",
+        "final_use_claim_batch_raw"
+      ],
+      "phase": "complete",
+      "revision": "0a5496dfed0ce22b8c77bbb53c614002dfc4e9db",
+      "skipped_typed_boundaries": [],
+      "tracked_rust": 12858
+    }
+  ]
+}
