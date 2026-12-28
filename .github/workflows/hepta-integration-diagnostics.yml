@@ -47,17 +47,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest discover -s scripts -p 'test_hepta_integration_feedback.py' -v
-          python3 -m unittest discover -s scripts -p 'test_hepta_preflight_logging.py' -v
-          python3 -m unittest discover -s scripts -p 'test_hepta_workspace*.py' -v
-          python3 -m unittest discover -s scripts -p 'test_hepta_implementation*.py' -v
+          python3 -m unittest discover -s scripts -p 'test_hepta_integration_feedback.py' -v > "$RUNNER_TEMP/hepta-source-preflight/integration-tests.log" 2>&1
+          python3 -m unittest discover -s scripts -p 'test_hepta_preflight_logging.py' -v > "$RUNNER_TEMP/hepta-source-preflight/logging-tests.log" 2>&1
+          python3 -m unittest discover -s scripts -p 'test_hepta_public_diagnostic_summary.py' -v > "$RUNNER_TEMP/hepta-source-preflight/public-summary-tests.log" 2>&1
+          python3 -m unittest discover -s scripts -p 'test_hepta_workspace*.py' -v > "$RUNNER_TEMP/hepta-source-preflight/workspace-tests.log" 2>&1
+          python3 -m unittest discover -s scripts -p 'test_hepta_implementation*.py' -v > "$RUNNER_TEMP/hepta-source-preflight/implementation-tests.log" 2>&1
       - name: Check structural workspace before native work
         id: manifest
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/hepta_workspace.py 2>&1 | tee "$RUNNER_TEMP/hepta-source-preflight/workspace-preflight.log"
+          python3 scripts/hepta_workspace.py > "$RUNNER_TEMP/hepta-source-preflight/workspace-preflight.log" 2>&1
       - uses: dtolnay/rust-toolchain@e081816240890017053eacbb1bdf337761dc5582
         if: ${{ !cancelled() && steps.manifest.outcome == 'success' }}
       - name: Resolve the exact checkout without updating the lockfile
@@ -74,7 +75,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cargo fmt --check -p codex-hepta-contracts 2>&1 | tee "$RUNNER_TEMP/hepta-source-preflight/contracts-format.log"
+          cargo fmt --check -p codex-hepta-contracts > "$RUNNER_TEMP/hepta-source-preflight/contracts-format.log" 2>&1
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         id: native-tools
         if: ${{ !cancelled() && steps.metadata.outcome == 'success' }}
@@ -86,43 +87,55 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cargo check --locked --lib -p codex-hepta-contracts -p codex-hepta-operations -p codex-hepta-automation 2>&1 | tee "$RUNNER_TEMP/hepta-source-preflight/cargo-check.log"
+          cargo check --locked --lib -p codex-hepta-contracts -p codex-hepta-operations -p codex-hepta-automation > "$RUNNER_TEMP/hepta-source-preflight/cargo-check.log" 2>&1
       - name: Execute contract unit tests
         if: ${{ !cancelled() && steps.native-tools.outcome == 'success' }}
         working-directory: codex-rs
         shell: bash
         run: |
           set -euo pipefail
-          just test --locked --lib -p codex-hepta-contracts 2>&1 | tee "$RUNNER_TEMP/hepta-source-preflight/contracts-tests.log"
+          just test --locked --lib -p codex-hepta-contracts > "$RUNNER_TEMP/hepta-source-preflight/contracts-tests.log" 2>&1
       - name: Execute timer retirement and operation-owner regressions
         if: ${{ !cancelled() && steps.native-tools.outcome == 'success' }}
         working-directory: codex-rs
         shell: bash
         run: |
           set -euo pipefail
-          just test --locked -p codex-hepta-automation --test retirement_recovery --test operation_timer_fence --test kernel_operations_destination 2>&1 | tee "$RUNNER_TEMP/hepta-source-preflight/timer-tests.log"
+          just test --locked -p codex-hepta-automation --test retirement_recovery --test operation_timer_fence --test kernel_operations_destination > "$RUNNER_TEMP/hepta-source-preflight/timer-tests.log" 2>&1
       - name: Lint the durable authority without weakening warnings
         if: ${{ !cancelled() && steps.metadata.outcome == 'success' }}
         working-directory: codex-rs
         shell: bash
         run: |
           set -euo pipefail
-          cargo clippy --locked -p codex-hepta-contracts --lib --tests -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type 2>&1 | tee "$RUNNER_TEMP/hepta-source-preflight/contracts-clippy.log"
+          cargo clippy --locked -p codex-hepta-contracts --lib --tests -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type > "$RUNNER_TEMP/hepta-source-preflight/contracts-clippy.log" 2>&1
       - name: Verify no tracked source was changed
         if: ${{ always() && !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
           test "$(git --no-replace-objects rev-parse HEAD)" = "$SOURCE_SHA"
-          git diff --exit-code
-          git diff --cached --exit-code
-      - name: Retain source diagnostic output
-        if: ${{ always() }}
+          git diff --exit-code > "$RUNNER_TEMP/hepta-source-preflight/source-diff.log" 2>&1
+          git diff --cached --exit-code > "$RUNNER_TEMP/hepta-source-preflight/staged-diff.log" 2>&1
+      - name: Stage public diagnostic summary
+        id: public-summary
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        env:
+          PUBLIC_SOURCE: ${{ github.sha }}
+          PUBLIC_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_public_diagnostic_summary.py --kind integration-preflight \
+            --source "$PUBLIC_SOURCE" --status "$PUBLIC_STATUS" \
+            --raw "$RUNNER_TEMP/hepta-source-preflight" --output "$RUNNER_TEMP/hepta-public-integration-preflight/summary.json"
+      - name: Retain public diagnostic summary only
+        if: ${{ always() && !cancelled() && steps.public-summary.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hepta-integration-preflight-${{ github.sha }}
-          path: ${{ runner.temp }}/hepta-source-preflight/
-          if-no-files-found: warn
+          name: hepta-integration-preflight-public-summary-v1-${{ github.sha }}
+          path: ${{ runner.temp }}/hepta-public-integration-preflight/summary.json
+          if-no-files-found: error
           retention-days: 7
 
   merge-diagnostics:
@@ -144,12 +157,25 @@ jobs:
           TARGET_SHA="$(git --no-replace-objects rev-parse 'refs/remotes/origin/main^{commit}')"
           python3 scripts/hepta_integration_diagnostics.py \
             --source "$SOURCE_SHA" --target "$TARGET_SHA" \
-            --output "$RUNNER_TEMP/hepta-integration" --archives
-      - name: Retain conflicts even when integration fails
-        if: ${{ always() }}
+            --output "$RUNNER_TEMP/hepta-integration" --archives \
+            > "$RUNNER_TEMP/hepta-integration-stdout.log" 2> "$RUNNER_TEMP/hepta-integration-stderr.log"
+      - name: Stage public diagnostic summary
+        id: public-summary
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        env:
+          PUBLIC_SOURCE: ${{ github.sha }}
+          PUBLIC_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_public_diagnostic_summary.py --kind integration-conflict \
+            --source "$PUBLIC_SOURCE" --status "$PUBLIC_STATUS" \
+            --raw "$RUNNER_TEMP/hepta-integration" --output "$RUNNER_TEMP/hepta-public-integration-conflict/summary.json"
+      - name: Retain public diagnostic summary only
+        if: ${{ always() && !cancelled() && steps.public-summary.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hepta-integration-inputs-${{ github.sha }}
-          path: ${{ runner.temp }}/hepta-integration/
-          if-no-files-found: warn
+          name: hepta-integration-inputs-public-summary-v1-${{ github.sha }}
+          path: ${{ runner.temp }}/hepta-public-integration-conflict/summary.json
+          if-no-files-found: error
           retention-days: 7
