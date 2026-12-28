@@ -98,3 +98,33 @@ excluding metadata and filesystem overhead. No cache is assumed. No check
 of the other frames or availability in the future follows from one successful
 read. Reusing the same snapshot across threads requires immutable storage.
 Separate snapshots in a test do not provide a production rollout mechanism.
+
+## Optional small-window index
+
+Use this only when the host can independently supply an approved catalog pin
+tied to the original inventory and packed layout. The trusted producer calls
+export_windows on a complete PackedSnapshot. This reads and verifies every NPY
+frame once. The resulting binary catalog begins with an identifier followed
+by the raw 32-byte manifest and layout digests. The body lists SHA-256 digests
+of contiguous 16 KiB windows within each frame's float32 payload in manifest
+order. Exclude the 128-byte NPY headers, restart at every frame, and leave
+the last window short. The size is 93 plus 32 times the number of windows.
+Catalog size is bounded at 32 MiB. Budget this file separately from any transfer
+plan. Its bytes do not replace the full original manifest or the BEP52 mapping.
+
+```python
+from window_index import WindowSnapshot
+view = WindowSnapshot(directory, manifest_digest, width, layout_digest,
+                      catalog_bytes, approved_catalog_digest)
+values, receipt = view.read_slice(tensor_name, first_scalar, scalar_count)
+```
+
+The indexed reader hashes each intersecting window before returning values.
+This checks the requested interval against the approved catalog only. It
+does not attest to the header, the rest of the stored frame or any other
+location. Use the full verifier for original inventory acceptance. A self-made
+index and its local digest are appropriate for functional comparison only.
+An actual network with larger transfer pieces can require more bytes.
+
+Run all local examples with the previously built HCSN_READBACK and
+`python3 -B -m unittest discover -s "$d" -v` from the repository root.

@@ -72,11 +72,14 @@ class PackedSnapshot:
             for t in manifest["tensors"]
         }
 
-    def _frame(self, span):
+    def _pack_path(self, span):
         path = self._root / f"pack_{span.pack:08}.bin"
         require(not path.is_symlink() and path.is_file(), "pack unavailable")
-        with path.open("rb") as handle:
-            require(handle.seek(0, 2) == self._sizes[span.pack], "pack size")
+        require(path.stat().st_size == self._sizes[span.pack], "pack size")
+        return path
+
+    def _frame(self, span):
+        with self._pack_path(span).open("rb") as handle:
             handle.seek(span.byte_offset)
             data = handle.read(span.file_bytes)
         require(len(data) == span.file_bytes and sha256(data).hexdigest() == span.digest,
@@ -88,6 +91,9 @@ class PackedSnapshot:
         require(bool(np.all(np.isfinite(values))) and int(np.count_nonzero(values)) == span.nonzero,
                 "finite scalar counts")
         return values
+
+    def _interval(self, span, lo, hi):
+        return self._frame(span)[lo:hi], span.file_bytes
 
     def read_slice(self, name, start, count):
         require(type(start) is int and type(count) is int and start >= 0 and 0 <= count <= 1 << 24,
@@ -103,10 +109,12 @@ class PackedSnapshot:
             hi = min(end, span.offset + span.count)
             if lo < hi:
                 require(start + got == lo, "contiguous slice")
-                result[got:got+hi-lo] = self._frame(span)[lo-span.offset:hi-span.offset]
+                view, byte_count = self._interval(span, lo-span.offset, hi-span.offset)
+                result[got:got+hi-lo] = view
+                del view
                 got += hi-lo
                 touched += 1
-                physical += span.file_bytes
+                physical += byte_count
         require(got == count, "coverage")
         return result, SliceReceipt(self._manifest_pin, self._layout_pin, owner, touched,
                                     physical, result.nbytes)
