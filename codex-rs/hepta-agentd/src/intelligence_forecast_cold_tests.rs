@@ -1,5 +1,6 @@
 //! A separate test process consumes only previously published trial files.
 use super::*;
+use pretty_assertions::assert_eq;
 use std::io::Write;
 
 fn identity(val: &serde_json::Value) -> Digest32 {

@@ -453,6 +453,7 @@ mod native_port;
 #[cfg(target_os = "linux")]
 mod qualification {
     use super::*;
+    use pretty_assertions::assert_eq;
     use std::io::Write;
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
