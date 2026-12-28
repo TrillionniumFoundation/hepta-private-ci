@@ -251,10 +251,11 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
     let observed = responses::mount_sse_sequence(&provider, replies.into()).await;
 
     let outcome: TestResult<()> = async {
-        let root = tempfile::tempdir()?;
+        let temporary = tempfile::tempdir()?;
+        let root = temporary.path().canonicalize()?;
         let source_id = AgentId::parse("00000000-0000-4000-8000-000000000031")
             .map_err(|error| error.to_string())?;
-        let layout = codex_hepta_paths::HeptaFleetRoot::parse(root.path().join("source-fleet"))?
+        let layout = codex_hepta_paths::HeptaFleetRoot::parse(root.join("source-fleet"))?
             .layout()
             .agent(&source_id);
         let access = memory::CognitiveAccess::agent_private(source_id);
@@ -427,7 +428,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         )?;
         let verified = policy.verify(&ticket, &head, OWNER_TIME)?;
         let selection_digest = verified.selection_digest();
-        persist_ticket(root.path(), &ticket)?;
+        persist_ticket(&root, &ticket)?;
         drop(test_key);
         let (snapshot, payload) = files.files(&owner, artifact);
         let selected = art::load_selected_candidate(snapshot, payload, verified)?;
@@ -450,7 +451,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         let (_, before) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
         assert!(before.ready && !before.fenced);
         let (authorizer, issuer) = effect::start(
-            &root.path().join("effect"),
+            &root.join("effect"),
             agent.agent_id.to_string(),
             /*expected_claims*/ 2,
         )
@@ -467,7 +468,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             .with_turn_start_authorizer(authorizer.clone()))
         };
         let first_driver = make_driver(1)?;
-        let journal = root.path().join("ordinary.journal");
+        let journal = root.join("ordinary.journal");
         let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
         let first = input
             .submit(FIRST, &first_driver, &mut control)
@@ -541,7 +542,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         // fetch its own signed ticket, verified CURRENT, Replay and model bytes.
         let floor = &publish.signed_current_head;
         let probe = reopen::Probe {
-            root: root.path().to_path_buf(),
+            root: root.clone(),
             owner: files.config.root.clone(),
             workspace: agent.workspace.clone(),
             consumer: agent.agent_id.to_string(),
@@ -593,7 +594,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             OWNER_TIME,
         )?;
         let ticket = reload_ticket(
-            root.path(),
+            &root,
             &reader.current_registry_view(OWNER_TIME)?,
             trust,
             &trusted,
@@ -704,7 +705,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             OWNER_TIME,
         )?;
         let reloaded = reload_ticket(
-            root.path(),
+            &root,
             &reader.current_registry_view(OWNER_TIME)?,
             trust,
             &trusted,
