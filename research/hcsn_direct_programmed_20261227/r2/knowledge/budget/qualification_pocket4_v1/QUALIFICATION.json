@@ -1,0 +1,233 @@
+{
+  "boundary_counterexample": {
+    "action_cost": 0.02,
+    "binary64_budget": 0.06,
+    "exact_binary64_budget": {
+      "denominator": "18014398509481984",
+      "numerator": "1080863910568919"
+    },
+    "exact_boundary_feasible_policies": 26,
+    "exact_three_action_cost": {
+      "denominator": "288230376151711744",
+      "numerator": "17293822569102705"
+    },
+    "excess": {
+      "denominator": "288230376151711744",
+      "numerator": "1"
+    },
+    "float_boundary_feasible_policies": 5
+  },
+  "cost_edit_monotonicity_cases": 2142,
+  "exhausted_branches": [
+    {
+      "mode": "committed_tree",
+      "remaining": {
+        "denominator": "144115188075855872",
+        "numerator": "2882303761517117"
+      },
+      "spent": {
+        "denominator": "144115188075855872",
+        "numerator": "5764607523034235"
+      },
+      "steps": 2
+    },
+    {
+      "mode": "committed_tree",
+      "remaining": {
+        "denominator": "144115188075855872",
+        "numerator": "2882303761517117"
+      },
+      "spent": {
+        "denominator": "144115188075855872",
+        "numerator": "5764607523034235"
+      },
+      "steps": 2
+    },
+    {
+      "mode": "committed_tree",
+      "remaining": {
+        "denominator": "144115188075855872",
+        "numerator": "2882303761517117"
+      },
+      "spent": {
+        "denominator": "144115188075855872",
+        "numerator": "5764607523034235"
+      },
+      "steps": 2
+    },
+    {
+      "mode": "committed_tree",
+      "remaining": {
+        "denominator": "144115188075855872",
+        "numerator": "2882303761517117"
+      },
+      "spent": {
+        "denominator": "144115188075855872",
+        "numerator": "5764607523034235"
+      },
+      "steps": 2
+    },
+    {
+      "mode": "rolling_horizon",
+      "remaining": {
+        "denominator": "144115188075855872",
+        "numerator": "2882303761517117"
+      },
+      "steps": 2
+    },
+    {
+      "mode": "rolling_horizon",
+      "remaining": {
+        "denominator": "144115188075855872",
+        "numerator": "2882303761517117"
+      },
+      "steps": 2
+    },
+    {
+      "mode": "rolling_horizon",
+      "remaining": {
+        "denominator": "144115188075855872",
+        "numerator": "2882303761517117"
+      },
+      "steps": 2
+    },
+    {
+      "mode": "rolling_horizon",
+      "remaining": {
+        "denominator": "144115188075855872",
+        "numerator": "2882303761517117"
+      },
+      "steps": 2
+    }
+  ],
+  "passed": true,
+  "profiles": [
+    {
+      "counts": [
+        1,
+        3,
+        19,
+        723
+      ],
+      "exact_feasibility": true,
+      "max_alpha_error": 1.8509056297088953e-16,
+      "max_bellman_error": 1.8900613999539507e-16,
+      "model_identity": "f79ca2e146ea2fcd785e1b116e579d2ffebcccdfff4f9ec47040655f3617eca1",
+      "profile": "base"
+    },
+    {
+      "counts": [
+        1,
+        3,
+        19,
+        723
+      ],
+      "exact_feasibility": true,
+      "max_alpha_error": 1.1872082628749817e-16,
+      "max_bellman_error": 1.807399063229268e-16,
+      "model_identity": "f4886a0ccbc58027e8bbe4aa3e90130c7c3cb1dbf196dcd6b902d8c382de705f",
+      "profile": "costly"
+    },
+    {
+      "counts": [
+        1,
+        3,
+        19,
+        723
+      ],
+      "exact_feasibility": true,
+      "max_alpha_error": 1.9208159283381846e-16,
+      "max_bellman_error": 2.1255859065940405e-16,
+      "model_identity": "e0243562fdea83f04bbd2c6a1f588b3fbb38738cd761188da7c5b8218593bae1",
+      "profile": "zero"
+    },
+    {
+      "counts": [
+        1,
+        3,
+        19,
+        723
+      ],
+      "exact_feasibility": true,
+      "max_alpha_error": 0.0,
+      "max_bellman_error": 2.523412683207394e-16,
+      "model_identity": "82549dbd0a755c55a927f37785c892f741a07c72b40e2725958d6ea45fc5c9db",
+      "profile": "deterministic"
+    },
+    {
+      "counts": [
+        1,
+        3,
+        19,
+        723
+      ],
+      "exact_feasibility": true,
+      "max_alpha_error": 0.0,
+      "max_bellman_error": 0.0,
+      "model_identity": "76025b37522458ff6b3940c7d72f2fc5a088214980c0f2ffeead7bf059d21bf8",
+      "profile": "ties"
+    }
+  ],
+  "protected_dynamics_retained": true,
+  "protocol": {
+    "belief_grid_denominator": 20,
+    "budget_generation": "every distinct policy cost, exact adjacent rationals, adjacent binary64 values",
+    "construction_examples": 0,
+    "exact_feasibility": true,
+    "gpu_weight_updates": 0,
+    "horizon_maximum": 3,
+    "optimizer_steps": 0,
+    "profiles": [
+      "base",
+      "costly",
+      "zero",
+      "deterministic",
+      "ties"
+    ],
+    "qualification_sha256": "04c8ff9a4bf5dfa69fbc6fcf0c8eb7d9d83a54c3d2de5369d251b5f05b726dec",
+    "reference": "independent nested policy trees plus scalar belief-space Bellman recursion",
+    "schema": "hepta.hcsn.budget-policy-qualification.v1",
+    "source_sha256": "92b07064d2c09fb1dc5a7c3d3327f21eb3ed1a47bdd525ce4115fa5c157efc2c",
+    "utility_normalized_tolerance": 2e-12
+  },
+  "rejected_operations": [
+    "budget_0",
+    "budget_1",
+    "budget_2",
+    "budget_3",
+    "budget_4",
+    "budget_5",
+    "budget_6",
+    "belief_0",
+    "belief_1",
+    "belief_2",
+    "belief_3",
+    "belief_4",
+    "belief_5",
+    "horizon_four",
+    "horizon_boolean",
+    "snapshot_alpha",
+    "snapshot_action_bool",
+    "snapshot_fraction",
+    "snapshot_generation",
+    "snapshot_identity",
+    "other_model",
+    "array_mutability"
+  ],
+  "runtime": {
+    "numpy": "2.3.5",
+    "python": "3.14.4"
+  },
+  "scope": "optimal over declared known-law conditional trees of at most three decisions; no episode optimality or unknown-cost guarantee",
+  "snapshot_round_trip": true,
+  "totals": {
+    "belief_budget_cases": 6930,
+    "exact_feasibility_counts": 6930,
+    "exact_policy_costs": 3730,
+    "policy_vectors": 3730,
+    "root_utility_comparisons": 16149,
+    "tied_optimal_actions": 348,
+    "unique_optimal_actions": 6582
+  },
+  "worst_normalized_error": 2.523412683207394e-16
+}
