@@ -121,7 +121,7 @@ pub fn optimize_with_factor_graph(
             valid_at_unix_seconds: None,
             maximum_edges,
         },
-        None,
+        /*maximum_support_work*/ None,
     )
     .map_err(|error| Error::FactorGraph(format!("factor relation query failed: {error}")))?;
     if relation_result.omitted_count != 0 {

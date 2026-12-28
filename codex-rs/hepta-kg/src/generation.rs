@@ -625,7 +625,7 @@ fn query_relations_impl<const MEASURE_WORK: bool>(
             }
             let mut node_is_visible = false;
             for support in &node.supports {
-                budget.charge(1)?;
+                budget.charge(/*amount*/ 1)?;
                 if MEASURE_WORK {
                     work.visibility_supports_inspected =
                         work.visibility_supports_inspected.saturating_add(1);
@@ -750,7 +750,7 @@ fn collect_relation_query_edges<'edge, const MEASURE_WORK: bool>(
             if let Some(at) = valid_at_unix_seconds {
                 let mut visible = false;
                 for support in &edge.supports {
-                    budget.charge(1)?;
+                    budget.charge(/*amount*/ 1)?;
                     if MEASURE_WORK {
                         work.relation_supports_inspected =
                             work.relation_supports_inspected.saturating_add(1);
@@ -775,13 +775,13 @@ fn collect_relation_query_edges<'edge, const MEASURE_WORK: bool>(
         let selected = if let Some(at) = valid_at_unix_seconds {
             let mut supports = Vec::new();
             for support in &edge.supports {
-                budget.charge(1)?;
+                budget.charge(/*amount*/ 1)?;
                 if MEASURE_WORK {
                     work.relation_supports_inspected =
                         work.relation_supports_inspected.saturating_add(1);
                 }
                 if support.try_visible_at(at)? {
-                    budget.charge(1)?;
+                    budget.charge(/*amount*/ 1)?;
                     supports.push(support.clone());
                 }
             }
