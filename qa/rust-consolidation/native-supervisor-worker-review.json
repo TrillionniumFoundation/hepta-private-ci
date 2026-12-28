@@ -1,0 +1,286 @@
+{
+  "schema": "hepta.native-supervisor-worker-source-bound-review.v1",
+  "integration_parent": "5fe29c39c9d2781cf6d071996fc9f041c82ab6c9",
+  "native_groups": [
+    {
+      "result": "macos-supervisor-signed-7739/native-supervisor-signed-e74c0769-result.json",
+      "result_sha256": "73331cd30230e041e301e4cca76f4ec5260f9354e20431bde019a20e4fb6de0e",
+      "tested_head": "7739d5758d6fe3a63a032646d91ebd3117d03cee",
+      "tested_tree": "7537579de073d856413480a3ce986d9c5a544418",
+      "source_clean": true,
+      "gates_unchanged": true,
+      "steps": [
+        {
+          "name": "fmt",
+          "exit_code": 0,
+          "seconds": 8.461920976638794,
+          "log": "macos-supervisor-signed-7739/native-supervisor-signed-e74c0769-fmt.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actual_nextest_summaries": []
+        },
+        {
+          "name": "signed_outcomes",
+          "exit_code": 0,
+          "seconds": 254.47079610824585,
+          "log": "macos-supervisor-signed-7739/native-supervisor-signed-e74c0769-signed_outcomes.log",
+          "bytes": 85054,
+          "sha256": "cd6d425353ca3552b33b20a5e0abcc092515a82a3d09cbdbadd106e220f4c0d8",
+          "actual_nextest_summaries": [
+            "Summary [   2.994s] 5 tests run: 5 passed, 437 skipped"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-result.json",
+      "result_sha256": "49eeb73f85616745f28f933d5ad56cf1c811f6592f5e01688a361afd6c2cd592",
+      "tested_head": "55ec1125fe5c7a366121174a2a9a6165bf248974",
+      "tested_tree": "30d7f868905867e8973fe0ceff509f99541215c0",
+      "source_clean": true,
+      "gates_unchanged": true,
+      "steps": [
+        {
+          "name": "fmt",
+          "exit_code": 0,
+          "seconds": 6.3110671043396,
+          "log": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-fmt.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actual_nextest_summaries": []
+        },
+        {
+          "name": "scoped_fix",
+          "exit_code": 0,
+          "seconds": 175.61778593063354,
+          "log": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-scoped_fix.log",
+          "bytes": 83513,
+          "sha256": "cd56e211954355e8d97a2d9a277199bdf474170a4d037298744da4d939df311e",
+          "actual_nextest_summaries": []
+        },
+        {
+          "name": "fmt_after_fix",
+          "exit_code": 0,
+          "seconds": 7.27742075920105,
+          "log": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-fmt_after_fix.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actual_nextest_summaries": []
+        },
+        {
+          "name": "bridge_recovery",
+          "exit_code": 0,
+          "seconds": 22.78873896598816,
+          "log": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-bridge_recovery.log",
+          "bytes": 70782,
+          "sha256": "63461ca71b57901a4990b0ba24e4f7bf6084ed3e2e4bcddd9e9466b52a69e90d",
+          "actual_nextest_summaries": [
+            "Summary [   4.598s] 8 tests run: 8 passed, 437 skipped"
+          ]
+        },
+        {
+          "name": "supervisor_library",
+          "exit_code": 0,
+          "seconds": 152.62565875053406,
+          "log": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-supervisor_library.log",
+          "bytes": 137298,
+          "sha256": "4be8ec15c5e4552b913d46f4d0d4e103e5eab8c4a871360c93ea2607a2683097",
+          "actual_nextest_summaries": [
+            "Summary [ 150.333s] 445 tests run: 445 passed, 0 skipped"
+          ]
+        }
+      ]
+    },
+    {
+      "result": "macos-worker-meter-baa9/native-worker-meter-757b9de8-result.json",
+      "result_sha256": "737b8c3c5a67dda216e2f5e8ddd3ee2f17f599fac561ed78f8245d1973ebed64",
+      "tested_head": "baa9a8ad5896c75199d792ddd8fa5eaec374a836",
+      "tested_tree": "14236df21bfeacba4c649fd870b0b1eb1aa553c7",
+      "source_clean": true,
+      "gates_unchanged": true,
+      "steps": [
+        {
+          "name": "fmt",
+          "exit_code": 0,
+          "seconds": 6.262249946594238,
+          "log": "macos-worker-meter-baa9/native-worker-meter-757b9de8-fmt.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actual_nextest_summaries": []
+        },
+        {
+          "name": "scoped_fix",
+          "exit_code": 0,
+          "seconds": 145.27115201950073,
+          "log": "macos-worker-meter-baa9/native-worker-meter-757b9de8-scoped_fix.log",
+          "bytes": 148759,
+          "sha256": "174b3686ff8d1422222e534332c83ab150a7883f5ab88ae94326e081eab4f1f6",
+          "actual_nextest_summaries": []
+        },
+        {
+          "name": "fmt_after_fix",
+          "exit_code": 0,
+          "seconds": 10.584286212921143,
+          "log": "macos-worker-meter-baa9/native-worker-meter-757b9de8-fmt_after_fix.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actual_nextest_summaries": []
+        },
+        {
+          "name": "neuron_observed_meter",
+          "exit_code": 0,
+          "seconds": 60.788429737091064,
+          "log": "macos-worker-meter-baa9/native-worker-meter-757b9de8-neuron_observed_meter.log",
+          "bytes": 66850,
+          "sha256": "82b8e6f1eafe514523cadd345ecc4b4afa001e3ae83ef54f162e8db671aacae4",
+          "actual_nextest_summaries": [
+            "Summary [   0.569s] 3 tests run: 3 passed, 512 skipped"
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": {
+    "platform": "macOS arm64",
+    "original_test_limits": "Unchanged nextest configuration; zero retries. Filter-excluded tests are recorded separately from executed tests.",
+    "linux_repaired_source": "Pending the next Linux candidate run. Round 19 tested the earlier frozen f71c3840 source; its failures remain in that run evidence.",
+    "full_worker_and_agentd": "A separate source-frozen baa9 native run is active; this archive reports only the completed groups."
+  },
+  "members": [
+    {
+      "path": "macos-supervisor-signed-7739/native-supervisor-signed-e74c0769-fmt.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "macos-supervisor-signed-7739/native-supervisor-signed-e74c0769-manifest.json",
+      "bytes": 1040,
+      "sha256": "51551c352e77bc5860ab1fab56dba12508bf82f22d10cee7d2b7b5aae9cc9360"
+    },
+    {
+      "path": "macos-supervisor-signed-7739/native-supervisor-signed-e74c0769-result.json",
+      "bytes": 4142,
+      "sha256": "73331cd30230e041e301e4cca76f4ec5260f9354e20431bde019a20e4fb6de0e"
+    },
+    {
+      "path": "macos-supervisor-signed-7739/native-supervisor-signed-e74c0769-signed_outcomes.log",
+      "bytes": 85054,
+      "sha256": "cd6d425353ca3552b33b20a5e0abcc092515a82a3d09cbdbadd106e220f4c0d8"
+    },
+    {
+      "path": "macos-supervisor-signed-7739/native-supervisor-signed-e74c0769-source-changes.patch",
+      "bytes": 1134,
+      "sha256": "565b3ee395054b8ecee417f080de51bdb4b78fa82a42af9084a8e01740b6c225"
+    },
+    {
+      "path": "macos-supervisor-signed-7739/native-supervisor-signed-e74c0769-tested.commit",
+      "bytes": 251,
+      "sha256": "758898d8b45bea92c1beea37f319c12826e913a7ff86afe54c8630cb97bf7ec8"
+    },
+    {
+      "path": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-bridge_recovery.log",
+      "bytes": 70782,
+      "sha256": "63461ca71b57901a4990b0ba24e4f7bf6084ed3e2e4bcddd9e9466b52a69e90d"
+    },
+    {
+      "path": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-fmt.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-fmt_after_fix.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-manifest.json",
+      "bytes": 1601,
+      "sha256": "c087de0a62d08dabec13b6c879b0632f2e935343372e1ec59f5e8f642c194a27"
+    },
+    {
+      "path": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-result.json",
+      "bytes": 6180,
+      "sha256": "49eeb73f85616745f28f933d5ad56cf1c811f6592f5e01688a361afd6c2cd592"
+    },
+    {
+      "path": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-scoped_fix.log",
+      "bytes": 83513,
+      "sha256": "cd56e211954355e8d97a2d9a277199bdf474170a4d037298744da4d939df311e"
+    },
+    {
+      "path": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-source-changes.patch",
+      "bytes": 10763,
+      "sha256": "f6ebee276f36346a3108e1367738c566ce27620bd978539b5f76e07c7207dc89"
+    },
+    {
+      "path": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-supervisor_library.log",
+      "bytes": 137298,
+      "sha256": "4be8ec15c5e4552b913d46f4d0d4e103e5eab8c4a871360c93ea2607a2683097"
+    },
+    {
+      "path": "macos-supervisor-bridge-55ec/native-supervisor-bridge-a45d7aad-tested.commit",
+      "bytes": 251,
+      "sha256": "275771147fddab3b494305847228b095d60052eb48d35efbef2ce3b2b9f6b204"
+    },
+    {
+      "path": "macos-worker-meter-baa9/native-worker-meter-757b9de8-fmt.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "macos-worker-meter-baa9/native-worker-meter-757b9de8-fmt_after_fix.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "macos-worker-meter-baa9/native-worker-meter-757b9de8-manifest.json",
+      "bytes": 1380,
+      "sha256": "880d1b70db7962e3f5c632b856e1692a388ba2e0599ee2ab49cdaf6775115c62"
+    },
+    {
+      "path": "macos-worker-meter-baa9/native-worker-meter-757b9de8-neuron_observed_meter.log",
+      "bytes": 66850,
+      "sha256": "82b8e6f1eafe514523cadd345ecc4b4afa001e3ae83ef54f162e8db671aacae4"
+    },
+    {
+      "path": "macos-worker-meter-baa9/native-worker-meter-757b9de8-result.json",
+      "bytes": 5811,
+      "sha256": "737b8c3c5a67dda216e2f5e8ddd3ee2f17f599fac561ed78f8245d1973ebed64"
+    },
+    {
+      "path": "macos-worker-meter-baa9/native-worker-meter-757b9de8-scoped_fix.log",
+      "bytes": 148759,
+      "sha256": "174b3686ff8d1422222e534332c83ab150a7883f5ab88ae94326e081eab4f1f6"
+    },
+    {
+      "path": "macos-worker-meter-baa9/native-worker-meter-757b9de8-source-changes.patch",
+      "bytes": 11120,
+      "sha256": "ec615b108cf8744c578ad2c499d148dfbd2fcb9986347f97193d8e432ee20ba3"
+    },
+    {
+      "path": "macos-worker-meter-baa9/native-worker-meter-757b9de8-tested.commit",
+      "bytes": 251,
+      "sha256": "4aa50d9085ce3912b4fbf0cc68aff47ccac24f9e4fa558ee6392f30135628909"
+    },
+    {
+      "path": "root-review/root-worker-baa9-merge.json",
+      "bytes": 1831,
+      "sha256": "e50f0468efebbf47414688b77a001dc3961273ff5e185dba732c72de3b281ee4"
+    },
+    {
+      "path": "root-review/root-four-ci-c916-merge.json",
+      "bytes": 1163,
+      "sha256": "3b8e95e32e523b974e9ed5da779e6b76611bd5a16d2ab2186b18b8a064cd89c3"
+    },
+    {
+      "path": "root-review/worker-observed-meter-native-review.json",
+      "bytes": 1299,
+      "sha256": "d6a6bb26e2b585e3403a68da9ae6b8e1eccd97b323633c38a0d9ac5c61cfbe58"
+    }
+  ],
+  "archive": {
+    "path": "qa/rust-consolidation/native-supervisor-worker-evidence.tar.gz",
+    "bytes": 99959,
+    "sha256": "407bdd9a82e3e3c02bfe04b71269d8120be272d105c6f27431cb12ba13cec30b"
+  }
+}
