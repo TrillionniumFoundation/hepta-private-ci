@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-27",
+  "source_baseline": "f4ea93e334030abdf186326017284bf39681b02b",
+  "status": "open_interface_map_only",
+  "rust_changes_in_this_review": false,
+  "native_windows_validation": "not_run",
+  "toolchain": {
+    "channel": "1.99.0",
+    "source": "codex-rs/rust-toolchain.toml"
+  },
+  "constraints": {
+    "learning_forbids_unsafe": true,
+    "existing_windows_dependency": "codex-utils-path",
+    "no_remote_or_hia_changes": true
+  },
+  "definition": {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+    "line": 1547,
+    "signature": "fn sync_recovered_owner_file(file: &File) -> Result<(), ArtifactOwnerHostError>",
+    "unix": "File::sync_all; errors become Indeterminate",
+    "non_unix": "No operation; returns Ok(())"
+  },
+  "active_call_count": 16,
+  "active_source_file_count": 10,
+  "active_calls": [
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_admissions.rs",
+      "line": 112,
+      "function": "write_admission_record",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host::admissions",
+      "role": "Existing admission/provenance record",
+      "status": "registered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_checkpoint_durability.rs",
+      "line": 82,
+      "function": "reconcile_acknowledged_publication",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host::checkpoint_durability",
+      "role": "Complete original publication ACK reconciliation",
+      "status": "registered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_drain_control.rs",
+      "line": 131,
+      "function": "recover_drain_staging",
+      "call": "sync_recovered_owner_file(file)?;",
+      "module": "owner_host::drain_control",
+      "role": "Interrupted drain staging recovery; call explicitly cfg(unix)",
+      "status": "registered_production_source",
+      "platform_note": "Call and function cfg(unix); non-Unix durable drain rejects Unsupported."
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "line": 780,
+      "function": "ensure_payload_durable_inner",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host",
+      "role": "Existing payload, registry, witness and exact-record retry",
+      "status": "registered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "line": 876,
+      "function": "ensure_registry_durable_inner",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host",
+      "role": "Existing payload, registry, witness and exact-record retry",
+      "status": "registered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "line": 995,
+      "function": "ensure_witness_durable_inner",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host",
+      "role": "Existing payload, registry, witness and exact-record retry",
+      "status": "registered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "line": 1572,
+      "function": "write_create_only_or_exact",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host",
+      "role": "Existing payload, registry, witness and exact-record retry",
+      "status": "registered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_manifest_provenance.rs",
+      "line": 40,
+      "function": "persist_manifest_provenance",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host::manifest_provenance",
+      "role": "Existing manifest provenance",
+      "status": "registered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_pending_retirement.rs",
+      "line": 257,
+      "function": "write_retirement_atomically_or_exact",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host::pending_retirement",
+      "role": "Terminal retirement retry; public retirement refuses non-Unix",
+      "status": "registered_production_source",
+      "platform_note": "Helper compiled without cfg; retire_unpublished_after_withdrawal returns RetirementNotPermitted on non-Unix."
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_pending_retirement.rs",
+      "line": 283,
+      "function": "write_retirement_atomically_or_exact",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host::pending_retirement",
+      "role": "Terminal retirement retry; public retirement refuses non-Unix",
+      "status": "registered_production_source",
+      "platform_note": "Helper compiled without cfg; retire_unpublished_after_withdrawal returns RetirementNotPermitted on non-Unix."
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation.rs",
+      "line": 286,
+      "function": "persist_revocation_registry",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host::dataset_revocation_transaction",
+      "role": "Dataset revocation registry/witness retry",
+      "status": "registered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation.rs",
+      "line": 330,
+      "function": "persist_revocation_witness",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host::dataset_revocation_transaction",
+      "role": "Dataset revocation registry/witness retry",
+      "status": "registered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation_current.rs",
+      "line": 514,
+      "function": "validate_reader_store",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host::revocation_current",
+      "role": "Existing V2 acknowledged chain reader validation",
+      "status": "registered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation_persistence.rs",
+      "line": 32,
+      "function": "persist_registry_snapshot",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host::revocation_persistence",
+      "role": "V2 snapshot/head retry; additionally sync_file_and_parent",
+      "status": "registered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation_persistence.rs",
+      "line": 83,
+      "function": "persist_authenticated_head",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host::revocation_persistence",
+      "role": "V2 snapshot/head retry; additionally sync_file_and_parent",
+      "status": "registered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation_records.rs",
+      "line": 91,
+      "function": "sync_existing_ack",
+      "call": "sync_recovered_owner_file(&file)?;",
+      "module": "owner_host::revocation_records",
+      "role": "Existing exact dataset revocation ACK",
+      "status": "registered_production_source"
+    }
+  ],
+  "unregistered_calls": [
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_acknowledgement.rs",
+      "line": 92,
+      "function": "sync_acknowledgement",
+      "call": "sync_recovered_owner_file(&file, &path)?;",
+      "status": "unregistered_production_source"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_recovered_sync_tests.rs",
+      "line": 14,
+      "function": "recovered_file_sync_reopens_the_read_only_owner_handle_for_flushing",
+      "call": "sync_recovered_owner_file(&held, &path).fixture(\"real recovered-file flush\");",
+      "status": "unregistered_test"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_recovered_sync_tests.rs",
+      "line": 26,
+      "function": "recovered_file_sync_rejects_a_different_named_file",
+      "call": "sync_recovered_owner_file(&held, &second),",
+      "status": "unregistered_test"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_recovered_sync_tests.rs",
+      "line": 43,
+      "function": "recovered_file_sync_reports_indeterminate_when_write_sharing_is_denied",
+      "call": "sync_recovered_owner_file(&held, &path),",
+      "status": "unregistered_test"
+    }
+  ],
+  "donor_interface_check": {
+    "commit": "a9d6327fa7f6d7a60a984bd3563ee92de5088e7f",
+    "definition_path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+    "definition_line": 1396,
+    "definition_argument_count": 1,
+    "orphan_call_argument_count": 2,
+    "conclusion": "Incomplete donor interface; registering orphan tests/ACK alone does not implement Windows flush."
+  },
+  "reusable_interfaces": [
+    {
+      "api": "codex_utils_path::same_file_handles",
+      "path": "codex-rs/utils/path-utils/src/file_identity_windows.rs",
+      "line": 20,
+      "public": true,
+      "already_dependency": true,
+      "scope": "Safe volume plus full 128-bit file ID comparison; errors have no fallback; not pathname or DACL authority."
+    },
+    {
+      "api": "codex_utils_path::open_existing_private_state_directory_for_sync",
+      "path": "codex-rs/utils/path-utils/src/private_state_windows_recovery.rs",
+      "public": true,
+      "already_dependency": true,
+      "scope": "Existing private owner/DACL/no-reparse fixed-local-NTFS directory; admission of legacy learning directories is unproven."
+    },
+    {
+      "api": "codex_utils_path::read_private_state_child",
+      "path": "codex-rs/utils/path-utils/src/private_state_windows_recovery.rs",
+      "public": true,
+      "already_dependency": true,
+      "scope": "Frozen read-only child denies write/delete sharing; not compatible with forced writable reopen."
+    },
+    {
+      "api": "namespace_flush::flush_held_namespace",
+      "path": "codex-rs/utils/windows-private-state/src/namespace_flush.rs",
+      "public": false,
+      "already_dependency": false,
+      "scope": "Internal real parent-flush mechanism used by fresh-directory provisioning; not a cold-store/power-loss qualification."
+    },
+    {
+      "api": "ReOpenFile",
+      "safe_repository_wrapper_found": false,
+      "scope": "Native same-object reopen; direct unsafe call conflicts with learning crate forbid(unsafe_code)."
+    }
+  ],
+  "remaining_blockers": [
+    {
+      "id": "learning-windows-recovered-file-barrier",
+      "status": "open",
+      "scope": "Consistent retained-file/path interface, actual writable existing-object flush, same-handle identity and failure propagation at all registered callers."
+    },
+    {
+      "id": "learning-windows-named-object-boundary",
+      "status": "open",
+      "scope": "Windows named/held identity, no-reparse/parent validation, owner/DACL and link policy. Existing Unix metadata checks do not provide these on Windows."
+    },
+    {
+      "id": "learning-windows-directory-durability",
+      "status": "open",
+      "scope": "Qualified existing-store namespace barrier; current directory helpers are non-Unix no-ops."
+    },
+    {
+      "id": "learning-windows-native-regressions",
+      "status": "open",
+      "scope": "Register preserved three orphan tests after implementing their API; run real ACK/dataset/identity/sharing/retry tests on Windows."
+    },
+    {
+      "id": "learning-other-non-unix-policy",
+      "status": "open",
+      "scope": "Explicit support boundary for non-Unix non-Windows targets; Windows work does not validate a no-op elsewhere."
+    }
+  ],
+  "preserved_non_unix_refusals": [
+    "owner_pending_retirement::retire_unpublished_after_withdrawal",
+    "owner_drain_control::persist_durable_drain"
+  ],
+  "official_sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-flushfilebuffers",
+      "claim": "FlushFileBuffers requires write access on the handle."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-reopenfile",
+      "claim": "Same-object reopen respects existing access/sharing constraints."
+    },
+    {
+      "url": "https://doc.rust-lang.org/std/os/windows/fs/trait.MetadataExt.html",
+      "claim": "Reviewed volume_serial_number and file_index as nightly windows_by_handle APIs."
+    }
+  ]
+}
