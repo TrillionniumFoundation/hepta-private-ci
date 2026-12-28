@@ -17,11 +17,17 @@ pub(crate) struct Writer {
 
 impl Writer {
     pub(crate) fn new(domain: &[u8]) -> Self {
-        Self { bytes: domain.to_vec() }
+        Self {
+            bytes: domain.to_vec(),
+        }
     }
 
     pub(crate) fn push(&mut self, bytes: &[u8]) -> Result<(), Error> {
-        let size = self.bytes.len().checked_add(bytes.len()).ok_or(Error::Arithmetic)?;
+        let size = self
+            .bytes
+            .len()
+            .checked_add(bytes.len())
+            .ok_or(Error::Arithmetic)?;
         if size > DIRECT_PAIR_MAX_ORIGINAL_BYTES_V1 {
             return Err(Error::Bounds("original bytes"));
         }
@@ -78,36 +84,52 @@ fn plan_bytes(
     parent: ProductArtifactIdentityV1,
     candidate: ProductArtifactIdentityV1,
 ) -> Result<Vec<u8>, Error> {
-    if request.tasks.is_empty() || request.cost_axes.is_empty()
+    if request.tasks.is_empty()
+        || request.cost_axes.is_empty()
         || request.arm_order[0] == request.arm_order[1]
         || request.parent_batch_call_id == request.candidate_batch_call_id
-        || request.arm_wall_budget_ns == 0 || request.arm_wall_budget_ns > 30_000_000_000
-        || request.maximum_output_bytes == 0 || request.maximum_output_bytes > 1024 * 1024
+        || request.arm_wall_budget_ns == 0
+        || request.arm_wall_budget_ns > 30_000_000_000
+        || request.maximum_output_bytes == 0
+        || request.maximum_output_bytes > 1024 * 1024
         || parent.payload_digest == candidate.payload_digest
     {
         return Err(Error::Binding("direct plan bounds or pair"));
     }
     for artifact in [parent, candidate] {
-        if artifact.encoded_size_bytes == 0 || artifact.encoded_size_bytes > 16 * 1024 * 1024
+        if artifact.encoded_size_bytes == 0
+            || artifact.encoded_size_bytes > 16 * 1024 * 1024
             || artifact.generation.get() == 0
         {
             return Err(Error::Bounds("artifact"));
         }
-        for digest in [artifact.payload_digest, artifact.runtime_digest, artifact.adapter_semantics_digest] {
+        for digest in [
+            artifact.payload_digest,
+            artifact.runtime_digest,
+            artifact.adapter_semantics_digest,
+        ] {
             nonzero(digest, "artifact identity")?;
         }
     }
     let mut writer = Writer::new(b"hepta.direct-pair.plan.v1\0");
     writer.digest(direct_pair_profile_digest_v1())?;
-    for id in [&request.plan_id, &request.trial_id, &request.generator_id,
-        &request.evaluator_id, &request.observer_id,
-        &request.parent_batch_call_id, &request.candidate_batch_call_id]
-    {
+    for id in [
+        &request.plan_id,
+        &request.trial_id,
+        &request.generator_id,
+        &request.evaluator_id,
+        &request.observer_id,
+        &request.parent_batch_call_id,
+        &request.candidate_batch_call_id,
+    ] {
         writer.id(id)?;
     }
-    for digest in [request.contract_digest, request.risk_reservation_digest,
-        request.source_use_receipt_digest, request.rubric_digest]
-    {
+    for digest in [
+        request.contract_digest,
+        request.risk_reservation_digest,
+        request.source_use_receipt_digest,
+        request.rubric_digest,
+    ] {
         nonzero(digest, "frozen contract/source/rubric")?;
         writer.digest(digest)?;
     }
@@ -118,14 +140,19 @@ fn plan_bytes(
         DirectPairFailureRuleV1::ObservedDeadlineFailureIsZero => 1,
     }])?;
     for role in request.arm_order {
-        writer.push(&[match role { DirectPairRoleV1::Parent => 0, DirectPairRoleV1::Candidate => 1 }])?;
+        writer.push(&[match role {
+            DirectPairRoleV1::Parent => 0,
+            DirectPairRoleV1::Candidate => 1,
+        }])?;
     }
     writer.push(&request.arm_wall_budget_ns.to_be_bytes())?;
     writer.push(&request.maximum_output_bytes.to_be_bytes())?;
     writer.count(request.tasks.len(), DIRECT_PAIR_MAX_TASKS_V1)?;
     let mut tasks = BTreeSet::new();
     let mut calls = BTreeSet::from([
-        request.parent_batch_call_id.clone(), request.candidate_batch_call_id.clone()]);
+        request.parent_batch_call_id.clone(),
+        request.candidate_batch_call_id.clone(),
+    ]);
     let mut sources = BTreeMap::new();
     for task in &request.tasks {
         if !tasks.insert(task.task_id.clone()) || task.source_tokens.is_empty() {
@@ -138,7 +165,11 @@ fn plan_bytes(
             }
             writer.id(call)?;
         }
-        for digest in [task.component_id, task.input_digest, task.environment_digest] {
+        for digest in [
+            task.component_id,
+            task.input_digest,
+            task.environment_digest,
+        ] {
             nonzero(digest, "task binding")?;
             writer.digest(digest)?;
         }
@@ -151,7 +182,8 @@ fn plan_bytes(
                 return Err(Error::Binding("noncanonical source tokens"));
             }
             previous = Some(raw);
-            if sources.insert(raw, task.component_id)
+            if sources
+                .insert(raw, task.component_id)
                 .is_some_and(|component| component != task.component_id)
             {
                 return Err(Error::Binding("source split across components"));
@@ -187,7 +219,12 @@ pub fn freeze_direct_pair_plan_v1(
     let parent = artifacts.baseline.identity();
     let candidate = artifacts.candidate.identity();
     let digest = Digest32::of_bytes(&plan_bytes(&request, parent, candidate)?);
-    Ok(DirectPairPlanV1 { request, parent, candidate, digest })
+    Ok(DirectPairPlanV1 {
+        request,
+        parent,
+        candidate,
+        digest,
+    })
 }
 
 pub fn direct_pair_plan_signing_payload_v1(plan: &DirectPairPlanV1) -> Result<Vec<u8>, Error> {
@@ -225,9 +262,12 @@ fn arm(writer: &mut Writer, row: &DirectPairArmV1) -> Result<(), Error> {
 }
 
 fn outcomes(writer: &mut Writer, original: &DirectPairOriginalV1) -> Result<(), Error> {
-    for digest in [original.plan_digest, original.execution_claim_digest,
-        original.observer_request_digest, original.execution_manifest_digest]
-    {
+    for digest in [
+        original.plan_digest,
+        original.execution_claim_digest,
+        original.observer_request_digest,
+        original.execution_manifest_digest,
+    ] {
         writer.digest(digest)?;
     }
     writer.push(&original.observed_at.to_be_bytes())?;
