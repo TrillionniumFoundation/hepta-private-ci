@@ -23,6 +23,8 @@ mod cell_head;
 mod cell_inference;
 mod cell_journal;
 mod cell_journal_codec;
+#[cfg(feature = "memory-cell-qualification")]
+mod cell_memory;
 mod cell_owner;
 mod cell_population;
 #[cfg(test)]
@@ -85,6 +87,8 @@ pub use cell_journal::CellOwnerJournalReadbackV1;
 pub use cell_journal::CellOwnerJournalV1;
 pub use cell_journal::CellWitnessedCheckpointV1;
 pub use cell_journal::CellWitnessedHistoryV1;
+#[cfg(feature = "memory-cell-qualification")]
+pub use cell_memory::qualify_cell_builtin_memory_with_clock;
 pub use cell_owner::CellPartitionOwnerV1;
 pub use cell_population::CellDeferredPreparationV1;
 pub use cell_population::CellDispatchTimingV1;

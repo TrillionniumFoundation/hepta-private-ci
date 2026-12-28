@@ -40,13 +40,14 @@ fn decode_reply(
     if written != 32 {
         return Err(IdentityError::NativeBoundary);
     }
-    let words: [u64; 4] = std::array::from_fn(|index| {
-        u64::from_le_bytes(
-            output[index * 8..index * 8 + 8]
+    let mut words = [0_u64; 4];
+    for (word, bytes) in words.iter_mut().zip(output.chunks_exact(8)) {
+        *word = u64::from_le_bytes(
+            bytes
                 .try_into()
-                .expect("fixed reply word"),
-        )
-    });
+                .map_err(|_| IdentityError::NativeBoundary)?,
+        );
+    }
     if words[0] != 1 || words[1] != profile_word(profile) || words[3] != raw.len() as u64 {
         return Err(IdentityError::NativeBoundary);
     }
