@@ -124,14 +124,25 @@ impl Fixture {
         .expect("fixture verifier")
     }
 
-    fn worker(&self, authority: &FinalUseAuthority) -> NeuronMicrobatchWorkerV1 {
-        let file = OpenOptions::new()
+    fn metrics_file(&self) -> fs::File {
+        OpenOptions::new()
             .read(true)
             .write(true)
             .create(true)
             .truncate(false)
             .open(self.root.path().join("metrics"))
-            .expect("metrics file");
+            .expect("metrics file")
+    }
+
+    fn worker(&self, authority: &FinalUseAuthority) -> NeuronMicrobatchWorkerV1 {
+        self.worker_from_file(authority, self.metrics_file())
+    }
+
+    fn worker_from_file(
+        &self,
+        authority: &FinalUseAuthority,
+        file: fs::File,
+    ) -> NeuronMicrobatchWorkerV1 {
         NeuronMicrobatchWorkerV1::new_authorized(
             id("worker"),
             generation(),
@@ -236,13 +247,30 @@ impl Fixture {
     }
 }
 
+fn fixture_file_bytes(file: &fs::File) -> Vec<u8> {
+    use std::io::Read;
+    use std::io::Seek;
+    use std::io::SeekFrom;
+
+    let mut file = file.try_clone().expect("fixture journal handle");
+    let position = file.stream_position().expect("fixture journal position");
+    let mut bytes = Vec::new();
+    let read = file
+        .seek(SeekFrom::Start(0))
+        .and_then(|_| file.read_to_end(&mut bytes));
+    let restored = file.seek(SeekFrom::Start(position));
+    restored.expect("restore fixture journal position");
+    read.expect("fixture journal bytes");
+    bytes
+}
+
 #[derive(Default)]
 enum Fault {
     #[default]
     None,
     Runtime,
     Numeric,
-    MetricsTail(std::path::PathBuf),
+    MetricsTail(fs::File),
     #[cfg(unix)]
     ReceiptPermission(std::path::PathBuf),
 }
@@ -277,14 +305,21 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
             Fault::None => (),
             Fault::Runtime => actual_runtime.device_digest = d("different-device"),
             Fault::Numeric => drive[0] = i64::MAX,
-            Fault::MetricsTail(path) => {
+            Fault::MetricsTail(file) => {
+                use std::io::Seek;
+                use std::io::SeekFrom;
                 use std::io::Write;
-                let mut file = OpenOptions::new()
-                    .append(true)
-                    .open(path)
-                    .expect("fixture metrics");
-                file.write_all(&[0]).expect("partial trailing frame");
-                file.sync_all().expect("sync fixture tail");
+
+                let mut file = file.try_clone().expect("fixture metrics handle");
+                let position = file.stream_position().expect("fixture metrics position");
+                let append = (|| -> std::io::Result<()> {
+                    file.seek(SeekFrom::End(0))?;
+                    file.write_all(&[0])?;
+                    file.sync_all()
+                })();
+                let restored = file.seek(SeekFrom::Start(position));
+                restored.expect("restore fixture metrics position");
+                append.expect("partial trailing frame");
             }
             #[cfg(unix)]
             Fault::ReceiptPermission(path) => {
@@ -328,10 +363,10 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
     assert_eq!(worker.metrics.recorded_sequence(), 2);
     assert_eq!(control.get("request").cloned(), original);
     assert!(!receipt.authority.grants_any());
-    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     drop(worker);
     drop(control);
     drop(authority);
+    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     let authority = fixture.authority();
     let mut worker = fixture.worker(&authority);
     let mut control = fixture.control();
@@ -351,6 +386,7 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
             .unwrap_err(),
         FinalUseError::AlreadyClaimed
     );
+    drop(control);
     assert_eq!(
         fs::read(fixture.root.path().join("control")).expect("bytes"),
         bytes
