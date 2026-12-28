@@ -54,6 +54,8 @@ mod pon_stage;
 mod publication;
 #[path = "support/b04_probe.rs"]
 mod reopen;
+#[path = "support/b04_route.rs"]
+mod route;
 
 use cell::digest;
 use cell::id;
@@ -162,6 +164,7 @@ impl SelectedInput<'_> {
         &mut self,
         request_id: &str,
         local_observation: Option<&local_task::Observation>,
+        public_route: bool,
         driver: &AppServerModelDriver,
         control: &mut DurableInferenceControl,
     ) -> TestResult<Option<TabularOperatorPredictionV1>> {
@@ -211,6 +214,9 @@ impl SelectedInput<'_> {
         if let Some(observation) = local_observation {
             assert_eq!(request_id, NEXT);
             prompt.push_str(&observation.suffix);
+        }
+        if public_route {
+            route::append(&mut prompt);
         }
         let output = driver
             .run(
@@ -388,6 +394,35 @@ async fn run_bound_ordinary(
     consume_renewed: bool,
     worker_pin: Option<reopen::WorkerPin>,
 ) -> TestResult<()> {
+    run_fixture(
+        stage_reference,
+        exchange,
+        restart_after_revoke,
+        cold_rebuild,
+        consume_renewed,
+        worker_pin,
+        false,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the pinned local host and a disposable seven-step exchange"]
+async fn ordinary_turn_routes_fixed_weights_through_worker_cli() -> TestResult<()> {
+    let pin = reopen::WorkerPin::verify_build()?;
+    let exchange = local_task::Exchange::open()?;
+    run_fixture(true, Some(exchange), true, true, true, Some(pin), true).await
+}
+
+async fn run_fixture(
+    stage_reference: bool,
+    exchange: Option<local_task::Exchange>,
+    restart_after_revoke: bool,
+    cold_rebuild: bool,
+    consume_renewed: bool,
+    worker_pin: Option<reopen::WorkerPin>,
+    public_route: bool,
+) -> TestResult<()> {
     const PLAIN: &str = "b04-independent";
     use std::os::unix::net::SocketAddr;
 
@@ -417,7 +452,13 @@ async fn run_bound_ordinary(
             ])
         })
         .collect();
-    let observed = responses::mount_sse_sequence(&provider, replies).await;
+    let observed = if public_route {
+        assert!(worker_pin.is_some() && consume_renewed && cold_rebuild && restart_after_revoke);
+        assert_eq!(expected_claims, 4);
+        route::observe(&provider).await
+    } else {
+        responses::mount_sse_sequence(&provider, replies).await
+    };
 
     let root = tempfile::tempdir()?;
     let source_id = AgentId::parse("00000000-0000-4000-8000-000000000031")
@@ -656,7 +697,7 @@ async fn run_bound_ordinary(
     let journal = root.path().join("ordinary.journal");
     let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
     let first = input
-        .submit(FIRST, None, &first_driver, &mut control)
+        .submit(FIRST, None, public_route, &first_driver, &mut control)
         .await?
         .ok_or("first denied")?;
     assert_eq!(first.value, FixedQ32::ONE);
@@ -849,7 +890,13 @@ async fn run_bound_ordinary(
         None
     };
     let next = input
-        .submit(NEXT, observation.as_ref(), &driver, &mut control)
+        .submit(
+            NEXT,
+            observation.as_ref(),
+            public_route,
+            &driver,
+            &mut control,
+        )
         .await?
         .ok_or("next denied")?;
     assert_eq!(next, first);
@@ -988,7 +1035,12 @@ async fn run_bound_ordinary(
             "B04_RESTART new_worker=true fresh_journal=true valid_ticket=true read_denied=true"
         );
     }
-    assert_eq!(input.submit(STOP, None, &driver, &mut control).await?, None);
+    assert_eq!(
+        input
+            .submit(STOP, None, public_route, &driver, &mut control)
+            .await?,
+        None
+    );
     if restart_after_revoke {
         replay.revalidate_time_window(i64::try_from(owners::now_ms()? / 1_000)?)?;
         eprintln!("B04_RESTART source_denied=true");
@@ -1220,6 +1272,7 @@ async fn run_bound_ordinary(
                 .consume(
                     &probe,
                     reopen::RenewedRequest {
+                        public_route,
                         control_socket: agent.layout.agentd_control_socket().to_path_buf(),
                         generation: plain_generation,
                         verifier: public_config.ok_or("missing verifier")?,
@@ -1269,6 +1322,24 @@ async fn run_bound_ordinary(
                     .as_ref()
                     .is_some_and(|output| output.succeeded())
             );
+            if public_route {
+                for (item, expected) in [
+                    (&saved, "M10"),
+                    (&second, "M04"),
+                    (&record, "observed"),
+                    (last, "M04"),
+                ] {
+                    let result = item.observation.as_ref().ok_or("missing route result")?;
+                    assert!(result.succeeded());
+                    assert!(
+                        result.output == expected,
+                        "independent route output mismatch"
+                    );
+                }
+                eprintln!(
+                    "B04_ROUTE persisted=true first=M10 next=M04 plain=observed renewed=M04 stop=false"
+                );
+            }
             let grant = last.dispatch.as_ref().ok_or("fourth claim missing")?;
             assert_eq!(grant.codex_authority_epoch, Some(9));
             assert_eq!(grant.codex_revocation_revision, Some(1));

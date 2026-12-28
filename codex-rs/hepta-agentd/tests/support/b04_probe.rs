@@ -509,6 +509,7 @@ async fn cold_rebuild() -> TestResult<()> {
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct RenewedRequest {
+    pub public_route: bool,
     pub worker_pin: Option<WorkerPin>,
     pub control_socket: PathBuf,
     pub generation: u64,
@@ -635,7 +636,11 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
         replay.source_support_digest().as_str(),
         Digest32::from_array(probe.support).to_string()
     );
-    let prompt = renewed_prompt(value, &status.suffix);
+    let mut prompt = renewed_prompt(value, &status.suffix);
+    if request.public_route {
+        assert!(through_cli);
+        super::route::append(&mut prompt);
+    }
     if let Some(pin) = &request.worker_pin {
         // Release the writer before the genuine host opens this same journal.
         drop(journal);
