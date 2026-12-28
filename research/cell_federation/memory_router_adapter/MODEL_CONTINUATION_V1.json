@@ -1,0 +1,485 @@
+{
+  "schema": "hepta.memory-router.model-control-continuation.v1",
+  "status": "prospective; not executed",
+  "original_source_commit": "cb004634b79a5bb2739390565e5bf2d19581ef36",
+  "original_protocol_sha256": "f39a3550d06e897a654f68e3e2c2bc55c0fab6e15eeb39ef4dd6346364c76d94",
+  "original_source_manifest_sha256": "ebe58bdf81876ed2a9c306509154f3363a93f1b67e35574365769bfc35329ed8",
+  "prior": {
+    "evidence_commit": "7cb19118c6915820700a102dbb52a64c7c58f759",
+    "archive_path": "research/cell_federation/memory_router_adapter/evidence/model-controls-first-attempt-v1/EVIDENCE.zip",
+    "archive_bytes": 4981638,
+    "archive_sha256": "4ebdbb78b4fb505110836bd0d697eee91600b46a9c7e07173333298830b0b280",
+    "manifest_sha256": "b570bb58be5cd93daad09fd2f427740440fd28d094c3c511adf7e3e226c62d11",
+    "result_sha256": "0f83cb2dae438008db69dfe11688e7a75f80e3b15e1dab74b4831dd9f214e25e",
+    "readback_sha256": "853270dea11afef814d64224a68300b01be794a59ffce49faf05d095ced456ce",
+    "original_job": "1a2bc5982d7-49c7-76cd",
+    "original_run": "/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-router-model-control-run-v1",
+    "original_status": "failed",
+    "passed_cases": [
+      "M01",
+      "M02",
+      "M03"
+    ],
+    "failed_case": "M04",
+    "original_m04_actual_reason": "uniform_scope_requires_identical_raw_query",
+    "original_actual_totals": {
+      "rust_children": 13,
+      "method_requests": 56,
+      "method_returns": 56,
+      "method_successes": 56,
+      "initial_predictions": 3,
+      "candidate_predictions": 6,
+      "actual_predictions": 9,
+      "host_pairs": 0,
+      "bound_state_publications": 0
+    }
+  },
+  "correction": {
+    "case": "M04",
+    "candidate": "dimensions",
+    "old_mode": "uniform_same_query",
+    "new_mode": "fixed_drive_pair",
+    "expected_actual_api_error": "DimensionsDiffer",
+    "remaining_feature_modes": "uniform_same_query",
+    "new_initial_readout": true,
+    "new_initial_scope": "required to create a private origin in this new qualification process; old public JSON never issues authority",
+    "unchanged": "the original 51 project files, scientific functions, artifact values, queries, ordering within M05..M16, thresholds, method-error expectations and per-case controls",
+    "old_result_rewritten": false
+  },
+  "counter_order": [
+    "artifact_from_bytes",
+    "port_from_bytes",
+    "head_edit_bound",
+    "raw_predict_q12"
+  ],
+  "cases": [
+    {
+      "id": "M04",
+      "obligations": [
+        "B03"
+      ],
+      "scheduler": "serial",
+      "actions": [
+        "valid initial zero d1/h1/heads4",
+        "compare d2 candidate with query[0,0]: DimensionsDiffer",
+        "compare first-layer input word0->1: FeatureMapChanged",
+        "compare first-layer bias0->1: FeatureMapChanged"
+      ],
+      "counts": [
+        7,
+        7,
+        3,
+        1
+      ],
+      "rust_children": 4,
+      "bound_cell_entries": 0,
+      "legacy_cell_entries": 0,
+      "integer_pairs": 0
+    },
+    {
+      "id": "M05",
+      "obligations": [
+        "B04",
+        "B09"
+      ],
+      "scheduler": "serial",
+      "actions": [
+        "valid initial zero artifact",
+        "five separate initial binding failures: changed valid artifact with old manifest/config; wrong head digest; wrong Q12 digest; manifest whitespace with old digest; wrong selected model_id",
+        "initial query[0,0] against d1 rejected after artifact constructor",
+        "initial query word4097 rejected before constructors",
+        "initial wrong encoder profile rejected before constructors",
+        "public dataclass copies and fabricated proposal refused as unowned",
+        "legacy/manual-bias origin refused by fresh-owner constructor"
+      ],
+      "counts": [
+        7,
+        6,
+        0,
+        1
+      ],
+      "rust_children": 9,
+      "bound_cell_entries": 0,
+      "legacy_cell_entries": 0,
+      "integer_pairs": 0
+    },
+    {
+      "id": "M06",
+      "obligations": [
+        "B05",
+        "B06"
+      ],
+      "scheduler": "serial",
+      "fixture": {
+        "first_layer": [
+          4096,
+          0
+        ],
+        "head_hidden": [
+          4096,
+          4096,
+          4096,
+          4096
+        ],
+        "head_bias": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "initial_query": [
+          -4096
+        ]
+      },
+      "actions": [
+        "uniform query+4096 refused before any API",
+        "fixed-drive query+4096 predicted and refused despite same-artifact B0",
+        "fixed-drive query-4095 predicted and staged with finite pair scope"
+      ],
+      "counts": [
+        5,
+        5,
+        2,
+        3
+      ],
+      "rust_children": 4,
+      "bound_cell_entries": 0,
+      "legacy_cell_entries": 0,
+      "integer_pairs": 0
+    },
+    {
+      "id": "M07",
+      "obligations": [
+        "B07u",
+        "B07f",
+        "O01"
+      ],
+      "scheduler": "serial",
+      "actions": [
+        "initial all4 biases8192",
+        "fixed-drive pending all biases4095; positive stage",
+        "uniform all biases12288 refused before candidate prediction",
+        "fixed-drive all biases12288 returns saturated active alias; pending retained"
+      ],
+      "counts": [
+        7,
+        7,
+        3,
+        3
+      ],
+      "rust_children": 4,
+      "bound_cell_entries": 0,
+      "legacy_cell_entries": 0,
+      "integer_pairs": 0
+    },
+    {
+      "id": "M08",
+      "obligations": [
+        "B07x",
+        "O01"
+      ],
+      "scheduler": "serial",
+      "actions": [
+        "initial5 real heads all0",
+        "uniform pending heads0..3 biases22; head4 stays0",
+        "active-relative candidate only head4 bias0->1: full raw fifth head checked, selected B0, active alias and pending retained"
+      ],
+      "counts": [
+        5,
+        5,
+        2,
+        3
+      ],
+      "rust_children": 3,
+      "bound_cell_entries": 0,
+      "legacy_cell_entries": 0,
+      "integer_pairs": 0
+    },
+    {
+      "id": "M09",
+      "obligations": [
+        "O06",
+        "O11"
+      ],
+      "scheduler": "serial",
+      "actions": [
+        "initial bias0 sourceA",
+        "build bias8 sourceB, stage before transition0",
+        "build bias16 sourceC, stage before transition1",
+        "exactly16 bound-owner host-reference transitions with independently stale value/feature vectors and parameter_age=min(k,2)",
+        "compare every transition with frozen original HybridSession and separate reference backend using the same actual parameters",
+        "17th transition refused with no state/history loss"
+      ],
+      "counts": [
+        5,
+        5,
+        2,
+        3
+      ],
+      "rust_children": 3,
+      "bound_cell_entries": 16,
+      "legacy_cell_entries": 16,
+      "integer_pairs": 32
+    },
+    {
+      "id": "M10",
+      "obligations": [
+        "O04",
+        "O10"
+      ],
+      "scheduler": "atomic_batch",
+      "actions": [
+        "initial0, uniform pending8",
+        "one B2 attempt: slot0 returns exact reference pair; slot1 raises before pair calculation and reports quiescent",
+        "exact old state/clock/active/pending/history retained plus poison",
+        "further replay/advance refuses before backend"
+      ],
+      "counts": [
+        3,
+        3,
+        1,
+        2
+      ],
+      "rust_children": 2,
+      "bound_cell_entries": 2,
+      "legacy_cell_entries": 0,
+      "integer_pairs": 1
+    },
+    {
+      "id": "M11",
+      "obligations": [
+        "O07"
+      ],
+      "scheduler": "serial",
+      "actions": [
+        "initial sourceA bias0; transition0 executesA",
+        "build sourceB bias8; stage and transition1 executesB",
+        "revokeA while currentB is admitted",
+        "transition2 parameter_age2 selectsA; deny before backend and poison, keeping old live values"
+      ],
+      "counts": [
+        3,
+        3,
+        1,
+        2
+      ],
+      "rust_children": 2,
+      "bound_cell_entries": 2,
+      "legacy_cell_entries": 0,
+      "integer_pairs": 2
+    },
+    {
+      "id": "M12",
+      "obligations": [
+        "O08"
+      ],
+      "scheduler": "serial",
+      "actions": [
+        "initial sourceA bias0; transition0 executesA",
+        "build sourceB bias8; stage before transition1",
+        "executeB through transition4; P-window no longer containsA",
+        "revokeA; next advance denies due retained used-state lineage; no erasure/reset"
+      ],
+      "counts": [
+        3,
+        3,
+        1,
+        2
+      ],
+      "rust_children": 2,
+      "bound_cell_entries": 5,
+      "legacy_cell_entries": 0,
+      "integer_pairs": 5
+    },
+    {
+      "id": "M13",
+      "obligations": [
+        "O09"
+      ],
+      "scheduler": "serial",
+      "actions": [
+        "initial0 and prepared uniform bias8 proposal",
+        "Events: stage holds registry; concurrent bias16 build owns builder and reaches registry; release stage; both bounded joins complete",
+        "stage returned bias16 proposal with fresh snapshot",
+        "Events: real reference advance pauses in worker under registry; revoker reaches registry; release worker; one publication precedes revocation",
+        "next opened advance denies and poisons"
+      ],
+      "counts": [
+        5,
+        5,
+        2,
+        3
+      ],
+      "rust_children": 3,
+      "bound_cell_entries": 1,
+      "legacy_cell_entries": 0,
+      "integer_pairs": 1
+    },
+    {
+      "id": "M14",
+      "obligations": [
+        "B04",
+        "O09"
+      ],
+      "scheduler": "serial",
+      "actions": [
+        "pre-dispatch clock injection refuses with0 child/API; synthetic clock explicitly identified, not latency evidence",
+        "one actual initial Rust child under shared guard; Event coordinates revocation blocked during dispatch/use",
+        "controlled caller VERIFIED publication failure after real result/stdout verification; no origin issued",
+        "same label retry refuses with0 new child/API",
+        "read retained actual bytes and altered stdout fixture independently without model reevaluation"
+      ],
+      "counts": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "rust_children": 1,
+      "bound_cell_entries": 0,
+      "legacy_cell_entries": 0,
+      "integer_pairs": 0
+    },
+    {
+      "id": "M15",
+      "obligations": [
+        "O10"
+      ],
+      "scheduler": "atomic_batch",
+      "actions": [
+        "initial0",
+        "slot0 returns exact reference pair; slot1 raises before pair calculation with quiescent=false",
+        "poison retains exact old live/history; dispatch unresolved; revocation completion refused",
+        "copied actual initial journal prefix ending at raw_predict request reports unknown remainder; original retained unchanged"
+      ],
+      "counts": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "rust_children": 1,
+      "bound_cell_entries": 2,
+      "legacy_cell_entries": 0,
+      "integer_pairs": 1
+    },
+    {
+      "id": "M16",
+      "obligations": [
+        "O11"
+      ],
+      "scheduler": "serial",
+      "actions": [
+        "initial0",
+        "exactly16 uniform candidate readouts with all selected head biases1..16",
+        "stage1..15 while active stays0; retain initial+15 origins",
+        "numerically within-budget candidate16 refused by origin cap; pending15 and16 retained origins preserved"
+      ],
+      "counts": [
+        33,
+        33,
+        16,
+        17
+      ],
+      "rust_children": 17,
+      "bound_cell_entries": 0,
+      "legacy_cell_entries": 0,
+      "integer_pairs": 0
+    }
+  ],
+  "registered_totals": {
+    "rust_processes": 55,
+    "public_computational_method_requests": [
+      85,
+      84,
+      33,
+      42
+    ],
+    "public_computational_method_returns": [
+      85,
+      84,
+      33,
+      42
+    ],
+    "public_computational_method_successes": [
+      85,
+      79,
+      30,
+      42
+    ],
+    "public_computational_method_total": 244,
+    "actual_initial_predictions": 13,
+    "actual_candidate_predictions": 29,
+    "active_reevaluations": 0,
+    "ordinary_execute_receipts": 0,
+    "bound_owner_backend_entries": 28,
+    "legacy_reference_backend_entries": 16,
+    "host_exact_integer_pair_evaluations": 42,
+    "host_backend_error_returns": 2,
+    "bound_state_publications": 24,
+    "hia_native_cell_scalar_calls": 0,
+    "old_518_call_trajectory_replays": 0
+  },
+  "cumulative_if_continuation_passes": {
+    "rust_children": 68,
+    "public_method_requests": 300,
+    "public_method_returns": 300,
+    "public_method_successes": 292,
+    "actual_predictions": 51,
+    "host_exact_pairs": 42,
+    "bound_state_publications": 24,
+    "original_suite_status": "failed",
+    "continuation_status": "separate result"
+  },
+  "fixed_science": {
+    "cells": 4,
+    "Q": 16777216,
+    "alpha": "27/32",
+    "kappa": "3/64",
+    "epsilon": "5/67108864",
+    "serial_nu": "3276775/12884901888",
+    "batch_nu": "3276775/8589934592",
+    "maximum_origins_per_owner": 16,
+    "maximum_transitions_per_owner": 16,
+    "source_router_sha256": "41560befd20a0248a0c94d095b2cc0dd13899b39029bd6d5576505f1cacede2c",
+    "source_session_sha256": "89ebb3c949698609e4daf16f998203f8b72c4181e494e6f3e30f031c18d985bb",
+    "arbitrary_query_epochs": false
+  },
+  "rust_binding": {
+    "api_commit": "02690b6b74aa445ff540759b8cbbbbdf504adf5b",
+    "builder_commit": "01281344fee9970a0d6dc6c236f125070c7892f6",
+    "build_receipt_sha256": "4b6f194fd29ada4060d541a3ef0ea4c130023c4d8bd3860bafbe8baea2516532",
+    "binary_sha256": "3f82fbef263f2fb681187da65fadb229546226976b11e1c75a32831b3ce4e961",
+    "compilation_profile": "actual pinned offline-locked debug CPU build",
+    "ordinary_execute_calls": 0
+  },
+  "failure_policy": {
+    "first_unexpected_failure": "stop later controls and preserve not-attempted list",
+    "expected_refusals": "continue only when all frozen negative assertions and accounting pass",
+    "automatic_retry": false,
+    "unmatched_requests": "observed durable prefix plus explicit unknown actual-entry/completion remainder",
+    "unconfirmed_use": "registry remains unresolved; no permission reset",
+    "immutable_failed_result": true
+  },
+  "execution_scope": {
+    "qualification_processes": 1,
+    "outer_processes": 1,
+    "old_trajectory_replays": 0,
+    "hia_native_cell_scalar_calls": 0,
+    "ordinary_execute_receipts": 0,
+    "automatic_retry": false,
+    "first_unexpected_failure_stops": true,
+    "completed_case_reexecution": false
+  },
+  "claims_excluded": [
+    "new HIA/native Cell execution",
+    "end-to-end other-agent trajectory ingestion",
+    "learned semantic routing",
+    "online learned edits",
+    "semantic utility",
+    "training speedup",
+    "production source lease",
+    "automatic foundation model formation",
+    "16 transitions as long-run accuracy convergence"
+  ]
+}
