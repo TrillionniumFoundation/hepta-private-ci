@@ -150,11 +150,11 @@ fn digest(data: &[u8]) -> String {
     super::Digest32::from_array(sha2::Sha256::digest(data).into()).to_string()
 }
 
-fn decode(s: &str) -> Vec<u8> {
+fn decode(s: &str) -> Result<Vec<u8>, std::num::ParseIntError> {
     assert!(s.is_ascii() && s.len() % 2 == 0);
     (0..s.len())
         .step_by(2)
-        .map(|i| u8::from_str_radix(&s[i..i + 2], 16).expect("public fixture byte"))
+        .map(|i| u8::from_str_radix(&s[i..i + 2], 16))
         .collect()
 }
 
@@ -282,10 +282,10 @@ fn stream(
             .ok_or("incomplete public vector")?;
         assert!(values.next().is_none());
         assert_eq!(hex.len(), N * 2);
-        let x = decode(hex);
+        let x = decode(hex)?;
         if let Some(distributed) = recovered {
             // Decode only the original parent and fixed public feature row here.
-            let a = decode(&PUBLIC[..2 * BYTES]);
+            let a = decode(&PUBLIC[..2 * BYTES])?;
             assert_eq!(
                 digest(&x),
                 if distributed.grouped() && index != 0 {
@@ -319,7 +319,7 @@ fn stream(
                 }
             }
         } else {
-            let bytes = decode(PUBLIC);
+            let bytes = decode(PUBLIC)?;
             let (a, tail) = bytes.split_at(BYTES);
             let (b, reference) = tail.split_at(BYTES);
             assert_eq!(x.as_slice(), reference);
@@ -358,12 +358,14 @@ pub(super) async fn observe(
 ) -> responses::ResponseMock {
     let index = AtomicUsize::new(0);
     responses::mount_generated_sse(provider, 4, move |request| {
-        stream(
+        match stream(
             index.fetch_add(1, Ordering::SeqCst),
             request,
             recovered.as_ref(),
-        )
-        .expect("fixed local numerical response")
+        ) {
+            Ok(reply) => reply,
+            Err(error) => panic!("fixed local numerical response: {error:?}"),
+        }
     })
     .await
 }

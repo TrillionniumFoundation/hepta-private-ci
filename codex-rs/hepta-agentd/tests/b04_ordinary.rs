@@ -322,7 +322,10 @@ fn cell_profile() -> TerminalCellProfileV1 {
     TerminalCellProfileV1 {
         artifact_id: id("b04.cell"),
         producer_id: id("b04.producer"),
-        generation: Generation::new(1).expect("non-zero fixture generation"),
+        generation: match Generation::new(1) {
+            Ok(value) => value,
+            Err(error) => panic!("non-zero fixture generation: {error:?}"),
+        },
         sensor_id: id("b04-state"),
         objective_digest: digest("objective"),
         run_snapshot_digest: digest("run-snapshot"),
@@ -1239,6 +1242,18 @@ async fn run_routed(
     assert_eq!(independent.value, Some(next.value.raw()));
     assert_eq!(control.native_record(FIRST), Some(&saved));
     let second = control.native_record(NEXT).ok_or("next missing")?.clone();
+    let capture_state = |id: &str| -> TestResult<&'static str> {
+        Ok(match control.native_capture_record(id)? {
+            None => "absent",
+            Some(row) if row.response.is_some() => "response",
+            Some(_) => "pending",
+        })
+    };
+    eprintln!(
+        "B04_ORDINARY_HISTORY physical=2 first_capture={} next_capture={}",
+        capture_state(FIRST)?,
+        capture_state(NEXT)?,
+    );
     assert_eq!(second.request.worker_generation, generation);
     assert_ne!(
         saved.request.worker_generation,
@@ -1946,18 +1961,16 @@ async fn run_routed(
                     if fifth {
                         drop(source);
                         let mock = responses::mount_generated_sse(&provider, 1, |r| {
-                            let x = r
-                                .message_input_texts("user")
-                                .iter()
-                                .find_map(|s| {
-                                    s.split_once("square-plus-one[")?
-                                        .1
-                                        .split_once(']')?
-                                        .0
-                                        .parse::<i64>()
-                                        .ok()
-                                })
-                                .expect("synthetic fifth input");
+                            let Some(x) = r.message_input_texts("user").iter().find_map(|s| {
+                                s.split_once("square-plus-one[")?
+                                    .1
+                                    .split_once(']')?
+                                    .0
+                                    .parse::<i64>()
+                                    .ok()
+                            }) else {
+                                panic!("synthetic fifth input");
+                            };
                             let answer = (i128::from(x).pow(2) + 1).to_string();
                             let id = reopen::FIFTH;
                             responses::sse(vec![
