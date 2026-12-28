@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "review_base": "1675e86324e4972aac9745c36dc86a18d242966c",
+  "protection_review": [
+    {
+      "file": "branch-audit-after-988070.json",
+      "sha256": "a2d14d4048aaafc200e2dfc673e0a9f500962fd4c59ba6ab76d8c4eae7b38216",
+      "four_target_heads_absent_from_protected_records": true
+    },
+    {
+      "file": "branch-audit-protection-summary.json",
+      "sha256": "29abb3628ae9812ef5119a1e9926c757780acedfe7013e26914d21758a98aa98",
+      "four_target_heads_absent_from_protected_records": true
+    }
+  ],
+  "requested_heads": [
+    {
+      "head": "516531bc21143d95011bbfef9e214cb6fdff88a3",
+      "parent": "f0fb978a70a8bff2756248abf9e676774bafe3a2",
+      "declared_paths": 1
+    },
+    {
+      "head": "a216f3f3c39514f6e1e77bad2bab49a383899568",
+      "parent": "5c13ec192924468d2a58220d61967602a88fbb08",
+      "declared_paths": 1
+    },
+    {
+      "head": "398261fdf2f39ad5aa1d590571cd4e0561febf97",
+      "parent": "5d6ea7e1fa4254f9120eb42c83c50aefe5650cc0",
+      "declared_paths": 1
+    },
+    {
+      "head": "3c1408af15b5284c62869a6e8dfbd96d782a3daa",
+      "parent": "6c342f42d48901c7a48a5635f114597ddd5c78cb",
+      "declared_paths": 1
+    }
+  ],
+  "completed_merges": [
+    {
+      "head": "516531bc21143d95011bbfef9e214cb6fdff88a3",
+      "left": "1675e86324e4972aac9745c36dc86a18d242966c",
+      "natural_merge_bases": [
+        "f0fb978a70a8bff2756248abf9e676774bafe3a2"
+      ],
+      "normal_merge_exit": 1,
+      "conflict_path": "patches/rules_rs_build_script_deps_annotation.patch",
+      "conflict_count": 3,
+      "resolution": {
+        "conflicts": [
+          {
+            "choice": "retain current context and account for two extra URL lines",
+            "ours": "@@ -11,13 +11,19 @@\n",
+            "donor": "@@ -12,11 +12,17 @@ _LINUX_ZLIB = {\n",
+            "merged": "@@ -11,13 +11,21 @@\n"
+          },
+          {
+            "choice": "Launchpad then dated snapshot then donor distro pool, all under original hash",
+            "ours": "+            \"https://launchpad.net/ubuntu/+archive/primary/+files/zlib1g_1.3.dfsg-3.1ubuntu2.1_arm64.deb\",\n+            \"https://snapshot.ubuntu.com/ubuntu/20260801T000000Z/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_arm64.deb\",\n",
+            "donor": "+            \"https://snapshot.ubuntu.com/ubuntu/20260801T000000Z/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_arm64.deb\",\n+            \"https://ports.ubuntu.com/ubuntu-ports/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_arm64.deb\",\n",
+            "merged": "+            \"https://launchpad.net/ubuntu/+archive/primary/+files/zlib1g_1.3.dfsg-3.1ubuntu2.1_arm64.deb\",\n+            \"https://snapshot.ubuntu.com/ubuntu/20260801T000000Z/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_arm64.deb\",\n+            \"https://ports.ubuntu.com/ubuntu-ports/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_arm64.deb\",\n"
+          },
+          {
+            "choice": "Launchpad then dated snapshot then donor distro pool, all under original hash",
+            "ours": "+            \"https://launchpad.net/ubuntu/+archive/primary/+files/zlib1g_1.3.dfsg-3.1ubuntu2.1_amd64.deb\",\n+            \"https://snapshot.ubuntu.com/ubuntu/20260801T000000Z/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_amd64.deb\",\n",
+            "donor": "+            \"https://snapshot.ubuntu.com/ubuntu/20260801T000000Z/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_amd64.deb\",\n+            \"https://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_amd64.deb\",\n",
+            "merged": "+            \"https://launchpad.net/ubuntu/+archive/primary/+files/zlib1g_1.3.dfsg-3.1ubuntu2.1_amd64.deb\",\n+            \"https://snapshot.ubuntu.com/ubuntu/20260801T000000Z/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_amd64.deb\",\n+            \"https://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_amd64.deb\",\n"
+          }
+        ],
+        "path": "patches/rules_rs_build_script_deps_annotation.patch",
+        "sha256": "6ea01c1343fae2f76a0844f70d5cae55b89520415bab110453d969111d0ec55d",
+        "preserved_hashes": [
+          "cbe3d39ec32d3cc27c021ae4af11e7c67bdf9d700d573207e0941d4038056278",
+          "7074b6a2f6367a10d280c00a1cb02e74277709180bab4f2491a2f355ab2d6c20"
+        ],
+        "annotation_plumbing_unchanged": true,
+        "net_change": "two new final fallback URL lines and the matching unified-hunk length"
+      },
+      "pinned_upstream_validation": {
+        "download": {
+          "url": "https://github.com/hermeticbuild/rules_rs/releases/download/v0.0.96/rules_rs-v0.0.96.tar.gz",
+          "registry_sha256": "2b52d3d209324bd4aaa4896aa0e8b28d0123856b4ade32ebd7bf24b4fded6f12",
+          "archive_sha256_expected": "04781205ae648b0c67bf1108e28b8f780445bef40c721564ec525cab63c475d6",
+          "archive_bytes": 827642,
+          "archive_sha256": "04781205ae648b0c67bf1108e28b8f780445bef40c721564ec525cab63c475d6",
+          "archive_members": 497,
+          "exit": 0,
+          "files": [
+            {
+              "path": "rs/extensions.bzl",
+              "bytes": 43586,
+              "sha256": "17d29d47b5eac06d60c4557f4f9f7b084474ec5a273b00ec7673a4d73ad8acf8",
+              "git_blob": "03c143215149f281fd1b03626d43b273254c0d2e"
+            },
+            {
+              "path": "rs/private/annotations.bzl",
+              "bytes": 4471,
+              "sha256": "36b9c8015f5d21fcaf033d06bf713ad7f70d8d7b9d123aebada425f2081ad7fe",
+              "git_blob": "2e739c0c0c04959e6450797d55333191132a0285"
+            },
+            {
+              "path": "rs/private/repository_utils.bzl",
+              "bytes": 16596,
+              "sha256": "a20789651cb29560aa7d0584431f4d795554eb6d6522b62a03bcc18cb62d07e4",
+              "git_blob": "fc195ff771d017071193069f4ff8381435d938cc"
+            },
+            {
+              "path": "rs/private/rustc_repository.bzl",
+              "bytes": 2954,
+              "sha256": "c4a9921766e040c48ee39f7d07523b5864c861e040cb0634d3191ee370939cea",
+              "git_blob": "b7f73bea047983de9b728e811609db04c2c308cd"
+            }
+          ],
+          "elapsed_seconds": 5.166475772857666
+        },
+        "patch_application": {
+          "exit": 0,
+          "elapsed_seconds": 0.08359956741333008,
+          "upstream_archive_sha256": "04781205ae648b0c67bf1108e28b8f780445bef40c721564ec525cab63c475d6",
+          "candidate_patch_sha256": "6ea01c1343fae2f76a0844f70d5cae55b89520415bab110453d969111d0ec55d",
+          "bcr_patch_integrity_verified": true,
+          "command_checks": [
+            {
+              "variant": "baseline",
+              "patch": "bcr_patch",
+              "check_only": true,
+              "exit": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            {
+              "variant": "baseline",
+              "patch": "bcr_patch",
+              "check_only": false,
+              "exit": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            {
+              "variant": "baseline",
+              "patch": "baseline_patch",
+              "check_only": true,
+              "exit": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            {
+              "variant": "baseline",
+              "patch": "baseline_patch",
+              "check_only": false,
+              "exit": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            {
+              "variant": "baseline",
+              "patch": "windows_patch",
+              "check_only": true,
+              "exit": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            {
+              "variant": "baseline",
+              "patch": "windows_patch",
+              "check_only": false,
+              "exit": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            {
+              "variant": "candidate",
+              "patch": "bcr_patch",
+              "check_only": true,
+              "exit": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            {
+              "variant": "candidate",
+              "patch": "bcr_patch",
+              "check_only": false,
+              "exit": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            {
+              "variant": "candidate",
+              "patch": "candidate_patch",
+              "check_only": true,
+              "exit": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            {
+              "variant": "candidate",
+              "patch": "candidate_patch",
+              "check_only": false,
+              "exit": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            {
+              "variant": "candidate",
+              "patch": "windows_patch",
+              "check_only": true,
+              "exit": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            {
+              "variant": "candidate",
+              "patch": "windows_patch",
+              "check_only": false,
+              "exit": 0,
+              "stdout": "",
+              "stderr": ""
+            }
+          ],
+          "after_full_patch_sequence_changed_files": [
+            "rs/private/rustc_repository.bzl"
+          ],
+          "zlib_packages": {
+            "aarch64": {
+              "libdir": "usr/lib/aarch64-linux-gnu",
+              "sha256": "cbe3d39ec32d3cc27c021ae4af11e7c67bdf9d700d573207e0941d4038056278",
+              "url": [
+                "https://launchpad.net/ubuntu/+archive/primary/+files/zlib1g_1.3.dfsg-3.1ubuntu2.1_arm64.deb",
+                "https://snapshot.ubuntu.com/ubuntu/20260801T000000Z/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_arm64.deb",
+                "https://ports.ubuntu.com/ubuntu-ports/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_arm64.deb"
+              ]
+            },
+            "x86_64": {
+              "libdir": "usr/lib/x86_64-linux-gnu",
+              "sha256": "7074b6a2f6367a10d280c00a1cb02e74277709180bab4f2491a2f355ab2d6c20",
+              "url": [
+                "https://launchpad.net/ubuntu/+archive/primary/+files/zlib1g_1.3.dfsg-3.1ubuntu2.1_amd64.deb",
+                "https://snapshot.ubuntu.com/ubuntu/20260801T000000Z/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_amd64.deb",
+                "https://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.1_amd64.deb"
+              ]
+            }
+          },
+          "other_patched_files_identical": true,
+          "full_bazel_build_run": false,
+          "zlib_package_download_run": false
+        }
+      },
+      "scope": "Two final fallback URLs under unchanged architecture/package/hash bindings. Current annotation and Windows linker patches are preserved. No Rust tests or complete Bazel build are claimed."
+    }
+  ],
+  "remaining_native_validation": [
+    "Run normal Bazel lock verification and actual relevant Bazel targets on the integrated candidate.",
+    "No zlib package download success or fallback availability is inferred from patch application."
+  ]
+}
