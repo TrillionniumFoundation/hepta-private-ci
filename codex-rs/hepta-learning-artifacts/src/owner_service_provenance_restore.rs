@@ -56,6 +56,17 @@ impl LearningArtifactOwnerService {
             self.draining = true;
             return Err(LearningArtifactOwnerServiceError::ShuttingDown);
         }
+        // Match the existing publication and dataset-Revoke entrances: a
+        // live original continuation retains its operation identity even when
+        // its host clock has advanced past this request's observed time.
+        if self.original_preparation_active {
+            return Err(match &self.recovery_required {
+                Some(operation) => {
+                    LearningArtifactOwnerServiceError::RecoveryRequired(operation.clone())
+                }
+                None => ArtifactOwnerHostError::Indeterminate.into(),
+            });
+        }
         if now < self.last_now {
             return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
         }
@@ -64,11 +75,6 @@ impl LearningArtifactOwnerService {
             return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
                 operation.clone(),
             ));
-        }
-        // Active preparation normally retains its operation above. An
-        // inconsistent process-local continuation is also a closed boundary.
-        if self.original_preparation_active {
-            return Err(ArtifactOwnerHostError::Indeterminate.into());
         }
         if expected_current.binding != self.storage_binding
             || expected_current.witness.head_digest != self.registry.snapshot().head_digest
