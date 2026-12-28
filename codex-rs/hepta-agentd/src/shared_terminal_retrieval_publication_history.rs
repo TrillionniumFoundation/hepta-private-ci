@@ -156,9 +156,12 @@ impl PublishedSharedTerminalCandidateV1 {
     /// Export exact original signed material. No CURRENT floor, authority,
     /// runtime generation, readiness lease, or live model cache is serialized.
     pub fn export_retrieval_history(&self) -> Result<Vec<u8>, SharedTerminalCellError> {
-        let request = self.published.historical_request().ok_or(
-            SharedTerminalCellError::Binding("original publication request absent"),
-        )?;
+        let request =
+            self.published
+                .historical_request()
+                .ok_or(SharedTerminalCellError::Binding(
+                    "original publication request absent",
+                ))?;
         self.candidate.encode_retrieval_history(request)
     }
 
@@ -201,16 +204,18 @@ impl SharedTerminalCandidateV1 {
         &self,
         request: &LearningArtifactPublishRequestV1,
     ) -> Result<Vec<u8>, SharedTerminalCellError> {
-        let dataset =
-            self
-                .retrieval_dataset
+        let dataset = self
+            .retrieval_dataset
+            .as_ref()
+            .ok_or(SharedTerminalCellError::Binding(
+                "retrieval candidate provenance absent",
+            ))?;
+        let profile =
+            self.retrieval_training_profile
                 .as_ref()
                 .ok_or(SharedTerminalCellError::Binding(
-                    "retrieval candidate provenance absent",
+                    "original retrieval training profile absent",
                 ))?;
-        let profile = self.retrieval_training_profile.as_ref().ok_or(
-            SharedTerminalCellError::Binding("original retrieval training profile absent"),
-        )?;
         let SharedTerminalSourceRelationV1::GeneratorAttested { bindings, .. } =
             &self.source_relation
         else {
@@ -225,12 +230,7 @@ impl SharedTerminalCandidateV1 {
                 "publication history input bounds",
             ));
         }
-        let metadata = wire::encode(
-            profile,
-            bindings,
-            request,
-            self.source_use_digest(),
-        )?;
+        let metadata = wire::encode(profile, bindings, request, self.source_use_digest())?;
         let dataset = dataset.export_history()?;
         let total = HEADER_BYTES
             .checked_add(metadata.len())
@@ -259,7 +259,6 @@ impl SharedTerminalCandidateV1 {
         SharedRetrievalPublicationHistoryV1::decode(&bytes)?;
         Ok(bytes)
     }
-
 }
 
 impl AgentdSharedReplayHostV1 {

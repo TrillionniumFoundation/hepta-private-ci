@@ -392,7 +392,8 @@ impl LearningArtifactOwnerService {
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
         self.validate_request(request)?;
         payload.validate_bytes(request)?;
-        self.host.require_publication_capacity(&self.registry, Some(&request.operation_id))?;
+        self.host
+            .require_publication_capacity(&self.registry, Some(&request.operation_id))?;
 
         let checkpoint = self.host.recover_publication(&request.operation_id)?;
         if let Some(recovery) = checkpoint.as_ref() {

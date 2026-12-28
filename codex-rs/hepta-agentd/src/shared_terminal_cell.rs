@@ -42,10 +42,10 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 mod bound_training;
 #[path = "shared_terminal_retrieval_dataset.rs"]
 mod retrieval_dataset;
-#[path = "shared_terminal_retrieval_publication_history.rs"]
-mod retrieval_publication_history;
 #[path = "shared_terminal_retrieval_history.rs"]
 pub(crate) mod retrieval_history;
+#[path = "shared_terminal_retrieval_publication_history.rs"]
+mod retrieval_publication_history;
 use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
 use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
 use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
@@ -366,43 +366,65 @@ impl AgentdSharedReplayHostV1 {
         F: FnMut(&SharedTerminalCandidateV1, u64) -> Result<(), SharedTerminalCellError>,
     {
         if !history.enabled || !candidate.requires_retrieval_owner() {
-            return self.publish_with_ledger_check(candidate, owner, request, clock, check_ledger).await;
+            return self
+                .publish_with_ledger_check(candidate, owner, request, clock, check_ledger)
+                .await;
         }
         let operation_id = request.operation_id.clone();
         let prepared = PreparedTerminalPublicationV1::prepare(
             &candidate.artifact,
             candidate.source_use_digest(),
             request,
-        ).map_err(|source| {
-            match Self::stored_acknowledgment(owner, &operation_id) {
-                Some(receipt) => SharedTerminalCellError::PublicationAcknowledgedSourceUnavailable {
-                    receipt: Box::new(receipt), source: Box::new(source.into()),
-                },
+        )
+        .map_err(
+            |source| match Self::stored_acknowledgment(owner, &operation_id) {
+                Some(receipt) => {
+                    SharedTerminalCellError::PublicationAcknowledgedSourceUnavailable {
+                        receipt: Box::new(receipt),
+                        source: Box::new(source.into()),
+                    }
+                }
                 None => source.into(),
-            }
-        })?;
+            },
+        )?;
         if let Err(source) = self
             .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
             .await
         {
-            return Err(Self::publication_error(prepared.request(), owner, history.enabled, source));
+            return Err(Self::publication_error(
+                prepared.request(),
+                owner,
+                history.enabled,
+                source,
+            ));
         }
         let persisted_at = if history.enabled && candidate.requires_retrieval_owner() {
             let prepared_at = clock.now().map_err(|source| {
                 Self::publication_error(prepared.request(), owner, true, source)
             })?;
             let original_time = retrieval_history::retain(
-                &candidate, owner, self.consumer.agent_id(), prepared.request(), prepared_at,
-            ).map_err(|source| Self::publication_error(prepared.request(), owner, true, source))?;
-            history.after_persist()
-                .map_err(|source| Self::publication_error(prepared.request(), owner, true, source))?;
+                &candidate,
+                owner,
+                self.consumer.agent_id(),
+                prepared.request(),
+                prepared_at,
+            )
+            .map_err(|source| Self::publication_error(prepared.request(), owner, true, source))?;
+            history.after_persist().map_err(|source| {
+                Self::publication_error(prepared.request(), owner, true, source)
+            })?;
             // Synchronization can cross expiry or withdrawal. Repeat the original
             // live Memory/dual-Ledger/admission checks after the durable write.
             if let Err(source) = self
                 .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
                 .await
             {
-                return Err(Self::publication_error(prepared.request(), owner, true, source));
+                return Err(Self::publication_error(
+                    prepared.request(),
+                    owner,
+                    true,
+                    source,
+                ));
             }
             Some(original_time)
         } else {
@@ -418,9 +440,10 @@ impl AgentdSharedReplayHostV1 {
             prepared.publish_retaining_history(owner, now)
         } else {
             prepared.publish(owner, now)
-        }.map_err(|source| Self::publication_error(
-            &original_request, owner, history.enabled, source.into(),
-        ))?;
+        }
+        .map_err(|source| {
+            Self::publication_error(&original_request, owner, history.enabled, source.into())
+        })?;
         self.revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
             .await
             .map_err(|source| {
@@ -429,7 +452,10 @@ impl AgentdSharedReplayHostV1 {
                     source: Box::new(source),
                 }
             })?;
-        Ok(PublishedSharedTerminalCandidateV1 { candidate, published })
+        Ok(PublishedSharedTerminalCandidateV1 {
+            candidate,
+            published,
+        })
     }
 
     fn publication_error(
@@ -442,18 +468,22 @@ impl AgentdSharedReplayHostV1 {
             Ok(Some(receipt)) => receipt,
             current => {
                 let original = history_enabled
-                    .then(|| Self::stored_acknowledgment(owner, &request.operation_id)).flatten();
+                    .then(|| Self::stored_acknowledgment(owner, &request.operation_id))
+                    .flatten();
                 match original {
                     Some(receipt) => receipt,
-                    None => return match current {
-                        Ok(_) => source,
-                        Err(error) => SharedTerminalPublicationErrorV1::from(error).into(),
-                    },
+                    None => {
+                        return match current {
+                            Ok(_) => source,
+                            Err(error) => SharedTerminalPublicationErrorV1::from(error).into(),
+                        };
+                    }
                 }
             }
         };
         SharedTerminalCellError::PublicationAcknowledgedSourceUnavailable {
-            receipt: Box::new(receipt), source: Box::new(source),
+            receipt: Box::new(receipt),
+            source: Box::new(source),
         }
     }
 

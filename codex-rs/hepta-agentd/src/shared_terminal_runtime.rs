@@ -127,7 +127,8 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     replay: AgentdSharedReplayHostV1,
     learning: Arc<IntuitionPolicyLearningSink>,
     artifacts: LearningArtifactOwnerService,
-    retrieval_history: crate::shared_terminal_cell::retrieval_history::RetrievalHistoryConfiguration,
+    retrieval_history:
+        crate::shared_terminal_cell::retrieval_history::RetrievalHistoryConfiguration,
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
     models: Vec<ResidentModel>,
@@ -501,12 +502,20 @@ impl SharedTerminalRuntimeOwnerV1 {
                         .await?,
                 ))
             }
-            Request::RestoreStoredRetrievalPublication { policy_id, operation_id } => {
+            Request::RestoreStoredRetrievalPublication {
+                policy_id,
+                operation_id,
+            } => {
                 if !self.retrieval_history.enabled {
-                    return Err(SharedTerminalRuntimeErrorV1::Binding("history retention not configured"));
+                    return Err(SharedTerminalRuntimeErrorV1::Binding(
+                        "history retention not configured",
+                    ));
                 }
                 let history = crate::shared_terminal_cell::retrieval_history::read(
-                    &self.artifacts, &self.agent_id, &policy_id, &operation_id,
+                    &self.artifacts,
+                    &self.agent_id,
+                    &policy_id,
+                    &operation_id,
                 )?;
                 Reply::Publication(Box::new(
                     self.restore_retrieval_publication(policy_id, history, state, cancellation)

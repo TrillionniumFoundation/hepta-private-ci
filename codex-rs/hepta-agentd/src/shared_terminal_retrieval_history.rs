@@ -51,7 +51,8 @@ pub(super) fn retain(
     };
     let mut historical = request.clone();
     historical.now = prepared_at;
-    let saved = owner.publication_history(&request.operation_id)
+    let saved = owner
+        .publication_history(&request.operation_id)
         .map_err(SharedTerminalPublicationErrorV1::from)?;
     if let Some(saved) = &saved {
         if saved.binding() != &binding {
@@ -64,10 +65,16 @@ pub(super) fn retain(
         historical.now = original.prepared_at();
     }
     let bytes = candidate.encode_retrieval_history(&historical)?;
-    if saved.as_ref().is_some_and(|saved| saved.bytes() != bytes.as_slice()) {
-        return Err(Error::Binding("operation already has different historical material"));
+    if saved
+        .as_ref()
+        .is_some_and(|saved| saved.bytes() != bytes.as_slice())
+    {
+        return Err(Error::Binding(
+            "operation already has different historical material",
+        ));
     }
-    owner.retain_publication_history(request, &binding, &bytes, prepared_at)
+    owner
+        .retain_publication_history(request, &binding, &bytes, prepared_at)
         .map_err(SharedTerminalPublicationErrorV1::from)?;
     Ok(historical.now)
 }
@@ -78,7 +85,8 @@ pub(crate) fn read(
     policy_id: &Sha256Digest,
     operation_id: &StableId,
 ) -> Result<SharedRetrievalPublicationHistoryV1, Error> {
-    let saved = owner.publication_history(operation_id)
+    let saved = owner
+        .publication_history(operation_id)
         .map_err(SharedTerminalPublicationErrorV1::from)?
         .ok_or(Error::Binding("original publication history unavailable"))?;
     let history = SharedRetrievalPublicationHistoryV1::decode(saved.bytes())?;
@@ -89,11 +97,13 @@ pub(crate) fn read(
     {
         let source = Error::Binding("original publication history binding");
         return Err(match history.original_acknowledgment(owner) {
-            Ok(receipt) if history.operation_id() == operation_id
-                && &receipt.operation_id == operation_id =>
+            Ok(receipt)
+                if history.operation_id() == operation_id
+                    && &receipt.operation_id == operation_id =>
             {
                 Error::PublicationAcknowledgedSourceUnavailable {
-                    receipt: Box::new(receipt), source: Box::new(source),
+                    receipt: Box::new(receipt),
+                    source: Box::new(source),
                 }
             }
             _ => source,

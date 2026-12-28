@@ -974,7 +974,10 @@ impl LearningArtifactOwnerHost {
     pub fn recovery_required_operations(
         &self,
     ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
-        Ok(self.publication_inventory()?.checkpoints.into_iter()
+        Ok(self
+            .publication_inventory()?
+            .checkpoints
+            .into_iter()
             .filter(|checkpoint| checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged)
             .collect())
     }

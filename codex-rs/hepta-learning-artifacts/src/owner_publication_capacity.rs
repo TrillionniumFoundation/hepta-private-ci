@@ -39,7 +39,9 @@ impl LearningArtifactOwnerHost {
                 return Err(Error::CheckpointMismatch);
             }
             if path.extension().and_then(|value| value.to_str()) == Some("pft-contract-v1") {
-                let stem = path.file_stem().and_then(|value| value.to_str())
+                let stem = path
+                    .file_stem()
+                    .and_then(|value| value.to_str())
                     .ok_or(Error::PathBoundary)?;
                 let operation = super::parse_digest(stem)?;
                 if operation.to_string() != stem {
@@ -67,11 +69,17 @@ impl LearningArtifactOwnerHost {
         }
         let mut checkpoints = Vec::with_capacity(operations.len());
         for operation in operations {
-            checkpoints.push(self.recover_publication(&operation)?
-                .ok_or(Error::CheckpointMissing)?.checkpoint);
+            checkpoints.push(
+                self.recover_publication(&operation)?
+                    .ok_or(Error::CheckpointMissing)?
+                    .checkpoint,
+            );
         }
         reserved_operations.extend(self.history_reservations()?.into_keys());
-        Ok(PublicationInventory { checkpoints, reserved_operations })
+        Ok(PublicationInventory {
+            checkpoints,
+            reserved_operations,
+        })
     }
 
     /// Check the union before creating an operation directory or a checkpoint,
@@ -107,7 +115,9 @@ impl LearningArtifactOwnerHost {
                 }
             }
         }
-        let occupied = registry.records().len()
+        let occupied = registry
+            .records()
+            .len()
             .checked_add(operations.len())
             .and_then(|count| count.checked_sub(matched.len()))
             .ok_or(Error::Capacity)?;

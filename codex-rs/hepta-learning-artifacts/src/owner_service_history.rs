@@ -52,7 +52,9 @@ impl LearningArtifactOwnerService {
         self.authenticate_head(request, now, /*historical*/ false)?;
         // The original pure preview authenticates current admission, withdrawal
         // and writer lease before any history namespace is created.
-        let predecessor = self.host.recover_registry_by_head(request.expected_registry_predecessor_head)?;
+        let predecessor = self
+            .host
+            .recover_registry_by_head(request.expected_registry_predecessor_head)?;
         let preview = ArtifactPublicationTransactionV1::begin(
             request.operation_id.clone(),
             request.admission.clone(),
@@ -62,12 +64,15 @@ impl LearningArtifactOwnerService {
             now,
         )?;
         let mut staged = predecessor;
-        self.host.stage_compatibility_registration(&preview, &mut staged, now)?;
+        self.host
+            .stage_compatibility_registration(&preview, &mut staged, now)?;
         if staged.snapshot().head_digest != request.signed_current_head.witness.head_digest {
             return Err(Error::RequestMismatch);
         }
-        self.host.require_publication_capacity(&self.registry, Some(&request.operation_id))?;
-        self.host.retain_publication_history(binding, bytes)
+        self.host
+            .require_publication_capacity(&self.registry, Some(&request.operation_id))?;
+        self.host
+            .retain_publication_history(binding, bytes)
             .map_err(Error::from)
     }
 }

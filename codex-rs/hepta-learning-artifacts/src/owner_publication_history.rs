@@ -85,8 +85,11 @@ impl LearningArtifactOwnerHost {
                 return Err(Error::PathBoundary);
             }
             let name = entry.file_name();
-            let fields = name.to_str().ok_or(Error::PathBoundary)?
-                .split("--").collect::<Vec<_>>();
+            let fields = name
+                .to_str()
+                .ok_or(Error::PathBoundary)?
+                .split("--")
+                .collect::<Vec<_>>();
             if fields.len() != 3 {
                 return Err(Error::PathBoundary);
             }
@@ -99,7 +102,10 @@ impl LearningArtifactOwnerHost {
                 return Err(Error::PathBoundary);
             }
             orphan_staging(&entry.path())?;
-            if reservations.insert(operation, (agent_id, policy_id, entry.path())).is_some() {
+            if reservations
+                .insert(operation, (agent_id, policy_id, entry.path()))
+                .is_some()
+            {
                 return Err(Error::IdentityConflict);
             }
             if reservations.len() > crate::MAX_DURABLE_ARTIFACT_RECORDS {
@@ -114,7 +120,9 @@ impl LearningArtifactOwnerHost {
         operation_id: &StableId,
     ) -> Result<Option<ArtifactPublicationHistoryV1>, Error> {
         let reservations = self.history_reservations()?;
-        let Some((agent_id, policy_id, directory)) = reservations.get(&operation_digest(operation_id)) else {
+        let Some((agent_id, policy_id, directory)) =
+            reservations.get(&operation_digest(operation_id))
+        else {
             return Ok(None);
         };
         let path = directory.join(HISTORY_FILE);
@@ -156,7 +164,11 @@ impl LearningArtifactOwnerHost {
         }
         ensure_real_directory(&self.root, HISTORY_DIRECTORY)?;
         let root = self.root.join(HISTORY_DIRECTORY);
-        let name = format!("{digest}--{}--{}", binding.agent_id.as_str(), binding.policy_id.as_str());
+        let name = format!(
+            "{digest}--{}--{}",
+            binding.agent_id.as_str(),
+            binding.policy_id.as_str()
+        );
         ensure_real_directory(&root, &name)?;
         let directory = root.join(name);
         let path = directory.join(HISTORY_FILE);
@@ -199,7 +211,8 @@ impl LearningArtifactOwnerHost {
             sync_owner_directory(&directory)?;
             return Err(Error::Indeterminate);
         }
-        file.write_all(bytes).and_then(|()| file.sync_all())
+        file.write_all(bytes)
+            .and_then(|()| file.sync_all())
             .map_err(|_| Error::Indeterminate)?;
         verify_history_file(&file, &temporary)?;
         // This atomic no-overwrite operation publishes only already-synced bytes.
@@ -242,7 +255,8 @@ fn orphan_staging(directory: &std::path::Path) -> Result<Option<PathBuf>, Error>
         let name = entry.file_name();
         let name = name.to_str().ok_or(Error::PathBoundary)?;
         let metadata = fs::symlink_metadata(entry.path())?;
-        if !metadata.is_file() || metadata.file_type().is_symlink()
+        if !metadata.is_file()
+            || metadata.file_type().is_symlink()
             || metadata.len() > MAX_PUBLICATION_HISTORY_BYTES_V1 as u64
         {
             return Err(Error::PathBoundary);

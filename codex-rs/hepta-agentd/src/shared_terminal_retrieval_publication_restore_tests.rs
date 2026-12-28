@@ -1002,9 +1002,9 @@ async fn cold_publication_keeps_original_ack_under_a_later_legitimate_current_he
     task.await.expect("join").expect("shutdown");
 }
 
-#[path = "shared_terminal_retrieval_history_process_test_support.rs"]
-mod process_support;
-#[path = "shared_terminal_retrieval_history_publish_tests.rs"]
-mod process_publish;
 #[path = "shared_terminal_retrieval_history_process_tests.rs"]
 mod process;
+#[path = "shared_terminal_retrieval_history_publish_tests.rs"]
+mod process_publish;
+#[path = "shared_terminal_retrieval_history_process_test_support.rs"]
+mod process_support;

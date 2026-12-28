@@ -180,10 +180,7 @@ pub(crate) fn learning_with_objective(
 
 /// Reconstruct only the independently configured fixture trust, without
 /// creating, writing or reopening either durable Ledger.
-pub(crate) fn signing_with_objective(
-    now: u64,
-    objective_digest: Digest32,
-) -> TestResult<Signing> {
+pub(crate) fn signing_with_objective(now: u64, objective_digest: Digest32) -> TestResult<Signing> {
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
         SigningKey::from_bytes(&[22; 32]),
