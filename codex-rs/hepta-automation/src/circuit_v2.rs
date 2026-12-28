@@ -1797,33 +1797,34 @@ mod tests {
     use super::*;
     use crate::CircuitEdgeV1;
     use crate::CircuitNodeV1;
+    use crate::NeuralCircuitCandidateParamsV1;
 
     fn digest(label: &str) -> Sha256Digest {
         Sha256Digest::for_bytes(label.as_bytes())
     }
 
     fn v1() -> NeuralCircuitCandidateV1 {
-        NeuralCircuitCandidateV1::new(
-            "compat",
-            1,
-            None,
-            "observe",
-            vec![
+        NeuralCircuitCandidateV1::new(NeuralCircuitCandidateParamsV1 {
+            circuit_id: "compat".to_string(),
+            version: 1,
+            predecessor_digest: None,
+            entry_node: "observe".to_string(),
+            nodes: vec![
                 CircuitNodeV1::new("observe", CircuitNodeRoleV1::Observe),
                 CircuitNodeV1::new("decide", CircuitNodeRoleV1::Decide),
                 CircuitNodeV1::new("success", CircuitNodeRoleV1::ExitSuccess),
                 CircuitNodeV1::new("failure", CircuitNodeRoleV1::ExitFailure),
             ],
-            vec![
+            edges: vec![
                 CircuitEdgeV1::new("observe", "decide"),
                 CircuitEdgeV1::new("decide", "success"),
                 CircuitEdgeV1::new("decide", "failure"),
             ],
-            vec![],
-            digest("route"),
-            digest("parameters"),
-            digest("resources"),
-        )
+            capability_set: vec![],
+            route_policy_digest: digest("route"),
+            parameter_bundle_digest: digest("parameters"),
+            resource_profile_digest: digest("resources"),
+        })
         .expect("V1")
     }
 
