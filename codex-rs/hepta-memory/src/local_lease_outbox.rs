@@ -3742,6 +3742,47 @@ struct EventRow {
     event_sha256: Sha256Digest,
 }
 
+/// Own only rows returned by a complete event-chain verification. The Notes
+/// history caller keeps this private value inside that same transaction.
+struct VerifiedEvents(Vec<EventRow>);
+
+impl VerifiedEvents {
+    async fn read(
+        transaction: &mut Transaction<'_, Sqlite>,
+        lease_id: &str,
+        expected_owner: &AgentId,
+    ) -> Result<Self, LocalLeaseOutboxError> {
+        Ok(Self(
+            verify_event_chain(transaction, lease_id, expected_owner).await?,
+        ))
+    }
+
+    fn payloads(&self) -> VerifiedEventPayloads<'_> {
+        let mut by_id = HashMap::with_capacity(self.0.len());
+        for event in &self.0 {
+            // Keep the original first-ID lookup behavior. Full pairing below
+            // still rejects duplicate admissions and duplicate outbox intents.
+            by_id.entry(event.event_id.as_str()).or_insert(event);
+        }
+        VerifiedEventPayloads { by_id }
+    }
+}
+
+/// Borrow immutable rows from this call's fully checked event collection.
+/// Stored digest strings never populate this index independently of that check.
+struct VerifiedEventPayloads<'a> {
+    by_id: HashMap<&'a str, &'a EventRow>,
+}
+
+impl VerifiedEventPayloads<'_> {
+    fn matching_digest(&self, event_id: &str, payload_json: &str) -> Option<Sha256Digest> {
+        self.by_id
+            .get(event_id)
+            .filter(|event| event.payload_json.as_bytes() == payload_json.as_bytes())
+            .map(|event| event.payload_sha256.clone())
+    }
+}
+
 #[derive(Clone, Debug)]
 #[allow(dead_code)]
 struct OutboxRow {
@@ -4918,6 +4959,15 @@ async fn verify_outbox_chain(
     lease_id: &str,
     expected_owner: &AgentId,
 ) -> Result<Vec<OutboxRow>, LocalLeaseOutboxError> {
+    verify_outbox_chain_with_payloads(transaction, lease_id, expected_owner, None).await
+}
+
+async fn verify_outbox_chain_with_payloads(
+    transaction: &mut Transaction<'_, Sqlite>,
+    lease_id: &str,
+    expected_owner: &AgentId,
+    verified_payloads: Option<&VerifiedEventPayloads<'_>>,
+) -> Result<Vec<OutboxRow>, LocalLeaseOutboxError> {
     let lease_fences = active_lease_fences(transaction, lease_id, expected_owner).await?;
     let rows = sqlx::query(
         "SELECT outbox_sequence, outbox_id, event_id, occurrence_key,
@@ -5008,10 +5058,17 @@ async fn verify_outbox_chain(
         let payload_json: String = row
             .try_get(payload_json_column)
             .map_err(crate::cognitive_store::unavailable)?;
+        // Reuse a freshly computed digest only after comparing the complete
+        // payload bytes with the exact event in this immutable snapshot. Every
+        // miss retains the original hash, followed by the original stored-value
+        // decoder, parser, mismatch check, and complete row-chain validation.
+        let recomputed_payload = verified_payloads
+            .and_then(|verified| verified.matching_digest(&event_id, &payload_json))
+            .unwrap_or_else(|| Sha256Digest::for_bytes(payload_json.as_bytes()));
         let payload_sha256 = row_digest::checked_digest_from_row(
             row,
             payload_sha256_column,
-            Sha256Digest::for_bytes(payload_json.as_bytes()),
+            recomputed_payload,
             "outbox payload digest mismatch",
         )?;
         let previous_sha256 = row_digest::checked_digest_from_row(
@@ -6322,6 +6379,10 @@ pub(crate) async fn verify_local_lease_outbox(
 #[cfg(test)]
 #[path = "local_lease_outbox_digest_tests.rs"]
 mod digest_tests;
+
+#[cfg(test)]
+#[path = "local_lease_verified_payload_tests.rs"]
+mod verified_payload_tests;
 
 #[cfg(test)]
 #[path = "local_lease_capacity_tests.rs"]

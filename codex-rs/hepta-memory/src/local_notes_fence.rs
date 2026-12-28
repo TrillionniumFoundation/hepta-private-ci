@@ -176,14 +176,23 @@ impl LocalLeaseOutbox {
         transaction: &mut Transaction<'_, Sqlite>,
         lease_id: &str,
     ) -> Result<(), LocalLeaseOutboxError> {
-        let events = verify_event_chain(transaction, lease_id, &self.owner_agent_id).await?;
-        let outboxes = verify_outbox_chain(transaction, lease_id, &self.owner_agent_id).await?;
-        verify_event_outbox_pairing(&events, &outboxes)?;
+        let verified_events =
+            VerifiedEvents::read(transaction, lease_id, &self.owner_agent_id).await?;
+        let payloads = verified_events.payloads();
+        let events = &verified_events.0;
+        let outboxes = verify_outbox_chain_with_payloads(
+            transaction,
+            lease_id,
+            &self.owner_agent_id,
+            Some(&payloads),
+        )
+        .await?;
+        verify_event_outbox_pairing(events, &outboxes)?;
         verify_operation_ledger(
             transaction,
             lease_id,
             &self.owner_agent_id,
-            &events,
+            events,
             &outboxes,
         )
         .await
