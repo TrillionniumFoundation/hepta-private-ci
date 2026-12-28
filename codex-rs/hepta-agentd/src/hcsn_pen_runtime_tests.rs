@@ -454,3 +454,6 @@ async fn pen_reopens_original_publication_for_next_input_and_keeps_revocation() 
     );
     Ok(())
 }
+
+#[path = "hcsn_pen_process_tests.rs"]
+mod process;

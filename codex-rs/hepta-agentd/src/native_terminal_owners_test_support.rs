@@ -281,21 +281,15 @@ pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifa
     )?)?)
 }
 
-pub(crate) fn artifact_owner_config(
-    path: &Path,
+/// Rebuild the fixture public trust independently of writer setup.
+pub(crate) fn public_artifact_trust(
+    verifying_key: [u8; 32],
+    scope: Digest32,
     now: u64,
-) -> TestResult<LearningArtifactOwnerServiceConfigV1> {
-    std::fs::create_dir(path)?;
-    let key = SigningKey::from_bytes(&[9; 32]);
-    let withdrawals = DatasetWithdrawalRegistry::new_scoped(DatasetWithdrawalScopeV1 {
-        authority_domain_id: id("native-dataset-authority")?,
-        registry_id: id("native-withdrawals")?,
-        scope_id: id("native-scope")?,
-    });
-    let scope = withdrawals.scope_digest().ok_or("withdrawal scope")?;
+) -> TestResult<ArtifactOwnerTrustV1> {
     let signer = TrustedArtifactSignerV1 {
         signer_id: id("native-artifact-authority")?,
-        verifying_key: key.verifying_key().to_bytes(),
+        verifying_key,
         minimum_authority_epoch: 1,
         maximum_authority_epoch: 1,
         valid_from: now - 1_000,
@@ -311,6 +305,22 @@ pub(crate) fn artifact_owner_config(
         writer_signers: vec![signer.clone()],
         head_signers: vec![signer],
     };
+    Ok(trust)
+}
+
+pub(crate) fn artifact_owner_config(
+    path: &Path,
+    now: u64,
+) -> TestResult<LearningArtifactOwnerServiceConfigV1> {
+    std::fs::create_dir(path)?;
+    let key = SigningKey::from_bytes(&[9; 32]);
+    let withdrawals = DatasetWithdrawalRegistry::new_scoped(DatasetWithdrawalScopeV1 {
+        authority_domain_id: id("native-dataset-authority")?,
+        registry_id: id("native-withdrawals")?,
+        scope_id: id("native-scope")?,
+    });
+    let scope = withdrawals.scope_digest().ok_or("withdrawal scope")?;
+    let trust = public_artifact_trust(key.verifying_key().to_bytes(), scope, now)?;
     let mut writer_lease = SignedArtifactWriterLeaseV1 {
         lease_id: id("native-writer-lease")?,
         producer_id: id("native-cell-producer")?,
