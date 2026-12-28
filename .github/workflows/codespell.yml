@@ -21,12 +21,37 @@ jobs:
           persist-credentials: false
       - name: Annotate locations with typos
         uses: codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42 # v1.1.0
-      - name: Codespell
-        uses: codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579 # v2.2
+      - name: Install the pinned spelling tool
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/codespell-evidence"
+          python3 -m venv "$RUNNER_TEMP/codespell-venv"
+          "$RUNNER_TEMP/codespell-venv/bin/python" -B -m pip install \
+            --disable-pip-version-check codespell==2.4.3 \
+            2>&1 | tee "$RUNNER_TEMP/codespell-evidence/install.log"
+
+      - name: Test the reviewed-finding boundary
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/codespell-venv/bin/python" -B -m unittest discover \
+            -s scripts/tests -p test_hepta_codespell_guard.py -v \
+            2>&1 | tee "$RUNNER_TEMP/codespell-evidence/tests.log"
+
+      - name: Codespell with exact reviewed findings
+        run: >-
+          "$RUNNER_TEMP/codespell-venv/bin/python" -B
+          scripts/hepta_codespell_guard.py
+          --codespell "$RUNNER_TEMP/codespell-venv/bin/codespell"
+          --audit-dir "$RUNNER_TEMP/codespell-evidence/scan"
+
+      - name: Retain native output and review decisions
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          ignore_words_file: .codespellignore
-          # These three exact V6 objects are compressed bytes or hash-bound payloads, not prose.
-          skip: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704
+          name: codespell-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/codespell-evidence/
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Check for a clean worktree
         if: always() && !cancelled()
