@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "review_base": "61ac99bf5fcbbd87117f713e227820debfa2a280",
+  "observed_native_head": "f09b69aea8f139b4c3c0340dd5bdfa22c0edbc3c",
+  "observed_memory_full": {
+    "tests_run": 759,
+    "passed": 757,
+    "failed": 2,
+    "skipped": 12,
+    "retries": 0,
+    "log_sha256": "3cc44e14a3812c2b91be7432daa0d8ced6b30c72cb18760a5ad2347dd1613ca2"
+  },
+  "observed_original_migration_suite": {
+    "tests_run": 25,
+    "passed": 25,
+    "log_sha256": "6efd45589fe8c915771788010f582ddbc306464039340c8cc163f8849b051658"
+  },
+  "fixes": [
+    {
+      "production": "Shared migrations 1..17 retain one exact checksum across canonical, replay and original ARM histories. A corrupted successful shared row now keeps the existing SQLx VersionMismatch corruption class before lineage recognition; no lineage, checksum, migration or admission guard is relaxed.",
+      "regression": "Nine actual cold-open cases across three real complete SQLx lineages and versions 1, 8, 17 assert the same error and unchanged ledger, schema and business rows."
+    },
+    {
+      "fixture": "Keep the original missing-version-16 corruption fixture and require cold-open rejection. Build a separate genuine version-15 database using unchanged compiled migrations, copy only authored domain/journal columns under original constraints, retain the real migration ledger, then run the existing production upgrade and original readback assertions.",
+      "invariants": "Every original assertion remains. No migration SQL, stored checksum, production writer or recovery authority is changed. Foreign-key enforcement stays enabled."
+    }
+  ],
+  "native_format": {
+    "job": "1a2bb6925c3-49c7-4cac",
+    "format_receipt_sha256": "25bd101a0a158173925fb22096d21ed46fcb0880387c5fc789d8687667237bf5",
+    "exit": 0,
+    "method": "rustfmt on supplied source via stdin using the existing native repository config; active validation source not modified"
+  },
+  "validation_status": "Native revalidation of this repair is pending. The recorded f09 result is a failure, not a passing full-package qualification."
+}

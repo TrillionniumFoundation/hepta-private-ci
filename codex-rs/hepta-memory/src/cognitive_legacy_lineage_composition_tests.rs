@@ -165,3 +165,44 @@ async fn equal_historical_schema_oracles_do_not_alias_replay_and_original_ledger
     assert_eq!(ledger(&pool).await, before);
     pool.close().await;
 }
+
+#[tokio::test]
+async fn shared_checksum_corruption_keeps_the_original_error_and_all_three_ledgers() {
+    let replay = migration_lineage::replay_migrator().expect("original replay migrations");
+    let original = legacy_lineage::migrator().expect("original ARM migrations");
+    for compiled in [&MIGRATOR, &replay, original] {
+        for version in [1_i64, 8, 17] {
+            let temp = tempfile::tempdir().expect("isolated checksum corruption fixture");
+            let owner = agent_id(/*suffix*/ 248);
+            let layout = layout(&temp, &owner);
+            let pool = open_v2_test_pool(&layout).await.expect("real SQLx pool");
+            compiled.run(&pool).await.expect("complete original ledger");
+            seed_business(&pool, &owner).await;
+            sqlx::query("UPDATE _sqlx_migrations SET checksum = ? WHERE version = ?")
+                .bind(vec![0_u8; 48])
+                .bind(version)
+                .execute(&pool)
+                .await
+                .expect("change only one shared migration checksum");
+            let before = ledger(&pool).await;
+            let before_schema = schema(&pool).await;
+            let before_business = business(&pool).await;
+            pool.close().await;
+
+            let error = match CognitiveStore::open(&layout).await {
+                Ok(_) => panic!("a modified shared migration must refuse every lineage"),
+                Err(error) => error,
+            };
+            let expected = sqlx::migrate::MigrateError::VersionMismatch(version).to_string();
+            match error {
+                CognitiveStoreError::Corrupt(detail) => assert_eq!(detail, expected),
+                error => panic!("expected unchanged migration corruption class, got {error:?}"),
+            }
+            let pool = reopen_refused_source(&layout).await;
+            assert_eq!(ledger(&pool).await, before);
+            assert_eq!(schema(&pool).await, before_schema);
+            assert_eq!(business(&pool).await, before_business);
+            pool.close().await;
+        }
+    }
+}
