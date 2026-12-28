@@ -1,7 +1,10 @@
 """Exercise rejection boundaries for original nextest identity matching."""
 
 import copy
+import importlib.util
 import json
+from pathlib import Path
+import tempfile
 import unittest
 
 from owned_rust_required import (
@@ -221,6 +224,72 @@ class OriginalRequirementTests(unittest.TestCase):
         self.assertTrue(report["verified"])
         self.assertEqual(report["required"], 1)
         self.assertEqual(report["unique_required_identities"], 2)
+
+
+def load_script(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class CurrentHelperTests(unittest.TestCase):
+    def setUp(self):
+        scripts = Path(__file__).resolve().parent
+        self.producer = load_script(
+            "runtime", scripts.parents[1] / "scripts" / "hepta_ci_runtime_binaries.py"
+        )
+        self.driver = load_script("lane", scripts / "run-owned-rust-qualification.py")
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.target = Path(temporary.name).resolve()
+        self.staging = self.target / "stage"
+        self.staging.mkdir()
+        self.binary = self.target / "hepta-infer-worker"
+        self.binary.write_bytes(b"reviewed helper")
+        self.binary.chmod(0o700)
+        self.binding = {
+            "path": str(self.binary),
+            "target": self.binary.name,
+            "target_directory": str(self.target),
+            "sha256": self.producer.file_digest(self.binary),
+        }
+
+    def stage(self):
+        return self.driver.stage_helpers(
+            [self.binding], self.staging, self.producer.test_environment
+        )
+
+    def test_relinked_test_alias_does_not_replace_the_helper(self):
+        staged = self.stage()
+        self.binary.write_bytes(b"test features")
+        environment = self.producer.test_environment(staged, (), {})
+        self.assertEqual(staged[0]["built_path"], str(self.binary))
+        self.assertEqual(staged[0]["sha256"], self.binding["sha256"])
+        for name in ("hepta-infer-worker", "hepta_infer_worker"):
+            path = Path(environment[f"CARGO_BIN_EXE_{name}"])
+            self.assertEqual(path.read_bytes(), b"reviewed helper")
+        with self.assertRaisesRegex(ValueError, "changed after building"):
+            self.producer.test_environment([self.binding], (), {})
+
+    def test_drift_before_copy_and_after_staging_is_rejected(self):
+        self.binary.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "changed after building"):
+            self.stage()
+        self.binary.write_bytes(b"reviewed helper")
+        staged = self.stage()
+        path = Path(staged[0]["path"])
+        path.chmod(0o700)
+        path.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "changed after building"):
+            self.producer.test_environment(staged, (), {})
+
+    def test_existing_output_cannot_be_reused(self):
+        path = self.staging / self.binary.name
+        path.write_bytes(b"unrelated")
+        with self.assertRaises(FileExistsError):
+            self.stage()
+        self.assertEqual(path.read_bytes(), b"unrelated")
 
 
 if __name__ == "__main__":

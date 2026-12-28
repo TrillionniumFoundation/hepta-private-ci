@@ -6,8 +6,10 @@ import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 from owned_rust_required import (
@@ -24,7 +26,7 @@ CAPACITY_TEST = (
     "notes_document_floor_history_cap_refuses_without_ignoring_later_commits"
 )
 SOURCE_PINS = {
-    "codex-rs/.config/nextest.toml": "a513a9d55d68f80932a6b2aa2ca45ab544c52bc70928ee8323405fa676cb6f68",
+    "codex-rs/.config/nextest.toml": "bf93f48b8429502b688eb2855b9372822fd234f16d5890236d597a6a715b031b",
     "codex-rs/hepta-memory/src/production_notes_read_fence_tests.rs": "91f7240adf9244eca0ea6d24b1ff6a8fa10d786ac9ee6743ffd1d5e7a3843bf8",
     "scripts/hepta_ci_runtime_binaries.py": "c15d21abf9229b9af64e580e25fcffcc0345163413f793d639258e9b6faa7e05",
 }
@@ -495,6 +497,25 @@ def source_state():
     }
 
 
+def stage_helpers(artifacts, directory, verify):
+    """Keep the reviewed executables separate from Cargo's mutable bin aliases."""
+    verify(artifacts, (), {})
+    staged = []
+    for item in artifacts:
+        original = Path(item["path"])
+        if not directory.is_relative_to(Path(item["target_directory"])):
+            raise ValueError("helper staging must stay in the Cargo target directory")
+        destination = directory / original.name
+        with original.open("rb") as source, destination.open("xb") as output:
+            shutil.copyfileobj(source, output)
+        destination.chmod(0o500)
+        staged.append({**item, "built_path": str(original), "path": str(destination)})
+    # Reuse the producer's checks. Do not replace the original compiler digest
+    # with a fresh digest of whatever happened to be copied.
+    verify(staged, (), {})
+    return staged
+
+
 def run_lane(lane, output):
     """Keep the actual command result and per-phase source checks in one receipt."""
     if lane not in LANES:
@@ -513,6 +534,7 @@ def run_lane(lane, output):
             "count_lower_bounds_do_not_replace_required_names": True,
         },
     }
+    helpers = None
     try:
         contract = load_contract(ROOT)
         declared = [
@@ -598,7 +620,6 @@ def run_lane(lane, output):
                 )
             receipt["helper_plan"] = plan
             artifacts = build_binaries(WORKSPACE, plan)
-            receipt["helper_artifacts"] = artifacts
             if (
                 len(artifacts) != len(expected_helpers)
                 or {item["target"] for item in artifacts} != expected_helpers
@@ -606,6 +627,11 @@ def run_lane(lane, output):
                 raise ValueError(
                     "helper producer did not return every current-source lane executable"
                 )
+            helpers = tempfile.TemporaryDirectory(
+                prefix="native-helpers-", dir=artifacts[0]["target_directory"]
+            )
+            artifacts = stage_helpers(artifacts, Path(helpers.name), test_environment)
+            receipt["helper_artifacts"] = artifacts
             if source_state() != initial:
                 raise ValueError("source changed during real helper construction")
         for step in LANES[lane]:
@@ -629,6 +655,8 @@ def run_lane(lane, output):
                     sys.stdout.buffer.write(line)
                     sys.stdout.buffer.flush()
                 code = process.wait()
+            if artifacts:
+                test_environment(artifacts, helper_packages, environment)
             data = path.read_bytes()
             plain = re.sub(
                 r"\x1b\[[0-?]*[ -/]*[@-~]", "", data.decode("utf-8", errors="replace")
@@ -708,6 +736,8 @@ def run_lane(lane, output):
         receipt["error"] = {"type": type(error).__name__, "message": str(error)}
         raise
     finally:
+        if helpers is not None:
+            helpers.cleanup()
         (output / "result.json").write_text(
             json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
         )
