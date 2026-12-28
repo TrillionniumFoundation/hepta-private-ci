@@ -1,0 +1,13 @@
+{
+  "schema": "pft.agentd.preparation-error-reproduction.v1",
+  "exit_code": 129,
+  "stderr_identical_to_original": true,
+  "command": [
+    "git",
+    "sparse-checkout",
+    "add",
+    "--no-cone",
+    "/docs/modules/MODULES.json"
+  ],
+  "explanation": "Original preparation wrapper retained stderr but not a separate git return-code receipt; 129 is confirmed by this identical-stderr reproduction, not a separately retained original process receipt."
+}

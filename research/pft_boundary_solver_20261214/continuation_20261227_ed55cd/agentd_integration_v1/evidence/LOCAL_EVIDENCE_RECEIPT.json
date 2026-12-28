@@ -1,0 +1,53 @@
+{
+  "schema": "pft.agentd.integration-local-receipt.v1",
+  "archive": {
+    "path": "agentd_integration_evidence.tar.gz",
+    "bytes": 1734030,
+    "sha256": "09e4b350cf1aebb93a7cd5f3fd74061ffdfac23856c8688ba82b95ec2f11e4b0",
+    "files": 56,
+    "logical_bytes": 6733256
+  },
+  "source_commit": "a088b487b014aac584cd6ba4098d994bde79ddb3",
+  "source_root_tree": "0eaba3bde183b08935c815f7dbcaea593c88eaea",
+  "source_files": 10579,
+  "source_logical_bytes": 112551321,
+  "actual_source_freeze_sha256": "178bc6c6f55db7a6d4b9098a8b654dfe5d5254e65f6da8734206038a78ad541a",
+  "excluded_unread": [
+    "codex-rs/hepta-bao-adapter/qa/evidence/validation-20260908.json"
+  ],
+  "format_changed_paths": [],
+  "agentd_default_features": [
+    "production-cognitive-write"
+  ],
+  "agentd_targets": [
+    {
+      "name": "codex_hepta_agentd",
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ]
+    },
+    {
+      "name": "codex-hepta-agentd",
+      "kind": [
+        "bin"
+      ],
+      "crate_types": [
+        "bin"
+      ]
+    },
+    {
+      "name": "hepta-agentd-browser",
+      "kind": [
+        "bin"
+      ],
+      "crate_types": [
+        "bin"
+      ]
+    }
+  ],
+  "all_downloaded_chunk_and_file_digests_verified": true,
+  "original_build_summary_empty_due_to_quota": true
+}

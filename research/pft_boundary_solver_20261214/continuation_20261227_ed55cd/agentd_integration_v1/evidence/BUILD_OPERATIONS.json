@@ -1,0 +1,104 @@
+[
+  {
+    "label": "10_fetch_exact_parent",
+    "command": [
+      "git",
+      "fetch",
+      "--filter=blob:none",
+      "--depth=1",
+      "origin",
+      "35d3c729b985037bdf7ddd71f49537a34dac9758"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_seconds": 4.471879007993266,
+    "children_cpu_seconds_delta": 0.04516,
+    "maximum_child_rss_kib_to_date": 19952,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 140,
+      "sha256": "4bc5fcfdc482316470d6819bf63f28a0dae2a537a8202bfd5d27b74fcdb9278a"
+    },
+    "disk_free_bytes_after": 13956161536
+  },
+  {
+    "label": "11_just_fmt",
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt",
+      "--base",
+      "35d3c729b985037bdf7ddd71f49537a34dac9758"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_seconds": 0.16438622795976698,
+    "children_cpu_seconds_delta": 0.13652000000000003,
+    "maximum_child_rss_kib_to_date": 38936,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "disk_free_bytes_after": 13956157440
+  },
+  {
+    "label": "12_metadata_offline",
+    "command": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "metadata",
+      "--offline",
+      "--locked",
+      "--no-deps",
+      "--format-version=1"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_seconds": 0.11442021699622273,
+    "children_cpu_seconds_delta": 0.061642,
+    "maximum_child_rss_kib_to_date": 38936,
+    "stdout": {
+      "bytes": 933517,
+      "sha256": "300e6b869b64e386690fcec9754ffa7afe13441df921de2eb9954eab2a175726"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "disk_free_bytes_after": 13952397312
+  },
+  {
+    "label": "13_build_agentd",
+    "command": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "build",
+      "--offline",
+      "--locked",
+      "--profile",
+      "dev-small",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "--bins"
+    ],
+    "exit_code": 101,
+    "timed_out": false,
+    "wall_seconds": 147.6721228871029,
+    "children_cpu_seconds_delta": 284.96893300000005,
+    "maximum_child_rss_kib_to_date": 1312048,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 24576,
+      "sha256": "6e91e7210ecab1f673073cde9ab8352caae064f07351c89a7715bced3df957d4"
+    },
+    "disk_free_bytes_after": 12098539520
+  }
+]

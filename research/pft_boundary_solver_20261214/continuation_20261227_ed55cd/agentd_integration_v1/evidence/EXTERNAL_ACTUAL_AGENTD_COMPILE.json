@@ -1,0 +1,109 @@
+{
+  "schema": "pft.agentd.external-actual-crate-compile.v1",
+  "source_commit": "a088b487b014aac584cd6ba4098d994bde79ddb3",
+  "source_freeze_sha256": "178bc6c6f55db7a6d4b9098a8b654dfe5d5254e65f6da8734206038a78ad541a",
+  "agentd_rmeta": {
+    "path": "target_check/dev-small/deps/libcodex_hepta_agentd-ac0a30f91b095d3a.rmeta",
+    "bytes": 5488048,
+    "sha256": "38c05922eecbede7899d2b64887611618ee51cd778d24c7df898da4b193dce21"
+  },
+  "metadata_candidates": [
+    {
+      "path": "/tmp/pft_ed55cd_agentd_full_v1/target_check/dev-small/deps/libcodex_hepta_agentd-aaf836745144a176.rmeta",
+      "bytes": 0,
+      "library_fingerprint": "/tmp/pft_ed55cd_agentd_full_v1/target_check/dev-small/.fingerprint/codex-hepta-agentd-aaf836745144a176/lib-codex_hepta_agentd.json",
+      "fingerprint_exists": false
+    },
+    {
+      "path": "/tmp/pft_ed55cd_agentd_full_v1/target_check/dev-small/deps/libcodex_hepta_agentd-ac0a30f91b095d3a.rmeta",
+      "bytes": 5488048,
+      "library_fingerprint": "/tmp/pft_ed55cd_agentd_full_v1/target_check/dev-small/.fingerprint/codex-hepta-agentd-ac0a30f91b095d3a/lib-codex_hepta_agentd.json",
+      "fingerprint_exists": true
+    }
+  ],
+  "neuron_rmeta": {
+    "path": "target_check/dev-small/deps/libcodex_hepta_neuron-14d702506492be34.rmeta",
+    "bytes": 2123128,
+    "sha256": "757cdb071a6d2fb4df0d339acc56e3fd15c5d1d39f1942de9aaaab9c7310bb94"
+  },
+  "toolchain": "1.96.0",
+  "results": [
+    {
+      "label": "positive",
+      "command": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "--crate-name=pft_actual_agentd_positive",
+        "-L",
+        "dependency=/tmp/pft_ed55cd_agentd_full_v1/target_check/dev-small/deps",
+        "--extern",
+        "codex_hepta_agentd=/tmp/pft_ed55cd_agentd_full_v1/target_check/dev-small/deps/libcodex_hepta_agentd-ac0a30f91b095d3a.rmeta",
+        "--extern",
+        "codex_hepta_neuron=/tmp/pft_ed55cd_agentd_full_v1/target_check/dev-small/deps/libcodex_hepta_neuron-14d702506492be34.rmeta",
+        "/tmp/pft_ed55cd_agentd_full_v1/external_actual_agentd_v2/positive.rs",
+        "--out-dir",
+        "/tmp/pft_ed55cd_agentd_full_v1/external_actual_agentd_v2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.08202054514549673,
+      "source": {
+        "path": "external_actual_agentd_v2/positive.rs",
+        "bytes": 349,
+        "sha256": "9a4e0f5da9177136df2c4335fb0c88943de9387a11062e653080f94baa24a05d"
+      },
+      "stdout": {
+        "path": "external_actual_agentd_v2/positive.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "external_actual_agentd_v2/positive.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "negative",
+      "command": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--edition=2024",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "--crate-name=pft_actual_agentd_negative",
+        "-L",
+        "dependency=/tmp/pft_ed55cd_agentd_full_v1/target_check/dev-small/deps",
+        "--extern",
+        "codex_hepta_agentd=/tmp/pft_ed55cd_agentd_full_v1/target_check/dev-small/deps/libcodex_hepta_agentd-ac0a30f91b095d3a.rmeta",
+        "--extern",
+        "codex_hepta_neuron=/tmp/pft_ed55cd_agentd_full_v1/target_check/dev-small/deps/libcodex_hepta_neuron-14d702506492be34.rmeta",
+        "/tmp/pft_ed55cd_agentd_full_v1/external_actual_agentd_v2/negative.rs",
+        "--out-dir",
+        "/tmp/pft_ed55cd_agentd_full_v1/external_actual_agentd_v2"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 0.08980560791678727,
+      "source": {
+        "path": "external_actual_agentd_v2/negative.rs",
+        "bytes": 393,
+        "sha256": "f08f4e2f7ef8eeb7927a4641445ec7181dae69e073e9fe53637e8c3f5a89312b"
+      },
+      "stdout": {
+        "path": "external_actual_agentd_v2/negative.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "external_actual_agentd_v2/negative.stderr",
+        "bytes": 545,
+        "sha256": "a056974219c5d86ffde44efb944258a66c60caa5edc81cfc82ef6cb53d17e8fe"
+      }
+    }
+  ],
+  "passed": true,
+  "mock_agentd_crate": false,
+  "linking_performed": false,
+  "numeric_fixture_repeated": false,
+  "production_started": false
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "pft.agentd.full-crate-check.v1",
+  "command": [
+    "/home/qian-qi/.cargo/bin/cargo",
+    "check",
+    "--offline",
+    "--locked",
+    "--profile",
+    "dev-small",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "--bins"
+  ],
+  "exit_code": 101,
+  "timed_out": false,
+  "wall_seconds": 219.76563312811777,
+  "children_cpu_seconds_delta": 415.08175400000005,
+  "maximum_child_rss_kib_to_date": 1886108,
+  "source_freeze_sha256": "c1d8fd43eb1c4436da77cce44ec91e049f413230bd50d42167edf6a07ce0e5ec",
+  "source_commit": "a088b487b014aac584cd6ba4098d994bde79ddb3",
+  "environment": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_TARGET_DIR": "/tmp/pft_ed55cd_agentd_full_v1/target_check",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 69661,
+    "sha256": "53f43075e112d2af4f63c439ce72de8ecddd228a16d6fc94ad70267d2dbf9126"
+  },
+  "linking_completed": false,
+  "tests_run": false,
+  "production_started": false
+}

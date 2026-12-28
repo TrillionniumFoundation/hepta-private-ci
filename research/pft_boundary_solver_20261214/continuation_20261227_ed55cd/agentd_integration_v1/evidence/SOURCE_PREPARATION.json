@@ -1,0 +1,122 @@
+{
+  "commit": "a088b487b014aac584cd6ba4098d994bde79ddb3",
+  "root_tree": "0eaba3bde183b08935c815f7dbcaea593c88eaea",
+  "codex_tree": "c24b56cd8cfff7139a1eccd98c74afe008f34a5e",
+  "checkout": "/tmp/pft_ed55cd_agentd_full_v1/checkout",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "qa_validation_file_present": false,
+  "research_directory_present": false,
+  "scoped_agent_instructions": [],
+  "operations": [
+    {
+      "label": "00_clone",
+      "command": [
+        "git",
+        "clone",
+        "--filter=blob:none",
+        "--no-checkout",
+        "--depth=1",
+        "--single-branch",
+        "--branch",
+        "research/pft-same-hidden-ed55cd-20261227",
+        "https://github.com/TrillionniumFoundation/hepta-private-ci.git",
+        "/tmp/pft_ed55cd_agentd_full_v1/checkout"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 12.758813073858619
+    },
+    {
+      "label": "01_head",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0016025691293179989
+    },
+    {
+      "label": "02_sparse_init",
+      "command": [
+        "git",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0012796949595212936
+    },
+    {
+      "label": "03_sparse_set",
+      "command": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0009746840223670006
+    },
+    {
+      "label": "04_checkout",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "a088b487b014aac584cd6ba4098d994bde79ddb3"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 101.3587125679478
+    },
+    {
+      "label": "05_status",
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.1803776279557496
+    },
+    {
+      "label": "06_rustc",
+      "command": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.03086584503762424
+    },
+    {
+      "label": "07_cargo",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "--version"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.02848408790305257
+    },
+    {
+      "label": "08_tree",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.00102002895437181
+    },
+    {
+      "label": "09_codex_tree",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD:codex-rs"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0007030661217868328
+    }
+  ]
+}

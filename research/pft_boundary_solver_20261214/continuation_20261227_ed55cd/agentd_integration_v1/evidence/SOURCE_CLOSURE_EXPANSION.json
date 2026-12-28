@@ -1,0 +1,24 @@
+{
+  "schema": "pft.agentd.source-closure-expansion.v1",
+  "source_commit": "a088b487b014aac584cd6ba4098d994bde79ddb3",
+  "previous_check_exit": 101,
+  "previous_source_freeze_sha256": "c1d8fd43eb1c4436da77cce44ec91e049f413230bd50d42167edf6a07ce0e5ec",
+  "added_path": "docs/modules/MODULES.json",
+  "bytes": 60117,
+  "sha256": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5",
+  "git_blob": "e4a5965a06b0af917130bd929158e714684a91bc",
+  "wall_seconds": 2.163515467895195,
+  "source_logic_modified": false,
+  "previous_preparation_attempt": {
+    "command": [
+      "git",
+      "sparse-checkout",
+      "add",
+      "--no-cone",
+      "/docs/modules/MODULES.json"
+    ],
+    "exit_code": 129,
+    "stderr_path": "15_expand_checkout.stderr",
+    "error": "git sparse-checkout add does not accept --no-cone; inherited existing non-cone configuration for retry"
+  }
+}
