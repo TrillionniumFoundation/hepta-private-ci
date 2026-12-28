@@ -118,7 +118,14 @@ async fn initialize(
     };
     // Historical 18..24 and mixed ledgers are never accepted as aliases.
     // Only an exact complete 26- or 27-row replay lineage selects the original SQL.
-    let compiled = if complete_replay { &replay } else { &MIGRATOR };
+    let compiled = if complete_replay {
+        &replay
+    } else {
+        // Original ARM and canonical 18..=21 are byte-identical incomplete
+        // prefixes. They require the explicit independently authenticated
+        // Current transition, never an invented historical-origin inference.
+        super::legacy_lineage::normal_migrator(&mut migration).await?
+    };
     compiled
         .run_direct(/*target*/ None, &mut *migration, /*skip*/ false)
         .await

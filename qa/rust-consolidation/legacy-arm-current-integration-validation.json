@@ -1,0 +1,99 @@
+{
+  "baseline": "61eed3508177aecf7ad0931b52fef621f953cb8b",
+  "historical_source_commit": "622ff06e19ac2d117cd70bde9169c3a7e790f174",
+  "original_checkpoint_bind_source_blob": "fd70f8313b898b6c7ba3bd56f956932a30c1d54d",
+  "historical_sql23_blob": "a3e513160453c8d1f50c0e415f7a7460181cfb2b",
+  "frozen_original_schema_objects": 147,
+  "frozen_current_additions": 12,
+  "approved_current_target_version": 27,
+  "canonical_migrations_modified": false,
+  "retained_test_assertions": [
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_legacy_migration_probe_tests.rs",
+      "original_test_names": [
+        "original_arm_prefixes_are_rejected_without_rewriting_original_records",
+        "selected_legacy_extension_appends_truthful_records_and_preserves_nonempty_data",
+        "legacy_extension_late_ledger_failure_rolls_back_all_pending_scripts",
+        "original_prefix_recognition_rejects_wrong_descriptions_dirty_and_mixed_histories",
+        "legacy_schema_descriptors_from_original_sqlx",
+        "production_recognition_is_exact_and_preserves_original_ledgers",
+        "completed_original_history_reopens_without_relabeling_any_record"
+      ],
+      "original_assertion_count": 35,
+      "new_assertion_count": 35,
+      "unchanged_assertion_count": 34,
+      "precise_original_assertions_adapted": [
+        "assert_eq!(legacy_lineage::recognize(&mutconnection).await.unwrap(),Some(legacy_lineage::LegacyPrefix::Reconciled22))"
+      ],
+      "precise_replacements": [
+        "assert_eq!(legacy_lineage::recognize(&mutconnection).await.unwrap(),Some(ifprefix==22{legacy_lineage::LegacyPrefix::Reconciled22}else{legacy_lineage::LegacyPrefix::Reconciled23}))"
+      ],
+      "timeouts_before": [],
+      "timeouts_after": []
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_legacy_transition_tests.rs",
+      "original_test_names": [
+        "legacy_current_transition_preserves_all_four_original_prefixes_and_exact_lease",
+        "legacy_reconciled22_current_appends_23_only_from_exact_retained_image",
+        "legacy_current_transition_uses_existing_verified_first_lease_acquisition",
+        "legacy_current_transition_rejects_wrong_process_or_active_grant_without_source_writes",
+        "legacy_current_transition_rejects_unknown_ledger_even_when_its_cut_was_supplied",
+        "legacy_current_transition_rejects_foreign_owner_and_nonmatching_authenticated_cut",
+        "legacy_current_transition_lost_current_ack_resumes_from_exact_retained_image",
+        "legacy_current_transition_recovers_current_before_and_after_active_pointer_publication",
+        "legacy_current_transition_unknown_dirty_or_publishing_cannot_fall_back",
+        "legacy_current_transition_revoked_after_real_current_does_not_activate_a_writer",
+        "legacy_current_transition_missing_retained_image_refuses_old_pointer_fallback",
+        "legacy_current_publication_holds_the_actual_sqlite_writer_lock",
+        "legacy_current_cancellation_after_publication_keeps_exact_resume_image"
+      ],
+      "original_assertion_count": 70,
+      "new_assertion_count": 70,
+      "unchanged_assertion_count": 68,
+      "precise_original_assertions_adapted": [
+        "assert_eq!(after.len(),23)",
+        "assert_eq!(ledger(&store.pool).await.len(),fixture.original_ledger.len()+1)"
+      ],
+      "precise_replacements": [
+        "assert_eq!(after.len(),27)",
+        "assert_eq!(ledger(&store.pool).await.len(),fixture.original_ledger.len()+5)"
+      ],
+      "timeouts_before": [
+        "2",
+        "5"
+      ],
+      "timeouts_after": [
+        "2",
+        "5"
+      ]
+    }
+  ],
+  "new_test_names": {
+    "codex-rs/hepta-memory/src/cognitive_legacy_lineage_composition_tests.rs": [
+      "canonical_and_replay_heads_reopen_without_original_arm_aliases",
+      "interrupted_original_suffixes_and_mixed_complete_ledgers_stay_closed",
+      "equal_historical_schema_oracles_do_not_alias_replay_and_original_ledgers"
+    ],
+    "codex-rs/hepta-memory/src/cognitive_legacy_transition_current23_tests.rs": [
+      "original_current23_preserves_all_records_and_resumes_a_lost_current_ack",
+      "original_current23_missing_exact_image_cannot_select_the_old_active_file"
+    ]
+  },
+  "old_public_bind_transaction_current_observer_barrier_statements_token_identical": true,
+  "registered_module_chain": [
+    "lib.rs -> cognitive_store.rs -> cognitive_legacy_lineage.rs -> cognitive_legacy_schema.rs",
+    "lib.rs -> cognitive_store.rs -> cognitive_store_recovery.rs -> cognitive_legacy_transition.rs -> cognitive_legacy_transition_files.rs",
+    "cognitive_store.rs [test] -> cognitive_legacy_migration_probe_tests.rs -> original Current and new composition tests"
+  ],
+  "native_compile_executed": false,
+  "native_tests_executed": false,
+  "native_rustfmt_stdin_job": "1a2bb1d35b4-49c7-4227",
+  "native_rustfmt_exit": 0,
+  "native_rustfmt_is_not_typechecking": true,
+  "callers_registration_modified": false,
+  "callers_registration_pending": "memory_production_writer_open exact cognitive_legacy_transition.rs path after actual native validation",
+  "ordinary_open_compatibility": "Indistinguishable original/canonical 18..21 now all require explicit independently authenticated Current transition; canonical 22..27 and complete replay 26/27 retain exact complete-ledger admission.",
+  "native_rustfmt_final_files_job": "1a2bb2536fc-49c7-431a",
+  "native_rustfmt_final_files_exit": 0
+}

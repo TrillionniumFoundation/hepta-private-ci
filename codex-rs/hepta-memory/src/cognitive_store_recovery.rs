@@ -48,6 +48,9 @@ use crate::framing::frame_part;
 mod read_only;
 pub use read_only::RecoveredCognitiveReadOnly;
 
+#[path = "cognitive_legacy_transition.rs"]
+mod legacy_transition;
+
 #[path = "cognitive_schema_upgrade.rs"]
 mod schema_upgrade;
 pub use schema_upgrade::CognitiveSchemaUpgradeHostV1;
@@ -502,6 +505,20 @@ pub(crate) async fn capture(
         owner,
         REQUIRED_SCHEMA_OBJECTS,
         REQUIRED_SCHEMA_ORACLE_SHA256,
+    )
+    .await
+}
+
+pub(super) async fn capture_legacy(
+    connection: &mut SqliteConnection,
+    owner: &AgentId,
+    prefix: super::legacy_lineage::LegacyPrefix,
+) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
+    capture_profile(
+        connection,
+        owner,
+        &prefix.schema_objects(),
+        prefix.schema_digest(),
     )
     .await
 }

@@ -13,6 +13,7 @@ use sqlx::migrate::Migrator;
 enum LegacyExtent {
     Original,
     WithDestinationGuard,
+    WithHistoricalSchema,
     WithCurrentSchema,
 }
 
@@ -26,22 +27,22 @@ fn legacy_migrator(extent: LegacyExtent) -> Migrator {
         (
             18,
             "objective sender",
-            include_str!("../legacy_migrations/0018_objective_sender.sql"),
+            include_str!("../migrations/0018_objective_sender.sql"),
         ),
         (
             19,
             "operation pre boundary rejections",
-            include_str!("../legacy_migrations/0019_operation_pre_boundary_rejections.sql"),
+            include_str!("../migrations/0019_operation_pre_boundary_rejections.sql"),
         ),
         (
             20,
             "application retirement ack",
-            include_str!("../legacy_migrations/0020_application_retirement_ack.sql"),
+            include_str!("../migrations/0020_application_retirement_ack.sql"),
         ),
         (
             21,
             "notes fence settlement",
-            include_str!("../legacy_migrations/0021_notes_fence_settlement.sql"),
+            include_str!("../migrations/0021_notes_fence_settlement.sql"),
         ),
     ] {
         migrations.push(Migration::new(
@@ -54,11 +55,13 @@ fn legacy_migrator(extent: LegacyExtent) -> Migrator {
     }
     if matches!(
         extent,
-        LegacyExtent::WithDestinationGuard | LegacyExtent::WithCurrentSchema
+        LegacyExtent::WithDestinationGuard
+            | LegacyExtent::WithHistoricalSchema
+            | LegacyExtent::WithCurrentSchema
     ) {
         let guard = MIGRATOR
             .iter()
-            .find(|migration| migration.version == 19)
+            .find(|migration| migration.version == 25)
             .unwrap();
         migrations.push(Migration::new(
             /*version*/ 22,
@@ -68,14 +71,31 @@ fn legacy_migrator(extent: LegacyExtent) -> Migrator {
             /*no_tx*/ false,
         ));
     }
+    if matches!(
+        extent,
+        LegacyExtent::WithHistoricalSchema | LegacyExtent::WithCurrentSchema
+    ) {
+        migrations.push(Migration::new(
+            /*version*/ 23,
+            "federation terminal revision".into(),
+            MigrationType::Simple,
+            include_str!(
+                "../historical_migrations/legacy_arm/0023_federation_terminal_revision.sql"
+            )
+            .into_sql_str(),
+            /*no_tx*/ false,
+        ));
+    }
     if matches!(extent, LegacyExtent::WithCurrentSchema) {
-        migrations.push(
-            MIGRATOR
+        for (version, current) in [(24, 22), (25, 23), (26, 24), (27, 26)] {
+            let mut migration = MIGRATOR
                 .iter()
-                .find(|migration| migration.version == 23)
+                .find(|migration| migration.version == current)
                 .unwrap()
-                .clone(),
-        );
+                .clone();
+            migration.version = version;
+            migrations.push(migration);
+        }
     }
     Migrator::with_migrations(migrations)
 }
@@ -227,10 +247,12 @@ async fn fixture(prefix: i64, suffix: u8) -> (tempfile::TempDir, HeptaAgentLayou
     let owner = agent_id(suffix);
     let layout = layout(&temp, &owner);
     let pool = open_v2_test_pool(&layout).await.unwrap();
-    let extent = if prefix == 22 {
-        LegacyExtent::WithDestinationGuard
-    } else {
-        LegacyExtent::Original
+    let extent = match prefix {
+        18..=21 => LegacyExtent::Original,
+        22 => LegacyExtent::WithDestinationGuard,
+        23 => LegacyExtent::WithHistoricalSchema,
+        24..=27 => LegacyExtent::WithCurrentSchema,
+        _ => panic!("unknown original ARM fixture prefix"),
     };
     legacy_migrator(extent).run_to(prefix, &pool).await.unwrap();
     seed_business(&pool, &owner).await;
@@ -239,7 +261,7 @@ async fn fixture(prefix: i64, suffix: u8) -> (tempfile::TempDir, HeptaAgentLayou
 
 #[tokio::test]
 async fn original_arm_prefixes_are_rejected_without_rewriting_original_records() {
-    for prefix in 18..=22 {
+    for prefix in 18..=23 {
         let (_temp, layout, pool) = fixture(prefix, /*suffix*/ 240).await;
         if prefix <= 21 {
             assert_eq!(require_exact_original_prefix(&pool).await.unwrap(), prefix);
@@ -247,7 +269,11 @@ async fn original_arm_prefixes_are_rejected_without_rewriting_original_records()
             let mut connection = pool.acquire().await.unwrap();
             assert_eq!(
                 legacy_lineage::recognize(&mut connection).await.unwrap(),
-                Some(legacy_lineage::LegacyPrefix::Reconciled22)
+                Some(if prefix == 22 {
+                    legacy_lineage::LegacyPrefix::Reconciled22
+                } else {
+                    legacy_lineage::LegacyPrefix::Reconciled23
+                })
             );
         }
         let before_ledger = ledger(&pool).await;
@@ -341,6 +367,8 @@ async fn legacy_extension_late_ledger_failure_rolls_back_all_pending_scripts() {
              WHEN NEW.version = 22 BEGIN SELECT RAISE(ABORT, 'legacy transition final ledger fixture'); END;",
             "CREATE TRIGGER legacy_probe_abort_final BEFORE INSERT ON _sqlx_migrations
              WHEN NEW.version = 23 BEGIN SELECT RAISE(ABORT, 'legacy transition final ledger fixture'); END;",
+            "CREATE TRIGGER legacy_probe_abort_final BEFORE INSERT ON _sqlx_migrations
+             WHEN NEW.version = 27 BEGIN SELECT RAISE(ABORT, 'legacy transition final ledger fixture'); END;",
         ] {
             let (_temp, _layout, pool) = fixture(prefix, /*suffix*/ 243).await;
             sqlx::raw_sql(trigger).execute(&pool).await.unwrap();
@@ -452,7 +480,7 @@ async fn legacy_schema_descriptors_from_original_sqlx() {
 
 #[tokio::test]
 async fn production_recognition_is_exact_and_preserves_original_ledgers() {
-    for prefix in 18..=22 {
+    for prefix in 18..=23 {
         let (_temp, layout, pool) = fixture(prefix, 246).await;
         let before = ledger(&pool).await;
         let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
@@ -507,3 +535,6 @@ async fn completed_original_history_reopens_without_relabeling_any_record() {
 
 #[path = "cognitive_legacy_transition_tests.rs"]
 mod transition_tests;
+
+#[path = "cognitive_legacy_lineage_composition_tests.rs"]
+mod composition_tests;

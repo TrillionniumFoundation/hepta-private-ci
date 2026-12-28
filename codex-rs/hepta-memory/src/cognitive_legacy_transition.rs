@@ -1,8 +1,6 @@
 //! Explicit, Current-authenticated transition of the finite original ARM lineage.
 //! Suspect sources and retained transition artifacts are never opened by SQLite.
 
-use std::path::Path;
-use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -15,17 +13,15 @@ use sqlx::Transaction;
 use super::super::CognitiveCommitGate;
 use super::super::CognitiveStore;
 use super::super::CognitiveStoreOpenGuard;
+use super::super::UnpublishedRecoveryCandidate;
 use super::super::legacy_lineage;
 use super::super::legacy_lineage::LegacyPrefix;
-use super::super::protect_database_file;
 use super::super::publish_active_database;
 use super::super::recovered_database_filename;
 use super::super::resolve_active_database_path;
-#[cfg(not(windows))]
-use super::super::sync_cognitive_directory;
 use super::super::verify_store;
-use super::CognitiveRecoveryAnchor;
 use super::CognitiveRecoveryError;
+use super::RecoveryCandidatePublication;
 use super::capture;
 use super::capture_legacy;
 use super::cleanup_candidate_sidecars;
@@ -45,12 +41,20 @@ use crate::cognitive_checkpoint_wire::CognitiveCheckpointWriterBinding;
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::local_lease_outbox::load_lease_chain;
 
+#[path = "cognitive_legacy_transition_files.rs"]
+mod files;
+use files::artifact_path;
+use files::sync_private;
+
 impl CognitiveStore {
     /// Explicitly convert an independently authenticated original ARM Current,
     /// or resume its already authenticated completed Current after a crash.
     ///
     /// This is not an ordinary-open fallback. Only exact original prefixes
-    /// 18..=21, historical reconciled 22, and completed 23 are admitted.
+    /// 18..=21, historical reconciled 22/23, and completed 27 are admitted.
+    /// The original 18..=21 records are byte-identical to canonical prefixes;
+    /// their source is never inferred from a checksum. Ordinary open refuses
+    /// those incomplete prefixes until this independently authenticated ceremony.
     /// All source bytes come through retained descriptor-bound copies. Original
     /// migration records keep their versions, descriptions, checksums and data.
     ///
@@ -115,8 +119,9 @@ impl CognitiveStore {
                     "legacy transition root is redirected".to_string(),
                 )
             })?;
-        let exclusive =
-            CognitiveStoreOpenGuard::acquire_exclusive(&root).map_err(storage_unavailable)?;
+        let exclusive = Arc::new(
+            CognitiveStoreOpenGuard::acquire_exclusive(&root).map_err(storage_unavailable)?,
+        );
         let config = SqliteConfig::from_sqlite_home(
             AbsolutePathBuf::try_from(root.clone()).map_err(storage_unavailable)?,
         );
@@ -127,8 +132,13 @@ impl CognitiveStore {
         } else {
             resolve_active_database_path(&root).map_err(indeterminate)?
         };
+        #[cfg(not(windows))]
         let source_guard = config
             .bind_existing_recovery_database(&source)
+            .map_err(recovery_error)?;
+        #[cfg(windows)]
+        let source_guard = config
+            .bind_existing_frozen_recovery_database(&source)
             .map_err(recovery_error)?;
         let grant_fence = authority
             .fencing_token_digest()
@@ -137,7 +147,10 @@ impl CognitiveStore {
         config
             .materialize_identity_bound_recovery_copy(&source_guard, &staging)
             .map_err(recovery_error)?;
-        let mut candidates = vec![staging.clone()];
+        let staging_identity =
+            UnpublishedRecoveryCandidate::retain(&root, &staging).map_err(indeterminate)?;
+        let mut candidates = vec![(staging.clone(), staging_identity)];
+        let mut attempted_candidate = None;
         let mut opened_pools = Vec::new();
         let result = async {
             let connection_gate = gate.clone();
@@ -156,8 +169,7 @@ impl CognitiveStore {
                 owner_agent_id: layout.agent_id().clone(),
                 path: staging.clone(),
                 commit_gate: gate.clone(),
-                federation_peer_pools: std::sync::Arc::default(),
-                _open_guard: Some(Arc::new(exclusive)),
+                _open_guard: Some(Arc::clone(&exclusive)),
                 local_lease_clock: crate::cognitive_store::lease_clock::LocalLeaseClock::default(),
             };
             let mut transaction = store
@@ -266,7 +278,9 @@ impl CognitiveStore {
             config
                 .materialize_identity_bound_recovery_copy(&artifact_guard, &candidate)
                 .map_err(recovery_error)?;
-            candidates.push(candidate.clone());
+            let identity =
+                UnpublishedRecoveryCandidate::retain(&root, &candidate).map_err(indeterminate)?;
+            candidates.push((candidate.clone(), identity));
             let connection_gate = gate.clone();
             store.pool = config
                 .open_durable_evidence_pool_guarded(&candidate, move || {
@@ -287,7 +301,7 @@ impl CognitiveStore {
             if legacy_lineage::recognize(&mut transaction)
                 .await
                 .map_err(indeterminate)?
-                != Some(LegacyPrefix::Reconciled23)
+                != Some(LegacyPrefix::Reconciled27)
                 || capture(&mut transaction, layout.agent_id())
                     .await
                     .map_err(indeterminate)?
@@ -368,42 +382,49 @@ impl CognitiveStore {
                 &binding,
                 spawn_generation,
             )?;
+            attempted_candidate = Some(candidate.clone());
             publish_active_database(&root, &candidate).map_err(indeterminate)?;
             let mut pending = Box::pin(transaction.rollback());
             let rollback_attempt = publication_attempt;
             pending.as_mut().await.map_err(indeterminate)?;
             rollback_attempt.acknowledge();
             cleanup_recovery_candidate(&staging);
-            let bound = store
-                .bind_retained_checkpoint(coordinator, completed)
-                .await
-                .map_err(indeterminate)?;
-            attempt.acknowledge();
-            Ok(bound)
+            Ok((store, completed))
         }
         .await;
         match result {
-            Ok(bound) => Ok(bound),
+            Ok((store, completed)) => {
+                // The same exclusive guard remains retained through every
+                // private failure reconciliation. Hand off its sole store
+                // reference only after publication; a binding failure closes
+                // the pool and leaves the possibly active image untouched.
+                drop(exclusive);
+                let bound = store
+                    .bind_retained_checkpoint(coordinator, completed)
+                    .await
+                    .map_err(indeterminate)?;
+                attempt.acknowledge();
+                Ok(bound)
+            }
             Err(mut error) => {
                 for pool in opened_pools {
                     pool.close().await;
                 }
                 // A retained image is never deleted here. Unknown ACK or
                 // pointer durability can require it on the next trusted admission.
-                for candidate in candidates.iter().rev() {
-                    error = reconcile_failed_recovery_candidate(&root, candidate, error);
+                for (candidate, identity) in candidates.iter().rev() {
+                    let publication = if attempted_candidate.as_ref() == Some(candidate) {
+                        RecoveryCandidatePublication::Attempted
+                    } else {
+                        RecoveryCandidatePublication::Unpublished(identity)
+                    };
+                    error =
+                        reconcile_failed_recovery_candidate(&root, candidate, error, publication);
                 }
                 Err(error)
             }
         }
     }
-}
-
-fn artifact_path(root: &Path, cut: &CognitiveRecoveryAnchor) -> PathBuf {
-    root.join(format!(
-        ".hepta-legacy-current-{}.sqlite3",
-        cut.state_digest.as_str()
-    ))
 }
 
 fn verify_authority(
@@ -482,22 +503,6 @@ async fn checked_fence(
         fencing_token_digest: fence,
         expires_at_unix_seconds: authority.lease_expires_at_unix_seconds,
     })
-}
-
-fn sync_private(root: &Path, path: &Path) -> Result<(), CognitiveRecoveryError> {
-    protect_database_file(path).map_err(storage_unavailable)?;
-    #[cfg(not(windows))]
-    {
-        std::fs::OpenOptions::new()
-            .read(true)
-            .open(path)
-            .and_then(|file| file.sync_all())
-            .map_err(storage_unavailable)?;
-        sync_cognitive_directory(root).map_err(storage_unavailable)?;
-    }
-    #[cfg(windows)]
-    super::super::windows::sync_recovery_candidate(root, path).map_err(storage_unavailable)?;
-    Ok(())
 }
 
 fn storage_unavailable(error: impl std::fmt::Display) -> CognitiveRecoveryError {
