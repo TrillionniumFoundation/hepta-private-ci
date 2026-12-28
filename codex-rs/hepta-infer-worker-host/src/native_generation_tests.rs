@@ -324,7 +324,8 @@ async fn real_async_worker_binds_actions_validates_output_and_replays_without_di
     })
     .collect();
     let observed = responses::mount_sse_sequence(&server, bodies).await;
-    let temporary = tempfile::tempdir()?;
+    // The real control socket must also fit the macOS sockaddr_un path bound.
+    let temporary = tempfile::tempdir_in("/tmp")?;
     let codex_executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
         std::path::PathBuf::from(path)
     } else if codex_utils_cargo_bin::runfiles_available() {
