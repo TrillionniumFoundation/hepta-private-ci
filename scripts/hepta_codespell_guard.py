@@ -74,10 +74,14 @@ def read_manifest(root, relative):
     document = json.loads(raw)
     require(document["schema"] == SCHEMA, "unknown review schema")
     require(document["tool_version"] == VERSION, "reviewed tool version differs")
-    require(document["absent_configs"] == ["pyproject.toml", "setup.cfg"],
-            "automatic configuration policy differs")
-    require(set(document["config_pins"]) == {".codespellrc", ".codespellignore"},
-            "configuration pin set differs")
+    require(
+        document["absent_configs"] == ["pyproject.toml", "setup.cfg"],
+        "automatic configuration policy differs",
+    )
+    require(
+        set(document["config_pins"]) == {".codespellrc", ".codespellignore"},
+        "configuration pin set differs",
+    )
     files = document["files"]
     require(isinstance(files, list) and 0 < len(files) <= 1024, "invalid file count")
     expected = Counter()
@@ -91,42 +95,61 @@ def read_manifest(root, relative):
         for line, word, suggestion, count in rows:
             require(type(line) is int and line > 0, "invalid line")
             require(type(count) is int and 0 < count <= 10000, "invalid count")
-            require(isinstance(word, str) and re.fullmatch(r"[^\s]+", word),
-                    "invalid diagnostic word")
-            require(isinstance(suggestion, str) and suggestion
-                    and "\n" not in suggestion and "\r" not in suggestion,
-                    "invalid diagnostic suggestion")
+            require(
+                isinstance(word, str) and re.fullmatch(r"[^\s]+", word),
+                "invalid diagnostic word",
+            )
+            require(
+                isinstance(suggestion, str)
+                and suggestion
+                and "\n" not in suggestion
+                and "\r" not in suggestion,
+                "invalid diagnostic suggestion",
+            )
             key = (name, line, word, suggestion)
             require(key not in expected, "duplicate reviewed diagnostic key")
             expected[key] = count
-    require(sum(expected.values()) == document["diagnostic_count"],
-            "reviewed multiplicity differs")
+    require(
+        sum(expected.values()) == document["diagnostic_count"],
+        "reviewed multiplicity differs",
+    )
     for pin in pins.values():
-        require(type(pin["bytes"]) is int
-                and 0 <= pin["bytes"] <= MAX_REVIEWED_FILE_BYTES,
-                "invalid reviewed byte count")
-        require(re.fullmatch(r"[0-9a-f]{64}", pin["sha256"]) is not None,
-                "invalid reviewed digest")
+        require(
+            type(pin["bytes"]) is int and 0 <= pin["bytes"] <= MAX_REVIEWED_FILE_BYTES,
+            "invalid reviewed byte count",
+        )
+        require(
+            re.fullmatch(r"[0-9a-f]{64}", pin["sha256"]) is not None,
+            "invalid reviewed digest",
+        )
     return document, pins, expected, digest(raw)
 
 
 def verify_inputs(root, manifest_path, manifest_digest, document, pins):
-    require(digest(read_bounded(regular_path(root, manifest_path),
-                                MAX_MANIFEST_BYTES)) == manifest_digest,
-            "review manifest changed")
+    require(
+        digest(read_bounded(regular_path(root, manifest_path), MAX_MANIFEST_BYTES))
+        == manifest_digest,
+        "review manifest changed",
+    )
     for relative in document["absent_configs"]:
-        require(not (root / relative).exists() and not (root / relative).is_symlink(),
-                "new automatic configuration requires review")
+        require(
+            not (root / relative).exists() and not (root / relative).is_symlink(),
+            "new automatic configuration requires review",
+        )
     for relative, pin in pins.items():
         raw = read_bounded(regular_path(root, relative), MAX_REVIEWED_FILE_BYTES)
-        require(len(raw) == pin["bytes"] and digest(raw) == pin["sha256"],
-                f"reviewed bytes changed: {relative}")
+        require(
+            len(raw) == pin["bytes"] and digest(raw) == pin["sha256"],
+            f"reviewed bytes changed: {relative}",
+        )
 
 
 def parse_output(root, stdout, stderr, returncode, expected):
     require(returncode in (0, 65), f"spelling tool failed: exit {returncode}")
-    require(len(stdout) <= MAX_STDOUT_BYTES and len(stderr) <= MAX_STDERR_BYTES,
-            "native output exceeds the parser limit")
+    require(
+        len(stdout) <= MAX_STDOUT_BYTES and len(stderr) <= MAX_STDERR_BYTES,
+        "native output exceeds the parser limit",
+    )
     lines = stdout.decode("utf-8", "strict").splitlines()
     observed = Counter()
     for line in lines:
@@ -136,18 +159,22 @@ def parse_output(root, stdout, stderr, returncode, expected):
         regular_path(root, name)
         observed[(name, int(number), word, suggestion)] += 1
     errors = stderr.decode("utf-8", "strict").splitlines()
-    require(errors and re.fullmatch(r"0|[1-9][0-9]*", errors[-1]),
-            "missing or invalid native diagnostic count")
+    require(
+        errors and re.fullmatch(r"0|[1-9][0-9]*", errors[-1]),
+        "missing or invalid native diagnostic count",
+    )
     reported = int(errors.pop())
     encoding_fallbacks = []
     index = 0
     while index < len(errors):
         line = errors[index]
-        require(line.startswith(ENCODING_PREFIX)
-                and index + 1 < len(errors)
-                and errors[index + 1] == ENCODING_NEXT,
-                "unrecognized native stderr")
-        name = line[len(ENCODING_PREFIX):]
+        require(
+            line.startswith(ENCODING_PREFIX)
+            and index + 1 < len(errors)
+            and errors[index + 1] == ENCODING_NEXT,
+            "unrecognized native stderr",
+        )
+        name = line[len(ENCODING_PREFIX) :]
         regular_path(root, name)
         encoding_fallbacks.append(name)
         index += 2
@@ -169,12 +196,24 @@ def parse_output(root, stdout, stderr, returncode, expected):
 def command(argv, root, audit, name, timeout, record):
     stdout_path = audit / f"{name}.stdout"
     stderr_path = audit / f"{name}.stderr"
-    record.update({"argv": argv, "timeout_seconds": timeout,
-                   "returncode": None, "completed": False})
+    record.update(
+        {
+            "argv": argv,
+            "timeout_seconds": timeout,
+            "returncode": None,
+            "completed": False,
+        }
+    )
     with stdout_path.open("xb") as stdout, stderr_path.open("xb") as stderr:
-        result = subprocess.run(argv, cwd=root, stdin=subprocess.DEVNULL,
-                                stdout=stdout, stderr=stderr,
-                                check=False, timeout=timeout)
+        result = subprocess.run(
+            argv,
+            cwd=root,
+            stdin=subprocess.DEVNULL,
+            stdout=stdout,
+            stderr=stderr,
+            check=False,
+            timeout=timeout,
+        )
     record.update({"returncode": result.returncode, "completed": True})
     return (
         read_bounded(stdout_path, MAX_STDOUT_BYTES),
@@ -187,8 +226,10 @@ def run(root, audit, executable, manifest_path=MANIFEST):
     root = Path(root).resolve(strict=True)
     audit = Path(audit)
     audit_parent = audit.parent.resolve(strict=True)
-    require(audit_parent != root and root not in audit_parent.parents,
-            "audit output must be outside the checked repository")
+    require(
+        audit_parent != root and root not in audit_parent.parents,
+        "audit output must be outside the checked repository",
+    )
     audit = audit_parent / audit.name
     audit.mkdir(mode=0o700)
     result = {
@@ -207,23 +248,48 @@ def run(root, audit, executable, manifest_path=MANIFEST):
         verify_inputs(root, manifest_path, manifest_digest, document, pins)
         result["input_checks"].append("before")
         version, version_error, rc = command(
-            [executable, "--version"], root, audit, "version", 30,
+            [executable, "--version"],
+            root,
+            audit,
+            "version",
+            30,
             result["native_version"],
         )
-        require(rc == 0 and version == (VERSION + "\n").encode()
-                and version_error == b"", "pinned tool version not established")
+        require(
+            rc == 0 and version == (VERSION + "\n").encode() and version_error == b"",
+            "pinned tool version not established",
+        )
         stdout, stderr, rc = command(
-            [executable, "--disable-colors", "--quiet-level=34", "--count",
-             "--ignore-words", ".codespellignore", "--skip", SKIP, "."],
-            root, audit, "scan", 900, result["native_scan"],
+            [
+                executable,
+                "--disable-colors",
+                "--quiet-level=34",
+                "--count",
+                "--ignore-words",
+                ".codespellignore",
+                "--skip",
+                SKIP,
+                ".",
+            ],
+            root,
+            audit,
+            "scan",
+            900,
+            result["native_scan"],
         )
         verify_inputs(root, manifest_path, manifest_digest, document, pins)
         result["input_checks"].append("after")
         result["findings"] = parse_output(root, stdout, stderr, rc, expected)
         result["status"] = "accepted_reviewed_findings"
         result["complete"] = True
-    except (Rejected, OSError, ValueError, KeyError, TypeError,
-            subprocess.SubprocessError) as error:
+    except (
+        Rejected,
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        subprocess.SubprocessError,
+    ) as error:
         result["error"] = {"type": type(error).__name__, "message": str(error)}
     finally:
         for name in ("version.stdout", "version.stderr", "scan.stdout", "scan.stderr"):
@@ -231,8 +297,10 @@ def run(root, audit, executable, manifest_path=MANIFEST):
             if path.is_file():
                 with path.open("rb") as stream:
                     sha = hashlib.file_digest(stream, "sha256").hexdigest()
-                result["output_pins"][name] = {"bytes": path.stat().st_size,
-                                             "sha256": sha}
+                result["output_pins"][name] = {
+                    "bytes": path.stat().st_size,
+                    "sha256": sha,
+                }
         with (audit / "result.json").open("x", encoding="utf-8") as stream:
             json.dump(result, stream, ensure_ascii=True, indent=2, sort_keys=True)
             stream.write("\n")
