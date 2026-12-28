@@ -13,6 +13,7 @@ import sys
 import tomllib
 from typing import Any
 
+PURE_COMPUTE_CRATES = frozenset(("hepta-bellman-core", "hepta-encoder-core"))
 CELL_CRATES = (
     "hepta-neuron",
     "hepta-intuition",
@@ -21,6 +22,8 @@ CELL_CRATES = (
     "hepta-infer-core",
     "hepta-cognitive-types",
     "hepta-types",
+    "hepta-bellman-core",
+    "hepta-encoder-core",
 )
 DEPENDENCY_SECTIONS = frozenset(
     ("dependencies", "dev-dependencies", "build-dependencies")
@@ -37,6 +40,8 @@ ALLOWED_PACKAGES = frozenset(
         "codex-hepta-intuition",
         "codex-hepta-plasticity",
         "codex-hepta-cognitive-types",
+        "codex-hepta-bellman-core",
+        "codex-hepta-encoder-core",
         "codex-utils-absolute-path",
     )
 )
@@ -95,6 +100,18 @@ def check_manifest(
         for key, child in value.items():
             if key in DEPENDENCY_SECTIONS and isinstance(child, dict):
                 for alias, declaration in child.items():
+                    if crate in PURE_COMPUTE_CRATES:
+                        if not (
+                            not keys
+                            and key == "dependencies"
+                            and alias == "codex-hepta-types"
+                            and declaration == {"path": "../hepta-types"}
+                        ):
+                            location = ".".join((*keys, key, alias))
+                            violations.append(
+                                f"{crate}: {location} is outside the pure compute type dependency"
+                            )
+                        continue
                     package = (
                         declaration.get("package", alias)
                         if isinstance(declaration, dict)
@@ -168,7 +185,45 @@ def check_workspace(root: Path) -> list[str]:
         package_name = package_info.get("name") if isinstance(package_info, dict) else None
         if package_name != f"codex-{name}":
             violations.append(f"{name}: crate identity differs from expected codex-{name}")
+        if name in PURE_COMPUTE_CRATES:
+            package_data = package_info if isinstance(package_info, dict) else {}
+            if package_data.get("build") not in (None, False) or (
+                manifest_file.parent / "build.rs"
+            ).exists():
+                violations.append(f"{name}: build scripts are outside the pure compute boundary")
+            lib_info = manifest.get("lib", {})
+            if not isinstance(lib_info, dict) or lib_info.get("proc-macro", False):
+                violations.append(f"{name}: procedural macros are outside the pure compute boundary")
         violations.extend(check_manifest(manifest, name, workspace_deps))
+    return violations
+
+
+def check_pure_compute_sources(root: Path) -> list[str]:
+    """Keep the shared implementations free of concrete IO and execution imports."""
+    violations: list[str] = []
+    for name in sorted(PURE_COMPUTE_CRATES):
+        source_dir = root / "codex-rs" / name / "src"
+        paths = sorted(source_dir.glob("**/*.rs"))
+        if not paths or not (source_dir / "lib.rs").is_file():
+            violations.append(f"{name}: missing shared computation source")
+        for path in paths:
+            try:
+                source = path.read_text(encoding="utf-8")
+            except (OSError, UnicodeError) as exc:
+                violations.append(f"{name}: cannot read {path.name}: {exc}")
+                continue
+            imports = re.findall(
+                r"(?m)^\s*(?:pub(?:\([^)]*\))?\s+)?(?:use|extern\s+crate)\s+"
+                r"(codex_[A-Za-z_0-9]+|hepta_runtime)\b",
+                source,
+            )
+            denied = sorted(set(imports) - {"codex_hepta_types"})
+            if denied:
+                violations.append(f"{name}/{path.name}: effect-owner imports {denied}")
+            if re.search(r"\bstd::(?:process|net|fs)\b", source) or re.search(
+                r"\bstd::\s*\{[^}]*\b(?:process|net|fs)\b", source
+            ):
+                violations.append(f"{name}/{path.name}: concrete IO or execution import")
     return violations
 
 
@@ -213,6 +268,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     violations = check_workspace(args.root)
     violations.extend(check_pure_contract_source(args.root))
+    violations.extend(check_pure_compute_sources(args.root))
     for violation in violations:
         print(violation, file=sys.stderr)
     if violations:

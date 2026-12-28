@@ -13,6 +13,58 @@ spec.loader.exec_module(checker)
 
 
 class CellCodexBoundaryTests(unittest.TestCase):
+    def test_shared_compute_manifest_preserves_exact_type_only_edges(self):
+        for crate in checker.PURE_COMPUTE_CRATES:
+            with self.subTest(crate=crate):
+                self.assertEqual(
+                    checker.check_manifest(
+                        {"dependencies": {"codex-hepta-types": {"path": "../hepta-types"}}},
+                        crate,
+                    ),
+                    [],
+                )
+                for section in checker.DEPENDENCY_SECTIONS:
+                    for alias, declaration in (
+                        ("codex-hepta-neuron", {"path": "../hepta-neuron"}),
+                        ("codex-hepta-learning-ledger", {"path": "../hepta-learning-ledger"}),
+                        ("innocent", {"package": "codex-core", "workspace": True}),
+                        ("codex-hepta-types", {"path": "../core"}),
+                        ("serde", "1"),
+                    ):
+                        with self.subTest(section=section, alias=alias):
+                            self.assertTrue(
+                                checker.check_manifest({section: {alias: declaration}}, crate)
+                            )
+                self.assertTrue(
+                    checker.check_manifest(
+                        {"target": {"cfg(unix)": {"dependencies": {
+                            "codex-hepta-types": {"path": "../hepta-types"}
+                        }}}}, crate
+                    )
+                )
+
+    def test_shared_compute_sources_reject_concrete_effect_imports(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for crate in checker.PURE_COMPUTE_CRATES:
+                directory = root / "codex-rs" / crate / "src"
+                directory.mkdir(parents=True)
+                (directory / "lib.rs").write_text(
+                    "#![forbid(unsafe_code)]\nuse codex_hepta_types::Digest32;\n",
+                    encoding="utf-8",
+                )
+            self.assertEqual(checker.check_pure_compute_sources(root), [])
+            path = root / "codex-rs" / "hepta-bellman-core" / "src" / "effect.rs"
+            for source in (
+                "pub use codex_hepta_learning_ledger::LedgerWriter;\n",
+                "use std::fs;\n",
+                "use std::{sync::Arc, process::Command};\n",
+                "fn effect() { std::net::TcpStream::connect(\"localhost:1\"); }\n",
+            ):
+                with self.subTest(source=source):
+                    path.write_text(source, encoding="utf-8")
+                    self.assertTrue(checker.check_pure_compute_sources(root))
+
     def make_manifest(self, dependencies: str) -> dict:
         return tomllib.loads('[package]\nname = "codex-hepta-neuron"\n' + dependencies)
 

@@ -6,15 +6,15 @@
 
 use std::fmt;
 
-use codex_hepta_bellman_operator::FrozenJointEntropicTargetV1;
-use codex_hepta_bellman_operator::JointActionTableError;
-use codex_hepta_bellman_operator::JointEntropicError;
-use codex_hepta_bellman_operator::WorkControlError;
-use codex_hepta_bellman_operator::WorkControlV1;
-use codex_hepta_bellman_operator::WorldModelError;
-use codex_hepta_bellman_operator::WorldModelSampleV1;
-use codex_hepta_bellman_operator::evaluate_joint_action_table_controlled_v1;
-use codex_hepta_bellman_operator::fit_joint_transition_model_controlled_v1;
+use codex_hepta_bellman_core::FrozenJointEntropicTargetV1;
+use codex_hepta_bellman_core::JointActionTableError;
+use codex_hepta_bellman_core::JointEntropicError;
+use codex_hepta_bellman_core::WorkControlError;
+use codex_hepta_bellman_core::WorkControlV1;
+use codex_hepta_bellman_core::WorldModelError;
+use codex_hepta_bellman_core::WorldModelSampleV1;
+use codex_hepta_bellman_core::evaluate_joint_action_table_controlled_v1;
+use codex_hepta_bellman_core::fit_joint_transition_model_controlled_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;

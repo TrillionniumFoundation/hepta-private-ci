@@ -3,14 +3,14 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 
-use codex_hepta_neuron::ModalityF32InputV1;
-use codex_hepta_neuron::ModalityF32SpecV1;
-use codex_hepta_neuron::ModalityProjectorV1;
-use codex_hepta_neuron::SharedEncoderDriverError;
-use codex_hepta_neuron::SharedEncoderOutputV1;
-use codex_hepta_neuron::SharedEncoderRequestV1;
-use codex_hepta_neuron::canonical_modality_projector_digest_v1;
-use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
+use codex_hepta_encoder_core::ModalityF32InputV1;
+use codex_hepta_encoder_core::ModalityF32SpecV1;
+use codex_hepta_encoder_core::ModalityProjectorV1;
+use codex_hepta_encoder_core::SharedEncoderDriverError;
+use codex_hepta_encoder_core::SharedEncoderOutputV1;
+use codex_hepta_encoder_core::SharedEncoderRequestV1;
+use codex_hepta_encoder_core::canonical_modality_projector_digest_v1;
+use codex_hepta_encoder_core::canonical_shared_encoder_feature_digest_v1;
 use pretty_assertions::assert_eq;
 
 use super::*;

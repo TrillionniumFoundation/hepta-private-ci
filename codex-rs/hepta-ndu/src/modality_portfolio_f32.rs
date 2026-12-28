@@ -7,12 +7,12 @@
 use std::error::Error;
 use std::fmt;
 
-use codex_hepta_neuron::MultimodalF32BindingV1;
-use codex_hepta_neuron::MultimodalF32Error;
-use codex_hepta_neuron::MultimodalF32RequestV1;
-use codex_hepta_neuron::MultimodalStemProjectionV1;
-use codex_hepta_neuron::SharedEncoderDriver;
-use codex_hepta_neuron::SharedEncoderOwnerV1;
+use codex_hepta_encoder_core::MultimodalF32BindingV1;
+use codex_hepta_encoder_core::MultimodalF32Error;
+use codex_hepta_encoder_core::MultimodalF32RequestV1;
+use codex_hepta_encoder_core::MultimodalStemProjectionV1;
+use codex_hepta_encoder_core::SharedEncoderDriver;
+use codex_hepta_encoder_core::SharedEncoderOwnerV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;

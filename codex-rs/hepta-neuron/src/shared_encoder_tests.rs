@@ -1,4 +1,6 @@
 use std::fmt::Debug;
+use std::sync::atomic::AtomicUsize;
+use std::sync::atomic::Ordering;
 
 use pretty_assertions::assert_eq;
 
@@ -7,7 +9,7 @@ use crate::CellHeadV1;
 use crate::canonical_cell_head_digest_v1;
 
 struct FakeDriver {
-    calls: usize,
+    calls: Arc<AtomicUsize>,
     output_features: Vec<i64>,
 }
 
@@ -16,7 +18,7 @@ impl SharedEncoderDriver for FakeDriver {
         &mut self,
         request: &SharedEncoderRequestV1,
     ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
-        self.calls += 1;
+        self.calls.fetch_add(1, Ordering::SeqCst);
         Ok(SharedEncoderOutputV1 {
             request_id: request.request_id.clone(),
             generation: request.generation,
@@ -53,24 +55,26 @@ fn shared_encoder_request() -> SharedEncoderRequestV1 {
     }
 }
 
-fn owner() -> SharedEncoderOwnerV1<FakeDriver> {
-    must(SharedEncoderOwnerV1::new(
+fn owner() -> (SharedEncoderOwnerV1<FakeDriver>, Arc<AtomicUsize>) {
+    let calls = Arc::new(AtomicUsize::new(0));
+    let owner = must(SharedEncoderOwnerV1::new(
         Digest32::of_bytes(b"encoder"),
-        Generation::new(/*value*/ 1).unwrap_or_else(|error| panic!("{error:?}")),
+        Generation::new(1).unwrap_or_else(|error| panic!("{error:?}")),
         FakeDriver {
-            calls: 0,
+            calls: Arc::clone(&calls),
             output_features: vec![11, 12, 13, 14],
         },
-    ))
+    ));
+    (owner, calls)
 }
 
 #[test]
 fn one_forward_is_shared_by_all_cells() {
-    let mut owner = owner();
+    let (mut owner, calls) = owner();
     let request = shared_encoder_request();
     let cells = vec![id("cell:0"), id("cell:1"), id("cell:2")];
     let batch = must(owner.encode_for_cells(&request, &cells));
-    assert_eq!(owner.driver.calls, 1);
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
     assert_eq!(batch.cell_ids(), cells.as_slice());
     assert_eq!(batch.request_id(), &request.request_id);
     assert_eq!(batch.generation(), request.generation);
@@ -85,13 +89,13 @@ fn one_forward_is_shared_by_all_cells() {
 #[test]
 fn maximum_cell_capacity_keeps_input_order_and_rejects_late_duplicate() {
     let request = shared_encoder_request();
-    let mut owner = owner();
+    let (mut owner, calls) = owner();
     let mut cells: Vec<StableId> = (0..MAX_SHARED_ENCODER_CELLS_V1)
         .map(|index| id(&format!("cell:{index:04}")))
         .collect();
     let batch = must(owner.encode_for_cells(&request, &cells));
     assert_eq!(batch.cell_ids(), cells.as_slice());
-    assert_eq!(owner.driver.calls, 1);
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
 
     // A duplicate in the final slot must be rejected before the driver is
     // called a second time, even with the full 4,096-Cell admission budget.
@@ -100,12 +104,12 @@ fn maximum_cell_capacity_keeps_input_order_and_rejects_late_duplicate() {
         owner.encode_for_cells(&request, &cells),
         Err(SharedEncoderError::DuplicateCellId("cell:0000".to_owned()))
     );
-    assert_eq!(owner.driver.calls, 1);
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
 }
 
 #[test]
 fn generation_and_digest_fences_fail_closed() {
-    let mut owner = owner();
+    let (mut owner, _calls) = owner();
     let mut request = shared_encoder_request();
     request.generation = Generation::new(/*value*/ 2).unwrap_or_else(|error| panic!("{error:?}"));
     assert_eq!(
@@ -124,7 +128,7 @@ fn generation_and_digest_fences_fail_closed() {
 
 #[test]
 fn duplicate_cells_and_bad_output_are_rejected_before_sharing() {
-    let mut owner = owner();
+    let (mut owner, _calls) = owner();
     let request = shared_encoder_request();
     let cell = id("cell:0");
     assert_eq!(
@@ -217,7 +221,7 @@ fn stale_driver_request_or_generation_cannot_be_shared() {
 
 #[test]
 fn unordered_cells_preserve_order_and_share_one_feature_allocation() {
-    let mut owner = owner();
+    let (mut owner, calls) = owner();
     let request = shared_encoder_request();
     let cells = vec![id("cell:z"), id("cell:a"), id("cell:m"), id("cell:b")];
     let batch = must(owner.encode_for_cells(&request, &cells));
@@ -239,12 +243,12 @@ fn unordered_cells_preserve_order_and_share_one_feature_allocation() {
     for absent in ["cell:0", "cell:aa", "cell:zz"] {
         assert_eq!(batch.features_for_cell(&id(absent)), None);
     }
-    assert_eq!(owner.driver.calls, 1);
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
 }
 
 #[test]
 fn first_repeated_input_and_request_error_precedence_are_preserved() {
-    let mut owner = owner();
+    let (mut owner, calls) = owner();
     let request = shared_encoder_request();
     let cases = [
         (vec!["cell:z", "cell:a", "cell:z", "cell:a"], "cell:z"),
@@ -278,12 +282,12 @@ fn first_repeated_input_and_request_error_precedence_are_preserved() {
         owner.encode_for_cells(&request, &[]),
         Err(SharedEncoderError::EmptyCells)
     );
-    assert_eq!(owner.driver.calls, 0);
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
 }
 
 #[test]
 fn maximum_cell_batch_is_shared_once_and_overflow_precedes_duplicates() {
-    let mut owner = owner();
+    let (mut owner, calls) = owner();
     let request = shared_encoder_request();
     let mut cells = (0..MAX_SHARED_ENCODER_CELLS_V1)
         .rev()
@@ -298,14 +302,14 @@ fn maximum_cell_batch_is_shared_once_and_overflow_precedes_duplicates() {
         assert!(std::ptr::eq(features, batch.feature_vector_q24()));
     }
     assert_eq!(batch.features_for_cell(&id("cell:outside")), None);
-    assert_eq!(owner.driver.calls, 1);
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
 
     cells.push(cells[0].clone());
     assert_eq!(
         owner.encode_for_cells(&request, &cells),
         Err(SharedEncoderError::CellLimitExceeded(cells.len()))
     );
-    assert_eq!(owner.driver.calls, 1);
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
 }
 
 #[test]
@@ -317,12 +321,12 @@ fn owned_cell_slices_release_the_complete_feature_allocation() {
         request.encoder_digest,
         request.generation,
         FakeDriver {
-            calls: 0,
+            calls: Arc::new(AtomicUsize::new(0)),
             output_features: (0..width).map(|i| i as i64).collect(),
         },
     ));
     let batch = must(owner.encode_for_cells(&request, &[cell.clone(), id("cell:other")]));
-    let complete_features = Arc::downgrade(&batch.feature_vector_q24);
+    let complete_features = Arc::downgrade(&batch.shared_feature_vector_q24());
     let mut weights = vec![0; width * 3];
     weights[..width].fill(1 << 24);
     let bias = vec![0, 0, 1];

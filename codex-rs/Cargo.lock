@@ -3725,9 +3725,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-hepta-bellman-core"
+version = "0.0.0"
+dependencies = [
+ "codex-hepta-types",
+]
+
+[[package]]
 name = "codex-hepta-bellman-operator"
 version = "0.0.0"
 dependencies = [
+ "codex-hepta-bellman-core",
  "codex-hepta-learning-ledger",
  "codex-hepta-types",
  "ed25519-dalek",
@@ -3867,6 +3875,13 @@ dependencies = [
  "rustix 1.1.6",
  "tempfile",
  "tokio",
+]
+
+[[package]]
+name = "codex-hepta-encoder-core"
+version = "0.0.0"
+dependencies = [
+ "codex-hepta-types",
 ]
 
 [[package]]
@@ -4305,9 +4320,9 @@ dependencies = [
 name = "codex-hepta-ndu"
 version = "0.0.0"
 dependencies = [
- "codex-hepta-bellman-operator",
+ "codex-hepta-bellman-core",
  "codex-hepta-contracts",
- "codex-hepta-neuron",
+ "codex-hepta-encoder-core",
  "codex-hepta-types",
  "ed25519-dalek",
  "pretty_assertions",
@@ -4319,6 +4334,7 @@ name = "codex-hepta-neuron"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-contracts",
+ "codex-hepta-encoder-core",
  "codex-hepta-infer-core",
  "codex-hepta-types",
  "ed25519-dalek",
