@@ -36,6 +36,7 @@ pub use codec::decode_registered_frame_v1;
 pub use codec::encode_registered_frame_v1;
 pub use codec::registered_codec_v1;
 pub use credential::CredentialError;
+pub use credential::CompactPeerCredentialRegistryV2;
 pub use credential::FEDERATION_MAC_KEY_BYTES;
 pub use credential::MAX_FEDERATION_CREDENTIAL_ENTRIES;
 pub use credential::PeerCredentialRegistryV1;

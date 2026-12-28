@@ -4,7 +4,9 @@ use pretty_assertions::assert_eq;
 use super::CredentialError;
 use super::FEDERATION_MAC_KEY_BYTES;
 use super::MAX_FEDERATION_CREDENTIAL_ENTRIES;
-use super::PeerCredentialRegistryV1;
+// The donor requires strict revoke and compact capacity semantics. Keep those
+// tests on the explicit V2 owner instead of changing the existing V1 contract.
+use super::CompactPeerCredentialRegistryV2 as PeerCredentialRegistryV1;
 use super::PeerCredentialV1;
 
 const NOW: u64 = 1_000;
@@ -137,11 +139,12 @@ fn capacity_failure_preserves_current_trust_and_never_evicts_revocations() {
 fn compatibility_helpers_keep_existing_limits_and_strict_revocation_contract() {
     assert!(matches!(
         PeerCredentialRegistryV1::with_capacity(0),
-        Err(CredentialError::InvalidCapacity)
+        Err(CredentialError::InvalidCapacity(0))
     ));
     assert!(matches!(
         PeerCredentialRegistryV1::with_capacity(MAX_FEDERATION_CREDENTIAL_ENTRIES + 1),
-        Err(CredentialError::InvalidCapacity)
+        Err(CredentialError::InvalidCapacity(value))
+            if value == MAX_FEDERATION_CREDENTIAL_ENTRIES + 1
     ));
     let mut registry = PeerCredentialRegistryV1::with_capacity(1).expect("capacity");
     assert_eq!(

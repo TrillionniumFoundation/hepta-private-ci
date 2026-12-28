@@ -6,6 +6,10 @@ use std::fmt;
 use codex_hepta_types::StableId;
 use zeroize::Zeroize;
 
+#[path = "credential_compact.rs"]
+mod compact;
+pub use compact::CompactPeerCredentialRegistryV2;
+
 pub const FEDERATION_MAC_KEY_BYTES: usize = 32;
 /// Includes retained generation metadata, so rotation cannot erase anti-rollback state.
 pub const MAX_FEDERATION_CREDENTIAL_ENTRIES: usize = 16_384;

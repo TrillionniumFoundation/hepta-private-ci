@@ -137,3 +137,25 @@ to current public exports; the manifests, lock package edge and audit JSON
 parse. Native execution, Clippy, formatting and Bazel remain pending. Compact
 credential semantics and the rescue executable remain separate unfinished
 stages; neither is concealed by this module registration.
+
+## Stage three A: explicit compact credential owner
+
+`CompactPeerCredentialRegistryV2` now carries the donor's compact contract:
+one current credential per directional key, a non-evictable revoked-generation
+floor, in-place strictly increasing rotation, strict revoke and a separately
+named idempotent revoke operation. Retiring the current value invokes the
+existing credential's zeroizing destructor. Unknown or lower generations never
+become current, and capacity failure preserves all existing trust records.
+
+The donor incoming tests are registered under this explicit V2 owner. Only the
+import alias and the current public `InvalidCapacity(usize)` error shape are
+adapted; their rotation, retained-floor, secret-removal, capacity and strict-
+revoke assertions remain. Existing V1 source bodies and its complete test file
+are unchanged, including its idempotent revoke and full-capacity rotation
+refusal. Both contracts are now independently representable.
+
+This stage does not yet select V2 inside the wire host/client. An explicit
+constructor path is the next increment; there is no automatic V1 conversion,
+secret reconstruction or replacement of the caller's trust owner. Durable
+enrollment and authorized restart provisioning remain host responsibilities,
+as for the existing V1 registry. Native execution remains pending.
