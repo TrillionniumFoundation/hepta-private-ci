@@ -207,6 +207,12 @@ impl<'a> OrdinaryLearningHostV1<'a> {
         {
             return Err("journal does not bind this ordinary request".into());
         }
+        // An abandoned reservation can share the same signed Decision as
+        // a later successful attempt. Its prefix permits inspection only.
+        // Recovery of an existing physical request stays read-only.
+        if !record.has_local_acknowledgement() {
+            return Err("first dispatch requires this reservation's local acknowledgement".into());
+        }
         let id = &request.admission.request_id;
         if control.native_record(id).is_some() || control.native_capture_record(id)?.is_some() {
             return Err("existing physical request requires read-only reconciliation".into());

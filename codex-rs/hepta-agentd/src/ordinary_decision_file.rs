@@ -186,6 +186,13 @@ impl OrdinaryDecisionFileV1 {
         &self.intent.decision.episode_id
     }
 
+    /// Distinguish an actual local acknowledgement from a matching signed
+    /// Decision observed on another attempt. This is only a local prerequisite
+    /// for first dispatch. An exact live history check must still follow.
+    pub fn has_local_acknowledgement(&self) -> bool {
+        self.observed.is_some_and(|raw| raw[0] == 1)
+    }
+
     pub fn storage_uncertain(&self) -> bool {
         self.uncertain
     }

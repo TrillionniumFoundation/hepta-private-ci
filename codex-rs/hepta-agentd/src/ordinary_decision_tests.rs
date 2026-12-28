@@ -484,3 +484,157 @@ async fn reserved_ticket_requires_an_installed_owner_even_with_valid_generator_e
     task.await??;
     Ok(())
 }
+
+#[tokio::test]
+async fn dropped_ticket_waiter_reopens_only_the_owners_observed_result() -> Result<()> {
+    use std::task::Context;
+    use std::task::Waker;
+    use std::time::Duration;
+    for mode in [WitnessMode::Writable, WitnessMode::ReadOnly] {
+        let writable = matches!(mode, WitnessMode::Writable);
+        let mut f = Fixture::journaled(mode).await?;
+        let original = original(&f)?;
+        let ledger = f.learning.with_writer(|w| w.ledger_binding_digest())?;
+        let op = digest("reserved-no-reply");
+        let dir = open_directory(f.root.path())?;
+        let path = f.root.path().join("lost");
+        let ticket = f
+            .learning
+            .decision_journal()
+            .ok_or("absent journal")?
+            .reserve_once(new(&path)?, &dir, op, &original)?;
+        let pin = ticket.intent_digest();
+        f.state.mark_app_server_ready()?;
+        let mut waiting = Box::pin(f.handle.call(Request::ReservedDecision(Box::new(ticket))));
+        assert!(
+            waiting
+                .as_mut()
+                .poll(&mut Context::from_waker(Waker::noop()))
+                .is_pending()
+        );
+        drop(waiting);
+        assert!(matches!(
+            f.handle.call(Request::Snapshot).await,
+            Err(Runtime::Busy)
+        ));
+        // The owner is not yet running. Keep the file locked until the selected
+        // request has completed or the queue itself has been discarded.
+        assert!(Record::reopen(File::open(&path)?, ledger, op, pin).is_err());
+        let task = f.start();
+        let snapshot = tokio::time::timeout(Duration::from_secs(5), async {
+            loop {
+                match f.handle.call(Request::Snapshot).await {
+                    Err(Runtime::Busy) => tokio::task::yield_now().await,
+                    Ok(Reply::Snapshot(snapshot)) => break Ok(snapshot),
+                    Err(e) => break Err(e),
+                    Ok(_) => break Err(Runtime::Binding("unexpected snapshot response")),
+                }
+            }
+        })
+        .await??;
+        assert_eq!(snapshot.records().len(), 1);
+        let record = Record::reopen(File::open(&path)?, ledger, op, pin)?;
+        assert_eq!(record.has_local_acknowledgement(), writable);
+        if writable {
+            let h = record.inspect(&f.handle).await?.ok_or("witnessed result")?;
+            assert_eq!(h.state, State::WitnessAcknowledged);
+            assert_eq!(h.append.event_digest, snapshot.records()[0].event_digest);
+        } else {
+            use codex_hepta_learning_ledger::DurableLedgerError;
+            use codex_hepta_learning_ledger::ProductionLedgerError;
+            // The live witness which failed the write has no readable
+            // frontier. A snapshot can show the durable event but cannot
+            // grant an acknowledgement, even on a historical query.
+            assert!(matches!(
+                record.inspect(&f.handle).await,
+                Err(Error::Runtime(Runtime::Ledger(
+                    ProductionLedgerError::Durable(DurableLedgerError::Poisoned)
+                )))
+            ));
+        }
+        assert_eq!(record.for_capture(&f.handle).await.is_ok(), writable);
+        let issued = f.signing.now;
+        f.cancellation.cancel();
+        task.await??;
+        let root = f.root;
+        drop(f.handle);
+        drop(f.learning);
+        drop(f.state);
+        drop(f.config);
+        let mut cold =
+            Fixture::recovered(&root.path().join("learning"), issued, WitnessMode::Writable).await;
+        cold.state.mark_app_server_ready()?;
+        let task = cold.start();
+        let h = record.inspect(&cold.handle).await?.ok_or("cold receipt")?;
+        assert_eq!(h.append.event_digest, snapshot.records()[0].event_digest);
+        assert_eq!(h.append.chain_digest, snapshot.records()[0].chain_digest);
+        let state = if writable {
+            State::WitnessAcknowledged
+        } else {
+            State::LedgerCommittedUnacknowledged
+        };
+        assert_eq!(h.state, state);
+        assert_eq!(record.for_capture(&cold.handle).await.is_ok(), writable);
+        cold.cancellation.cancel();
+        task.await??;
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn rejected_ticket_releases_only_its_reservation_without_writing_a_suffix() -> Result<()> {
+    use std::task::Context;
+    use std::task::Waker;
+    let mut f = Fixture::journaled(WitnessMode::Writable).await?;
+    let i = original(&f)?;
+    let ledger = f.learning.with_writer(|w| w.ledger_binding_digest())?;
+    let op = digest("ticket-rejected");
+    let dir = open_directory(f.root.path())?;
+    let path = f.root.path().join("busy");
+    let book = f.learning.decision_journal().ok_or("absent book")?;
+    let mut queue = Box::pin(f.handle.call(Request::Snapshot));
+    assert!(
+        queue
+            .as_mut()
+            .poll(&mut Context::from_waker(Waker::noop()))
+            .is_pending()
+    );
+    let ticket = book.reserve_once(new(&path)?, &dir, op, &i)?;
+    let pin = ticket.intent_digest();
+    let body = std::fs::metadata(&path)?.len();
+    assert!(matches!(
+        f.handle
+            .call(Request::ReservedDecision(Box::new(ticket)))
+            .await,
+        Err(Runtime::Busy)
+    ));
+    drop(queue);
+    let first = Record::reopen(File::open(&path)?, ledger, op, pin)?;
+    assert!(!first.has_local_acknowledgement());
+    assert_eq!(std::fs::metadata(&path)?.len(), body);
+    let path = f.root.path().join("not-ready");
+    let ticket = book.reserve_once(new(&path)?, &dir, op, &i)?;
+    let task = f.start();
+    tokio::time::timeout(std::time::Duration::from_secs(5), async {
+        loop {
+            match f.handle.call(Request::Snapshot).await {
+                Err(Runtime::Busy) => tokio::task::yield_now().await,
+                Err(Runtime::NotReady) => break Ok(()),
+                _ => break Err("expected admission refusal"),
+            }
+        }
+    })
+    .await??;
+    let request = Request::ReservedDecision(Box::new(ticket));
+    assert!(matches!(
+        f.handle.call(request).await,
+        Err(Runtime::NotReady)
+    ));
+    let other = Record::reopen(File::open(&path)?, ledger, op, pin)?;
+    assert!(!other.has_local_acknowledgement());
+    f.state.mark_app_server_ready()?;
+    assert!(other.inspect(&f.handle).await?.is_none());
+    f.cancellation.cancel();
+    task.await??;
+    Ok(())
+}

@@ -183,6 +183,38 @@ async fn run_fixture() -> TestResult<()> {
     assert!(first.requests().is_empty());
     let original =
         OrdinaryDecisionFileV1::reopen(File::open(&decision_file)?, ledger, operation, pin)?;
+    assert!(original.has_local_acknowledgement());
+    // The cancelled and superseded records contain the identical operation,
+    // signed Decision and pin. The ledger now knows that Decision. Neither
+    // abandoned file got a reply, so it must not enable a physical request.
+    for reason in ["cancel", "prompt"] {
+        let abandoned = OrdinaryDecisionFileV1::reopen(
+            File::open(decision_file.with_extension(reason))?,
+            ledger,
+            operation,
+            pin,
+        )?;
+        assert!(!abandoned.storage_uncertain());
+        assert!(!abandoned.has_local_acknowledgement());
+        let history = abandoned
+            .inspect(&host.handle)
+            .await?
+            .ok_or("known Decision")?;
+        assert_eq!(history.state, HistoricalAppendStateV1::WitnessAcknowledged);
+        assert!(
+            learning
+                .run(
+                    &mut control,
+                    host.request(),
+                    &abandoned,
+                    &CancellationToken::new()
+                )
+                .await
+                .is_err()
+        );
+        assert!(control.native_record(&first_id).is_none());
+        assert!(first.requests().is_empty());
+    }
     let mut wrong = host.request();
     wrong.prompt.push('!');
     assert!(
