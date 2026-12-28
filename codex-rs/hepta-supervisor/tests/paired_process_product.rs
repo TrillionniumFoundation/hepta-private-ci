@@ -483,6 +483,12 @@ impl PairFleet {
         }
         let deadline = Instant::now() + Duration::from_secs(5);
         loop {
+            let report = supervisor.tick(Instant::now());
+            anyhow::ensure!(
+                report.faults.is_empty(),
+                "shutdown tick faults: {:?}",
+                report.faults
+            );
             let active = self.agents.iter().any(|agent_id| {
                 supervisor
                     .snapshot(agent_id)
@@ -491,12 +497,6 @@ impl PairFleet {
             if !active {
                 return Ok(());
             }
-            let report = supervisor.tick(Instant::now());
-            anyhow::ensure!(
-                report.faults.is_empty(),
-                "shutdown tick faults: {:?}",
-                report.faults
-            );
             if Instant::now() >= deadline {
                 let snapshots: Vec<_> = self
                     .agents
