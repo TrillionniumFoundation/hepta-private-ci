@@ -3,6 +3,7 @@ use super::super::InferenceRequest;
 use super::super::Reservation;
 use super::*;
 use crate::NeuronFeatureTerminalStatusV1;
+use crate::fixture::FixtureValue;
 use crate::verify_neuron_feature_receipt_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
@@ -60,7 +61,7 @@ impl Fixture {
 
 impl Drop for Fixture {
     fn drop(&mut self) {
-        let _ = fs::remove_dir_all(self.0.parent().expect("fixture parent"));
+        let _ = fs::remove_dir_all(self.0.parent().fixture_value("fixture parent"));
     }
 }
 
@@ -210,7 +211,7 @@ fn pending_reopen_and_changed_identity_cannot_create_a_second_intent() {
     );
     assert_eq!(
         checked(control.neuron_feature_record(&req))
-            .expect("pending")
+            .fixture_value("pending")
             .receipt,
         None
     );
@@ -304,7 +305,7 @@ fn pending_receipt_budget_is_protected_from_other_appends_and_released_by_result
     let reopened = fixture.open();
     assert!(
         checked(reopened.neuron_feature_record(&req))
-            .expect("record")
+            .fixture_value("record")
             .receipt
             .is_some()
     );
@@ -333,7 +334,7 @@ fn failed_real_file_write_poison_fences_readback_until_reopen() {
     let reopened = fixture.open();
     assert_eq!(
         checked(reopened.neuron_feature_record(&req))
-            .expect("pending")
+            .fixture_value("pending")
             .receipt,
         None
     );
