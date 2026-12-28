@@ -1,10 +1,7 @@
 //! Separately versioned MP1 research executable; never a production dispatcher.
 
-#[path = "../modality_portfolio.rs"]
-mod modality_portfolio;
-#[path = "../modality_portfolio_protocol.rs"]
-mod modality_portfolio_protocol;
+use std::io;
 
-fn main() -> std::io::Result<()> {
-    modality_portfolio_protocol::run(std::io::stdin().lock(), std::io::stdout().lock())
+fn main() -> io::Result<()> {
+    codex_hepta_ndu::run_modality_portfolio_protocol(io::stdin().lock(), io::stdout().lock())
 }

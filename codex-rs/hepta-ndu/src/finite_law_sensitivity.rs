@@ -20,6 +20,8 @@ use std::fmt;
 
 const MAX_SENSITIVITY_BOUND: f64 = 1e12;
 
+type CenteredSamples = (Vec<Vec<f64>>, Vec<Vec<f64>>);
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct FiniteLawSensitivityBoundsV1 {
     /// Independent units: raw-weight/increment/utility/time directions and seeds.
@@ -288,8 +290,8 @@ impl FiniteLawLinearizationV1 {
         for j in 0..u {
             for k in 0..d {
                 let mut sum = Sum::default();
-                for l in 0..d {
-                    sum.add(product(self.estimate.z[j][l], dc[l][k])?)?;
+                for (l, row) in dc.iter().enumerate() {
+                    sum.add(product(self.estimate.z[j][l], row[k])?)?;
                 }
                 rhs[j][k] = finite(db[j][k] - sum.finish()?)?;
             }
@@ -299,10 +301,10 @@ impl FiniteLawLinearizationV1 {
             .solve_increment_rows(&rhs, self.bounds.maximum_absolute_output)?;
         let mut stored_covariance_direction = dc;
         if self.convention == CovarianceConventionV1::RatePerSecond {
-            for j in 0..d {
-                for k in 0..d {
-                    stored_covariance_direction[j][k] = self.output(finite(
-                        stored_covariance_direction[j][k] / self.duration_seconds
+            for (j, row) in stored_covariance_direction.iter_mut().enumerate() {
+                for (k, value) in row.iter_mut().enumerate() {
+                    *value = self.output(finite(
+                        *value / self.duration_seconds
                             - product(self.moments.covariance[j][k], duration_seconds_direction)?
                                 / self.duration_seconds,
                     )?)?;
@@ -375,13 +377,13 @@ impl FiniteLawLinearizationV1 {
             CovarianceConventionV1::RatePerSecond => self.duration_seconds,
         };
         let mut unsym_a = vec![vec![0.0; d]; d];
-        for i in 0..d {
-            for j in 0..d {
+        for (i, row) in unsym_a.iter_mut().enumerate() {
+            for (j, value) in row.iter_mut().enumerate() {
                 let mut sum = Sum::default();
-                for l in 0..u {
-                    sum.add(product(self.estimate.z[l][i], k[l][j])?)?;
+                for (l, solution) in k.iter().enumerate() {
+                    sum.add(product(self.estimate.z[l][i], solution[j])?)?;
                 }
-                unsym_a[i][j] = finite(seed.covariance[i][j] / time - sum.finish()?)?;
+                *value = finite(seed.covariance[i][j] / time - sum.finish()?)?;
             }
         }
         let mut a_bar = vec![vec![0.0; d]; d];
@@ -443,8 +445,8 @@ impl FiniteLawLinearizationV1 {
                 )?)?);
             }
             let mut utility = Vec::with_capacity(u);
-            for j in 0..u {
-                utility.push(self.output(product(p[i], finite(da[j] + seed.mean_utility[j])?)?)?);
+            for (j, &delta) in da.iter().enumerate() {
+                utility.push(self.output(product(p[i], finite(delta + seed.mean_utility[j])?)?)?);
             }
             result_atoms.push(FiniteLawAtomDirectionV1 {
                 raw_weight: 0.0,
@@ -495,7 +497,7 @@ impl FiniteLawLinearizationV1 {
         )
     }
 
-    fn centered(&self) -> Result<(Vec<Vec<f64>>, Vec<Vec<f64>>), FiniteLawSensitivityErrorV1> {
+    fn centered(&self) -> Result<CenteredSamples, FiniteLawSensitivityErrorV1> {
         let mut a = Vec::with_capacity(self.atoms.len());
         let mut b = Vec::with_capacity(self.atoms.len());
         for atom in &self.atoms {

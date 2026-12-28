@@ -167,7 +167,7 @@ fn four_direction_channels_and_common_fee_are_distinct() {
     let negative_fee = [-1.0 / 8.0, 1.0 / 8.0, -1.0 / 4.0];
     let expected = [125.0 / 1444.0, 235.0 / 361.0, 2.0 / 19.0, -11.0 / 152.0];
     let mut sum = 0.0;
-    for channel in 0..4 {
+    for (channel, target) in expected.into_iter().enumerate() {
         let mut dirs = zeros(&atoms);
         for i in 0..dirs.len() {
             match channel {
@@ -179,13 +179,13 @@ fn four_direction_channels_and_common_fee_are_distinct() {
             }
         }
         let result = checked(tape.jvp(&dirs, 0.0));
-        close(result.z[0][0], expected[channel]);
+        close(result.z[0][0], target);
         assert!(result.z[0][0].abs() > 1e-3);
         sum += result.z[0][0];
     }
     close(sum, 2225.0 / 2888.0);
-    let mut shifted = atoms.clone();
-    let mut shifted_direction = full.clone();
+    let mut shifted = atoms;
+    let mut shifted_direction = full;
     for i in 0..shifted.len() {
         shifted[i].sample.utility[0] -= 2.0 / 7.0;
         shifted_direction[i].utility[0] -= 3.0 / 11.0;
@@ -334,7 +334,7 @@ fn standardized_two_point_retains_probability_increment_chain() {
     close(tape.moments().covariance[0][0], 1.0);
     close(full.moments.covariance[0][0], 0.0);
     close(full.z[0][0], -177.0 / 1400.0);
-    let mut missing_dx = dirs.clone();
+    let mut missing_dx = dirs;
     for d in &mut missing_dx {
         d.increment[0] = 0.0;
     }
@@ -380,7 +380,7 @@ fn finite_bounded_shape_and_fixed_support_admission() {
         tape.jvp(&dirs[..2], 0.0),
         FiniteLawSensitivityErrorV1::Dimension,
     );
-    let mut invalid = dirs.clone();
+    let mut invalid = dirs;
     invalid[0].raw_weight = f64::NAN;
     rejected(
         tape.jvp(&invalid, 0.0),
