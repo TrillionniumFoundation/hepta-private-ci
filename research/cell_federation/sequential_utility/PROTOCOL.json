@@ -1,0 +1,34 @@
+{
+  "schema": "hepta-sequential-utility-protocol-v1",
+  "created_utc": "2026-12-28T00:25:24.067735+00:00",
+  "source_head": "4a87788bc0b863ea73148d8b44c494f51a149812",
+  "kind": "exact arithmetic finite-model validation; no user/model performance experiment",
+  "stakes": [
+    "1/16",
+    "1/4",
+    "1/2"
+  ],
+  "alpha": "1/20",
+  "horizons": [
+    32,
+    128,
+    512
+  ],
+  "positive_sign_probabilities": [
+    "1/4",
+    "1/2",
+    "3/4"
+  ],
+  "sampling_model": "independent signs in {-1,+1}; source component is one paired unit",
+  "comparators": [
+    "mixture test supermartingale with continuous monitoring",
+    "one-sided exact binomial fixed-time p-value reused at every prefix"
+  ],
+  "retain": [
+    "every first-crossing probability",
+    "never-crossed mass",
+    "all refused source/type/cost controls",
+    "runtime stdout and stderr"
+  ],
+  "production_reward_authorized": false
+}
