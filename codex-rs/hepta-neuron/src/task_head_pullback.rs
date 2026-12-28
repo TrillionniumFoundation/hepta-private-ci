@@ -20,6 +20,23 @@ mod reverse;
 #[path = "task_head_pullback_trace.rs"]
 mod trace;
 
+#[path = "task_head_loss.rs"]
+mod loss;
+pub use loss::TaskHeadLossErrorV1;
+pub use loss::TaskHeadLossProgressV1;
+#[path = "task_head_update.rs"]
+mod update;
+pub use update::TASK_HEAD_UPDATE_MAX_ROWS_V1;
+pub use update::TaskHeadCandidateArtifactV1;
+pub use update::TaskHeadStepV1;
+pub use update::TaskHeadTrainableV1;
+pub use update::TaskHeadUpdateErrorV1;
+pub use update::TaskHeadUpdateProgressV1;
+
+#[cfg(test)]
+#[path = "task_head_training_tests.rs"]
+mod training_tests;
+
 pub const TASK_HEAD_PULLBACK_METADATA_UNITS_V1: u64 = 131_072;
 pub const TASK_HEAD_PULLBACK_MAX_SEED_V1: f64 = 65_536.0;
 pub const TASK_HEAD_PULLBACK_MAX_PAYLOAD_V1: usize = 10 * 1024 * 1024;

@@ -95,6 +95,18 @@ pub use modality_portfolio_ledger::EpisodePreferenceUseV1;
 pub use modality_portfolio_ledger::EpisodeRejectedReceiptV1;
 pub use riccati_graph::EpisodeCountedPortfolioTableV1;
 pub use riccati_graph::EpisodeRiccatiGraphV1;
+pub use riccati_graph::FrozenTaskLossDatasetV1;
+pub use riccati_graph::TASK_LOSS_MAX_ROWS_V1;
+pub use riccati_graph::TaskLossContextV1;
+pub use riccati_graph::TaskLossDecisionV1;
+pub use riccati_graph::TaskLossHeldoutComparisonV1;
+pub use riccati_graph::TaskLossSplitV1;
+pub use riccati_graph::TaskLossTerminalInputV1;
+pub use riccati_graph::TaskLossTrainingContractV1;
+pub use riccati_graph::TaskLossTrainingErrorV1;
+pub use riccati_graph::TaskLossTrainingOwnerV1;
+pub use riccati_graph::TaskLossTrainingProgressV1;
+pub use riccati_graph::task_loss_placeholder_digest_v1;
 
 pub use modality_portfolio::ModalityV1 as ModalityPortfolioModalityV1;
 pub use modality_portfolio::PhaseV1 as ModalityPortfolioPhaseV1;

@@ -27,6 +27,8 @@ mod episode;
 mod solve;
 #[path = "riccati_graph_tables.rs"]
 mod tables;
+#[path = "task_loss_training.rs"]
+mod task_loss_training;
 #[path = "riccati_graph_validate.rs"]
 mod validate;
 pub use episode::ContinuousAffineBackendV1;
@@ -48,6 +50,18 @@ pub use episode::RiccatiTaskHeadPullbackErrorV1;
 pub use episode::RiccatiTaskHeadPullbackProgressV1;
 pub use tables::riccati_graph_node_table_v1;
 pub use tables::riccati_graph_root_table_v1;
+pub use task_loss_training::FrozenTaskLossDatasetV1;
+pub use task_loss_training::TASK_LOSS_MAX_ROWS_V1;
+pub use task_loss_training::TaskLossContextV1;
+pub use task_loss_training::TaskLossDecisionV1;
+pub use task_loss_training::TaskLossHeldoutComparisonV1;
+pub use task_loss_training::TaskLossSplitV1;
+pub use task_loss_training::TaskLossTerminalInputV1;
+pub use task_loss_training::TaskLossTrainingContractV1;
+pub use task_loss_training::TaskLossTrainingErrorV1;
+pub use task_loss_training::TaskLossTrainingOwnerV1;
+pub use task_loss_training::TaskLossTrainingProgressV1;
+pub use task_loss_training::task_loss_placeholder_digest_v1;
 
 pub const RICCATI_GRAPH_MAX_NODES_V1: usize = 4096;
 pub const RICCATI_GRAPH_MAX_ROWS_V1: usize = 4096;
