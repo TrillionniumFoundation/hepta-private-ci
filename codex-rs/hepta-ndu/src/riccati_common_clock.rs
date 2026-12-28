@@ -10,6 +10,28 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 
+#[path = "riccati_counted_law.rs"]
+mod counted_law;
+
+pub use counted_law::CountedRiccatiAtomV1;
+pub use counted_law::CountedRiccatiContextV1;
+pub use counted_law::CountedRiccatiReceiptV1;
+pub use counted_law::CountedRiccatiServiceV1;
+pub use counted_law::RICCATI_COUNTED_MAX_ATOMS_V1;
+pub use counted_law::RICCATI_COUNTED_MAX_SAMPLES_V1;
+pub use counted_law::counted_riccati_profile_digest_v1;
+pub use counted_law::evaluate_counted_riccati_v1;
+
+#[path = "riccati_joint_model.rs"]
+mod joint_model;
+
+pub use joint_model::JOINT_COUNTED_PREDICTION_COPY_WORK_V1;
+pub use joint_model::JointCountedContinuationV1;
+pub use joint_model::JointCountedErrorV1;
+pub use joint_model::JointCountedReceiptV1;
+pub use joint_model::JointCountedRequestV1;
+pub use joint_model::evaluate_joint_counted_riccati_v1;
+
 const Q: i64 = 1_i64 << 32;
 const S: u128 = 1_u128 << 48;
 const EXP_DENOMINATOR: u128 = 1_u128 << 38;
