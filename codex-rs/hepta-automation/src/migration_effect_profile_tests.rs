@@ -324,7 +324,8 @@ async fn forge_only_metadata(pool: &SqlitePool, schema: i64) {
         .await
         .expect("only the injected metadata value");
     assert_eq!(changed.rows_affected(), 1);
-    sqlx::query(trigger.as_str())
+    // The private fixture loaded this exact trigger from its compiled migration.
+    sqlx::query(sqlx::AssertSqlSafe(trigger.as_str()))
         .execute(&mut *transaction)
         .await
         .expect("restore the exact original guard");
