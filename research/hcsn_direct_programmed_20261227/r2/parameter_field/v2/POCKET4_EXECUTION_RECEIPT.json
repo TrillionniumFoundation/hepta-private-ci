@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.hcsn.graph-v2-pocket4-receipt.v1",
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"python3 - <<'PY'\\nfrom pathlib import Path\\nimport hashlib,json,os,platform,sqlite3,subprocess,tarfile\\nstage=Path('/home/alex/hcsn_direct_7ccdb09f/graph_v2_stage_7ccdb09f')\\nm=json.loads((stage/'TRANSFER_MANIFEST.json').read_text())\\narchive=stage/'RUNTIME.tar.gz'\\nassert archive.stat().st_size==m['archive_bytes'] and hashlib.sha256(archive.read_bytes()).hexdigest()==m['archive_sha256']\\nruntime=stage/'runtime';runtime.mkdir()\\nwith tarfile.open(archive,'r:gz') as bundle:\\n assert sorted(bundle.getnames())==sorted(f['path'] for f in m['files'])\\n bundle.extractall(runtime,filter='data')\\nfor f in m['files']:\\n p=runtime/f['path'];assert p.stat().st_size==f['bytes'] and hashlib.sha256(p.read_bytes()).hexdigest()==f['sha256']\\nenv=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1')\\ncommands=[]\\nfor module,name in [('qualify_graph_edit_v2','graph'),('qualify_provider_edit_v2','provider')]:\\n command=['python3','-O','-m','tools.hcsn.direct_programmed_stem_20261227.r2.parameter_field.'+module,'--output',str(stage/name)]\\n result=subprocess.run(command,cwd=runtime,env=env,check=False)\\n commands.append({'command':command,'cwd':str(runtime),'exit_code':result.returncode})\\n if result.returncode:raise SystemExit(result.returncode)\\ng=json.loads((stage/'graph/QUALIFICATION.json').read_text());p=json.loads((stage/'provider/QUALIFICATION.json').read_text())\\nassert g['passed'] and p['passed'] and p['exact_gated_weights_materialized']\\ncon=sqlite3.connect('file:'+str(stage/'provider/provider.sqlite')+'?mode=ro&immutable=1',uri=True)\\nassert con.execute('PRAGMA quick_check').fetchone()[0]=='ok';con.close()\\nexecution={'schema':'hepta.hcsn.graph-v2-pocket4-execution.v1','python':platform.python_version(),'source_files_verified':len(m['files']),'commands':commands,'graph_passed':g['passed'],'provider_passed':p['passed']}\\n(stage/'EXECUTION.json').write_text(json.dumps(execution,sort_keys=True,indent=2)+'\\\\n')\\nfiles=['graph/QUALIFICATION.json','provider/QUALIFICATION.json','provider/provider.sqlite','EXECUTION.json']\\nmanifest={'schema':'hepta.hcsn.graph-v2-pocket4-evidence.v1','files':[{'path':name,'bytes':(stage/name).stat().st_size,'sha256':hashlib.sha256((stage/name).read_bytes()).hexdigest()} for name in files]}\\n(stage/'EVIDENCE_MANIFEST.json').write_text(json.dumps(manifest,sort_keys=True,indent=2)+'\\\\n')\\nevidence=stage/'EVIDENCE.tar.gz'\\nwith tarfile.open(evidence,'x:gz',compresslevel=9) as bundle:\\n for name in files+['EVIDENCE_MANIFEST.json']:bundle.add(stage/name,arcname=name,recursive=False)\\nprint(json.dumps({'all_passed':True,'archive':str(evidence),'bytes':evidence.stat().st_size,'sha256':hashlib.sha256(evidence.read_bytes()).hexdigest(),'graph_source_sha256':g['implementation_sha256'],'rational_kkt_cases':g['rational_kkt_cases'],'owner_order_cases':g['owner_order_cases'],'maximum_kkt_error':g['max_rational_oracle_error'],'generations':p['generations'],'physical_events':p['physical_events'],'journal_events':p['journal_audit']['committed_events']}))\\nPY\"\n    ],\n    \"created_unix_ms\": 1798423803173,\n    \"cwd\": \"/home/alex/hcsn_direct_7ccdb09f/graph_v2_stage_7ccdb09f\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"pocket4\",\n    \"id\": \"1a2ba697525-49c7-29c3\",\n    \"idempotency_key\": \"hcsn-graph-v2-qualified-runtime-7ccdb09f\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2ba697525-49c7-29c3\",\n    \"request_digest\": \"be7b58ba6b074e46ce533b0e434b87b7b81eee410d378df7c9d0be90c0637140\",\n    \"request_fingerprint\": 13725661847024520774,\n    \"ssh_target\": \"hepta-pocket4\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2ba697525-49c7-29c3\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2ba697525-49c7-29c3\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "output": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2ba697525-49c7-29c3\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a20747275652c2022726174696f6e616c5f6b6b745f6361736573223a2032372c20226f776e65725f6f726465725f6361736573223a203136322c20226d61785f726174696f6e616c5f6f7261636c655f6572726f72223a20312e36363533333435333639333737333438652d31362c202274797065645f656e74726965735f707265736572766564223a2036347d0a7b22706173736564223a20747275652c202267656e65726174696f6e73223a205b312c20322c20335d2c2022616374696f6e73223a205b22686f6c64222c2022686f6c64222c2022686f6c64222c2022686f6c64225d2c2022706879736963616c5f6576656e7473223a20327d0a7b22616c6c5f706173736564223a20747275652c202261726368697665223a20222f686f6d652f616c65782f6863736e5f6469726563745f37636364623039662f67726170685f76325f73746167655f37636364623039662f45564944454e43452e7461722e677a222c20226279746573223a203230383630392c2022736861323536223a202233343034376662343337316261333030333738633364346166333030626236643038653739656333663963643636383136303763613430636138313262333330222c202267726170685f736f757263655f736861323536223a202231396464356438653365643139326335313337323063313137343130336237383535383566373863386561303461633536373765386263373266616639316163222c2022726174696f6e616c5f6b6b745f6361736573223a2032372c20226f776e65725f6f726465725f6361736573223a203136322c20226d6178696d756d5f6b6b745f6572726f72223a20312e36363533333435333639333737333438652d31362c202267656e65726174696f6e73223a205b312c20322c20335d2c2022706879736963616c5f6576656e7473223a20322c20226a6f75726e616c5f6576656e7473223a20367d0a\",\n    \"eof\": true,\n    \"next_offset\": 722,\n    \"offset\": 0,\n    \"size\": 722,\n    \"text\": \"{\\\"passed\\\": true, \\\"rational_kkt_cases\\\": 27, \\\"owner_order_cases\\\": 162, \\\"max_rational_oracle_error\\\": 1.6653345369377348e-16, \\\"typed_entries_preserved\\\": 64}\\n{\\\"passed\\\": true, \\\"generations\\\": [1, 2, 3], \\\"actions\\\": [\\\"hold\\\", \\\"hold\\\", \\\"hold\\\", \\\"hold\\\"], \\\"physical_events\\\": 2}\\n{\\\"all_passed\\\": true, \\\"archive\\\": \\\"/home/alex/hcsn_direct_7ccdb09f/graph_v2_stage_7ccdb09f/EVIDENCE.tar.gz\\\", \\\"bytes\\\": 208609, \\\"sha256\\\": \\\"34047fb4371ba300378c3d4af300bb6d08e79ec3f9cd6681607ca40ca812b330\\\", \\\"graph_source_sha256\\\": \\\"19dd5d8e3ed192c513720c1174103b785585f78c8ea04ac5677e8bc72faf91ac\\\", \\\"rational_kkt_cases\\\": 27, \\\"owner_order_cases\\\": 162, \\\"maximum_kkt_error\\\": 1.6653345369377348e-16, \\\"generations\\\": [1, 2, 3], \\\"physical_events\\\": 2, \\\"journal_events\\\": 6}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798423805472,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2ba697525-49c7-29c3\",\n  \"launch_nonce\": \"c8906c2b56856e08ae50ce67d653fc2b\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 722,\n      \"stored\": 722\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "runtime_upload": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"8aa3e3a89155dd613b133af8a2f9c5167b45b81105937029a27156985b14f270\",\"size\":45131,\"version\":\"66306:34371066:45131:1798423726693266507:1798423726693399213\",\"written\":45131}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

@@ -12,4 +12,8 @@
 
 完整输入、原 solver 响应、真实返回数组及独立 Fraction 二次型保存在 [independent_review_v1/qualification_v1/REVIEW.json](independent_review_v1/qualification_v1/REVIEW.json)。[独立审阅](independent_review_v1/REVIEW_ZH.md)和[复现程序](independent_review_v1/review_graph.py)一起保留。v1 源码和原资格证据保持原字节，便于复核缺陷。
 
-新版必须对即将发布的实际数组进行精确半径检查，区分数值 profile 拒绝与约束不兼容，并重跑这三个反例、原正常尺度用例及 provider 采用／回滚链。新版完成前，不应把 v1 的 `accepted` 当作已保证整个 API 输入域的信任半径。
+## 推荐使用已通过两端资格的 v2
+
+新入口为 `tools.hcsn.direct_programmed_stem_20261227.r2.parameter_field.graph_edit_v2`。它先物化实际数组，再按该数组与原 prior 的精确有理差值检查半径；原三反例已经在本地和 Pocket4 重现并修复。原 27 组 KKT 对照、162 个 owner 排列和真实 provider 的 1→2→3 采用／回滚链均已通过。详见 [v2 报告](v2/GRAPH_EDIT_V2_REPORT_ZH.md)、[机器可读摘要](v2/SUMMARY.json)及[根审阅](v2/ROOT_REVIEW_ZH.md)。
+
+v2 的精确保证仅针对实际存储 binary64 权重的信任二次型。端点与 stationarity 采用声明容差，数值秩采用声明保留谱；它没有声称任意病态问题的精确最优解或后续量化后的同一保证。v1 的原信任域声明仍然撤回，保留源码只用于复现和比较。

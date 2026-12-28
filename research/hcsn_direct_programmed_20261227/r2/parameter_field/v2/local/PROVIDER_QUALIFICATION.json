@@ -1,0 +1,207 @@
+{
+  "schema": "hepta.hcsn.parameter-field-provider-integration.v2",
+  "passed": true,
+  "field": {
+    "schema": "hepta.hcsn.parameter-field-graph-edit.v2",
+    "endpoint_absolute_tolerance_after_original_row_scaling": 2e-11,
+    "endpoint_relative_target_tolerance": 2e-12,
+    "scaled_schur_residual_relative_tolerance": 2e-11,
+    "stationarity_componentwise_relative_tolerance": 2e-11,
+    "rank_rule": "lambda > eps * max(active_rows, coordinates) * lambda_max",
+    "rank_scope": "retained spectrum of the row-scaled whitened Schur operator; not a proof of exact rank",
+    "trust_rule": "exact rational quadratic form of final stored theta minus stored prior <= exact radius squared",
+    "representable_single_coordinate_equalities": "materialize exact declared value before every final gate",
+    "accepted": true,
+    "owners": [
+      "resource",
+      "time"
+    ],
+    "total_parameters": 4,
+    "boundary_rows": 2,
+    "optimizer_steps": 0,
+    "model_gradient_evaluations": 0,
+    "inferred_unseen_semantics": false,
+    "network_protocol_implemented": false,
+    "input_identity": "0f869913cc265fd2074532cd18d58df54c002470181ce1cdeb38cc5aa23f9981",
+    "active_rows": [
+      0,
+      1
+    ],
+    "zero_rows": [],
+    "original_row_scales": [
+      1.0,
+      10.0
+    ],
+    "exact_single_coordinate_anchors": [
+      {
+        "coordinate": 0,
+        "value_exact": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      }
+    ],
+    "boundary_rank": 2,
+    "rank_cutoff": 1.101377441466818e-15,
+    "schur_eigenvalues": [
+      0.9764187007134015,
+      1.240040758746058
+    ],
+    "whitened_row_scales": [
+      0.3481553119113957,
+      0.5345224838248488
+    ],
+    "scaled_rhs_exact": [
+      {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      {
+        "numerator": "167173618167992821",
+        "denominator": "1540656165743834240"
+      }
+    ],
+    "scaled_dual": [
+      -0.007158333515935239,
+      0.08991967017614277
+    ],
+    "scaled_schur_residual_exact": {
+      "numerator": "1489027450452198908185800202493539",
+      "denominator": "499971510592126452545655005170112162385003743805440"
+    },
+    "scaled_schur_rhs_scale_exact": {
+      "numerator": "167173618167992821",
+      "denominator": "1540656165743834240"
+    },
+    "metric_norm": 0.09877757511598668,
+    "metric_norm_decimal": "0.09877757511598668160218502584141670621988246908613406800819686289",
+    "metric_norm_squared_exact": {
+      "numerator": "6484644988782485965690662060984495",
+      "denominator": "664613997892457936451903530140172288"
+    },
+    "trust_radius_squared_exact": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "exact_materialized_trust_pass": true,
+    "materialized_endpoint_pass": true,
+    "endpoint_max_error_decimal": "6.938893903907228377647697925567626953125E-17",
+    "endpoint_errors_exact": [
+      {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      {
+        "numerator": "5",
+        "denominator": "72057594037927936"
+      }
+    ],
+    "materialized_stationarity_pass": true,
+    "stationarity_max_error_decimal": "1.948326214941988294658553079647238160445946174409915103463006199E-17",
+    "stationarity_max_relative_error_exact": {
+      "numerator": "270369171720626339",
+      "denominator": "1190568533488988907161173845520861"
+    },
+    "original_dual_exact": [
+      {
+        "numerator": "-2750998882556559",
+        "denominator": "133798582015250816"
+      },
+      {
+        "numerator": "809924386197109",
+        "denominator": "48145505179494820"
+      }
+    ],
+    "weight_sha256": "4760abd376f7e0dc7583607b4efbacd71fb23e79bce00c36114e4e5a7aae29d1",
+    "reason": "accepted_with_exact_trust_and_declared_numeric_tolerances"
+  },
+  "applied_coefficients": [
+    0.0,
+    0.06495327102803738,
+    0.05414953271028037,
+    0.1285981308411215
+  ],
+  "endpoint": [
+    0.0,
+    0.8
+  ],
+  "generations": [
+    1,
+    2,
+    3
+  ],
+  "model_identities": [
+    "92658565bfdbeb6215ca7f8c646ba7e46949d74039b1fb37bde7cf34423dae5b",
+    "3e21e27a355223e0ff0a69c0a3df7c934b25b0164e313ed11d00fa7a79111998",
+    "92658565bfdbeb6215ca7f8c646ba7e46949d74039b1fb37bde7cf34423dae5b"
+  ],
+  "actions": [
+    "hold",
+    "hold",
+    "hold",
+    "hold"
+  ],
+  "roots_before": {
+    "emit": 1.0092058432889632,
+    "hold": 1.197138983967105,
+    "stop": 0.0
+  },
+  "roots_after": {
+    "emit": null,
+    "hold": 0.7794495595733841,
+    "stop": 0.0
+  },
+  "posterior_preserved_at_adoption": true,
+  "posterior_preserved_at_rollback": true,
+  "protected_dynamics_preserved": true,
+  "past_cost_preserved": true,
+  "exact_gated_weights_materialized": true,
+  "post_gate_coefficient_changes": 0,
+  "first_spent": {
+    "denominator": "72057594037927936",
+    "numerator": "1441151794859213"
+  },
+  "final_spent": {
+    "denominator": "288230376151711744",
+    "numerator": "13253209029359491"
+  },
+  "physical_events": 2,
+  "journal_audit": {
+    "schema": "hepta.hcsn.skill-journal.v1",
+    "committed_events": 6,
+    "revision": 5,
+    "generation": 3,
+    "head_digest": "18bbdb23447f45e647e2092e1eac2255ee78763d26550d6d4be09c02f842643c",
+    "complete": true
+  },
+  "read_only_recovery": {
+    "found": true,
+    "executed": false,
+    "original_response": {
+      "schema": "hcsn.shared-encoder.bridge.v2",
+      "request_id": "first-physical-event",
+      "generation": 1,
+      "encoder_digest": "92658565bfdbeb6215ca7f8c646ba7e46949d74039b1fb37bde7cf34423dae5b",
+      "input_digest": "b5c43e29827d54ce27e9d1040b7137a07efb7db50affdbf7b2bd09977a9d7ace",
+      "feature_vector_q24": [
+        14060212,
+        14043313,
+        8142860,
+        5021165,
+        4232916,
+        5021165,
+        83886,
+        31457,
+        0
+      ],
+      "provider_revision": 1,
+      "model_identity": "92658565bfdbeb6215ca7f8c646ba7e46949d74039b1fb37bde7cf34423dae5b",
+      "provider_scope": "parameter-field-endpoint-v2"
+    },
+    "record_digest": "081555898717969bc5873040f8ea5975d0f380469c1a70c6ba4a0e81f35a5181"
+  },
+  "original_physical_event_reexecuted": false,
+  "provider_source_sha256": "6a876e5e0f3e9e6897ad339b842b40bc3fe2a906fc36029852b1e878272ed177",
+  "field_source_sha256": "19dd5d8e3ed192c513720c1174103b785585f78c8ea04ac5677e8bc72faf91ac",
+  "qualifier_source_sha256": "66cc27f4e7c3da7704c8b1671103c38d5f1184cd82ecec7058e8fd139d5750c3"
+}
