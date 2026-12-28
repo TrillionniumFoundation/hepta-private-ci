@@ -544,9 +544,6 @@ fn public_recovery_stages_durable_stop_until_the_normal_tick() -> Result<()> {
             .runtime_phase,
         Some(crate::ControlRuntimePhase::Stopping)
     );
-    assert_eq!(
-        read_lease(record.layout.run_root())?,
-        Some(fixture.lease.clone())
-    );
+    assert_eq!(read_lease(record.layout.run_root())?, Some(fixture.lease));
     Ok(())
 }

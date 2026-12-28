@@ -119,7 +119,7 @@ fn unpublished_bound_owner_is_recovered_fenced_until_exact_failed_exit()
     assert_eq!(failed.lifecycle.generation, before.lifecycle.generation + 1);
     assert_eq!(
         crate::lease::read_lease(failed.layout.run_root())?,
-        Some(lease.clone())
+        Some(lease)
     );
 
     control.set_healthy(&fleet.first);

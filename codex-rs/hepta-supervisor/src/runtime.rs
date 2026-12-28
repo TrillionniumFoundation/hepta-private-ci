@@ -157,6 +157,9 @@ impl<T> BoundedQueue<T> {
 
 pub(crate) struct AgentSlot<P> {
     pub runtime: Option<AgentRuntime<P>>,
+    /// A failed cold V3 exit replay remains fenced until a new recovery owner
+    /// completes the actual journals. This flag conveys no cleanup authority.
+    pub exit_recovery_quarantined: bool,
     /// Exact terminal observation retained until lease and lifecycle cleanup finish.
     #[cfg(not(unix))]
     pub observed_exit: Option<ProcessExit>,
@@ -196,6 +199,7 @@ impl<P> AgentSlot<P> {
     pub fn new(config: &SupervisorConfig) -> Self {
         Self {
             runtime: None,
+            exit_recovery_quarantined: false,
             #[cfg(not(unix))]
             observed_exit: None,
             exit_lease_removal: None,

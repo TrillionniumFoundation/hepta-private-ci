@@ -1,5 +1,8 @@
 //! Constructed compatibility cuts over the real portable and modern exit journals.
 
+#[path = "legacy_exit_bridge_quarantine_tests.rs"]
+mod quarantine_tests;
+
 use super::Driver;
 use super::State;
 use super::TestFleet;
