@@ -53,11 +53,11 @@ impl Publication {
 }
 
 pub(super) async fn load(
-    fixture: &Fixture,
+    fixture: &impl AsRef<crate::SharedTerminalRuntimeHandleV1>,
     publication: &Publication,
 ) -> SharedTerminalRuntimeModelV1 {
     let Reply::Loaded(model) = fixture
-        .handle
+        .as_ref()
         .call(publication.request())
         .await
         .expect("native cold load")

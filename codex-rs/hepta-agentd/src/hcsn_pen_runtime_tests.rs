@@ -23,6 +23,12 @@ use support::publish;
 #[path = "hcsn_pen_runtime_rejection_tests.rs"]
 mod rejection;
 
+impl AsRef<crate::SharedTerminalRuntimeHandleV1> for Fixture {
+    fn as_ref(&self) -> &crate::SharedTerminalRuntimeHandleV1 {
+        &self.handle
+    }
+}
+
 #[derive(Debug, Eq, PartialEq)]
 struct PenRow {
     points: [u8; 16],
