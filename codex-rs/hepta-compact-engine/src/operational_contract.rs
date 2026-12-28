@@ -132,6 +132,7 @@ pub enum CompactionCapacityViolationV2 {
 }
 
 impl CompactionCapacityUsageV2 {
+    #[cfg(not(feature = "hia-native"))]
     pub fn validate(self) -> Result<(), CompactionCapacityViolationV2> {
         if self.semantic_payload_bytes > MAX_COMPACTION_SEMANTIC_PAYLOAD_BYTES_V2 {
             return Err(CompactionCapacityViolationV2::SemanticPayload);
@@ -154,6 +155,21 @@ impl CompactionCapacityUsageV2 {
         Ok(())
     }
 }
+
+#[cfg(feature = "hia-native")]
+impl CompactionCapacityUsageV2 {
+    pub fn validate(self) -> Result<(), CompactionCapacityViolationV2> {
+        compact_capacity_native::validate(self)
+    }
+}
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "compact_capacity_native.rs"]
+mod compact_capacity_native;
+
+#[cfg(test)]
+#[path = "compact_capacity_tests.rs"]
+mod compact_capacity_tests;
 
 /// End-to-end phase timings; each value is measured, never inferred from a
 /// fixed hash count or from payload length.

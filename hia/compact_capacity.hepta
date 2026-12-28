@@ -1,0 +1,144 @@
+hia-asm.v1 hepta.hia.program.v9 codex_compact_capacity
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  source_size:usize = buffer.len(source)
+  workspace_size:usize = buffer.len(workspace)
+  required:usize = const() {"value":64}
+  zero:usize = const() {"value":0}
+  source_ok:bool = compare.eq(source_size,required)
+  workspace_ok:bool = compare.eq(workspace_size,zero)
+  extent_ok:bool = bool.and(source_ok,workspace_ok)
+  branch extent_ok header(source,output) invalid()
+block header(h_source:readbuf,h_output:mutbuf)
+  schema_at:usize = const() {"value":0}
+  reserved_at:usize = const() {"value":56}
+  schema:u64 = buffer.load.u64.le(h_source,schema_at)
+  reserved:u64 = buffer.load.u64.le(h_source,reserved_at)
+  one:u64 = const() {"value":1}
+  zero_word:u64 = const() {"value":0}
+  schema_ok:bool = compare.eq(schema,one)
+  reserved_ok:bool = compare.eq(reserved,zero_word)
+  header_ok:bool = bool.and(schema_ok,reserved_ok)
+  branch header_ok capacity(h_source,h_output) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf)
+  available:usize = buffer.len(c_output)
+  needed:usize = const() {"value":96}
+  enough:bool = compare.ge(available,needed)
+  branch enough evaluate(c_source,c_output) short()
+block evaluate(e_source:readbuf,e_output:mutbuf)
+  status:u64 = call(e_source) {"function":"decide"}
+  _ = call(e_source,e_output,status) {"function":"reply"}
+  written:u32 = const() {"value":96}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn decide(source:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  at0:usize = const() {"value":8}
+  count0:u64 = buffer.load.u64.le(source,at0)
+  limit0:u64 = const() {"value":67108864}
+  exceeded0:bool = compare.lt(limit0,count0)
+  branch exceeded0 violation0() metadata(source)
+block metadata(s1:readbuf)
+  at1:usize = const() {"value":16}
+  count1:u64 = buffer.load.u64.le(s1,at1)
+  limit1:u64 = const() {"value":134217728}
+  exceeded1:bool = compare.lt(limit1,count1)
+  branch exceeded1 violation1() receipts(s1)
+block receipts(s2:readbuf)
+  at2:usize = const() {"value":24}
+  count2:u64 = buffer.load.u64.le(s2,at2)
+  limit2:u64 = const() {"value":134217728}
+  exceeded2:bool = compare.lt(limit2,count2)
+  branch exceeded2 violation2() archive(s2)
+block archive(s3:readbuf)
+  at3:usize = const() {"value":32}
+  count3:u64 = buffer.load.u64.le(s3,at3)
+  limit3:u64 = const() {"value":67108864}
+  exceeded3:bool = compare.lt(limit3,count3)
+  branch exceeded3 violation3() transaction(s3)
+block transaction(s4:readbuf)
+  at4:usize = const() {"value":40}
+  count4:u64 = buffer.load.u64.le(s4,at4)
+  limit4:u64 = const() {"value":335544320}
+  exceeded4:bool = compare.lt(limit4,count4)
+  branch exceeded4 violation4() transient(s4)
+block transient(s5:readbuf)
+  at5:usize = const() {"value":48}
+  count5:u64 = buffer.load.u64.le(s5,at5)
+  limit5:u64 = const() {"value":469762048}
+  exceeded5:bool = compare.lt(limit5,count5)
+  branch exceeded5 violation5() accepted()
+block violation0()
+  code0:u64 = const() {"value":1}
+  ret(code0)
+block violation1()
+  code1:u64 = const() {"value":2}
+  ret(code1)
+block violation2()
+  code2:u64 = const() {"value":3}
+  ret(code2)
+block violation3()
+  code3:u64 = const() {"value":4}
+  ret(code3)
+block violation4()
+  code4:u64 = const() {"value":5}
+  ret(code4)
+block violation5()
+  code5:u64 = const() {"value":6}
+  ret(code5)
+block accepted()
+  code_ok:u64 = const() {"value":0}
+  ret(code_ok)
+end
+fn reply(source:readbuf,output:mutbuf,status:u64) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,status:u64)
+  schema_at:usize = const() {"value":0}
+  status_at:usize = const() {"value":8}
+  schema:u64 = const() {"value":1}
+  _ = buffer.store.u64.le(output,schema_at,schema)
+  _ = buffer.store.u64.le(output,status_at,status)
+  source_at0:usize = const() {"value":0}
+  output_at0:usize = const() {"value":16}
+  word0:u64 = buffer.load.u64.le(source,source_at0)
+  _ = buffer.store.u64.le(output,output_at0,word0)
+  source_at1:usize = const() {"value":8}
+  output_at1:usize = const() {"value":24}
+  word1:u64 = buffer.load.u64.le(source,source_at1)
+  _ = buffer.store.u64.le(output,output_at1,word1)
+  source_at2:usize = const() {"value":16}
+  output_at2:usize = const() {"value":32}
+  word2:u64 = buffer.load.u64.le(source,source_at2)
+  _ = buffer.store.u64.le(output,output_at2,word2)
+  source_at3:usize = const() {"value":24}
+  output_at3:usize = const() {"value":40}
+  word3:u64 = buffer.load.u64.le(source,source_at3)
+  _ = buffer.store.u64.le(output,output_at3,word3)
+  source_at4:usize = const() {"value":32}
+  output_at4:usize = const() {"value":48}
+  word4:u64 = buffer.load.u64.le(source,source_at4)
+  _ = buffer.store.u64.le(output,output_at4,word4)
+  source_at5:usize = const() {"value":40}
+  output_at5:usize = const() {"value":56}
+  word5:u64 = buffer.load.u64.le(source,source_at5)
+  _ = buffer.store.u64.le(output,output_at5,word5)
+  source_at6:usize = const() {"value":48}
+  output_at6:usize = const() {"value":64}
+  word6:u64 = buffer.load.u64.le(source,source_at6)
+  _ = buffer.store.u64.le(output,output_at6,word6)
+  source_at7:usize = const() {"value":56}
+  output_at7:usize = const() {"value":72}
+  word7:u64 = buffer.load.u64.le(source,source_at7)
+  _ = buffer.store.u64.le(output,output_at7,word7)
+  zero:u64 = const() {"value":0}
+  reserved_at0:usize = const() {"value":80}
+  reserved_at1:usize = const() {"value":88}
+  _ = buffer.store.u64.le(output,reserved_at0,zero)
+  _ = buffer.store.u64.le(output,reserved_at1,zero)
+  ret()
+end
