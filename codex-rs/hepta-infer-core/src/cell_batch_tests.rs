@@ -368,8 +368,12 @@ mod source_input_bound_cases {
     }
 
     fn snapshot() -> Result<ImmutableFeatureSnapshotV1, CellBatchError> {
-        fixture_snapshot(generation(/*value*/ 1), digest("encoder"), "src:123", vec![1, 2, 3])
-
+        fixture_snapshot(
+            generation(/*value*/ 1),
+            digest("encoder"),
+            "src:123",
+            vec![1, 2, 3],
+        )
     }
 
     #[test]
@@ -381,15 +385,18 @@ mod source_input_bound_cases {
             digest("encoder"),
             vec![2, 3, 5],
             /*bias*/ 7,
-        )
-        ?;
+        )?;
         let successor = head.with_delta(&[0, 0, 0])?;
-        assert_eq!(head.activate(&snapshot()?), successor.activate(&snapshot()?));
+        assert_eq!(
+            head.activate(&snapshot()?),
+            successor.activate(&snapshot()?)
+        );
         Ok(())
     }
 
     #[test]
-    fn active_head_rejects_nonzero_same_generation_parameter_changes() -> Result<(), CellBatchError> {
+    fn active_head_rejects_nonzero_same_generation_parameter_changes() -> Result<(), CellBatchError>
+    {
         let head = CellAdapterHeadV1::new(
             id("cell:a"),
             id("organ:a"),
@@ -397,8 +404,7 @@ mod source_input_bound_cases {
             digest("encoder"),
             vec![2, 3, 5],
             /*bias*/ 7,
-        )
-        ?;
+        )?;
         let baseline = head.activate(&snapshot()?)?;
         assert_eq!(
             head.with_delta(&[1, 0, 0]),
@@ -406,16 +412,13 @@ mod source_input_bound_cases {
             "an altered head must not retain active generation",
         );
         assert_eq!(head.with_delta(&[0, 0]), Err(CellBatchError::DeltaWidth),);
-        assert_eq!(
-            head.activate(&snapshot()?)
-                ?,
-            baseline
-        );
+        assert_eq!(head.activate(&snapshot()?)?, baseline);
         Ok(())
     }
 
     #[test]
-    fn candidate_weight_updates_require_an_exact_successor_generation() -> Result<(), CellBatchError> {
+    fn candidate_weight_updates_require_an_exact_successor_generation() -> Result<(), CellBatchError>
+    {
         let head = CellAdapterHeadV1::new(
             id("cell:a"),
             id("organ:a"),
@@ -423,8 +426,7 @@ mod source_input_bound_cases {
             digest("encoder"),
             vec![2, 3, 5],
             /*bias*/ 7,
-        )
-        ?;
+        )?;
         assert_eq!(
             head.with_successor_delta(generation(/*value*/ 1), &[1, 0, 0]),
             Err(CellBatchError::GenerationNotSuccessor),
@@ -438,9 +440,7 @@ mod source_input_bound_cases {
             Err(CellBatchError::DeltaWidth),
         );
 
-        let candidate = head
-            .with_successor_delta(generation(/*value*/ 2), &[1, 0, 0])
-            ?;
+        let candidate = head.with_successor_delta(generation(/*value*/ 2), &[1, 0, 0])?;
         assert_eq!(head.generation, generation(/*value*/ 1));
         assert_eq!(candidate.generation, generation(/*value*/ 2));
         assert_eq!(
@@ -448,14 +448,14 @@ mod source_input_bound_cases {
             Err(CellBatchError::GenerationMismatch),
             "a candidate must not evaluate an active generation's snapshot",
         );
-        let successor_snapshot =
-            fixture_snapshot(generation(/*value*/ 2), digest("encoder"), "src:123", vec![1, 2, 3])
-                ?;
+        let successor_snapshot = fixture_snapshot(
+            generation(/*value*/ 2),
+            digest("encoder"),
+            "src:123",
+            vec![1, 2, 3],
+        )?;
         assert_eq!(
-            candidate
-                .activate(&successor_snapshot)
-                ?
-                .score,
+            candidate.activate(&successor_snapshot)?.score,
             head.activate(&snapshot()?)?.score + 1
         );
         Ok(())
@@ -471,8 +471,7 @@ mod source_input_bound_cases {
             digest("encoder"),
             vec![1, 1, 1],
             /*bias*/ 0,
-        )
-        ?;
+        )?;
         let second = CellAdapterHeadV1::new(
             id("cell:b"),
             id("organ:a"),
@@ -480,24 +479,21 @@ mod source_input_bound_cases {
             digest("encoder"),
             vec![1, 1, 1],
             /*bias*/ 0,
-        )
-        ?;
+        )?;
         assert_eq!(
-            first
-                .activate(&snapshot)
-                ?
-                .feature_generation,
+            first.activate(&snapshot)?.feature_generation,
             generation(/*value*/ 1)
         );
         assert_eq!(
-            second
-                .activate(&snapshot)
-                ?
-                .feature_generation,
+            second.activate(&snapshot)?.feature_generation,
             generation(/*value*/ 1)
         );
-        let stale = fixture_snapshot(generation(/*value*/ 2), digest("encoder"), "src:123", vec![1, 2, 3])
-            ?;
+        let stale = fixture_snapshot(
+            generation(/*value*/ 2),
+            digest("encoder"),
+            "src:123",
+            vec![1, 2, 3],
+        )?;
         assert_eq!(
             first.activate(&stale),
             Err(CellBatchError::GenerationMismatch)
@@ -508,8 +504,12 @@ mod source_input_bound_cases {
     #[test]
     fn feature_and_activation_batches_preserve_generation() -> Result<(), CellBatchError> {
         let first = snapshot()?;
-        let second = fixture_snapshot(generation(/*value*/ 1), digest("encoder"), "src:321", vec![3, 2, 1])
-            ?;
+        let second = fixture_snapshot(
+            generation(/*value*/ 1),
+            digest("encoder"),
+            "src:321",
+            vec![3, 2, 1],
+        )?;
         let batch = FeatureBatchV1::new(vec![first, second])?;
         let head = CellAdapterHeadV1::new(
             id("cell:a"),
@@ -518,8 +518,7 @@ mod source_input_bound_cases {
             digest("encoder"),
             vec![1, 1, 1],
             /*bias*/ 0,
-        )
-        ?;
+        )?;
         let activations = head.activate_batch(&batch)?;
         assert_eq!(activations.feature_generation, generation(/*value*/ 1));
         assert_eq!(activations.activations.len(), 2);
@@ -528,11 +527,15 @@ mod source_input_bound_cases {
     }
 
     #[test]
-    fn same_generation_with_different_encoders_is_not_batch_compatible() -> Result<(), CellBatchError> {
+    fn same_generation_with_different_encoders_is_not_batch_compatible()
+    -> Result<(), CellBatchError> {
         let expected = snapshot()?;
-        let incompatible =
-            fixture_snapshot(generation(/*value*/ 1), digest("different-encoder"), "src:123", vec![1, 2, 3])
-                ?;
+        let incompatible = fixture_snapshot(
+            generation(/*value*/ 1),
+            digest("different-encoder"),
+            "src:123",
+            vec![1, 2, 3],
+        )?;
         assert_eq!(
             FeatureBatchV1::new(vec![expected, incompatible]),
             Err(CellBatchError::EncoderMismatch)
@@ -541,7 +544,8 @@ mod source_input_bound_cases {
     }
 
     #[test]
-    fn cell_head_rejects_same_width_features_from_the_wrong_encoder() -> Result<(), CellBatchError> {
+    fn cell_head_rejects_same_width_features_from_the_wrong_encoder() -> Result<(), CellBatchError>
+    {
         let head = CellAdapterHeadV1::new(
             id("cell:a"),
             id("organ:a"),
@@ -549,11 +553,13 @@ mod source_input_bound_cases {
             digest("encoder"),
             vec![2, 3, 5],
             /*bias*/ 7,
-        )
-        ?;
-        let incompatible =
-            fixture_snapshot(generation(/*value*/ 1), digest("different-encoder"), "src:123", vec![1, 2, 3])
-                ?;
+        )?;
+        let incompatible = fixture_snapshot(
+            generation(/*value*/ 1),
+            digest("different-encoder"),
+            "src:123",
+            vec![1, 2, 3],
+        )?;
         assert_eq!(
             head.activate(&incompatible),
             Err(CellBatchError::EncoderMismatch)
@@ -562,11 +568,20 @@ mod source_input_bound_cases {
     }
 
     #[test]
-    fn equal_feature_values_do_not_alias_distinct_source_input_digests() -> Result<(), CellBatchError> {
-        let first = fixture_snapshot(generation(/*value*/ 1), digest("encoder"), "source:a", vec![7, 7, 7])
-            ?;
-        let second = fixture_snapshot(generation(/*value*/ 1), digest("encoder"), "source:b", vec![7, 7, 7])
-            ?;
+    fn equal_feature_values_do_not_alias_distinct_source_input_digests()
+    -> Result<(), CellBatchError> {
+        let first = fixture_snapshot(
+            generation(/*value*/ 1),
+            digest("encoder"),
+            "source:a",
+            vec![7, 7, 7],
+        )?;
+        let second = fixture_snapshot(
+            generation(/*value*/ 1),
+            digest("encoder"),
+            "source:b",
+            vec![7, 7, 7],
+        )?;
         assert_eq!(first.features(), second.features());
         assert_ne!(first.input_digest(), second.input_digest());
         assert_eq!(

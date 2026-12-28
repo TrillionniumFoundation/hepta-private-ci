@@ -1,9 +1,9 @@
 //! Controlled, read-only action after a real canonical preparation. The test
 //! material, evidence and destination have no authority outside this lab.
 use super::*;
-use pretty_assertions::assert_eq;
 use crate::AgentdForecastBindingV1 as Binding;
 use crate::AgentdForecastOwnerV1 as Owner;
+use pretty_assertions::assert_eq;
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::fs::read;
