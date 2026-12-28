@@ -1,7 +1,10 @@
-use crate::v2::{
-    FederatedCompletenessV2, FederatedLeaseV2, FederatedQueryV2, FederatedValidityV2,
-    FederationAuthorityObservationV2, FederationAuthorityStateV2, RemoteFederatedResponseV2,
-};
+use crate::v2::FederatedCompletenessV2;
+use crate::v2::FederatedLeaseV2;
+use crate::v2::FederatedQueryV2;
+use crate::v2::FederatedValidityV2;
+use crate::v2::FederationAuthorityObservationV2;
+use crate::v2::FederationAuthorityStateV2;
+use crate::v2::RemoteFederatedResponseV2;
 
 const REQUEST_BYTES: usize = 144;
 const REPLY_BYTES: usize = 208;
@@ -37,9 +40,16 @@ pub(crate) fn terminal_plan(
     let count = u64::try_from(response.items.len())
         .unwrap_or_else(|_| panic!("federation terminal input count does not fit u64"));
     let words = [
-        1, authority_code, u64::from(query.maximum_results), count, completeness_code,
-        query.deadline_unix_ms, lease.expires_unix_ms, response.expires_unix_ms,
-        authority.authority_expires_unix_ms, 0,
+        1,
+        authority_code,
+        u64::from(query.maximum_results),
+        count,
+        completeness_code,
+        query.deadline_unix_ms,
+        lease.expires_unix_ms,
+        response.expires_unix_ms,
+        authority.authority_expires_unix_ms,
+        0,
     ];
     let mut source = [0_u8; REQUEST_BYTES];
     for (chunk, word) in source[..80].chunks_exact_mut(8).zip(words) {
@@ -48,9 +58,8 @@ pub(crate) fn terminal_plan(
     source[80..112].copy_from_slice(query.generation_vector_digest.as_array());
     source[112..144].copy_from_slice(response.generation_vector_digest.as_array());
     let mut output = [0_u8; REPLY_BYTES];
-    let written = codex_utils_hia_native::federation_terminal_plan(
-        &source, &mut output, &mut [],
-    ).unwrap_or_else(|error| panic!("federation terminal native ABI failed: {error:?}"));
+    let written = codex_utils_hia_native::federation_terminal_plan(&source, &mut output, &mut [])
+        .unwrap_or_else(|error| panic!("federation terminal native ABI failed: {error:?}"));
     admit_reply(&source, &output, written)
         .unwrap_or_else(|error| panic!("federation terminal native reply rejected: {error}"))
 }
@@ -66,25 +75,28 @@ fn admit_reply(
     output: &[u8; REPLY_BYTES],
     written: u32,
 ) -> Result<TerminalPlan, &'static str> {
-    if written != REPLY_BYTES as u32 || word(output, 0) != 1
-        || word(output, 6) != 0 || word(output, 7) != 0
+    if written != REPLY_BYTES as u32
+        || word(output, /*index*/ 0) != 1
+        || word(output, /*index*/ 6) != 0
+        || word(output, /*index*/ 7) != 0
         || output[64..] != source[..]
     {
         return Err("length, schema, reserved field or request echo");
     }
-    let retained_word = word(output, 1);
-    let truncated_word = word(output, 2);
-    let count = word(source, 3);
-    if retained_word > count || retained_word > word(source, 2) || truncated_word > count {
+    let retained_word = word(output, /*index*/ 1);
+    let truncated_word = word(output, /*index*/ 2);
+    let count = word(source, /*index*/ 3);
+    if retained_word > count || retained_word > word(source, /*index*/ 2) || truncated_word > count
+    {
         return Err("retained prefix or omitted count");
     }
-    let completeness = match word(output, 3) {
+    let completeness = match word(output, /*index*/ 3) {
         0 => FederatedCompletenessV2::Complete,
         1 => FederatedCompletenessV2::Partial,
         2 => FederatedCompletenessV2::Empty,
         _ => return Err("completeness"),
     };
-    let validity = match word(output, 4) {
+    let validity = match word(output, /*index*/ 4) {
         0 => FederatedValidityV2::Valid,
         1 => FederatedValidityV2::StaleGeneration,
         2 => FederatedValidityV2::Revoked,
@@ -94,14 +106,21 @@ fn admit_reply(
         if retained_word + truncated_word != count {
             return Err("item accounting");
         }
-    } else if retained_word != 0 || truncated_word != 0
+    } else if retained_word != 0
+        || truncated_word != 0
         || completeness != FederatedCompletenessV2::Partial
     {
         return Err("invalidated observation exposes evidence");
     }
-    let expires_unix_ms = word(output, 5);
-    let horizons = [word(source, 5), word(source, 6), word(source, 7), word(source, 8)];
-    if expires_unix_ms == 0 || !horizons.contains(&expires_unix_ms)
+    let expires_unix_ms = word(output, /*index*/ 5);
+    let horizons = [
+        word(source, /*index*/ 5),
+        word(source, /*index*/ 6),
+        word(source, /*index*/ 7),
+        word(source, /*index*/ 8),
+    ];
+    if expires_unix_ms == 0
+        || !horizons.contains(&expires_unix_ms)
         || horizons.iter().any(|horizon| expires_unix_ms > *horizon)
     {
         return Err("expiry horizon");

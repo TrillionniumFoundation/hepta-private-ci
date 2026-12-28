@@ -1,33 +1,64 @@
 use super::*;
 use crate::FederatedEvidenceItemV2;
 use crate::MAX_FEDERATED_RESULTS_V2;
-use codex_hepta_types::{Digest32, Revision, StableId};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Revision;
+use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
-fn fixtures() -> (FederatedQueryV2, FederatedLeaseV2, RemoteFederatedResponseV2, FederationAuthorityObservationV2) {
+fn fixtures() -> (
+    FederatedQueryV2,
+    FederatedLeaseV2,
+    RemoteFederatedResponseV2,
+    FederationAuthorityObservationV2,
+) {
     let id = StableId::new("federation:terminal").unwrap_or_else(|error| panic!("{error}"));
     let digest = Digest32::of_bytes(b"terminal generation");
     let query = FederatedQueryV2 {
-        query_id: id.clone(), peer_id: id.clone(), principal_id: id.clone(),
-        scope_digest: digest, purpose_digest: digest, generation_vector_digest: digest,
-        query_digest: digest, maximum_results: 2, deadline_unix_ms: u64::MAX,
-        lease_epoch: 1, nonce_digest: digest,
+        query_id: id.clone(),
+        peer_id: id.clone(),
+        principal_id: id.clone(),
+        scope_digest: digest,
+        purpose_digest: digest,
+        generation_vector_digest: digest,
+        query_digest: digest,
+        maximum_results: 2,
+        deadline_unix_ms: u64::MAX,
+        lease_epoch: 1,
+        nonce_digest: digest,
     };
     let lease = FederatedLeaseV2 {
-        lease_id: id.clone(), query_id: id.clone(), peer_id: id.clone(), principal_id: id.clone(),
-        scope_digest: digest, purpose_digest: digest, generation_vector_digest: digest,
-        query_binding_digest: query.binding_digest(), lease_epoch: 1,
-        expires_unix_ms: u64::MAX - 1, revoked: false,
+        lease_id: id.clone(),
+        query_id: id.clone(),
+        peer_id: id.clone(),
+        principal_id: id.clone(),
+        scope_digest: digest,
+        purpose_digest: digest,
+        generation_vector_digest: digest,
+        query_binding_digest: query.binding_digest(),
+        lease_epoch: 1,
+        expires_unix_ms: u64::MAX - 1,
+        revoked: false,
     };
     let response = RemoteFederatedResponseV2 {
-        peer_id: id, query_binding_digest: query.binding_digest(), scope_digest: digest,
-        purpose_digest: digest, generation_vector_digest: digest, response_digest: digest,
-        observed_frontier: 1, expires_unix_ms: u64::MAX - 2,
-        items: Vec::new(), completeness: FederatedCompletenessV2::Partial, terminal_observed: true,
+        peer_id: id,
+        query_binding_digest: query.binding_digest(),
+        scope_digest: digest,
+        purpose_digest: digest,
+        generation_vector_digest: digest,
+        response_digest: digest,
+        observed_frontier: 1,
+        expires_unix_ms: u64::MAX - 2,
+        items: Vec::new(),
+        completeness: FederatedCompletenessV2::Partial,
+        terminal_observed: true,
     };
     let observation = FederationAuthorityObservationV2 {
-        query_binding_digest: query.binding_digest(), lease_epoch: 1, observed_unix_ms: 1,
-        authority_expires_unix_ms: u64::MAX, state: FederationAuthorityStateV2::Current,
+        query_binding_digest: query.binding_digest(),
+        lease_epoch: 1,
+        observed_unix_ms: 1,
+        authority_expires_unix_ms: u64::MAX,
+        state: FederationAuthorityStateV2::Current,
     };
     (query, lease, response, observation)
 }
@@ -38,12 +69,15 @@ fn original_plan(
     response: RemoteFederatedResponseV2,
     authority_observation: &FederationAuthorityObservationV2,
 ) -> TerminalPlan {
-    let (items, truncated_items, completeness, validity, expires_unix_ms) =
-        include!("../../../hia/tests/fixtures/federation_terminal_plan/original_terminal_expression.rs.txt");
+    let (items, truncated_items, completeness, validity, expires_unix_ms) = include!(
+        "../../../hia/tests/fixtures/federation_terminal_plan/original_terminal_expression.rs.txt"
+    );
     TerminalPlan {
         retained: items.len(),
         truncated: u32::try_from(truncated_items).unwrap_or(u32::MAX),
-        completeness, validity, expires_unix_ms,
+        completeness,
+        validity,
+        expires_unix_ms,
     }
 }
 
@@ -53,16 +87,21 @@ fn native_terminal_plan_matches_original_on_production_types() {
     let current_generation = query.generation_vector_digest;
     let old_generation = Digest32::of_bytes(b"older terminal generation");
     for count in [0, 1, 2, 511, 512] {
-        response.items = (0..count).map(|index| {
-            let record_id = StableId::new(format!("record:{index}"))
-                .unwrap_or_else(|error| panic!("{error}"));
-            FederatedEvidenceItemV2 {
-                source_owner_id: query.peer_id.clone(), record_id,
-                record_revision: Revision::new(1).unwrap_or_else(|error| panic!("{error}")),
-                record_digest: current_generation, support_digest: current_generation,
-                validity_digest: current_generation,
-            }
-        }).collect();
+        response.items = (0..count)
+            .map(|index| {
+                let record_id = StableId::new(format!("record:{index}"))
+                    .unwrap_or_else(|error| panic!("{error}"));
+                FederatedEvidenceItemV2 {
+                    source_owner_id: query.peer_id.clone(),
+                    record_id,
+                    record_revision: Revision::new(/*value*/ 1)
+                        .unwrap_or_else(|error| panic!("{error}")),
+                    record_digest: current_generation,
+                    support_digest: current_generation,
+                    validity_digest: current_generation,
+                }
+            })
+            .collect();
         let terminal = if count == 0 {
             FederatedCompletenessV2::Empty
         } else {
@@ -96,9 +135,17 @@ fn native_terminal_plan_matches_original_on_production_types() {
 #[test]
 fn native_terminal_expiry_preserves_full_unsigned_domain() {
     let (base_query, base_lease, base_response, base_authority) = fixtures();
-    for value in [1, 2, (1_u64 << 32) - 1, 1_u64 << 32,
-                  (1_u64 << 63) - 1, 1_u64 << 63, (1_u64 << 63) + 1,
-                  u64::MAX - 1, u64::MAX] {
+    for value in [
+        1,
+        2,
+        (1_u64 << 32) - 1,
+        1_u64 << 32,
+        (1_u64 << 63) - 1,
+        1_u64 << 63,
+        (1_u64 << 63) + 1,
+        u64::MAX - 1,
+        u64::MAX,
+    ] {
         for selected in 0..4 {
             let mut query = base_query.clone();
             let mut lease = base_lease.clone();
@@ -122,7 +169,10 @@ fn native_terminal_expiry_preserves_full_unsigned_domain() {
 #[test]
 fn native_reply_admission_rejects_binding_and_accounting_mutations() {
     let mut source = [0_u8; REQUEST_BYTES];
-    for (index, value) in [1_u64, 0, 2, 5, 0, 100, 90, 80, 95, 0].into_iter().enumerate() {
+    for (index, value) in [1_u64, 0, 2, 5, 0, 100, 90, 80, 95, 0]
+        .into_iter()
+        .enumerate()
+    {
         source[index * 8..(index + 1) * 8].copy_from_slice(&value.to_le_bytes());
     }
     source[80] = 1;
@@ -137,8 +187,18 @@ fn native_reply_admission_rejects_binding_and_accounting_mutations() {
         assert!(admit_reply(&source, &corrupted, written).is_err());
     }
     for (index, value) in [
-        (0, 0_u64), (0, 2), (1, 513), (2, 513), (1, 1),
-        (3, 3), (4, 3), (5, 0), (5, 79), (5, 90), (6, 1), (7, 1),
+        (0, 0_u64),
+        (0, 2),
+        (1, 513),
+        (2, 513),
+        (1, 1),
+        (3, 3),
+        (4, 3),
+        (5, 0),
+        (5, 79),
+        (5, 90),
+        (6, 1),
+        (7, 1),
     ] {
         let mut corrupted = output;
         corrupted[index * 8..(index + 1) * 8].copy_from_slice(&value.to_le_bytes());

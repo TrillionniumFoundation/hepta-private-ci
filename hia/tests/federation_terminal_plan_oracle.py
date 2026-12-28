@@ -54,9 +54,9 @@ def source():
         declarations += "\n" + full[begin:finish] + "\n"
     assert declarations == (ROOT / manifest["declarations_path"]).read_text()
     driver = (HERE / "federation_terminal_plan_oracle_driver.rs").read_text()
-    assert driver.count("// ORIGINAL_TERMINAL_EXPRESSION") == 1
+    assert driver.count("original_terminal_expression!()") == 1
     assert driver.count("// ORIGINAL_ENUM_DECLARATIONS") == 1
-    return driver.replace("// ORIGINAL_TERMINAL_EXPRESSION", expression).replace(
+    return driver.replace("original_terminal_expression!()", expression).replace(
         "// ORIGINAL_ENUM_DECLARATIONS", declarations), manifest
 
 

@@ -17,5 +17,10 @@ pub fn federation_terminal_plan(
     output: &mut [u8],
     workspace: &mut [u8],
 ) -> Result<u32, NativeAbiError> {
-    crate::borrowed::invoke(codex_hia_federation_terminal_plan, source, output, workspace)
+    crate::borrowed::invoke(
+        codex_hia_federation_terminal_plan,
+        source,
+        output,
+        workspace,
+    )
 }

@@ -1,4 +1,6 @@
-use std::io::{self, Read, Write};
+use std::io::Read;
+use std::io::Write;
+use std::io::{self};
 
 // ORIGINAL_ENUM_DECLARATIONS
 
@@ -7,7 +9,9 @@ struct Query {
     maximum_results: u32,
     deadline_unix_ms: u64,
 }
-struct Lease { expires_unix_ms: u64 }
+struct Lease {
+    expires_unix_ms: u64,
+}
 struct Response {
     generation_vector_digest: [u8; 32],
     items: Vec<u64>,
@@ -30,7 +34,9 @@ fn original(raw: &[u8]) -> Vec<u8> {
         maximum_results: u32::try_from(word(raw, 2)).unwrap(),
         deadline_unix_ms: word(raw, 5),
     };
-    let lease = Lease { expires_unix_ms: word(raw, 6) };
+    let lease = Lease {
+        expires_unix_ms: word(raw, 6),
+    };
     let response = Response {
         generation_vector_digest: raw[112..144].try_into().unwrap(),
         items: (0..word(raw, 3)).collect(),
@@ -52,13 +58,17 @@ fn original(raw: &[u8]) -> Vec<u8> {
         authority_expires_unix_ms: word(raw, 8),
     };
     let (items, truncated_items, completeness, validity, expires_unix_ms) =
-        // ORIGINAL_TERMINAL_EXPRESSION
-    ;
+        original_terminal_expression!();
     let mut output = Vec::with_capacity(208);
     for value in [
-        1, u64::try_from(items.len()).unwrap(), u64::try_from(truncated_items).unwrap(),
-        u64::from(completeness_code(completeness)), u64::from(validity_code(validity)),
-        expires_unix_ms, 0, 0,
+        1,
+        u64::try_from(items.len()).unwrap(),
+        u64::try_from(truncated_items).unwrap(),
+        u64::from(completeness_code(completeness)),
+        u64::from(validity_code(validity)),
+        expires_unix_ms,
+        0,
+        0,
     ] {
         output.extend_from_slice(&value.to_le_bytes());
     }

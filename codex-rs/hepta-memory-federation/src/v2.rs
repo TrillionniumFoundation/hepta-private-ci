@@ -759,17 +759,31 @@ where
                     .min(lease.expires_unix_ms)
                     .min(query.deadline_unix_ms)
                     .min(authority_observation.authority_expires_unix_ms);
-                (items, u32::try_from(truncated_items).unwrap_or(u32::MAX),
-                 completeness, validity, expires_unix_ms)
+                (
+                    items,
+                    u32::try_from(truncated_items).unwrap_or(u32::MAX),
+                    completeness,
+                    validity,
+                    expires_unix_ms,
+                )
             };
             #[cfg(feature = "hia-native")]
             let (items, truncated_items, completeness, validity, expires_unix_ms) = {
                 let plan = crate::terminal_plan::terminal_plan(
-                    &query, lease, &response, &authority_observation,
+                    &query,
+                    lease,
+                    &response,
+                    &authority_observation,
                 );
                 let mut items = response.items;
                 items.truncate(plan.retained);
-                (items, plan.truncated, plan.completeness, plan.validity, plan.expires_unix_ms)
+                (
+                    items,
+                    plan.truncated,
+                    plan.completeness,
+                    plan.validity,
+                    plan.expires_unix_ms,
+                )
             };
             FederatedResultV2 {
                 query_id: query.query_id,
