@@ -1,0 +1,10 @@
+{
+  "schema": "hepta.hcsn.parameter-field-qualifier-integration-failure.v1",
+  "exit_code": 1,
+  "error_type": "TypeError",
+  "error_message": "KnowledgeBank.adopt() missing 1 required positional argument: 'expected_generation'",
+  "location": "qualify_graph_edit.py:95 in first qualifier version",
+  "fix": "Use the existing adopt API with expected_generation=bank.generation. No bank API or solver gate modified. Rerun in a fresh output directory under python -O passed.",
+  "solver_modified_to_fix_failure": false,
+  "earlier_checks_completed_before_failure": "27 rational KKT cases and all 162 owner permutations; no qualification pass was emitted."
+}
