@@ -1,0 +1,31 @@
+{
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"\\\"\\\"\\\"One exclusive private ROG staging upload. No scientific execution.\\\"\\\"\\\"\\nimport base64\\nimport hashlib\\nimport io\\nimport json\\nimport os\\nfrom pathlib import Path,PurePosixPath\\nimport stat\\nimport sys\\nimport zipfile\\n\\ndef pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\\ndef main():\\n    os.umask(0o077)\\n    request=json.loads(sys.stdin.read());raw=base64.b64decode(request['payload_base64'],validate=True)\\n    assert pin(raw)==request['identity'] and len(raw)<=1<<20\\n    root=Path('/home/qian-qi/hepta-wsp-e044-safe-margin-v6-20261226')\\n    assert root.parent==Path('/home/qian-qi') and root.parent.is_dir() and not root.parent.is_symlink()\\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\\n        names=archive.namelist();assert len(names)==len(set(names))<=32\\n        manifest=json.loads(archive.read('PAYLOAD_MANIFEST.json'))\\n        assert set(names)==set(manifest['members'])|{'PAYLOAD_MANIFEST.json'}\\n        assert not manifest['science_start_allowed'] and not manifest['execution_authority_included']\\n        data={}\\n        for name in names:\\n            relative=PurePosixPath(name)\\n            assert not relative.is_absolute() and '..' not in relative.parts and '\\\\\\\\' not in name and str(relative)==name\\n            content=archive.read(name);assert len(content)<=4<<20\\n            if name!='PAYLOAD_MANIFEST.json':assert pin(content)==manifest['members'][name]\\n            data[name]=content\\n    root.mkdir(mode=0o700,exist_ok=False)\\n    result={}\\n    for name,content in sorted(data.items()):\\n        target=root/name;target.parent.mkdir(parents=True,exist_ok=True)\\n        fd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\\n        with os.fdopen(fd,'wb') as stream:stream.write(content);stream.flush();os.fsync(stream.fileno())\\n        info=target.stat();assert stat.S_IMODE(info.st_mode)==0o600 and info.st_nlink==1\\n        assert pin(target.read_bytes())==pin(content);result[name]=pin(content)\\n    receipt={'schema':'hepta-v6-exclusive-startup-upload','remote_root':str(root),'payload':pin(raw),\\n        'members':result,'all_read_back_equal':True,'single_link_mode_0600':True,\\n        'science_started':False,'execution_authority_installed':False}\\n    with (root/'UPLOAD_RECEIPT.json').open('x') as stream:json.dump(receipt,stream,sort_keys=True);stream.write('\\\\n')\\n    print(json.dumps(receipt),flush=True)\\n\\nif __name__=='__main__':main()\\n\"\n    ],\n    \"created_unix_ms\": 1798294968000,\n    \"cwd\": null,\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b2bb96c0-d253-30178\",\n    \"idempotency_key\": \"e044-v6-safe-margin-rog-upload-20261226-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b2bb96c0-d253-30178\",\n    \"request_digest\": \"9b9aa44d24393e9c98cd539bd1b7a88f79d7cc62888e24a1f6f05a0a9887f7cf\",\n    \"request_fingerprint\": 11212454873519439516,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b2bb96c0-d253-30178\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b2bb96c0-d253-30178\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "first_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "direct SSH original deadline expired; no automatic retry"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "key": "e044-v6-safe-margin-rog-upload-20261226-r1",
+  "job_id": "1a2b2bb96c0-d253-30178",
+  "authority_dispatched": false,
+  "science_dispatched": false
+}

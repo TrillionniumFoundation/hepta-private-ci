@@ -1,0 +1,49 @@
+{
+  "CPU_seconds": 0.111931735,
+  "complete": true,
+  "detailed_result": {
+    "bytes": 33682,
+    "sha256": "5525bb99eedcd989b198772314dcfc9a09df0becd4ddb5acf25d54a788747b45"
+  },
+  "diagnostics": {
+    "iid": {
+      "eta_display": 1.17625,
+      "quantile_inequality_verified": true,
+      "support_atoms": 248
+    },
+    "ood": {
+      "eta_display": 1.1600000000000001,
+      "quantile_inequality_verified": true,
+      "support_atoms": 130
+    },
+    "pooled": {
+      "eta_display": 1.17625,
+      "quantile_inequality_verified": true,
+      "support_atoms": 364
+    }
+  },
+  "eta_by_cohort": {
+    "iid": "84757744987112737/72057594037927936",
+    "ood": "167173618167992817/144115188075855872",
+    "pooled": "2648679530847273/2251799813685248"
+  },
+  "inference_scope": "Frozen reference thresholds for a later independent sample, not population-optimal thresholds or a quality finding.",
+  "law_used": "learned",
+  "model": {
+    "bytes": 172222,
+    "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+  },
+  "new_model_calls": 0,
+  "new_third_study_data_read": false,
+  "new_worlds": 0,
+  "policy_or_parameters_changed": false,
+  "same_cohort_eta_for_every_third_study_arm_and_evaluation_law": true,
+  "schema": "hepta.wsp.prefresh-baseline-eta-calibration.public.v1",
+  "selection": "smallest exact loss with baseline empirical CDF >= 19/20",
+  "source_file_identity_list_sha256": "0dd86276c60bb9aac57e8378c121ed68a0c8d64d7ef4cd10a0bdae3bdf2ee2e8",
+  "source_pairs": 128,
+  "source_seen_study_namespace": "hepta-wsp-29b5/e6-safe-stop-three-arm-holdout-v1",
+  "source_sha256": "f858ea6e262e2a7c8f9957b1d132b0287126de60fe644c69e4a1a30ff1a5e031",
+  "source_worlds": 256,
+  "wall_seconds": 0.11193099299998721
+}

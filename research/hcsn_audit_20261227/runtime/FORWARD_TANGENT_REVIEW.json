@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.hcsn.forward-tangent.independent-review.v1",
+  "review_date": "2026-12-27",
+  "method": "Independent source/derivation review and read-only receipt/content-identity verification; no scientific rerun",
+  "qualification_path": "tools/hcsn/forward_tangent_edit_20261227/results/final_verified/QUALIFICATION.json",
+  "qualification_sha256": "9f000362d826524d6e42a906be01f2778ee3e7f089e7eb7db1b2fc2e43f2784b",
+  "source_identities": {
+    "forward_tangent_edit_20261227/tangent.py": "901f6210630b159e57daa58476490c9b76f6684b48fa978c066b6485080053eb",
+    "fixed_upper_moving_implicit_edit_20261222/implicit.py": "5424f6244075013306d7f4dfce540582780a2345bff7fe72bc7daa95c9b05f13",
+    "fixed_upper_moving_phase_20261222/moving.py": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+    "fixed_upper_geometry_20261222/geometry.py": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682",
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "forward_tangent_edit_20261227/qualify.py": "2d78c97e5910b68d73dd578c00e5319cdb50e834093fb0eab4e64ca6664e9092",
+    "forward_tangent_edit_20261227/PROTOCOL.json": "b240c44a920bc97f127f68e278accd28fc428983618e5502c6216a067b2080d9",
+    "forward_tangent_edit_20261227/THEORY.md": "5678b27169e5f0152e1b0c383e90d76bb537bd0b941c8d5b489919b42a237166",
+    "forward_tangent_edit_20261227/README.md": "e8e634bb357192185d86de79fa3516096e1b6a13773e537831d5e54810a58d2c"
+  },
+  "source_checks": {
+    "forward_tangent_edit_20261227/tangent.py": true,
+    "fixed_upper_moving_implicit_edit_20261222/implicit.py": true,
+    "fixed_upper_moving_phase_20261222/moving.py": true,
+    "fixed_upper_geometry_20261222/geometry.py": true,
+    "fixed_upper_cost_20261222/fixed_upper.py": true,
+    "forward_tangent_edit_20261227/qualify.py": true,
+    "forward_tangent_edit_20261227/PROTOCOL.json": true,
+    "forward_tangent_edit_20261227/THEORY.md": true,
+    "forward_tangent_edit_20261227/README.md": true
+  },
+  "all_sources_match": true,
+  "qualification_passed": true,
+  "qualification_check_count": 35,
+  "imported_dependency_paths": {
+    "MovingImplicit": "fixed_upper_moving_implicit_edit_20261222/implicit.py",
+    "MovingPhase": "fixed_upper_moving_phase_20261222/moving.py",
+    "MarginRiskGeometry": "fixed_upper_geometry_20261222/geometry.py",
+    "FixedUpperModel": "fixed_upper_cost_20261222/fixed_upper.py"
+  },
+  "reviewed_obligations": [
+    "Actual eliminated implicit equation and analytical A/B match",
+    "Six shared parameters and two fixed external inputs over 64 steps",
+    "Whole-trajectory forward sensitivity, no pullback route",
+    "Same actual SSE used for candidate free-run Armijo admission",
+    "Fixed-input retained action nullspace with separately measured free replay",
+    "Stateless return and unchanged weights on rejection",
+    "Successful-step root scope and independent step/cell-work ledger"
+  ],
+  "closed_findings": [
+    {
+      "finding": "Problem array replacements could retain stale task identity",
+      "fix": "data_identity covers and recomputes all five numerical arrays",
+      "verified_checks": [
+        "reject_replaced_goals_stale_identity",
+        "reject_replaced_inputs_stale_identity",
+        "reject_replaced_initial_stale_identity",
+        "reject_replaced_retained_stale_identity"
+      ]
+    },
+    {
+      "finding": "Unused coordinates could bypass local finite validation",
+      "fix": "Full operator.state(after) and checked(raw,(2,)) at local Jacobian entry",
+      "verified_checks": [
+        "reject_nonfinite_unused_state_coordinate",
+        "reject_nonfinite_unused_raw_coordinate"
+      ]
+    },
+    {
+      "finding": "Modified Trace loss or predictions could alter the baseline without changing task/source/theta",
+      "fix": "Complete numerical content digest checked at update entry; wrong-derivative negative control built through forward with temporary faulty observation Jacobian",
+      "verified_checks": [
+        "reject_modified_trace_loss",
+        "reject_modified_trace_predictions",
+        "reject_modified_trace_jacobian"
+      ]
+    },
+    {
+      "finding": "Root count needed to distinguish successful and failed steps",
+      "fix": "Successful-step equation evaluations named explicitly; failed internal counts unknown when present",
+      "verified_checks": [
+        "independent_step_ledger_matches",
+        "no_unmetered_failed_step_roots"
+      ]
+    }
+  ],
+  "actual": {
+    "loss_before": 4.115007700996051,
+    "loss_after": 0.6296927975435112,
+    "accepted_updates": 8,
+    "initial_theta": [
+      [
+        0.12,
+        -0.08
+      ],
+      [
+        -0.05,
+        0.06
+      ],
+      [
+        0.86,
+        0.0
+      ]
+    ],
+    "final_theta": [
+      [
+        -0.5342713021694965,
+        -3.223854004547786
+      ],
+      [
+        0.06019262720640999,
+        0.11578503895731883
+      ],
+      [
+        0.86,
+        0.0
+      ]
+    ],
+    "retained_state_drift": 0.0,
+    "minimum_root_slope": 0.9756295769110989,
+    "maximum_root_residual": 5.551115123125783e-17
+  },
+  "finite_difference_scaled_errors": {
+    "weights": 6.946243072707987e-11,
+    "initial": 1.2495222157533072e-10
+  },
+  "work": {
+    "model_setup": {
+      "cost_inverse_calls": 4,
+      "cost_excess_evaluations": 48
+    },
+    "training_totals": {
+      "rollouts": 17,
+      "step_calls": 1088,
+      "completed_steps": 1088,
+      "failed_steps": 0,
+      "successful_step_root_evaluations": 12683,
+      "tangent_steps": 512,
+      "tangent_columns": 3072,
+      "local_jacobians": 512,
+      "svd_calls": 16,
+      "least_squares_solves": 8
+    },
+    "total": {
+      "rollouts": 31,
+      "step_calls": 1888,
+      "completed_steps": 1888,
+      "failed_steps": 0,
+      "successful_step_root_evaluations": 21982,
+      "tangent_steps": 768,
+      "tangent_columns": 4480,
+      "local_jacobians": 768,
+      "svd_calls": 20,
+      "least_squares_solves": 10
+    },
+    "independent_meter": {
+      "step_calls": 1888,
+      "completed_steps": 1888,
+      "successful_step_root_evaluations": 21982,
+      "pullback_calls": 0
+    },
+    "root_accounting": {
+      "successful_step_root_evaluations": 21982,
+      "failed_step_calls": 0,
+      "total_step_root_count_complete": true,
+      "unknown_failed_step_root_evaluations": 0
+    }
+  },
+  "retained_earlier_evidence": {
+    "path": "tools/hcsn/forward_tangent_edit_20261227/results/local/QUALIFICATION.json",
+    "checks": 26,
+    "status": "Pre-fix 26-check receipt retained, not the final source-bound qualification",
+    "trajectory_npz_same_bytes": true,
+    "trajectory_sha256": "25626200b691f8cce1f8aa4f4cb5e8385322ec85c1687abf923098f6a3c6bafa"
+  },
+  "limitations": [
+    "Content consistency is not authentication against forged Python objects",
+    "Fixed-input action retention is not arbitrary-state retention",
+    "Stateless suggestion is not persistent atomic adoption",
+    "No speed or generalization result follows from this training qualification"
+  ],
+  "fixed_upper_formula_review": {
+    "closed_form_expressions_match_implementation": true,
+    "boundary_scope": "Actual relaxed b uses compatible K(b); external K selects target boundary; no claim of a full nonstationary optimum under the same fixed external K",
+    "extensions": "Both Call and Risk use endpoint extensions outside the active spatial interval"
+  }
+}

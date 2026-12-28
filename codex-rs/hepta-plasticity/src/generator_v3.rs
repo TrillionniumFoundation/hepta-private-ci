@@ -522,6 +522,12 @@ fn canonicalize_profile(
     profile: &mut ParameterGeneratorProfileV3,
 ) -> Result<(), ParameterGeneratorErrorV3> {
     let mutation_policy = VerifiedParameterMutationPolicyV1::new(&profile.mutation_policy)?;
+    if profile.mutation_policy.selected_artifact_digest != profile.selected_artifact_digest {
+        return Err(ParameterMutationPolicyErrorV1::ArtifactMismatch.into());
+    }
+    if profile.mutation_policy.window != profile.window {
+        return Err(ParameterMutationPolicyErrorV1::WindowMismatch.into());
+    }
     profile
         .norm_layers
         .sort_by(|left, right| left.layer_id.cmp(&right.layer_id));
@@ -760,6 +766,10 @@ fn push_len(bytes: &mut Vec<u8>, value: usize) -> Result<(), ParameterGeneratorE
     bytes.extend_from_slice(&value.to_be_bytes());
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "generator_v3_context_tests.rs"]
+mod context_tests;
 
 #[cfg(test)]
 mod tests {

@@ -1,0 +1,129 @@
+{
+  "apply_after_predecessor_sha256": "3bbfb27ed2617242f9e89b468f1a9a12e11c1aeaa1c533067aa2117dd9e0781c",
+  "files": {
+    "codex-rs/hepta-agentd/src/intelligence_ingress.rs": {
+      "bytes": 6484,
+      "sha256": "ae5cf02533448cc5e3e4f49094bdf2f91acdd4f7595b5ed5a6caa9cb73bdbf5b"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_invocation_budget.rs": {
+      "bytes": 8106,
+      "sha256": "84aab2cfd5321e5724cc19ad1f693c657111ccb5ca394c95c841852debd8a4ce"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_invocation_budget_tests.rs": {
+      "bytes": 7333,
+      "sha256": "404cd11f4d9daffa59d7cd306464e47ddcb932fb56aad2dbeb65536702a4445d"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_product.rs": {
+      "bytes": 29185,
+      "sha256": "1740eef72a5b8c1b0d0be5873f6f47a90b29aa39b07e13fb41eb73e71d3206c5"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_product_runner.rs": {
+      "bytes": 19967,
+      "sha256": "d5f84954fa880b4d6b0524ce31ecd8879b608e7eccbeed1355cc738391d0faff"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_product_tests.rs": {
+      "bytes": 46306,
+      "sha256": "cb088277c68935e0e0669bd16bc9d923a7e481d720fcd7bf792e86a28d4c22fc"
+    },
+    "codex-rs/hepta-agentd/src/intelligence_published_fixture_tests.rs": {
+      "bytes": 3963,
+      "sha256": "2d06c140ffd4bdd5669889872107d1a87134e3754540d1d72df82c3611a7df4a"
+    },
+    "codex-rs/hepta-agentd/src/intuition_policy_admission_tests.rs": {
+      "bytes": 7760,
+      "sha256": "f95600df2e2547891642dd166c5ad0da67d9cd3ec2ac9d315479513b1c18c697"
+    },
+    "codex-rs/hepta-agentd/src/objective_admission_deadline_tests.rs": {
+      "bytes": 6725,
+      "sha256": "357a94b25960574d6befd9b68dab366ca9966106f8df0cfa6ef4a30fee721160"
+    },
+    "codex-rs/hepta-agentd/src/objective_admission_policy_test_support.rs": {
+      "bytes": 11825,
+      "sha256": "d337b6c19d3d302be59a7e4daaea73b9b70440a9a38be51fa8e327f8724bc27b"
+    },
+    "codex-rs/hepta-agentd/src/objective_canonical_input.rs": {
+      "bytes": 9160,
+      "sha256": "ca1be37522f0e03eec61961b7df9f5d685fc0de1cdf13693c77fa51e0855ac1f"
+    },
+    "codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs": {
+      "bytes": 14315,
+      "sha256": "470d8bd972ef50e597cf93c87c2188c81da78293ed292395110dedf0046c6072"
+    },
+    "codex-rs/hepta-agentd/src/objective_deadline.rs": {
+      "bytes": 1617,
+      "sha256": "4425d0a90de3707480d4c1bb209f0e3424596db863b4d7919bb6b198f2100785"
+    },
+    "codex-rs/hepta-agentd/src/objective_provider_budget_tests.rs": {
+      "bytes": 4800,
+      "sha256": "0d2ba35dd858631a2085675ee4889f2149bb34401e222d4ba59c60801beea883"
+    },
+    "codex-rs/hepta-agentd/src/state.rs": {
+      "bytes": 36112,
+      "sha256": "713370e2bbbc68f99e0bbcd04d89851286600c9dba71e768a3bfb8a4e37e11f9"
+    },
+    "codex-rs/hepta-agentd/src/state_canonical_admission.rs": {
+      "bytes": 6361,
+      "sha256": "446cc713644b8da300645bdc9ad61afe6e851bff1dfca2146660e5812d929ae9"
+    },
+    "codex-rs/hepta-agentd/src/state_canonical_admission_test_support.rs": {
+      "bytes": 2226,
+      "sha256": "fcf313d16e4d3b7691d1446c3ccd945040c7a32e17dc1ad66b9d4fd8c66c923b"
+    }
+  },
+  "frozen_core_identity": {
+    "bytes": 5015,
+    "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-validation/SOURCE_IDENTITY_V4_CORE.json",
+    "sha256": "f22f5079fa2901fb78b6e9587cf1175d3f0ce4b1a9f048dde50332e33ef2c31d"
+  },
+  "lock_increment_identity": {
+    "bytes": 6926,
+    "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-validation/SOURCE_IDENTITY_V4_LOCK.json",
+    "sha256": "213451dfc2ce3acca7940036ed8f56239e2a169e776beabbead18396fd4034cf"
+  },
+  "patch": {
+    "bytes": 89255,
+    "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-validation/provider-budget-v4-combined-from-3bb.patch",
+    "sha256": "e324ecbbbcdaa1f858e8b51f4fbd0e60a731394cef589da0d01b4f2afb71c7e0"
+  },
+  "repository_base": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "required_tests": [
+    "published_budget_caps_both_signed_limits_and_never_restarts_elapsed_time",
+    "inherited_budget_reaches_real_owner_checks_without_a_second_permit",
+    "timed_out_and_dropped_invocation_workers_hold_all_slots_until_actual_completion",
+    "expired_completed_work_and_panicking_work_cannot_return_prepared_success",
+    "pending_owner_wait_rechecks_deadline_when_completion_and_timer_are_both_ready",
+    "signed_objective_provider_timeout_retains_publication_without_admitting_late_work",
+    "canonical_runner_uses_the_durable_running_generation_and_fence",
+    "intuition_policy_admission_each_downstream_failure_keeps_the_original_receipt",
+    "authbus_dispatch::tests::objective_input_tests::canonical_input::admission_deadline::real_ready_admission_waiting_for_runs_lock_rejects_expiry_and_retains_policy_receipt"
+  ],
+  "root_core_source_review": {
+    "bytes": 2034,
+    "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-validation/ROOT_SOURCE_REVIEW.json",
+    "sha256": "9f14836487ad36db51e3c2e3939c64f1352c8c678b3652a1e45452a33461a09c"
+  },
+  "schema": "hepta.provider-budget.v4-combined-candidate.v1",
+  "source": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock",
+  "source_archive": {
+    "bytes": 43254,
+    "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-validation/provider-budget-v4-combined-source.tar.gz",
+    "sha256": "83606f7aca9b0f95ab1944ae9d46350e1092405db3d68ef81e12fa5e03392f23"
+  },
+  "validation": {
+    "cached_combined_forward_check_exit": 0,
+    "cached_combined_reverse_check_exit": 0,
+    "cached_patch_forward_check_exit": 0,
+    "cached_patch_reverse_check_exit": 0,
+    "clippy_executed": false,
+    "combined_index_matches_each_actual_source_file": true,
+    "git_diff_check_exit": 0,
+    "increment_and_combined_trees_equal": true,
+    "independent_lock_source_review": "pending",
+    "just_fmt_executed": false,
+    "mutation_executed": false,
+    "original_core_files_unchanged": true,
+    "root_core_source_review_unchanged": true,
+    "rust_compile_executed": false,
+    "rust_tests_executed": false
+  }
+}

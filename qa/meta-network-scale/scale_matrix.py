@@ -139,15 +139,12 @@ def build_plan() -> dict[str, Any]:
 
 def _finite_number(value: Any) -> bool:
     """Return whether a JSON number is finite without coercion crashes."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
-        return False
-    try:
-        return math.isfinite(value)
-    except (OverflowError, ValueError):
-        return False
+    if type(value) is int:
+        return True
+    return type(value) is float and math.isfinite(value)
 
 
-def validate_result(result: dict[str, Any]) -> list[str]:
+def validate_result(result: Any) -> list[str]:
     if not isinstance(result, dict):
         return ["result must be an object"]
     errors: list[str] = []
@@ -246,10 +243,17 @@ def validate_result(result: dict[str, Any]) -> list[str]:
             "starvation_count",
             "cache_invalidation_count",
         ):
-            if key in metrics and type(metrics[key]) is not int:
+            if (
+                _finite_number(metrics.get(key))
+                and metrics[key] >= 0
+                and type(metrics[key]) is not int
+            ):
                 errors.append(f"metrics.{key} must be an integer count")
         percentiles = ("p50_ms", "p95_ms", "p99_ms")
-        if all(_finite_number(metrics.get(key)) for key in percentiles):
+        if all(
+            _finite_number(metrics.get(key)) and metrics[key] >= 0
+            for key in percentiles
+        ):
             if not (metrics["p50_ms"] <= metrics["p95_ms"] <= metrics["p99_ms"]):
                 errors.append(
                     "metrics latency percentiles must satisfy p50 <= p95 <= p99"
@@ -433,7 +437,7 @@ def main(argv: list[str]) -> int:
             parse_constant=_reject_non_finite_json_constant,
         )
     except (ValueError, UnicodeError, RecursionError) as exc:
-        print(f"invalid qualification JSON: {exc}", file=sys.stderr)
+        print(f"invalid JSON: {exc}", file=sys.stderr)
         return 1
     errors = (
         validate_matrix(result)

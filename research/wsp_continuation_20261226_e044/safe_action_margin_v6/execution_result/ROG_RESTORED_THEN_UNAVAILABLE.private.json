@@ -1,0 +1,111 @@
+{
+  "schema": "hepta-v6-rog-environment-readonly-evidence",
+  "original_discovery": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import os,json,sys\\nfrom pathlib import Path\\nbase=Path('/home/qian-qi')\\nskip={'.git','.cache','.ssh','.config','node_modules','site-packages','__pycache__','.cargo','.rustup'}\\nroots=[base,Path('/opt/venvs'),Path('/opt/conda/envs')]\\nstack=[(p,0) for p in roots if p.is_dir()];found=[];seen=0\\nwhile stack and seen<4096:\\n p,d=stack.pop();seen+=1\\n if (p/'pyvenv.cfg').is_file() and (p/'bin/python').is_file():\\n  found.append({'path':str(p/'bin/python'),'realpath':str((p/'bin/python').resolve())});continue\\n if d>=3:continue\\n try:\\n  entries=list(os.scandir(p))\\n except (PermissionError,FileNotFoundError):continue\\n for e in entries:\\n  if e.name in skip or not e.is_dir(follow_symlinks=False):continue\\n  if d==0 and e.name.startswith('.') and e.name not in ('.venv','.venvs','.virtualenvs'):continue\\n  stack.append((Path(e.path),d+1))\\nprint(json.dumps({'schema':'hepta-v6-readonly-python-discovery','system_executable':sys.executable,'system_version':sys.version,'venvs':sorted(found,key=lambda x:x['path']),'directories_examined':seen,'truncated':bool(stack),'new_model_reads':0,'new_worlds':0,'fits':0}))\\n\"\n    ],\n    \"created_unix_ms\": 1798292863331,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b29b7963-d253-2fd4f\",\n    \"idempotency_key\": \"e044-v6-rog-python-discovery-20261226-r1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b29b7963-d253-2fd4f\",\n    \"request_digest\": \"a6b09741c85f1d5222232dbf31a522ec1be4fd00ad5a22d6eda7b1ae70e1d234\",\n    \"request_fingerprint\": 12011266514987457874,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b29b7963-d253-2fd4f\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2b29b7963-d253-2fd4f\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "recovered_original_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"job_id\": \"1a2b29b7963-d253-2fd4f\",\n  \"reason\": \"frozen supervisor binding unavailable\",\n  \"state\": \"owner_unknown\",\n  \"status_authoritative\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "recovered_original_read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b29b7963-d253-2fd4f\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "system_preflight_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "-c",
+      "import os,resource,signal,time,sys,json,platform,zlib,importlib\nfor k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):os.environ[k]='1'\nresource.setrlimit(resource.RLIMIT_CPU,(45,46));resource.setrlimit(resource.RLIMIT_AS,(1<<30,1<<30));resource.setrlimit(resource.RLIMIT_FSIZE,(4<<20,4<<20))\nos.sched_setaffinity(0,{min(os.sched_getaffinity(0))});os.nice(max(0,15-os.getpriority(os.PRIO_PROCESS,0)));signal.alarm(60)\nstart=time.process_time();mods={};errors={}\nfor name in ('numpy','scipy','scipy.linalg','threadpoolctl'):\n try:mods[name]=importlib.import_module(name)\n except Exception as e:errors[name]=type(e).__name__+': '+str(e)\npools=mods['threadpoolctl'].threadpool_info() if 'threadpoolctl' in mods else []\nrecord={'schema':'hepta-v6-rog-existing-venv-preflight','executable':sys.executable,'python':platform.python_version(),'prefix':sys.prefix,'base_prefix':sys.base_prefix,'versions':{n:getattr(m,'__version__',None) for n,m in mods.items()},'paths':{n:getattr(m,'__file__',None) for n,m in mods.items()},'errors':errors,'ready':not errors and all(x['num_threads']==1 for x in pools),'threadpools':pools,'zlib':zlib.ZLIB_RUNTIME_VERSION,'CPU_limit':resource.getrlimit(resource.RLIMIT_CPU),'AS_limit':resource.getrlimit(resource.RLIMIT_AS),'FSIZE_limit':resource.getrlimit(resource.RLIMIT_FSIZE),'affinity':sorted(os.sched_getaffinity(0)),'nice':os.getpriority(os.PRIO_PROCESS,0),'CPU_seconds':time.process_time()-start,'peak_RSS_KiB':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'model_reads':0,'worlds':0,'fits':0,'installed_packages':False}\nprint(json.dumps(record),flush=True);signal.alarm(0)\n"
+    ],
+    "cwd": "/home/qian-qi",
+    "idempotency_key": "e044-v6-rog-system-python-preflight-20261226-r1",
+    "timeout_seconds": 65,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "system_preflight_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import os,resource,signal,time,sys,json,platform,zlib,importlib\\nfor k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):os.environ[k]='1'\\nresource.setrlimit(resource.RLIMIT_CPU,(45,46));resource.setrlimit(resource.RLIMIT_AS,(1<<30,1<<30));resource.setrlimit(resource.RLIMIT_FSIZE,(4<<20,4<<20))\\nos.sched_setaffinity(0,{min(os.sched_getaffinity(0))});os.nice(max(0,15-os.getpriority(os.PRIO_PROCESS,0)));signal.alarm(60)\\nstart=time.process_time();mods={};errors={}\\nfor name in ('numpy','scipy','scipy.linalg','threadpoolctl'):\\n try:mods[name]=importlib.import_module(name)\\n except Exception as e:errors[name]=type(e).__name__+': '+str(e)\\npools=mods['threadpoolctl'].threadpool_info() if 'threadpoolctl' in mods else []\\nrecord={'schema':'hepta-v6-rog-existing-venv-preflight','executable':sys.executable,'python':platform.python_version(),'prefix':sys.prefix,'base_prefix':sys.base_prefix,'versions':{n:getattr(m,'__version__',None) for n,m in mods.items()},'paths':{n:getattr(m,'__file__',None) for n,m in mods.items()},'errors':errors,'ready':not errors and all(x['num_threads']==1 for x in pools),'threadpools':pools,'zlib':zlib.ZLIB_RUNTIME_VERSION,'CPU_limit':resource.getrlimit(resource.RLIMIT_CPU),'AS_limit':resource.getrlimit(resource.RLIMIT_AS),'FSIZE_limit':resource.getrlimit(resource.RLIMIT_FSIZE),'affinity':sorted(os.sched_getaffinity(0)),'nice':os.getpriority(os.PRIO_PROCESS,0),'CPU_seconds':time.process_time()-start,'peak_RSS_KiB':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'model_reads':0,'worlds':0,'fits':0,'installed_packages':False}\\nprint(json.dumps(record),flush=True);signal.alarm(0)\\n\"\n    ],\n    \"created_unix_ms\": 1798293885322,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b2ab118a-d253-2ff28\",\n    \"idempotency_key\": \"e044-v6-rog-system-python-preflight-20261226-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b2ab118a-d253-2ff28\",\n    \"request_digest\": \"f003ee58cb8167d03853e637bba2b82768736031c90f89543e7a0943fbd29bf8\",\n    \"request_fingerprint\": 17294929059171624912,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b2ab118a-d253-2ff28\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b2ab118a-d253-2ff28\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "system_preflight_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798293886215,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b2ab118a-d253-2ff28\",\n  \"launch_nonce\": \"4672c00f42f241e321643d381d21a1f8\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 811,\n      \"stored\": 811\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "system_preflight_read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b2ab118a-d253-2ff28\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22736368656d61223a202268657074612d76362d726f672d6578697374696e672d76656e762d707265666c69676874222c202265786563757461626c65223a20222f7573722f62696e2f707974686f6e33222c2022707974686f6e223a2022332e31342e34222c2022707265666978223a20222f757372222c2022626173655f707265666978223a20222f757372222c202276657273696f6e73223a207b226e756d7079223a2022322e332e35222c20227363697079223a2022312e31362e33222c202273636970792e6c696e616c67223a206e756c6c7d2c20227061746873223a207b226e756d7079223a20222f7573722f6c69622f707974686f6e332f646973742d7061636b616765732f6e756d70792f5f5f696e69745f5f2e7079222c20227363697079223a20222f7573722f6c69622f707974686f6e332f646973742d7061636b616765732f73636970792f5f5f696e69745f5f2e7079222c202273636970792e6c696e616c67223a20222f7573722f6c69622f707974686f6e332f646973742d7061636b616765732f73636970792f6c696e616c672f5f5f696e69745f5f2e7079227d2c20226572726f7273223a207b22746872656164706f6f6c63746c223a20224d6f64756c654e6f74466f756e644572726f723a204e6f206d6f64756c65206e616d65642027746872656164706f6f6c63746c27227d2c20227265616479223a2066616c73652c2022746872656164706f6f6c73223a205b5d2c20227a6c6962223a2022312e332e31222c20224350555f6c696d6974223a205b34352c2034365d2c202241535f6c696d6974223a205b313037333734313832342c20313037333734313832345d2c20224653495a455f6c696d6974223a205b343139343330342c20343139343330345d2c2022616666696e697479223a205b305d2c20226e696365223a2031352c20224350555f7365636f6e6473223a20302e3134313136303636312c20227065616b5f5253535f4b6942223a2035353830342c20226d6f64656c5f7265616473223a20302c2022776f726c6473223a20302c202266697473223a20302c2022696e7374616c6c65645f7061636b61676573223a2066616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 811,\n    \"offset\": 0,\n    \"size\": 811,\n    \"text\": \"{\\\"schema\\\": \\\"hepta-v6-rog-existing-venv-preflight\\\", \\\"executable\\\": \\\"/usr/bin/python3\\\", \\\"python\\\": \\\"3.14.4\\\", \\\"prefix\\\": \\\"/usr\\\", \\\"base_prefix\\\": \\\"/usr\\\", \\\"versions\\\": {\\\"numpy\\\": \\\"2.3.5\\\", \\\"scipy\\\": \\\"1.16.3\\\", \\\"scipy.linalg\\\": null}, \\\"paths\\\": {\\\"numpy\\\": \\\"/usr/lib/python3/dist-packages/numpy/__init__.py\\\", \\\"scipy\\\": \\\"/usr/lib/python3/dist-packages/scipy/__init__.py\\\", \\\"scipy.linalg\\\": \\\"/usr/lib/python3/dist-packages/scipy/linalg/__init__.py\\\"}, \\\"errors\\\": {\\\"threadpoolctl\\\": \\\"ModuleNotFoundError: No module named 'threadpoolctl'\\\"}, \\\"ready\\\": false, \\\"threadpools\\\": [], \\\"zlib\\\": \\\"1.3.1\\\", \\\"CPU_limit\\\": [45, 46], \\\"AS_limit\\\": [1073741824, 1073741824], \\\"FSIZE_limit\\\": [4194304, 4194304], \\\"affinity\\\": [0], \\\"nice\\\": 15, \\\"CPU_seconds\\\": 0.141160661, \\\"peak_RSS_KiB\\\": 55804, \\\"model_reads\\\": 0, \\\"worlds\\\": 0, \\\"fits\\\": 0, \\\"installed_packages\\\": false}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "latest_health": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"authenticated\": false,\n  \"diagnostics_redacted\": true,\n  \"host\": \"rog\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"linux\",\n  \"reachable\": false,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 2305.701041,\n  \"status\": \"ssh_failed\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "science_starts": 0
+}

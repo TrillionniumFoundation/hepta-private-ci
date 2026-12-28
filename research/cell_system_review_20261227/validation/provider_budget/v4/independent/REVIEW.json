@@ -1,0 +1,215 @@
+{
+  "schema": "hepta.cell.lock-peer-source-review.v1",
+  "reviewer": "/root/lock_peer_review",
+  "reviewed_at_utc": "2026-12-27T14:45:42.743487+00:00",
+  "candidate": {
+    "patch": {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-validation/provider-budget-v4-lock-regression.patch",
+      "bytes": 47668,
+      "sha256": "5b1591416115d46f857ffbcffb2f3ec56808774ac47e9d708faa08e766c6b97c"
+    },
+    "source_identity": {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-validation/SOURCE_IDENTITY_V4_LOCK.json",
+      "bytes": 6926,
+      "sha256": "213451dfc2ce3acca7940036ed8f56239e2a169e776beabbead18396fd4034cf"
+    },
+    "local_synthetic_head": "8427ba88565eae2e3f49c8627897ee9d9caa8e9f",
+    "frozen_core_patch_sha256": "7f05b5fa6a9837eff34b074c3b45e82033fc7b633e908c788ae1df5cdd1b5a45"
+  },
+  "decision": "no_blocking_new_source_issue_found_in_reviewed_scope",
+  "blocking_findings": [],
+  "observations": [
+    {
+      "id": "production-extraction",
+      "finding": "Independent byte reconstruction verifies unchanged 5517-byte production body, entire state.rs after reversal, and cfg(test)-only product reexports.",
+      "verified": true
+    },
+    {
+      "id": "existing-fixture-defaults",
+      "finding": "The original seven-owner fixture body is byte-identical after substituting the preserved original default bindings.",
+      "verified": true
+    },
+    {
+      "id": "real-ready",
+      "finding": "The fixture validates a real signed published RunStart, binds its inputs into existing real owner implementations, and obtains Ready through prepare_published_for_run_start with real signed evaluator trust. Prepared is not fabricated."
+    },
+    {
+      "id": "real-policy",
+      "finding": "Distinct synthetic credentials traverse existing qualification and Decision verification. The durable commit happens in the production admission method, and the later full receipt is cloned from that acknowledged commit."
+    },
+    {
+      "id": "lock-observation",
+      "finding": "cfg(test) observer sees the actual runs mutex via try_lock WouldBlock without modifying admission. The held guard is released after the original monotonic deadline, and exact post-lock timeout and full receipt equality are asserted."
+    },
+    {
+      "id": "error-scope",
+      "finding": "All fallible operations after authenticate/commit remain within the original result conversion; no new early-return path discards the acknowledged receipt."
+    },
+    {
+      "id": "test-lifecycle",
+      "finding": "Owned spawn_blocking inputs avoid borrowed stack lifetimes; original mutex guard releases on unwind. The observer uses a nonblocking lock probe, not a second blocking lock acquisition under its slot mutex. Clock is real."
+    },
+    {
+      "id": "server-cancel",
+      "finding": "The existing Control server cancellation returns from the listener and its Drop removes the socket; it does not change Agentd lifecycle/readiness."
+    }
+  ],
+  "coverage_limits": [
+    "Rust compilation, tests, Clippy, fmt, Bazel, and mutation checks were not executed.",
+    "The regression joins actual publication and separately prepared Ready at the same production post-preparation admission method. It does not install an ordinary production provider or prove complete request-to-learning integration.",
+    "Keys, credentials, model inputs, and evaluation values are fixture data, not independent external evaluation or production evidence.",
+    "WouldBlock establishes real contention at the observation point, not the exact duration spent blocked inside the OS mutex after scheduling.",
+    "A sufficiently slow environment can consume the 10-second preparation budget during setup; that must remain an explicit test failure.",
+    "No hard realtime, forced termination of running blocking tasks, atomic concurrent revocation, or rollback after a successful start followed by attachment failure is established."
+  ],
+  "mandatory_next_gate": {
+    "runner": "repository standard just test for codex-hepta-agentd on exact frozen base + prerequisite + v4 combined candidate",
+    "required_regression": "authbus_dispatch::tests::objective_input_tests::canonical_input::admission_deadline::real_ready_admission_waiting_for_runs_lock_rejects_expiry_and_retains_policy_receipt",
+    "retain_full_output_and_junit": true,
+    "compilation_and_tests_must_not_be_inferred_from_this_review": true
+  },
+  "reviewed_dependencies": [
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/state.rs",
+      "bytes": 36112,
+      "sha256": "713370e2bbbc68f99e0bbcd04d89851286600c9dba71e768a3bfb8a4e37e11f9",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/state_canonical_admission.rs",
+      "bytes": 6361,
+      "sha256": "446cc713644b8da300645bdc9ad61afe6e851bff1dfca2146660e5812d929ae9",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/state_canonical_admission_test_support.rs",
+      "bytes": 2226,
+      "sha256": "fcf313d16e4d3b7691d1446c3ccd945040c7a32e17dc1ad66b9d4fd8c66c923b",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/objective_admission_deadline_tests.rs",
+      "bytes": 6725,
+      "sha256": "357a94b25960574d6befd9b68dab366ca9966106f8df0cfa6ef4a30fee721160",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/objective_admission_policy_test_support.rs",
+      "bytes": 11825,
+      "sha256": "d337b6c19d3d302be59a7e4daaea73b9b70440a9a38be51fa8e327f8724bc27b",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs",
+      "bytes": 14315,
+      "sha256": "470d8bd972ef50e597cf93c87c2188c81da78293ed292395110dedf0046c6072",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/objective_input_tests.rs",
+      "bytes": 17086,
+      "sha256": "3bfc54828d1cf7fbe6ad16dbf508679bdd1770e2ac7be64397ddc7abd997969d",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "bytes": 29185,
+      "sha256": "1740eef72a5b8c1b0d0be5873f6f47a90b29aa39b07e13fb41eb73e71d3206c5",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+      "bytes": 46306,
+      "sha256": "cb088277c68935e0e0669bd16bc9d923a7e481d720fcd7bf792e86a28d4c22fc",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/intelligence_published_fixture_tests.rs",
+      "bytes": 3963,
+      "sha256": "2d06c140ffd4bdd5669889872107d1a87134e3754540d1d72df82c3611a7df4a",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+      "bytes": 19967,
+      "sha256": "d5f84954fa880b4d6b0524ce31ecd8879b608e7eccbeed1355cc738391d0faff",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/intelligence_invocation_budget.rs",
+      "bytes": 8106,
+      "sha256": "84aab2cfd5321e5724cc19ad1f693c657111ccb5ca394c95c841852debd8a4ce",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+      "bytes": 6484,
+      "sha256": "ae5cf02533448cc5e3e4f49094bdf2f91acdd4f7595b5ed5a6caa9cb73bdbf5b",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/intelligence_evaluation_tests.rs",
+      "bytes": 14522,
+      "sha256": "9406f1b902eb917676230c2503742b91209a05cd69dab9898f8541bcfc9865c7",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "bytes": 45847,
+      "sha256": "cbe97ed31ecf6a3d9da72f8c0903b9bb4793f3683cae7e6dccfa114cad1c57c7",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/intuition_policy_serving.rs",
+      "bytes": 19953,
+      "sha256": "048dcca9a968ad63643306def95ad1fc6ddfe991e149d18dd92388402f7bcf80",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/intuition_policy_service.rs",
+      "bytes": 7513,
+      "sha256": "f58f21f753d2ba916f45d9a41d59e4b125a15032770da6e333d906597db817a2",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/intuition_policy_admission.rs",
+      "bytes": 6857,
+      "sha256": "3eb45c25d013e6e2c25ba4f68386bf1268ec9a75c1deed29602c74b4641a1a5e",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/control.rs",
+      "bytes": 10141,
+      "sha256": "cac1d5b5436e9bc2b2755d234c1baac288b96f15d284d2a8ffc4cf84366b0cfe",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    },
+    {
+      "path": "/workspace/scratch/222d543d0b06/provider-budget-v4-lock/codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs",
+      "bytes": 17381,
+      "sha256": "5ddeb55b0e17bbced6531ba4f46e421e7d2784065a54ed730bee194d59347462",
+      "read_scope": "changed implementation in full and relevant dependency definitions/call sites"
+    }
+  ],
+  "source_checks": {
+    "path": "/workspace/scratch/222d543d0b06/lock-peer-review/SOURCE_CHECKS.json",
+    "bytes": 3400,
+    "sha256": "9a6bd1185039fe5e7f3dd70e086c0b1705b48dee4b6dff7aac5efb04279e1bdb"
+  },
+  "source_verifier": {
+    "path": "/workspace/scratch/222d543d0b06/lock-peer-review/verify_source_identity.py",
+    "bytes": 6256,
+    "sha256": "fc35865baa008d1fac71c4a67ece03aac07489edad58422972224aa7dc51d55b"
+  },
+  "chinese_report": {
+    "path": "/workspace/scratch/222d543d0b06/lock-peer-review/REVIEW.zh-CN.md",
+    "bytes": 4628,
+    "sha256": "09b11199c81857c91d64bdb470ad04c0732c206ff28404515f02baa7d290459b"
+  },
+  "validation": {
+    "source_identity_verifier_exit_code": 0,
+    "rust_commands_run": 0,
+    "rust_test_pass_claim": false,
+    "candidate_files_modified": 0,
+    "network_calls": 0
+  }
+}

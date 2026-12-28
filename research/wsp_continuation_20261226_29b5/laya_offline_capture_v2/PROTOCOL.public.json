@@ -1,0 +1,52 @@
+{
+  "ACT_profile": "Frozen eval/no_grad with historical pair order; historical gradient-enabled dispatch identity is not claimed.",
+  "CPU_preflight_seconds": 0.09158195499999999,
+  "actual_GPU_calls": 0,
+  "actual_Torch_imports": 0,
+  "actual_base_payload_reads": 0,
+  "actual_global_lease_acquisitions": 0,
+  "actual_latest_preflight": {
+    "bytes": 2011,
+    "sha256": "2e1a87ce7c299579a3b3dfadb5a5931469832260daa68d3035d09dce43f20713"
+  },
+  "actual_new_model_calls": 0,
+  "actual_reasons": [
+    "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+    "HOST_FULL_MEMORY_PSI_PRESSURE"
+  ],
+  "all_previous_scripts_and_refusals_preserved": true,
+  "execution_caps": {
+    "CPUQuota_max_percent": 150,
+    "cgroup_MemoryMax_max_bytes": 6442450944,
+    "worker_timeout_seconds": 600
+  },
+  "full_model_calls_if_admitted": 104,
+  "historical_PRICE_word_replay": "all 64 vectors x 7 words; no tolerance relaxation",
+  "latest_observation_at_ms": 1798350364090,
+  "new_candidate_future_calendar": "Original production rule unchanged; not applicable to this no-new-candidate/no-trial offline request.",
+  "parent_ACT_A": "Reconstructed wrapper initialization, not observed historical bytes.",
+  "request_identity": {
+    "bytes": 5816,
+    "sha256": "c2a878db1e3f77cbf0f2d10f65c31b2f3195a6227d1917e0d6a98b8611ce30bb"
+  },
+  "resource_limits_unchanged": {
+    "MemAvailable_min_bytes": 8589934592,
+    "Value_priority": "ORIGINAL_BACKGROUND_TRAINER_CHECK",
+    "full_PSI_avg10_max": 1.0,
+    "full_PSI_avg60_max": 0.1,
+    "global_heavy_workers": 1,
+    "manual_hold": "DENY"
+  },
+  "schema": "hepta.wsp.offline-capture-protocol.v2",
+  "source_pins": {
+    "capture_core.py": {
+      "bytes": 15594,
+      "sha256": "97e957c842dc16be1bc3f41159b1ecd6b63f850ba6cbe1dac360703692828530"
+    },
+    "supervise_offline_capture.py": {
+      "bytes": 17320,
+      "sha256": "58f524ef6ad151d2b607e4830b2665c042ed099b2c7bdbf0859c671156bfe023"
+    }
+  },
+  "status": "SOURCE_REVIEWED_AND_CPU_PREFLIGHT_REFUSED; GPU_NOT_STARTED"
+}

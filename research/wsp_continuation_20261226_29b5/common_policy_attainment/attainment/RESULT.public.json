@@ -1,0 +1,271 @@
+{
+  "CPU_seconds": 0.23753492900000006,
+  "all_world_implementation_proof": false,
+  "common_policy_existing_map_sha256": "c5b535d90dc19e86980b97164b7d130ed9ede1ab329571ff05674eaa4661658c",
+  "completed": true,
+  "independent_repricing_of_old_upper": false,
+  "inherited_upper_source_files": {
+    "PROTOCOL.json": {
+      "bytes": 6073,
+      "sha256": "1647eb918e4a2c5a7e7943d9b58279226da265f0bc3d183063b1b4b09e46b07e"
+    },
+    "THEORY.md": {
+      "bytes": 3588,
+      "sha256": "9ab2b05f58620a2baeddd58e3dbc76e2c47351c3df69b3c8146f3ca066702a7d"
+    },
+    "constrained.py": {
+      "bytes": 11228,
+      "sha256": "e3493e49e15d43eb63702f7c398e0efdfd65759bc9c3576e1f928d2ea1036776"
+    },
+    "oracle.py": {
+      "bytes": 6129,
+      "sha256": "5a7a28926028ec9805c2e5f3fd32d8242a4c504b6fd086b0ef644d96bbf972fa"
+    },
+    "pinned_value_core.py": {
+      "bytes": 14774,
+      "sha256": "2f0127f8c9207a15047ec1a46fb6ecefcede8eab64f24c9f616bb2d701c0e82f"
+    },
+    "risk_cap.py": {
+      "bytes": 11127,
+      "sha256": "9407a30c2930c8d07ebe75ff1d2a47cee46cfab7e741fd8d2deebe64f5e0bf83"
+    }
+  },
+  "laws": {
+    "independent": {
+      "all_four_constraints": true,
+      "common_policy": {
+        "CVaR95": {
+          "display": 1.0,
+          "exact": "1"
+        },
+        "J": {
+          "display": -0.04076852911061989,
+          "exact": "-2295064156387887/56294995342131200"
+        },
+        "calls": {
+          "display": 1.0,
+          "exact": "1"
+        },
+        "completion": {
+          "display": 1.0,
+          "exact": "1"
+        },
+        "mean": {
+          "display": 0.2192314708893801,
+          "exact": "493665385302649/2251799813685248"
+        }
+      },
+      "improvements": {
+        "J": {
+          "display": 0.10125,
+          "exact": "729583139634020387/7205759403792793600"
+        },
+        "calls": {
+          "display": 4.5,
+          "exact": "9/2"
+        },
+        "completion": {
+          "display": 0.0,
+          "exact": "0"
+        },
+        "mean": {
+          "display": 0.043750000000000004,
+          "exact": "6305039478318695/144115188075855872"
+        },
+        "risk": {
+          "display": 0.05,
+          "exact": "3602879701896397/72057594037927936"
+        }
+      },
+      "inherited_absolute_J_upper": {
+        "display": -0.04076852911061989,
+        "exact": "-2295064156387887/56294995342131200"
+      },
+      "inherited_relative_J_upper": {
+        "display": 0.10125,
+        "exact": "729583139634020387/7205759403792793600"
+      },
+      "old_job": {
+        "call_cost": "1/100",
+        "id": "independent_k1_c1",
+        "kappa": "1/4",
+        "law": "independent"
+      },
+      "parent": {
+        "CVaR95": {
+          "display": 1.05,
+          "exact": "75660473739824333/72057594037927936"
+        },
+        "J": {
+          "display": -0.1420185291106199,
+          "exact": "-1023351351651669923/7205759403792793600"
+        },
+        "calls": {
+          "display": 5.5,
+          "exact": "11/2"
+        },
+        "completion": {
+          "display": 1.0,
+          "exact": "1"
+        },
+        "mean": {
+          "display": 0.1754814708893801,
+          "exact": "25289545181050841/144115188075855872"
+        }
+      },
+      "saved_result_identity": {
+        "bytes": 650839,
+        "sha256": "0d48d46304b8b26776513d9e1ec5ffa3573bfd2eba24341c5e085cfdfa5e815b"
+      }
+    },
+    "learned": {
+      "all_four_constraints": true,
+      "common_policy": {
+        "CVaR95": {
+          "display": 1.0,
+          "exact": "1"
+        },
+        "J": {
+          "display": -0.05390966178920375,
+          "exact": "-12139376637276373/225179981368524800"
+        },
+        "calls": {
+          "display": 1.0,
+          "exact": "1"
+        },
+        "completion": {
+          "display": 1.0,
+          "exact": "1"
+        },
+        "mean": {
+          "display": 0.20609033821079625,
+          "exact": "1856296740741603/9007199254740992"
+        }
+      },
+      "improvements": {
+        "J": {
+          "display": 0.10125,
+          "exact": "729583139634020387/7205759403792793600"
+        },
+        "calls": {
+          "display": 4.5,
+          "exact": "9/2"
+        },
+        "completion": {
+          "display": 0.0,
+          "exact": "0"
+        },
+        "mean": {
+          "display": 0.043750000000000004,
+          "exact": "6305039478318695/144115188075855872"
+        },
+        "risk": {
+          "display": 0.05,
+          "exact": "3602879701896397/72057594037927936"
+        }
+      },
+      "inherited_absolute_J_upper": {
+        "display": -0.053799224234299656,
+        "exact": "-94236682559378950038542517/1751636457599669642670899200"
+      },
+      "inherited_relative_J_upper": {
+        "display": 0.10136043755490409,
+        "exact": "710186551117698916032462781/7006545830398678570683596800"
+      },
+      "old_job": {
+        "call_cost": "1/100",
+        "id": "learned_k1_c1",
+        "kappa": "1/4",
+        "law": "learned"
+      },
+      "parent": {
+        "CVaR95": {
+          "display": 1.05,
+          "exact": "75660473739824333/72057594037927936"
+        },
+        "J": {
+          "display": -0.15515966178920376,
+          "exact": "-1118043192026864323/7205759403792793600"
+        },
+        "calls": {
+          "display": 5.5,
+          "exact": "11/2"
+        },
+        "completion": {
+          "display": 1.0,
+          "exact": "1"
+        },
+        "mean": {
+          "display": 0.16234033821079624,
+          "exact": "23395708373546953/144115188075855872"
+        }
+      },
+      "saved_result_identity": {
+        "bytes": 670836,
+        "sha256": "a4a1c0b98f0521791ce3918936a878fb3212c908815ffe23ca592e53503309c4"
+      }
+    }
+  },
+  "maxrss_kib": 26192,
+  "neural_weight_realizability_proved": false,
+  "new_Actor_represent": 0,
+  "new_LP_MILP_valueDP": 0,
+  "new_graph_PMF_propagations": 0,
+  "new_world_entropy": 0,
+  "policy_function_evaluations": 627,
+  "policy_source": {
+    "bytes": 2003,
+    "sha256": "8c6ee43e9fb00dce2fc9bc71f36795fcdc1a24d739c3d377f399c5607be728b4"
+  },
+  "population_generalization": false,
+  "primitive_classes": 507,
+  "protocol": {
+    "bytes": 2094,
+    "sha256": "261fb6722ec0eb4523a22f0e4f43612b1565809c18ce9bf96f488112f7f3cbb2"
+  },
+  "public_projection_of_original": {
+    "bytes": 8331,
+    "sha256": "61e9f0060a87f5ab9205a3e7755202cf1926a7564b5bc5f25afad7e441652054"
+  },
+  "robust_minimum_own_parent_J_improvement": {
+    "gap": "0",
+    "lower": {
+      "display": 0.10125,
+      "exact": "729583139634020387/7205759403792793600"
+    },
+    "upper": {
+      "display": 0.10125,
+      "exact": "729583139634020387/7205759403792793600"
+    }
+  },
+  "root_actions": [
+    4,
+    5
+  ],
+  "root_bindings": {
+    "bytes": 5698,
+    "sha256": "d1026d524facf3deb247f2bbca997e5fecb193f391a2feb078adedbb35623b82"
+  },
+  "root_terminal_atom_distributions_formed": 4,
+  "saved_policy_alias_checks": 8619,
+  "saved_upper_record_checks": {
+    "independent": {
+      "active_thresholds": 201,
+      "saved_excluded_thresholds": 261,
+      "saved_thresholds": 462
+    },
+    "learned": {
+      "active_thresholds": 201,
+      "saved_excluded_thresholds": 261,
+      "saved_thresholds": 462
+    }
+  },
+  "scope": "two fixed equal-weight development worlds; exact frozen finite laws; shared observable deterministic policy; inherited single-law global upper",
+  "source": {
+    "bytes": 10699,
+    "sha256": "5c53cfef836b9ec7eb3c2b83d7036751fe7125cd15097f4f0a8035d7da7146f2"
+  },
+  "two_world_terminal_mixtures": 2,
+  "unrestricted_absolute_or_weighted_J_optimum_claim": false,
+  "wall_seconds": 0.2412460480009031
+}
