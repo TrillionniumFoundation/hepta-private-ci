@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.hcsn.stateful-skill-process-receipts.v1",
+  "bootstrap_failure": {
+    "job_id": "1a2ba0bffde-49c7-1f4a",
+    "status": {
+      "at_unix_ms": 1798417679045,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2ba0bffde-49c7-1f4a",
+      "launch_nonce": "4df7f5dcf19ccd32a2b7f7b552764172",
+      "log_bytes": {
+        "stderr": {
+          "seen": 215,
+          "stored": 215
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "",
+    "stderr": "/usr/bin/python3: Error while finding module specification for 'tools.hcsn.direct_programmed_stem_20261227.r2.dynamics.qualify' (ModuleNotFoundError: No module named 'tools.hcsn.direct_programmed_stem_20261227.r2')\n",
+    "reason": "Remote target parent r2 directories were absent; both initial create-only uploads failed; no model construction or evaluation ran."
+  },
+  "qualification": {
+    "job_id": "1a2ba0dca1f-49c7-1f98",
+    "status": {
+      "at_unix_ms": 1798417797755,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2ba0dca1f-49c7-1f98",
+      "launch_nonce": "93d4bafc0e50a5ccbb8a82530df61560",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2079,
+          "stored": 2079
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\n  \"schema\": \"hepta.hcsn.stateful-skill-qualification.v1\",\n  \"checks\": {\n    \"independent_errors\": true,\n    \"independent_decisions\": true,\n    \"immutable_weights\": true,\n    \"cold_state_replay\": true,\n    \"cost_edit_preserves_dynamics\": true,\n    \"cost_edit_changes_actions\": true,\n    \"rollback_exact\": true,\n    \"full_information_not_worse\": true,\n    \"base_aliasing_proved\": true,\n    \"no_torch_or_training\": true\n  },\n  \"passed\": true,\n  \"counts\": {\n    \"histories\": 3100,\n    \"predictions\": 6200,\n    \"values\": 12400,\n    \"separated_actions\": 9300,\n    \"snapshot_roundtrips\": 3100\n  },\n  \"max_absolute_errors\": {\n    \"posterior\": 3.3306690738754696e-16,\n    \"log_evidence\": 1.7763568394002505e-15,\n    \"prediction\": 4.440892098500626e-16,\n    \"value\": 8.881784197001252e-16,\n    \"reload\": 0.0,\n    \"rollback\": 0.0\n  },\n  \"cost_edit_changed_actions\": 191,\n  \"immutable_array_checks\": 120,\n  \"rejected_requests\": [\n    \"bool_revision\",\n    \"huge_revision\",\n    \"bool_posterior\",\n    \"nan_posterior\",\n    \"negative_posterior\",\n    \"wrong_shape\",\n    \"wrong_clock\",\n    \"positive_evidence\",\n    \"wrong_generation\",\n    \"wrong_scope\",\n    \"extra_field\",\n    \"bool_prior\",\n    \"bool_spec\",\n    \"bool_cost\",\n    \"bool_horizon\",\n    \"wrong_physics_rebind\",\n    \"impossible_observation\"\n  ],\n  \"elapsed_seconds\": 1.134846976987319,\n  \"protocol_sha256\": \"d2573228ad189bbcee0b6d6eb725cc93afeb7637c39c47b46c4917c4dcf11c42\",\n  \"scope\": \"Known two-state laws and explicit recompilations; no dense-stem advantage, unknown-law adaptation or foundation claim\",\n  \"exact_filter_baseline\": \"Candidate agrees with independent latent-path summation and Bellman recursion; no advantage claimed over them\",\n  \"memoryless_baseline\": \"Latest observation and decision index only; does not include previous actions, clock-derived memory or recurrent state\",\n  \"aggregate\": {\n    \"min_control_gap\": 0.0,\n    \"max_control_gap\": 0.1084600593927893,\n    \"mean_control_gap\": 0.019439846430942574,\n    \"min_prediction_excess\": 0.0016993094580275234,\n    \"max_prediction_excess\": 0.06703269930002827\n  }\n}\n",
+    "stderr": ""
+  }
+}

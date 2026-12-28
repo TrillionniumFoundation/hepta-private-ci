@@ -1,0 +1,233 @@
+{
+  "schema": "hepta.hcsn.finite-control.v1",
+  "generation_id": "r2-slow",
+  "parent_id": null,
+  "parent_digest": null,
+  "horizon": 3,
+  "numeric_digest": "aef64c0c0d525a0eb35c3e7b8f303584c44d901da2f51a28c684345191f3f506",
+  "states": [
+    "not_ready",
+    "ready"
+  ],
+  "legal_actions": [
+    "hold",
+    "emit"
+  ],
+  "observations": [
+    "quiet",
+    "active"
+  ],
+  "units": {
+    "rates": "inverse_internal_time",
+    "duration": "internal_time",
+    "generator": "inverse_internal_time",
+    "transition": "probability",
+    "emission": "probability",
+    "gross_utility": "utility",
+    "cost": "utility_per_decision",
+    "reward": "utility_per_decision",
+    "discount_rate": "inverse_internal_time",
+    "discount": "dimensionless"
+  },
+  "horizon_unit": "decision_count",
+  "policy_counts": [
+    1,
+    2,
+    8,
+    128
+  ],
+  "tie_policy": "first exact floating-point maximum; action then child0 then child1",
+  "protected_tensors": [
+    "rates",
+    "duration",
+    "generator",
+    "transition",
+    "emission",
+    "gross_utility"
+  ],
+  "literal_scalar_slots": 17,
+  "construction": "exhaustive finite-model policy-tree compilation on CPU",
+  "source_semantics": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/model.py",
+  "phase_source_sha256": "b1bf9e6d91a212cae3b857b26822ecfc5987ec272f8651291285d741172a48af",
+  "compiler_sha256": "7aa8df10b5d02e11ca03069d5fab681f5206a9f7025061c691ca92cd9c6ba6c2",
+  "tensors": {
+    "action_0": {
+      "shape": [
+        1
+      ],
+      "dtype": "<i4",
+      "sha256": "d74b159c52c9941441f081929d461b7d63a59abcc6cf97d8667919dd8202a161"
+    },
+    "action_1": {
+      "shape": [
+        2
+      ],
+      "dtype": "<i4",
+      "sha256": "245049cecd3196d9ce80c6720d434c889365a94e0866d20f11014d266a69c864"
+    },
+    "action_2": {
+      "shape": [
+        8
+      ],
+      "dtype": "<i4",
+      "sha256": "df8d718240af05b7532db328982af3dc8517beda162a3cb5d7f2d6e9f4683ff2"
+    },
+    "action_3": {
+      "shape": [
+        128
+      ],
+      "dtype": "<i4",
+      "sha256": "6b8f9e226c1f7b3d92490926f3e0eb0860ae90eb89ac4fe20a4dbc1fb8ea0464"
+    },
+    "alpha_0": {
+      "shape": [
+        1,
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "8a2abbfaf1313710837fe3cd01875a0e80dd4c1b580ae2068ea4310321300cda"
+    },
+    "alpha_1": {
+      "shape": [
+        2,
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "708e23de405110465da66c0edd6a8d719525b1ebd573507c838841fd91a44a17"
+    },
+    "alpha_2": {
+      "shape": [
+        8,
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "977fd13e520855c49b75032127c772f834a1258e7d06e1e97b92c0dbb9c663f9"
+    },
+    "alpha_3": {
+      "shape": [
+        128,
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "c2cffbce86014196a4cd365973cc273314c23c55339e0ccc434b00278d9d2d9d"
+    },
+    "children_0": {
+      "shape": [
+        1,
+        2
+      ],
+      "dtype": "<i4",
+      "sha256": "82080721752dc5f99dbe76e1564a127f8257feae1a36b5de2ffcb6301c37d680"
+    },
+    "children_1": {
+      "shape": [
+        2,
+        2
+      ],
+      "dtype": "<i4",
+      "sha256": "9b554f8eb285a0f496dc2fb2314ab2edc9bdb2822cc3bdfba8089f5e64fefb9e"
+    },
+    "children_2": {
+      "shape": [
+        8,
+        2
+      ],
+      "dtype": "<i4",
+      "sha256": "037148b94516a4acebab3804b1f63efa4b36415edecd07a6da835d8201685a87"
+    },
+    "children_3": {
+      "shape": [
+        128,
+        2
+      ],
+      "dtype": "<i4",
+      "sha256": "72db491c2a22dbce302a74a19cbef6445a98e082b5c5e8f30938e52764d88ec5"
+    },
+    "cost": {
+      "shape": [
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "7f1542e3a21564c4d77a6de198832bd530930fce9db45c5a31e76d3d8c30d0f9"
+    },
+    "discount": {
+      "shape": [
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "d8b6c0b7b4680127b8e48e41779be60d2c06d3f8b63b7e6de1a81cdac49ed58c"
+    },
+    "discount_rate": {
+      "shape": [],
+      "dtype": "<f8",
+      "sha256": "e6a158592a9887d58959f1ebf8584e0a790a72374546086cc4953b62411a8df1"
+    },
+    "duration": {
+      "shape": [
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "4c48a1949262008acaf284002285725f1e5be6a8f67981ca05fcc3d14149ed7b"
+    },
+    "emission": {
+      "shape": [
+        2,
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "1d26b85ecc2a750348305b868f0f77439a55d725e48279797ebb17f1e712d790"
+    },
+    "generator": {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "d66404242fb6cfbac3f773595af3d4b6728877f95efe5184066c786d82a79376"
+    },
+    "gross_utility": {
+      "shape": [
+        2,
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "322d8681206d3cf9e7374e17bfea59a9080a7b837f138cf8d0d5f9b6e5f557e6"
+    },
+    "rates": {
+      "shape": [
+        2,
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "0e4fc6f2162f9c9cf604bab75243e072444b1d80377baec15d52c7454d460ef4"
+    },
+    "reward": {
+      "shape": [
+        2,
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "708e23de405110465da66c0edd6a8d719525b1ebd573507c838841fd91a44a17"
+    },
+    "transition": {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "dtype": "<f8",
+      "sha256": "2fa1ded7c6e237c372ba757fd60a5ce292a5a7604bff7add0d912b44df475b67"
+    }
+  },
+  "float_scalar_count": 317,
+  "integer_scalar_count": 417,
+  "learned_parameter_count": 0,
+  "training_examples": 0,
+  "optimizer_steps": 0,
+  "gpu_weight_updates": 0,
+  "effect_authority": "none",
+  "production_adoption": false,
+  "integrated_into_dense_stem": false,
+  "foundation_capability_claim": false
+}
