@@ -1,0 +1,136 @@
+fn learn_all(start_src:readbuf,start_work:mutbuf) -> (u64) effects(read,write,trap) entry(start)
+block start(start_src:readbuf,start_work:mutbuf)
+  start_off_v:u64 = const() {"value":0}
+  start_v:u64 = call(start_src,start_off_v) {"function":"fp64_read"}
+  start_off_d:u64 = const() {"value":8}
+  start_d:u64 = call(start_src,start_off_d) {"function":"fp64_read"}
+  start_vd:u64 = int.mul.wrap(start_v,start_d)
+  start_bytes:u64 = const() {"value":8}
+  start_matrix:u64 = int.mul.wrap(start_bytes,start_vd)
+  start_weights:u64 = int.add.wrap(start_matrix,start_matrix)
+  start_stride:u64 = int.mul.wrap(start_d,start_bytes)
+  start_square:bool = compare.eq(start_v,start_d)
+  start_zero:u64 = const() {"value":0}
+  branch start_square prior(start_src,start_work,start_stride,start_matrix,start_zero,start_zero) reject()
+block prior(prior_src:readbuf,prior_work:mutbuf,prior_stride:u64,prior_matrix:u64,prior_row:u64,prior_col:u64)
+  prior_more:bool = compare.lt(prior_row,prior_matrix)
+  branch prior_more read(prior_src,prior_work,prior_stride,prior_matrix,prior_row,prior_col) count(prior_src,prior_work)
+block read(read_src:readbuf,read_work:mutbuf,read_stride:u64,read_matrix:u64,read_row:u64,read_col:u64)
+  read_pos:u64 = int.add.wrap(read_row,read_col)
+  read_posw:u64 = int.add.wrap(read_pos,read_matrix)
+  read_zero:u64 = const() {"value":0}
+  read_one:u64 = const() {"value":4607182418800017408}
+  read_off_d:u64 = const() {"value":8}
+  read_d:u64 = call(read_src,read_off_d) {"function":"fp64_read"}
+  read_diag:u64 = int.mul.wrap(read_col,read_d)
+  read_diagonal:bool = compare.eq(read_diag,read_row)
+  read_expected:u64 = select(read_diagonal,read_one,read_zero)
+  read_e:u64 = call(read_work,read_pos) {"function":"read_work"}
+  read_w:u64 = call(read_work,read_posw) {"function":"read_work"}
+  read_zeros:bool = compare.eq(read_e,read_zero)
+  read_identity:bool = compare.eq(read_w,read_expected)
+  read_valid:bool = bool.and(read_zeros,read_identity)
+  read_width:u64 = const() {"value":8}
+  read_next:u64 = int.add.wrap(read_col,read_width)
+  read_wrap:bool = compare.eq(read_next,read_stride)
+  read_after:u64 = int.add.wrap(read_row,read_stride)
+  read_i:u64 = select(read_wrap,read_after,read_row)
+  read_j:u64 = select(read_wrap,read_zero,read_next)
+  branch read_valid prior(read_src,read_work,read_stride,read_matrix,read_i,read_j) reject()
+block count(count_src:readbuf,count_work:mutbuf)
+  count_off_n:u64 = const() {"value":16}
+  count_n:u64 = call(count_src,count_off_n) {"function":"fp64_read"}
+  count_off_v:u64 = const() {"value":0}
+  count_v:u64 = call(count_src,count_off_v) {"function":"fp64_read"}
+  count_off_d:u64 = const() {"value":8}
+  count_d:u64 = call(count_src,count_off_d) {"function":"fp64_read"}
+  count_vd:u64 = int.mul.wrap(count_v,count_d)
+  count_bytes:u64 = const() {"value":8}
+  count_matrix:u64 = int.mul.wrap(count_bytes,count_vd)
+  count_weights:u64 = int.add.wrap(count_matrix,count_matrix)
+  count_stride:u64 = int.mul.wrap(count_d,count_bytes)
+  count_header:u64 = const() {"value":40}
+  count_pair:u64 = const() {"value":16}
+  count_pos:u64 = int.add.wrap(count_weights,count_header)
+  count_data:u64 = int.mul.wrap(count_n,count_pair)
+  count_limit:u64 = int.add.wrap(count_pos,count_data)
+  jump loop(count_src,count_work,count_pos,count_limit)
+block loop(loop_src:readbuf,loop_work:mutbuf,loop_pos:u64,loop_limit:u64)
+  loop_more:bool = compare.lt(loop_pos,loop_limit)
+  branch loop_more readpair(loop_src,loop_work,loop_pos,loop_limit) reduce(loop_src,loop_work)
+block readpair(readpair_src:readbuf,readpair_work:mutbuf,readpair_pos:u64,readpair_limit:u64)
+  readpair_off_v:u64 = const() {"value":0}
+  readpair_v:u64 = call(readpair_src,readpair_off_v) {"function":"fp64_read"}
+  readpair_step:u64 = const() {"value":8}
+  readpair_second:u64 = int.add.wrap(readpair_pos,readpair_step)
+  readpair_next:u64 = int.add.wrap(readpair_second,readpair_step)
+  readpair_x:u64 = call(readpair_src,readpair_pos) {"function":"fp64_read"}
+  readpair_y:u64 = call(readpair_src,readpair_second) {"function":"fp64_read"}
+  readpair_xok:bool = compare.lt(readpair_x,readpair_v)
+  readpair_yok:bool = compare.lt(readpair_y,readpair_v)
+  readpair_ok:bool = bool.and(readpair_xok,readpair_yok)
+  readpair_row:u64 = int.mul.wrap(readpair_x,readpair_v)
+  readpair_index:u64 = int.add.wrap(readpair_row,readpair_y)
+  readpair_at:u64 = int.mul.wrap(readpair_index,readpair_step)
+  branch readpair_ok inc(readpair_src,readpair_work,readpair_next,readpair_limit,readpair_at) reject()
+block inc(inc_src:readbuf,inc_work:mutbuf,inc_pos:u64,inc_limit:u64,inc_at:u64)
+  inc_count:u64 = call(inc_work,inc_at) {"function":"read_work"}
+  inc_one:u64 = const() {"value":4607182418800017408}
+  inc_updated:u64 = call(inc_count,inc_one) {"function":"fp64_add"}
+  inc_put_at:u64 = call(inc_work,inc_at,inc_updated) {"function":"fp64_put"}
+  jump loop(inc_src,inc_work,inc_pos,inc_limit)
+block reduce(reduce_src:readbuf,reduce_work:mutbuf)
+  reduce_off_v:u64 = const() {"value":0}
+  reduce_v:u64 = call(reduce_src,reduce_off_v) {"function":"fp64_read"}
+  reduce_off_d:u64 = const() {"value":8}
+  reduce_d:u64 = call(reduce_src,reduce_off_d) {"function":"fp64_read"}
+  reduce_vd:u64 = int.mul.wrap(reduce_v,reduce_d)
+  reduce_bytes:u64 = const() {"value":8}
+  reduce_matrix:u64 = int.mul.wrap(reduce_bytes,reduce_vd)
+  reduce_weights:u64 = int.add.wrap(reduce_matrix,reduce_matrix)
+  reduce_stride:u64 = int.mul.wrap(reduce_d,reduce_bytes)
+  reduce_zero:u64 = const() {"value":0}
+  jump looprows(reduce_work,reduce_matrix,reduce_stride,reduce_zero)
+block looprows(looprows_work:mutbuf,looprows_matrix:u64,looprows_stride:u64,looprows_row:u64)
+  looprows_more:bool = compare.lt(looprows_row,looprows_matrix)
+  branch looprows_more edit(looprows_work,looprows_matrix,looprows_stride,looprows_row) success()
+block edit(edit_work:mutbuf,edit_matrix:u64,edit_stride:u64,edit_row:u64)
+  edit_next:u64 = int.add.wrap(edit_row,edit_stride)
+  edit_ok:u64 = call(edit_work,edit_row,edit_next) {"function":"normalize_row"}
+  jump looprows(edit_work,edit_matrix,edit_stride,edit_next)
+block success()
+  success_code:u64 = const() {"value":0}
+  ret(success_code)
+block reject()
+  reject_code:u64 = const() {"value":2}
+  ret(reject_code)
+end
+fn normalize_row(start_work:mutbuf,start_pos:u64,start_limit:u64) -> (u64) effects(read,write,trap) entry(start)
+block start(start_work:mutbuf,start_pos:u64,start_limit:u64)
+  start_zero:u64 = const() {"value":0}
+  jump mass(start_work,start_pos,start_pos,start_limit,start_zero)
+block mass(mass_work:mutbuf,mass_row:u64,mass_i:u64,mass_limit:u64,mass_acc:u64)
+  mass_more:bool = compare.lt(mass_i,mass_limit)
+  branch mass_more add(mass_work,mass_row,mass_i,mass_limit,mass_acc) check(mass_work,mass_row,mass_limit,mass_acc)
+block add(add_work:mutbuf,add_row:u64,add_i:u64,add_limit:u64,add_acc:u64)
+  add_word:u64 = call(add_work,add_i) {"function":"read_work"}
+  add_total:u64 = call(add_word,add_acc) {"function":"fp64_add"}
+  add_step:u64 = const() {"value":8}
+  add_next:u64 = int.add.wrap(add_i,add_step)
+  jump mass(add_work,add_row,add_next,add_limit,add_total)
+block check(check_work:mutbuf,check_row:u64,check_limit:u64,check_total:u64)
+  check_zero:u64 = const() {"value":0}
+  check_absent:bool = compare.eq(check_total,check_zero)
+  branch check_absent done() normalize(check_work,check_row,check_limit,check_total)
+block normalize(normalize_work:mutbuf,normalize_i:u64,normalize_limit:u64,normalize_total:u64)
+  normalize_word:u64 = call(normalize_work,normalize_i) {"function":"read_work"}
+  normalize_mean:u64 = call(normalize_word,normalize_total) {"function":"fp64_div"}
+  normalize_put_i:u64 = call(normalize_work,normalize_i,normalize_mean) {"function":"fp64_put"}
+  normalize_step:u64 = const() {"value":8}
+  normalize_next:u64 = int.add.wrap(normalize_i,normalize_step)
+  normalize_more:bool = compare.lt(normalize_next,normalize_limit)
+  branch normalize_more normalize(normalize_work,normalize_next,normalize_limit,normalize_total) done()
+block done()
+  done_code:u64 = const() {"value":0}
+  ret(done_code)
+end

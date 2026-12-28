@@ -7,9 +7,11 @@ IMAGE = "556ee93774c6b9e671c17fa3da435f0ced341840ccfa126e8d5d4ff91b0978db"
 
 
 class WordMachine:
+    image = IMAGE
+
     def __init__(self, path):
         path = Path(path).resolve(strict=True)
-        if sha256(path.read_bytes()).hexdigest() != IMAGE:
+        if sha256(path.read_bytes()).hexdigest() != self.image:
             raise ValueError("kernel differs from the tested image")
         self.library = ct.CDLL(str(path))
         self.run = self.library.f0
