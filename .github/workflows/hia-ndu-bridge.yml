@@ -10,6 +10,7 @@ on:
       - codex-rs/Cargo.toml
       - codex-rs/rust-toolchain.toml
       - scripts/run-nextest.py
+      - scripts/hepta_ci_toolchain.py
       - .github/workflows/hia-ndu-bridge.yml
   push:
     branches: [main]
@@ -21,6 +22,7 @@ on:
       - codex-rs/Cargo.toml
       - codex-rs/rust-toolchain.toml
       - scripts/run-nextest.py
+      - scripts/hepta_ci_toolchain.py
       - .github/workflows/hia-ndu-bridge.yml
 
 permissions:
@@ -38,7 +40,10 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Install the repository Rust version
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        shell: bash
+        run: |
+          python3 scripts/hepta_ci_toolchain.py --github-env "$GITHUB_ENV" \
+            > "$RUNNER_TEMP/hia-ndu-toolchain.json"
       - name: Install the repository test runner
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
