@@ -54,16 +54,33 @@ class Generations:
         self.versions = dict(versions)
 
     def _open(self):
-        db = sqlite3.connect(self.location, isolation_level=None, timeout=5)
+        uri = self.location.absolute().as_uri() + '?mode=rw'
+        db = sqlite3.connect(uri, uri=True, isolation_level=None, timeout=5)
         db.execute('PRAGMA synchronous=FULL')
         return db
 
     def create(self):
         with self.location.open('xb'):
             pass
+        self._initialize_reserved()
+
+    def resume_creation(self, pending_versions):
+        """Finish only an externally recorded, unfinished initial creation.
+
+        Require the same private location and a separate retained record of
+        the original base and edit. Never use this to resolve a missing file,
+        lost storage or a register that has already entered normal service.
+        """
+        require(pending_versions == self.ids, 'pending creation')
+        self._initialize_reserved()
+
+    def _initialize_reserved(self):
         db = self._open()
         try:
             db.execute('BEGIN IMMEDIATE')
+            require(self.location.stat().st_size == 0 and
+                    not db.execute('SELECT 1 FROM sqlite_master LIMIT 1').fetchone(),
+                    'nonempty register')
             db.execute('CREATE TABLE generation_v1 '
                        '(n INTEGER PRIMARY KEY, parent TEXT, active TEXT, base TEXT, edit TEXT)')
             db.execute('INSERT INTO generation_v1 VALUES(0,NULL,?,?,?)', (self.ids[0], *self.ids))

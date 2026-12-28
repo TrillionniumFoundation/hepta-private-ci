@@ -33,3 +33,18 @@ An independent contention case submits eight writer attempts against the same
 generation and expects a single append. Tests concern local model selection.
 Power loss, inter-host replication, genuine model improvement, secure revocation
 and simultaneous serving by multiple organizations remain outside this scope.
+
+## Interrupted initial creation
+
+Keep an external pending-creation record with the two original identifiers and
+the intended private file location. Never infer pending status from size alone.
+On an interrupted first creation, first try to retain the expected initial pair.
+If only the reserved empty file remains, an operator with that separate record
+can call `resume_creation((base, edit))`. Submit only the matching pair for that
+reservation. A missing path is never created by a read, update or resume call.
+The writer checks the file length and schema inside the initial transaction.
+A prior commit makes the operation refuse to initialize. A concurrent creator
+can win that race, in which case reopen and verify the expected selection.
+Do not use this operation after storage loss or for a database previously in
+service. The external lifecycle record and stable path are preconditions.
+Run `test_event_initialization.py` with the same environment as above.
