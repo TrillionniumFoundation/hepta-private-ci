@@ -1,0 +1,39 @@
+{
+  "schema": "finite-policy-difference-source-design-status-v1",
+  "author": "ep11_peer",
+  "status": "proof_and_fixed_reference_design_only",
+  "proof_self_contained": true,
+  "external_primary_pages_read_for_this_task": [],
+  "project_sources_actually_read": [
+    {
+      "blob": "4e154aff83234b7c401046e0985a03e16955f98e",
+      "bytes": 9234,
+      "sha256": "ab540caa96f3c78a2ddf5bcb49fc458d8edcd5b174d7dde9f6aec042f480ed73"
+    }
+  ],
+  "narrow_symbolic_peer": {
+    "agent": "runtime_hia",
+    "scope": "mixed G(P,lambda,V) difference bound only",
+    "confirmed_bound": "Ebar*xi*(2*Ebar*TV+abs(delta_lambda))",
+    "required_conditions": [
+      "lambda>=0",
+      "lambda_prime>=0",
+      "common probability space",
+      "C+t*(J-C) in [-4,0]"
+    ],
+    "full_proof_review": false
+  },
+  "source_entry_present": false,
+  "dispatchable": false,
+  "actual": null,
+  "calls": {
+    "scientific_entry": 0,
+    "H": 0,
+    "Rust": 0,
+    "model": 0,
+    "training": 0,
+    "old_reference_replay": 0
+  },
+  "ordinary_refs_changed": false,
+  "next_step": "Root independent mathematical review; only then implement and freeze the four-case executable reference under this declared protocol."
+}
