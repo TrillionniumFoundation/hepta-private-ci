@@ -1,0 +1,30 @@
+--- DERIVATION_V1.md
++++ DERIVATION_V2.md
+@@ -1,4 +1,4 @@
+-# A sparse contractive circuit can preserve an arbitrary learned readout
++# A sparse contractive circuit can preserve an arbitrary learned readout — V2
+ 
+ Status: a constructive mathematical result, not a new model run or an extension
+ of the currently qualified HMCELL3 feedback profile. This note separates
+@@ -6,7 +6,8 @@
+ 
+ ## Fixed-point construction
+ 
+-Let C be a nonempty finite box in R^K, w_i>0, and
++Let C=prod_i [a_i,b_i] be a nonempty closed bounded box in R^K,
++with finite a_i<=b_i, w_i>0, and
+ ||z||_w=max_i |z_i|/w_i. Let A be a fixed real sparse matrix satisfying
+ 
+     |A| w <= kappa w,                 0 <= kappa < 1.
+@@ -93,8 +94,9 @@
+ 
+ ## Distributed cost and growth
+ 
+-A sparse implementation evaluates h_i(x) locally and shares h_j(x) once per
+-readout change with the neighbors that use it. State messages s_j are needed
++A sparse implementation evaluates h_i(x) locally and shares h_j(x) with the
++neighbors that use it whenever that readout changes, including a new external
++query x even if model parameters stay fixed. State messages s_j are needed
+ for each circuit iteration. The arithmetic per iteration is O(K+|E|), where E is the represented edge set;
+ state message count is O(|E|). Readout evaluation and any changed neighbor
+ readouts add their own costs.

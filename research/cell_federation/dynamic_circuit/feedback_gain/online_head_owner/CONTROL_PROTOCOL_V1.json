@@ -1,0 +1,379 @@
+{
+  "schema": "hepta.editable-feedback.owner-control-protocol.v1",
+  "status": "prospective_no_execution",
+  "scope": "one fixed four-cell continuing owner; hand-defined synthetic head candidates",
+  "Q": 16777216,
+  "S": 4096,
+  "alpha": "111/128",
+  "epsilon": "197/(4Q)",
+  "lambda": "1/4",
+  "H": 2,
+  "D": 2,
+  "P": 1,
+  "max_edit_numerator": 51200,
+  "drift_denominator": 4294967296,
+  "api_commit": "08e013ee3bb077a906c60fa9c4798ada5dadbebc",
+  "native_wrapper_commit": "02f076b5e348c1974af9ed8ee6f29d9100a7917d",
+  "initial_state": [
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608
+  ],
+  "corner": [
+    0,
+    16777216,
+    16777216,
+    16777216,
+    0,
+    0,
+    0,
+    0
+  ],
+  "artifact": {
+    "header": "HMCELL3",
+    "version": 1,
+    "input_dimension": 8,
+    "hidden_width": 1,
+    "output_bits": 4,
+    "scale": 4096,
+    "first_layer_words": [
+      0,
+      4096,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tensor_order": "input rows then hidden bias row, hidden-to-head row then head bias row"
+  },
+  "models": [
+    {
+      "id": "base",
+      "head_word": 4090,
+      "bias_word": 0,
+      "generation": 1,
+      "source": "A"
+    },
+    {
+      "id": "plus",
+      "head_word": 4093,
+      "bias_word": 0,
+      "generation": 2,
+      "source": "B"
+    },
+    {
+      "id": "far",
+      "head_word": 4096,
+      "bias_word": 0,
+      "generation": 3,
+      "source": "C"
+    },
+    {
+      "id": "active_alias",
+      "head_word": 4090,
+      "bias_word": 0,
+      "generation": 4,
+      "source": "D"
+    },
+    {
+      "id": "pending_conflict",
+      "head_word": 4093,
+      "bias_word": 0,
+      "generation": 5,
+      "source": "E"
+    },
+    {
+      "id": "corner_equal",
+      "head_word": 4094,
+      "bias_word": -1,
+      "generation": 6,
+      "source": "F"
+    }
+  ],
+  "cases": [
+    {
+      "id": "W01",
+      "kind": "narrow_publication_pointer_unit",
+      "rust_children": 0,
+      "model_predictions": 0,
+      "host_pairs": 0,
+      "conditions": [
+        "actual Live pointer is new while caller published flag is False",
+        "new state/active map/C/pending/history/latest/source lineage preserved and poisoned",
+        "enter/stage/advance/diagnose/seal reject; read-only snapshot/histories/events remain accessible"
+      ],
+      "scope_limit": "opaque immutable markers and __new__ scaffold; no native authority or complete owner-use execution"
+    },
+    {
+      "id": "W02",
+      "kind": "actual_native_four_transition_owner",
+      "rust_children": 8,
+      "model_predictions": 7,
+      "host_pairs": 8,
+      "sequence": [
+        "create one owner using existing ledger",
+        "actual corner anchor",
+        "transition 0",
+        "stage plus ready",
+        "stage far refused over active budget",
+        "stage active_alias recognized B=0",
+        "stage exact plus already_pending",
+        "stage same artifact different pending provenance refused",
+        "transition 1 and adopt plus",
+        "transition 2 using parameter-age 1 and original base q=1",
+        "transition 3 using current plus q=3",
+        "diagnose actual latest records"
+      ],
+      "expected_parameter_clocks": [
+        0,
+        1,
+        1,
+        3
+      ],
+      "expected_executed_models": [
+        "base",
+        "base",
+        "base",
+        "plus"
+      ],
+      "expected_prefix_after_each_transition": [
+        0,
+        36864,
+        36864,
+        36864
+      ],
+      "expected_active_after_each_transition": [
+        "base",
+        "plus",
+        "plus",
+        "plus"
+      ],
+      "expected_witness_cell": 0,
+      "positive_head_bound": 12288,
+      "positive_drift_numerator": 36864,
+      "far_head_bound": 24576,
+      "far_drift_numerator": 73728,
+      "convergence_target_required": false
+    },
+    {
+      "id": "W03",
+      "kind": "actual_inconclusive_corner_refusal_same_owner",
+      "rust_children": 1,
+      "model_predictions": 2,
+      "host_pairs": 0,
+      "sequence": [
+        "stage corner_equal against actual plus",
+        "require positive bounded head difference and equal actual corner outputs",
+        "refuse without pending or new map/state/C",
+        "seal the same owner journal"
+      ],
+      "expected_head_bound": 8192,
+      "expected_drift_numerator": 24576,
+      "scope_limit": "failure to prove change at this registered corner; not complete functional equivalence"
+    }
+  ],
+  "transitions": [
+    {
+      "k": 0,
+      "parameter_age": 0,
+      "value_ages": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "feature_ages": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "memory_ages": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "k": 1,
+      "parameter_age": 0,
+      "value_ages": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "feature_ages": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "memory_ages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "k": 2,
+      "parameter_age": 1,
+      "value_ages": [
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "feature_ages": [
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "memory_ages": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "k": 3,
+      "parameter_age": 0,
+      "value_ages": [
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0
+      ],
+      "feature_ages": [
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "memory_ages": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1
+      ]
+    }
+  ],
+  "success_budget": {
+    "actual_rust_children": 9,
+    "artifact_from_bytes": 13,
+    "port_from_bytes": 13,
+    "feedback_gain": 9,
+    "head_edit_bound": 4,
+    "raw_predict_q12": 9,
+    "total_outer_api_methods": 48,
+    "paired_api_entries_and_returns": 96,
+    "host_pair_requests": 8,
+    "host_pair_returns": 8,
+    "state_transition_publications": 4,
+    "cold_entry_publications": 1,
+    "stage_metadata_publications": 6,
+    "diagnostic_metadata_publications": 1,
+    "total_owner_publications": 12,
+    "read_only_risk_snapshot_returns": 25,
+    "actual_native_readout_base_path": 5,
+    "positive_witness_predictions": 2,
+    "inconclusive_witness_predictions": 2,
+    "host_gain_row_checks": 1152,
+    "new_risk_ledger_creates": 0,
+    "new_risk_trials": 0,
+    "new_rewards": 0,
+    "HIA_calls": 0
+  },
+  "failure_policy": {
+    "first_unexpected_failure_stops": true,
+    "automatic_retry": false,
+    "source_changes_during_run": false,
+    "private_issuance_is_return": false,
+    "unknown_native_tail": "unknown/null; preserve raw prefix and exact PID status",
+    "unknown_worker_use": "retain poisoned/unresolved owner; do not reconstruct or reopen",
+    "already_published_state": "actual Live pointer is authoritative"
+  },
+  "cost_scope": {
+    "outer_qualification": "whole exact owned process, including setup, lock waiting, calls, collection and persistence",
+    "action": "before request journal through actual method return; end-receipt persistence separately included by outer process",
+    "nested_observations": "Cargo/native PID, owner action, qualifier costs overlap and are not summed as independent totals",
+    "partial_internal_timers": "validation/return/child.wall_ns are retained with their narrower scopes"
+  },
+  "existing_risk_record": {
+    "path": "research/cell_federation/memory_router_adapter/feedback/OWNER_RISK_INPUT_V1.json",
+    "sha256": "b4283772da2e5edf99be09960b37da69f8a37e714715e5af6d561620a74621c0",
+    "ledger_path": "/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-router-query-epochs-run-v1/cases/Q01/RISK.sqlite",
+    "ledger_bytes": 16384,
+    "ledger_sha256": "f0985d888afbf59c7cde1b2ff607696789148809b739b5751bee285fd44fc6c0"
+  },
+  "claims_not_tested": [
+    "utility",
+    "foundation-model training",
+    "learned semantic circuit",
+    "native HIA Cell updates",
+    "global deadlock freedom",
+    "convergence after four transitions",
+    "all function aliases recognized",
+    "fixed-point changes"
+  ]
+}
