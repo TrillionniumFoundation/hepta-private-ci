@@ -410,3 +410,206 @@ pub(super) fn counts_fixture(
     result.assert_structure_and_provenance();
     result
 }
+
+impl CountsFixture {
+    fn assert_structure_and_provenance(&self) {
+        assert_eq!(
+            (self.graph.nodes.len(), self.mapped_samples.len()),
+            (44, 61)
+        );
+        let mut masses = Vec::new();
+        for (i, (node, key)) in self.graph.nodes.iter().zip(&self.keys).enumerate() {
+            assert_eq!(
+                (node.clock, node.accumulated_cost_q32.raw()),
+                (key.clock(), key.cost())
+            );
+            match &node.kind {
+                RiccatiGraphNodeKindV1::Terminal {
+                    gross_assessment_q32,
+                    evidence_digest,
+                } => {
+                    assert_eq!(Some(gross_assessment_q32.raw()), key.gross());
+                    assert_eq!(key.macs(), [17_408, 8_704, 0][usize::from(key.depth())]);
+                    assert!(!evidence_digest.is_zero());
+                }
+                RiccatiGraphNodeKindV1::Decision {
+                    legal_catalog,
+                    actions,
+                } => {
+                    let expected = match key.phase {
+                        Phase::Plan => vec![id("plan")],
+                        Phase::Ready if key.depth() < 2 => ACTIONS.map(id).to_vec(),
+                        Phase::Ready => vec![id("emit")],
+                        Phase::Terminal => panic!("terminal decision"),
+                    };
+                    assert_eq!(legal_catalog, &expected);
+                    for (slot, row) in actions.iter().enumerate() {
+                        let to = row.children[0].child;
+                        assert_eq!(row.children.len(), 1);
+                        assert!(to > i);
+                        assert_eq!(self.keys[to].clock(), key.clock() + 1);
+                        let (fee, macs) = match row.action_id.as_str() {
+                            "plan" => (PLAN_FEE, 0),
+                            "emit" => (SERVICE_FEE, EMIT_MACS),
+                            _ => (SERVICE_FEE, REFINE_MACS),
+                        };
+                        assert_eq!(row.terminal_fee_q32.raw(), fee);
+                        assert_eq!(self.keys[to].cost(), key.cost() + fee);
+                        assert_eq!(key.macs() - self.keys[to].macs(), macs);
+                        assert_eq!(row.sample_count as usize, self.row_origins[i][slot].len());
+                        assert_eq!(row.children[0].outcome, FixedQ32::ZERO);
+                        if key.phase == Phase::Plan {
+                            assert_eq!(node.state_id, self.graph.nodes[to].state_id);
+                            assert_ne!(
+                                node.public_information_digest,
+                                self.graph.nodes[to].public_information_digest
+                            );
+                        }
+                        masses.push(row.sample_count);
+                    }
+                }
+            }
+        }
+        assert_eq!((masses.len(), masses.iter().sum::<u32>()), (49, 61));
+        assert_eq!(
+            (
+                masses.iter().filter(|&&m| m == 1).count(),
+                masses.iter().filter(|&&m| m == 2).count()
+            ),
+            (37, 12)
+        );
+        for (i, original) in self.source.graph.nodes.iter().enumerate() {
+            let target = &self.graph.nodes[self.source_to_node[i]];
+            assert_eq!(self.source.keys[i], self.keys[self.source_to_node[i]]);
+            assert_eq!(original.clock, target.clock);
+            assert_eq!(original.accumulated_cost_q32, target.accumulated_cost_q32);
+            assert_eq!(original.preference_digest, target.preference_digest);
+            assert_eq!(original.preference_axes_q32, target.preference_axes_q32);
+            assert_eq!(original.pending_digest, target.pending_digest);
+            assert_eq!(original.eligibility_digest, target.eligibility_digest);
+            match (&original.kind, &target.kind) {
+                (
+                    RiccatiGraphNodeKindV1::Decision {
+                        legal_catalog: a, ..
+                    },
+                    RiccatiGraphNodeKindV1::Decision {
+                        legal_catalog: b, ..
+                    },
+                ) => assert_eq!(a, b),
+                (
+                    RiccatiGraphNodeKindV1::Terminal {
+                        gross_assessment_q32: a,
+                        ..
+                    },
+                    RiccatiGraphNodeKindV1::Terminal {
+                        gross_assessment_q32: b,
+                        ..
+                    },
+                ) => assert_eq!(a, b),
+                _ => panic!("phase congruence"),
+            }
+        }
+        let mut terminal_source = self
+            .source
+            .graph
+            .nodes
+            .iter()
+            .filter_map(|node| match &node.kind {
+                RiccatiGraphNodeKindV1::Terminal {
+                    evidence_digest, ..
+                } => Some(*evidence_digest.as_array()),
+                _ => None,
+            })
+            .collect::<Vec<_>>();
+        let mut terminal_mapped = self
+            .terminal_origins
+            .iter()
+            .flatten()
+            .map(|d| *d.as_array())
+            .collect::<Vec<_>>();
+        terminal_source.sort();
+        terminal_mapped.sort();
+        assert_eq!(terminal_source.len(), 21);
+        assert_eq!(terminal_source, terminal_mapped);
+        for (i, (source, mapped)) in self
+            .source
+            .samples
+            .iter()
+            .zip(&self.mapped_samples)
+            .enumerate()
+        {
+            let edge = self.source.edges[i];
+            assert_eq!(
+                (&source.sample_id, source.evidence_digest, source.outcome),
+                (&mapped.sample_id, mapped.evidence_digest, mapped.outcome)
+            );
+            assert_eq!(source.action_id, mapped.action_id);
+            assert_eq!(source.state_id, self.source.graph.nodes[edge.from].state_id);
+            assert_eq!(
+                source.next_state_id,
+                self.source.graph.nodes[edge.to].state_id
+            );
+            assert_eq!(
+                mapped.state_id,
+                self.graph.nodes[self.source_to_node[edge.from]].state_id
+            );
+            assert_eq!(
+                mapped.next_state_id,
+                self.graph.nodes[self.source_to_node[edge.to]].state_id
+            );
+        }
+    }
+
+    pub(super) fn assert_retained_sources(&self, progress: &RiccatiGraphProgressV1) {
+        assert!(progress.completed());
+        assert!(progress.first_error().is_none());
+        assert_eq!((progress.nodes().len(), progress.rows().len()), (44, 49));
+        let mut retained = Vec::new();
+        for row in progress.rows() {
+            let node = usize::from(row.node_index);
+            let slot = usize::from(row.action_index);
+            let expected = &self.row_origins[node][slot];
+            let prediction = &row.receipt.prediction;
+            assert_eq!(prediction.state_id, self.graph.nodes[node].state_id);
+            assert_eq!(prediction.sample_count as usize, expected.len());
+            assert_eq!(prediction.atoms.len(), 1);
+            assert_eq!(row.request.action_id, prediction.action_id);
+            let atom = &prediction.atoms[0];
+            assert_eq!(
+                atom.next_state_id,
+                row.request.continuations[0].next_state_id
+            );
+            assert_eq!(
+                (atom.count as usize, atom.sources.len()),
+                (expected.len(), expected.len())
+            );
+            assert_eq!(atom.outcome, FixedQ32::ZERO);
+            for source in &atom.sources {
+                assert!(expected.iter().any(|&i| {
+                    let wanted = &self.mapped_samples[i];
+                    wanted.sample_id == source.sample_id
+                        && wanted.evidence_digest == source.evidence_digest
+                }));
+                retained.push((
+                    source.sample_id.as_str().to_owned(),
+                    *source.evidence_digest.as_array(),
+                ));
+            }
+        }
+        let mut original = self
+            .source
+            .samples
+            .iter()
+            .map(|s| {
+                (
+                    s.sample_id.as_str().to_owned(),
+                    *s.evidence_digest.as_array(),
+                )
+            })
+            .collect::<Vec<_>>();
+        retained.sort();
+        original.sort();
+        assert_eq!(retained.len(), 61);
+        assert_eq!(retained, original);
+    }
+}
