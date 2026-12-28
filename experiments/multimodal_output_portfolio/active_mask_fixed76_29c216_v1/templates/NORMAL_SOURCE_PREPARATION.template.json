@@ -1,0 +1,33 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1/incoming/prepare_install.py",
+    "--archive",
+    "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1/incoming/SOURCE_ORIGINALS.zip",
+    "--archive-sha",
+    "<ACTUAL_SOURCE_ZIP_SHA256>",
+    "--archive-bytes",
+    "<ACTUAL_SOURCE_ZIP_BYTES>",
+    "--source-sha",
+    "<ACTUAL_SOURCE_SHA256>",
+    "--destination",
+    "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1/source_package",
+    "--report-dir",
+    "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1/source_preparation_v1"
+  ],
+  "cwd": "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1",
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 268435456,
+  "nice": 15,
+  "timeout_seconds": 90,
+  "idempotency_key": "ndu-active-mask-source-preparation-29c21622-v1"
+}
