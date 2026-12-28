@@ -17,6 +17,7 @@ from control_finalize_protocol import (
 from control_finalize_reply_mutations import admission_records
 from control_finalize_repo import command,run,track
 from test_prompt_portfolio_selection_abi import Probe
+from borrowed_over_capacity_probe import invoke_over_capacity
 
 class Evidence:
     def __init__(self,directory):
@@ -49,7 +50,10 @@ def compare(probe,source,expected,evidence,label,group="original-whole-object",e
     evidence.checked()
 
 def reject(probe,source,output,workspace,expected,label,group,evidence):
-    returned,after,work=probe.invoke(source,output,workspace,label,group,write_output=0,write_work=0)
+    if max(map(len,(source,output,workspace)))>MAXIMUM:
+        returned,after,work=invoke_over_capacity(probe,source,output,workspace,label,group)
+    else:
+        returned,after,work=probe.invoke(source,output,workspace,label,group,write_output=0,write_work=0)
     assert returned==expected and after==output and work==workspace,(label,returned,expected)
     evidence.checked()
 

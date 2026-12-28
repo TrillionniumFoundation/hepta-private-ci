@@ -4457,6 +4457,59 @@
       "authored_from_revision": "f7134ce85523c2b7839941c9b14e3e6b90d2640f",
       "abi_contract": "hia/intuition_encoding.buffer_contract.json",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "control_finalize",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/control_finalize.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The real planner_ndu::evaluate_prepared_plan_with_ndu production port and planner_context flow consume the unchanged public finalize ingress and its opt-in inner HIA finalization. HIA supplies original first-error ordering, candidate/evaluation set equality, five disposition decisions, last matching candidate and disclosure. Typed Rust independently admits complete original-object witnesses and constructs the unchanged receipt with original hashing and DENY_ALL. Runtime/Supervisor forwarding is not a direct-call execution claim. Whole-owner migration, authority, durability, activation and release remain unqualified.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_control_finalize_abi.py",
+      "source_git_blob": "7bf2af4cd2a9d19627d1e913425db403ae2503c1",
+      "source_sha256": "7790f714869ad7fc1fcfa27fbaa6494b19afbd278798c9cbe83d31ab887ffe72",
+      "authored_from_revision": "b65ee7206bddfcb3ad50eeb99d2c9a6d1c86fb77",
+      "abi_contract": "hia/control_finalize.buffer_contract.json"
     }
   ],
   "platform_components": [
