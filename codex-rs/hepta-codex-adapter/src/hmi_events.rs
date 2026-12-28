@@ -62,6 +62,7 @@ impl HmiEventsV1 {
                             {
                                 if let ThreadItem::UserMessage {
                                     client_id: Some(client_id),
+                                    content,
                                     ..
                                 } = &started.item
                                     && !terminal_is_known(&state)
@@ -70,6 +71,18 @@ impl HmiEventsV1 {
                                         .as_ref()
                                         .is_some_and(|(pending, _)| pending == client_id)
                                 {
+                                    let expected_digest = state
+                                        .pending
+                                        .as_ref()
+                                        .map(|(_, digest)| digest.clone())
+                                        .ok_or(HmiError::Identity)?;
+                                    let previous_turn = state.active_turn.clone();
+                                    state.capture.observe_input(
+                                        content,
+                                        &expected_digest,
+                                        previous_turn.as_deref(),
+                                        &started.turn_id,
+                                    );
                                     if state.active_turn.as_ref() == Some(&started.turn_id) {
                                         continue 'observe;
                                     }
@@ -85,6 +98,13 @@ impl HmiEventsV1 {
                                         scope: output_scope(&self.shared, &state),
                                         kind: HmiEventKindV1::TurnStarted,
                                     }));
+                                } else if let ThreadItem::AgentMessage { id, .. } = &started.item
+                                    && state.output_enabled
+                                    && state.terminal.is_none()
+                                    && state.active_turn.as_deref()
+                                        == Some(started.turn_id.as_str())
+                                {
+                                    state.capture.observe_started(id);
                                 }
                             }
                             ServerNotification::AgentMessageDelta(delta)
@@ -221,5 +241,6 @@ fn update_text(state: &mut State, item_id: &str, text: &str, append: bool) -> Re
     } else {
         state.items.push((item_id.to_string(), text.to_string()));
     }
+    state.capture.observe_text(item_id, !append);
     Ok(())
 }
