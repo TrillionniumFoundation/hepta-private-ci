@@ -1187,11 +1187,11 @@ impl AgentdState {
                         || scope.run_id != record.snapshot.run_id
                         || scope.principal_digest != inputs.objective_profile.principal_scope_digest
                 }))
-            {
-                return Err(AgentdError::Invalid(
-                    "agentd.intelligence.cell_scope_mismatch".to_string(),
-                ));
-            }
+        {
+            return Err(AgentdError::Invalid(
+                "agentd.intelligence.cell_scope_mismatch".to_string(),
+            ));
+        }
 
         let run_snapshot_digest = crate::agentd_intelligence_decision_snapshot_digest_v1(
             record,

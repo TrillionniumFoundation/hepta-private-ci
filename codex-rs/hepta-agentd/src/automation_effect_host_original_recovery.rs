@@ -54,8 +54,7 @@ impl AgentdAutomationEffectHost {
             })?
         {
             let chain = if pending.provider_effect_key.is_some() && pending.wire_payload.is_some() {
-                self.observe_chain_at_boundary(pending, before_lookup)
-                    .await
+                self.observe_chain_at_boundary(pending, before_lookup).await
             } else {
                 None
             };
@@ -119,8 +118,7 @@ impl AgentdAutomationEffectHost {
                     let chain = if pending.provider_effect_key.is_some()
                         && pending.wire_payload.is_some()
                     {
-                        self.observe_chain_at_boundary(pending, before_lookup)
-                            .await
+                        self.observe_chain_at_boundary(pending, before_lookup).await
                     } else {
                         None
                     };
@@ -176,9 +174,7 @@ impl AgentdAutomationEffectHost {
                         ))
                     })? {
                     AuthorizedEffectRecoveryResult::Observed(receipt) => {
-                        let chain = self
-                            .observe_chain_at_boundary(pending, before_lookup)
-                            .await;
+                        let chain = self.observe_chain_at_boundary(pending, before_lookup).await;
                         Ok(AgentdAutomationEffectReconcileOutcome::observed(
                             receipt, chain,
                         ))
