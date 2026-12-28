@@ -1,0 +1,30 @@
+hia-asm.v1 hepta.hia.program.v8 panelpick
+exports(panelpick)
+fn panelpick(active:u64,proposal:u64,successes:u64) -> (u64) effects(trap) entry(entry)
+block entry(active:u64,proposal:u64,successes:u64)
+  unit:u64 = const() {"value":4294967296}
+  size:u64 = const() {"value":2}
+  current:bool = compare.le(active,unit)
+  candidate:bool = compare.le(proposal,unit)
+  count:bool = compare.le(successes,size)
+  pair:bool = bool.and(current,candidate)
+  valid:bool = bool.and(pair,count)
+  branch valid compare(active,proposal,successes) reject()
+block compare(p:u64,q:u64,k:u64)
+  scale:u64 = const() {"value":2147483648}
+  target:u64 = int.mul.checked(scale,k)
+  a:bool = compare.le(p,target)
+  b:bool = compare.le(q,target)
+  ahi:u64 = select(a,target,p)
+  alo:u64 = select(a,p,target)
+  bhi:u64 = select(b,target,q)
+  blo:u64 = select(b,q,target)
+  x:u64 = int.sub.checked(ahi,alo)
+  y:u64 = int.sub.checked(bhi,blo)
+  keep:bool = compare.le(x,y)
+  winner:u64 = select(keep,p,q)
+  ret(winner)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
