@@ -21,9 +21,13 @@ MAX=65536
 
 
 class Native:
+    pin=PIN
+    stride=32
+    workspace=COVER
+
     def __init__(self,path):
         x=Path(path).resolve()
-        require(sha256(x.read_bytes()).hexdigest()==PIN,"image")
+        require(sha256(x.read_bytes()).hexdigest()==self.pin,"image")
         self.lib=ct.CDLL(str(x))
         self.fn=self.lib.f0
         self.fn.argtypes=[ct.c_void_p,ct.c_uint64]*3
@@ -31,8 +35,8 @@ class Native:
 
     def invoke(self,data,n,short=0,wshort=0,inspect=False):
         require(0<=n<=MAX and short in (0,1) and wshort in (0,1) and len(data)<=1024*1024,"size")
-        exposed=32*n-short
-        capacity=COVER+32*n-wshort
+        exposed=self.stride*n-short
+        capacity=self.workspace+self.stride*n-wshort
         require(exposed>=0,"capacity")
         a=ct.create_string_buffer(data+b"\x87"*16)
         b=ct.create_string_buffer(b"\x94"*(exposed+16))

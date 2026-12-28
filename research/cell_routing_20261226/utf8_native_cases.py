@@ -10,8 +10,8 @@ from utf8_content import encode,frame,STOP,UNIT
 from utf8_native_suffix import Native,Reference,MAX,LIMIT,PIN
 
 
-def suite(path):
-    n=Native(path)
+def suite(path,library=Native,reference=Reference,fmt='<Qddd'):
+    n=library(path)
     groups={}
     def reject(tag,raw,size,code,**kw):
         rc,output,_,_=n.invoke(raw,size,**kw)
@@ -45,18 +45,18 @@ def suite(path):
     summary=[]
     h=sha256()
     for j,train in enumerate(cases):
-        model=Reference(train)
+        model=reference(train)
         raw,_,depth=model.run(n,encode(texts))
         h.update(raw)
         generation=[0,UNIT**2-1,UNIT**2-2,UNIT,1,UNIT+1]+[random.randrange(UNIT**2) for _ in range(112)]
         drawn,_,_=model.run(n,generation,True,False)
         h.update(drawn)
         summary.append(dict(events=len(model.training),probe=depth,strings=len(train),
-                            stops=sum(y==STOP for y,q,p,s in iter_unpack("<Qddd",drawn))))
-    huge=Reference(["a","apple","hi"])
+                            stops=sum(y==STOP for y,*_ in iter_unpack(fmt,drawn))))
+    huge=reference(["a","apple","hi"])
     raw,_,depth=huge.run(n,[STOP]*MAX)
     h.update(raw)
-    return dict(program=PIN,cases=summary,rejections=groups,max_events=MAX,exact=h.hexdigest())
+    return dict(program=n.pin,cases=summary,rejections=groups,max_events=MAX,exact=h.hexdigest())
 
 
 if __name__=="__main__":
