@@ -207,3 +207,7 @@ impl WeightedGainReportV1<'_> {
         &self.rows
     }
 }
+
+#[cfg(test)]
+#[path = "weighted_gain_tests.rs"]
+mod tests;
