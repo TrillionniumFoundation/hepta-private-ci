@@ -54,6 +54,8 @@ mod pon_stage;
 mod publication;
 #[path = "support/b04_probe.rs"]
 mod reopen;
+#[path = "support/b04_history_read.rs"]
+mod retained;
 #[path = "support/b04_route.rs"]
 mod route;
 
@@ -551,6 +553,26 @@ async fn ordinary_turn_recovers_dispatch_copy_with_disposable_history() -> TestR
     .await
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the separate pinned fixture worker and test-only disposable history"]
+async fn ordinary_turn_reads_retained_history_after_agent_restart() -> TestResult<()> {
+    let mut pin = reopen::WorkerPin::with_temporary_history()?;
+    pin.inspect_after_restart = true;
+    let recovered = route::Recovered::with_snapshot()?;
+    let exchange = local_task::Exchange::open()?;
+    run_routed(
+        true,
+        Some(exchange),
+        true,
+        true,
+        true,
+        Some(pin),
+        true,
+        Some(recovered),
+    )
+    .await
+}
+
 async fn run_routed(
     stage_reference: bool,
     exchange: Option<local_task::Exchange>,
@@ -564,6 +586,9 @@ async fn run_routed(
     const PLAIN: &str = "b04-independent";
     let grouped = recovered.as_ref().filter(|source| source.grouped());
     let successor = grouped.is_some();
+    let inspect_after_restart = worker_pin
+        .as_ref()
+        .is_some_and(|pin| pin.inspect_after_restart);
     let temporary = worker_pin
         .as_ref()
         .is_some_and(|pin| pin.temporary_history());
@@ -1589,6 +1614,78 @@ async fn run_routed(
                 "B04_RENEW fourth_response=true final_use_distinct=true old_receipt_invalid=true stop_dispatched=false"
             );
             ex.after_response(&renewed_status, stage).await?;
+            if inspect_after_restart {
+                assert!(temporary);
+                let route = grouped.ok_or("missing grouping")?;
+                let prefix = route.dispatch_copy()?.ok_or("missing live prefix")?;
+                let route_state = route.terminal_checkpoint()?;
+                let terminal = last
+                    .observation
+                    .as_ref()
+                    .ok_or("expected completed turn")?
+                    .clone();
+                let original = std::fs::read(&journal)?;
+                assert!(original.len() > prefix.len() && original.starts_with(prefix));
+                source.revalidate_shared_experience(&renewed).await?;
+                drop(source);
+                drop(journal_after);
+                let old = fleet
+                    .control_client(&agent, plain_generation)?
+                    .health()
+                    .await?;
+                assert!(old.ready && !old.fenced);
+                let prior_peer = retained::listener_pid(agent.layout.app_server_socket()).await?;
+                stop_worker(&mut fleet, &agent).await?;
+                assert!(matches!(
+                    std::os::unix::net::UnixStream::connect(agent.layout.app_server_socket()),
+                    Err(e) if matches!(e.kind(), std::io::ErrorKind::NotFound | std::io::ErrorKind::ConnectionRefused)
+                ));
+                eprintln!("B04_REHOST inactive=true stopped=true old_listener_closed=true");
+                fleet.supervisor.restart(&agent.agent_id, Instant::now())?;
+                let (_, next) = fleet.wait_new_spawn(&agent, plain_generation).await?;
+                let current = fleet
+                    .supervisor
+                    .snapshot(&agent.agent_id)
+                    .and_then(|s| s.spawn_generation)
+                    .ok_or("new spawn not found")?;
+                assert!(next.ready && !next.fenced && next.process_id != old.process_id);
+                assert!(next.workspace == old.workspace && next.home_root == old.home_root);
+                assert!(current > plain_generation);
+                let new_peer = retained::listener_pid(agent.layout.app_server_socket()).await?;
+                assert!(new_peer != prior_peer);
+                eprintln!(
+                    "B04_REHOST ready=true generation_advanced=true agent_changed=true peer_changed=true home_equal=true"
+                );
+                retained::check_history(
+                    &probe,
+                    agent.layout.agentd_control_socket(),
+                    plain_generation,
+                    current,
+                    prefix,
+                    &terminal,
+                )?;
+                eprintln!(
+                    "B04_REHOST reader=fresh revision=3 prefix_only=true turn_equal=true output_equal=true"
+                );
+                let source = memory::CognitiveStore::open(&layout).await?;
+                source.revalidate_shared_experience(&renewed).await?;
+                assert!(std::fs::read(&journal)? == original);
+                assert_eq!(route.terminal_checkpoint()?, route_state);
+                assert_eq!(observed.requests().len(), 4);
+                assert_eq!(
+                    provider
+                        .received_requests()
+                        .await
+                        .ok_or("capture disabled")?
+                        .into_iter()
+                        .filter(|r| r.url.path().ends_with("/responses"))
+                        .count(),
+                    4
+                );
+                eprintln!(
+                    "B04_REHOST provider_requests=4 primary_unchanged=true calls=8 frames=3 journal={route_state}"
+                );
+            }
         }
     }
     if temporary {

@@ -938,6 +938,8 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
 #[serde(deny_unknown_fields)]
 pub(super) struct WorkerPin {
     #[serde(default)]
+    pub inspect_after_restart: bool,
+    #[serde(default)]
     trial: Option<Box<WorkerPin>>,
     #[serde(default)]
     disposable: bool,
@@ -1012,6 +1014,7 @@ impl WorkerPin {
         let sha256 = Digest32::from_array(hasher.finalize().into()).to_string();
         assert_eq!(sha256, expected);
         let pin = Self {
+            inspect_after_restart: false,
             trial: None,
             disposable,
             device: meta.dev(),
