@@ -219,8 +219,7 @@ fn typed_temporal_binding_refusal_preserves_pending_without_dispatch_or_read() {
             /*now_micros*/ 10,
         ));
         let mut expected = checked(crate::cell_inference::admission_for_step(
-            &prepared,
-            /*now_micros*/ 11,
+            &prepared, /*now_micros*/ 11,
         ));
         if clocked {
             expected.host_queue_age_micros = None;
@@ -231,13 +230,19 @@ fn typed_temporal_binding_refusal_preserves_pending_without_dispatch_or_read() {
         } else {
             infer_cell(prepared, &mut journal, &mut control, /*now_micros*/ 11)
         };
-        assert!(matches!(result, Err(CellExecutionError::Backend(NeuronModelError::Rejected))));
+        assert!(matches!(
+            result,
+            Err(CellExecutionError::Backend(NeuronModelError::Rejected))
+        ));
         assert_eq!(control.inference, vec![expected.clone()]);
         assert_eq!(control.calls, 0);
         let original = bytes(&fixture);
         drop(journal);
         let journal = open(&fixture);
-        assert_eq!(checked(journal.pending_inference(&input.scope)), Some(expected.clone()));
+        assert_eq!(
+            checked(journal.pending_inference(&input.scope)),
+            Some(expected.clone())
+        );
         let recovered = recover_cell_inference(
             &temporal_definition(),
             &journal,
@@ -247,10 +252,16 @@ fn typed_temporal_binding_refusal_preserves_pending_without_dispatch_or_read() {
             /*now_micros*/ 12,
         );
         if clocked {
-            assert!(matches!(recovered, Err(CellExecutionError::UnmeasuredQueueCost)));
+            assert!(matches!(
+                recovered,
+                Err(CellExecutionError::UnmeasuredQueueCost)
+            ));
             assert!(control.readback.is_empty());
         } else {
-            assert!(matches!(recovered, Err(CellExecutionError::Backend(NeuronModelError::Rejected))));
+            assert!(matches!(
+                recovered,
+                Err(CellExecutionError::Backend(NeuronModelError::Rejected))
+            ));
             assert_eq!(control.readback, vec![expected]);
         }
         assert_eq!(control.calls, 0);
@@ -260,7 +271,12 @@ fn typed_temporal_binding_refusal_preserves_pending_without_dispatch_or_read() {
 
 #[test]
 fn typed_temporal_transition_rejects_invalid_receipt_before_append() {
-    enum InvalidReceipt { Confidence, Ood, Scope, CheckpointBytes }
+    enum InvalidReceipt {
+        Confidence,
+        Ood,
+        Scope,
+        CheckpointBytes,
+    }
     for invalid in [
         InvalidReceipt::Confidence,
         InvalidReceipt::Ood,
@@ -279,7 +295,12 @@ fn typed_temporal_transition_rejects_invalid_receipt_before_append() {
             input.clone(),
             /*now_micros*/ 10,
         ));
-        let inferred = checked(infer_cell(prepared, &mut journal, &mut model, /*now_micros*/ 11));
+        let inferred = checked(infer_cell(
+            prepared,
+            &mut journal,
+            &mut model,
+            /*now_micros*/ 11,
+        ));
         let mut proposal = checked(decide_cell(inferred, /*now_micros*/ 12));
         let snapshot = checked(journal.snapshot(&input.scope));
         let pending = checked(journal.pending_inference(&input.scope));
@@ -344,22 +365,26 @@ fn typed_temporal_current_fences_recovery_repair_and_live_readback() {
         source_frontier: d("frontier"),
         writer_epoch: 1,
     };
-    let binding: CellGenerationOwnerBindingV1 = checked(serde_json::from_value(serde_json::json!({
-        "scope": {
-            "agent_id": spec.scope.agent_id.to_string(),
-            "cell_id": spec.scope.cell_id.to_string(),
-            "run_id": spec.scope.run_id.to_string(),
-            "principal_digest": spec.scope.principal_digest.into_array(),
-        },
-        "manifest_digest": d("test-current-manifest").into_array(),
-        "task_digest": d("test-current-task").into_array(),
-        "source_frontier": spec.source_frontier.into_array(),
-        "initial_snapshot_digest": d("test-current-initial").into_array(),
-        "generation": 1,
-        "writer_epoch": 1,
-        "config_digest": d("test-current-config").into_array(),
-    })));
-    let current = Arc::new(Current { binding: binding.clone(), live: AtomicBool::new(true) });
+    let binding: CellGenerationOwnerBindingV1 =
+        checked(serde_json::from_value(serde_json::json!({
+            "scope": {
+                "agent_id": spec.scope.agent_id.to_string(),
+                "cell_id": spec.scope.cell_id.to_string(),
+                "run_id": spec.scope.run_id.to_string(),
+                "principal_digest": spec.scope.principal_digest.into_array(),
+            },
+            "manifest_digest": d("test-current-manifest").into_array(),
+            "task_digest": d("test-current-task").into_array(),
+            "source_frontier": spec.source_frontier.into_array(),
+            "initial_snapshot_digest": d("test-current-initial").into_array(),
+            "generation": 1,
+            "writer_epoch": 1,
+            "config_digest": d("test-current-config").into_array(),
+        })));
+    let current = Arc::new(Current {
+        binding: binding.clone(),
+        live: AtomicBool::new(true),
+    });
     let mut journal = checked(CellOwnerJournalV1::open_guarded(
         fixture.file("temporal-journal"),
         fixture.witness(),
@@ -384,7 +409,11 @@ fn typed_temporal_current_fences_recovery_repair_and_live_readback() {
         /*now_micros*/ 11,
     ));
     let proposal = checked(decide_cell(inferred, /*now_micros*/ 12));
-    let receipt = checked(commit_cell_step(&mut journal, proposal, /*now_micros*/ 13));
+    let receipt = checked(commit_cell_step(
+        &mut journal,
+        proposal,
+        /*now_micros*/ 13,
+    ));
     let snapshot = checked(journal.snapshot(&spec.scope));
     assert_eq!(
         journal.reset_at_frontier(&spec.scope, d("replacement"), /*writer_epoch*/ 2),
@@ -392,8 +421,14 @@ fn typed_temporal_current_fences_recovery_repair_and_live_readback() {
     );
     let original = bytes(&fixture);
     current.live.store(false, Ordering::SeqCst);
-    assert_eq!(journal.snapshot(&spec.scope), Err(CellExecutionError::OwnerUnavailable));
-    assert_eq!(journal.pending_inference(&spec.scope), Err(CellExecutionError::OwnerUnavailable));
+    assert_eq!(
+        journal.snapshot(&spec.scope),
+        Err(CellExecutionError::OwnerUnavailable)
+    );
+    assert_eq!(
+        journal.pending_inference(&spec.scope),
+        Err(CellExecutionError::OwnerUnavailable)
+    );
     assert_eq!(journal.recover(), Err(CellExecutionError::OwnerUnavailable));
     assert_eq!(bytes(&fixture), original);
     drop(journal);
@@ -418,13 +453,24 @@ fn typed_temporal_current_fences_recovery_repair_and_live_readback() {
     ));
     assert_eq!(checked(readback.snapshot(&spec.scope)), snapshot);
     current.live.store(false, Ordering::SeqCst);
-    assert_eq!(readback.snapshot(&spec.scope), Err(CellExecutionError::OwnerUnavailable));
     assert_eq!(
-        readback.lookup(&spec.scope, &receipt.operation_id, receipt.semantic_request_digest),
+        readback.snapshot(&spec.scope),
+        Err(CellExecutionError::OwnerUnavailable)
+    );
+    assert_eq!(
+        readback.lookup(
+            &spec.scope,
+            &receipt.operation_id,
+            receipt.semantic_request_digest
+        ),
         Err(CellExecutionError::OwnerUnavailable)
     );
     drop(readback);
-    let mut tail = checked(fs::OpenOptions::new().append(true).open(fixture.0.join("temporal-journal")));
+    let mut tail = checked(
+        fs::OpenOptions::new()
+            .append(true)
+            .open(fixture.0.join("temporal-journal")),
+    );
     checked(tail.write_all(&[0, 0]));
     checked(tail.sync_all());
     drop(tail);

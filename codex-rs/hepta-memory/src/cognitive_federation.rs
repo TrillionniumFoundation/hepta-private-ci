@@ -1151,10 +1151,7 @@ fn decode_event(
             "memory federation capability binding is inconsistent".to_string(),
         ));
     }
-    Ok(StoredCapabilityEvent {
-        capability,
-        action,
-    })
+    Ok(StoredCapabilityEvent { capability, action })
 }
 
 fn decode_status(

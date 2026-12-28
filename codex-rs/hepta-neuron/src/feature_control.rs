@@ -20,9 +20,9 @@ use codex_hepta_types::Digest32;
 
 use crate::CellCheckpointV1;
 use crate::CellDefinitionV1;
-use crate::CellKernelV1;
 use crate::CellInferenceAdmissionV1;
 use crate::CellInferenceReadbackPortV1;
+use crate::CellKernelV1;
 use crate::NeuronInferenceControlPort;
 use crate::NeuronModelError;
 use crate::SparseConfig;
@@ -150,10 +150,7 @@ impl NeuronFeatureControlBindingV1 {
 /// Synchronous, bounded native work. The original owner reserves result space
 /// before issuing its non-replayable dispatch token and persists terminal bytes
 /// before this port exposes them. One unresolved operation blocks fresh work.
-pub struct ControlledNeuronFeaturePortV1<
-    W: NeuronFeatureWorkerV1,
-    K: CellKernelV1 = SparseConfig,
-> {
+pub struct ControlledNeuronFeaturePortV1<W: NeuronFeatureWorkerV1, K: CellKernelV1 = SparseConfig> {
     owner: DurableInferenceControl,
     definition: CellDefinitionV1<K>,
     worker_generation: u64,

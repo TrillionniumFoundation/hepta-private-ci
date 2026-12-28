@@ -581,8 +581,7 @@ async fn original_donor_0017_is_rejected_without_relabelling_or_changing_owner_d
     let temp = tempfile::tempdir().expect("original donor fixture");
     let owner = agent_id(/*suffix*/ 82);
     let consumer = agent_id(/*suffix*/ 83);
-    let (store, owner_layout) =
-        legacy_owner(&temp, &owner, /*last_legacy_migration*/ 16).await;
+    let (store, owner_layout) = legacy_owner(&temp, &owner, /*last_legacy_migration*/ 16).await;
     let mut original = MIGRATOR
         .iter()
         .filter(|migration| migration.version <= 16)
@@ -630,8 +629,7 @@ async fn completed_replay_0026_appends_terminal_migration_with_every_original_le
     let temp = tempfile::tempdir().expect("previous complete replay fixture");
     let owner = agent_id(/*suffix*/ 84);
     let consumer = agent_id(/*suffix*/ 85);
-    let (legacy, owner_layout) =
-        legacy_owner(&temp, &owner, /*last_legacy_migration*/ 16).await;
+    let (legacy, owner_layout) = legacy_owner(&temp, &owner, /*last_legacy_migration*/ 16).await;
     crate::cognitive_store::migration_lineage::replay_migrator()
         .expect("exact approved replay target")
         .run_to(/*target*/ 26, &legacy.pool)
@@ -657,7 +655,10 @@ async fn completed_replay_0026_appends_terminal_migration_with_every_original_le
     let migrated_ledger = ledger_image(&store.pool).await;
     assert_eq!(migrated_ledger.len(), ledger.len() + 1);
     assert_eq!(&migrated_ledger[..ledger.len()], ledger.as_slice());
-    assert_eq!(migrated_ledger.last().expect("new terminal migration").0, 27);
+    assert_eq!(
+        migrated_ledger.last().expect("new terminal migration").0,
+        27
+    );
     let error = MIGRATOR
         .run(&store.pool)
         .await
@@ -666,7 +667,10 @@ async fn completed_replay_0026_appends_terminal_migration_with_every_original_le
         error,
         sqlx::migrate::MigrateError::VersionMismatch(20)
     ));
-    let anchor = store.recovery_anchor().await.expect("verified new replay cut");
+    let anchor = store
+        .recovery_anchor()
+        .await
+        .expect("verified new replay cut");
     store.close().await;
     let reopened = CognitiveStore::open(&owner_layout)
         .await
@@ -682,8 +686,7 @@ async fn previous_replay_0026_cannot_hide_mixed_checksums_or_extra_history() {
     for extra_row in [false, true] {
         let temp = tempfile::tempdir().expect("modified previous replay fixture");
         let owner = agent_id(/*suffix*/ 86);
-        let (store, owner_layout) =
-            legacy_owner(&temp, &owner, /*last_legacy_migration*/ 16).await;
+        let (store, owner_layout) = legacy_owner(&temp, &owner, /*last_legacy_migration*/ 16).await;
         crate::cognitive_store::migration_lineage::replay_migrator()
             .expect("exact approved replay target")
             .run_to(/*target*/ 26, &store.pool)

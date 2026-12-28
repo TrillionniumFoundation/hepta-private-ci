@@ -181,10 +181,14 @@ async fn pre_boundary_proof_upgrade_preserves_the_existing_owner_witness() -> Te
         .pool
         .begin_with("BEGIN IMMEDIATE")
         .await?;
-    let federation_events: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM memory_federation_events")
-        .fetch_one(&mut *transaction)
-        .await?;
-    assert_eq!(federation_events, 0, "this proof fixture has no federation history");
+    let federation_events: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM memory_federation_events")
+            .fetch_one(&mut *transaction)
+            .await?;
+    assert_eq!(
+        federation_events, 0,
+        "this proof fixture has no federation history"
+    );
     sqlx::raw_sql(
         "DROP TRIGGER cognitive_operation_pre_boundary_rejections_no_replace;
          DROP TRIGGER cognitive_operation_destination_terminal_no_reinsert;
