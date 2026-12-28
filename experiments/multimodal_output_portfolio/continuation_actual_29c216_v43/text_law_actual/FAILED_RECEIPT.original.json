@@ -1,0 +1,28 @@
+{
+  "accepted_local": null,
+  "archive": {
+    "bytes": 126233649,
+    "member_count": 28153,
+    "passed": true,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1/first_actual_v1/ORIGINALS.zip",
+    "sha256": "adf57b1e57104bd152d0451deaabe9112944e4a0fd83ceff36373b6cb9ed35d9"
+  },
+  "attempted_bias_proposals": null,
+  "automatic_retry": false,
+  "binding_sha256": "686af0f83daca82a9dbc26aee27d4e7ea193d15391a2e0cb922f10a288f427d2",
+  "closing_seconds": 155.50751769800263,
+  "deadline_retains_only_prior_durable_prefix": true,
+  "decision": null,
+  "error": {
+    "message": "Complete retained graph exceeds declared shape envelope",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1/source/source/run_text_law_once.py\", line 75, in main\n    result = execute(root, args.source_sha, binding, store, clients, emit)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1/source/source/tl_load.py\", line 49, in run\n    result = execute(base, owner, control, kernel, public, price, adapter, client, forward, weight,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1/source/source/tl_experiment.py\", line 85, in run\n    sealed = tl_codec.emit_and_seal(rows, endpoint=endpoint, public=public, supports=supports,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1/source/source/tl_codec.py\", line 58, in emit_and_seal\n    readback_ack = C.keep(capture.snapshot, 'tl.pre_target_full_readback', readback)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1/source/dependencies/same_point/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/h2/h2_calls.py\", line 7, in keep\n    receipt=retain(label,value)\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1/source/dependencies/same_point/dependencies/hard_gc/dependencies/gc/source/gc_capture.py\", line 46, in snapshot\n    ack=self.store.snapshot(label,value)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1/source/dependencies/same_point/dependencies/hard_gc/source/gh_retention.py\", line 279, in snapshot\n    graph = self._encode(projected); comparison = None\n            ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1/source/dependencies/same_point/dependencies/hard_gc/source/gh_retention.py\", line 150, in _encode\n    raise ValueError('Complete retained graph exceeds declared shape envelope')\nValueError: Complete retained graph exceeds declared shape envelope\n",
+    "type": "ValueError"
+  },
+  "external_model_adoption": false,
+  "new_holdout_or_full_hard_generator_gradient_claim": false,
+  "passed": false,
+  "preservation_errors": [],
+  "schema": "ndu.text-law.receipt.v1",
+  "source_manifest_sha256": "5afc1b290fa04e317906addc116b66a1f8cdde61e29c3de4c36cd897b9b9104b",
+  "wall_seconds": 1983.9050747629954
+}
