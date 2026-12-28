@@ -273,7 +273,19 @@ fn native_production_bootstrap_rejects_parent_traversal_without_creating_files()
     let dir = TestDirectory::new().expect("protected root");
     let nested = dir.path().join("nested");
     std::fs::create_dir(&nested).expect("nested directory");
-    let unsafe_journal = nested.join("..").join("escaped-control.wal");
+    // PathBuf::push normalizes traversal in Windows verbatim paths. Preserve
+    // the actual traversal bytes so the rejection predicate is exercised.
+    let mut unsafe_journal = nested.into_os_string();
+    unsafe_journal.push(std::path::MAIN_SEPARATOR_STR);
+    unsafe_journal.push("..");
+    unsafe_journal.push(std::path::MAIN_SEPARATOR_STR);
+    unsafe_journal.push("escaped-control.wal");
+    let unsafe_journal = std::path::PathBuf::from(unsafe_journal);
+    assert!(
+        unsafe_journal
+            .components()
+            .any(|part| part == std::path::Component::ParentDir)
+    );
     assert!(production_metrics_journal_path_v1(&unsafe_journal).is_err());
     assert!(open_metrics_bound_native_control_v1(&unsafe_journal, /*capacity*/ 32).is_err());
     assert!(!dir.path().join("escaped-control.wal").exists());

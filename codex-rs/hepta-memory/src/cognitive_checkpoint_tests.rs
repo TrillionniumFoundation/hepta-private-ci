@@ -454,3 +454,6 @@ mod android_entry_tests;
 
 #[path = "cognitive_checkpoint_serialization_tests.rs"]
 mod serialization_tests;
+
+#[path = "cognitive_checkpoint_binding_tests.rs"]
+mod binding_tests;

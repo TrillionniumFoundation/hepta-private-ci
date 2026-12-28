@@ -189,9 +189,12 @@ async fn cold_enter_query_uses_original_revision_then_reconciles_external_cancel
 
 #[tokio::test]
 async fn cold_missing_effect_receipt_stays_unknown_without_a_new_entry() {
-    let (_directory, path, mut control) = fixture(/*entered*/ false);
+    let (_directory, path, control) = fixture(/*entered*/ false);
     let before = control.native_record("r1").unwrap().clone();
+    drop(control);
     let bytes = std::fs::read(&path).unwrap();
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    assert_eq!(control.native_record("r1"), Some(&before));
     let owner = FakeOwner::new();
     owner.remove_effect();
     assert!(
@@ -200,6 +203,7 @@ async fn cold_missing_effect_receipt_stays_unknown_without_a_new_entry() {
             .is_err()
     );
     assert_eq!(control.native_record("r1"), Some(&before));
+    drop(control);
     assert_eq!(std::fs::read(&path).unwrap(), bytes);
     assert!(owner.notices().is_empty());
     assert_eq!(owner.effect_reads(), 1);

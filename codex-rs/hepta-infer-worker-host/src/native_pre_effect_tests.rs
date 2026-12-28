@@ -71,30 +71,41 @@ async fn possible_enter_cannot_be_reinterpreted_as_a_local_abort() {
         .dispatch_native_with_pre_effect_abort("one", dispatch())
         .unwrap();
     drop(proof);
+    // Release the exclusive writer before pathname reads on Windows. Reopen
+    // replays the same durable dispatch and must preserve the complete record.
+    drop(durable);
     let before = std::fs::read(&journal).unwrap();
-    let mut control = NativeRunControl::Direct(&mut durable);
+    let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    assert_eq!(durable.native_record("one"), Some(&dispatched));
     for reason in [
         "Enter reply lost",
         "duplicate Enter acknowledgement",
         "FinalUse denied",
     ] {
-        assert!(
-            abort(
-                &mut control,
-                "one",
-                &owner(directory.path()),
-                /*proof*/ None,
-                reason.to_string(),
-            )
-            .await
-            .is_err()
-        );
-        assert_eq!(
-            control.native_record("one").await.unwrap(),
-            Some(dispatched.clone())
-        );
+        {
+            let mut control = NativeRunControl::Direct(&mut durable);
+            assert!(
+                abort(
+                    &mut control,
+                    "one",
+                    &owner(directory.path()),
+                    /*proof*/ None,
+                    reason.to_string(),
+                )
+                .await
+                .is_err()
+            );
+            assert_eq!(
+                control.native_record("one").await.unwrap(),
+                Some(dispatched.clone())
+            );
+        }
+        drop(durable);
         assert_eq!(std::fs::read(&journal).unwrap(), before);
+        durable = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+        assert_eq!(durable.native_record("one"), Some(&dispatched));
     }
+    let mut control = NativeRunControl::Direct(&mut durable);
     assert!(
         control
             .reserve_native(request("two"), /*maximum_in_flight*/ 1)
@@ -112,13 +123,15 @@ async fn unavailable_owner_keeps_the_durable_abort_outbox_and_unknown_capacity()
         .reserve_native(request("one"), /*maximum_in_flight*/ 1)
         .unwrap();
     let owner = owner(directory.path());
-    let mut control = NativeRunControl::Direct(&mut durable);
-    assert!(
-        stop_before_dispatch(&mut control, "one", &owner, binding(), "preflight denied",)
-            .await
-            .is_err()
-    );
-    let pending = control.native_record("one").await.unwrap().unwrap();
+    let pending = {
+        let mut control = NativeRunControl::Direct(&mut durable);
+        assert!(
+            stop_before_dispatch(&mut control, "one", &owner, binding(), "preflight denied",)
+                .await
+                .is_err()
+        );
+        control.native_record("one").await.unwrap().unwrap()
+    };
     assert_eq!(pending.state, NativeReservationState::AbortPendingOwner);
     assert!(pending.observation.is_none());
     assert!(
@@ -129,10 +142,23 @@ async fn unavailable_owner_keeps_the_durable_abort_outbox_and_unknown_capacity()
             .acknowledged_revision
             .is_none()
     );
+    drop(durable);
     let before = std::fs::read(&journal).unwrap();
-    assert!(reconcile_abort(&mut control, "one", &owner).await.is_err());
-    assert_eq!(control.native_record("one").await.unwrap(), Some(pending));
+    let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    assert_eq!(durable.native_record("one"), Some(&pending));
+    {
+        let mut control = NativeRunControl::Direct(&mut durable);
+        assert!(reconcile_abort(&mut control, "one", &owner).await.is_err());
+        assert_eq!(
+            control.native_record("one").await.unwrap(),
+            Some(pending.clone())
+        );
+    }
+    drop(durable);
     assert_eq!(std::fs::read(&journal).unwrap(), before);
+    let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    assert_eq!(durable.native_record("one"), Some(&pending));
+    let mut control = NativeRunControl::Direct(&mut durable);
     assert!(
         control
             .reserve_native(request("two"), /*maximum_in_flight*/ 1)

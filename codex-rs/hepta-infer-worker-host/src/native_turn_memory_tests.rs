@@ -32,10 +32,20 @@ struct Fixture {
 impl Fixture {
     async fn new(owner: &AgentId) -> Self {
         let root = tempfile::tempdir().unwrap();
-        let layout = HeptaFleetRoot::parse(root.path().to_path_buf())
+        #[cfg(windows)]
+        let fleet_root = {
+            let path = root.path().join("fleet");
+            let _private_root = codex_utils_path::create_private_state_directory(&path).unwrap();
+            path
+        };
+        #[cfg(not(windows))]
+        let fleet_root = root.path().to_path_buf();
+        let layout = HeptaFleetRoot::parse(fleet_root)
             .unwrap()
             .layout()
             .agent(owner);
+        #[cfg(windows)]
+        assert!(!layout.cognitive_root().exists());
         // The legacy API is deliberate in this authored fixture. It has no
         // independent rollback witness; the bridge does not supply one.
         let store = CognitiveStore::open(&layout).await.unwrap();
