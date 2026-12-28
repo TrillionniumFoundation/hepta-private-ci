@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.hcsn.artifact-provider.remote-execution.v1",
+  "job_id": "1a2ba4f6df3-49c7-269f",
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"python3 - <<'PY'\\nfrom pathlib import Path\\nimport hashlib,json,tarfile,subprocess,os\\nstage=Path(\\\"/home/alex/hcsn_direct_7ccdb09f/artifact_provider_stage_7ccdb09f\\\")\\nm=json.loads((stage/\\\"TRANSFER_MANIFEST.json\\\").read_text())\\narchive=stage/\\\"TRANSFER.tar.gz\\\"\\nassert archive.stat().st_size==m[\\\"archive_bytes\\\"]\\nassert hashlib.sha256(archive.read_bytes()).hexdigest()==m[\\\"archive_sha256\\\"]\\nwith tarfile.open(archive,\\\"r:gz\\\") as bundle:\\n    assert sorted(x.name for x in bundle.getmembers())==sorted(x[\\\"path\\\"] for x in m[\\\"files\\\"])\\n    bundle.extractall(stage,filter=\\\"data\\\")\\nfor entry in m[\\\"files\\\"]:\\n    p=stage/entry[\\\"path\\\"]\\n    assert p.stat().st_size==entry[\\\"bytes\\\"] and hashlib.sha256(p.read_bytes()).hexdigest()==entry[\\\"sha256\\\"],entry[\\\"path\\\"]\\nruntime=stage/\\\"runtime_v1\\\"\\nfor entry in m[\\\"reference_files\\\"]:\\n    source=Path(m[\\\"reference_source_root\\\"])/entry[\\\"path\\\"]\\n    data=source.read_bytes()\\n    assert len(data)==entry[\\\"bytes\\\"] and hashlib.sha256(data).hexdigest()==entry[\\\"sha256\\\"],entry[\\\"path\\\"]\\n    destination=runtime/entry[\\\"path\\\"]\\n    destination.parent.mkdir(parents=True,exist_ok=True)\\n    with destination.open(\\\"xb\\\") as stream:\\n        stream.write(data)\\nprint(json.dumps({\\\"reference_sources_verified\\\":len(m[\\\"reference_files\\\"]),\\\"transferred_files_verified\\\":len(m[\\\"files\\\"])}),flush=True)\\ncommand=[\\\"python3\\\",str(runtime/\\\"tools/hcsn/direct_programmed_stem_20261227/r2/knowledge/portability/qualify_artifact_provider.py\\\"),\\n         \\\"--repo\\\",str(runtime),\\\"--out\\\",str(stage/\\\"qualification_pocket4_v1\\\"),\\\"--mode\\\",\\\"consume\\\",\\n         \\\"--inputs\\\",str(stage/\\\"inputs_machine_a\\\"),\\\"--expected-artifact-identity\\\",m[\\\"artifact_identity\\\"]]\\nr=subprocess.run(command,env=dict(os.environ,OPENBLAS_NUM_THREADS=\\\"1\\\",PYTHONDONTWRITEBYTECODE=\\\"1\\\"),check=False)\\nprint(json.dumps({\\\"consumer_returncode\\\":r.returncode}),flush=True)\\nraise SystemExit(r.returncode)\\nPY\"\n    ],\n    \"created_unix_ms\": 1798422097395,\n    \"cwd\": \"/home/alex/hcsn_direct_7ccdb09f/artifact_provider_stage_7ccdb09f\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"pocket4\",\n    \"id\": \"1a2ba4f6df3-49c7-269f\",\n    \"idempotency_key\": \"hcsn-artifact-provider-cross-machine-v1-7ccdb09f\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2ba4f6df3-49c7-269f\",\n    \"request_digest\": \"7bbe217f939f76d92d219b213fb219570217b222a301fe961577cf33d571c252\",\n    \"request_fingerprint\": 8916601144061425369,\n    \"ssh_target\": \"hepta-pocket4\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2ba4f6df3-49c7-269f\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2ba4f6df3-49c7-269f\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "output": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2ba4f6df3-49c7-269f\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227265666572656e63655f736f75726365735f7665726966696564223a2031312c20227472616e736665727265645f66696c65735f7665726966696564223a20367d0a7b22706173736564223a20747275652c20226d6f6465223a2022636f6e73756d65222c202261727469666163745f6964656e74697479223a202235613230333666383863666337646661343435326531306463323430663762323633646465636130306231643861353663353037663561653032323231643164222c20227374726963745f6c6f63616c5f7265636f6d70696c6174696f6e223a207b22736b696c6c223a207b226163636570746564223a2066616c73652c20226572726f72223a202270657273697374656420736b696c6c206964656e7469747920646966666572732066726f6d20697473206465636c61726564206c6177227d2c2022627564676574223a207b226163636570746564223a2066616c73652c20226572726f72223a202262756467657420736e617073686f7420646966666572732066726f6d20746865206465636c6172656420636f6d70696c6564206d6f64656c227d7d2c20227075626c69636174696f6e5f67656e65726174696f6e223a20332c20226576656e745f636f756e74223a20362c20226a6f75726e616c5f6576656e7473223a2031302c202265786163745f706172616d65746572735f726573746f726564223a20747275652c2022726561645f6f6e6c795f6f726967696e616c5f726573756c745f636865636b73223a20347d0a7b22636f6e73756d65725f72657475726e636f6465223a20307d0a\",\n    \"eof\": true,\n    \"next_offset\": 592,\n    \"offset\": 0,\n    \"size\": 592,\n    \"text\": \"{\\\"reference_sources_verified\\\": 11, \\\"transferred_files_verified\\\": 6}\\n{\\\"passed\\\": true, \\\"mode\\\": \\\"consume\\\", \\\"artifact_identity\\\": \\\"5a2036f88cfc7dfa4452e10dc240f7b263ddeca00b1d8a56c507f5ae02221d1d\\\", \\\"strict_local_recompilation\\\": {\\\"skill\\\": {\\\"accepted\\\": false, \\\"error\\\": \\\"persisted skill identity differs from its declared law\\\"}, \\\"budget\\\": {\\\"accepted\\\": false, \\\"error\\\": \\\"budget snapshot differs from the declared compiled model\\\"}}, \\\"publication_generation\\\": 3, \\\"event_count\\\": 6, \\\"journal_events\\\": 10, \\\"exact_parameters_restored\\\": true, \\\"read_only_original_result_checks\\\": 4}\\n{\\\"consumer_returncode\\\": 0}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798422102313,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2ba4f6df3-49c7-269f\",\n  \"launch_nonce\": \"879bfa37807a67509b1ee04e5efa6813\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 592,\n      \"stored\": 592\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}

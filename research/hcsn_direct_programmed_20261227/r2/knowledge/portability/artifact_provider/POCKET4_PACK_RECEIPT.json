@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.hcsn.artifact-provider.evidence-pack-receipt.v1",
+  "pack_start": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"python3 - <<'PY'\\nfrom pathlib import Path\\nimport hashlib,json,tarfile,sqlite3\\nstage=Path('/home/alex/hcsn_direct_7ccdb09f/artifact_provider_stage_7ccdb09f')\\nroot=stage/'qualification_pocket4_v1'\\nreport=json.loads((root/'CONSUMER_REPORT.json').read_text())\\nassert report['passed'] is True\\nfiles=['CONSUMER_REPORT.json','continued.sqlite','inconsistent_artifact.json']\\nassert not (root/'FAILED.json').exists()\\ncon=sqlite3.connect('file:'+str(root/'continued.sqlite')+'?mode=ro&immutable=1',uri=True)\\nassert con.execute('PRAGMA quick_check').fetchone()[0]=='ok'\\ncon.close()\\nmanifest={'schema':'hepta.hcsn.artifact-provider-evidence.v1','files':[{'path':name,'bytes':(root/name).stat().st_size,'sha256':hashlib.sha256((root/name).read_bytes()).hexdigest()} for name in files]}\\nwith (root/'EVIDENCE_MANIFEST.json').open('x') as stream: stream.write(json.dumps(manifest,sort_keys=True,indent=2)+'\\\\n')\\narchive=stage/'artifact_provider_pocket4_evidence_v1.tar.gz'\\nwith tarfile.open(archive,'x:gz',compresslevel=9) as bundle:\\n    for name in files+['EVIDENCE_MANIFEST.json']: bundle.add(root/name,arcname=name,recursive=False)\\nprint(json.dumps({'archive':str(archive),'bytes':archive.stat().st_size,'sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'files':manifest['files']}))\\nPY\"\n    ],\n    \"created_unix_ms\": 1798422414049,\n    \"cwd\": \"/home/alex/hcsn_direct_7ccdb09f/artifact_provider_stage_7ccdb09f\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"pocket4\",\n    \"id\": \"1a2ba5442e1-49c7-2730\",\n    \"idempotency_key\": \"hcsn-artifact-provider-evidence-pack-v1-7ccdb09f\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2ba5442e1-49c7-2730\",\n    \"request_digest\": \"fd6c47b2ba68e9a16c36fd6aea8edc461f2098dc654218fadd4289c736f438ac\",\n    \"request_fingerprint\": 18261049422037707169,\n    \"ssh_target\": \"hepta-pocket4\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2ba5442e1-49c7-2730\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2ba5442e1-49c7-2730\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "pack_output": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2ba5442e1-49c7-2730\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a20222f686f6d652f616c65782f6863736e5f6469726563745f37636364623039662f61727469666163745f70726f76696465725f73746167655f37636364623039662f61727469666163745f70726f76696465725f706f636b6574345f65766964656e63655f76312e7461722e677a222c20226279746573223a203335313435362c2022736861323536223a202262623732346366653262363861323862313039373961626264653863343733323633363432396237316161633737396333303437623464623861633663336135222c202266696c6573223a205b7b2270617468223a2022434f4e53554d45525f5245504f52542e6a736f6e222c20226279746573223a203332373732342c2022736861323536223a202261623434613335306163303632376431636566333431616161373666636534326131613434313163623962366366653835663331393333396465663062336262227d2c207b2270617468223a2022636f6e74696e7565642e73716c697465222c20226279746573223a20313439303934342c2022736861323536223a202237303361616563343232376539623863373166323638336431653664616666396466313831396534373766663337323130343263646666353039383163363430227d2c207b2270617468223a2022696e636f6e73697374656e745f61727469666163742e6a736f6e222c20226279746573223a203130303839322c2022736861323536223a202238623561343331653135393936346438383136626135313137373130393562353265373962313131386432663433323239313763393639313438333661323766227d5d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 621,\n    \"offset\": 0,\n    \"size\": 621,\n    \"text\": \"{\\\"archive\\\": \\\"/home/alex/hcsn_direct_7ccdb09f/artifact_provider_stage_7ccdb09f/artifact_provider_pocket4_evidence_v1.tar.gz\\\", \\\"bytes\\\": 351456, \\\"sha256\\\": \\\"bb724cfe2b68a28b10979abbde8c4732636429b71aac779c3047b4db8ac6c3a5\\\", \\\"files\\\": [{\\\"path\\\": \\\"CONSUMER_REPORT.json\\\", \\\"bytes\\\": 327724, \\\"sha256\\\": \\\"ab44a350ac0627d1cef341aaa76fce42a1a4411cb9b6cfe85f319339def0b3bb\\\"}, {\\\"path\\\": \\\"continued.sqlite\\\", \\\"bytes\\\": 1490944, \\\"sha256\\\": \\\"703aaec4227e9b8c71f2683d1e6daff9df1819e477ff3721042cdff50981c640\\\"}, {\\\"path\\\": \\\"inconsistent_artifact.json\\\", \\\"bytes\\\": 100892, \\\"sha256\\\": \\\"8b5a431e159964d8816ba511771095b52e79b1118d2f4322917c96914836a27f\\\"}]}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "pack_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798422415583,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2ba5442e1-49c7-2730\",\n  \"launch_nonce\": \"5fccace63cf5efde7316881789382821\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 621,\n      \"stored\": 621\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}

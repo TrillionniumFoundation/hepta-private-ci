@@ -1,0 +1,538 @@
+{
+  "artifact_file_sha256": "d54ec013c95a70178a0183fff69bb5d1b2d8ec2cbd7b966ef9ab9b4700c28814",
+  "artifact_identity": "5a2036f88cfc7dfa4452e10dc240f7b263ddeca00b1d8a56c507f5ae02221d1d",
+  "baseline_final": {
+    "advisory": true,
+    "artifact_identity": "5a2036f88cfc7dfa4452e10dc240f7b263ddeca00b1d8a56c507f5ae02221d1d",
+    "budget_decision": {
+      "action": "hold",
+      "advisory": true,
+      "already_overspent": false,
+      "feasible_policy": true,
+      "feasible_policy_count": 723,
+      "horizon_decisions": 3,
+      "max_cost": 0.7199999964237214,
+      "max_cost_exact": {
+        "denominator": "72057594037927936",
+        "numerator": "51881467449610077"
+      },
+      "model_identity": "41b0c7d4e2d266c91bc9f6402ee8d6f678f51fc7aaebfd0051b752a8dd0c5c30",
+      "policy_index": 130,
+      "remaining_budget_exact": {
+        "denominator": "72057594037927936",
+        "numerator": "521696981264094985"
+      },
+      "root_scores": {
+        "emit": 1.120961060766966,
+        "hold": 1.1542110925198261,
+        "stop": 0.0
+      },
+      "value": 1.1542110925198261
+    },
+    "budget_margin": 7.240000005960464,
+    "decoded_features": [
+      0.7451019304398515,
+      0.7639280535963324,
+      0.4573556514290241,
+      0.28855277312995653,
+      0.2802402651917415,
+      0.28855277312995653,
+      0.08749999970197678,
+      0.028281250023283064,
+      0.0
+    ],
+    "deployment_code_identity": "2ec4f1c56a0ed1f20d28674f903798c268bdc933bd2a29c6b3d16f7034e98702",
+    "effect_authority": "none",
+    "event_count": 5,
+    "feature_vector_q24": [
+      12500736,
+      12816586,
+      7673155,
+      4841112,
+      4701651,
+      4841112,
+      1468006,
+      474481,
+      0
+    ],
+    "future_cost_contract": "declared Q24 action profiles; past realized costs are retained exactly",
+    "generation": 1,
+    "internal_time": 2.8,
+    "model_identity": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+    "observed_cost": 0.3499999988079071,
+    "ok": true,
+    "parameter_identity": "876d618ac524fad0ef2fabd993e4b7c4ea75f2409709becf5556378f8834a1a3",
+    "planning_horizon": 3,
+    "posterior": [
+      0.2548980695601485,
+      0.7451019304398515
+    ],
+    "profile_mismatches": 0,
+    "q24_action_ambiguous": false,
+    "q24_utility_regret": 0.0,
+    "q24_utility_regret_bound": 2.384185791015625e-07,
+    "quantized_policy": {
+      "action": "hold",
+      "feasible": true,
+      "max_cost_exact": {
+        "denominator": "72057594037927936",
+        "numerator": "51881467449610077"
+      },
+      "plan": {
+        "action": "hold",
+        "after_observation": {
+          "active": {
+            "action": "emit",
+            "after_observation": {
+              "active": {
+                "action": "emit",
+                "after_observation": {
+                  "active": {
+                    "action": "stop",
+                    "additional_cost_exact": {
+                      "denominator": "1",
+                      "numerator": "0"
+                    }
+                  },
+                  "quiet": {
+                    "action": "stop",
+                    "additional_cost_exact": {
+                      "denominator": "1",
+                      "numerator": "0"
+                    }
+                  }
+                },
+                "max_cost_exact": {
+                  "denominator": "9007199254740992",
+                  "numerator": "3152519728421929"
+                }
+              },
+              "quiet": {
+                "action": "hold",
+                "after_observation": {
+                  "active": {
+                    "action": "stop",
+                    "additional_cost_exact": {
+                      "denominator": "1",
+                      "numerator": "0"
+                    }
+                  },
+                  "quiet": {
+                    "action": "stop",
+                    "additional_cost_exact": {
+                      "denominator": "1",
+                      "numerator": "0"
+                    }
+                  }
+                },
+                "max_cost_exact": {
+                  "denominator": "72057594037927936",
+                  "numerator": "1441151794859213"
+                }
+              }
+            },
+            "max_cost_exact": {
+              "denominator": "4503599627370496",
+              "numerator": "3152519728421929"
+            }
+          },
+          "quiet": {
+            "action": "hold",
+            "after_observation": {
+              "active": {
+                "action": "emit",
+                "after_observation": {
+                  "active": {
+                    "action": "stop",
+                    "additional_cost_exact": {
+                      "denominator": "1",
+                      "numerator": "0"
+                    }
+                  },
+                  "quiet": {
+                    "action": "stop",
+                    "additional_cost_exact": {
+                      "denominator": "1",
+                      "numerator": "0"
+                    }
+                  }
+                },
+                "max_cost_exact": {
+                  "denominator": "9007199254740992",
+                  "numerator": "3152519728421929"
+                }
+              },
+              "quiet": {
+                "action": "hold",
+                "after_observation": {
+                  "active": {
+                    "action": "stop",
+                    "additional_cost_exact": {
+                      "denominator": "1",
+                      "numerator": "0"
+                    }
+                  },
+                  "quiet": {
+                    "action": "stop",
+                    "additional_cost_exact": {
+                      "denominator": "1",
+                      "numerator": "0"
+                    }
+                  }
+                },
+                "max_cost_exact": {
+                  "denominator": "72057594037927936",
+                  "numerator": "1441151794859213"
+                }
+              }
+            },
+            "max_cost_exact": {
+              "denominator": "72057594037927936",
+              "numerator": "26661309622234645"
+            }
+          }
+        },
+        "max_cost_exact": {
+          "denominator": "72057594037927936",
+          "numerator": "51881467449610077"
+        }
+      },
+      "policy_index": 130,
+      "value": 1.1542110925198261
+    },
+    "remaining_budget_exact": {
+      "denominator": "72057594037927936",
+      "numerator": "521696981264094985"
+    },
+    "revision": 5,
+    "root_values": {
+      "emit": 1.120961060766966,
+      "hold": 1.1542110925198261,
+      "stop": 0.0
+    },
+    "selected_action": "hold",
+    "selected_action_q24": "hold",
+    "spent_utility": 0.7599999940395356,
+    "spent_utility_exact": {
+      "denominator": "72057594037927936",
+      "numerator": "54763771039328503"
+    }
+  },
+  "checkpoint_sha256": "8a55baa5c19d2a3bc3c7ef9917028fe763859251f34b079b64df1579c25aadb3",
+  "continuation_responses": [
+    {
+      "encoder_digest": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "feature_vector_q24": [
+        6745923,
+        8289690,
+        5939838,
+        3086399,
+        2432408,
+        3086399,
+        83886,
+        497418,
+        0
+      ],
+      "generation": 1,
+      "input_digest": "e622913c2a6a2b84b2ffa1807a585c945991ebf88465de8b923453de4d5de439",
+      "model_identity": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "provider_revision": 4,
+      "provider_scope": "artifact-cross-machine-v1",
+      "request_id": "continuation-0",
+      "schema": "hcsn.shared-encoder.bridge.v2"
+    },
+    {
+      "encoder_digest": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "feature_vector_q24": [
+        12500736,
+        12816586,
+        7673155,
+        4841112,
+        4701651,
+        4841112,
+        1468006,
+        474481,
+        0
+      ],
+      "generation": 1,
+      "input_digest": "ef7888dd6b5f174722ecac9cc248c9e25f04247b9b2b69171fca5662ca2f30af",
+      "model_identity": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "provider_revision": 5,
+      "provider_scope": "artifact-cross-machine-v1",
+      "request_id": "continuation-1",
+      "schema": "hcsn.shared-encoder.bridge.v2"
+    }
+  ],
+  "continuation_wires": [
+    {
+      "encoder_digest": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "expected_revision": 3,
+      "generation": 1,
+      "input_digest": "e622913c2a6a2b84b2ffa1807a585c945991ebf88465de8b923453de4d5de439",
+      "input_features_q24": [
+        0,
+        0,
+        6710886,
+        0,
+        0,
+        134217728
+      ],
+      "request_id": "continuation-0",
+      "schema": "hcsn.shared-encoder.bridge.v2"
+    },
+    {
+      "encoder_digest": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "expected_revision": 4,
+      "generation": 1,
+      "input_digest": "ef7888dd6b5f174722ecac9cc248c9e25f04247b9b2b69171fca5662ca2f30af",
+      "input_features_q24": [
+        16777216,
+        16777216,
+        13421773,
+        83886080,
+        50667192,
+        134217728
+      ],
+      "request_id": "continuation-1",
+      "schema": "hcsn.shared-encoder.bridge.v2"
+    }
+  ],
+  "deployment_identity": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+  "gpu_weight_updates": 0,
+  "optimizer_steps": 0,
+  "parameter_identity": "876d618ac524fad0ef2fabd993e4b7c4ea75f2409709becf5556378f8834a1a3",
+  "passed": true,
+  "prefix_responses": [
+    {
+      "encoder_digest": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "feature_vector_q24": [
+        14060212,
+        14043313,
+        8142860,
+        5316616,
+        5316586,
+        5316616,
+        83886,
+        522977,
+        0
+      ],
+      "generation": 1,
+      "input_digest": "5eb21e14d716a0f362fe9311020b5679355c66c98ec62e729386fb1ed4cd3e80",
+      "model_identity": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "provider_revision": 1,
+      "provider_scope": "artifact-cross-machine-v1",
+      "request_id": "prefix-0",
+      "schema": "hcsn.shared-encoder.bridge.v2"
+    },
+    {
+      "encoder_digest": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "feature_vector_q24": [
+        3046787,
+        5379847,
+        4825680,
+        1958486,
+        973762,
+        1958486,
+        1468006,
+        500040,
+        0
+      ],
+      "generation": 1,
+      "input_digest": "4fa09cd440c45cf4405a1e4ca73b8c5b9b3a6b8922e50a412ac7290906003bb8",
+      "model_identity": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "provider_revision": 2,
+      "provider_scope": "artifact-cross-machine-v1",
+      "request_id": "prefix-1",
+      "schema": "hcsn.shared-encoder.bridge.v2"
+    },
+    {
+      "encoder_digest": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "feature_vector_q24": [
+        12007531,
+        12428617,
+        7524604,
+        4690728,
+        4507170,
+        4690728,
+        83886,
+        498729,
+        0
+      ],
+      "generation": 1,
+      "input_digest": "5eb21e14d716a0f362fe9311020b5679355c66c98ec62e729386fb1ed4cd3e80",
+      "model_identity": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "provider_revision": 3,
+      "provider_scope": "artifact-cross-machine-v1",
+      "request_id": "prefix-2",
+      "schema": "hcsn.shared-encoder.bridge.v2"
+    }
+  ],
+  "prefix_state": {
+    "episode_budget": 8.0,
+    "last_cost": 0.019999998807907107,
+    "profile_mismatches": 0,
+    "session": {
+      "internal_time": 1.6,
+      "log_evidence": -2.40721214328576,
+      "posterior": [
+        0.2842953919670579,
+        0.715704608032942
+      ],
+      "revision": 3,
+      "scope": "9998028bf53f6eb3fabe0af912f421cd0c55d85778a6ecd58a999df983cccdd7"
+    },
+    "spent_utility_exact": {
+      "denominator": "36028797018963968",
+      "numerator": "14051230708546929"
+    }
+  },
+  "prefix_wires": [
+    {
+      "encoder_digest": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "expected_revision": 0,
+      "generation": 1,
+      "input_digest": "5eb21e14d716a0f362fe9311020b5679355c66c98ec62e729386fb1ed4cd3e80",
+      "input_features_q24": [
+        0,
+        16777216,
+        6710886,
+        0,
+        0,
+        134217728
+      ],
+      "request_id": "prefix-0",
+      "schema": "hcsn.shared-encoder.bridge.v2"
+    },
+    {
+      "encoder_digest": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "expected_revision": 1,
+      "generation": 1,
+      "input_digest": "4fa09cd440c45cf4405a1e4ca73b8c5b9b3a6b8922e50a412ac7290906003bb8",
+      "input_features_q24": [
+        16777216,
+        0,
+        13421773,
+        83886080,
+        50667192,
+        134217728
+      ],
+      "request_id": "prefix-1",
+      "schema": "hcsn.shared-encoder.bridge.v2"
+    },
+    {
+      "encoder_digest": "620696b98f97adc30200f0cd94b1990f540c6424dda6b276c5e1af031ab7987f",
+      "expected_revision": 2,
+      "generation": 1,
+      "input_digest": "5eb21e14d716a0f362fe9311020b5679355c66c98ec62e729386fb1ed4cd3e80",
+      "input_features_q24": [
+        0,
+        16777216,
+        6710886,
+        0,
+        0,
+        134217728
+      ],
+      "request_id": "prefix-2",
+      "schema": "hcsn.shared-encoder.bridge.v2"
+    }
+  ],
+  "runtime": {
+    "base_provider_sha256": "6a876e5e0f3e9e6897ad339b842b40bc3fe2a906fc36029852b1e878272ed177",
+    "code_contract": {
+      "base": {
+        "contract": {
+          "action_profiles": [
+            {
+              "duration": 0.4,
+              "power": 0.0,
+              "resource": 0.0
+            },
+            {
+              "duration": 0.8,
+              "power": 5.0,
+              "resource": 3.02
+            }
+          ],
+          "decision_action_order": [
+            "stop",
+            "hold",
+            "emit"
+          ],
+          "decision_head_fields": [
+            "stop_value_div4",
+            "hold_value_div4",
+            "emit_value_div4"
+          ],
+          "dense_stem_integrated": false,
+          "exact_budget_constraint": "maximum undiscounted cost over all conditional branches",
+          "execution_price_bounds": [
+            0.0,
+            1.0
+          ],
+          "external_action_authority": false,
+          "feature_fields": [
+            "posterior_ready",
+            "hold_endpoint_ready",
+            "emit_endpoint_ready",
+            "hold_value_div4",
+            "emit_value_div4",
+            "value_div4",
+            "observed_cost_div4",
+            "budget_margin_div256",
+            "stop_value_div4"
+          ],
+          "future_cost_coordinates": "Q24 action profiles",
+          "horizon_decisions": 3,
+          "input_fields": [
+            "action_index",
+            "observation_index",
+            "duration_seconds",
+            "power_watts",
+            "resource_amount",
+            "episode_budget_utility"
+          ],
+          "internal_time_to_seconds": 1,
+          "max_events": 64,
+          "publication_generation_minimum": 1,
+          "schema": "hepta.hcsn.composed-provider.v2",
+          "scope_authentication": false,
+          "time_mapping": "declared synthetic law, not a physical calibration"
+        },
+        "sources": {
+          "finite_control.py": "7aa8df10b5d02e11ca03069d5fab681f5206a9f7025061c691ca92cd9c6ba6c2",
+          "phase_primitives.py": "b1bf9e6d91a212cae3b857b26822ecfc5987ec272f8651291285d741172a48af",
+          "r2/budget_features.py": "005952fcbb5a1c850860783d629de045b077bccd437e8e92e259508599eaded0",
+          "r2/dynamics/core.py": "1f019ee17b014ac750615d3be7a6b43c081b97ae936b2bc3075993bcb79c41b7",
+          "r2/journal.py": "4a1ae672cc3b86d99935b052253b5fdda661b7ee067b71e097bfeec780257d56",
+          "r2/knowledge/budget/budget_policies.py": "92b07064d2c09fb1dc5a7c3d3327f21eb3ed1a47bdd525ce4115fa5c157efc2c",
+          "r2/knowledge/catalog.py": "70ccda12b6f03326d4c68e740cff9be751eb260899e448d0d4bd70805032ef2a",
+          "r2/knowledge/pft_constraints.py": "7e503d4751ec57034c852ef6c43d1cfd643d642081af37c3088a879011f76cfd",
+          "r2/knowledge/typed_knowledge.py": "3942ab570c950ea36cafcbd6e692cbb20f927f00ab322787802f061a5949b6b5",
+          "r2/provider.py": "6a876e5e0f3e9e6897ad339b842b40bc3fe2a906fc36029852b1e878272ed177",
+          "r2/readback.py": "5a7f35e5bbcc6edd761eb915f85d96fe5cb79e9f92381aab5c39b245441fb764"
+        }
+      },
+      "dense_stem_integrated": false,
+      "external_action_authority": false,
+      "imported_identity": "explicit whole-artifact publication pin; no identity rounding",
+      "parameter_validation": "persisted tables and independent exact-rational alpha error bound",
+      "physical_validation": "exact declared input and physical tensors",
+      "schema": "hepta.hcsn.artifact-provider.v1",
+      "scope_authentication": false,
+      "sources": {
+        "artifact_provider.py": "d2627c3ec453b730a733fc1b38f6374cbb087a7c1e27d996783dc8a7d9e790f9",
+        "portable_weights.py": "c9f323ec3ecec7e318808f21540beb423d4af4c6792ab3e51c112fe7527e75ff"
+      }
+    },
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "qualifier_sha256": "c218db72400678241c5c99419cad01f0d46de26dccccccf2ed5260becc074463",
+    "source_sha256": "d2627c3ec453b730a733fc1b38f6374cbb087a7c1e27d996783dc8a7d9e790f9"
+  },
+  "schema": "hepta.hcsn.artifact-provider-author.v1",
+  "scope": {
+    "cell": "shared",
+    "principal": "local-provider",
+    "run": "artifact-cross-machine-v1"
+  }
+}
