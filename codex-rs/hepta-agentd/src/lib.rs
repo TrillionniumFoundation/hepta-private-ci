@@ -47,6 +47,8 @@ mod evidence_frontier;
 mod evidence_host;
 mod evidence_trust;
 mod hcsn_cell_input;
+#[cfg(unix)]
+mod hcsn_material_pins;
 mod hcsn_pen_model;
 mod intelligence_ingress;
 mod intelligence_product;
@@ -88,6 +90,12 @@ pub use hcsn_cell_input::HcsnCellInputErrorV1;
 pub use hcsn_cell_input::HcsnCellMaterialBindingV1;
 pub use hcsn_cell_input::RestoredHcsnPenInputV1;
 pub use hcsn_cell_input::restored_hcsn_pen_request_v1;
+#[cfg(unix)]
+pub use hcsn_material_pins::HcsnCellMaterialPinRecordV1;
+#[cfg(unix)]
+pub use hcsn_material_pins::HcsnMaterialPinNamespacesV1;
+#[cfg(unix)]
+pub use hcsn_material_pins::HcsnMaterialPinsErrorV1;
 pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
