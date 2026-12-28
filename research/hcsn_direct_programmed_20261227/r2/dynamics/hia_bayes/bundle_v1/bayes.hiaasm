@@ -1,0 +1,68 @@
+hia-asm.v1 hepta.hia.program.v8 hcsn_bayes_r2_q24_v1
+exports(update_bayes)
+fn update_bayes(ready:u64,action:u64,observation:u64) -> (u64) effects(trap) entry(entry)
+block entry(ready:u64,action:u64,observation:u64)
+  limit:u64 = const() {"value":16777216}
+  one:u64 = const() {"value":1}
+  valid_r:bool = compare.le(ready,limit)
+  valid_a:bool = compare.le(action,one)
+  valid_o:bool = compare.le(observation,one)
+  valid_ra:bool = bool.and(valid_r,valid_a)
+  valid:bool = bool.and(valid_ra,valid_o)
+  branch valid calculate(ready,action,observation) invalid()
+block calculate(r:u64,a:u64,o:u64)
+  scale:u64 = const() {"value":16777216}
+  half:u64 = const() {"value":8388608}
+  two:u64 = const() {"value":2}
+  zero:u64 = const() {"value":0}
+  a_zero:bool = compare.eq(a,zero)
+  o_zero:bool = compare.eq(o,zero)
+  c0_00:u64 = const() {"value":11724949}
+  c0_01:u64 = const() {"value":2069109}
+  c0_10:u64 = const() {"value":10938829}
+  c0_11:u64 = const() {"value":1930382}
+  c0_hold:u64 = select(o_zero,c0_00,c0_01)
+  c0_emit:u64 = select(o_zero,c0_10,c0_11)
+  w0:u64 = select(a_zero,c0_hold,c0_emit)
+  c1_00:u64 = const() {"value":596632}
+  c1_01:u64 = const() {"value":2386527}
+  c1_10:u64 = const() {"value":781601}
+  c1_11:u64 = const() {"value":3126404}
+  c1_hold:u64 = select(o_zero,c1_00,c1_01)
+  c1_emit:u64 = select(o_zero,c1_10,c1_11)
+  w1:u64 = select(a_zero,c1_hold,c1_emit)
+  c2_00:u64 = const() {"value":507137}
+  c2_01:u64 = const() {"value":89495}
+  c2_10:u64 = const() {"value":6643609}
+  c2_11:u64 = const() {"value":1172402}
+  c2_hold:u64 = select(o_zero,c2_00,c2_01)
+  c2_emit:u64 = select(o_zero,c2_10,c2_11)
+  w2:u64 = select(a_zero,c2_hold,c2_emit)
+  c3_00:u64 = const() {"value":3236117}
+  c3_01:u64 = const() {"value":12944467}
+  c3_10:u64 = const() {"value":1792241}
+  c3_11:u64 = const() {"value":7168964}
+  c3_hold:u64 = select(o_zero,c3_00,c3_01)
+  c3_emit:u64 = select(o_zero,c3_10,c3_11)
+  w3:u64 = select(a_zero,c3_hold,c3_emit)
+  not_ready:u64 = int.sub.checked(scale,r)
+  left0:u64 = int.mul.checked(not_ready,w0)
+  right0:u64 = int.mul.checked(r,w2)
+  sum0:u64 = int.add.checked(left0,right0)
+  rounded0:u64 = int.add.checked(sum0,half)
+  joint0:u64 = int.div.checked(rounded0,scale)
+  left1:u64 = int.mul.checked(not_ready,w1)
+  right1:u64 = int.mul.checked(r,w3)
+  sum1:u64 = int.add.checked(left1,right1)
+  rounded1:u64 = int.add.checked(sum1,half)
+  joint1:u64 = int.div.checked(rounded1,scale)
+  denominator:u64 = int.add.checked(joint0,joint1)
+  scaled:u64 = int.mul.checked(joint1,scale)
+  twice_scaled:u64 = int.mul.checked(scaled,two)
+  round_numerator:u64 = int.add.checked(twice_scaled,denominator)
+  twice_denominator:u64 = int.mul.checked(denominator,two)
+  result:u64 = int.div.checked(round_numerator,twice_denominator)
+  ret(result)
+block invalid()
+  trap bounds
+end

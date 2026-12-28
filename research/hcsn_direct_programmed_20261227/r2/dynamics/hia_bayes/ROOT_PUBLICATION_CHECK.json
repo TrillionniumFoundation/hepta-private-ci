@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.hcsn.root-publication-check.v1",
+  "verified_files": 58,
+  "manifest_sha256": "118a4614e599436be39fbbc97eec818a8379b208d415d74bbc37082796583b26",
+  "formatter": {
+    "command": "python3 scripts/format.py --base HEAD",
+    "exit_code": 0,
+    "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+    "stderr": "",
+    "scope": "unchanged original formatter; no matching registered formatter for these HCSN paths"
+  },
+  "source_whitespace_check_exit_code": 0,
+  "verbatim_evidence_whitespace": {
+    "exit_code": 2,
+    "output": "research/hcsn_direct_programmed_20261227/r2/dynamics/hia_bayes/contracts/verify_input_contract_excerpt.txt:707: trailing whitespace.\n+      \nresearch/hcsn_direct_programmed_20261227/r2/dynamics/hia_bayes/contracts/verify_input_contract_excerpt.txt:707: new blank line at EOF.\n",
+    "decision": "Preserve original tool-contract snapshot bytes and pinned manifest. The trailing whitespace and final blank line are in verbatim evidence, not authored source."
+  }
+}

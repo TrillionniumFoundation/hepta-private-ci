@@ -1,0 +1,32 @@
+{
+  "schema": "hcsn.hia.bayes-q24.native-feedback-protocol.v1",
+  "binding_sha256": "8ab3564fba24848d5dbf55d065f997ab28c4d336a00538c247221a567aec65b6",
+  "qualifier_sha256": "847b7514f117c3cfa0f37d7e50e308d71cf41b673e3b0792e69d16f2d9fa8d4f",
+  "native_loader_sha256": "10c314c69e6df871f5e1a9df5f8a6033b7a89399235581c2f8fe3c83d71e6f50",
+  "model_digest": "969f3d6390ee70eda825e8be50d85648d719edceb1451aabbee32af8de00a2d6",
+  "profile_sha256": "3f3adf610f499c5151c31b46af22d95a4646ee99c421681c4fc2a02efe2f3d6f",
+  "episode_priors": [
+    0,
+    1,
+    7,
+    3355443,
+    8388611,
+    16777209,
+    16777215,
+    16777216
+  ],
+  "schedules": [
+    "bursts",
+    "alternating",
+    "H3_action_feedback"
+  ],
+  "steps_per_episode": 128,
+  "integer_tolerance": 0,
+  "one_step_fp64_tolerance": 2.8465393506212143e-07,
+  "feedback_tolerance": null,
+  "feedback_error_is_measured_not_universally_bounded": true,
+  "parameters_fitted": false,
+  "native_feedback_uses_actual_previous_native_output": true,
+  "invalid_native_calls": "run in HIA evaluation isolation; Python wrapper tests below do not execute invalid ABI calls",
+  "production_adoption": false
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "hcsn.hia.bayes-q24.profile.v1",
+  "model_digest": "969f3d6390ee70eda825e8be50d85648d719edceb1451aabbee32af8de00a2d6",
+  "protected_digest": "d4d53c80750fde8bce43fdd0290d9fd72b771b3f3becd7d3e9700040c1db53a0",
+  "fixed_core_sha256": "1f019ee17b014ac750615d3be7a6b43c081b97ae936b2bc3075993bcb79c41b7",
+  "source_state_weights_sha256": "90f0314e354550932d2dc5c93a943b4f983cd5ced814721c0b24e90527a84cde",
+  "scale": 16777216,
+  "event_weights_q24": [
+    [
+      [
+        [
+          11724949,
+          596632
+        ],
+        [
+          507137,
+          3236117
+        ]
+      ],
+      [
+        [
+          2069109,
+          2386527
+        ],
+        [
+          89495,
+          12944467
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          10938829,
+          781601
+        ],
+        [
+          6643609,
+          1792241
+        ]
+      ],
+      [
+        [
+          1930382,
+          3126404
+        ],
+        [
+          1172402,
+          7168964
+        ]
+      ]
+    ]
+  ],
+  "input_names": [
+    "ready_q24",
+    "action",
+    "observation"
+  ],
+  "input_domain": {
+    "ready_q24": [
+      0,
+      16777216
+    ],
+    "action": [
+      0,
+      1
+    ],
+    "observation": [
+      0,
+      1
+    ]
+  },
+  "output": "ready probability in Q24",
+  "weight_rounding": "nearest; ties to even",
+  "joint_rounding": "nearest Q24 after each Q48 dot; ties toward positive infinity",
+  "ratio_rounding": "nearest Q24; ties toward positive infinity",
+  "arithmetic": "checked u64",
+  "source_sha256": "ae0f4b6eb85b61c56a2982d2ce42f5d2f2b3a56c452034c4ce8d6be43faab384",
+  "generator_sha256": "d44a632d275200fc1b982d27cbacaf4a16dd2be9d6957a702ea765b8387f3079",
+  "operation_count": 58,
+  "canonical_model_time_units": true,
+  "production_adoption": false,
+  "scope": "explicit quantized frozen-law profile; no full-model HIA or exact-FP64 equivalence claim"
+}
