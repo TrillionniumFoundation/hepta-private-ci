@@ -18,15 +18,19 @@ def main():
     sys.path.insert(0, str(repository))
     sys.path.insert(0, str(risk))
     from research.cell_federation.dynamic_circuit.feedback_gain.online_head_owner.control_binding_v1 import (
-        frozen, manifest)
+        frozen, install_fence, manifest, require_fence)
     sources = manifest(args.sources, args.sources_sha256)
     if Path(sources["repository"]) != repository or Path(sources["risk_source_directory"]) != risk:
         raise ValueError("frozen_control_import_roots_differ")
     before = frozen(sources)
     if not before["unchanged"]:
         raise ValueError("sources_changed_before_control_import")
+    install_fence()
     from research.cell_federation.dynamic_circuit.feedback_gain.online_head_owner.qualify_controls_v1 import run
-    return run(args, sources, before)
+    try:
+        return run(args, sources, before)
+    finally:
+        require_fence()
 
 
 if __name__ == "__main__":

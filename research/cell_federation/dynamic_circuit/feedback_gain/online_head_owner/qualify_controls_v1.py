@@ -8,7 +8,7 @@ from research.cell_federation.memory_router_adapter.io_bound import (
 from research.cell_federation.memory_router_adapter.records import decoded, digest, require
 from .build_v1 import BuildPin
 from .control_accounting_v1 import collect, require_success
-from .control_binding_v1 import frozen, loaded, record
+from .control_binding_v1 import fence_snapshot, frozen, loaded, record, require_fence
 from .control_cases_v1 import actual_four_steps, inconclusive_witness
 from .control_pointer_v1 import run_pointer_control
 from .control_support_v1 import Control
@@ -28,6 +28,7 @@ def run(args, sources, before):
     root.mkdir(mode=0o700)
     publish_json(root/"SOURCE_BEFORE.json", before)
     require(before["unchanged"], "control_sources_changed_before_imports")
+    publish_json(root/"IMPORT_FENCE_BEFORE.json", require_fence())
     loaded_before = loaded(sources)
     publish_json(root/"LOADED_BEFORE.json", loaded_before)
     protocol_path = Path(__file__).with_name("CONTROL_PROTOCOL_V1.json")
@@ -111,6 +112,11 @@ def run(args, sources, before):
         publish_json(root/"LOADED_AFTER.json", loaded_after)
     except BaseException as exc:
         errors.append(error_record(exc, "loaded_source_after"))
+    try:
+        publish_json(root/"IMPORT_FENCE_AFTER.json", fence_snapshot())
+        require_fence()
+    except BaseException as exc:
+        errors.append(error_record(exc, "optional_import_fence_after"))
     passed = (not errors and len(results) == 3 and accounting is not None
               and books is not None and control_journal is not None)
     if errors:
@@ -118,7 +124,7 @@ def run(args, sources, before):
     bindings = {}
     for filename in ("SOURCE_BEFORE.json", "SOURCE_AFTER.json", "LOADED_BEFORE.json",
             "LOADED_AFTER.json", "ACCOUNTING.json", "BOOKS.json", "CONTROL_JOURNAL.json",
-            "ERRORS.json"):
+            "ERRORS.json", "IMPORT_FENCE_BEFORE.json", "IMPORT_FENCE_AFTER.json"):
         path = root/filename
         if path.is_file():
             bindings[filename] = record(path)

@@ -17,6 +17,8 @@ RISK = (
 )
 HELPER_SHA = "e9fde91a1b129cf45d5f24b7202ef7c8c9f089fc82711bc2e080cb7bec611a75"
 PROTOCOL_SHA = "9ef7a5a422b62bba17c6fa43a51996df658e39dc9cfbc854afa33902fbb0a0e5"
+OPTIONAL_SOURCE = "tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py"
+OPTIONAL_SOURCE_SHA = "43355c46a635dce0973c44000d853f2c19cd19ac0340e17600bb2866aade3963"
 RISK_RECORD = "research/cell_federation/memory_router_adapter/feedback/OWNER_RISK_INPUT_V1.json"
 KNOWN_DYNAMIC = {
     PREFIX+"run_controls_v1.py": ("natural_compile_execution_v1.py", "host_natural_guard_v1.py"),
@@ -39,7 +41,7 @@ def git(work, *args):
 
 
 def closure(repository, roots):
-    pending, found, dynamic = list(roots), {}, []
+    pending, found, dynamic, optional = list(roots), {}, [], []
     standard = set(sys.stdlib_module_names)|{"__future__", "__main__"}
     def include(module):
         if not module:
@@ -71,7 +73,32 @@ def closure(repository, roots):
         found[relative] = raw
         module = relative[:-3].replace("/", ".")
         package = module.rsplit(".", 1)[0]
+        excluded = set()
+        if relative == OPTIONAL_SOURCE:
+            require(sha(raw) == OPTIONAL_SOURCE_SHA, "exact_optional_native_source")
+            functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)
+                         and node.name == "compare_upstream"]
+            require(len(functions) == 1, "exact_optional_comparison_function")
+            imports = [node for node in ast.walk(functions[0])
+                       if isinstance(node, (ast.Import, ast.ImportFrom))]
+            require(len(imports) == 2
+                and isinstance(imports[0], ast.Import) and imports[0].lineno == 556
+                and [(row.name, row.asname) for row in imports[0].names] == [("torch", None)]
+                and isinstance(imports[1], ast.ImportFrom) and imports[1].lineno == 557
+                and imports[1].level == 0
+                and imports[1].module == "tools.hcsn.direct_stem_20261227.upstream.model"
+                and [(row.name, row.asname) for row in imports[1].names]
+                    == [("affine_coefficients", None), ("renewal_scan", None)],
+                "exact_two_forbidden_optional_imports")
+            for node in imports:
+                excluded.add(id(node))
+                optional.append(dict(path=relative, source_sha256=sha(raw),
+                    function="compare_upstream", line=node.lineno,
+                    module="torch" if isinstance(node, ast.Import) else node.module,
+                    runtime_policy="import rejected by first meta-path finder"))
         for node in ast.walk(tree):
+            if id(node) in excluded:
+                continue
             if isinstance(node, ast.Import):
                 for alias in node.names:
                     include(alias.name)
@@ -101,7 +128,7 @@ def closure(repository, roots):
                         files=KNOWN_DYNAMIC[relative]))
         if relative in KNOWN_DYNAMIC:
             pending.extend(path.parent/name for name in KNOWN_DYNAMIC[relative])
-    return found, dynamic
+    return found, dynamic, optional
 
 
 def main():
@@ -123,10 +150,10 @@ def main():
     spec.loader.exec_module(helper)
     args.out.mkdir(mode=0o700)
     roots = [args.work/(PREFIX+name) for name in ("control_entry_v1.py", "run_controls_v1.py")]
-    found, dynamic = closure(args.work, roots)
+    found, dynamic, optional = closure(args.work, roots)
     runtime_static_count = len(found)
     for resource in ("CONTROL_PROTOCOL_V1.json", "CONTROL_SCOPE_V1.md",
-                     "CONTROL_RUNNER_V1.md", "freeze_controls_v1.py"):
+                     "CONTROL_RUNNER_V1.md", "CLOSURE_AMENDMENT_V1.md", "freeze_controls_v1.py"):
         found[PREFIX+resource] = (args.work/(PREFIX+resource)).read_bytes()
     project, bound = [], []
     for relative, raw in sorted(found.items()):
@@ -207,7 +234,8 @@ def main():
         project_sources=project, runtime_static_python_sources=runtime_static_count,
         project_bound_files=len(found),
         declared_dynamic_loads=dynamic, unknown_dynamic_imports=[],
-        closure_scope="conservative static imports plus declared loaders; actual sys.modules is checked only during qualification",
+        excluded_optional_imports=optional,
+        closure_scope="conservative static imports plus declared loaders except two exact forbidden lazy imports; first meta-path fence and actual sys.modules checked during qualification",
         registered_controls=["W01", "W02", "W03"], protocol_sha256=PROTOCOL_SHA,
         compiled_build=str(args.compiled_build), build_pin=str(args.build_pin),
         risk_source_directory=str(args.risk_source), risk_input_record=str(risk_record_path),

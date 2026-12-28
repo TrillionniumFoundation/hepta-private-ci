@@ -5,6 +5,44 @@ from pathlib import Path
 import sys
 
 MAX_SOURCE_BYTES = 67108864
+_FENCE = None
+FORBIDDEN = ("torch", "tools.hcsn.direct_stem_20261227.upstream")
+
+
+def forbidden(name):
+    return any(name == prefix or name.startswith(prefix+".") for prefix in FORBIDDEN)
+
+
+class _ImportFence:
+    def __init__(self):
+        self.attempts = []
+
+    def find_spec(self, fullname, path=None, target=None):
+        if forbidden(fullname):
+            self.attempts.append(fullname)
+            raise ModuleNotFoundError("forbidden optional model import: "+fullname)
+        return None
+
+
+def install_fence():
+    global _FENCE
+    require(_FENCE is None and not any(forbidden(name) for name in sys.modules),
+            "clean_single_import_fence")
+    _FENCE = _ImportFence()
+    sys.meta_path.insert(0, _FENCE)
+
+
+def fence_snapshot():
+    return dict(installed=_FENCE is not None,
+        installed_first=_FENCE is not None and bool(sys.meta_path) and sys.meta_path[0] is _FENCE,
+        rejected_attempts=[] if _FENCE is None else list(_FENCE.attempts))
+
+
+def require_fence():
+    state = fence_snapshot()
+    require(state["installed"] and state["installed_first"] and not state["rejected_attempts"],
+            "optional_model_import_fence_failed")
+    return state
 
 
 def require(ok, reason):
@@ -37,6 +75,14 @@ def manifest(path, expected):
     require(value["schema"] == "hepta.editable-feedback.control-sources.v1"
             and value["optimize"] == 0 and value["registered_controls"] == ["W01", "W02", "W03"]
             and value["unknown_dynamic_imports"] == [], "finite_control_source_scope")
+    optional = value["excluded_optional_imports"]
+    require(len(optional) == 2
+        and {row["line"]:row["module"] for row in optional} == {
+            556:"torch", 557:"tools.hcsn.direct_stem_20261227.upstream.model"}
+        and all(row["path"] == "tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py"
+            and row["source_sha256"] == "43355c46a635dce0973c44000d853f2c19cd19ac0340e17600bb2866aade3963"
+            and row["function"] == "compare_upstream" for row in optional),
+        "exact_two_optional_import_declarations")
     require(len(value["bound_files"]) <= 1024
             and len({row["path"] for row in value["bound_files"]}) == len(value["bound_files"]),
             "unique_bounded_closure")
@@ -59,12 +105,12 @@ def frozen(value):
 
 
 def loaded(value):
+    require_fence()
     repository, risk = Path(value["repository"]), Path(value["risk_source_directory"])
     known = {row["path"]:row for row in value["bound_files"]}
     result = []
     for name, module in tuple(sys.modules.items()):
-        require(name != "torch" and not name.startswith("torch.")
-                and not name.startswith("tools.hcsn.direct_stem_20261227.upstream"),
+        require(not forbidden(name),
                 "forbidden_unregistered_model_import")
         source = getattr(module, "__file__", None)
         if source is None:
