@@ -1,0 +1,46 @@
+hia-asm.v1 hepta.hia.program.v8 rankweight
+exports(rankweight)
+fn rankweight(a:u64,b:u64,c:u64,d:u64,kind:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64,c:u64,d:u64,kind:u64)
+  rank_cap:u64 = const() {"value":64}
+  tag_cap:u64 = const() {"value":3}
+  oka:bool = compare.le(a,rank_cap)
+  okb:bool = compare.le(b,rank_cap)
+  okc:bool = compare.le(c,rank_cap)
+  okd:bool = compare.le(d,rank_cap)
+  flag:bool = compare.le(kind,tag_cap)
+  left:bool = bool.and(oka,okb)
+  right:bool = bool.and(okc,okd)
+  axes:bool = bool.and(left,right)
+  ok:bool = bool.and(axes,flag)
+  branch ok score(a,b,c,d,kind) invalid()
+block score(x:u64,y:u64,u:u64,v:u64,t:u64)
+  two:u64 = const() {"value":2}
+  eight:u64 = const() {"value":8}
+  radius:u64 = const() {"value":65}
+  base:u64 = const() {"value":256}
+  ax:bool = compare.ge(x,u)
+  ay:bool = compare.ge(y,v)
+  upperx:u64 = select(ax,x,u)
+  lowerx:u64 = select(ax,u,x)
+  uppery:u64 = select(ay,y,v)
+  lowery:u64 = select(ay,v,y)
+  dx:u64 = int.sub.checked(upperx,lowerx)
+  dy:u64 = int.sub.checked(uppery,lowery)
+  dist:u64 = int.add.checked(dx,dy)
+  opposite:u64 = int.div.checked(t,two)
+  units:u64 = int.add.checked(t,opposite)
+  penalty:u64 = int.mul.checked(units,eight)
+  total:u64 = int.add.checked(dist,penalty)
+  near:bool = compare.lt(total,radius)
+  clamped:u64 = select(near,total,radius)
+  gap:u64 = int.sub.checked(radius,clamped)
+  square:u64 = int.mul.checked(gap,gap)
+  weight:u64 = int.add.checked(square,eight)
+  shifted:u64 = int.mul.checked(weight,base)
+  packed:u64 = int.add.checked(shifted,total)
+  ret(packed)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
