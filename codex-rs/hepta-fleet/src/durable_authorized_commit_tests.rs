@@ -61,7 +61,10 @@ impl GatedClock {
     fn pause_after(&self, remaining_samples: usize) -> Result<ClockPause, AuthorityTrustError> {
         let (entered_tx, entered_rx) = tokio::sync::oneshot::channel();
         let (release_tx, release_rx) = mpsc::sync_channel(/*bound*/ 1);
-        let mut gate = self.gate.lock().map_err(|_| AuthorityTrustError::Unavailable)?;
+        let mut gate = self
+            .gate
+            .lock()
+            .map_err(|_| AuthorityTrustError::Unavailable)?;
         assert!(gate.is_none());
         *gate = Some(Gate {
             remaining_samples,
