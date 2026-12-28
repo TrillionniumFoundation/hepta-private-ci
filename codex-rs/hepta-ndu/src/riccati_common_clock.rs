@@ -13,6 +13,11 @@ use codex_hepta_types::FixedQ32;
 #[path = "riccati_counted_law.rs"]
 mod counted_law;
 
+#[path = "riccati_cohort_numeric_v2.rs"]
+mod cohort_numeric_v2;
+pub use cohort_numeric_v2::CohortTransportArithmeticV2;
+pub(crate) use cohort_numeric_v2::transport_counted_sums_v2;
+
 pub use counted_law::CountedRiccatiAtomV1;
 pub use counted_law::CountedRiccatiContextV1;
 pub use counted_law::CountedRiccatiReceiptV1;

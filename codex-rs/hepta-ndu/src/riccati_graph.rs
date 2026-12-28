@@ -29,8 +29,23 @@ mod solve;
 mod tables;
 #[path = "riccati_graph_validate.rs"]
 mod validate;
+pub use episode::ContinuousAffineBackendV1;
+pub use episode::ContinuousAffineBindingV1;
+pub use episode::ContinuousAffineDyadicQ56V1;
+pub use episode::ContinuousAffineRowV1;
+pub use episode::ContinuousAffineSeedV1;
+pub use episode::ContinuousAffineVjpErrorV1;
+pub use episode::ContinuousAffineVjpProgressV1;
 pub use episode::EpisodeCountedPortfolioTableV1;
 pub use episode::EpisodeRiccatiGraphV1;
+pub use episode::RiccatiCotangentQ32V1;
+pub use episode::RiccatiGraphCreditErrorV1;
+pub use episode::RiccatiGraphCreditProgressV1;
+pub use episode::RiccatiNodeCotangentV1;
+pub use episode::RiccatiProbabilityCotangentV1;
+pub use episode::RiccatiRowCotangentV1;
+pub use episode::RiccatiTaskHeadPullbackErrorV1;
+pub use episode::RiccatiTaskHeadPullbackProgressV1;
 pub use tables::riccati_graph_node_table_v1;
 pub use tables::riccati_graph_root_table_v1;
 

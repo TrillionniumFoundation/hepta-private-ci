@@ -11,6 +11,7 @@
 
 mod coefficient_profile;
 mod cohort_event_source_v2;
+mod compact_qp;
 mod conditional_moments;
 mod covariance;
 mod covariance_profile;
@@ -67,6 +68,22 @@ mod shadow_system2;
 mod sngr_affine_shadow;
 mod sngr_graph_shadow;
 mod z_conversion;
+
+pub use compact_qp::COMPACT_QP_MAX_CONSTRAINTS_V1;
+pub use compact_qp::COMPACT_QP_MAX_SUBSETS_V1;
+pub use compact_qp::COMPACT_QP_MAX_VARIABLES_V1;
+pub use compact_qp::CompactQpBoxEvidenceV1;
+pub use compact_qp::CompactQpErrorV1;
+pub use compact_qp::CompactQpFractionInputV1;
+pub use compact_qp::CompactQpIncumbentV1;
+pub use compact_qp::CompactQpInputV1;
+pub use compact_qp::CompactQpMetricsV1;
+pub use compact_qp::CompactQpProgressV1;
+pub use compact_qp::CompactQpRationalV1;
+pub use compact_qp::CompactQpStageV1;
+pub use compact_qp::CompactQpSubsetDispositionV1;
+pub use compact_qp::CompactQpSubsetRecordV1;
+pub use compact_qp::EpisodeCompactQpV1;
 
 pub use episode_work::EpisodePredictionAccountingV2;
 pub use episode_work::EpisodeWorkAccountV1;
@@ -359,3 +376,47 @@ pub use z_conversion::ZTransformIntervalV1;
 pub use z_conversion::admit_z_conversion_profile;
 pub use z_conversion::convert_z_to_original_q24;
 pub use z_conversion::enclose_z_to_original_q24;
+
+pub use cohort_event_source_v2::COHORT_NUMERIC_WORK_V2;
+pub use cohort_event_source_v2::CohortAgeValuationAttemptV2;
+pub use cohort_event_source_v2::CohortAssessmentInputV2;
+pub use cohort_event_source_v2::CohortDoneValuationAttemptV2;
+pub use cohort_event_source_v2::CohortPostProfileV2;
+pub use cohort_event_source_v2::CohortPostProgramInputV2;
+pub use cohort_event_source_v2::CohortTerminalAttemptV2;
+pub use cohort_event_source_v2::CohortValuationBindingInputV2;
+pub use cohort_event_source_v2::CohortValuationEdgeV2;
+pub use cohort_event_source_v2::CohortValuationInputV2;
+pub use cohort_event_source_v2::CohortValuationProgressV2;
+pub use cohort_event_source_v2::CohortValuationReceiptV2;
+pub use cohort_event_source_v2::CohortWaitingCostProfileV2;
+pub use riccati_common_clock::CohortTransportArithmeticV2;
+
+pub use riccati_graph::RiccatiCotangentQ32V1;
+pub use riccati_graph::RiccatiGraphCreditErrorV1;
+pub use riccati_graph::RiccatiGraphCreditProgressV1;
+pub use riccati_graph::RiccatiNodeCotangentV1;
+pub use riccati_graph::RiccatiProbabilityCotangentV1;
+pub use riccati_graph::RiccatiRowCotangentV1;
+
+pub use riccati_graph::ContinuousAffineBackendV1;
+pub use riccati_graph::ContinuousAffineBindingV1;
+pub use riccati_graph::ContinuousAffineDyadicQ56V1;
+pub use riccati_graph::ContinuousAffineRowV1;
+pub use riccati_graph::ContinuousAffineSeedV1;
+pub use riccati_graph::ContinuousAffineVjpErrorV1;
+pub use riccati_graph::ContinuousAffineVjpProgressV1;
+
+pub use riccati_graph::RiccatiTaskHeadPullbackErrorV1;
+pub use riccati_graph::RiccatiTaskHeadPullbackProgressV1;
+
+pub use cohort_event_source_v2::CohortCoordinateCreditProgressV1;
+pub use cohort_event_source_v2::CohortCoordinateCreditReceiptV1;
+pub use cohort_event_source_v2::CohortCoordinateScopeV1;
+pub use cohort_event_source_v2::CohortCotangentQ32V1;
+pub use cohort_event_source_v2::CohortCreditBindingV1;
+pub use cohort_event_source_v2::CohortCreditStageV1;
+pub use cohort_event_source_v2::CohortDoneFeeCreditV1;
+pub use cohort_event_source_v2::CohortEdgeCreditAttemptV1;
+pub use cohort_event_source_v2::CohortLocalCreditAttemptV1;
+pub use cohort_event_source_v2::CohortTerminalCreditAttemptV1;

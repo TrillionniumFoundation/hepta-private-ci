@@ -20,6 +20,15 @@ use crate::modality_portfolio_counted::choose_counted_portfolio_v1;
 #[path = "riccati_graph_invariants_tests.rs"]
 mod invariants;
 
+#[path = "riccati_graph_credit_tests.rs"]
+mod credit;
+
+#[path = "riccati_affine_vjp_tests.rs"]
+mod affine_vjp;
+
+#[path = "riccati_task_head_pullback_tests.rs"]
+mod task_head_pullback;
+
 const Q: i64 = 1_i64 << 32;
 
 fn checked<T, E: std::fmt::Debug>(value: Result<T, E>) -> T {

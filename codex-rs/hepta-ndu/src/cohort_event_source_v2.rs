@@ -16,8 +16,35 @@ use crate::episode_work::EpisodeWorkFailureV1;
 use crate::episode_work_meter::WorkMeter;
 use crate::episode_work_meter::WorkMeterError;
 
+#[path = "cohort_coordinate_credit_v1.rs"]
+mod credit;
 #[path = "cohort_episode_v2.rs"]
 mod episode;
+#[path = "cohort_valuation_v2.rs"]
+mod valuation;
+pub use credit::CohortCoordinateCreditProgressV1;
+pub use credit::CohortCoordinateCreditReceiptV1;
+pub use credit::CohortCoordinateScopeV1;
+pub use credit::CohortCotangentQ32V1;
+pub use credit::CohortCreditBindingV1;
+pub use credit::CohortCreditStageV1;
+pub use credit::CohortDoneFeeCreditV1;
+pub use credit::CohortEdgeCreditAttemptV1;
+pub use credit::CohortLocalCreditAttemptV1;
+pub use credit::CohortTerminalCreditAttemptV1;
+pub use valuation::COHORT_NUMERIC_WORK_V2;
+pub use valuation::CohortAgeValuationAttemptV2;
+pub use valuation::CohortAssessmentInputV2;
+pub use valuation::CohortDoneValuationAttemptV2;
+pub use valuation::CohortPostProfileV2;
+pub use valuation::CohortPostProgramInputV2;
+pub use valuation::CohortTerminalAttemptV2;
+pub use valuation::CohortValuationBindingInputV2;
+pub use valuation::CohortValuationEdgeV2;
+pub use valuation::CohortValuationInputV2;
+pub use valuation::CohortValuationProgressV2;
+pub use valuation::CohortValuationReceiptV2;
+pub use valuation::CohortWaitingCostProfileV2;
 #[path = "cohort_view_v2.rs"]
 mod view;
 pub use episode::EpisodeCohortV2;
@@ -373,6 +400,18 @@ pub enum CohortErrorV2 {
     HiddenPublicField { row: usize, field: &'static str },
     MissingPublicField { row: usize, field: &'static str },
     Membership,
+    AssessmentShape,
+    AssessmentIdentity,
+    AssessmentBinding { row: usize },
+    PostProgram { program: usize },
+    UnmodeledWaitingCost,
+    ValuationAlreadyStarted,
+    ValuationNotPrepared,
+    ValuationIncomplete,
+    CoordinateCreditAlreadyStarted,
+    CoordinateCreditBinding,
+    CoordinateCreditIncomplete,
+    Numeric(crate::RiccatiErrorV1),
 }
 impl fmt::Display for CohortErrorV2 {
     fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {

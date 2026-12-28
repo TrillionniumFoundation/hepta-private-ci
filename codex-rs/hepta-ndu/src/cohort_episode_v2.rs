@@ -1,5 +1,5 @@
 //! One private counter pays preparation and every subsequent same-source step.
-//! No graph, owner, numeric kernel, model fit, or authority conversion is invoked.
+//! Fixed-policy V2 adds the original Q48 numerical helper; no graph, owner or fit.
 
 use std::collections::BTreeSet;
 
@@ -15,6 +15,8 @@ struct State {
     source: Option<CohortFrozenSourceV2>,
     partitions: Vec<CohortPartitionAttemptV2>,
     retained: u64,
+    valuation: CohortValuationProgressV2,
+    credit: CohortCoordinateCreditProgressV1,
 }
 
 /// Public reports cannot seed or reset this handle. It is deliberately non-Clone.
@@ -140,6 +142,79 @@ impl EpisodeCohortV2 {
             .last()
             .ok_or(CohortErrorV2::Membership)?;
         view::ready_view(source, last).map(Some)
+    }
+
+    /// The same private counter pays source, partitions, assessment binding and solve.
+    pub fn prepare_fixed_policy_valuation(
+        &mut self,
+        input: &CohortValuationInputV2,
+    ) -> Result<&CohortValuationProgressV2, CohortErrorV2> {
+        self.operation(|state, meter, work| {
+            let source = state.source.as_ref().ok_or(CohortErrorV2::NotPrepared)?;
+            valuation::prepare_valuation(
+                source,
+                &state.partitions,
+                input,
+                &mut state.valuation,
+                &mut state.retained,
+                meter,
+                work,
+            )
+        })?;
+        Ok(&self.state.valuation)
+    }
+
+    /// No optimizer or external callback. Only the already frozen public plan.
+    pub fn evaluate_fixed_policy_valuation(
+        &mut self,
+    ) -> Result<&CohortValuationReceiptV2, CohortErrorV2> {
+        self.operation(|state, meter, work| {
+            let source = state.source.as_ref().ok_or(CohortErrorV2::NotPrepared)?;
+            valuation::solve_valuation(
+                source,
+                &state.partitions,
+                &mut state.valuation,
+                &mut state.retained,
+                meter,
+                work,
+            )
+        })?;
+        self.state
+            .valuation
+            .receipt()
+            .ok_or(CohortErrorV2::ValuationIncomplete)
+    }
+
+    /// Retained input/return prefixes are not completed valuation or owner receipts.
+    pub fn valuation_progress(&self) -> &CohortValuationProgressV2 {
+        &self.state.valuation
+    }
+
+    /// Fixed-unit smooth coordinates only; no weighted law, model VJP or owner adoption.
+    pub fn continuous_coordinate_pullback(
+        &mut self,
+    ) -> Result<&CohortCoordinateCreditReceiptV1, CohortErrorV2> {
+        self.operation(|state, meter, work| {
+            let source = state.source.as_ref().ok_or(CohortErrorV2::NotPrepared)?;
+            credit::solve(
+                source,
+                &state.partitions,
+                &state.valuation,
+                &mut state.credit,
+                &mut state.retained,
+                meter,
+                work,
+            )
+        })?;
+        self.state
+            .credit
+            .receipt()
+            .ok_or(CohortErrorV2::CoordinateCreditIncomplete)
+    }
+
+    /// Partial arithmetic is forensic data; only receipt() marks a completed pullback.
+    pub fn coordinate_credit_progress(&self) -> &CohortCoordinateCreditProgressV1 {
+        &self.state.credit
     }
 
     fn operation<T>(
@@ -388,3 +463,7 @@ mod unwind_tests {
         assert!(!attempt.complete());
     }
 }
+
+#[cfg(test)]
+#[path = "cohort_coordinate_credit_episode_tests.rs"]
+mod coordinate_credit_tests;

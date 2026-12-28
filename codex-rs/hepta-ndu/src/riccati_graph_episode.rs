@@ -3,6 +3,30 @@
 
 use codex_hepta_bellman_operator::JointWorldModelV1;
 
+#[path = "riccati_task_head_pullback.rs"]
+mod task_head_pullback;
+pub use task_head_pullback::RiccatiTaskHeadPullbackErrorV1;
+pub use task_head_pullback::RiccatiTaskHeadPullbackProgressV1;
+
+#[path = "riccati_affine_vjp.rs"]
+mod affine_vjp;
+pub use affine_vjp::ContinuousAffineBackendV1;
+pub use affine_vjp::ContinuousAffineBindingV1;
+pub use affine_vjp::ContinuousAffineDyadicQ56V1;
+pub use affine_vjp::ContinuousAffineRowV1;
+pub use affine_vjp::ContinuousAffineSeedV1;
+pub use affine_vjp::ContinuousAffineVjpErrorV1;
+pub use affine_vjp::ContinuousAffineVjpProgressV1;
+
+#[path = "riccati_graph_credit.rs"]
+mod credit;
+pub use credit::RiccatiCotangentQ32V1;
+pub use credit::RiccatiGraphCreditErrorV1;
+pub use credit::RiccatiGraphCreditProgressV1;
+pub use credit::RiccatiNodeCotangentV1;
+pub use credit::RiccatiProbabilityCotangentV1;
+pub use credit::RiccatiRowCotangentV1;
+
 use super::RiccatiGraphErrorV1;
 use super::RiccatiGraphProgressV1;
 use super::RiccatiGraphSolutionV1;
