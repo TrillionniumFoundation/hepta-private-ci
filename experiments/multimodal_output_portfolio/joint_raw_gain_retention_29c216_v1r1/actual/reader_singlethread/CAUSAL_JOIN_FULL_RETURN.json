@@ -1,0 +1,1145 @@
+{
+  "actual_center_reverse_rows": 2,
+  "actual_readout_pullback_requests": 2,
+  "actual_readout_pullback_returns": 2,
+  "checks": 214,
+  "exact_word_edges": [
+    {
+      "check": "Complete center case is the final result case",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 0,
+        "arrays": 0,
+        "container_pairs": 8,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 3,
+        "visited_pairs": 85
+      },
+      "source": {
+        "entry": {
+          "bytes": 1466,
+          "name": "evidence/entries/000593.json",
+          "sha256": "c8d0d4a4ea717abb26ddf12ed1b2fa17eee835167c4a584f2721d4b32638224f"
+        },
+        "label": "gain.complete_case.return",
+        "phase": "center_row1",
+        "sequence": 593
+      },
+      "target": "GAIN.COMPLETE_RESULT.cases.center"
+    },
+    {
+      "check": "Original forward-input gains",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 32,
+        "arrays": 1,
+        "container_pairs": 1,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 1
+      },
+      "source": {
+        "entry": {
+          "bytes": 1480,
+          "name": "evidence/entries/000481.json",
+          "sha256": "206689bc362de217f087921121dcdfbb07b3e5c3605482160a5bc5855b096dd2"
+        },
+        "label": "gain.actual_forward_inputs",
+        "phase": "center_row0",
+        "sequence": 481
+      },
+      "target": {
+        "entry": {
+          "bytes": 1863,
+          "name": "evidence/entries/000514.json",
+          "sha256": "e42ccbad493153b5a4b791dba8c7a372f1f8783340f0de10289a8c9c6d0f6716"
+        },
+        "label": "gain.complete_forward.return",
+        "phase": "center_row0",
+        "sequence": 514
+      }
+    },
+    {
+      "check": "Original forward-input duration",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 0,
+        "arrays": 0,
+        "container_pairs": 0,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 1,
+        "visited_pairs": 1
+      },
+      "source": {
+        "entry": {
+          "bytes": 1480,
+          "name": "evidence/entries/000481.json",
+          "sha256": "206689bc362de217f087921121dcdfbb07b3e5c3605482160a5bc5855b096dd2"
+        },
+        "label": "gain.actual_forward_inputs",
+        "phase": "center_row0",
+        "sequence": 481
+      },
+      "target": {
+        "entry": {
+          "bytes": 1863,
+          "name": "evidence/entries/000514.json",
+          "sha256": "e42ccbad493153b5a4b791dba8c7a372f1f8783340f0de10289a8c9c6d0f6716"
+        },
+        "label": "gain.complete_forward.return",
+        "phase": "center_row0",
+        "sequence": 514
+      }
+    },
+    {
+      "check": "Original physical carry into forward",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 3200,
+        "arrays": 4,
+        "container_pairs": 5,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 13
+      },
+      "source": {
+        "entry": {
+          "bytes": 1480,
+          "name": "evidence/entries/000481.json",
+          "sha256": "206689bc362de217f087921121dcdfbb07b3e5c3605482160a5bc5855b096dd2"
+        },
+        "label": "gain.actual_forward_inputs",
+        "phase": "center_row0",
+        "sequence": 481
+      },
+      "target": {
+        "entry": {
+          "bytes": 1863,
+          "name": "evidence/entries/000514.json",
+          "sha256": "e42ccbad493153b5a4b791dba8c7a372f1f8783340f0de10289a8c9c6d0f6716"
+        },
+        "label": "gain.complete_forward.return",
+        "phase": "center_row0",
+        "sequence": 514
+      }
+    },
+    {
+      "check": "Entire probe input tape equals actual complete forward",
+      "full_word_comparison": {
+        "alias_reuses": 4,
+        "array_word_bytes": 1501984,
+        "arrays": 37,
+        "container_pairs": 443,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 21,
+        "visited_pairs": 16403
+      },
+      "source": {
+        "entry": {
+          "bytes": 2249,
+          "name": "evidence/entries/000515.json",
+          "sha256": "e670f33a82608bc6d380e69aed368f870dc0d0afe0749b2e3aeadcc7076984f0"
+        },
+        "label": "gain.target_free_probe.request",
+        "phase": "center_row0",
+        "sequence": 515
+      },
+      "target": {
+        "entry": {
+          "bytes": 1863,
+          "name": "evidence/entries/000514.json",
+          "sha256": "e42ccbad493153b5a4b791dba8c7a372f1f8783340f0de10289a8c9c6d0f6716"
+        },
+        "label": "gain.complete_forward.return",
+        "phase": "center_row0",
+        "sequence": 514
+      }
+    },
+    {
+      "check": "Probe return preserves the actual scalar seed",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 0,
+        "arrays": 0,
+        "container_pairs": 0,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 1,
+        "visited_pairs": 1
+      },
+      "source": {
+        "entry": {
+          "bytes": 1479,
+          "name": "evidence/entries/000516.json",
+          "sha256": "d5f1efc7c06bf7c639c8842c864785640345083b23210f366be979a2f1254ab0"
+        },
+        "label": "gain.target_free_probe.return",
+        "phase": "center_row0",
+        "sequence": 516
+      },
+      "target": {
+        "entry": {
+          "bytes": 2249,
+          "name": "evidence/entries/000515.json",
+          "sha256": "e670f33a82608bc6d380e69aed368f870dc0d0afe0749b2e3aeadcc7076984f0"
+        },
+        "label": "gain.target_free_probe.request",
+        "phase": "center_row0",
+        "sequence": 515
+      }
+    },
+    {
+      "check": "Final case uses the original probe value",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 0,
+        "arrays": 0,
+        "container_pairs": 0,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 1,
+        "visited_pairs": 1
+      },
+      "source": {
+        "entry": {
+          "bytes": 1479,
+          "name": "evidence/entries/000516.json",
+          "sha256": "d5f1efc7c06bf7c639c8842c864785640345083b23210f366be979a2f1254ab0"
+        },
+        "label": "gain.target_free_probe.return",
+        "phase": "center_row0",
+        "sequence": 516
+      },
+      "target": "GAIN.COMPLETE_RESULT.cases.center.rows[0]"
+    },
+    {
+      "check": "Complete probe -> reverse output_bar",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 382464,
+        "arrays": 4,
+        "container_pairs": 5,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 5
+      },
+      "source": {
+        "entry": {
+          "bytes": 1479,
+          "name": "evidence/entries/000516.json",
+          "sha256": "d5f1efc7c06bf7c639c8842c864785640345083b23210f366be979a2f1254ab0"
+        },
+        "label": "gain.target_free_probe.return",
+        "phase": "center_row0",
+        "sequence": 516
+      },
+      "target": {
+        "entry": {
+          "bytes": 1470,
+          "name": "evidence/entries/000517.json",
+          "sha256": "7970188ed45b2de08261365249f8ad8e181175f5947a79659e965a18dc9236eb"
+        },
+        "label": "gain.reverse.request",
+        "phase": "center_row0",
+        "sequence": 517
+      }
+    },
+    {
+      "check": "Complete probe -> reverse raw_bar",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 382464,
+        "arrays": 4,
+        "container_pairs": 5,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 5
+      },
+      "source": {
+        "entry": {
+          "bytes": 1479,
+          "name": "evidence/entries/000516.json",
+          "sha256": "d5f1efc7c06bf7c639c8842c864785640345083b23210f366be979a2f1254ab0"
+        },
+        "label": "gain.target_free_probe.return",
+        "phase": "center_row0",
+        "sequence": 516
+      },
+      "target": {
+        "entry": {
+          "bytes": 1470,
+          "name": "evidence/entries/000517.json",
+          "sha256": "7970188ed45b2de08261365249f8ad8e181175f5947a79659e965a18dc9236eb"
+        },
+        "label": "gain.reverse.request",
+        "phase": "center_row0",
+        "sequence": 517
+      }
+    },
+    {
+      "check": "Complete probe -> reverse state_bar",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 3200,
+        "arrays": 4,
+        "container_pairs": 5,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 9
+      },
+      "source": {
+        "entry": {
+          "bytes": 1479,
+          "name": "evidence/entries/000516.json",
+          "sha256": "d5f1efc7c06bf7c639c8842c864785640345083b23210f366be979a2f1254ab0"
+        },
+        "label": "gain.target_free_probe.return",
+        "phase": "center_row0",
+        "sequence": 516
+      },
+      "target": {
+        "entry": {
+          "bytes": 1470,
+          "name": "evidence/entries/000517.json",
+          "sha256": "7970188ed45b2de08261365249f8ad8e181175f5947a79659e965a18dc9236eb"
+        },
+        "label": "gain.reverse.request",
+        "phase": "center_row0",
+        "sequence": 517
+      }
+    },
+    {
+      "check": "Readout PB consumes the exact original derived readout tape",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 31808,
+        "arrays": 10,
+        "container_pairs": 16,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 1,
+        "visited_pairs": 56
+      },
+      "source": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000532.json",
+          "sha256": "e3df115bb24a115959eebddd3e86bbc2ebab6306be364457f9529e947e896018"
+        },
+        "label": "gain.once_readout_vjp.request",
+        "phase": "center_row0",
+        "sequence": 532
+      },
+      "target": {
+        "entry": {
+          "bytes": 1480,
+          "name": "evidence/entries/000481.json",
+          "sha256": "206689bc362de217f087921121dcdfbb07b3e5c3605482160a5bc5855b096dd2"
+        },
+        "label": "gain.actual_forward_inputs",
+        "phase": "center_row0",
+        "sequence": 481
+      }
+    },
+    {
+      "check": "Actual readout PB seed equals returned feature cotangent",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 128,
+        "arrays": 1,
+        "container_pairs": 1,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 1
+      },
+      "source": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000532.json",
+          "sha256": "e3df115bb24a115959eebddd3e86bbc2ebab6306be364457f9529e947e896018"
+        },
+        "label": "gain.once_readout_vjp.request",
+        "phase": "center_row0",
+        "sequence": 532
+      },
+      "target": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000534.json",
+          "sha256": "398f37d75f94e0f81744dc98a8ca5a6b4d961464bd521f24b3a75e05f117e6c5"
+        },
+        "label": "gain.complete_reverse.return",
+        "phase": "center_row0",
+        "sequence": 534
+      }
+    },
+    {
+      "check": "Readout PB complete parameter diagnostic is the retained original",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 25152,
+        "arrays": 2,
+        "container_pairs": 3,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 5
+      },
+      "source": {
+        "entry": {
+          "bytes": 1474,
+          "name": "evidence/entries/000533.json",
+          "sha256": "3f33c8f8a9721ad264d47d54fe57e718562500db1decadcf791680d6132cf9d0"
+        },
+        "label": "gain.once_readout_vjp.return",
+        "phase": "center_row0",
+        "sequence": 533
+      },
+      "target": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000534.json",
+          "sha256": "398f37d75f94e0f81744dc98a8ca5a6b4d961464bd521f24b3a75e05f117e6c5"
+        },
+        "label": "gain.complete_reverse.return",
+        "phase": "center_row0",
+        "sequence": 534
+      }
+    },
+    {
+      "check": "Directional projection consumes this complete reverse",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 539936,
+        "arrays": 20,
+        "container_pairs": 28,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 1,
+        "visited_pairs": 89
+      },
+      "source": {
+        "entry": {
+          "bytes": 1489,
+          "name": "evidence/entries/000535.json",
+          "sha256": "845baab69dc716de114cbeaf50ebac8bcf4d64491378d7517243b4b76bfcb1e9"
+        },
+        "label": "gain.center_directional_vjp.request",
+        "phase": "center_row0",
+        "sequence": 535
+      },
+      "target": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000534.json",
+          "sha256": "398f37d75f94e0f81744dc98a8ca5a6b4d961464bd521f24b3a75e05f117e6c5"
+        },
+        "label": "gain.complete_reverse.return",
+        "phase": "center_row0",
+        "sequence": 534
+      }
+    },
+    {
+      "check": "Directional projection consumes the fixed original directions",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 1025296,
+        "arrays": 35,
+        "container_pairs": 43,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 1,
+        "visited_pairs": 85
+      },
+      "source": {
+        "entry": {
+          "bytes": 1489,
+          "name": "evidence/entries/000535.json",
+          "sha256": "845baab69dc716de114cbeaf50ebac8bcf4d64491378d7517243b4b76bfcb1e9"
+        },
+        "label": "gain.center_directional_vjp.request",
+        "phase": "center_row0",
+        "sequence": 535
+      },
+      "target": {
+        "entry": {
+          "bytes": 1485,
+          "name": "evidence/entries/000480.json",
+          "sha256": "f6052ac47741f5097ed71ee5c2f0a8c9fba551939cf548fd12b8aa07ae95955a"
+        },
+        "label": "gain.fixed_directions.return",
+        "phase": "fixed_directions",
+        "sequence": 480
+      }
+    },
+    {
+      "check": "Original forward-input gains",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 32,
+        "arrays": 1,
+        "container_pairs": 1,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 1
+      },
+      "source": {
+        "entry": {
+          "bytes": 1480,
+          "name": "evidence/entries/000537.json",
+          "sha256": "8562af5a05a1b973ea4a9fb9a1a5b9d99d719280e95cc8e37d193d0062af5a70"
+        },
+        "label": "gain.actual_forward_inputs",
+        "phase": "center_row1",
+        "sequence": 537
+      },
+      "target": {
+        "entry": {
+          "bytes": 1863,
+          "name": "evidence/entries/000570.json",
+          "sha256": "c07c873f920d045e10e4644de487cfbe890f1c2a5d5679ceae0edb44add8c4ed"
+        },
+        "label": "gain.complete_forward.return",
+        "phase": "center_row1",
+        "sequence": 570
+      }
+    },
+    {
+      "check": "Original forward-input duration",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 0,
+        "arrays": 0,
+        "container_pairs": 0,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 1,
+        "visited_pairs": 1
+      },
+      "source": {
+        "entry": {
+          "bytes": 1480,
+          "name": "evidence/entries/000537.json",
+          "sha256": "8562af5a05a1b973ea4a9fb9a1a5b9d99d719280e95cc8e37d193d0062af5a70"
+        },
+        "label": "gain.actual_forward_inputs",
+        "phase": "center_row1",
+        "sequence": 537
+      },
+      "target": {
+        "entry": {
+          "bytes": 1863,
+          "name": "evidence/entries/000570.json",
+          "sha256": "c07c873f920d045e10e4644de487cfbe890f1c2a5d5679ceae0edb44add8c4ed"
+        },
+        "label": "gain.complete_forward.return",
+        "phase": "center_row1",
+        "sequence": 570
+      }
+    },
+    {
+      "check": "Original physical carry into forward",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 3200,
+        "arrays": 4,
+        "container_pairs": 5,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 13
+      },
+      "source": {
+        "entry": {
+          "bytes": 1480,
+          "name": "evidence/entries/000537.json",
+          "sha256": "8562af5a05a1b973ea4a9fb9a1a5b9d99d719280e95cc8e37d193d0062af5a70"
+        },
+        "label": "gain.actual_forward_inputs",
+        "phase": "center_row1",
+        "sequence": 537
+      },
+      "target": {
+        "entry": {
+          "bytes": 1863,
+          "name": "evidence/entries/000570.json",
+          "sha256": "c07c873f920d045e10e4644de487cfbe890f1c2a5d5679ceae0edb44add8c4ed"
+        },
+        "label": "gain.complete_forward.return",
+        "phase": "center_row1",
+        "sequence": 570
+      }
+    },
+    {
+      "check": "Entire probe input tape equals actual complete forward",
+      "full_word_comparison": {
+        "alias_reuses": 4,
+        "array_word_bytes": 1501984,
+        "arrays": 37,
+        "container_pairs": 443,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 21,
+        "visited_pairs": 16403
+      },
+      "source": {
+        "entry": {
+          "bytes": 2249,
+          "name": "evidence/entries/000571.json",
+          "sha256": "db0e1fe300f13ab0cefb55a8d046112cb5e54f6421f7f4ae65b4b21a2c1872de"
+        },
+        "label": "gain.target_free_probe.request",
+        "phase": "center_row1",
+        "sequence": 571
+      },
+      "target": {
+        "entry": {
+          "bytes": 1863,
+          "name": "evidence/entries/000570.json",
+          "sha256": "c07c873f920d045e10e4644de487cfbe890f1c2a5d5679ceae0edb44add8c4ed"
+        },
+        "label": "gain.complete_forward.return",
+        "phase": "center_row1",
+        "sequence": 570
+      }
+    },
+    {
+      "check": "Probe return preserves the actual scalar seed",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 0,
+        "arrays": 0,
+        "container_pairs": 0,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 1,
+        "visited_pairs": 1
+      },
+      "source": {
+        "entry": {
+          "bytes": 1479,
+          "name": "evidence/entries/000572.json",
+          "sha256": "85fc90bae11c51cce52fac7dd3abb527a77f7ae4f549650d63d2979166dbc41e"
+        },
+        "label": "gain.target_free_probe.return",
+        "phase": "center_row1",
+        "sequence": 572
+      },
+      "target": {
+        "entry": {
+          "bytes": 2249,
+          "name": "evidence/entries/000571.json",
+          "sha256": "db0e1fe300f13ab0cefb55a8d046112cb5e54f6421f7f4ae65b4b21a2c1872de"
+        },
+        "label": "gain.target_free_probe.request",
+        "phase": "center_row1",
+        "sequence": 571
+      }
+    },
+    {
+      "check": "Final case uses the original probe value",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 0,
+        "arrays": 0,
+        "container_pairs": 0,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 1,
+        "visited_pairs": 1
+      },
+      "source": {
+        "entry": {
+          "bytes": 1479,
+          "name": "evidence/entries/000572.json",
+          "sha256": "85fc90bae11c51cce52fac7dd3abb527a77f7ae4f549650d63d2979166dbc41e"
+        },
+        "label": "gain.target_free_probe.return",
+        "phase": "center_row1",
+        "sequence": 572
+      },
+      "target": "GAIN.COMPLETE_RESULT.cases.center.rows[1]"
+    },
+    {
+      "check": "Complete probe -> reverse output_bar",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 382464,
+        "arrays": 4,
+        "container_pairs": 5,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 5
+      },
+      "source": {
+        "entry": {
+          "bytes": 1479,
+          "name": "evidence/entries/000572.json",
+          "sha256": "85fc90bae11c51cce52fac7dd3abb527a77f7ae4f549650d63d2979166dbc41e"
+        },
+        "label": "gain.target_free_probe.return",
+        "phase": "center_row1",
+        "sequence": 572
+      },
+      "target": {
+        "entry": {
+          "bytes": 1470,
+          "name": "evidence/entries/000573.json",
+          "sha256": "9d881cc7f98aabad58207de1f763d03186d4587de446911dcff5026f0e08dbc1"
+        },
+        "label": "gain.reverse.request",
+        "phase": "center_row1",
+        "sequence": 573
+      }
+    },
+    {
+      "check": "Complete probe -> reverse raw_bar",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 382464,
+        "arrays": 4,
+        "container_pairs": 5,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 5
+      },
+      "source": {
+        "entry": {
+          "bytes": 1479,
+          "name": "evidence/entries/000572.json",
+          "sha256": "85fc90bae11c51cce52fac7dd3abb527a77f7ae4f549650d63d2979166dbc41e"
+        },
+        "label": "gain.target_free_probe.return",
+        "phase": "center_row1",
+        "sequence": 572
+      },
+      "target": {
+        "entry": {
+          "bytes": 1470,
+          "name": "evidence/entries/000573.json",
+          "sha256": "9d881cc7f98aabad58207de1f763d03186d4587de446911dcff5026f0e08dbc1"
+        },
+        "label": "gain.reverse.request",
+        "phase": "center_row1",
+        "sequence": 573
+      }
+    },
+    {
+      "check": "Complete probe -> reverse state_bar",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 3200,
+        "arrays": 4,
+        "container_pairs": 5,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 9
+      },
+      "source": {
+        "entry": {
+          "bytes": 1479,
+          "name": "evidence/entries/000572.json",
+          "sha256": "85fc90bae11c51cce52fac7dd3abb527a77f7ae4f549650d63d2979166dbc41e"
+        },
+        "label": "gain.target_free_probe.return",
+        "phase": "center_row1",
+        "sequence": 572
+      },
+      "target": {
+        "entry": {
+          "bytes": 1470,
+          "name": "evidence/entries/000573.json",
+          "sha256": "9d881cc7f98aabad58207de1f763d03186d4587de446911dcff5026f0e08dbc1"
+        },
+        "label": "gain.reverse.request",
+        "phase": "center_row1",
+        "sequence": 573
+      }
+    },
+    {
+      "check": "Readout PB consumes the exact original derived readout tape",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 31808,
+        "arrays": 10,
+        "container_pairs": 16,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 1,
+        "visited_pairs": 56
+      },
+      "source": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000588.json",
+          "sha256": "b5ace580294f863b11e6d2d7c733bf21d6cf47f485f28ab84b38607d46ff64d7"
+        },
+        "label": "gain.once_readout_vjp.request",
+        "phase": "center_row1",
+        "sequence": 588
+      },
+      "target": {
+        "entry": {
+          "bytes": 1480,
+          "name": "evidence/entries/000537.json",
+          "sha256": "8562af5a05a1b973ea4a9fb9a1a5b9d99d719280e95cc8e37d193d0062af5a70"
+        },
+        "label": "gain.actual_forward_inputs",
+        "phase": "center_row1",
+        "sequence": 537
+      }
+    },
+    {
+      "check": "Actual readout PB seed equals returned feature cotangent",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 128,
+        "arrays": 1,
+        "container_pairs": 1,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 1
+      },
+      "source": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000588.json",
+          "sha256": "b5ace580294f863b11e6d2d7c733bf21d6cf47f485f28ab84b38607d46ff64d7"
+        },
+        "label": "gain.once_readout_vjp.request",
+        "phase": "center_row1",
+        "sequence": 588
+      },
+      "target": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000590.json",
+          "sha256": "5c687c64ba5d09a970d5ad35605f0198c683e99df0c7fc4907e34bee0b2afc63"
+        },
+        "label": "gain.complete_reverse.return",
+        "phase": "center_row1",
+        "sequence": 590
+      }
+    },
+    {
+      "check": "Readout PB complete parameter diagnostic is the retained original",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 25152,
+        "arrays": 2,
+        "container_pairs": 3,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 0,
+        "visited_pairs": 5
+      },
+      "source": {
+        "entry": {
+          "bytes": 1474,
+          "name": "evidence/entries/000589.json",
+          "sha256": "892902722674f56630d47ae6919b9cf7c2c9d78f336dc6fd006fe6f43d77406c"
+        },
+        "label": "gain.once_readout_vjp.return",
+        "phase": "center_row1",
+        "sequence": 589
+      },
+      "target": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000590.json",
+          "sha256": "5c687c64ba5d09a970d5ad35605f0198c683e99df0c7fc4907e34bee0b2afc63"
+        },
+        "label": "gain.complete_reverse.return",
+        "phase": "center_row1",
+        "sequence": 590
+      }
+    },
+    {
+      "check": "Directional projection consumes this complete reverse",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 539936,
+        "arrays": 20,
+        "container_pairs": 28,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 1,
+        "visited_pairs": 89
+      },
+      "source": {
+        "entry": {
+          "bytes": 1489,
+          "name": "evidence/entries/000591.json",
+          "sha256": "43e28895654fcb05dd7c48512124ac85ae2419bba81ed59187df48bf129b5133"
+        },
+        "label": "gain.center_directional_vjp.request",
+        "phase": "center_row1",
+        "sequence": 591
+      },
+      "target": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000590.json",
+          "sha256": "5c687c64ba5d09a970d5ad35605f0198c683e99df0c7fc4907e34bee0b2afc63"
+        },
+        "label": "gain.complete_reverse.return",
+        "phase": "center_row1",
+        "sequence": 590
+      }
+    },
+    {
+      "check": "Directional projection consumes the fixed original directions",
+      "full_word_comparison": {
+        "alias_reuses": 0,
+        "array_word_bytes": 1025296,
+        "arrays": 35,
+        "container_pairs": 43,
+        "immutable_byte_bytes": 0,
+        "numpy_scalar_bytes": 0,
+        "scalar_f64_words": 1,
+        "visited_pairs": 85
+      },
+      "source": {
+        "entry": {
+          "bytes": 1489,
+          "name": "evidence/entries/000591.json",
+          "sha256": "43e28895654fcb05dd7c48512124ac85ae2419bba81ed59187df48bf129b5133"
+        },
+        "label": "gain.center_directional_vjp.request",
+        "phase": "center_row1",
+        "sequence": 591
+      },
+      "target": {
+        "entry": {
+          "bytes": 1485,
+          "name": "evidence/entries/000480.json",
+          "sha256": "f6052ac47741f5097ed71ee5c2f0a8c9fba551939cf548fd12b8aa07ae95955a"
+        },
+        "label": "gain.fixed_directions.return",
+        "phase": "fixed_directions",
+        "sequence": 480
+      }
+    }
+  ],
+  "full_typed_graph_traversals": 1,
+  "new_candidate_imports": 0,
+  "new_model_probe_gradient_or_fd_calls": 0,
+  "not_recomputed": [
+    "probe derivative",
+    "feature-bar sum",
+    "state carry addition",
+    "directional products",
+    "finite differences"
+  ],
+  "passed": true,
+  "rows": [
+    {
+      "all_joined_words_checked": true,
+      "complete_reverse": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000534.json",
+          "sha256": "398f37d75f94e0f81744dc98a8ca5a6b4d961464bd521f24b3a75e05f117e6c5"
+        },
+        "label": "gain.complete_reverse.return",
+        "phase": "center_row0",
+        "sequence": 534
+      },
+      "direction_request": {
+        "entry": {
+          "bytes": 1489,
+          "name": "evidence/entries/000535.json",
+          "sha256": "845baab69dc716de114cbeaf50ebac8bcf4d64491378d7517243b4b76bfcb1e9"
+        },
+        "label": "gain.center_directional_vjp.request",
+        "phase": "center_row0",
+        "sequence": 535
+      },
+      "direction_return": {
+        "entry": {
+          "bytes": 1473,
+          "name": "evidence/entries/000536.json",
+          "sha256": "8b7b55762bf52f4d455ee88414629b17a2f34a7ff088fb1d22b52974c3935eee"
+        },
+        "label": "gain.center_directional_vjp.return",
+        "phase": "center_row0",
+        "sequence": 536
+      },
+      "forward": {
+        "entry": {
+          "bytes": 1863,
+          "name": "evidence/entries/000514.json",
+          "sha256": "e42ccbad493153b5a4b791dba8c7a372f1f8783340f0de10289a8c9c6d0f6716"
+        },
+        "label": "gain.complete_forward.return",
+        "phase": "center_row0",
+        "sequence": 514
+      },
+      "phase": "center_row0",
+      "probe_request": {
+        "entry": {
+          "bytes": 2249,
+          "name": "evidence/entries/000515.json",
+          "sha256": "e670f33a82608bc6d380e69aed368f870dc0d0afe0749b2e3aeadcc7076984f0"
+        },
+        "label": "gain.target_free_probe.request",
+        "phase": "center_row0",
+        "sequence": 515
+      },
+      "probe_return": {
+        "entry": {
+          "bytes": 1479,
+          "name": "evidence/entries/000516.json",
+          "sha256": "d5f1efc7c06bf7c639c8842c864785640345083b23210f366be979a2f1254ab0"
+        },
+        "label": "gain.target_free_probe.return",
+        "phase": "center_row0",
+        "sequence": 516
+      },
+      "probe_seed_f64le": "000000000000e03f",
+      "readout_request": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000532.json",
+          "sha256": "e3df115bb24a115959eebddd3e86bbc2ebab6306be364457f9529e947e896018"
+        },
+        "label": "gain.once_readout_vjp.request",
+        "phase": "center_row0",
+        "sequence": 532
+      },
+      "readout_return": {
+        "entry": {
+          "bytes": 1474,
+          "name": "evidence/entries/000533.json",
+          "sha256": "3f33c8f8a9721ad264d47d54fe57e718562500db1decadcf791680d6132cf9d0"
+        },
+        "label": "gain.once_readout_vjp.return",
+        "phase": "center_row0",
+        "sequence": 533
+      },
+      "reverse_seed_request": {
+        "entry": {
+          "bytes": 1470,
+          "name": "evidence/entries/000517.json",
+          "sha256": "7970188ed45b2de08261365249f8ad8e181175f5947a79659e965a18dc9236eb"
+        },
+        "label": "gain.reverse.request",
+        "phase": "center_row0",
+        "sequence": 517
+      },
+      "row": 0
+    },
+    {
+      "all_joined_words_checked": true,
+      "complete_reverse": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000590.json",
+          "sha256": "5c687c64ba5d09a970d5ad35605f0198c683e99df0c7fc4907e34bee0b2afc63"
+        },
+        "label": "gain.complete_reverse.return",
+        "phase": "center_row1",
+        "sequence": 590
+      },
+      "direction_request": {
+        "entry": {
+          "bytes": 1489,
+          "name": "evidence/entries/000591.json",
+          "sha256": "43e28895654fcb05dd7c48512124ac85ae2419bba81ed59187df48bf129b5133"
+        },
+        "label": "gain.center_directional_vjp.request",
+        "phase": "center_row1",
+        "sequence": 591
+      },
+      "direction_return": {
+        "entry": {
+          "bytes": 1473,
+          "name": "evidence/entries/000592.json",
+          "sha256": "55cd9dda7ae6d16907b53011e9a7381d6610eff6828730194783369f67e7452c"
+        },
+        "label": "gain.center_directional_vjp.return",
+        "phase": "center_row1",
+        "sequence": 592
+      },
+      "forward": {
+        "entry": {
+          "bytes": 1863,
+          "name": "evidence/entries/000570.json",
+          "sha256": "c07c873f920d045e10e4644de487cfbe890f1c2a5d5679ceae0edb44add8c4ed"
+        },
+        "label": "gain.complete_forward.return",
+        "phase": "center_row1",
+        "sequence": 570
+      },
+      "phase": "center_row1",
+      "probe_request": {
+        "entry": {
+          "bytes": 2249,
+          "name": "evidence/entries/000571.json",
+          "sha256": "db0e1fe300f13ab0cefb55a8d046112cb5e54f6421f7f4ae65b4b21a2c1872de"
+        },
+        "label": "gain.target_free_probe.request",
+        "phase": "center_row1",
+        "sequence": 571
+      },
+      "probe_return": {
+        "entry": {
+          "bytes": 1479,
+          "name": "evidence/entries/000572.json",
+          "sha256": "85fc90bae11c51cce52fac7dd3abb527a77f7ae4f549650d63d2979166dbc41e"
+        },
+        "label": "gain.target_free_probe.return",
+        "phase": "center_row1",
+        "sequence": 572
+      },
+      "probe_seed_f64le": "000000000000e03f",
+      "readout_request": {
+        "entry": {
+          "bytes": 1478,
+          "name": "evidence/entries/000588.json",
+          "sha256": "b5ace580294f863b11e6d2d7c733bf21d6cf47f485f28ab84b38607d46ff64d7"
+        },
+        "label": "gain.once_readout_vjp.request",
+        "phase": "center_row1",
+        "sequence": 588
+      },
+      "readout_return": {
+        "entry": {
+          "bytes": 1474,
+          "name": "evidence/entries/000589.json",
+          "sha256": "892902722674f56630d47ae6919b9cf7c2c9d78f336dc6fd006fe6f43d77406c"
+        },
+        "label": "gain.once_readout_vjp.return",
+        "phase": "center_row1",
+        "sequence": 589
+      },
+      "reverse_seed_request": {
+        "entry": {
+          "bytes": 1470,
+          "name": "evidence/entries/000573.json",
+          "sha256": "9d881cc7f98aabad58207de1f763d03186d4587de446911dcff5026f0e08dbc1"
+        },
+        "label": "gain.reverse.request",
+        "phase": "center_row1",
+        "sequence": 573
+      },
+      "row": 1
+    }
+  ],
+  "schema": "ndu.joint-raw-gain.saved-causal-joins.v1",
+  "scope": "Saved-word causal identity; no replay or new derivative accuracy claim"
+}
