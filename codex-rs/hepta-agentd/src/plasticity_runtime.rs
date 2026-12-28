@@ -31,8 +31,9 @@ use crate::AgentdTopologyHostErrorV1;
 use crate::AgentdTopologyWriterV1;
 use crate::PlasticityOwnerEvidencePolicyV1;
 use crate::PlasticityOwnerEvidenceResolverV1;
-use crate::propose_agentd_plasticity_v1;
-use crate::propose_agentd_topology_plasticity_v1;
+#[path = "plasticity_shared_learning.rs"]
+mod shared_learning;
+use shared_learning::PlasticityLearningOwnerV1;
 
 const MAX_PLASTICITY_RUNTIME_QUEUE: usize = 64;
 
@@ -40,6 +41,8 @@ const MAX_PLASTICITY_RUNTIME_QUEUE: usize = 64;
 pub enum PlasticityRuntimeCallErrorV1 {
     Unavailable,
     Closed,
+    LearningOwner(Box<crate::AgentdIntuitionPolicyError>),
+    Runtime(Box<AgentdError>),
     Parameter(AgentdPlasticityHostErrorV1),
     Topology(AgentdTopologyHostErrorV1),
 }
@@ -122,10 +125,9 @@ impl PlasticityRuntimeHandleV1 {
 pub struct PlasticityRuntimeBootstrapV1 {
     capacity: usize,
     artifacts: ArtifactRegistry,
-    ledger: DurableLedger,
+    learning: PlasticityLearningOwnerV1,
     owner_evidence_resolver: Box<dyn PlasticityOwnerEvidenceResolverV1 + Send>,
     owner_evidence_policy: PlasticityOwnerEvidencePolicyV1,
-    verifier: LearningEvidenceVerifierV1,
     parameter_writer: AnchoredPlasticityWriterV1,
     parameter_anchor_store: AgentdPlasticityAnchorStoreV1,
     topology_writer: AgentdTopologyWriterV1,
@@ -150,10 +152,9 @@ impl PlasticityRuntimeBootstrapV1 {
         Ok(Self {
             capacity,
             artifacts,
-            ledger,
+            learning: PlasticityLearningOwnerV1::dedicated(ledger, verifier),
             owner_evidence_resolver,
             owner_evidence_policy,
-            verifier,
             parameter_writer,
             parameter_anchor_store,
             topology_writer,
@@ -161,21 +162,60 @@ impl PlasticityRuntimeBootstrapV1 {
         })
     }
 
+    /// Use the configured product intuition sink's exact writer. The native
+    /// clock, witnessed frontier and current verifier are read under that
+    /// writer's lock for each proposal; caller-supplied time is ignored.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new_shared(
+        capacity: usize,
+        artifacts: ArtifactRegistry,
+        learning: Arc<crate::IntuitionPolicyLearningSink>,
+        owner_evidence_resolver: Box<dyn PlasticityOwnerEvidenceResolverV1 + Send>,
+        owner_evidence_policy: PlasticityOwnerEvidencePolicyV1,
+        parameter_writer: AnchoredPlasticityWriterV1,
+        parameter_anchor_store: AgentdPlasticityAnchorStoreV1,
+        topology_writer: AgentdTopologyWriterV1,
+        topology_anchor_store: AgentdTopologyAnchorStoreV1,
+    ) -> Result<Self, AgentdError> {
+        validate_plasticity_runtime_capacity(capacity)?;
+        Ok(Self {
+            capacity,
+            artifacts,
+            learning: PlasticityLearningOwnerV1::Shared(learning),
+            owner_evidence_resolver,
+            owner_evidence_policy,
+            parameter_writer,
+            parameter_anchor_store,
+            topology_writer,
+            topology_anchor_store,
+        })
+    }
+
+    pub(crate) fn require_policy_host(
+        &self,
+        host: Option<&crate::AgentdIntuitionPolicyHostV1>,
+    ) -> Result<(), AgentdError> {
+        self.learning.require_policy_host(host)
+    }
+
     pub(crate) fn into_channel(
         self,
     ) -> Result<(PlasticityRuntimeHandleV1, PlasticityRuntimeOwnerV1), AgentdError> {
-        plasticity_runtime_channel_v1(
-            self.capacity,
-            self.artifacts,
-            self.ledger,
-            self.owner_evidence_resolver,
-            self.owner_evidence_policy,
-            self.verifier,
-            self.parameter_writer,
-            self.parameter_anchor_store,
-            self.topology_writer,
-            self.topology_anchor_store,
-        )
+        let (sender, receiver) = mpsc::channel(self.capacity);
+        Ok((
+            PlasticityRuntimeHandleV1 { sender },
+            PlasticityRuntimeOwnerV1 {
+                receiver,
+                artifacts: self.artifacts,
+                learning: self.learning,
+                owner_evidence_resolver: self.owner_evidence_resolver,
+                owner_evidence_policy: self.owner_evidence_policy,
+                parameter_writer: self.parameter_writer,
+                parameter_anchor_store: self.parameter_anchor_store,
+                topology_writer: self.topology_writer,
+                topology_anchor_store: self.topology_anchor_store,
+            },
+        ))
     }
 }
 
@@ -183,10 +223,9 @@ impl PlasticityRuntimeBootstrapV1 {
 pub struct PlasticityRuntimeOwnerV1 {
     receiver: mpsc::Receiver<PlasticityRuntimeCommandV1>,
     artifacts: ArtifactRegistry,
-    ledger: DurableLedger,
+    learning: PlasticityLearningOwnerV1,
     owner_evidence_resolver: Box<dyn PlasticityOwnerEvidenceResolverV1 + Send>,
     owner_evidence_policy: PlasticityOwnerEvidencePolicyV1,
-    verifier: LearningEvidenceVerifierV1,
     parameter_writer: AnchoredPlasticityWriterV1,
     parameter_anchor_store: AgentdPlasticityAnchorStoreV1,
     topology_writer: AgentdTopologyWriterV1,
@@ -213,10 +252,9 @@ pub fn plasticity_runtime_channel_v1(
         PlasticityRuntimeOwnerV1 {
             receiver,
             artifacts,
-            ledger,
+            learning: PlasticityLearningOwnerV1::dedicated(ledger, verifier),
             owner_evidence_resolver,
             owner_evidence_policy,
-            verifier,
             parameter_writer,
             parameter_anchor_store,
             topology_writer,
@@ -273,8 +311,11 @@ impl PlasticityRuntimeOwnerV1 {
         state: Arc<AgentdState>,
         cancellation: CancellationToken,
     ) -> Result<(), AgentdError> {
+        self.learning
+            .require_policy_host(state.intuition_policy.get().map(Arc::as_ref))?;
         loop {
             let command = tokio::select! {
+                biased;
                 _ = cancellation.cancelled() => return Ok(()),
                 command = self.receiver.recv() => command,
             };
@@ -285,7 +326,7 @@ impl PlasticityRuntimeOwnerV1 {
                 return Ok(());
             };
 
-            let ready = state.plasticity_admission_ready()?;
+            let ready = state.plasticity_admission_ready()? && !cancellation.is_cancelled();
             match command {
                 PlasticityRuntimeCommandV1::Parameter {
                     request,
@@ -296,18 +337,7 @@ impl PlasticityRuntimeOwnerV1 {
                         let _ = response.send(Err(PlasticityRuntimeCallErrorV1::Unavailable));
                         continue;
                     }
-                    let result = propose_agentd_plasticity_v1(
-                        *request,
-                        &self.artifacts,
-                        &self.ledger,
-                        self.owner_evidence_resolver.as_ref(),
-                        &self.owner_evidence_policy,
-                        &self.verifier,
-                        &mut self.parameter_writer,
-                        &mut self.parameter_anchor_store,
-                        now,
-                    )
-                    .map_err(PlasticityRuntimeCallErrorV1::Parameter);
+                    let result = self.propose_parameter(*request, now, &state, &cancellation);
                     let _ = response.send(result);
                 }
                 PlasticityRuntimeCommandV1::Topology {
@@ -319,16 +349,7 @@ impl PlasticityRuntimeOwnerV1 {
                         let _ = response.send(Err(PlasticityRuntimeCallErrorV1::Unavailable));
                         continue;
                     }
-                    let result = propose_agentd_topology_plasticity_v1(
-                        *request,
-                        &self.artifacts,
-                        &self.ledger,
-                        &self.verifier,
-                        &mut self.topology_writer,
-                        &mut self.topology_anchor_store,
-                        now,
-                    )
-                    .map_err(PlasticityRuntimeCallErrorV1::Topology);
+                    let result = self.propose_topology(*request, now, &state, &cancellation);
                     let _ = response.send(result);
                 }
             }

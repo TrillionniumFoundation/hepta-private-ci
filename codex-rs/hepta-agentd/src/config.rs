@@ -456,6 +456,7 @@ impl AgentdConfig {
         mut self,
         bootstrap: crate::PlasticityRuntimeBootstrapV1,
     ) -> Result<Self, AgentdError> {
+        bootstrap.require_policy_host(self.intuition_policy_host.as_deref())?;
         if self.plasticity_bootstrap.is_some() {
             return Err(AgentdError::Invalid(
                 "plasticity runtime bootstrap already configured".to_string(),
