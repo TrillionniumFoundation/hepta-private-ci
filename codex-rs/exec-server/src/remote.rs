@@ -996,7 +996,8 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn connect_environment_times_out_when_registry_response_body_stalls() {
+    async fn connect_environment_times_out_when_registry_response_body_stalls()
+    -> Result<(), Box<dyn std::error::Error>> {
         let listener = TcpListener::bind("127.0.0.1:0")
             .await
             .expect("registry listener should bind");
@@ -1006,6 +1007,26 @@ mod tests {
                 .local_addr()
                 .expect("registry listener should have an address")
         );
+        let mut client =
+            EnvironmentRegistryClient::new(registry_url, static_registry_auth_provider())
+                .expect("client");
+        // Route resolution and cold client construction share the request deadline.
+        // Prime the local transport on a separate listener so the timed POST must
+        // reach the partial body without spending its budget constructing a client.
+        let warmup = MockServer::start().await;
+        Mock::given(method("GET"))
+            .and(path("/"))
+            .respond_with(ResponseTemplate::new(204))
+            .expect(1)
+            .mount(&warmup)
+            .await;
+        let warm_response = client
+            .http
+            .get(warmup.uri())
+            .timeout(Duration::from_secs(2))
+            .send()
+            .await?;
+        assert_eq!(warm_response.status(), StatusCode::NO_CONTENT);
         let (release, released) = tokio::sync::oneshot::channel();
         let (response_ready, mut response_written) = tokio::sync::oneshot::channel();
         let server = tokio::spawn(async move {
@@ -1055,9 +1076,6 @@ mod tests {
                 let _ = released.await;
             }).await.expect("fixture server should finish within its own bound");
         });
-        let mut client =
-            EnvironmentRegistryClient::new(registry_url, static_registry_auth_provider())
-                .expect("client");
         client.connect_timeout = Duration::from_millis(50);
         let harness_public_key = NoiseChannelIdentity::generate()
             .expect("identity")
@@ -1085,6 +1103,7 @@ mod tests {
             ),
             "stalled response body must preserve its timeout classification: {error:?}"
         );
+        Ok(())
     }
 
     #[tokio::test]
