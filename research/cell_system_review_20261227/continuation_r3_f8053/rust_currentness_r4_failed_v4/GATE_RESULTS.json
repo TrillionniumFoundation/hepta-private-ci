@@ -1,0 +1,261 @@
+{
+  "schema": "hepta.rust-r4-gates.v4",
+  "carried_results": [
+    {
+      "name": "intelligence-test",
+      "qualification_mode": "carried_from_prior_actual_execution",
+      "reexecuted_in_attempt": false,
+      "origin_attempt": "gates-v3",
+      "original_result": {
+        "name": "intelligence-test",
+        "command": [
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-intelligence",
+          "--locked",
+          "--retries",
+          "0",
+          "--test-threads",
+          "1",
+          "--cargo-profile",
+          "dev-small"
+        ],
+        "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+        "started_utc": "2026-12-28T03:22:16.304258+00:00",
+        "completed_utc": "2026-12-28T03:23:21.440371+00:00",
+        "seconds": 65.13610391994007,
+        "exit_code": 0,
+        "log_sha256": "c1b4effd5fe98a53f459fb6ad6a4a968b1d3dc62d7d60b5d18487c2508a9b212",
+        "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r4/gates-v3/intelligence-test.log",
+        "resources_before": {
+          "utc": "2026-12-28T03:22:16.297644+00:00",
+          "loadavg": [
+            25.16943359375,
+            20.53857421875,
+            23.505859375
+          ],
+          "io_pressure": "some avg10=70.52 avg60=53.53 avg300=45.04 total=108398801678\nfull avg10=67.72 avg60=51.32 avg300=43.46 total=97639070761\n",
+          "cpu_pressure": "some avg10=1.00 avg60=0.56 avg300=0.23 total=27818872926\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory_pressure": "some avg10=0.33 avg60=1.50 avg300=1.48 total=20124957514\nfull avg10=0.33 avg60=1.49 avg300=1.46 total=19946381982\n"
+        },
+        "resources_after": {
+          "utc": "2026-12-28T03:23:21.440436+00:00",
+          "loadavg": [
+            28.78125,
+            22.6494140625,
+            24.04345703125
+          ],
+          "io_pressure": "some avg10=63.43 avg60=60.25 avg300=48.82 total=108440463252\nfull avg10=61.33 avg60=57.47 avg300=46.92 total=97678637331\n",
+          "cpu_pressure": "some avg10=0.01 avg60=0.22 avg300=0.19 total=27819047037\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory_pressure": "some avg10=0.02 avg60=0.74 avg300=1.27 total=20125478841\nfull avg10=0.02 avg60=0.74 avg300=1.26 total=19946896931\n"
+        },
+        "fresh_junit": true,
+        "junit_status": "passed"
+      },
+      "origin_manifest_sha256": "267fb8b143ca29d7d66378dd56044ee35cff6552b4a8764d17769c607f5e60f7",
+      "basis": "Only one invalid StableId literal in a cfg(test) Worker fixture changed; all production source, other crate test source and Cargo.lock are unchanged."
+    },
+    {
+      "name": "cli-build",
+      "qualification_mode": "carried_from_prior_actual_execution",
+      "reexecuted_in_attempt": false,
+      "origin_attempt": "gates-v3",
+      "original_result": {
+        "name": "cli-build",
+        "command": [
+          "cargo",
+          "build",
+          "-p",
+          "codex-cli",
+          "--bin",
+          "codex",
+          "--locked",
+          "--profile",
+          "dev-small"
+        ],
+        "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source/codex-rs",
+        "started_utc": "2026-12-28T03:23:21.555834+00:00",
+        "completed_utc": "2026-12-28T03:34:02.546312+00:00",
+        "seconds": 640.9904852029867,
+        "exit_code": 0,
+        "log_sha256": "0b4bece48746edff83c4e5be78a7cdf65b05e1e0ba93b8272794e9db07c4aa9b",
+        "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r4/gates-v3/cli-build.log",
+        "resources_before": {
+          "utc": "2026-12-28T03:23:21.555714+00:00",
+          "loadavg": [
+            28.78125,
+            22.6494140625,
+            24.04345703125
+          ],
+          "io_pressure": "some avg10=63.43 avg60=60.25 avg300=48.82 total=108440517122\nfull avg10=61.33 avg60=57.47 avg300=46.92 total=97678690485\n",
+          "cpu_pressure": "some avg10=0.01 avg60=0.22 avg300=0.19 total=27819047193\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory_pressure": "some avg10=0.02 avg60=0.74 avg300=1.27 total=20125478862\nfull avg10=0.02 avg60=0.74 avg300=1.26 total=19946896951\n"
+        },
+        "resources_after": {
+          "utc": "2026-12-28T03:34:02.547450+00:00",
+          "loadavg": [
+            15.10693359375,
+            15.97998046875,
+            19.12841796875
+          ],
+          "io_pressure": "some avg10=52.07 avg60=53.91 avg300=44.63 total=108685450399\nfull avg10=51.13 avg60=52.87 avg300=43.45 total=97917214416\n",
+          "cpu_pressure": "some avg10=0.14 avg60=0.03 avg300=0.06 total=27820923398\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory_pressure": "some avg10=1.95 avg60=1.23 avg300=1.03 total=20131710606\nfull avg10=1.88 avg60=1.19 avg300=1.01 total=19953052316\n"
+        }
+      },
+      "origin_manifest_sha256": "267fb8b143ca29d7d66378dd56044ee35cff6552b4a8764d17769c607f5e60f7",
+      "basis": "Only one invalid StableId literal in a cfg(test) Worker fixture changed; all production source, other crate test source and Cargo.lock are unchanged."
+    },
+    {
+      "name": "cli-version",
+      "qualification_mode": "carried_from_prior_actual_execution",
+      "reexecuted_in_attempt": false,
+      "origin_attempt": "gates-v3",
+      "original_result": {
+        "name": "cli-version",
+        "command": [
+          "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source/codex-rs/target/dev-small/codex",
+          "--version"
+        ],
+        "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+        "started_utc": "2026-12-28T03:34:02.620393+00:00",
+        "completed_utc": "2026-12-28T03:34:02.646155+00:00",
+        "seconds": 0.025761988945305347,
+        "exit_code": 0,
+        "log_sha256": "5c06f4be7088512016e75c73bb8796106cc25338dbd0e3c5e0a2219d04376352",
+        "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r4/gates-v3/cli-version.log",
+        "resources_before": {
+          "utc": "2026-12-28T03:34:02.618310+00:00",
+          "loadavg": [
+            15.10693359375,
+            15.97998046875,
+            19.12841796875
+          ],
+          "io_pressure": "some avg10=52.07 avg60=53.91 avg300=44.63 total=108685482835\nfull avg10=51.13 avg60=52.87 avg300=43.45 total=97917244852\n",
+          "cpu_pressure": "some avg10=0.14 avg60=0.03 avg300=0.06 total=27820923660\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory_pressure": "some avg10=1.95 avg60=1.23 avg300=1.03 total=20131710606\nfull avg10=1.88 avg60=1.19 avg300=1.01 total=19953052316\n"
+        },
+        "resources_after": {
+          "utc": "2026-12-28T03:34:02.646190+00:00",
+          "loadavg": [
+            15.10693359375,
+            15.97998046875,
+            19.12841796875
+          ],
+          "io_pressure": "some avg10=52.07 avg60=53.91 avg300=44.63 total=108685496108\nfull avg10=51.13 avg60=52.87 avg300=43.45 total=97917257864\n",
+          "cpu_pressure": "some avg10=0.14 avg60=0.03 avg300=0.06 total=27820923709\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory_pressure": "some avg10=1.95 avg60=1.23 avg300=1.03 total=20131710606\nfull avg10=1.88 avg60=1.19 avg300=1.01 total=19953052316\n"
+        }
+      },
+      "origin_manifest_sha256": "267fb8b143ca29d7d66378dd56044ee35cff6552b4a8764d17769c607f5e60f7",
+      "basis": "Only one invalid StableId literal in a cfg(test) Worker fixture changed; all production source, other crate test source and Cargo.lock are unchanged."
+    },
+    {
+      "name": "agentd-test",
+      "qualification_mode": "carried_from_prior_actual_execution",
+      "reexecuted_in_attempt": false,
+      "origin_attempt": "gates-v3",
+      "original_result": {
+        "name": "agentd-test",
+        "command": [
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-agentd",
+          "--locked",
+          "--retries",
+          "0",
+          "--test-threads",
+          "1",
+          "--cargo-profile",
+          "dev-small"
+        ],
+        "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+        "started_utc": "2026-12-28T03:34:02.832233+00:00",
+        "completed_utc": "2026-12-28T03:50:37.232239+00:00",
+        "seconds": 994.4000059629325,
+        "exit_code": 0,
+        "log_sha256": "bb400003d4bb2c854ca558be9f0639c21392b012d57f212d0b3bc831c4af1cde",
+        "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r4/gates-v3/agentd-test.log",
+        "resources_before": {
+          "utc": "2026-12-28T03:34:02.832108+00:00",
+          "loadavg": [
+            15.10693359375,
+            15.97998046875,
+            19.12841796875
+          ],
+          "io_pressure": "some avg10=52.07 avg60=53.91 avg300=44.63 total=108685555980\nfull avg10=51.13 avg60=52.87 avg300=43.45 total=97917315819\n",
+          "cpu_pressure": "some avg10=0.14 avg60=0.03 avg300=0.06 total=27820925064\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory_pressure": "some avg10=1.95 avg60=1.23 avg300=1.03 total=20131710607\nfull avg10=1.88 avg60=1.19 avg300=1.01 total=19953052317\n"
+        },
+        "resources_after": {
+          "utc": "2026-12-28T03:50:37.233253+00:00",
+          "loadavg": [
+            8.5849609375,
+            12.3818359375,
+            15.66552734375
+          ],
+          "io_pressure": "some avg10=27.05 avg60=20.00 avg300=34.85 total=109107842066\nfull avg10=26.43 avg60=19.44 avg300=33.98 total=98328252273\n",
+          "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=27822056307\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+          "memory_pressure": "some avg10=0.00 avg60=0.08 avg300=1.07 total=20147238063\nfull avg10=0.00 avg60=0.08 avg300=1.05 total=19968259107\n"
+        },
+        "fresh_junit": true,
+        "junit_status": "passed"
+      },
+      "origin_manifest_sha256": "267fb8b143ca29d7d66378dd56044ee35cff6552b4a8764d17769c607f5e60f7",
+      "basis": "Only one invalid StableId literal in a cfg(test) Worker fixture changed; all production source, other crate test source and Cargo.lock are unchanged."
+    }
+  ],
+  "manifest_sha256": "8e69f9eb89c4b7ad4ed1d40c6e425adffd30640d5efb66a21e360da8e10288d4",
+  "source": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+  "results": [
+    {
+      "name": "worker-test",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--retries",
+        "0",
+        "--test-threads",
+        "1",
+        "--cargo-profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T04:02:47.043464+00:00",
+      "completed_utc": "2026-12-28T04:09:55.275218+00:00",
+      "seconds": 428.2317580659874,
+      "exit_code": 100,
+      "log_sha256": "c9b0c31606b9af4f46b44e04fc10dbecf3e76303106d53a44b89b09850540e5b",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r4/gates-v4/worker-test.log",
+      "resources_before": {
+        "utc": "2026-12-28T04:02:47.043360+00:00",
+        "loadavg": [
+          10.76513671875,
+          7.63525390625,
+          11.31591796875
+        ],
+        "io_pressure": "some avg10=43.44 avg60=15.59 avg300=14.57 total=109268387322\nfull avg10=41.96 avg60=14.87 avg300=14.17 total=98485763131\n",
+        "cpu_pressure": "some avg10=3.78 avg60=3.56 avg300=1.15 total=27827005890\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory_pressure": "some avg10=0.06 avg60=0.11 avg300=0.36 total=20154594795\nfull avg10=0.06 avg60=0.11 avg300=0.35 total=19975405042\n"
+      },
+      "resources_after": {
+        "utc": "2026-12-28T04:09:55.275328+00:00",
+        "loadavg": [
+          27.6328125,
+          19.9150390625,
+          15.43017578125
+        ],
+        "io_pressure": "some avg10=49.28 avg60=70.05 avg300=50.77 total=109507525356\nfull avg10=48.06 avg60=68.37 avg300=49.35 total=98717464941\n",
+        "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.45 total=27829973210\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory_pressure": "some avg10=3.39 avg60=2.79 avg300=2.09 total=20165990155\nfull avg10=3.38 avg60=2.75 avg300=2.06 total=19986671099\n"
+      },
+      "fresh_junit": true,
+      "junit_status": "failed"
+    }
+  ]
+}

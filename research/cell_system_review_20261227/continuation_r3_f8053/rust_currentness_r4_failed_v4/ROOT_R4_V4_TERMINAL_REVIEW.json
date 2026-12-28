@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.r4.v4.root-failed-gate-review.v1",
+  "verified_manifest_files": 318,
+  "tests": 195,
+  "passed": 193,
+  "timeouts": [
+    {
+      "name": "neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend",
+      "classname": "codex-hepta-infer-worker-host",
+      "timestamp": "2026-12-27T23:03:32.784-05:00",
+      "time": "60.005"
+    },
+    {
+      "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::existing_control_or_worker_intent_never_acquires_even_with_empty_host_file",
+      "classname": "codex-hepta-infer-worker-host",
+      "timestamp": "2026-12-27T23:07:36.793-05:00",
+      "time": "62.921"
+    }
+  ],
+  "required_unique_passes": 6,
+  "junit_sha256": "869c7a312f65bd4365ff353cb4abf861826106b2f617afca74e407d2eec1d97f",
+  "new_test_executions": 0,
+  "status": "failed",
+  "production_timeout_fix_claimed": false,
+  "next_gate": "combined R4-R9, original failures retained"
+}
