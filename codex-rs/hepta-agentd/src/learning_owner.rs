@@ -25,8 +25,11 @@ use std::io::Write;
 #[path = "learning_owner_codec.rs"]
 mod codec;
 
-const STAGES: usize = 7;
-const RECORDS: usize = 2 * STAGES + 1;
+// A V2 local decision precedes the separate Selection receipt. The witness
+// header does not encode this capacity, so existing seven-receipt files retain
+// their exact bytes and bindings when reopened with the bounded eighth slot.
+const MAX_RECEIPTS: usize = 8;
+const RECORDS: usize = 2 * MAX_RECEIPTS + 1;
 
 /// Supply the same independent, trusted inputs on every restart. One journal
 /// per operation. Its witness must be outside the payload rollback domain.

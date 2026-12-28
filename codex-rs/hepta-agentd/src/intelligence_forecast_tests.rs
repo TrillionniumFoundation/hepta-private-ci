@@ -1,4 +1,6 @@
 //! Actual read stage and selected evaluator. All signing and outcome material is test-only.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use crate::AgentdForecastErrorV1 as Error;
 use crate::AgentdForecastFeedbackV1 as Feedback;

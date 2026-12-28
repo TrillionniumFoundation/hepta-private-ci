@@ -2,6 +2,8 @@
 //! The scorer remains a test fixture; these do not claim V3 product qualification.
 use super::cell::support::ControlState;
 use super::cell::support::stage;
+use pretty_assertions::assert_eq;
+
 use super::*;
 use crate::AgentdPreparedCellRunV1;
 use crate::intelligence_product::evaluation_tests::evidence_fixture;

@@ -1,5 +1,7 @@
 //! Same-owner composite read, real v4 choice/context, independent selected evaluator.
 //! Ordinary tests use an explicit literal MEM ABI and Sparse model fixture.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use codex_hepta_neuron::*;
 use std::path::Path;

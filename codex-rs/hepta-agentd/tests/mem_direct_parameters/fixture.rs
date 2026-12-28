@@ -29,9 +29,10 @@ use serde_json::json;
 use super::CELL;
 use super::Q;
 use super::artifacts;
+use super::artifacts::FixtureResult as _;
+use super::artifacts::fixture_generation as generation;
+use super::artifacts::fixture_id as id;
 use super::digest;
-use super::generation;
-use super::id;
 
 pub(super) struct Fixture {
     pub published: artifacts::Published,
@@ -78,20 +79,20 @@ impl Fixture {
         })
     }
 
-    pub(super) fn new(document: Value) -> Self {
+    pub(super) fn new(document: Value) -> anyhow::Result<Self> {
         let [base, adapter] = external_payloads();
-        let head_bytes = serde_json::to_vec_pretty(&document).expect("fixture parent JSON");
-        let published = artifacts::Published::new([&base, &adapter, &head_bytes]);
+        let head_bytes = serde_json::to_vec_pretty(&document).fixture_result("fixture parent JSON")?;
+        let published = artifacts::Published::new([&base, &adapter, &head_bytes])?;
         let loaded = LoadedSequenceHeadV1::load(
-            published.file(/*index*/ 2),
+            published.file(/*index*/ 2)?,
             Digest32::of_bytes(&head_bytes),
         )
-        .expect("original generic decoder before direct-profile checks");
+        .fixture_result("original generic decoder before direct-profile checks")?;
         let semantic_head = loaded.head().digest();
         let native = SparseConfig {
             model_digest: semantic_head,
             normalization_digest: digest("fixture-normalizer"),
-            generation: generation(/*value*/ 1),
+            generation: generation(/*value*/ 1)?,
             width: 5,
             top_k: 1,
             temporal_decay_q24: Q / 2,
@@ -107,13 +108,13 @@ impl Fixture {
         // Valid declaration fixture adapted from cell_sequence_bridge_tests.
         // None of its calibration/resource declarations is a measured forward.
         let mut definition = CellDefinitionV1 {
-            cell_id: id(CELL),
+            cell_id: id(CELL)?,
             bundle_digest: digest("pending fixture compatibility"),
             state_schema_digest: digest("fixture-state"),
             runtime: NeuronRuntimeConfigV1 {
-                config_id: id("fixture-config"),
+                config_id: id("fixture-config")?,
                 generation: native.generation,
-                model_id: id("fixture-model"),
+                model_id: id("fixture-model")?,
                 model_manifest_digest: digest("pending actual artifact manifest"),
                 encoder_digest: Digest32::of_bytes(&base),
                 head_digest: semantic_head,
@@ -124,7 +125,7 @@ impl Fixture {
                 runtime_digest: digest("fixture-runtime"),
                 device_digest: digest("fixture-device"),
                 normalization_digest: native.normalization_digest,
-                native_config_digest: native.digest().expect("fixture native definition"),
+                native_config_digest: native.digest().fixture_result("fixture native definition")?,
                 input_feature_dimension: 4,
                 state_width: 5,
                 modulator_dimension: 1,
@@ -161,28 +162,30 @@ impl Fixture {
                 ("abstain", 4, CellCandidateKindV1::Abstain),
             ]
             .into_iter()
-            .map(|(name, activation_index, kind)| CellCandidateV1 {
-                candidate_id: id(name),
+            .map(|(name, activation_index, kind)| -> anyhow::Result<CellCandidateV1> {
+                Ok(CellCandidateV1 {
+                candidate_id: id(name)?,
                 activation_index,
                 kind,
+                })
             })
-            .collect(),
+            .collect::<anyhow::Result<Vec<_>>>()?,
             max_input_bytes: 8_192,
             max_queue_age_micros: 100_000,
             max_resident_bytes: 16 * 1024 * 1024 * 1024,
         };
         let scope = CellScopeV1 {
-            agent_id: id("fixture-agent"),
-            cell_id: id(CELL),
-            run_id: id("fixture-run"),
+            agent_id: id("fixture-agent")?,
+            cell_id: id(CELL)?,
+            run_id: id("fixture-run")?,
             principal_digest: digest("fixture-principal"),
         };
-        let (parameters, receipt) = published.parameters(&scope, &definition);
+        let (parameters, receipt) = published.parameters(&scope, &definition)?;
         let bundle = parameters
             .lock()
-            .expect("original owner")
+            .fixture_result("original owner")?
             .current()
-            .expect("actual current bundle")
+            .fixture_result("actual current bundle")?
             .clone();
         definition.runtime.model_manifest_digest = bundle.head.artifact.manifest_digest;
         let output_schema = digest("fixture-scalar-output");
@@ -210,7 +213,7 @@ impl Fixture {
                 heads: definition.runtime.head_digest,
                 composition: layout
                     .composition_digest(&bundle, output_schema, definition.state_schema_digest)
-                    .expect("original composition recipe"),
+                    .fixture_result("original composition recipe")?,
                 encoder: Digest32::of_bytes(&base),
                 tokenizer: digest("fixture-tokenizer"),
                 normalizer: digest("fixture-normalizer"),
@@ -218,16 +221,16 @@ impl Fixture {
                 numeric_profile: digest("fixture-q24"),
                 output_schema,
                 state_schema: definition.state_schema_digest,
-                state_semantics: definition.native.digest().expect("literal state policy"),
+                state_semantics: definition.native.digest().fixture_result("literal state policy")?,
             },
             training_lineage: None,
             rollback_predecessor: None,
         };
-        definition.bundle_digest = compatibility.digest().expect("full compatibility binding");
+        definition.bundle_digest = compatibility.digest().fixture_result("full compatibility binding")?;
         definition
             .semantic_digest()
-            .expect("valid complete definition");
-        Self {
+            .fixture_result("valid complete definition")?;
+        Ok(Self {
             published,
             parameters,
             receipt,
@@ -236,19 +239,19 @@ impl Fixture {
             compatibility,
             scope,
             head_bytes,
-        }
+        })
     }
 
-    pub(super) fn loaded(&self) -> AgentdCellParameterReaderV1 {
-        self.load_receipt(self.receipt.clone())
-            .expect("original three-file parameter closure")
+    pub(super) fn loaded(&self) -> anyhow::Result<AgentdCellParameterReaderV1> {
+        self.load_receipt(self.receipt.clone())?
+            .fixture_result("original three-file parameter closure")
     }
 
     pub(super) fn load_receipt(
         &self,
         receipt: CellParameterBundleReceiptV1,
-    ) -> Result<AgentdCellParameterReaderV1, AgentdCellParameterErrorV1> {
-        AgentdCellParameterReaderV1::load(
+    ) -> anyhow::Result<Result<AgentdCellParameterReaderV1, AgentdCellParameterErrorV1>> {
+        Ok(AgentdCellParameterReaderV1::load(
             AgentdCellParameterOwnersV1 {
                 parameters: Arc::clone(&self.parameters),
                 artifacts: Arc::clone(&self.published.artifacts),
@@ -260,8 +263,8 @@ impl Fixture {
                 compatibility: self.compatibility.clone(),
                 output_schema_digest: self.compatibility.components.output_schema,
             },
-            self.published.inputs(),
+            self.published.inputs()?,
             Box::new(|| 20),
-        )
+        ))
     }
 }

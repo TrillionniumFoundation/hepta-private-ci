@@ -33,7 +33,10 @@ mod numeric;
 mod publisher;
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 fn id(s: &str) -> StableId {
-    StableId::new(s).expect("bounded authored fixture identity")
+    match StableId::new(s) {
+        Ok(id) => id,
+        Err(error) => panic!("bounded authored fixture identity: {error:?}"),
+    }
 }
 fn d(s: &str) -> Digest32 {
     Digest32::of_bytes(s.as_bytes())

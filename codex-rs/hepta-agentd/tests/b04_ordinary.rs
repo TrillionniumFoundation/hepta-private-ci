@@ -9,6 +9,7 @@ use std::time::Duration;
 use std::time::Instant;
 
 use app_test_support::MockResponsesConfig;
+use codex_hepta_agentd as recovery_api;
 use codex_hepta_agentd::AgentdSharedReplayHostV1;
 use codex_hepta_agentd::PublishedSharedTerminalModelV1;
 use codex_hepta_agentd::SharedTerminalCellError;
@@ -40,6 +41,8 @@ mod cell;
 mod effect;
 #[path = "support/fleet.rs"]
 mod fleet;
+#[path = "support/terminal_cell_recovery.rs"]
+mod ledger_recovery;
 #[allow(
     dead_code,
     reason = "the shared test issuer uses the clock from this module"
@@ -48,9 +51,12 @@ mod fleet;
 mod owners;
 #[path = "support/terminal_publication_owner.rs"]
 mod publication;
+#[path = "support/recovery.rs"]
+mod recovery;
 #[path = "support/b04_probe.rs"]
 mod reopen;
 
+use cell as ledger_support;
 use cell::digest;
 use cell::id;
 use owners::TestResult;
@@ -350,7 +356,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
     let profile = TerminalCellProfileV1 {
         artifact_id: id("b04.cell"),
         producer_id: id("b04.producer"),
-        generation: Generation::new(1).expect("non-zero fixture generation"),
+        generation: Generation::new(1)?,
         sensor_id: id("b04-state"),
         objective_digest: digest("objective"),
         run_snapshot_digest: digest("run-snapshot"),

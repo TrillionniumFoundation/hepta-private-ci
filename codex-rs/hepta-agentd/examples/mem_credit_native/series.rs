@@ -29,9 +29,9 @@ fn window() -> CellMemCreditWindowV1 {
     CellMemCreditWindowV1::new(Clock.epoch(), start, start + 60_000_000).expect("window")
 }
 
-fn observe(o: &mut Owner, port: Port<'_>) {
-    let fixture = Fixture::new(Fixture::head(0));
-    let mut p = MemDirectParameterV1::bind(fixture.loaded()).expect("original parent");
+fn observe(o: &mut Owner, port: Port<'_>) -> anyhow::Result<()> {
+    let fixture = Fixture::new(Fixture::head(0))?;
+    let mut p = MemDirectParameterV1::bind(fixture.loaded()?).expect("original parent");
     let (mut quarter, mut trace, mut memory) = (port, port, port);
     let origin = o
         .write(
@@ -75,6 +75,7 @@ fn observe(o: &mut Owner, port: Port<'_>) {
             settled
         );
     }
+    Ok(())
 }
 
 fn collect(o: &Owner) -> (i64, i64, Digest32) {
@@ -113,7 +114,7 @@ fn collect(o: &Owner) -> (i64, i64, Digest32) {
     (sum, old, parent.identity())
 }
 
-fn next_use(port: Port<'_>, root: &Path, sum: i64, parent: Digest32) {
+fn next_use(port: Port<'_>, root: &Path, sum: i64, parent: Digest32) -> anyhow::Result<()> {
     let out = Command::new("python3")
         .arg("-B")
         .arg(port.bridge.with_file_name("shadow.py"))
@@ -134,9 +135,9 @@ fn next_use(port: Port<'_>, root: &Path, sum: i64, parent: Digest32) {
         .parse()
         .expect("shadow bias");
     assert_eq!(k, Q / 16);
-    let candidate = Fixture::new(Fixture::head(k));
+    let candidate = Fixture::new(Fixture::head(k))?;
     let mut current =
-        MemDirectParameterV1::bind(candidate.loaded()).expect("shadow artifact replay");
+        MemDirectParameterV1::bind(candidate.loaded()?).expect("shadow artifact replay");
     let dir = root.join("shadow");
     std::fs::create_dir(&dir).expect("fresh shadow");
     std::fs::create_dir(dir.join("materials")).expect("fresh sidecar");
@@ -158,12 +159,13 @@ fn next_use(port: Port<'_>, root: &Path, sum: i64, parent: Digest32) {
         .expect("next-use");
     assert_eq!(read.origin(), write.origin());
     assert_eq!(i64::from(read.value_q24()), k / 4);
+    Ok(())
 }
 
-pub(super) fn run(root: &Path, port: Port<'_>, running: bool) -> Value {
+pub(super) fn run(root: &Path, port: Port<'_>, running: bool) -> anyhow::Result<Value> {
     let mut o = owner::open(root, 200);
     if running {
-        observe(&mut o, port);
+        observe(&mut o, port)?;
     }
     assert!(!o.has_pending().expect("closed"));
     let (sum, old, parent) = collect(&o);
@@ -176,7 +178,7 @@ pub(super) fn run(root: &Path, port: Port<'_>, running: bool) -> Value {
         (200, 200)
     );
     if running {
-        next_use(port, root, sum, parent);
+        next_use(port, root, sum, parent)?;
     }
     let shadow = owner::open(&root.join("shadow"), 10);
     let checkpoint = shadow.snapshot().expect("cold shadow").checkpoint;
@@ -196,10 +198,10 @@ pub(super) fn run(root: &Path, port: Port<'_>, running: bool) -> Value {
     );
     assert!(!shadow.has_pending().expect("shadow cold closure"));
     assert_eq!(port.index.get(), if running { 210 } else { 0 });
-    json!({"signed_parent":parent.to_string(),"uses":64,"target_sum_q24":sum,"v1_bias_q24":old,
+    Ok(json!({"signed_parent":parent.to_string(),"uses":64,"target_sum_q24":sum,"v1_bias_q24":old,
         "next_read_q24":slots[0].value_q24,"calls":200,"shadow_calls":10,
         "journal_bytes":usage.journal_bytes(),"material_bytes":usage.material_bytes(),
         "shadow_journal_bytes":shadow_usage.journal_bytes(),"shadow_material_bytes":shadow_usage.material_bytes(),
         "transport_ns":usage.returned_transport_wall_nanos()+shadow_usage.returned_transport_wall_nanos(),
-        "production_adoption":false})
+        "production_adoption":false}))
 }

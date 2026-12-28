@@ -1,4 +1,6 @@
 //! Original-input, time, result-store and current-state refusals.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use std::fs::OpenOptions;
 use std::io::Write;

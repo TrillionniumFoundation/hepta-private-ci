@@ -264,11 +264,14 @@ impl Prepared {
                                     AfterAck::RevokeCurrent => Some(CURRENT_LEASE),
                                 };
                                 if let Some(id) = revoke {
-                                    native
+                                    let revoked = native
                                         .context
                                         .admin
-                                        .revoke(id, /*expected_revision*/ 1, [93; 32])
-                                        .expect("actual post-ACK original registry revocation");
+                                        .revoke(id, /*expected_revision*/ 1, [93; 32]);
+                                    assert!(
+                                        revoked.is_ok(),
+                                        "actual post-ACK original registry revocation: {revoked:?}"
+                                    );
                                 }
                             }
                             result
