@@ -112,6 +112,8 @@ pub(super) fn first(
     assert_eq!(plan.first_partition(), Outcome::Positive);
     assert_eq!(plan.as_bytes().len(), 189);
     drop(owner);
+    // Read the other stream while its original owner is closed.
+    let data_witness = read(path.join(LOG)).expect("data witness");
     let restored = open(path, objective);
     assert_eq!(restored.partition_read_intent(key, ready), Ok(plan.clone()));
     check_partition_returns(&restored, &plan, a);
@@ -141,7 +143,7 @@ pub(super) fn first(
     assert_eq!(read(&file).expect("unchanged"), before);
     write(&file, &before[..before.len() - 1]).expect("truncated");
     assert_eq!(resume(), Err(Fault::InvalidCheckpoint));
-    write(&file, read(path.join(LOG)).expect("data witness")).expect("wrong stream");
+    write(&file, data_witness).expect("wrong stream");
     assert_eq!(resume(), Err(Fault::InvalidCheckpoint));
     assert_eq!(restored.anchor(), Ok(pending));
     assert_eq!(restored.history().expect("live").pending(), Some(a));

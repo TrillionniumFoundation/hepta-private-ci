@@ -230,66 +230,91 @@ fn learning_owner_restarts_both_sides_of_every_stage() {
         Some(LearningIterationStageV1::Evaluation),
         Some(LearningIterationStageV1::Proposal),
     ] {
-        let tmp = tempfile::tempdir().expect("storage");
-        let dir = tmp.path();
-        let mut expected = LearningIterationCoordinatorV1::new(request(), owners())
-            .expect("reference")
-            .with_frozen_scope(binding().scope)
-            .expect("scope");
-        let mut owner = start(dir);
-        while let Some(stage) = expected.next_stage() {
-            let mut item = receipt(&expected);
-            if Some(stage) == stop {
-                match &mut item.observation {
-                    LearningIterationObservationV1::Evaluation { disposition, .. } => {
-                        *disposition = LearningEvaluationDispositionV1::NoUpdate;
-                    }
-                    LearningIterationObservationV1::Proposal { disposition, .. } => {
-                        *disposition = LearningProposalDispositionV1::NoAdmissibleUpdate;
-                    }
-                    _ => panic!("unexpected stop"),
-                }
-            }
-            assert_eq!(owner.snapshot(), Ok(expected.snapshot()));
-            let selected = if stage == LearningIterationStageV1::NextUse {
-                expected.next_task_bundle()
-            } else {
-                None
-            };
-            assert_eq!(owner.selected(), Ok(selected));
-            let now = item.observed_unix_seconds;
-            assert_eq!(owner.acknowledge(item.clone(), now), Err(Error::Unreserved));
-            assert_eq!(owner.reserve(now), Ok(Action::Start(stage)));
-            let pending = read(dir.join(LOG)).expect("witness");
-            assert_eq!(owner.reserve(now), Ok(Action::ReadBack(stage)));
-            drop(owner);
-            let mut restored = recover(dir);
-            assert_eq!(restored.reserve(now), Ok(Action::ReadBack(stage)));
-            if let Some(last) = expected.snapshot().receipts.last() {
-                assert_eq!(restored.acknowledge(last.clone(), now), Ok(false));
-                assert_eq!(restored.reserve(now), Ok(Action::ReadBack(stage)));
-            }
-            assert_eq!(read(dir.join(LOG)).expect("readback"), pending);
-            let mut bad = item.clone();
-            bad.actor_id = id("wrong:owner");
-            assert_eq!(
-                restored.acknowledge(bad, now),
-                Err(Error::Rejected(LearningIterationError::WrongOwner))
-            );
-            expected.record(item.clone(), now).expect("step");
-            assert_eq!(restored.acknowledge(item.clone(), now), Ok(true));
-            drop(restored);
-            owner = recover(dir);
-            assert_eq!(owner.acknowledge(item, now), Ok(false));
-            assert_eq!(owner.snapshot(), Ok(expected.snapshot()));
-        }
-        assert_eq!(owner.reserve(u64::MAX), Ok(Action::Complete));
-        assert_eq!(owner.selected(), Ok(expected.next_task_bundle()));
-        assert_eq!(
-            owner.selected().expect("state") == Some(&request().selected_bundle),
-            stop.is_some()
-        );
+        // Opening a second handle to read a locked range fails on Windows.
+        // Measure both boundaries cold and keep the original uninterrupted path.
+        let reserved = run_stages(stop, Snapshot::Reserved);
+        assert!(!reserved.is_empty());
+        assert_eq!(run_stages(stop, Snapshot::Retried), reserved);
+        assert!(run_stages(stop, Snapshot::Neither).is_empty());
     }
+}
+
+enum Snapshot {
+    Reserved,
+    Retried,
+    Neither,
+}
+
+fn run_stages(stop: Option<LearningIterationStageV1>, cut: Snapshot) -> Vec<Vec<u8>> {
+    let mut snapshots = Vec::new();
+    let tmp = tempfile::tempdir().expect("storage");
+    let dir = tmp.path();
+    let mut expected = LearningIterationCoordinatorV1::new(request(), owners())
+        .expect("reference")
+        .with_frozen_scope(binding().scope)
+        .expect("scope");
+    let mut owner = start(dir);
+    while let Some(stage) = expected.next_stage() {
+        let mut item = receipt(&expected);
+        if Some(stage) == stop {
+            match &mut item.observation {
+                LearningIterationObservationV1::Evaluation { disposition, .. } => {
+                    *disposition = LearningEvaluationDispositionV1::NoUpdate;
+                }
+                LearningIterationObservationV1::Proposal { disposition, .. } => {
+                    *disposition = LearningProposalDispositionV1::NoAdmissibleUpdate;
+                }
+                _ => panic!("unexpected stop"),
+            }
+        }
+        assert_eq!(owner.snapshot(), Ok(expected.snapshot()));
+        let selected = if stage == LearningIterationStageV1::NextUse {
+            expected.next_task_bundle()
+        } else {
+            None
+        };
+        assert_eq!(owner.selected(), Ok(selected));
+        let now = item.observed_unix_seconds;
+        assert_eq!(owner.acknowledge(item.clone(), now), Err(Error::Unreserved));
+        assert_eq!(owner.reserve(now), Ok(Action::Start(stage)));
+        if matches!(cut, Snapshot::Reserved) {
+            drop(owner);
+            snapshots.push(read(dir.join(LOG)).expect("witness"));
+            owner = recover(dir);
+        }
+        assert_eq!(owner.reserve(now), Ok(Action::ReadBack(stage)));
+        drop(owner);
+        let mut restored = recover(dir);
+        assert_eq!(restored.reserve(now), Ok(Action::ReadBack(stage)));
+        if let Some(last) = expected.snapshot().receipts.last() {
+            assert_eq!(restored.acknowledge(last.clone(), now), Ok(false));
+            assert_eq!(restored.reserve(now), Ok(Action::ReadBack(stage)));
+        }
+        if matches!(cut, Snapshot::Retried) {
+            drop(restored);
+            snapshots.push(read(dir.join(LOG)).expect("readback"));
+            restored = recover(dir);
+        }
+        let mut bad = item.clone();
+        bad.actor_id = id("wrong:owner");
+        assert_eq!(
+            restored.acknowledge(bad, now),
+            Err(Error::Rejected(LearningIterationError::WrongOwner))
+        );
+        expected.record(item.clone(), now).expect("step");
+        assert_eq!(restored.acknowledge(item.clone(), now), Ok(true));
+        drop(restored);
+        owner = recover(dir);
+        assert_eq!(owner.acknowledge(item, now), Ok(false));
+        assert_eq!(owner.snapshot(), Ok(expected.snapshot()));
+    }
+    assert_eq!(owner.reserve(u64::MAX), Ok(Action::Complete));
+    assert_eq!(owner.selected(), Ok(expected.next_task_bundle()));
+    assert_eq!(
+        owner.selected().expect("state") == Some(&request().selected_bundle),
+        stop.is_some()
+    );
+    snapshots
 }
 
 #[test]
@@ -327,6 +352,7 @@ fn learning_owner_reconciles_only_the_same_partial_delivery() {
     let mut recovered = recover(dir);
     assert_eq!(recovered.snapshot().expect("pending").receipts.len(), 1);
     assert_eq!(recovered.acknowledge(second, 11), Ok(true));
+    drop(recovered);
     assert_eq!(read(dir.join(DATA)).expect("same bytes"), full);
 }
 
@@ -354,6 +380,7 @@ fn learning_owner_keeps_expired_pending_and_checks_frozen_scope() {
     assert_eq!(resumed.reserve(100), Ok(Action::ReadBack(stage)));
     assert_eq!(resumed.acknowledge(first, 100), Err(expired));
     assert_eq!(resumed.reserve(111), Ok(Action::ReadBack(stage)));
+    drop(resumed);
     assert!(read(dir.join(DATA)).expect("no commit").is_empty());
 }
 

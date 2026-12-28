@@ -1,6 +1,8 @@
 //! Actual Artifact/Parameter owners and the original head decoder.
 //! Signing key, clock 20, calibration declarations and numerical credits are
 //! fixtures. These tests perform no Sequence forward, MEM, HIA or adoption.
+#![cfg(test)]
+
 use std::io::Write;
 use std::sync::Arc;
 use std::sync::Mutex;

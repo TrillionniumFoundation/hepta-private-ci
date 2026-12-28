@@ -1,3 +1,4 @@
+#![cfg(test)]
 #![cfg(unix)]
 //! Public daemon/config + physical App Server driver qualification.
 //! Local fixture provider and keys do not establish live user usefulness.

@@ -209,6 +209,8 @@ async fn forecast(
     let issued = Arc::new(Mutex::new(None));
     let capture = Arc::new(Mutex::new(Vec::new()));
     let original = read_use(&value, input.clone());
+    // Compare the complete persisted pair before acquisition and after release.
+    let before = owner_bytes(path);
     let stage = crate::AgentdSparseMemReadStageV1::new(
         open_owner(path, source),
         original,
@@ -225,7 +227,6 @@ async fn forecast(
     );
     let stage = crate::AgentdCanonicalCellStageV3::SparseMem(Box::new(stage));
     let scopes = stage.scopes();
-    let before = owner_bytes(path);
     let run = run_stage(value, path, stage, scopes, ReturnMode::Exact, capture).await;
     assert_eq!(owner_bytes(path), before);
     let proposal = *issued.lock().expect("preview");
