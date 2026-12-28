@@ -2,6 +2,8 @@
 
 use std::os::unix::fs::symlink;
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 #[test]

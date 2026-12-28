@@ -1,8 +1,8 @@
+use crate::cognitive_test_support::sqlite_connection_for_testing;
 use codex_hepta_contracts::Sha256Digest;
 use pretty_assertions::assert_eq;
 use sqlx::Connection;
 use sqlx::Row;
-use sqlx::SqliteConnection;
 use sqlx::sqlite::SqliteRow;
 
 use super::super::LocalLeaseOutboxError;
@@ -14,7 +14,7 @@ type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
 #[tokio::test]
 async fn canonical_digest_comparison_keeps_the_exact_sqlite_value() -> TestResult {
-    let mut connection = SqliteConnection::connect(":memory:").await?;
+    let mut connection = sqlite_connection_for_testing().await?;
     for byte in u8::MIN..=u8::MAX {
         let expected = Sha256Digest::for_bytes(&[byte; 32]);
         let row = sqlx::query("SELECT ? AS digest")
@@ -32,7 +32,7 @@ async fn canonical_digest_comparison_keeps_the_exact_sqlite_value() -> TestResul
 
 #[tokio::test]
 async fn digest_comparison_preserves_original_sqlite_and_format_errors() -> TestResult {
-    let mut connection = SqliteConnection::connect(":memory:").await?;
+    let mut connection = sqlite_connection_for_testing().await?;
     let recomputed = Sha256Digest::for_bytes(b"complete-history-record");
     let legacy = |row: &SqliteRow| -> Result<Sha256Digest, LocalLeaseOutboxError> {
         let stored = digest_from_row(row, "digest")?;
@@ -95,7 +95,7 @@ async fn digest_comparison_preserves_original_sqlite_and_format_errors() -> Test
 
 #[tokio::test]
 async fn owner_comparison_preserves_sqlite_and_canonical_identity_errors() -> TestResult {
-    let mut connection = SqliteConnection::connect(":memory:").await?;
+    let mut connection = sqlite_connection_for_testing().await?;
     let expected = codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d53")?;
     for stored in [
         expected.as_str(),
@@ -137,7 +137,7 @@ async fn owner_comparison_preserves_sqlite_and_canonical_identity_errors() -> Te
 
 #[tokio::test]
 async fn resolved_columns_preserve_sqlite_types_borrows_and_named_errors() -> TestResult {
-    let mut connection = SqliteConnection::connect(":memory:").await?;
+    let mut connection = sqlite_connection_for_testing().await?;
     for query in [
         "SELECT 'exact original value' AS value",
         "SELECT '' AS value",
@@ -194,7 +194,7 @@ async fn resolved_columns_preserve_sqlite_types_borrows_and_named_errors() -> Te
 
 #[tokio::test]
 async fn resolved_columns_use_the_original_name_for_another_projection() -> TestResult {
-    let mut connection = SqliteConnection::connect(":memory:").await?;
+    let mut connection = sqlite_connection_for_testing().await?;
     let first = sqlx::query("SELECT 'original' AS value, 7 AS sequence")
         .fetch_all(&mut connection)
         .await?;
