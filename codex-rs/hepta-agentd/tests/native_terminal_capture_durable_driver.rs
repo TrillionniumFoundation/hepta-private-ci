@@ -1,8 +1,9 @@
 #![cfg(unix)]
 //! The real public daemon and driver with a local independent Observer fixture.
 //! This target owns its own process-wide Codex home.
-//! Close/reopen covers the caller journal. This is not an entire daemon restart
-//! or a claim about live users, independent usefulness, or tool trajectory capture.
+//! The original cases reopen the caller journal. The opt-in process test
+//! starts a fresh daemon with the original witnessed files and a new local grant.
+//! These fixtures establish neither outside adoption nor independent usefulness.
 
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
@@ -32,6 +33,8 @@ mod original;
 #[path = "../src/native_terminal_owners_test_support.rs"]
 mod owners;
 
+#[path = "support/native_capture_process_tests.rs"]
+mod process;
 #[path = "support/native_capture_durable_response.rs"]
 mod response;
 
@@ -47,6 +50,7 @@ enum Continuation {
     Timeout,
     Plain,
     Captured,
+    Origin,
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -75,7 +79,11 @@ async fn run_fixture(next: Continuation) -> TestResult<()> {
         assert!(address.ip().is_loopback());
     }
     let first = response::mount_response(&server, "durable-first").await;
-    let mut host = host::DriverHost::start(&server.uri()).await?;
+    let mut host = if matches!(next, Continuation::Origin) {
+        Box::pin(process::start_origin(&server.uri())).await?
+    } else {
+        host::DriverHost::start(&server.uri()).await?
+    };
     let journal = host.root.path().join("durable-native.journal");
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     let observer =
@@ -230,6 +238,11 @@ async fn run_fixture(next: Continuation) -> TestResult<()> {
     );
     assert_eq!(host.records().await?, before);
     assert_eq!(first.requests().len(), 1);
+    if matches!(next, Continuation::Origin) {
+        drop(control);
+        drop(recovered);
+        return process::preserve(host, first_id, pin, append.event_digest).await;
+    }
     if !matches!(next, Continuation::Timeout) {
         // Only this synthetic, local qualification carries a prior event reference.
         // A censored observation is neither a reward nor permission for the next turn.
