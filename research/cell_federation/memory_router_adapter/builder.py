@@ -177,8 +177,13 @@ class MemoryBuilder:
                     self._compiled.check()
                     rb = inspect(rust_directory, request, execution_id)
                     verify_calls(rb, endpoints)
-                    require(child["returncode"] == 0 and child["reason"] is None
-                            and child["confirmed_quiescent"] is True, "rust_child_not_successfully_completed")
+                    require(child["schema"] == "hepta.memory-router.rust-child.v2"
+                            and child["returncode"] == 0 and child["reason"] is None
+                            and child["confirmed_quiescent"] is True
+                            and child["authority_completion_recorded"] is True
+                            and child["wait4_rusage"] is not None
+                            and child["wait4_rusage"]["pid"] == child["pid"],
+                            "rust_child_not_successfully_completed")
                     self._stdout(directory, rust_directory, rb, execution_id, child)
                     if rb.result["outcome"]["status"] == "refused":
                         reason = rb.result["outcome"].get("reason")
