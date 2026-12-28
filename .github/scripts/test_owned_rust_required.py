@@ -168,11 +168,13 @@ class OriginalRequirementTests(unittest.TestCase):
         self.assertFalse(detail["passed"])
         self.assertEqual(
             detail["missing"],
-            [{
-                "name": "same_leaf",
-                "status": "bound",
-                "identities": [["package::integration", "original::same_leaf"]],
-            }],
+            [
+                {
+                    "name": "same_leaf",
+                    "status": "bound",
+                    "identities": [["package::integration", "original::same_leaf"]],
+                }
+            ],
         )
 
     def test_per_command_diagnostic_keeps_only_missing_require_all_identities(self):

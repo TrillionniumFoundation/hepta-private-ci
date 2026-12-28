@@ -1,6 +1,6 @@
 use super::*;
-use pretty_assertions::assert_eq;
 use codex_hepta_types::Digest32;
+use pretty_assertions::assert_eq;
 
 fn request(purpose: SelfIterationOwnerPurposeV1) -> SelfIterationOwnerRequestV1 {
     SelfIterationOwnerRequestV1::from_original_bytes(

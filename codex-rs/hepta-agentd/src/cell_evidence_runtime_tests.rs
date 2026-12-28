@@ -1,8 +1,8 @@
 //! Synthetic model fixture; real Cell files, Fleet, SQLite and runtime::run.
 use super::*;
+use crate as recovery_api;
 use crate::AgentdCellEvidenceBootstrapV1 as Bootstrap;
 use crate::AgentdCellEvidenceErrorV1 as Error;
-use crate as recovery_api;
 
 #[path = "../tests/support/recovery.rs"]
 mod recovery;

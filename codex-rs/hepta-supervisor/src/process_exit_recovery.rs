@@ -235,7 +235,9 @@ impl<D: ProcessDriver> Supervisor<D> {
             SupervisorError::CorruptLease("validated exact exit is missing".to_owned())
         })?;
         let cleanup = witness.cleanup.ok_or_else(|| {
-            SupervisorError::CorruptLease("validated fixed cleanup observation is missing".to_owned())
+            SupervisorError::CorruptLease(
+                "validated fixed cleanup observation is missing".to_owned(),
+            )
         })?;
         #[cfg(unix)]
         let bridge_proof = self.acknowledge_exit_bridge(agent_id, witness)?;
@@ -244,7 +246,12 @@ impl<D: ProcessDriver> Supervisor<D> {
         #[cfg(unix)]
         if let Some(bridge) = &witness.observed_exit_bridge {
             process_exit_witness::observe_bridged(
-                record.layout.run_root(), &lease, kind, exit, cleanup, bridge.clone(),
+                record.layout.run_root(),
+                &lease,
+                kind,
+                exit,
+                cleanup,
+                bridge.clone(),
             )
             .map_err(fault)?;
         } else {

@@ -620,7 +620,10 @@ impl LocalProcess {
                     next_seq = process.next_seq;
                 }
                 let exit_code = process.exit_code.or(process.custody.observed_exit_code());
-                let indeterminate = exit_code.is_none().then_some(process.indeterminate).flatten();
+                let indeterminate = exit_code
+                    .is_none()
+                    .then_some(process.indeterminate)
+                    .flatten();
                 (
                     ReadResponse {
                         chunks,
@@ -633,7 +636,7 @@ impl LocalProcess {
                         failure: (exit_code.is_none()
                             && indeterminate.is_none()
                             && process.custody.outcome_is_unknown())
-                            .then(|| custody::UNKNOWN_OUTCOME.to_string()),
+                        .then(|| custody::UNKNOWN_OUTCOME.to_string()),
                         indeterminate,
                         sandbox_denied: process.sandbox_denied,
                     },
@@ -716,7 +719,10 @@ impl LocalProcess {
         let reserve = writer_tx.reserve();
         tokio::pin!(reserve);
         let permit = loop {
-            if published_exit_code.or(custody.observed_exit_code()).is_some() {
+            if published_exit_code
+                .or(custody.observed_exit_code())
+                .is_some()
+            {
                 return Ok(WriteResponse {
                     status: WriteStatus::StdinClosed,
                 });
@@ -793,7 +799,9 @@ impl LocalProcess {
                         process
                             .session
                             .signal(pty_process_signal(params.signal))
-                            .map_err(|err| internal_error(format!("failed to signal process: {err}")))
+                            .map_err(|err| {
+                                internal_error(format!("failed to signal process: {err}"))
+                            })
                     })?;
                 }
                 Some(ProcessEntry::Starting(_)) | None => {}
@@ -1101,7 +1109,7 @@ async fn watch_exit(
         Ok(exit_code) => {
             launch.confirm_native_exit(exit_code);
             exit_code
-        },
+        }
         Err(_) => {
             let custody = launch.custody();
             custody.mark_unknown(/*publish_failure*/ false);
@@ -1213,7 +1221,10 @@ async fn publish_indeterminate(
         let Some(ProcessEntry::Running(process)) = processes.get_mut(process_id) else {
             return;
         };
-        if process.exit_code.or(process.custody.observed_exit_code()).is_some()
+        if process
+            .exit_code
+            .or(process.custody.observed_exit_code())
+            .is_some()
             || process.indeterminate.is_some()
         {
             return;

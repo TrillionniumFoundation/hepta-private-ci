@@ -127,8 +127,8 @@ class CrossOwnerFixtureBoundaryTests(unittest.TestCase):
             with self.subTest(fixture=relative):
                 fixture = self.sources[relative]
                 self.assertTrue(fixture.startswith(TEST_CFG))
-                possible_product = "#![cfg(any(test, unix))]\n\n" + fixture.removeprefix(
-                    TEST_CFG
+                possible_product = (
+                    "#![cfg(any(test, unix))]\n\n" + fixture.removeprefix(TEST_CFG)
                 )
                 error = (
                     f"{BOUNDARY_ID}: {relative}: "

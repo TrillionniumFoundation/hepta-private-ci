@@ -179,7 +179,8 @@ fn legacy_workspace_factory_refusal_preserves_owned_root_fixtures() -> Result<()
     let base = OwnedToken(unsafe { get_current_token_for_restriction()? });
     // SAFETY: handles and capability allocations outlive this public factory call.
     crate::legacy_admission_tests::assert_unavailable(unsafe {
-        super::create_workspace_write_token_with_caps_from(base.0, &[capability.as_ptr()]).map(OwnedToken)
+        super::create_workspace_write_token_with_caps_from(base.0, &[capability.as_ptr()])
+            .map(OwnedToken)
     });
     for root in &roots {
         assert_eq!(

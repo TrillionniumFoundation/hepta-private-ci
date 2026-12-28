@@ -1,7 +1,7 @@
 #![cfg(target_os = "linux")]
 use codex_hepta_agent_components::frozen_generator_wire::*;
-use serde_json::json;
 use pretty_assertions::assert_eq;
+use serde_json::json;
 
 #[path = "common/self_iteration_owners_wire.rs"]
 mod independent_owners;

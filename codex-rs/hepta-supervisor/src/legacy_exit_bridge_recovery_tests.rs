@@ -94,7 +94,10 @@ fn portable_owner_imports_only_its_exact_acknowledged_modern_exit() -> Result<()
         let modern = process_exit_witness::read(root)?.expect("completed modern exit");
         assert!(modern.completed());
         assert_eq!(modern.bridge(), observed.bridge());
-        assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, observed.settled);
+        assert_eq!(
+            fleet.registry.load()?.agents[&fleet.first].lifecycle,
+            observed.settled
+        );
         assert!(read_lease(root)?.is_none());
         assert_no_process_calls(&state);
     }
@@ -109,20 +112,25 @@ fn v3_recovery_retries_real_secondary_acknowledgement_without_process_calls() ->
         bridge(&record, &lease, &observed)?;
         let before = std::fs::read(root.join(witness::PROCESS_EXIT_WITNESS_FILE))?;
         let state = Arc::new(Mutex::new(State::default()));
-        let (_supervisor, report) = crate::durability::with_qualification_fault(
-            point,
-            ErrorKind::StorageFull,
-            || Supervisor::recover(
-                fleet.registry.clone(),
-                Driver(Arc::clone(&state)),
-                config(),
-                Instant::now(),
-            ),
-        )?;
+        let (_supervisor, report) =
+            crate::durability::with_qualification_fault(point, ErrorKind::StorageFull, || {
+                Supervisor::recover(
+                    fleet.registry.clone(),
+                    Driver(Arc::clone(&state)),
+                    config(),
+                    Instant::now(),
+                )
+            })?;
         assert_eq!(report.faults.len(), 1);
         assert_eq!(read_lease(root)?, Some(lease));
-        assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, record.lifecycle);
-        assert_eq!(std::fs::read(root.join(witness::PROCESS_EXIT_WITNESS_FILE))?, before);
+        assert_eq!(
+            fleet.registry.load()?.agents[&fleet.first].lifecycle,
+            record.lifecycle
+        );
+        assert_eq!(
+            std::fs::read(root.join(witness::PROCESS_EXIT_WITNESS_FILE))?,
+            before
+        );
         assert_no_process_calls(&state);
         let (_supervisor, report) = Supervisor::recover(
             fleet.registry.clone(),
@@ -132,7 +140,10 @@ fn v3_recovery_retries_real_secondary_acknowledgement_without_process_calls() ->
         )?;
         assert!(report.faults.is_empty());
         assert!(read_lease(root)?.is_none());
-        assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, observed.settled);
+        assert_eq!(
+            fleet.registry.load()?.agents[&fleet.first].lifecycle,
+            observed.settled
+        );
         assert_no_process_calls(&state);
     }
     Ok(())
@@ -147,18 +158,30 @@ fn v3_recovery_keeps_exact_proof_after_lease_unlink_acknowledgement_failure() ->
     let (_supervisor, report) = crate::durability::with_qualification_fault(
         "observed_exit_lease.directory_sync",
         ErrorKind::StorageFull,
-        || Supervisor::recover(
-            fleet.registry.clone(),
-            Driver(Arc::clone(&state)),
-            config(),
-            Instant::now(),
-        ),
+        || {
+            Supervisor::recover(
+                fleet.registry.clone(),
+                Driver(Arc::clone(&state)),
+                config(),
+                Instant::now(),
+            )
+        },
     )?;
     assert_eq!(report.faults.len(), 1);
     assert!(read_lease(root)?.is_none());
-    assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, record.lifecycle);
-    assert_eq!(witness::read(root)?.expect("retained portable exit").phase, ProcessExitWitnessPhase::ExitObserved);
-    assert!(!process_exit_witness::read(root)?.expect("retained modern exit").completed());
+    assert_eq!(
+        fleet.registry.load()?.agents[&fleet.first].lifecycle,
+        record.lifecycle
+    );
+    assert_eq!(
+        witness::read(root)?.expect("retained portable exit").phase,
+        ProcessExitWitnessPhase::ExitObserved
+    );
+    assert!(
+        !process_exit_witness::read(root)?
+            .expect("retained modern exit")
+            .completed()
+    );
     let (_supervisor, report) = Supervisor::recover(
         fleet.registry.clone(),
         Driver(Arc::clone(&state)),
@@ -166,9 +189,19 @@ fn v3_recovery_keeps_exact_proof_after_lease_unlink_acknowledgement_failure() ->
         Instant::now(),
     )?;
     assert!(report.faults.is_empty());
-    assert_eq!(witness::read(root)?.expect("completed portable exit").phase, ProcessExitWitnessPhase::Completed);
-    assert!(process_exit_witness::read(root)?.expect("completed modern exit").completed());
-    assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, observed.settled);
+    assert_eq!(
+        witness::read(root)?.expect("completed portable exit").phase,
+        ProcessExitWitnessPhase::Completed
+    );
+    assert!(
+        process_exit_witness::read(root)?
+            .expect("completed modern exit")
+            .completed()
+    );
+    assert_eq!(
+        fleet.registry.load()?.agents[&fleet.first].lifecycle,
+        observed.settled
+    );
     assert_no_process_calls(&state);
     Ok(())
 }
@@ -204,8 +237,14 @@ fn v3_missing_or_substituted_secondary_never_falls_back_to_v2_cleanup() -> Resul
         )?;
         assert_eq!(report.faults.len(), 1);
         assert_eq!(read_lease(root)?, Some(lease));
-        assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, record.lifecycle);
-        assert_eq!(std::fs::read(root.join(witness::PROCESS_EXIT_WITNESS_FILE))?, before);
+        assert_eq!(
+            fleet.registry.load()?.agents[&fleet.first].lifecycle,
+            record.lifecycle
+        );
+        assert_eq!(
+            std::fs::read(root.join(witness::PROCESS_EXIT_WITNESS_FILE))?,
+            before
+        );
         assert_no_process_calls(&state);
     }
     Ok(())
@@ -231,8 +270,14 @@ fn v3_bridge_cannot_override_a_different_full_lifecycle_successor() -> Result<()
     )?;
     assert_eq!(report.faults.len(), 1);
     assert_eq!(read_lease(root)?, Some(lease));
-    assert_eq!(fleet.registry.load()?.agents[&fleet.first].lifecycle, different);
-    assert_eq!(std::fs::read(root.join(witness::PROCESS_EXIT_WITNESS_FILE))?, before);
+    assert_eq!(
+        fleet.registry.load()?.agents[&fleet.first].lifecycle,
+        different
+    );
+    assert_eq!(
+        std::fs::read(root.join(witness::PROCESS_EXIT_WITNESS_FILE))?,
+        before
+    );
     assert_no_process_calls(&state);
     Ok(())
 }

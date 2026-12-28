@@ -311,12 +311,7 @@ async fn cancelled_exit_watcher_retains_unknown_and_wakes_observers() {
         assert!(!read.closed);
     }).await.expect("original cancellation observation budget");
     assert!(owner.upgrade().is_some());
-    assert!(
-        backend
-            .custody
-            .reserve(Arc::clone(&backend.inner))
-            .is_err()
-    );
+    assert!(backend.custody.reserve(Arc::clone(&backend.inner)).is_err());
     backend.shutdown().await;
     assert!(owner.upgrade().is_some());
 }
@@ -366,12 +361,7 @@ async fn lost_exit_observation_retains_owner_and_fences_other_sessions() {
         None,
         Arc::clone(&backend.custody),
     );
-    assert!(
-        second
-            .custody
-            .reserve(Arc::clone(&second.inner))
-            .is_err()
-    );
+    assert!(second.custody.reserve(Arc::clone(&second.inner)).is_err());
     backend.shutdown().await;
     assert!(owner.upgrade().is_some());
     assert!(
@@ -382,12 +372,7 @@ async fn lost_exit_observation_retains_owner_and_fences_other_sessions() {
             .await
             .contains_key(&process.process_id)
     );
-    assert!(
-        second
-            .custody
-            .reserve(Arc::clone(&second.inner))
-            .is_err()
-    );
+    assert!(second.custody.reserve(Arc::clone(&second.inner)).is_err());
 }
 
 #[tokio::test]
@@ -427,12 +412,7 @@ async fn actual_exit_releases_only_its_original_registry_reservation() {
     })
     .await
     .expect("exit observation fixture budget");
-    assert!(
-        backend
-            .custody
-            .reserve(Arc::clone(&backend.inner))
-            .is_err()
-    );
+    assert!(backend.custody.reserve(Arc::clone(&backend.inner)).is_err());
     backend.shutdown().await;
 }
 
@@ -482,12 +462,7 @@ async fn final_server_registry_releases_no_reference_cycle_after_unknown_cleanup
     assert!(original_map.upgrade().is_some());
     assert!(owner.upgrade().is_some());
     assert_eq!(terminations.load(Ordering::SeqCst), 1);
-    assert!(
-        backend
-            .custody
-            .reserve(Arc::clone(&backend.inner))
-            .is_err()
-    );
+    assert!(backend.custody.reserve(Arc::clone(&backend.inner)).is_err());
 
     // Only ending the final real server owner releases its retained maps.
     // A session shutdown above did not clear the admission fence.

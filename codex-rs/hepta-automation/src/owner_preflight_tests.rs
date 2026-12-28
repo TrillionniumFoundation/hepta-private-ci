@@ -482,11 +482,10 @@ async fn matching_metadata_owner_cannot_adopt_foreign_task_rows() {
     .await
     .expect("unchanged migration history");
     assert_eq!(after, before);
-    let metadata_owner: String =
-        sqlx::query_scalar("SELECT owner_agent_id FROM automation_meta")
-            .fetch_one(&store.pool)
-            .await
-            .expect("retained metadata owner");
+    let metadata_owner: String = sqlx::query_scalar("SELECT owner_agent_id FROM automation_meta")
+        .fetch_one(&store.pool)
+        .await
+        .expect("retained metadata owner");
     assert_eq!(metadata_owner, owner.as_str());
     let facts: Vec<(String, String, String)> =
         sqlx::query_as("SELECT owner_agent_id,prompt,state FROM automation_tasks ORDER BY task_id")
