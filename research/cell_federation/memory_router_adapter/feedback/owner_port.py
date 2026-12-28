@@ -3,7 +3,7 @@
 Separate from the eight frozen kernel controls and their qualification.
 The original Rust projection is retained; outer feedback coupling is elsewhere.
 """
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from threading import Lock, get_ident
 import time
@@ -44,6 +44,7 @@ class FeedbackReadoutPort:
             registry=registry.identity, maximum_readouts=MAX_READOUTS,
             per_readout_deadline_ns=READOUT_DEADLINE_NS,
             ownership="private owner token and current held lease",
+            registry_acquisition_order="ascending id(actual registry object) in this process",
             no_crash_recovery_or_external_authority_grant=True))
 
     @property
@@ -100,16 +101,31 @@ class FeedbackReadoutPort:
                                 for key in keys), "feedback_complete_authority_keys")
             lease = None
             try:
-                with input_registry.guard(input_keys, phase="feedback_use",
-                        attempt=attempt, event_budget=64) as input_guard:
-                    with self._registry.guard(model_keys, phase="feedback_use",
-                            attempt=attempt, event_budget=64) as model_guard:
-                        lease = _Lease(self, input_guard, model_guard)
-                        self._active_lease = lease
-                        yield lease
-                        lease._current()
-                        input_guard.publication()
-                        model_guard.publication()
+                # Strong object references stabilize this in-process total order.
+                # Group by the actual object, never by its role or external name.
+                groups = {}
+                for registry, keys, role in ((input_registry, input_keys, "input"),
+                        (self._registry, model_keys, "model")):
+                    item = groups.setdefault(id(registry),
+                        dict(registry=registry, keys=set(), roles=[]))
+                    item["keys"].update(keys)
+                    item["roles"].append(role)
+                with ExitStack() as held:
+                    guards = {}
+                    for address in sorted(groups):
+                        item = groups[address]
+                        guard = held.enter_context(item["registry"].guard(
+                            tuple(sorted(item["keys"])), phase="feedback_use",
+                            attempt=attempt, event_budget=64))
+                        for role in item["roles"]:
+                            guards[role] = guard
+                    input_guard, model_guard = guards["input"], guards["model"]
+                    lease = _Lease(self, input_guard, model_guard)
+                    self._active_lease = lease
+                    yield lease
+                    lease._current()
+                    input_guard.publication()
+                    model_guard.publication()
             except BaseException as error:
                 self._failed = True
                 self._last_error = dict(type=type(error).__name__, message=str(error)[:1024],
