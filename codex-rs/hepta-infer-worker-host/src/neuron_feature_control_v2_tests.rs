@@ -188,12 +188,21 @@ impl Fixture {
     }
 
     fn signed(&self, binding: FinalUseBinding) -> SignedFinalUseGrant {
+        self.signed_with_identity(binding, "test.grant", [29; 32])
+    }
+
+    fn signed_with_identity(
+        &self,
+        binding: FinalUseBinding,
+        grant_id: &str,
+        nonce: [u8; 32],
+    ) -> SignedFinalUseGrant {
         let grant = FinalUseGrant {
             schema_version: 1,
             signer_id: "test.issuer".into(),
             authority_epoch: 1,
-            grant_id: "test.grant".into(),
-            nonce: [29; 32],
+            grant_id: grant_id.into(),
+            nonce,
             binding,
             not_before_unix_ms: self.now.saturating_sub(1000),
             expires_at_unix_ms: self.now + 30_000,
@@ -345,6 +354,132 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
     assert_eq!(
         fs::read(fixture.root.path().join("control")).expect("bytes"),
         bytes
+    );
+}
+
+#[test]
+fn fresh_valid_grant_cannot_replay_a_completed_feature_after_reopen() {
+    let fixture = Fixture::new();
+    let authority = fixture.authority();
+    let mut control = fixture.control();
+    fixture.assign(&mut control);
+    let owner = control.get("request").cloned().expect("assigned owner");
+    let mut worker = fixture.worker(&authority);
+    let signed = fixture.signed(fixture.plan.final_use_binding());
+    let mut backend = MatrixBackend::default();
+    let receipt = fixture
+        .run(&mut control, &mut worker, &mut backend, &signed)
+        .expect("durable numerical result");
+    assert_eq!(backend.calls, 1);
+    assert!(!receipt.authority.grants_any());
+    drop(worker);
+    drop(control);
+    drop(authority);
+    let control_bytes = fs::read(fixture.root.path().join("control")).expect("closed control");
+    let metric_bytes = fs::read(fixture.root.path().join("metrics")).expect("closed metrics");
+
+    let authority = fixture.authority();
+    let mut worker = fixture.worker(&authority);
+    let mut control = fixture.control();
+    let fresh = fixture.signed_with_identity(
+        fixture.plan.final_use_binding(),
+        "test.grant.fresh-completed",
+        [30; 32],
+    );
+    let mut after = MatrixBackend::default();
+    assert_eq!(
+        fixture.run(&mut control, &mut worker, &mut after, &fresh),
+        Err(NeuronFeatureControlErrorV2::ReconcileOnly)
+    );
+    assert_eq!(after.calls, 0);
+    assert_eq!(worker.metrics.recorded_sequence(), 2);
+    assert_eq!(control.get("request"), Some(&owner));
+    assert_eq!(
+        recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("historical readback"),
+        Some(receipt)
+    );
+    // The owner cut, not an already-claimed or invalid signature, stopped replay.
+    drop(
+        authority
+            .claim(&fresh, &fixture.plan.final_use_binding())
+            .expect("fresh signed grant remained valid and unclaimed"),
+    );
+    drop(worker);
+    drop(control);
+    assert_eq!(
+        fs::read(fixture.root.path().join("control")).expect("closed control"),
+        control_bytes
+    );
+    assert_eq!(
+        fs::read(fixture.root.path().join("metrics")).expect("closed metrics"),
+        metric_bytes
+    );
+}
+
+#[test]
+fn persisted_feature_intent_rejects_a_fresh_valid_grant_after_reopen() {
+    let fixture = Fixture::new();
+    let authority = fixture.authority();
+    let mut control = fixture.control();
+    fixture.assign(&mut control);
+    let owner = control.get("request").cloned().expect("assigned owner");
+    let mut worker = fixture.worker(&authority);
+    // Follow the real V2 durability order and stop before the backend call.
+    worker
+        .metrics
+        .record_dispatch_intent(fixture.plan.digest(), /*request_count*/ 1)
+        .expect("durable worker intent");
+    control
+        .begin_neuron_feature(fixture.now, fixture.plan.request().clone(), runtime())
+        .expect("durable feature intent");
+    drop(worker);
+    drop(control);
+    drop(authority);
+    let control_bytes = fs::read(fixture.root.path().join("control")).expect("closed control");
+    let metric_bytes = fs::read(fixture.root.path().join("metrics")).expect("closed metrics");
+
+    let authority = fixture.authority();
+    let mut worker = fixture.worker(&authority);
+    let mut control = fixture.control();
+    assert_eq!(
+        recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("unresolved intent"),
+        None
+    );
+    let fresh = fixture.signed_with_identity(
+        fixture.plan.final_use_binding(),
+        "test.grant.fresh-pending",
+        [31; 32],
+    );
+    let mut backend = MatrixBackend::default();
+    assert_eq!(
+        fixture.run(&mut control, &mut worker, &mut backend, &fresh),
+        Err(NeuronFeatureControlErrorV2::ReconcileOnly)
+    );
+    assert_eq!(backend.calls, 0);
+    assert_eq!(worker.metrics.recorded_sequence(), 1);
+    assert_eq!(control.get("request"), Some(&owner));
+    assert!(
+        control
+            .neuron_feature_record(fixture.plan.request())
+            .expect("intent lookup")
+            .expect("persisted intent")
+            .receipt
+            .is_none()
+    );
+    drop(
+        authority
+            .claim(&fresh, &fixture.plan.final_use_binding())
+            .expect("fresh signed grant remained valid and unclaimed"),
+    );
+    drop(worker);
+    drop(control);
+    assert_eq!(
+        fs::read(fixture.root.path().join("control")).expect("closed control"),
+        control_bytes
+    );
+    assert_eq!(
+        fs::read(fixture.root.path().join("metrics")).expect("closed metrics"),
+        metric_bytes
     );
 }
 

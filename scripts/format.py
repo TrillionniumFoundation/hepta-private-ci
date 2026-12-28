@@ -27,6 +27,8 @@ def is_buildifier_input(path: Path | str) -> bool:
     real Bazel/Starlark sources belong in the formatter set.
     """
     name = Path(path).name
+    if Path(name).suffix.lower() == ".json":
+        return False
     return (
         name in {"BUILD", "WORKSPACE", "MODULE.bazel", "BUILD.bazel", "WORKSPACE.bazel"}
         or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
