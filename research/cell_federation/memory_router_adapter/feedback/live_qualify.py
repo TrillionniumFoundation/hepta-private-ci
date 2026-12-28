@@ -7,7 +7,7 @@ import traceback
 
 from .live_binding import (PROTOCOL_SHA, frozen, load_manifest, loaded_sources,
                            plan, risk_input)
-from ..io_bound import publish_json, read_bounded
+from ..io_bound import MAX_CONTROL, publish_json, read_bounded
 from ..records import digest, require
 
 CASE_IDS = ("L01", "L02", "L03", "L04")
@@ -47,7 +47,7 @@ def case_once(out, case, compiled, risk, global_work, control_type, operation, c
     if cost is not None:
         name = "COST_AND_FINAL_UNKNOWN.json" if cost["completion_unknown"] else "COST_AND_FINAL.json"
         try:
-            raw = read_bounded(directory/name)
+            raw = read_bounded(directory/name, MAX_CONTROL)
             cost_binding = dict(path=str(directory/name), bytes=len(raw), sha256=digest(raw))
         except BaseException as error:
             errors.append(failure(error, "retained_cost_file_binding"))

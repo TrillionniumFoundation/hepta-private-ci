@@ -6,7 +6,7 @@ import traceback
 from tools.hcsn.direct_stem_20261227.hia_renewal import state_router as router
 from .live_accounting import readout_prefixes, worker_prefixes
 from .live_views import publication_counts
-from ..io_bound import MAX_BINARY, publish_json, read_bounded, write_new
+from ..io_bound import MAX_BINARY, MAX_CONTROL, publish_json, read_bounded, write_new
 from ..records import decoded, digest
 
 
@@ -35,7 +35,7 @@ def finish(control):
     view = None if control.owner is None else saved("final_owner", lambda: control.capture("final"))
     owner_binding = None
     if view is not None:
-        raw = saved("owner_original_file", lambda: read_bounded(control.root/"final.owner.json"))
+        raw = saved("owner_original_file", lambda: read_bounded(control.root/"final.owner.json", MAX_CONTROL))
         if raw is not None:
             owner_binding = dict(path=str(control.root/"final.owner.json"),
                 bytes=len(raw), sha256=digest(raw), poisoned=view["poisoned"],
