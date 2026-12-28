@@ -87,6 +87,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                 // hide a recovery-required signed intent or restart/release
                 // fence and incorrectly make the daemon appear ready.
                 supervisor.restore_release_state(&agent_id, slot, &record)?;
+                supervisor.restore_matrix_restart_budget(&agent_id, slot, &record, now)?;
                 // Never infer a clean abort from a lease removed during recovery:
                 // an attempted kill alone does not prove the child has exited.
                 let clean_lease_cut = crate::lease::read_lease(record.layout.run_root())

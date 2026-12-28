@@ -61,7 +61,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         self.reset_restart_budget_for_release(agent_id, slot, release_id)
     }
 
-    pub(crate) fn restore_restart_budget(
+    pub(crate) fn restore_matrix_restart_budget(
         &self,
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
@@ -82,43 +82,20 @@ impl<D: ProcessDriver> Supervisor<D> {
             .as_ref()
             .map(|release| release.release_id().clone())
         else {
-            reset_slot_restart_budget(slot);
             return Ok(());
         };
         if journal.release_id != release_id {
-            return self.reset_restart_budget_for_release(agent_id, slot, release_id);
+            return Ok(());
         }
 
         let now_unix_millis = unix_millis_now()?;
-        let (main_attempts, main_started, main_wall, main_exhausted) =
-            restore_window(&journal.main, now, now_unix_millis);
         let (matrix_attempts, matrix_started, matrix_wall, matrix_exhausted) =
             restore_window(&journal.matrix, now, now_unix_millis);
-        slot.restart_attempt = main_attempts;
-        slot.restart_window_started_at = main_started;
-        slot.restart_window_started_unix_millis = main_wall;
-        slot.restart_retry_at = None;
-        slot.restart_automatic = false;
-        slot.restart_after_exit = false;
-        slot.restart_exhausted = main_exhausted;
+        // The main process is restored separately by its canonical budget owner.
         slot.matrix.restart_attempt = matrix_attempts;
         slot.matrix.restart_window_started_at = matrix_started;
         slot.matrix.restart_window_started_unix_millis = matrix_wall;
-        slot.matrix.retry_at = None;
-        slot.matrix.restart_after_exit = false;
         slot.matrix.restart_exhausted = matrix_exhausted;
-
-        let normalized_main = DurableRestartWindow {
-            attempts: main_attempts,
-            window_started_unix_millis: main_wall,
-        };
-        let normalized_matrix = DurableRestartWindow {
-            attempts: matrix_attempts,
-            window_started_unix_millis: matrix_wall,
-        };
-        if normalized_main != journal.main || normalized_matrix != journal.matrix {
-            self.persist_restart_budget_for_release(agent_id, slot, release_id)?;
-        }
         Ok(())
     }
 
