@@ -99,11 +99,7 @@ pub fn open_directory(path: &Path) -> std::io::Result<File> {
     }
 }
 
-pub fn learning(
-    path: &Path,
-    mode: WitnessMode,
-    now: u64,
-) -> TestResult<(LedgerWriter, Signing)> {
+pub fn learning(path: &Path, mode: WitnessMode, now: u64) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
