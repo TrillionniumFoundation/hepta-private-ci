@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.jump-riccati.reference-input.v1",
+  "scope": "fixed mathematical designs; not production utility or environment-model measurements",
+  "exponential": {
+    "argument": "1/1",
+    "terms": 24
+  },
+  "A": {
+    "horizon": "1/1",
+    "total_hazard": "1/1",
+    "driver_k_ratio": "1/1",
+    "done": "0/1",
+    "timeout": "-1/1",
+    "candidate": "-1/1"
+  },
+  "B": {
+    "horizon": "1/1",
+    "total_hazard": "1/1",
+    "driver_k_ratio": "-2/1",
+    "low": "-1/1",
+    "high_done": "0/1",
+    "high_timeout": "-1/1",
+    "expected_profile_admission": false
+  },
+  "C": {
+    "horizon": "1/1",
+    "theta_base": "2/1",
+    "theta_neighborhood": [
+      "3/2",
+      "5/2"
+    ],
+    "done": "0/1",
+    "timeout": "-1/1",
+    "driver": "0/1",
+    "common_stop": "min(first Done,1)"
+  },
+  "D": {
+    "horizon": "1/1",
+    "total_hazard": "1/1",
+    "mark_hazards": [
+      "1/2",
+      "1/2"
+    ],
+    "actions": 2,
+    "gross": [
+      [
+        "0/1",
+        "-1/1"
+      ],
+      [
+        "-1/1",
+        "0/1"
+      ]
+    ],
+    "mark_fees": [
+      "0/1",
+      "1/1"
+    ],
+    "timeout": "-2/1",
+    "fee_binding": "public mark, never selected action",
+    "admissibility": "predictable pre-mark action; no optional stop"
+  },
+  "M_positive": {
+    "E": "4/1",
+    "outcomes": [
+      "-1/1",
+      "-3/1"
+    ],
+    "probabilities": [
+      "1/2",
+      "1/2"
+    ]
+  },
+  "M_zero": {
+    "E": "1/1",
+    "outcomes": [
+      "-1/1",
+      "-3/1"
+    ],
+    "probabilities": [
+      "1/2",
+      "1/2"
+    ]
+  }
+}
