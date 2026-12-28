@@ -435,3 +435,9 @@ filegroup(
     srcs = ["tests/fixtures/federation_terminal_plan/original_terminal_expression.rs.txt"],
     visibility = ["//codex-rs/hepta-memory-federation:__pkg__"],
 )
+
+filegroup(
+    name = "objective_compile_plan_original_fixture",
+    srcs = ["tests/fixtures/objective_compile_plan/compiler_core.rs.inc"],
+    visibility = ["//codex-rs/hepta-objective:__pkg__"],
+)

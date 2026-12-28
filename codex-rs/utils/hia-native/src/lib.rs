@@ -54,6 +54,7 @@ impl Error for NativeAbiError {}
     feature = "federation-terminal-plan",
     feature = "intuition-calibrated",
     feature = "objective-timestamp",
+    feature = "objective-compile-plan",
     feature = "artifact-lifecycle",
     feature = "ledger-validation",
     feature = "ndu-preference",
@@ -515,6 +516,11 @@ pub use intuition_request_admission::intuition_request_admission;
 mod objective_timestamp;
 #[cfg(feature = "objective-timestamp")]
 pub use objective_timestamp::objective_timestamp;
+
+#[cfg(feature = "objective-compile-plan")]
+mod objective_compile_plan;
+#[cfg(feature = "objective-compile-plan")]
+pub use objective_compile_plan::objective_compile_plan;
 
 #[cfg(feature = "tabular-statistics")]
 mod tabular_statistics;
