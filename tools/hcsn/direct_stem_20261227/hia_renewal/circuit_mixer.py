@@ -37,17 +37,22 @@ def identity_peers():
 
 
 def _row(value):
-    if (type(value) not in (tuple, list) or len(value) != 4
-            or any(type(x) is not int or not 0 <= x <= Q for x in value)
-            or sum(value) != Q):
+    if type(value) not in (tuple, list):
+        raise ValueError("concrete_peer_row_required")
+    row = tuple(value)  # Validate the immutable snapshot, never a later mutable read.
+    if (len(row) != 4 or any(type(x) is not int or not 0 <= x <= Q for x in row)
+            or sum(row) != Q):
         raise ValueError("peer_row_requires_four_nonnegative_integer_words_summing_to_Q")
-    return tuple(value)
+    return row
 
 
 def peer_matrix(value):
-    if type(value) not in (tuple, list) or len(value) != 4:
+    if type(value) not in (tuple, list):
+        raise ValueError("concrete_peer_matrix_required")
+    outer = tuple(value)
+    if len(outer) != 4:
         raise ValueError("four_peer_rows_required")
-    rows = tuple(_row(row) for row in value)
+    rows = tuple(_row(row) for row in outer)
     if any(rows[i][j] > Q//20 for i in range(4) for j in range(4) if i != j):
         raise ValueError("peer_weight_exceeds_one_twentieth")
     return rows
