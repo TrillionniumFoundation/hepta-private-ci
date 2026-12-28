@@ -1,0 +1,84 @@
+{
+  "nonlinear": {
+    "schema": "hepta.nonlinear-hamiltonian-bridge.root-review.v1",
+    "original": {
+      "blob": "eb390b2085dbb06a295a82ba57a1924fd205569d",
+      "bytes": 6682,
+      "sha256": "1ee5bc2ed30f3048c9a58162b49bf843ad29cb2b095c89b225fce1b32ba0d8bc"
+    },
+    "peer": {
+      "blob": "b51f184c84673658b9c815ab9304ba5fe012fea3",
+      "bytes": 48532,
+      "sha256": "92d270ad54c3e38480aaf0862a2ab321091f0f19a5828396baf231d658f5ec3b"
+    },
+    "exact_patch": {
+      "hunks": 3,
+      "original": {
+        "bytes": 6682,
+        "sha256": "1ee5bc2ed30f3048c9a58162b49bf843ad29cb2b095c89b225fce1b32ba0d8bc"
+      },
+      "proposed": {
+        "bytes": 9473,
+        "sha256": "9dfbdaef56b27dff241a47db1acb09c4167e1e22aa55d961e32e8cbfcfb0b4e3"
+      },
+      "patch": {
+        "bytes": 6891,
+        "sha256": "34af2ae2f424252030ce3a2694df84c5c1d542695757f81936b7c403468c33bc"
+      },
+      "forward": true,
+      "reverse": true
+    },
+    "root_full_manual_review": true,
+    "findings": [
+      "Taylor remainder coefficient1/6 and all coefficient-error norms retained.",
+      "Translated quadratic constant retained for rate-mode comparison; full feasibility and actual quantized output rechecked.",
+      "True Hamiltonian gap bounded by deltaQ+supE+E(actual); early zero gap only with independent valid bound closure.",
+      "Instantaneous impulses and stop obstacles kept separate from rate Hamiltonian.",
+      "Global policy bound uses each actual stopping time, uniform reachable-history gaps and UI multiplier conditions; strict improvement needs strictly positive expected weighted gain."
+    ],
+    "original_static_authoring_failure": "588cc74ebe7100133ee904b2140a94076e35d7dbf19a6b20f914279814bae3a1",
+    "actual_execution": {
+      "mathematical_reference": 0,
+      "H": 0,
+      "model": 0
+    }
+  },
+  "impulse": {
+    "schema": "hepta.finite-impulse-verification.root-review.v1",
+    "original": {
+      "blob": "eb42ea2f0dceee95a7f5eb7f54898a9e4cd809a2",
+      "bytes": 6279,
+      "sha256": "c8465413b2afa6809d78d4e04da5e18cd31beaeee02167bb33c8a389799177dd"
+    },
+    "peer": {
+      "blob": "533aec13be1b2a99116971177994d721b0648682",
+      "bytes": 36807,
+      "sha256": "62426c2f09e45a676012d07888507d796ec120b9d28ae6eb2785bf4e5ecc0be3"
+    },
+    "accepted": {
+      "bytes": 7890,
+      "sha256": "9eab04f382a7a3d55a43c29d26d6eb9239170f1d00bb6c5c5a72eefe7ce26db7"
+    },
+    "patch": {
+      "bytes": 6622,
+      "sha256": "ddc5a4bf9cdd4c29a2c03eaca0fe4db2f4e2f43d8393562781116ef86a2dc4ae",
+      "hunks": 5,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "root_full_manual_review": true,
+    "findings": [
+      "Correct canonical secant and bounded continuous Gamma; explicit stopped weighted-martingale integrability.",
+      "Positive-time physical generator uses predictable pre-event control; instantaneous reset increment uses post-physical, pre-control state.",
+      "Shared initial G0 and pre-control state plus initial telescoping sum remove sigma=0 double-count.",
+      "Actual policy-specific stopping, full costs, finite impulse bound and essential supremum preserved.",
+      "Pathwise impulse gap hypothesis explicit; conditional expected reset improvement is a separate extension, not inferred automatically."
+    ],
+    "actual_execution": {
+      "mathematical_reference": 0,
+      "H": 0,
+      "model": 0
+    },
+    "qualification": "Analytic derivation and peer review; no QVI existence or model-training superiority claim."
+  }
+}
