@@ -1,0 +1,22 @@
+# 第46批：严格递归值核、HIA边界与实际构建反馈
+
+本批接续研究分支的 d9c56097f7db78e8491c80e7dc7a5aa9c76cf726。源码、证明与实际运行结果分别列出；历史包保持原字。
+
+## 已完成并交付
+
+- C0单调性与动态控制推导修订为v2。补明当前实验已有的系数/区间/child正性门、有限Bellman的非空与有限值条件、共享参数的非矩形性，以及保存log词的概率质量项。A=1的一般反例不属于当前A≤1/4的实际准入域。独立源码审阅通过条件性数学陈述。
+- 严格有限N2值核：10个活跃模块、1025行；Q192整数向外舍入、exp/log尾界、signed cubic根区间、完整费用位置、raw J与normalized参照和四项H。根审与独立同行审均未发现声明域内的确定阻断。本批含可读源码与完整来源包。
+- HIA边界适配库：将实际六输入词、13个前向输出、真实176字节tape与八词VJP接到原GC接口；根审及限定接口同行审完成。未来八组真实输入仍需新lease、新forward与同tape VJP的实际资格；本批不预填结果。
+
+## 实际发现及继续修复
+
+agentd R2a作业1a2be153eac-49c7-bdd6已完整结束，exit=1。原缺失MODULES已补回且编译通过。owner行为12项测试10通过、2失败；失败分别是configured_product_uses_inference_journal_witness_and_real_previous与configured_owner_rolls_over_at_capacity_without_replaying_inference，均在EvaluationAdmitted返回Rejected。原nextest按既有配置各重试一次仍失败，完整stderr57551字节已保全。后续agentd全套及fix两关没有执行；当前不能发布为测试全部通过。
+
+三项共享W TRIAL及固定top-2输出律R1在本批观测时仍运行；其候选更新尚未采纳。本批只保全实际状态，不推断最终收益。完整94字符后继源码安装已启动，科学执行仍待完整主审；它与旧top-2实验保留各自目标、支持与记录。
+
+## 严格范围
+
+严格值库认证保存数字所定义的实数递归表达式。literal5从五个已保存terminal标量开始；law5需要每个实际outcome的完整logit与payoff表。它没有证明整个神经网络或硬codec的IEEE等价。单端点记录门320MiB，双端点与归档另计；每次evaluate/compare使用独立记录命名空间，实际outer负责来源验证与绝对截止。
+
+当前工作继续处理共享参数实际收益、完整输出律、严格区间实际执行、HIA实际边界和agentd两项失败。全模态大模型收益、全局最优、连续时间HJB极限及样本外结论未由本批源码或有限资格证明。
+
