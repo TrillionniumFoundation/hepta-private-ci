@@ -94,5 +94,21 @@
   "maximum_input_bytes": 6224,
   "maximum_reply_bytes": 1088,
   "arithmetic": "At most 128 candidate probabilities plus abstain, each <= 2^32: checked-u64 sums are exact below 2^40. Signed utility ordering preserves the full i64 range; exact utility/confidence ties retain the first canonical ID.",
-  "scope": "Numeric reduction only. Ordered request checks are provided by the separate intuition_admission component under the same opt-in feature. Typed identity construction, canonical encoding and hashing, artifact authentication, outer V2/V3/V4 checks, receipt encodings, RNG source and DENY_ALL authority retain their existing host boundaries. No new writer or external effect."
+  "scope": "Numeric reduction only. Ordered request checks are provided by the separate intuition_admission component under the same opt-in feature. Typed identity construction, canonical encoding and hashing, artifact authentication, outer V2/V3/V4 checks, receipt encodings, RNG source and DENY_ALL authority retain their existing host boundaries. No new writer or external effect.",
+  "typed_host": {
+    "path": "codex-rs/hepta-intuition/src/calibrated_native.rs",
+    "entry": "reduce",
+    "reply_checks": [
+      "Exact returned extent, schema and original candidate count",
+      "Canonical error frame with zero result and original status handling",
+      "Selected original candidate is legal, not vetoed, within confidence/OOD bounds, and routing permits selection",
+      "Each probability is Q32 and complete mass equals ONE",
+      "Selected candidate has positive mass and no slow-path mass; slow state has exactly ONE slow-path mass; abstained state has no slow-path mass",
+      "Deterministic selection carries exactly ONE probability mass on its selected original candidate; no-legal-candidate abstention carries exactly ONE abstention mass",
+      "Outside slow-path states, counter-based abstention and every original candidate probability equal the corresponding request fields exactly",
+      "Randomized abstention requires counter-based assignment and strictly positive abstention probability"
+    ],
+    "algorithm": "HIA retains eligibility reduction, utility/confidence selection, random draw resolution and distribution production. Host checks returned constraints and reconstructs original identities; it does not compute a replacement decision or fall back.",
+    "production_entry": "decide_calibrated_v4 -> native_profile_decision -> decide_calibrated_with_routing -> reduce"
+  }
 }
