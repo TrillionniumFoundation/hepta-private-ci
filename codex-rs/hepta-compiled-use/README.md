@@ -27,6 +27,19 @@ independently reviewed sandbox implementation of `SandboxActionPortV1`, bind
 it to the existing authority/capability plane and retain rollback/audit
 evidence.
 
+## Source responsibility decision — 2026-12-27
+
+This audit assigns the source to `runtime.codex`, owned by `codex-integration`
+with `agent-runtime` as deputy. It is a typed action adapter and proposal
+carrier intended for the sole Codex tool execution spine. This is a new
+responsibility assignment; earlier snapshots had no declared package owner.
+See the [runtime.codex guide](../../docs/modules/runtime.codex/TECHNICAL.md).
+
+The proposal-only contract remains unchanged. An independently reviewed
+sandbox and product caller are still absent. Proposals remain `DENY_ALL` and
+the default sandbox remains `NotConfigured`. Source ownership grants no
+external-effect authority and establishes no production readiness.
+
 Run the safe smoke runner with:
 
 ```text

@@ -1,0 +1,22 @@
+hia-asm.v1 hepta.hia.program.v8 ndu_risk_weighted_row_q24_q16
+exports(ndu_risk_weighted_row_q24_q16)
+fn ndu_risk_weighted_row_q24_q16(m0:u32,m1:u32,k0:u32,k1:u32) -> (u64) effects(trap) entry(entry)
+block entry(m0:u32,m1:u32,k0:u32,k1:u32)
+  kernel_bound:u32 = const() {"value":16777216}
+  k0_in_range:bool = compare.le(k0,kernel_bound)
+  k1_in_range:bool = compare.le(k1,kernel_bound)
+  admitted:bool = bool.and(k0_in_range,k1_in_range)
+  branch admitted dot(m0,m1,k0,k1) rejected()
+block rejected()
+  sentinel:u64 = const() {"value":18446744073709551615}
+  ret(sentinel)
+block dot(a:u32,b:u32,c:u32,d:u32)
+  aw:u64 = int.cast(a) {"mode":"wrap"}
+  bw:u64 = int.cast(b) {"mode":"wrap"}
+  cw:u64 = int.cast(c) {"mode":"wrap"}
+  dw:u64 = int.cast(d) {"mode":"wrap"}
+  term0:u64 = int.mul.checked(aw,cw)
+  term1:u64 = int.mul.checked(bw,dw)
+  numerator:u64 = int.add.checked(term0,term1)
+  ret(numerator)
+end

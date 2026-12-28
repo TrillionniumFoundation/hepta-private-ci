@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.ndu.risk-belief.independent-review.v1",
+  "source_sha256": "f5437ff442b1f6b108f158771f735a9baa6ad2dcb7998a13ec8ae10687875915",
+  "saved_results_sha256": "60cac05ef77fe730af73d2ac3478d2ba55b7aba42667fef8bbaee6662087a35b",
+  "full_rerun_equals_saved_results": true,
+  "oracle_independence": "Full policy enumeration and physical hidden-path traversal do not call risk_branches; total rewards are exponentiated only at path termination.",
+  "observed_failures_before_correction": [
+    {
+      "issue": "Future compulsory action budget dead end aborted a viable root search",
+      "before": "DP ValueError: no budget-feasible action; independent oracle had root moment 1/2 and cost 3",
+      "after": {
+        "complete_policy_count": 1,
+        "selected_first_action": 1,
+        "root_moment_exact": "1/2",
+        "total_pathwise_cost": 3
+      }
+    },
+    {
+      "issue": "Zero-mass observation left policy undefined under support-changing belief transfer",
+      "before": "hidden_path_moment ValueError: missing action on a reachable history",
+      "after": {
+        "true_optimum_moment_exact": "1/2",
+        "completed_policy_true_moment_exact": "3/4",
+        "zero_observation_branch_completed": true
+      }
+    }
+  ],
+  "mass_preservation_regression": {
+    "raw_branch_masses_exact": [
+      "1/2",
+      "1/8"
+    ],
+    "normalized_beliefs": [
+      [
+        "1"
+      ],
+      [
+        "1"
+      ]
+    ],
+    "root_moment_exact": "5/8",
+    "repeated_observation_probability_would_give": "5/16",
+    "discarding_mass_would_give": "1",
+    "passed": true
+  },
+  "qualification": {
+    "models": 48,
+    "enumerated_policies": 641,
+    "enumerated_hidden_paths": 74245,
+    "observed_reward_belief_equalities": 384,
+    "homogeneity_equalities": 48,
+    "belief_error_policy_bounds": 48,
+    "failures": 0
+  },
+  "limits": [
+    "Finite known-kernel exact arithmetic reference; no learned estimator, natural output or production execution.",
+    "Policy transfer bound concerns a complete continuation policy and one initial risk-belief perturbation; it is not a repeated-filter error bound.",
+    "Ordinary posterior insufficiency requires hidden cumulative reward or equivalent missing objective-relevant information in this counterexample."
+  ]
+}

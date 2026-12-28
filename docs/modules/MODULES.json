@@ -434,6 +434,10 @@
         {
           "path": "codex-rs/hepta-codex-adapter",
           "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/hepta-compiled-use",
+          "mode": "exclusive"
         }
       ],
       "hotPathPolicy": {
@@ -451,7 +455,8 @@
       "production_implementation": false,
       "sourceEvidenceRoots": [
         "codex-rs/codex-app-server",
-        "codex-rs/hepta-codex-adapter"
+        "codex-rs/hepta-codex-adapter",
+        "codex-rs/hepta-compiled-use"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "P0.7B-B1B-MODEL-BOUNDARY",
@@ -730,7 +735,8 @@
         "platform.types",
         "cognitive.read",
         "learning.ledger",
-        "learning.artifacts"
+        "learning.artifacts",
+        "learning.operator"
       ],
       "owner": "intelligence-platform",
       "deputy": "learning-platform",

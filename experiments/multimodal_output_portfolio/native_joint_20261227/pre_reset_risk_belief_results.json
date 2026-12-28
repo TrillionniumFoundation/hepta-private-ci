@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.ndu.risk-belief.exact-finite.v1",
+  "profile": "eta=ln(2), integer rewards, rational joint kernels",
+  "scope": "finite reference experiment; no learned model, natural output, or production qualification",
+  "counterexample": {
+    "ordinary_posterior_after_either_tag": [
+      "1/2",
+      "1/2"
+    ],
+    "risk_beliefs": [
+      [
+        "4/5",
+        "1/5"
+      ],
+      [
+        "1/5",
+        "4/5"
+      ]
+    ],
+    "optimal_actions_after_tags": [
+      1,
+      2
+    ],
+    "history_policy_count": 4,
+    "optimum_root_moment_exact": "3/8",
+    "posterior_only_best_root_moment_exact": "15/32",
+    "optimum_root_ce": 1.415037499278844,
+    "posterior_only_root_ce": 1.0931094043914815,
+    "root_ce_gap": 0.32192809488736235,
+    "moment_ratio_exact": "5/4",
+    "full_history_policy_matches_risk_belief": true,
+    "pathwise_cost_including_reserved_decoder": 2
+  },
+  "future_budget_regression": {
+    "complete_policy_count": 1,
+    "selected_first_action": 1,
+    "root_moment_exact": "1/2",
+    "total_pathwise_cost": 3
+  },
+  "support_loss_regression": {
+    "true_optimum_moment_exact": "1/2",
+    "completed_policy_true_moment_exact": "3/4",
+    "zero_observation_branch_completed": true
+  },
+  "qualification": {
+    "models": 48,
+    "enumerated_policies": 641,
+    "enumerated_hidden_paths": 74245,
+    "observed_reward_belief_equalities": 384,
+    "homogeneity_equalities": 48,
+    "belief_error_policy_bounds": 48,
+    "failures": 0
+  },
+  "maximum_approximate_belief_policy_moment_ratio_exact": "37229/29696",
+  "maximum_approximate_belief_policy_ce_gap": 0.3261582492168181,
+  "numerics": "all policy rankings, path budgets and inequalities use exact Fraction; CE display uses log2"
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.ndu.native-validation.v1",
+  "host": "rog",
+  "source_commit": "3ac4fc385f06e3ff870161e65a98832d6256f793",
+  "logs": {
+    "nextest-install": {
+      "original_sha256": "f992768e4928b156cd26a979b0c0e2c45b16176bb2c6c2c75c46fc4a6cc78556",
+      "redacted_sha256": "4d066c37f3ac7db107aac35576140bd4e988b41e80bac834937cc813cab61abf",
+      "bytes": 18016,
+      "summary": [
+        "   Compiling ureq v3.4.2",
+        "   Compiling nextest-runner v0.131.0",
+        "    Finished `release` profile [optimized] target(s) in 1m 20s",
+        "  Installing <operator-home>/.cargo/bin/cargo-nextest",
+        "   Installed package `cargo-nextest v0.9.154` (executable `cargo-nextest`)"
+      ]
+    },
+    "tests-nextest": {
+      "original_sha256": "3261a46e6717a01fad2140bf12d671965c5e23a1cc8f5143b02b983e20c9961f",
+      "redacted_sha256": "a904bb3d5f67004a75ab241e27d30b665f8dce4640787c71fb6ae310b3061e41",
+      "bytes": 88368,
+      "summary": [
+        "        PASS [   0.126s] (613/615) codex-hepta-neuron sparse::tests::long_replay_remains_bounded_and_immutable",
+        "        PASS [   0.299s] (614/615) codex-hepta-neuron cell_journal::tests::history::capacity::real_wide_history_exceeds_material_budget_without_poisoning_the_owner",
+        "        PASS [   7.060s] (615/615) codex-hepta-neuron::hcsn_qvi_trained_predictions frozen_actual_training_predictions_are_measured_after_native_export",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "     Summary [   7.180s] 615 tests run: 615 passed, 1 skipped"
+      ]
+    },
+    "tests-risk": {
+      "original_sha256": "01b1290e52c6b66320d4aff6049527bdfdc87990c47e3776ff4976202def13f6",
+      "redacted_sha256": "f30c0c0de33814941c214d8a3650bc07a1596ea94c0368e7b747d6506c345a8a",
+      "bytes": 86802,
+      "summary": [
+        "        PASS [   0.112s] (619/621) codex-hepta-neuron sparse::tests::long_replay_remains_bounded_and_immutable",
+        "        PASS [   0.324s] (620/621) codex-hepta-neuron cell_journal::tests::history::capacity::real_wide_history_exceeds_material_budget_without_poisoning_the_owner",
+        "        PASS [   7.362s] (621/621) codex-hepta-neuron::hcsn_qvi_trained_predictions frozen_actual_training_predictions_are_measured_after_native_export",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "     Summary [   7.517s] 621 tests run: 621 passed, 1 skipped"
+      ]
+    },
+    "fix": {
+      "original_sha256": "f08b605c50a9c166b23591ebfc55504ce37cffeeee7270b6d5ff25b5eec49e6c",
+      "redacted_sha256": "c72411d5b69ad47f4e040fafedcfab6f0d4016c96a048d7dd403255f721dc5d3",
+      "bytes": 3483,
+      "summary": [
+        "    |",
+        "    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+        "",
+        "warning: `codex-hepta-ndu` (bin \"ndu-modality-portfolio\" test) generated 1 warning",
+        "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.37s"
+      ]
+    },
+    "fmt-base": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "summary": []
+    }
+  },
+  "initial_source_commit": "b4c6edb60fe3c645bd0a80eadce2c5bcc47cc28a",
+  "initial_tests_passed": 615,
+  "risk_tests_passed": 621,
+  "tests_skipped": 1
+}
