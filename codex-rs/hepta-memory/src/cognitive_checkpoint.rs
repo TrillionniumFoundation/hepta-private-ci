@@ -85,6 +85,12 @@ impl<T: CognitiveCheckpointTransport> ProtectedCognitiveCheckpoint<T> {
         })
     }
 
+    /// Internal handoff preserves the exact installed commit-hook generation;
+    /// equal receipt contents cannot substitute a separately constructed gate.
+    pub(crate) fn shares_gate(&self, gate: &CognitiveCommitGate) -> bool {
+        self.gate.shares_generation(gate)
+    }
+
     pub(crate) async fn verify_initial(&self) -> Result<(), ObjectiveSenderCheckpointError> {
         self.receipt_transaction().await.verify_initial().await
     }

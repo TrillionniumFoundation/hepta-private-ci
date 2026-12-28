@@ -12,11 +12,21 @@ use sqlx::migrate::Migrator;
 
 use super::CognitiveStoreError;
 use super::MIGRATOR;
-use super::REQUIRED_SCHEMA_OBJECTS;
-use super::REQUIRED_SCHEMA_ORACLE_SHA256;
+use super::migration_lineage;
 use super::unavailable;
 
+#[path = "cognitive_legacy_schema.rs"]
+mod schema;
+
 static LEGACY_MIGRATOR: LazyLock<Result<Migrator, &'static str>> = LazyLock::new(|| {
+    if MIGRATOR.iter().len() != 27
+        || MIGRATOR
+            .iter()
+            .enumerate()
+            .any(|(index, migration)| migration.version != index as i64 + 1)
+    {
+        return Err("compiled original ARM completion is not the approved version-27 target");
+    }
     let mut migrations = MIGRATOR
         .iter()
         .take_while(|migration| migration.version <= 17)
@@ -26,27 +36,34 @@ static LEGACY_MIGRATOR: LazyLock<Result<Migrator, &'static str>> = LazyLock::new
         (
             18,
             "objective sender",
-            include_str!("../legacy_migrations/0018_objective_sender.sql"),
+            include_str!("../migrations/0018_objective_sender.sql"),
         ),
         (
             19,
             "operation pre boundary rejections",
-            include_str!("../legacy_migrations/0019_operation_pre_boundary_rejections.sql"),
+            include_str!("../migrations/0019_operation_pre_boundary_rejections.sql"),
         ),
         (
             20,
             "application retirement ack",
-            include_str!("../legacy_migrations/0020_application_retirement_ack.sql"),
+            include_str!("../migrations/0020_application_retirement_ack.sql"),
         ),
         (
             21,
             "notes fence settlement",
-            include_str!("../legacy_migrations/0021_notes_fence_settlement.sql"),
+            include_str!("../migrations/0021_notes_fence_settlement.sql"),
         ),
         (
             22,
             "legacy destination terminal insert guard",
-            include_str!("../migrations/0019_kernel_operation_destination_insert_guard.sql"),
+            include_str!("../migrations/0025_kernel_operation_destination_insert_guard.sql"),
+        ),
+        (
+            23,
+            "federation terminal revision",
+            include_str!(
+                "../historical_migrations/legacy_arm/0023_federation_terminal_revision.sql"
+            ),
         ),
     ] {
         migrations.push(Migration::new(
@@ -57,15 +74,17 @@ static LEGACY_MIGRATOR: LazyLock<Result<Migrator, &'static str>> = LazyLock::new
             /*no_tx*/ false,
         ));
     }
-    // Preserve every original 18..=22 identity and append the unchanged
-    // current terminal-revision migration with its canonical checksum.
-    migrations.push(
-        MIGRATOR
+    // The original 1..=23 records, including terminal SQL that differs from
+    // canonical 27, stay untouched. Only missing capabilities are appended.
+    for (version, current) in [(24, 22), (25, 23), (26, 24), (27, 26)] {
+        let mut migration = MIGRATOR
             .iter()
-            .find(|migration| migration.version == 23)
-            .ok_or("compiled current migration 23 is missing")?
-            .clone(),
-    );
+            .find(|migration| migration.version == current)
+            .ok_or("compiled original ARM append source is missing")?
+            .clone();
+        migration.version = version;
+        migrations.push(migration);
+    }
     Ok(Migrator::with_migrations(migrations))
 });
 
@@ -77,6 +96,7 @@ pub(super) enum LegacyPrefix {
     Original21,
     Reconciled22,
     Reconciled23,
+    Reconciled27,
 }
 
 impl LegacyPrefix {
@@ -88,17 +108,21 @@ impl LegacyPrefix {
             Self::Original21 => 21,
             Self::Reconciled22 => 22,
             Self::Reconciled23 => 23,
+            Self::Reconciled27 => 27,
         }
     }
 
     pub(super) const fn is_complete(self) -> bool {
-        matches!(self, Self::Reconciled23)
+        matches!(self, Self::Reconciled27)
     }
 
     /// A previously published legacy Current must retain its exact image even
     /// when its historical schema still needs the current append-only migration.
     pub(super) const fn requires_retained_image(self) -> bool {
-        matches!(self, Self::Reconciled22 | Self::Reconciled23)
+        matches!(
+            self,
+            Self::Reconciled22 | Self::Reconciled23 | Self::Reconciled27
+        )
     }
 
     pub(super) const fn schema_digest(self) -> &'static str {
@@ -110,7 +134,10 @@ impl LegacyPrefix {
             Self::Reconciled22 => {
                 "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1"
             }
-            Self::Reconciled23 => REQUIRED_SCHEMA_ORACLE_SHA256,
+            Self::Reconciled23 => {
+                "4241310d3094a566044eb1a2f45ce17fa589663925d67b41b5d88f8010fff61f"
+            }
+            Self::Reconciled27 => schema::RECONCILED_27_ORACLE,
         }
     }
 
@@ -122,6 +149,7 @@ impl LegacyPrefix {
             Self::Original21,
             Self::Reconciled22,
             Self::Reconciled23,
+            Self::Reconciled27,
         ]
         .into_iter()
         .find(|prefix| prefix.schema_digest() == digest)
@@ -139,13 +167,17 @@ impl LegacyPrefix {
             Self::Original19 | Self::Original20 | Self::Original21 => {
                 &["cognitive_operation_destination_terminal_no_reinsert"]
             }
-            Self::Reconciled22 | Self::Reconciled23 => &[],
+            Self::Reconciled22 | Self::Reconciled23 | Self::Reconciled27 => &[],
         };
-        REQUIRED_SCHEMA_OBJECTS
+        let mut objects = schema::OBJECTS
             .iter()
             .copied()
             .filter(|(name, _)| !absent.contains(name))
-            .collect()
+            .collect::<Vec<_>>();
+        if self == Self::Reconciled27 {
+            objects.extend_from_slice(schema::APPENDED_OBJECTS);
+        }
+        objects
     }
 
     fn from_version(version: i64) -> Option<Self> {
@@ -156,6 +188,7 @@ impl LegacyPrefix {
             21 => Some(Self::Original21),
             22 => Some(Self::Reconciled22),
             23 => Some(Self::Reconciled23),
+            27 => Some(Self::Reconciled27),
             _ => None,
         }
     }
@@ -185,11 +218,42 @@ pub(super) async fn recognize(
     let rows: Vec<Identity> = sqlx::query_as(
         "SELECT version, substr(description, 1, 129), length(CAST(description AS BLOB)),
                 success, substr(checksum, 1, 49), length(checksum), typeof(checksum)
-         FROM _sqlx_migrations ORDER BY version LIMIT 24",
+         FROM _sqlx_migrations ORDER BY version LIMIT 28",
     )
     .fetch_all(&mut *connection)
     .await
     .map_err(unavailable)?;
+    let matches = |row: &Identity, expected: &Migration| {
+        row.0 == expected.version
+            && row.1 == expected.description
+            && row.2 == expected.description.len() as i64
+            && row.3 == 1
+            && row.4.as_slice() == expected.checksum.as_ref()
+            && row.5 == expected.checksum.len() as i64
+            && row.6 == "blob"
+    };
+    // Original 18..=21 are also canonical 18..=21: those indistinguishable
+    // incomplete prefixes require explicit Current admission. Later canonical
+    // histories have an exact, different migration 22. Compare whole prefixes
+    // before the shared original-18 marker; never accept per-row aliases.
+    if (22..=27).contains(&rows.len())
+        && rows
+            .iter()
+            .zip(MIGRATOR.iter())
+            .all(|(row, expected)| matches(row, expected))
+    {
+        return Ok(None);
+    }
+    if matches!(rows.len(), 26 | 27) {
+        let replay = migration_lineage::replay_migrator()?;
+        if rows
+            .iter()
+            .zip(replay.iter())
+            .all(|(row, expected)| matches(row, expected))
+        {
+            return Ok(None);
+        }
+    }
     let legacy_migrator = migrator()?;
     let original18 = legacy_migrator
         .iter()
@@ -209,14 +273,7 @@ pub(super) async fn recognize(
         )
     })?;
     for (row, expected) in rows.iter().zip(legacy_migrator.iter()) {
-        if row.0 != expected.version
-            || row.1 != expected.description
-            || row.2 != expected.description.len() as i64
-            || row.3 != 1
-            || row.4.as_slice() != expected.checksum.as_ref()
-            || row.5 != expected.checksum.len() as i64
-            || row.6 != "blob"
-        {
+        if !matches(row, expected) {
             return Err(CognitiveStoreError::Corrupt(format!(
                 "original ARM migration identity {} does not match the retained lineage",
                 row.0

@@ -53,6 +53,8 @@ use crate::framing::frame_part;
 
 #[path = "cognitive_existing.rs"]
 mod existing;
+#[path = "cognitive_legacy_lineage.rs"]
+mod legacy_lineage;
 #[path = "cognitive_migration_lineage.rs"]
 mod migration_lineage;
 #[path = "cognitive_store_open.rs"]
@@ -1048,9 +1050,16 @@ async fn verify_migration_ledger(pool: &SqlitePool) -> Result<(), CognitiveStore
     .fetch_all(pool)
     .await
     .map_err(unavailable)?;
+    if rows.len() != MIGRATOR.iter().len() {
+        return Err(CognitiveStoreError::Corrupt(
+            "cognitive migration ledger is incomplete or has unknown entries".to_string(),
+        ));
+    }
     let replay = migration_lineage::replay_migrator()?;
     let compiled = if migration_lineage::matches_complete(&rows, &replay)? {
         &replay
+    } else if legacy_lineage::verify_completed_if_legacy(pool).await? {
+        legacy_lineage::migrator()?
     } else {
         &MIGRATOR
     };
@@ -1989,3 +1998,7 @@ mod notes_fence_original_migration_tests;
 #[cfg(test)]
 #[path = "cognitive_retirement_migration_tests.rs"]
 mod retirement_migration_tests;
+
+#[cfg(test)]
+#[path = "cognitive_legacy_migration_probe_tests.rs"]
+mod legacy_migration_probe_tests;

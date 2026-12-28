@@ -21,6 +21,9 @@ use std::time::Duration;
 
 const LEASE: &str = "legacy-transition-original-writer";
 
+#[path = "cognitive_legacy_transition_current23_tests.rs"]
+mod current23_tests;
+
 struct LiveVerifier {
     owner: AgentId,
     grant: Sha256Digest,
@@ -365,7 +368,6 @@ impl Fixture {
             owner_agent_id: owner.clone(),
             path: layout.cognitive_root().join(COGNITIVE_DB_FILENAME),
             commit_gate: CognitiveCommitGate::default(),
-            federation_peer_pools: std::sync::Arc::default(),
             _open_guard: None,
             local_lease_clock: crate::cognitive_store::lease_clock::LocalLeaseClock::default(),
         };
@@ -419,6 +421,8 @@ impl Fixture {
             20 => "67e37483d8290390cd8e47d2e0f8aff300cdf0621cb7e71183b354e9dec5747d",
             21 => "9aba39d2c5eebd144332806cd0307fc64bf357003056cd3a955a88884abd9f44",
             22 => legacy_lineage::LegacyPrefix::Reconciled22.schema_digest(),
+            23 => legacy_lineage::LegacyPrefix::Reconciled23.schema_digest(),
+            27 => legacy_lineage::LegacyPrefix::Reconciled27.schema_digest(),
             _ => unreachable!(),
         })
         .unwrap();
@@ -427,7 +431,7 @@ impl Fixture {
             .unwrap();
         transaction.rollback().await.unwrap();
         pool.close().await;
-        if prefix == legacy_lineage::LegacyPrefix::Reconciled22 {
+        if prefix.requires_retained_image() {
             let config = SqliteConfig::from_sqlite_home(
                 AbsolutePathBuf::try_from(layout.cognitive_root().to_path_buf()).unwrap(),
             );
@@ -543,7 +547,7 @@ impl Fixture {
             &after[..self.original_ledger.len()],
             self.original_ledger.as_slice()
         );
-        assert_eq!(after.len(), 23);
+        assert_eq!(after.len(), 27);
         assert_eq!(business(&store.pool).await, self.original_business);
         assert_eq!(local_rows(&store.pool).await, self.original_local_rows);
         assert_eq!(
@@ -642,7 +646,7 @@ async fn legacy_reconciled22_current_appends_23_only_from_exact_retained_image()
             fixture.assert_completed(&store).await;
             assert_eq!(
                 ledger(&store.pool).await.len(),
-                fixture.original_ledger.len() + 1
+                fixture.original_ledger.len() + 5
             );
             assert_eq!(std::fs::read(&image).unwrap(), original_image);
             assert_eq!(
