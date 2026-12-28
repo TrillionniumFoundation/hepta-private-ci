@@ -14,9 +14,14 @@ use serde_json::Value;
 
 use crate::candidate;
 use crate::encode;
-use crate::journal::{Api, Journal};
+use crate::journal::Api;
+use crate::journal::Journal;
 use crate::source;
-use crate::wire::{digest, Request, PROFILE, Q, S};
+use crate::wire::digest;
+use crate::wire::Request;
+use crate::wire::PROFILE;
+use crate::wire::Q;
+use crate::wire::S;
 
 pub fn run(request: &Request, journal: &mut Journal) -> Result<Value, String> {
     let loaded = source::load(request, journal)?;
@@ -37,13 +42,19 @@ pub fn run(request: &Request, journal: &mut Journal) -> Result<Value, String> {
         "target_projection": request.target_projection_digest,
         "objective": request.objective_digest, "source_scope": request.candidate_source_recipe,
         "lambda_raw": Q, "identity_capacity": 1});
-    let (_, state) = journal.call(Api::RidgeNew, epoch_input,
+    let (_, state) = journal.call(
+        Api::RidgeNew,
+        epoch_input,
         || MemoryCellRidgeStateV1::new(&loaded.artifact, epoch),
-        |_| json!({"state_created": true}))?;
+        |_| json!({"state_created": true}),
+    )?;
     let mut state = state.map_err(|error| format!("ridge_state_new:{error}"))?;
     let before = state.snapshot();
-    journal.record("state_snapshot", json!({"phase": "before_observation",
-        "snapshot": encode::snapshot(&before)}))?;
+    journal.record(
+        "state_snapshot",
+        json!({"phase": "before_observation",
+        "snapshot": encode::snapshot(&before)}),
+    )?;
     let observation = MemoryCellRidgeObservationV1 {
         identity: digest(&request.observation_id)?,
         source_binding: observed.source_binding,
@@ -55,19 +66,28 @@ pub fn run(request: &Request, journal: &mut Journal) -> Result<Value, String> {
         "expected_epoch": before.epoch_binding.to_string(), "expected_revision": before.revision,
         "identity": request.observation_id, "source_binding": observed.source_binding.to_string(),
         "input_q12": loaded.query, "target_logits_q24": observed.targets, "weight": 1});
-    let (_, mutation) = journal.call(Api::RidgeObserve, observation_input,
+    let (_, mutation) = journal.call(
+        Api::RidgeObserve,
+        observation_input,
         || state.observe(before.epoch_binding, before.revision, observation),
-        |value| json!({"mutation": format!("{value:?}")}))?;
+        |value| json!({"mutation": format!("{value:?}")}),
+    )?;
     let mutation = mutation.map_err(|error| format!("ridge_observe:{error}"))?;
     if mutation != MemoryCellRidgeMutationV1::Applied {
         return Err("fresh_observation_was_not_applied".to_owned());
     }
     let after = state.snapshot();
-    journal.record("state_snapshot", json!({"phase": "after_observation",
-        "snapshot": encode::snapshot(&after)}))?;
-    if before.revision != 0 || after.revision != 1
-        || before.active_identities != 0 || after.active_identities != 1
-        || after.lifetime_identities != 1 || after.epoch_binding != before.epoch_binding
+    journal.record(
+        "state_snapshot",
+        json!({"phase": "after_observation",
+        "snapshot": encode::snapshot(&after)}),
+    )?;
+    if before.revision != 0
+        || after.revision != 1
+        || before.active_identities != 0
+        || after.active_identities != 1
+        || after.lifetime_identities != 1
+        || after.epoch_binding != before.epoch_binding
     {
         return Err("actual_ridge_state_lifecycle".to_owned());
     }
@@ -95,31 +115,49 @@ pub fn run(request: &Request, journal: &mut Journal) -> Result<Value, String> {
         "active_generation": request.source.selected.generation,
         "input_q12": loaded.query, "goal": "replace_logits_q24",
         "target_logits_q24": observed.targets, "limits": encode::limits()});
-    let (_, proposal) = journal.call(Api::RidgePropose, proposal_input,
+    let (_, proposal) = journal.call(
+        Api::RidgePropose,
+        proposal_input,
         || state.propose(&loaded.artifact, &proposal_request),
         |value| match value {
-            MemoryCellRidgeProposalV1::NoUpdate(receipt) =>
-                json!({"kind": "no_update", "receipt": encode::receipt(receipt)}),
-            MemoryCellRidgeProposalV1::Candidate { artifact, receipt } =>
+            MemoryCellRidgeProposalV1::NoUpdate(receipt) => {
+                json!({"kind": "no_update", "receipt": encode::receipt(receipt)})
+            }
+            MemoryCellRidgeProposalV1::Candidate { artifact, receipt } => {
                 json!({"kind": "candidate", "artifact_bytes": artifact.len(),
                     "artifact_sha256": Digest32::of_bytes(artifact).to_string(),
-                    "receipt": encode::receipt(receipt)}),
-        })?;
+                    "receipt": encode::receipt(receipt)})
+            }
+        },
+    )?;
     let mut outcome = match proposal {
-        Err(error) => json!({"status": "refused", "phase": "ridge_propose", "reason": error.to_string(),
-            "owner_adoption_authorized": false, "source_use_authority_granted": false}),
-        Ok(MemoryCellRidgeProposalV1::NoUpdate(receipt)) =>
+        Err(error) => {
+            json!({"status": "refused", "phase": "ridge_propose", "reason": error.to_string(),
+            "owner_adoption_authorized": false, "source_use_authority_granted": false})
+        }
+        Ok(MemoryCellRidgeProposalV1::NoUpdate(receipt)) => {
             json!({"status": "no_update", "proposal_receipt": encode::receipt(&receipt),
-                "owner_adoption_authorized": false, "source_use_authority_granted": false}),
-        Ok(MemoryCellRidgeProposalV1::Candidate { artifact, receipt }) =>
-            candidate::publish(&artifact, &receipt, request, journal)?,
+                "owner_adoption_authorized": false, "source_use_authority_granted": false})
+        }
+        Ok(MemoryCellRidgeProposalV1::Candidate { artifact, receipt }) => {
+            candidate::publish(&artifact, &receipt, request, journal)?
+        }
     };
     let object = outcome.as_object_mut().ok_or("outcome_object")?;
     object.insert("prelabel_prediction".to_owned(), observed.prediction);
-    object.insert("source_binding".to_owned(), json!(observed.source_binding.to_string()));
-    object.insert("state_after_observation".to_owned(), encode::snapshot(&after));
+    object.insert(
+        "source_binding".to_owned(),
+        json!(observed.source_binding.to_string()),
+    );
+    object.insert(
+        "state_after_observation".to_owned(),
+        encode::snapshot(&after),
+    );
     object.insert("limits".to_owned(), encode::limits());
-    object.insert("profile_sha256".to_owned(), json!(Digest32::of_bytes(PROFILE).to_string()));
+    object.insert(
+        "profile_sha256".to_owned(),
+        json!(Digest32::of_bytes(PROFILE).to_string()),
+    );
     object.insert("ordinary_execute_runtime_receipt".to_owned(), Value::Null);
     Ok(outcome)
 }
