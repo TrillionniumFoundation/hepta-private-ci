@@ -18,6 +18,15 @@ use super::MEMORY_CELL_Q12_PROFILE_V1;
 use super::MemoryCellArtifactV1;
 use super::MemoryCellModelError;
 
+#[path = "memory_ridge_expand.rs"]
+mod expansion;
+
+pub use expansion::MEMORY_CELL_RIDGE_EXPANSION_PROFILE_V1;
+pub use expansion::MemoryCellRidgeExpansionErrorV1;
+pub use expansion::MemoryCellRidgeExpansionReceiptV1;
+pub use expansion::MemoryCellRidgeExpansionRequestV1;
+pub use expansion::MemoryCellRidgeExpansionV1;
+
 #[path = "memory_ridge_lifecycle.rs"]
 mod lifecycle;
 #[path = "memory_ridge_proposal.rs"]
