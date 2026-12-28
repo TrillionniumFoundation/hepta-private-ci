@@ -1,0 +1,64 @@
+--- a/source_v1/benchmark.py
++++ b/source_v1/benchmark.py
+@@ -12,7 +12,7 @@
+ import stat
+ import warnings
+ 
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-actor-three-arm-240-282018-v2")
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-actor-three-arm-240-282018-v1")
+ SOURCE = ROOT/"source_v1"
+ ARMS = ("original_reader", "python_fused", "hia_fused")
+ ORDERS = (ARMS, ("python_fused", "hia_fused", "original_reader"),
+--- a/source_v1/benchmark_io.py
++++ b/source_v1/benchmark_io.py
+@@ -6,7 +6,7 @@
+ import stat
+ import time
+ 
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-actor-three-arm-240-282018-v2")
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-actor-three-arm-240-282018-v1")
+ MAX_FILE = 16 << 20
+ WRITE_CAP = 64 << 20
+ READ_CAP = 512 << 20
+@@ -172,7 +172,7 @@
+         if self.native_fd is None:
+             self.root_same(path.parent)
+             self.native_fd = self.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW)
++            self.created["BENCHMARK_JOURNAL.jsonl"] = {"complete":False,"pin":None}
+-            self.created["NATIVE_JOURNAL.jsonl"] = {"complete":False,"pin":None}
+         self.native_journal["attempts"] += 1
+         self.write_fd(self.native_fd,raw)
+         self.native_digest.update(raw)
+@@ -189,10 +189,10 @@
+                 self.sync(fd)
+             finally:
+                 self.close(fd)
++            _,observed = self.read(ROOT/"run_v1"/"BENCHMARK_JOURNAL.jsonl",1<<20,keep=False)
+-            _,observed = self.read(ROOT/"run_v1"/"NATIVE_JOURNAL.jsonl",1<<20,keep=False)
+             need(observed["pin"] == {"bytes":self.native_bytes,
+                  "sha256":self.native_digest.hexdigest()}, "whole flushed native prefix")
++            self.created["BENCHMARK_JOURNAL.jsonl"].update(
+-            self.created["NATIVE_JOURNAL.jsonl"].update(
+                 complete=True,pin=observed["pin"],observed=observed)
+         self.native_journal["closed"] = True
+ 
+--- a/materialize_benchmark.py
++++ b/materialize_benchmark.py
+@@ -10,7 +10,7 @@
+ import time
+ 
+ START = time.monotonic()
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-actor-three-arm-240-282018-v2")
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-actor-three-arm-240-282018-v1")
+ READ_CAP, WRITE_CAP = 64<<20, 2<<20
+ work = {"read_requested":0,"read_returned":0,"written":0,"opens":0,"closes":0,
+         "reads":0,"writes":0,"fsyncs":0,"compiled":0}
+@@ -126,7 +126,7 @@
+     need(ROOT.parent.resolve(strict=True) == ROOT.parent and
+          not ROOT.exists() and not ROOT.is_symlink(), "fresh private root")
+     originals = config["originals"]
++    need(len(originals) == 61 and len({x["path"] for x in originals}) == 61,
+-    need(len(originals) == 49 and len({x["path"] for x in originals}) == 49,
+          "exact deduplicated original file closure")
+     for item in originals:
+         _,result["old_before"][item["name"]] = read(Path(item["path"]),item["pin"])
