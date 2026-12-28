@@ -25,6 +25,18 @@ use crate::NeuronModelRequestV1;
 use crate::NeuronRuntimeConfigV1;
 use crate::canonical_model_output_digest_v1;
 
+#[path = "memory_head_edit.rs"]
+mod head_edit;
+
+pub use head_edit::CompiledMemoryCellEditV1;
+pub use head_edit::MEMORY_CELL_EDIT_PROFILE_V1;
+pub use head_edit::MemoryCellEditConstraintV1;
+pub use head_edit::MemoryCellEditGoalV1;
+pub use head_edit::MemoryCellEditRequestV1;
+pub use head_edit::MemoryCellIntegerConstraintV1;
+pub use head_edit::MemoryCellWeightEditErrorV1;
+pub use head_edit::compile_memory_cell_weight_edit_v1;
+
 const Q12: i64 = 4_096;
 const Q24: i64 = 1 << 24;
 const MAX_DRIVE_Q24: i64 = 8 * Q24;
@@ -233,6 +245,11 @@ impl MemoryCellArtifactV1 {
         &self,
         features: &[i16],
     ) -> Result<MemoryCellReadoutV1, MemoryCellModelError> {
+        let hidden = self.hidden_q12(features)?;
+        Ok(self.readout_from_hidden_q12(&hidden))
+    }
+
+    fn hidden_q12(&self, features: &[i16]) -> Result<Vec<i64>, MemoryCellModelError> {
         if features.len() != self.input_dimension
             || features
                 .iter()
@@ -254,6 +271,14 @@ impl MemoryCellArtifactV1 {
             hidden.push(((accumulator + Q12 / 2).div_euclid(Q12)).clamp(-Q12, Q12));
         }
         hidden.push(Q12);
+        Ok(hidden)
+    }
+
+    // Only called with this artifact's valid hidden vector or after exact
+    // first-layer equality has been established by head_edit_bound.
+    fn readout_from_hidden_q12(&self, hidden: &[i64]) -> MemoryCellReadoutV1 {
+        debug_assert_eq!(hidden.len(), self.hidden_width + 1);
+        debug_assert_eq!(hidden.last(), Some(&Q12));
         let second = (self.input_dimension + 1) * self.hidden_width;
         let mut logits_q24 = Vec::with_capacity(self.output_bits);
         let mut value = 0;
@@ -270,7 +295,7 @@ impl MemoryCellArtifactV1 {
             }
             logits_q24.push(logit);
         }
-        Ok(MemoryCellReadoutV1 { value, logits_q24 })
+        MemoryCellReadoutV1 { value, logits_q24 }
     }
 }
 

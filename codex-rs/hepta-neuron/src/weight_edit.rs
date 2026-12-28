@@ -33,6 +33,8 @@ pub enum WeightTargetV1 {
     EverHit = 2,
     ContinuationQ = 3,
     NduValue = 4,
+    /// Integer memory logits decoded by the raw nonnegative-bit rule.
+    MemoryBitLogit = 5,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -43,6 +45,7 @@ pub enum WeightDecoderV1 {
     IndependentBernoulliPair = 2,
     JointEverHit = 3,
     Affine = 4,
+    NonnegativeBit = 5,
 }
 
 /// Groups describe contiguous pre-decoder outputs, including logits.
@@ -329,7 +332,9 @@ fn validate_group(group: &WeightOutputGroupV1) -> Result<(), WeightEditErrorV1> 
         | (T::EverHit, D::IndependentBernoulliPair, 2)
         | (T::EverHit, D::JointEverHit, 4)
         | (T::NduValue, D::Affine, 1) => true,
-        (T::ContinuationQ, D::Affine, width) => (1..=MAX_OUTPUTS).contains(&width),
+        (T::ContinuationQ, D::Affine, width) | (T::MemoryBitLogit, D::NonnegativeBit, width) => {
+            (1..=MAX_OUTPUTS).contains(&width)
+        }
         _ => false,
     };
     if valid {
