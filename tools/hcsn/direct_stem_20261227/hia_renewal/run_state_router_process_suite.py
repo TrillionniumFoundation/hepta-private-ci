@@ -14,7 +14,7 @@ from .native_renewal import durable_json, exception_record, require, require_uno
 from .process_owner import PARALLEL_PROTOCOL_SHA
 from .process_reference import ARCHIVE_BYTES, ARCHIVE_SHA, LOGICAL_SHA, frozen_bytes
 from .qualify_state_router_process import PARALLEL_PROTOCOL, require_process_sources
-from .semantic_storage import _read, read_trace
+from .semantic_storage import _read, encoded, read_trace
 from .state_router_native_support import source_package
 
 CASES = ("none","missing","duplicate","timeout")
@@ -102,7 +102,8 @@ def inspect_case(process,commit):
             and report["actual_independent_integer_checks"] == (256 if fault=="none" else 0)
             and report["actual_reference_backend_evaluations"] == report["new_fixed_point_local_evaluations"] == 0,
             "registered process qualification denominator")
-    logical,logical_raw = read_trace(directory/"SEMANTIC.json")
+    logical,index_raw = read_trace(directory/"SEMANTIC.json")
+    logical_raw = encoded(logical)
     require(len(logical["entries"]) == (388 if fault=="none" else 1),"registered complete semantic count")
     if fault == "none":
         comparison = report["comparison"]
@@ -121,7 +122,9 @@ def inspect_case(process,commit):
     return dict(fault=fault,qualification_bytes=len(raw),qualification_sha256=hashlib.sha256(raw).hexdigest(),
         actual_native_scalar_returns=report["actual_native_scalar_returns"],
         actual_independent_integer_checks=report["actual_independent_integer_checks"],
-        semantic_entries=len(logical["entries"]),logical_sha256=hashlib.sha256(logical_raw).hexdigest(),
+        semantic_entries=len(logical["entries"]),logical_bytes=len(logical_raw),
+        logical_sha256=hashlib.sha256(logical_raw).hexdigest(),
+        semantic_index_bytes=len(index_raw),semantic_index_sha256=hashlib.sha256(index_raw).hexdigest(),
         worker_native_returns=report["native_returns"],pool_control=report["pool_control"],
         parallel_observation=report.get("parallel_observation"),child_phase_costs=report["phase_costs"])
 
