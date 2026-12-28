@@ -426,6 +426,150 @@ class RetirementTests(unittest.TestCase):
         self.assertEqual(receipt["branchesDeleted"], [])
         self.assertEqual(tool.remote_heads(self.root), before)
 
+    def prepare_inherited_hia(self):
+        directory = self.root / "runtime"
+        directory.mkdir()
+        for name in ("inherited", "modified", "removed", "transient"):
+            (directory / f"{name}.hepta").write_text("inherited native source\n")
+        tool.git(self.root, "add", ".")
+        tool.git(self.root, "commit", "-m", "existing main native source")
+        baseline = tool.git(self.root, "rev-parse", "HEAD").stdout.strip()
+        tool.git(self.root, "switch", "-c", "rust-topic")
+        (self.root / "source.txt").write_text("reviewed Rust change\n")
+        tool.git(self.root, "add", ".")
+        tool.git(self.root, "commit", "-m", "Rust-only source change")
+        for name in ("rewrite/HIA-kept", "explicit-kept"):
+            tool.git(self.root, "branch", name)
+        tool.git(self.root, "push", "origin", "rust-topic", "rewrite/HIA-kept", "explicit-kept")
+        tool.git(self.root, "switch", "main")
+        tool.git(self.root, "merge", "--no-ff", "--no-edit", "rust-topic")
+        tool.git(self.root, "push", "origin", "main")
+        return baseline
+
+    def test_premerge_baseline_retires_rust_with_inherited_hia_and_keeps_exclusions(self):
+        baseline = self.prepare_inherited_hia()
+        before = tool.remote_heads(self.root)
+        tree = tool.git(self.root, "rev-parse", "HEAD^{tree}").stdout
+        plan = tool.plan_retirement(
+            self.root, self.out, preserve_branches=("explicit-kept",),
+            preservation_baseline=baseline,
+        )
+        self.assertEqual(plan["preservationBaseline"], baseline)
+        row = next(row for row in plan["branches"] if row["branch"] == "rust-topic")
+        self.assertEqual(row["disposition"], "eligible_merged")
+        receipt = tool.apply_retirement(self.root, self.out, tool.sha256(self.out / "plan.json"))
+        self.assertEqual(receipt["branchesDeleted"], ["merged", "rust-topic"])
+        self.assertEqual(
+            tool.remote_heads(self.root),
+            {name: sha for name, sha in before.items() if name not in receipt["branchesDeleted"]},
+        )
+        self.assertTrue(receipt["preservedHeadsUnchanged"])
+        self.assertEqual(tool.git(self.root, "rev-parse", "HEAD^{tree}").stdout, tree)
+
+    def test_missing_or_postmerge_baseline_keeps_inherited_hia_conservatively(self):
+        self.prepare_inherited_hia()
+        for index, baseline in enumerate((None, tool.remote_heads(self.root)["main"])):
+            with self.subTest(baseline=baseline):
+                output = self.home / f"conservative-{index}"
+                plan = tool.plan_retirement(self.root, output, preservation_baseline=baseline)
+                row = next(row for row in plan["branches"] if row["branch"] == "rust-topic")
+                self.assertEqual(row["preservationReason"], "hia_source_tree")
+                receipt = tool.apply_retirement(self.root, output, tool.sha256(output / "plan.json"))
+                self.assertNotIn("rust-topic", receipt["branchesDeleted"])
+
+    def test_baseline_preserves_modified_removed_and_reverted_hia_history(self):
+        baseline = self.prepare_inherited_hia()
+        expected = {}
+        for kind in ("modified", "removed", "transient"):
+            name = f"ordinary-{kind}"
+            tool.git(self.root, "switch", "-c", name, baseline)
+            path = self.root / "runtime" / f"{kind}.hepta"
+            if kind == "removed":
+                path.unlink()
+            else:
+                path.write_text("branch native source\n")
+            tool.git(self.root, "add", ".")
+            tool.git(self.root, "commit", "-m", "native source work")
+            if kind == "transient":
+                path.write_text("inherited native source\n")
+                tool.git(self.root, "add", ".")
+                tool.git(self.root, "commit", "-m", "restore original native source")
+            tool.git(self.root, "push", "origin", name)
+            expected[name] = tool.git(self.root, "rev-parse", "HEAD").stdout.strip()
+            tool.git(self.root, "switch", "main")
+            tool.git(self.root, "merge", "--no-ff", "--no-edit", name)
+        tool.git(self.root, "push", "origin", "main")
+        plan = tool.plan_retirement(self.root, self.out, preservation_baseline=baseline)
+        for row in plan["branches"]:
+            if row["branch"] in expected:
+                self.assertEqual(row["preservationReason"], "hia_source_changes")
+                self.assertEqual(row["disposition"], "keep_preserved")
+        tool.apply_retirement(self.root, self.out, tool.sha256(self.out / "plan.json"))
+        after = tool.remote_heads(self.root)
+        self.assertEqual({name: after.get(name) for name in expected}, expected)
+
+    def test_side_parent_or_symbolic_baseline_cannot_relax_preservation(self):
+        self.prepare_inherited_hia()
+        before = tool.remote_heads(self.root)
+        for index, baseline in enumerate((before["rust-topic"], "main", "HEAD", "0" * 40)):
+            with self.subTest(baseline=baseline):
+                output = self.home / f"invalid-{index}"
+                with self.assertRaisesRegex(tool.RefSafetyError, "Preservation baseline"):
+                    tool.plan_retirement(self.root, output, preservation_baseline=baseline)
+                self.assertFalse((output / "plan.json").exists())
+                self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_apply_revalidates_baseline_even_with_a_new_plan_digest(self):
+        baseline = self.prepare_inherited_hia()
+        before = tool.remote_heads(self.root)
+        plan = tool.plan_retirement(self.root, self.out, preservation_baseline=baseline)
+        plan["preservationBaseline"] = before["rust-topic"]
+        path = self.out / "plan.json"
+        path.write_text(json.dumps(plan))
+        with self.assertRaisesRegex(tool.RefSafetyError, "first-parent"):
+            tool.apply_retirement(self.root, self.out, tool.sha256(path))
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_cli_cannot_add_a_baseline_during_apply(self):
+        arguments = ["retirement", "apply", "--root", str(self.root),
+                     "--output", str(self.out), "--preservation-baseline", "a" * 40]
+        before = tool.remote_heads(self.root)
+        with patch.object(sys, "argv", arguments):
+            with self.assertRaisesRegex(tool.RefSafetyError, "frozen when creating the plan"):
+                tool.main()
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_root_history_hia_is_preserved_when_git_hides_root_diffs(self):
+        baseline = self.prepare_inherited_hia()
+        tool.git(self.root, "switch", "--orphan", "independent-native-root")
+        (self.root / "root.hepta").write_text("independent native source\n")
+        tool.git(self.root, "add", ".")
+        tool.git(self.root, "commit", "-m", "native root")
+        root_sha = tool.git(self.root, "rev-parse", "HEAD").stdout.strip()
+        tool.git(self.root, "switch", "-c", "ordinary-root-import", baseline)
+        tool.git(self.root, "merge", "--allow-unrelated-histories", "--no-edit", "-s", "ours", root_sha)
+        source = tool.git(self.root, "rev-parse", "HEAD").stdout.strip()
+        tool.git(self.root, "config", "log.showRoot", "false")
+        self.assertEqual(
+            tool.preservation_reason(self.root, "ordinary-root-import", source, set(), baseline=baseline),
+            "hia_source_changes",
+        )
+
+    def test_hia_gitlink_revision_is_preserved_when_git_ignores_submodules(self):
+        before = tool.remote_heads(self.root)
+        tool.git(self.root, "update-index", "--add", "--cacheinfo", f"160000,{before['main']},native.hia")
+        tool.git(self.root, "commit", "-m", "existing native dependency")
+        baseline = tool.git(self.root, "rev-parse", "HEAD").stdout.strip()
+        tool.git(self.root, "switch", "-c", "ordinary-dependency")
+        tool.git(self.root, "update-index", "--cacheinfo", f"160000,{before['unmerged']},native.hia")
+        tool.git(self.root, "commit", "-m", "update native dependency")
+        source = tool.git(self.root, "rev-parse", "HEAD").stdout.strip()
+        tool.git(self.root, "config", "diff.ignoreSubmodules", "all")
+        self.assertEqual(
+            tool.preservation_reason(self.root, "ordinary-dependency", source, set(), baseline=baseline),
+            "hia_source_changes",
+        )
+
     def test_unknown_preserved_name_refuses_to_plan(self):
         with self.assertRaisesRegex(tool.RefSafetyError, "absent from the inventory"):
             tool.plan_retirement(self.root, self.out, preserve_branches=("misspelled",))

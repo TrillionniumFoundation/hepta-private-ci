@@ -33,11 +33,25 @@ reported as unknown, never as successful recovery. A successful restoration does
 not turn the failed deletion operation into a successful receipt.
 
 HIA branches are always preserved, including merged heads: detection uses the
-case-insensitive branch name and HIA entries in the source-tree root. Pass
+case-insensitive branch name and HIA entries anywhere in the source tree. Pass
 `--preserve-branch NAME` for each additional exact branch identified by the audit
 when creating the plan. These exclusions are retained in the hashed plan and
 checked again when applying it. They are not an assertion that every other
 branch contains only Rust; mixed branches still require content review.
+
+When Rust branches inherit existing HIA files, planning can use
+`--preservation-baseline FULL_SHA` with the recorded main commit from before
+integration. The baseline must be on the live main's first-parent history. The
+tool examines paths in every source commit outside that baseline, including
+merge changes and subsequently reverted changes. Any HIA change preserves the
+branch. HIA names and explicit exclusions remain preserved independently of
+the baseline. An ambiguous merge base also preserves the branch. A baseline
+that already contains a branch cannot establish its original scope and keeps
+the conservative whole-tree classification. Omitting the baseline retains the
+original whole-tree behavior, including when applying older plans. The exact
+baseline is frozen in the plan digest and revalidated against planned and live
+main before deletion; it cannot be supplied or changed at apply time.
+
 The inventory accepts up to 20,000 heads, covering the current large repository
 without removing its resource bound. `singleMainRefVerified` remains false while
 any preserved HIA branch exists; it never describes Rust-only convergence as a

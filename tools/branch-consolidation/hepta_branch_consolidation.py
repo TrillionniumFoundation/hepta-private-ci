@@ -81,17 +81,48 @@ def remote_heads(root: Path, *, require_main: bool = True) -> dict[str, str]:
     return result
 
 
-def preservation_reason(root: Path, name: str, sha: str, preserved: set[str]) -> str | None:
+def is_hia_path(path: str) -> bool:
+    lowered = path.casefold()
+    return "hia" in lowered or lowered.endswith((".hepta", ".hia"))
+
+
+def validate_preservation_baseline(root: Path, baseline: str | None, main: str) -> None:
+    """Only an exact commit on main's first-parent history can define inherited HIA."""
+    if baseline is None:
+        return
+    if not isinstance(baseline, str) or len(baseline) != 40 or any(
+        character not in "0123456789abcdef" for character in baseline
+    ):
+        raise RefSafetyError("Preservation baseline must be a full lowercase commit SHA")
+    if baseline not in git(root, "rev-list", "--first-parent", main).stdout.splitlines():
+        raise RefSafetyError("Preservation baseline must be on main's first-parent history")
+
+
+def preservation_reason(
+    root: Path, name: str, sha: str, preserved: set[str], *, baseline: str | None = None,
+) -> str | None:
     """Keep HIA work even when its head has already been merged into main."""
     if name in preserved:
         return "explicit_preservation"
     if "hia" in name.casefold():
         return "hia_branch_name"
     entries = git(root, "ls-tree", "-r", "-t", "--name-only", "-z", sha).stdout.split("\0")
-    if any("hia" in entry.casefold() or entry.casefold().endswith((".hepta", ".hia"))
-           for entry in entries):
-        return "hia_source_tree"
-    return None
+    source_has_hia = any(is_hia_path(entry) for entry in entries)
+    if baseline is None or ancestor(root, sha, baseline):
+        # A post-merge baseline cannot establish this branch's original scope.
+        return "hia_source_tree" if source_has_hia else None
+    bases = git(root, "merge-base", "--all", baseline, sha, check=False)
+    if bases.returncode not in (0, 1):
+        raise RefSafetyError("Cannot determine the HIA preservation merge base")
+    common = bases.stdout.splitlines()
+    if len(common) != 1:
+        return "hia_scope_unproven"
+    changes = git(
+        root, "log", "--format=", "--no-ext-diff", "--no-textconv", "--no-renames",
+        "--diff-merges=first-parent", "--root", "--ignore-submodules=none",
+        "--name-only", "-z", f"{baseline}..{sha}", "--",
+    ).stdout.split("\0")
+    return "hia_source_changes" if any(is_hia_path(path) for path in changes) else None
 
 
 def remote_default(root: Path) -> str:
@@ -177,6 +208,7 @@ def verify_independent_backup(
 
 def plan_retirement(
     root: Path, output: Path, *, preserve_branches: tuple[str, ...] = (),
+    preservation_baseline: str | None = None,
     skip_unmerged_previews: bool = False,
     long_git_timeout_seconds: int = DEFAULT_LONG_GIT_TIMEOUT_SECONDS,
 ) -> dict[str, Any]:
@@ -187,6 +219,7 @@ def plan_retirement(
     fetch_heads(root, long_git_timeout_seconds=long_git_timeout_seconds)
     heads = remote_heads(root)
     default = remote_default(root)
+    validate_preservation_baseline(root, preservation_baseline, heads["main"])
     preserved = set(preserve_branches)
     unknown = preserved.difference(heads)
     if unknown:
@@ -198,7 +231,7 @@ def plan_retirement(
             raise RefSafetyError("Remote changed during inventory; create a new plan")
         git(root, "cat-file", "-e", f"{sha}^{{commit}}")
         included = ancestor(root, sha, heads["main"])
-        keep = preservation_reason(root, name, sha, preserved)
+        keep = preservation_reason(root, name, sha, preserved, baseline=preservation_baseline)
         row: dict[str, Any] = {
             "branch": name, "sha": sha,
             "tree": git(root, "rev-parse", f"{sha}^{{tree}}").stdout.strip(),
@@ -256,6 +289,7 @@ def plan_retirement(
         "remoteUrl": remote_url,
         "main": heads["main"], "defaultBranch": default, "branches": rows,
         "preserveBranches": sorted(preserved),
+        "preservationBaseline": preservation_baseline,
         "skipUnmergedPreviews": skip_unmerged_previews,
         "longGitTimeoutSeconds": long_git_timeout_seconds,
         "bundleSha256": sha256(bundle), "backupVerified": True,
@@ -375,13 +409,16 @@ def apply_retirement(
     preserved = set(plan.get("preserveBranches", []))
     if not ancestor(root, plan["main"], current["main"]):
         raise RefSafetyError("Main history was replaced; abort all deletions")
+    preservation_baseline = plan.get("preservationBaseline")
+    validate_preservation_baseline(root, preservation_baseline, plan["main"])
+    validate_preservation_baseline(root, preservation_baseline, current["main"])
     deletions = []
     skipped = []
     for row in plan["branches"]:
         name, sha = row["branch"], row["sha"]
         if name in ("main", default):
             skipped.append({"branch": name, "reason": "main_or_live_default"})
-        elif preservation_reason(root, name, sha, preserved):
+        elif preservation_reason(root, name, sha, preserved, baseline=preservation_baseline):
             skipped.append({"branch": name, "reason": "preserved_branch"})
         elif row["disposition"] != "eligible_merged":
             skipped.append({"branch": name, "reason": "not_approved_in_frozen_plan"})
@@ -483,7 +520,14 @@ def main() -> int:
     )
     parser.add_argument(
         "--preserve-branch", action="append", default=[],
-        help="Additional exact branch to preserve; HIA names and source trees are always preserved",
+        help="Additional exact branch to preserve; HIA names are always preserved",
+    )
+    parser.add_argument(
+        "--preservation-baseline",
+        help=(
+            "Exact pre-merge main SHA used to distinguish inherited HIA files from branch "
+            "changes; omit to conservatively preserve every tree containing HIA"
+        ),
     )
     parser.add_argument(
         "--skip-unmerged-previews", action="store_true",
@@ -492,10 +536,13 @@ def main() -> int:
     args = parser.parse_args()
     if args.action != "plan" and args.skip_unmerged_previews:
         raise RefSafetyError("--skip-unmerged-previews is only valid when planning")
+    if args.action != "plan" and args.preservation_baseline is not None:
+        raise RefSafetyError("--preservation-baseline must be frozen when creating the plan")
     validated_remote_url(args.root)
     if args.action == "plan":
         result = plan_retirement(
             args.root, args.output, preserve_branches=tuple(args.preserve_branch),
+            preservation_baseline=args.preservation_baseline,
             skip_unmerged_previews=args.skip_unmerged_previews,
             long_git_timeout_seconds=args.long_git_timeout_seconds,
         )
