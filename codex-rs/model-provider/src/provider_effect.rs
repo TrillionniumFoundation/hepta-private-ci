@@ -12,6 +12,7 @@ use std::fmt;
 use std::net::IpAddr;
 use std::time::Duration;
 
+use codex_hepta_contracts::FinalUseAuthenticationProfile;
 use codex_hepta_contracts::ProviderEffectAck;
 use codex_hepta_contracts::ProviderEffectAckStatus;
 use codex_hepta_contracts::ProviderEffectAdapter;
@@ -36,6 +37,14 @@ use http::HeaderName;
 use http::HeaderValue;
 use serde::Deserialize;
 use url::Url;
+
+#[cfg(target_os = "linux")]
+#[path = "provider_effect_pq.rs"]
+mod pq;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "provider_effect_pq_tests.rs"]
+mod pq_tests;
 
 /// Header carrying the stable occurrence identity to a provider adapter.
 pub const PROVIDER_EFFECT_IDEMPOTENCY_KEY_HEADER: &str = "idempotency-key";
@@ -183,6 +192,7 @@ pub struct HttpProviderEffectContractAttestation {
     contract_sha256: Sha256Digest,
     authority_epoch: u64,
     verified: bool,
+    authentication_profile: FinalUseAuthenticationProfile,
 }
 
 impl HttpProviderEffectContractAttestation {
@@ -237,6 +247,7 @@ impl HttpProviderEffectContractAttestation {
             contract_sha256,
             authority_epoch,
             verified: true,
+            authentication_profile: FinalUseAuthenticationProfile::ClassicalV1,
         })
     }
 
@@ -254,6 +265,10 @@ impl HttpProviderEffectContractAttestation {
 
     pub fn is_verified(&self) -> bool {
         self.verified
+    }
+
+    pub fn authentication_profile(&self) -> FinalUseAuthenticationProfile {
+        self.authentication_profile
     }
 }
 
