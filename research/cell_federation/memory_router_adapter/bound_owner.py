@@ -93,14 +93,15 @@ class BoundSession:
             self._room(2)
             old, budget = live.snapshot, self.contract.math.nu_max
             active = old.active
+            owned_proposal = self.builder.owns_proposal(proposal)
+            proposal_id = proposal.identity if owned_proposal else None
             def verdict(accepted, reason, candidate=None, drift=None):
                 value = Verdict(accepted, reason, active.identity, candidate, drift, budget)
-                proposal_id = proposal.identity if self.builder.owns_proposal(proposal) else None
                 self._record("stage_decision", dict(verdict=value,
                     proposal=proposal_id, transition=old.transition))
                 return value
             try:
-                require(self.builder.owns_proposal(proposal), "owned_actual_proposal_required")
+                require(owned_proposal, "owned_actual_proposal_required")
                 require(proposal.active_version == active.identity
                         and proposal.active_origin == active.origin.identity, "proposal_active_anchor_changed")
                 require(proposal.origin.build_identity == self.contract.build_identity, "proposal_build_changed")
