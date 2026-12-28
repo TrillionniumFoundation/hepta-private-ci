@@ -35,13 +35,39 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/hepta_ci_scope.py
+            scripts/hepta_ci_dependencies.py
+            scripts/hepta_ci_history.py
+            scripts/hepta_ci_runtime_binaries.py
+            scripts/hepta_ci_exec.py
+            scripts/tests/test_hepta_ci_scope.py
+            scripts/tests/test_hepta_ci_dependencies.py
+            scripts/hepta-readiness.py
+            scripts/hepta_metadata.py
+            scripts/hepta_module_catalog.py
+            scripts/test_hepta_readiness_semantics.py
+            .github/scripts/check_ci_results.py
+            .github/scripts/hepta_blocking_ci_fanin.py
+            .github/scripts/test_hepta_blocking_ci_fanin.py
+            .github/scripts/hepta_runner_disk.py
+            .github/scripts/test_hepta_runner_disk.py
+            qa/hepta-p0-p7-readiness/audit.py
+            qa/hepta-p0-p7-readiness/test_audit.py
+            qa/hepta-p0-p7-readiness/history/candidate_plan_20261023.json
+            scripts/hepta_ci_scope_inputs.py
+            scripts/tests/test_hepta_ci_scope_inputs.py
 
-      - name: Fetch exact base snapshot for dependency selection
+      - name: Prepare exact dependency-scope blobs
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/hepta_ci_history.py --with-blobs --commit "$BASE_SHA"
+        run: >-
+          python3 scripts/hepta_ci_scope_inputs.py
+          --base "$BASE_SHA" --head "$HEAD_SHA"
 
       - name: Select dependency impact
         id: scope
@@ -53,6 +79,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies
+          python3 -m unittest -v scripts.tests.test_hepta_ci_scope_inputs
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
           python3 .github/scripts/test_hepta_blocking_ci_fanin.py
           python3 .github/scripts/test_hepta_runner_disk.py
