@@ -1,0 +1,38 @@
+--- v3/source/recovery.py
++++ v3r1/source/recovery.py
+@@ -16,7 +16,7 @@
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+ CATALOG = 'e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9'
+-PLAN_SHA = '75d34174c159a36d4d9417a97a55bdf8dbf183e81ef99c17c6289071802d5ea9'
++PLAN_SHA = '8619750be473d7b3b87a4a43b08e576699f3fd7181951c3b06fee896b829c673'
+ PAIRS = ((8, 'cost_ledger'), (17, 'measurements'))
+ CONTRACT = 'hepta.hia.agent-native.v1'
+ CAP = 8 << 20
+@@ -95,7 +95,7 @@
+     raw = read(ROOT / 'RECOVERY_PLAN.json')
+     need(pin(raw)['sha256'] == PLAN_SHA, 'fixed additional-two recovery plan bytes')
+     plan = parse(raw)
+-    need(plan['schema'] == 'q13.exact-read-attempt-recovery.additional-two.v3' and
++    need(plan['schema'] == 'q13.exact-read-attempt-recovery.additional-two.v3r1' and
+          tuple((r['batch'], r['kind']) for r in plan['entries']) == PAIRS,
+          'only two declared ended reads; no batch00/13/15 dispatch')
+     need(type(batch) is int and type(kind) is str and (batch, kind) in PAIRS,
+--- v3/source/read_additional_pages_v3.js
++++ v3r1/source/read_additional_pages_v3.js
+@@ -1,12 +1,12 @@
+ // Root-only tool orchestration. Author has not invoked this function.
+ // All writes are in the two new declared recovery directories.
+-async function readQ13AdditionalPagesV3(batch, kind) {
++async function readQ13AdditionalPagesV3R1(batch, kind) {
+   if (!((batch === 8 && kind === "cost_ledger") || (batch === 17 && kind === "measurements")))
+     throw Error("Only batch08 cost_ledger and batch17 measurements are authorized here");
+-  const source = "/workspace/scratch/29c21622cfa1/repo_audit_q13_page_transport_recovery_v3/source/recovery.py";
++  const source = "/dev/shm/repo_audit_q13_page_transport_recovery_v3r1/source/recovery.py";
+   const q = value => "'" + value.replaceAll("'", "'\\''") + "'";
+   async function command(args) {
+-    const result = await tools.exec_command({cmd:"python3 -I -B " + q(source) + " " + args.map(q).join(" "),workdir:"/workspace/scratch/29c21622cfa1",login:false,max_output_tokens:3000});
++    const result = await tools.exec_command({cmd:"python3 -I -B " + q(source) + " " + args.map(q).join(" "),workdir:"/dev/shm",login:false,max_output_tokens:3000});
+     if (result.exit_code !== 0) throw Error(result.output);
+     return JSON.parse(result.output);
+   }
