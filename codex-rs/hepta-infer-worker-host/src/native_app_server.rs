@@ -224,6 +224,15 @@ struct CodexTurnBinding {
     turn_id: StableId,
 }
 
+/// Inputs for one native execution attempt, without changing its admission authority.
+struct NativeRunRequest<'a> {
+    request_id: &'a str,
+    prompt: String,
+    context_query: Option<String>,
+    intelligence: Option<&'a NativeIntelligenceRunBinding>,
+    cancellation: &'a CancellationToken,
+}
+
 impl AppServerModelDriver {
     pub fn new(config: NativeWorkerConfig) -> Result<Self> {
         if !config.agentd_socket.is_absolute()
@@ -499,13 +508,16 @@ impl AppServerModelDriver {
     async fn run_once(
         &self,
         control: &mut DurableInferenceControl,
-        request_id: &str,
-        prompt: String,
-        context_query: Option<String>,
-        intelligence: Option<&NativeIntelligenceRunBinding>,
-        cancellation: &CancellationToken,
+        request: NativeRunRequest<'_>,
         pending_capture: &mut Option<PendingNativeTurn>,
     ) -> Result<NativeRunOutput> {
+        let NativeRunRequest {
+            request_id,
+            prompt,
+            context_query,
+            intelligence,
+            cancellation,
+        } = request;
         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
         }

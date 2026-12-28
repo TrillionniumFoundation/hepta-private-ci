@@ -101,13 +101,15 @@ impl AgentdSharedReplayHostV1 {
             |training, evaluation, ms, us| {
                 validation::validate(
                     &request,
-                    &recipient_source,
-                    recipient_policy,
-                    training,
-                    evaluation,
-                    owner,
-                    ms,
-                    us,
+                    validation::ValidationContext {
+                        recipient: &recipient_source,
+                        recipient_policy,
+                        ledger: training,
+                        evaluation_ledger: evaluation,
+                        owner,
+                        now: ms,
+                        now_unix_micros: us,
+                    },
                     || Ok(()),
                 )
                 .map(|(receipt, _)| receipt)
@@ -171,13 +173,15 @@ impl PreparedCrossOwnerTerminalReuseV1 {
             |training, evaluation, ms, us| {
                 let (publication, current) = validation::validate(
                     &self.request,
-                    &recipient,
-                    recipient_policy,
-                    training,
-                    evaluation,
-                    owner,
-                    ms,
-                    us,
+                    validation::ValidationContext {
+                        recipient: &recipient,
+                        recipient_policy,
+                        ledger: training,
+                        evaluation_ledger: evaluation,
+                        owner,
+                        now: ms,
+                        now_unix_micros: us,
+                    },
                     admission,
                 )?;
                 if publication != self.publication {

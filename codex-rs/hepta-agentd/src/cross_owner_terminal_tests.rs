@@ -447,13 +447,15 @@ async fn final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work() {
         let result = with_owners(&f.a, &f.policy, |a, b, _, _| {
             validation::validate(
                 &request,
-                &recipient,
-                &f.policy,
-                a,
-                b,
-                &f.owner,
-                start_ms,
-                start_us,
+                validation::ValidationContext {
+                    recipient: &recipient,
+                    recipient_policy: &f.policy,
+                    ledger: a,
+                    evaluation_ledger: b,
+                    owner: &f.owner,
+                    now: start_ms,
+                    now_unix_micros: start_us,
+                },
                 || {
                     callback_ran = true;
                     std::thread::sleep(std::time::Duration::from_millis(150));
