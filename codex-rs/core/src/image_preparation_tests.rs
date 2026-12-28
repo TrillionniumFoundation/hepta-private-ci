@@ -103,7 +103,13 @@ fn preparation_preserves_small_image_bytes_and_replaces_remote_urls() {
 }
 
 #[test]
-fn detail_policies_apply_the_expected_budgets() {
+fn detail_policies_apply_the_expected_budgets() -> anyhow::Result<()> {
+    use image::ExtendedColorType;
+    use image::ImageEncoder;
+    use image::codecs::png::CompressionType;
+    use image::codecs::png::FilterType;
+    use image::codecs::png::PngEncoder;
+
     for (detail, effective_detail, input_dimensions, expected_dimensions) in [
         (
             Some(ImageDetail::High),
@@ -131,7 +137,21 @@ fn detail_policies_apply_the_expected_budgets() {
         ),
         (None, ImageDetailSetting::High, (2048, 2048), (1600, 1600)),
     ] {
-        let (image_url, _) = png_data_url(input_dimensions.0, input_dimensions.1);
+        // The source is a uniform RGBA image. Keep all five real resize and
+        // decode passes, without adaptive filtering of a constant test pattern.
+        let image_url = {
+            let (width, height) = input_dimensions;
+            let count = usize::try_from(width)? * usize::try_from(height)?;
+            let pixels = [10u8, 20, 30, 255].repeat(count);
+            let mut encoded = Vec::new();
+            PngEncoder::new_with_quality(
+                &mut encoded,
+                CompressionType::Default,
+                FilterType::NoFilter,
+            )
+            .write_image(&pixels, width, height, ExtendedColorType::Rgba8)?;
+            data_url_from_bytes("image/png", &encoded)
+        };
         let mut items = vec![ResponseItem::Message {
             id: None,
             role: "user".to_string(),
@@ -166,6 +186,7 @@ fn detail_policies_apply_the_expected_budgets() {
             }]
         );
     }
+    Ok(())
 }
 
 #[test]
