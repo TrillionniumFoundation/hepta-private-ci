@@ -18,24 +18,26 @@ use crate::CellExecutionError;
 use crate::CellGenerationCurrentV1;
 use crate::CellGenerationOwnerBindingV1;
 use crate::CellInferenceAdmissionV1;
+use crate::CellKernelV1;
 use crate::CellOwnerSnapshotV1;
 use crate::CellScopeV1;
 use crate::CellStateOwnerV1;
 use crate::JournalAnchor;
+use crate::SparseConfig;
 use crate::cell_owner::CellPartitionOwnerV1;
 use crate::journal_lock::LockedFile;
 
 /// An immutable observation of the state at the original witness's head.
 /// Neither the view nor returned data authorizes inference or mutation.
-pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore> {
+pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore, K: CellKernelV1 = SparseConfig> {
     _file: LockedFile,
-    owner: CellPartitionOwnerV1,
+    owner: CellPartitionOwnerV1<K>,
     witness: W,
     head: JournalAnchor,
     current: CurrentGeneration,
 }
 
-impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
+impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalReadbackV1<W, K> {
     /// Open an existing regular file with an authenticated, independent witness
     /// supplied by its host. A shared lock excludes the journal writer. Empty
     /// journals and incomplete or unwitnessed tails require the original owner;
@@ -43,7 +45,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
     pub fn open(
         file: File,
         witness: W,
-        specs: Vec<CellJournalPartitionV1>,
+        specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
         Self::open_inner(file, witness, specs, max_records, /*current*/ None)
@@ -54,7 +56,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
     pub fn open_guarded(
         file: File,
         witness: W,
-        specs: Vec<CellJournalPartitionV1>,
+        specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
         binding: CellGenerationOwnerBindingV1,
         current: Arc<dyn CellGenerationCurrentV1>,
@@ -65,7 +67,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
     fn open_inner(
         file: File,
         witness: W,
-        specs: Vec<CellJournalPartitionV1>,
+        specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
         current: CurrentGeneration,
     ) -> Result<Self, CellExecutionError> {
@@ -87,6 +89,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
             max_records,
             Some(head),
             /*split_descriptor*/ None,
+            &super::profile::Profile::BASIC,
         )?;
         if !replayed.complete || replayed.head != Some(head) {
             return Err(if current.is_some() {
@@ -106,7 +109,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
         Ok(readback)
     }
 
-    pub fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
+    pub fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
         let snapshot = self.owner.snapshot(scope)?;
         self.require_current()?;
         Ok(snapshot)
@@ -128,7 +131,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
     pub fn pending_inference(
         &self,
         scope: &CellScopeV1,
-    ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
+    ) -> Result<Option<CellInferenceAdmissionV1<K>>, CellExecutionError> {
         let pending = self.owner.pending_inference(scope)?;
         self.require_current()?;
         Ok(pending)

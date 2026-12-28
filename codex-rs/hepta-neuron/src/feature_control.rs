@@ -18,12 +18,14 @@ use codex_hepta_infer_core::durable_control::generation::GenerationBindingV1;
 use codex_hepta_infer_core::neuron_feature_request_digest_v1;
 use codex_hepta_types::Digest32;
 
+use crate::CellCheckpointV1;
 use crate::CellDefinitionV1;
+use crate::CellKernelV1;
 use crate::CellInferenceAdmissionV1;
 use crate::CellInferenceReadbackPortV1;
 use crate::NeuronInferenceControlPort;
 use crate::NeuronModelError;
-use crate::SparseCheckpoint;
+use crate::SparseConfig;
 use crate::cell_binding::inference_request_id;
 use crate::cell_inference::feature_request;
 
@@ -55,9 +57,9 @@ struct NeuronFeatureControlBindingV1 {
 }
 
 impl NeuronFeatureControlBindingV1 {
-    fn from_admission(
-        definition: &CellDefinitionV1,
-        admission: &CellInferenceAdmissionV1,
+    fn from_admission<K: CellKernelV1>(
+        definition: &CellDefinitionV1<K>,
+        admission: &CellInferenceAdmissionV1<K>,
         worker_generation: u64,
     ) -> Result<Self, NeuronModelError> {
         let snapshot = &admission.snapshot;
@@ -99,7 +101,7 @@ impl NeuronFeatureControlBindingV1 {
             snapshot
                 .checkpoint
                 .as_ref()
-                .map_or(Digest32::ZERO, SparseCheckpoint::digest)
+                .map_or(Digest32::ZERO, CellCheckpointV1::digest)
                 .as_array(),
         ]);
         let expected = feature_request(m);
@@ -148,19 +150,22 @@ impl NeuronFeatureControlBindingV1 {
 /// Synchronous, bounded native work. The original owner reserves result space
 /// before issuing its non-replayable dispatch token and persists terminal bytes
 /// before this port exposes them. One unresolved operation blocks fresh work.
-pub struct ControlledNeuronFeaturePortV1<W: NeuronFeatureWorkerV1> {
+pub struct ControlledNeuronFeaturePortV1<
+    W: NeuronFeatureWorkerV1,
+    K: CellKernelV1 = SparseConfig,
+> {
     owner: DurableInferenceControl,
-    definition: CellDefinitionV1,
+    definition: CellDefinitionV1<K>,
     worker_generation: u64,
     binding: Option<NeuronFeatureControlBindingV1>,
     worker: W,
     clock: Arc<dyn Fn() -> u64 + Send + Sync>,
 }
 
-impl<W: NeuronFeatureWorkerV1> ControlledNeuronFeaturePortV1<W> {
+impl<W: NeuronFeatureWorkerV1, K: CellKernelV1> ControlledNeuronFeaturePortV1<W, K> {
     pub fn new(
         owner: DurableInferenceControl,
-        definition: CellDefinitionV1,
+        definition: CellDefinitionV1<K>,
         worker_generation: u64,
         worker: W,
         clock: Arc<dyn Fn() -> u64 + Send + Sync>,
@@ -197,7 +202,7 @@ impl<W: NeuronFeatureWorkerV1> ControlledNeuronFeaturePortV1<W> {
         })
     }
 
-    fn bind(&mut self, admission: &CellInferenceAdmissionV1) -> Result<(), NeuronModelError> {
+    fn bind(&mut self, admission: &CellInferenceAdmissionV1<K>) -> Result<(), NeuronModelError> {
         let binding = NeuronFeatureControlBindingV1::from_admission(
             &self.definition,
             admission,
@@ -229,10 +234,12 @@ impl<W: NeuronFeatureWorkerV1> ControlledNeuronFeaturePortV1<W> {
     }
 }
 
-impl<W: NeuronFeatureWorkerV1> NeuronInferenceControlPort for ControlledNeuronFeaturePortV1<W> {
+impl<W: NeuronFeatureWorkerV1, K: CellKernelV1> NeuronInferenceControlPort<K>
+    for ControlledNeuronFeaturePortV1<W, K>
+{
     fn bind_cell_inference(
         &mut self,
-        admission: &CellInferenceAdmissionV1,
+        admission: &CellInferenceAdmissionV1<K>,
     ) -> Result<(), NeuronModelError> {
         self.bind(admission)
     }
@@ -310,10 +317,12 @@ impl<W: NeuronFeatureWorkerV1> NeuronInferenceControlPort for ControlledNeuronFe
     }
 }
 
-impl<W: NeuronFeatureWorkerV1> CellInferenceReadbackPortV1 for ControlledNeuronFeaturePortV1<W> {
+impl<W: NeuronFeatureWorkerV1, K: CellKernelV1> CellInferenceReadbackPortV1<K>
+    for ControlledNeuronFeaturePortV1<W, K>
+{
     fn bind_cell_readback(
         &mut self,
-        admission: &CellInferenceAdmissionV1,
+        admission: &CellInferenceAdmissionV1<K>,
     ) -> Result<(), NeuronModelError> {
         self.bind(admission)
     }

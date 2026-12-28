@@ -1,0 +1,190 @@
+{
+  "pr": 8788,
+  "integration_parent": "02aa1cd65717fee6aa8c43b902d6ab57fc32c0c2",
+  "donor_parent": "f42e3301166abb982cf98653c71f2cee1fd436d9",
+  "ordinary_merge_base": "7f89575044851c99995b9eb6ac28e84c8e0b8629",
+  "method": "git merge --no-commit --no-ff; normal two-parent merge, semantic conflict resolution",
+  "conflicts": {
+    "cell.rs": {
+      "hunks": 2,
+      "resolution": "Use typed return values with the current canonical bounded semantic digest before lookup and recovery; retain complete candidate, deadline, source and model checks."
+    },
+    "cell_inference.rs": {
+      "hunks": 2,
+      "resolution": "Keep current durable admission -> bind -> execution order and canonical recovery digest. Extend existing inference/readback hook traits with default Sparse kernel parameter; no omitted binding or repeated dispatch."
+    },
+    "cell_journal.rs": {
+      "hunks": 6,
+      "resolution": "Retain all current generation, witness, MEM, split, capacity and recovery state. Add private typed BASIC/SPARSE replay dispatch rather than casting state or replacing current advanced profiles."
+    },
+    "cell_journal_codec.rs": {
+      "hunks": 2,
+      "resolution": "Retain current shared stricter transition validator for append and replay; make it typed. Do not reintroduce donor weaker duplicate inline validation."
+    },
+    "cell_owner.rs": {
+      "hunks": 3,
+      "resolution": "Make partitions and snapshots typed while retaining every current Active/Dormant/Retired lifecycle and pending/receipt/CAS check; split methods remain Sparse-only."
+    },
+    "lib.rs": {
+      "hunks": 2,
+      "resolution": "Union typed-kernel modules/exports with every current MEM/split module, public surface and test registration."
+    }
+  },
+  "total_conflict_hunks": 17,
+  "ordinary_base_to_donor_paths": [
+    "codex-rs/hepta-neuron/src/cell.rs",
+    "codex-rs/hepta-neuron/src/cell_binding.rs",
+    "codex-rs/hepta-neuron/src/cell_inference.rs",
+    "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_kernel.rs",
+    "codex-rs/hepta-neuron/src/cell_kernel_compat_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_owner.rs",
+    "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_types.rs",
+    "codex-rs/hepta-neuron/src/lib.rs",
+    "codex-rs/hepta-neuron/src/runtime_types.rs",
+    "codex-rs/hepta-neuron/src/temporal_trace.rs",
+    "codex-rs/hepta-neuron/src/temporal_trace_tests.rs",
+    "research/cell_system_audit_20261222/typed_owner_v1/01_default_sparse_kernel_contract.patch",
+    "research/cell_system_audit_20261222/typed_owner_v1/02_temporal_trace_kernel.patch",
+    "research/cell_system_audit_20261222/typed_owner_v1/03_temporal_owner_recovery_tests.patch",
+    "research/cell_system_audit_20261222/typed_owner_v1/OWNER_KERNEL_HANDOFF.md",
+    "research/cell_system_audit_20261222/typed_owner_v1/formatted_manifest.json",
+    "research/cell_system_audit_20261222/typed_owner_v1/sparse_baseline_f3f73e2.json",
+    "research/cell_system_audit_20261222/typed_owner_v1/stage_manifest.json",
+    "research/cell_system_audit_20261222/typed_owner_v1/validation_ledger.json"
+  ],
+  "ordinary_base_to_donor_rust_paths": [
+    "codex-rs/hepta-neuron/src/cell.rs",
+    "codex-rs/hepta-neuron/src/cell_binding.rs",
+    "codex-rs/hepta-neuron/src/cell_inference.rs",
+    "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_kernel.rs",
+    "codex-rs/hepta-neuron/src/cell_kernel_compat_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_owner.rs",
+    "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_types.rs",
+    "codex-rs/hepta-neuron/src/lib.rs",
+    "codex-rs/hepta-neuron/src/runtime_types.rs",
+    "codex-rs/hepta-neuron/src/temporal_trace.rs",
+    "codex-rs/hepta-neuron/src/temporal_trace_tests.rs"
+  ],
+  "composition_only_paths": [
+    "codex-rs/hepta-neuron/src/cell_journal_profile.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_transition.rs",
+    "codex-rs/hepta-neuron/src/cell_mem_journal.rs",
+    "codex-rs/hepta-neuron/src/cell_split_profile.rs",
+    "codex-rs/hepta-neuron/src/inference_control.rs",
+    "codex-rs/hepta-neuron/src/feature_control.rs",
+    "codex-rs/hepta-neuron/src/cell_typed_composition_tests.rs"
+  ],
+  "donor_test_preservation": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs",
+      "test": "typed_trace_cold_reopen_replays_without_model_and_next_encoder_consumes_state",
+      "unchanged_donor_test_and_following_helper_region_sha256": "d53a5dbbb1cfe8aca3afa5516de99691732e101a20a09080b101e70f283f6689"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs",
+      "test": "pending_temporal_admission_recovers_original_output_then_abstains_after_deadline",
+      "unchanged_donor_test_and_following_helper_region_sha256": "f3e876946183000b1bb75a0f31f1e8f09efc98c48eb0e9af9ffdbad2d91b7eda"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs",
+      "test": "temporal_reopen_rejects_sparse_kernel_and_changed_time_width_or_head_without_writes",
+      "unchanged_donor_test_and_following_helper_region_sha256": "be4a44633898134cb488eff4b9a6ce1ac7f713d51b42df4f68cd6985214d400f"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs",
+      "test": "temporal_clock_rollback_or_mismatched_model_binding_rejects_before_encoding_and_dispatch",
+      "unchanged_donor_test_and_following_helper_region_sha256": "97fa4803dd8712250cb8ebbd44f4b1a220b237e56cffddf5025a252e807588c2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_kernel_compat_tests.rs",
+      "test": "default_sparse_owner_preserves_frozen_journal_bytes",
+      "unchanged_donor_test_and_following_helper_region_sha256": "1573b015531476d6b04983df0a2dbb4e4b842823643af9848bda4d1fe17b3cc2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_kernel_compat_tests.rs",
+      "test": "original_sparse_journal_recovers_without_model_dispatch",
+      "unchanged_donor_test_and_following_helper_region_sha256": "d0d03cc455ed69bc68d8df929412e237fe11f1ceed22c9fe6cb1334a84b029cd"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_tests.rs",
+      "test": "elapsed_time_changes_retention_and_extreme_intervals_stay_bounded",
+      "unchanged_donor_test_and_following_helper_region_sha256": "cf37e24806d5973bd07d39f0d0b5f7b4983da7ae809faa4d9dd4d31ea26757e9"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_tests.rs",
+      "test": "lineage_config_clock_and_corrupt_state_cannot_be_reused",
+      "unchanged_donor_test_and_following_helper_region_sha256": "50f69e031222a1c2e1cb8b220ed59e32869dc3a14e4dabe83b7477810352b8df"
+    }
+  ],
+  "new_registered_composition_tests": [
+    "typed_temporal_control_recovery_uses_original_binding_and_durable_receipt",
+    "typed_temporal_binding_refusal_preserves_pending_without_dispatch_or_read",
+    "typed_temporal_transition_rejects_invalid_receipt_before_append",
+    "typed_temporal_current_fences_recovery_repair_and_live_readback"
+  ],
+  "static_checks": {
+    "git_diff_check": "Rust and audit scope passed; full cached diff reports unchanged incoming patch whitespace (details below)",
+    "all_conflict_markers_removed": true,
+    "all_eight_donor_test_bodies_and_following_helpers": "byte-for-byte preserved",
+    "original_current_test_bodies": "unchanged; original cell_journal_tests.rs receives registrations only",
+    "unsafe_added": false,
+    "other_crates_modified": false,
+    "dependencies_modified": false,
+    "research_patches_reapplied": false,
+    "full_cached_diff_check": {
+      "exit_code": 2,
+      "trailing_whitespace": 68,
+      "blank_eof": 1,
+      "scope": "unchanged historical research patch context records; all eight research files are byte-identical to incoming"
+    },
+    "historical_research_records_byte_identical_to_donor": [
+      "research/cell_system_audit_20261222/typed_owner_v1/01_default_sparse_kernel_contract.patch",
+      "research/cell_system_audit_20261222/typed_owner_v1/02_temporal_trace_kernel.patch",
+      "research/cell_system_audit_20261222/typed_owner_v1/03_temporal_owner_recovery_tests.patch",
+      "research/cell_system_audit_20261222/typed_owner_v1/OWNER_KERNEL_HANDOFF.md",
+      "research/cell_system_audit_20261222/typed_owner_v1/formatted_manifest.json",
+      "research/cell_system_audit_20261222/typed_owner_v1/sparse_baseline_f3f73e2.json",
+      "research/cell_system_audit_20261222/typed_owner_v1/stage_manifest.json",
+      "research/cell_system_audit_20261222/typed_owner_v1/validation_ledger.json"
+    ]
+  },
+  "local_commands": [
+    {
+      "command": "just test -p codex-hepta-neuron",
+      "exit_code": 127,
+      "error": "just: command not found"
+    },
+    {
+      "command": "just fix -p codex-hepta-neuron",
+      "exit_code": 127,
+      "error": "just: command not found"
+    },
+    {
+      "command": "just fmt",
+      "exit_code": 127,
+      "error": "just: command not found"
+    }
+  ],
+  "native_validation": "PENDING; no Rust compiler or just in cloud. Donor historical 330 tests are not a result for this merged tree.",
+  "required_native_scope": [
+    "just test -p codex-hepta-neuron",
+    "just test -p codex-hepta-agentd (default Sparse control callers and typed Cell pipeline)",
+    "just fix -p codex-hepta-neuron",
+    "just fmt"
+  ],
+  "remaining_boundaries": [
+    "Merged tree native compilation, current tests, eight donor regressions and four new composition regressions remain unexecuted here.",
+    "Temporal production startup provider, runtime qualification/calibration and publication admission are not established by these test fixtures.",
+    "Sparse/MEM, split, history export and physical original-owner observer remain explicit Sparse surfaces; no heterogeneous Temporal profile is claimed."
+  ],
+  "protected_refs": "No remote/main/HIA ref or root integration worktree changes."
+}

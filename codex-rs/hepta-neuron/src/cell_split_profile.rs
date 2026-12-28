@@ -248,6 +248,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             max_records,
             Some(descriptor),
             /*current*/ None,
+            super::profile::Profile::SPARSE,
         )
     }
 }
