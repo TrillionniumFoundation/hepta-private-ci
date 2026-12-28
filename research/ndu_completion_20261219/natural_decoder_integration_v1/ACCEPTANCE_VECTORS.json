@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.natural-decoder.acceptance-vectors.v1",
+  "status": "proposal only; no tests or models executed",
+  "completion_join": {
+    "source": "decoder_completion_join_v1_tests.rs",
+    "cases": [
+      "joins_named_outputs_in_mp1_order_from_permuted_observations",
+      "rejects_missing_completion_without_manufacturing_an_output",
+      "rejects_duplicate_modality_even_with_four_returned_records",
+      "rejects_stale_session_and_pending_version",
+      "rejects_changed_complete_state_or_request",
+      "rejects_changed_conditioning_tensor_binding",
+      "rejects_changed_model_runtime_and_conditioning_adapter",
+      "rejects_failed_cancelled_indeterminate_and_unobserved_terminality",
+      "rejects_invalid_utf8_even_with_matching_digest",
+      "rejects_wrong_pcm_sample_count_even_with_matching_digest",
+      "rejects_wrong_modality_layout_and_zero_video_rate",
+      "rejects_output_bytes_that_disagree_with_returned_digest",
+      "enforces_per_modality_and_total_byte_limits",
+      "rejects_zero_identities_and_noncanonical_plan_order",
+      "failure_leaves_caller_plan_and_observation_bytes_unchanged",
+      "hosted_identity_does_not_fabricate_unobservable_weights",
+      "rejects_refinement_pending_as_four_output_completion"
+    ],
+    "fixture_kind": "synthetic",
+    "fixture_bytes": {
+      "text": 2,
+      "audio": 4,
+      "image": 3,
+      "video": 6,
+      "total": 15
+    },
+    "observed_results": null
+  },
+  "encoder_layout_proposals": [
+    {
+      "id": "named-order",
+      "input": "same named text/image/audio/video tensors supplied in E64 order",
+      "expectation": "Explicit name mapping yields MP1 text/audio/image/video; no positional swap"
+    },
+    {
+      "id": "duplicate-or-missing-name",
+      "input": "one duplicate modality or an unregistered omission",
+      "expectation": "Reject before any model; an admitted missing modality uses the original missing-mask semantics only"
+    },
+    {
+      "id": "nonfinite-f32",
+      "input": "NaN and +/-Inf bit patterns in a proposed raw F32 tensor",
+      "expectation": "Original registered conversion-domain rejection, not replacement with zeros"
+    },
+    {
+      "id": "wrong-shape-or-endian",
+      "input": "same byte count with wrong dtype, endian, rank, tensor name or layout version",
+      "expectation": "Reject manifest mismatch before conversion"
+    },
+    {
+      "id": "dense-cap",
+      "input": "768x768 projector weights",
+      "expectation": "Reject at unchanged 262144-weight limit"
+    },
+    {
+      "id": "legacy-512-boundary",
+      "input": "four 128-dimensional projections plus four mask words",
+      "expectation": "516 is valid only for a consumer that actually admits it; old 512-feature API rejects"
+    },
+    {
+      "id": "dimension-only-512",
+      "input": "four 127-dimensional projections plus four masks",
+      "expectation": "512 is a dimension possibility; no learned-projection success until actual weights/provenance are supplied"
+    },
+    {
+      "id": "state-identity",
+      "input": "same latent bytes with changed remaining budget, deadline, refine counts, phase or model/target version",
+      "expectation": "Different complete state identity; no stale completion reuse"
+    },
+    {
+      "id": "raw-normalization",
+      "input": "raw E64 tensor outside a proposed scale-1 domain",
+      "expectation": "Reject domain mismatch; unit-normalized tensor is a different explicit source, not silent renormalization"
+    }
+  ],
+  "natural_proposals": [
+    {
+      "id": "finite-joint-completion",
+      "input": "One frozen authorized context and its named modality inputs under a chosen finite task",
+      "expectation": "Actual four typed outputs from registered decoders with complete original and canonical artifacts; all terminal observations correspond to the same request/state",
+      "actual": null
+    },
+    {
+      "id": "real-failure-prefix",
+      "input": "A genuine bounded failure/cancellation/unknown return in that task, if it naturally occurs",
+      "expectation": "Retain prefix and original identity, no substituted output/no automatic retry; do not manufacture a failure by invoking extra models",
+      "actual": null
+    },
+    {
+      "id": "conditioning-change",
+      "input": "Two predeclared public states differing in one allowed observation, only if included in a later approved finite experiment",
+      "expectation": "Record selected conditioning and actual outputs; no predicted expected semantic values used as model output",
+      "actual": null
+    }
+  ],
+  "claims_excluded": [
+    "synthetic tests prove natural quality",
+    "API source implies live availability",
+    "fixed model aliases imply server weight identity",
+    "layout passing implies NDU/risk improvement",
+    "generation time measured here equals old nominal service unit"
+  ],
+  "actual_calls": {
+    "encoder": 0,
+    "decoder": 0,
+    "training": 0,
+    "compilation": 0,
+    "tests": 0
+  }
+}
