@@ -1,0 +1,284 @@
+{
+  "schema": "codex.hia.prompt-local-shadow-encoding-buffer-contract.v1",
+  "module": "prompt_local_shadow_encoding",
+  "source_bytes": 57418,
+  "source_sha256": "e39578c70050bd751ae724d15044a6ab2abc5825db3e64f1864355b81d6b076b",
+  "semantic_reference_revision": "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4",
+  "semantic_reference_tree": "17bea794b8fe9e3c3551036877563f9312558910",
+  "original_source_manifest": "hia/oracles/prompt_local_shadow_encoding/manifest.json",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "buffer_capacity": 1048576,
+  "workspace_bytes": 0,
+  "request": {
+    "header_bytes": 64,
+    "header_words": [
+      "schema=1",
+      "operation=0..8",
+      "total:u64",
+      "cursor:u64",
+      "count=0..1024",
+      "row_width:u64",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "integer_encoding": "little-endian u64 slots; signed i64 values retain their full two's-complement bits",
+    "stream_shape": "cursor <= total and count <= total-cursor; all fixed prefixes have cursor=count=width=0; footer has cursor=total and count=width=0",
+    "identifier": {
+      "bytes": 136,
+      "length_offset": 0,
+      "data_offset": 8,
+      "maximum_length": 128,
+      "padding": "zero through the end of the 128-byte payload",
+      "domain": "The original StableId domain: 1..128 ASCII bytes in A-Z, a-z, 0-9, '.', '_', '-', ':'."
+    },
+    "maximum_source_bytes": 516160
+  },
+  "operations": [
+    {
+      "op": 0,
+      "name": "candidate-prefix",
+      "source_bytes": 272,
+      "fields": {
+        "total_candidate_count": {
+          "offset": 64,
+          "type": "u32 in u64 slot"
+        },
+        "baseline_arm_id": {
+          "offset": 72,
+          "type": "StableId"
+        },
+        "baseline_registry_digest": {
+          "offset": 208,
+          "bytes": 32
+        },
+        "baseline_support_digest": {
+          "offset": 240,
+          "bytes": 32
+        }
+      },
+      "total": "factor_candidates.len",
+      "domain": "hepta.prompt-optimizer.local-shadow-candidates.v2"
+    },
+    {
+      "op": 1,
+      "name": "candidate-rows",
+      "row_width": 504,
+      "fields": {
+        "candidate_id": {
+          "offset": 0,
+          "type": "StableId"
+        },
+        "factor_id": {
+          "offset": 136,
+          "type": "StableId"
+        },
+        "realization_id": {
+          "offset": 272,
+          "type": "StableId"
+        },
+        "admitted": {
+          "offset": 408,
+          "type": "u64 bool"
+        },
+        "legal": {
+          "offset": 416,
+          "type": "u64 bool"
+        },
+        "expected_gain": {
+          "offset": 424,
+          "type": "i64 bits"
+        },
+        "token_cost": {
+          "offset": 432,
+          "type": "u64"
+        },
+        "registry_digest": {
+          "offset": 440,
+          "bytes": 32
+        },
+        "support_digest": {
+          "offset": 472,
+          "bytes": 32
+        }
+      }
+    },
+    {
+      "op": 2,
+      "name": "interaction-prefix",
+      "source_bytes": 64,
+      "total": "pair_interactions.len",
+      "domain": "hepta.prompt-optimizer.local-shadow-interactions.v2"
+    },
+    {
+      "op": 3,
+      "name": "interaction-rows",
+      "row_width": 312,
+      "fields": {
+        "left_candidate_id": {
+          "offset": 0,
+          "type": "StableId"
+        },
+        "right_candidate_id": {
+          "offset": 136,
+          "type": "StableId"
+        },
+        "interaction_gain": {
+          "offset": 272,
+          "type": "i64 bits"
+        },
+        "support_digest": {
+          "offset": 280,
+          "bytes": 32
+        }
+      }
+    },
+    {
+      "op": 4,
+      "name": "constraint-prefix",
+      "source_bytes": 64,
+      "total": "hard_constraints.len",
+      "domain": "hepta.prompt-optimizer.local-shadow-hard-constraints.v2"
+    },
+    {
+      "op": 5,
+      "name": "constraint-rows",
+      "row_width": 312,
+      "fields": {
+        "constraint_tag": {
+          "offset": 0,
+          "type": "u64: Conflict=0, Requires=1"
+        },
+        "left_id": {
+          "offset": 8,
+          "type": "StableId"
+        },
+        "right_id": {
+          "offset": 144,
+          "type": "StableId"
+        },
+        "support_digest": {
+          "offset": 280,
+          "bytes": 32
+        }
+      }
+    },
+    {
+      "op": 6,
+      "name": "proposal-prefix",
+      "source_bytes": 552,
+      "total": "selections.len",
+      "domain": "hepta.prompt-optimizer.local-shadow-proposal.v2",
+      "fields": {
+        "decision_id": {
+          "offset": 64,
+          "type": "StableId"
+        },
+        "objective_digest": {
+          "offset": 200,
+          "bytes": 32
+        },
+        "state_digest": {
+          "offset": 232,
+          "bytes": 32
+        },
+        "registry_digest": {
+          "offset": 264,
+          "bytes": 32
+        },
+        "token_budget": {
+          "offset": 296,
+          "type": "u64"
+        },
+        "maximum_selected_factors": {
+          "offset": 304,
+          "type": "usize saturated to u64"
+        },
+        "baseline_arm_id": {
+          "offset": 312,
+          "type": "StableId"
+        },
+        "total_candidate_count": {
+          "offset": 448,
+          "type": "u32 in u64 slot"
+        },
+        "candidate_input_digest": {
+          "offset": 456,
+          "bytes": 32
+        },
+        "interaction_graph_digest": {
+          "offset": 488,
+          "bytes": 32
+        },
+        "hard_constraint_digest": {
+          "offset": 520,
+          "bytes": 32
+        }
+      }
+    },
+    {
+      "op": 7,
+      "name": "selection-rows",
+      "row_width": 272,
+      "fields": {
+        "candidate_id": {
+          "offset": 0,
+          "type": "StableId"
+        },
+        "factor_id": {
+          "offset": 136,
+          "type": "StableId"
+        }
+      }
+    },
+    {
+      "op": 8,
+      "name": "proposal-footer",
+      "source_bytes": 88,
+      "fields": {
+        "total_token_cost": {
+          "offset": 64,
+          "type": "u64"
+        },
+        "unspent_token_budget": {
+          "offset": 72,
+          "type": "u64"
+        },
+        "total_caller_supplied_gain": {
+          "offset": 80,
+          "type": "i64 bits"
+        }
+      }
+    }
+  ],
+  "reply": {
+    "header_bytes": 64,
+    "header_words": [
+      "schema=1",
+      "operation",
+      "source_bytes",
+      "canonical_payload_bytes",
+      "total",
+      "cursor",
+      "cursor+count",
+      "reserved=0"
+    ],
+    "echo_offset": 64,
+    "echo": "Every request byte, including typed fields not hashed by a given original helper",
+    "payload_offset": "64+source_bytes",
+    "maximum_reply_bytes": 1006720,
+    "tail": "All bytes after the returned count are unchanged."
+  },
+  "canonical_encoding": "The exact original four digest helpers: domain without NUL; StableId as big-endian u32 byte length followed by its unpadded bytes; counts saturating at u32::MAX; integer fields big-endian; booleans and enum/scope/method/disclosure/authority tags one byte; digest arrays unchanged. Every supplied row is retained in original order, including empty and duplicate lists.",
+  "returns": {
+    "invalid": 4294967295,
+    "short": 4294967294,
+    "written": "64+source_bytes+canonical_payload_bytes",
+    "precedence": "Validate header extent, per-buffer bounds, empty workspace, schema, operation, stream range, reserved fields, operation extent/width, every identifier, bool/tag and u32 field before output capacity. Invalid and short returns do not write output."
+  },
+  "streaming_scope": "At most 1024 rows per call is a transport batch size. It imposes no new total-row limit on the original private digest helpers. The total and cursor retain full u64 width. The original public LocalShadow input validation remains at its caller.",
+  "host_scope": "Typed Rust creates bounded transport frames and independently checks every canonical field against original typed values, full header, retained request echo, input immutability, exact payload end and untouched tail before feeding admitted HIA payload to the original Digest32Builder. No Rust canonical encoder fallback.",
+  "caller_scope": "The original four local_shadow_digest helpers used by propose_local_shadow_batch. The existing Intelligence lane_f_shadow_vertical is the demonstrated public caller. This module does not add an Agentd runtime route or grant authority.",
+  "historical_qualification_transferred": false,
+  "whole_owner_migrated": false,
+  "whole_product_qualified": false
+}
