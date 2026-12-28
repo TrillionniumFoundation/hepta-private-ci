@@ -76,7 +76,7 @@ block short_output()
   short_code:u32 = const() {"value":4294967294}
   ret(short_code)
 end
-fn check_operation(source:readbuf,operation:u64,total:u64,cursor:u64) -> (bool) effects(read,trap) entry(entry)
+fn check_operation(p0_source:readbuf,p0_operation:u64,p0_total:u64,p0_cursor:u64) -> (bool) effects(read,trap) entry(entry)
 block entry(p0_source:readbuf,p0_operation:u64,p0_total:u64,p0_cursor:u64)
   c0:u64 = const() {"value":0}
   match0:bool = compare.eq(p0_operation,c0)
@@ -139,7 +139,7 @@ block run8(r8_source:readbuf,r8_operation:u64,r8_total:u64,r8_cursor:u64)
   result8:bool = call(r8_source,r8_total,r8_cursor) {"function":"check_8"}
   ret(result8)
 end
-fn encode_operation(source:readbuf,output:mutbuf,position:usize,write:bool,operation:u64) -> (usize) effects(read,write,trap) entry(entry)
+fn encode_operation(p0_source:readbuf,p0_output:mutbuf,p0_position:usize,p0_write:bool,p0_operation:u64) -> (usize) effects(read,write,trap) entry(entry)
 block entry(p0_source:readbuf,p0_output:mutbuf,p0_position:usize,p0_write:bool,p0_operation:u64)
   c0:u64 = const() {"value":0}
   match0:bool = compare.eq(p0_operation,c0)
