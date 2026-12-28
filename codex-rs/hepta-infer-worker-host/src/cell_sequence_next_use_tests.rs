@@ -344,3 +344,6 @@ async fn same_run_stale_preparation_cannot_dispatch_after_another_operation_comm
     );
     Ok(())
 }
+
+#[path = "cell_sequence_run_host_tests.rs"]
+mod installed_run;

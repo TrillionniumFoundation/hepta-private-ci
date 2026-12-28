@@ -379,10 +379,51 @@ fn fixture() -> Fixture {
     fixture_with_owners(owner_bindings())
 }
 
+/// Reuse owner input shapes only; this does not prepare or admit a product run.
+pub(crate) fn unprepared_invocation_fixture() -> crate::AgentdIntelligenceInvocationV1 {
+    let fixture = fixture();
+    crate::AgentdIntelligenceInvocationV1 {
+        request: fixture.request,
+        inputs: fixture.inputs,
+        intuition_product: None,
+    }
+}
+
+struct ObjectiveFixture {
+    profile: ObjectiveAdmissionProfileV1,
+    envelope: ObjectiveSourceEnvelopeV1,
+    objective_context: ObjectiveAdmissionContextV1,
+    run_id: StableId,
+    authority_epoch: u64,
+    body_generation: u64,
+}
+
 fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let profile = objective_profile();
     let envelope = objective_envelope();
     let objective_context = objective_context(&profile, &envelope);
+    fixture_for_objective(
+        owners,
+        ObjectiveFixture {
+            profile,
+            envelope,
+            objective_context,
+            run_id: id("run:agentd-intelligence"),
+            authority_epoch: 11,
+            body_generation: 7,
+        },
+    )
+}
+
+fn fixture_for_objective(owners: Vec<OwnerBindingV1>, binding: ObjectiveFixture) -> Fixture {
+    let ObjectiveFixture {
+        profile,
+        envelope,
+        objective_context,
+        run_id,
+        authority_epoch,
+        body_generation,
+    } = binding;
     let objective = admit_and_compile_objective_v1(&envelope, &profile, &objective_context)
         .expect("objective admission")
         .compile_result
@@ -402,12 +443,12 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     };
     let mut utility_contributions = ContributionSet {
         objective_digest,
-        generation: generation(7),
+        generation: generation(body_generation),
         contributions: vec![UtilityContribution {
             candidate_id: id("action.read"),
             organ_id: id("planner"),
             objective_digest,
-            generation: generation(7),
+            generation: generation(body_generation),
             feasibility: FeasibilityPosture::Feasible,
             utility: vec![AxisValue {
                 axis: id("quality.ratio"),
@@ -462,7 +503,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let neural_config = SparseConfig {
         model_digest,
         normalization_digest: digest("normalization"),
-        generation: generation(7),
+        generation: generation(body_generation),
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q24 / 2,
@@ -525,12 +566,12 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let policy_digest = digest("intuition-policy");
     let objective_class_digest = digest("objective-class");
     let intuition_request = CalibratedDecisionRequestV1 {
-        decision_id: id("run:agentd-intelligence"),
+        decision_id: run_id.clone(),
         objective_digest,
         objective_class_digest,
         state_digest: neural_receipt.checkpoint_after,
         policy_digest,
-        policy_generation: 7,
+        policy_generation: body_generation,
         sequence: 1,
         minimum_confidence: probability(ProbabilityQ32::ONE.raw() / 2),
         maximum_ece_ppm: 50_000,
@@ -551,7 +592,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
             artifact_digest: digest("calibration-artifact"),
             policy_digest,
             objective_class_digest,
-            generation: 7,
+            generation: body_generation,
             valid_from_sequence: 1,
             expires_after_sequence: 10,
             measured_ece_ppm: 1_000,
@@ -562,7 +603,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
             policy_digest,
             detector_digest: digest("ood-detector"),
             support_digest: digest("ood-support"),
-            generation: 7,
+            generation: body_generation,
             valid_from_sequence: 1,
             expires_after_sequence: 10,
             maximum_in_domain_score: probability(ProbabilityQ32::ONE.raw() / 4),
@@ -574,8 +615,8 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
 
     let snapshot = CanonicalIntelligenceSnapshotV1::admit(CanonicalSnapshotRequestV1 {
         objective_digest,
-        authority_epoch: 11,
-        body_generation: generation(7),
+        authority_epoch,
+        body_generation: generation(body_generation),
         configuration_digest: digest("agentd-intelligence-config"),
         revocation_frontier_digest: digest("revocation-frontier"),
         owner_bindings: owners.clone(),
@@ -617,7 +658,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
 
     Fixture {
         request: CanonicalIntelligenceRunRequestV1 {
-            run_id: id("run:agentd-intelligence"),
+            run_id,
             snapshot,
             legal_candidates: LegalActionCandidateSetRequestV1 {
                 candidate_set_id: id("candidate-set.agentd"),
@@ -1087,10 +1128,32 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
         .expect("registered seven-owner runner")
         .with_evaluation_trust(evaluation_trust)
         .expect("activated independent evaluator trust");
+    // The original synthetic record has an expired deadline. Exercise the
+    // actual runner before any owner work, without installing a provider.
+    let expired = self::fixture();
+    assert!(matches!(
+        runner
+            .prepare_for_run_start(&record, expired.request, expired.inputs)
+            .await,
+        Err(AgentdIntelligenceProductError::TimedOut)
+    ));
+    assert_eq!(
+        runner.worker_slots.available_permits(),
+        MAX_CANONICAL_OWNER_WORKERS
+    );
+    let deadline_ms = wall_clock_ms().expect("clock") + 5_000;
+    record.admission.deadline_unix_micros = deadline_ms * 1_000;
+    record.authentication.expires_at_ms = deadline_ms;
+    let budget = AgentdInvocationBudgetV1::reserve_published(&runner, &record)
+        .expect("original invocation budget");
+    let held = std::sync::Arc::clone(&runner.worker_slots)
+        .try_acquire_many_owned(3)
+        .expect("occupy the other slots through both actual owner phases");
     let outcome = runner
-        .prepare_for_run_start(&record, invocation.request, invocation.inputs)
+        .prepare_published_for_run_start(&record, invocation.request, invocation.inputs, budget)
         .await
         .expect("owner preparation");
+    drop(held);
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
         panic!("expected ready fixture");
     };
@@ -1098,4 +1161,25 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     assert_eq!(prepared.context_attachment().generation, running);
     assert_eq!(prepared.run_snapshot().fence_digest, fence);
     assert_eq!(prepared.context_attachment().fence_digest, fence);
+    assert_eq!(
+        (
+            prepared.run_snapshot().deadline_ms,
+            prepared.context_attachment().deadline_ms
+        ),
+        (deadline_ms, deadline_ms)
+    );
+    prepared
+        .require_live_budget()
+        .expect("the actual seven-owner result is current");
+    let mut exhausted = prepared;
+    exhausted.preparation_deadline = tokio::time::Instant::now();
+    assert!(matches!(
+        exhausted.require_live_budget(),
+        Err(AgentdIntelligenceProductError::TimedOut)
+    ));
 }
+
+#[path = "intelligence_published_fixture_tests.rs"]
+mod published_fixture;
+pub(crate) use published_fixture::PreparedPublishedFixture;
+pub(crate) use published_fixture::prepare_published_fixture;

@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.combined-r2-gates.v1",
+  "source": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+  "manifest_sha256": "4a2817d82c4777f5687dbcf72ee091eb7cad85e1ea14ce70481f02a554f2a5aa",
+  "results": [
+    {
+      "name": "cli-build",
+      "command": [
+        "cargo",
+        "build",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "--locked",
+        "--profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source/codex-rs",
+      "started_utc": "2026-12-28T00:27:26.736022+00:00",
+      "completed_utc": "2026-12-28T00:34:15.367806+00:00",
+      "seconds": 408.63180108112283,
+      "exit_code": 0,
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/gates-v1/cli-build.log",
+      "log_sha256": "62d23fc0a6cc916e868d1f49e500ec5dc094e5181a805ca545934d09bf7f1762"
+    },
+    {
+      "name": "cli-version",
+      "command": [
+        "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source/codex-rs/target/dev-small/codex",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T00:34:15.372516+00:00",
+      "completed_utc": "2026-12-28T00:34:15.388606+00:00",
+      "seconds": 0.0160998550709337,
+      "exit_code": 0,
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/gates-v1/cli-version.log",
+      "log_sha256": "5c06f4be7088512016e75c73bb8796106cc25338dbd0e3c5e0a2219d04376352"
+    },
+    {
+      "name": "agentd-test",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--retries",
+        "0",
+        "--cargo-profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T00:34:15.390394+00:00",
+      "completed_utc": "2026-12-28T00:39:32.936624+00:00",
+      "seconds": 317.5462516450789,
+      "exit_code": 0,
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/gates-v1/agentd-test.log",
+      "log_sha256": "57746d5d93b40e4c9f3f47a37ec49499d49b1dff6f4b7a716f9945827ed9b939"
+    },
+    {
+      "name": "agentd-legacy-owner-test",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--retries",
+        "0",
+        "--cargo-profile",
+        "dev-small",
+        "--features",
+        "qualification-legacy-learning-write",
+        "-E",
+        "test(real_owner_product_path_records_decision_outcome_and_reopens)"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T00:45:07.877235+00:00",
+      "completed_utc": "2026-12-28T00:46:30.568696+00:00",
+      "seconds": 82.69146334100515,
+      "exit_code": 0,
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/gates-v1/agentd-legacy-owner-test.log",
+      "log_sha256": "5db54f8dfdb42c18e6aba0b56baca9ee1a9d6a31afc06a49917013d963f7135f"
+    },
+    {
+      "name": "worker-test",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--retries",
+        "0",
+        "--cargo-profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T00:46:30.575477+00:00",
+      "completed_utc": "2026-12-28T00:47:14.341088+00:00",
+      "seconds": 43.76562445098534,
+      "exit_code": 0,
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/gates-v1/worker-test.log",
+      "log_sha256": "e8c55206e69b4aca47312318ed9e8347027528d2be59b6708e3bc29a37c0525e"
+    },
+    {
+      "name": "agentd-fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T00:47:14.347377+00:00",
+      "completed_utc": "2026-12-28T00:50:18.664296+00:00",
+      "seconds": 184.31694423500448,
+      "exit_code": 0,
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/gates-v1/agentd-fix.log",
+      "log_sha256": "2e743cb06ce147b3fb5c8b5f00110d269ab86808cbe9af835cafaef71944dce4"
+    },
+    {
+      "name": "worker-fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T00:50:18.664985+00:00",
+      "completed_utc": "2026-12-28T00:50:31.141255+00:00",
+      "seconds": 12.476288696052507,
+      "exit_code": 0,
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/gates-v1/worker-fix.log",
+      "log_sha256": "5bf2ead971ae2a4e8f63f3a1e52e2eb625a87b787f63475b69694cdfd2f3be50"
+    },
+    {
+      "name": "format",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T00:50:31.141664+00:00",
+      "completed_utc": "2026-12-28T00:50:31.827916+00:00",
+      "seconds": 0.6862689459230751,
+      "exit_code": 0,
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/gates-v1/format.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T00:50:31.828304+00:00",
+      "completed_utc": "2026-12-28T00:50:31.838329+00:00",
+      "seconds": 0.010028151096776128,
+      "exit_code": 0,
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/gates-v1/diff-check.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

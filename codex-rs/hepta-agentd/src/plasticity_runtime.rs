@@ -31,8 +31,10 @@ use crate::AgentdTopologyHostErrorV1;
 use crate::AgentdTopologyWriterV1;
 use crate::PlasticityOwnerEvidencePolicyV1;
 use crate::PlasticityOwnerEvidenceResolverV1;
-use crate::propose_agentd_plasticity_v1;
 use crate::propose_agentd_topology_plasticity_v1;
+
+#[path = "plasticity_runtime_currentness.rs"]
+mod currentness;
 
 const MAX_PLASTICITY_RUNTIME_QUEUE: usize = 64;
 
@@ -76,8 +78,9 @@ pub struct PlasticityRuntimeHandleV1 {
 impl PlasticityRuntimeHandleV1 {
     /// Submit a parameter proposal. The legacy `now` argument is retained for
     /// source compatibility and is not an admission clock. The daemon samples
-    /// its Unix-millisecond clock after dequeue and readiness; authenticated
-    /// event times and learning windows stay in `request`.
+    /// its Unix-millisecond clock after dequeue and readiness, then rechecks
+    /// time and readiness after owner resolution. Authenticated event times
+    /// and learning windows stay in `request`.
     pub async fn propose_parameter(
         &self,
         request: ParameterPlasticityProductRequestV1,
@@ -342,8 +345,9 @@ impl PlasticityRuntimeOwnerV1 {
             let ready = state.plasticity_admission_ready()?;
             // This is current admission time, not a replacement for any event
             // time inside the request. Dequeue and readiness precede sampling.
-            // Resolver locks and synchronous proposal I/O still follow; this
-            // does not make the complete cross-owner transaction time-atomic.
+            // Parameter resolution may wait for independent owner locks. That
+            // path rechecks readiness and every observed receipt window using
+            // another host sample before product authentication and writes.
             let admission_time = if ready {
                 clock.sample()
             } else {
@@ -358,18 +362,8 @@ impl PlasticityRuntimeOwnerV1 {
                             continue;
                         }
                     };
-                    let result = propose_agentd_plasticity_v1(
-                        *request,
-                        &self.artifacts,
-                        &self.ledger,
-                        self.owner_evidence_resolver.as_ref(),
-                        &self.owner_evidence_policy,
-                        &self.verifier,
-                        &mut self.parameter_writer,
-                        &mut self.parameter_anchor_store,
-                        now,
-                    )
-                    .map_err(PlasticityRuntimeCallErrorV1::Parameter);
+                    let result =
+                        self.propose_parameter_after_resolution(*request, &state, &mut clock, now);
                     let _ = response.send(result);
                 }
                 PlasticityRuntimeCommandV1::Topology { request, response } => {

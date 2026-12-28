@@ -30,6 +30,7 @@ struct ClockFixture {
     owner: Option<PlasticityRuntimeOwnerV1>,
     parameter: ParameterPlasticityProductRequestV1,
     topology: TopologyPlasticityProductRequestV1,
+    ndu: Arc<RwLock<NduProjectionJournalV1>>,
 }
 
 impl ClockFixture {
@@ -98,6 +99,7 @@ impl ClockFixture {
             owner,
             parameter,
             topology,
+            ndu: Arc::clone(&sources.ndu),
         }
     }
 
@@ -388,3 +390,6 @@ async fn unavailable_plasticity_replies_before_sampling_the_clock() {
     assert_eq!(fixture.bytes(), before);
     owner.stop().await;
 }
+
+#[path = "plasticity_runtime_currentness_tests.rs"]
+mod currentness_tests;

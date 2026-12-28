@@ -122,6 +122,10 @@ fn intuition_policy_admission_each_downstream_failure_keeps_the_original_receipt
         AgentdError::GenerationFenced("freshness changed".to_string()),
         AgentdError::Protocol("run start rejected".to_string()),
         AgentdError::Io(std::io::Error::other("context attachment unavailable")),
+        AgentdError::Protocol(format!(
+            "canonical intelligence preparation failed: {}",
+            crate::AgentdIntelligenceProductError::TimedOut
+        )),
     ];
     for source in failures {
         let before = source.to_string();

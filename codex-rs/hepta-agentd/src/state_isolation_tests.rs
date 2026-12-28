@@ -603,6 +603,56 @@ async fn current_durable_run_start_requires_live_owner_trust() {
     assert_eq!(admitted.phase, RunPhase::Admitted);
     assert_eq!(admitted.generation, 2);
 
+    // A still-authenticated, durable record can have an earlier objective
+    // deadline. Reject at the same guard used before canonical owner work.
+    let expired_id = StableId::new("run.durable.expired").expect("run id");
+    let mut expired = journal
+        .get(&run_id)
+        .expect("journal")
+        .expect("first record")
+        .clone();
+    expired.snapshot.run_id = expired_id.clone();
+    expired.authentication.message_id = StableId::new("message:run-start:2").expect("message");
+    expired.authentication.sequence = 2;
+    expired.admission.observed_at_unix_micros =
+        now_ms.checked_sub(1).expect("positive host time") * 1_000;
+    expired.admission.deadline_unix_micros = now_ms * 1_000;
+    let expired_claims = SignedMessageClaims {
+        issuer_id: expired.authentication.issuer_id.clone(),
+        key_epoch: Generation::new(expired.authentication.key_epoch).expect("key epoch"),
+        message_id: expired.authentication.message_id.clone(),
+        subject_id: StableId::new(state.identity.agent_id.as_str()).expect("subject"),
+        scope_digest: expired.authentication.scope_digest,
+        payload_digest: expired.authentication.signed_body_digest,
+        sequence: expired.authentication.sequence,
+        expires_at_ms: expired.authentication.expires_at_ms,
+    };
+    expired.authentication.signature = key.sign(&expired_claims.signing_bytes()).to_bytes();
+    journal
+        .append(journal.head_digest(), expired)
+        .expect("append expired durable record");
+    let expired = journal
+        .get(&expired_id)
+        .expect("journal")
+        .expect("expired record");
+    assert!(matches!(
+        state.require_current_run_start(expired),
+        Err(AgentdError::Invalid(message)) if message == "durable objective deadline has expired"
+    ));
+    assert!(
+        state
+            .start_current_run_start(&journal, &expired_id)
+            .is_err()
+    );
+    assert!(
+        state
+            .runs
+            .lock()
+            .expect("runs")
+            .run(expired_id.as_str())
+            .is_none()
+    );
+
     write_trust(true);
     let second_id = StableId::new("run.durable.revoked").expect("run id");
     let mut second = journal
@@ -611,8 +661,8 @@ async fn current_durable_run_start_requires_live_owner_trust() {
         .expect("first record")
         .clone();
     second.snapshot.run_id = second_id.clone();
-    second.authentication.message_id = StableId::new("message:run-start:2").expect("message");
-    second.authentication.sequence = 2;
+    second.authentication.message_id = StableId::new("message:run-start:3").expect("message");
+    second.authentication.sequence = 3;
     let second_claims = SignedMessageClaims {
         issuer_id: second.authentication.issuer_id.clone(),
         key_epoch: Generation::new(second.authentication.key_epoch).expect("key epoch"),

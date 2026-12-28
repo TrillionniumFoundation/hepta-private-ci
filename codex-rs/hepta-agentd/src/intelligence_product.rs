@@ -39,6 +39,7 @@ use std::error::Error as StdError;
 use std::fmt;
 use std::path::PathBuf;
 use std::str::FromStr;
+#[cfg(test)]
 use std::time::Duration;
 use std::time::Instant;
 use std::time::SystemTime;
@@ -60,7 +61,7 @@ use codex_hepta_intelligence::CanonicalRunOutcomeV1;
 use codex_hepta_intelligence::CanonicalStageV1;
 use codex_hepta_intelligence::CurrentOwnerStateV1;
 use codex_hepta_intelligence::IntelligenceHostEnvelopeV1;
-use codex_hepta_intelligence::prepare_intelligence_run;
+use codex_hepta_intelligence::suspend_after_ndu;
 use codex_hepta_intelligence::validate_current_snapshot;
 use codex_hepta_intelligence_eval::EvaluationRequest;
 use codex_hepta_intuition::CalibratedDecisionRequestV1;
@@ -97,6 +98,7 @@ use ed25519_dalek::Verifier;
 use ed25519_dalek::VerifyingKey;
 use serde::Deserialize;
 use serde::Serialize;
+#[cfg(test)]
 use tokio::time::timeout;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -566,9 +568,19 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     candidate_ids: Vec<StableId>,
     run_snapshot: crate::AgentRunSnapshot,
     context_attachment: crate::AgentContextAttachment,
+    preparation_deadline: tokio::time::Instant,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
+    pub(crate) fn require_live_budget(&self) -> Result<(), AgentdIntelligenceProductError> {
+        if tokio::time::Instant::now() >= self.preparation_deadline
+            || wall_clock_ms()? >= self.run_snapshot.deadline_ms
+        {
+            return Err(AgentdIntelligenceProductError::TimedOut);
+        }
+        Ok(())
+    }
+
     #[must_use]
     pub fn run_snapshot(&self) -> crate::AgentRunSnapshot {
         self.run_snapshot.clone()
@@ -629,6 +641,10 @@ pub struct AgentdIntelligenceProductRunnerV1 {
 
 #[path = "intelligence_product_runner.rs"]
 mod runner;
+
+#[path = "intelligence_invocation_budget.rs"]
+mod invocation_budget;
+pub(crate) use invocation_budget::AgentdInvocationBudgetV1;
 
 fn authority_signing_payload(
     file: &IntelligenceAuthorityFileV1,
@@ -737,6 +753,14 @@ impl StdError for AgentdIntelligenceLedgerError {}
 #[cfg(test)]
 #[path = "intelligence_product_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+pub(crate) use tests::unprepared_invocation_fixture;
+
+#[cfg(test)]
+pub(crate) use tests::PreparedPublishedFixture;
+#[cfg(test)]
+pub(crate) use tests::prepare_published_fixture;
 
 #[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]
