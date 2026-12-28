@@ -25,6 +25,7 @@ impl AuthorityClock for TestClock {
 struct TestFrontier {
     current: Mutex<FinalUseFrontier>,
     unavailable: AtomicBool,
+    compare_and_set_calls: AtomicU64,
 }
 
 impl AuthorityFrontierStore<FinalUseFrontier> for TestFrontier {
@@ -47,6 +48,7 @@ impl AuthorityFrontierStore<FinalUseFrontier> for TestFrontier {
         expected: &FinalUseFrontier,
         next: &FinalUseFrontier,
     ) -> Result<(), AuthorityTrustError> {
+        self.compare_and_set_calls.fetch_add(1, Ordering::SeqCst);
         if self.load(owner_id)? != *expected {
             return Err(AuthorityTrustError::Conflict);
         }
@@ -108,6 +110,7 @@ fn fixture() -> anyhow::Result<Fixture> {
             FinalUseAuthenticationProfile::MlDsa65V2,
         )?),
         unavailable: AtomicBool::new(false),
+        compare_and_set_calls: AtomicU64::new(0),
     });
     let authority = FinalUseAuthority::open_pq_state_dir_with_issuer_keys(
         &path.join("owner"),
@@ -166,6 +169,7 @@ fn fixture() -> anyhow::Result<Fixture> {
             authority_epoch: 9,
             signer_id: OWNER.into(),
             frontier: frontier.clone(),
+            profile: PqFeedProfile::ResumableHcsn,
         },
         clock,
         frontier,
@@ -313,5 +317,120 @@ fn recovery_contact_refuses_feed_that_expires_during_frontier_observation() -> a
     assert_eq!(fixture.authority.frontier()?, original);
     assert_eq!(fixture.frontier.load(OWNER)?, original);
     assert_eq!(fixture.authority.capacity()?.used_nonces, 0);
+    Ok(())
+}
+
+#[test]
+fn ordinary_initial_feed_is_authenticated_before_local_authority_or_cas() -> anyhow::Result<()> {
+    for failure in ["signature", "head", "expired", "oversized"] {
+        let mut fixture = fixture()?;
+        fixture.gate.profile = PqFeedProfile::OrdinaryV4;
+        let owner = fixture.root.path().join("ordinary-owner");
+        let mut head = fixture.authority.revocation_head()?;
+        let original_frontier = fixture.frontier.load(OWNER)?;
+        match failure {
+            "signature" => {
+                let mut signed: SignedFinalUseRevocationUpdate =
+                    serde_json::from_slice(&fs::read(&fixture.feed_path)?)?;
+                signed.signature[0] ^= 1;
+                fs::write(&fixture.feed_path, serde_json::to_vec(&signed)?)?;
+            }
+            "head" => head.revision += 1,
+            "expired" => fixture.clock.0.store(4_000, Ordering::SeqCst),
+            "oversized" => {
+                let mut bytes = fs::read(&fixture.feed_path)?;
+                bytes.resize(MAX_ORDINARY_FEED_BYTES as usize + 1, b' ');
+                fs::write(&fixture.feed_path, bytes)?;
+            }
+            _ => unreachable!(),
+        }
+        assert!(
+            fixture
+                .gate
+                .open_authority(
+                    &owner,
+                    vec![fixture.issuer_trust.clone()],
+                    head,
+                    &fixture.feed_path,
+                )
+                .is_err(),
+            "{failure} must refuse the initial authority"
+        );
+        assert!(!owner.exists(), "{failure} created local authority state");
+        assert_eq!(fixture.frontier.load(OWNER)?, original_frontier);
+        assert_eq!(
+            fixture
+                .frontier
+                .compare_and_set_calls
+                .load(Ordering::SeqCst),
+            0
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn ordinary_feed_limit_is_retained_after_successful_startup() -> anyhow::Result<()> {
+    let mut fixture = fixture()?;
+    fixture.gate.profile = PqFeedProfile::OrdinaryV4;
+    let owner = fixture.root.path().join("ordinary-owner");
+    let authority = fixture.gate.open_authority(
+        &owner,
+        vec![fixture.issuer_trust.clone()],
+        fixture.authority.revocation_head()?,
+        &fixture.feed_path,
+    )?;
+    fixture.gate.refresh(&authority, &fixture.feed_path)?;
+    let mut bytes = fs::read(&fixture.feed_path)?;
+    bytes.resize(MAX_ORDINARY_FEED_BYTES as usize + 1, b' ');
+    fs::write(&fixture.feed_path, bytes)?;
+    assert!(
+        fixture
+            .gate
+            .refresh(&authority, &fixture.feed_path)
+            .is_err()
+    );
+    fixture.gate.profile = PqFeedProfile::ResumableHcsn;
+    fixture.gate.refresh(&authority, &fixture.feed_path)?;
+    assert_eq!(
+        fixture
+            .frontier
+            .compare_and_set_calls
+            .load(Ordering::SeqCst),
+        0
+    );
+    Ok(())
+}
+
+#[test]
+fn ordinary_startup_refuses_feed_expiring_during_frontier_observation() -> anyhow::Result<()> {
+    let mut fixture = fixture()?;
+    fixture.gate.profile = PqFeedProfile::OrdinaryV4;
+    fixture.gate.frontier = Arc::new(ExpiringFeedFrontier {
+        inner: fixture.frontier.clone(),
+        clock: fixture.clock.clone(),
+    });
+    let owner = fixture.root.path().join("ordinary-owner");
+    let result = fixture.gate.open_authority(
+        &owner,
+        vec![fixture.issuer_trust.clone()],
+        fixture.authority.revocation_head()?,
+        &fixture.feed_path,
+    );
+    let Err(error) = result else {
+        anyhow::bail!("initial feed expiry must refuse authority creation");
+    };
+    assert_eq!(
+        error.downcast_ref::<FinalUseError>(),
+        Some(&FinalUseError::Expired)
+    );
+    assert!(!owner.exists());
+    assert_eq!(
+        fixture
+            .frontier
+            .compare_and_set_calls
+            .load(Ordering::SeqCst),
+        0
+    );
     Ok(())
 }
