@@ -23,7 +23,8 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> Self {
-        let directory = tempfile::tempdir().unwrap_or_else(|error| panic!("temporary authority directory: {error:?}"));
+        let directory = tempfile::tempdir()
+            .unwrap_or_else(|error| panic!("temporary authority directory: {error:?}"));
         let root = directory
             .path()
             .canonicalize()
@@ -52,7 +53,9 @@ impl Fixture {
             lease_generation: 2,
             authority_epoch: 11,
             owner_epoch: 13,
-            lease_expires_at_unix_seconds: now.checked_add(3_600).unwrap_or_else(|| panic!("expiry")),
+            lease_expires_at_unix_seconds: now
+                .checked_add(3_600)
+                .unwrap_or_else(|| panic!("expiry")),
             opaque_token: b"external-test-opaque-token".to_vec(),
             expected_cut: CognitiveRecoveryAnchor {
                 profile: "hepta:cognitive:exact-current-cut:v1".to_string(),
@@ -91,19 +94,25 @@ impl Fixture {
 
     fn publish(&self, claims: &ProductionWriterBootstrapV1) {
         self.publish_bytes(
-            &serde_json::to_vec(&self.sign(claims)).unwrap_or_else(|error| panic!("signed publication JSON: {error:?}")),
+            &serde_json::to_vec(&self.sign(claims))
+                .unwrap_or_else(|error| panic!("signed publication JSON: {error:?}")),
         );
     }
 
     fn publish_bytes(&self, bytes: &[u8]) {
-        let mut pending =
-            tempfile::NamedTempFile::new_in(&self.root).unwrap_or_else(|error| panic!("private temporary publication: {error:?}"));
+        let mut pending = tempfile::NamedTempFile::new_in(&self.root)
+            .unwrap_or_else(|error| panic!("private temporary publication: {error:?}"));
         pending
             .as_file()
             .set_permissions(fs::Permissions::from_mode(0o600))
             .unwrap_or_else(|error| panic!("private publication permissions: {error:?}"));
-        pending.write_all(bytes).unwrap_or_else(|error| panic!("complete publication: {error:?}"));
-        pending.as_file().sync_all().unwrap_or_else(|error| panic!("publication fsync: {error:?}"));
+        pending
+            .write_all(bytes)
+            .unwrap_or_else(|error| panic!("complete publication: {error:?}"));
+        pending
+            .as_file()
+            .sync_all()
+            .unwrap_or_else(|error| panic!("publication fsync: {error:?}"));
         pending
             .persist(&self.path)
             .unwrap_or_else(|error| panic!("atomic publication replacement: {error:?}"));
@@ -115,18 +124,21 @@ impl Fixture {
 }
 
 fn agent_id() -> AgentId {
-    AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap_or_else(|error| panic!("fixture AgentId: {error:?}"))
+    AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")
+        .unwrap_or_else(|error| panic!("fixture AgentId: {error:?}"))
 }
 
 fn foreign_agent_id() -> AgentId {
-    AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13").unwrap_or_else(|error| panic!("foreign AgentId: {error:?}"))
+    AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13")
+        .unwrap_or_else(|error| panic!("foreign AgentId: {error:?}"))
 }
 
 fn sign(
     key: &SigningKey,
     claims: &ProductionWriterBootstrapV1,
 ) -> SignedProductionWriterBootstrapV1 {
-    let payload = production_writer_bootstrap_payload_v1(claims).unwrap_or_else(|error| panic!("canonical signing input: {error:?}"));
+    let payload = production_writer_bootstrap_payload_v1(claims)
+        .unwrap_or_else(|error| panic!("canonical signing input: {error:?}"));
     SignedProductionWriterBootstrapV1 {
         claims: claims.clone(),
         signature: key.sign(&payload).to_bytes().to_vec(),

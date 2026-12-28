@@ -173,9 +173,15 @@ impl ProductTrustFixture {
             signature: [0_u8; 64],
         };
         manifest.signature = root
-            .sign(&manifest.signing_bytes().unwrap_or_else(|error| panic!("manifest signing bytes: {error:?}")))
+            .sign(
+                &manifest
+                    .signing_bytes()
+                    .unwrap_or_else(|error| panic!("manifest signing bytes: {error:?}")),
+            )
             .to_bytes();
-        let manifest_bytes = manifest.encode().unwrap_or_else(|error| panic!("canonical manifest: {error:?}"));
+        let manifest_bytes = manifest
+            .encode()
+            .unwrap_or_else(|error| panic!("canonical manifest: {error:?}"));
         let registry = VerifiedCompactionTrustRegistryV1::verify(
             root.verifying_key().to_bytes(),
             &manifest_bytes,
@@ -273,7 +279,8 @@ pub(super) fn sealed_publication(
             tokenization_receipt: tokenization_receipt(fixture, record.record_digest(), 64, 8),
             retention_reason_digest: digest(&format!("reason:{record_id}")),
             record,
-            retention_priority: u32::try_from(record_ids.len() - index).unwrap_or_else(|error| panic!("priority: {error:?}")),
+            retention_priority: u32::try_from(record_ids.len() - index)
+                .unwrap_or_else(|error| panic!("priority: {error:?}")),
             encoded_bytes: 64,
             token_count: 8,
         });
@@ -289,9 +296,14 @@ pub(super) fn sealed_publication(
         compatibility_digest: digest("compatibility:e2e"),
         tokenizer_digest: fixture.tokenizer.tokenizer_digest,
         tokenizer_implementation_digest: fixture.tokenizer.enrollment.implementation_digest,
-        maximum_retained_records: u32::try_from(record_ids.len()).unwrap_or_else(|error| panic!("record limit: {error:?}")),
-        maximum_retained_bytes: u64::try_from(record_ids.len()).unwrap_or_else(|error| panic!("records: {error:?}")) * 64,
-        maximum_retained_tokens: u64::try_from(record_ids.len()).unwrap_or_else(|error| panic!("records: {error:?}")) * 8,
+        maximum_retained_records: u32::try_from(record_ids.len())
+            .unwrap_or_else(|error| panic!("record limit: {error:?}")),
+        maximum_retained_bytes: u64::try_from(record_ids.len())
+            .unwrap_or_else(|error| panic!("records: {error:?}"))
+            * 64,
+        maximum_retained_tokens: u64::try_from(record_ids.len())
+            .unwrap_or_else(|error| panic!("records: {error:?}"))
+            * 8,
         maximum_payload_bytes: 4_096,
         maximum_payload_tokens: 512,
         protected_record_ids: vec![id(record_ids[0])],
@@ -537,16 +549,27 @@ pub(super) struct ExternalFixture {
 
 impl ExternalFixture {
     pub(super) fn context(&self) -> RetrievalExecutionContextV1 {
-        self.context.lock().unwrap_or_else(|error| panic!("fixture context: {error:?}")).clone()
+        self.context
+            .lock()
+            .unwrap_or_else(|error| panic!("fixture context: {error:?}"))
+            .clone()
     }
 
     pub(super) fn replace(&self, context: RetrievalExecutionContextV1) {
-        context.validate().unwrap_or_else(|error| panic!("valid explicit external fixture: {error:?}"));
-        *self.context.lock().unwrap_or_else(|error| panic!("fixture context: {error:?}")) = context;
+        context
+            .validate()
+            .unwrap_or_else(|error| panic!("valid explicit external fixture: {error:?}"));
+        *self
+            .context
+            .lock()
+            .unwrap_or_else(|error| panic!("fixture context: {error:?}")) = context;
     }
 
     pub(super) fn threads(&self) -> Vec<ThreadId> {
-        self.threads.lock().unwrap_or_else(|error| panic!("fixture call threads: {error:?}")).clone()
+        self.threads
+            .lock()
+            .unwrap_or_else(|error| panic!("fixture call threads: {error:?}"))
+            .clone()
     }
 }
 
@@ -582,7 +605,8 @@ pub(super) fn context_from_publication(
         objective_digest: digest("fixture:external-objective"),
         approved_context_digest: publication.candidate().source_memory_snapshot_digest(),
         cue_profile_digest: sqlite_owner_cue_profile_digest(),
-        retrieval_policy: sqlite_owner_retrieval_policy_v1().unwrap_or_else(|error| panic!("existing retrieval policy: {error:?}")),
+        retrieval_policy: sqlite_owner_retrieval_policy_v1()
+            .unwrap_or_else(|error| panic!("existing retrieval policy: {error:?}")),
         engram_snapshot: EngramSnapshotV1::new(
             vector.digest(),
             digest("fixture:external-engram"),
@@ -590,9 +614,12 @@ pub(super) fn context_from_publication(
             Vec::new(),
         )
         .unwrap_or_else(|error| panic!("valid explicitly external graph: {error:?}")),
-        dynamics_policy: EngramDynamicsPolicyV1::product_default().unwrap_or_else(|error| panic!("existing dynamics: {error:?}")),
+        dynamics_policy: EngramDynamicsPolicyV1::product_default()
+            .unwrap_or_else(|error| panic!("existing dynamics: {error:?}")),
     };
-    context.validate().unwrap_or_else(|error| panic!("valid complete external context: {error:?}"));
+    context
+        .validate()
+        .unwrap_or_else(|error| panic!("valid complete external context: {error:?}"));
     context
 }
 
@@ -751,8 +778,8 @@ impl Fixture {
                 .expect("SQLite observation URL")
                 .read_only(true),
         )
-            .await
-            .expect("read-only original owner observer");
+        .await
+        .expect("read-only original owner observer");
         Self {
             _temp: temp,
             config: Some(config),
@@ -786,7 +813,12 @@ impl Fixture {
         // Advance only through its real registration API before handing the
         // sole owner to the product pipeline. No manifest is relabelled.
         for index in 0..target.get() {
-            if registry.registry().unwrap_or_else(|error| panic!("Prompt state: {error:?}")).revision() == target {
+            if registry
+                .registry()
+                .unwrap_or_else(|error| panic!("Prompt state: {error:?}"))
+                .revision()
+                == target
+            {
                 break;
             }
             registry
@@ -804,13 +836,18 @@ impl Fixture {
                 .unwrap_or_else(|error| panic!("actual Prompt registration: {error:?}"));
         }
         assert_eq!(
-            registry.registry().unwrap_or_else(|error| panic!("Prompt state: {error:?}")).revision(),
+            registry
+                .registry()
+                .unwrap_or_else(|error| panic!("Prompt state: {error:?}"))
+                .revision(),
             target
         );
         drop(registry);
         let pipeline =
             AgentdPromptPipelineOwner::open_state_dirs(&registry_path, &runtime_path, 64)
-                .unwrap_or_else(|error| panic!("retain that exact original Prompt owner: {error:?}"));
+                .unwrap_or_else(|error| {
+                    panic!("retain that exact original Prompt owner: {error:?}")
+                });
         assert_eq!(
             pipeline
                 .current_registry()
@@ -865,10 +902,19 @@ impl Fixture {
         manifest.signature = self
             .trust
             .root
-            .sign(&manifest.signing_bytes().unwrap_or_else(|error| panic!("manifest bytes: {error:?}")))
+            .sign(
+                &manifest
+                    .signing_bytes()
+                    .unwrap_or_else(|error| panic!("manifest bytes: {error:?}")),
+            )
             .to_bytes();
         self.compact
-            .install_successor_manifest(&manifest.encode().unwrap_or_else(|error| panic!("canonical manifest: {error:?}")), now)
+            .install_successor_manifest(
+                &manifest
+                    .encode()
+                    .unwrap_or_else(|error| panic!("canonical manifest: {error:?}")),
+                now,
+            )
             .await
             .unwrap_or_else(|error| panic!("actual signed revocation: {error:?}"));
     }
@@ -916,7 +962,10 @@ async fn snapshot(pool: &SqlitePool) -> OwnerSnapshot {
             .await
             .unwrap_or_else(|error| panic!("application columns: {error:?}"))
             .into_iter()
-            .map(|row| row.try_get("name").unwrap_or_else(|error| panic!("column name: {error:?}")))
+            .map(|row| {
+                row.try_get("name")
+                    .unwrap_or_else(|error| panic!("column name: {error:?}"))
+            })
             .collect();
         assert!(!columns.is_empty());
         let mut row_query = sqlx::QueryBuilder::<sqlx::Sqlite>::new("SELECT ");
@@ -938,7 +987,10 @@ async fn snapshot(pool: &SqlitePool) -> OwnerSnapshot {
             .into_iter()
             .map(|row| {
                 (0..columns.len())
-                    .map(|index| row.try_get(index).unwrap_or_else(|error| panic!("exact SQLite value: {error:?}")))
+                    .map(|index| {
+                        row.try_get(index)
+                            .unwrap_or_else(|error| panic!("exact SQLite value: {error:?}"))
+                    })
                     .collect()
             })
             .collect();

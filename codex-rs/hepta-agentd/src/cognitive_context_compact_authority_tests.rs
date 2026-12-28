@@ -20,7 +20,11 @@ async fn both_orders(fixture: &Fixture) -> [Arc<dyn CurrentMemoryRetrievalContex
     let compact_inside = fixture.provider().await;
     let authority_outside: Arc<dyn CurrentMemoryRetrievalContext> = Arc::new(
         ProductionAuthorityRetrievalContext::new(Arc::clone(&fixture.writer), compact_inside)
-            .unwrap_or_else(|error| panic!("retain the real Compact owner inside the actual authority wrapper: {error:?}")),
+            .unwrap_or_else(|error| {
+                panic!(
+                    "retain the real Compact owner inside the actual authority wrapper: {error:?}"
+                )
+            }),
     );
     let authority_inside: Arc<dyn CurrentMemoryRetrievalContext> = Arc::new(
         ProductionAuthorityRetrievalContext::new(
@@ -37,7 +41,9 @@ async fn both_orders(fixture: &Fixture) -> [Arc<dyn CurrentMemoryRetrievalContex
             /*body_generation*/ 1,
         )
         .await
-        .unwrap_or_else(|error| panic!("retain the actual authority inside the Compact wrapper: {error:?}")),
+        .unwrap_or_else(|error| {
+            panic!("retain the actual authority inside the Compact wrapper: {error:?}")
+        }),
     );
     [authority_outside, compact_outside]
 }

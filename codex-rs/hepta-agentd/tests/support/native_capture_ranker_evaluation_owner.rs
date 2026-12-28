@@ -149,10 +149,14 @@ pub(super) fn signing(now: u64, unit: u64) -> (ActivatedLearningTrustV1, Signing
         signature: [0; 64],
     };
     distribution.signature = root_key
-        .sign(&distribution.signing_bytes().unwrap_or_else(|error| panic!("distribution: {error:?}")))
+        .sign(
+            &distribution
+                .signing_bytes()
+                .unwrap_or_else(|error| panic!("distribution: {error:?}")),
+        )
         .to_bytes();
-    let activated =
-        activate_learning_trust(&root, distribution.clone(), None, now).unwrap_or_else(|error| panic!("activated trust: {error:?}"));
+    let activated = activate_learning_trust(&root, distribution.clone(), None, now)
+        .unwrap_or_else(|error| panic!("activated trust: {error:?}"));
     let verifier = Arc::new(activated.verifier().clone());
     (
         activated,
@@ -180,8 +184,10 @@ pub(super) fn learning(path: &Path, now: u64, unit: u64) -> (LedgerWriter, Signi
             .unwrap_or_else(|error| panic!("owned file: {error:?}"))
     };
     let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger"), binding, 64).unwrap_or_else(|error| panic!("ledger: {error:?}"));
-    let writable = LedgerWitnessStore::create(create("witness"), binding).unwrap_or_else(|error| panic!("witness: {error:?}"));
+    let ledger = DurableLedger::create(create("ledger"), binding, 64)
+        .unwrap_or_else(|error| panic!("ledger: {error:?}"));
+    let writable = LedgerWitnessStore::create(create("witness"), binding)
+        .unwrap_or_else(|error| panic!("witness: {error:?}"));
     let witness = writable;
     let parent = open_directory(path);
     let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)

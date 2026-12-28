@@ -213,7 +213,8 @@ pub(super) fn build(
         drive_q24: vec![Q24, Q24 / 2, 0, 0, 0],
         prediction_q24: vec![0; 5],
     };
-    let (_, neural_receipt) = sparse_tick(&neural_config, &neural_tick, None).unwrap_or_else(|error| panic!("neural tick: {error:?}"));
+    let (_, neural_receipt) = sparse_tick(&neural_config, &neural_tick, None)
+        .unwrap_or_else(|error| panic!("neural tick: {error:?}"));
 
     let prompt_registry = record.snapshot.prompt_registry_digest;
     let prompt_request = OptimizationRequest {
@@ -245,10 +246,10 @@ pub(super) fn build(
         assignment_probability: ProbabilityQ32::ZERO,
         support_digest: memory.support_digest,
     }];
-    let intuition_candidate_digest =
-        canonical_candidate_set_digest_v1(&intuition_candidates).unwrap_or_else(|error| panic!("candidate digest: {error:?}"));
-    let intuition_order_digest =
-        canonical_candidate_order_digest_v1(&intuition_candidates).unwrap_or_else(|error| panic!("order digest: {error:?}"));
+    let intuition_candidate_digest = canonical_candidate_set_digest_v1(&intuition_candidates)
+        .unwrap_or_else(|error| panic!("candidate digest: {error:?}"));
+    let intuition_order_digest = canonical_candidate_order_digest_v1(&intuition_candidates)
+        .unwrap_or_else(|error| panic!("order digest: {error:?}"));
     let policy_digest = digest("intuition-policy");
     let objective_class_digest = digest("objective-class");
     let intuition_request = CalibratedDecisionRequestV1 {

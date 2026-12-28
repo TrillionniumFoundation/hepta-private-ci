@@ -37,10 +37,12 @@ async fn fixture_pool_preserves_read_only_observation() -> anyhow::Result<()> {
         .fetch_all(&observer)
         .await?;
     assert_eq!(before, vec![7]);
-    assert!(sqlx::query("INSERT INTO observed VALUES (8)")
-        .execute(&observer)
-        .await
-        .is_err());
+    assert!(
+        sqlx::query("INSERT INTO observed VALUES (8)")
+            .execute(&observer)
+            .await
+            .is_err()
+    );
     let after: Vec<i64> = sqlx::query_scalar("SELECT value FROM observed")
         .fetch_all(&observer)
         .await?;
@@ -102,16 +104,20 @@ async fn fixture_connections_do_not_create_a_missing_database() -> anyhow::Resul
     let options = SqliteConnectOptions::new()
         .filename(&path)
         .create_if_missing(/*create*/ false);
-    assert!(SqliteConfig::open_test_fixture_pool(
-        SqlitePoolOptions::new().max_connections(/*max*/ 1),
-        options.clone(),
-    )
-    .await
-    .is_err());
-    assert!(!path.exists());
-    assert!(SqliteConfig::open_test_fixture_connection(&options)
+    assert!(
+        SqliteConfig::open_test_fixture_pool(
+            SqlitePoolOptions::new().max_connections(/*max*/ 1),
+            options.clone(),
+        )
         .await
-        .is_err());
+        .is_err()
+    );
+    assert!(!path.exists());
+    assert!(
+        SqliteConfig::open_test_fixture_connection(&options)
+            .await
+            .is_err()
+    );
     assert!(!path.exists());
     Ok(())
 }

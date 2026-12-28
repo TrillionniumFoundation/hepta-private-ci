@@ -51,7 +51,11 @@ impl CurrentMemoryRetrievalContext for ExternalContext {
 
 async fn context(fixture: &SnapshotFixture) -> (Arc<CognitiveStore>, RetrievalExecutionContextV1) {
     let runtime = fixture.host.cognitive_runtime();
-    let store = Arc::clone(runtime.available_store().unwrap_or_else(|| panic!("exact existing owner")));
+    let store = Arc::clone(
+        runtime
+            .available_store()
+            .unwrap_or_else(|| panic!("exact existing owner")),
+    );
     let now = i64::try_from(
         SystemTime::now()
             .duration_since(UNIX_EPOCH)
@@ -68,17 +72,21 @@ async fn context(fixture: &SnapshotFixture) -> (Arc<CognitiveStore>, RetrievalEx
         .await
         .unwrap_or_else(|error| panic!("real SQLite cut: {error:?}"));
     let external = Digest32::of_bytes(b"unrelated explicit external test generations");
-    let policy = sqlite_owner_retrieval_policy_v1().unwrap_or_else(|error| panic!("original policy: {error:?}"));
+    let policy = sqlite_owner_retrieval_policy_v1()
+        .unwrap_or_else(|error| panic!("original policy: {error:?}"));
     let vector = LaneCGenerationVectorV1 {
         scope_id: cut.scope_id().clone(),
-        purpose_id: StableId::new("test:live-authority-read").unwrap_or_else(|error| panic!("purpose: {error:?}")),
+        purpose_id: StableId::new("test:live-authority-read")
+            .unwrap_or_else(|error| panic!("purpose: {error:?}")),
         memory_ledger_frontier: cut.frontiers().memory,
         knowledge_fact_frontier: cut.frontiers().knowledge_facts,
         tombstone_frontier: cut.frontiers().tombstone,
         source_ledger_frontier: cut.frontiers().source,
         knowledge_graph_generation: cut.frontiers().knowledge_graph,
-        compact_checkpoint_generation: Generation::new(/*value*/ 1).unwrap_or_else(|error| panic!("external compact: {error:?}")),
-        prompt_registry_revision: Revision::new(/*value*/ 1).unwrap_or_else(|error| panic!("external prompt: {error:?}")),
+        compact_checkpoint_generation: Generation::new(/*value*/ 1)
+            .unwrap_or_else(|error| panic!("external compact: {error:?}")),
+        prompt_registry_revision: Revision::new(/*value*/ 1)
+            .unwrap_or_else(|error| panic!("external prompt: {error:?}")),
         retrieval_profile_digest: policy.digest(),
         encoder_preprocessor_digest: external,
         authority_epoch: fixture.host.writer().authority().authority_epoch,
@@ -94,10 +102,15 @@ async fn context(fixture: &SnapshotFixture) -> (Arc<CognitiveStore>, RetrievalEx
         cue_profile_digest: sqlite_owner_cue_profile_digest(),
         retrieval_policy: policy,
         engram_snapshot: EngramSnapshotV1::new(vector.digest(), external, Vec::new(), Vec::new())
-            .unwrap_or_else(|error| panic!("empty external graph grants no read or effect authority: {error:?}")),
-        dynamics_policy: EngramDynamicsPolicyV1::product_default().unwrap_or_else(|error| panic!("original dynamics: {error:?}")),
+            .unwrap_or_else(|error| {
+                panic!("empty external graph grants no read or effect authority: {error:?}")
+            }),
+        dynamics_policy: EngramDynamicsPolicyV1::product_default()
+            .unwrap_or_else(|error| panic!("original dynamics: {error:?}")),
     };
-    context.validate().unwrap_or_else(|error| panic!("full original context contract: {error:?}"));
+    context
+        .validate()
+        .unwrap_or_else(|error| panic!("full original context contract: {error:?}"));
     (store, context)
 }
 
@@ -116,31 +129,48 @@ fn provider(
                 on_read: Box::new(on_read),
             }),
         )
-        .unwrap_or_else(|error| panic!("reuse the verified owner, without another writer: {error:?}")),
+        .unwrap_or_else(|error| {
+            panic!("reuse the verified owner, without another writer: {error:?}")
+        }),
     )
 }
 
 fn replace_signed(path: &Path, revoked: bool) {
-    let mut signed: SignedProductionWriterBootstrapV1 =
-        serde_json::from_slice(&fs::read(path).unwrap_or_else(|error| panic!("current genuine signed publication: {error:?}")))
-            .unwrap_or_else(|error| panic!("bootstrap: {error:?}"));
+    let mut signed: SignedProductionWriterBootstrapV1 = serde_json::from_slice(
+        &fs::read(path)
+            .unwrap_or_else(|error| panic!("current genuine signed publication: {error:?}")),
+    )
+    .unwrap_or_else(|error| panic!("bootstrap: {error:?}"));
     signed.claims.revoked = revoked;
     let key = SigningKey::from_bytes(&[47; 32]);
     signed.signature = key
-        .sign(&production_writer_bootstrap_payload_v1(&signed.claims).unwrap_or_else(|error| panic!("original payload: {error:?}")))
+        .sign(
+            &production_writer_bootstrap_payload_v1(&signed.claims)
+                .unwrap_or_else(|error| panic!("original payload: {error:?}")),
+        )
         .to_bytes()
         .to_vec();
-    let parent = path.parent().unwrap_or_else(|| panic!("external authority directory"));
-    let mut pending = tempfile::NamedTempFile::new_in(parent).unwrap_or_else(|error| panic!("private successor: {error:?}"));
+    let parent = path
+        .parent()
+        .unwrap_or_else(|| panic!("external authority directory"));
+    let mut pending = tempfile::NamedTempFile::new_in(parent)
+        .unwrap_or_else(|error| panic!("private successor: {error:?}"));
     pending
         .as_file()
         .set_permissions(fs::Permissions::from_mode(0o600))
         .unwrap_or_else(|error| panic!("private mode: {error:?}"));
     pending
-        .write_all(&serde_json::to_vec(&signed).unwrap_or_else(|error| panic!("signed bytes: {error:?}")))
+        .write_all(
+            &serde_json::to_vec(&signed).unwrap_or_else(|error| panic!("signed bytes: {error:?}")),
+        )
         .unwrap_or_else(|error| panic!("write: {error:?}"));
-    pending.as_file().sync_all().unwrap_or_else(|error| panic!("file sync: {error:?}"));
-    pending.persist(path).unwrap_or_else(|error| panic!("atomic external replacement: {error:?}"));
+    pending
+        .as_file()
+        .sync_all()
+        .unwrap_or_else(|error| panic!("file sync: {error:?}"));
+    pending
+        .persist(path)
+        .unwrap_or_else(|error| panic!("atomic external replacement: {error:?}"));
     fs::File::open(parent)
         .unwrap_or_else(|error| panic!("authority directory: {error:?}"))
         .sync_all()
@@ -550,8 +580,8 @@ async fn live_authority_storage_failure_keeps_original_owner_isolation() {
             .filename(store.path())
             .create_if_missing(false),
     )
-        .await
-        .expect("fixture fault connection");
+    .await
+    .expect("fixture fault connection");
     sqlx::query("ALTER TABLE cognitive_local_leases RENAME TO test_missing_lease_journal")
         .execute(&pool)
         .await

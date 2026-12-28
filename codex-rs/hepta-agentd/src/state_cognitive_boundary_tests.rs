@@ -295,8 +295,8 @@ async fn owner_engram_receipt_corruption_keeps_the_original_storage_dispatch() {
             .filename(store.path())
             .create_if_missing(/*create*/ false),
     )
-        .await
-        .expect("existing actual SQLite file");
+    .await
+    .expect("existing actual SQLite file");
     let mut transaction = fault.begin().await.expect("fault transaction");
     let original_trigger: String = sqlx::query_scalar(
         "SELECT sql FROM sqlite_schema WHERE name = 'kg_projection_generation_semantics_no_update'",

@@ -54,25 +54,36 @@ impl SnapshotFixture {
     }
 
     async fn with_prior_fleet_spawn(prior_spawn: bool) -> Self {
-        let directory = tempfile::tempdir().unwrap_or_else(|error| panic!("private snapshot fixture: {error:?}"));
-        let root = directory.path().canonicalize().unwrap_or_else(|error| panic!("canonical fixture: {error:?}"));
+        let directory = tempfile::tempdir()
+            .unwrap_or_else(|error| panic!("private snapshot fixture: {error:?}"));
+        let root = directory
+            .path()
+            .canonicalize()
+            .unwrap_or_else(|error| panic!("canonical fixture: {error:?}"));
         fs::set_permissions(&root, fs::Permissions::from_mode(0o700))
             .unwrap_or_else(|error| panic!("private fixture root: {error:?}"));
         let fleet_path = root.join("fleet");
-        let fleet_root = HeptaFleetRoot::parse(fleet_path.clone()).unwrap_or_else(|error| panic!("fleet root: {error:?}"));
-        let registry = FleetRegistry::initialize(fleet_root.clone()).unwrap_or_else(|error| panic!("fleet registry: {error:?}"));
+        let fleet_root = HeptaFleetRoot::parse(fleet_path.clone())
+            .unwrap_or_else(|error| panic!("fleet root: {error:?}"));
+        let registry = FleetRegistry::initialize(fleet_root.clone())
+            .unwrap_or_else(|error| panic!("fleet registry: {error:?}"));
         let workspace = root.join("workspace");
         fs::create_dir(&workspace).unwrap_or_else(|error| panic!("workspace: {error:?}"));
-        let workspace = workspace.canonicalize().unwrap_or_else(|error| panic!("canonical workspace: {error:?}"));
-        let agent_id =
-            AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap_or_else(|error| panic!("fixture agent: {error:?}"));
+        let workspace = workspace
+            .canonicalize()
+            .unwrap_or_else(|error| panic!("canonical workspace: {error:?}"));
+        let agent_id = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")
+            .unwrap_or_else(|error| panic!("fixture agent: {error:?}"));
         let manifest = AgentManifest::new(
             agent_id.clone(),
-            WorkspaceBinding::new(&workspace, &fleet_root).unwrap_or_else(|error| panic!("workspace binding: {error:?}")),
+            WorkspaceBinding::new(&workspace, &fleet_root)
+                .unwrap_or_else(|error| panic!("workspace binding: {error:?}")),
             ResourceBudget::local_default(),
         )
         .unwrap_or_else(|error| panic!("manifest: {error:?}"));
-        let record = registry.register(manifest).unwrap_or_else(|error| panic!("register agent: {error:?}"));
+        let record = registry
+            .register(manifest)
+            .unwrap_or_else(|error| panic!("register agent: {error:?}"));
         registry
             .compare_and_transition(
                 &agent_id,
@@ -89,7 +100,9 @@ impl SnapshotFixture {
             ] {
                 registry
                     .compare_and_transition(&agent_id, expected, lifecycle)
-                    .unwrap_or_else(|error| panic!("real prior Fleet lifecycle transition: {error:?}"));
+                    .unwrap_or_else(|error| {
+                        panic!("real prior Fleet lifecycle transition: {error:?}")
+                    });
             }
             5
         } else {
@@ -111,11 +124,15 @@ impl SnapshotFixture {
         let genesis = DurableCognitiveStore::open(&record.layout)
             .await
             .unwrap_or_else(|error| panic!("empty genesis owner: {error:?}"));
-        let expected_cut = genesis.recovery_anchor().await.unwrap_or_else(|error| panic!("retain genesis cut: {error:?}"));
+        let expected_cut = genesis
+            .recovery_anchor()
+            .await
+            .unwrap_or_else(|error| panic!("retain genesis cut: {error:?}"));
         genesis.close().await;
 
         let authority_directory = root.join("external-authority");
-        fs::create_dir(&authority_directory).unwrap_or_else(|error| panic!("external authority directory: {error:?}"));
+        fs::create_dir(&authority_directory)
+            .unwrap_or_else(|error| panic!("external authority directory: {error:?}"));
         fs::set_permissions(&authority_directory, fs::Permissions::from_mode(0o700))
             .unwrap_or_else(|error| panic!("private authority directory: {error:?}"));
         let path = authority_directory.join("bootstrap.json");
@@ -141,21 +158,28 @@ impl SnapshotFixture {
             expected_cut,
             revoked: false,
         };
-        let payload = production_writer_bootstrap_payload_v1(&claims).unwrap_or_else(|error| panic!("signing input: {error:?}"));
+        let payload = production_writer_bootstrap_payload_v1(&claims)
+            .unwrap_or_else(|error| panic!("signing input: {error:?}"));
         let signed = SignedProductionWriterBootstrapV1 {
             claims,
             signature: key.sign(&payload).to_bytes().to_vec(),
         };
-        let mut pending =
-            tempfile::NamedTempFile::new_in(&authority_directory).unwrap_or_else(|error| panic!("private publication: {error:?}"));
+        let mut pending = tempfile::NamedTempFile::new_in(&authority_directory)
+            .unwrap_or_else(|error| panic!("private publication: {error:?}"));
         pending
             .as_file()
             .set_permissions(fs::Permissions::from_mode(0o600))
             .unwrap_or_else(|error| panic!("private authority file: {error:?}"));
         pending
-            .write_all(&serde_json::to_vec(&signed).unwrap_or_else(|error| panic!("signed descriptor: {error:?}")))
+            .write_all(
+                &serde_json::to_vec(&signed)
+                    .unwrap_or_else(|error| panic!("signed descriptor: {error:?}")),
+            )
             .unwrap_or_else(|error| panic!("complete descriptor: {error:?}"));
-        pending.as_file().sync_all().unwrap_or_else(|error| panic!("descriptor fsync: {error:?}"));
+        pending
+            .as_file()
+            .sync_all()
+            .unwrap_or_else(|error| panic!("descriptor fsync: {error:?}"));
         pending
             .persist(&path)
             .unwrap_or_else(|error| panic!("atomic descriptor publication: {error:?}"));
@@ -173,7 +197,9 @@ impl SnapshotFixture {
             OwnerBinding::from_identity(config.identity()),
         )
         .unwrap_or_else(|error| panic!("independently pinned verifier: {error:?}"));
-        let verified = source.read_current().unwrap_or_else(|error| panic!("real signed bootstrap: {error:?}"));
+        let verified = source
+            .read_current()
+            .unwrap_or_else(|error| panic!("real signed bootstrap: {error:?}"));
         let verifier = Arc::new(CutAwaitVerifier::new(source));
         let live: Arc<dyn ProductionAuthorityVerifier> = verifier.clone();
         let host = Arc::new(
@@ -200,7 +226,9 @@ impl SnapshotFixture {
         state
             .production_writer
             .set(Arc::clone(&host))
-            .unwrap_or_else(|error| panic!("one production owner attached to control state: {error:?}"));
+            .unwrap_or_else(|error| {
+                panic!("one production owner attached to control state: {error:?}")
+            });
         registry
             .compare_and_transition(
                 &config.identity().agent_id,
@@ -208,7 +236,9 @@ impl SnapshotFixture {
                 AgentLifecycle::Running,
             )
             .unwrap_or_else(|error| panic!("running generation: {error:?}"));
-        state.refresh_generation().unwrap_or_else(|error| panic!("observe Running: {error:?}"));
+        state
+            .refresh_generation()
+            .unwrap_or_else(|error| panic!("observe Running: {error:?}"));
         Self {
             state,
             host,
@@ -271,7 +301,10 @@ impl CutAwaitVerifier {
     }
 
     fn arm(self: &Arc<Self>) -> ReleaseCutAwait {
-        *self.released.lock().unwrap_or_else(|error| panic!("gate state: {error:?}")) = false;
+        *self
+            .released
+            .lock()
+            .unwrap_or_else(|error| panic!("gate state: {error:?}")) = false;
         self.calls.store(0, Ordering::SeqCst);
         self.armed.store(true, Ordering::SeqCst);
         ReleaseCutAwait(Arc::clone(self))
@@ -382,7 +415,9 @@ async fn assert_snapshot_fenced_after_cut_await(successor: bool) {
     });
     timeout(WAIT_BOUND, fixture.verifier.entered.notified())
         .await
-        .unwrap_or_else(|error| panic!("snapshot reached the live check after the real SQLite await: {error:?}"));
+        .unwrap_or_else(|error| {
+            panic!("snapshot reached the live check after the real SQLite await: {error:?}")
+        });
     fixture.advance_registry(successor);
     drop(release_on_drop);
     let result = timeout(WAIT_BOUND, request)

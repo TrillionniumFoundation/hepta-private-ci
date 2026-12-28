@@ -73,8 +73,10 @@ impl ProductQualificationEvidenceSinkV1 for Sink {
             .write(true)
             .open(&self.path)
             .unwrap_or_else(|error| panic!("new evidence file: {error:?}"));
-        file.write_all(&bytes).unwrap_or_else(|error| panic!("write evidence: {error:?}"));
-        file.sync_all().unwrap_or_else(|error| panic!("persist evidence: {error:?}"));
+        file.write_all(&bytes)
+            .unwrap_or_else(|error| panic!("write evidence: {error:?}"));
+        file.sync_all()
+            .unwrap_or_else(|error| panic!("persist evidence: {error:?}"));
         Ok(Digest32::of_bytes(&bytes))
     }
 }
@@ -329,7 +331,11 @@ fn additional_observation(
     data.cross_fold.final_holdout_window_id = id("other-window");
     data.cross_fold.final_holdout_digest = digest("additional-holdout");
     data.provider.manifest = digest("additional-holdout");
-    let inputs = data.provider.inputs.as_mut().unwrap_or_else(|| panic!("unreleased inputs"));
+    let inputs = data
+        .provider
+        .inputs
+        .as_mut()
+        .unwrap_or_else(|| panic!("unreleased inputs"));
     for target in &mut inputs.targets {
         target.window_id = id("other-window");
         target.decision_id = id(&format!("later-{}", target.decision_id.as_str()));
@@ -370,8 +376,8 @@ fn additional_observation(
         .open(root.join("holdout-additional"))
         .unwrap_or_else(|error| panic!("additional holdout file: {error:?}"));
     let binding = digest("additional-cross-owner-holdout");
-    let store =
-        LockedFileFinalHoldoutCasStoreV1::create(file, binding).unwrap_or_else(|error| panic!("additional locked CAS: {error:?}"));
+    let store = LockedFileFinalHoldoutCasStoreV1::create(file, binding)
+        .unwrap_or_else(|error| panic!("additional locked CAS: {error:?}"));
     let holdout = FencedFinalHoldoutOwnerV1::initialize(
         store,
         binding,
@@ -409,7 +415,8 @@ pub(super) fn qualify(
         root,
         candidate.artifact(),
         candidate.artifact().artifact_digest,
-        codex_hepta_types::Generation::new(1).unwrap_or_else(|error| panic!("generation: {error:?}")),
+        codex_hepta_types::Generation::new(1)
+            .unwrap_or_else(|error| panic!("generation: {error:?}")),
         dataset,
         snapshot,
         signing,
@@ -439,7 +446,8 @@ pub(super) fn qualify_published_payload(
         root,
         artifact,
         Digest32::of_bytes(&payload),
-        codex_hepta_types::Generation::new(predecessor).unwrap_or_else(|error| panic!("nonzero predecessor: {error:?}")),
+        codex_hepta_types::Generation::new(predecessor)
+            .unwrap_or_else(|error| panic!("nonzero predecessor: {error:?}")),
         dataset,
         snapshot,
         signing,
@@ -549,7 +557,8 @@ fn qualify_artifact(
     };
     timing.observer = signing.sign_at(
         LearningEvidenceRoleV1::Observer,
-        &future_window_signing_payload_v1(&bundle, &timing, minimum).unwrap_or_else(|error| panic!("window payload: {error:?}")),
+        &future_window_signing_payload_v1(&bundle, &timing, minimum)
+            .unwrap_or_else(|error| panic!("window payload: {error:?}")),
         signing.now - 150_000,
     );
     let evidence = SignedEvaluationEvidenceV1 {
@@ -577,7 +586,9 @@ fn qualify_artifact(
                 minimum_window_micros: minimum,
             },
             &signing.verifier,
-            super::super::now_pair().unwrap_or_else(|error| panic!("actual evaluation clock: {error:?}")).1,
+            super::super::now_pair()
+                .unwrap_or_else(|error| panic!("actual evaluation clock: {error:?}"))
+                .1,
             &mut sink,
         )
         .unwrap_or_else(|error| panic!("sealed independent qualification: {error:?}"));
@@ -622,13 +633,16 @@ fn qualify_artifact(
     .unwrap_or_else(|error| panic!("actual ledger-backed selection preparation: {error:?}"));
     let selector = signing.sign(
         LearningEvidenceRoleV1::Selector,
-        &selection_signing_payload_v1(prepared.receipt()).unwrap_or_else(|error| panic!("selection payload: {error:?}")),
+        &selection_signing_payload_v1(prepared.receipt())
+            .unwrap_or_else(|error| panic!("selection payload: {error:?}")),
     );
     let selected = admit_self_evolution_selection_v1(
         prepared,
         &selector,
         &signing.verifier,
-        super::super::now_pair().unwrap_or_else(|error| panic!("actual admission clock: {error:?}")).1,
+        super::super::now_pair()
+            .unwrap_or_else(|error| panic!("actual admission clock: {error:?}"))
+            .1,
     )
     .unwrap_or_else(|error| panic!("independent opaque selector admission: {error:?}"));
     (qualification, selected)
