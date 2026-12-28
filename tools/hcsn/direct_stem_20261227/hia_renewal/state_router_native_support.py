@@ -19,6 +19,7 @@ from .qualify_edit_admission import IntegerReference, plain
 from .qualify_state_router import RouterJournal, finish_checked
 from .scalable_evidence import MeasuredWorker, encoded, worker_costs
 from .state_router_session import HybridSession
+from .semantic_storage import write_trace
 
 PROTOCOL_COMMIT = "062a93a145c9dc7fd1fd40042a7a7f68ecd238b8"
 PROTOCOL_PATH = "research/cell_federation/hcsn_state_router/NATIVE_PROTOCOL.json"
@@ -108,10 +109,7 @@ class SemanticTrace:
         payload = dict(schema="hepta.hcsn.state-router.semantic-trace.v1", entries=self.entries,
             excluded_metadata=("fresh owner label", "host/process/path", "all measured timing intervals"),
             raw_metadata_retained=True)
-        path = output/"SEMANTIC.json"
-        durable_json(path, payload)
-        return dict(path=path.name, entries=len(self.entries), bytes=path.stat().st_size,
-                    sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        return write_trace(output, payload)
 
 
 class VersionBook:

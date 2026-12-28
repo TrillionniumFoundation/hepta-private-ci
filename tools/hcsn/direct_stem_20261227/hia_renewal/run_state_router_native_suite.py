@@ -12,6 +12,7 @@ import time
 
 from .native_renewal import durable_json, exception_record, require, require_unoptimized
 from .state_router_native_support import source_package
+from .semantic_storage import encoded, read_trace
 
 CASES = (
     ("integer_reference", "serial", False),
@@ -30,13 +31,15 @@ def control(path):
 
 
 def compare_trace_files(reference, native):
-    left, left_raw = control(reference)
-    right, right_raw = control(native)
+    left, left_raw = read_trace(reference)
+    right, right_raw = read_trace(native)
     require(left["schema"] == right["schema"] == "hepta.hcsn.state-router.semantic-trace.v1",
             "semantic trace schema")
     comparison = dict(reference_sha256=hashlib.sha256(left_raw).hexdigest(),
         native_sha256=hashlib.sha256(right_raw).hexdigest(), reference_bytes=len(left_raw),
         native_bytes=len(right_raw), reference_entries=len(left["entries"]), native_entries=len(right["entries"]),
+        reference_logical_sha256=hashlib.sha256(encoded(left)).hexdigest(),
+        native_logical_sha256=hashlib.sha256(encoded(right)).hexdigest(),
         first_difference=None, complete_semantic_objects_equal=left == right)
     for index, (a, b) in enumerate(zip(left["entries"], right["entries"])):
         if a != b:
@@ -122,7 +125,7 @@ def inspect_case(process, commit):
                 "fixed registered main denominator")
         require(report["terminal"]["terminal_target_pass"] and
                 report["terminal"]["interval_readback_consistent"], "terminal observations")
-    semantic, semantic_raw = control(directory/"SEMANTIC.json")
+    semantic, semantic_raw = read_trace(directory/"SEMANTIC.json")
     require(hashlib.sha256(semantic_raw).hexdigest() == report["semantic_trace"]["sha256"]
             and len(semantic_raw) == report["semantic_trace"]["bytes"], "full retained semantic bytes")
     return dict(label=process["label"], native_scalar_invocations=actual,
