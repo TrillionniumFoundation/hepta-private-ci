@@ -1,0 +1,77 @@
+"""Fixed source-only H2 vector qualification. No candidate work at import."""
+PROFILE='ndu.mm4.H2.full-vector.fixed-two-directions.recovered-v3'
+KEY='ndu-h2-full-vector-first-29c21622-v3r1'
+CASES=('center','generator_plus','generator_minus','control_plus','control_minus')
+STEP=2.0**-12
+FD_ATOL=2.0**-20
+FD_RTOL=2.0**-10
+MIN_SIGNAL=2.0**-36
+GENERATOR_SCALE=1.0/64.0
+CONTROL_SCALE=1.0/16.0
+EXPECTED={
+    'development_rows':2,'full_N2_forwards':5,'full_N2_reverses':1,
+    'physical_states':730,'paid_edges':720,'q_steps':11520,
+    'native_LINEARIZE':360,'native_VJP':72,'native_commands':434,
+    'native_callbacks':1735,'terminal_provider_returns':730,
+    'raw_CE_calls':192,'normalized_CE_nodes':96,
+    'paid_trace_reverse':144,'readout_reverse':146,
+    'candidate_raw_reverse':152,'initial_reverse':2,'input_reverse':2,
+    'hard_bundles':146,'hard_payloads':584,
+    'input_named':65,'checkpoint_named':61,
+    'generator_named':18518,'all_recorder_named':18644,
+    'recorder_request_return':37288,
+}
+SOURCE_CAP=8*1024**2
+FILE_CAP=128*1024**2
+BLOB_CAP=32*1024**2
+META_CAP=32*1024**2
+READBACK_META_CAP=128*1024**2
+RAW_CAP=48*1024**3
+EVIDENCE_CAP=12*1024**3
+ARCHIVE_CAP=12*1024**3+512*1024**2
+MAX_ENTRIES=60000
+MAX_FILES=240000
+EVIDENCE_FILES=MAX_FILES-4096
+MAX_SIDE_FILES=2048
+MIN_FREE=28*1024**3
+MATH_WALL=5400
+MATH_CLOSE_WALL=30
+MATH_CPU=(5200,5300)
+MATH_AS=8*1024**3
+READER_WALL=1800
+READER_CPU=(1700,1750)
+READER_AS=2*1024**3
+OUTER_WALL=7400
+OUTER_CPU=(60,90)
+OUTER_AS=512*1024**2
+NORMAL_CAP=7500
+NORMAL_MEMORY_MIB=9216
+LOG_CAP=1024**2
+NATIVE_CPU=(20,25)
+NATIVE_AS=128*1024**2
+NATIVE_COMMAND_SECONDS=5
+NATIVE_IO_SECONDS=60
+PAIRED_MANIFEST='aed075ee31475f603c4fad3d3669e054fc97183d0a8dca43ef5ba4021ab2dbbe'
+QVI_MODULE_SHA256='40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca'
+DRIVER_MODULE_SHA256='12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd'
+SOURCE_ONLY=True
+
+
+def resource_contract():
+    return {'profile':PROFILE,'limits_are_unmeasured_caps':True,
+        'math':{'wall':MATH_WALL,'close_wall':MATH_CLOSE_WALL,
+                'cpu_soft_hard':MATH_CPU,'address_space':MATH_AS},
+        'readback':{'wall':READER_WALL,'cpu_soft_hard':READER_CPU,
+                    'address_space':READER_AS},
+        'outer':{'wall':OUTER_WALL,'cpu_soft_hard':OUTER_CPU,
+                 'address_space':OUTER_AS},
+        'native_per_process':{'cpu_soft_hard':NATIVE_CPU,
+            'address_space':NATIVE_AS,'command_seconds':NATIVE_COMMAND_SECONDS,
+            'io_seconds':NATIVE_IO_SECONDS},
+        'normal':{'max_seconds':NORMAL_CAP,'memory_mib':NORMAL_MEMORY_MIB,
+                  'cpus':1,'nice':15},
+        'disk':{'preflight_free':MIN_FREE,'math_tree_max':EVIDENCE_CAP,
+                'zip_stored_max':ARCHIVE_CAP,'raw_sum_max':RAW_CAP,
+                'file_max':FILE_CAP,'blob_max':BLOB_CAP,
+                'entry_max':MAX_ENTRIES,'math_file_max':MAX_FILES},
+        'no_claim_cpu600_art96_profile':True,'compression_ratio_assumed':False}
