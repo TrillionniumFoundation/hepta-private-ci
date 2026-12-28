@@ -1,0 +1,72 @@
+{
+  "schema": "finite-ndu-performance-independent-truth-v1",
+  "source": "pre-execution hand derivation in 3d57c580 HAND_TRUTH_ZH.md",
+  "cases": [
+    {
+      "id": "A",
+      "expected": {
+        "old": "-8/5",
+        "new": "-8/9",
+        "gain": "32/45",
+        "child_advantage": "1/2",
+        "child_secant_mass": "64/45",
+        "normalized_wrong_gain": "1/2",
+        "conservative_gain_lower": "1/4"
+      }
+    },
+    {
+      "id": "B",
+      "expected": {
+        "old": "-3/2",
+        "new": "-11/8",
+        "gain": "1/8",
+        "local_advantages": [
+          "1/4",
+          "-1/4"
+        ],
+        "local_uniform_gate": false
+      }
+    },
+    {
+      "id": "C",
+      "expected": {
+        "old": "-33/16",
+        "new": "-67/32",
+        "gain": "-1/32",
+        "estimated_advantage": "1/32",
+        "critic_error": "1/4",
+        "weighted_error": "1/16",
+        "lower": "-1/32",
+        "identity_advantage": "0",
+        "identity_error": "0"
+      }
+    },
+    {
+      "id": "D",
+      "expected": {
+        "old": "-8/3",
+        "new": "-112/37",
+        "gain": "-40/111",
+        "new_operator_old_value_residual": "-8/51",
+        "new_secant": "512/629",
+        "terminal_contribution": "-128/629",
+        "old_clock_cost_proxy_gain": "16/33",
+        "simulator_new": "-80/31",
+        "simulator_gain": "8/93",
+        "simulator_TV": "1/4"
+      }
+    }
+  ],
+  "additional_checks": {
+    "D_log_ratio_upper": "1",
+    "D_log_upper_is_exact": false,
+    "D_joint_critic_coefficient": "12",
+    "C_identity_lower": "0",
+    "topology": {
+      "nodes": 12,
+      "actions": 12,
+      "branches": 7
+    }
+  },
+  "actual": null
+}

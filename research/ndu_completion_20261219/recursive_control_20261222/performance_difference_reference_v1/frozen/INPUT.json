@@ -1,0 +1,88 @@
+{
+  "schema": "finite-ndu-performance-input-v1",
+  "source_protocol_blob": "3d57c5806965d06f43803d7120a843250ab75374",
+  "scope": "fixed finite declared model; no natural model",
+  "cases": [
+    {
+      "id": "A",
+      "purpose": "exact secant occupancy; normalization negative control",
+      "N": 2,
+      "theta_old": "1/2",
+      "theta_new": "3/4",
+      "root_E": "2",
+      "child_E": "1",
+      "child_stop": "-2",
+      "terminal": "0"
+    },
+    {
+      "id": "B",
+      "purpose": "one shared actor; local conflict but positive global gain",
+      "N": 1,
+      "theta_old": "1/2",
+      "theta_new": "3/4",
+      "rho": [
+        "3/4",
+        "1/4"
+      ],
+      "E": "1",
+      "stop": [
+        "-2",
+        "-1"
+      ],
+      "go": [
+        "-1",
+        "-2"
+      ]
+    },
+    {
+      "id": "C",
+      "purpose": "critic optimism rejected with change-scaled bound",
+      "N": 1,
+      "theta_old": "1/2",
+      "theta_new": "3/4",
+      "E": "1",
+      "stop": "-2",
+      "terminal": "-17/8",
+      "critic_terminal": "-15/8",
+      "critic_bound": "1/4"
+    },
+    {
+      "id": "D",
+      "purpose": "generator/clock/once-stop cost; terminal term and simulator optimism",
+      "N": 1,
+      "theta_old": "0",
+      "theta_new": "1",
+      "actor_go": "1",
+      "P_good": "1/2+theta/4",
+      "E": "2+2*theta",
+      "reward": [
+        "-1",
+        "-3"
+      ],
+      "terminal_cost": "theta/4",
+      "simulator_new_P": [
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "diagnostic_rejections": [
+    "public_space",
+    "task",
+    "cost_rule",
+    "menu"
+  ],
+  "clock_bound": {
+    "quantity": "absolute log E ratio",
+    "ratios": [
+      "1",
+      "2"
+    ],
+    "bounds": [
+      "0",
+      "1"
+    ],
+    "ratio_2_bound_exact": false
+  },
+  "topology_counting": "unique public nodes/actions/branches per case; old/new and simulator visits are separately metered"
+}
