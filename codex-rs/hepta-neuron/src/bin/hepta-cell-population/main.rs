@@ -1,6 +1,7 @@
 //! Bounded native Q24 reference consumer: one JSON command per process.
 //!
 //! Usage: hepta-cell-population --journal PATH < command.json
+//! Use --journal PATH --module-route for the explicit local module classifier.
 //! Commands install a complete operator-selected cohort, open a request, inspect
 //! its immutable pin, or evaluate a retained native head. Installation is not
 //! learning qualification. Context names are host declarations, not credentials.
@@ -11,6 +12,7 @@
 //! durable request admission and its original freshness/readback boundaries.
 
 mod models;
+mod route;
 mod store;
 
 use models::Result;
@@ -31,7 +33,8 @@ struct Input {
 
 fn run() -> Result<serde_json::Value> {
     let args = std::env::args_os().skip(1).collect::<Vec<_>>();
-    if args.len() != 2 || args[0] != "--journal" {
+    let module_route = args.len() == 3 && args[2] == "--module-route";
+    if (args.len() != 2 && !module_route) || args[0] != "--journal" {
         return Err("expected --journal PATH".into());
     }
     let mut bytes = Vec::new();
@@ -41,6 +44,9 @@ fn run() -> Result<serde_json::Value> {
         .read_to_end(&mut bytes)?;
     if bytes.len() > MAX_COMMAND_BYTES {
         return Err("command capacity".into());
+    }
+    if module_route {
+        return route::run(std::path::Path::new(&args[1]), &bytes);
     }
     let input: Input = serde_json::from_slice(&bytes)?;
     if input.schema != "hepta.native-population.command.v1" {
