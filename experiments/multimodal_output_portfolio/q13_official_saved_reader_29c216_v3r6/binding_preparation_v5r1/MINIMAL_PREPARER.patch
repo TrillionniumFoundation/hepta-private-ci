@@ -1,0 +1,118 @@
+--- v4/source/prepare_binding.py
++++ v5/source/prepare_binding.py
+@@ -22,6 +22,11 @@
+ MAX_DOCUMENT = 8 << 20
+ RECOVERY_ROOT = Path('/workspace/scratch/29c21622cfa1/runtime_hia_q13_page_transport_recovery_v2')
+ RECOVERY_SOURCE_SHA = 'c1465b0861b5679d36ffdf811852b283018fab83554f17c90aa1c449015dd21c'
++RECOVERY_PLAN_SHA = '9e3006d47485b5973134d72ebd8edac26f5f0d912d9af78a21d3247c4dd22a1b'
++ADDITIONAL_ROOT = Path('/workspace/scratch/29c21622cfa1/repo_audit_q13_page_transport_recovery_v3')
++ADDITIONAL_SOURCE_SHA = 'a8c790447134f48e7f6c3abf01cc67e42af21c4189dfb9038808ca07aa106e57'
++ADDITIONAL_PLAN_SHA = '75d34174c159a36d4d9417a97a55bdf8dbf183e81ef99c17c6289071802d5ea9'
++SELECTION_SHA = 'b172fb2935e2e7bfd90c4fcaa42b5254be78e735607b23aa27527942faca32ce'
+ 
+ 
+ def require(ok, message):
+@@ -229,6 +234,7 @@
+ 
+ def prepare(args, output):
+     selected_raw = read(ROOT / 'SELECTION.json')
++    require(pin(selected_raw)['sha256'] == SELECTION_SHA, 'all original 24 service and 96 artifact selections pinned')
+     selected = parse(selected_raw)
+     require([r['batch'] for r in selected['batches']] == list(range(24)), 'fixed 24 unique selections')
+     reader_root = Path(selected['reader_source_root'])
+@@ -241,6 +247,7 @@
+     recovery_raw = read(recovery_source)
+     require(pin(recovery_raw)['sha256'] == RECOVERY_SOURCE_SHA, 'fixed pure metadata recovery module')
+     recovery_plan_raw = read(RECOVERY_ROOT / 'RECOVERY_PLAN.json')
++    require(pin(recovery_plan_raw)['sha256'] == RECOVERY_PLAN_SHA, 'unchanged V2 three-entry plan')
+     recovery_plan = parse(recovery_plan_raw)
+     require(recovery_plan['schema'] == 'q13.exact-read-attempt-recovery.v1' and
+             [r['batch'] for r in recovery_plan['entries']] == [13, 15, 0] and
+@@ -250,7 +257,25 @@
+     recovery = importlib.util.module_from_spec(spec)
+     sys.modules['q13_read_recovery'] = recovery
+     spec.loader.exec_module(recovery)
+-    records, transports, recovery_history = [], [], []
++    additional_source = ADDITIONAL_ROOT / 'source/recovery.py'
++    additional_raw = read(additional_source)
++    additional_plan_raw = read(ADDITIONAL_ROOT / 'RECOVERY_PLAN.json')
++    require(pin(additional_raw)['sha256'] == ADDITIONAL_SOURCE_SHA and
++            pin(additional_plan_raw)['sha256'] == ADDITIONAL_PLAN_SHA,
++            'fixed additional-two source and plan')
++    additional_plan = parse(additional_plan_raw)
++    additional_pairs = ((8, 'cost_ledger'), (17, 'measurements'))
++    require(additional_plan['schema'] == 'q13.exact-read-attempt-recovery.additional-two.v3' and
++            tuple((r['batch'], r['kind']) for r in additional_plan['entries']) == additional_pairs,
++            'exactly batch08 cost and batch17 measurements')
++    require('q13_read_additional2' not in sys.modules, 'fresh additional analysis namespace')
++    extra_spec = importlib.util.spec_from_file_location('q13_read_additional2', additional_source)
++    additional = importlib.util.module_from_spec(extra_spec)
++    sys.modules['q13_read_additional2'] = additional
++    extra_spec.loader.exec_module(additional)
++    require(tuple(helpers.KINDS) == ('native_evidence', 'measurements', 'evaluation_receipt', 'cost_ledger'),
++            'unchanged exact four artifact kinds')
++    records, transports, recovery_history, choices = [], [], [], []
+     for row in selected['batches']:
+         directory = Path(row['service_source'])
+         if row['service_mode'] == 'complete_new_v4_calls':
+@@ -268,8 +293,14 @@
+             if kind == 'cost_ledger' and row['batch'] in (0, 13, 15):
+                 item, history_pin = recovery.normalize(row['batch'], output)
+                 recovery_history.append(history_pin)
++                choices.append((row['batch'], kind, 'original_V2_recovery'))
++            elif (row['batch'], kind) in additional_pairs:
++                item, history_pin = additional.normalize(row['batch'], kind, output)
++                recovery_history.append(history_pin)
++                choices.append((row['batch'], kind, 'additional_two_V3_recovery'))
+             else:
+                 item = helpers.artifact_files(Path(row['artifact_directory']) / kind)
++                choices.append((row['batch'], kind, 'unchanged_original_selection'))
+             require(item['source_kind'] == row['artifact_mode'], 'no fallback to another artifact root or mode')
+             transports.append({'batch': row['batch'], 'artifact': kind,
+                                **artifact_transport_complete(item, refs[kind], helpers, capture.CATALOG)})
+@@ -282,16 +313,24 @@
+         metadata[name] = fp(selected['metadata'][name])
+         require({k: metadata[name][k] for k in expected} == expected, 'fixed compact metadata identity')
+     history = [fp(path) for path in selected['history']] + recovery_history
+-    require(len(recovery_history) == 3, 'all three complete original read-attempt histories archived')
++    require(len(recovery_history) == 5, 'all five complete original read-attempt histories archived')
++    require(len(choices) == 96 and len({(b, k) for b, k, _ in choices}) == 96 and
++            {(b, k) for b, k, mode in choices if mode != 'unchanged_original_selection'} ==
++            {(0, 'cost_ledger'), (13, 'cost_ledger'), (15, 'cost_ledger'), (8, 'cost_ledger'), (17, 'measurements')} and
++            sum(mode == 'unchanged_original_selection' for _, _, mode in choices) == 91,
++            'exact five recovery selections; other 91 unchanged')
++    require(read(additional_source) == additional_raw and
++            read(ADDITIONAL_ROOT / 'RECOVERY_PLAN.json') == additional_plan_raw,
++            'additional source and plan unchanged')
+     require(read(recovery_source) == recovery_raw and read(RECOVERY_ROOT / 'RECOVERY_PLAN.json') == recovery_plan_raw,
+             'pure metadata helper and fixed recovery selection unchanged')
+     require(len(history) <= 128, 'bounded explicit history')
+     require(read(ROOT / 'SELECTION.json') == selected_raw, 'selection unchanged')
+     require(bound_source(reader_root, READER_MF) == source_pin, 'reader source unchanged')
+     imported = {name: fp(Path(module.__file__)) for name, module in sys.modules.items()
+-                if name in ('q13_build_binding', 'q13_capture_plan', 'q13_io', 'q13_metadata', 'role_join', 'q13_read_recovery')}
+-    require(set(imported) == {'q13_build_binding', 'q13_capture_plan', 'q13_io', 'q13_metadata', 'role_join', 'q13_read_recovery'},
+-            'fixed six analysis helper imports only')
++                if name in ('q13_build_binding', 'q13_capture_plan', 'q13_io', 'q13_metadata', 'role_join', 'q13_read_recovery', 'q13_read_additional2')}
++    require(set(imported) == {'q13_build_binding', 'q13_capture_plan', 'q13_io', 'q13_metadata', 'role_join', 'q13_read_recovery', 'q13_read_additional2'},
++            'fixed seven analysis helper imports only')
+     binding = {'schema': 'q13.complete-official.saved-binding.recovery-v3r1',
+                'authorized_saved_data_readback': bool(args.authorize_saved_readback),
+                'new_service_native_model_execution_authorized': False,
+@@ -302,12 +341,15 @@
+     binding_pin = write(output / 'ROOT_BINDING.json', jb(binding))
+     write(output / 'TRANSPORT_METADATA_CHECKS.json', jb(transports))
+     write(output / 'ANALYSIS_IMPORTS.json', jb(imported))
+-    write(output / 'RESULT.json', jb({'schema': 'q13.explicit-final-binding-preparation.v4-read-attempt-history',
++    write(output / 'ACTUAL_SELECTIONS.json', jb(choices))
++    write(output / 'RESULT.json', jb({'schema': 'q13.explicit-final-binding-preparation.v5-five-read-histories',
+           'passed_metadata_preparation': True, 'binding': binding_pin, 'batches': 24, 'artifacts': 96,
+           'analysis_imports': len(imported), 'candidate_imports': 0, 'complete_reader_executions': 0,
+           'new_H_Core_native_SMT_model_calls': 0, 'scientific_words_or_edges_audited': False,
+           'new00_and12_selected': True, 'batch20_original_git_bodies_selected': True,
+           'complete_read_attempt_histories': len(recovery_history),
++          'original_unchanged_artifact_selections': 91,
++          'additional_recovery_pairs': additional_pairs,
+           'failed_original_read_execution_status_rewritten': False,
+           'R6_reader_source_changed': False,
+           'performance_claim': False}))
