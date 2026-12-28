@@ -1,0 +1,375 @@
+--- v1r1/PROTOCOL_ZH.md
++++ v1r2/PROTOCOL_ZH.md
+@@ -5,7 +5,7 @@
+ ## 1. 固定输入与不变部分
+ 
+ - same-point V1R1 MF：`58b6b8de988f271dcb033c8bfeff6691a044492d196bde5658170118dcf19353`。
+-- Desktop V3 provider MF：`a7f14550caacade28d595f61086588a58fcf5461bd1381b9a3fa17781d4cf314`。
++- Desktop V4 provider MF：`026960b99e20e2b119a199a05901fd688774eaf6765454339e42415f5801c145`。
+ - 两个真实原 F，两个原观察行 02/03，以及同一次实际 N2 的完整 RESULT、INDEX、BINDING。
+ - 十个真实 R：列顺序 J/H_T/H_I/H_A/H_V，每列 row0/row1；实际 seed/F/W/source/normal/archive 必须闭合。
+ - 原 58 数组 checkpoint、8 观察文件、原 23/kernel/11 块、η=4、原 fee policy、四固定 gain 和实际16ticks不变。
+@@ -15,7 +15,7 @@
+ 
+ ## 2. Stage project
+ 
+-新 key 为 `ndu-shared-projection-endpoint-29c21622-v1r1-project`。
++新 key 为 `ndu-shared-projection-endpoint-29c21622-v1r2-project`。
+ 
+ 1. 完整核新源及所有继承源。读 root admission 和已存在 actual origin 原件。
+ 2. 读取旧 point RESULT/INDEX/BINDING；BINDING whole SHA 必须是原 run_identity。六条原 compact graph 保存返回重新核 typed/SHA/fee/native/scalar join。本步骤不冒充重读旧全部 graph；那是 root 原完整档准入的条件。
+@@ -30,7 +30,7 @@
+ 
+ ## 3. Stage trial
+ 
+-新 key 为 `ndu-shared-projection-endpoint-29c21622-v1r1-trial`。独立新进程，不导入 Torch。
++新 key 为 `ndu-shared-projection-endpoint-29c21622-v1r2-trial`。独立新进程，不导入 Torch。
+ 
+ 前提是 project 完整 normal/archive/typed/W/tickets 已获 root 独立准入，且 status=CANDIDATE；仅拿到票据 JSON 不能跳过此前提。
+ 
+--- v1r1/ROOT_USAGE_ZH.md
++++ v1r2/ROOT_USAGE_ZH.md
+@@ -6,13 +6,13 @@
+ 
+ 同一 baseline 必须具有两个原W fresh F、一次原 `same_point_v1r1` 真N2和十个同点 R。J两R可以先完成，但本固定五列提案不能以缺失的H列补零。root须先保存每个actual normal的四原件、完整archive/typed报告及真实源身份。
+ 
+-本包完整继承MF58b6…，provider固定DesktopV3 MFa7f145…。任何后续provider源码或实际baseline变更都需要另版，不在模板中任意放行。
++本包完整继承MF58b6…，provider固定DesktopV4 MF026960…。任何后续provider源码或实际baseline变更都需要另版，不在模板中任意放行。
+ 
+ ## 2. 单独安装新源
+ 
+-解开本包完整 `SOURCE_ORIGINALS.zip` 到新canonical source根；核每成员bytes/SHA、完整MF、无未列Python、regular single-link文件。旧 same-point、GC、F/R source和实际输出保持原字。新源码根可迁移，实际provider根必须仍是原DesktopV3的真实安装根。
++解开本包完整 `SOURCE_ORIGINALS.zip` 到新canonical source根；核每成员bytes/SHA、完整MF、无未列Python、regular single-link文件。旧 same-point、GC、F/R source和实际输出保持原字。新源码根可迁移，实际provider根必须仍是原DesktopV4的真实安装根。
+ 
+-推荐新根：`/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1`，源为其 `source_package`。output必须事前不存在，分为 `project_once_v1`、`trial_once_v1`；不把源目录当输出根。
++推荐新根：`/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2`，源为其 `source_package`。output必须事前不存在，分为 `project_once_v1`、`trial_once_v1`；不把源目录当输出根。
+ 
+ ## 3. project 真实 binding
+ 
+@@ -20,12 +20,12 @@
+ 
+ - `baseline`：原 point 的 RESULT、完整INDEX、BINDING和evidence根。BINDING wholeSHA必须等于原run identity。
+ - `stage_input.replays`：按J/H_T/H_I/H_A/H_V、row0/row1填十份原完整store、journalbytes/SHA、gradient_reference。
+-- `stage_input.preparation`：原DesktopV3完整真实准备binding，含request/start/status/logs四原件和report/inventory/receipt/archive。
++- `stage_input.preparation`：原DesktopV4完整真实准备binding，含request/start/status/logs四原件和report/inventory/receipt/archive。
+ - `root_review.actual_origin_records`：完整source、actual normal、全档及资源准入的已存在小原件；不得前瞻绑定将来archive。
+ 
+ root review 的 `input_identity` 是binding去掉`root_review`字段后，`json.dumps(sort_keys=True,separators=(',',':'),allow_nan=False)` 的ASCII bytes SHA256。review写入后回填其descriptor，再计算actual binding wholeSHA；这样没有输出/来源SHA循环。
+ 
+-使用原DesktopV3 prepared Python，独立新normal执行：
++使用原DesktopV4 prepared Python，独立新normal执行：
+ 
+ ```text
+ <prepared-python> -I -B -u <new-root>/source/run_once.py
+--- v1r1/THEORY_ZH.md
++++ v1r2/THEORY_ZH.md
+@@ -108,6 +108,6 @@
+ 
+ ## 8. 来源和尚未实际具备的输入
+ 
+-源码绑定 same-point MF `58b6b8de…`、Desktop V3 MF `a7f14550…` 及其完整继承闭包。必须等待两个真实 F、同一次真实 NDU point、十个真实 R、完整 normal/archive/typed 来源的独立 root admission。作者此刻没有把未来输入填成 PASS。
++源码绑定 same-point MF `58b6b8de…`、Desktop V4 MF `026960b9…` 及其完整继承闭包。必须等待两个真实 F、同一次真实 NDU point、十个真实 R、完整 normal/archive/typed 来源的独立 root admission。作者此刻没有把未来输入填成 PASS。
+ 
+ 原 provider 的 `unit_config` 只接受 forward/replay；新 cached projection 不能借它的 key/profile 冒充 F。本包使用独立 normal、自己的 source/key/资源合同，重核同一准备环境完整 inventory/39 packages/11 实现源。当前 cached 运算不加载模型资产；原资产与 H 的来源由实际 F 原件绑定。任何未来安装 W 到实体模型，还需 root 核相同原 tower/processor 资产，不在本步骤中自动完成。
+--- v1r1/metadata/ACTUAL_REQUIREMENTS.json
++++ v1r2/metadata/ACTUAL_REQUIREMENTS.json
+@@ -1,6 +1,6 @@
+ {
+   "actual_inputs_recorded_here": null,
+-  "actual_provider_source_manifest_sha256": "a7f14550caacade28d595f61086588a58fcf5461bd1381b9a3fa17781d4cf314",
++  "actual_provider_source_manifest_sha256": "026960b99e20e2b119a199a05901fd688774eaf6765454339e42415f5801c145",
+   "actual_success": null,
+   "global_first_run_assertion": null,
+   "old_normal_success_not_relabelled": true,
+--- v1r1/metadata/INSTALL_LAYOUT.json
++++ v1r2/metadata/INSTALL_LAYOUT.json
+@@ -1,8 +1,8 @@
+ {
+   "actual_installation": null,
+   "installer_service_invoked_here": false,
+-  "new_remote_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1",
+-  "old_provider_source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v3/source",
++  "new_remote_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2",
++  "old_provider_source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/source",
+   "root_performs_safe_create_only_install_and_exact_readback": true,
+   "schema": "ndu.shared-W.install-layout.v1",
+   "source_archive_expected_member_set": "SOURCE_MANIFEST.files plus SOURCE_MANIFEST.json",
+--- v1r1/metadata/PROJECT_BINDING.template.json
++++ v1r2/metadata/PROJECT_BINDING.template.json
+@@ -17,10 +17,10 @@
+       "sha256": null
+     }
+   },
+-  "key": "ndu-shared-projection-endpoint-29c21622-v1r1-project",
+-  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1/project_once_v1",
++  "key": "ndu-shared-projection-endpoint-29c21622-v1r2-project",
++  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2/project_once_v1",
+   "profile": "ndu.shared-projection.cached-tower-endpoint-step.v1",
+-  "provider_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v3/source",
++  "provider_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/source",
+   "resources": {
+     "absolute_wall": 3000,
+     "address_space": 17179869184,
+--- v1r1/metadata/PROJECT_NORMAL_REQUEST.template.json
++++ v1r2/metadata/PROJECT_NORMAL_REQUEST.template.json
+@@ -3,25 +3,25 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1/source_package/source/run_once.py",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2/source_package/source/run_once.py",
+     "--stage",
+     "project",
+     "--root",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1/source_package",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2/source_package",
+     "--source-sha",
+     null,
+     "--binding",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1/project.BINDING.json",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2/project.BINDING.json",
+     "--binding-sha",
+     null,
+     "--output",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1/project_once_v1"
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2/project_once_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1",
+-  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v3/shared_environment_v1/venv/bin/python",
++  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2",
++  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+   "host": "desktop",
+-  "idempotency_key": "ndu-shared-projection-endpoint-29c21622-v1r1-project",
++  "idempotency_key": "ndu-shared-projection-endpoint-29c21622-v1r2-project",
+   "memory_max_bytes": 17179869184,
+   "nice": 15,
+   "timeout_seconds": 3300
+--- v1r1/metadata/PROVENANCE_IDENTITIES.json
++++ v1r2/metadata/PROVENANCE_IDENTITIES.json
+@@ -1,6 +1,6 @@
+ {
+   "actual_stage_results": null,
+-  "current_provider_source_manifest_sha256": "a7f14550caacade28d595f61086588a58fcf5461bd1381b9a3fa17781d4cf314",
++  "current_provider_source_manifest_sha256": "026960b99e20e2b119a199a05901fd688774eaf6765454339e42415f5801c145",
+   "files": [
+     {
+       "bytes": 14940,
+@@ -85,9 +85,88 @@
+       "destination": "provenance/shared_w_v1/HANDOFF.original.json",
+       "origin": "ndu_shared_projection_endpoint_step_v1_delivery/HANDOFF.json",
+       "sha256": "ac830a8bd102f9d7d98c238392e624b7e7c7762a4ae077f957fd398197a0304a"
++    },
++    {
++      "bytes": 127909,
++      "destination": "provenance/shared_w_v1r1/SOURCE_MANIFEST.original.json",
++      "origin": "ndu_shared_projection_endpoint_step_v1r1/SOURCE_MANIFEST.json",
++      "sha256": "acb8cb6e16585595c6d1ebcb738e98731ecc907f53331158763b44b505e7099d"
++    },
++    {
++      "bytes": 2339,
++      "destination": "provenance/shared_w_v1r1/HANDOFF.original.json",
++      "origin": "ndu_shared_projection_endpoint_step_v1r1_delivery/HANDOFF.json",
++      "sha256": "385ec2ffa9d610001e484486a678bf1160405adef680c7c007fc69360c92b3a4"
++    },
++    {
++      "bytes": 82339,
++      "destination": "provenance/shared_w_v1r1/STATIC_SOURCE_READBACK.original.json",
++      "origin": "ndu_shared_projection_endpoint_step_v1r1/metadata/STATIC_SOURCE_READBACK.json",
++      "sha256": "5de17f4944b447b149c410c93813835e3dcf33a0706c7ae821cd844200b60a98"
++    },
++    {
++      "bytes": 7424,
++      "destination": "provenance/desktop_v4/SOURCE_MANIFEST.original.json",
++      "origin": "runtime_hia_desktop_projection_v4/science/SOURCE_MANIFEST.json",
++      "sha256": "026960b99e20e2b119a199a05901fd688774eaf6765454339e42415f5801c145"
++    },
++    {
++      "bytes": 35584,
++      "destination": "provenance/desktop_v4/DESKTOP_ENVIRONMENT_CONTRACT.original.json",
++      "origin": "runtime_hia_desktop_projection_v4/science/DESKTOP_ENVIRONMENT_CONTRACT.json",
++      "sha256": "c35ea3d64157d8fa6810fd767c49813c705fb687c244c233ade8d2c064635931"
++    },
++    {
++      "bytes": 2139,
++      "destination": "provenance/desktop_v4/OBSERVED_INPUT_PINS.original.json",
++      "origin": "runtime_hia_desktop_projection_v4/science/OBSERVED_INPUT_PINS.json",
++      "sha256": "506581df40db38c4d7525aea6ff5dfc40622ebc6bd92e0e5caa85c253096f5bb"
++    },
++    {
++      "bytes": 592,
++      "destination": "provenance/desktop_v4/V3_FAILED_REQUEST.original.json",
++      "origin": "runtime_hia_desktop_projection_v4/science/provenance/V3_FAILED_REQUEST.original.json",
++      "sha256": "9501168904c07e4c03681c99c60c1f0ba86eb0c001f80cc88ca685e926a81316"
++    },
++    {
++      "bytes": 1585,
++      "destination": "provenance/desktop_v4/V3_FAILED_START.original.json",
++      "origin": "runtime_hia_desktop_projection_v4/science/provenance/V3_FAILED_START.original.json",
++      "sha256": "e1dc0c5629d1fd3e3ece64703690d74cc2ecd28611f2a77ee17fbd2a1ef5be81"
++    },
++    {
++      "bytes": 906,
++      "destination": "provenance/desktop_v4/V3_FAILED_STATUS.original.json",
++      "origin": "runtime_hia_desktop_projection_v4/science/provenance/V3_FAILED_STATUS.original.json",
++      "sha256": "7c4b5ae21bf017fde58a0b5a0ba4f3f58fe063172cc785bbe46379b1c50d1685"
++    },
++    {
++      "bytes": 971,
++      "destination": "provenance/desktop_v4/V3_FAILED_LOGS.original.json",
++      "origin": "runtime_hia_desktop_projection_v4/science/provenance/V3_FAILED_LOGS.original.json",
++      "sha256": "b8c1da5d55d59a78eb707637a408134b5c3e8ef76e3c4bc128bb0c6cd48d31cd"
++    },
++    {
++      "bytes": 856,
++      "destination": "provenance/desktop_v4/V3_FAILED_RECEIPT.original.json",
++      "origin": "runtime_hia_desktop_projection_v4/science/provenance/V3_FAILED_RECEIPT.original.json",
++      "sha256": "94070647cb79ab20e5ecfba217f73e20e8637268990542a2731d7fcf3d635781"
++    },
++    {
++      "bytes": 39855,
++      "destination": "provenance/desktop_v4/V3_FAILED_REPORT.original.json",
++      "origin": "runtime_hia_desktop_projection_v4/science/provenance/V3_FAILED_REPORT.original.json",
++      "sha256": "ea9b3a62c3767b2a6f243e0df26a37c05832892d4e94b553785b5c553cd2297b"
++    },
++    {
++      "bytes": 21606,
++      "destination": "provenance/desktop_v4/V3_WHEEL_LAYOUT_REPORT.original.json",
++      "origin": "runtime_hia_desktop_projection_v4/science/provenance/V3_WHEEL_LAYOUT_REPORT.original.json",
++      "sha256": "724f43ceeb9794f67e95ae66e2e77070bb80edad8ecda85862f5af0c39942a84"
+     }
+   ],
+   "old_desktop_v2_material_is_historical_only": true,
++  "old_desktop_v3_material_is_historical_only": true,
+   "old_peer_scope_not_extended_to_new_package": true,
+   "schema": "ndu.shared-W.source-provenance.v1"
+ }
+--- v1r1/metadata/STATIC_SOURCE_READBACK.json
++++ v1r2/metadata/STATIC_SOURCE_READBACK.json
+@@ -1803,7 +1803,7 @@
+       "ast_and_compile_only": true,
+       "bytes": 2842,
+       "lines": 52,
+-      "sha256": "e8d751729a6189da730b972876f84445b56936d5ff9d5c9a6508081d3698e25e",
++      "sha256": "206a4312d86f523a77072d3b0a62a0586b65a4b26d1193b83fd17eeb25e382d3",
+       "warnings": []
+     },
+     "source/sw_environment.py": {
+@@ -1849,27 +1849,32 @@
+       "warnings": []
+     }
+   },
+-  "candidate_functions_called": 0,
+-  "model_or_math_executions": 0,
+-  "new_source_count": 12,
+-  "new_source_files": [
+-    "source/run_once.py",
+-    "source/sw_accept.py",
+-    "source/sw_admission.py",
+-    "source/sw_baseline.py",
+-    "source/sw_cached.py",
+-    "source/sw_contract.py",
+-    "source/sw_environment.py",
+-    "source/sw_load.py",
+-    "source/sw_project.py",
+-    "source/sw_proposal.py",
+-    "source/sw_sources.py",
+-    "source/sw_trial.py"
++  "AST_count": 264,
++  "candidate_imports_or_calls": 0,
++  "fixed_calls_and_resources_original_bytes_equal": true,
++  "old_source_manifest": {
++    "bytes": 127909,
++    "sha256": "acb8cb6e16585595c6d1ebcb738e98731ecc907f53331158763b44b505e7099d"
++  },
++  "provider_gate_members_exact": 19,
++  "runtime_source_only_two_identity_assignments": true,
++  "same_point_all_bytes_unchanged": true,
++  "same_point_original_count": 505,
++  "schema": "ndu.shared-W.source-static.v1r2",
++  "scientific_runs": 0,
++  "source_only": true,
++  "unchanged_runtime_modules": [
++    "run_once.py",
++    "sw_accept.py",
++    "sw_admission.py",
++    "sw_baseline.py",
++    "sw_cached.py",
++    "sw_environment.py",
++    "sw_load.py",
++    "sw_project.py",
++    "sw_proposal.py",
++    "sw_sources.py",
++    "sw_trial.py"
+   ],
+-  "new_source_lines": 1106,
+-  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+-  "schema": "ndu.shared-W.static-source-readback.v1r1",
+-  "scientific_success_claimed": false,
+-  "source_modules_imported": 0,
+-  "warning_count": 0
++  "warnings": 0
+ }
+--- v1r1/metadata/TRIAL_BINDING.template.json
++++ v1r2/metadata/TRIAL_BINDING.template.json
+@@ -17,10 +17,10 @@
+       "sha256": null
+     }
+   },
+-  "key": "ndu-shared-projection-endpoint-29c21622-v1r1-trial",
+-  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1/trial_once_v1",
++  "key": "ndu-shared-projection-endpoint-29c21622-v1r2-trial",
++  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2/trial_once_v1",
+   "profile": "ndu.shared-projection.cached-tower-endpoint-step.v1",
+-  "provider_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v3/source",
++  "provider_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/source",
+   "resources": {
+     "absolute_wall": 4500,
+     "address_space": 3221225472,
+--- v1r1/metadata/TRIAL_NORMAL_REQUEST.template.json
++++ v1r2/metadata/TRIAL_NORMAL_REQUEST.template.json
+@@ -3,25 +3,25 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1/source_package/source/run_once.py",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2/source_package/source/run_once.py",
+     "--stage",
+     "trial",
+     "--root",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1/source_package",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2/source_package",
+     "--source-sha",
+     null,
+     "--binding",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1/trial.BINDING.json",
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2/trial.BINDING.json",
+     "--binding-sha",
+     null,
+     "--output",
+-    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1/trial_once_v1"
++    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2/trial_once_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r1",
++  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-projection-endpoint-29c21622-v1r2",
+   "executable": null,
+   "host": "desktop",
+-  "idempotency_key": "ndu-shared-projection-endpoint-29c21622-v1r1-trial",
++  "idempotency_key": "ndu-shared-projection-endpoint-29c21622-v1r2-trial",
+   "memory_max_bytes": 3221225472,
+   "nice": 15,
+   "timeout_seconds": 4800
+--- v1r1/source/sw_contract.py
++++ v1r2/source/sw_contract.py
+@@ -1,8 +1,8 @@
+ """One shared-W proposal and a complete new endpoint, not original F/R reuse."""
+ PROFILE = 'ndu.shared-projection.cached-tower-endpoint-step.v1'
+-KEY = 'ndu-shared-projection-endpoint-29c21622-v1r1'
++KEY = 'ndu-shared-projection-endpoint-29c21622-v1r2'
+ SAME_POINT_SOURCE = '58b6b8de988f271dcb033c8bfeff6691a044492d196bde5658170118dcf19353'
+-PROVIDER_SOURCE = 'a7f14550caacade28d595f61086588a58fcf5461bd1381b9a3fa17781d4cf314'
++PROVIDER_SOURCE = '026960b99e20e2b119a199a05901fd688774eaf6765454339e42415f5801c145'
+ PARAMETER = 'language_model.embedding_projection.weight'
+ COLUMNS = ('J', 'H_T', 'H_I', 'H_A', 'H_V')
+ PACKETS = ('d5b3e58e7e560371c82bfde44b0154e457820b210aa151cd6ec75db01fecce90',
