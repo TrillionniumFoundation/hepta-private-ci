@@ -21,14 +21,22 @@ impl DirectPairVerificationTimeV1 {
     /// Compatibility for the existing library composition whose signed
     /// evidence and observations both use Unix seconds.
     pub const fn unix_seconds(now: u64) -> Self {
-        Self { observation_unix_seconds: now, evidence_at: now, evidence_unit: DirectPairEvidenceClockUnitV1::UnixSeconds }
+        Self {
+            observation_unix_seconds: now,
+            evidence_at: now,
+            evidence_unit: DirectPairEvidenceClockUnitV1::UnixSeconds,
+        }
     }
 
     /// Derive both views from one actual Agentd clock sample. The signed
     /// evidence keeps the original millisecond unit; only the separate Memory
     /// and observation view is rounded down to Unix seconds.
     pub const fn agentd_unix_milliseconds(now_ms: u64) -> Self {
-        Self { observation_unix_seconds: now_ms / 1_000, evidence_at: now_ms, evidence_unit: DirectPairEvidenceClockUnitV1::AgentdUnixMilliseconds }
+        Self {
+            observation_unix_seconds: now_ms / 1_000,
+            evidence_at: now_ms,
+            evidence_unit: DirectPairEvidenceClockUnitV1::AgentdUnixMilliseconds,
+        }
     }
 
     pub const fn observation_unix_seconds(self) -> u64 {

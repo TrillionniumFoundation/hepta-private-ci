@@ -39,10 +39,13 @@ impl DirectPairTrustOwnerV1 for Arc<RwLock<ActivatedLearningTrustV1>> {
             DirectPairVerificationTimeV1,
         ) -> Result<T, DirectPairErrorV1>,
     ) -> Result<T, DirectPairErrorV1> {
-        let trust = self.read()
+        let trust = self
+            .read()
             .map_err(|_| DirectPairErrorV1::Binding("poisoned current trust owner"))?;
-        let now = SystemTime::now().duration_since(UNIX_EPOCH)
-            .map_err(|_| DirectPairErrorV1::Binding("actual host clock"))?.as_secs();
+        let now = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_err(|_| DirectPairErrorV1::Binding("actual host clock"))?
+            .as_secs();
         operation(&trust, DirectPairVerificationTimeV1::unix_seconds(now))
     }
 }

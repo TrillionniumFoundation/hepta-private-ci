@@ -134,7 +134,11 @@ pub fn verify_direct_pair_observations_v1(
     now: u64,
 ) -> Result<DirectPairReadbackV1, Error> {
     verify_direct_pair_observations_at_v1(
-        plan, artifacts, original, evidence, trust,
+        plan,
+        artifacts,
+        original,
+        evidence,
+        trust,
         crate::DirectPairVerificationTimeV1::unix_seconds(now),
     )
 }
