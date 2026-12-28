@@ -50,6 +50,14 @@ struct Active {
     server: tokio::task::JoinHandle<Result<(), crate::AgentdError>>,
 }
 
+fn published_state(
+    state: &std::sync::Weak<crate::AgentdState>,
+) -> Result<Arc<crate::AgentdState>, crate::AgentdError> {
+    state
+        .upgrade()
+        .ok_or_else(|| crate::AgentdError::Invalid("published fixture closed".to_string()))
+}
+
 async fn begin(case: Case, assigned: Option<&StableId>) -> Option<Active> {
     sample::account("start");
     let fixture = Fixture::with_profile(ServingProfile::Development).await;
@@ -107,7 +115,12 @@ async fn begin(case: Case, assigned: Option<&StableId>) -> Option<Active> {
     let observations = Arc::clone(&evaluated);
     let append = Arc::clone(&ledger);
     let opened = Arc::clone(&seen);
+    // Dispatch can outlive a timed-out control connection. Keep only the directory
+    // alive with the provider, never a strong reference back to AgentdState.
+    let directory = Arc::clone(&fixture.temp);
     let source = InvocationSource::PublishedCommitted(Arc::new(move |identity, record, value| {
+        let _keep_directory = &directory;
+        let state = published_state(&weak)?;
         value.require_record(record)?;
         assert_eq!(value.objective_envelope(), &envelope);
         assert_eq!(value.objective_profile(), &profile);
@@ -116,7 +129,6 @@ async fn begin(case: Case, assigned: Option<&StableId>) -> Option<Active> {
             .lock()
             .unwrap()
             .push(value.publication().publication.record_digest);
-        let state = weak.upgrade().expect("active state");
         let durable = record.clone();
         let sink = Arc::clone(&append);
         let mut run = published_committed::open(
@@ -161,8 +173,16 @@ async fn begin(case: Case, assigned: Option<&StableId>) -> Option<Active> {
     let run = submission.body.run_id.clone();
     sample::account("attached");
     let result = client.objective_start(submission).await;
+    // Report the control error first. A request that timed out can still have
+    // background work, so its ledger and observation list are not final.
+    if !matches!(case, Case::Substituted | Case::Unverified)
+        && let Err(error) = &result
+    {
+        panic!("admission: {error}");
+    }
     let published = owner.get(&id(&run)).unwrap().expect("published run");
-    assert_eq!(*seen.lock().unwrap(), vec![published.record_digest()]);
+    let publications = seen.lock().unwrap().clone();
+    assert_eq!(publications, vec![published.record_digest()]);
     let status = client.run_status(run.clone()).await.unwrap();
     let sink = ledger.lock().unwrap().take();
 
@@ -405,4 +425,34 @@ async fn published_terminal_orders_two_shadow_probes_before_observation() {
         let run = Box::pin(exercise(Case::Sample(data)));
         codex_state::SqliteConfig::with_serial_evidence_pools(run).await;
     }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn published_provider_keeps_its_workspace_until_the_last_handle_drops() {
+    let Active {
+        fixture,
+        sink,
+        retained,
+        status,
+        event,
+        client,
+        owner,
+        cancellation,
+        server,
+    } = begin(Case::Valued, None).await.expect("admitted");
+    let directory = fixture.temp.path().to_owned();
+    let home = fixture.state.identity().home_root.clone();
+    let weak = Arc::downgrade(&fixture.state);
+    let pending = fixture.state.intelligence_invocation.get().unwrap().clone();
+    let _ = terminal::finish(&fixture.state, &sink, retained, status, event, Case::Valued).await;
+    cancellation.cancel();
+    server.await.unwrap().unwrap();
+    drop((client, owner, sink, fixture));
+    assert!(home.is_dir());
+    assert!(matches!(
+        published_state(&weak),
+        Err(crate::AgentdError::Invalid(reason)) if reason == "published fixture closed"
+    ));
+    drop(pending);
+    assert!(!directory.try_exists().unwrap());
 }

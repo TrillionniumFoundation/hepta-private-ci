@@ -30,7 +30,7 @@ use crate::authbus_ingress::authbus_text_claims;
 use crate::authbus_ingress::submit;
 
 struct Fixture {
-    _temp: tempfile::TempDir,
+    temp: Arc<tempfile::TempDir>,
     state: Arc<AgentdState>,
     registry: FleetRegistry,
     key: SigningKey,
@@ -142,7 +142,7 @@ impl Fixture {
         state.mark_runtime_prerequisites_ready().unwrap();
         state.mark_app_server_ready().unwrap();
         let fixture = Self {
-            _temp: temp,
+            temp: Arc::new(temp),
             state,
             registry,
             key: SigningKey::from_bytes(&[55; 32]),
