@@ -1,0 +1,37 @@
+hia-asm.v1 hepta.hia.program.v8 archread
+exports(archread)
+fn archread(code:u64,volume:u64,stride:u64,radix:u64) -> (u64) effects(trap) entry(entry)
+block entry(code:u64,volume:u64,stride:u64,radix:u64)
+  bound:u64 = const() {"value":45558341136}
+  maxstep:u64 = const() {"value":98611128}
+  cap:u64 = const() {"value":462}
+  one:u64 = const() {"value":1}
+  fits:bool = compare.le(volume,bound)
+  small:bool = compare.le(stride,maxstep)
+  low:bool = compare.le(one,stride)
+  top:bool = compare.le(radix,cap)
+  positive:bool = compare.le(one,radix)
+  a:bool = bool.and(fits,small)
+  b:bool = bool.and(low,top)
+  c:bool = bool.and(a,b)
+  ok:bool = bool.and(c,positive)
+  branch ok range(code,volume,stride,radix) reject()
+block range(index:u64,size:u64,step:u64,base:u64)
+  outside:bool = compare.le(size,index)
+  branch outside reject() divide(index,size,step,base)
+block divide(x:u64,y:u64,z:u64,w:u64)
+  chunk:u64 = int.mul.checked(z,w)
+  groups:u64 = int.div.checked(y,chunk)
+  probe:u64 = int.mul.checked(groups,chunk)
+  exact:bool = compare.le(y,probe)
+  branch exact digit(x,z,w) reject()
+block digit(value:u64,jump:u64,width:u64)
+  position:u64 = int.div.checked(value,jump)
+  prefix:u64 = int.div.checked(position,width)
+  left:u64 = int.mul.checked(prefix,width)
+  result:u64 = int.sub.checked(position,left)
+  ret(result)
+block reject()
+  failure:u64 = const() {"value":18446744073709551615}
+  ret(failure)
+end

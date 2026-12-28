@@ -1,0 +1,24 @@
+hia-asm.v1 hepta.hia.program.v8 archpush
+exports(archpush)
+fn archpush(code:u64,space:u64,radix:u64,digit:u64) -> (u64) effects(trap) entry(entry)
+block entry(code:u64,space:u64,radix:u64,digit:u64)
+  bound:u64 = const() {"value":98611128}
+  limit:u64 = const() {"value":462}
+  prefix:bool = compare.le(space,bound)
+  fits:bool = compare.le(radix,limit)
+  ok:bool = bool.and(prefix,fits)
+  branch ok ranges(code,space,radix,digit) reject()
+block ranges(a:u64,b:u64,c:u64,d:u64)
+  outside:bool = compare.le(b,a)
+  branch outside reject() position(a,c,d)
+block position(x:u64,n:u64,v:u64)
+  invalid:bool = compare.le(n,v)
+  branch invalid reject() emit(x,n,v)
+block emit(old:u64,width:u64,slot:u64)
+  base:u64 = int.mul.checked(old,width)
+  result:u64 = int.add.checked(base,slot)
+  ret(result)
+block reject()
+  failure:u64 = const() {"value":18446744073709551615}
+  ret(failure)
+end
