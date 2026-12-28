@@ -1,0 +1,112 @@
+{
+  "new_tests": 0,
+  "logs": [
+    {
+      "shard": 2,
+      "raw_sha256": "2e44bca820006b99aa518b2b4b22f855a2b8d76f0cb6125a3ee74ec53c4213b8",
+      "unique_panicked_tests": [
+        "neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success",
+        "neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation",
+        "neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt",
+        "neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values",
+        "neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release",
+        "suite::resume::exec_fork_creates_distinct_threads_with_and_without_a_prompt"
+      ],
+      "selected_existing_lines": [
+        {
+          "line": 33,
+          "text": "2026-12-24T00:15:08.3166255Z Uses: TrillionniumFoundation/hepta-private-ci/.github/workflows/bazel.yml@refs/pull/8792/merge (2c859b801c7dd70e68b675c2a9ed811db267c2bd)"
+        },
+        {
+          "line": 86,
+          "text": "2026-12-24T00:15:13.1996355Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2c859b801c7dd70e68b675c2a9ed811db267c2bd:refs/remotes/pull/8792/merge"
+        },
+        {
+          "line": 88,
+          "text": "2026-12-24T00:15:21.3046076Z  * [new ref]           2c859b801c7dd70e68b675c2a9ed811db267c2bd -> pull/8792/merge"
+        },
+        {
+          "line": 198,
+          "text": "2026-12-24T00:15:27.2716940Z HEAD is now at 2c859b80 Merge ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862 into 8ff72549f6972c29fa4466e1b77be918ad353b83"
+        },
+        {
+          "line": 201,
+          "text": "2026-12-24T00:15:27.3648923Z 2c859b801c7dd70e68b675c2a9ed811db267c2bd"
+        },
+        {
+          "line": 62193,
+          "text": "2026-12-24T01:05:49.9480729Z FAIL: //codex-rs/exec:exec-all-test (shard 1 of 8) (Exit 1) (see D:/o/execroot/_main/bazel-out/windows_x86_64_msvc-fastbuild/testlogs/codex-rs/exec/exec-all-test/shard_1_of_8/test_attempts/attempt_1.log)"
+        },
+        {
+          "line": 72052,
+          "text": "2026-12-24T01:08:39.0258365Z FAIL: //codex-rs/hepta-infer-worker-host:hepta-infer-worker-host-unit-tests (Exit 1) (see D:/o/execroot/_main/bazel-out/windows_x86_64_msvc-fastbuild/testlogs/codex-rs/hepta-infer-worker-host/hepta-infer-worker-host-unit-tests/test.log)"
+        },
+        {
+          "line": 72247,
+          "text": "2026-12-24T01:08:39.0411524Z test result: FAILED. 68 passed; 5 failed; 0 ignored; 0 measured; 75 filtered out; finished in 26.93s"
+        },
+        {
+          "line": 72646,
+          "text": "2026-12-24T01:09:10.4381916Z test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 40 filtered out; finished in 79.32s"
+        },
+        {
+          "line": 73448,
+          "text": "2026-12-24T01:09:23.0678244Z //codex-rs/hepta-infer-worker-host:hepta-infer-worker-host-unit-tests    FAILED in 30.4s"
+        },
+        {
+          "line": 73484,
+          "text": "2026-12-24T01:09:23.0707391Z Executed 125 out of 169 tests: 124 tests pass, 1 fails locally, and 44 were skipped."
+        },
+        {
+          "line": 73685,
+          "text": "2026-12-24T01:09:32.7982517Z test result: FAILED. 68 passed; 5 failed; 0 ignored; 0 measured; 75 filtered out; finished in 26.93s"
+        }
+      ]
+    },
+    {
+      "shard": 3,
+      "raw_sha256": "39207510446c11ca8a6800e33f347e9029a7240492d06f964638fc829a6f42a6",
+      "unique_panicked_tests": [
+        "cell_journal::tests::memory::composite::bounds::maximal_valid_width_policy_and_ids_capture_below_the_logical_material_cap"
+      ],
+      "selected_existing_lines": [
+        {
+          "line": 33,
+          "text": "2026-12-24T00:15:08.4675552Z Uses: TrillionniumFoundation/hepta-private-ci/.github/workflows/bazel.yml@refs/pull/8792/merge (2c859b801c7dd70e68b675c2a9ed811db267c2bd)"
+        },
+        {
+          "line": 86,
+          "text": "2026-12-24T00:15:12.8184911Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2c859b801c7dd70e68b675c2a9ed811db267c2bd:refs/remotes/pull/8792/merge"
+        },
+        {
+          "line": 88,
+          "text": "2026-12-24T00:15:23.2144913Z  * [new ref]           2c859b801c7dd70e68b675c2a9ed811db267c2bd -> pull/8792/merge"
+        },
+        {
+          "line": 199,
+          "text": "2026-12-24T00:15:29.8678266Z HEAD is now at 2c859b80 Merge ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862 into 8ff72549f6972c29fa4466e1b77be918ad353b83"
+        },
+        {
+          "line": 202,
+          "text": "2026-12-24T00:15:29.9590511Z 2c859b801c7dd70e68b675c2a9ed811db267c2bd"
+        },
+        {
+          "line": 50356,
+          "text": "2026-12-24T00:56:27.4774246Z FAIL: //codex-rs/hepta-neuron:hepta-neuron-unit-tests (Exit 1) (see D:/o/execroot/_main/bazel-out/windows_x86_64_msvc-fastbuild/testlogs/codex-rs/hepta-neuron/hepta-neuron-unit-tests/test.log)"
+        },
+        {
+          "line": 50445,
+          "text": "2026-12-24T00:56:27.9332667Z test result: FAILED. 70 passed; 1 failed; 0 ignored; 0 measured; 292 filtered out; finished in 6.20s"
+        },
+        {
+          "line": 70748,
+          "text": "2026-12-24T01:10:53.5578713Z //codex-rs/hepta-neuron:hepta-neuron-unit-tests                          FAILED in 85.9s"
+        },
+        {
+          "line": 70763,
+          "text": "2026-12-24T01:10:53.5722481Z Executed 114 out of 166 tests: 113 tests pass, 1 fails locally, and 52 were skipped."
+        }
+      ]
+    }
+  ]
+}

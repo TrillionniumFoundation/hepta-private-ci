@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.research.b2-v3-eight-metadata-split-plan.v1",
+  "state": "FROZEN_AWAITING_ROOT_SCOPE_GO",
+  "stage_order": [
+    "rog_profile3",
+    "pocket_capacity5"
+  ],
+  "stages": {
+    "rog_profile3": {
+      "stage": "rog_profile3",
+      "host": "rog",
+      "case_ids": [
+        "profile_current_b2",
+        "profile_parent_v9_rejected",
+        "profile_adapter_mismatch_rejected"
+      ],
+      "inputs": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/METADATA_INPUTS_V3.json",
+        "bytes": 7174,
+        "sha256": "ff25850033274ccf12a1d436821984e1adc7af0ca562c5ccb8bb9c1a90ca383c"
+      },
+      "runtime_manifest": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/STAGE_RUNTIME_MANIFEST_V3.json",
+        "bytes": 2572,
+        "sha256": "96e1ffbbb70067fa74426fcae2f6c9d18e0401d573a912c1bc4e05d0af4891d2"
+      },
+      "execution_plan": {
+        "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/EXECUTION_PLAN_V3.json",
+        "bytes": 2330,
+        "sha256": "ea8357bae287d12c6ebe2fb9ad570ff0e6222e625e84d0f42aef45038b50dc4f"
+      },
+      "actual_scope_GO_path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/ROOT_SCOPE_GO_V3.json",
+      "output_directory": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/qualification-once-v3"
+    },
+    "pocket_capacity5": {
+      "stage": "pocket_capacity5",
+      "host": "pocket4",
+      "case_ids": [
+        "capacity_context_actual_train",
+        "capacity_context_actual_owned",
+        "capacity_context_wrong_q_pin",
+        "capacity_context_wrong_binary",
+        "capacity_context_wrong_source"
+      ],
+      "inputs": {
+        "path": "/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/METADATA_INPUTS_V3.json",
+        "bytes": 18971,
+        "sha256": "fea9360e690e1843db739b432eaf57c3902c16a580d2627c45da840898cd684f"
+      },
+      "runtime_manifest": {
+        "path": "/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/STAGE_RUNTIME_MANIFEST_V3.json",
+        "bytes": 2591,
+        "sha256": "1629bfa4ad8c7ce753e2c722df471a84f6989c3c3f50ced475c9e5d0037a9839"
+      },
+      "execution_plan": {
+        "path": "/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/EXECUTION_PLAN_V3.json",
+        "bytes": 2414,
+        "sha256": "006d6db080443126ee6fea63b3d946c5e6a715486102be90d2457b8698f4353d"
+      },
+      "actual_scope_GO_path": "/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/ROOT_SCOPE_GO_V3.json",
+      "output_directory": "/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/qualification-once-v3"
+    }
+  },
+  "requests": [
+    {
+      "args": [
+        "-B",
+        "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/run_rog_profile3.py",
+        "--scope-go-sha256",
+        "ROOT_ACTUAL_SCOPE_GO_SHA256"
+      ],
+      "cpu_quota_percent": 100,
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONOPTIMIZE": "0"
+      },
+      "executable": "/usr/bin/python3.14",
+      "host": "rog",
+      "idempotency_key": "cell-fcf2-b2-v3-eight-metadata-rog-profile3-20261223-v1",
+      "memory_max_bytes": 536870912,
+      "nice": 15,
+      "timeout_seconds": 90
+    },
+    {
+      "args": [
+        "-B",
+        "/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/run_pocket_capacity5.py",
+        "--scope-go-sha256",
+        "ROOT_ACTUAL_SCOPE_GO_SHA256"
+      ],
+      "cpu_quota_percent": 100,
+      "cwd": "/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONOPTIMIZE": "0"
+      },
+      "executable": "/usr/bin/python3.14",
+      "host": "pocket4",
+      "idempotency_key": "cell-fcf2-b2-v3-eight-metadata-pocket-capacity5-20261223-v1",
+      "memory_max_bytes": 536870912,
+      "nice": 15,
+      "timeout_seconds": 90
+    }
+  ],
+  "ordered_external_gate": "Pocket is dispatched only after ROG original h terminal succeeded/0/durable/complete/no cancel/timeout and RESULT/TERMINAL/OBSERVED PASS with exactly3 cases. Failed stages are never automatically retried.",
+  "scope_case_count": 8,
+  "top_level_production_calls_expected": 12,
+  "top_level_returns_expected": 5,
+  "top_level_expected_ValueErrors": 7,
+  "per_stage": {
+    "internal_ns": 60000000000,
+    "outer_seconds": 90,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "logical_output_bytes": 8388608
+  },
+  "cumulative_internal_reservation_ns": 120000000000,
+  "cumulative_outer_reservation_seconds": 180,
+  "original_retained_Reader_receipts_checked": {
+    "train": 16,
+    "owned": 1,
+    "scope": "previous actual capacity originals, not new calls"
+  },
+  "expected_full_HAR_original_invocation_successes": 0,
+  "artificial_profile_must_remain_refused": true,
+  "new_Reader_calls": 0,
+  "new_native_calls": 0,
+  "official_feature_label_payload_reads": 0,
+  "old_qualifications_reexecuted": false,
+  "old_failed_study_unchanged": true,
+  "no_original_paths_rewritten": true,
+  "cost_scope": "Two separately charged original monotonic intervals and h terminals; not a single60s claim. Interpreter startup before first probe and final instrumentation write remain unmeasured.",
+  "only_dispatch_substitution": "Root writes identical actual scope GO bytes with status GO at both bound paths; only ROOT_ACTUAL_SCOPE_GO_SHA256 placeholder changes in requests.",
+  "source_manifest_sha256": "c9f9a9203ca03f52167c224987823992b84d4d281ab29a4bc1ff22332433a5c6"
+}

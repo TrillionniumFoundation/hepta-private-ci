@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.learn.T1-schur-moment-ridge-method-candidate.v1",
+  "status": "STATIC_REVIEW_CANDIDATE_NOT_EXECUTED",
+  "method_id": "T1_schur_moment_ridge_v1",
+  "proposed_after_observed_V1_result": true,
+  "observed_prior_V1_status": "NUMERIC_REJECT",
+  "prior_V1_metrics_sha256": "2dcffa41a1290e3859110f5c68e8216ab1286dcc6d79aee5badda46cf9d3de64",
+  "fitting_inputs": {
+    "role": "original T1 only",
+    "rows": 256,
+    "feature_source": "exact retained affine phi after native/Reader QK-W identity diagnostic",
+    "targets": "same original BASELINE_INPUTS.targets",
+    "parent": "unchanged original integration parent fad92aafab7e4726330bec835540e08aafc4b86f1969e6ffcba051243e68c253",
+    "feature_order": "all256 original JSONL rows without permutation",
+    "new_native_calls": 0,
+    "new_training_Reader_calls": 0
+  },
+  "scale_rule": {
+    "lambda_bias": {
+      "numerator": 1,
+      "denominator": 1024
+    },
+    "A": "mean(z_i z_i^T), z=phi[:24]",
+    "mu": "mean(z_i)",
+    "S": "A - mu mu^T / (1 + lambda_bias)",
+    "eta": "trace(S) / 24, exact rational; no label, V1 or validation metric input",
+    "eta_zero_action": "return unchanged parent no-op without a solver call; an explicit method decision, not proof that bias is optimized",
+    "lambda_nonbias": "eta / 1024",
+    "grid_search": false,
+    "post_V1_multiplier_selection": false,
+    "parameterization": "u=sqrt(eta)*w and u_parent=sqrt(eta)*w_parent; change the penalty, keep original-coordinate box"
+  },
+  "objective": "mean((phi_i dot theta - y_i)^2)/2 + lambda_nonbias*||w-w_parent||^2/2 + lambda_bias*(b-b_parent)^2/2",
+  "bounds": {
+    "value_local": [
+      -1,
+      1
+    ],
+    "bias": [
+      0.25,
+      0.75
+    ],
+    "unchanged_query_key": true,
+    "unchanged_encoder_normalizer_preprocessing": true,
+    "unchanged_input_geometry": true
+  },
+  "solver": {
+    "max_calls": 1,
+    "method": "bvls",
+    "lsq_solver": "exact",
+    "max_iter": 500,
+    "tol": 1e-10,
+    "verbose": 0,
+    "automatic_retries": 0,
+    "augmented_design": "top phi/16; bottom diagonal sqrt(lambda_j); target top y/16 and bottom sqrt(lambda_j)*parent_j",
+    "nonpositive_or_nonfinite_float_ridge_action": "fail closed, no replacement scale",
+    "q24_projection": "one exact nearest-even projection with unchanged box"
+  },
+  "numeric_admission": {
+    "retain_original_raw_solver_result": true,
+    "report_float_and_exact_rational_separately": true,
+    "derive_new_diagonal_ridge_bounds": true,
+    "strong_convexity": "min(lambda_nonbias,lambda_bias)",
+    "exact_q24_continuous_gap_upper_bound_max": {
+      "numerator": 1,
+      "denominator": 1073741824
+    },
+    "no_use_of_prior_isotropic_gap": true,
+    "quantized_grid_exact_optimality_claimed": false
+  },
+  "fixed_evaluation_gate": {
+    "brier_gain_strictly_greater_than": {
+      "numerator": 1,
+      "denominator": 512
+    },
+    "balanced_accuracy_drop_at_most": {
+      "numerator": 1,
+      "denominator": 50
+    },
+    "thresholds_must_not_change_after_new_result": true
+  },
+  "evaluation_evidence": {
+    "same_V1_reuse_is_exploratory_only": true,
+    "new_independent_generalization_claim_from_reused_V1": false,
+    "confirmatory_evaluation_requires_new_preregistered_untouched_authorized_set": true,
+    "E_read_authorized": false
+  },
+  "execution_status": {
+    "new_solver_calls": 0,
+    "new_native_calls": 0,
+    "new_Reader_calls": 0,
+    "new_candidate_created": false,
+    "GO_granted": false,
+    "lease_extension_or_renaming": false,
+    "full_formal_study_closed": false,
+    "adoption_authority": false
+  },
+  "future_entry_requirements": [
+    "separate explicit narrow GO and prospective budget",
+    "complete new source manifest, original candidate/parent/profile/retained-input/cold-durable pins",
+    "no fake use of original fixed 7-arm/112-generation methodology",
+    "original owner lease must cover new deadline without renaming or renewal",
+    "all new fit/numerical checking/evaluation work recorded with independent costs",
+    "hold parent on numeric or actual selection failure"
+  ]
+}

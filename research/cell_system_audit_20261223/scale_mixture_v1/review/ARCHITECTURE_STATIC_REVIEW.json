@@ -1,0 +1,97 @@
+{
+  "status": "GO_WITH_LIMITS",
+  "mode": "static_only",
+  "new_D_result_reads": 0,
+  "tests_or_experiments_run": 0,
+  "frozen_candidate_sources_modified": false,
+  "blocking_findings": [],
+  "findings": [
+    {
+      "topic": "probability",
+      "conclusion": "Outer log-evidence update and posterior-weighted event/moment/outlier combination implement a finite Bayes mixture. Component time/nuisance state stays independent; final memory action is selected once from combined moments. Equal four-hypothesis inner priors and equal scale priors agree with the two-scale flat qualification."
+    },
+    {
+      "topic": "finite log loss",
+      "conclusion": "The pathwise bound L_mix-L_k <= -log(pi_k) is correct for normalized causal component laws on the full alphabet, including the explicit OVERFLOW rejection outcome. A legal observed sequence has positive evidence under the declared background. The guarantee is for fixed declared surrogate predictors, conditional on numerical accuracy; it is not true-posterior accuracy, memory error, task-utility regret or multistep optimal control."
+    },
+    {
+      "topic": "information isolation",
+      "conclusion": "Both cores use the same exact-pinned prior T fit. No fitting is called from the new runner. Observer.step receives only current observation/payload plus its prior state. Family/truth are confined to generator/scoring paths, and all 12 arms in a stream finish before score reads that stream truth. This is reviewed software data flow, not a security isolation proof. Previous D motivated design, so new D remains adaptive development rather than E."
+    },
+    {
+      "topic": "resources",
+      "conclusion": "Numeric recurrent arrays are correctly 4*(7*16+1)*8=3616 bytes for nominal and 3*3616+3*8=10872 for mixture. Three policy state arrays add 54 bytes per observer. These exclude model constants, Python/step metadata, transient allocations and traces; some excluded constant arrays are actually instantiated separately, so the figure is not total resident RAM. One observer update is shared across three policies; repeated per-policy summary CPU values must not be added as three distinct observer runs. MEM calls remain projected, native_calls=0."
+    },
+    {
+      "topic": "checker scope",
+      "conclusion": "Checker independently replays literal memory transitions, flags, projected calls and exact rational metrics; it also checks stored predictive prefix losses. It deliberately does not rerun observer inference or validate learned probability accuracy. Source identities bind the supplied producer code; PASS must retain this narrow meaning."
+    },
+    {
+      "topic": "scalar NDU",
+      "conclusion": "The two quadratic utilities have identical U(0); their improvement sum after common v is -||v||^2. With the same random update law and finite second moment the expected statement follows. This refutes a guarantee from only the current scalar and position, not scalar-feedback learning with additional interventions or history."
+    },
+    {
+      "topic": "local derivatives",
+      "conclusion": "E[t+1]=A[t]E[t]+B[t] is correct for fixed inputs and the actual initial sensitivity. E^T g is a cut-state path contribution; explicit parameter terms and parameter-dependent input paths must be counted separately. The score identity requires common support, differentiation/interchange conditions and complete accounting of parameter-dependent kernels, as stated. A valid baseline must be measurable before the current action (or conditionally independent of it given history); merely omitting the action variable while using future consequences is insufficient. No physical or RSI guarantee follows."
+    }
+  ],
+  "validation_limits": [
+    "No new D artifact or numerical result was opened; all performance conclusions remain unread.",
+    "Published deterministic qualification counts in THEORY were not independently rerun or re-certified by this static review.",
+    "No candidate code edits, tests, formatting or experiment reruns were performed."
+  ],
+  "sources": {
+    "scale_mixture_v1/scale_filter.py": {
+      "bytes": 5320,
+      "sha256": "397a07222a21d5ea3139f1e3a4b5a50512a4f67d70887153f780d553f1195f54"
+    },
+    "scale_mixture_v1/run_scale.py": {
+      "bytes": 11756,
+      "sha256": "0837c978b269dddf3f40e25d41b2a42399567118ebbbcd791a4dff14f1f09f31"
+    },
+    "scale_mixture_v1/qualify_scale.py": {
+      "bytes": 7021,
+      "sha256": "88ad6311ef1d286819175fae262d50cd4f962de36125ae00de71689887dff491"
+    },
+    "scale_mixture_v1/check_scale.py": {
+      "bytes": 9968,
+      "sha256": "aaea10e005e58a5323c219ead7be1c8d4b96163cf7d49a22b8d249407e13234e"
+    },
+    "scale_mixture_v1/THEORY_ZH.md": {
+      "bytes": 6257,
+      "sha256": "d218e4f5a557ca3138de539b80a20429c446bef9c570eb538539bc803c44601c"
+    },
+    "scale_mixture_v1/PROTOCOL.json": {
+      "bytes": 2247,
+      "sha256": "53ee51604b405a3964c5e3a1a1aea43e34e0c2b2b815fdf2711d489673bc9bdd"
+    },
+    "learning_credit/CREDIT_ZH.md": {
+      "bytes": 3820,
+      "sha256": "6f07d515d419b9f491705fb1c9ed7dfe5089c826b65f45b50b8966e4fdf3720b"
+    },
+    "matched_training_v1/observer.py": {
+      "bytes": 5352,
+      "sha256": "12dc486a0bb774a7c35c4155bba04bbe1d0191390bb111f4fc4ce211211af444"
+    },
+    "matched_training_v1/estimate.py": {
+      "bytes": 5471,
+      "sha256": "babd12b0c7a80fb79e6387cd7a4b6b1f81d4f4511acbbb444aa5840be48bf42e"
+    },
+    "matched_training_v1/prepare.py": {
+      "bytes": 4435,
+      "sha256": "4ddf80fb0f6cd2a8c891fcef0a91d4f36bff993f39d170871f92869bdba2021e"
+    },
+    "matched_training_v1/qualify.py": {
+      "bytes": 10166,
+      "sha256": "9e27f5c803cfa645afb514532573ad14c2a064049dfd05ea37d0cbcb156ae97c"
+    },
+    "matched_training_v1/run_pair.py": {
+      "bytes": 10911,
+      "sha256": "426871d40fe2add5894faa8ec284d8d51061213fde974263803d3384047e8833"
+    },
+    "bounded_uniform_v1/bounded_filter.py": {
+      "bytes": 9763,
+      "sha256": "76ac65c8929a83cafa2a5a579690a521450d6a863cabfb1c9c397e04234f3470"
+    }
+  }
+}

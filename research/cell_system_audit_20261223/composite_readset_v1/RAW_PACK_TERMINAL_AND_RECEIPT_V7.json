@@ -1,0 +1,49 @@
+{
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"/home/alex/work/cell-fcf2-composite-readset-evidence-20261223/attempt-v7/pack_retained_evidence_v7.py\"\n    ],\n    \"created_unix_ms\": 1798045679015,\n    \"cwd\": \"/home/alex/work/cell-fcf2-composite-readset-evidence-20261223/attempt-v7\",\n    \"env_keys\": [\n      \"PYTHONOPTIMIZE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"pocket4\",\n    \"id\": \"1a2a3dfbda7-d253-1476b\",\n    \"idempotency_key\": \"cell-fcf2-composite-v7-pack-retained-originals-once-20261223\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a3dfbda7-d253-1476b\",\n    \"request_digest\": \"1a0ce2b91d72fa27784b3a0ce6fbb725593c895b73b05b827562788c5b2b087c\",\n    \"request_fingerprint\": 1877124429397555751,\n    \"ssh_target\": \"hepta-pocket4\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a3dfbda7-d253-1476b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a3dfbda7-d253-1476b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "terminal": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798045680318,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a3dfbda7-d253-1476b\",\n  \"launch_nonce\": \"0267a43bd2b90c4eb46ef508a4b18a34\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 511,\n      \"stored\": 511\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "raw_process": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a3dfbda7-d253-1476b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a202252455441494e45445f45564944454e43455f5041434b414745445f4e4f545f4e45574c595f544553544544222c202270617468223a20222f686f6d652f616c65782f776f726b2f63656c6c2d666366322d636f6d706f736974652d726561647365742d7261772d65766964656e63652d32303236313232332d76372e7461722e677a222c20226279746573223a20343034393034392c2022736861323536223a202234393637393533633036393033363135386365376438326662333832383032303864613566383862313962636230313834613464363838333736376336636566222c20226d656d62657273223a203831302c20226d616e69666573745f736861323536223a202232383536336562306530633131306338393934396364343233316438656335323633626537363666616331333165366630646661656266353365643635613438222c2022736f757263655f636f756e74223a2033362c2022626173655f636f6d6d6974223a202265663238656333333232396165353761656165363061303465393836313937373536373131323737222c202261637475616c5f6f726967696e616c5f66305f63616c6c73223a2032302c2022636f6c645f66305f63616c6c73223a20302c20226e65775f727573745f6f725f6e61746976655f657865637574696f6e73223a20307d0a\",\n    \"eof\": true,\n    \"next_offset\": 511,\n    \"offset\": 0,\n    \"size\": 511,\n    \"text\": \"{\\\"status\\\": \\\"RETAINED_EVIDENCE_PACKAGED_NOT_NEWLY_TESTED\\\", \\\"path\\\": \\\"/home/alex/work/cell-fcf2-composite-readset-raw-evidence-20261223-v7.tar.gz\\\", \\\"bytes\\\": 4049049, \\\"sha256\\\": \\\"4967953c069036158ce7d82fb38280208da5f88b19bcb0184a4d6883767c6cef\\\", \\\"members\\\": 810, \\\"manifest_sha256\\\": \\\"28563eb0e0c110c89949cd4231d8ec5263be766fac131e6f0dfaebf53ed65a48\\\", \\\"source_count\\\": 36, \\\"base_commit\\\": \\\"ef28ec33229ae57aeae60a04e986197756711277\\\", \\\"actual_original_f0_calls\\\": 20, \\\"cold_f0_calls\\\": 0, \\\"new_rust_or_native_executions\\\": 0}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "remote_archive_receipt": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/alex/work/cell-fcf2-composite-readset-evidence-20261223/RETAINED_ARCHIVE_V7.json\",\"sha256\":\"74b28f2c626a6be5e9af0a671fce05ba9978e3e046b2646ff7fa8e92e56a88a6\",\"size\":535,\"text\":\"{\\n  \\\"actual_original_f0_calls\\\": 20,\\n  \\\"base_commit\\\": \\\"ef28ec33229ae57aeae60a04e986197756711277\\\",\\n  \\\"bytes\\\": 4049049,\\n  \\\"cold_f0_calls\\\": 0,\\n  \\\"manifest_sha256\\\": \\\"28563eb0e0c110c89949cd4231d8ec5263be766fac131e6f0dfaebf53ed65a48\\\",\\n  \\\"members\\\": 810,\\n  \\\"new_rust_or_native_executions\\\": 0,\\n  \\\"path\\\": \\\"/home/alex/work/cell-fcf2-composite-readset-raw-evidence-20261223-v7.tar.gz\\\",\\n  \\\"sha256\\\": \\\"4967953c069036158ce7d82fb38280208da5f88b19bcb0184a4d6883767c6cef\\\",\\n  \\\"source_count\\\": 36,\\n  \\\"status\\\": \\\"RETAINED_EVIDENCE_PACKAGED_NOT_NEWLY_TESTED\\\"\\n}\\n\",\"version\":\"66306:52742508:535:1798045680289352376:1798045680289352376\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "transport_version": "66306:31377710:4049049:1798045680239850341:1798045680239850341"
+}

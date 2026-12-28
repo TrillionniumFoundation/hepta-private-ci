@@ -1,0 +1,111 @@
+{
+  "schema": "hepta-joint-state-risk-protocol-v2",
+  "client_date": "2026-12-22",
+  "experiment_status": "pre_registered_candidate_grid",
+  "generator": "v2_random_initial_event_no_policy_time_input",
+  "training_seed": 920001,
+  "calibration_seeds": [
+    920101,
+    920102,
+    920103,
+    920104,
+    920105,
+    920106,
+    920107,
+    920108
+  ],
+  "selection_seed_start": 920201,
+  "selection_seed_count": 16,
+  "evaluation_seed_start": 920301,
+  "evaluation_seed_count": 128,
+  "calibration_episodes_per_family": 2,
+  "calibration_horizon": 128,
+  "selection_episodes_per_family": 2,
+  "selection_horizon": 512,
+  "evaluation_episodes_per_family": 4,
+  "evaluation_horizon": 512,
+  "families": [
+    "hold_suffix_iid",
+    "hold_suffix_shared",
+    "mixed_iid",
+    "mixed_shared",
+    "noise_shift_iid",
+    "noise_shift_shared"
+  ],
+  "ood_families": [
+    "drift_step_shared",
+    "drift_ramp_shared"
+  ],
+  "nuisance_grid_count": 17,
+  "mixture_mode_prior": [
+    0.5,
+    0.5
+  ],
+  "temperature_candidates": [
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "hold_margin_candidates": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.35
+  ],
+  "calibration_objective": "mean causal event negative log likelihood over all C events; ties select first candidate",
+  "event_prior_calibration": "pooled C event counts with Jeffreys +0.5 pseudocount per class",
+  "selection_objective": "equal-weight family mean of equal-weight seed mean of normalized memory loss plus fixed MEM cost",
+  "loss_numeric_weight": 1.0,
+  "loss_validity_weight": 1.0,
+  "two_slot_loss_denominator": 10,
+  "cost_q24": 167772,
+  "cost_mem_calls_denominator": 5,
+  "action_tie_order": [
+    "HOLD",
+    "WRITE",
+    "RESET"
+  ],
+  "primary_candidate": "joint_risk",
+  "primary_comparator": "strongest frozen S baseline among affine_q24, affine_margin_q24, fixed_centroid, always_hold, iid_map, joint_map, joint_hold_margin",
+  "causal_ablations": [
+    "factorized_risk",
+    "erased_history_risk",
+    "own_state_blind_risk"
+  ],
+  "unit_of_inference": "fresh environment seed; episodes, steps, arms and families within seed remain one cluster",
+  "primary_estimand": "candidate minus frozen primary comparator; equal-weight six-family mean step objective",
+  "bootstrap_seed": 929991,
+  "bootstrap_replicates": 10000,
+  "primary_interval": "paired seed-cluster percentile bootstrap, 2-sided 95%; approximate sampling interval, not a finite-sample guarantee",
+  "bounded_interval": "also report distribution-free Hoeffding 95% interval using paired difference range [-1-lambda,1+lambda]",
+  "provisional_success": "primary approximate interval upper endpoint <0; all arms/families/ablations and costs reported regardless of outcome; not a deployment or RSI success gate",
+  "allowed_policy_inputs": [
+    "current observation_q24[4]",
+    "current payload_code",
+    "own past state",
+    "frozen trained parameters"
+  ],
+  "forbidden_policy_inputs": [
+    "event truth",
+    "ideal memory",
+    "family identifier",
+    "step index",
+    "future observations",
+    "future payloads"
+  ],
+  "native_execution": false,
+  "qualification_seeds_excluded_from_E": [
+    970021,
+    970022,
+    970023,
+    970031,
+    970032,
+    970033,
+    970034
+  ],
+  "old_evidence_excluded": "all old eight confirmation seeds and prior seed0 native run; no reuse as new confirmation",
+  "evaluation_launch": "root only after complete code/model/protocol SHA-256 manifest review; child must not start E"
+}

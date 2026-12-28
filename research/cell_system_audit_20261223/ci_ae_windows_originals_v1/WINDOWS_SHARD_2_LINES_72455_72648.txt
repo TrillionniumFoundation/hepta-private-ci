@@ -1,0 +1,194 @@
+2026-12-24T01:09:10.3911769Z 
+2026-12-24T01:09:10.3911830Z running 9 tests
+2026-12-24T01:09:10.3912333Z test event_processor_with_json_output::token_usage_update_is_emitted_on_turn_completion ... ok
+2026-12-24T01:09:10.3912861Z test event_processor_with_json_output::mcp_tool_call_defaults_arguments_and_preserves_structured_content ... ok
+2026-12-24T01:09:10.3913362Z test event_processor_with_json_output::web_search_start_and_completion_reuse_item_id ... ok
+2026-12-24T01:09:10.3913970Z test event_processor_with_json_output::mcp_tool_call_failure_sets_failed_status ... ok
+2026-12-24T01:09:10.3914545Z test suite::agents_md::exec_prefers_workspace_agents_override_md ... ok
+2026-12-24T01:09:10.3915028Z test suite::auth_env::exec_uses_codex_api_key_env_var ... ok
+2026-12-24T01:09:10.3915573Z test suite::resume::exec_resume_last_repairs_rollout_missing_from_state_db ... ok
+2026-12-24T01:09:10.3916036Z test suite::resume::exec_fork_creates_distinct_threads_with_and_without_a_prompt ... FAILED
+2026-12-24T01:09:10.3916601Z test suite::resume::exec_resume_last_trusts_usable_state_db_candidate has been running for over 60 seconds
+2026-12-24T01:09:10.3917265Z test suite::resume::exec_resume_last_trusts_usable_state_db_candidate ... ok
+2026-12-24T01:09:10.3917486Z 
+2026-12-24T01:09:10.3917553Z failures:
+2026-12-24T01:09:10.3917633Z 
+2026-12-24T01:09:10.3917922Z ---- suite::resume::exec_fork_creates_distinct_threads_with_and_without_a_prompt stdout ----
+2026-12-24T01:09:10.3918199Z 
+2026-12-24T01:09:10.3918657Z thread 'suite::resume::exec_fork_creates_distinct_threads_with_and_without_a_prompt' (9792) panicked at external/rules_rs++crate+crates__wiremock-0.6.5/src\mock_server\exposed_server.rs:367:17:
+2026-12-24T01:09:10.3919254Z Verifications failed:
+2026-12-24T01:09:10.3919409Z - Mock #0.
+2026-12-24T01:09:10.3919590Z 	Expected range of matching incoming requests: == 2
+2026-12-24T01:09:10.3919830Z 	Number of matched incoming requests: 1
+2026-12-24T01:09:10.3919967Z 
+2026-12-24T01:09:10.3920029Z Received requests:
+2026-12-24T01:09:10.3920174Z - Request #1
+2026-12-24T01:09:10.3920350Z 	GET http://localhost/v1/responses
+2026-12-24T01:09:10.3920539Z host: 127.0.0.1:57982
+2026-12-24T01:09:10.3920696Z connection: Upgrade
+2026-12-24T01:09:10.3920845Z upgrade: websocket
+2026-12-24T01:09:10.3921011Z sec-websocket-version: 13
+2026-12-24T01:09:10.3921209Z sec-websocket-key: iOhVDKvGKCi5V2hOUDaiXg==
+2026-12-24T01:09:10.4017000Z authorization: ***
+2026-12-24T01:09:10.4017427Z user-agent: codex_exec/0.0.0 (Windows 10.0.26100; x86_64) unknown (codex_exec; 0.0.0)
+2026-12-24T01:09:10.4017743Z originator: codex_exec
+2026-12-24T01:09:10.4017939Z openai-beta: responses_websockets=2026-02-06
+2026-12-24T01:09:10.4019532Z x-codex-turn-metadata: {"installation_id":"27d43ff4-ab5f-4853-b6b9-c7641cebd6ee","session_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","thread_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","agent_name":"/root","turn_id":"startup-prewarm:01a2a592-0c31-76e1-b243-d1e5f9af9f6c","window_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f:0","request_kind":"prewarm","thread_source":"source_feature","sandbox":"none","sandbox_mode":"read-only","auto_review_enabled":false,"node_repl_auto_review_required":false,"node_repl_disabled":false}
+2026-12-24T01:09:10.4020958Z version: 0.0.0
+2026-12-24T01:09:10.4021141Z x-codex-beta-features: remote_compaction_v2
+2026-12-24T01:09:10.4021411Z x-client-request-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4021693Z session-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4022018Z thread-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4022388Z x-codex-window-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f:0
+2026-12-24T01:09:10.4022829Z sec-websocket-extensions: permessage-deflate; client_max_window_bits
+2026-12-24T01:09:10.4023052Z 
+2026-12-24T01:09:10.4023112Z - Request #2
+2026-12-24T01:09:10.4023288Z 	GET http://localhost/v1/responses
+2026-12-24T01:09:10.4023558Z host: 127.0.0.1:57982
+2026-12-24T01:09:10.4023831Z connection: Upgrade
+2026-12-24T01:09:10.4023990Z upgrade: websocket
+2026-12-24T01:09:10.4024153Z sec-websocket-version: 13
+2026-12-24T01:09:10.4024362Z sec-websocket-key: tmQcpSe2l2T4ap2izOP92g==
+2026-12-24T01:09:10.4024639Z authorization: ***
+2026-12-24T01:09:10.4025122Z user-agent: codex_exec/0.0.0 (Windows 10.0.26100; x86_64) unknown (codex_exec; 0.0.0)
+2026-12-24T01:09:10.4025947Z originator: codex_exec
+2026-12-24T01:09:10.4026250Z openai-beta: responses_websockets=2026-02-06
+2026-12-24T01:09:10.4028837Z x-codex-turn-metadata: {"installation_id":"27d43ff4-ab5f-4853-b6b9-c7641cebd6ee","session_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","thread_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","agent_name":"/root","turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","window_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f:0","context_window_id":"01a2a592-0c12-7763-a4cc-f8b7c0288113","request_kind":"turn","root_turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","thread_source":"source_feature","sandbox":"none","sandbox_mode":"read-only","auto_review_enabled":false,"node_repl_auto_review_required":false,"node_repl_disabled":false,"turn_started_at_unix_ms":1798074141868}
+2026-12-24T01:09:10.4031559Z version: 0.0.0
+2026-12-24T01:09:10.4031803Z x-codex-beta-features: remote_compaction_v2
+2026-12-24T01:09:10.4032176Z x-client-request-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4032558Z session-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4032981Z thread-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4033346Z x-codex-window-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f:0
+2026-12-24T01:09:10.4033790Z sec-websocket-extensions: permessage-deflate; client_max_window_bits
+2026-12-24T01:09:10.4034109Z 
+2026-12-24T01:09:10.4034187Z - Request #3
+2026-12-24T01:09:10.4034403Z 	GET http://localhost/v1/responses
+2026-12-24T01:09:10.4034657Z host: 127.0.0.1:57982
+2026-12-24T01:09:10.4034867Z connection: Upgrade
+2026-12-24T01:09:10.4035082Z upgrade: websocket
+2026-12-24T01:09:10.4035431Z sec-websocket-version: 13
+2026-12-24T01:09:10.4035731Z sec-websocket-key: TlbDsEKjBEvNbDLLr+ZJjQ==
+2026-12-24T01:09:10.4036128Z authorization: ***
+2026-12-24T01:09:10.4036532Z user-agent: codex_exec/0.0.0 (Windows 10.0.26100; x86_64) unknown (codex_exec; 0.0.0)
+2026-12-24T01:09:10.4036840Z originator: codex_exec
+2026-12-24T01:09:10.4037045Z openai-beta: responses_websockets=2026-02-06
+2026-12-24T01:09:10.4039064Z x-codex-turn-metadata: {"installation_id":"27d43ff4-ab5f-4853-b6b9-c7641cebd6ee","session_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","thread_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","agent_name":"/root","turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","window_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f:0","context_window_id":"01a2a592-0c12-7763-a4cc-f8b7c0288113","request_kind":"turn","root_turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","thread_source":"source_feature","sandbox":"none","sandbox_mode":"read-only","auto_review_enabled":false,"node_repl_auto_review_required":false,"node_repl_disabled":false,"turn_started_at_unix_ms":1798074141868}
+2026-12-24T01:09:10.4041001Z version: 0.0.0
+2026-12-24T01:09:10.4041189Z x-codex-beta-features: remote_compaction_v2
+2026-12-24T01:09:10.4041462Z x-client-request-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4041731Z session-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4041971Z thread-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4042233Z x-codex-window-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f:0
+2026-12-24T01:09:10.4042634Z sec-websocket-extensions: permessage-deflate; client_max_window_bits
+2026-12-24T01:09:10.4042978Z 
+2026-12-24T01:09:10.4043066Z - Request #4
+2026-12-24T01:09:10.4043441Z 	GET http://localhost/v1/responses
+2026-12-24T01:09:10.4043649Z host: 127.0.0.1:57982
+2026-12-24T01:09:10.4043813Z connection: Upgrade
+2026-12-24T01:09:10.4043971Z upgrade: websocket
+2026-12-24T01:09:10.4044184Z sec-websocket-version: 13
+2026-12-24T01:09:10.4044392Z sec-websocket-key: olZEAw0a4Ub+L2lKZT4jgw==
+2026-12-24T01:09:10.4280445Z authorization: ***
+2026-12-24T01:09:10.4280878Z user-agent: codex_exec/0.0.0 (Windows 10.0.26100; x86_64) unknown (codex_exec; 0.0.0)
+2026-12-24T01:09:10.4281373Z originator: codex_exec
+2026-12-24T01:09:10.4281589Z openai-beta: responses_websockets=2026-02-06
+2026-12-24T01:09:10.4283570Z x-codex-turn-metadata: {"installation_id":"27d43ff4-ab5f-4853-b6b9-c7641cebd6ee","session_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","thread_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","agent_name":"/root","turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","window_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f:0","context_window_id":"01a2a592-0c12-7763-a4cc-f8b7c0288113","request_kind":"turn","root_turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","thread_source":"source_feature","sandbox":"none","sandbox_mode":"read-only","auto_review_enabled":false,"node_repl_auto_review_required":false,"node_repl_disabled":false,"turn_started_at_unix_ms":1798074141868}
+2026-12-24T01:09:10.4286526Z version: 0.0.0
+2026-12-24T01:09:10.4286790Z x-codex-beta-features: remote_compaction_v2
+2026-12-24T01:09:10.4287182Z x-client-request-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4287764Z session-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4288118Z thread-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4288500Z x-codex-window-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f:0
+2026-12-24T01:09:10.4289054Z sec-websocket-extensions: permessage-deflate; client_max_window_bits
+2026-12-24T01:09:10.4289390Z 
+2026-12-24T01:09:10.4289468Z - Request #5
+2026-12-24T01:09:10.4289699Z 	GET http://localhost/v1/responses
+2026-12-24T01:09:10.4289987Z host: 127.0.0.1:57982
+2026-12-24T01:09:10.4290211Z connection: Upgrade
+2026-12-24T01:09:10.4290424Z upgrade: websocket
+2026-12-24T01:09:10.4290643Z sec-websocket-version: 13
+2026-12-24T01:09:10.4290928Z sec-websocket-key: E8cxA9t6XoD8USP+kvYdXA==
+2026-12-24T01:09:10.4291320Z authorization: ***
+2026-12-24T01:09:10.4291741Z user-agent: codex_exec/0.0.0 (Windows 10.0.26100; x86_64) unknown (codex_exec; 0.0.0)
+2026-12-24T01:09:10.4292212Z originator: codex_exec
+2026-12-24T01:09:10.4292483Z openai-beta: responses_websockets=2026-02-06
+2026-12-24T01:09:10.4294219Z x-codex-turn-metadata: {"installation_id":"27d43ff4-ab5f-4853-b6b9-c7641cebd6ee","session_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","thread_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","agent_name":"/root","turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","window_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f:0","context_window_id":"01a2a592-0c12-7763-a4cc-f8b7c0288113","request_kind":"turn","root_turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","thread_source":"source_feature","sandbox":"none","sandbox_mode":"read-only","auto_review_enabled":false,"node_repl_auto_review_required":false,"node_repl_disabled":false,"turn_started_at_unix_ms":1798074141868}
+2026-12-24T01:09:10.4296158Z version: 0.0.0
+2026-12-24T01:09:10.4296351Z x-codex-beta-features: remote_compaction_v2
+2026-12-24T01:09:10.4296622Z x-client-request-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4296899Z session-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4297138Z thread-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4297398Z x-codex-window-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f:0
+2026-12-24T01:09:10.4297737Z sec-websocket-extensions: permessage-deflate; client_max_window_bits
+2026-12-24T01:09:10.4297955Z 
+2026-12-24T01:09:10.4298021Z - Request #6
+2026-12-24T01:09:10.4298199Z 	GET http://localhost/v1/responses
+2026-12-24T01:09:10.4298398Z host: 127.0.0.1:57982
+2026-12-24T01:09:10.4298557Z connection: Upgrade
+2026-12-24T01:09:10.4298711Z upgrade: websocket
+2026-12-24T01:09:10.4298993Z sec-websocket-version: 13
+2026-12-24T01:09:10.4299193Z sec-websocket-key: 5KMKdR/0TAumuVR065BveQ==
+2026-12-24T01:09:10.4299459Z authorization: ***
+2026-12-24T01:09:10.4299729Z user-agent: codex_exec/0.0.0 (Windows 10.0.26100; x86_64) unknown (codex_exec; 0.0.0)
+2026-12-24T01:09:10.4300182Z originator: codex_exec
+2026-12-24T01:09:10.4300413Z openai-beta: responses_websockets=2026-02-06
+2026-12-24T01:09:10.4302143Z x-codex-turn-metadata: {"installation_id":"27d43ff4-ab5f-4853-b6b9-c7641cebd6ee","session_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","thread_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","agent_name":"/root","turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","window_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f:0","context_window_id":"01a2a592-0c12-7763-a4cc-f8b7c0288113","request_kind":"turn","root_turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","thread_source":"source_feature","sandbox":"none","sandbox_mode":"read-only","auto_review_enabled":false,"node_repl_auto_review_required":false,"node_repl_disabled":false,"turn_started_at_unix_ms":1798074141868}
+2026-12-24T01:09:10.4303829Z version: 0.0.0
+2026-12-24T01:09:10.4304005Z x-codex-beta-features: remote_compaction_v2
+2026-12-24T01:09:10.4304279Z x-client-request-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4304697Z session-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4305023Z thread-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4305615Z x-codex-window-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f:0
+2026-12-24T01:09:10.4306100Z sec-websocket-extensions: permessage-deflate; client_max_window_bits
+2026-12-24T01:09:10.4306459Z 
+2026-12-24T01:09:10.4306549Z - Request #7
+2026-12-24T01:09:10.4306782Z 	GET http://localhost/v1/responses
+2026-12-24T01:09:10.4307156Z host: 127.0.0.1:57982
+2026-12-24T01:09:10.4307383Z connection: Upgrade
+2026-12-24T01:09:10.4307613Z upgrade: websocket
+2026-12-24T01:09:10.4307846Z sec-websocket-version: 13
+2026-12-24T01:09:10.4308136Z sec-websocket-key: b+/50m93ghLJ6X7bf+XMrA==
+2026-12-24T01:09:10.4308522Z authorization: ***
+2026-12-24T01:09:10.4308896Z user-agent: codex_exec/0.0.0 (Windows 10.0.26100; x86_64) unknown (codex_exec; 0.0.0)
+2026-12-24T01:09:10.4309360Z originator: codex_exec
+2026-12-24T01:09:10.4309644Z openai-beta: responses_websockets=2026-02-06
+2026-12-24T01:09:10.4312592Z x-codex-turn-metadata: {"installation_id":"27d43ff4-ab5f-4853-b6b9-c7641cebd6ee","session_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","thread_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","agent_name":"/root","turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","window_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f:0","context_window_id":"01a2a592-0c12-7763-a4cc-f8b7c0288113","request_kind":"turn","root_turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","thread_source":"source_feature","sandbox":"none","sandbox_mode":"read-only","auto_review_enabled":false,"node_repl_auto_review_required":false,"node_repl_disabled":false,"turn_started_at_unix_ms":1798074141868}
+2026-12-24T01:09:10.4315724Z version: 0.0.0
+2026-12-24T01:09:10.4315995Z x-codex-beta-features: remote_compaction_v2
+2026-12-24T01:09:10.4316432Z x-client-request-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4316876Z session-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4317279Z thread-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4317707Z x-codex-window-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f:0
+2026-12-24T01:09:10.4318246Z sec-websocket-extensions: permessage-deflate; client_max_window_bits
+2026-12-24T01:09:10.4318615Z 
+2026-12-24T01:09:10.4318692Z - Request #8
+2026-12-24T01:09:10.4318948Z 	POST http://localhost/v1/responses
+2026-12-24T01:09:10.4319250Z version: 0.0.0
+2026-12-24T01:09:10.4319523Z x-codex-beta-features: remote_compaction_v2
+2026-12-24T01:09:10.4319906Z x-codex-window-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f:0
+2026-12-24T01:09:10.4322760Z x-codex-turn-metadata: {"installation_id":"27d43ff4-ab5f-4853-b6b9-c7641cebd6ee","session_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","thread_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f","agent_name":"/root","turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","window_id":"01a2a592-0bcb-7665-9abb-2c74ee505b2f:0","context_window_id":"01a2a592-0c12-7763-a4cc-f8b7c0288113","request_kind":"turn","root_turn_id":"01a2a592-0c3d-722a-a946-f5da6998e666","thread_source":"source_feature","sandbox":"none","sandbox_mode":"read-only","auto_review_enabled":false,"node_repl_auto_review_required":false,"node_repl_disabled":false,"turn_started_at_unix_ms":1798074141868}
+2026-12-24T01:09:10.4326225Z x-openai-internal-codex-responses-lite: true
+2026-12-24T01:09:10.4326633Z x-client-request-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4327054Z session-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4327434Z thread-id: 01a2a592-0bcb-7665-9abb-2c74ee505b2f
+2026-12-24T01:09:10.4327773Z accept: text/event-stream
+2026-12-24T01:09:10.4328045Z content-type: application/json
+2026-12-24T01:09:10.4328309Z authorization: ***
+2026-12-24T01:09:10.4328474Z originator: codex_exec
+2026-12-24T01:09:10.4328743Z user-agent: codex_exec/0.0.0 (Windows 10.0.26100; x86_64) unknown (codex_exec; 0.0.0)
+2026-12-24T01:09:10.4329039Z host: 127.0.0.1:57982
+2026-12-24T01:09:10.4329204Z content-length: 57706
+2026-12-24T01:09:10.4354254Z {"model":"gpt-5.6-sol","input":[{"type":"additional_tools","role":"developer","tools":[{"type":"namespace","name":"functions","description":"","tools":[{"type":"custom","name":"exec","description":"Run JavaScript code to orchestrate/compose tool calls\n- Evaluates the provided JavaScript code in a fresh V8 isolate as an async module.\n- All nested tools are available on the global `tools` object, for example `await tools.exec_command(...)`. Tool names are exposed as normalized JavaScript identifiers, for example `await tools.mcp__ologs__get_profile(...)`.\n- Nested tool methods take either a string or an object as their input argument.\n- Nested tools return either an object or a string, based on the description.\n- Runs raw JavaScript -- no Node, no file system, no network access, no console.\n- Accepts raw JavaScript source text, not JSON, quoted strings, or markdown code fences.\n- You may optionally start the tool input with a first-line pragma like `// @exec: {\"yield_time_ms\": 10000, \"max_output_tokens\": 1000}`.\n- `yield_time_ms` asks `exec` to yield early if the script is still running. Defaults to 30000 ms.\n- `max_output_tokens` sets the token budget for direct `exec` results. Defaults to 10000 tokens.\n- When the JS code is fully evaluated, the isolate's lifetime ends and unawaited promises are silently discarded.\n\n- Global helpers:\n- `exit()`: Immediately ends the current script successfully (like an early return from the top level).\n- `text(value: string | number | boolean | undefined | null)`: Appends a text item. Non-string values are stringified with `JSON.stringify(...)` when possible.\n- `image(imageUrlOrItem: string | { image_url: string; detail?: \"auto\" | \"low\" | \"high\" | \"original\" | null } | ImageContent, detail?: \"auto\" | \"low\" | \"high\" | \"original\" | null)`: Appends an image item. `image_url` should be a base64-encoded `data:` URL. To forward an MCP tool image, pass an individual `ImageContent` block from `result.content`, for example `image(result.content[0])`. MCP image blocks may request detail with `_meta: { \"codex/imageDetail\": \"original\" }`. When provided, the second `detail` argument overrides any detail embedded in the first argument.\n- `audio(audioUrlOrItem: string | { audio_url: string } | AudioContent)`: Appends an audio item. `audio_url` should be a base64-encoded `data:` URL. To forward an MCP tool audio block, pass an individual `AudioContent` block from `result.content`, for example `audio(result.content[0])`.\n- `generatedImage(result: { image_url: string; output_hint?: string })`: Appends an image-generation result and its optional output hint. HTTP(S) URLs are not supported.\n- `store(key: string, value: any)`: stores a serializable value under a string key for later `exec` calls in the same session.\n- `load(key: string)`: returns the stored value for a string key, or `undefined` if it is missing.\n- `notify(value: string | number | boolean | undefined | null)`: immediately injects an extra `custom_tool_call_output` for the current `exec` call. Values are stringified like `text(...)`.\n- `setTimeout(callback: () => void, delayMs?: number)`: schedules a callback to run later and returns a timeout id. Pending timeouts do not keep `exec` alive by themselves; await an explicit promise if you need to wait for one.\n- `clearTimeout(timeoutId?: number)`: cancels a timeout created by `setTimeout`.\n- `ALL_TOOLS`: metadata for the enabled nested tools as `{ name, description }` entries.\n- `yield_control()`: yields the accumulated output to the model immediately while the script keeps running.\n\n### `apply_patch`\nThe `apply_patch` tool can be used to edit files. This is a FREEFORM tool, so do not wrap the patch in JSON.\n\nexec tool declaration:\n```ts\ndeclare const tools: { apply_patch(input: string): Promise<unknown>; };\n```\n\n### `create_goal`\nCreate a goal only when explicitly requested by the user or system/developer instructions; do not infer goals from ordinary tasks.\nSet token_budget only when an explicit token budget is requested. Fails if an unfinished goal exists; use update_goal only for status.\n\nexec tool declaration:\n```ts\ndeclare const tools: { create_goal(args: {\n  // Required. The concrete objective to start pursuing. This starts a new active goal when no goal exists or replaces the current goal when it is complete.\n  objective: string;\n  // Positive token budget for the new goal. Omit unless explicitly requested.\n  token_budget?: number;\n}): Promise<unknown>; };\n```\n\n### `exec_command`\nRuns a command in a PTY, returning output or a session ID for ongoing interaction.\n\nWindows safety rules:\n- Do not compose destructive filesystem commands across shells. Do not enumerate paths in PowerShell and then pass them to `cmd /c`, batch builtins, or another shell for deletion or moving. Use one shell end-to-end, prefer native PowerShell cmdlets such as `Remove-Item` / `Move-Item` with `-LiteralPath`, and avoid string-built shell commands for file operations.\n- Before any recursive delete or move on Windows, verify the resolved absolute target paths stay within the intended workspace or explicitly named target directory. Never issue a recursive delete or move against a computed path if the final target has not been checked.\n- When using `Start-Process` to launch a background helper or service, pass `-WindowStyle Hidden` unless the user explicitly asked for a visible interactive window. Use visible windows only for interactive tools the user needs to see or control.\n\nexec tool declaration:\n```ts\ndeclare const tools: { exec_command(args: {\n  // Shell command to execute.\n  cmd: string;\n  // User-facing approval question for `require_escalated`; omit otherwise.\n  justification?: string;\n  // True runs the shell with -l/-i semantics; false disables them. Defaults to true.\n  login?: boolean;\n  // Output token budget. Defaults to 10000 tokens; larger requests may be capped by policy.\n  max_output_tokens?: number;\n  // Reusable approval prefix for `cmd`, only with `sandbox_permissions: \"require_escalated\"`; for example [\"git\", \"pull\"].\n  prefix_rule?: Array<string>;\n  // Per-command sandbox override. Defaults to `use_default`; use `require_escalated` for unsandboxed execution.\n  sandbox_permissions?: \"use_default\" | \"require_escalated\";\n  // Shell binary to launch. Defaults to the user's default shell.\n  shell?: string;\n  // True allocates a PTY for the command; false or omitted uses plain pipes.\n  tty?: boolean;\n  // Working directory for the command. Defaults to the turn cwd.\n  workdir?: string;\n  // Maximum time to wait before returning a session ID for a still-running command. Commands that finish sooner return immediately. For ordinary commands, omit this parameter to use the 10000 ms default. Effective range on Windows is 10000-30000 ms.\n  yield_time_ms?: number;\n}): Promise<{\n  // Chunk identifier included when the response reports one.\n  chunk_id?: string;\n  // Process exit code when the command finished during this call.\n  exit_code?: number;\n  // Approximate token count before output truncation.\n  original_token_count?: number;\n  // Command output text, possibly truncated.\n  output: string;\n  // Session identifier to pass to write_stdin when the process is still running.\n  session_id?: number;\n  // Elapsed wall time spent waiting for output in seconds.\n  wall_time_seconds: number;\n}>; };\n```\n\n### `get_goal`\nGet the current goal for this thread, including status, budgets, token and elapsed-time usage, and remaining token budget.\n\nexec tool declaration:\n```ts\ndeclare const tools: { get_goal(args: {}): Promise<unknown>; };\n```\n\n### `update_goal`\nUpdate the existing goal.\nUse this tool only to mark the goal achieved or genuinely blocked.\nSet status to `complete` only when the objective has actually been achieved and no required work remains.\nSet status to `blocked` only when the same blocking condition has repeated for at least three consecutive goal turns, counting the original/user-triggered turn and any automatic continuations, and the agent cannot make meaningful progress without user input or an external-state change.\nIf the user resumes a goal that was previously marked `blocked`, treat the resumed run as a fresh blocked audit. If the same blocking condition then repeats for at least three consecutive resumed goal turns, set status to `blocked` again.\nOnce the blocked threshold is satisfied, do not keep reporting that you are still blocked while leaving the goal active; set status to `blocked`.\nDo not use `blocked` merely because the work is hard, slow, uncertain, incomplete, or would benefit from clarification.\nDo not mark a goal complete merely because its budget is nearly exhausted or because you are stopping work.\nYou cannot use this tool to pause, resume, budget-limit, or usage-limit a goal; those status changes are controlled by the user or system.\nWhen marking a budgeted goal achieved with status `complete`, report the final token usage from the tool result to the user.\n\nexec tool declaration:\n```ts\ndeclare const tools: { update_goal(args: {\n  // Required. Set to `complete` only when the objective is achieved and no required work remains. Set to `blocked` only after the same blocking condition has recurred for at least three consecutive goal turns and the agent is at an impasse. After a previously blocked goal is resumed, the resumed run starts a fresh blocked audit.\n  status: \"complete\" | \"blocked\";\n}): Promise<unknown>; };\n```\n\n### `update_plan`\nUpdates the task plan.\nProvide an optional explanation and a list of plan items, each with a step and status.\nAt most one step can be in_progress at a time.\n\n\nexec tool declaration:\n```ts\ndeclare const tools: { update_plan(args: {\n  // Optional explanation for this plan update.\n  explanation?: string;\n  // The list of steps\n  plan: Array<{\n  // Step status.\n  status: \
+2026-12-24T01:09:10.4379757Z We truncated the body because it was too large: 57706 bytes (limit: 10000 bytes)
+2026-12-24T01:09:10.4380351Z Increase this limit by setting `WIREMOCK_BODY_PRINT_LIMIT`, or calling `MockServerBuilder::body_print_limit` when building your MockServer instance
+2026-12-24T01:09:10.4380797Z 
+2026-12-24T01:09:10.4380959Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-24T01:09:10.4381190Z 
+2026-12-24T01:09:10.4381193Z 
+2026-12-24T01:09:10.4381247Z failures:
+2026-12-24T01:09:10.4381488Z     suite::resume::exec_fork_creates_distinct_threads_with_and_without_a_prompt
+2026-12-24T01:09:10.4381712Z 
+2026-12-24T01:09:10.4381916Z test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 40 filtered out; finished in 79.32s
+2026-12-24T01:09:10.4382181Z 
+2026-12-24T01:09:10.4382275Z ================================================================================

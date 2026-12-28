@@ -1,0 +1,16 @@
+{
+  "status": "SOURCE_DESIGN_APPROVED_FOR_SCOPED_IMPLEMENTATION",
+  "design_sha256": "b042c9959f22d2e190e03a5be6298de54e2a297a6f4181e488dd8377f7b2253d",
+  "source_pins_checked": 19,
+  "new_rust_native_VM_oracle_executions": 0,
+  "implementation_requirements": [
+    "Three fixed decision stages h=2/1/0 with Q=2 and grid x*8192; enforce tag matrix, mass and Q24 grid bounds",
+    "Actual public H12 action to actual one-shot CJ04 MEM admission; next actual state from witnessed actual receipt, not reference state",
+    "Separate 432/96/0 u64 H12 and frozen 68/88/68 u32 MEM bindings",
+    "Retain original one absolute host deadline; no IPC, library load or restart can renew it",
+    "Retain every attempt/known-not-started/unknown result and setup HOLD costs; no fallback or redispatch",
+    "Scope the subprocess timeout implementation, preserve task-owned child termination logs; never imply unknown native cancellation or completion",
+    "Freeze full sources, protocol, positive episode and fault calls before first execution; no data-dependent extra cases",
+    "Preserve original kernel/compiler versions; no production default provider or effect-authority claim"
+  ]
+}

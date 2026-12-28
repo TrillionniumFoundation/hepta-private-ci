@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.cost-prefix.terminal-static-invocation.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "host": "pocket4",
+  "executable": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "resources": {
+    "cpu_count": 1,
+    "memory_bytes": 2147483648,
+    "external_timeout_seconds": 180,
+    "internal_timeout_ns": 120000000000
+  },
+  "argv": [
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "pycache_prefix=/dev/null",
+    "/home/alex/work/cell-fcf2-cost-terminal-20261225-v1/bundle/qualification/terminal_cost_fixture.py",
+    "--manifest",
+    "/home/alex/work/cell-fcf2-cost-terminal-20261225-v1/bundle/SOURCE_MANIFEST.json",
+    "--manifest-sha256",
+    "0bbc9df469b9db94478741a68a17dee5b4ae4ae5f35bbca175632156d5a83418",
+    "--runtime-contract",
+    "/home/alex/work/cell-fcf2-cost-terminal-20261225-v1/contracts/RUNTIME.json",
+    "--runtime-contract-sha256",
+    "0f1e7cec5dc1b598a364f12cd0ff4fbf2aee4b9c7ba3629cccb8c377ad7e925c",
+    "--go",
+    "/home/alex/work/cell-fcf2-cost-terminal-20261225-v1/contracts/GO.json",
+    "--go-sha256",
+    "3052bc44e54957895d94aab29ef42e9b408b5d39068479e382a951751b619e06",
+    "--output",
+    "/home/alex/work/cell-fcf2-cost-terminal-20261225-v1/output/QUALIFICATION"
+  ],
+  "original_terminal_return_code_required": 1,
+  "qualification_wrapper_exit_code_on_pass": 0,
+  "scientific_success": false,
+  "automatic_retries": 0
+}

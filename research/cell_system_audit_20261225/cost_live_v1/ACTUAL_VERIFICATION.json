@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.cost-prefix.actual-live-cold-report.v1",
+  "observed_date": "2026-12-25",
+  "scope": "Actual metadata settlement and cold verification; two of five S1 consumers",
+  "source_manifest_sha256": "46ff103294e828886fbc6394f1d3ffb8493bee7eea97985570176a9aa1424b40",
+  "hot": {
+    "job_id": "1a2abf17624-d253-23e71",
+    "result_bytes": 8568,
+    "result_sha256": "ec0db5b0f0339d522897aa4487c2a152f754e9704902afb96a3b2fda00a29103",
+    "status": "METADATA_SETTLEMENT_QUALIFIED_ONLY",
+    "whole_observed_wall_ns": 78202628,
+    "whole_observed_cost": {
+      "bytes_written": null,
+      "cgroup_memory_peak_bytes": 37789696,
+      "cpu_coverage": "COMPLETE_PROCESS_TREE",
+      "cpu_ns": 59051000,
+      "retained_unit_output_bytes": 118897,
+      "rss_basis": "TREE_PEAK_UPPER_BOUND",
+      "rss_bytes": 37789696
+    },
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "cold": {
+    "job_id": "1a2abf38dae-d253-23ec9",
+    "result_bytes": 10088,
+    "result_sha256": "174abe773031d5f3d8bd11895d92a9e0925971504fabcb289756b87367647b9a",
+    "status": "COLD_COST_VERIFIED_ONLY",
+    "whole_observed_wall_ns": 56205101,
+    "whole_observed_cost": {
+      "bytes_written": null,
+      "cgroup_memory_peak_bytes": 36122624,
+      "cpu_coverage": "COMPLETE_PROCESS_TREE",
+      "cpu_ns": 52321000,
+      "retained_unit_output_bytes": 6642,
+      "rss_basis": "TREE_PEAK_UPPER_BOUND",
+      "rss_bytes": 36122624
+    },
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "cases": [
+    {
+      "name": "complete",
+      "hot_committed_prefix_rows": 1,
+      "cold_preserves": "COMPLETE"
+    },
+    {
+      "name": "failed",
+      "deliberate_callback_error": true,
+      "hot_committed_prefix_rows": 1,
+      "cold_preserves": "FAILED"
+    },
+    {
+      "name": "missing_cost",
+      "deliberate_cost_path_directory": true,
+      "actual_write_error": "FileExistsError",
+      "hot_committed_prefix_rows": 0,
+      "pending_and_inflight_retained": true,
+      "cold_error": "IsADirectoryError"
+    },
+    {
+      "name": "retained_uncommitted",
+      "deliberate_hook_after_actual_cost_fsync_readback": true,
+      "hot_committed_prefix_rows": 0,
+      "cold_structural_replay_only": true
+    }
+  ],
+  "executed_consumers": [
+    "session_runtime",
+    "phase_finalize"
+  ],
+  "unexecuted_consumers": [
+    "invocations.assemble",
+    "study_driver",
+    "study_terminal"
+  ],
+  "actual_cost_files": 3,
+  "cold_runtime_resume_authority": false,
+  "native_reader_model_calls": 0,
+  "formal_payload_reads": 0,
+  "actual_unknown_child_pid_boundary_exercised": false,
+  "automatic_retries": 0,
+  "power_loss_directory_durability_established": false,
+  "scientific_completion_established": false,
+  "startup_and_final_result_write_exit_not_silently_zeroed": true,
+  "original_private_runtime_records_retained": true
+}
+

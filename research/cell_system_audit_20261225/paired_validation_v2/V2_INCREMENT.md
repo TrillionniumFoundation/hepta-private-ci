@@ -1,0 +1,3 @@
+# V2 standard process-device correction
+
+The unchanged process_once executor passes stdin=subprocess.DEVNULL. CPython opens /dev/null with O_RDWR before spawning its sole child. V1 would reject that required character-device open before any actual Reader invocation. V2 permits only the existing nonsymlink Linux /dev/null character device (major 1, minor 3), opened O_RDWR without create/truncate/append flags. Every historical regular file remains immutable. Other controller execution/data/label/Reader-cap restrictions are unchanged. V1 is preserved; no scientific/checker/test code was executed in preparation.

@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.v8-default-sandbox-test.v1",
+  "status": "FAILED",
+  "returncode": 101,
+  "timed_out": false,
+  "error": null,
+  "original_elapsed_ns": 39279265603,
+  "children_cpu_seconds": 31.852471,
+  "children_peak_rss_kib_not_additive": 403372,
+  "source_before": {
+    "all_prepared_pins_unchanged": true,
+    "files": 10,
+    "head": "b86253c338c667d1af2eb07abaa58a70be4b9da7"
+  },
+  "source_after": {
+    "all_prepared_pins_unchanged": true,
+    "files": 10,
+    "head": "b86253c338c667d1af2eb07abaa58a70be4b9da7"
+  },
+  "command": [
+    "/home/alex/.cargo/bin/just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-v8-poc",
+    "--lib",
+    "--test-threads=1",
+    "--retries=0"
+  ],
+  "test_cases_added": 0,
+  "assertions_disabled": false,
+  "sandbox_disabled": false,
+  "default_features_used": true
+}
