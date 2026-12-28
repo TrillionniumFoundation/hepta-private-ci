@@ -31,6 +31,12 @@ static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 #[path = "store_open.rs"]
 mod store_open;
 
+#[path = "store_listing.rs"]
+mod store_listing;
+
+#[path = "store_listing_index.rs"]
+mod store_listing_index;
+
 #[derive(Clone)]
 pub struct AutomationStore {
     pool: SqlitePool,
@@ -1222,6 +1228,7 @@ async fn verify_store(pool: &SqlitePool, owner_agent_id: &AgentId) -> Result<(),
     if invalid_legacy_reconciliations != 0 {
         return Err(AutomationError::Corrupt);
     }
+    store_listing_index::verify_listing_index(pool).await?;
     crate::lifecycle::verify_occurrence_store(pool, owner_agent_id.as_str()).await?;
     verify_taskflow_store(pool, owner_agent_id)
         .await
@@ -1492,3 +1499,7 @@ mod owner_preflight_tests;
 #[cfg(test)]
 #[path = "migration_process_recovery_tests.rs"]
 mod migration_process_recovery_tests;
+
+#[cfg(test)]
+#[path = "store_listing_migration_tests.rs"]
+mod store_listing_migration_tests;

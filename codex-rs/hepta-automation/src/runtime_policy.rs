@@ -117,7 +117,7 @@ pub const fn classify_automation_error(error: &AutomationError) -> AutomationFai
         AutomationError::AccessDenied | AutomationError::TimerFenced => {
             AutomationFailureDisposition::Fence
         }
-        AutomationError::Corrupt | AutomationError::Invalid => {
+        AutomationError::Corrupt | AutomationError::Invalid | AutomationError::PageItemTooLarge => {
             AutomationFailureDisposition::FailStop
         }
         AutomationError::Unavailable | AutomationError::Dispatch => {
@@ -151,6 +151,10 @@ mod tests {
 
     #[test]
     fn failure_classes_preserve_unknown_and_fencing_boundaries() {
+        assert_eq!(
+            classify_automation_error(&AutomationError::PageItemTooLarge),
+            AutomationFailureDisposition::FailStop
+        );
         assert_eq!(
             classify_automation_error(&AutomationError::DispatchUnknown),
             AutomationFailureDisposition::Reconcile

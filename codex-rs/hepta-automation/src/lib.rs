@@ -157,8 +157,10 @@ pub use model::AutomationLease;
 pub use model::AutomationQueueReceipt;
 pub use model::AutomationSchedule;
 pub use model::AutomationTask;
+pub use model::AutomationTaskCursorV1;
 pub use model::AutomationTaskDraft;
 pub use model::AutomationTaskId;
+pub use model::AutomationTaskPageV1;
 pub use model::AutomationTaskState;
 pub use model::AutomationTick;
 #[cfg(target_os = "linux")]
@@ -265,7 +267,7 @@ pub use taskflow_step::TaskFlowStepState;
 pub use timer_lifecycle::TimerDrainStatus;
 pub use timer_lifecycle::TimerPhase;
 
-pub const AUTOMATION_SCHEMA_VERSION: u32 = 28;
+pub const AUTOMATION_SCHEMA_VERSION: u32 = 29;
 
 pub use circuit_admission::CircuitComputationAdmissionV2;
 pub use circuit_admission::CircuitComputationClaimV2;

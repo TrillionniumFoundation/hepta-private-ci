@@ -391,7 +391,8 @@ impl AuthorityLeaseRegistry {
 
     /// Create or replace one lease using owner CAS. New leases use
     /// `expected_revision == 0` and `lease.revision == 1`. Replacements must
-    /// advance the existing lease revision by exactly one. Revoked lease IDs
+    /// advance the existing lease revision by exactly one. An exact retry
+    /// must retain the original predecessor revision. Revoked lease IDs
     /// cannot be resurrected inside the same authority epoch.
     pub fn put_lease(
         &self,
@@ -443,15 +444,16 @@ impl AuthorityLeaseRegistry {
                 }
             }
             Some(current) => {
+                if expected_revision.checked_add(1) != Some(lease.revision) {
+                    return Err(AuthorityLeaseError::RevisionMismatch);
+                }
                 if current == &lease {
                     return Ok(AuthorityLeaseReadV1 {
                         lease,
                         store_revision: state.store_revision,
                     });
                 }
-                if current.revision != expected_revision
-                    || lease.revision != expected_revision.saturating_add(1)
-                {
+                if current.revision != expected_revision {
                     return Err(AuthorityLeaseError::RevisionMismatch);
                 }
             }
@@ -1148,7 +1150,8 @@ fn open_private(directory: &File, name: &str, access: Access) -> Result<File, Au
         Access::Read => OFlags::RDONLY,
         Access::Create => OFlags::RDWR | OFlags::CREATE,
     } | OFlags::NOFOLLOW
-        | OFlags::CLOEXEC;
+        | OFlags::CLOEXEC
+        | OFlags::NONBLOCK;
     let file: File = rustix::fs::openat(directory, name, flags, Mode::RUSR | Mode::WUSR)
         .map_err(|_| AuthorityLeaseError::Unavailable)?
         .into();
@@ -1767,3 +1770,11 @@ mod tests {
 #[cfg(all(test, any(unix, windows)))]
 #[path = "authority_lease_entry_clock_tests.rs"]
 mod entry_clock_tests;
+
+#[cfg(all(test, unix))]
+#[path = "authority_lease_cas_retry_tests.rs"]
+mod cas_retry_tests;
+
+#[cfg(all(test, unix))]
+#[path = "authority_lease_storage_tests.rs"]
+mod storage_tests;
