@@ -304,33 +304,18 @@ async fn run_fixture() -> TestResult<()> {
         host.handle.clone(),
         host.policy.clone(),
         client.clone(),
-        Duration::from_secs(5),
+        Duration::from_millis(500),
     )?;
     let path = host.root.path().join("second-decision");
     let next = reserve_then_commit(&host, &owner, &book, &path).await?;
-    let prepared = OrdinaryDecisionFileV1::reopen(
-        File::open(path)?,
-        ledger,
-        owner.operation(&host.request())?,
-        next,
-    )?;
+    let second_id = host.request().admission.request_id;
+    let second_operation = owner.operation(&host.request())?;
+    let prepared =
+        OrdinaryDecisionFileV1::reopen(File::open(&path)?, ledger, second_operation, next)?;
     let acknowledged = prepared.for_capture(&host.handle).await?;
     assert_eq!(acknowledged, host.original);
-    let learning = NativeDurableTerminalLearningV1::new(
-        host.handle.clone(),
-        host.policy.clone(),
-        acknowledged,
-        client.clone(),
-        Duration::from_millis(500),
-    )?;
-    let second_id = host.request().admission.request_id;
     let cancellation = CancellationToken::new();
-    let call = host.driver.run_intelligence_with_durable_learning(
-        &mut control,
-        host.request(),
-        Some(&learning),
-        &cancellation,
-    );
+    let call = owner.run(&mut control, host.request(), &prepared, &cancellation);
     let persisted = tokio::time::timeout(Duration::from_secs(10), endpoint.saved.notified());
     let (result, persisted) = tokio::join!(call, persisted);
     persisted?;
@@ -353,7 +338,8 @@ async fn run_fixture() -> TestResult<()> {
         .native_record(&second_id)
         .cloned()
         .ok_or("physical terminal")?;
-    drop(learning);
+    drop(prepared);
+    drop(owner);
     drop(control);
     endpoint.release.notify_one();
     endpoint.stop().await?;
@@ -366,21 +352,75 @@ async fn run_fixture() -> TestResult<()> {
         endpoint::ReplyMode::Immediate,
     )
     .await?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let owner = OrdinaryLearningHostV1::new(
+        &host.driver,
+        workspace,
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
-        client,
+        client.clone(),
         Duration::from_secs(5),
     )?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
-    let status = learning
-        .reconcile_capture(&mut control, &second_id, &CancellationToken::new())
-        .await;
-    assert!(matches!(
-        status,
-        NativeDurableCaptureV1::NoReceiptObserved { .. }
-    ));
+    let second_file =
+        OrdinaryDecisionFileV1::reopen(File::open(&path)?, ledger, second_operation, next)?;
+    // Reject a different signed Decision from the same ledger and host, as
+    // well as cancellation. No query or fresh dispatch is needed for either.
+    let cancel = CancellationToken::new();
+    cancel.cancel();
+    assert!(
+        owner
+            .reconcile(
+                &mut control,
+                &second_id,
+                operation,
+                &restored_file,
+                &CancellationToken::new()
+            )
+            .await
+            .is_err()
+    );
+    assert!(
+        owner
+            .reconcile(
+                &mut control,
+                &second_id,
+                second_operation,
+                &second_file,
+                &cancel
+            )
+            .await
+            .is_err()
+    );
+    assert!(
+        owner
+            .run(
+                &mut control,
+                host.request(),
+                &second_file,
+                &CancellationToken::new()
+            )
+            .await
+            .is_err()
+    );
+    assert_eq!(control.native_capture_record(&second_id)?, Some(&pending));
+    assert_eq!(endpoint.queries.load(Ordering::SeqCst), 0);
+    assert_eq!(endpoint.submits.load(Ordering::SeqCst), 0);
+    let status = owner
+        .reconcile(
+            &mut control,
+            &second_id,
+            second_operation,
+            &second_file,
+            &CancellationToken::new(),
+        )
+        .await?;
+    let NativeDurableCaptureV1::NoReceiptObserved {
+        attempt_id: observed,
+    } = status
+    else {
+        return Err("cold caller must not convert a signature into a receipt".into());
+    };
+    assert_eq!(observed, pending.request.attempt_id);
     let after = control
         .native_capture_record(&second_id)?
         .ok_or("signed intent saved")?
@@ -393,6 +433,39 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(host.records().await?, before);
     assert_eq!(control.native_record(&second_id), Some(&physical));
 
+    // The signed response now survives a second restart. Its endpoint
+    // remains available, but no additional network call should occur.
+    drop(control);
+    drop(second_file);
+    let mut control = DurableInferenceControl::open(&journal, 8)?;
+    let second_file =
+        OrdinaryDecisionFileV1::reopen(File::open(&path)?, ledger, second_operation, next)?;
+    let again = owner
+        .reconcile(
+            &mut control,
+            &second_id,
+            second_operation,
+            &second_file,
+            &CancellationToken::new(),
+        )
+        .await?;
+    assert!(
+        matches!(again,NativeDurableCaptureV1::NoReceiptObserved{attempt_id}
+        if attempt_id==observed)
+    );
+    assert_eq!(control.native_capture_record(&second_id)?, Some(&after));
+    assert_eq!(control.native_record(&second_id), Some(&physical));
+    assert_eq!(endpoint.queries.load(Ordering::SeqCst), 1);
+    assert_eq!(endpoint.submits.load(Ordering::SeqCst), 0);
+
+    // Keep the separate lower-level replay and mismatched client checks.
+    let learning = NativeDurableTerminalLearningV1::new(
+        host.handle.clone(),
+        host.policy.clone(),
+        host.original.clone(),
+        client,
+        Duration::from_secs(5),
+    )?;
     let repeated = host
         .driver
         .run_intelligence_with_durable_learning(
