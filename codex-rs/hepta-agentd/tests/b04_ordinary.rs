@@ -238,8 +238,12 @@ impl SelectedInput<'_> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use() -> TestResult<()> {
+    let started = Instant::now();
+    let phase = |label: &str| eprintln!("b04 phase {label} after {:?}", started.elapsed());
+    phase("register fleet");
     let mut fleet = fleet::FleetHarness::new()?;
     let agent = fleet.register("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12", "b04-consumer")?;
+    phase("create provider");
     let provider = responses::start_mock_server().await;
     MockResponsesConfig::new(&provider.uri()).write(agent.layout.home_root())?;
     let replies = [FIRST, NEXT].map(|label| {
@@ -259,8 +263,10 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             .layout()
             .agent(&source_id);
         let access = memory::CognitiveAccess::agent_private(source_id);
+        phase("open source");
         let source = Arc::new(memory::CognitiveStore::open(&layout).await?);
         let now = i64::try_from(owners::now_ms()? / 1_000)?;
+        phase("append source");
         let citation = source
             .append_source(
                 &access,
@@ -273,6 +279,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
                 },
             )
             .await?;
+        phase("remember source");
         let fact = source
             .remember_memory(
                 &access,
@@ -304,9 +311,11 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             },
             expires_at_unix_seconds: now + 3_600,
         };
+        phase("grant replay");
         let replay = source
             .grant_shared_experience(&access, &grant, /*expected_revision*/ 0)
             .await?;
+        phase("append learning events");
         let fixture = cell::Fixture::new();
         let mut ledger = fixture.writer();
         let support: Digest32 = replay
@@ -354,6 +363,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             log::LearningEvidenceRoleV1::Evaluator,
             &log::dataset_freeze_signing_payload_v2(&ledger.snapshot()?, &plan)?,
         );
+        phase("freeze dataset");
         let data = ledger.freeze_dataset(plan.clone(), &evaluation, OWNER_TIME)?;
         let profile = TerminalCellProfileV1 {
             artifact_id: id("b04.cell"),
@@ -372,6 +382,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             SCOPE.into(),
             agent.agent_id.clone(),
         )?;
+        phase("train candidate");
         let candidate = host
             .train(
                 replay.policy_id(),
@@ -383,8 +394,10 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             .await?;
         let artifact = candidate.artifact();
         let files = publication::PublicationFixture::new(artifact.producer_id.clone());
+        phase("open artifact owner");
         let mut owner = art::LearningArtifactOwnerService::open(files.config.clone())?;
         let mut publish = files.request(&owner, artifact, candidate.source_use_digest());
+        phase("publish candidate");
         let publication = host
             .publish(candidate.clone(), &ledger, &mut owner, publish.clone())
             .await?;
@@ -433,6 +446,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         let (snapshot, payload) = files.files(&owner, artifact);
         let selected = art::load_selected_candidate(snapshot, payload, verified)?;
         let (snapshot, payload) = files.files(&owner, artifact);
+        phase("load published");
         let model = host
             .load_published(publication, &ledger, snapshot, payload, &owner, OWNER_TIME)
             .await?;
@@ -447,9 +461,12 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             selected,
         };
 
+        phase("start first Agentd");
         fleet.start(&agent)?;
+        phase("wait first Agentd readiness");
         let (_, before) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
         assert!(before.ready && !before.fenced);
+        phase("start effect issuer");
         let (authorizer, issuer) = effect::start(
             &root.join("effect"),
             agent.agent_id.to_string(),
@@ -470,10 +487,12 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         let first_driver = make_driver(1)?;
         let journal = root.join("ordinary.journal");
         let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
+        phase("submit first request");
         let first = input
             .submit(FIRST, &first_driver, &mut control)
             .await?
             .ok_or("first denied")?;
+        phase("first request complete");
         assert_eq!(first.value, FixedQ32::ONE);
         let saved = control.native_record(FIRST).ok_or("first missing")?.clone();
         assert_eq!(observed.requests().len(), 1);
@@ -501,6 +520,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
 
         // Restart the real supervised Agentd child. The caller retains the
         // independent policy/trust, original publication context and ledger pins.
+        phase("stop first Agentd");
         fleet.supervisor.stop(&agent.agent_id, Instant::now())?;
         tokio::time::timeout(Duration::from_secs(20), async {
             loop {
@@ -522,10 +542,12 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             }
         })
         .await??;
+        phase("restart Agentd");
         fleet.supervisor.restart(&agent.agent_id, Instant::now())?;
         let (_, after) = fleet
             .wait_new_spawn(&agent, /*previous_generation*/ 1)
             .await?;
+        phase("successor ready");
         assert_ne!(before.process_id, after.process_id);
         assert!(after.ready && !after.fenced);
         let generation = fleet
@@ -568,8 +590,11 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             sensor: pin.sensor_core_digest.into_array(),
             profile: pin.training_profile_digest.into_array(),
         };
+        phase("cold read probe");
         let independent = probe.launch()?;
+        phase("cold read complete");
         assert_eq!(independent.value, Some(first.value.raw()));
+        phase("open source");
         let source = Arc::new(memory::CognitiveStore::open(&layout).await?);
         let replay = source
             .read_shared_experience(&consumer, &policy_id, &grant.purpose)
@@ -583,6 +608,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             SCOPE.into(),
             agent.agent_id.clone(),
         )?;
+        phase("recover ledger");
         let ledger = fixture.recover_writer(/*limit*/ 64, frontier);
         let mut config = files.config.clone();
         config.required_current_head = Some(publish.signed_current_head.clone());
@@ -605,6 +631,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         // Verify the original evaluator evidence against the reopened ledger.
         // This does not append a second event or issue new evaluator credentials.
         let data = ledger.freeze_dataset(plan, &evaluation, OWNER_TIME)?;
+        phase("train candidate");
         let candidate = host
             .train(replay.policy_id(), &ledger, &data, profile, OWNER_TIME)
             .await?;
@@ -618,6 +645,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             owner.acknowledged_publication_receipt(&publish)?.as_ref(),
             Some(&ack)
         );
+        phase("publish candidate");
         let publication = host
             .publish(candidate.clone(), &ledger, &mut owner, publish.clone())
             .await?;
@@ -631,6 +659,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         let (snapshot, payload) = files.files(&owner, artifact);
         let selected = art::load_selected_candidate(snapshot, payload, verified)?;
         let (snapshot, payload) = files.files(&owner, artifact);
+        phase("load published");
         let model = host
             .load_published(publication, &ledger, snapshot, payload, &owner, OWNER_TIME)
             .await?;
@@ -645,10 +674,12 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             selected,
         };
 
+        phase("submit next request");
         let next = input
             .submit(NEXT, &driver, &mut control)
             .await?
             .ok_or("next denied")?;
+        phase("next request complete");
         assert_eq!(next, first);
         assert_eq!(independent.value, Some(next.value.raw()));
         assert_eq!(control.native_record(FIRST), Some(&saved));
@@ -658,6 +689,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             saved.request.worker_generation,
             second.request.worker_generation
         );
+        phase("await two effect claims");
         issuer.await??;
         let requests = observed.requests();
         assert_eq!(requests.len(), 2);
@@ -673,6 +705,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         }
 
         // The signed selection and original ACK still verify. Only Replay changes.
+        phase("revoke replay");
         source.revoke_shared_experience(&access, &replay).await?;
         assert_eq!(input.submit(STOP, &driver, &mut control).await?, None);
         assert!(control.native_record(STOP).is_none());
@@ -684,7 +717,9 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         drop(owner);
         drop(control);
         // Repeat with identical input, in a new process, after revocation.
+        phase("cold revoked probe");
         let stopped = probe.launch()?;
+        phase("cold revoked probe complete");
         assert_ne!(independent.pid, stopped.pid);
         assert_eq!(stopped.value, None);
         let source = memory::CognitiveStore::open(&layout).await?;
@@ -714,6 +749,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         )?;
         assert_eq!(reloaded.content_digest, pin.payload_digest);
         drop(reader);
+        phase("reopen artifact owner");
         let restored = art::LearningArtifactOwnerService::open(config)?;
         assert_eq!(
             restored
@@ -732,6 +768,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
             .into_iter()
             .filter(|request| request.url.path().ends_with("/responses"))
             .count();
+        phase("verify final request count");
         assert_eq!(sends, 2);
         Ok(())
     }
