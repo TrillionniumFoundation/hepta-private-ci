@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "federation-terminal-plan",
     feature = "intuition-calibrated",
     feature = "objective-timestamp",
     feature = "artifact-lifecycle",
