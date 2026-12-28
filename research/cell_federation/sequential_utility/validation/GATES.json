@@ -1,0 +1,47 @@
+{
+  "started_utc": "2026-12-28T00:52:16.227140+00:00",
+  "source_head": "4a87788bc0b863ea73148d8b44c494f51a149812",
+  "source_sha256": {
+    "tools/cell_learning/sequential_utility.py": "9c0999b172030505562fb9d05f81bedd511e35970d2e7f4f6fdd40ce13a9d573",
+    "tools/cell_learning/test_sequential_utility.py": "ca87c4046f63594ce25ff6be692b9e1af9ba6f7ecee998ab2b7b433bb4ecf36e"
+  },
+  "steps": [
+    {
+      "label": "unit-tests",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_sequential_utility.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "11350046f1e7e3c949ae1792784fe8866c5e82c05907f2055d73c0dc1bddb80e"
+    },
+    {
+      "label": "format-check",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "fmt",
+        "--check"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_unchanged": true,
+  "finished_utc": "2026-12-28T00:52:16.765174+00:00"
+}

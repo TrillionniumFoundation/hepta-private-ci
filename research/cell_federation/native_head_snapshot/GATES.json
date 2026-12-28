@@ -1,0 +1,52 @@
+{
+  "schema": "hepta-head-snapshot-crate-gates-v1",
+  "started_utc": "2026-12-28T01:13:18.772020+00:00",
+  "source_head": "f795391ce51885e356e36d8ee3785ef8904f7196",
+  "overlay_sha256": {
+    "codex-rs/hepta-neuron/examples/head_snapshot_eval.rs": "7c658984f67defee5b623adec90c9bc09c6839827717e935a1c627b68a5903c3",
+    "codex-rs/hepta-neuron/examples/support/head_snapshot.rs": "8d6f21bdb5e50e5dbd0a076e0eefdf6606113192cb0dfae4bc59d3c7af8d26d7"
+  },
+  "steps": [
+    {
+      "label": "scoped-tests",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--all-targets"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3b8a645f15183f8a8b2d95f5f6cdf48da35ab247a0f5ae76f14c9227ea920296"
+    },
+    {
+      "label": "scoped-fix",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ca35d0ab6de4f17025ab2326fead767b1a87bc6422056ad006f47d969b761ceb"
+    },
+    {
+      "label": "format",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "finished_utc": "2026-12-28T01:15:09.770041+00:00",
+  "final_overlay_sha256": {
+    "codex-rs/hepta-neuron/examples/head_snapshot_eval.rs": "7c658984f67defee5b623adec90c9bc09c6839827717e935a1c627b68a5903c3",
+    "codex-rs/hepta-neuron/examples/support/head_snapshot.rs": "8d6f21bdb5e50e5dbd0a076e0eefdf6606113192cb0dfae4bc59d3c7af8d26d7"
+  },
+  "source_overlay_unchanged": true
+}
