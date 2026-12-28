@@ -1,0 +1,75 @@
+{
+  "binding_sha256": "d057b0b27e50588bc5993ba5df808a0254c635bb1775afef400dc996835d19b9",
+  "caps": {
+    "absolute_total_wall": 9000,
+    "address_space": 3221225472,
+    "archive_cap": 26843545600,
+    "automatic_retry": false,
+    "closing_wall": 1800,
+    "cpu_soft_hard": [
+      7200,
+      7800
+    ],
+    "evidence_cap": 25769803776,
+    "foundation_or_projection_forward_calls_here": 0,
+    "free_disk": 68719476736,
+    "math_wall": 7200,
+    "max_entries": 16384,
+    "max_files": 200000,
+    "measured_usage_or_success_prediction": false,
+    "native_additional_AS": 134217728,
+    "native_additional_cpu_soft_hard": [
+      20,
+      25
+    ],
+    "native_expected_commands": 26,
+    "native_expected_contexts": 16,
+    "normal_wall": 9300,
+    "old_exposed_export_body_reads_after_first_new144seal": 3,
+    "one_cpu_affinity": true,
+    "one_file_cap": 67108864,
+    "per_graph_dense_words": 1048576,
+    "per_graph_nodes_bytes": 2097152,
+    "per_graph_pool_bytes": 33554432,
+    "public600_or_privateCPU600_admitted": false,
+    "raw_unique_cap": 24696061952,
+    "reader_CPU_soft_hard": [
+      3600,
+      4200
+    ],
+    "reader_archive_cap": 285212672,
+    "reader_free_disk": 1073741824,
+    "reader_metadata_cap": 268435456,
+    "reader_work_close_total_normal": [
+      3600,
+      900,
+      4500,
+      4800
+    ],
+    "run_metadata_cap": 134217728
+  },
+  "closing_deadline_offset": 9000.0,
+  "error": {
+    "message": "New output-law work expired; immutable absolute closing timer already armed",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/source/run_text_law_once.py\", line 75, in main\n    result = execute(root, args.source_sha, binding, store, clients, emit)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/source/tl_load.py\", line 49, in run\n    result = execute(base, owner, control, kernel, public, price, adapter, client, forward, weight,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/source/tl_experiment.py\", line 85, in run\n    sealed = tl_codec.emit_and_seal(rows, endpoint=endpoint, public=public, supports=supports,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/source/tl_codec.py\", line 58, in emit_and_seal\n    readback = store.readback_all()\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/dependencies/same_point/dependencies/hard_gc/source/gh_retention.py\", line 334, in readback_all\n    report = view.validate(); value = view.materialize()\n                                      ^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/dependencies/same_point/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/runner/mm4_typed.py\", line 413, in materialize\n    try:return walk(root,0)\n               ^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/dependencies/same_point/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/runner/mm4_typed.py\", line 410, in walk\n    value[k]=walk(v,depth+1)\n             ^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/dependencies/same_point/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/runner/mm4_typed.py\", line 403, in walk\n    elif kind=='tuple':value=tuple(walk(x,depth+1) for x in row['items'])\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/dependencies/same_point/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/runner/mm4_typed.py\", line 403, in <genexpr>\n    elif kind=='tuple':value=tuple(walk(x,depth+1) for x in row['items'])\n                                   ^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/dependencies/same_point/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/runner/mm4_typed.py\", line 410, in walk\n    value[k]=walk(v,depth+1)\n             ^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/dependencies/same_point/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/runner/mm4_typed.py\", line 411, in walk\n    else:value={INERT:row['class'],**{k:walk(v,depth+1) for k,v in row['fields']}}\n                                        ^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/dependencies/same_point/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/runner/mm4_typed.py\", line 404, in walk\n    elif kind=='list':value=[walk(x,depth+1) for x in row['items']]\n                             ^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/dependencies/same_point/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/runner/mm4_typed.py\", line 411, in walk\n    else:value={INERT:row['class'],**{k:walk(v,depth+1) for k,v in row['fields']}}\n                                        ^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/dependencies/same_point/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/runner/mm4_typed.py\", line 399, in walk\n    value=self._pool_value(row,kind=='array')\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/dependencies/same_point/dependencies/hard_gc/dependencies/gc/dependencies/active/dependencies/joint/dependencies/paired/dependencies/base/runner/mm4_typed.py\", line 295, in _pool_value\n    if len(raw)!=row['word_bytes'] or hashlib.sha256(raw).hexdigest()!=row['word_sha256']:\n                                      ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-text-output-law-29c21622-v1r1/source/source/run_text_law_once.py\", line 37, in timeout\n    raise RuntimeError('New output-law work expired; immutable absolute closing timer already armed')\nRuntimeError: New output-law work expired; immutable absolute closing timer already armed\nFailure capture unavailable: TimeoutError('Absolute raw-gain retention deadline')\nFailure capture unavailable: TimeoutError('Absolute raw-gain retention deadline')\n",
+    "type": "RuntimeError"
+  },
+  "math_system_cpu_seconds": 19.915089,
+  "math_user_cpu_seconds": 1062.018678,
+  "math_wall_seconds": 7200.017076370015,
+  "max_rss_kib": 384212,
+  "native_commands": [
+    17
+  ],
+  "native_complete": false,
+  "native_contexts": [
+    8
+  ],
+  "outer_F_and_R_computation_not_performed_here": true,
+  "passed_before_archive": false,
+  "preservation_errors": [],
+  "profile": "ndu.actual-N2.text-slot0-two-output-law.v1r1",
+  "scope": "new-fixed-two-output-law; actual-hard-payoff-enumeration; restricted-94-bias-probability-VJP",
+  "source_manifest_sha256": "0610c433831d16eb128b581d38ae58d8b969263bfae036583caecc84393f4c0f",
+  "work_expired": true
+}

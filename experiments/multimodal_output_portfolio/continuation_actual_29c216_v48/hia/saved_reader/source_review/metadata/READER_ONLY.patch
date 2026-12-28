@@ -1,0 +1,65 @@
+--- producer0872/source/read_saved.py
++++ reader-v1r3/source/read_saved.py
+@@ -244,8 +244,11 @@
+                'Exact forward/reverse ownership order and one cleanup operation per capability')
+             ck(acquire['request']=={'action':'acquire_slot','arguments':{
+                     'target_slot':old_roles[old_name]['adopted']['target_slot']}}
+-               and token(acquire['return'])==token(owner['lease'])
+-               ==token(registrations[function]['binding']['lease']),
++               # PUBLIC is the original sort_keys JSON projection; EVENT
++               # preserves typed dictionary insertion order. Only this JSON
++               # metadata boundary uses canonical same(), as declared above.
++               and same(acquire['return'],owner['lease'])
++               and same(owner['lease'],registrations[function]['binding']['lease']),
+                'Actual public acquire return is the owned capability used for registration and all invocations')
+         for acquire,release in ((ops[0],ops[3]),(ops[1],ops[2])):
+             ck(acquire['error']is None and release['error']is None
+--- producer0872/source/read_once.py
++++ reader-v1r3/source/read_once.py
+@@ -15,6 +15,7 @@
+ from c3_origin import stable_read,pin,decode
+ from read_saved import verify
+ import replay_contract as C
++import reader_contract as R
+ 
+ 
+ class ReadBudget(Budget):
+@@ -48,7 +49,7 @@
+     resource.setrlimit(resource.RLIMIT_FSIZE,(128<<20,128<<20))
+     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+     out=Path(args.output)
+-    need(root==C.SOURCE and out==C.REMOTE/'read_saved_once_v1'and not out.exists(),
++    need(root==R.SOURCE and out==R.OUTPUT and not out.exists(),
+          'Fixed new source and create-only reader output')
+     out.mkdir();Store.sync_dir(out.parent);store=Store(out/'retained',budget)
+     report={'passed':False};error=None;before=None;checks=0
+@@ -57,17 +58,27 @@
+         source,before=source_image(root,store.check)
+         need(pin(source)['sha256']==args.source_sha,'Expected frozen whole source manifest')
+         store.raw('SOURCE_MANIFEST.original.json',source);store.obj('SOURCE_BEFORE.json',before)
++        producer=stable_read(root/'provenance/PRODUCER_SOURCE_MANIFEST.original.json',2<<20,store.check)
++        need(pin(producer)['sha256']==R.PRODUCER_SOURCE_SHA,'Exact original producer source, separate from reader')
++        store.raw('PRODUCER_SOURCE_MANIFEST.original.json',producer)
+         receipt=stable_read(C.OUTPUT/'RECEIPT.json',16<<20,store.check)
+         store.raw('PRODUCER_RECEIPT.original.json',receipt)
+-        need(pin(receipt)['sha256']==args.receipt_sha,'Root-supplied actual receipt digest')
++        need(args.receipt_sha==R.PRODUCER_RECEIPT['sha256'] and pin(receipt)==R.PRODUCER_RECEIPT,
++             'Exact actual successful producer receipt; no substituted future run')
+         archive=stable_read(C.OUTPUT/'ACTUAL.original.zip',128<<20,store.check)
++        need(pin(archive)==R.PRODUCER_ARCHIVE,'Exact original successful producer archive')
+         store.obj('PRODUCER_ARCHIVE_IDENTITY.json',{'path':str(C.OUTPUT/'ACTUAL.original.zip'),**pin(archive),
+             'whole_bytes_read':True,'input_archive_not_duplicated_in_reader_output':True})
+         def check():
+             nonlocal checks
+             checks+=1;store.check()
+-        report=verify(archive,receipt,source,check)
++        report=verify(archive,receipt,producer,check)
+         report['checks']=checks
++        report['reader_schema']=R.PROFILE
++        report['reader_source_manifest_sha256']=pin(source)['sha256']
++        report['producer_source_manifest_sha256']=R.PRODUCER_SOURCE_SHA
++        report['previous_reader_failure_preserved']=True
++        report['P01_relation']='original-PUBLIC-JSON-to-typed-EVENT-canonical-lease-metadata'
+     except BaseException as exc:
+         error={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+         report={'passed':False,'error':error,'checks':checks,'new_science_calls':0}
