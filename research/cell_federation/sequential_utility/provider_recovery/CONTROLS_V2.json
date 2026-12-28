@@ -1,0 +1,248 @@
+{
+  "schema": "hepta-product-original-result-controls-design-v2",
+  "status": "revised-contract-before-execution",
+  "source_base": "2eed190439b668456728b766e02df526e4990668",
+  "implementation_written": true,
+  "controls_executed": false,
+  "scope": "Actual Rust ProductEvaluationRunner/provider handoff and concrete local storage; fixtures synthetic, no external model or campaign.",
+  "execution_rules": {
+    "freeze_actual_source_fixture_and_exact_commands_before_running": true,
+    "new_process_timeout_seconds": 30,
+    "barrier_timeout_seconds": 15,
+    "proposed_new_control_runtime_ceiling_seconds": 180,
+    "rust_compilation_outside_control_runtime_ceiling": true,
+    "raw_cargo_test_prohibited": true,
+    "intended_crate_gate": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-intelligence-eval"
+    ],
+    "post_test_commands": [
+      [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-intelligence-eval"
+      ],
+      [
+        "just",
+        "fmt"
+      ]
+    ],
+    "tests_after_fix_or_fmt": false,
+    "expected_rejected_and_crash_exits_retained": true,
+    "all_source_and_build_versions_required": true,
+    "tests_record_tested_source_commit_as_actual_or_null": true,
+    "retain_initial_failure_before_any_revision": true,
+    "no_production_hook_added_for_fault_injection": true,
+    "faults_target_actual_storage_methods_and_sync_boundaries": true,
+    "child_helpers_must_be_explicit_in_actual_invocation_records": true,
+    "no_fresh_provider_execution_in_recovery": true,
+    "old_model_experiment_or_workflow_dispatch": false,
+    "synthetic_provider_costs_are_measured": false,
+    "actual_deterministic_nuisance_fit_in_full_runner_must_be_disclosed": true,
+    "authoritative_read_capability_required": true,
+    "final_current_read_after_comparator_and_receipt": true,
+    "comparator_equality_requires_same_actual_implementation_configuration_and_numeric_semantics": true,
+    "owned_cpu_scopes": [
+      "whole cold original-read invocation",
+      "whole same-original-input comparison invocation"
+    ],
+    "subtract_invocation_costs_to_estimate_phase_cpu": false,
+    "injected_sync_return_failure_must_be_distinct_from_actual_fs_failure": true
+  },
+  "controls": [
+    {
+      "id": "R01",
+      "name": "fresh_actual_runner_chain",
+      "action": "Use real locked-file holdout CAS wrapped by BudgetedFinalHoldoutCasStoreV1, a frozen valid product/temporal plan, a new real result file and a deterministic fixture provider. Invoke the new ProductRunner entry point.",
+      "observe": [
+        "Original holdout records grow once and alpha spend equals the unchanged frozen ppm allocation.",
+        "Claim is durable before provider entry; fixture records one actual entry.",
+        "Original complete input bytes are durable before a temporal receipt is returned.",
+        "Comparison uses existing estimator/qualification boundary; all authority flags DENY_ALL."
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "cold_original_result_recovery",
+      "action": "Close all owner handles after R01, reopen actual files with retained anchors and recover through the new ProductRunner using a provider that refuses or panics on every method.",
+      "observe": [
+        "No provider method is invoked, including manifest_digest.",
+        "Original byte/result/request identities are identical.",
+        "Recovered original consumed receipt is identical after unrelated appends; the recomputed temporal receipt is identical only under this same frozen comparator implementation/configuration/numeric semantics.",
+        "No new record or ppm risk is spent; any deterministic comparison recomputation is disclosed."
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "consumed_before_claim_process_exit",
+      "action": "In a child perform the real authoritative consumption and exit before the first result-owner claim write; preserve the actual holdout file and empty matching result file. Reopen through the new runner.",
+      "observe": [
+        "Consumed plan remains spent.",
+        "No original claim/result is available; Pending/Indeterminate is returned.",
+        "Provider entry count remains zero; no second consume or new result-file workaround executes work."
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "durable_claim_lost_response",
+      "action": "In a child use the genuine result claim operation after real consumption, complete its actual sync, then exit before publishing a fresh permit/normal caller response. Reopen cold.",
+      "observe": [
+        "Claim bytes and consumed-record binding survive.",
+        "Cold state is Claimed, never fresh.",
+        "Missing original result yields Pending/Indeterminate; provider is not invoked.",
+        "Actual process exit, command, file bytes and anchors retained."
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "actual_provider_crash_after_claim",
+      "action": "Use the new actual ProductRunner path. Fixture provider verifies the retained claim, records its entry, then exits before returning a complete response. Recover in another process.",
+      "observe": [
+        "Exactly one provider entry remains recorded.",
+        "Claim survives; complete result absent.",
+        "No replacement invocation; cold recovery stays pending/indeterminate.",
+        "No assertion that the external effect was exactly once or absent."
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "original_result_sync_lost_ack",
+      "action": "In a child use the same production claim/result storage operations and exact response codec, complete the real result sync, then exit before returning an acknowledgment. Recover through ProductRunner with forbidden provider methods.",
+      "observe": [
+        "Complete original frame and original inputs recover byte for byte.",
+        "No provider dispatch or risk reallocation.",
+        "No ignored torn tail or synthesized receipt.",
+        "Raw storage boundary execution is distinguished from the whole-runner fault in R05.",
+        "An additional finite test writes a complete frame, injects a sync-return error through the same append-completion poison path, verifies same-handle refusal, then cold validates and actually syncs the original file. This is explicitly an injected IO outcome, not an observed physical fsync failure."
+      ]
+    },
+    {
+      "id": "R07",
+      "name": "post_claim_provider_errors",
+      "action": "Use independent predeclared cases where the actual provider call returns each existing Rejected, Unavailable and Indeterminate variant after claim.",
+      "observe": [
+        "Each claim remains spent/unresolved.",
+        "Repeated recovery never calls provider again.",
+        "Original error and pending state are retained; no zero-work or no-side-effect claim."
+      ]
+    },
+    {
+      "id": "R08",
+      "name": "invalid_original_response_is_not_replaced",
+      "action": "Return a representable but invalid cohort/outcome from the actual provider, so storage can retain the complete original response before the existing comparison validation rejects it.",
+      "observe": [
+        "Original rejected bytes and result identity stay retained.",
+        "Later recovery reproduces the original validation refusal.",
+        "A provider offering corrected replacement data is never invoked.",
+        "Original cutoff/support/source/metric checks are not relaxed."
+      ]
+    },
+    {
+      "id": "R09",
+      "name": "torn_corrupt_duplicate_and_rollback_files",
+      "action": "Create isolated copies of real retained files: truncate a frame, alter identity/body bytes, append a duplicate/unknown frame, use a wrong minimum anchor, or remove a previously retained result.",
+      "observe": [
+        "Every altered file refuses or remains unresolved as specified.",
+        "No tail repair, truncation-to-empty or reexecution.",
+        "Original unmodified file and all altered fixture bytes retained.",
+        "File checksums are content-integrity checks, not hostile-store authentication."
+      ]
+    },
+    {
+      "id": "R10",
+      "name": "full_request_and_fence_binding",
+      "action": "Change complete temporal fields while keeping a copied digest, metric-role/source fields, provider policy, namespace or product plan; separately use a stale/poisoned fenced owner.",
+      "observe": [
+        "Full actual source objects/receipts are checked, not caller digest strings alone.",
+        "Bindings fail before a new provider call.",
+        "A stale owner cannot recover a successful evaluation using cached local state.",
+        "Current valid takeover preserving the journal can read the original consumed semantic record."
+      ]
+    },
+    {
+      "id": "R11",
+      "name": "two_real_processes_one_execution",
+      "action": "Two independent processes contend on the actual holdout/result files for the same frozen plan. Hold the winning provider at a finite filesystem barrier; attempt the competing open/call, then release.",
+      "observe": [
+        "One process owns the OS locks; the other gets Busy/conflict or later reads the same original result.",
+        "One actual provider entry and one consumption remain.",
+        "No alternate file/owner identity is used to convert the old consumption into fresh work.",
+        "Distinct PIDs, barriers, commands, all exits and outputs retained."
+      ]
+    },
+    {
+      "id": "R12",
+      "name": "risk_wrapper_noop_stays_rejected",
+      "action": "Demonstrate the unchanged Budgeted store rejects the original repeated-consume path, then recover via the new readonly original-consumption helper.",
+      "observe": [
+        "No change to old no-op rejection, ppm allocation, family policy or signed admission.",
+        "New recovery succeeds only with the original stored result.",
+        "Consumed record count and spent risk stay exactly equal before/after.",
+        "No conversion from the Python rational allocation."
+      ]
+    },
+    {
+      "id": "R13",
+      "name": "bounded_complete_codec",
+      "action": "Round-trip a varied complete input response including absent/present outcomes, exact integer extremes and all identity arrays; then use truncated lengths, oversized counts/action cells, invalid tags, duplicate trailing payload and actual finite byte-bound refusal.",
+      "observe": [
+        "Every original field and vector order is preserved.",
+        "Absent outcomes remain absent; invalid semantic data is not silently repaired.",
+        "Bounds are checked before allocation/write arithmetic.",
+        "Over-limit response after claim remains unresolved and never authorizes a substitute."
+      ]
+    },
+    {
+      "id": "R14",
+      "name": "artifact_actual_caller_wiring",
+      "action": "Invoke the new artifact overload with immutable candidate/baseline payloads and the actual BoundProvider route; also change payload order, bytes/runtime semantics or returned identities.",
+      "observe": [
+        "First call uses the actual supplied ordered policy bytes.",
+        "Wrong identities fail under the existing artifact check.",
+        "Cold recovery with changed supplied artifacts fails before provider methods.",
+        "Same original artifact/result identity follows the normal sealed comparison path, with no live deployment."
+      ]
+    },
+    {
+      "id": "R15",
+      "name": "strict_readonly_original_interface",
+      "action": "Use read_original on a complete owner without constructing any provider or evaluator; separately call it for empty and Claimed owners.",
+      "observe": [
+        "Only actual file validation/decoding occurs.",
+        "Complete original identity and typed inputs return without model fit or estimator invocation.",
+        "Missing original data reports Pending/Indeterminate, not an empty successful result.",
+        "The output cannot be used as a ProductQualificationReceipt or permission to execute."
+      ]
+    },
+    {
+      "id": "R16",
+      "name": "takeover_during_call_and_missing_owner_fence",
+      "action": "Use a synchronized authoritative CAS/current-load test store; the actual second current-load is reached only after real comparison and receipt construction. Hold this final load at a bounded barrier, perform legitimate newer-fence takeover via another owner, then finish the authoritative read. Also retain the post-provider takeover case and empty replacement-file refusal.",
+      "observe": [
+        "The stale invocation does not expose a successful evaluation after the fence changes.",
+        "Original response may remain retained for the new owner; no new provider call recovers it.",
+        "A fresh empty file cannot authorize reexecution of the already consumed plan.",
+        "The control is labeled functional fencing, not proof of stopping an arbitrary in-flight external side effect.",
+        "The store reads the actual current record under the same synchronization as CAS; no eventual or stale snapshot is treated as authoritative."
+      ]
+    }
+  ],
+  "remaining_external_conditions": [
+    "host source-use and retention authorization for both initial execution and retained-result reads",
+    "truthful independent prospective outcomes and actual native inference",
+    "full measured CPU/GPU/storage/network/training costs",
+    "non-rollback authoritative namespace and independent minimum anchors",
+    "cross-host consensus or exactly-once arbitrary external effects",
+    "automatic migration of all Agentd/caller/qualification/publication paths",
+    "Python/native stream handoff and global original-source deduplication",
+    "cross-version/new-estimator original-result statistical identity and migration"
+  ],
+  "implementation_complete_or_tested": false,
+  "supersedes": {
+    "path": "CONTROLS_V1.json",
+    "sha256": "d864d43fd2b0da3d98f3088139db75c3b26f36eab3274a2c991403e435fec81b"
+  }
+}
