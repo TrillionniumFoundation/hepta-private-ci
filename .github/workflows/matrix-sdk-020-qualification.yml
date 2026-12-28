@@ -64,10 +64,8 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_PROFILE_TEST_DEBUG: "0"
       CARGO_INCREMENTAL: "0"
-      CARGO_TARGET_DIR: ${{ runner.temp }}/matrix-sdk-020-target
       RUSTUP_TOOLCHAIN: "1.96.0"
       EXPECTED_SOURCE_SHA: ${{ inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
-      HEPTA_SDK_ARTIFACTS: ${{ runner.temp }}/matrix-sdk-020-${{ matrix.gate }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -75,6 +73,9 @@ jobs:
           path: current
           persist-credentials: false
       - name: Bind the exact committed candidate
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/matrix-sdk-020-target
+          HEPTA_SDK_ARTIFACTS: ${{ runner.temp }}/matrix-sdk-020-${{ matrix.gate }}
         run: |
           set -euo pipefail
           [[ "$EXPECTED_SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
@@ -82,6 +83,8 @@ jobs:
           git diff --check
           test -z "$(git status --porcelain --untracked-files=normal)"
           mkdir -p "$RUNNER_TEMP/matrix-sdk-020-bootstrap"
+          printf 'CARGO_TARGET_DIR=%s\n' "$CARGO_TARGET_DIR" >> "$GITHUB_ENV"
+          printf 'HEPTA_SDK_ARTIFACTS=%s\n' "$HEPTA_SDK_ARTIFACTS" >> "$GITHUB_ENV"
           git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/matrix-sdk-020-bootstrap/source.txt"
           sha256sum codex-rs/Cargo.lock > "$RUNNER_TEMP/matrix-sdk-020-bootstrap/Cargo.lock.sha256"
       - name: Checkout the immutable isolated 0.18 fixture producer
