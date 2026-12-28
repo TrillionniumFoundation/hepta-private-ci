@@ -6,6 +6,8 @@ mod authbus;
 mod capabilities;
 mod evidence;
 pub mod frozen_credit;
+mod pon_live;
+mod pon_local;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;
 pub use authbus::AuthBusTextBody;
@@ -29,6 +31,21 @@ pub use evidence::KernelEvidenceResult;
 pub use evidence::KernelEvidenceVerifyV1;
 pub use evidence::MAX_KERNEL_EVIDENCE_ENVELOPE_BYTES;
 pub use evidence::MAX_KERNEL_EVIDENCE_REQUIRED_ROLES;
+pub use pon_live::AGENTD_CAPABILITY_PON_NATIVE_LIVE_V1;
+pub use pon_live::MAX_PON_NATIVE_LIVE_CONTROL_FRAME_BYTES;
+pub use pon_live::MAX_PON_NATIVE_LIVE_PACKET_BYTES;
+pub use pon_live::PonLiveEndpointV1;
+pub use pon_live::PonLiveProfileV1;
+pub use pon_live::PonLiveReconcileSnapshotV1;
+pub use pon_local::AGENTD_CAPABILITY_PON_CLOSED_LOCAL_V1;
+pub use pon_local::MAX_PON_CLOSED_LOCAL_CONTROL_FRAME_BYTES;
+pub use pon_local::MAX_PON_CLOSED_LOCAL_PACKET_BYTES;
+pub use pon_local::PonAcceptedTaskObservationV1;
+pub use pon_local::PonLocalCurrentStateV1;
+pub use pon_local::PonLocalProfileV1;
+pub use pon_local::PonLocalReconcileSnapshotV1;
+pub use pon_local::PonLocalSettlementModeV1;
+pub use pon_local::PonNativeObservationV3;
 
 use std::path::PathBuf;
 
@@ -719,6 +736,13 @@ pub enum AutomationEffectReconcileState {
 pub struct AutomationEffectReconcileSnapshot {
     pub state: AutomationEffectReconcileState,
     pub effect: Option<AutomationEffectSnapshot>,
+    /// Optional only for the separately negotiated closed-local PoN profile.
+    /// `effect` remains the historical delivery receipt; this is a fresh read.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pon_local: Option<Box<PonLocalReconcileSnapshotV1>>,
+    /// A distinct explicit profile for a signed query of the existing live owner.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pon_live: Option<Box<PonLiveReconcileSnapshotV1>>,
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -1073,7 +1097,7 @@ mod tests {
                 read_digest: snapshot.read_digest.clone(),
                 omitted_records: snapshot.omitted_records,
                 items: snapshot.items.clone(),
-                plan: snapshot.plan.clone(),
+                plan: snapshot.plan,
             },
         };
         let bytes = serde_json::to_vec(&request).expect("serialize revalidation request");
@@ -1234,6 +1258,8 @@ mod tests {
             AgentdPayload::AutomationEffectReconcile(AutomationEffectReconcileSnapshot {
                 state: AutomationEffectReconcileState::Indeterminate,
                 effect: None,
+                pon_local: None,
+                pon_live: None,
             });
         let response_bytes = serde_json::to_vec(&response).expect("serialize effect response");
         assert_eq!(
@@ -1249,6 +1275,8 @@ mod tests {
         let expected = AutomationEffectReconcileSnapshot {
             state: AutomationEffectReconcileState::Indeterminate,
             effect: None,
+            pon_local: None,
+            pon_live: None,
         };
         assert_eq!(
             serde_json::from_str::<AutomationEffectReconcileSnapshot>(wire)
@@ -1341,13 +1369,8 @@ mod tests {
             attach
         );
 
-        let cancel = AgentdRequest::run_cancel(
-            14,
-            3,
-            snapshot.run_id.clone(),
-            2,
-            "operator_request".to_string(),
-        );
+        let cancel =
+            AgentdRequest::run_cancel(14, 3, snapshot.run_id, 2, "operator_request".to_string());
         let cancel_bytes = serde_json::to_vec(&cancel).expect("serialize cancellation");
         assert!(cancel_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
