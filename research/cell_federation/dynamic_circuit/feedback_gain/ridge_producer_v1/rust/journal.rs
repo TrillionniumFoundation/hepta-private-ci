@@ -195,7 +195,10 @@ impl Journal {
         output: impl FnOnce(&T) -> Value,
     ) -> Result<(u64, Result<T, E>), String> {
         let call_id = self.calls;
-        self.record("api_request", json!({"call_id": call_id, "api": api, "input": input}))?;
+        self.record(
+            "api_request",
+            json!({"call_id": call_id, "api": api, "input": input}),
+        )?;
         self.calls += 1;
         self.counters.slot(api).requests += 1;
         let started = Instant::now();
@@ -209,10 +212,13 @@ impl Journal {
             }
             Err(error) => json!({"ok": false, "error": error.to_string()}),
         };
-        if let Err(journal_error) = self.record("api_return", json!({
-            "call_id": call_id, "api": api, "call_wall_ns": call_wall_ns.to_string(),
-            "returned": returned,
-        })) {
+        if let Err(journal_error) = self.record(
+            "api_return",
+            json!({
+                "call_id": call_id, "api": api, "call_wall_ns": call_wall_ns.to_string(),
+                "returned": returned,
+            }),
+        ) {
             if let Err(original) = &result {
                 eprintln!("ridge_original_api_error:{api:?}:{original}");
             }

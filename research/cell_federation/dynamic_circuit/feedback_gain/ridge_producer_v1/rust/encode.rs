@@ -44,14 +44,20 @@ pub fn limits() -> Value {
 }
 
 pub fn receipt(value: &MemoryCellRidgeProposalReceiptV1) -> Value {
-    let constraints = value.integer_constraints.iter().map(|row| json!({
-        "input_digest": row.input_digest.to_string(),
-        "source_logits_q24": row.source_logits_q24,
-        "target_logits_q24": row.target_logits_q24,
-        "candidate_logits_q24": row.candidate_logits_q24,
-        "source_value": row.source_value, "candidate_value": row.candidate_value,
-        "maximum_absolute_residual_q24": row.maximum_absolute_residual_q24,
-    })).collect::<Vec<_>>();
+    let constraints = value
+        .integer_constraints
+        .iter()
+        .map(|row| {
+            json!({
+                "input_digest": row.input_digest.to_string(),
+                "source_logits_q24": row.source_logits_q24,
+                "target_logits_q24": row.target_logits_q24,
+                "candidate_logits_q24": row.candidate_logits_q24,
+                "source_value": row.source_value, "candidate_value": row.candidate_value,
+                "maximum_absolute_residual_q24": row.maximum_absolute_residual_q24,
+            })
+        })
+        .collect::<Vec<_>>();
     let bound = &value.head_bound;
     json!({
         "request_digest": value.request_digest.to_string(),

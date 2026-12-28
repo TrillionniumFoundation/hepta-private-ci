@@ -31,7 +31,9 @@ pub struct Request {
 
 pub fn digest(value: &str) -> Result<Digest32, String> {
     if value.len() != 64
-        || !value.bytes().all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
+        || !value
+            .bytes()
+            .all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
     {
         return Err("invalid_canonical_digest".to_owned());
     }
@@ -48,15 +50,22 @@ impl Request {
             || digest(&self.profile_sha256)? != Digest32::of_bytes(PROFILE)
             || self.execution_id.is_empty()
             || self.execution_id.len() > 96
-            || !self.execution_id.bytes().all(|c| c.is_ascii_alphanumeric() || b"._-".contains(&c))
-            || self.execution_id == "." || self.execution_id == ".."
+            || !self
+                .execution_id
+                .bytes()
+                .all(|c| c.is_ascii_alphanumeric() || b"._-".contains(&c))
+            || self.execution_id == "."
+            || self.execution_id == ".."
             || self.source.selected.generation == 0
             || self.source.selected.generation == u64::MAX
         {
             return Err("request_profile_or_identity".to_owned());
         }
-        for path in [&self.source.artifact_path, &self.source.manifest_path,
-                     &self.source_selected_path] {
+        for path in [
+            &self.source.artifact_path,
+            &self.source.manifest_path,
+            &self.source_selected_path,
+        ] {
             if !std::path::Path::new(path).is_absolute() || path.len() > 4096 {
                 return Err("expected_bounded_absolute_source_paths".to_owned());
             }
@@ -65,10 +74,16 @@ impl Request {
         if query != [-4096, 4096, 4096, 4096, -4096, -4096, -4096, -4096] {
             return Err("registered_source_query".to_owned());
         }
-        for value in [&self.source_model_identity, &self.expected_frontier,
-                      &self.producer_build_identity, &self.epoch_id, &self.observation_id,
-                      &self.objective_digest, &self.target_projection_digest,
-                      &self.candidate_source_recipe] {
+        for value in [
+            &self.source_model_identity,
+            &self.expected_frontier,
+            &self.producer_build_identity,
+            &self.epoch_id,
+            &self.observation_id,
+            &self.objective_digest,
+            &self.target_projection_digest,
+            &self.candidate_source_recipe,
+        ] {
             digest(value)?;
         }
         Ok(())
@@ -77,9 +92,14 @@ impl Request {
     pub fn source_recipe_digest(&self, source_weights: Digest32) -> Result<Digest32, String> {
         let mut bytes = b"hepta.memory-ridge.producer-source-recipe.v2\0".to_vec();
         bytes.extend_from_slice(PROFILE);
-        for text in [&self.source_model_identity, &self.producer_build_identity,
-                     &self.epoch_id, &self.observation_id,
-                     &self.objective_digest, &self.target_projection_digest] {
+        for text in [
+            &self.source_model_identity,
+            &self.producer_build_identity,
+            &self.epoch_id,
+            &self.observation_id,
+            &self.objective_digest,
+            &self.target_projection_digest,
+        ] {
             bytes.extend_from_slice(digest(text)?.as_array());
         }
         bytes.extend_from_slice(source_weights.as_array());
