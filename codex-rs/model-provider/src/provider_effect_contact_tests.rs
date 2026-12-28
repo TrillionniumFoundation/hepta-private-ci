@@ -1,6 +1,6 @@
-use super::*;
 use super::tests::attested_fixture_config;
 use super::tests::intent;
+use super::*;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
@@ -14,7 +14,10 @@ use wiremock::matchers::path;
 async fn refused_live_boundaries_make_no_http_dispatch_or_lookup() -> Result<(), String> {
     let server = MockServer::start().await;
     let adapter = HttpProviderEffectAdapter::new(attested_fixture_config(
-        &server.uri(), "live-contact-refusal", 1, 61,
+        &server.uri(),
+        "live-contact-refusal",
+        1,
+        61,
     ))?;
     let intent = intent();
     let checks = AtomicUsize::new(0);
@@ -23,7 +26,9 @@ async fn refused_live_boundaries_make_no_http_dispatch_or_lookup() -> Result<(),
         Err("owner generation fenced")
     };
     assert_eq!(
-        adapter.dispatch_with_payload_at_contact(&intent, b"payload", refuse).await,
+        adapter
+            .dispatch_with_payload_at_contact(&intent, b"payload", refuse)
+            .await,
         Err("owner generation fenced")
     );
     assert_eq!(
@@ -31,7 +36,13 @@ async fn refused_live_boundaries_make_no_http_dispatch_or_lookup() -> Result<(),
         Err("owner generation fenced")
     );
     assert_eq!(checks.load(Ordering::SeqCst), 2);
-    assert_eq!(server.received_requests().await.map(|requests| requests.len()), Some(0));
+    assert_eq!(
+        server
+            .received_requests()
+            .await
+            .map(|requests| requests.len()),
+        Some(0)
+    );
     Ok(())
 }
 
@@ -45,7 +56,10 @@ async fn lookup_rechecks_current_owner_after_indeterminate_dispatch() -> Result<
         .mount(&server)
         .await;
     let adapter = HttpProviderEffectAdapter::new(attested_fixture_config(
-        &server.uri(), "live-contact-recovery", 1, 62,
+        &server.uri(),
+        "live-contact-recovery",
+        1,
+        62,
     ))?;
     let intent = intent();
     let current = AtomicBool::new(true);
@@ -57,7 +71,9 @@ async fn lookup_rechecks_current_owner_after_indeterminate_dispatch() -> Result<
         }
     };
     assert_eq!(
-        adapter.dispatch_with_payload_at_contact(&intent, b"payload", check).await,
+        adapter
+            .dispatch_with_payload_at_contact(&intent, b"payload", check)
+            .await,
         Ok(ProviderEffectDispatch::Unknown)
     );
     current.store(false, Ordering::SeqCst);
@@ -65,6 +81,12 @@ async fn lookup_rechecks_current_owner_after_indeterminate_dispatch() -> Result<
         adapter.lookup_for_intent_at_contact(&intent, check).await,
         Err("current owner unavailable")
     );
-    assert_eq!(server.received_requests().await.map(|requests| requests.len()), Some(1));
+    assert_eq!(
+        server
+            .received_requests()
+            .await
+            .map(|requests| requests.len()),
+        Some(1)
+    );
     Ok(())
 }

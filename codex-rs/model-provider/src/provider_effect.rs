@@ -364,14 +364,16 @@ impl HttpProviderEffectAdapter {
             Some(value) => value,
             None => return Ok(ProviderEffectDispatch::Unknown),
         };
-        Ok(match parse_wire_ack(&body).and_then(|ack| {
-            ack.validate_for(intent)
-                .map(|_| ack)
-                .map_err(|error| format!("{error:?}"))
-        }) {
-            Ok(ack) => ProviderEffectDispatch::Ack(ack),
-            Err(_) => ProviderEffectDispatch::Unknown,
-        })
+        Ok(
+            match parse_wire_ack(&body).and_then(|ack| {
+                ack.validate_for(intent)
+                    .map(|_| ack)
+                    .map_err(|error| format!("{error:?}"))
+            }) {
+                Ok(ack) => ProviderEffectDispatch::Ack(ack),
+                Err(_) => ProviderEffectDispatch::Unknown,
+            },
+        )
     }
 
     /// Rechecks the live lookup boundary for this exact key and payload.
@@ -502,7 +504,11 @@ impl ProviderEffectAdapter for HttpProviderEffectAdapter {
     ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
         Box::pin(async move {
             match self
-                .lookup_http(key, /*payload_sha256*/ None, || Ok::<(), Infallible>(()))
+                .lookup_http(
+                    key,
+                    /*payload_sha256*/ None,
+                    || Ok::<(), Infallible>(()),
+                )
                 .await
             {
                 Ok(outcome) => outcome,
