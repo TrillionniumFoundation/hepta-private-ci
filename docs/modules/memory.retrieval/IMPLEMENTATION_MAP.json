@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "8e3a0134d299f944b7ee754bad2b132e05d9a567",
-    "tree": "58cc944ee487fa325623bcf276598852dab52ff9"
+    "commit": "70aea0830b9533369f128cb37370abb412e8a479",
+    "tree": "09aa26afaf20d0e09a1f4cc527278959d1f5b148"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "memory.retrieval",
@@ -360,8 +360,8 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "8e3a0134d299f944b7ee754bad2b132e05d9a567",
-    "tree": "58cc944ee487fa325623bcf276598852dab52ff9"
+    "commit": "70aea0830b9533369f128cb37370abb412e8a479",
+    "tree": "09aa26afaf20d0e09a1f4cc527278959d1f5b148"
   },
   "observedSourcePaths": [
     ".github/workflows/hepta-memory-retrieval-qualification-host.yml",
@@ -559,7 +559,7 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval",
-      "object": "c44b6254ae8a739904c4038fc4cef0ce94fd4e01"
+      "object": "252e9a1c9ac6540a602632b3b443faa4ea61de1e"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
@@ -583,7 +583,7 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
-      "object": "b67fe99f6437b2091be77511166496b25fddd8ac"
+      "object": "d5c5dd0def8ddaac250a31654aba336a965f61a8"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence.rs",
@@ -600,6 +600,14 @@
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs",
       "object": "ac0007ad0aa6ede21e7a1933a3180b646eba0e8c"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_expansion.rs",
+      "object": "e44db8e6457d6dc2279e65923310ec7932f2e91e"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_expansion_tests.rs",
+      "object": "418e4203b9f1075ec65bdd21d2084c2930f68768"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_selection.rs",
@@ -679,11 +687,11 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "891e915fec603c6a2d627c0d03fe3f9a2c24dd01"
+      "object": "6e8c3b7a152f3b5fe67ca0b4d0009af87134eb66"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "6b162069c00345c2c44362d068e77097753ad0cc"
+      "object": "5f0937a49932ccd56a0774c6ce81bbd971c1d838"
     },
     {
       "path": "codex-rs/utils/hia-native/src/context_delivery.rs",
@@ -692,6 +700,10 @@
     {
       "path": "codex-rs/utils/hia-native/src/engram_confidence.rs",
       "object": "07516a67a7d6378fc735c66be8a7917e41a77afb"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/engram_expansion.rs",
+      "object": "ab9386e183689d25db5e4c84c9f7f4978a63a369"
     },
     {
       "path": "codex-rs/utils/hia-native/src/engram_sparse_selection.rs",
@@ -703,7 +715,7 @@
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "c92c075ec360384e076b1f4a19dfd4f9d54a8fb8"
+      "object": "f6a79df7f33f9a75c472cd77f274a679fd063dbc"
     },
     {
       "path": "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
@@ -727,7 +739,7 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "4db1cf1dc30301f3c588de56222993de4771b6fa"
+      "object": "16f71c847779e7de28914344584907fbb1812eef"
     },
     {
       "path": "hia/memory_candidate_admission.hepta",
@@ -735,11 +747,15 @@
     },
     {
       "path": "hia/memory_engram_confidence.buffer_contract.json",
-      "object": "e2f8a7290a00551cecd67e0ebbd1bce0ddaf0322"
+      "object": "49e2b91a1e55f2d5299e8080072f83efe01468d8"
     },
     {
       "path": "hia/memory_engram_confidence.hepta",
       "object": "bbcae66e77c80bbe67a931704b1ddd57a4c313f6"
+    },
+    {
+      "path": "hia/memory_engram_expansion.hepta",
+      "object": "585a34a27622c52040a5a0db92feed11f9032827"
     },
     {
       "path": "hia/memory_engram_sparse_select.hepta",
@@ -770,6 +786,10 @@
       "object": "9659e17cd2d7db872d08ebc26310592dca6e2c36"
     },
     {
+      "path": "hia/tests/fixtures/memory_engram_expansion/original_indexed_snapshot.rs.txt",
+      "object": "9a04dc807ed90602b2861ed929881c0bc66145ce"
+    },
+    {
       "path": "hia/tests/test_cognitive_context_delivery_abi.py",
       "object": "613d36c70f876c90a6db04f9d62023acd2f7e439"
     },
@@ -786,16 +806,20 @@
       "object": "a077e99e2c5b2f614fe919ed441737b41ea4ebcb"
     },
     {
+      "path": "hia/tests/test_memory_engram_expansion_abi.py",
+      "object": "43801ce8c22c0d5777c84f0efe5e412c16beded6"
+    },
+    {
       "path": "hia/tests/test_memory_engram_sparse_select_abi.py",
       "object": "c55cf0858333939b88d1f2d8e703d87484034c43"
     },
     {
       "path": "hia/toolchain.json",
-      "object": "edb6086a3c01c1f74dcc6af8fea928c47f2deb99"
+      "object": "17f3e730533a0068b246f2ff6a90bf98c9945a9f"
     },
     {
       "path": "hia/validate.py",
-      "object": "dd21142deb92a73c24460b767d629651a7393675"
+      "object": "7681dc5c007dc8a632be1eb08b750d01071bb22a"
     },
     {
       "path": "qualification/memory-retrieval/TARGET_HOST.md",
