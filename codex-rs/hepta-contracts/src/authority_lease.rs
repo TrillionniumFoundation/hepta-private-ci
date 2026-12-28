@@ -851,7 +851,9 @@ pub fn dispatch_authority_lease_with_witness<T>(
     verifier.with_dispatch_boundary_witness(token, expected, dispatch_boundary)
 }
 
-fn authority_lease_binding_witness_sha256(
+/// Canonical audit binding for comparing an original persisted witness with an
+/// exact request. This digest is not a lease token and cannot authorize use.
+pub fn authority_lease_binding_witness_sha256(
     binding: &AuthorityLeaseBinding,
 ) -> Result<[u8; 32], AuthorityLeaseError> {
     let encoded = serde_json::to_vec(binding).map_err(|_| AuthorityLeaseError::InvalidLease)?;

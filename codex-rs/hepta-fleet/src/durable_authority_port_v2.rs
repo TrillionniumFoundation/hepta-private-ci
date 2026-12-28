@@ -49,22 +49,18 @@ impl FleetAuthorityPort {
         grant: AllocationGrant,
     ) -> Result<(LeaseReceipt, VerifiedUseTokenWitnessV1), FleetAuthorityError> {
         let binding = allocation_binding(&grant)?;
-        let token = self
-            .verifier
-            .verify_use(lease_id, expected_lease_revision, &binding)
-            .map_err(FleetAuthorityError::Authority)?;
         let (result, witness) =
-            dispatch_authority_lease_with_witness(&self.verifier, token, &binding, |_| {
+            self.with_binding_dispatch(lease_id, expected_lease_revision, &binding, |_| {
                 ledger.issue(grant)
-            })
-            .map_err(FleetAuthorityError::Authority)?;
+            })?;
         let receipt = result.map_err(FleetAuthorityError::Fleet)?;
         Ok((receipt, witness))
     }
 
     /// Revalidates the exact issue binding and returns a non-authorizing audit
-    /// witness. Durable owners call this immediately before their transaction
-    /// and persist the witness in the same operation receipt as the grant.
+    /// witness. This releases the authority fence before returning and cannot
+    /// authorize a later mutation. Durable mutations use `with_binding_dispatch`
+    /// and finish their actual transaction inside that synchronous callback.
     pub fn verify_issue_witness(
         &self,
         lease_id: &str,
@@ -72,14 +68,7 @@ impl FleetAuthorityPort {
         grant: &AllocationGrant,
     ) -> Result<VerifiedUseTokenWitnessV1, FleetAuthorityError> {
         let binding = allocation_binding(grant)?;
-        let token = self
-            .verifier
-            .verify_use(lease_id, expected_lease_revision, &binding)
-            .map_err(FleetAuthorityError::Authority)?;
-        let (_, witness) =
-            dispatch_authority_lease_with_witness(&self.verifier, token, &binding, |_| ())
-                .map_err(FleetAuthorityError::Authority)?;
-        Ok(witness)
+        self.verify_binding_witness(lease_id, expected_lease_revision, &binding)
     }
 
     pub fn verify_renew_witness(
@@ -148,14 +137,26 @@ impl FleetAuthorityPort {
         expected_lease_revision: u64,
         binding: &AuthorityLeaseBinding,
     ) -> Result<VerifiedUseTokenWitnessV1, FleetAuthorityError> {
+        self.with_binding_dispatch(lease_id, expected_lease_revision, binding, |_| ())
+            .map(|(_, witness)| witness)
+    }
+
+    /// Hold the original owner/revocation mutex through one already-prepared,
+    /// bounded local mutation. The callback must finish its commit before it
+    /// returns; returning an unpolled future does not cross this boundary.
+    pub(crate) fn with_binding_dispatch<T>(
+        &self,
+        lease_id: &str,
+        expected_lease_revision: u64,
+        binding: &AuthorityLeaseBinding,
+        dispatch: impl FnOnce(&VerifiedUseTokenWitnessV1) -> T,
+    ) -> Result<(T, VerifiedUseTokenWitnessV1), FleetAuthorityError> {
         let token = self
             .verifier
             .verify_use(lease_id, expected_lease_revision, binding)
             .map_err(FleetAuthorityError::Authority)?;
-        let (_, witness) =
-            dispatch_authority_lease_with_witness(&self.verifier, token, binding, |_| ())
-                .map_err(FleetAuthorityError::Authority)?;
-        Ok(witness)
+        dispatch_authority_lease_with_witness(&self.verifier, token, binding, dispatch)
+            .map_err(FleetAuthorityError::Authority)
     }
 }
 

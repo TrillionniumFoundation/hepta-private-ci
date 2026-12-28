@@ -20,6 +20,9 @@ use crate::DurableLeaseDispositionV1;
 use crate::HostObservation;
 use crate::ResourceVectorV1;
 
+#[path = "durable_authorized_commit_tests.rs"]
+mod authorized_commit;
+
 #[derive(Debug)]
 struct ManualClock(AtomicU64);
 
