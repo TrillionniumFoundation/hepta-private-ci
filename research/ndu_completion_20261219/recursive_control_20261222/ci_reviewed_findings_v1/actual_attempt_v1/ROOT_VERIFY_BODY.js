@@ -1,0 +1,30 @@
+const h=Function(load("r199_helpers"))(),b=load("ndu_ci_guard_actual_failure"),m=load("ndu_ci_guard_actual_failure_members"),checks=[];
+const check=(name,ok)=>checks.push({name,passed:!!ok});const pin=(s,p)=>h.utf8(s).length===p.bytes&&h.sha256(s)===p.sha256;const same=(a,z)=>JSON.stringify(a)===JSON.stringify(z);
+check("outer original pin",pin(load("ndu_ci_guard_actual_failure_text"),load("ndu_ci_guard_actual_failure_pin")));
+for(const f of b.files)check("member pin "+f.path,pin(f.content,f));
+const phases=["inventory_v1","inventory_v2","materialization","dependency_v2","dependency_v3","rog_wheel_transport","dependency_v4","qualification"],exits=[1,0,1,1,1,0,0,1],times=[],ids=new Set();
+for(const [i,p]of phases.entries()){const start=h.losslessJSON(m[p+"/H_START.json"]),t=h.losslessJSON(m[p+"/H_STATUS.json"]),r=h.losslessJSON(m[p+"/REQUEST.json"]),read=h.losslessJSON(m[p+"/H_READ.json"]);ids.add(start.job.id);times.push([start.job.created_unix_ms,t.at_unix_ms]);
+ check(p+" request identity",start.job.id===t.job_id&&read.job_id===t.job_id&&start.job.host===r.host&&start.job.executable===r.executable&&same(start.job.args,r.args)&&start.job.idempotency_key===r.idempotency_key);
+ check(p+" actual exit retained",t.exit_code===exits[i]&&t.output_complete&&t.output_durable&&t.terminal_publication_confirmed&&!t.timed_out&&!t.cancelled);
+ for(const stream of ["stdout","stderr"]){const v=read[stream],bytes=h.unhex(v.bytes_hex);check(p+" "+stream+" full",v.offset===0&&v.eof&&v.next_offset===bytes.length&&v.size===bytes.length&&h.unutf8(bytes)===v.text&&t.log_bytes[stream].seen===bytes.length&&t.log_bytes[stream].stored===bytes.length&&!t.log_truncated[stream]&&t.log_errors[stream]===null&&t.log_synced[stream]);}
+}
+check("eight unique H jobs",ids.size===8);for(let i=1;i<times.length;i++)check("ordered H "+phases[i-1]+" "+phases[i],times[i-1][1]<times[i][0]);
+const q=h.losslessJSON(m["qualification/original/RESULT.json"]),mf=h.losslessJSON(m["qualification/original/OUTPUT_MANIFEST.json"]),native=h.losslessJSON(m["qualification/original/native/result.json"]);
+for(const f of mf.files)check("full output "+f.path,pin(m["qualification/original/"+f.path],f));
+check("17 exact retained outputs",mf.files.length===17);
+check("native timeout not success",q.complete===false&&native.complete===false&&native.status==="failed"&&native.error.type==="TimeoutExpired"&&native.native_scan.completed===false&&native.native_scan.returncode===null&&native.native_scan.timeout_seconds===900);
+check("before-only reviewed manifest check",same(native.input_checks,["before"]));
+check("original pins 28 unchanged",q.inputs_before.length===28&&same(q.inputs_before,q.inputs_after));
+const inputs=new Map(q.inputs_before.map(x=>[x.path,x]));for(const f of load("ndu_ci_exact_code_overlay").files)check("exact code overlay "+f.path,pin(f.final.content,inputs.get(f.path)));
+for(const f of b.files.filter(x=>x.path.startsWith("final_candidate/")&&x.path!=="final_candidate/CI.patch"))check("exact CI file "+f.path,pin(f.content,inputs.get(f.path.slice(16))));
+const tests=m["qualification/original/tests.stderr"],records=tests.split("\n").filter(x=>/^test_.+\.\.\. ok$/.test(x));check("18 real test records",records.length===18&&tests.includes("Ran 18 tests")&&tests.trimEnd().endsWith("OK"));
+check("unit result scope",q.unit_tests.passed===18&&q.unit_tests.skipped===0&&q.unit_tests.real_fixture_count===3&&q.unit_tests.mocked_subprocess_calls_in_frozen_source===13);
+check("one full-scan attempt",q.commands.filter(x=>x.name==="full-scan").length===1&&q.commands.find(x=>x.name==="full-scan").returncode===1&&q.commands.find(x=>x.name==="full-scan").completed);
+check("after Git steps not falsely included",q.commands.every(x=>!["status-after","diff-after"].includes(x.name)));
+for(const c of q.commands)for(const s of ["stdout","stderr"])check("command output "+c.name+" "+s,pin(m["qualification/original/"+c.name+"."+s],c[s]));
+check("no Rust model or ref mutation",q.rust_calls===0&&q.model_calls===0&&q.refs_written===0);
+for(const s of ["stdout","stderr"])check("empty native "+s+" retained",m["qualification/original/native/scan."+s]===""&&native.output_pins["scan."+s].bytes===0);
+const dep=h.losslessJSON(m["dependency_v4/RESULT.json"]);check("offline official tool installed",dep.complete&&dep.network_calls===0&&dep.installed_version==="2.4.3"&&same(dep.inputs_before,dep.inputs_after));
+check("exact reported tool version",m["qualification/original/native/version.stdout"]==="2.4.3\n"&&native.native_version.completed&&native.native_version.returncode===0);
+check("qualification explicitly failed",b.artifact_complete===true&&b.qualification_passed===false&&b.actual.whole_repository_scans_completed===0&&b.actual.claimed_full_gate_pass===false);
+const report={schema:"hepta.codespell-first-actual.root-retained-review.v1",passed:checks.every(x=>x.passed),checks:checks.length,failures:checks.filter(x=>!x.passed),results:checks,evidence_complete:true,qualification_passed:false,actual_unit_tests:18,actual_real_cli_fixtures:3,actual_full_scan_attempts:1,actual_full_scan_completions:0,new_tool_or_test_executions:0,scope:"Retained original evidence checks. The 900-second scan failed and has no post-scan full-manifest or Git success checks."};store("ndu_ci_failure_root_review",report);return report;
