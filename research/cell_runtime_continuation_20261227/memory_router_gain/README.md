@@ -11,3 +11,5 @@ The API addendum distinguishes raw_logit_delta_bound_q24 from the separately cli
 Source-bindings.json retains the five original source records. Source-bindings.jsonl adds the exact root API record. The deterministic source-snapshot.tar.gz contains the complete source/ tree referred to by V1, original metadata and both successful read-only job logs; extract it in this directory to materialize those source paths. Each source record names exact bytes and SHA-256. VERIFICATION.json binds the archive and documents.
 
 Only the displayed rational identities were calculated. No source or weights were edited, no Rust build or native/model experiment was run, and no adapter or production consumer was installed by this documentation change.
+
+REVIEW_CLARIFICATIONS.md qualifies the general temperature-family statement, distinguishes an output gain from a complete memory feedback operator, and requires current authority for the actual historical version selected for execution. The frozen V1 and API addendum bytes remain unchanged.
