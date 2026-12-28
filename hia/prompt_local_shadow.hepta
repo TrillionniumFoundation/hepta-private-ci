@@ -1,4 +1,37 @@
 hia-asm.v1 hepta.hia.program.v9 codex_prompt_local_shadow
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  v1:usize = buffer.len(source)
+  v2:usize = buffer.len(output)
+  v3:usize = buffer.len(workspace)
+  v4:usize = const() {"value":384008}
+  v5:bool = compare.eq(v1,v4)
+  v6:usize = const() {"value":710920}
+  v7:bool = compare.eq(v3,v6)
+  v8:usize = const() {"value":1048576}
+  v9:bool = compare.le(v2,v8)
+  v10:bool = bool.and(v5,v7)
+  v11:bool = bool.and(v10,v9)
+  branch v11 frame(source,output,workspace,v2) invalid()
+block frame(frame_source:readbuf,frame_output:mutbuf,frame_workspace:mutbuf,frame_capacity:usize)
+  v12:bool = call(frame_source) {"function":"check_frame"}
+  branch v12 capacity(frame_source,frame_output,frame_workspace,frame_capacity) invalid()
+block capacity(capacity_source:readbuf,capacity_output:mutbuf,capacity_workspace:mutbuf,capacity_capacity:usize)
+  v13:usize = const() {"value":953352}
+  v14:bool = compare.ge(capacity_capacity,v13)
+  branch v14 execute(capacity_source,capacity_output,capacity_workspace) short()
+block execute(execute_source:readbuf,execute_output:mutbuf,execute_workspace:mutbuf)
+  v15:u64 = call(execute_source,execute_workspace) {"function":"engine"}
+  _ = call(execute_source,execute_output,execute_workspace,v15) {"function":"emit_reply"}
+  v16:u32 = const() {"value":953352}
+  ret(v16)
+block invalid()
+  v17:u32 = const() {"value":4294967295}
+  ret(v17)
+block short()
+  v18:u32 = const() {"value":4294967294}
+  ret(v18)
+end
 fn zero_range(source:readbuf,start:usize,count:usize) -> (bool) effects(read,trap) entry(entry)
 block entry(source:readbuf,start:usize,count:usize)
   jump scan(source,start,count)
@@ -896,39 +929,6 @@ block select(select_source:readbuf,select_work:mutbuf)
   ret(v8)
 block error(error_status:u64)
   ret(error_status)
-end
-fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
-block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
-  v1:usize = buffer.len(source)
-  v2:usize = buffer.len(output)
-  v3:usize = buffer.len(workspace)
-  v4:usize = const() {"value":384008}
-  v5:bool = compare.eq(v1,v4)
-  v6:usize = const() {"value":710920}
-  v7:bool = compare.eq(v3,v6)
-  v8:usize = const() {"value":1048576}
-  v9:bool = compare.le(v2,v8)
-  v10:bool = bool.and(v5,v7)
-  v11:bool = bool.and(v10,v9)
-  branch v11 frame(source,output,workspace,v2) invalid()
-block frame(frame_source:readbuf,frame_output:mutbuf,frame_workspace:mutbuf,frame_capacity:usize)
-  v12:bool = call(frame_source) {"function":"check_frame"}
-  branch v12 capacity(frame_source,frame_output,frame_workspace,frame_capacity) invalid()
-block capacity(capacity_source:readbuf,capacity_output:mutbuf,capacity_workspace:mutbuf,capacity_capacity:usize)
-  v13:usize = const() {"value":953352}
-  v14:bool = compare.ge(capacity_capacity,v13)
-  branch v14 execute(capacity_source,capacity_output,capacity_workspace) short()
-block execute(execute_source:readbuf,execute_output:mutbuf,execute_workspace:mutbuf)
-  v15:u64 = call(execute_source,execute_workspace) {"function":"engine"}
-  _ = call(execute_source,execute_output,execute_workspace,v15) {"function":"emit_reply"}
-  v16:u32 = const() {"value":953352}
-  ret(v16)
-block invalid()
-  v17:u32 = const() {"value":4294967295}
-  ret(v17)
-block short()
-  v18:u32 = const() {"value":4294967294}
-  ret(v18)
 end
 fn find_id(source:readbuf,id:usize,count:usize,field:usize) -> (usize) effects(read,trap) entry(entry)
 block entry(source:readbuf,id:usize,count:usize,field:usize)
