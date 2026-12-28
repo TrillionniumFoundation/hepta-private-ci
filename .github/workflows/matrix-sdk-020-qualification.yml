@@ -10,6 +10,8 @@ on:
   pull_request:
     paths:
       - "codex-rs/hepta-matrix*/**"
+      - "codex-rs/third_party/**"
+      - "codex-rs/hepta-fleet/src/**"
       - "codex-rs/core-plugins/**"
       - "codex-rs/external-agent-migration/**"
       - "codex-rs/skills/**"
@@ -19,6 +21,7 @@ on:
       - "codex-rs/rust-toolchain.toml"
       - "MODULE.bazel"
       - "MODULE.bazel.lock"
+      - "qualification/matrix-sdk-019/**"
       - "qualification/matrix-sdk-020/**"
       - ".github/workflows/hepta-safe-yaml-rustsec-qualification.yml"
       - ".github/workflows/matrix-integration-parity.yml"
@@ -29,6 +32,8 @@ on:
       - "integration/rust-reviewed-next-*"
     paths:
       - "codex-rs/hepta-matrix*/**"
+      - "codex-rs/third_party/**"
+      - "codex-rs/hepta-fleet/src/**"
       - "codex-rs/core-plugins/**"
       - "codex-rs/external-agent-migration/**"
       - "codex-rs/skills/**"
@@ -38,6 +43,7 @@ on:
       - "codex-rs/rust-toolchain.toml"
       - "MODULE.bazel"
       - "MODULE.bazel.lock"
+      - "qualification/matrix-sdk-019/**"
       - "qualification/matrix-sdk-020/**"
       - ".github/workflows/hepta-safe-yaml-rustsec-qualification.yml"
       - ".github/workflows/matrix-integration-parity.yml"
