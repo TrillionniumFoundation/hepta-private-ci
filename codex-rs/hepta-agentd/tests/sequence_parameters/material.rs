@@ -1,5 +1,6 @@
 //! Literal source and independently published parameters for causal integration.
 use super::*;
+use super::artifacts::FixtureResult as _;
 use codex_hepta_infer_core::sequence_feature_v3::*;
 use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
 use codex_hepta_infer_worker_host::*;
@@ -17,7 +18,7 @@ pub(super) struct Case {
 }
 
 impl Case {
-    pub(super) fn new(value: &Fixture, expiry: u64, value_weight: i64) -> Self {
+    pub(super) fn new(value: &Fixture, expiry: u64, value_weight: i64) -> anyhow::Result<Self> {
         let base: Vec<u8> = [Q24, 0, Q24, 0]
             .into_iter()
             .flat_map(i64::to_be_bytes)
@@ -52,8 +53,8 @@ impl Case {
             "preprocessing_digest":identity.preprocessing_digest.to_string(), "adapter_digest":identity.adapter_digest.to_string(),
             "modality":"text", "attention":"causal", "query_q24":[Q24,0], "key_q24":[0,Q24],
             "value_q24":[value_weight,0], "local_q24":[0,Q24], "bias_q24":0
-        })).expect("literal numerical head");
-        let published = artifacts::Published::new([&base, &adapter, &head]);
+        })).fixture_result("literal numerical head")?;
+        let published = artifacts::Published::new([&base, &adapter, &head])?;
         let sequence = Arc::new(
             ImmutableFeatureSequenceV3::build(
                 identity.clone(),
@@ -64,19 +65,19 @@ impl Case {
                 Arc::from(vec![1, 1]),
                 Arc::from(vec![FeatureCoordinatesV3::default(); 2]),
             )
-            .expect("explicit admitted-source fixture, no encoder forward"),
+            .fixture_result("explicit admitted-source fixture, no encoder forward")?,
         );
         let head_bytes_digest = Digest32::of_bytes(&head);
         // Independent host selection uses the actual published numerical bytes
         // before the immutable definition/compatibility record is fixed.
         let provider = SequenceReaderProviderV1::bind(
-            LoadedSequenceHeadV1::load(published.file(/*index*/ 2), head_bytes_digest)
-                .expect("actual host selection"),
+            LoadedSequenceHeadV1::load(published.file(/*index*/ 2)?, head_bytes_digest)
+                .fixture_result("actual host selection")?,
             Arc::clone(&sequence),
             reader::runtime(),
             Self::config(),
         )
-        .expect("selected physical Reader");
+        .fixture_result("selected physical Reader")?;
         let mut definition = reader::definition(value, &provider);
         // This explicit source fixture names the actual external byte identities.
         definition.runtime.encoder_digest = identity.base.encoder_digest;
@@ -86,12 +87,12 @@ impl Case {
             run_id: value.request.run_id.clone(),
             principal_digest: value.inputs.objective_profile.principal_scope_digest,
         };
-        let (parameters, receipt) = published.parameters(&scope, &definition);
+        let (parameters, receipt) = published.parameters(&scope, &definition)?;
         let bundle = parameters
             .lock()
-            .expect("parameter owner")
+            .fixture_result("parameter owner")?
             .current()
-            .expect("current")
+            .fixture_result("current")?
             .clone();
         let output_schema = digest("fixture-scalar-axis-output");
         let layout = AgentdSequenceParameterLayoutV1 {
@@ -118,7 +119,7 @@ impl Case {
                 heads: definition.runtime.head_digest,
                 composition: layout
                     .composition_digest(&bundle, output_schema, definition.state_schema_digest)
-                    .expect("fixed layout"),
+                    .fixture_result("fixed layout")?,
                 encoder: identity.base.encoder_digest,
                 tokenizer: identity.base.tokenizer_digest,
                 normalizer: identity.base.normalizer_digest,
@@ -126,15 +127,15 @@ impl Case {
                 numeric_profile: identity.base.quantization_digest,
                 output_schema,
                 state_schema: definition.state_schema_digest,
-                state_semantics: definition.native.digest().expect("literal state policy"),
+                state_semantics: definition.native.digest().fixture_result("literal state policy")?,
             },
             // First compatibility publication at this already-admitted runtime
             // generation; no trained predecessor or learning success is claimed.
             training_lineage: None,
             rollback_predecessor: None,
         };
-        definition.bundle_digest = compatibility.digest().expect("full compatibility binding");
-        Self {
+        definition.bundle_digest = compatibility.digest().fixture_result("full compatibility binding")?;
+        Ok(Self {
             published,
             parameters,
             receipt,
@@ -143,7 +144,7 @@ impl Case {
             compatibility,
             sequence,
             head_bytes_digest,
-        }
+        })
     }
 
     fn config() -> SequenceReaderHostConfigV1 {
@@ -153,9 +154,9 @@ impl Case {
         }
     }
 
-    pub(super) fn loaded(&self) -> AgentdCellParameterReaderV1 {
-        self.load_selection(self.selection())
-            .expect("original three-file parameter closure")
+    pub(super) fn loaded(&self) -> anyhow::Result<AgentdCellParameterReaderV1> {
+        self.load_selection(self.selection())?
+            .fixture_result("original three-file parameter closure")
     }
 
     pub(super) fn selection(&self) -> AgentdCellParameterSelectionV1 {
@@ -171,21 +172,21 @@ impl Case {
     pub(super) fn load_selection(
         &self,
         selected: AgentdCellParameterSelectionV1,
-    ) -> Result<AgentdCellParameterReaderV1, AgentdCellParameterErrorV1> {
-        AgentdCellParameterReaderV1::load(
+    ) -> anyhow::Result<Result<AgentdCellParameterReaderV1, AgentdCellParameterErrorV1>> {
+        Ok(AgentdCellParameterReaderV1::load(
             AgentdCellParameterOwnersV1 {
                 parameters: Arc::clone(&self.parameters),
                 artifacts: Arc::clone(&self.published.artifacts),
             },
             selected,
-            self.published.inputs(),
+            self.published.inputs()?,
             Box::new(|| 20),
-        )
+        ))
     }
 
-    pub(super) fn prepared(&self) -> PreparedSequenceParameterCellV1 {
-        self.bind(self.loaded())
-            .expect("same original bytes decoded by actual head")
+    pub(super) fn prepared(&self) -> anyhow::Result<PreparedSequenceParameterCellV1> {
+        self.bind(self.loaded()?)
+            .fixture_result("same original bytes decoded by actual head")
     }
 
     pub(super) fn bind(
@@ -208,16 +209,16 @@ impl Case {
         expiry: u64,
         previous: Option<&SequenceReaderPlanContextV1>,
         capture: Arc<Mutex<Vec<CellWitnessedCheckpointV1>>>,
-    ) -> (reader::Owners, SequenceReaderPlanContextV1) {
+    ) -> anyhow::Result<(reader::Owners, SequenceReaderPlanContextV1)> {
         let provider = SequenceReaderProviderV1::bind(
-            LoadedSequenceHeadV1::load(self.published.file(/*index*/ 2), self.head_bytes_digest)
-                .expect("same selected head"),
+            LoadedSequenceHeadV1::load(self.published.file(/*index*/ 2)?, self.head_bytes_digest)
+                .fixture_result("same selected head")?,
             Arc::clone(&self.sequence),
             reader::runtime(),
             Self::config(),
         )
-        .expect("original provider for original control plan");
-        reader::owners_with_provider(
+        .fixture_result("original provider for original control plan")?;
+        Ok(reader::owners_with_provider(
             root,
             value,
             expiry,
@@ -225,7 +226,7 @@ impl Case {
             capture,
             provider,
             self.definition.clone(),
-        )
+        ))
     }
 }
 

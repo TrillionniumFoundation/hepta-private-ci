@@ -131,7 +131,7 @@ impl AgentdSelectedEvaluationPortV1 for SelectedFixtureEvaluator {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn real_published_head_numbers_change_committed_features_and_agentd_consumption() {
+async fn real_published_head_numbers_change_committed_features_and_agentd_consumption() -> anyhow::Result<()> {
     let mut consumed = Vec::new();
     for (weight, expected, expected_candidate) in [
         (Q24, 10_485_760_i64, "action.read"),
@@ -183,8 +183,8 @@ async fn real_published_head_numbers_change_committed_features_and_agentd_consum
             observed: Arc::clone(&observed),
         });
         let record = live_record(&value);
-        let case = material::Case::new(&value, expiry, weight);
-        let prepared = case.prepared();
+        let case = material::Case::new(&value, expiry, weight)?;
+        let prepared = case.prepared()?;
         let capture = Arc::new(Mutex::new(Vec::new()));
         let (_, listener) = issuer::endpoint(directory.path())
             .await
@@ -195,7 +195,7 @@ async fn real_published_head_numbers_change_committed_features_and_agentd_consum
             expiry,
             /*previous*/ None,
             Arc::clone(&capture),
-        );
+        )?;
         let cell = material::stage(prepared, owners);
         let server = tokio::spawn(issuer::serve_once(listener, |request| {
             Ok(serde_json::to_value(issuer::response(request)?)?)
@@ -267,16 +267,17 @@ async fn real_published_head_numbers_change_committed_features_and_agentd_consum
         consumed.push(confidence);
     }
     assert_eq!(consumed, vec![10_485_760_u64 << 8, 7_340_032_u64 << 8]);
+    Ok(())
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn changed_current_before_ready_dispatch_keeps_original_attempt_and_cell_files() {
+async fn changed_current_before_ready_dispatch_keeps_original_attempt_and_cell_files() -> anyhow::Result<()> {
     let directory = authority_test_directory().expect("Cell files");
     let expiry = wall_clock_ms().expect("source clock") + 60_000;
     let (value, trust) = signed::signed_fixture();
     let record = live_record(&value);
-    let case = material::Case::new(&value, expiry, Q24);
-    let prepared = case.prepared();
+    let case = material::Case::new(&value, expiry, Q24)?;
+    let prepared = case.prepared()?;
     let capture = Arc::new(Mutex::new(Vec::new()));
     let (_, listener) = issuer::endpoint(directory.path())
         .await
@@ -287,10 +288,10 @@ async fn changed_current_before_ready_dispatch_keeps_original_attempt_and_cell_f
         expiry,
         /*previous*/ None,
         Arc::clone(&capture),
-    );
+    )?;
     let cell = material::stage(prepared, owners);
     let before = original_bytes(directory.path());
-    case.published.advance_current();
+    case.published.advance_current()?;
     assert!(
         runner(directory.path(), &value, trust)
             .prepare_cell_for_run_start(
@@ -319,17 +320,18 @@ async fn changed_current_before_ready_dispatch_keeps_original_attempt_and_cell_f
             .await
             .is_err()
     );
+    Ok(())
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn changed_current_after_dispatch_preserves_ack_and_cold_replay_without_scoring() {
+async fn changed_current_after_dispatch_preserves_ack_and_cold_replay_without_scoring() -> anyhow::Result<()> {
     let directory = authority_test_directory().expect("Cell files");
     let expiry = wall_clock_ms().expect("original source clock") + 60_000;
     let (value, trust) = signed::signed_fixture();
     let record = live_record(&value);
-    let case = material::Case::new(&value, expiry, Q24);
-    let first = case.prepared();
-    let second = case.prepared(); // Same original accepted frontier, retained before any change.
+    let case = material::Case::new(&value, expiry, Q24)?;
+    let first = case.prepared()?;
+    let second = case.prepared()?; // Same original accepted frontier, retained before any change.
     let capture = Arc::new(Mutex::new(Vec::new()));
     let (_, listener) = issuer::endpoint(directory.path()).await.expect("issuer");
     let (owners, context) = case.ordinary(
@@ -338,11 +340,11 @@ async fn changed_current_after_dispatch_preserves_ack_and_cold_replay_without_sc
         expiry,
         /*previous*/ None,
         Arc::clone(&capture),
-    );
+    )?;
     let cell = material::stage(first, owners);
     let artifact_owner = Arc::clone(&case.published.artifacts);
     let server = tokio::spawn(issuer::serve_once(listener, move |request| {
-        artifacts::advance_owner_current(&artifact_owner);
+        artifacts::advance_owner_current(&artifact_owner)?;
         Ok(serde_json::to_value(issuer::response(request)?)?)
     }));
     assert!(
@@ -380,7 +382,7 @@ async fn changed_current_after_dispatch_preserves_ack_and_cold_replay_without_sc
         expiry,
         Some(&context),
         Arc::clone(&capture),
-    );
+    )?;
     assert!(
         owners
             .run
@@ -415,17 +417,18 @@ async fn changed_current_after_dispatch_preserves_ack_and_cold_replay_without_sc
             .await
             .is_err()
     );
+    Ok(())
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn pending_original_attempt_survives_current_change_without_reacquisition() {
+async fn pending_original_attempt_survives_current_change_without_reacquisition() -> anyhow::Result<()> {
     let directory = authority_test_directory().expect("Cell files");
     let expiry = wall_clock_ms().expect("original source clock") + 60_000;
     let (value, trust) = signed::signed_fixture();
     let record = live_record(&value);
-    let case = material::Case::new(&value, expiry, Q24);
-    let first = case.prepared();
-    let second = case.prepared();
+    let case = material::Case::new(&value, expiry, Q24)?;
+    let first = case.prepared()?;
+    let second = case.prepared()?;
     let capture = Arc::new(Mutex::new(Vec::new()));
     let (_, listener) = issuer::endpoint(directory.path()).await.expect("issuer");
     let (owners, context) = case.ordinary(
@@ -434,7 +437,7 @@ async fn pending_original_attempt_survives_current_change_without_reacquisition(
         expiry,
         /*previous*/ None,
         Arc::clone(&capture),
-    );
+    )?;
     let cell = material::stage(first, owners);
     let server = tokio::spawn(async move {
         let (mut stream, _) = listener.accept().await.expect("original issuer contact");
@@ -466,7 +469,7 @@ async fn pending_original_attempt_survives_current_change_without_reacquisition(
         .expect("task");
     let before = original_bytes(directory.path());
     assert_eq!(before[4].len(), 40, "original sticky attempt fence");
-    case.published.advance_current();
+    case.published.advance_current()?;
     let (value, trust) = signed::signed_fixture();
     std::fs::remove_file(directory.path().join("feature.sock")).expect("old socket");
     let (_, listener) = issuer::endpoint(directory.path())
@@ -478,7 +481,7 @@ async fn pending_original_attempt_survives_current_change_without_reacquisition(
         expiry,
         Some(&context),
         Arc::clone(&capture),
-    );
+    )?;
     let cell = material::stage(second, owners);
     assert!(
         runner(directory.path(), &value, trust)
@@ -504,22 +507,23 @@ async fn pending_original_attempt_survives_current_change_without_reacquisition(
             .await
             .is_err()
     );
+    Ok(())
 }
 
 #[test]
-fn owner_identity_composition_actual_weights_and_busy_refresh_are_checked() {
+fn owner_identity_composition_actual_weights_and_busy_refresh_are_checked() -> anyhow::Result<()> {
     let (value, _) = signed::signed_fixture();
-    let case = material::Case::new(&value, wall_clock_ms().expect("clock") + 60_000, Q24);
+    let case = material::Case::new(&value, wall_clock_ms().expect("clock") + 60_000, Q24)?;
     let mut wrong = case.selection();
     wrong.scope.run_id = id("another-run");
     assert!(matches!(
-        case.load_selection(wrong),
+        case.load_selection(wrong)?,
         Err(AgentdCellParameterErrorV1::Binding)
     ));
     let mut wrong = case.selection();
     wrong.definition.runtime.weights_digest = digest("unread substitute identity");
     let loaded = case
-        .load_selection(wrong)
+        .load_selection(wrong)?
         .expect("data identity before actual decoder comparison");
     assert!(matches!(
         case.bind(loaded),
@@ -532,10 +536,10 @@ fn owner_identity_composition_actual_weights_and_busy_refresh_are_checked() {
         .digest()
         .expect("different complete host selection");
     assert!(matches!(
-        case.bind(case.load_selection(wrong).expect("sealed data")),
+        case.bind(case.load_selection(wrong)?.expect("sealed data")),
         Err(codex_hepta_infer_worker_host::SequenceParameterErrorV1::Binding)
     ));
-    let mut loaded = case.loaded();
+    let mut loaded = case.loaded()?;
     let held = case.parameters.lock().expect("original owner busy");
     assert!(matches!(
         loaded.require_current(),
@@ -546,4 +550,5 @@ fn owner_identity_composition_actual_weights_and_busy_refresh_are_checked() {
         loaded.require_current(),
         Err(AgentdCellParameterErrorV1::Invalidated)
     ));
+    Ok(())
 }
