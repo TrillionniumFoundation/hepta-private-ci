@@ -175,6 +175,291 @@ candidate copies concurrently against named references; they cannot silently
 select incompatible updates into the same running generation. Local inferred
 advantages and successful numerical residuals do not establish longitudinal gain.
 
+### Quantized encoder proposals under recursive utility
+
+For T1, define a distinct stochastic-rounding (SR) training profile for a named round-to-nearest,
+ties-to-even (RNE) encoder boundary. Bind the exact forward owner and its rounding/overflow
+contract: a toward-zero projector keeps its rule, and a pinned RNE projection that rejects
+out-of-range values still rejects them. The profile below changes no existing forward implementation
+or ABI. Fix the objective, filtration, grid scales, admissible parameter mask, terminal contract and
+cost accounting before generating proposals. Rounding randomness belongs to an existing conditional
+transition; it introduces no additional utility time step, discount, risk clock or terminal reward.
+
+#### Finite-sample RNE and a differentiable proposal
+
+For finitely many fixed examples or history nodes, let the objective be
+$H(Q_{\rm RN}(z_\theta(x_1)),\ldots,Q_{\rm RN}(z_\theta(x_N)))$, with fixed $H$. Suppose each
+encoder output is continuous in $\theta$, and these quantized values are the only
+parameter-dependent inputs to $H$. At a parameter point where none of the finitely many coordinates
+lies on an RNE threshold, every coordinate has a positive margin to its nearest threshold.
+Continuity and a finite intersection give a neighborhood with unchanged quantized outputs; the
+empirical objective is constant there and its gradient is zero. A nonzero straight-through estimator
+(STE) is therefore a proposal surrogate for this objective.
+
+This statement does not cover parameter dependence through unquantized costs, transition laws,
+decoder parameters or clocks. It also does not commute a derivative with a population expectation:
+if $X$ is uniform on $(0,1)$, unit-grid RNE of $\theta-X+1/2$ has expectation $\theta$ for
+$0<\theta<1$, although every fixed finite sample gives a step function. Population moving-boundary
+terms need their own argument.
+
+For a fixed history, fixed positive scales $\Delta_i$ and an open grid cell, write
+
+$$
+z_i=\Delta_i(k_i+p_i),\qquad k_i\in\mathbb Z,\quad 0<p_i<1,\qquad
+B_i\mid{\cal H}\sim{\rm Bernoulli}(p_i),\qquad Q_i=\Delta_i(k_i+B_i).
+$$
+
+The bits are conditionally independent under this declared proposal law. Every corner used below
+must have a defined admissible continuation. Let $F(b)$ be the conditional expectation of the
+existing transition's cost plus continuation, holding its child values fixed. Costs already included
+in $F$ are not charged again at an extra rounding node. With
+$\pi_p(b)=\prod_i p_i^{b_i}(1-p_i)^{1-b_i}$,
+
+$$
+m(z)=\sum_{b\in\{0,1\}^d}\pi_p(b)F(b),\qquad
+\left.\frac{\partial m}{\partial z_i}\right|_F
+=\frac{\mathbb E_{B_{-i}}[F(1,B_{-i})-F(0,B_{-i})]}{\Delta_i}.
+$$
+
+To prove the identity, condition on $B_{-i}$: the inner expectation is
+$p_iF(1,B_{-i})+(1-p_i)F(0,B_{-i})$, and $\partial p_i/\partial z_i=1/\Delta_i$. No derivative of
+the hard corner map $F$ is needed. At grid-cell endpoints use the appropriate one-sided expression;
+the two sides need not agree. Parameter-dependent scales, clipping, overflow, coupled feasibility
+masks or a different rounding law require their own terms. The displayed identity holds $F$ and the
+other coordinates' law fixed; direct parameter dependence of $F$ is added separately.
+
+The sum over $2^d$ corners defines the estimand, not a required implementation. For a fixed active
+mask, sample $I$ with probabilities $\rho_i>0$ known at the current $\theta$ and history, then draw
+$B_{-I}$ from its correct conditional law. Evaluate both corners using that same realized $B_{-I}$.
+The two-branch estimator
+
+$$
+\widehat{\nabla_z m}
+=\frac{F(1,B_{-I})-F(0,B_{-I})}{\rho_I\Delta_I}\,e_I
+$$
+
+is conditionally unbiased for the corresponding masked gradient. Feed this seed through the
+encoder's actual $z_\theta$ VJP; charge both branch evaluations and the VJP to the training resource
+account, with measured shared work counted once. Alternatively, evaluate all coordinates with two
+branches per coordinate. Correct marginal conditional laws are required when using common random
+numbers. A recorded outcome from one action cannot stand in for both counterfactual branches without
+an identified model or estimator. Exact finite-bit sampling probabilities, coordinate-selection
+probabilities and their numerical errors are part of the estimator definition.
+
+#### Recursive adjoint for shared encoder parameters
+
+Use the following real-arithmetic Riccati profile on a fixed finite causal DAG:
+
+$$
+D_E(m)=4+(1-E)m,\qquad
+\Phi_E(m)=\frac{4Em}{D_E(m)},\qquad -4\leq m\leq0,\quad E=e^\lambda\geq1.
+$$
+
+All evaluated conditional means and comparison segments must stay in this domain under the
+registered costs and normalization. At each nonterminal node,
+
+$$
+m_v=\sum_wP_{vw}(\theta)\,[c_{vw}(\theta)+J_w(\theta)],\qquad
+J_v=\Phi_{E_v}(m_v),\qquad J_w=g_w(\theta)\ \hbox{at terminals},
+$$
+
+where $P_{vw}\geq0$ and $\sum_wP_{vw}=1$. Edges represent complete existing transition outcomes,
+including any routing/reset outcome; their costs and continuations are defined even when an edge
+currently has zero probability. Histories may be unfolded without inserting an extra temporal
+aggregation. Coefficients and $\lambda_v$ depend on the fixed history and $\theta$, not implicitly
+on the child-utility argument. Assume differentiability at the parameter point of the admitted
+coefficients, terminal values and encoder outputs within their current cells. Define
+
+$$
+\chi_v=\frac{\partial\Phi_{E_v}}{\partial m}(m_v)
+       =\frac{16E_v}{D_{E_v}(m_v)^2},\qquad
+\psi_v=\frac{\partial\Phi_{e^{\lambda_v}}}{\partial\lambda_v}(m_v)
+       =\frac{4E_vm_v(4+m_v)}{D_{E_v}(m_v)^2}.
+$$
+
+In particular $1/E_v\leq\chi_v\leq E_v$. Let $b_v$ denote the partial parameter gradient of this
+node with child values held fixed:
+
+$$
+b_v=\chi_v\sum_w
+ \big[(\nabla_\theta P_{vw})(c_{vw}+J_w)+P_{vw}\nabla_\theta c_{vw}\big]
+ +\psi_v\nabla_\theta\lambda_v.
+$$
+
+A quantized-encoder contribution to $b_v$ is
+$\chi_v\,\mathbb E[F(1,B_{-i})-F(0,B_{-i})]\nabla_\theta z_i/\Delta_i$. It replaces that part of the
+probability derivative in the displayed sum; it is not added a second time. Include any remaining
+law, cost and clock derivatives. A terminal derivative is through the allowed state/output
+dependence of the fixed terminal functional, never through a rewritten success measure.
+
+Starting with $\mu_{\rm root}=1$ and all other entries zero, traverse the DAG in forward topological
+order and accumulate
+
+$$
+\mu_w\mathrel{+}=\mu_v\chi_vP_{vw}.
+$$
+
+Then the complete shared-parameter derivative is
+
+$$
+\nabla_\theta J_{\rm root}
+=\sum_{v\ {\rm nonterminal}}\mu_v b_v
+ +\sum_{w\ {\rm terminal}}\mu_w\nabla_\theta g_w.
+$$
+
+Indeed differentiation gives $\nabla_\theta J_v=b_v+\chi_v\sum_wP_{vw}\nabla_\theta J_w$;
+substitution along the finite DAG collects every path contribution in $\mu$. Multiple incoming edges
+and every use of a shared parameter accumulate. These adjoints are not probability occupancies:
+$\chi_v$ can exceed one. This calculation supplies the full derivative of the stated finite model;
+optimizing isolated output heads omits their shared continuation contributions.
+
+The paired estimator is locally unbiased with exact $F$ and the fixed stated conditional law.
+Unbiased branch differences do not make a product of estimated critic values, $\chi$, and adjoints
+unbiased, including estimates from the same random batch. In particular $\chi(\widehat m)$ is a
+nonlinear plug-in even with an unbiased $\widehat m$. A frozen or cross-fitted critic defines a
+documented proposal objective; record its bias and uncertainty separately from the exact
+finite-model identity.
+
+#### Conditioning order and deployment can change the sign
+
+Keep conditional averaging at the original node. With $E=2$ and $F=-4,0$ with equal probabilities,
+
+$$
+\Phi_2(\mathbb EF)=-8/3,\qquad \mathbb E[\Phi_2(F)]=-2.
+$$
+
+Moving the nonlinear aggregator inside the rounding expectation changes the objective. Applying
+another $\Phi$ merely because a rounding bit was introduced also changes the temporal recursion.
+
+SR improvement alone can reduce RNE deployment utility. Consider one existing root with $E=2$, two
+equiprobable contexts, unit grid, a shared scalar parameter, and no additional time/cost node:
+
+$$
+z_1=49/100+\theta,\quad z_2=1/10+\theta;\qquad
+F_1(0)=-3,\ F_1(1)=-4,\quad F_2(0)=-4,\ F_2(1)=0.
+$$
+
+For $\theta:0\longrightarrow1/50$, both SR coordinates remain in the same open grid cell. Exact
+conditional means and root values are
+
+| Profile | Mean before | Mean after | Root value before | Root value after | Root change |
+|---|---:|---:|---:|---:|---:|
+| SR | $-709/200$ | $-703/200$ | $-5672/1509$ | $-5624/1503$ | $12800/756009>0$ |
+| RNE | $-7/2$ | $-4$ | $-56/15$ | $-4$ | $-4/15$ |
+
+The RNE output in the first context changes from zero to one; the second remains zero. All branch
+payoffs, conditional means and root values lie in $[-4,0]$; neither parameter point is a tie. This
+is an exact counterexample to automatic transfer of SR improvement, rather than a reported encoder
+experiment.
+
+#### A transfer bound for RNE deployment
+
+Compare SR and RNE at the same frozen $\theta$ on a common finite history DAG covering both
+supports, with the same terminal functional and horizon. Define RNE continuation values also at
+histories reached only under SR; a missing off-support continuation cannot be silently assigned
+zero. Write $J_{\rm SR,v}=T_{\rm SR,v}(J_{\rm SR})$ and likewise for RNE. Suppose
+
+$$
+|T_{\rm SR,v}(J_{\rm RN})-T_{\rm RN,v}(J_{\rm RN})|\leq e_v,\qquad
+|T_{\rm SR,v}(U)-T_{\rm SR,v}(V)|
+ \leq\sum_wL_{vw}|U_w-V_w|,\quad L_{vw}\geq0,
+$$
+
+for the child-value comparison segment used in the recursion. In the above profile, where
+$P_{\rm SR,vw}$, $c_{vw}$ and $\lambda_v$ are fixed with respect to the child-value argument and the
+segment remains in $[-4,0]$, one valid choice is $L_{vw}=\overline E_vP_{\rm SR,vw}$ with
+$\overline E_v\geq E_v$. The local error $e_v$ includes all admitted differences between the two
+operators.
+
+Set $a_{\rm root}=1$, initialize other entries to zero, and accumulate $a_w\mathrel{+}=a_vL_{vw}$ in
+topological order. Then
+
+$$
+|J_{\rm SR,root}(\theta)-J_{\rm RN,root}(\theta)|
+ \leq \varepsilon_\theta:=\sum_{v\ {\rm nonterminal}}a_ve_v.
+$$
+
+For proof, the triangle inequality gives $\delta_v\leq e_v+\sum_wL_{vw}\delta_w$ for
+$\delta_v=|J_{\rm SR,v}-J_{\rm RN,v}|$; terminal differences are zero. Finite backward substitution
+gives the displayed sum. If terminal differences are bounded by $t_w$ instead, add
+$\sum_{w\ {\rm terminal}}a_wt_w$. The weights $a$ need not sum to one or yield a contraction.
+Applying the bound separately at the old and proposed parameter values yields
+
+$$
+J_{\rm RN,root}(\theta')-J_{\rm RN,root}(\theta)
+\geq J_{\rm SR,root}(\theta')-J_{\rm SR,root}(\theta)
+      -\varepsilon_{\theta'}-\varepsilon_\theta.
+$$
+
+This comparison does not require the parameter step to stay in one grid cell. Its local bounds must
+hold at each of the two frozen parameter values.
+
+For a rounding-only operator difference, hold the non-rounding conditional law, costs, clock and
+child continuation fixed. Suppose every coordinate edge of the relevant corner table satisfies
+$|F(1,b_{-i})-F(0,b_{-i})|\leq L_i\Delta_i$ uniformly. Couple the SR bits with the deterministic
+nearest bits $r_i$; ties use the declared ties-to-even choice. Since
+$\Pr(B_i\ne r_i)=\min(p_i,1-p_i)$, telescoping coordinate changes gives
+
+$$
+|m_{\rm SR}-m_{\rm RN}|
+ \leq \sum_iL_i\Delta_i\min(p_i,1-p_i),\qquad
+e_v\leq \overline E_v\sum_iL_i\Delta_i\min(p_i,1-p_i).
+$$
+
+This needs a uniform corner bound, not just a few sampled differences. Hard routing or
+first-passage/reset changes can make $L_i$ large; small coordinate rounding error alone does not
+imply small utility error. If a finite-bit sampler uses probabilities $\widetilde p_i$, the same
+coupling argument adds $\sum_iL_i\Delta_i|\widetilde p_i-p_i|$ to the corresponding mean-error
+bound. Clipping, unsupported corners and changed physical costs require explicit operator-error
+terms or direct deployment evaluation.
+
+#### T1 encoder training implementation
+
+Implement this as a bounded proposal followed by a deployment comparison:
+
+1. Bind the named encoder boundary, grid/overflow rule, parameter mask and source/weight
+   identities. Expose real pre-quantization $z_\theta$ and its selected-parameter VJP.
+   Keep the objective, terminal assessor, filtration, physical costs and continuation
+   reference fixed while estimating the proposal; preserve the deployed forward owner.
+2. Register the SR and coordinate-selection laws; evaluate both admissible branches
+   with the same $B_{-I}$ and record their actual resource costs. Existing continuation,
+   first-passage/reset semantics and once-only costs remain in $F$. Extra training
+   branches are not free generation steps or new physical risk clocks.
+3. Accumulate the recursive adjoint and every direct parameter term before a bounded
+   candidate-copy update. Existing `task_head_pullback` and `riccati_affine_vjp` are explicit
+   anchored-real extensions: preserve each anchor/domain and the caller seed's conditional
+   scope. A local seed does not establish the global adjoint or an encoder optimizer step.
+4. Compare candidate and frozen parent under the exact named deterministic deployment
+   arithmetic and existing independent terminal/future/retention assessment. Record the
+   SR objective separately. Estimated gains and error bounds need their stated joint
+   coverage and selection control; local unbiasedness does not replace this comparison.
+5. Preserve candidate identities, failed proposals, branch costs and the no-change option
+   in existing experiment/resource records. Successors still satisfy the fixed contract.
+
+These derivatives use the real-arithmetic Riccati reference. Actual fixed-point utility arithmetic,
+probability quantization and projection rounding need separate error treatment. A finite-bit sampler
+using $\widetilde p_i$ need not have the ideal $p_i$ law's derivative; randomizing only the encoder
+does not make all digital operations differentiable. Include admitted numerical discrepancies in
+transfer-bound operator errors and distinguish the ideal-law estimator from the actual sampled law
+in every result.
+
+This supplies a mathematical and interface contract for T1. Real encoder VJP, optimizer, branch
+evaluator and deterministic deployment measurements remain necessary. It reports no large-model
+gain, global optimum or demonstrated replacement of BP by WSP.
+
+The exact finite reference in
+[quantized_encoder_reference.cjs](../../experiments/multimodal_output_portfolio/quantized_encoder_reference.cjs)
+compares dual differentiation with paired recursive adjoints and includes the deployment
+counterexample. It runs no encoder, optimizer or native backend.
+
+Related primary results have narrower scopes.
+[Connolly, Higham and Mary, SIAM J. Sci. Comput. 43(1), A566–A585 (2021)](https://epubs.siam.org/doi/abs/10.1137/20M1334796)
+analyze stochastic rounding and numerical backward error. The bit independence, utility and
+continuation assumptions here are separate; their guarantees are not inherited.
+[Yin et al., ICLR 2019](https://openreview.net/references/pdf?id=Hyhv6GezN) justify particular STE
+choices for a two-layer binarized-ReLU/Gaussian-population model. This does not identify an STE with
+this finite empirical RNE objective's exact gradient or establish Hepta deployment improvement.
+
 ### Circuit-level controls and continuation semantics
 
 In the augmented control model, include activation/routing, resource allocation,
