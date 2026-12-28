@@ -1,0 +1,237 @@
+{
+  "schema": "hcsn.hia.safe-core-lowering-audit.v1",
+  "scope": "source and instruction-support audit; no new native refinement proof",
+  "source_commit": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+  "source_sha256": {
+    "hepta/hia_safe_core.py": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78",
+    "hepta/hia_safe_core_x64.py": "dc28de7fed8e351147e6d976f93faebb14ac105b585b81ee96094a907a0058d9",
+    "hepta/hia_program_native.py": "6af8724c9127b1357ec1d3906f5d5e0a732736fb8f5361b0237c82612dfc592c",
+    "hepta/hia_machine_x64.py": "545b1f8a1a302cb70d30e6432af2b565c9a787454f5286c467fe1a7f0bbaa121",
+    "hepta/hia_machine_elf.py": "c577ec1ef6cb1fb1e0bf58db2df66ae1b29c0685d40477c7d6d1a0ff37b09e31",
+    "docs/HIA_SAFE_CORE_MACHINE_VALIDATION.md": "a3907ed1290fdea13e9803514d74617a68d7732671406029c4a87b9e81236d7e"
+  },
+  "artifact_sha256": {
+    "bayes_core.json": "7f4cd2b9fb57529da00f201e8cd84fe67c121fefd4d28868f14f525c0efaeb5e",
+    "bayes_build.json": "4f25fe9b074b4382e31846aa87de6dc75d2321fc428725e4c0d550e1c4a6073d",
+    "bayes.o": "49aa67c5cedad26a104f0930b88e86b57d0328333a6aebcc703f49d2c0e5510b",
+    "bayes.so": "a8a351deb6c9116848c781fc03bf3a92cde5bdb9eb624e9cfc91495450035d67",
+    "installed_manifest.json": "e9525cc95adda2b6a3600f56c1f710dad75708733dfd114104622cf754a68e53"
+  },
+  "installation": {
+    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+  },
+  "installed_refinement": {
+    "outcome": "unsupported",
+    "reason": "E_HIA_SAFE_CORE: operation lies outside Safe Core: int.mul.checked",
+    "queries": [],
+    "solver": null
+  },
+  "core": {
+    "functions": 1,
+    "blocks": 3,
+    "operations": 58,
+    "operation_counts": {
+      "bool.and": 2,
+      "compare.eq": 2,
+      "compare.le": 3,
+      "const": 22,
+      "int.add.checked": 6,
+      "int.div.checked": 3,
+      "int.mul.checked": 7,
+      "int.sub.checked": 1,
+      "select": 12
+    },
+    "outside_safe_core": {
+      "int.div.checked": 3,
+      "int.mul.checked": 7
+    }
+  },
+  "supported_core_operations": [
+    "bit.and",
+    "bit.not",
+    "bit.or",
+    "bit.xor",
+    "bool.and",
+    "bool.not",
+    "bool.or",
+    "buffer.len",
+    "buffer.load",
+    "buffer.store",
+    "compare.eq",
+    "compare.ge",
+    "compare.gt",
+    "compare.le",
+    "compare.lt",
+    "compare.ne",
+    "const",
+    "int.add.checked",
+    "int.add.wrap",
+    "int.cast",
+    "int.mul.wrap",
+    "int.sub.checked",
+    "int.sub.wrap",
+    "select"
+  ],
+  "decoder_probes": [
+    {
+      "case": "unsigned_add",
+      "bytes_hex": "4801c8",
+      "status": "accepted",
+      "operations": [
+        "add"
+      ]
+    },
+    {
+      "case": "unsigned_subtract",
+      "bytes_hex": "4829c8",
+      "status": "accepted",
+      "operations": [
+        "sub"
+      ]
+    },
+    {
+      "case": "register_wrap_imul",
+      "bytes_hex": "480fafc1",
+      "status": "accepted",
+      "operations": [
+        "imul"
+      ]
+    },
+    {
+      "case": "bit_not",
+      "bytes_hex": "48f7d0",
+      "status": "accepted",
+      "operations": [
+        "not"
+      ]
+    },
+    {
+      "case": "unsigned_full_mul",
+      "bytes_hex": "48f7e1",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "case": "unsigned_div",
+      "bytes_hex": "48f7f1",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "case": "signed_full_imul",
+      "bytes_hex": "48f7e9",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "case": "signed_div",
+      "bytes_hex": "48f7f9",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "case": "narrow_div",
+      "bytes_hex": "f7f1",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "case": "memory_div",
+      "bytes_hex": "48f7b100000000",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    }
+  ],
+  "actual_machine_arithmetic_sites": [
+    {
+      "virtual_address": 5555,
+      "bytes_hex": "48f7e1",
+      "instruction": "mul",
+      "operands": "%rcx",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "virtual_address": 5588,
+      "bytes_hex": "48f7e1",
+      "instruction": "mul",
+      "operands": "%rcx",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "virtual_address": 5693,
+      "bytes_hex": "48f7f1",
+      "instruction": "div",
+      "operands": "%rcx",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "virtual_address": 5717,
+      "bytes_hex": "48f7e1",
+      "instruction": "mul",
+      "operands": "%rcx",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "virtual_address": 5750,
+      "bytes_hex": "48f7e1",
+      "instruction": "mul",
+      "operands": "%rcx",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "virtual_address": 5855,
+      "bytes_hex": "48f7f1",
+      "instruction": "div",
+      "operands": "%rcx",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "virtual_address": 5909,
+      "bytes_hex": "48f7e1",
+      "instruction": "mul",
+      "operands": "%rcx",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "virtual_address": 5942,
+      "bytes_hex": "48f7e1",
+      "instruction": "mul",
+      "operands": "%rcx",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "virtual_address": 6005,
+      "bytes_hex": "48f7e1",
+      "instruction": "mul",
+      "operands": "%rcx",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    },
+    {
+      "virtual_address": 6050,
+      "bytes_hex": "48f7f1",
+      "instruction": "div",
+      "operands": "%rcx",
+      "status": "rejected",
+      "reason": "E_HIA_SAFE_CORE_MACHINE: unreviewed unary instruction"
+    }
+  ],
+  "production_backend_declares_checked_mul_div": true,
+  "safe_core_shape_limits_exceeded": false,
+  "source_identity_matches_installed_checker": true,
+  "installed_independent_refinement_supported": false,
+  "all_input_native_refinement_proved": false,
+  "checker_or_service_mutated": false,
+  "audit_reproduced": true
+}

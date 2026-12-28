@@ -1,0 +1,379 @@
+
+evidence/bayes.so:     file format elf64-x86-64
+
+
+Disassembly of section .plt:
+
+0000000000001000 <abort@plt-0x10>:
+    1000:	ff 35 e2 1f 00 00    	push   0x1fe2(%rip)        # 2fe8 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1006:	ff 25 e4 1f 00 00    	jmp    *0x1fe4(%rip)        # 2ff0 <_GLOBAL_OFFSET_TABLE_+0x10>
+    100c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000001010 <abort@plt>:
+    1010:	ff 25 e2 1f 00 00    	jmp    *0x1fe2(%rip)        # 2ff8 <abort@GLIBC_2.2.5>
+    1016:	68 00 00 00 00       	push   $0x0
+    101b:	e9 e0 ff ff ff       	jmp    1000 <abort@plt-0x10>
+
+Disassembly of section .text:
+
+0000000000001020 <__hia_native_fn_0>:
+    1020:	55                   	push   %rbp
+    1021:	48 89 e5             	mov    %rsp,%rbp
+    1024:	48 81 ec 50 02 00 00 	sub    $0x250,%rsp
+    102b:	4c 8b 9c 24 00 00 00 	mov    0x0(%rsp),%r11
+    1032:	00 
+    1033:	48 89 b5 f8 ff ff ff 	mov    %rsi,-0x8(%rbp)
+    103a:	48 8b 87 00 00 00 00 	mov    0x0(%rdi),%rax
+    1041:	48 89 85 f0 ff ff ff 	mov    %rax,-0x10(%rbp)
+    1048:	48 8b 87 08 00 00 00 	mov    0x8(%rdi),%rax
+    104f:	48 89 85 e8 ff ff ff 	mov    %rax,-0x18(%rbp)
+    1056:	48 8b 87 10 00 00 00 	mov    0x10(%rdi),%rax
+    105d:	48 89 85 e0 ff ff ff 	mov    %rax,-0x20(%rbp)
+    1064:	e9 00 00 00 00       	jmp    1069 <__hia_native_fn_0+0x49>
+    1069:	48 b8 00 00 00 01 00 	movabs $0x1000000,%rax
+    1070:	00 00 00 
+    1073:	48 89 85 d8 ff ff ff 	mov    %rax,-0x28(%rbp)
+    107a:	48 b8 01 00 00 00 00 	movabs $0x1,%rax
+    1081:	00 00 00 
+    1084:	48 89 85 d0 ff ff ff 	mov    %rax,-0x30(%rbp)
+    108b:	48 8b 85 f0 ff ff ff 	mov    -0x10(%rbp),%rax
+    1092:	48 8b 8d d8 ff ff ff 	mov    -0x28(%rbp),%rcx
+    1099:	48 39 c8             	cmp    %rcx,%rax
+    109c:	48 b8 00 00 00 00 00 	movabs $0x0,%rax
+    10a3:	00 00 00 
+    10a6:	40 0f 96 c0          	rex setbe %al
+    10aa:	48 89 85 c8 ff ff ff 	mov    %rax,-0x38(%rbp)
+    10b1:	48 8b 85 e8 ff ff ff 	mov    -0x18(%rbp),%rax
+    10b8:	48 8b 8d d0 ff ff ff 	mov    -0x30(%rbp),%rcx
+    10bf:	48 39 c8             	cmp    %rcx,%rax
+    10c2:	48 b8 00 00 00 00 00 	movabs $0x0,%rax
+    10c9:	00 00 00 
+    10cc:	40 0f 96 c0          	rex setbe %al
+    10d0:	48 89 85 c0 ff ff ff 	mov    %rax,-0x40(%rbp)
+    10d7:	48 8b 85 e0 ff ff ff 	mov    -0x20(%rbp),%rax
+    10de:	48 8b 8d d0 ff ff ff 	mov    -0x30(%rbp),%rcx
+    10e5:	48 39 c8             	cmp    %rcx,%rax
+    10e8:	48 b8 00 00 00 00 00 	movabs $0x0,%rax
+    10ef:	00 00 00 
+    10f2:	40 0f 96 c0          	rex setbe %al
+    10f6:	48 89 85 b8 ff ff ff 	mov    %rax,-0x48(%rbp)
+    10fd:	48 8b 85 c8 ff ff ff 	mov    -0x38(%rbp),%rax
+    1104:	48 8b 8d c0 ff ff ff 	mov    -0x40(%rbp),%rcx
+    110b:	48 21 c8             	and    %rcx,%rax
+    110e:	48 89 85 b0 ff ff ff 	mov    %rax,-0x50(%rbp)
+    1115:	48 8b 85 b0 ff ff ff 	mov    -0x50(%rbp),%rax
+    111c:	48 8b 8d b8 ff ff ff 	mov    -0x48(%rbp),%rcx
+    1123:	48 21 c8             	and    %rcx,%rax
+    1126:	48 89 85 a8 ff ff ff 	mov    %rax,-0x58(%rbp)
+    112d:	48 8b 85 a8 ff ff ff 	mov    -0x58(%rbp),%rax
+    1134:	48 85 c0             	test   %rax,%rax
+    1137:	0f 84 59 00 00 00    	je     1196 <__hia_native_fn_0+0x176>
+    113d:	48 8b 85 f0 ff ff ff 	mov    -0x10(%rbp),%rax
+    1144:	48 89 85 e0 fd ff ff 	mov    %rax,-0x220(%rbp)
+    114b:	48 8b 85 e8 ff ff ff 	mov    -0x18(%rbp),%rax
+    1152:	48 89 85 e8 fd ff ff 	mov    %rax,-0x218(%rbp)
+    1159:	48 8b 85 e0 ff ff ff 	mov    -0x20(%rbp),%rax
+    1160:	48 89 85 f0 fd ff ff 	mov    %rax,-0x210(%rbp)
+    1167:	48 8b 85 e0 fd ff ff 	mov    -0x220(%rbp),%rax
+    116e:	48 89 85 a0 ff ff ff 	mov    %rax,-0x60(%rbp)
+    1175:	48 8b 85 e8 fd ff ff 	mov    -0x218(%rbp),%rax
+    117c:	48 89 85 98 ff ff ff 	mov    %rax,-0x68(%rbp)
+    1183:	48 8b 85 f0 fd ff ff 	mov    -0x210(%rbp),%rax
+    118a:	48 89 85 90 ff ff ff 	mov    %rax,-0x70(%rbp)
+    1191:	e9 05 00 00 00       	jmp    119b <__hia_native_fn_0+0x17b>
+    1196:	e9 28 06 00 00       	jmp    17c3 <__hia_native_fn_0+0x7a3>
+    119b:	48 b8 00 00 00 01 00 	movabs $0x1000000,%rax
+    11a2:	00 00 00 
+    11a5:	48 89 85 88 ff ff ff 	mov    %rax,-0x78(%rbp)
+    11ac:	48 b8 00 00 80 00 00 	movabs $0x800000,%rax
+    11b3:	00 00 00 
+    11b6:	48 89 85 80 ff ff ff 	mov    %rax,-0x80(%rbp)
+    11bd:	48 b8 02 00 00 00 00 	movabs $0x2,%rax
+    11c4:	00 00 00 
+    11c7:	48 89 85 78 ff ff ff 	mov    %rax,-0x88(%rbp)
+    11ce:	48 b8 00 00 00 00 00 	movabs $0x0,%rax
+    11d5:	00 00 00 
+    11d8:	48 89 85 70 ff ff ff 	mov    %rax,-0x90(%rbp)
+    11df:	48 8b 85 98 ff ff ff 	mov    -0x68(%rbp),%rax
+    11e6:	48 8b 8d 70 ff ff ff 	mov    -0x90(%rbp),%rcx
+    11ed:	48 39 c8             	cmp    %rcx,%rax
+    11f0:	48 b8 00 00 00 00 00 	movabs $0x0,%rax
+    11f7:	00 00 00 
+    11fa:	40 0f 94 c0          	rex sete %al
+    11fe:	48 89 85 68 ff ff ff 	mov    %rax,-0x98(%rbp)
+    1205:	48 8b 85 90 ff ff ff 	mov    -0x70(%rbp),%rax
+    120c:	48 8b 8d 70 ff ff ff 	mov    -0x90(%rbp),%rcx
+    1213:	48 39 c8             	cmp    %rcx,%rax
+    1216:	48 b8 00 00 00 00 00 	movabs $0x0,%rax
+    121d:	00 00 00 
+    1220:	40 0f 94 c0          	rex sete %al
+    1224:	48 89 85 60 ff ff ff 	mov    %rax,-0xa0(%rbp)
+    122b:	48 b8 95 e8 b2 00 00 	movabs $0xb2e895,%rax
+    1232:	00 00 00 
+    1235:	48 89 85 58 ff ff ff 	mov    %rax,-0xa8(%rbp)
+    123c:	48 b8 75 92 1f 00 00 	movabs $0x1f9275,%rax
+    1243:	00 00 00 
+    1246:	48 89 85 50 ff ff ff 	mov    %rax,-0xb0(%rbp)
+    124d:	48 b8 cd e9 a6 00 00 	movabs $0xa6e9cd,%rax
+    1254:	00 00 00 
+    1257:	48 89 85 48 ff ff ff 	mov    %rax,-0xb8(%rbp)
+    125e:	48 b8 8e 74 1d 00 00 	movabs $0x1d748e,%rax
+    1265:	00 00 00 
+    1268:	48 89 85 40 ff ff ff 	mov    %rax,-0xc0(%rbp)
+    126f:	48 8b 85 60 ff ff ff 	mov    -0xa0(%rbp),%rax
+    1276:	48 85 c0             	test   %rax,%rax
+    1279:	0f 85 13 00 00 00    	jne    1292 <__hia_native_fn_0+0x272>
+    127f:	48 8b 85 50 ff ff ff 	mov    -0xb0(%rbp),%rax
+    1286:	48 89 85 38 ff ff ff 	mov    %rax,-0xc8(%rbp)
+    128d:	e9 0e 00 00 00       	jmp    12a0 <__hia_native_fn_0+0x280>
+    1292:	48 8b 85 58 ff ff ff 	mov    -0xa8(%rbp),%rax
+    1299:	48 89 85 38 ff ff ff 	mov    %rax,-0xc8(%rbp)
+    12a0:	48 8b 85 60 ff ff ff 	mov    -0xa0(%rbp),%rax
+    12a7:	48 85 c0             	test   %rax,%rax
+    12aa:	0f 85 13 00 00 00    	jne    12c3 <__hia_native_fn_0+0x2a3>
+    12b0:	48 8b 85 40 ff ff ff 	mov    -0xc0(%rbp),%rax
+    12b7:	48 89 85 30 ff ff ff 	mov    %rax,-0xd0(%rbp)
+    12be:	e9 0e 00 00 00       	jmp    12d1 <__hia_native_fn_0+0x2b1>
+    12c3:	48 8b 85 48 ff ff ff 	mov    -0xb8(%rbp),%rax
+    12ca:	48 89 85 30 ff ff ff 	mov    %rax,-0xd0(%rbp)
+    12d1:	48 8b 85 68 ff ff ff 	mov    -0x98(%rbp),%rax
+    12d8:	48 85 c0             	test   %rax,%rax
+    12db:	0f 85 13 00 00 00    	jne    12f4 <__hia_native_fn_0+0x2d4>
+    12e1:	48 8b 85 30 ff ff ff 	mov    -0xd0(%rbp),%rax
+    12e8:	48 89 85 28 ff ff ff 	mov    %rax,-0xd8(%rbp)
+    12ef:	e9 0e 00 00 00       	jmp    1302 <__hia_native_fn_0+0x2e2>
+    12f4:	48 8b 85 38 ff ff ff 	mov    -0xc8(%rbp),%rax
+    12fb:	48 89 85 28 ff ff ff 	mov    %rax,-0xd8(%rbp)
+    1302:	48 b8 98 1a 09 00 00 	movabs $0x91a98,%rax
+    1309:	00 00 00 
+    130c:	48 89 85 20 ff ff ff 	mov    %rax,-0xe0(%rbp)
+    1313:	48 b8 5f 6a 24 00 00 	movabs $0x246a5f,%rax
+    131a:	00 00 00 
+    131d:	48 89 85 18 ff ff ff 	mov    %rax,-0xe8(%rbp)
+    1324:	48 b8 21 ed 0b 00 00 	movabs $0xbed21,%rax
+    132b:	00 00 00 
+    132e:	48 89 85 10 ff ff ff 	mov    %rax,-0xf0(%rbp)
+    1335:	48 b8 84 b4 2f 00 00 	movabs $0x2fb484,%rax
+    133c:	00 00 00 
+    133f:	48 89 85 08 ff ff ff 	mov    %rax,-0xf8(%rbp)
+    1346:	48 8b 85 60 ff ff ff 	mov    -0xa0(%rbp),%rax
+    134d:	48 85 c0             	test   %rax,%rax
+    1350:	0f 85 13 00 00 00    	jne    1369 <__hia_native_fn_0+0x349>
+    1356:	48 8b 85 18 ff ff ff 	mov    -0xe8(%rbp),%rax
+    135d:	48 89 85 00 ff ff ff 	mov    %rax,-0x100(%rbp)
+    1364:	e9 0e 00 00 00       	jmp    1377 <__hia_native_fn_0+0x357>
+    1369:	48 8b 85 20 ff ff ff 	mov    -0xe0(%rbp),%rax
+    1370:	48 89 85 00 ff ff ff 	mov    %rax,-0x100(%rbp)
+    1377:	48 8b 85 60 ff ff ff 	mov    -0xa0(%rbp),%rax
+    137e:	48 85 c0             	test   %rax,%rax
+    1381:	0f 85 13 00 00 00    	jne    139a <__hia_native_fn_0+0x37a>
+    1387:	48 8b 85 08 ff ff ff 	mov    -0xf8(%rbp),%rax
+    138e:	48 89 85 f8 fe ff ff 	mov    %rax,-0x108(%rbp)
+    1395:	e9 0e 00 00 00       	jmp    13a8 <__hia_native_fn_0+0x388>
+    139a:	48 8b 85 10 ff ff ff 	mov    -0xf0(%rbp),%rax
+    13a1:	48 89 85 f8 fe ff ff 	mov    %rax,-0x108(%rbp)
+    13a8:	48 8b 85 68 ff ff ff 	mov    -0x98(%rbp),%rax
+    13af:	48 85 c0             	test   %rax,%rax
+    13b2:	0f 85 13 00 00 00    	jne    13cb <__hia_native_fn_0+0x3ab>
+    13b8:	48 8b 85 f8 fe ff ff 	mov    -0x108(%rbp),%rax
+    13bf:	48 89 85 f0 fe ff ff 	mov    %rax,-0x110(%rbp)
+    13c6:	e9 0e 00 00 00       	jmp    13d9 <__hia_native_fn_0+0x3b9>
+    13cb:	48 8b 85 00 ff ff ff 	mov    -0x100(%rbp),%rax
+    13d2:	48 89 85 f0 fe ff ff 	mov    %rax,-0x110(%rbp)
+    13d9:	48 b8 01 bd 07 00 00 	movabs $0x7bd01,%rax
+    13e0:	00 00 00 
+    13e3:	48 89 85 e8 fe ff ff 	mov    %rax,-0x118(%rbp)
+    13ea:	48 b8 97 5d 01 00 00 	movabs $0x15d97,%rax
+    13f1:	00 00 00 
+    13f4:	48 89 85 e0 fe ff ff 	mov    %rax,-0x120(%rbp)
+    13fb:	48 b8 99 5f 65 00 00 	movabs $0x655f99,%rax
+    1402:	00 00 00 
+    1405:	48 89 85 d8 fe ff ff 	mov    %rax,-0x128(%rbp)
+    140c:	48 b8 b2 e3 11 00 00 	movabs $0x11e3b2,%rax
+    1413:	00 00 00 
+    1416:	48 89 85 d0 fe ff ff 	mov    %rax,-0x130(%rbp)
+    141d:	48 8b 85 60 ff ff ff 	mov    -0xa0(%rbp),%rax
+    1424:	48 85 c0             	test   %rax,%rax
+    1427:	0f 85 13 00 00 00    	jne    1440 <__hia_native_fn_0+0x420>
+    142d:	48 8b 85 e0 fe ff ff 	mov    -0x120(%rbp),%rax
+    1434:	48 89 85 c8 fe ff ff 	mov    %rax,-0x138(%rbp)
+    143b:	e9 0e 00 00 00       	jmp    144e <__hia_native_fn_0+0x42e>
+    1440:	48 8b 85 e8 fe ff ff 	mov    -0x118(%rbp),%rax
+    1447:	48 89 85 c8 fe ff ff 	mov    %rax,-0x138(%rbp)
+    144e:	48 8b 85 60 ff ff ff 	mov    -0xa0(%rbp),%rax
+    1455:	48 85 c0             	test   %rax,%rax
+    1458:	0f 85 13 00 00 00    	jne    1471 <__hia_native_fn_0+0x451>
+    145e:	48 8b 85 d0 fe ff ff 	mov    -0x130(%rbp),%rax
+    1465:	48 89 85 c0 fe ff ff 	mov    %rax,-0x140(%rbp)
+    146c:	e9 0e 00 00 00       	jmp    147f <__hia_native_fn_0+0x45f>
+    1471:	48 8b 85 d8 fe ff ff 	mov    -0x128(%rbp),%rax
+    1478:	48 89 85 c0 fe ff ff 	mov    %rax,-0x140(%rbp)
+    147f:	48 8b 85 68 ff ff ff 	mov    -0x98(%rbp),%rax
+    1486:	48 85 c0             	test   %rax,%rax
+    1489:	0f 85 13 00 00 00    	jne    14a2 <__hia_native_fn_0+0x482>
+    148f:	48 8b 85 c0 fe ff ff 	mov    -0x140(%rbp),%rax
+    1496:	48 89 85 b8 fe ff ff 	mov    %rax,-0x148(%rbp)
+    149d:	e9 0e 00 00 00       	jmp    14b0 <__hia_native_fn_0+0x490>
+    14a2:	48 8b 85 c8 fe ff ff 	mov    -0x138(%rbp),%rax
+    14a9:	48 89 85 b8 fe ff ff 	mov    %rax,-0x148(%rbp)
+    14b0:	48 b8 15 61 31 00 00 	movabs $0x316115,%rax
+    14b7:	00 00 00 
+    14ba:	48 89 85 b0 fe ff ff 	mov    %rax,-0x150(%rbp)
+    14c1:	48 b8 53 84 c5 00 00 	movabs $0xc58453,%rax
+    14c8:	00 00 00 
+    14cb:	48 89 85 a8 fe ff ff 	mov    %rax,-0x158(%rbp)
+    14d2:	48 b8 f1 58 1b 00 00 	movabs $0x1b58f1,%rax
+    14d9:	00 00 00 
+    14dc:	48 89 85 a0 fe ff ff 	mov    %rax,-0x160(%rbp)
+    14e3:	48 b8 c4 63 6d 00 00 	movabs $0x6d63c4,%rax
+    14ea:	00 00 00 
+    14ed:	48 89 85 98 fe ff ff 	mov    %rax,-0x168(%rbp)
+    14f4:	48 8b 85 60 ff ff ff 	mov    -0xa0(%rbp),%rax
+    14fb:	48 85 c0             	test   %rax,%rax
+    14fe:	0f 85 13 00 00 00    	jne    1517 <__hia_native_fn_0+0x4f7>
+    1504:	48 8b 85 a8 fe ff ff 	mov    -0x158(%rbp),%rax
+    150b:	48 89 85 90 fe ff ff 	mov    %rax,-0x170(%rbp)
+    1512:	e9 0e 00 00 00       	jmp    1525 <__hia_native_fn_0+0x505>
+    1517:	48 8b 85 b0 fe ff ff 	mov    -0x150(%rbp),%rax
+    151e:	48 89 85 90 fe ff ff 	mov    %rax,-0x170(%rbp)
+    1525:	48 8b 85 60 ff ff ff 	mov    -0xa0(%rbp),%rax
+    152c:	48 85 c0             	test   %rax,%rax
+    152f:	0f 85 13 00 00 00    	jne    1548 <__hia_native_fn_0+0x528>
+    1535:	48 8b 85 98 fe ff ff 	mov    -0x168(%rbp),%rax
+    153c:	48 89 85 88 fe ff ff 	mov    %rax,-0x178(%rbp)
+    1543:	e9 0e 00 00 00       	jmp    1556 <__hia_native_fn_0+0x536>
+    1548:	48 8b 85 a0 fe ff ff 	mov    -0x160(%rbp),%rax
+    154f:	48 89 85 88 fe ff ff 	mov    %rax,-0x178(%rbp)
+    1556:	48 8b 85 68 ff ff ff 	mov    -0x98(%rbp),%rax
+    155d:	48 85 c0             	test   %rax,%rax
+    1560:	0f 85 13 00 00 00    	jne    1579 <__hia_native_fn_0+0x559>
+    1566:	48 8b 85 88 fe ff ff 	mov    -0x178(%rbp),%rax
+    156d:	48 89 85 80 fe ff ff 	mov    %rax,-0x180(%rbp)
+    1574:	e9 0e 00 00 00       	jmp    1587 <__hia_native_fn_0+0x567>
+    1579:	48 8b 85 90 fe ff ff 	mov    -0x170(%rbp),%rax
+    1580:	48 89 85 80 fe ff ff 	mov    %rax,-0x180(%rbp)
+    1587:	48 8b 85 88 ff ff ff 	mov    -0x78(%rbp),%rax
+    158e:	48 8b 8d a0 ff ff ff 	mov    -0x60(%rbp),%rcx
+    1595:	48 29 c8             	sub    %rcx,%rax
+    1598:	0f 82 2a 02 00 00    	jb     17c8 <__hia_native_fn_0+0x7a8>
+    159e:	48 89 85 78 fe ff ff 	mov    %rax,-0x188(%rbp)
+    15a5:	48 8b 85 78 fe ff ff 	mov    -0x188(%rbp),%rax
+    15ac:	48 8b 8d 28 ff ff ff 	mov    -0xd8(%rbp),%rcx
+    15b3:	48 f7 e1             	mul    %rcx
+    15b6:	48 85 d2             	test   %rdx,%rdx
+    15b9:	0f 85 09 02 00 00    	jne    17c8 <__hia_native_fn_0+0x7a8>
+    15bf:	48 89 85 70 fe ff ff 	mov    %rax,-0x190(%rbp)
+    15c6:	48 8b 85 a0 ff ff ff 	mov    -0x60(%rbp),%rax
+    15cd:	48 8b 8d b8 fe ff ff 	mov    -0x148(%rbp),%rcx
+    15d4:	48 f7 e1             	mul    %rcx
+    15d7:	48 85 d2             	test   %rdx,%rdx
+    15da:	0f 85 e8 01 00 00    	jne    17c8 <__hia_native_fn_0+0x7a8>
+    15e0:	48 89 85 68 fe ff ff 	mov    %rax,-0x198(%rbp)
+    15e7:	48 8b 85 70 fe ff ff 	mov    -0x190(%rbp),%rax
+    15ee:	48 8b 8d 68 fe ff ff 	mov    -0x198(%rbp),%rcx
+    15f5:	48 01 c8             	add    %rcx,%rax
+    15f8:	0f 82 ca 01 00 00    	jb     17c8 <__hia_native_fn_0+0x7a8>
+    15fe:	48 89 85 60 fe ff ff 	mov    %rax,-0x1a0(%rbp)
+    1605:	48 8b 85 60 fe ff ff 	mov    -0x1a0(%rbp),%rax
+    160c:	48 8b 8d 80 ff ff ff 	mov    -0x80(%rbp),%rcx
+    1613:	48 01 c8             	add    %rcx,%rax
+    1616:	0f 82 ac 01 00 00    	jb     17c8 <__hia_native_fn_0+0x7a8>
+    161c:	48 89 85 58 fe ff ff 	mov    %rax,-0x1a8(%rbp)
+    1623:	48 8b 85 58 fe ff ff 	mov    -0x1a8(%rbp),%rax
+    162a:	48 8b 8d 88 ff ff ff 	mov    -0x78(%rbp),%rcx
+    1631:	48 85 c9             	test   %rcx,%rcx
+    1634:	0f 84 8e 01 00 00    	je     17c8 <__hia_native_fn_0+0x7a8>
+    163a:	48 31 d2             	xor    %rdx,%rdx
+    163d:	48 f7 f1             	div    %rcx
+    1640:	48 89 85 50 fe ff ff 	mov    %rax,-0x1b0(%rbp)
+    1647:	48 8b 85 78 fe ff ff 	mov    -0x188(%rbp),%rax
+    164e:	48 8b 8d f0 fe ff ff 	mov    -0x110(%rbp),%rcx
+    1655:	48 f7 e1             	mul    %rcx
+    1658:	48 85 d2             	test   %rdx,%rdx
+    165b:	0f 85 67 01 00 00    	jne    17c8 <__hia_native_fn_0+0x7a8>
+    1661:	48 89 85 48 fe ff ff 	mov    %rax,-0x1b8(%rbp)
+    1668:	48 8b 85 a0 ff ff ff 	mov    -0x60(%rbp),%rax
+    166f:	48 8b 8d 80 fe ff ff 	mov    -0x180(%rbp),%rcx
+    1676:	48 f7 e1             	mul    %rcx
+    1679:	48 85 d2             	test   %rdx,%rdx
+    167c:	0f 85 46 01 00 00    	jne    17c8 <__hia_native_fn_0+0x7a8>
+    1682:	48 89 85 40 fe ff ff 	mov    %rax,-0x1c0(%rbp)
+    1689:	48 8b 85 48 fe ff ff 	mov    -0x1b8(%rbp),%rax
+    1690:	48 8b 8d 40 fe ff ff 	mov    -0x1c0(%rbp),%rcx
+    1697:	48 01 c8             	add    %rcx,%rax
+    169a:	0f 82 28 01 00 00    	jb     17c8 <__hia_native_fn_0+0x7a8>
+    16a0:	48 89 85 38 fe ff ff 	mov    %rax,-0x1c8(%rbp)
+    16a7:	48 8b 85 38 fe ff ff 	mov    -0x1c8(%rbp),%rax
+    16ae:	48 8b 8d 80 ff ff ff 	mov    -0x80(%rbp),%rcx
+    16b5:	48 01 c8             	add    %rcx,%rax
+    16b8:	0f 82 0a 01 00 00    	jb     17c8 <__hia_native_fn_0+0x7a8>
+    16be:	48 89 85 30 fe ff ff 	mov    %rax,-0x1d0(%rbp)
+    16c5:	48 8b 85 30 fe ff ff 	mov    -0x1d0(%rbp),%rax
+    16cc:	48 8b 8d 88 ff ff ff 	mov    -0x78(%rbp),%rcx
+    16d3:	48 85 c9             	test   %rcx,%rcx
+    16d6:	0f 84 ec 00 00 00    	je     17c8 <__hia_native_fn_0+0x7a8>
+    16dc:	48 31 d2             	xor    %rdx,%rdx
+    16df:	48 f7 f1             	div    %rcx
+    16e2:	48 89 85 28 fe ff ff 	mov    %rax,-0x1d8(%rbp)
+    16e9:	48 8b 85 50 fe ff ff 	mov    -0x1b0(%rbp),%rax
+    16f0:	48 8b 8d 28 fe ff ff 	mov    -0x1d8(%rbp),%rcx
+    16f7:	48 01 c8             	add    %rcx,%rax
+    16fa:	0f 82 c8 00 00 00    	jb     17c8 <__hia_native_fn_0+0x7a8>
+    1700:	48 89 85 20 fe ff ff 	mov    %rax,-0x1e0(%rbp)
+    1707:	48 8b 85 28 fe ff ff 	mov    -0x1d8(%rbp),%rax
+    170e:	48 8b 8d 88 ff ff ff 	mov    -0x78(%rbp),%rcx
+    1715:	48 f7 e1             	mul    %rcx
+    1718:	48 85 d2             	test   %rdx,%rdx
+    171b:	0f 85 a7 00 00 00    	jne    17c8 <__hia_native_fn_0+0x7a8>
+    1721:	48 89 85 18 fe ff ff 	mov    %rax,-0x1e8(%rbp)
+    1728:	48 8b 85 18 fe ff ff 	mov    -0x1e8(%rbp),%rax
+    172f:	48 8b 8d 78 ff ff ff 	mov    -0x88(%rbp),%rcx
+    1736:	48 f7 e1             	mul    %rcx
+    1739:	48 85 d2             	test   %rdx,%rdx
+    173c:	0f 85 86 00 00 00    	jne    17c8 <__hia_native_fn_0+0x7a8>
+    1742:	48 89 85 10 fe ff ff 	mov    %rax,-0x1f0(%rbp)
+    1749:	48 8b 85 10 fe ff ff 	mov    -0x1f0(%rbp),%rax
+    1750:	48 8b 8d 20 fe ff ff 	mov    -0x1e0(%rbp),%rcx
+    1757:	48 01 c8             	add    %rcx,%rax
+    175a:	0f 82 68 00 00 00    	jb     17c8 <__hia_native_fn_0+0x7a8>
+    1760:	48 89 85 08 fe ff ff 	mov    %rax,-0x1f8(%rbp)
+    1767:	48 8b 85 20 fe ff ff 	mov    -0x1e0(%rbp),%rax
+    176e:	48 8b 8d 78 ff ff ff 	mov    -0x88(%rbp),%rcx
+    1775:	48 f7 e1             	mul    %rcx
+    1778:	48 85 d2             	test   %rdx,%rdx
+    177b:	0f 85 47 00 00 00    	jne    17c8 <__hia_native_fn_0+0x7a8>
+    1781:	48 89 85 00 fe ff ff 	mov    %rax,-0x200(%rbp)
+    1788:	48 8b 85 08 fe ff ff 	mov    -0x1f8(%rbp),%rax
+    178f:	48 8b 8d 00 fe ff ff 	mov    -0x200(%rbp),%rcx
+    1796:	48 85 c9             	test   %rcx,%rcx
+    1799:	0f 84 29 00 00 00    	je     17c8 <__hia_native_fn_0+0x7a8>
+    179f:	48 31 d2             	xor    %rdx,%rdx
+    17a2:	48 f7 f1             	div    %rcx
+    17a5:	48 89 85 f8 fd ff ff 	mov    %rax,-0x208(%rbp)
+    17ac:	4c 8b 95 f8 ff ff ff 	mov    -0x8(%rbp),%r10
+    17b3:	48 8b 85 f8 fd ff ff 	mov    -0x208(%rbp),%rax
+    17ba:	49 89 82 00 00 00 00 	mov    %rax,0x0(%r10)
+    17c1:	c9                   	leave
+    17c2:	c3                   	ret
+    17c3:	e9 00 00 00 00       	jmp    17c8 <__hia_native_fn_0+0x7a8>
+    17c8:	e8 43 f8 ff ff       	call   1010 <abort@plt>
+    17cd:	0f 0b                	ud2
+
+00000000000017cf <update_bayes>:
+    17cf:	55                   	push   %rbp
+    17d0:	48 89 e5             	mov    %rsp,%rbp
+    17d3:	48 81 ec 20 00 00 00 	sub    $0x20,%rsp
+    17da:	4c 8b 9c 24 00 00 00 	mov    0x0(%rsp),%r11
+    17e1:	00 
+    17e2:	48 89 f8             	mov    %rdi,%rax
+    17e5:	48 89 85 e0 ff ff ff 	mov    %rax,-0x20(%rbp)
+    17ec:	48 89 f0             	mov    %rsi,%rax
+    17ef:	48 89 85 e8 ff ff ff 	mov    %rax,-0x18(%rbp)
+    17f6:	48 89 d0             	mov    %rdx,%rax
+    17f9:	48 89 85 f0 ff ff ff 	mov    %rax,-0x10(%rbp)
+    1800:	48 8d bd e0 ff ff ff 	lea    -0x20(%rbp),%rdi
+    1807:	48 8d b5 f8 ff ff ff 	lea    -0x8(%rbp),%rsi
+    180e:	e8 0d f8 ff ff       	call   1020 <__hia_native_fn_0>
+    1813:	48 8b 85 f8 ff ff ff 	mov    -0x8(%rbp),%rax
+    181a:	c9                   	leave
+    181b:	c3                   	ret
