@@ -353,12 +353,20 @@
       "sourcePath": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
       "state": "product_writer_service_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-learning-artifacts/src/owner_publication_history_tests.rs"
+      ],
       "sourcePathExists": true,
       "designOperation": "owner_service_open",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourceBlob": "1427589355efa2ea3ac12cc076d0e9a028b29f0b"
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_publication_capacity.rs",
+          "symbol": "pub(crate) fn require_publication_capacity("
+        }
+      ],
+      "sourceBlob": "1427589355efa2ea3ac12cc076d0e9a028b29f0b",
+      "sourceSemantics": "The original artifact writer service checks the union of registry event charges, checkpoint operations, history reservations and PFT transaction markers under its existing exclusive writer fence. Only an exact publication Register event and its checkpoint/history operation share a slot; duplicate event matches and conflicting intent-to-operation bindings are refused. The original 4096-record ceiling applies on service open and before a new publication operation."
     },
     {
       "operation": "owner_service_publish",
@@ -366,12 +374,20 @@
       "sourcePath": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
       "state": "product_writer_service_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-learning-artifacts/src/owner_publication_history_tests.rs"
+      ],
       "sourcePathExists": true,
       "designOperation": "owner_service_publish",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourceBlob": "1427589355efa2ea3ac12cc076d0e9a028b29f0b"
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_publication_capacity.rs",
+          "symbol": "pub(crate) fn require_publication_capacity("
+        }
+      ],
+      "sourceBlob": "1427589355efa2ea3ac12cc076d0e9a028b29f0b",
+      "sourceSemantics": "The original artifact writer service checks the union of registry event charges, checkpoint operations, history reservations and PFT transaction markers under its existing exclusive writer fence. Only an exact publication Register event and its checkpoint/history operation share a slot; duplicate event matches and conflicting intent-to-operation bindings are refused. The original 4096-record ceiling applies on service open and before a new publication operation."
     },
     {
       "operation": "recover_current_registry",
@@ -486,6 +502,56 @@
         "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
       ],
       "sourceSemantics": "Read-only recovery requires the independently configured original required_current_head to be Some. It never derives a floor from historical claims or the disk's latest head. It retains RecoveryRequired refusal, monotonic current now, the original authenticated CURRENT reader, and original storage-binding/head/record/trust revalidation. Historical ACK lookup remains a separate operation and does not prove current payload availability or eligibility."
+    },
+    {
+      "operation": "retain_artifact_publication_history_material",
+      "designOperation": "retain_artifact_publication_history_material",
+      "nativeSymbol": "pub fn retain_publication_history(",
+      "sourcePath": "codex-rs/hepta-learning-artifacts/src/owner_service_history.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "buildTarget": "codex-hepta-learning-artifacts",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_publication_history.rs",
+          "symbol": "pub(crate) fn retain_publication_history("
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_publication_capacity.rs",
+          "symbol": "pub(crate) fn require_publication_capacity("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-learning-artifacts/src/owner_publication_history_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_publish_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_process_tests.rs"
+      ],
+      "sourceSemantics": "The existing artifact writer service validates drain state, monotonic time, recovery scope, exact request/checkpoint identity, current authenticated head, withdrawal and writer lease before reserving history. The host retains one immutable bounded material record per operation and exact agent/policy binding under the existing writer fence. Complete staged bytes and directories are synchronized before the no-overwrite publication link is admitted; interrupted namespaces retain their capacity charge. Same-operation retries require identical complete bytes. This historical-material operation does not create a publication checkpoint, receipt, CURRENT head or activation."
+    },
+    {
+      "operation": "read_artifact_publication_history_material",
+      "designOperation": "read_artifact_publication_history_material",
+      "nativeSymbol": "pub fn publication_history(",
+      "sourcePath": "codex-rs/hepta-learning-artifacts/src/owner_service_history.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "buildTarget": "codex-hepta-learning-artifacts",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_publication_history.rs",
+          "symbol": "pub(crate) fn publication_history("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-learning-artifacts/src/owner_publication_history_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_publish_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_process_tests.rs"
+      ],
+      "sourceSemantics": "The existing owner reads the bounded original historical material and its operation, agent and policy binding, including retained material that has no publication ACK. The caller must independently obtain the original acknowledged publication receipt and run current consumer checks. Reading historical bytes neither replays publication nor supplies current authority or payload eligibility."
     }
   ],
   "currentNativeState": "immutable registry/storage, scoped withdrawal, V3 admission, durable lifecycle/withdrawal snapshots, ordered host-visible publication, one physical sensor-core writer, bounded iteration, explicit Agentd read consumption, and one CALLERS.toml-closed LearningArtifactOwnerService over the fenced Ed25519-authenticated owner host are source implemented; activation, target-host durability and independently governed selection/release remain separate",
