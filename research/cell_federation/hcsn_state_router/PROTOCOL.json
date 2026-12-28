@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.hcsn.state-router.preregistered.v1",
+  "status": "prospective_before_implementation_and_execution",
+  "predecessor_scale_evidence": "df59c26e39bee16b12d2e9fc351a082228ffc18e",
+  "predecessor_native_readback_evidence": "7ad0006b457d7ea36822b04dcb1ff78132035f75",
+  "scope": "Finite typed state-dependent affine-logit softmax routing and advisory functional admission; host integer HCSN reference only",
+  "physical_profile": {
+    "N": 4,
+    "state_dimension": 8,
+    "Q": 16777216,
+    "box": "[0,1]^8",
+    "centre": "1/2",
+    "radius": "1/2",
+    "norm": "unit-weight global maximum",
+    "controls": [
+      [
+        "-3/16",
+        "0"
+      ],
+      [
+        "-1/16",
+        "0"
+      ],
+      [
+        "1/16",
+        "0"
+      ],
+      [
+        "3/16",
+        "0"
+      ]
+    ],
+    "preparation": "existing native_renewal.prepare and quantize; drive/time_pre are context, not trained dense weights",
+    "local_map": "existing five-coefficient, two-state HCSN affine map; exact_integer_step for integer evaluation",
+    "common_local_gain": "3/4",
+    "supports": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "support_changes_allowed": false,
+    "prior_peer_cap_reused": false
+  },
+  "router": {
+    "scores": "opposite affine logits +/- (1/4)*(ready_i-1/2) on the two fixed ports",
+    "temperature": "1",
+    "common_state_row_L1_gain": "1/4",
+    "common_circuit_gain": "27/32",
+    "parameter_arithmetic": "exact Fraction; numerator and denominator each at most 64 bits; finite 4x2x8 shape",
+    "allowed_full_domain_normalized_pair_gap": "<=8",
+    "common_shift_invariance": true,
+    "published_probability": "nearest-half-up Q24 first port; second port is exact complement",
+    "exp_interval": "positive Taylor sum plus geometric positive-tail bound; invert for negative argument",
+    "finite_orders": [
+      8,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128
+    ],
+    "unresolved_rounding": "explicit refusal, no Float64 fallback",
+    "oracle": "independent alternating-series enclosure of exp(-a), range reduction to a<=1 and monotone squaring"
+  },
+  "admission": {
+    "advisory_only": true,
+    "production_state_owner_implemented": false,
+    "common_family_gain": "27/32",
+    "epsilon": "5/(4Q)",
+    "H": 4,
+    "D": 2,
+    "P_age": 2,
+    "target_error": "1/16",
+    "edit_budget": "3276775/12884901888",
+    "bound": "exact local-map domain drift plus (3/4)*(1/2)*min(2, normalized-score pair-difference range/2)",
+    "anchor": "last completed active version supplied explicitly, never earlier pending endpoint",
+    "bias_unit": "1/1024",
+    "single_bias_drift_bound": "3/16384",
+    "double_bias_drift_bound": "3/8192",
+    "expected_single": "admit",
+    "expected_aggregate_double": "refuse and retain first pending endpoint",
+    "clock_scope": "budget is conditional on H/D/P; this finite admission experiment does not execute or certify a production scheduler"
+  },
+  "planned_checks": {
+    "cube_vertices": 256,
+    "cube_edges": 1024,
+    "vertex_checks": [
+      "real profile/domain guards",
+      "exact probability rounding against independent enclosure",
+      "implementation error against ideal continuous-map enclosure <=5/(4Q)",
+      "state-dependent probability changes retained"
+    ],
+    "edge_check": "quantized output distance <= (27/32)*input distance + 2*epsilon; proof remains analytic",
+    "counterexample_exponents": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "low_temperature": {
+      "gamma": "1",
+      "tau": "1/8",
+      "full_domain_gap": "8",
+      "expected": "admission refusal and ideal output/input lower bound >1 on each registered pair"
+    },
+    "hard_top1": {
+      "rule": "port 1 when ready_0<1/2, port 2 otherwise",
+      "neighbor_boundary_values": [
+        "0",
+        "1"
+      ],
+      "expected": "ideal HCSN boundary jump db_0/Q; ratio db_0/(2hQ) increases as h decreases"
+    },
+    "edit_probes": [
+      "single bias accepted",
+      "same-transition cumulative double bias refused",
+      "common affine shift zero functional certificate",
+      "co-scaled logits and temperature zero functional certificate",
+      "temperature reduction above common-family gain refused",
+      "support mutation refused",
+      "Q24 local coefficient domain violation refused",
+      "finite exponential-order exhaustion refused"
+    ]
+  },
+  "costs": {
+    "record": [
+      "wall_ns",
+      "process_cpu_ns",
+      "actual interval orders",
+      "actual local integer evaluations",
+      "full rejects and exceptions"
+    ],
+    "external_model_tokens": null,
+    "full_external_research_costs_complete": false
+  },
+  "execution_boundaries": {
+    "new_native_scalar_calls": 0,
+    "new_native_codegen": false,
+    "HIA_router_implemented": false,
+    "host_exponential_router": true,
+    "native_local_kernel_reused_for_execution": false,
+    "semantic_learning_measured": false,
+    "online_cell_birth": false,
+    "distributed_execution": false,
+    "proof_of_useful_work_adoption": false,
+    "model_weights_trained": false
+  },
+  "evidence_policy": {
+    "source_before_qualifier_execution": true,
+    "source_review_required": true,
+    "all_failures_retained": true,
+    "source_and_evidence_commits_separate": true,
+    "no_threshold_adjustment_for_outcomes": true,
+    "raw_inputs_intervals_outputs_and_costs_required": true
+  }
+}
