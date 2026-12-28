@@ -913,7 +913,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
     run.summary["temporary_directory"] = temporary["result"]
     base = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "CARGO_TERM_COLOR": "never",
             "GIT_NO_LAZY_FETCH": "1", "GIT_OPTIONAL_LOCKS": "0", "NEXTEST_TEST_THREADS": "2",
-            **{name: temporary["result"]["path"] for name in ("TMPDIR", "TEMP", "TMP")}}
+            **{name: temporary["result"]["path"] for name in
+               ("TMPDIR", "TEMP", "TMP", "HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")}}
     # Avoid inheriting an unrecorded compiler wrapper, native artifact selection
     # or flags. Callers must make these choices in checked repository config.
     for name in ("RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "CARGO_BUILD_RUSTC_WRAPPER", "CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER",
@@ -1036,7 +1037,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                 build if build["name"] == "native-source-preparation" else None, sys.executable)
         native_env = {**base, "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
         run.summary["environment"] = {key: native_env.get(key) for key in
-            ("HIA_SOURCE", "HEPTA_SOURCE", "CODEX_HIA_NATIVE_LIB_DIR", "RUSTC", "TMPDIR")}
+            ("HIA_SOURCE", "HEPTA_SOURCE", "CODEX_HIA_NATIVE_LIB_DIR", "RUSTC", "TMPDIR",
+             "HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")}
         run.save()
         config = output / "nextest.toml"
         def nextest_configuration(_):

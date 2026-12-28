@@ -543,6 +543,73 @@ raise SystemExit(int(os.environ.get("EXIT_CODE", "0")))
                          {"rustc": str(compiler), "profile": "current-locked"})
 
 
+    @unittest.skipUnless(sys.platform == "linux", "native qualification targets Linux")
+    def test_native_capture_children_use_the_recorded_private_temporary_directory(self):
+        repo = self.root / "capture-repo"
+        (repo / "hia/tests").mkdir(parents=True)
+        script = repo / "hia/tests/test_supervisor_restart_abi.py"
+        script.write_text("""import argparse, json, os, socket, stat, tempfile
+from pathlib import Path
+parser = argparse.ArgumentParser()
+parser.add_argument('--library-dir', required=True)
+parser.add_argument('--build-profile', required=True)
+parser.add_argument('--rustc', required=True)
+parser.add_argument('--report', type=Path, required=True)
+args = parser.parse_args()
+names = ('TMPDIR', 'TEMP', 'TMP', 'HEPTA_NATIVE_CAPTURE_TEST_TMPDIR')
+environment = {name: os.environ[name] for name in names}
+directory = Path(environment['HEPTA_NATIVE_CAPTURE_TEST_TMPDIR'])
+assert set(environment.values()) == {str(directory)}
+assert directory.stat().st_uid == os.geteuid()
+assert stat.S_IMODE(directory.stat().st_mode) == 0o700
+with tempfile.TemporaryDirectory(prefix='.tmp', dir=directory) as child:
+    address = str(Path(child) / 'socket')
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener:
+        listener.bind(address)
+        listener.listen(1)
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+            client.connect(address)
+            peer, _ = listener.accept()
+            with peer:
+                client.sendall(b'captured')
+                assert peer.recv(8) == b'captured'
+args.report.with_suffix('.environment.json').write_text(json.dumps(environment))
+args.report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))
+""")
+        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "domain_abi_modules": ["supervisor_restart"],
+                "platform_count": 0, "platform_components": []}
+        real_stage = validate.Run.stage
+
+        def stage(run, name, command=None, **options):
+            if name in ("temporary-directory", "supervisor_restart-abi"):
+                return real_stage(run, name, command, **options)
+            result = {"manifest": data, "rustc": {"path": sys.executable},
+                      "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+            item = {"name": name, "status": "passed", "result": result}
+            run.summary["stages"].append(item)
+            return item
+
+        output = self.root / "capture-validation"
+        output.mkdir()
+        parent = Path(os.environ.get("HIA_VALIDATION_TMP_ROOT", Path.home()))
+        with tempfile.TemporaryDirectory(prefix="hia-env-", dir=parent) as base:
+            with patch.dict(os.environ, {
+                "HIA_VALIDATION_TMP_ROOT": base,
+                "HEPTA_NATIVE_CAPTURE_TEST_TMPDIR": str(self.root / "stale-capture"),
+            }), patch.object(validate.Run, "stage", stage), \
+                 patch.object(validate, "prepare_runtime_support", return_value={}), \
+                 patch.object(validate, "owner_tests"):
+                returned = validate.validate(repo, output, self.root / "compiler", None)
+            self.assertEqual(returned, 0)
+            summary = json.loads((output / "summary.json").read_text())
+            recorded = summary["temporary_directory"]["path"]
+            capture = output / "reports/supervisor_restart-abi.environment.json"
+            self.assertEqual(set(json.loads(capture.read_text()).values()), {recorded})
+            self.assertEqual(summary["environment"]["HEPTA_NATIVE_CAPTURE_TEST_TMPDIR"], recorded)
+            self.assertTrue(Path(recorded).is_relative_to(base))
+
+
 class NduValidationTests(unittest.TestCase):
     """Routing fixtures execute only Python/Git, never a substituted Rust oracle."""
 
