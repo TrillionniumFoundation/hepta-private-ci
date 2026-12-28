@@ -268,3 +268,108 @@ fn generation_worker_refuses_an_expired_or_cancelled_preparation_before_spawn() 
         assert!(!fixture.0.join("leader").exists());
     }
 }
+
+// These owners exercise only the diagnostic-lock failure boundary with a real
+// OS child. They do not admit tokenizer assets or qualify model token counts.
+fn diagnostic_lock_owner(worker: Worker) -> super::super::GenerationTokenizerArtifactV1 {
+    use super::super::GenerationTokenizerArtifactV1;
+    use super::super::GenerationTokenizerSelectionV1;
+    use super::super::Observation;
+    use super::super::diagnostics;
+    use codex_hepta_types::Digest32;
+    use codex_hepta_types::StableId;
+    use std::sync::Mutex;
+
+    let pin = Digest32::from_array([1; 32]);
+    let selection = GenerationTokenizerSelectionV1 {
+        provider_id: "diagnostic-cleanup-fixture".to_owned(),
+        model: "no-token-count-model".to_owned(),
+        revision: "1".repeat(40),
+        manifest_sha256: pin,
+        counting_profile_sha256: pin,
+    };
+    let observation = Observation {
+        schema: "hepta.generation-tokenizer-observation.v1".to_owned(),
+        provider_id: selection.provider_id.clone(),
+        model: selection.model.clone(),
+        revision: selection.revision.clone(),
+        manifest_sha256: pin.to_string(),
+        profile_sha256: pin.to_string(),
+        tokenizer_version: "diagnostic-lock-fixture".to_owned(),
+        tokenizer_binary_sha256: pin.to_string(),
+        vocabulary_sha256: pin.to_string(),
+        normalization_sha256: pin.to_string(),
+        artifact_owner_sha256: pin.to_string(),
+    };
+    let identity = crate::ExactTokenizerIdentityV2::new(
+        observation.provider_id.clone(),
+        observation.model.clone(),
+        observation.tokenizer_version.clone(),
+        pin,
+        pin,
+        pin,
+    )
+    .unwrap_or_else(|error| panic!("well-shaped diagnostic-lock fixture identity: {error:?}"));
+    GenerationTokenizerArtifactV1 {
+        attempt_id: StableId::new("diagnostic-lock-cleanup-attempt")
+            .unwrap_or_else(|error| panic!("fixture attempt: {error:?}")),
+        selection,
+        observation,
+        identity,
+        host_inputs: Vec::new(),
+        worker: Mutex::new(worker),
+        diagnostics: Mutex::new(diagnostics::Diagnostics::new()),
+    }
+}
+
+#[test]
+fn generation_owner_busy_diagnostics_reaps_worker_before_returning_without_counting() {
+    let fixture = Fixture::new();
+    let script = "printf '\\000\\000\\000\\005ready'; while IFS= read -r line; do :; done";
+    let (worker, observation) =
+        Worker::start(&mut fixture.command(script)).expect("prepared actual child");
+    assert_eq!(observation, b"ready");
+    let owner = diagnostic_lock_owner(worker);
+    // Ordinary unsampled counts also take this mutex and must check cleanup.
+    let held = owner.diagnostics.lock().expect("hold diagnostic mutex");
+    assert!(matches!(
+        owner.count_complete(b"must not reach the worker"),
+        Err(crate::ContextCompilerV2Error::Tokenizer(message))
+            if message == "count phase diagnostic is busy or poisoned"
+    ));
+    assert!(fixture.input("first").is_empty());
+    assert!(fixture.input("second").is_empty());
+    fixture.assert_reaped_and_absent();
+    drop(held);
+    owner.close().expect("checked close remains idempotent");
+}
+
+#[test]
+fn generation_owner_poisoned_diagnostics_reaps_worker_before_returning_without_counting() {
+    let fixture = Fixture::new();
+    let script = "printf '\\000\\000\\000\\005ready'; while IFS= read -r line; do :; done";
+    let (worker, observation) =
+        Worker::start(&mut fixture.command(script)).expect("prepared actual child");
+    assert_eq!(observation, b"ready");
+    let owner = diagnostic_lock_owner(worker);
+    std::thread::scope(|scope| {
+        let diagnostics = &owner.diagnostics;
+        let poison = scope.spawn(move || {
+            let _held = diagnostics.lock().expect("diagnostic mutex before poison");
+            panic!("intentional diagnostic mutex poison");
+        });
+        assert!(poison.join().is_err());
+    });
+    assert!(owner.diagnostics.is_poisoned());
+    assert!(matches!(
+        owner.count_complete(b"must not reach the worker"),
+        Err(crate::ContextCompilerV2Error::Tokenizer(message))
+            if message == "count phase diagnostic is busy or poisoned"
+    ));
+    assert!(fixture.input("first").is_empty());
+    assert!(fixture.input("second").is_empty());
+    fixture.assert_reaped_and_absent();
+    owner
+        .close()
+        .expect("checked close does not depend on poisoned diagnostics");
+}
