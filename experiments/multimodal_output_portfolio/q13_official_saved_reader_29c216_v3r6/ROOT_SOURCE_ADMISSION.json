@@ -1,0 +1,33 @@
+{
+  "schema": "q13.root-source-admission.v3r6",
+  "reader_manifest_sha256": "f1e11b87bf4ecd6310e7ef810b4519211ab19221a8177b967104dab3612bf31a",
+  "reader_members_verified": 13,
+  "unchanged_python_helpers": 10,
+  "runner_sha256": "61e729a374285a3d7f0cb949c0001fd20db15fbcb1cae1fae14db9e5833250ab",
+  "root_reviewed": "Exact R5 to R6 source delta, full closing guards and terminal exit context, protocol delta and all member bytes.",
+  "binding_preparation_manifest_sha256": "d27287ca970a6157c395fe4a0cbc9c6b0f217defdcff2ff4eea3803f291c6ca7",
+  "binding_members_verified": 4,
+  "selection_changes_only": [
+    "reader_source_root",
+    "reader_source_manifest_sha256"
+  ],
+  "original_24_batch_service_artifact_and_metadata_selections_unchanged": true,
+  "admission": "SOURCE_ADMITTED_FOR_ONE_SAVED_READBACK_AFTER_ALL_96_ARTIFACTS_COMPLETE_AND_BOUND",
+  "reader_executed_at_admission": false,
+  "new_scientific_service_calls": 0,
+  "deadlines_unchanged": {
+    "work_seconds": 300,
+    "close_seconds": 60,
+    "CPU_soft": 200,
+    "CPU_hard": 240,
+    "AS_bytes": 1073741824
+  },
+  "terminal_exit": "Original absolute timer remains armed; final guard followed directly by os._exit(0/1), expiry exits 124.",
+  "scientific_checks_unchanged": {
+    "candidate_words": 4512,
+    "baseline_words": 4512,
+    "edges_each": 3760,
+    "cross_batch_edges_each": 792
+  },
+  "scope": "Saved official outputs only; no native VM, expected-word replacement, model execution, or speedup inference."
+}

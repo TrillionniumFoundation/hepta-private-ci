@@ -1,0 +1,98 @@
+{
+  "NATIVE_PROOF_and_EVALUATE_extra": [
+    "actual original started operation",
+    "complete normal status",
+    "complete stdout and stderr original pages",
+    "worker response exactly equals completed official result; exit0 alone is insufficient"
+  ],
+  "actual_admission_granted": false,
+  "actual_values_each_role": 4512,
+  "actual_word_types": "original JSON integer -> checked uint64 -> decimal string output",
+  "artifact_page": [
+    "exact artifact ref",
+    "catalog SHA",
+    "real previous next_cursor",
+    "original request",
+    "initial response",
+    "all polls",
+    "actual EOF",
+    "whole SHA"
+  ],
+  "artifact_sources": {
+    "git_complete_original": "explicit TRANSPORT_MODE.json; full identity or gzip Git blob; exact complete bytes equal official ref SHA; lost historical pages not reaudited",
+    "paged_originals": "all actual request/initial/poll/cursor/EOF and whole SHA"
+  },
+  "composition_edges_each_role": 3760,
+  "cross_batch_edges_each_role": 792,
+  "each_stage": [
+    "saved request with provenance",
+    "initial original",
+    "all saved polls",
+    "completed original"
+  ],
+  "each_stage_default_custody_kind": "started_original",
+  "history": "keep UNKNOWN, failed and wrong-baseline original files; never replace them with successful later representations",
+  "intermediate_unknown": "Only HIA_OBSERVATION_UNAVAILABLE/runtime_observation/observe_original with same job,host,digest,request_id, followed by completed same operation; retain all originals. Final unknown/rejected remains failure.",
+  "metadata_containers": {
+    "original_full": {
+      "bytes": 7649422,
+      "scope": "whole2464 and two nested archives reaudited",
+      "sha256": "6343a81eb1b04af8504fecc7e958d62b878539767ccf9c404784e6ae9f036996"
+    },
+    "verified_compact_recovery_v1": {
+      "bytes": 1065133,
+      "members": 144,
+      "scope": "all exact consumed source/workload/MAP bytes; previous whole-archive audit retained, not repeated",
+      "sha256": "13399046e633bbb8c75390fd25c87c8243f8c17424c0fbe52bbaea9b65f1a87b"
+    }
+  },
+  "missing_behavior": "Reject final readback and preserve prefix for missing actual semantic evidence. Explicit compact/body custody modes do not reconstruct missing wire.",
+  "performance_claim": false,
+  "reader_executed": false,
+  "required_artifacts_each": [
+    "native_evidence",
+    "measurements",
+    "evaluation_receipt",
+    "cost_ledger"
+  ],
+  "required_batches": 24,
+  "required_cases_each": 188,
+  "required_stages_each": [
+    "WORKLOAD_ARTIFACT",
+    "CONTEXT",
+    "CANDIDATE",
+    "CORE_ADMISSION",
+    "EMIT",
+    "NATIVE_PROOF",
+    "EVALUATE"
+  ],
+  "schema": "q13.official-reader.missing-data.recovery-v3r3",
+  "semantic_request_recovery": "explicitly labelled; no claim of lost original wire-byte identity",
+  "service_calls_by_planner_or_reader": 0,
+  "terminal_envelope_identity_scope": {
+    "completed_may_omit_operation": true,
+    "completed_operation_if_present_must_match": true,
+    "initial_dispatch_request_id_must_not_be_equated_to_backend_completed_request_id": true,
+    "page_terminal_normal_identity_reaudited": false,
+    "proof_and_evaluate_complete_normal_report_still_required": true
+  },
+  "whole_metadata_receipt_sha256": "85a7e7e625477dd879509a6a4b48fd528964ea7476cca9253924d78556191791",
+  "workload_upload_terminal_only": {
+    "allowed_stage": "WORKLOAD_ARTIFACT",
+    "custody_kind": "terminal_only_original",
+    "does_not_certify_original_accepted_job_or_poll_chain": true,
+    "explicit_file": "WORKLOAD_ARTIFACT.CUSTODY_MODE.json",
+    "initial": null,
+    "lost_initial_not_reconstructed": true,
+    "other_six_stages_and_artifact_pages_not_relaxed": true,
+    "polls": [],
+    "proof_evaluate_original_started_operation_and_complete_normal_still_required": true,
+    "requires": "retained original REQUEST.json and actual COMPLETED.original.json, each bound by complete path/bytes/SHA",
+    "semantic_gates_unchanged": [
+      "exact workload source bytes",
+      "whole SHA",
+      "byte_length",
+      "context same artifact ref"
+    ]
+  }
+}
