@@ -4,6 +4,7 @@ use std::io;
 use std::net::SocketAddr;
 use std::sync::Arc;
 use std::sync::Mutex;
+use std::sync::PoisonError;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 
@@ -14,6 +15,20 @@ use tokio::net::TcpStream;
 use tokio::task::JoinHandle;
 use tokio::task::JoinSet;
 use url::Url;
+
+// Preserve later errors even when another task panicked. Recovering the
+// guard leaves the poison flag set, so readers will reject partial logs.
+fn record<T>(log: &Mutex<Vec<T>>, entry: T) {
+    log.lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .push(entry);
+}
+
+fn snapshot<T: Clone>(log: &Mutex<Vec<T>>, label: &str) -> Result<Vec<T>, String> {
+    log.lock()
+        .map(|entries| entries.clone())
+        .map_err(|_| format!("fixture proxy {label} log poisoned"))
+}
 
 pub struct HttpConnectProxy {
     uri: String,
@@ -46,7 +61,7 @@ impl HttpConnectProxy {
                             let (mut downstream, _) = match accepted {
                                 Ok(accepted) => accepted,
                                 Err(error) => {
-                                    errors.lock().unwrap().push(error.to_string());
+                                    record(&errors, error.to_string());
                                     break;
                                 }
                             };
@@ -85,7 +100,7 @@ impl HttpConnectProxy {
                                     }
                                     upstream = TcpStream::connect(selected).await?;
                                     downstream.write_all(b"HTTP/1.1 200 Connection Established\r\n\r\n").await?;
-                                    connect_targets.lock().unwrap().push(selected);
+                                    record(&connect_targets, selected);
                                 } else {
                                     // Ordinary MCP traffic still uses an absolute-form HTTP
                                     // proxy request. Map its named fixture only to this origin.
@@ -136,8 +151,8 @@ impl HttpConnectProxy {
                         completed = connections.join_next(), if !connections.is_empty() => {
                             match completed {
                                 Some(Ok(Ok(()))) | None => {}
-                                Some(Ok(Err(error))) => errors.lock().unwrap().push(error.to_string()),
-                                Some(Err(error)) => errors.lock().unwrap().push(error.to_string()),
+                                Some(Ok(Err(error))) => record(&errors, error.to_string()),
+                                Some(Err(error)) => record(&errors, error.to_string()),
                             }
                         }
                     }
@@ -158,11 +173,16 @@ impl HttpConnectProxy {
     }
 
     pub fn observations(&self) -> (Vec<SocketAddr>, usize, Vec<String>) {
-        (
-            self.connect_targets.lock().unwrap().clone(),
-            self.forwarded_requests.load(Ordering::SeqCst),
-            self.errors.lock().unwrap().clone(),
-        )
+        let targets = snapshot(&self.connect_targets, "target");
+        let count = self.forwarded_requests.load(Ordering::SeqCst);
+        let mut errors = snapshot(&self.errors, "error").unwrap_or_else(|error| vec![error]);
+        match targets {
+            Ok(targets) => (targets, count, errors),
+            Err(error) => {
+                errors.push(error);
+                (Vec::new(), count, errors)
+            }
+        }
     }
 }
 
@@ -170,5 +190,31 @@ impl Drop for HttpConnectProxy {
     fn drop(&mut self) {
         // The accept task owns its JoinSet and all active proxy connections.
         self.task.abort();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use pretty_assertions::assert_eq;
+
+    #[test]
+    fn a_poisoned_log_never_returns_partial_observations_as_success() {
+        let log = Mutex::new(vec![1]);
+        let failed = std::panic::catch_unwind(|| {
+            let Ok(_guard) = log.lock() else {
+                return;
+            };
+            panic!("simulated observation failure");
+        });
+        assert!(failed.is_err());
+        record(&log, 2);
+        assert_eq!(
+            snapshot(&log, "target"),
+            Err("fixture proxy target log poisoned".to_owned())
+        );
+        let healthy = Mutex::new(Vec::new());
+        record(&healthy, 3);
+        assert_eq!(snapshot(&healthy, "target"), Ok(vec![3]));
     }
 }
