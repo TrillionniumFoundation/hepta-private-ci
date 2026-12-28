@@ -933,6 +933,7 @@ class RuntimeBinaryTests(unittest.TestCase):
         spec.loader.exec_module(self.runtime)
         owners = [
             ("arg0", "codex-arg0", ["test_arg0_preflight"]),
+            ("hepta-agentd", "codex-hepta-agentd", ["hepta-paired-consent"]),
             ("cli", "codex-cli", ["codex"]),
             ("code-mode-host", "codex-code-mode-host", ["codex-code-mode-host"]),
             (
@@ -953,7 +954,6 @@ class RuntimeBinaryTests(unittest.TestCase):
                 "app-server",
                 "tui",
                 "hepta-neuron",
-                "hepta-agentd",
             )
         ]
         self.folders = {name: folder for folder, name, _ in owners + consumers}
@@ -1147,6 +1147,8 @@ class RuntimeBinaryTests(unittest.TestCase):
                 "CARGO_BIN_EXE_hepta_infer_worker": "/unverified/worker",
                 "CARGO_BIN_EXE_hepta-joint-propose": "/unverified/joint",
                 "CARGO_BIN_EXE_hepta_joint_propose": "/unverified/joint",
+                "CARGO_BIN_EXE_hepta-paired-consent": "/unverified/consent",
+                "CARGO_BIN_EXE_hepta_paired_consent": "/unverified/consent",
             },
         ):
             status, result = self.dispatch()
@@ -1173,6 +1175,16 @@ class RuntimeBinaryTests(unittest.TestCase):
                     "build",
                     "--locked",
                     "-p",
+                    "codex-hepta-agentd",
+                    "--bin",
+                    "hepta-paired-consent",
+                    "--message-format=json-render-diagnostics",
+                ],
+                [
+                    "cargo",
+                    "build",
+                    "--locked",
+                    "-p",
                     "codex-hepta-infer-worker-host",
                     "--bin",
                     "hepta-infer-worker",
@@ -1182,7 +1194,13 @@ class RuntimeBinaryTests(unittest.TestCase):
                 ],
             ],
         )
-        artifact, worker, joint = result["runtime_binary_artifacts"]
+        artifact, consent, worker, joint = result["runtime_binary_artifacts"]
+        self.assertEqual(consent["target"], "hepta-paired-consent")
+        self.assertEqual(consent["package"], "codex-hepta-agentd")
+        for key in ("hepta-paired-consent", "hepta_paired_consent"):
+            self.assertEqual(
+                self.test_environment[f"CARGO_BIN_EXE_{key}"], consent["path"]
+            )
         self.assertEqual(artifact["target"], "codex")
         self.assertEqual(
             self.test_environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"], artifact["path"]

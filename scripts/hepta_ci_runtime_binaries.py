@@ -24,7 +24,14 @@ REQUIREMENTS = {
     "codex-rmcp-client": ("codex",),
     "codex-tui": ("codex",),
     "codex-hepta-infer-worker-host": ("codex",),
-    "codex-hepta-agentd": ("codex", "hepta-infer-worker", "hepta-joint-propose"),
+    # The Agentd library also launches its own normal consent binary.
+    # A library-only nextest invocation does not build that target.
+    "codex-hepta-agentd": (
+        "codex",
+        "hepta-infer-worker",
+        "hepta-joint-propose",
+        "hepta-paired-consent",
+    ),
     "codex-hepta-neuron": ("hepta-joint-propose",),
 }
 OWNERS = {
@@ -33,6 +40,7 @@ OWNERS = {
     "test_arg0_preflight": ("codex-arg0", "arg0"),
     "hepta-infer-worker": ("codex-hepta-infer-worker-host", "hepta-infer-worker-host"),
     "hepta-joint-propose": ("codex-hepta-infer-worker-host", "hepta-infer-worker-host"),
+    "hepta-paired-consent": ("codex-hepta-agentd", "hepta-agentd"),
     "test_stdio_server": ("codex-rmcp-client", "rmcp-client"),
     "test_streamable_http_server": ("codex-rmcp-client", "rmcp-client"),
 }

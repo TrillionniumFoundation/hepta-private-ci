@@ -239,3 +239,11 @@ filter = 'package(=codex-hepta-memory) & binary(=codex_hepta_memory) & test(=pro
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 20 }
 retries = 0
+
+# The archive fills every one of 4,096 durable journal slots and reopens
+# the original file. Keep every sync, capacity check and withdrawal.
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-agentd) & binary(=codex_hepta_agentd) & test(=circuit_task_input_archive::journal::tests::record_capacity_preserves_withdrawal_and_terminal_slots)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 20 }
+retries = 0

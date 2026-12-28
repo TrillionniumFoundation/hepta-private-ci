@@ -26,9 +26,9 @@ CAPACITY_TEST = (
     "notes_document_floor_history_cap_refuses_without_ignoring_later_commits"
 )
 SOURCE_PINS = {
-    "codex-rs/.config/nextest.toml": "bf93f48b8429502b688eb2855b9372822fd234f16d5890236d597a6a715b031b",
+    "codex-rs/.config/nextest.toml": "00259a38018a11c60312cda4bcf156d1d6a13403f286967cabf09e0d81c6a232",
     "codex-rs/hepta-memory/src/production_notes_read_fence_tests.rs": "91f7240adf9244eca0ea6d24b1ff6a8fa10d786ac9ee6743ffd1d5e7a3843bf8",
-    "scripts/hepta_ci_runtime_binaries.py": "c15d21abf9229b9af64e580e25fcffcc0345163413f793d639258e9b6faa7e05",
+    "scripts/hepta_ci_runtime_binaries.py": "d4023eec5eb25d24ed1844ef82984aa7f73e5139b3083d97905deac140d83917",
 }
 GUARDED_FILES = (
     *SOURCE_PINS,
@@ -49,6 +49,7 @@ EXPECTED_HELPERS = {
     "codex-code-mode-host",
     "hepta-infer-worker",
     "hepta-joint-propose",
+    "hepta-paired-consent",
     "test_stdio_server",
     "test_streamable_http_server",
 }
