@@ -3,6 +3,10 @@
 //! The writer host and read-only consumers use the same head-chain, independent
 //! floor and durable checkpoint checks. This module has no publication route.
 
+#[path = "owner_current_snapshot.rs"]
+mod snapshot;
+pub use snapshot::VerifiedCurrentRegistrySnapshotV1;
+
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;

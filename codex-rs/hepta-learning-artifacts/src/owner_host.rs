@@ -67,6 +67,7 @@ pub(crate) use pft_sidecars::PublicationPayloadV1;
 
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
 use current_reader::ArtifactOwnerStoreReader;
+pub use current_reader::VerifiedCurrentRegistrySnapshotV1;
 
 const MAX_TRUSTED_SIGNERS: usize = 32;
 const MAX_HEAD_RECORDS: usize = 4_096;

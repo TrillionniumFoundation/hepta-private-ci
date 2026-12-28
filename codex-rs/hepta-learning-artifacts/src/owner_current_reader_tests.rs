@@ -1,5 +1,8 @@
 //! Synthetic owner-store contracts; no production enrollment or model evidence.
 
+#[path = "owner_current_snapshot_tests.rs"]
+mod snapshot_tests;
+
 use super::tests::digest;
 use super::tests::id;
 use super::tests::lease;
