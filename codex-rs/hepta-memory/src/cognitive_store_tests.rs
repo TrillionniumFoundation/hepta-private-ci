@@ -1112,7 +1112,7 @@ async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_proje
         .expect("migration does not fabricate Notes fence terminals"),
         0
     );
-    let expected_versions: Vec<i64> = (1..=26).collect();
+    let expected_versions: Vec<i64> = (1..=27).collect();
     assert_eq!(
         sqlx::query_scalar::<_, i64>("SELECT version FROM _sqlx_migrations ORDER BY version")
             .fetch_all(&migrated.pool)

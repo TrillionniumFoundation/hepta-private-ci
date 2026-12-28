@@ -313,10 +313,10 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
         "trigger",
     ),
 ];
-// Exact persisted definitions after migration 0026. All migrations 1..24
-// retain their original bytes; 25/26 add the original terminal and replay guards.
+// Exact persisted definitions after migration 0027. Migrations 1..26 retain
+// their original bytes; 27 reserves the final federation revoke revision.
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "f3aaa82dee3eb17265c35058d1057d5eb42f7f29b8404191b46cd12488291adb";
+    "c3ab97529ad553eccd70604d6f8a56ceddb7325517bcbaffd03e9fe6eb6af246";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {
