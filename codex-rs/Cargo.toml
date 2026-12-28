@@ -700,6 +700,13 @@ opt-level = 3
 debug-assertions = true
 overflow-checks = true
 
+# Full journal audits recompute every row digest in development and test builds.
+# Optimize the same upstream implementation while retaining both debug checks.
+[profile.dev.package."sha2@0.10.9"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
 [profile.dev.package."sha2@0.11.3"]
 opt-level = 3
 debug-assertions = true
