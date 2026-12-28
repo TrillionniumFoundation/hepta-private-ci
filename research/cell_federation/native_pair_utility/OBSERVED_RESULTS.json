@@ -1,0 +1,257 @@
+{
+  "candidate_restoration_control_manifest_sha256": "b1aff97e7b45daad82fab3b9c46a615f27d8700b26a390702d8ce4405e23a967",
+  "candidate_restoration_controls_passed": true,
+  "candidate_restoration_inventory_unchanged": true,
+  "candidate_restoration_readbacks_byte_equivalent": true,
+  "final_source_identities": {
+    "research/cell_federation/native_pair_utility/README.md": {
+      "bytes": 7842,
+      "sha256": "fb7cedfcb90b6d187a5198a44c2240bad92cb32f5146b90f26212322039c9af3"
+    },
+    "research/cell_federation/native_pair_utility/read_native_pairs.py": {
+      "bytes": 6103,
+      "sha256": "b633b9483709848736620e5c58b5331788c93e22e85631ec10fe7e0703ed6340"
+    },
+    "tools/cell_learning/native_pair_utility.py": {
+      "bytes": 13488,
+      "sha256": "b10d556d516653a0eefee8ae305f0c1ba43c234032a5377533503ea4b0bfa902"
+    },
+    "tools/cell_learning/test_native_pair_utility.py": {
+      "bytes": 15846,
+      "sha256": "176030362ea09ee004d52e3d6f4ffccd1ca3a39f094051671dbba43d37822576"
+    }
+  },
+  "initial_control_failure_retained": "Restored-original-measurement fixture was a valid NoUpdate; adapter correctly refused candidate evidence, contradicting that control initial expected exit 0. No source change or relabelling of the failed control.",
+  "initial_control_manifest_sha256": "a7376fbba339eec40ab96feaf2eb23c8bdf0af51c6e30037e4194575bac31897",
+  "initial_control_passed": false,
+  "native_cases": [
+    {
+      "costs": [
+        {
+          "candidate": [
+            {
+              "denominator": 1,
+              "numerator": 337283000
+            },
+            {
+              "denominator": 1,
+              "numerator": 922934910
+            }
+          ],
+          "parent": [
+            {
+              "denominator": 1,
+              "numerator": 304949000
+            },
+            {
+              "denominator": 1,
+              "numerator": 1374643100
+            }
+          ]
+        }
+      ],
+      "expected_returncode": 0,
+      "label": "positive",
+      "mixture": {
+        "denominator": 48000000000,
+        "numerator": 52515062149
+      },
+      "observed_utility_sum": {
+        "denominator": 1000000000,
+        "numerator": 1041937419
+      },
+      "output_sha256": "25bbd47df1e21aac2159d960c8ba4da5e838eca28452563c8a886f9664cbbee1",
+      "passed": true,
+      "returncode": 0,
+      "source_tokens": [
+        3
+      ],
+      "status": "COMPLETED_RETROSPECTIVE_WIRING",
+      "unique_units": 1
+    },
+    {
+      "expected_returncode": 2,
+      "label": "no-update",
+      "output_sha256": "52e8e58fc39f0da1e61b8b3e689d687b467aa108b98a0fe2b622ed328afaf232",
+      "passed": true,
+      "returncode": 2,
+      "status": "REFUSED_COMPLETE_PREFIX"
+    },
+    {
+      "costs": [
+        {
+          "candidate": [
+            {
+              "denominator": 1,
+              "numerator": 306814000
+            },
+            {
+              "denominator": 1,
+              "numerator": 995105562
+            }
+          ],
+          "parent": [
+            {
+              "denominator": 1,
+              "numerator": 360054000
+            },
+            {
+              "denominator": 1,
+              "numerator": 1002985716
+            }
+          ]
+        }
+      ],
+      "expected_returncode": 0,
+      "label": "later-regression",
+      "mixture": {
+        "denominator": 720000000000,
+        "numerator": 655397281001
+      },
+      "observed_utility_sum": {
+        "denominator": 5000000000,
+        "numerator": -4969439923
+      },
+      "output_sha256": "40697098a0af1bf9082dc632cef9c5eec478b7a6cd3a35cdb4adb06c5d2e9a36",
+      "passed": true,
+      "returncode": 0,
+      "source_tokens": [
+        3
+      ],
+      "status": "COMPLETED_RETROSPECTIVE_WIRING",
+      "unique_units": 1
+    },
+    {
+      "costs": [
+        {
+          "candidate": [
+            {
+              "denominator": 1,
+              "numerator": 318458000
+            },
+            {
+              "denominator": 1,
+              "numerator": 862495982
+            }
+          ],
+          "parent": [
+            {
+              "denominator": 1,
+              "numerator": 309409000
+            },
+            {
+              "denominator": 1,
+              "numerator": 1074116097
+            }
+          ]
+        }
+      ],
+      "expected_returncode": 0,
+      "label": "alias-balanced",
+      "mixture": {
+        "denominator": 96000000000,
+        "numerator": 96175561633
+      },
+      "observed_utility_sum": {
+        "denominator": 2000000000,
+        "numerator": 40514223
+      },
+      "output_sha256": "8272aa04522510cb63efea19ce6127233620178d55526e63d33834ba75fab773",
+      "passed": true,
+      "returncode": 0,
+      "source_tokens": [
+        37
+      ],
+      "status": "COMPLETED_RETROSPECTIVE_WIRING",
+      "unique_units": 1
+    }
+  ],
+  "net_usefulness_established": false,
+  "private_addendum_archive_sha256": "6b11396e167dca1f18593cd8cd6a08e1d156427970db8e959857619f288f116d",
+  "production_activation": false,
+  "production_reward_authorized": false,
+  "prospective_registration_verified": false,
+  "refusal_controls": [
+    {
+      "expected_returncode": 2,
+      "label": "same-archive-repeat",
+      "output_sha256": "e6d03a84b249bf01f9310d21a5912fe22a32ebef52f541c99694d35c7e08aad9",
+      "passed": true,
+      "returncode": 2,
+      "status": "REFUSED_COMPLETE_PREFIX"
+    },
+    {
+      "expected_returncode": 2,
+      "label": "shared-event-outcome",
+      "output_sha256": "c5223bca03d38b2465021028f5f1d2d00e21297edf69e78c989990da5954a6ca",
+      "passed": true,
+      "returncode": 2,
+      "status": "REFUSED_COMPLETE_PREFIX"
+    },
+    {
+      "expected_returncode": 2,
+      "label": "component-alias-relabel",
+      "output_sha256": "bcb52dbda9488780a18ee443f0e8bd99294a8c06e135b3f1fbfd4c7835fb863c",
+      "passed": true,
+      "returncode": 2,
+      "status": "REFUSED_COMPLETE_PREFIX"
+    },
+    {
+      "expected_returncode": 2,
+      "label": "wrong-completion-pin",
+      "output_sha256": "5d5d97fbbecc23925534681cf80c1534920f409c5fb4a95856de0c5e85aa7dfe",
+      "passed": true,
+      "returncode": 2,
+      "status": "REFUSED_COMPLETE_PREFIX"
+    },
+    {
+      "expected_returncode": 2,
+      "label": "wrong-reader-source-pin",
+      "output_sha256": "0385b31236af9689bc6cf19d738720f8b8f55dab43e3de389c7a1522138ff697",
+      "passed": true,
+      "returncode": 2,
+      "status": "REFUSED_COMPLETE_PREFIX"
+    },
+    {
+      "expected_returncode": 2,
+      "label": "missing-original-measurement",
+      "output_sha256": "8eaccd79bddd2598da4107770414c523dbe85879cece1d83343564e96bd6a75f",
+      "passed": true,
+      "returncode": 2,
+      "status": "REFUSED_COMPLETE_PREFIX"
+    },
+    {
+      "expected_returncode": 0,
+      "label": "restored-original-measurement",
+      "output_sha256": "b311d09e0f607771d0838fc9f8dfded8c10963f3d6283fd746a549b98a6bba85",
+      "passed": false,
+      "returncode": 2,
+      "status": "REFUSED_COMPLETE_PREFIX"
+    }
+  ],
+  "schema": "hepta-native-pair-utility-observation-index-v1",
+  "scope": "Retrospective deterministic wiring, supplied synthetic features, fixed arm order",
+  "source_capture": {
+    "git_anchor": {
+      "commit": "f795391ce51885e356e36d8ee3785ef8904f7196",
+      "tree": "21c2998ecfcc68768bf67898953dd08b5acf8f14"
+    },
+    "source_files": {
+      "research/cell_federation/native_pair_utility/README.md": "60450e0eb49d18698652c592750cb9cbdecdbbb86604c7d96d6a5b01a6f0e860",
+      "research/cell_federation/native_pair_utility/read_native_pairs.py": "b633b9483709848736620e5c58b5331788c93e22e85631ec10fe7e0703ed6340",
+      "tools/cell_learning/native_pair_utility.py": "b10d556d516653a0eefee8ae305f0c1ba43c234032a5377533503ea4b0bfa902",
+      "tools/cell_learning/sequential_utility.py": "9c0999b172030505562fb9d05f81bedd511e35970d2e7f4f6fdd40ce13a9d573",
+      "tools/cell_learning/test_native_pair_utility.py": "176030362ea09ee004d52e3d6f4ffccd1ca3a39f094051671dbba43d37822576",
+      "tools/cell_learning/test_sequential_utility.py": "ca87c4046f63594ce25ff6be692b9e1af9ba6f7ecee998ab2b7b433bb4ecf36e"
+    },
+    "source_state": "working-tree-overlay"
+  },
+  "statistical_significance_established": false,
+  "tests": {
+    "failed": 0,
+    "passed": 43,
+    "raw_stderr_sha256": "84c0314262532efbde5859266f0ea614ad0459ae81e3e4da3061decd4044c345",
+    "skipped": 0
+  },
+  "training_storage_network_costs_measured": false
+}
