@@ -95,7 +95,11 @@ def main(argv: list[str]) -> int:
         mirror = Path(temporary) / "clippy.git"
         prepare_mirror(CLIPPY_URL, revision, channel, mirror, dict(os.environ))
         print(f"Dylint Clippy input: {revision} ({channel})", flush=True)
-        completed = subprocess.run(argv[1:], env=git_environment(dict(os.environ), mirror))
+        child = git_environment(dict(os.environ), mirror)
+        # Dylint builds a temporary driver outside this crate's locked workspace.
+        # Prefer packages compatible with the pinned nightly there, too.
+        child.setdefault("CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS", "fallback")
+        completed = subprocess.run(argv[1:], env=child)
         return completed.returncode
 
 
