@@ -47,6 +47,7 @@ pub use canonical::suspend_after_ndu;
 pub use canonical::validate_current_snapshot;
 
 mod cell_circuit_route;
+mod cell_composite_current;
 mod evaluated_shadow;
 mod ndu_stochastic_admission;
 mod neuron_observation;
@@ -57,6 +58,10 @@ pub use cell_circuit_route::CellCircuitBranchV1;
 pub use cell_circuit_route::CellCircuitDecisionV1;
 pub use cell_circuit_route::CellCircuitRouteErrorV1;
 pub use cell_circuit_route::CellCircuitRoutePolicyV1;
+pub use cell_composite_current::CellCompositeCurrentErrorV1;
+pub use cell_composite_current::CellCompositeLoadRequestV1;
+pub use cell_composite_current::CellCompositeReadReceiptV1;
+pub use cell_composite_current::SelectedCellCompositeV1;
 pub use evaluated_shadow::EvaluatedShadowError;
 pub use evaluated_shadow::EvaluatedShadowReceiptV1;
 pub use evaluated_shadow::EvaluatedShadowRequestV1;
