@@ -76,3 +76,25 @@ This example assumes a verified directory and ascending zero-padded filename
 order. In an application, use a private bounded stream, enforce deadlines and
 check both process exits and the complete readback receipt. Neither completion
 of a write nor an EOF by itself confirms the consumer's verdict.
+
+## Partial reads
+
+Import PackedSnapshot from snapshot.py in this directory. Run the tests
+with `PYTHONPATH=. python3 -B "$d/test_snapshot.py" -v` from the repository root.
+Pass the model directory, trusted manifest digest, approved piece width
+and SHA-256 of the local layout text (one row per pack, unsigned decimal
+lengths separated by one ASCII space and terminated by LF). The caller
+keeps the input namespace stable. Hold one snapshot for the whole request.
+
+```python
+view = PackedSnapshot(directory, manifest_digest, width, layout_digest)
+values, receipt = view.read_slice(tensor_name, first_scalar, scalar_count)
+```
+
+A snapshot requires the original inventory but only opens packs touched
+by the requested interval. Each touched frame is checked in full and
+each output array owns its memory. The byte counts are logical requests,
+excluding metadata and filesystem overhead. No cache is assumed. No check
+of the other frames or availability in the future follows from one successful
+read. Reusing the same snapshot across threads requires immutable storage.
+Separate snapshots in a test do not provide a production rollout mechanism.
