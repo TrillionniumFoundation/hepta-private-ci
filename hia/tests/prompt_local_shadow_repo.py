@@ -85,11 +85,16 @@ def frozen_sources(work, report):
         source = ROOT / manifest["files"][name]["source_path"]
         track(report, source)
         assert source.read_bytes() == files[name], "original consumer tests changed"
+    for name in ("types_bounded", "types_fixed", "types_identity", "types_digest"):
+        source = ROOT / manifest["files"][name]["source_path"]
+        track(report, source)
+        assert source.read_bytes() == files[name], "current complete type module differs from the frozen oracle"
     current_owner = ROOT / "codex-rs/hepta-prompt-optimizer/src/lib.rs"
     track(report, current_owner)
     assert current_owner.read_bytes().count(blocks["original_candidate"]) == 1
     report["original_source_authority"] = manifest
     report["original_materialized_inputs"] = materialized
+    report["current_complete_type_modules_equal_frozen"] = True
     return oracle, files["lock"]
 
 
