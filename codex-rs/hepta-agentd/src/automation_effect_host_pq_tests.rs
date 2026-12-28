@@ -529,7 +529,7 @@ async fn ordinary_dispatch_and_new_generation_recovery_keep_one_stable_operation
             fixture.now + 10
         )
         .await?,
-        AgentdAutomationEffectReconcileOutcome::Observed { .. }
+        AgentdAutomationEffectReconcileOutcome::Observed(_) | AgentdAutomationEffectReconcileOutcome::ObservedWithChain(_)
     ));
     let settled = fixture
         .owner
@@ -562,8 +562,12 @@ async fn ordinary_dispatch_and_new_generation_recovery_keep_one_stable_operation
             fixture.now + 11,
         )
         .await?;
-    let AgentdAutomationEffectReconcileOutcome::Observed { receipt, chain } = local else {
-        panic!("local terminal receipt")
+    let (receipt, chain) = match local {
+        AgentdAutomationEffectReconcileOutcome::Observed(receipt) => (receipt, None),
+        AgentdAutomationEffectReconcileOutcome::ObservedWithChain(observed) => {
+            (Box::new(observed.receipt), Some(Box::new(observed.chain)))
+        }
+        _ => panic!("local terminal receipt"),
     };
     assert_eq!(*receipt, terminal);
     assert!(chain.is_none());
@@ -792,7 +796,7 @@ async fn pon_schema4_binds_native_binary_and_original_limits_without_running_a_n
     fixture.config = valid;
     fixture.sign_config()?;
     let host = fixture.open()?;
-    assert!(matches!(host.adapter, AgentdProviderEffectAdapter::Pon(_)));
+    assert!(matches!(host.adapter, EffectProvider::Adapter(AgentdProviderEffectAdapter::Pon(_))));
     assert_eq!(
         host.authority.authentication_profile(),
         FinalUseAuthenticationProfile::MlDsa65V2

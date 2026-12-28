@@ -79,7 +79,12 @@ async fn host_provider_identity_terminal_execute_uses_store_owner_not_shared_sub
         let (host, signer, _) = open_http_effect_host(fixture, &server, &scope)?;
         let grant = signed_final_use(&intent, now_ms, &signer)?;
         let mut driver = AgentdAuthorizedEffectDriver {
-            adapter: host.adapter.clone(),
+            adapter: match &host.adapter {
+                EffectProvider::Adapter(adapter) => adapter.clone(),
+                EffectProvider::Hcsn(_) => panic!("HTTP fixture adapter"),
+            },
+            #[cfg(target_os = "linux")]
+            pq_lease: None,
             provider_scope: host.provider_scope.clone(),
             destination_id: host.destination_id.clone(),
             // Explicit legacy qualification uses no ordinary PQ owner boundary.
@@ -189,7 +194,12 @@ async fn host_provider_identity_legacy_http_queries_original_occurrence_and_reta
     let grant = signed_final_use(&intent, now_ms, &signer)?;
     let binding = intent.final_use_binding()?;
     let mut legacy = LegacyHttpDriver(AgentdAuthorizedEffectDriver {
-        adapter: host.adapter.clone(),
+        adapter: match &host.adapter {
+                EffectProvider::Adapter(adapter) => adapter.clone(),
+                EffectProvider::Hcsn(_) => panic!("HTTP fixture adapter"),
+            },
+            #[cfg(target_os = "linux")]
+            pq_lease: None,
         provider_scope: host.provider_scope.clone(),
         destination_id: host.destination_id.clone(),
         // Explicit legacy qualification uses no ordinary PQ owner boundary.
@@ -271,14 +281,14 @@ async fn host_provider_identity_legacy_http_queries_original_occurrence_and_reta
         )
         .await?;
     assert!(
-        matches!(completed, AgentdAutomationEffectReconcileOutcome::Observed { receipt, .. }
+        matches!(completed, AgentdAutomationEffectReconcileOutcome::Observed(receipt)
         if receipt.observation == Some(TaskFlowStepObservation::Indeterminate)
         && receipt.final_outcome == Some(TaskFlowReconcileOutcome::Succeeded))
     );
     // Settled facts remain readable after release/expiry; this grants no new lease.
     assert!(
         matches!(host.reconcile(&reopened, &intent.run_id, &intent.step_id, intent.attempt, now_ms + 100_000).await?,
-        AgentdAutomationEffectReconcileOutcome::Observed { receipt, .. }
+        AgentdAutomationEffectReconcileOutcome::Observed(receipt)
         if receipt.final_outcome == Some(TaskFlowReconcileOutcome::Succeeded))
     );
     let mut foreign_owner = host.clone();

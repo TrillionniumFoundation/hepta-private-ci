@@ -245,6 +245,12 @@ impl PqFinalUseGate {
                 && grant.grant.expires_at_unix_ms <= receipt.valid_until_unix_ms(),
             "PQ effect grant, authority and authenticated feed disagree"
         );
+        if matches!(self.profile, PqFeedProfile::OrdinaryV4) {
+            anyhow::ensure!(
+                self.clock.now_unix_ms()? >= grant.grant.not_before_unix_ms,
+                "PQ ordinary effect grant is not yet valid"
+            );
+        }
         Ok(PqDispatchLease {
             authority: authority.clone(),
             clock: Arc::clone(&self.clock),

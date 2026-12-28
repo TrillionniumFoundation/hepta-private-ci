@@ -292,6 +292,8 @@ impl AgentdAutomationEffectHost {
             revocation_refresh: Arc::new(Mutex::new(())),
             #[cfg(target_os = "linux")]
             pq_gate: None,
+            #[cfg(target_os = "linux")]
+            pq: None,
             #[cfg(all(test, unix))]
             retain_predispatch_fixture: false,
             adapter: super::EffectProvider::Adapter(AgentdProviderEffectAdapter::Pon(adapter)),
