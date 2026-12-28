@@ -54,6 +54,19 @@ pub(super) async fn start_with_public_config(
     tokio::task::JoinHandle<TestResult<()>>,
     FinalUseAuthorizerConfig,
 )> {
+    start_gated(root, socket_directory, agent, expected_claims, None).await
+}
+pub(super) async fn start_gated(
+    root: &Path,
+    socket_directory: &Path,
+    agent: String,
+    expected_claims: u8,
+    mut gate: Option<tokio::sync::oneshot::Receiver<()>>,
+) -> TestResult<(
+    UnixFinalUseAuthorizer,
+    tokio::task::JoinHandle<TestResult<()>>,
+    FinalUseAuthorizerConfig,
+)> {
     std::fs::create_dir(root)?;
     std::fs::set_permissions(root, std::fs::Permissions::from_mode(0o700))?;
     let socket = socket_directory.join("issuer.sock");
@@ -74,7 +87,14 @@ pub(super) async fn start_with_public_config(
     };
     let authorizer = UnixFinalUseAuthorizer::from_config(config.clone())?;
     let task = tokio::spawn(async move {
-        for nonce in 1..=expected_claims {
+        assert!(gate.is_none() || expected_claims == 4);
+        let count = expected_claims + u8::from(gate.is_some());
+        for nonce in 1..=count {
+            if nonce == 5
+                && let Some(rx) = gate.take()
+            {
+                rx.await?;
+            }
             tokio::time::timeout(Duration::from_secs(30), async {
                 let (mut stream, _) = listener.accept().await?;
                 let mut length = [0; 4];

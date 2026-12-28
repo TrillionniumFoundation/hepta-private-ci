@@ -594,6 +594,27 @@ async fn ordinary_turn_checks_retained_permission_after_each_restart() -> TestRe
     .await
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the separate pinned fixture worker and test-only disposable history"]
+async fn ordinary_turn_executes_fifth_task_after_explicit_regrant() -> TestResult<()> {
+    let mut pin = reopen::WorkerPin::with_temporary_history()?;
+    pin.inspect_after_restart = true;
+    pin.audit_revocation = true;
+    pin.fifth = true;
+    let recovered = route::Recovered::with_snapshot()?;
+    let exchange = local_task::Exchange::open()?;
+    run_routed(
+        true,
+        Some(exchange),
+        true,
+        true,
+        true,
+        Some(pin),
+        true,
+        Some(recovered),
+    )
+    .await
+}
 // Read only the disposable test agent's existing restart journal.
 // The supervisor owns all writes, including window transitions.
 fn inspect_window(agent: &fleet::AgentFixture, attempts: u64) -> TestResult<(u64, bool)> {
@@ -717,6 +738,9 @@ async fn run_routed(
     let grouped = recovered.as_ref().filter(|source| source.grouped());
     let successor = grouped.is_some();
     let audit_revocation = worker_pin.as_ref().is_some_and(|pin| pin.audit_revocation);
+    let fifth = worker_pin.as_ref().is_some_and(|p| p.fifth);
+    assert!(!fifth || audit_revocation);
+    let (permit, gate) = tokio::sync::oneshot::channel();
     let inspect_after_restart = worker_pin
         .as_ref()
         .is_some_and(|pin| pin.inspect_after_restart);
@@ -961,11 +985,12 @@ async fn run_routed(
             .as_ref()
             .map_or(effect_root.as_path(), |temp| temp.path());
         SocketAddr::from_pathname(socket_directory.join("issuer.sock"))?;
-        let (active, task, verifier) = effect::start_with_public_config(
+        let (active, task, verifier) = effect::start_gated(
             &effect_root,
             socket_directory,
             agent.agent_id.to_string(),
             expected_claims,
+            fifth.then_some(gate),
         )
         .await?;
         public_config = Some(verifier);
@@ -1619,22 +1644,22 @@ async fn run_routed(
                 eprintln!("B04_HISTORY fixture_home=true one_turn=true temporary=true");
             }
             let through_cli = worker_pin.is_some();
+            let template = reopen::RenewedRequest {
+                phase: reopen::ResponsePhase::Normal,
+                public_route,
+                successor,
+                control_socket: agent.layout.agentd_control_socket().to_path_buf(),
+                generation: plain_generation,
+                verifier: public_config.ok_or("missing verifier")?,
+                worker_pin,
+            };
             let result = pins
-                .consume(
-                    &probe,
-                    grouped.filter(|source| source.recover),
-                    reopen::RenewedRequest {
-                        phase: reopen::ResponsePhase::Normal,
-                        public_route,
-                        successor,
-                        control_socket: agent.layout.agentd_control_socket().to_path_buf(),
-                        generation: plain_generation,
-                        verifier: public_config.ok_or("missing verifier")?,
-                        worker_pin,
-                    },
-                )
+                .consume(&probe, grouped.filter(|s| s.recover), template.clone())
                 .await?;
-            remaining_issuer.ok_or("missing fourth claim")?.await??;
+            let mut completion = remaining_issuer;
+            if !fifth {
+                completion.take().ok_or("missing fourth claim")?.await??;
+            }
             assert_ne!(result.pid, restored.pid);
             assert_eq!(result.revision, 3);
             assert_eq!(result.value, first.value.raw());
@@ -1756,6 +1781,7 @@ async fn run_routed(
                     .as_ref()
                     .ok_or("expected completed turn")?
                     .clone();
+                let fourth = last.clone();
                 let original = std::fs::read(&journal)?;
                 assert!(original.len() > prefix.len() && original.starts_with(prefix));
                 source.revalidate_shared_experience(&renewed).await?;
@@ -1831,6 +1857,15 @@ async fn run_routed(
                         &[],
                         None,
                     )?;
+                    if fifth {
+                        assert!(
+                            pins.fifth(&probe, &template, denied, false)
+                                .await?
+                                .is_none()
+                        );
+                        assert!(std::fs::read(&journal)? == original);
+                        eprintln!("B04_FIFTH fresh_denied=true worker=false unchanged=true");
+                    }
                     let source = memory::CognitiveStore::open(&layout).await?;
                     renewed.revalidate_time_window(i64::try_from(owners::now_ms()? / 1_000)?)?;
                     assert!(matches!(
@@ -1908,6 +1943,122 @@ async fn run_routed(
                     eprintln!(
                         "B04_PERMISSION provider_requests=4 primary_unchanged=true deliveries=1 calls=8 frames=3 journal={route_state}"
                     );
+                    if fifth {
+                        drop(source);
+                        let mock = responses::mount_generated_sse(&provider, 1, |r| {
+                            let x = r
+                                .message_input_texts("user")
+                                .iter()
+                                .find_map(|s| {
+                                    s.split_once("square-plus-one[")?
+                                        .1
+                                        .split_once(']')?
+                                        .0
+                                        .parse::<i64>()
+                                        .ok()
+                                })
+                                .expect("synthetic fifth input");
+                            let answer = (i128::from(x).pow(2) + 1).to_string();
+                            let id = reopen::FIFTH;
+                            responses::sse(vec![
+                                responses::ev_message_item_added(id, ""),
+                                responses::ev_output_text_delta(&answer),
+                                responses::ev_assistant_message(id, &answer),
+                                responses::ev_completed(id),
+                            ])
+                        })
+                        .await;
+                        permit.send(()).map_err(|_| "inactive test issuer")?;
+                        let result5 = pins
+                            .fifth(&probe, &template, active, false)
+                            .await?
+                            .ok_or("missing fifth result")?;
+                        completion.take().ok_or("missing fifth issuer")?.await??;
+                        assert_eq!(result5.value, first.value.raw());
+                        assert_ne!(result.pid, result5.pid);
+                        let prompt = reopen::fifth_prompt(result5.value, &renewed_status.suffix);
+                        assert!(
+                            mock.single_request()
+                                .message_input_texts("user")
+                                .iter()
+                                .any(|s| s.contains(&prompt))
+                        );
+                        let done = std::fs::read(&journal)?;
+                        assert!(done.len() > original.len() && done.starts_with(&original));
+                        let saved5 = {
+                            let j = DurableInferenceControl::open(&journal, 32)?;
+                            assert!(j.native_record(STOP).is_none());
+                            let fresh = j.native_record(reopen::FIFTH).ok_or("no fifth record")?;
+                            assert_eq!(fresh.request.worker_generation, active);
+                            let out = fresh.observation.as_ref().ok_or("no fifth answer")?;
+                            assert!(
+                                out.terminal_observed
+                                    && out.succeeded()
+                                    && out.thread_id != terminal.thread_id
+                                    && out.turn_id != terminal.turn_id
+                            );
+                            assert!(
+                                out.output == (i128::from(result5.value).pow(2) + 1).to_string()
+                            );
+                            let auth = fresh.dispatch.as_ref().ok_or("no fresh final use")?;
+                            assert_eq!(auth.codex_authority_epoch, Some(9));
+                            assert_eq!(auth.codex_revocation_revision, Some(1));
+                            let w = auth
+                                .codex_authority_witness_sha256
+                                .as_ref()
+                                .ok_or("no new witness")?;
+                            assert_eq!(w.len(), 64);
+                            for (key, row) in [
+                                (FIRST, &saved),
+                                (NEXT, &second),
+                                (PLAIN, &record),
+                                (reopen::RENEWED, &fourth),
+                            ] {
+                                assert_eq!(j.native_record(key), Some(row));
+                                assert!(
+                                    row.dispatch
+                                        .as_ref()
+                                        .ok_or("prior claim")?
+                                        .codex_authority_witness_sha256
+                                        .as_ref()
+                                        .is_some_and(|old| old != w)
+                                );
+                            }
+                            fresh.clone()
+                        };
+                        eprintln!(
+                            "B04_FIFTH stock=true rebuilt=true revision=5 previous_h2=true new_claim=true computed=true"
+                        );
+                        let read = pins
+                            .fifth(&probe, &template, active, true)
+                            .await?
+                            .ok_or("missing fifth replay")?;
+                        assert_ne!(read.pid, result5.pid);
+                        assert_eq!(read.value, result5.value);
+                        assert!(std::fs::read(&journal)? == done);
+                        let reopened = DurableInferenceControl::open(&journal, 32)?;
+                        assert_eq!(reopened.native_record(reopen::FIFTH), Some(&saved5));
+                        assert!(reopened.native_record(STOP).is_none());
+                        drop(reopened);
+                        let source = memory::CognitiveStore::open(&layout).await?;
+                        source.revalidate_shared_experience(&restored).await?;
+                        assert_eq!(mock.requests().len(), 1);
+                        assert_eq!(
+                            provider
+                                .received_requests()
+                                .await
+                                .ok_or("capture disabled")?
+                                .into_iter()
+                                .filter(|r| r.url.path().ends_with("/responses"))
+                                .count(),
+                            5
+                        );
+                        assert_eq!(route.terminal_checkpoint()?, route_state);
+                        stage.check().await?;
+                        eprintln!(
+                            "B04_FIFTH terminal_reopen=true unchanged=true provider_requests=5 deliveries=1 calls=8 frames=3"
+                        );
+                    }
                 }
             }
         }

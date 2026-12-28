@@ -513,12 +513,14 @@ pub(super) enum ResponsePhase {
     DiscardAfterTerminal,
     ReadTerminal,
     ReadDispatchCopy,
+    Fifth,
+    FifthReplay,
 }
 
 // Used only by this test's own disposable caller after the worker has exited.
 const NO_CONSUMER_RECEIPT: i32 = 73;
 
-#[derive(Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct RenewedRequest {
     #[serde(default)]
@@ -533,6 +535,15 @@ pub(super) struct RenewedRequest {
 }
 
 impl RenewedRequest {
+    fn fifth(&self) -> bool {
+        matches!(
+            self.phase,
+            ResponsePhase::Fifth | ResponsePhase::FifthReplay
+        )
+    }
+    fn key(&self) -> &'static str {
+        if self.fifth() { FIFTH } else { RENEWED }
+    }
     fn journal_path(&self, probe: &Probe) -> PathBuf {
         let name = if self.phase == ResponsePhase::ReadDispatchCopy {
             "dispatch-copy.journal"
@@ -554,12 +565,54 @@ pub(super) struct RenewedResult {
 }
 
 pub(super) const RENEWED: &str = "b04-renewed";
+pub(super) const FIFTH: &str = "b04-next-regrant";
+pub(super) fn fifth_prompt(x: i64, prior: &str) -> String {
+    format!(
+        "Compute {FIFTH} square-plus-one[{x}] for source revision 5. Prior local state only.{prior}"
+    )
+}
 
 pub(super) fn renewed_prompt(value: i64, suffix: &str) -> String {
     format!("Report the fixture observation {RENEWED} read {value}.{suffix}")
 }
 
 impl ColdPins {
+    pub async fn fifth(
+        &self,
+        probe: &Probe,
+        template: &RenewedRequest,
+        generation: u64,
+        repeat: bool,
+    ) -> TestResult<Option<RenewedResult>> {
+        let mut req = template.clone();
+        assert!(req.phase == ResponsePhase::Normal && generation > req.generation);
+        req.phase = if repeat {
+            ResponsePhase::FifthReplay
+        } else {
+            ResponsePhase::Fifth
+        };
+        req.generation = generation;
+        req.public_route = false;
+        req.successor = false;
+        let pin = req.worker_pin.as_mut().ok_or("missing host")?;
+        assert!(pin.fifth && pin.audit_revocation && !pin.disposable);
+        pin.trial = None;
+        let pid = self.invoke_caller(probe, &req).await?;
+        let ok = probe.root.join(format!("renewed-{pid}.json"));
+        let denied = probe.root.join(format!("denied-{pid}"));
+        if denied.try_exists()? {
+            assert!(std::fs::read(denied)? == pid.to_be_bytes() && !ok.try_exists()? && !repeat);
+            return Ok(None);
+        }
+        let r: RenewedResult = serde_json::from_reader(File::open(ok)?.take(4096))?;
+        assert!(
+            r.pid == pid
+                && r.generation == generation
+                && r.selection == probe.selection
+                && r.revision == 5
+        );
+        Ok(Some(r))
+    }
     async fn invoke_caller(&self, probe: &Probe, request: &RenewedRequest) -> TestResult<u32> {
         let lost_receipt = request.phase == ResponsePhase::DiscardAfterTerminal;
         let entry = if request.worker_pin.is_some() {
@@ -792,10 +845,28 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
         serde_json::from_reader(std::io::stdin().lock().take(16 * 1024))?;
     let caller = AgentId::parse(&probe.consumer).map_err(|error| error.to_string())?;
     let status = super::local_task::Exchange::child_read()?;
+    if request.fifth() {
+        assert!(
+            through_cli
+                && !request.public_route
+                && !request.successor
+                && request
+                    .worker_pin
+                    .as_ref()
+                    .is_some_and(|p| p.fifth && !p.disposable && p.trial.is_none())
+        );
+    }
     let ColdUse::Observed { revision, value } = pins.rebuild(&probe).await? else {
+        if request.phase == ResponsePhase::Fifth {
+            let pid = std::process::id();
+            let mut f = File::create_new(probe.root.join(format!("denied-{pid}")))?;
+            f.write_all(&pid.to_be_bytes())?;
+            f.sync_all()?;
+            return Ok(());
+        }
         return Err("renewed source unavailable".into());
     };
-    assert_eq!(revision, 3);
+    assert_eq!(revision, if request.fifth() { 5 } else { 3 });
     let scope = probe.root.join("effect");
     assert_eq!(request.verifier.authority_state_dir, scope.join("verifier"));
     assert!(request.verifier.issuer_socket.ends_with("issuer.sock"));
@@ -809,7 +880,7 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
     assert_eq!(through_cli, request.worker_pin.is_some());
     let mut journal =
         super::DurableInferenceControl::open(&request.journal_path(&probe), /*capacity*/ 32)?;
-    if request.phase != ResponsePhase::Normal {
+    if request.phase != ResponsePhase::Normal && !request.fifth() {
         assert!(through_cli && request.public_route && request.successor);
     }
     if request.phase == ResponsePhase::ReadDispatchCopy {
@@ -818,9 +889,12 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
             .ok_or("absent pending dispatch")?;
         assert!(pending.request.worker_generation == request.generation);
         assert!(pending.dispatch.is_some() && pending.observation.is_none());
-    } else if request.phase == ResponsePhase::ReadTerminal {
+    } else if matches!(
+        request.phase,
+        ResponsePhase::ReadTerminal | ResponsePhase::FifthReplay
+    ) {
         let saved = journal
-            .native_record(RENEWED)
+            .native_record(request.key())
             .ok_or("lost durable result")?;
         assert_eq!(saved.request.worker_generation, request.generation);
         assert!(
@@ -830,7 +904,7 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
                 .is_some_and(|out| out.terminal_observed && out.succeeded())
         );
     } else {
-        assert!(journal.native_record(RENEWED).is_none());
+        assert!(journal.native_record(request.key()).is_none());
     }
     assert!(journal.native_record(super::STOP).is_none());
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000031")
@@ -855,7 +929,11 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
         replay.source_support_digest().as_str(),
         Digest32::from_array(probe.support).to_string()
     );
-    let mut prompt = renewed_prompt(value, &status.suffix);
+    let mut prompt = if request.fifth() {
+        fifth_prompt(value, &status.suffix)
+    } else {
+        renewed_prompt(value, &status.suffix)
+    };
     if request.public_route {
         assert!(through_cli);
         super::route::append(&mut prompt, request.successor);
@@ -934,13 +1012,15 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
 
 // The isolated Cargo build must have produced this exact sibling executable.
 // The environment may supply only the expected digest, never a command.
-#[derive(Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct WorkerPin {
     #[serde(default)]
     pub inspect_after_restart: bool,
     #[serde(default)]
     pub audit_revocation: bool,
+    #[serde(default)]
+    pub fifth: bool,
     #[serde(default)]
     trial: Option<Box<WorkerPin>>,
     #[serde(default)]
@@ -1016,6 +1096,7 @@ impl WorkerPin {
         let sha256 = Digest32::from_array(hasher.finalize().into()).to_string();
         assert_eq!(sha256, expected);
         let pin = Self {
+            fifth: false,
             inspect_after_restart: false,
             audit_revocation: false,
             trial: None,
@@ -1081,7 +1162,7 @@ impl WorkerPin {
             .arg(request.generation.to_string())
             .args(["--model", "gpt-5.2", "--journal"])
             .arg(&journal)
-            .args(["--request-id", RENEWED, "--maximum-in-flight", "1"])
+            .args(["--request-id", request.key(), "--maximum-in-flight", "1"])
             .args(["--timeout-ms", "20000", "--final-use-authority-config"])
             .arg(&config)
             .stdin(Stdio::piped())
@@ -1104,7 +1185,9 @@ impl WorkerPin {
         }
         self.recheck()?;
         let opened = super::DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
-        let record = opened.native_record(RENEWED).ok_or("missing host record")?;
+        let record = opened
+            .native_record(request.key())
+            .ok_or("missing host record")?;
         assert_eq!(record.request.worker_generation, request.generation);
         let saved = record.observation.as_ref().ok_or("missing host output")?;
         if request.phase == ResponsePhase::ReadDispatchCopy {
