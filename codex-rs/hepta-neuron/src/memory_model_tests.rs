@@ -331,3 +331,225 @@ fn actual_memory_port_commits_and_recovers_with_durable_independent_witness() {
         2
     );
 }
+
+#[test]
+fn memory_head_edit_rejects_changed_dimensions_or_feature_map() {
+    let source = checked(MemoryCellArtifactV1::from_bytes(&artifact_bytes()));
+    let unchanged = checked(source.head_edit_bound(&source));
+    assert_eq!(unchanged.source_weights_digest, source.digest());
+    assert_eq!(unchanged.candidate_weights_digest, source.digest());
+    assert_eq!(
+        unchanged.quantization_digest,
+        Digest32::of_bytes(MEMORY_CELL_Q12_PROFILE_V1)
+    );
+    assert_eq!(
+        unchanged.drive_profile_digest,
+        Digest32::of_bytes(MEMORY_CELL_DRIVE_PROFILE_V1)
+    );
+    assert_eq!(unchanged.raw_logit_delta_bound_q24, vec![0; 2]);
+    assert_eq!(unchanged.drive_delta_bound_q24, vec![0; 5]);
+    for (d, hidden, bits) in [(1_u16, 2_u16, 2_u16), (2, 1, 2), (2, 2, 1)] {
+        let count = (usize::from(d) + 1) * usize::from(hidden)
+            + (usize::from(hidden) + 1) * usize::from(bits);
+        let candidate = checked(MemoryCellArtifactV1::from_bytes(&encoded(
+            d,
+            hidden,
+            bits,
+            &vec![0; count],
+        )));
+        assert_eq!(
+            source.head_edit_bound(&candidate),
+            Err(MemoryCellHeadEditErrorV1::DimensionsDiffer)
+        );
+    }
+    let mut weights = source.weights.clone();
+    weights[0] += 1;
+    let candidate = checked(MemoryCellArtifactV1::from_bytes(&encoded(
+        2, 2, 2, &weights,
+    )));
+    assert_eq!(
+        source.head_edit_bound(&candidate),
+        Err(MemoryCellHeadEditErrorV1::FeatureMapChanged)
+    );
+}
+
+#[test]
+fn memory_head_edit_mixed_sign_and_bias_bounds_are_sharp() {
+    let first = [4_096, 0, 0, 4_096, 0, 0];
+    let source = checked(MemoryCellArtifactV1::from_bytes(&encoded(
+        2,
+        2,
+        2,
+        &[first.as_slice(), &[0; 6]].concat(),
+    )));
+    let candidate = checked(MemoryCellArtifactV1::from_bytes(&encoded(
+        2,
+        2,
+        2,
+        &[first.as_slice(), &[3, -5, -2, 7, 1, -3]].concat(),
+    )));
+    let bounds = checked(source.head_edit_bound(&candidate));
+    assert_eq!(bounds.source_weights_digest, source.digest());
+    assert_eq!(bounds.candidate_weights_digest, candidate.digest());
+    assert_ne!(
+        bounds.source_weights_digest,
+        bounds.candidate_weights_digest
+    );
+    assert_eq!(bounds.raw_logit_delta_bound_q24, vec![6 * Q12, 15 * Q12]);
+    assert_eq!(
+        bounds.drive_delta_bound_q24,
+        vec![6 * Q12, 15 * Q12, 0, 0, 0]
+    );
+    let before = checked(source.predict_q12(&[4_096, -4_096]));
+    let after = checked(candidate.predict_q12(&[4_096, -4_096]));
+    assert_eq!(before.logits_q24, vec![0, 0]);
+    assert_eq!(after.logits_q24, vec![6 * Q12, -15 * Q12]);
+    for (difference, bound) in after
+        .logits_q24
+        .iter()
+        .zip(&bounds.raw_logit_delta_bound_q24)
+    {
+        assert_eq!(difference.abs(), *bound);
+    }
+}
+
+#[test]
+fn memory_head_edit_bound_contains_fixed_boundary_grid() {
+    let source = checked(MemoryCellArtifactV1::from_bytes(&artifact_bytes()));
+    let mut weights = source.weights.clone();
+    weights[6..].copy_from_slice(&[i16::MAX, i16::MIN, -12_345, 22_222, 123, -321]);
+    let candidate = checked(MemoryCellArtifactV1::from_bytes(&encoded(
+        2, 2, 2, &weights,
+    )));
+    let bound = checked(source.head_edit_bound(&candidate));
+    let grid = [-4_096, -2_049, -1, 0, 1, 2_049, 4_096];
+    let mut pairs = 0;
+    for x in grid {
+        for y in grid {
+            let before = checked(source.predict_q12(&[x, y]));
+            let after = checked(candidate.predict_q12(&[x, y]));
+            for bit in 0..2 {
+                let old = before.logits_q24[bit];
+                let new = after.logits_q24[bit];
+                assert!((new - old).abs() <= bound.raw_logit_delta_bound_q24[bit]);
+                assert!(
+                    (new.clamp(-8 * Q24, 8 * Q24) - old.clamp(-8 * Q24, 8 * Q24)).abs()
+                        <= bound.drive_delta_bound_q24[bit]
+                );
+            }
+            pairs += 1;
+        }
+    }
+    assert_eq!(pairs, 49);
+}
+
+fn head_edit_actual_port(bytes: &[u8], features: &[i16]) -> NeuronModelOutputV1 {
+    let files = Files::new();
+    let artifact = checked(MemoryCellArtifactV1::from_bytes(bytes));
+    let (native, config, manifest) = configurations(&artifact);
+    let scope = JournalScope {
+        scope_digest: checked(crate::runtime_types::subject_scope_digest(&checked(
+            StableId::new("memory.subject"),
+        ))),
+        objective_digest: Digest32::of_bytes(b"memory.objective"),
+    };
+    let witness = checked(FileAnchorWitnessStore::open(
+        files.open("witness"),
+        scope,
+        native.generation,
+        /*max_records*/ 8,
+    ));
+    let owner = checked(NeuronRuntime::bootstrap(
+        files.open("journal"),
+        native,
+        scope,
+        /*max_records*/ 8,
+        config.clone(),
+        witness,
+    ));
+    let mut tick = input(1, Digest32::ZERO, [0, 0]);
+    tick.feature_vector_q24 = features
+        .iter()
+        .map(|value| i64::from(*value) * Q12)
+        .collect();
+    tick.input_feature_digest = canonical_feature_vector_digest_v1(&tick.feature_vector_q24);
+    let request = checked(owner.model_request(&tick));
+    let mut port = checked(MemoryCellModelPortV1::from_bytes(bytes, &manifest, &config));
+    checked(port.execute(&request))
+}
+
+#[test]
+fn memory_head_edit_maximum_shape_and_real_port_saturation() {
+    let first = (MAX_INPUTS + 1) * MAX_HIDDEN;
+    let total = first + (MAX_HIDDEN + 1) * MAX_BITS;
+    let mut old_weights = vec![0; total];
+    old_weights[MAX_INPUTS * MAX_HIDDEN..first].fill(Q12 as i16);
+    old_weights[first..].fill(i16::MIN);
+    let mut new_weights = old_weights.clone();
+    new_weights[first..].fill(i16::MAX);
+    let old_bytes = encoded(
+        MAX_INPUTS as u16,
+        MAX_HIDDEN as u16,
+        MAX_BITS as u16,
+        &old_weights,
+    );
+    let new_bytes = encoded(
+        MAX_INPUTS as u16,
+        MAX_HIDDEN as u16,
+        MAX_BITS as u16,
+        &new_weights,
+    );
+    assert_eq!(old_bytes.len(), MAX_MEMORY_CELL_ARTIFACT_BYTES);
+    let source = checked(MemoryCellArtifactV1::from_bytes(&old_bytes));
+    let candidate = checked(MemoryCellArtifactV1::from_bytes(&new_bytes));
+    let bound = checked(source.head_edit_bound(&candidate));
+    assert_eq!(
+        bound.raw_logit_delta_bound_q24,
+        vec![275_142_144_000; MAX_BITS]
+    );
+    assert_eq!(bound.drive_delta_bound_q24, vec![16 * Q24; MAX_BITS]);
+    let features = vec![0; MAX_INPUTS];
+    let before = checked(source.predict_q12(&features));
+    let after = checked(candidate.predict_q12(&features));
+    for bit in 0..MAX_BITS {
+        assert_eq!(
+            after.logits_q24[bit] - before.logits_q24[bit],
+            bound.raw_logit_delta_bound_q24[bit]
+        );
+    }
+    let old_port = head_edit_actual_port(&old_bytes, &features);
+    let new_port = head_edit_actual_port(&new_bytes, &features);
+    assert_eq!(old_port.drive_q24, vec![-8 * Q24; MAX_BITS]);
+    assert_eq!(new_port.drive_q24, vec![8 * Q24; MAX_BITS]);
+    assert_eq!(old_port.prediction_q24, vec![0; MAX_BITS]);
+    assert_eq!(new_port.prediction_q24, vec![0; MAX_BITS]);
+    assert_eq!(old_port.runtime_receipt.weights_digest, source.digest());
+    assert_eq!(new_port.runtime_receipt.weights_digest, candidate.digest());
+}
+
+#[test]
+fn memory_head_edit_bit_stability_needs_a_strict_margin() {
+    let artifact = |bias| {
+        checked(MemoryCellArtifactV1::from_bytes(&encoded(
+            1,
+            1,
+            1,
+            &[4_096, 0, 0, bias],
+        )))
+    };
+    let tie = artifact(0);
+    let negative = artifact(-1);
+    let bound = checked(tie.head_edit_bound(&negative));
+    assert_eq!(bound.raw_logit_delta_bound_q24, vec![Q12]);
+    assert_eq!(checked(tie.predict_q12(&[0])).value, 1);
+    assert_eq!(checked(negative.predict_q12(&[0])).value, 0);
+    for (old_bias, new_bias) in [(2, 1), (-2, -1)] {
+        let source = artifact(old_bias);
+        let candidate = artifact(new_bias);
+        let bound = checked(source.head_edit_bound(&candidate));
+        let old = checked(source.predict_q12(&[0]));
+        let new = checked(candidate.predict_q12(&[0]));
+        assert!(old.logits_q24[0].abs() > bound.raw_logit_delta_bound_q24[0]);
+        assert_eq!(old.value, new.value);
+    }
+}
