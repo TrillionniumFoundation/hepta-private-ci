@@ -1,0 +1,109 @@
+{
+  "schema": "codex.hia.objective-compile-plan-buffer-contract.v1",
+  "semantic_reference_revision": "63c4a1cfb1d61daec1148fe003751e87c4a91ca7",
+  "semantic_reference_tree": "da60658f59295809615bf4cb63e7f2f3aa141353",
+  "original_source_manifest": "hia/tests/fixtures/objective_compile_plan/manifest.json",
+  "source_bytes": 35869,
+  "source_sha256": "7564437b4381a7b031623cd9a015fbbfdd9543ebddf990b6579d84933316262b",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "original_limits": {
+    "constraints": 256,
+    "success_predicates": 128,
+    "allowed_actions_with_explicit_abstain": 128,
+    "allowed_actions_without_abstain": 127,
+    "forbidden_actions": 128,
+    "soft_preferences": 64,
+    "stable_id_utf8_bytes": 128
+  },
+  "request": {
+    "header_bytes": 64,
+    "header_words": [
+      "schema=1",
+      "constraints_count",
+      "predicates_count",
+      "allowed_count",
+      "forbidden_count",
+      "soft_count",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "group_order": [
+      "constraints",
+      "success_predicates",
+      "allowed_actions",
+      "forbidden_actions",
+      "soft_preferences"
+    ],
+    "row_bytes": [
+      280,
+      272,
+      136,
+      136,
+      136
+    ],
+    "constraint_row": [
+      "class:u64=0..3",
+      "id:fixed-id",
+      "axis:fixed-id"
+    ],
+    "predicate_row": [
+      "id:fixed-id",
+      "axis:fixed-id"
+    ],
+    "other_rows": [
+      "id:fixed-id"
+    ],
+    "fixed_id": "Little-endian u64 length 1..128, then 128 bytes; live bytes must be ASCII alphanumeric or . _ - : and every padding byte zero.",
+    "final_row": "One mandatory 136-byte fixed-id equal to the original literal abstain. The HIA preflight checks its exact bytes.",
+    "extent": "64 + 280*C + 272*P + 136*(A+F+S+1)",
+    "workspace_bytes": 0,
+    "maximum_bytes": 150216
+  },
+  "reply": {
+    "header_bytes": 128,
+    "header_words": [
+      "schema=1",
+      "constraints_count_echo",
+      "predicates_count_echo",
+      "allowed_count_echo",
+      "forbidden_count_echo",
+      "soft_count_echo",
+      "unique_forbidden_count",
+      "overlap_count",
+      "legal_action_count",
+      "insert_abstain=0|1",
+      "abstain_position",
+      "disposition=0:Compiled|1:ExplicitAbstain",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "arrays": "Five complete u64 permutations in request group order, then F keep-first-dedup bits, A lower-bound positions into the complete sorted forbidden permutation, and A overlap bits. All words are little-endian.",
+    "extent": "128 + 8*(C+P+3*A+2*F+S)",
+    "maximum_bytes": 8832,
+    "tail": "All output bytes beyond the returned extent remain untouched."
+  },
+  "returns": {
+    "invalid": 4294967295,
+    "short": 4294967294,
+    "written": "Exact reply extent",
+    "precedence": "Complete request/workspace extent, all record grammar/class/padding, exact abstain literal and its reserved capacity, then output capacity; invalid and short never write output or workspace."
+  },
+  "ordering": [
+    "constraints: class, axis, id",
+    "predicates: axis, id",
+    "allowed_actions: id",
+    "forbidden_actions: id with first stable duplicate retained",
+    "soft_preferences: dimension"
+  ],
+  "semantics": "HIA owns stable ordering, forbidden deduplication, the full ordered overlap sequence, intrinsic abstain insertion and compile disposition. The first overlap and legacy full-overlap receipt selection remain after the existing scalar-conflict call.",
+  "typed_reply_admission": "Complete permutation membership and stable adjacent order; every dedup bit; exact membership/nonmembership from the returned forbidden predecessor/successor; count/echo/reserved/disposition consistency and abstain insertion boundaries. All checks complete while original objects remain unchanged. The host does not sort, search for overlaps or compute a replacement plan.",
+  "production_scope": "Only the canonical compile plan inside compile_with_published_conflict, reached by opaque authenticated admission and authenticated durable replay. validate_source keeps its complete original order and usize input domain. Scalar feasibility, canonical digest construction, published-conflict digest comparison, authority, clocks, journals and effects remain with their existing owners.",
+  "numeric_payloads": "No bound, weight, evidence, confirmation or other payload is converted to a reduced numeric representation; all complete original objects move unchanged by admitted indices.",
+  "abi_failure": "ObjectiveError::NativeBoundary (OBJ-E010), with no Rust sorting/selection fallback and no partial object publication.",
+  "original_complete_types_and_tests_frozen": true,
+  "historical_qualification_transferred": false,
+  "whole_owner_migrated": false,
+  "productionImplementation": false
+}
