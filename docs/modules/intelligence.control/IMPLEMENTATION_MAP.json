@@ -7,8 +7,8 @@
     "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
   },
   "observedAtHead": {
-    "commit": "a90271abf462a59d198547e789a36eb7174f5aa6",
-    "tree": "68ddde81b8ac132191d8b13bb2f4ad13d11429ea"
+    "commit": "c036c97534122dbaad0fd31dcb0a90f26f813c2f",
+    "tree": "18c0b80bdce1ec4a4fdd1216026205f7c45319e2"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -955,7 +955,25 @@
       ],
       "authority": "none",
       "sourceBlob": "4ca015a9db4d5554567c97ced7a68c6c7d247a8f",
-      "sourceSemantics": "The public checkpointed_objective_run::compile_and_publish_validated_objective_run_v1 facade accepts a validated profile, borrows the opaque proof-bearing compilation result for protocol projection, then consumes it with into_parts and appends the exact admission proof with a run or conflict through the caller-supplied checkpointed RunStartJournal. It is an explicit opt-in namespace; the default objective_run publication API, conflict replay, retained-file history and Initial Root observations remain separate. Publication grants no effect, activation or release authority."
+      "sourceSemantics": "The public checkpointed_objective_run::compile_and_publish_validated_objective_run_v1 facade accepts a validated profile, borrows the opaque proof-bearing compilation result for protocol projection, then consumes it with into_parts and appends the exact admission proof with a run or conflict through the caller-supplied checkpointed RunStartJournal. It is an explicit opt-in namespace; the default objective_run publication API, conflict replay, retained-file history and Initial Root observations remain separate. Publication grants no effect, activation or release authority.",
+      "nativeNamespace": "checkpointed_objective_run"
+    },
+    {
+      "operation": "checkpointed_compile_and_publish_objective_run_v1",
+      "designOperation": "checkpointed_compile_and_publish_objective_run_v1",
+      "nativeSymbol": "compile_and_publish_objective_run_v1",
+      "sourcePath": "codex-rs/hepta-intelligence/src/checkpointed_objective_run.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_navigation_only_product_binding_not_proved",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-intelligence/src/checkpointed_objective_run_tests.rs"
+      ],
+      "authority": "none",
+      "sourceBlob": "4ca015a9db4d5554567c97ced7a68c6c7d247a8f",
+      "sourceSemantics": "The public checkpointed_objective_run::compile_and_publish_objective_run_v1 facade validates the supplied admission profile and delegates to the validated checkpointed publication function using the same envelope, context, bindings and caller-supplied RunStartJournal. It is an explicit opt-in namespace. The existing root objective publication entry point remains distinct; this mapping grants no effect, activation or release authority.",
+      "nativeNamespace": "checkpointed_objective_run"
     }
   ],
   "productCallers": [
@@ -1241,11 +1259,11 @@
     },
     {
       "path": "codex-rs/hepta-ndu",
-      "object": "0534b828e60f53e4f880886110ab28fa48dce3bd"
+      "object": "c533d2ccbed7f633c2500e71fd68f4c1ffbe1ac3"
     },
     {
       "path": "codex-rs/hepta-neuron",
-      "object": "7f25adc804f5f36ef9f232875503e3cc633084e0"
+      "object": "43c5b53d81af7ad3e0cb7fa02b6f2e9dbb28dff5"
     },
     {
       "path": "codex-rs/hepta-objective",
@@ -1253,7 +1271,7 @@
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer",
-      "object": "161d1c9a08f9ce6db17f3a2a8c9d602abccae2ed"
+      "object": "b4e63c2ba3368c7e845c705251b8be6322513d56"
     },
     {
       "path": "docs/modules/intelligence.control/TECHNICAL.md",
