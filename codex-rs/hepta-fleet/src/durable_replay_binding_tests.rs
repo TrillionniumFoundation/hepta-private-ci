@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 #[tokio::test]
 async fn original_renewal_readback_binds_the_entire_request_after_later_mutation_and_revocation()
