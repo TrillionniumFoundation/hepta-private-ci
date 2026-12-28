@@ -1,86 +1,87 @@
-//! Preserve the published current, original PQ and exact-wire catalogs.
-//!
-//! Each owner keeps its existing SQL checksums and journal fields. Missing
-//! migrations execute under its selected catalog at unused versions before
-//! the common convergence migration. Packet retention never promotes an old
-//! digest-only attempt into a typed provider recovery operation.
+//! Preserve exact published effect catalogs beside the current circuit owner.
 
+use std::collections::BTreeSet;
 use std::sync::LazyLock;
 
-use sqlx::Row;
+use sqlx::migrate::Migration;
 use sqlx::migrate::Migrator;
 
 use crate::AutomationError;
-
+use super::LEGACY_MIGRATOR;
 use super::MIGRATOR;
 use super::unavailable;
 
+static ORIGINAL_EFFECT: Migrator = sqlx::migrate!("./migrations/effect_original");
 static ORIGINAL_PQ: Migrator = sqlx::migrate!("./migrations/pq_original");
 static ORIGINAL_WIRE: Migrator = sqlx::migrate!("./migrations/wire_original");
+#[cfg(test)]
+static EFFECT_HISTORY: LazyLock<Result<Migrator, AutomationError>> = LazyLock::new(effect_history);
+static EFFECT_WITH_CURRENT: LazyLock<Result<Migrator, AutomationError>> =
+    LazyLock::new(|| complete(effect_history()?));
+static PQ_WITH_CURRENT: LazyLock<Result<Migrator, AutomationError>> = LazyLock::new(|| {
+    let effect = effect_history()?;
+    let mut migrations = effect.iter().filter(|m| m.version <= 19).cloned().collect::<Vec<_>>();
+    migrations.extend(ORIGINAL_PQ.iter().cloned());
+    for (source, destination) in [(21, 23), (22, 24), (23, 25), (24, 26), (25, 27)] {
+        migrations.push(relocate(&effect, source, destination)?);
+    }
+    migrations.extend(effect.iter().filter(|m| (29..=33).contains(&m.version)).cloned());
+    complete(checked(migrations)?)
+});
+static WIRE_WITH_CURRENT: LazyLock<Result<Migrator, AutomationError>> = LazyLock::new(|| {
+    let effect = effect_history()?;
+    let mut migrations = effect.iter().filter(|m| m.version <= 25).cloned().collect::<Vec<_>>();
+    migrations.extend(ORIGINAL_WIRE.iter().cloned());
+    for source in 26..=30 {
+        migrations.push(relocate(&effect, source, source + 2)?);
+    }
+    migrations.push(relocate(&effect, 33, 33)?);
+    complete(checked(migrations)?)
+});
 
-static ORIGINAL_PQ_WITH_CURRENT: LazyLock<Result<Migrator, AutomationError>> =
-    LazyLock::new(|| {
-        let mut migrations = MIGRATOR
-            .iter()
-            .filter(|migration| migration.version <= 19)
-            .cloned()
-            .collect::<Vec<_>>();
-        migrations.extend(ORIGINAL_PQ.iter().cloned());
-        // These versions did not exist in the original PQ catalog. Clone the exact
-        // SQL/checksum and change only the unapplied catalog version.
-        for (current, original_pq) in [(21, 23), (22, 24), (23, 25), (24, 26), (25, 27)] {
-            let mut migration = MIGRATOR
-                .iter()
-                .find(|migration| migration.version == current)
-                .ok_or(AutomationError::Corrupt)?
-                .clone();
-            migration.version = original_pq;
-            migrations.push(migration);
-        }
-        migrations.extend(
-            MIGRATOR
-                .iter()
-                .filter(|migration| matches!(migration.version, 29..=33))
-                .cloned(),
-        );
-        migrations.sort_by_key(|migration| migration.version);
-        Ok(Migrator::with_migrations(migrations))
-    });
+fn relocate(migrator: &Migrator, source: i64, destination: i64) -> Result<Migration, AutomationError> {
+    let mut migration = migrator.iter().find(|m| m.version == source)
+        .ok_or(AutomationError::Corrupt)?.clone();
+    migration.version = destination;
+    Ok(migration)
+}
 
-static ORIGINAL_WIRE_WITH_CURRENT: LazyLock<Result<Migrator, AutomationError>> =
-    LazyLock::new(|| {
-        let mut migrations = MIGRATOR
-            .iter()
-            .filter(|migration| migration.version <= 25)
-            .cloned()
-            .collect::<Vec<_>>();
-        migrations.extend(ORIGINAL_WIRE.iter().cloned());
-        // Original wire owners already published versions 26 and 27. Their
-        // missing current provider migrations execute at unused versions 28..32.
-        // No SQL bytes or checksum of either published history is changed.
-        for current in 26..=30 {
-            let mut migration = MIGRATOR
-                .iter()
-                .find(|migration| migration.version == current)
-                .ok_or(AutomationError::Corrupt)?
-                .clone();
-            migration.version = current + 2;
-            migrations.push(migration);
-        }
-        migrations.push(
-            MIGRATOR
-                .iter()
-                .find(|migration| migration.version == 33)
-                .ok_or(AutomationError::Corrupt)?
-                .clone(),
-        );
-        migrations.sort_by_key(|migration| migration.version);
-        Ok(Migrator::with_migrations(migrations))
-    });
+fn checked(mut migrations: Vec<Migration>) -> Result<Migrator, AutomationError> {
+    migrations.sort_by_key(|m| m.version);
+    if migrations.windows(2).any(|pair| pair[0].version >= pair[1].version) {
+        return Err(AutomationError::Corrupt);
+    }
+    Ok(Migrator::with_migrations(migrations))
+}
+
+/// Reuse shared SQL by checksum and keep the three original circuit/listing
+/// versions, whose current namesakes have different published histories.
+fn effect_history() -> Result<Migrator, AutomationError> {
+    let mut migrations = MIGRATOR.iter().filter(|m| m.version <= 22).cloned().collect::<Vec<_>>();
+    migrations.push(relocate(&LEGACY_MIGRATOR, 24, 23)?);
+    migrations.push(relocate(&MIGRATOR, 29, 24)?);
+    migrations.push(relocate(&MIGRATOR, 30, 25)?);
+    migrations.extend(ORIGINAL_EFFECT.iter().cloned());
+    checked(migrations)
+}
+
+fn complete(history: Migrator) -> Result<Migrator, AutomationError> {
+    let mut migrations = history.iter().cloned().collect::<Vec<_>>();
+    // Historical catalogs already own the original bounded-circuit table.
+    // Add the current delivery owner and cursor, then transfer every old ACK
+    // column using the existing exact legacy conversion.
+    for (source, destination) in [(25, 34), (26, 35), (27, 36), (28, 37)] {
+        migrations.push(relocate(&MIGRATOR, source, destination)?);
+    }
+    migrations.push(relocate(&LEGACY_MIGRATOR, 31, 38)?);
+    migrations.push(relocate(&MIGRATOR, 39, 39)?);
+    checked(migrations)
+}
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum Catalog {
     Current,
+    OriginalEffect,
     OriginalPq,
     OriginalWire,
 }
@@ -89,130 +90,126 @@ impl Catalog {
     pub(super) fn migrator(self) -> Result<&'static Migrator, AutomationError> {
         match self {
             Self::Current => Ok(&MIGRATOR),
-            Self::OriginalPq => ORIGINAL_PQ_WITH_CURRENT.as_ref().map_err(Clone::clone),
-            Self::OriginalWire => ORIGINAL_WIRE_WITH_CURRENT.as_ref().map_err(Clone::clone),
-        }
-    }
-
-    pub(super) fn supports_schema(self, schema: i64) -> bool {
-        match self {
-            Self::Current => matches!(schema, 1..=16 | 19 | 20 | 22 | 23 | 25 | 30 | 33),
-            Self::OriginalPq => matches!(schema, 1..=16 | 19 | 20 | 21 | 22 | 30 | 33),
-            Self::OriginalWire => matches!(schema, 1..=16 | 19 | 20 | 22 | 23 | 25 | 27 | 33),
+            Self::OriginalEffect => EFFECT_WITH_CURRENT.as_ref().map_err(Clone::clone),
+            Self::OriginalPq => PQ_WITH_CURRENT.as_ref().map_err(Clone::clone),
+            Self::OriginalWire => WIRE_WITH_CURRENT.as_ref().map_err(Clone::clone),
         }
     }
 }
 
-pub(super) async fn catalog(
-    connection: &mut sqlx::SqliteConnection,
-) -> Result<Catalog, AutomationError> {
-    let exists: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='_sqlx_migrations'",
-    )
-    .fetch_one(&mut *connection)
-    .await
-    .map_err(unavailable)?;
-    if exists == 0 {
-        return Ok(Catalog::Current);
+type JournalRow = (i64, Vec<u8>, bool);
+
+async fn rows(connection: &mut sqlx::SqliteConnection) -> Result<Vec<JournalRow>, AutomationError> {
+    let exists: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM main.sqlite_schema WHERE type='table' AND name='_sqlx_migrations')",
+    ).fetch_one(&mut *connection).await.map_err(unavailable)?;
+    if !exists {
+        return Ok(Vec::new());
     }
-    let row = sqlx::query("SELECT checksum, success FROM _sqlx_migrations WHERE version=20")
-        .fetch_optional(&mut *connection)
-        .await
-        .map_err(unavailable)?;
-    if let Some(row) = row {
-        let checksum: Vec<u8> = row.try_get("checksum").map_err(unavailable)?;
-        let success: bool = row.try_get("success").map_err(unavailable)?;
-        if !success {
-            return Err(AutomationError::Corrupt);
-        }
-        let original = ORIGINAL_PQ
-            .iter()
-            .find(|migration| migration.version == 20)
-            .ok_or(AutomationError::Corrupt)?;
-        if checksum.as_slice() == original.checksum.as_ref() {
-            return Ok(Catalog::OriginalPq);
-        }
+    let rows: Vec<JournalRow> = sqlx::query_as(
+        "SELECT version, checksum, success FROM _sqlx_migrations ORDER BY version LIMIT 65",
+    ).fetch_all(connection).await.map_err(unavailable)?;
+    if rows.len() > 64 || rows.iter().any(|(_, _, success)| !success) {
+        return Err(AutomationError::Corrupt);
     }
-    let wire_rows = sqlx::query(
-        "SELECT version, checksum, success FROM _sqlx_migrations WHERE version IN (23,26,27)",
-    )
-    .fetch_all(&mut *connection)
-    .await
-    .map_err(unavailable)?;
-    for row in wire_rows {
-        let version: i64 = row.try_get("version").map_err(unavailable)?;
-        let checksum: Vec<u8> = row.try_get("checksum").map_err(unavailable)?;
-        let success: bool = row.try_get("success").map_err(unavailable)?;
-        if !success {
-            return Err(AutomationError::Corrupt);
-        }
-        let original_version = if version == 23 { 26 } else { version };
-        if ORIGINAL_WIRE.iter().any(|migration| {
-            migration.version == original_version
-                && migration.checksum.as_ref() == checksum.as_slice()
-        }) {
-            return Ok(Catalog::OriginalWire);
-        }
+    Ok(rows)
+}
+
+fn contains_exact(rows: &[JournalRow], catalog: &Migrator, version: i64) -> bool {
+    rows.iter().any(|(applied, checksum, success)| {
+        *success && *applied == version && catalog.iter().any(|migration| {
+            migration.version == version && migration.checksum.as_ref() == checksum.as_slice()
+        })
+    })
+}
+
+/// A shared prefix has no provenance bit. Preserve the current reconciliation
+/// for it. A divergent published checksum selects an original extension, whose
+/// entire journal is validated before a migration or relocation is written.
+pub(super) async fn catalog(connection: &mut sqlx::SqliteConnection) -> Result<Catalog, AutomationError> {
+    let rows = rows(connection).await?;
+    if contains_exact(&rows, &ORIGINAL_PQ, 20) {
+        return Ok(Catalog::OriginalPq);
     }
-    // Validate every version, checksum, dirty entry and occupied relocation
-    // target against the selected catalog before any pending SQL is executed.
+    if [26, 27].into_iter().any(|version| contains_exact(&rows, &ORIGINAL_WIRE, version)) {
+        return Ok(Catalog::OriginalWire);
+    }
+    if (26..=33).any(|version| contains_exact(&rows, &ORIGINAL_EFFECT, version)) {
+        return Ok(Catalog::OriginalEffect);
+    }
     Ok(Catalog::Current)
 }
 
-/// Recognize only the two intermediate schemas actually emitted by the
-/// current catalog's original effect migrations. A schema number alone is
-/// insufficient: retain and verify the complete committed prefix, including
-/// every original checksum, success flag and absence of any later entry.
-pub(super) async fn supports_committed_current_effect_prefix(
+pub(super) async fn reconcile_historical(
     connection: &mut sqlx::SqliteConnection,
     catalog: Catalog,
     schema: i64,
-) -> Result<bool, AutomationError> {
-    let last_version = match (catalog, schema) {
-        (Catalog::Current, 26) => 26,
-        (Catalog::Current, 21) => 27,
-        _ => return Ok(false),
-    };
-    let has_journal: bool = sqlx::query_scalar(
-        "SELECT EXISTS(SELECT 1 FROM main.sqlite_schema
-                       WHERE type = 'table' AND name = '_sqlx_migrations')",
-    )
-    .fetch_one(&mut *connection)
-    .await
-    .map_err(unavailable)?;
-    if !has_journal {
-        return Ok(false);
-    }
-    let expected = MIGRATOR
-        .iter()
-        .filter(|migration| migration.version <= last_version)
-        .collect::<Vec<_>>();
-    if expected.last().map(|migration| migration.version) != Some(last_version) {
+) -> Result<Migrator, AutomationError> {
+    let migrator = catalog.migrator()?;
+    let rows = rows(connection).await?;
+    if rows.is_empty() || rows.len() > migrator.iter().count()
+        || !matches!(schema, 1..=16 | 19 | 20 | 21 | 22 | 23 | 25 | 26 | 27 | 28 | 30 | 31 | 33 | 39)
+        || (schema == 39 && !contains_exact(&rows, migrator, 39)) {
         return Err(AutomationError::Corrupt);
     }
-    let limit = i64::try_from(expected.len() + 1).map_err(|_| AutomationError::Corrupt)?;
-    let rows = sqlx::query(
-        "SELECT version, checksum, success FROM _sqlx_migrations ORDER BY version LIMIT ?",
-    )
-    .bind(limit)
-    .fetch_all(&mut *connection)
-    .await
-    .map_err(unavailable)?;
-    if rows.len() != expected.len() {
-        return Ok(false);
+    // Newly accepted historical metadata values require the SQL that actually
+    // published them. A bare metadata edit cannot authorize another catalog.
+    let metadata_sql: Option<&[i64]> = match (catalog, schema) {
+        (Catalog::OriginalEffect, 21) => Some(&[27]),
+        (Catalog::OriginalPq, 21) => Some(&[21]),
+        (Catalog::OriginalWire, 21) => Some(&[29]),
+        (Catalog::OriginalEffect, 26) => Some(&[26]),
+        (Catalog::OriginalPq, 26) => Some(&[]),
+        (Catalog::OriginalWire, 26) => Some(&[28]),
+        (Catalog::OriginalEffect | Catalog::OriginalPq, 27) => Some(&[32]),
+        (Catalog::OriginalWire, 27) => Some(&[27]),
+        (Catalog::OriginalPq, 28) => Some(&[28, 37]),
+        (Catalog::OriginalEffect | Catalog::OriginalWire, 28) => Some(&[37]),
+        (Catalog::OriginalEffect | Catalog::OriginalPq, 30) => Some(&[30]),
+        (Catalog::OriginalWire, 30) => Some(&[32]),
+        (_, 31) => Some(&[38]),
+        (_, 33) => Some(&[33]),
+        (_, 39) => Some(&[39]),
+        _ => None,
+    };
+    if metadata_sql.is_some_and(|versions| {
+        !versions.iter().any(|version| contains_exact(&rows, migrator, *version))
+    }) {
+        return Err(AutomationError::Corrupt);
     }
-    for (row, migration) in rows.iter().zip(expected) {
-        let version: i64 = row.try_get("version").map_err(unavailable)?;
-        let checksum: Vec<u8> = row.try_get("checksum").map_err(unavailable)?;
-        let success: bool = row.try_get("success").map_err(unavailable)?;
-        if version != migration.version
-            || checksum.as_slice() != migration.checksum.as_ref()
-            || !success
-        {
-            return Ok(false);
-        }
+    let mut destinations = BTreeSet::new();
+    let mut remaps = Vec::new();
+    for (version, checksum, success) in rows {
+        if !success { return Err(AutomationError::Corrupt); }
+        let exact = |target| migrator.iter().any(|migration| {
+            migration.version == target && migration.checksum.as_ref() == checksum.as_slice()
+        });
+        let relocated = if exact(version) { version } else {
+            match version {
+                4 if exact(17) => 17,
+                5 if exact(18) => 18,
+                20 if catalog != Catalog::OriginalPq && exact(21) => 21,
+                23 if catalog == Catalog::OriginalWire && exact(26) => 26,
+                _ => return Err(AutomationError::Corrupt),
+            }
+        };
+        if !destinations.insert(relocated) { return Err(AutomationError::Corrupt); }
+        if relocated != version { remaps.push((version, relocated, checksum)); }
     }
-    Ok(true)
+    remaps.sort_by(|left, right| right.0.cmp(&left.0));
+    for (version, relocated, checksum) in remaps {
+        let changed = sqlx::query(
+            "UPDATE _sqlx_migrations SET version=? WHERE version=? AND checksum=? AND success=1",
+        ).bind(relocated).bind(version).bind(checksum)
+            .execute(&mut *connection).await.map_err(unavailable)?;
+        if changed.rows_affected() != 1 { return Err(AutomationError::Corrupt); }
+    }
+    Ok(Migrator::with_migrations(migrator.iter().cloned().collect()))
+}
+
+#[cfg(test)]
+pub(super) fn original_effect_migrator() -> Result<&'static Migrator, AutomationError> {
+    EFFECT_HISTORY.as_ref().map_err(Clone::clone)
 }
 
 #[cfg(test)]

@@ -404,7 +404,7 @@ pub(crate) async fn verify_provider_receipts(
     // Verify the exact published writer guards, including the closed legacy
     // profile. Bazel already includes every migration as compile_data.
     let mut guards = vec![include_str!(
-        "../migrations/0029_effect_recovery_profile_guards.sql"
+        "../migrations/effect_original/0029_effect_recovery_profile_guards.sql"
     )];
     if original_pq {
         guards.push(include_str!(

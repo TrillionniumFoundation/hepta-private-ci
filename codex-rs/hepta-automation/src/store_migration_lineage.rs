@@ -24,6 +24,15 @@ pub(super) async fn reconcile(
     {
         return Err(AutomationError::Corrupt);
     }
+    let catalog = super::migration_profiles::catalog(connection).await?;
+    if catalog != super::migration_profiles::Catalog::Current {
+        return super::migration_profiles::reconcile_historical(
+            connection,
+            catalog,
+            schema.ok_or(AutomationError::Corrupt)?,
+        )
+        .await;
+    }
     let exists: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = '_sqlx_migrations'",
     )
@@ -75,9 +84,24 @@ pub(super) async fn reconcile(
             })
             .collect(),
     );
+    // These values belong to divergent historical catalogs. A metadata value
+    // alone cannot select them, and current v21 is emitted only by exact v35.
+    if schema.is_some_and(|version| matches!(version, 27 | 30 | 33))
+        || (schema == Some(21)
+            && !rows.iter().any(|(version, checksum, success)| {
+                *version == 35
+                    && *success
+                    && migrator.iter().any(|migration| {
+                        migration.version == 35
+                            && migration.checksum.as_ref() == checksum.as_slice()
+                    })
+            }))
+    {
+        return Err(AutomationError::Corrupt);
+    }
     // These metadata values are emitted only by the retained current SQL. A
     // bare metadata row cannot select an expanded historical schema interval.
-    if let Some(version @ (24 | 26 | 28 | 31)) = schema
+    if let Some(version @ (24 | 26 | 28 | 31 | 39)) = schema
         && !rows.iter().any(|(applied, checksum, success)| {
             *applied == version
                 && *success

@@ -214,6 +214,68 @@ struct EventCanonical<'a> {
 }
 
 impl AutomationStore {
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) async fn validate_effect_dispatch_step_tx(
+        &self,
+        tx: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
+        run: &TaskFlowRun,
+        step_id: &str,
+        attempt: u32,
+        fence: &TaskFlowFence,
+        intent_digest: &Sha256Digest,
+        payload_digest: &Sha256Digest,
+        previous_absence: Option<(u32, &Sha256Digest)>,
+        now_ms: u64,
+    ) -> Result<(), TaskFlowError> {
+        validate_fence(self, fence)?;
+        if run.state != crate::TaskFlowRunState::Running || run.cancel_requested {
+            return Err(TaskFlowError::Conflict(
+                "a new effect dispatch requires an active TaskFlow run".to_string(),
+            ));
+        }
+        check_active_run_fence(run, fence, now_ms)?;
+        let definition = load_definition(tx, self, run).await?;
+        validate_step_node(&definition, step_id)?;
+        let events = load_step_events(tx, self, &run.run_id, step_id, attempt).await?;
+        let current = reconstruct_step(
+            self.taskflow_owner_agent_id(),
+            &run.run_id,
+            step_id,
+            attempt,
+            &events,
+        )?;
+        check_step_fence(&current.fence, fence)?;
+        if current.state != TaskFlowStepState::Claimed
+            || current.intent_digest != *intent_digest
+            || current.payload_digest != *payload_digest
+        {
+            return Err(TaskFlowError::Conflict(
+                "effect dispatch requires its exact claimed step".to_string(),
+            ));
+        }
+        if let Some((previous_attempt, proof)) = previous_absence {
+            let events = load_step_events(tx, self, &run.run_id, step_id, previous_attempt).await?;
+            let previous = reconstruct_step(
+                self.taskflow_owner_agent_id(),
+                &run.run_id,
+                step_id,
+                previous_attempt,
+                &events,
+            )?;
+            if previous.state != TaskFlowStepState::Reconciled
+                || previous.final_outcome != Some(TaskFlowReconcileOutcome::Cancelled)
+                || previous.receipt_digest.as_ref() != Some(proof)
+                || fence.generation <= previous.fence.generation
+                || fence.owner_epoch < previous.fence.owner_epoch
+            {
+                return Err(TaskFlowError::Conflict(
+                    "effect absence must be settled before a newly fenced attempt".to_string(),
+                ));
+            }
+        }
+        Ok(())
+    }
+
     /// Prepare one immutable step intent.  The prepared row is the durable
     /// outbox item; no provider or scheduler is called.
     pub async fn prepare_taskflow_step(

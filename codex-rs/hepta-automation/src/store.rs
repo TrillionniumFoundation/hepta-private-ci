@@ -26,6 +26,8 @@ use crate::taskflow::verify_taskflow_store;
 
 #[path = "store_migration_lineage.rs"]
 mod lineage;
+#[path = "store_migration_profiles.rs"]
+mod migration_profiles;
 #[path = "store_listing.rs"]
 mod listing;
 
@@ -43,6 +45,41 @@ pub struct AutomationStore {
 }
 
 impl AutomationStore {
+    #[cfg(test)]
+    pub(crate) async fn open_current_v25_fixture(layout: &HeptaAgentLayout) -> Self {
+        let root = layout.automation_root().to_path_buf();
+        create_private_directory(&root).expect("private original owner root");
+        let path = root.join(AUTOMATION_DB_FILENAME);
+        let pool = SqliteConfig::from_sqlite_home(
+            AbsolutePathBuf::try_from(root).expect("original owner root"),
+        )
+        .open_durable_evidence_pool(&path)
+        .await
+        .expect("original v25 database");
+        migration_profiles::original_effect_migrator().expect("original effect catalog")
+            .run_to(/*version*/ 25, &pool)
+            .await
+            .expect("actual current v25 catalog");
+        let owner_agent_id = layout.agent_id().clone();
+        sqlx::query(
+            "INSERT INTO automation_meta (singleton,schema_version,owner_agent_id) VALUES (1,25,?)",
+        )
+        .bind(owner_agent_id.as_str())
+        .execute(&pool)
+        .await
+        .expect("original owner metadata");
+        let timer_epoch = sqlx::query_scalar("SELECT writer_epoch FROM automation_timer_lifecycle")
+            .fetch_one(&pool)
+            .await
+            .expect("original timer epoch");
+        Self {
+            pool,
+            owner_agent_id,
+            path,
+            timer_epoch,
+        }
+    }
+
     pub async fn open(layout: &HeptaAgentLayout) -> Result<Self, AutomationError> {
         Self::open_root(
             layout.automation_root().to_path_buf(),
@@ -1266,6 +1303,9 @@ async fn verify_store(pool: &SqlitePool, owner_agent_id: &AgentId) -> Result<(),
     verify_taskflow_store(pool, owner_agent_id)
         .await
         .map_err(map_taskflow_verify_error)?;
+    crate::effect_dispatch_provider_receipt::verify_provider_receipts(pool, owner_agent_id.as_str())
+        .await
+        .map_err(map_taskflow_verify_error)?;
     crate::circuit_v2::verify_circuit_v2_store(pool, owner_agent_id)
         .await
         .map_err(map_taskflow_verify_error)?;
@@ -1429,3 +1469,15 @@ mod open;
 #[cfg(test)]
 #[path = "owner_preflight_tests.rs"]
 mod owner_preflight_tests;
+
+pub(crate) async fn original_pq_catalog(
+    connection: &mut sqlx::SqliteConnection,
+) -> Result<bool, TaskFlowError> {
+    migration_profiles::catalog(connection)
+        .await
+        .map(|catalog| catalog == migration_profiles::Catalog::OriginalPq)
+        .map_err(|error| match error {
+            AutomationError::Unavailable => TaskFlowError::Unavailable,
+            _ => TaskFlowError::Corrupt("effect migration catalog".to_string()),
+        })
+}

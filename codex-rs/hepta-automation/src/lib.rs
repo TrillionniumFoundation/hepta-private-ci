@@ -39,7 +39,9 @@ mod circuit_store;
 mod circuit_task_readback;
 mod circuit_v2;
 mod dispatch_recovery;
+mod effect_dispatch_identity;
 mod effect_dispatch_ledger;
+mod effect_dispatch_provider_receipt;
 mod effect_dispatch_wire;
 mod effect_projection;
 mod hcsn_job;
@@ -270,7 +272,7 @@ pub use taskflow_step::TaskFlowStepState;
 pub use timer_lifecycle::TimerDrainStatus;
 pub use timer_lifecycle::TimerPhase;
 
-pub const AUTOMATION_SCHEMA_VERSION: u32 = 31;
+pub const AUTOMATION_SCHEMA_VERSION: u32 = 39;
 
 pub use circuit_admission::CircuitComputationAdmissionV2;
 pub use circuit_admission::CircuitComputationClaimV2;
