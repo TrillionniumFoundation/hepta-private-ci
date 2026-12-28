@@ -159,10 +159,10 @@ impl EnvironmentManager {
         exec_server_url: Option<String>,
         local_runtime_paths: Option<ExecServerRuntimePaths>,
     ) -> Self {
-        let provider = DefaultEnvironmentProvider::new(exec_server_url);
-        match Self::from_snapshot(
-            provider.snapshot_inner(),
+        match Self::create_for_tests_with_http_client_factory(
+            exec_server_url,
             local_runtime_paths,
+            /*include_local*/ false,
             // Test-only construction has no application config from which to resolve proxy policy.
             HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
         ) {
@@ -252,17 +252,29 @@ impl EnvironmentManager {
         exec_server_url: Option<String>,
         local_runtime_paths: ExecServerRuntimePaths,
     ) -> Self {
-        let mut snapshot = DefaultEnvironmentProvider::new(exec_server_url).snapshot_inner();
-        snapshot.include_local = true;
-        match Self::from_snapshot(
-            snapshot,
+        match Self::create_for_tests_with_http_client_factory(
+            exec_server_url,
             Some(local_runtime_paths),
+            /*include_local*/ true,
             // Test-only construction has no application config from which to resolve proxy policy.
             HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
         ) {
             Ok(manager) => manager,
             Err(err) => panic!("test provider with local should create valid environments: {err}"),
         }
+    }
+
+    /// Builds a test manager using the caller's effective outbound HTTP policy.
+    /// `include_local` adds local selection without replacing the provider default.
+    pub fn create_for_tests_with_http_client_factory(
+        exec_server_url: Option<String>,
+        local_runtime_paths: Option<ExecServerRuntimePaths>,
+        include_local: bool,
+        http_client_factory: HttpClientFactory,
+    ) -> Result<Self, ExecServerError> {
+        let mut snapshot = DefaultEnvironmentProvider::new(exec_server_url).snapshot_inner();
+        snapshot.include_local |= include_local;
+        Self::from_snapshot(snapshot, local_runtime_paths, http_client_factory)
     }
 
     pub(crate) fn from_snapshot(

@@ -778,19 +778,14 @@ impl TestCodexBuilder {
             crate::test_binary_helper_exe()?,
             codex_linux_sandbox_exe,
         )?;
-        let environment_manager = Arc::new(if include_local_environment {
-            codex_exec_server::EnvironmentManager::create_for_tests_with_local(
-                exec_server_url,
-                local_runtime_paths,
-            )
-            .await
-        } else {
-            codex_exec_server::EnvironmentManager::create_for_tests(
+        let environment_manager = Arc::new(
+            codex_exec_server::EnvironmentManager::create_for_tests_with_http_client_factory(
                 exec_server_url,
                 Some(local_runtime_paths),
-            )
-            .await
-        });
+                include_local_environment,
+                config.http_client_factory(),
+            )?,
+        );
         let file_system = test_env.environment().get_filesystem();
         let mut workspace_setups = vec![];
         swap(&mut self.workspace_setups, &mut workspace_setups);
