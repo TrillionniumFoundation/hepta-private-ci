@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.ndu.linear-work-baseline.proof-reconciliation.v1",
+  "before": {
+    "bytes": 5176,
+    "sha256": "5108e5eff4817bd014634a6eb7ebef97a120105da2692912644ac48e69b7ec8f",
+    "lines": 94,
+    "blob": "eb73bc469975710ae8f2ebd189f002c2e03d302f"
+  },
+  "peer": {
+    "blob": "8fb7e26bb8a44a37637da894648156659a5c1281",
+    "bytes": 5501,
+    "sha256": "9b071e718eb20906f7fb32d368caa8e2e7db03fb8eab188b2401517f3f752797"
+  },
+  "changes": [
+    {
+      "section": 2,
+      "before": "作为特例，若每个过程按累计工作量具有独立指数阈值，\n\\(C_i\\sim\\operatorname{Exp}(\\mu_i)\\)，则未完成时适应分配 \\(w_i\\) 对应完成强度 \\(\\mu_iw_i\\)。\n因此单纯引入多个线性完成强度和连续组合权重，尚不足以产生全部完成时间上的调度优势。",
+      "after": "作为特例，若 \\(C_i\\sim\\operatorname{Exp}(\\mu_i)\\) 是独立指数工作阈值，\n分配 \\(w_i\\) 对实际公开过滤可预测，且在该过滤下每个未完成过程的剩余工作\n\\(C_i-A_i(t)\\) 仍具有参数 \\(\\mu_i\\) 的指数条件 law，则日历时间完成强度为 \\(\\mu_iw_i(t)\\)。\n例如，控制器只观察完成事件，其他公开内容和外生信号不额外泄露未完成工作阈值的构造可满足此前件。\n独立指数阈值本身不够：已完成内容若揭示另一个过程的确切剩余工作，强度断言就不再成立。\n主等式 \\(\\tau=\\sum_i C_i\\) 不需要指数或过滤前件，仍逐世界成立。\n因此单纯引入多个线性完成强度和连续组合权重，尚不足以产生全部完成时间上的调度优势。",
+      "reason": "Independent exponential thresholds can be revealed by correlated completed-output marks; intensity needs conditional residual-law and predictability assumptions."
+    },
+    {
+      "section": 3,
+      "before": "固定共同 horizon 上的仿射递归效用，在共同的外生 driver、折扣及终端回报下也相同：\n其条件表示只依赖这些共同量，改变观察过滤不能制造新的物理回报。",
+      "after": "固定共同 horizon、共同初始信息下，考虑同一外生的 \\(y\\)-仿射 driver\n\\(f(t,u)=a_tu+b_t\\)。若同一 \\(a,b\\) 对两种比较过滤都适应、终端回报 \\(G\\) 相同，\n且可积性使线性表示成立，则初始递归效用同为\n\\[\nU_0=\\mathbb E\\!\\left[e^{\\int_0^T a_sds}G+\n\\int_0^T e^{\\int_0^t a_sds}b_tdt\\ \\middle|\\ {\\cal F}_0\\right].\n\\]\n若系数取了不同的条件投影、由调度控制或初始信息已不同，就不满足这一比较前件。\n此处不凭“仿射”一词自动覆盖具有不同测度变换的 \\(Z\\)-仿射 driver。",
+      "reason": "Specify common initial information and a common adapted y-affine representation; exclude unequal projections or unstated Z measure changes."
+    }
+  ],
+  "core_pathwise_conservation_proof_unchanged": true,
+  "new_mathematical_entries": 0,
+  "H_calls": 0,
+  "Rust_calls": 0,
+  "after": {
+    "blob": "3431db4793e32e102d251111f2806b7f6b35dce5",
+    "bytes": 6014,
+    "sha256": "27625fe71472370c839569ca5dea4a42d151fe3c63c0620e42d6646b4212a554",
+    "lines": 104,
+    "full_equal": true
+  },
+  "review_disposition": "Original peer identified an intensity filtration gap and requested an explicit affine comparison scope. The current source applies both corrections; pathwise work conservation is unchanged."
+}
