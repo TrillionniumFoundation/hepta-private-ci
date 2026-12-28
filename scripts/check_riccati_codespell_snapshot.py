@@ -14,14 +14,18 @@ import tempfile
 import hepta_codespell_guard as guard
 
 
-EXPECTED_MANIFEST_SHA256 = "b46cc361ba2e0ae76eb27b648f4d18deb0a8cf89fdd2df3fbce06a7addb08c01"
+EXPECTED_MANIFEST_SHA256 = (
+    "b46cc361ba2e0ae76eb27b648f4d18deb0a8cf89fdd2df3fbce06a7addb08c01"
+)
 FROZEN_INPUTS = "scripts/fixtures/codespell_80c6/frozen_inputs.json"
 FROZEN_SCHEMA = "hepta.codespell-frozen-inputs.v1"
-FROZEN_PATHS = frozenset({
-    ".codespellrc",
-    ".codespellignore",
-    "tools/hcsn/feasible_target_control_20261227/RESULT.md",
-})
+FROZEN_PATHS = frozenset(
+    {
+        ".codespellrc",
+        ".codespellignore",
+        "tools/hcsn/feasible_target_control_20261227/RESULT.md",
+    }
+)
 
 
 def source_bytes(root, relative, cap, checks):
@@ -32,15 +36,20 @@ def source_bytes(root, relative, cap, checks):
 
 def prepare_snapshot(root, snapshot, checks):
     manifest = source_bytes(root, guard.MANIFEST, guard.MAX_MANIFEST_BYTES, checks)
-    guard.require(guard.digest(manifest) == EXPECTED_MANIFEST_SHA256,
-                  "frozen review manifest identity changed")
+    guard.require(
+        guard.digest(manifest) == EXPECTED_MANIFEST_SHA256,
+        "frozen review manifest identity changed",
+    )
     document = json.loads(manifest)
-    packet = json.loads(source_bytes(root, FROZEN_INPUTS,
-                                     guard.MAX_MANIFEST_BYTES, checks))
+    packet = json.loads(
+        source_bytes(root, FROZEN_INPUTS, guard.MAX_MANIFEST_BYTES, checks)
+    )
     guard.require(packet.get("schema") == FROZEN_SCHEMA, "frozen input schema changed")
     frozen = packet.get("inputs")
-    guard.require(isinstance(frozen, dict) and set(frozen) == FROZEN_PATHS,
-                  "frozen input path set changed")
+    guard.require(
+        isinstance(frozen, dict) and set(frozen) == FROZEN_PATHS,
+        "frozen input path set changed",
+    )
     pins = dict(document["config_pins"])
     for row in document["files"]:
         guard.require(row["path"] not in pins, "duplicate snapshot input")
@@ -53,8 +62,10 @@ def prepare_snapshot(root, snapshot, checks):
             raw = base64.b64decode(encoded, validate=True)
         else:
             raw = source_bytes(root, relative, guard.MAX_REVIEWED_FILE_BYTES, checks)
-        guard.require(len(raw) == pin["bytes"] and guard.digest(raw) == pin["sha256"],
-                      f"frozen input bytes changed: {relative}")
+        guard.require(
+            len(raw) == pin["bytes"] and guard.digest(raw) == pin["sha256"],
+            f"frozen input bytes changed: {relative}",
+        )
         destination = snapshot / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(raw)
@@ -62,7 +73,9 @@ def prepare_snapshot(root, snapshot, checks):
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_bytes(manifest)
     # Reuse the complete parser and input validation before invoking any tool.
-    reviewed, verified, _, manifest_digest = guard.read_manifest(snapshot, guard.MANIFEST)
+    reviewed, verified, _, manifest_digest = guard.read_manifest(
+        snapshot, guard.MANIFEST
+    )
     guard.verify_inputs(snapshot, guard.MANIFEST, manifest_digest, reviewed, verified)
 
 
@@ -70,16 +83,20 @@ def verify_sources(root, checks):
     for relative, expected in checks.items():
         cap = guard.MAX_REVIEWED_FILE_BYTES
         raw = guard.read_bounded(guard.regular_path(root, relative), cap)
-        guard.require(guard.digest(raw) == expected,
-                      f"source changed during frozen review: {relative}")
+        guard.require(
+            guard.digest(raw) == expected,
+            f"source changed during frozen review: {relative}",
+        )
 
 
 def run_snapshot(root, audit, executable):
     root = Path(root).resolve(strict=True)
     audit = Path(audit)
     parent = audit.parent.resolve(strict=True)
-    guard.require(parent != root and root not in parent.parents,
-                  "audit output must be outside the current repository")
+    guard.require(
+        parent != root and root not in parent.parents,
+        "audit output must be outside the current repository",
+    )
     audit = parent / audit.name
     audit.mkdir(mode=0o700)
     result = {
@@ -92,7 +109,9 @@ def run_snapshot(root, audit, executable):
     }
     checks = {}
     try:
-        with tempfile.TemporaryDirectory(prefix="codespell-frozen-review-") as temporary:
+        with tempfile.TemporaryDirectory(
+            prefix="codespell-frozen-review-"
+        ) as temporary:
             snapshot = Path(temporary).resolve()
             prepare_snapshot(root, snapshot, checks)
             result["input_checks"].append("before")

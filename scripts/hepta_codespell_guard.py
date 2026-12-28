@@ -114,20 +114,25 @@ def read_manifest(root, relative):
         "reviewed multiplicity differs",
     )
     warnings = document.get("encoding_warnings", [])
-    require(isinstance(warnings, list) and len(warnings) <= 1024,
-            "invalid encoding warning scope")
+    require(
+        isinstance(warnings, list) and len(warnings) <= 1024,
+        "invalid encoding warning scope",
+    )
     warning_paths = set()
     for warning in warnings:
         require(isinstance(warning, dict), "invalid encoding warning")
         name = warning["path"]
-        require(isinstance(name, str) and name not in warning_paths
-                and name != relative, "duplicate encoding warning path")
-        require(type(warning["count"]) is int and 0 < warning["count"] <= 10000,
-                "invalid encoding warning count")
+        require(
+            isinstance(name, str) and name not in warning_paths and name != relative,
+            "duplicate encoding warning path",
+        )
+        require(
+            type(warning["count"]) is int and 0 < warning["count"] <= 10000,
+            "invalid encoding warning count",
+        )
         warning_paths.add(name)
         pin = {"bytes": warning["bytes"], "sha256": warning["sha256"]}
-        require(name not in pins or pins[name] == pin,
-                "encoding warning pin differs")
+        require(name not in pins or pins[name] == pin, "encoding warning pin differs")
         pins[name] = pin
     for pin in pins.values():
         require(
@@ -194,8 +199,10 @@ def parse_output(root, stdout, stderr, returncode, expected, expected_warnings=(
         regular_path(root, name)
         encoding_fallbacks.append(name)
         index += 2
-    require(Counter(encoding_fallbacks) == Counter(expected_warnings),
-            "encoding fallback scope or count differs")
+    require(
+        Counter(encoding_fallbacks) == Counter(expected_warnings),
+        "encoding fallback scope or count differs",
+    )
     require(reported == sum(observed.values()), "native count differs from output")
     require(returncode == (65 if reported else 0), "native exit/count disagreement")
     unknown = observed - expected
@@ -297,8 +304,9 @@ def run(root, audit, executable, manifest_path=MANIFEST):
         )
         verify_inputs(root, manifest_path, manifest_digest, document, pins)
         result["input_checks"].append("after")
-        warnings = Counter({row["path"]: row["count"]
-                            for row in document.get("encoding_warnings", [])})
+        warnings = Counter(
+            {row["path"]: row["count"] for row in document.get("encoding_warnings", [])}
+        )
         result["findings"] = parse_output(root, stdout, stderr, rc, expected, warnings)
         result["status"] = "accepted_reviewed_findings"
         result["complete"] = True

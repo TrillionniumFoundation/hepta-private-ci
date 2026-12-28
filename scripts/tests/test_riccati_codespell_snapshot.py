@@ -40,11 +40,18 @@ class FrozenReviewTests(unittest.TestCase):
             "schema": guard.SCHEMA,
             "tool_version": guard.VERSION,
             "absent_configs": ["pyproject.toml", "setup.cfg"],
-            "config_pins": {name: pin(sources[name])
-                            for name in (".codespellrc", ".codespellignore")},
+            "config_pins": {
+                name: pin(sources[name])
+                for name in (".codespellrc", ".codespellignore")
+            },
             "diagnostic_count": 2,
-            "files": [{"path": self.report, **pin(self.original),
-                       "diagnostics": [[1, word, "and, 2" + word, 2]]}],
+            "files": [
+                {
+                    "path": self.report,
+                    **pin(self.original),
+                    "diagnostics": [[1, word, "and, 2" + word, 2]],
+                }
+            ],
         }
         raw = json.dumps(manifest, ensure_ascii=True)
         raw = "".join(f"\\u{ord(char):04x}" if char.isalpha() else char for char in raw)
@@ -54,8 +61,10 @@ class FrozenReviewTests(unittest.TestCase):
         self.digest = hashlib.sha256(raw.encode()).hexdigest()
         self.packet = {
             "schema": snapshot.FROZEN_SCHEMA,
-            "inputs": {name: base64.b64encode(value).decode()
-                       for name, value in sources.items()},
+            "inputs": {
+                name: base64.b64encode(value).decode()
+                for name, value in sources.items()
+            },
         }
         self.packet_path = self.root / snapshot.FROZEN_INPUTS
         self.packet_path.parent.mkdir(parents=True)
@@ -68,8 +77,9 @@ class FrozenReviewTests(unittest.TestCase):
 
     def invoke(self):
         with mock.patch.object(snapshot, "EXPECTED_MANIFEST_SHA256", self.digest):
-            return snapshot.run_snapshot(self.root, self.parent / "audit",
-                                         str(self.executable))
+            return snapshot.run_snapshot(
+                self.root, self.parent / "audit", str(self.executable)
+            )
 
     def test_original_input_is_executed_without_replacing_current_report(self):
         result = self.invoke()
@@ -79,8 +89,10 @@ class FrozenReviewTests(unittest.TestCase):
         self.assertEqual(result["native"]["findings"]["diagnostic_count"], 2)
         self.assertEqual(result["input_checks"], ["before", "after"])
         self.assertEqual((self.root / self.report).read_bytes(), self.current)
-        self.assertIn(self.report.encode(),
-                      (self.parent / "audit/native/scan.stdout").read_bytes())
+        self.assertIn(
+            self.report.encode(),
+            (self.parent / "audit/native/scan.stdout").read_bytes(),
+        )
 
     def test_changed_original_bytes_reject_before_any_native_command(self):
         self.packet["inputs"][self.report] = base64.b64encode(self.current).decode()

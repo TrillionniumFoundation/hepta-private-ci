@@ -304,205 +304,207 @@ async fn real_async_worker_binds_actions_validates_output_and_replays_without_di
     const COMPLETE: &str = r#"{"answer":"observed answer","detail":"observed detail"}"#;
     let server = responses::start_mock_server().await;
     let outcome: Result<()> = async {
-    let bodies = [
-        COMPLETE,
-        COMPLETE,
-        r#"{"answer":"missing supported detail"}"#,
-    ]
-    .iter()
-    .enumerate()
-    .map(|(index, text)| {
-        let response = format!("response-generation-{index}");
-        let message = format!("message-generation-{index}");
-        responses::sse(vec![
-            responses::ev_response_created(&response),
-            responses::ev_message_item_added(&message, ""),
-            responses::ev_output_text_delta(text),
-            responses::ev_assistant_message(&message, text),
-            responses::ev_completed(&response),
-        ])
-    })
-    .collect();
-    let observed = responses::mount_sse_sequence(&server, bodies).await;
-    let temporary = tempfile::tempdir()?;
-    let codex_executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
-        std::path::PathBuf::from(path)
-    } else if codex_utils_cargo_bin::runfiles_available() {
-        let binary_name = format!("codex{}", std::env::consts::EXE_SUFFIX);
-        codex_utils_cargo_bin::resolve_bazel_runfile(
-            Some("codex-rs/cli"),
-            std::path::Path::new(&binary_name),
-        )?
-    } else {
-        codex_utils_cargo_bin::cargo_bin("codex")?
-    };
-    let host = CognitiveTestHost::start(
-        temporary.path().join("h"),
-        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13")?,
-        MODEL,
-        &format!("{}/v1", server.uri()),
-        &codex_executable,
-    )
-    .await?;
-    let authority_directory = tempfile::tempdir()?;
-    let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
-        authority_directory.path(),
-        /*expected_claims*/ 3,
-    )
-    .await?;
-    let driver = AppServerModelDriver::new(NativeWorkerConfig {
-        agentd_socket: host.control_socket().to_path_buf(),
-        agent_id: host.agent_id().clone(),
-        generation: 1,
-        model: MODEL.into(),
-        timeout: Duration::from_secs(20),
-    })?
-    .with_turn_start_authorizer(Arc::new(authorizer));
-    let journal = temporary.path().join("journal");
-    let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 16)?;
-    let oversized = minimum_byte_profile(
-        vec![json!({
-            "name":"answer", "required":true, "minimum_bytes":1, "maximum_bytes":10000
-        })],
-        /*maximum_output_bytes*/ 16384,
-    );
-    let before_rejection = durable.qualification_file_bytes(/*max_bytes*/ 1024 * 1024)?;
-    let rejection = driver
-        .run_generation(
-            &mut durable,
-            admission("capacity-rejected"),
-            "x".repeat(24000),
-            NativeGenerationProfileV1::from_json(&serde_json::to_vec(&oversized)?)?,
-            &CancellationToken::new(),
-        )
-        .await
-        .expect_err("unserializable continuation must reject before dispatch");
-    assert!(rejection.to_string().contains("native prompt capacity"));
-    assert!(observed.requests().is_empty());
-    assert_eq!(
-        durable.qualification_file_bytes(/*max_bytes*/ 1024 * 1024)?,
-        before_rejection
-    );
-    let output = driver
-        .run_generation(
-            &mut durable,
-            admission("portfolio"),
-            "write the answer".into(),
-            profile()?,
-            &CancellationToken::new(),
+        let bodies = [
+            COMPLETE,
+            COMPLETE,
+            r#"{"answer":"missing supported detail"}"#,
+        ]
+        .iter()
+        .enumerate()
+        .map(|(index, text)| {
+            let response = format!("response-generation-{index}");
+            let message = format!("message-generation-{index}");
+            responses::sse(vec![
+                responses::ev_response_created(&response),
+                responses::ev_message_item_added(&message, ""),
+                responses::ev_output_text_delta(text),
+                responses::ev_assistant_message(&message, text),
+                responses::ev_completed(&response),
+            ])
+        })
+        .collect();
+        let observed = responses::mount_sse_sequence(&server, bodies).await;
+        // The real control socket must also fit the macOS sockaddr_un path bound.
+        let temporary = tempfile::tempdir_in("/tmp")?;
+        let codex_executable =
+            if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
+                std::path::PathBuf::from(path)
+            } else if codex_utils_cargo_bin::runfiles_available() {
+                let binary_name = format!("codex{}", std::env::consts::EXE_SUFFIX);
+                codex_utils_cargo_bin::resolve_bazel_runfile(
+                    Some("codex-rs/cli"),
+                    std::path::Path::new(&binary_name),
+                )?
+            } else {
+                codex_utils_cargo_bin::cargo_bin("codex")?
+            };
+        let host = CognitiveTestHost::start(
+            temporary.path().join("h"),
+            AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13")?,
+            MODEL,
+            &format!("{}/v1", server.uri()),
+            &codex_executable,
         )
         .await?;
-    let expected_digest = Digest32::of_bytes(COMPLETE.as_bytes()).to_string();
-    assert_eq!(
-        (
-            output.status,
-            output.remaining_units,
-            output.steps.len(),
-            output.output_digest.as_deref()
-        ),
-        (
-            NativeGenerationStatusV1::Completed,
-            0,
-            2,
-            Some(expected_digest.as_str())
-        )
-    );
-    assert_eq!(
-        (
-            output.steps[0].action,
-            output.steps[0].modeled_cost_units,
-            output.steps[1].action
-        ),
-        (
-            NativeGenerationActionV1::Refine { index: 1 },
-            2,
-            NativeGenerationActionV1::Emit
-        )
-    );
-    assert!(output.steps.iter().all(|step| {
-        step.execution
-            .as_ref()
-            .is_some_and(NativeRunOutput::succeeded)
-    }));
-    drop(durable);
-    let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 16)?;
-    let replay = driver
-        .run_generation(
-            &mut durable,
-            admission("portfolio"),
-            "write the answer".into(),
-            profile()?,
-            &CancellationToken::new(),
+        let authority_directory = tempfile::tempdir()?;
+        let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
+            authority_directory.path(),
+            /*expected_claims*/ 3,
         )
         .await?;
-    assert_eq!(replay, output);
-    let mut changed = profile_data();
-    changed["states"][0]["refinements"][1]["instruction"] = json!("changed fixed operation");
-    let conflict = driver
-        .run_generation(
-            &mut durable,
-            admission("portfolio"),
-            "write the answer".into(),
-            NativeGenerationProfileV1::from_json(&serde_json::to_vec(&changed)?)?,
-            &CancellationToken::new(),
-        )
-        .await?;
-    assert_eq!(
-        (
-            conflict.status,
-            conflict.remaining_units,
-            conflict.steps.len()
-        ),
-        (NativeGenerationStatusV1::Indeterminate, 1, 1)
-    );
-    assert!(conflict.steps[0].execution.is_none());
-    let unsupported = driver
-        .run_generation(
-            &mut durable,
-            admission("unsupported"),
-            "write the answer".into(),
-            profile()?,
-            &CancellationToken::new(),
-        )
-        .await?;
-    assert_eq!(
-        (
-            unsupported.status,
-            unsupported.remaining_units,
-            unsupported.steps.len(),
-            unsupported.output_digest
-        ),
-        (NativeGenerationStatusV1::Failed, 1, 1, None)
-    );
-    assert!(
-        unsupported.steps[0]
-            .execution
-            .as_ref()
-            .is_some_and(NativeRunOutput::succeeded)
-    );
-    let requests = observed.requests();
-    assert_eq!(requests.len(), 3);
-    assert!(
-        requests[0]
-            .body_json()
-            .to_string()
-            .contains("produce optional detail with the answer")
-    );
-    assert!(
-        requests[1]
-            .body_json()
-            .to_string()
-            .contains("emit the full portfolio")
-    );
-    assert!(
-        requests[1]
-            .body_json()
-            .to_string()
-            .contains("observed detail")
-    );
-    issuer.await??;
-    host.shutdown().await;
-    Ok(())
+        let driver = AppServerModelDriver::new(NativeWorkerConfig {
+            agentd_socket: host.control_socket().to_path_buf(),
+            agent_id: host.agent_id().clone(),
+            generation: 1,
+            model: MODEL.into(),
+            timeout: Duration::from_secs(20),
+        })?
+        .with_turn_start_authorizer(Arc::new(authorizer));
+        let journal = temporary.path().join("journal");
+        let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 16)?;
+        let oversized = minimum_byte_profile(
+            vec![json!({
+                "name":"answer", "required":true, "minimum_bytes":1, "maximum_bytes":10000
+            })],
+            /*maximum_output_bytes*/ 16384,
+        );
+        let before_rejection = durable.qualification_file_bytes(/*max_bytes*/ 1024 * 1024)?;
+        let rejection = driver
+            .run_generation(
+                &mut durable,
+                admission("capacity-rejected"),
+                "x".repeat(24000),
+                NativeGenerationProfileV1::from_json(&serde_json::to_vec(&oversized)?)?,
+                &CancellationToken::new(),
+            )
+            .await
+            .expect_err("unserializable continuation must reject before dispatch");
+        assert!(rejection.to_string().contains("native prompt capacity"));
+        assert!(observed.requests().is_empty());
+        assert_eq!(
+            durable.qualification_file_bytes(/*max_bytes*/ 1024 * 1024)?,
+            before_rejection
+        );
+        let output = driver
+            .run_generation(
+                &mut durable,
+                admission("portfolio"),
+                "write the answer".into(),
+                profile()?,
+                &CancellationToken::new(),
+            )
+            .await?;
+        let expected_digest = Digest32::of_bytes(COMPLETE.as_bytes()).to_string();
+        assert_eq!(
+            (
+                output.status,
+                output.remaining_units,
+                output.steps.len(),
+                output.output_digest.as_deref()
+            ),
+            (
+                NativeGenerationStatusV1::Completed,
+                0,
+                2,
+                Some(expected_digest.as_str())
+            )
+        );
+        assert_eq!(
+            (
+                output.steps[0].action,
+                output.steps[0].modeled_cost_units,
+                output.steps[1].action
+            ),
+            (
+                NativeGenerationActionV1::Refine { index: 1 },
+                2,
+                NativeGenerationActionV1::Emit
+            )
+        );
+        assert!(output.steps.iter().all(|step| {
+            step.execution
+                .as_ref()
+                .is_some_and(NativeRunOutput::succeeded)
+        }));
+        drop(durable);
+        let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 16)?;
+        let replay = driver
+            .run_generation(
+                &mut durable,
+                admission("portfolio"),
+                "write the answer".into(),
+                profile()?,
+                &CancellationToken::new(),
+            )
+            .await?;
+        assert_eq!(replay, output);
+        let mut changed = profile_data();
+        changed["states"][0]["refinements"][1]["instruction"] = json!("changed fixed operation");
+        let conflict = driver
+            .run_generation(
+                &mut durable,
+                admission("portfolio"),
+                "write the answer".into(),
+                NativeGenerationProfileV1::from_json(&serde_json::to_vec(&changed)?)?,
+                &CancellationToken::new(),
+            )
+            .await?;
+        assert_eq!(
+            (
+                conflict.status,
+                conflict.remaining_units,
+                conflict.steps.len()
+            ),
+            (NativeGenerationStatusV1::Indeterminate, 1, 1)
+        );
+        assert!(conflict.steps[0].execution.is_none());
+        let unsupported = driver
+            .run_generation(
+                &mut durable,
+                admission("unsupported"),
+                "write the answer".into(),
+                profile()?,
+                &CancellationToken::new(),
+            )
+            .await?;
+        assert_eq!(
+            (
+                unsupported.status,
+                unsupported.remaining_units,
+                unsupported.steps.len(),
+                unsupported.output_digest
+            ),
+            (NativeGenerationStatusV1::Failed, 1, 1, None)
+        );
+        assert!(
+            unsupported.steps[0]
+                .execution
+                .as_ref()
+                .is_some_and(NativeRunOutput::succeeded)
+        );
+        let requests = observed.requests();
+        assert_eq!(requests.len(), 3);
+        assert!(
+            requests[0]
+                .body_json()
+                .to_string()
+                .contains("produce optional detail with the answer")
+        );
+        assert!(
+            requests[1]
+                .body_json()
+                .to_string()
+                .contains("emit the full portfolio")
+        );
+        assert!(
+            requests[1]
+                .body_json()
+                .to_string()
+                .contains("observed detail")
+        );
+        issuer.await??;
+        host.shutdown().await;
+        Ok(())
     }
     .await;
     if let Err(error) = &outcome {

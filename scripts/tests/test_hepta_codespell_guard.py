@@ -208,7 +208,8 @@ class ReviewedSpellingTests(unittest.TestCase):
     def test_encoding_fallback_is_exactly_recognized_and_retained(self):
         (self.root / "legacy.bin").write_bytes(b"\xff")
         self.manifest["encoding_warnings"] = [
-            {"path": "legacy.bin", **self.pin("legacy.bin"), "count": 1}]
+            {"path": "legacy.bin", **self.pin("legacy.bin"), "count": 1}
+        ]
         self.save_manifest()
         stderr = (
             guard.ENCODING_PREFIX + "legacy.bin\n" + guard.ENCODING_NEXT + "\n2\n"
@@ -251,31 +252,41 @@ class ReviewedSpellingTests(unittest.TestCase):
             with self.assertRaisesRegex(guard.Rejected, "parser limit"):
                 guard.parse_output(self.root, NATIVE, b"2\n", 65, self.expected)
 
-
     def test_unlisted_encoding_fallback_is_rejected(self):
         (self.root / "legacy.bin").write_bytes(b"\xff")
-        stderr = (guard.ENCODING_PREFIX + "legacy.bin\n"
-                  + guard.ENCODING_NEXT + "\n2\n").encode()
+        stderr = (
+            guard.ENCODING_PREFIX + "legacy.bin\n" + guard.ENCODING_NEXT + "\n2\n"
+        ).encode()
         result, _ = self.mocked_run(stderr=stderr)
         self.assertFalse(result["complete"])
-        self.assertEqual(result["error"]["message"],
-                         "encoding fallback scope or count differs")
+        self.assertEqual(
+            result["error"]["message"], "encoding fallback scope or count differs"
+        )
 
     def test_encoding_warning_multiplicity_cannot_change(self):
         (self.root / "legacy.bin").write_bytes(b"\xff")
-        warning = (guard.ENCODING_PREFIX + "legacy.bin\n"
-                   + guard.ENCODING_NEXT + "\n")
+        warning = guard.ENCODING_PREFIX + "legacy.bin\n" + guard.ENCODING_NEXT + "\n"
         for count in (0, 2):
-            with self.subTest(count=count), self.assertRaisesRegex(
-                    guard.Rejected, "encoding fallback scope or count differs"):
-                guard.parse_output(self.root, NATIVE,
-                                   (warning * count + "2\n").encode(), 65,
-                                   self.expected, Counter({"legacy.bin": 1}))
+            with (
+                self.subTest(count=count),
+                self.assertRaisesRegex(
+                    guard.Rejected, "encoding fallback scope or count differs"
+                ),
+            ):
+                guard.parse_output(
+                    self.root,
+                    NATIVE,
+                    (warning * count + "2\n").encode(),
+                    65,
+                    self.expected,
+                    Counter({"legacy.bin": 1}),
+                )
 
     def test_encoding_warning_bytes_are_checked_before_native_command(self):
         (self.root / "legacy.bin").write_bytes(b"\xff")
         self.manifest["encoding_warnings"] = [
-            {"path": "legacy.bin", **self.pin("legacy.bin"), "count": 1}]
+            {"path": "legacy.bin", **self.pin("legacy.bin"), "count": 1}
+        ]
         self.save_manifest()
         (self.root / "legacy.bin").write_bytes(b"\xfe")
         result, native = self.mocked_run()
