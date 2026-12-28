@@ -285,3 +285,6 @@ mod bench;
 mod lifecycle;
 #[path = "memory_ridge_rank_one_numeric_tests.rs"]
 mod numeric;
+
+#[path = "memory_ridge_prequential_tests.rs"]
+mod prequential;
