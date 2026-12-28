@@ -778,3 +778,54 @@ fn runtime_receipt_accepts_pre_admission_retry_and_same_operation_reconciliation
         assert_eq!(receipt.validate_against_v2(&value), Ok(()));
     }
 }
+
+#[test]
+fn known_terminal_receipt_cannot_omit_observed_outcome_digest() {
+    let value = intent();
+    for status in [ExecutionStatusV1::Completed, ExecutionStatusV1::Failed] {
+        let receipt = ExecutionReceiptV1 {
+            operation_id: value.cell.operation_id.clone(),
+            intent_digest: value.cell.intent_digest_v2(),
+            generation: value.cell.generation,
+            final_payload_digest: value.cell.final_payload.clone(),
+            outcome_digest: None,
+            status,
+            recovery: RecoveryDispositionV1::None,
+            authority: AuthorityPosture::DENY_ALL,
+        };
+        assert_eq!(
+            receipt.validate_against_v2(&value.cell),
+            Err(ExecutionContractErrorV2::MissingTerminalOutcome)
+        );
+    }
+}
+
+#[test]
+fn unobserved_native_failure_cannot_be_terminalized() {
+    let value = intent();
+    let outcome = ToolOutcomeV1 {
+        terminal_observed: false,
+        exit_code: None,
+        stdout_digest: None,
+        stderr_digest: None,
+        retryable: false,
+    };
+    let receipt = RuntimeReceiptV2 {
+        execution: ExecutionReceiptV1 {
+            operation_id: value.cell.operation_id.clone(),
+            intent_digest: value.cell.intent_digest_v2(),
+            generation: value.cell.generation,
+            final_payload_digest: value.cell.final_payload.clone(),
+            outcome_digest: Some(outcome.outcome_digest()),
+            status: ExecutionStatusV1::Failed,
+            recovery: RecoveryDispositionV1::ReconcileSameOperation,
+            authority: AuthorityPosture::DENY_ALL,
+        },
+        runtime_intent_digest: value.intent_digest_v2(),
+        tool_outcome: outcome,
+    };
+    assert_eq!(
+        receipt.validate_against_v2(&value),
+        Err(ExecutionContractErrorV2::StatusOutcomeMismatch)
+    );
+}
