@@ -1,0 +1,67 @@
+fn marginal_gain(
+    candidate: &PromptCandidate,
+    selected: &BTreeSet<StableId>,
+    interactions: &[LocalPairInteraction],
+) -> Result<FixedQ32, LocalShadowError> {
+    let mut marginal = candidate.expected_gain;
+    for selected_peer in selected {
+        let (left, right) = if candidate.candidate_id.as_str() < selected_peer.as_str() {
+            (&candidate.candidate_id, selected_peer)
+        } else {
+            (selected_peer, &candidate.candidate_id)
+        };
+        let Some(edge) = interactions.iter().find(|edge| {
+            edge.left_candidate_id.as_str() == left.as_str()
+                && edge.right_candidate_id.as_str() == right.as_str()
+        }) else {
+            return Err(insufficient(InsufficientEvidence::MissingPairInteraction(
+                left.to_string(),
+                right.to_string(),
+            )));
+        };
+        marginal = marginal
+            .checked_add(edge.caller_supplied_marginal_gain)
+            .map_err(|_| arithmetic(ArithmeticInvariant::FixedPointOverflow))?;
+    }
+    Ok(marginal)
+}
+
+fn hard_constraints_allow(
+    candidate_id: &StableId,
+    selected: &BTreeSet<StableId>,
+    constraints: &[LocalHardConstraint],
+) -> bool {
+    constraints.iter().all(|constraint| match constraint {
+        LocalHardConstraint::Conflict {
+            left_candidate_id,
+            right_candidate_id,
+            ..
+        } => {
+            !((candidate_id == left_candidate_id && selected.contains(right_candidate_id))
+                || (candidate_id == right_candidate_id && selected.contains(left_candidate_id)))
+        }
+        LocalHardConstraint::Requires {
+            candidate_id: constrained_candidate_id,
+            prerequisite_candidate_id,
+            ..
+        } => {
+            candidate_id != constrained_candidate_id || selected.contains(prerequisite_candidate_id)
+        }
+    })
+}
+
+fn invalid(reason: InvalidInput) -> LocalShadowError {
+    LocalShadowError::InvalidInput(reason)
+}
+
+fn insufficient(reason: InsufficientEvidence) -> LocalShadowError {
+    LocalShadowError::InsufficientEvidence(reason)
+}
+
+fn integrity(reason: IntegrityMismatch) -> LocalShadowError {
+    LocalShadowError::IntegrityMismatch(reason)
+}
+
+fn arithmetic(reason: ArithmeticInvariant) -> LocalShadowError {
+    LocalShadowError::ArithmeticInvariant(reason)
+}
