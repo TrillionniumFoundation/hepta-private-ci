@@ -1915,8 +1915,9 @@ mod tests {
         fs::set_permissions(&host_file, fs::Permissions::from_mode(0o600))
             .context("host file permissions")?;
 
-        let host = AgentdAutomationEffectHost::open_classical_qualification(&fixture.identity, &host_file)
-            .context("effect host")?;
+        let host =
+            AgentdAutomationEffectHost::open_classical_qualification(&fixture.identity, &host_file)
+                .context("effect host")?;
         Ok((host, final_use_signer, revocations_file))
     }
 
@@ -2086,8 +2087,9 @@ mod tests {
         fs::set_permissions(&host_file, fs::Permissions::from_mode(0o600))
             .context("host file permissions")?;
 
-        let host = AgentdAutomationEffectHost::open_classical_qualification(&fixture.identity, &host_file)
-            .context("effect host")?;
+        let host =
+            AgentdAutomationEffectHost::open_classical_qualification(&fixture.identity, &host_file)
+                .context("effect host")?;
         let grant = signed_final_use(&intent, now_ms, &final_use_signer)?;
         let trusted_head = host.authority.revocation_head().expect("trusted head");
         let trusted_frontier = host.authority.frontier().expect("trusted frontier");
