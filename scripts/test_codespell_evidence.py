@@ -30,22 +30,51 @@ class EvidenceCheckTests(unittest.TestCase):
     def test_reviewed_ledger_exact_digest_and_size(self):
         data = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()
         files, expected, warnings = gate.load_ledger(data, gate.LEDGER_DIGEST)
-        self.assertEqual(len(files), 50)
-        self.assertEqual(len(warnings), 14)
-        self.assertEqual(sum(expected.values()), 144)
+        self.assertEqual(len(files), 59)
+        self.assertEqual(len(warnings), 15)
+        self.assertEqual(sum(expected.values()), 169)
 
     def test_modified_ledger_fails(self):
         data = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()
         with self.assertRaises(ValueError):
             gate.load_ledger(data + b" ", gate.LEDGER_DIGEST)
 
-    def test_unapproved_ledger_fails_even_with_matching_digest(self):
+    def test_wrong_review_state_fails_even_with_matching_digest(self):
         data = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()
-        value = json.loads(data)
-        value["review_state"] = "proposal"
-        altered = json.dumps(value).encode()
-        with self.assertRaises(ValueError):
-            gate.load_ledger(altered, hashlib.sha256(altered).hexdigest())
+        for state in (None, "proposal", "owner-approved"):
+            value = json.loads(data)
+            value["review_state"] = state
+            altered = json.dumps(value).encode()
+            with self.subTest(state=state), self.assertRaises(ValueError):
+                gate.load_ledger(altered, hashlib.sha256(altered).hexdigest())
+
+    def test_changed_scope_fails_even_with_matching_digest(self):
+        data = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()
+        for field in ("entries", "existing_encoding_warnings"):
+            for change in ("additional", "missing"):
+                value = json.loads(data)
+                if change == "missing":
+                    value[field].pop()
+                else:
+                    extra = dict(value[field][-1])
+                    extra["path"] = "additional.txt"
+                    value[field].append(extra)
+                altered = json.dumps(value).encode()
+                with (
+                    self.subTest(field=field, change=change),
+                    self.assertRaises(ValueError),
+                ):
+                    gate.load_ledger(altered, hashlib.sha256(altered).hexdigest())
+        for change in ("additional", "missing"):
+            value = json.loads(data)
+            entry = next(row for row in value["entries"] if len(row["diagnostics"]) > 1)
+            if change == "missing":
+                entry["diagnostics"].pop()
+            else:
+                entry["diagnostics"][0]["count"] += 1
+            altered = json.dumps(value).encode()
+            with self.subTest(diagnostics=change), self.assertRaises(ValueError):
+                gate.load_ledger(altered, hashlib.sha256(altered).hexdigest())
 
     def test_exact_scanner_diagnostic(self):
         findings = gate.parse_output(self.output, "1\n", 65)
