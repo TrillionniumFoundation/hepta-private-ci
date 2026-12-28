@@ -836,6 +836,18 @@ pub fn prepare_plan(
     Ok(prepared)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "ndu_binding_native.rs"]
+mod ndu_binding_native;
+
+#[cfg(feature = "hia-native")]
+pub fn bind_ndu_plan_evaluation_v1(
+    input: NduPlanEvaluationInputV1,
+) -> Result<NduPlanEvaluationV1, PlannerError> {
+    ndu_binding_native::bind(input)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn bind_ndu_plan_evaluation_v1(
     mut input: NduPlanEvaluationInputV1,
 ) -> Result<NduPlanEvaluationV1, PlannerError> {

@@ -162,7 +162,8 @@ def compile_originals(spec,work,report):
 
 def callers(spec,work,report,expected):
     current=work/"actual-current-source";current.mkdir();copied=[]
-    for path in sorted((ROOT/"codex-rs/hepta-control-plane/src").glob("planner*.rs")):
+    owner=ROOT/"codex-rs/hepta-control-plane/src"
+    for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("ndu_binding*.rs"))):
         track(report,path);target=current/path.name;shutil.copyfile(path,target)
         assert target.read_bytes()==path.read_bytes();copied.append(track(report,target))
     for name in ("main.rs","wire.rs"):
@@ -171,7 +172,9 @@ def callers(spec,work,report,expected):
     bridge_source=ROOT/"codex-rs/utils/hia-native/src/lib.rs"
     archive=spec["native"]/"libcodex_hia_control_prepare_plan.a"
     for path in (bridge_source,archive,ROOT/"codex-rs/utils/hia-native/src/borrowed.rs",
-                 ROOT/"codex-rs/utils/hia-native/src/control_prepare_plan.rs"):
+                 ROOT/"codex-rs/utils/hia-native/src/control_prepare_plan.rs",
+                 ROOT/"codex-rs/utils/hia-native/src/control_ndu_binding.rs",
+                 spec["native"]/"libcodex_hia_control_ndu_binding.a"):
         track(report,path)
     results={}
     for name,row in report["original_profiles"].items():
@@ -181,8 +184,10 @@ def callers(spec,work,report,expected):
                 "-C","overflow-checks="+row["overflow_checks"],"-L","dependency="+str(spec["deps"])]
         command(common+["--crate-name","codex_utils_hia_native","--crate-type","rlib",
                         "--cfg",'feature="hia-native"',"--cfg",'feature="control-prepare-plan"',
+                        "--cfg",'feature="control-ndu-binding"',
                         bridge_source,"-L","native="+str(spec["native"]),
-                        "-l","static=codex_hia_control_prepare_plan","-o",bridge],
+                        "-l","static=codex_hia_control_prepare_plan",
+                        "-l","static=codex_hia_control_ndu_binding","-o",bridge],
                 work,"actual-bridge-"+name,report,spec["env"],300)
         track(report,bridge)
         command(common+["--crate-name","control_prepare_plan_actual_caller",

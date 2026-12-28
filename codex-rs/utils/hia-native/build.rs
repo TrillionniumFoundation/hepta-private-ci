@@ -305,6 +305,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_LEARNING_LEDGER_APPEND").is_some() {
         link_native("learning_ledger_append");
     }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_NDU_BINDING").is_some() {
+        link_native("control_ndu_binding");
+    }
     if std::env::var_os("CARGO_FEATURE_CONTROL_PREPARE_PLAN").is_some() {
         link_native("control_prepare_plan");
     }

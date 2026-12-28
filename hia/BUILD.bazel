@@ -474,3 +474,9 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
 )
+
+filegroup(
+    name = "control_ndu_binding_original_fixture",
+    srcs = ["tests/fixtures/control_ndu_binding/original_bind_expression.rs.txt"],
+    visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
+)
