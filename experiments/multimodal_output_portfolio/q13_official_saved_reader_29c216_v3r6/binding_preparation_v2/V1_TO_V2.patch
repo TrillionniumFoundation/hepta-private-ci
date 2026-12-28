@@ -1,0 +1,17 @@
+--- V1/source/prepare_binding.py
++++ V2/source/prepare_binding.py
+@@ -1,4 +1,4 @@
+-"""Root-only metadata preparation for the frozen Q13 R5 reader.
++"""Root-only metadata preparation for the frozen Q13 R6 reader.
+ 
+ No H, Core, native, SMT, model, optimizer, or complete-reader execution.
+ Each batch has one explicit service source and one explicit artifact directory.
+@@ -17,7 +17,7 @@
+ import traceback
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+-READER_MF = '4e7902b6523762902145ccc9700a8c01d3c988a0ed2f97586240d451ff12cef8'
++READER_MF = 'f1e11b87bf4ecd6310e7ef810b4519211ab19221a8177b967104dab3612bf31a'
+ MAX_DOCUMENT = 8 << 20
+ 
+ 
