@@ -4239,6 +4239,59 @@
       "authored_from_revision": "aa76d309903ba14918963855d06795622dceeb3d",
       "abi_contract": "hia/memory_engram_expansion.buffer_contract.json",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "control_prepare_plan",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/control_prepare_plan.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Agentd cognitive context and candidate-delivery callers reach the unchanged public planner ingress and authenticated snapshot boundary, then the complete original prepare_plan canonical validation/order/resource/abstain decision through four bounded HIA stages. Original digest encoders and later NDU/grant state stay in Rust. Runtime/Supervisor forwarding is linkage, not a claim that their current code invokes prepare_plan. No authority, target deployment or whole-owner qualification is added.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_control_prepare_plan_abi.py",
+      "source_git_blob": "92115f23e6e4daf4a6158f01a46069f2edcb1cfe",
+      "source_sha256": "eea56e71d42db767fe6a3bcb97ec5645633bfffe6f0132c020b07429df5c20b1",
+      "authored_from_revision": "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4",
+      "abi_contract": "hia/control_prepare_plan.buffer_contract.json"
     }
   ],
   "platform_components": [

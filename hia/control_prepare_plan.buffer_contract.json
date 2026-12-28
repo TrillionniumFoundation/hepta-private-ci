@@ -1,0 +1,591 @@
+{
+  "schema": "codex.hia.control-prepare-plan-buffer-contract.v1",
+  "module": "control_prepare_plan",
+  "borrowed_buffer_capacity": 1048576,
+  "source_bytes": 83653,
+  "source_sha256": "eea56e71d42db767fe6a3bcb97ec5645633bfffe6f0132c020b07429df5c20b1",
+  "entry": "f0(readbuf,mutbuf,mutbuf)->u32",
+  "reference": {
+    "revision": "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4",
+    "tree": "17bea794b8fe9e3c3551036877563f9312558910",
+    "manifest": "hia/tests/fixtures/control_prepare_plan/manifest.json",
+    "planner_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+    "manifest_sha256": "6a3006612c2e85294f16c7e4b2852ecbb968941b2678b8b7dcff92a295ba7bc1"
+  },
+  "original_limits": {
+    "candidates": 128,
+    "snapshot_owners": 32,
+    "required_owners_per_candidate": 32,
+    "final_payloads_per_candidate": 64,
+    "resource_axes": 32,
+    "identifier_bytes": 128,
+    "usize_bits": 64,
+    "signed_fixed_raw_bits": 64
+  },
+  "protocol": {
+    "schema_word": 1,
+    "encoding": "little-endian u64 words; IDs are byte length plus 128 zero-padded original ASCII bytes; signed fixed-point values retain all i64 bits",
+    "input_lengths": [
+      17536,
+      15984,
+      4928,
+      612928
+    ],
+    "output_lengths": [
+      18624,
+      17072,
+      5504,
+      647808
+    ],
+    "workspace_bytes": 4096,
+    "reply_header_bytes": 64,
+    "reply_header": [
+      "schema",
+      "operation",
+      "status",
+      "argument0",
+      "argument1",
+      "processed_or_count",
+      "auxiliary",
+      "reserved_zero"
+    ],
+    "source_echo": "The complete fixed source frame follows the reply header; the operation body follows its echo.",
+    "invalid": 4294967295,
+    "short_output": 4294967294,
+    "atomic_rejection": "Invalid shape, source size, raw ID grammar, reserved padding, workspace size or insufficient output leave source, output and workspace untouched. Output capacity is checked after complete source shape; valid domain errors use a complete echoed reply.",
+    "inactive_rows": "All inactive fixed rows and unused permutation/classification entries are zero. Oversized original scalar counts retain all 64 bits and have zero corresponding row regions, so the native original limit error remains representable.",
+    "permutation": "Each entry is original index plus one, with complete coverage, no duplicates, canonical key order and ascending original index for equal keys. No deduplication repairs a duplicate input.",
+    "operations": [
+      {
+        "operation": 0,
+        "name": "prefix",
+        "source_fields": {
+          "now": 16,
+          "deadline": 24,
+          "snapshot_expiry": 32,
+          "candidate_count": 40,
+          "reservation_count": 48,
+          "evaluation_policy_digest": 64,
+          "resource_profile_digest": 96,
+          "candidate_ids": 128
+        },
+        "body": "128 candidate permutation words. Success header count and original min(expiry,deadline); prefix errors have a zero body and zero arguments/counters.",
+        "semantics": "Original evaluation/resource digests, deadline, candidate count and reservation count, in order; stable candidate-ID sort."
+      },
+      {
+        "operation": 1,
+        "name": "candidate",
+        "source_fields": {
+          "canonical_rank": 16,
+          "previous_present": 24,
+          "owner_count": 32,
+          "payload_count": 40,
+          "cost_count": 48,
+          "snapshot_owner_count": 56,
+          "candidate_id": 64,
+          "previous_id": 200,
+          "plan_digest": 336,
+          "snapshot_rows": 368,
+          "owner_rows": 4976,
+          "payload_rows": 9328,
+          "cost_rows": 11376
+        },
+        "body": "32 owner, 64 payload and 32 cost permutation words. Early errors zero the body; later errors retain all three complete permutations and the first offending canonical ordinal.",
+        "semantics": "Original plan/duplicate-candidate/count/abstain/zero-payload prefix; canonical owner and digest sort, derived Ord axis-then-signed-value cost sort; first duplicate owner/payload/axis, negative cost and unavailable required owner. Snapshot ready ownership is evaluated from full raw rows."
+      },
+      {
+        "operation": 2,
+        "name": "reservations",
+        "source_fields": {
+          "count": 16,
+          "rows": 64,
+          "stride": 152
+        },
+        "body": "32 permutation words followed by 32 exact available values. Errors retain the permutation and zero availability; duplicate axes precede invalid amounts.",
+        "semantics": "Stable axis sort, duplicate first, then endowment>=0, floor>=0, floor<=endowment; exact endowment-floor. Under those original bounds Arithmetic is unreachable and an arithmetic error reply is rejected."
+      },
+      {
+        "operation": 3,
+        "name": "feasibility",
+        "source_fields": {
+          "candidate_count": 16,
+          "axis_count": 24,
+          "available_rows": 64,
+          "candidate_rows": 4672,
+          "candidate_stride": 4752
+        },
+        "body": "128 flags (1 feasible/2 excessive/0 unprocessed), 128 first-excess ordinal+1 words, and 128*32 complete cost-to-axis mapping index+1 words. Unknown mappings are zero; an error retains only preceding classifications, the full mapping, exact processed and feasible counts.",
+        "semantics": "Canonical candidate order, then missing axis in available-axis order, then unknown axis in cost-axis order, then all costs <= available. Full decisions and explicit feasible abstain are required."
+      }
+    ]
+  },
+  "qualification_inputs": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 423857,
+      "sha256": "e378e5716a1b61e2692f2f7e5713fefcced063de396fc888432348072c4d8b26",
+      "git_blob": "16d39ecad6c5b310ff6353d99fa299fa84be94c1"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23649,
+      "sha256": "5533a8acc4e2f2fd43b69c476f5a3f0e384c906a96b1e89c5f04c6be1546d0a2",
+      "git_blob": "a52b4ceaebe12f5b681e9d1b78cef7840b691aef"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "bytes": 6569,
+      "sha256": "2f5694defd5c8746bffefc6eaaf8583d59ee687cec8b081e547e5e89ff54e3db",
+      "git_blob": "4614d6524bc5f6c5cf7ecfbf3eb4ac06156b5623"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_candidate_delivery.rs",
+      "bytes": 6565,
+      "sha256": "70e995c308391263c807abf4468e2ac090be0798483eaeef004988770f898e66",
+      "git_blob": "eca1f502f329bb784bb1628fd148b7306219712e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "bytes": 29363,
+      "sha256": "d4cb3cf2b37449536b02db671557f4a6f5a42c13df190e275c500f8c0cb633e6",
+      "git_blob": "b6d61e33411a34afea66e5f9131aeb79ba0439a0"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/BUILD.bazel",
+      "bytes": 570,
+      "sha256": "b666916c7b70525fc9664d3c90aa125c7e6116636619a9bb55068809923bad9a",
+      "git_blob": "e685eacad1049f1811705ce7109c5a11d0df83c7"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/Cargo.toml",
+      "bytes": 1014,
+      "sha256": "b4f8024d470b9af6e8759b5365578b5b7112aaa6765abdabfd26a937d0f4b931",
+      "git_blob": "aeb33bc8fa221a700fc30da01c8b9d13d549f1be"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib.rs",
+      "bytes": 16299,
+      "sha256": "6e4077b48ff499be4379a2367150e36d91bec3286da5d95006275c8c34e1e5ce",
+      "git_blob": "5196046d210eacae05712ccaa8fcd0d02be75a34"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "bytes": 53780,
+      "sha256": "369f3ba61d2a9fda602f5d9f568a112ccc8effce17ed74008165aa0862a629c7",
+      "git_blob": "c0e2485ac3c42796a7dab538df82162cbdd8ee65"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_checkpoint.rs",
+      "bytes": 2295,
+      "sha256": "819944e63203dd52b21c729ebb9f2858435f2043ffa8d84f14e89e1a6823b94d",
+      "git_blob": "23c41d6cf7dccfcc513554e1d84778aa58b44f81"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+      "bytes": 9256,
+      "sha256": "0bf73a10bbdaede9756361b66dd24323c2302d295b73855cd55e742ecb79834e",
+      "git_blob": "8526bf8b9afcd46c25c66fe173d341c222212999"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context_tests.rs",
+      "bytes": 3010,
+      "sha256": "4cb81fac7776b0581c717baf9e2eb601ed59ddcc941e28b276269fe7dc6f699b",
+      "git_blob": "4afd136d85362dc98613a12085eec82444382cc1"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_envelope.rs",
+      "bytes": 11066,
+      "sha256": "d0777c4ff9c17de28d662c318f57d9374e844cc1ca2b9fee36981936fc49c937",
+      "git_blob": "873e38ebb08b4f47913438dda1d6cdeb00dd5b9e"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ingress.rs",
+      "bytes": 4125,
+      "sha256": "da1f9fbf24fc8b6c32bc3da9743b51109e4f8875d079dc67b76f97f2d1bfe16e",
+      "git_blob": "af9c828dbee746e1ffe6bf987d510ae031fae294"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ingress_tests.rs",
+      "bytes": 5150,
+      "sha256": "39fdb645c48eb7bb2bbb35c8fc3f3e12d954c702f491a8e35cd2db7f853e3c73",
+      "git_blob": "6f5974ade7911ee25ae0b7d5c96f5b8ce4c70c68"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "bytes": 15639,
+      "sha256": "fde16aac12ce4e0e88655e7f3a9a58cbba4f6d0ee73c316ec31a2bb94cfbd835",
+      "git_blob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "bytes": 17465,
+      "sha256": "ab0c191b0abe7ea789f9bd2d2f034ed27fc7410299c9a8e72963fd53f7ec7211",
+      "git_blob": "96f4f186493ad17fd096fb2ff165280907849ffd"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_tests.rs",
+      "bytes": 7457,
+      "sha256": "e9f1187a712d4fd7cc7eea83133edfccb74a30108203b2186a646a2f7b79cc7d",
+      "git_blob": "ea7187860fdcf436cbff04b2f9e4bbcf7b067a49"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+      "bytes": 9913,
+      "sha256": "019b2364a5e5354204ff79b5c46ade35e2c6fabc5c16e5402b7cd71573f86abf",
+      "git_blob": "1ceb026d14128abcabd0e5ac857ac6749d3a0a87"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_native.rs",
+      "bytes": 3553,
+      "sha256": "8a9b0934c9144433c591a62c3e111c7554b6be4f5352f54d3d7456d5c6ed547a",
+      "git_blob": "042a1bfdd2be400a3dce32e18a4d7c026ac59c72"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_native_candidate.rs",
+      "bytes": 5709,
+      "sha256": "d088045bed80de3ae52120d730930c47d186b21498e6de2ca2e713ae6773df22",
+      "git_blob": "c7267c117c4175b28d0c23b287acaa2450f0478c"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_native_codec.rs",
+      "bytes": 5874,
+      "sha256": "98ebc21939ca9c45d9d6035684ffde037ad8f71f62d2d4460b3f7b5cec050599",
+      "git_blob": "28aeb2b9bafbed92c13db13fc2c82123f782db10"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_native_prefix.rs",
+      "bytes": 2710,
+      "sha256": "c7a47d3c770c60dd8d643a3289b8ad2060067c6f334ccafc2d8f71939c807386",
+      "git_blob": "82a7ea85fa41fd9f45628dc3eb4c1c5c63408dd5"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_native_reply.rs",
+      "bytes": 2571,
+      "sha256": "1590f842e265f17073cea80e4ade706706f654cda4361a68602e5eb8777011d3",
+      "git_blob": "da7707e4a8c13ac0da7fe1d0d05121c9d9938791"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_native_reservations.rs",
+      "bytes": 3247,
+      "sha256": "aff8fc39d9b5ca8bd1cc9b55fa9ab8153235d5dde3a6599f531d0e5fd1c778c3",
+      "git_blob": "8dd2fca0184c5da47ec20ede7e077438102c0ad7"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_native_resources.rs",
+      "bytes": 6575,
+      "sha256": "65dbbf5e207772d4c41da0e87c865da9dc501f3adaeb6422a20c7d78565dd401",
+      "git_blob": "bbf711782acdd5474af286fd9bf7eba01b7a9645"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_native_test_support.rs",
+      "bytes": 2971,
+      "sha256": "2a97ed1efed646281855ce214fa62e2ae7a1bd0250155e403d7efe18c0325f37",
+      "git_blob": "4454087da5b5ffaace1afde17fbd2394d71901db"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_native_tests.rs",
+      "bytes": 11446,
+      "sha256": "69fa9d8efe11a34b726f5579ad0bda24cf4dbacc0772de434465e875c5d0f5bc",
+      "git_blob": "ab7e8202eb6cb58d377c386edb4d26e6c09d2709"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu.rs",
+      "bytes": 7826,
+      "sha256": "008c9c6b0393a03ea888b0e4cc5957b8953ed3fddd32322b6b69b7e7d8ae679a",
+      "git_blob": "9ed0897a941bed8b1a688a7733271c9644bf40f9"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+      "bytes": 13113,
+      "sha256": "439adc2cd6861bca477c484250cc8c7f5a224b25174b7a0dba0e5da9d7fb82c6",
+      "git_blob": "b136175cc0b09041d54e0e0674f4c4db4ea604db"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store.rs",
+      "bytes": 26352,
+      "sha256": "6508f368fefb12800b90af7ad8ade04f74165f3d538e5e52c402334bddb47bb9",
+      "git_blob": "fa6e2d89ad605ed53259bda6e934c96181db01ec"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_codec.rs",
+      "bytes": 8659,
+      "sha256": "a6e26b6eb06550a66378a8a7db9a8800b1bca0928ee85088d695c0485fb3a362",
+      "git_blob": "2da4810be1df83c072664b45aeb44bafd6efe3c4"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_fs.rs",
+      "bytes": 12825,
+      "sha256": "b2360c32b6468a9e875f01aaad2f503bb01a17c8c2d2e9ad2e5405d6a6e49b38",
+      "git_blob": "c81041f37d5d052d0e86d97b84265e8c4b31e5e1"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_store_tests.rs",
+      "bytes": 16867,
+      "sha256": "9adc034b1c2eebf247f85338ffabce665da01d13d993034d926870d750eaf2ba",
+      "git_blob": "3776d2921cca504d7db65cb1bc2ca8b836bbb71f"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+      "bytes": 16298,
+      "sha256": "4e43245776a405e5389538a28a44a28d5cec19f6603c8cba02ea8bfc4a49b146",
+      "git_blob": "3a7236dc33f68d079229ca4aded4db5a9fac18f2"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight.rs",
+      "bytes": 20378,
+      "sha256": "7e76375ec124f66be95ca9f534a6cd0b8ad4593a4d7d05b3a04ac3aadba2ec97",
+      "git_blob": "e5771d11c1d9d130e2082a105d04b6d8cded7d20"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+      "bytes": 22889,
+      "sha256": "539dd3ca1dc9a219cc002b0763da5fa818d995e2c7d5d4f49f8d2d656880c1c9",
+      "git_blob": "b0d142e3d95dff6c122810f9a84895151ccdef3d"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/Cargo.toml",
+      "bytes": 1265,
+      "sha256": "da2f9ac7088a56d4cda797c92e6ca1ffa760e778e2bf04bf52bdd85e43345047",
+      "git_blob": "35be688340a28cc6148ef4c66ce9e8bed5427f54"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3450,
+      "sha256": "8cd5de1f1abc86552000cfe79623baacfabbae8c9b62e2ec9d70e97461a60587",
+      "git_blob": "0dcde4aed4fb03fdf22b095639a283ac3bd3a28d"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/bounded.rs",
+      "bytes": 3413,
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9",
+      "git_blob": "5b8afd7be362d5383283d03b785b57b6128fa28d"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/digest.rs",
+      "bytes": 5836,
+      "sha256": "3adc2bc0baca876896efe1214cfd821bab5559db58bb2c278804129f6590e2a6",
+      "git_blob": "42aeca81d0710738d5ca0284a29460fb4b323ca4"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/fixed.rs",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc",
+      "git_blob": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "bytes": 14230,
+      "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559",
+      "git_blob": "1062733e9bcc294f6c04b8224eb604168ea729af"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 4221,
+      "sha256": "06815c4a332ae92799c97482ae8767067cd02d4264948116beaa222bc9129541",
+      "git_blob": "60a66c911c4b40af82e43d700e5b3deada26e253"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 12867,
+      "sha256": "7c54404afe2b90aacec750331b3b8a0291b23c461fabd7e154bd89ba864b66b7",
+      "git_blob": "35baa3b76ecc9eb906eb9dacd9ce7b391a1b13f6"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228",
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_prepare_plan.rs",
+      "bytes": 607,
+      "sha256": "317eee1eb33fa6ee7947e7ce61222164fd857d699192c753bd97023ecb1512e8",
+      "git_blob": "6fb8473e4d293f8799ea003c23b75455df69cccd"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 21964,
+      "sha256": "94e23f76763caf8860817544fb7149463fdc1b0f9efbb9514b8e6ea088dda035",
+      "git_blob": "e44dc9b5dff7fc7be73162a3e06fe27ab5623297"
+    },
+    {
+      "path": "hia/BUILD.bazel",
+      "bytes": 15106,
+      "sha256": "a0040292e4de87e22d4f18fbbbe4607df6fd5f462c844c3beb677834d2decaf7",
+      "git_blob": "3f9ca78c6309a680838082debf7b58af21030443"
+    },
+    {
+      "path": "hia/cargo_native_producer.rs",
+      "bytes": 61715,
+      "sha256": "65d900c7a90e25916651e81b29e03e3bed80f346f9d965e3c6454f5fba4f2db0",
+      "git_blob": "fb697ecbd6df6667c4b5955c0a27d2d5467230d1"
+    },
+    {
+      "path": "hia/cargo_native_source_batches.rs",
+      "bytes": 13178,
+      "sha256": "752557c7b2ae3df80eb498a8853636382af6eecd0c13542354cc2a771a98284d",
+      "git_blob": "56e6e20dcb702ba2b6d30c64ee1a7c52f881c6e4"
+    },
+    {
+      "path": "hia/control_prepare_plan.hepta",
+      "bytes": 83653,
+      "sha256": "eea56e71d42db767fe6a3bcb97ec5645633bfffe6f0132c020b07429df5c20b1",
+      "git_blob": "92115f23e6e4daf4a6158f01a46069f2edcb1cfe"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 209903,
+      "sha256": "93de6b62ad0c8a9c19be19fddf2d9ce1e952b9f726bd01f844f6530d6de5a4a9",
+      "git_blob": "e35152f32f57b684e34767ffd93abc72732d047d"
+    },
+    {
+      "path": "hia/tests/control_prepare_plan_cases.py",
+      "bytes": 9167,
+      "sha256": "f19653e8a38eaa31fe75fa0f718dd92c8516e9520fae659aff8943575341d69e",
+      "git_blob": "3c890b4912ca2480d5e582b94b9df8630b4c836a"
+    },
+    {
+      "path": "hia/tests/control_prepare_plan_protocol.py",
+      "bytes": 4919,
+      "sha256": "a9729fd4109713a7a4af4ea23eec91e4a6509abd530122cfc4f452e333ec8a37",
+      "git_blob": "592d9f75568e73bc82343b9a3b3242c36091c768"
+    },
+    {
+      "path": "hia/tests/control_prepare_plan_repo.py",
+      "bytes": 16544,
+      "sha256": "de17c6b63d8ead47a66930d35697dd5a821214aeb939ca1eb15c08b374ad903b",
+      "git_blob": "fc5792b655e14f178f458836b13518bf5e2aed89"
+    },
+    {
+      "path": "hia/tests/fixtures/control_prepare_plan/driver_main.rs.txt",
+      "bytes": 1472,
+      "sha256": "b055d84d541f344ed4a0b4feaaa1c0ea5fa020afa7fdac1c0d7badeff4f025ab",
+      "git_blob": "1dab22ca99f491d8662023b122bf5ddcfa3897ac"
+    },
+    {
+      "path": "hia/tests/fixtures/control_prepare_plan/driver_oracle.rs.txt",
+      "bytes": 12975,
+      "sha256": "7f6e2d64d85cb026871d40b6200d0123ecc28cbf936aa65beab00e7a98319b49",
+      "git_blob": "7c34c0127f856c6dd1a1e2b91216fceb48df6f53"
+    },
+    {
+      "path": "hia/tests/fixtures/control_prepare_plan/driver_types.rs.txt",
+      "bytes": 237,
+      "sha256": "24bef7e2bdbf23480642b4dffc607cf22673aabaee507d294142efd3e1a6b10a",
+      "git_blob": "b72c5faf9b266969e995ec902f2f31b4d9a214d3"
+    },
+    {
+      "path": "hia/tests/fixtures/control_prepare_plan/driver_wire.rs.txt",
+      "bytes": 3979,
+      "sha256": "5d3e369145bff25b49f27fc6879eb8da9d2ac169024c2ac34e204802fd548422",
+      "git_blob": "8d3bd08598c1b7cdee99cbcf0d16d19b4312c589"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_dependencies.py",
+      "bytes": 14496,
+      "sha256": "1221e2fbe475b78b0c302f88a4394f761d7d89298dad23017e9ee24108c65fa3",
+      "git_blob": "53a977cd5a755eb8a35994b2b1c8a495361fab06"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_oracle.py",
+      "bytes": 15807,
+      "sha256": "c682aeb0601523139c26df3682bcdbb58ba1b747bd0776cb46c7dc04e4197283",
+      "git_blob": "70b73395a674ea6fe89cdabdadd2d2ac61b7468b"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_encoding_dependencies.py",
+      "bytes": 7135,
+      "sha256": "fdf3699b4a5efc619f287e644289eb1f91b45c594d1bd7cbcd3af3a62531ff87",
+      "git_blob": "49e886236ca218d8be6a4bdf15ca69f5d1c467a5"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_encoding_dependency_custody.py",
+      "bytes": 12595,
+      "sha256": "6ae3e0130597e04003bf1540843434a49265dd0417a8fd11ae26cbc39ba853c0",
+      "git_blob": "319da8de31eb5b4a61d80e00dced51b1977a4883"
+    },
+    {
+      "path": "hia/tests/prompt_portfolio_selection_compile_originals.py",
+      "bytes": 2975,
+      "sha256": "1bafe0616558d782f828cdf7f26641bcff5156d8e8eeb25af1246c60bc3fd3f3",
+      "git_blob": "e628d36d9ccb77c2a2a8fd1165ebc3e76f8d9650"
+    },
+    {
+      "path": "hia/tests/prompt_portfolio_selection_repo.py",
+      "bytes": 18996,
+      "sha256": "5be9b8a2bfc7787b24515a6deeebabf991f9f8809194deab6f1f0848e0c69f81",
+      "git_blob": "257a32aa681ab968bf618b4b92163403f9e289a7"
+    },
+    {
+      "path": "hia/tests/test_control_prepare_plan_abi.py",
+      "bytes": 9825,
+      "sha256": "76d009bf2d18b33e634695e59edd936ad4172fa1bc5db43d503ebdbe4dfc61b4",
+      "git_blob": "f21b22d5a3cc6238275c102dffd720f529692cae"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30316,
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257",
+      "git_blob": "2254bc916700a8dc05b00a21443c531c8178a9ca"
+    },
+    {
+      "path": "hia/tests/test_prompt_portfolio_selection_abi.py",
+      "bytes": 18379,
+      "sha256": "ca1e51d7e46b70a18cf370ce524aadf504b08a8d72889f5c5071c449ef9644ce",
+      "git_blob": "eadacca705cec641b1d5890681948fde69d28b03"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 4581,
+      "sha256": "6eaf0380fa7d187deaa8b7e8e16c5c87a3ef2951ecc16a84a435ede66541fa58",
+      "git_blob": "4dd33a36b3fee3da3bf0f04a546c500a85cc7b0d"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 93561,
+      "sha256": "60face91d734181b01cd3a9091a89244dfd687c8e595b547f3756877e2a8503f",
+      "git_blob": "3d2f99cf769211123b4eedfebad0bf014d403413"
+    }
+  ],
+  "whole_owner_migrated": false,
+  "productionImplementation": false,
+  "new_durable_owner": false,
+  "historical_qualification_transferred": false,
+  "statuses": {
+    "0": "success",
+    "1": "EmptyDigest(evaluation policy)",
+    "2": "EmptyDigest(resource profile)",
+    "3": "InvalidTime(planning deadline)",
+    "4": "LimitExceeded(plan candidates)",
+    "5": "LimitExceeded(resource reservations)",
+    "6": "EmptyDigest(candidate plan)",
+    "7": "DuplicateCandidate(candidate ID)",
+    "8": "LimitExceeded(candidate required owners)",
+    "9": "LimitExceeded(candidate payloads)",
+    "10": "LimitExceeded(candidate resource axes)",
+    "11": "AbstainUnavailable: abstain payload",
+    "12": "EmptyDigest(candidate final payload)",
+    "13": "DuplicateOwner",
+    "14": "DuplicateCandidate: original duplicate payload text",
+    "15": "DuplicateResourceAxis: candidate",
+    "16": "InvalidResourceReservation: candidate ID",
+    "17": "UnknownCandidateOwner",
+    "18": "DuplicateResourceAxis: reservation",
+    "19": "InvalidResourceReservation: reservation axis",
+    "20": "reserved/unreachable; never admitted",
+    "21": "MissingResourceAxis",
+    "22": "UnknownResourceAxis",
+    "23": "AbstainUnavailable: no feasible abstain"
+  },
+  "typed_admission": "Complete source echo, exact layout and canonical permutations are checked before any original object moves. First-error constraints cover all preceding failures. The complete mapping and a positive first-excess witness bind each resource rejection; all positive flags satisfy every original bound and the abstain result. Original objects, operation IDs, digests and payloads are moved by admitted indices, never reconstructed from untrusted summaries.",
+  "production_boundary": "Public planner_ingress checks remain unchanged, including their earlier duplicate-payload and count checks. Original snapshot digest/time/completeness authentication stays before native entry. Original candidate/prepared digest encoders, DENY_ALL authority, NDU and execution-grant boundaries remain in Rust. The native path has no host sorting, selection, availability calculation or fallback; the default Rust implementation remains the original oracle.",
+  "corpus": {
+    "raw_cases": 153,
+    "plan_cases": 71,
+    "raw_input_bytes": 24228032,
+    "plan_input_bytes": 4360890,
+    "raw_input_sha256": "8968e609fe6e09a3f7f1dfc36ea441e8f7cd12d976fa81c8acc3724a683029ac",
+    "plan_input_sha256": "fe22b1c007bc2056d3eda9e1cd5e338687aade880664aa7f2d094683a73d5857",
+    "inventory_sha256": "2a5d94a65994444ab11ed2e4fd55eaedfd04c49c2c3ca7ecd5fa03f3abd90819"
+  }
+}

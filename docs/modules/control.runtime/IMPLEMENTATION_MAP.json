@@ -48,7 +48,7 @@
       "outputs": [
         "PreparedPlanInputV1"
       ],
-      "state": "source_implemented",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "authority": "deny_all",
       "tests": [
         {
@@ -58,12 +58,29 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "missing_resource_axis_is_unavailable_not_zero_cost"
-        }
+        },
+        "codex-rs/hepta-control-plane/src/planner_native_tests.rs",
+        "hia/tests/test_control_prepare_plan_abi.py",
+        "hia/tests/fixtures/control_prepare_plan/manifest.json"
       ],
       "designOperation": "prepare_plan",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourcePathExists": true
+      "delegatedCallees": [
+        {
+          "symbol": "prepare",
+          "path": "codex-rs/hepta-control-plane/src/planner_native.rs"
+        },
+        {
+          "symbol": "control_prepare_plan",
+          "path": "codex-rs/utils/hia-native/src/control_prepare_plan.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_prepare_plan.hepta"
+        }
+      ],
+      "sourcePathExists": true,
+      "sourceSemantics": "The existing Agentd cognitive_context_core and cognitive_candidate_delivery paths call planner_context::plan_observed_context -> public planner_ingress::prepare_plan -> planner::prepare_plan. The opt-in hia-native path retains the unchanged public ingress and original snapshot digest/time/completeness authentication, then delegates the full preparation prefix, stable candidate/owner/payload/cost/reservation sorting, original domain checks, available-resource calculation, all candidate resource decisions and feasible-abstain requirement to control_prepare_plan HIA. The original 128 candidates, 32 resource axes and owners, 64 payloads, 128-byte IDs, complete signed i64 values, usize64 counts and first-error order remain. Each fixed input/output is below the existing 1 MiB per-buffer cap, including the maximum 612928-byte source and 647808-byte reply. Typed Rust verifies the complete source echo, canonical bijective order, first-error constraints, resource mappings and complete feasible/infeasible evidence before moving original complete objects. It contains no host sorting, availability calculation, selection or fallback. Original candidate/prepared digests, authority DENY_ALL, snapshot collection, NDU binding, finalization and grant requests remain Rust-owned. The exact complete original planner, public ingress, type primitives, tests and callsites are frozen from bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4, planner blob 51f277c7a3529680c62f7eb482b790db46eb0a93. Default Rust remains available for full-object comparison. This source delegation does not establish whole-owner migration, target product execution, production writer activation or release."
     },
     {
       "operation": "bind_ndu_plan_evaluation_v1",
@@ -245,7 +262,8 @@
   },
   "repositoryControlledGaps": [
     "Bind every operation to an authenticated consumer callsite and owner store.",
-    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary.",
+    "Migrate the remaining snapshot collection/authentication, canonical digest encoders, NDU-result binding, finalization, grant-request decisions and journal ownership; prepare_plan native delegation alone does not close the control.runtime owner."
   ],
   "externalEvidenceGates": [
     "independent semantic review",

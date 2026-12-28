@@ -1,0 +1,213 @@
+//! Framing for exact original Rust functions, not a production fallback.
+use super::*;
+const INPUT:[usize;4]=[17536,15984,4928,612928];
+const OUTPUT:[usize;4]=[18624,17072,5504,647808];
+fn q(bytes:&[u8],at:usize)->u64 {u64::from_le_bytes(bytes[at..at+8].try_into().expect("word"))}
+fn put(bytes:&mut[u8],at:usize,value:u64) {bytes[at..at+8].copy_from_slice(&value.to_le_bytes());}
+fn id(bytes:&[u8],at:usize)->StableId {
+    let n=usize::try_from(q(bytes,at)).expect("ID length");
+    stable_id(std::str::from_utf8(&bytes[at+8..at+8+n]).expect("ASCII")).expect("ID")
+}
+fn d(bytes:&[u8],at:usize)->Digest32 {Digest32::from_array(bytes[at..at+32].try_into().expect("digest"))}
+fn ordinal<T:Ord>(values:&[T])->Vec<usize> {
+    let mut order:Vec<_>=(0..values.len()).collect();
+    order.sort_by(|&a,&b|values[a].cmp(&values[b]));order
+}
+fn permutation(output:&mut[u8],at:usize,order:&[usize]) {
+    for (ordinal,index) in order.iter().enumerate(){put(output,at+ordinal*8,*index as u64+1);}
+}
+fn tag(error:&PlannerError,operation:usize)->u64 {
+    match error {
+        PlannerError::EmptyDigest("evaluation policy")=>1,
+        PlannerError::EmptyDigest("resource profile")=>2,
+        PlannerError::InvalidTime("planning deadline")=>3,
+        PlannerError::LimitExceeded("plan candidates")=>4,
+        PlannerError::LimitExceeded("resource reservations")=>5,
+        PlannerError::EmptyDigest("candidate plan")=>6,
+        PlannerError::DuplicateCandidate(text) if text.ends_with("contains a duplicate final payload digest")=>14,
+        PlannerError::DuplicateCandidate(_)=>7,
+        PlannerError::LimitExceeded("candidate required owners")=>8,
+        PlannerError::LimitExceeded("candidate payloads")=>9,
+        PlannerError::LimitExceeded("candidate resource axes")=>10,
+        PlannerError::AbstainUnavailable if operation==1=>11,
+        PlannerError::EmptyDigest("candidate final payload")=>12,
+        PlannerError::DuplicateOwner(_)=>13,
+        PlannerError::DuplicateResourceAxis(_) if operation==1=>15,
+        PlannerError::InvalidResourceReservation(_) if operation==1=>16,
+        PlannerError::UnknownCandidateOwner{..}=>17,
+        PlannerError::DuplicateResourceAxis(_)=>18,
+        PlannerError::InvalidResourceReservation(_)=>19,
+        PlannerError::Arithmetic=>20,
+        PlannerError::MissingResourceAxis{..}=>21,
+        PlannerError::UnknownResourceAxis{..}=>22,
+        PlannerError::AbstainUnavailable=>23,
+        other=>panic!("unexpected projection error: {other:?}"),
+    }
+}
+struct Counted<T>{count:usize,values:Vec<T>}
+impl<T> Counted<T>{
+    fn len(&self)->usize{self.count}
+    fn is_empty(&self)->bool{self.count==0}
+    fn iter(&self)->std::slice::Iter<'_,T>{self.values.iter()}
+}
+struct PrefixView {
+    evaluation_policy_digest:Digest32, resource_profile_digest:Digest32,
+    now_micros:u64,deadline_micros:u64,
+    candidates:Counted<()>,resource_reservations:Counted<()>,
+}
+fn original_prefix(request:&PrefixView)->Result<(),PlannerError> {
+    include!("original_prefix_statements.rs");
+    Ok(())
+}
+struct CandidateView {
+    candidate_id:StableId,plan_digest:Digest32,
+    required_owner_ids:Counted<StableId>,final_payload_digests:Counted<Digest32>,
+    resource_costs:Counted<PlannerAxisValueV1>,
+}
+fn original_candidate_prefix(candidate:&CandidateView,previous:Option<StableId>)->Result<(),PlannerError> {
+    let mut candidate_ids=BTreeSet::new();
+    if let Some(value)=previous{candidate_ids.insert(value);}
+    include!("original_candidate_prefix_statements.rs");
+    Ok(())
+}
+
+fn snapshot(owners:Vec<OwnerSummaryV1>)->GlobalStateSnapshotV1 {
+    let ids=owners.iter().map(|value|value.owner_id.clone()).collect::<Vec<_>>();
+    let mut result=GlobalStateSnapshotV1 {
+        objective_digest:Digest32::from_array([11;32]),body_generation:Generation::new(7).expect("generation"),
+        configuration_digest:Digest32::from_array([12;32]),revocation_frontier_digest:Digest32::from_array([13;32]),
+        snapshot_policy_digest:Digest32::from_array([14;32]),maximum_owner_age_micros:u64::MAX,
+        required_owner_set_digest:digest_owner_set(&ids),collected_at_micros:0,expires_at_micros:u64::MAX,
+        owner_summaries:owners,missing_owner_ids:Vec::new(),stale_owner_ids:Vec::new(),unavailable_owner_ids:Vec::new(),
+        snapshot_digest:Digest32::ZERO,
+    };
+    result.snapshot_digest=digest_snapshot(&result);result
+}
+fn owner(bytes:&[u8],at:usize)->OwnerSummaryV1 {
+    OwnerSummaryV1 {owner_id:id(bytes,at),revision:Revision::new(3).expect("revision"),
+        objective_digest:Digest32::from_array([11;32]),body_generation:Generation::new(7).expect("generation"),
+        configuration_digest:Digest32::from_array([12;32]),observed_at_micros:0,expires_at_micros:u64::MAX,
+        readiness:match q(bytes,at+136){0=>OwnerReadinessV1::Ready,1=>OwnerReadinessV1::Degraded,2=>OwnerReadinessV1::Unavailable,_=>panic!("readiness")},
+        source_frontier_digest:Digest32::from_array([15;32]),support_digest:Digest32::from_array([16;32])}
+}
+fn run_prefix(bytes:&[u8],output:&mut[u8])->u64 {
+    let n=usize::try_from(q(bytes,40)).expect("usize64");let m=usize::try_from(q(bytes,48)).expect("usize64");
+    let request=PrefixView{evaluation_policy_digest:d(bytes,64),resource_profile_digest:d(bytes,96),
+        now_micros:q(bytes,16),deadline_micros:q(bytes,24),candidates:Counted{count:n,values:Vec::new()},
+        resource_reservations:Counted{count:m,values:Vec::new()}};
+    if let Err(error)=original_prefix(&request){return tag(&error,0);}
+    let keys=(0..n).map(|index|id(bytes,128+index*136)).collect::<Vec<_>>();
+    permutation(output,64+INPUT[0],&ordinal(&keys));
+    put(output,40,n as u64);put(output,48,q(bytes,24).min(q(bytes,32)));0
+}
+fn run_candidate(bytes:&[u8],output:&mut[u8])->u64 {
+    let counts=[q(bytes,32) as usize,q(bytes,40) as usize,q(bytes,48) as usize];
+    let owners=if counts[0]<=32 {(0..counts[0]).map(|i|id(bytes,4976+i*136)).collect()}else{Vec::new()};
+    let payloads=if counts[1]<=64 {(0..counts[1]).map(|i|d(bytes,9328+i*32)).collect()}else{Vec::new()};
+    let costs=if counts[2]<=32 {(0..counts[2]).map(|i|PlannerAxisValueV1{axis:id(bytes,11376+i*144),
+        value:FixedQ32::from_raw(q(bytes,11512+i*144) as i64)}).collect()}else{Vec::new()};
+    let view=CandidateView{candidate_id:id(bytes,64),plan_digest:d(bytes,336),
+        required_owner_ids:Counted{count:counts[0],values:owners},
+        final_payload_digests:Counted{count:counts[1],values:payloads},
+        resource_costs:Counted{count:counts[2],values:costs}};
+    let previous=if q(bytes,24)==0 {None}else{Some(id(bytes,200))};
+    if let Err(error)=original_candidate_prefix(&view,previous){return tag(&error,1);}
+    let order_owner=ordinal(&view.required_owner_ids.values);
+    let order_payload=ordinal(&view.final_payload_digests.values);
+    let order_cost=ordinal(&view.resource_costs.values);
+    let body=64+INPUT[1];permutation(output,body,&order_owner);
+    permutation(output,body+256,&order_payload);permutation(output,body+768,&order_cost);
+    let snapshot=snapshot((0..q(bytes,56) as usize).map(|i|owner(bytes,368+i*144)).collect());
+    let original=PlanCandidateV1{candidate_id:view.candidate_id,operation_id:stable_id("operation").expect("ID"),
+        plan_digest:view.plan_digest,required_owner_ids:view.required_owner_ids.values,
+        final_payload_digests:view.final_payload_digests.values,resource_costs:view.resource_costs.values};
+    let mut normalized=original.clone();
+    let error=match validate_candidates(&snapshot,std::slice::from_mut(&mut normalized)){Ok(())=>return 0,Err(error)=>error};
+    let status=tag(&error,1);
+    let failed=match status {
+        13=>order_owner.windows(2).position(|w|original.required_owner_ids[w[0]]==original.required_owner_ids[w[1]]).map(|i|i+1),
+        14=>order_payload.windows(2).position(|w|original.final_payload_digests[w[0]]==original.final_payload_digests[w[1]]).map(|i|i+1),
+        15=>order_cost.windows(2).position(|w|original.resource_costs[w[0]].axis==original.resource_costs[w[1]].axis).map(|i|i+1),
+        16=>order_cost.iter().position(|&i|original.resource_costs[i].value<FixedQ32::ZERO),
+        17=>match error{PlannerError::UnknownCandidateOwner{owner,..}=>order_owner.iter().position(|&i|original.required_owner_ids[i].as_str()==owner),_=>None},
+        _=>panic!("late original error {status}"),
+    }.expect("first-error witness");
+    put(output,24,failed as u64);status
+}
+
+fn run_reservations(bytes:&[u8],output:&mut[u8])->u64 {
+    let count=q(bytes,16) as usize;
+    let original=(0..count).map(|i|ResourceReservationV1{axis:id(bytes,64+i*152),
+        endowment:FixedQ32::from_raw(q(bytes,200+i*152) as i64),
+        essential_floor:FixedQ32::from_raw(q(bytes,208+i*152) as i64)}).collect::<Vec<_>>();
+    let mut order:Vec<_>=(0..count).collect();
+    order.sort_by(|&a,&b|original[a].axis.cmp(&original[b].axis));
+    let normalized=order.iter().map(|&i|original[i].clone()).collect::<Vec<_>>();
+    let body=64+INPUT[2];permutation(output,body,&order);
+    if let Err(error)=validate_reservations(&normalized) {
+        let status=tag(&error,2);
+        let failed=if status==18 {normalized.windows(2).position(|w|w[0].axis==w[1].axis).map(|i|i+1)}
+        else{normalized.iter().position(|r|r.endowment<FixedQ32::ZERO||r.essential_floor<FixedQ32::ZERO||r.essential_floor>r.endowment)}.expect("error witness");
+        put(output,24,failed as u64);return status;
+    }
+    for (i,value) in normalized.iter().enumerate() {
+        let amount=value.endowment.checked_sub(value.essential_floor).expect("original validated subtraction");
+        put(output,body+256+i*8,amount.raw() as u64);
+    }
+    put(output,40,count as u64);0
+}
+fn original_abstain(feasible_candidates:&[PlanCandidateV1])->Result<(),PlannerError> {
+    include!("original_abstain_statements.rs");
+    Ok(())
+}
+fn run_feasibility(bytes:&[u8],output:&mut[u8])->u64 {
+    let n=q(bytes,16) as usize;let m=q(bytes,24) as usize;
+    let axes=(0..m).map(|i|(id(bytes,64+i*144),FixedQ32::from_raw(q(bytes,200+i*144) as i64))).collect::<Vec<_>>();
+    let available:BTreeMap<_,_>=axes.iter().cloned().collect();
+    let mut candidates=Vec::new();
+    for i in 0..n {
+        let at=4672+i*4752;let count=q(bytes,at+136) as usize;
+        candidates.push(PlanCandidateV1{candidate_id:id(bytes,at),operation_id:stable_id("operation").expect("ID"),
+            plan_digest:Digest32::from_array([1;32]),required_owner_ids:Vec::new(),final_payload_digests:Vec::new(),
+            resource_costs:(0..count).map(|j|PlannerAxisValueV1{axis:id(bytes,at+144+j*144),
+                value:FixedQ32::from_raw(q(bytes,at+280+j*144) as i64)}).collect()});
+    }
+    let body=64+INPUT[3];
+    for (i,candidate) in candidates.iter().enumerate() {
+        for (j,cost) in candidate.resource_costs.iter().enumerate() {
+            let mapped=axes.iter().position(|(axis,_)|axis==&cost.axis).map_or(0,|k|k as u64+1);
+            put(output,body+2048+(i*32+j)*8,mapped);
+        }
+    }
+    let mut feasible_candidates=Vec::new();
+    for (i,candidate) in candidates.iter().enumerate() {
+        match candidate_within_resources(candidate,&available) {
+            Err(error)=>{
+                let status=tag(&error,3);
+                let ordinal=match &error {
+                    PlannerError::MissingResourceAxis{axis,..}=>axes.iter().position(|(name,_)|name.as_str()==axis),
+                    PlannerError::UnknownResourceAxis{axis,..}=>candidate.resource_costs.iter().position(|v|v.axis.as_str()==axis),
+                    _=>panic!("unexpected resource error"),
+                }.expect("axis witness");
+                put(output,24,i as u64);put(output,32,ordinal as u64);
+                put(output,40,i as u64);put(output,48,feasible_candidates.len() as u64);return status;
+            }
+            Ok(true)=>{put(output,body+i*8,1);feasible_candidates.push(candidate.clone());}
+            Ok(false)=>{
+                let witness=candidate.resource_costs.iter().position(|cost|cost.value>*available.get(&cost.axis).expect("original axis admission")).expect("excess witness");
+                put(output,body+i*8,2);put(output,body+1024+i*8,witness as u64+1);
+            }
+        }
+    }
+    put(output,40,n as u64);put(output,48,feasible_candidates.len() as u64);
+    match original_abstain(&feasible_candidates){Ok(())=>0,Err(error)=>tag(&error,3)}
+}
+pub fn frame(bytes:&[u8])->Vec<u8> {
+    assert_eq!(usize::BITS,64);assert_eq!(q(bytes,0),1);
+    let operation=q(bytes,8) as usize;assert_eq!(bytes.len(),INPUT[operation]);
+    let mut output=vec![0;OUTPUT[operation]];put(&mut output,0,1);put(&mut output,8,operation as u64);
+    output[64..64+bytes.len()].copy_from_slice(bytes);
+    let status=match operation{0=>run_prefix(bytes,&mut output),1=>run_candidate(bytes,&mut output),
+        2=>run_reservations(bytes,&mut output),3=>run_feasibility(bytes,&mut output),_=>panic!("operation")};
+    put(&mut output,16,status);output
+}
