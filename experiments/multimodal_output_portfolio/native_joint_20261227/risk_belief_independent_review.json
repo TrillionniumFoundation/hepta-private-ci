@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.ndu.risk-belief.independent-review.recovered-v2",
+  "review_source_sha256": "51f6351faf0b44ec39c03cec80bd0557886e3795b757444248f93e43cfb6f79a",
+  "source_sha256": "88f850155e0cf553baf9c230ece7972435903d730a0bb4b92da300c04a6f7cb5",
+  "saved_results_sha256": "bb22833e20ed9493b9555efb66f92011636a7adcfa90859e58037ac51b0c2186",
+  "exit_code": 0,
+  "stdout_qualification": {
+    "belief_error_policy_bounds": 48,
+    "enumerated_hidden_paths": 64768,
+    "enumerated_policies": 632,
+    "failures": 0,
+    "homogeneity_equalities": 48,
+    "models": 48,
+    "observed_reward_belief_equalities": 384
+  },
+  "full_rerun_bytes_equal_saved_results": true,
+  "qualification": {
+    "models": 48,
+    "enumerated_policies": 632,
+    "enumerated_hidden_paths": 64768,
+    "observed_reward_belief_equalities": 384,
+    "homogeneity_equalities": 48,
+    "belief_error_policy_bounds": 48,
+    "failures": 0
+  },
+  "independent_complete_tree_checks": {
+    "corpus_policies_including_true_and_approximate_optimizers": 728,
+    "all_observation_leaves_checked": 4864,
+    "zero_support_transfer_leaves_checked": 4,
+    "all_histories_legal_and_budget_feasible": true
+  },
+  "oracle_independence": {
+    "static_review": "Complete-policy enumeration and physical paths do not call risk updates; cumulative payoff is exponentiated at terminal leaves.",
+    "disabled_risk_helpers": [
+      "risk_branches",
+      "risk_optimum",
+      "canonical_policy"
+    ],
+    "physical_oracle_still_matches_all_four_hand_computed_policy_values": true
+  },
+  "regressions": {
+    "counterexample": {
+      "ordinary_posterior_after_either_tag": [
+        "1/2",
+        "1/2"
+      ],
+      "risk_beliefs": [
+        [
+          "4/5",
+          "1/5"
+        ],
+        [
+          "1/5",
+          "4/5"
+        ]
+      ],
+      "optimal_actions_after_tags": [
+        1,
+        2
+      ],
+      "history_policy_count": 4,
+      "optimum_root_moment_exact": "3/8",
+      "posterior_only_best_root_moment_exact": "15/32",
+      "optimum_root_ce": 1.415037499278844,
+      "posterior_only_root_ce": 1.0931094043914815,
+      "root_ce_gap": 0.32192809488736235,
+      "moment_ratio_exact": "5/4",
+      "full_history_policy_matches_risk_belief": true,
+      "pathwise_cost_including_reserved_decoder": 2
+    },
+    "future_budget": {
+      "complete_policy_count": 1,
+      "selected_first_action": 1,
+      "root_moment_exact": "1/2",
+      "total_pathwise_cost": 3
+    },
+    "support_loss": {
+      "true_optimum_moment_exact": "1/2",
+      "completed_policy_true_moment_exact": "3/4",
+      "zero_observation_branch_completed": true
+    },
+    "mass_preservation": {
+      "raw_branch_masses_exact": [
+        "1/2",
+        "1/8"
+      ],
+      "root_moment_exact": "5/8",
+      "double_counted_observation_probability": "5/16",
+      "discarded_mass": "1"
+    }
+  },
+  "review_driven_recovery_fix": "Ordinary posterior for both tags is calculated from physical_branches and asserted equal; the displayed posterior is no longer an untested constant.",
+  "kernel_transfer": {
+    "source_sha256": "3d0db20bc980a923d588011374e13da4b6db861504b1074fa28364d5544c260e",
+    "saved_results_sha256": "675c9ec13b693d374e700281e75353fffcfc8ce787083585e60521fc6347b711",
+    "exit_code": 0,
+    "stdout_qualification": {
+      "complete_budget_legal_policies": 25,
+      "failures": 0,
+      "fixed_policy_ce_checks": 25,
+      "fixed_policy_path_tv_checks": 25,
+      "physical_paths_enumerated": 350,
+      "separate_evaluator_bias_checks": 25
+    },
+    "full_rerun_bytes_equal_saved_results": true,
+    "qualification": {
+      "complete_budget_legal_policies": 25,
+      "physical_paths_enumerated": 350,
+      "fixed_policy_path_tv_checks": 25,
+      "fixed_policy_ce_checks": 25,
+      "separate_evaluator_bias_checks": 25,
+      "failures": 0
+    },
+    "same_complete_policy_in_both_models": true,
+    "joint_kernel_tv_includes_reward_successor_observation": true,
+    "external_evaluator_error_is_separate_from_kernel_error": true,
+    "nominal_zero_support_history_gets_legal_fallback": true
+  },
+  "limits": [
+    "Recovered source and fixed seeds have a new identity; pre_reset_* evidence is historical and was not reproduced from missing bytes.",
+    "Finite declared-kernel exact arithmetic only; no learned-model uncertainty, natural generation or product qualification.",
+    "The 48 random kernels do not establish coverage of all budget or support cases; targeted regressions are separate.",
+    "Initial-belief and full-path-law transfer bounds do not establish a repeated-filter estimation-error guarantee.",
+    "Ordinary belief insufficiency here uses hidden cumulative reward; observed reward gives a different information-state condition.",
+    "Exact Fraction checks do not prove correctness for every floating-point Rust input."
+  ]
+}

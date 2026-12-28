@@ -141,7 +141,15 @@ sharp modulus 本身已在 `5ab36e813...` 的联合律敏感性工作中出现�
 
 本轮执行环境发生整体重置，旧 `risk_belief_experiment.py` 的未提交源码字节丢失，不能逐字节恢复其 `f5437ff442b1f6b108f158771f735a9baa6ad2dcb7998a13ec8ae10687875915` 身份。旧结果与独立复核分别保留为 [pre_reset_risk_belief_results.json](pre_reset_risk_belief_results.json) 和 [pre_reset_risk_belief_independent_review.json](pre_reset_risk_belief_independent_review.json)。前者恢复后的 SHA-256 仍为 `60cac05ef77fe730af73d2ac3478d2ba55b7aba42667fef8bbaee6662087a35b`。
 
-其中 48 核、641 策略、74,245 路径及 384 次已观察收益等式是重置前的历史观察，不据此声称新文件具有旧源码身份，也不把历史回放记成新执行。重建参考将以新的源码身份和实际重跑结果交付；数学命题及三个具名反例不因源码恢复而改变。
+其中 48 核、641 策略、74,245 路径及 384 次已观察收益等式是重置前的历史观察，不据此声称新文件具有旧源码身份，也不把历史回放记成新执行。数学命题及具名反例不因源码恢复而改变。
+
+重建的 [risk_belief_experiment.py](risk_belief_experiment.py) 使用 `recovered-v2` 新身份、标准库 `Fraction` 及固定种子 `2026122700..2026122747`。[新运行结果](risk_belief_results.json) 的全策略 oracle 实际枚举 **48 个核、632 棵共同预算合法策略、64,768 条物理隐藏路径**，与风险信息态 DP 的最优矩逐项精确相等；另检查 384 次多步已观察收益下 `p=q`、48 次正齐次性、48 次初始近似 belief 策略损失界，全部通过。最大已测近似 belief 策略损失矩比为 `218293/217817`，显示 CE 差约 `0.003149311468`。
+
+这些统计均来自新的实际执行，没有要求与历史计数相同。物理 oracle 不调用 `risk_branches`，而是在完整隐藏路径终点一次指数化累计收益；普通 posterior 也从实际物理核计算，不由输出标签硬编码。结果 JSON 绑定当前脚本 SHA-256。
+
+[新独立复审](risk_belief_independent_review.json) 已由独立子进程重跑并逐字节核对结果，另完成 728 次完整策略树、4,864 个观察历史叶子的合法动作与预算检查；这些叶子不是物理路径计数。禁用风险递推 helper 后，独立物理 oracle 仍复现四棵反例策略的手算矩。[复审方法与范围](INDEPENDENT_RISK_REVIEW_ZH.md) 和 [可复现复审脚本](risk_belief_independent_review.py) 一并保留。
+
+复现：`python experiments/multimodal_output_portfolio/native_joint_20261227/risk_belief_experiment.py --output /tmp/risk_belief_results.json`。CE 显示用浮点 `log2`，矩、预算、最优排序及所有损失不等式均用有理数核验。
 
 此前独立审查发现的两个缺口仍是必检项：其一，当前动作可支付不代表未来强制动作和 decoder 可支付；其二，近似 belief 下概率为零的观察在真实 belief 下可能可达，转移策略必须补全合法后续分支。另需检查单隐状态两观察的质量 `1/2` 与 `1/8`：正确 root 矩为 `5/8`，重复乘观察概率会变成 `5/16`，丢掉质量会变成 `1`。
 
@@ -219,6 +227,8 @@ Markov 模型可以省去 `h`。该上界覆盖所有声明状态、动作和历
 ### 10.4 本轮独立 Fraction 实验
 
 [kernel_transfer_experiment.py](kernel_transfer_experiment.py) 不导入风险 belief 脚本。它枚举三阶段、两个隐状态、两种观察下的 25 棵完整共同预算合法策略和 350 条物理路径，直接累计路径概率及总收益；没有调用过滤或 Bellman 递推。[结果](kernel_transfer_results.json) 对全部策略验证路径 TV、完整 CE 模数和独立评价误差界，全部通过。
+
+上述 [独立复审](risk_belief_independent_review.json) 的 `kernel_transfer` 节也记录该实验的独立子进程逐字节重跑，核对同一完整策略、联合 reward／后继／观察核、模型零支持历史 fallback 与额外评价偏差的分离。
 
 该显式有限 fixture 的 `delta0=1/64`、逐步统一核误差为 `(1/32,1/64,1/64)`，`D=3`；路径上界为 `637151/8388608`，枚举的最大路径 TV 为 `391073/8388608`。经验最优策略在另一核执行的实际 CE 损失为约 `0.0223735655`，条件上界为约 `1.2302302655`。所有排序和不等式均以 Fraction 核验，CE 浮点只用于显示。
 

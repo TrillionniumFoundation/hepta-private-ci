@@ -15,49 +15,167 @@
   },
   "ci_observations_before_reset": {
     "individual_path_checks": [
-      {"path":"codex-rs/hepta-bellman-operator/src/risk_finite_horizon.rs","required_selected":["codex-hepta-bellman-operator","codex-hepta-ndu"],"selected_package_count":145,"native":true},
-      {"path":"codex-rs/hepta-ndu/src/joint_episode.rs","required_selected":["codex-hepta-ndu"],"selected_package_count":145,"native":true},
-      {"path":"codex-rs/hepta-ndu/tests/joint_portfolio_episode.rs","required_selected":["codex-hepta-ndu"],"selected_package_count":145,"native":true},
-      {"path":"codex-rs/hepta-neuron/src/multimodal_shared_encoder.rs","required_selected":["codex-hepta-neuron"],"selected_package_count":146,"native":true}
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/risk_finite_horizon.rs",
+        "required_selected": [
+          "codex-hepta-bellman-operator",
+          "codex-hepta-ndu"
+        ],
+        "selected_package_count": 145,
+        "native": true
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/joint_episode.rs",
+        "required_selected": [
+          "codex-hepta-ndu"
+        ],
+        "selected_package_count": 145,
+        "native": true
+      },
+      {
+        "path": "codex-rs/hepta-ndu/tests/joint_portfolio_episode.rs",
+        "required_selected": [
+          "codex-hepta-ndu"
+        ],
+        "selected_package_count": 145,
+        "native": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/multimodal_shared_encoder.rs",
+        "required_selected": [
+          "codex-hepta-neuron"
+        ],
+        "selected_package_count": 146,
+        "native": true
+      }
     ],
     "complete_diff_selects_full_workspace": true,
     "complete_diff_package_count": 196,
-    "reasons_include": ["Cargo.lock shared input", "unowned experiment/document inputs"],
+    "reasons_include": [
+      "Cargo.lock shared input",
+      "unowned experiment/document inputs"
+    ],
     "full_expanded_selected_package_lists_recovered": false
   },
   "inventory_observations_for_both_exact_trees": {
-    "cargo_manifests_under_codex_rs":220,
-    "hepta_package_name_manifests":53,
-    "main_workspace_hepta_packages":52,
-    "separate_fuzz_workspace_packages":1,
-    "old_single_level_directory_glob":49,
-    "omitted_by_old_glob":[
-      {"path":"codex-rs/ext/hepta-governance","package":"codex-hepta-governance","main_workspace":true},
-      {"path":"codex-rs/ext/hepta-memory","package":"codex-hepta-memory-extension","main_workspace":true},
-      {"path":"codex-rs/ext/hepta-prompt","package":"codex-hepta-prompt-extension","main_workspace":true},
-      {"path":"codex-rs/hepta-intuition/fuzz","package":"codex-hepta-intuition-fuzz","main_workspace":false}
+    "cargo_manifests_under_codex_rs": 220,
+    "hepta_package_name_manifests": 53,
+    "main_workspace_hepta_packages": 52,
+    "separate_fuzz_workspace_packages": 1,
+    "old_single_level_directory_glob": 49,
+    "omitted_by_old_glob": [
+      {
+        "path": "codex-rs/ext/hepta-governance",
+        "package": "codex-hepta-governance",
+        "main_workspace": true
+      },
+      {
+        "path": "codex-rs/ext/hepta-memory",
+        "package": "codex-hepta-memory-extension",
+        "main_workspace": true
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt",
+        "package": "codex-hepta-prompt-extension",
+        "main_workspace": true
+      },
+      {
+        "path": "codex-rs/hepta-intuition/fuzz",
+        "package": "codex-hepta-intuition-fuzz",
+        "main_workspace": false
+      }
     ]
   },
   "before_new_ownership_decision": {
-    "three_scoped_crate_ownership":"aligned",
-    "baseline_unclaimed":["codex-hepta-compiled-use","codex-hepta-intuition-fuzz"],
-    "candidate_unclaimed":["codex-hepta-compiled-use"],
-    "strict_registry_exit_code":1,
-    "unique_historical_owner_proven":false,
-    "evidence":"No canonical root or external product consumer established an owner; the crate declared proposal-only transport with an absent reviewed sandbox."
+    "three_scoped_crate_ownership": "aligned",
+    "baseline_unclaimed": [
+      "codex-hepta-compiled-use",
+      "codex-hepta-intuition-fuzz"
+    ],
+    "candidate_unclaimed": [
+      "codex-hepta-compiled-use"
+    ],
+    "strict_registry_exit_code": 1,
+    "unique_historical_owner_proven": false,
+    "evidence": "No canonical root or external product consumer established an owner; the crate declared proposal-only transport with an absent reviewed sandbox."
   },
   "subsequent_new_decision": {
-    "date":"2026-12-27",
-    "package":"codex-hepta-compiled-use",
-    "module":"runtime.codex",
-    "owner":"codex-integration",
-    "kind":"explicit new source responsibility, not inferred historical ownership",
-    "authority_or_production_level_changed":false,
-    "validation":"validation/OWNERSHIP_DECISION_CHECKS.json",
-    "historical_tree_presence_proof":"validation/COMPILED_USE_BASE_TREE_PROOF.json"
+    "date": "2026-12-27",
+    "package": "codex-hepta-compiled-use",
+    "module": "runtime.codex",
+    "owner": "codex-integration",
+    "kind": "explicit new source responsibility, not inferred historical ownership",
+    "authority_or_production_level_changed": false,
+    "validation": "validation/OWNERSHIP_DECISION_CHECKS.json",
+    "historical_tree_presence_proof": "validation/COMPILED_USE_BASE_TREE_PROOF.json"
   },
   "other_static_checks_before_reset": [
-    {"command":"python scripts/hepta-ndu-source-policy.py","exit_code":0},
-    {"command":"python scripts/verify_cargo_lock.py","exit_code":0,"package_records":1525}
-  ]
+    {
+      "command": "python scripts/hepta-ndu-source-policy.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/verify_cargo_lock.py",
+      "exit_code": 0,
+      "package_records": 1525
+    }
+  ],
+  "inventory_reexecution_after_recovery": {
+    "status": "passed",
+    "artifact": "AUDIT_SCOPE.json",
+    "artifact_sha256": "02f0666ab0ad2a9e40f011da850579abd84ba71fd6c73a6a842984db46c14753",
+    "baseline_commit": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+    "baseline_tree": "fd057bde6e18e0f4f7029708367744ac927b849a",
+    "candidate_commit": "63084b1f23e061654671967a997cc795180c3930",
+    "candidate_tree": "660a840086119fbfadeda48233d758f8f97a3e7c",
+    "tracked_baseline_entries": 22068,
+    "fresh_remote_branch_count": 5933,
+    "remote_heads_snapshot": "validation/REMOTE_HEADS_20261227.tsv.gz",
+    "remote_heads_snapshot_uncompressed_sha256": "c18acc1b5628fde4829eb3e73d43c11f282a6ced6c3c81272a7c681c7b50b009",
+    "remote_heads_snapshot_gzip_sha256": "7e1a8f7db25e043a82354057559fb5bdb68b997482bc794e7ba2149ff0eb5fdc",
+    "precise_missing_object_recovery": "validation/INVENTORY_RECOVERY_OBJECTS.json",
+    "implicit_git_fetch_disabled": true,
+    "rust_include_or_ci_gate_implementation_changed": false,
+    "metadata_summary_for_each_snapshot": {
+      "baseline": {
+        "all_cargo_manifests_under_codex_rs": 220,
+        "hepta_package_manifest_count": 53,
+        "main_workspace_package_count": 196,
+        "main_workspace_hepta_package_count": 52,
+        "separate_workspace_hepta_package_count": 1,
+        "legacy_single_level_hepta_directory_count": 49,
+        "unclaimed_hepta_package_manifests": [
+          {
+            "path": "codex-rs/hepta-compiled-use",
+            "name": "codex-hepta-compiled-use"
+          },
+          {
+            "path": "codex-rs/hepta-intuition/fuzz",
+            "name": "codex-hepta-intuition-fuzz"
+          }
+        ]
+      },
+      "candidate": {
+        "all_cargo_manifests_under_codex_rs": 220,
+        "hepta_package_manifest_count": 53,
+        "main_workspace_package_count": 196,
+        "main_workspace_hepta_package_count": 52,
+        "separate_workspace_hepta_package_count": 1,
+        "legacy_single_level_hepta_directory_count": 49,
+        "unclaimed_hepta_package_manifests": []
+      }
+    },
+    "independent_current_worktree_check": {
+      "method": "rg --files then filesystem TOML parse",
+      "all_cargo_manifests": 220,
+      "hepta_package_name_manifests": 53,
+      "same_paths_and_names_as_candidate_snapshot": true
+    },
+    "recovery_note": "The precise input objects and a manifest-only membership traversal permit a fresh exact-tree inventory. The old CI-selection outputs above remain pre-reset observations; they were not rerun by this inventory.",
+    "checks": {
+      "inventory_exit_code": 0,
+      "python_compile_exit_code": 0,
+      "diff_check_exit_code": 0
+    }
+  }
 }

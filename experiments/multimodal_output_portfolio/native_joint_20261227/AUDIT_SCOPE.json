@@ -1,0 +1,1843 @@
+{
+  "schema": "hepta.ndu.repository-audit-scope.v2",
+  "baseline": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "baseline_tree": "fd057bde6e18e0f4f7029708367744ac927b849a",
+  "candidate_source_head": "63084b1f23e061654671967a997cc795180c3930",
+  "candidate_source_tree": "660a840086119fbfadeda48233d758f8f97a3e7c",
+  "tracked_baseline_entries": 22068,
+  "top_level_counts": {
+    "codex-rs": 10424,
+    "research": 8526,
+    "tools": 1351,
+    "qualification": 683,
+    "docs": 244,
+    "scripts": 191,
+    ".github": 159,
+    "sdk": 118,
+    "apps": 93,
+    "experiments": 89,
+    "qa": 31,
+    "patches": 28,
+    ".codex": 18,
+    "bazel": 18,
+    "evidence": 16,
+    "third_party": 15,
+    ".devcontainer": 11,
+    "codex-cli": 7,
+    ".g1": 6,
+    ".vscode": 3,
+    "external": 2,
+    ".bazelignore": 1,
+    ".bazelrc": 1,
+    ".bazelversion": 1,
+    ".cargo": 1,
+    ".codespellignore": 1,
+    ".codespellrc": 1,
+    ".gitattributes": 1,
+    ".gitignore": 1,
+    ".markdownlint-cli2.yaml": 1,
+    ".npmrc": 1,
+    ".prettierignore": 1,
+    ".prettierrc.toml": 1,
+    ".worktreeinclude": 1,
+    "AGENTS.md": 1,
+    "BUILD.bazel": 1,
+    "CALLERS.toml": 1,
+    "CHANGELOG.md": 1,
+    "LICENSE": 1,
+    "MODULE.bazel": 1,
+    "MODULE.bazel.lock": 1,
+    "NOTICE": 1,
+    "README.md": 1,
+    "SECURITY.md": 1,
+    "announcement_tip.toml": 1,
+    "defs.bzl": 1,
+    "flake.lock": 1,
+    "flake.nix": 1,
+    "justfile": 1,
+    "package.json": 1,
+    "pnpm-lock.yaml": 1,
+    "pnpm-workspace.yaml": 1,
+    "rbe.bzl": 1,
+    "scratch": 1,
+    "workspace_root_test_launcher.bat.tpl": 1,
+    "workspace_root_test_launcher.sh.tpl": 1
+  },
+  "extension_counts": {
+    ".rs": 6971,
+    ".json": 5773,
+    ".py": 2753,
+    ".md": 1926,
+    ".snap": 751,
+    ".ts": 717,
+    ".txt": 563,
+    ".toml": 278,
+    "(none)": 245,
+    ".sql": 241,
+    ".bazel": 233,
+    ".golden": 157,
+    ".gz": 154,
+    ".log": 117,
+    ".yml": 101,
+    ".diff": 79,
+    ".patch": 78,
+    ".sh": 73,
+    ".stderr": 52,
+    ".zip": 47,
+    ".f64le": 46,
+    ".js": 44,
+    ".stdout": 44,
+    ".npz": 44,
+    ".lock": 41,
+    ".svg": 39,
+    ".jsonl": 36,
+    ".png": 31,
+    ".csv": 30,
+    ".hia": 30,
+    ".smt2": 28,
+    ".npy": 22,
+    ".yaml": 17,
+    ".bin": 16,
+    ".orig": 16,
+    ".part": 13,
+    ".bzl": 11,
+    ".star": 11,
+    ".tsv": 11,
+    ".ps1": 8,
+    ".raw": 8,
+    ".ftl": 7,
+    ".c": 7,
+    ".mjs": 6,
+    ".xml": 6,
+    ".build": 6,
+    ".in": 6,
+    ".xz": 6,
+    ".exit": 6,
+    ".words": 6,
+    ".safetensors": 6,
+    ".h": 5,
+    ".html": 5,
+    ".pdf": 5,
+    ".u8": 5,
+    ".plist": 4,
+    ".hcsnq": 4,
+    ".sbpl": 4,
+    ".source": 4,
+    ".base64": 4,
+    ".o": 4,
+    ".proto": 3,
+    ".pem": 3,
+    ".age": 3,
+    ".b64": 3,
+    ".elf": 3,
+    ".EXECUTE_ONCE": 3,
+    ".zst": 2,
+    ".nix": 2,
+    ".cjs": 2,
+    ".sqlite": 2,
+    ".T_f64le": 2,
+    ".so": 2,
+    ".typed": 2,
+    ".tpl": 2,
+    ".secure": 1,
+    ".lark": 1,
+    ".codexpolicy": 1,
+    ".model": 1,
+    ".part1": 1,
+    ".part2": 1,
+    ".zsh": 1,
+    ".jpeg": 1,
+    ".css": 1,
+    ".marker": 1,
+    ".el": 1,
+    ".jpg": 1,
+    ".bpf": 1,
+    ".spec": 1,
+    ".cfg": 1,
+    ".manifest": 1,
+    ".cpp": 1,
+    ".part000": 1,
+    ".part001": 1,
+    ".part002": 1,
+    ".part003": 1,
+    ".part004": 1,
+    ".part005": 1,
+    ".part006": 1,
+    ".part007": 1,
+    ".part008": 1,
+    ".part009": 1,
+    ".part010": 1,
+    ".part011": 1,
+    ".part012": 1,
+    ".part013": 1,
+    ".part014": 1,
+    ".part015": 1,
+    ".part016": 1,
+    ".part017": 1,
+    ".part018": 1,
+    ".part019": 1,
+    ".part020": 1,
+    ".part021": 1,
+    ".part022": 1,
+    ".part023": 1,
+    ".part024": 1,
+    ".part025": 1,
+    ".part026": 1,
+    ".part027": 1,
+    ".part028": 1,
+    ".part029": 1,
+    ".part030": 1,
+    ".part031": 1,
+    ".part032": 1,
+    ".part033": 1,
+    ".part034": 1,
+    ".part035": 1,
+    ".part036": 1,
+    ".part037": 1,
+    ".part038": 1,
+    ".part039": 1,
+    ".part040": 1,
+    ".part041": 1,
+    ".part042": 1,
+    ".part043": 1,
+    ".part044": 1,
+    ".part045": 1,
+    ".part046": 1,
+    ".part047": 1,
+    ".f64be": 1,
+    ".parquet": 1,
+    ".WeightCode": 1,
+    ".WeightLoop": 1,
+    ".ipynb": 1,
+    ".sha256": 1,
+    ".hepta": 1,
+    ".hiaasm": 1
+  },
+  "remote_branch_count_at_observation": 5933,
+  "related_branch_refs": [
+    {
+      "sha": "6e802aa9b714ecb400f4489b619693816728859d",
+      "ref": "refs/heads/research/ndu-joint-portfolio-20261226-61f530"
+    },
+    {
+      "sha": "c53fc5f6dd6cca24a51ddf435f3ee57cb68a4345",
+      "ref": "refs/heads/research/ndu-output-control-20261225-29c216"
+    },
+    {
+      "sha": "c689b229bcaaa1da160b5259ce99f72bb97ffad6",
+      "ref": "refs/heads/research/ndu-output-control-20261227-84ab"
+    },
+    {
+      "sha": "86eb78a3f915f9f0b400f862d83d2657f458640b",
+      "ref": "refs/heads/research/ndu-output-portfolio-20261224-2ba69d"
+    },
+    {
+      "sha": "e6be547abf9e97292df76b398bdd130e18865990",
+      "ref": "refs/heads/research/ndu-stem-main-0ee2e903-282018"
+    },
+    {
+      "sha": "b8ef87dd9f037a80702c501abac077a87707c685",
+      "ref": "refs/heads/research/ndu-stem-shared-encoder-282018"
+    },
+    {
+      "sha": "5ab36e813c7fcefec96f2df1fb4eb37ba35d8389",
+      "ref": "refs/heads/research/ndu-tv-stage1-20261227-84ab"
+    }
+  ],
+  "remote_heads_snapshot_filename": "REMOTE_HEADS_20261227.tsv.gz",
+  "remote_heads_snapshot_sha256": "c18acc1b5628fde4829eb3e73d43c11f282a6ced6c3c81272a7c681c7b50b009",
+  "remote_heads_snapshot_hash_scope": "uncompressed TSV bytes",
+  "remote_heads_snapshot_storage_sha256": "7e1a8f7db25e043a82354057559fb5bdb68b997482bc794e7ba2149ff0eb5fdc",
+  "remote_heads_snapshot_format": "gzip",
+  "hepta_crate_count": 53,
+  "main_workspace_hepta_crate_count": 52,
+  "crate_identification": "All tracked codex-rs Cargo manifests by package.name prefix codex-hepta-; main and nested workspace membership reported separately.",
+  "baseline_crate_snapshot": {
+    "revision": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+    "tree": "fd057bde6e18e0f4f7029708367744ac927b849a",
+    "all_cargo_manifests_under_codex_rs": 220,
+    "hepta_package_manifest_count": 53,
+    "main_workspace_package_count": 196,
+    "workspace_membership_method": "Declared members/excludes and recursive local Cargo path dependencies; no Rust embedded-input scan or CI scope selection.",
+    "main_workspace_hepta_package_count": 52,
+    "separate_workspace_hepta_package_count": 1,
+    "legacy_single_level_hepta_directory_count": 49,
+    "omitted_by_legacy_single_level_glob": [
+      {
+        "path": "codex-rs/ext/hepta-governance",
+        "name": "codex-hepta-governance",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false
+      },
+      {
+        "path": "codex-rs/ext/hepta-memory",
+        "name": "codex-hepta-memory-extension",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt",
+        "name": "codex-hepta-prompt-extension",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false
+      },
+      {
+        "path": "codex-rs/hepta-intuition/fuzz",
+        "name": "codex-hepta-intuition-fuzz",
+        "main_workspace_member": false,
+        "declares_separate_workspace": true
+      }
+    ],
+    "unclaimed_hepta_package_manifests": [
+      {
+        "path": "codex-rs/hepta-compiled-use",
+        "name": "codex-hepta-compiled-use"
+      },
+      {
+        "path": "codex-rs/hepta-intuition/fuzz",
+        "name": "codex-hepta-intuition-fuzz"
+      }
+    ],
+    "crates": [
+      {
+        "path": "codex-rs/ext/hepta-governance",
+        "name": "codex-hepta-governance",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-evidence"
+        ],
+        "rust_source_files": 15,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 5
+      },
+      {
+        "path": "codex-rs/ext/hepta-memory",
+        "name": "codex-hepta-memory-extension",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-memory",
+          "codex-hepta-paths"
+        ],
+        "rust_source_files": 22,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 34
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt",
+        "name": "codex-hepta-prompt-extension",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 2,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 0
+      },
+      {
+        "path": "codex-rs/hepta-agent-protocol",
+        "name": "codex-hepta-agent-protocol",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-automation",
+          "codex-hepta-contracts",
+          "codex-hepta-fleet"
+        ],
+        "rust_source_files": 6,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 14
+      },
+      {
+        "path": "codex-rs/hepta-agentd",
+        "name": "codex-hepta-agentd",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-agent-protocol",
+          "codex-hepta-authbus",
+          "codex-hepta-automation",
+          "codex-hepta-bellman-operator",
+          "codex-hepta-codex-adapter",
+          "codex-hepta-cognitive-read",
+          "codex-hepta-cognitive-store",
+          "codex-hepta-compact-engine",
+          "codex-hepta-context-compiler",
+          "codex-hepta-contracts",
+          "codex-hepta-control-plane",
+          "codex-hepta-evidence",
+          "codex-hepta-fleet",
+          "codex-hepta-intelligence",
+          "codex-hepta-intelligence-eval",
+          "codex-hepta-intuition",
+          "codex-hepta-learning-artifacts",
+          "codex-hepta-learning-ledger",
+          "codex-hepta-memory",
+          "codex-hepta-memory-extension",
+          "codex-hepta-memory-retrieval",
+          "codex-hepta-ndu",
+          "codex-hepta-neuron",
+          "codex-hepta-objective",
+          "codex-hepta-paths",
+          "codex-hepta-plasticity",
+          "codex-hepta-prompt-optimizer",
+          "codex-hepta-prompt-registry",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 130,
+        "integration_test_files": 34,
+        "literal_unit_test_annotations": 149
+      },
+      {
+        "path": "codex-rs/hepta-authbus-p1-3-qualification",
+        "name": "codex-hepta-authbus-p1-3-qualification",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-authbus",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 2,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 3
+      },
+      {
+        "path": "codex-rs/hepta-authbus",
+        "name": "codex-hepta-authbus",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 22,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 11
+      },
+      {
+        "path": "codex-rs/hepta-automation",
+        "name": "codex-hepta-automation",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-operations",
+          "codex-hepta-paths",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 32,
+        "integration_test_files": 17,
+        "literal_unit_test_annotations": 32
+      },
+      {
+        "path": "codex-rs/hepta-bao-adapter",
+        "name": "codex-hepta-bao-adapter",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-authbus",
+          "codex-hepta-contracts",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 9,
+        "integration_test_files": 1,
+        "literal_unit_test_annotations": 20
+      },
+      {
+        "path": "codex-rs/hepta-bellman-operator",
+        "name": "codex-hepta-bellman-operator",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-learning-ledger",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 23,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 65
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter",
+        "name": "codex-hepta-codex-adapter",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-prompt-extension",
+          "codex-hepta-types",
+          "codex-hepta-wire"
+        ],
+        "rust_source_files": 11,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 30
+      },
+      {
+        "path": "codex-rs/hepta-cognitive-read",
+        "name": "codex-hepta-cognitive-read",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-cognitive-types",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 9,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 33
+      },
+      {
+        "path": "codex-rs/hepta-cognitive-store",
+        "name": "codex-hepta-cognitive-store",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-cognitive-types",
+          "codex-hepta-memory",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 7,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 25
+      },
+      {
+        "path": "codex-rs/hepta-cognitive-types",
+        "name": "codex-hepta-cognitive-types",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 18,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 40
+      },
+      {
+        "path": "codex-rs/hepta-compact-engine",
+        "name": "codex-hepta-compact-engine",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-cognitive-types",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 24,
+        "integration_test_files": 1,
+        "literal_unit_test_annotations": 42
+      },
+      {
+        "path": "codex-rs/hepta-compiled-use",
+        "name": "codex-hepta-compiled-use",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 3,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 11
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler",
+        "name": "codex-hepta-context-compiler",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-types",
+          "codex-hepta-wire"
+        ],
+        "rust_source_files": 14,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 55
+      },
+      {
+        "path": "codex-rs/hepta-contracts",
+        "name": "codex-hepta-contracts",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [],
+        "rust_source_files": 41,
+        "integration_test_files": 5,
+        "literal_unit_test_annotations": 201
+      },
+      {
+        "path": "codex-rs/hepta-control-plane",
+        "name": "codex-hepta-control-plane",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-ndu",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 59,
+        "integration_test_files": 1,
+        "literal_unit_test_annotations": 205
+      },
+      {
+        "path": "codex-rs/hepta-evidence",
+        "name": "codex-hepta-evidence",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-authbus",
+          "codex-hepta-contracts",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 38,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 10
+      },
+      {
+        "path": "codex-rs/hepta-fleet",
+        "name": "codex-hepta-fleet",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-paths"
+        ],
+        "rust_source_files": 21,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 56
+      },
+      {
+        "path": "codex-rs/hepta-infer-core",
+        "name": "codex-hepta-infer-core",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 25,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 116
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host",
+        "name": "codex-hepta-infer-worker-host",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-agentd",
+          "codex-hepta-codex-adapter",
+          "codex-hepta-contracts",
+          "codex-hepta-infer-core",
+          "codex-hepta-neuron",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 62,
+        "integration_test_files": 2,
+        "literal_unit_test_annotations": 157
+      },
+      {
+        "path": "codex-rs/hepta-inferd",
+        "name": "codex-hepta-inferd",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 3,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 5
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval",
+        "name": "codex-hepta-intelligence-eval",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-learning-ledger",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 52,
+        "integration_test_files": 6,
+        "literal_unit_test_annotations": 158
+      },
+      {
+        "path": "codex-rs/hepta-intelligence",
+        "name": "codex-hepta-intelligence",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-cognitive-read",
+          "codex-hepta-cognitive-types",
+          "codex-hepta-context-compiler",
+          "codex-hepta-intelligence-eval",
+          "codex-hepta-intuition",
+          "codex-hepta-learning-artifacts",
+          "codex-hepta-learning-ledger",
+          "codex-hepta-ndu",
+          "codex-hepta-neuron",
+          "codex-hepta-objective",
+          "codex-hepta-plasticity",
+          "codex-hepta-prompt-optimizer",
+          "codex-hepta-prompt-registry",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 40,
+        "integration_test_files": 3,
+        "literal_unit_test_annotations": 95
+      },
+      {
+        "path": "codex-rs/hepta-intuition",
+        "name": "codex-hepta-intuition",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 11,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 37
+      },
+      {
+        "path": "codex-rs/hepta-intuition/fuzz",
+        "name": "codex-hepta-intuition-fuzz",
+        "main_workspace_member": false,
+        "declares_separate_workspace": true,
+        "hepta_dependencies": [
+          "codex-hepta-intuition",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 0,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 0
+      },
+      {
+        "path": "codex-rs/hepta-kg",
+        "name": "codex-hepta-kg",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-prompt-registry",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 7,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 27
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts",
+        "name": "codex-hepta-learning-artifacts",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 63,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 192
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger",
+        "name": "codex-hepta-learning-ledger",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-intuition",
+          "codex-hepta-memory-retrieval",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 43,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 178
+      },
+      {
+        "path": "codex-rs/hepta-matrix-protocol",
+        "name": "codex-hepta-matrix-protocol",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts"
+        ],
+        "rust_source_files": 2,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 12
+      },
+      {
+        "path": "codex-rs/hepta-matrix-sdk",
+        "name": "codex-hepta-matrix-sdk",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-matrix-protocol",
+          "codex-hepta-matrix-store",
+          "codex-hepta-paths"
+        ],
+        "rust_source_files": 25,
+        "integration_test_files": 4,
+        "literal_unit_test_annotations": 30
+      },
+      {
+        "path": "codex-rs/hepta-matrix-store",
+        "name": "codex-hepta-matrix-store",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-matrix-protocol",
+          "codex-hepta-paths"
+        ],
+        "rust_source_files": 13,
+        "integration_test_files": 5,
+        "literal_unit_test_annotations": 2
+      },
+      {
+        "path": "codex-rs/hepta-matrixd",
+        "name": "codex-hepta-matrixd",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-agentd",
+          "codex-hepta-contracts",
+          "codex-hepta-fleet",
+          "codex-hepta-matrix-protocol",
+          "codex-hepta-matrix-sdk",
+          "codex-hepta-matrix-store",
+          "codex-hepta-paths"
+        ],
+        "rust_source_files": 29,
+        "integration_test_files": 3,
+        "literal_unit_test_annotations": 30
+      },
+      {
+        "path": "codex-rs/hepta-memory-federation",
+        "name": "codex-hepta-memory-federation",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 5,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 35
+      },
+      {
+        "path": "codex-rs/hepta-memory-retrieval",
+        "name": "codex-hepta-memory-retrieval",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-cognitive-types",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 16,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 92
+      },
+      {
+        "path": "codex-rs/hepta-memory",
+        "name": "codex-hepta-memory",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-cognitive-read",
+          "codex-hepta-cognitive-types",
+          "codex-hepta-contracts",
+          "codex-hepta-kg",
+          "codex-hepta-memory-federation",
+          "codex-hepta-memory-retrieval",
+          "codex-hepta-operations",
+          "codex-hepta-paths",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 89,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 94
+      },
+      {
+        "path": "codex-rs/hepta-native-gateway",
+        "name": "codex-hepta-native-gateway",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-paths",
+          "codex-hepta-runtime"
+        ],
+        "rust_source_files": 2,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 9
+      },
+      {
+        "path": "codex-rs/hepta-ndu",
+        "name": "codex-hepta-ndu",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 56,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 160
+      },
+      {
+        "path": "codex-rs/hepta-neuron",
+        "name": "codex-hepta-neuron",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-infer-core",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 99,
+        "integration_test_files": 5,
+        "literal_unit_test_annotations": 303
+      },
+      {
+        "path": "codex-rs/hepta-objective",
+        "name": "codex-hepta-objective",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 23,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 64
+      },
+      {
+        "path": "codex-rs/hepta-operations",
+        "name": "codex-hepta-operations",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 19,
+        "integration_test_files": 1,
+        "literal_unit_test_annotations": 20
+      },
+      {
+        "path": "codex-rs/hepta-operator-acceptance",
+        "name": "codex-hepta-operator-acceptance",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [],
+        "rust_source_files": 29,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 49
+      },
+      {
+        "path": "codex-rs/hepta-paths",
+        "name": "codex-hepta-paths",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts"
+        ],
+        "rust_source_files": 4,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 11
+      },
+      {
+        "path": "codex-rs/hepta-plasticity",
+        "name": "codex-hepta-plasticity",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 24,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 86
+      },
+      {
+        "path": "codex-rs/hepta-prompt-optimizer",
+        "name": "codex-hepta-prompt-optimizer",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-kg",
+          "codex-hepta-learning-ledger",
+          "codex-hepta-prompt-registry",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 24,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 60
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry",
+        "name": "codex-hepta-prompt-registry",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 12,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 56
+      },
+      {
+        "path": "codex-rs/hepta-runtime",
+        "name": "codex-hepta-runtime",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-control-plane",
+          "codex-hepta-paths",
+          "codex-hepta-plasticity",
+          "codex-hepta-types",
+          "codex-hepta-wire"
+        ],
+        "rust_source_files": 7,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 32
+      },
+      {
+        "path": "codex-rs/hepta-shadow-qualification",
+        "name": "codex-hepta-shadow-qualification",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [],
+        "rust_source_files": 41,
+        "integration_test_files": 6,
+        "literal_unit_test_annotations": 27
+      },
+      {
+        "path": "codex-rs/hepta-supervisor",
+        "name": "codex-hepta-supervisor",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-agent-protocol",
+          "codex-hepta-contracts",
+          "codex-hepta-control-plane",
+          "codex-hepta-fleet",
+          "codex-hepta-intelligence-eval",
+          "codex-hepta-matrix-protocol",
+          "codex-hepta-memory",
+          "codex-hepta-paths",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 63,
+        "integration_test_files": 12,
+        "literal_unit_test_annotations": 147
+      },
+      {
+        "path": "codex-rs/hepta-types",
+        "name": "codex-hepta-types",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [],
+        "rust_source_files": 38,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 90
+      },
+      {
+        "path": "codex-rs/hepta-wire",
+        "name": "codex-hepta-wire",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 14,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 31
+      }
+    ]
+  },
+  "candidate_crate_snapshot": {
+    "revision": "63084b1f23e061654671967a997cc795180c3930",
+    "tree": "660a840086119fbfadeda48233d758f8f97a3e7c",
+    "all_cargo_manifests_under_codex_rs": 220,
+    "hepta_package_manifest_count": 53,
+    "main_workspace_package_count": 196,
+    "workspace_membership_method": "Declared members/excludes and recursive local Cargo path dependencies; no Rust embedded-input scan or CI scope selection.",
+    "main_workspace_hepta_package_count": 52,
+    "separate_workspace_hepta_package_count": 1,
+    "legacy_single_level_hepta_directory_count": 49,
+    "omitted_by_legacy_single_level_glob": [
+      {
+        "path": "codex-rs/ext/hepta-governance",
+        "name": "codex-hepta-governance",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false
+      },
+      {
+        "path": "codex-rs/ext/hepta-memory",
+        "name": "codex-hepta-memory-extension",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt",
+        "name": "codex-hepta-prompt-extension",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false
+      },
+      {
+        "path": "codex-rs/hepta-intuition/fuzz",
+        "name": "codex-hepta-intuition-fuzz",
+        "main_workspace_member": false,
+        "declares_separate_workspace": true
+      }
+    ],
+    "unclaimed_hepta_package_manifests": [],
+    "crates": [
+      {
+        "path": "codex-rs/ext/hepta-governance",
+        "name": "codex-hepta-governance",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-evidence"
+        ],
+        "rust_source_files": 15,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 5
+      },
+      {
+        "path": "codex-rs/ext/hepta-memory",
+        "name": "codex-hepta-memory-extension",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-memory",
+          "codex-hepta-paths"
+        ],
+        "rust_source_files": 22,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 34
+      },
+      {
+        "path": "codex-rs/ext/hepta-prompt",
+        "name": "codex-hepta-prompt-extension",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 2,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 0
+      },
+      {
+        "path": "codex-rs/hepta-agent-protocol",
+        "name": "codex-hepta-agent-protocol",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-automation",
+          "codex-hepta-contracts",
+          "codex-hepta-fleet"
+        ],
+        "rust_source_files": 6,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 14
+      },
+      {
+        "path": "codex-rs/hepta-agentd",
+        "name": "codex-hepta-agentd",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-agent-protocol",
+          "codex-hepta-authbus",
+          "codex-hepta-automation",
+          "codex-hepta-bellman-operator",
+          "codex-hepta-codex-adapter",
+          "codex-hepta-cognitive-read",
+          "codex-hepta-cognitive-store",
+          "codex-hepta-compact-engine",
+          "codex-hepta-context-compiler",
+          "codex-hepta-contracts",
+          "codex-hepta-control-plane",
+          "codex-hepta-evidence",
+          "codex-hepta-fleet",
+          "codex-hepta-intelligence",
+          "codex-hepta-intelligence-eval",
+          "codex-hepta-intuition",
+          "codex-hepta-learning-artifacts",
+          "codex-hepta-learning-ledger",
+          "codex-hepta-memory",
+          "codex-hepta-memory-extension",
+          "codex-hepta-memory-retrieval",
+          "codex-hepta-ndu",
+          "codex-hepta-neuron",
+          "codex-hepta-objective",
+          "codex-hepta-paths",
+          "codex-hepta-plasticity",
+          "codex-hepta-prompt-optimizer",
+          "codex-hepta-prompt-registry",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 130,
+        "integration_test_files": 34,
+        "literal_unit_test_annotations": 149
+      },
+      {
+        "path": "codex-rs/hepta-authbus-p1-3-qualification",
+        "name": "codex-hepta-authbus-p1-3-qualification",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-authbus",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 2,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 3
+      },
+      {
+        "path": "codex-rs/hepta-authbus",
+        "name": "codex-hepta-authbus",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 22,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 11
+      },
+      {
+        "path": "codex-rs/hepta-automation",
+        "name": "codex-hepta-automation",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-operations",
+          "codex-hepta-paths",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 32,
+        "integration_test_files": 17,
+        "literal_unit_test_annotations": 32
+      },
+      {
+        "path": "codex-rs/hepta-bao-adapter",
+        "name": "codex-hepta-bao-adapter",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-authbus",
+          "codex-hepta-contracts",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 9,
+        "integration_test_files": 1,
+        "literal_unit_test_annotations": 20
+      },
+      {
+        "path": "codex-rs/hepta-bellman-operator",
+        "name": "codex-hepta-bellman-operator",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-learning-ledger",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 31,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 92
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter",
+        "name": "codex-hepta-codex-adapter",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-prompt-extension",
+          "codex-hepta-types",
+          "codex-hepta-wire"
+        ],
+        "rust_source_files": 11,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 30
+      },
+      {
+        "path": "codex-rs/hepta-cognitive-read",
+        "name": "codex-hepta-cognitive-read",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-cognitive-types",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 9,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 33
+      },
+      {
+        "path": "codex-rs/hepta-cognitive-store",
+        "name": "codex-hepta-cognitive-store",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-cognitive-types",
+          "codex-hepta-memory",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 7,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 25
+      },
+      {
+        "path": "codex-rs/hepta-cognitive-types",
+        "name": "codex-hepta-cognitive-types",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 18,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 40
+      },
+      {
+        "path": "codex-rs/hepta-compact-engine",
+        "name": "codex-hepta-compact-engine",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-cognitive-types",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 24,
+        "integration_test_files": 1,
+        "literal_unit_test_annotations": 42
+      },
+      {
+        "path": "codex-rs/hepta-compiled-use",
+        "name": "codex-hepta-compiled-use",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 3,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 11
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler",
+        "name": "codex-hepta-context-compiler",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-types",
+          "codex-hepta-wire"
+        ],
+        "rust_source_files": 14,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 55
+      },
+      {
+        "path": "codex-rs/hepta-contracts",
+        "name": "codex-hepta-contracts",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [],
+        "rust_source_files": 41,
+        "integration_test_files": 5,
+        "literal_unit_test_annotations": 201
+      },
+      {
+        "path": "codex-rs/hepta-control-plane",
+        "name": "codex-hepta-control-plane",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-ndu",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 59,
+        "integration_test_files": 1,
+        "literal_unit_test_annotations": 205
+      },
+      {
+        "path": "codex-rs/hepta-evidence",
+        "name": "codex-hepta-evidence",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-authbus",
+          "codex-hepta-contracts",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 38,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 10
+      },
+      {
+        "path": "codex-rs/hepta-fleet",
+        "name": "codex-hepta-fleet",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-paths"
+        ],
+        "rust_source_files": 21,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 56
+      },
+      {
+        "path": "codex-rs/hepta-infer-core",
+        "name": "codex-hepta-infer-core",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 25,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 116
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host",
+        "name": "codex-hepta-infer-worker-host",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-agentd",
+          "codex-hepta-codex-adapter",
+          "codex-hepta-contracts",
+          "codex-hepta-infer-core",
+          "codex-hepta-neuron",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 62,
+        "integration_test_files": 2,
+        "literal_unit_test_annotations": 157
+      },
+      {
+        "path": "codex-rs/hepta-inferd",
+        "name": "codex-hepta-inferd",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 3,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 5
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval",
+        "name": "codex-hepta-intelligence-eval",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-learning-ledger",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 52,
+        "integration_test_files": 6,
+        "literal_unit_test_annotations": 158
+      },
+      {
+        "path": "codex-rs/hepta-intelligence",
+        "name": "codex-hepta-intelligence",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-cognitive-read",
+          "codex-hepta-cognitive-types",
+          "codex-hepta-context-compiler",
+          "codex-hepta-intelligence-eval",
+          "codex-hepta-intuition",
+          "codex-hepta-learning-artifacts",
+          "codex-hepta-learning-ledger",
+          "codex-hepta-ndu",
+          "codex-hepta-neuron",
+          "codex-hepta-objective",
+          "codex-hepta-plasticity",
+          "codex-hepta-prompt-optimizer",
+          "codex-hepta-prompt-registry",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 40,
+        "integration_test_files": 3,
+        "literal_unit_test_annotations": 95
+      },
+      {
+        "path": "codex-rs/hepta-intuition",
+        "name": "codex-hepta-intuition",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 11,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 37
+      },
+      {
+        "path": "codex-rs/hepta-intuition/fuzz",
+        "name": "codex-hepta-intuition-fuzz",
+        "main_workspace_member": false,
+        "declares_separate_workspace": true,
+        "hepta_dependencies": [
+          "codex-hepta-intuition",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 0,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 0
+      },
+      {
+        "path": "codex-rs/hepta-kg",
+        "name": "codex-hepta-kg",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-prompt-registry",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 7,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 27
+      },
+      {
+        "path": "codex-rs/hepta-learning-artifacts",
+        "name": "codex-hepta-learning-artifacts",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 63,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 192
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger",
+        "name": "codex-hepta-learning-ledger",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-intuition",
+          "codex-hepta-memory-retrieval",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 43,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 178
+      },
+      {
+        "path": "codex-rs/hepta-matrix-protocol",
+        "name": "codex-hepta-matrix-protocol",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts"
+        ],
+        "rust_source_files": 2,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 12
+      },
+      {
+        "path": "codex-rs/hepta-matrix-sdk",
+        "name": "codex-hepta-matrix-sdk",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-matrix-protocol",
+          "codex-hepta-matrix-store",
+          "codex-hepta-paths"
+        ],
+        "rust_source_files": 25,
+        "integration_test_files": 4,
+        "literal_unit_test_annotations": 30
+      },
+      {
+        "path": "codex-rs/hepta-matrix-store",
+        "name": "codex-hepta-matrix-store",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-matrix-protocol",
+          "codex-hepta-paths"
+        ],
+        "rust_source_files": 13,
+        "integration_test_files": 5,
+        "literal_unit_test_annotations": 2
+      },
+      {
+        "path": "codex-rs/hepta-matrixd",
+        "name": "codex-hepta-matrixd",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-agentd",
+          "codex-hepta-contracts",
+          "codex-hepta-fleet",
+          "codex-hepta-matrix-protocol",
+          "codex-hepta-matrix-sdk",
+          "codex-hepta-matrix-store",
+          "codex-hepta-paths"
+        ],
+        "rust_source_files": 29,
+        "integration_test_files": 3,
+        "literal_unit_test_annotations": 30
+      },
+      {
+        "path": "codex-rs/hepta-memory-federation",
+        "name": "codex-hepta-memory-federation",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 5,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 35
+      },
+      {
+        "path": "codex-rs/hepta-memory-retrieval",
+        "name": "codex-hepta-memory-retrieval",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-cognitive-types",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 16,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 92
+      },
+      {
+        "path": "codex-rs/hepta-memory",
+        "name": "codex-hepta-memory",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-cognitive-read",
+          "codex-hepta-cognitive-types",
+          "codex-hepta-contracts",
+          "codex-hepta-kg",
+          "codex-hepta-memory-federation",
+          "codex-hepta-memory-retrieval",
+          "codex-hepta-operations",
+          "codex-hepta-paths",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 89,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 94
+      },
+      {
+        "path": "codex-rs/hepta-native-gateway",
+        "name": "codex-hepta-native-gateway",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-paths",
+          "codex-hepta-runtime"
+        ],
+        "rust_source_files": 2,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 9
+      },
+      {
+        "path": "codex-rs/hepta-ndu",
+        "name": "codex-hepta-ndu",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-bellman-operator",
+          "codex-hepta-contracts",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 61,
+        "integration_test_files": 2,
+        "literal_unit_test_annotations": 180
+      },
+      {
+        "path": "codex-rs/hepta-neuron",
+        "name": "codex-hepta-neuron",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-infer-core",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 106,
+        "integration_test_files": 5,
+        "literal_unit_test_annotations": 329
+      },
+      {
+        "path": "codex-rs/hepta-objective",
+        "name": "codex-hepta-objective",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 23,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 64
+      },
+      {
+        "path": "codex-rs/hepta-operations",
+        "name": "codex-hepta-operations",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 19,
+        "integration_test_files": 1,
+        "literal_unit_test_annotations": 20
+      },
+      {
+        "path": "codex-rs/hepta-operator-acceptance",
+        "name": "codex-hepta-operator-acceptance",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [],
+        "rust_source_files": 29,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 49
+      },
+      {
+        "path": "codex-rs/hepta-paths",
+        "name": "codex-hepta-paths",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts"
+        ],
+        "rust_source_files": 4,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 11
+      },
+      {
+        "path": "codex-rs/hepta-plasticity",
+        "name": "codex-hepta-plasticity",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 24,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 86
+      },
+      {
+        "path": "codex-rs/hepta-prompt-optimizer",
+        "name": "codex-hepta-prompt-optimizer",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-kg",
+          "codex-hepta-learning-ledger",
+          "codex-hepta-prompt-registry",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 24,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 60
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry",
+        "name": "codex-hepta-prompt-registry",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 12,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 56
+      },
+      {
+        "path": "codex-rs/hepta-runtime",
+        "name": "codex-hepta-runtime",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-contracts",
+          "codex-hepta-control-plane",
+          "codex-hepta-paths",
+          "codex-hepta-plasticity",
+          "codex-hepta-types",
+          "codex-hepta-wire"
+        ],
+        "rust_source_files": 7,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 32
+      },
+      {
+        "path": "codex-rs/hepta-shadow-qualification",
+        "name": "codex-hepta-shadow-qualification",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [],
+        "rust_source_files": 41,
+        "integration_test_files": 6,
+        "literal_unit_test_annotations": 27
+      },
+      {
+        "path": "codex-rs/hepta-supervisor",
+        "name": "codex-hepta-supervisor",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-agent-protocol",
+          "codex-hepta-contracts",
+          "codex-hepta-control-plane",
+          "codex-hepta-fleet",
+          "codex-hepta-intelligence-eval",
+          "codex-hepta-matrix-protocol",
+          "codex-hepta-memory",
+          "codex-hepta-paths",
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 63,
+        "integration_test_files": 12,
+        "literal_unit_test_annotations": 147
+      },
+      {
+        "path": "codex-rs/hepta-types",
+        "name": "codex-hepta-types",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [],
+        "rust_source_files": 38,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 90
+      },
+      {
+        "path": "codex-rs/hepta-wire",
+        "name": "codex-hepta-wire",
+        "main_workspace_member": true,
+        "declares_separate_workspace": false,
+        "hepta_dependencies": [
+          "codex-hepta-types"
+        ],
+        "rust_source_files": 14,
+        "integration_test_files": 0,
+        "literal_unit_test_annotations": 31
+      }
+    ]
+  },
+  "scope": {
+    "inventory": "Exact baseline/candidate path and package metadata; supplied advertised-head snapshot.",
+    "deep_review": "NDU, joint laws, finite control, MP1, frozen episode, shared input encoder, training/evaluation branches, HIA and compute availability.",
+    "limitations": [
+      "Counts are not readiness or execution evidence.",
+      "No every-file or every-branch semantic review claim.",
+      "No all-repository execution or natural foundation-model completion claim."
+    ]
+  },
+  "remote_heads_snapshot_path": "validation/REMOTE_HEADS_20261227.tsv.gz"
+}

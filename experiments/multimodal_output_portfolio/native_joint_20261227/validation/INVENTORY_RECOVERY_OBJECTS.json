@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.inventory.exact-blob-recovery.v1",
+  "revision": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "method": "Read exact-ref GitHub file bytes, verify standard Git blob object identity, materialize only that object locally; no branch/ref/tree fetch.",
+  "implicit_git_fetch_disabled": true,
+  "git_ref_mutations": false,
+  "objects": [
+    {
+      "object": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/codex-rs/hepta-ndu/Cargo.toml",
+      "encoding": "base64",
+      "git_blob_identity_verified": true
+    },
+    {
+      "object": "2a2cc2b15ef1fcc2b6c8b4605be3cc0a17a87c87",
+      "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/docs/modules/CARGO_BINDINGS.json",
+      "encoding": "base64",
+      "git_blob_identity_verified": true
+    },
+    {
+      "object": "95c1739f70cd8a1baeb2be15a8c8cd9574be668c",
+      "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "encoding": "base64",
+      "git_blob_identity_verified": true
+    },
+    {
+      "object": "3b2712484c257e5ae2d61fb57fa523c6669e0cd3",
+      "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "encoding": "base64",
+      "git_blob_identity_verified": true
+    },
+    {
+      "object": "bafde6cf2ecb064d8b77835411fb64ed54f7c1af",
+      "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "encoding": "base64",
+      "git_blob_identity_verified": true
+    },
+    {
+      "object": "77b4d9f9e90c3753cfcc231222f067044e41d8fd",
+      "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/codex-rs/hepta-ndu/src/lib.rs",
+      "encoding": "base64",
+      "git_blob_identity_verified": true
+    },
+    {
+      "object": "a2413234dc0a53a63b200120699e0f002a4ae126",
+      "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "encoding": "base64",
+      "git_blob_identity_verified": true
+    },
+    {
+      "object": "833bb5df9806311b591454f68d9612ceff8d728d",
+      "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/codex-rs/hepta-neuron/src/lib.rs",
+      "encoding": "base64",
+      "git_blob_identity_verified": true
+    }
+  ],
+  "total_objects": 8,
+  "total_decoded_bytes": 76589,
+  "observed_failures": [
+    "Original inventory called CI graph and failed on a missing baseline manifest blob.",
+    "After precise Cargo/source materialization, the CI graph's whole-repository git grep still encountered unmaterialized research sources."
+  ],
+  "resolution": "Inventory now resolves workspace membership using manifest, excludes, inherited dependencies and recursive local path/patch traversal, without invoking CI embedded-source scanning. CI implementation and gates are unchanged.",
+  "claim_boundary": "All path/package inventory fields are freshly generated; this does not materialize or semantically audit every research blob."
+}
