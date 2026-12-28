@@ -785,7 +785,7 @@ fn known_terminal_receipt_cannot_omit_observed_outcome_digest() {
     for status in [ExecutionStatusV1::Completed, ExecutionStatusV1::Failed] {
         let receipt = ExecutionReceiptV1 {
             operation_id: value.cell.operation_id.clone(),
-            intent_digest: value.cell.intent_digest_v2(),
+            intent_digest: value.cell.intent_digest(),
             generation: value.cell.generation,
             final_payload_digest: value.cell.final_payload.clone(),
             outcome_digest: None,
@@ -813,7 +813,7 @@ fn unobserved_native_failure_cannot_be_terminalized() {
     let receipt = RuntimeReceiptV2 {
         execution: ExecutionReceiptV1 {
             operation_id: value.cell.operation_id.clone(),
-            intent_digest: value.cell.intent_digest_v2(),
+            intent_digest: value.cell.intent_digest(),
             generation: value.cell.generation,
             final_payload_digest: value.cell.final_payload.clone(),
             outcome_digest: Some(outcome.outcome_digest()),
