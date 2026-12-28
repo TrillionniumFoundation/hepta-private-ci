@@ -30,6 +30,22 @@ use sha2::Digest;
 use sha2::Sha256;
 
 const MAX_FEED_BYTES: u64 = 4 * 1024 * 1024;
+const MAX_ORDINARY_FEED_BYTES: u64 = 256 * 1024;
+
+#[derive(Clone, Copy)]
+enum PqFeedProfile {
+    ResumableHcsn,
+    OrdinaryV4,
+}
+
+impl PqFeedProfile {
+    fn max_bytes(self) -> u64 {
+        match self {
+            Self::ResumableHcsn => MAX_FEED_BYTES,
+            Self::OrdinaryV4 => MAX_ORDINARY_FEED_BYTES,
+        }
+    }
+}
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -50,6 +66,26 @@ impl PqFinalUseConfig {
         owner: &Path,
         additional_roles: &[&PqAuthorityTrustKey],
     ) -> anyhow::Result<(FinalUseAuthority, PqFinalUseGate)> {
+        self.open_with_profile(owner, additional_roles, PqFeedProfile::ResumableHcsn)
+    }
+
+    /// Ordinary V4 requires a bounded, authenticated initial feed before the
+    /// local authority namespace is opened. HCSN keeps its existing restart
+    /// behavior, which can resume a durable head newer than its configuration.
+    pub(crate) fn open_ordinary(
+        self,
+        owner: &Path,
+        additional_roles: &[&PqAuthorityTrustKey],
+    ) -> anyhow::Result<(FinalUseAuthority, PqFinalUseGate)> {
+        self.open_with_profile(owner, additional_roles, PqFeedProfile::OrdinaryV4)
+    }
+
+    fn open_with_profile(
+        self,
+        owner: &Path,
+        additional_roles: &[&PqAuthorityTrustKey],
+        profile: PqFeedProfile,
+    ) -> anyhow::Result<(FinalUseAuthority, PqFinalUseGate)> {
         self.validate_roles_and_paths(owner, additional_roles)?;
         let clock = Arc::new(UnixPqAuthorityClock::new(self.external_clock)?);
         let frontier = Arc::new(UnixPqFinalUseFrontier::new(self.external_frontier)?);
@@ -57,28 +93,21 @@ impl PqFinalUseConfig {
             self.revocation_distributor_id,
             self.revocation_keys,
         )?;
-        clock.now_unix_ms()?;
-        frontier.load(&self.signer_id)?;
-        let authority_epoch = self.head.authority_epoch;
-        let signer_id = self.signer_id.clone();
-        let authority = FinalUseAuthority::open_pq_state_dir_with_issuer_keys(
+        let gate = PqFinalUseGate {
+            clock,
+            feed,
+            authority_epoch: self.head.authority_epoch,
+            signer_id: self.signer_id,
+            frontier,
+            profile,
+        };
+        let authority = gate.open_authority(
             owner,
-            self.signer_id,
             self.issuer_keys,
             self.head,
-            clock.clone(),
-            frontier.clone(),
+            &self.signed_revocations_file,
         )?;
-        Ok((
-            authority,
-            PqFinalUseGate {
-                clock,
-                feed,
-                authority_epoch,
-                signer_id,
-                frontier,
-            },
-        ))
+        Ok((authority, gate))
     }
 
     fn validate_roles_and_paths(
@@ -162,9 +191,47 @@ pub(crate) struct PqFinalUseGate {
     authority_epoch: u64,
     signer_id: String,
     frontier: Arc<dyn AuthorityFrontierStore<FinalUseFrontier>>,
+    profile: PqFeedProfile,
 }
 
 impl PqFinalUseGate {
+    fn open_authority(
+        &self,
+        owner: &Path,
+        issuer_keys: Vec<PqAuthorityTrustKey>,
+        head: FinalUseRevocations,
+        path: &Path,
+    ) -> anyhow::Result<FinalUseAuthority> {
+        let now = self.clock.now_unix_ms()?;
+        let initial_deadline = match self.profile {
+            PqFeedProfile::ResumableHcsn => None,
+            PqFeedProfile::OrdinaryV4 => {
+                let bytes = crate::protected_file::read(path, self.profile.max_bytes())?;
+                let signed: SignedFinalUseRevocationUpdate = serde_json::from_slice(&bytes)?;
+                let authenticated = self.feed.authenticate_fresh_head(&signed, now)?;
+                anyhow::ensure!(
+                    authenticated == head,
+                    "initial authority head must equal the authenticated signed feed"
+                );
+                Some(signed.update.expires_at_unix_ms)
+            }
+        };
+        self.frontier.load(&self.signer_id)?;
+        if let Some(deadline) = initial_deadline {
+            // External trust I/O may consume the feed's remaining lifetime.
+            // Refuse before creating the local namespace in that case too.
+            check_clock(&self.clock, deadline)?;
+        }
+        Ok(FinalUseAuthority::open_pq_state_dir_with_issuer_keys(
+            owner,
+            self.signer_id.clone(),
+            issuer_keys,
+            head,
+            Arc::clone(&self.clock),
+            Arc::clone(&self.frontier),
+        )?)
+    }
+
     pub(crate) fn authenticate(
         &self,
         authority: &FinalUseAuthority,
@@ -201,7 +268,7 @@ impl PqFinalUseGate {
         authority: &FinalUseAuthority,
         path: &Path,
     ) -> anyhow::Result<(FinalUseRevocations, FinalUseRevocationReceipt)> {
-        let bytes = crate::protected_file::read(path, MAX_FEED_BYTES)?;
+        let bytes = crate::protected_file::read(path, self.profile.max_bytes())?;
         let signed: SignedFinalUseRevocationUpdate = serde_json::from_slice(&bytes)?;
         let now = self.clock.now_unix_ms()?;
         let receipt = self
