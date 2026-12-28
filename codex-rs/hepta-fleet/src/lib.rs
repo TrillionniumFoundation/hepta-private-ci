@@ -6,7 +6,11 @@
 
 /// Reusable state machine; does not install a second runtime owner.
 pub mod authority_port;
+/// Versioned authority bindings for the canonical six-axis allocation API.
+pub mod durable_authority_port_v2;
 pub mod lease_ledger;
+/// Canonical six-axis ledger with its owner's clock; v1 remains separate.
+pub mod resource_lease_ledger_v2;
 pub mod revocation_control;
 
 mod allocation;
@@ -14,11 +18,13 @@ mod allocation_digest;
 mod allocation_model;
 mod allocation_validation;
 mod error;
+mod lease_model;
 mod manifest_readonly;
 mod model;
 mod module_catalog;
 mod registry;
 mod release;
+mod resource;
 
 pub use allocation::calculate_local_allocation_v1;
 pub use allocation_model::LOCAL_ALLOCATION_CALCULATOR_VERSION;
@@ -37,7 +43,11 @@ pub use allocation_model::MAX_LOCAL_ALLOCATION_WEIGHT;
 pub use allocation_model::MAX_LOCAL_HOST_CANDIDATES;
 pub use authority_port::FleetAuthorityError;
 pub use authority_port::FleetAuthorityPort;
+pub use durable_authority_port_v2::FleetAuthorityError as DurableFleetAuthorityErrorV2;
+pub use durable_authority_port_v2::FleetAuthorityPort as DurableFleetAuthorityPortV2;
 pub use error::FleetRegistryError;
+pub use lease_model::AllocationGrant;
+pub use lease_model::HostObservation;
 pub use model::AGENT_MANIFEST_SCHEMA_VERSION;
 pub use model::AGENT_STATE_SCHEMA_VERSION;
 pub use model::AgentLifecycle;
@@ -60,6 +70,18 @@ pub use release::ReleaseBinding;
 pub use release::ReleaseId;
 pub use release::ReleaseMetadata;
 pub use release::ReleaseProgramMetadata;
+pub use resource::LogicalResourceDemandV1;
+pub use resource::MAX_RESOURCE_QUANTITY;
+pub use resource::MEMORY_MIB_BYTES;
+pub use resource::RESOURCE_AXIS_DESCRIPTORS_V1;
+pub use resource::RESOURCE_VECTOR_SCHEMA_VERSION;
+pub use resource::ResourceAxisDescriptorV1;
+pub use resource::ResourceAxisV1;
+pub use resource::ResourceMappingV1;
+pub use resource::ResourceRoundingV1;
+pub use resource::ResourceUnitV1;
+pub use resource::ResourceVectorError;
+pub use resource::ResourceVectorV1;
 pub use revocation_control::FleetNodeRevocationState;
 pub use revocation_control::FleetRevocationCoordinator;
 pub use revocation_control::FleetRevocationError;
