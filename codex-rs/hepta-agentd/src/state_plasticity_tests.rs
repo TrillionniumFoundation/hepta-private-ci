@@ -55,15 +55,19 @@ fn fixture() -> anyhow::Result<(
 }
 
 fn start_running(registry: &FleetRegistry, state: &AgentdState) {
-    registry
-        .compare_and_transition(
-            &state.identity.agent_id,
-            /*expected_generation*/ 1,
-            AgentLifecycle::Running,
-        )
-        .expect("Running generation");
-    state.refresh_generation().expect("refresh Running");
-    state.mark_app_server_ready().expect("ready");
+    if let Err(error) = registry.compare_and_transition(
+        &state.identity.agent_id,
+        /*expected_generation*/ 1,
+        AgentLifecycle::Running,
+    ) {
+        panic!("Running generation: {error:?}");
+    }
+    if let Err(error) = state.refresh_generation() {
+        panic!("refresh Running: {error:?}");
+    }
+    if let Err(error) = state.mark_app_server_ready() {
+        panic!("ready: {error:?}");
+    }
 }
 
 #[test]

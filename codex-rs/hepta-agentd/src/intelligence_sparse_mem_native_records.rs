@@ -1,5 +1,6 @@
 //! Bounded test-artifact DTOs. They are not new production owner codecs.
 use super::*;
+use pretty_assertions::assert_eq;
 use std::io::Read;
 use std::io::Write;
 

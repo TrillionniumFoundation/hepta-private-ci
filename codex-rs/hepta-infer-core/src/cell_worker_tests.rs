@@ -124,6 +124,8 @@ fn worker_microbatch_limit_matches_immutable_feature_batch() {
     }
     assert_eq!(pool.drain().requests.len(), MAX_BATCH_ITEMS);
     assert_eq!(pool.drain().requests.len(), 1);
+    assert_eq!(pool.scheduling_metrics().groups_dequeued, 2);
+    assert_eq!(pool.scheduling_metrics().activations_dequeued, 1025);
     assert_eq!(
         pool.scheduling_metrics().activations_dequeued,
         (MAX_BATCH_ITEMS + 1) as u64
@@ -915,4 +917,23 @@ fn empty_global_cache_floor_is_not_rolled_back() {
         cache.insert(id("scope:unseen"), older),
         Err(CellWorkerError::StaleFeatureGeneration),
     );
+}
+
+#[test]
+fn group_digest_frames_id_boundaries_and_cell_identity() {
+    fn request(request_id: &str, cell_id: &str, scope_id: &str) -> QueuedCellRequestV1 {
+        QueuedCellRequestV1 {
+            request_id: id(request_id),
+            cell_id: id(cell_id),
+            scope_id: id(scope_id),
+            feature_generation: generation(/*value*/ 1),
+        }
+    }
+
+    let baseline = digest_batch(&[request("a", "cell:one", "bc")]);
+    let boundary_collision = digest_batch(&[request("ab", "cell:one", "c")]);
+    let different_cell = digest_batch(&[request("a", "cell:two", "bc")]);
+    assert_ne!(baseline, boundary_collision, "IDs must be length framed");
+    assert_ne!(baseline, different_cell, "cell identity must be included");
+    assert_ne!(baseline, digest_batch(&[]), "batch size must be included");
 }

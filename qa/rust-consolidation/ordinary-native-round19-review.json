@@ -1,0 +1,958 @@
+{
+  "candidate_before_evidence_commit": "2fe34cd00389c8c5005ad3901d1cd0d9d7f057e5",
+  "completion_claim": false,
+  "main_mutated": false,
+  "remote_branch_deletions": 0,
+  "hia_refs_mutated": false,
+  "normal_merge_reviews": {
+    "browser_30729092": {
+      "before": "a7403b8351fdb92ef54ac7473b5db3a90ba3f24e",
+      "source": "30729092b4351664f5113e92fe297b300e8511fa",
+      "natural_bases": [
+        "98b40cb04a23a36a07212ef7d826024f37536057"
+      ],
+      "initial_exit": 1,
+      "stdout": "Auto-merging apps/hepta-control-ui/test/font-delivery-diagnostic.test.mjs\nCONFLICT (content): Merge conflict in apps/hepta-control-ui/test/font-delivery-diagnostic.test.mjs\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+      "stderr": "",
+      "resolution": "retain current pinned browser acceptance and complete stronger original tests",
+      "head": "9c06eccba64ad108f5e04a22f1abed4228b7a008",
+      "parents": [
+        "a7403b8351fdb92ef54ac7473b5db3a90ba3f24e",
+        "30729092b4351664f5113e92fe297b300e8511fa"
+      ],
+      "tree_unchanged": true,
+      "tree": "a4cdeacbffba9991d18332448285287375fec920",
+      "file_matches_current": true
+    },
+    "synapse_05044b59": {
+      "before": "9c06eccba64ad108f5e04a22f1abed4228b7a008",
+      "source": "05044b59d616f1e033d8e9075ace2e15f8ec1b31",
+      "natural_bases": [
+        "3a14bf2f6ad459d204a991d0e0d577fa3f2f930c"
+      ],
+      "initial_exit": 1,
+      "stdout": "Auto-merging codex-rs/hepta-matrixd/tests/fixtures/linux_synapse/docker_control.py\nCONFLICT (content): Merge conflict in codex-rs/hepta-matrixd/tests/fixtures/linux_synapse/docker_control.py\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+      "stderr": "",
+      "resolution": "retain current checked gitsha1 validator and native controller fences",
+      "head": "38b02ae0c24c639ecb705b8ad6e1a6555be50c66",
+      "parents": [
+        "9c06eccba64ad108f5e04a22f1abed4228b7a008",
+        "05044b59d616f1e033d8e9075ace2e15f8ec1b31"
+      ],
+      "tree_unchanged": true,
+      "tree": "a4cdeacbffba9991d18332448285287375fec920",
+      "file_matches_current": true
+    },
+    "scale_1903b60b": {
+      "before": "f7dc7df3932117dbf0a24cee7b124bffa5870a3d",
+      "source": "1903b60b820ae3ddefb108536a4681d85d595744",
+      "natural_bases": [
+        "a3364935778fe7330dcf2d59af694b54add79b92"
+      ],
+      "head": "3a5fe6d8ac3a58dde0117fe96e7e14905ca0f7ca",
+      "parents": [
+        "f7dc7df3932117dbf0a24cee7b124bffa5870a3d",
+        "1903b60b820ae3ddefb108536a4681d85d595744"
+      ],
+      "production_validator_unchanged": true,
+      "retained_previous_test_functions": 49,
+      "added_original_tests": [
+        "test_metrics_receipt_must_not_reuse_an_evidence_claim",
+        "test_matrix_rejects_cross_category_receipt_replay_in_both_orders"
+      ],
+      "diagnostic_only_string_mapping": {
+        "metrics_receipt cannot reuse an evidence claim receipt": "metrics_receipt reuses the future_window evidence claim receipt",
+        "results[1].metrics_receipt reused as an evidence claim receipt": "results[1].metrics_receipt reuses the future_window evidence claim receipt",
+        "results[1].evidence_receipts.rollback reused as a metrics receipt": "results[1].evidence_receipts.rollback reuses a metrics receipt"
+      },
+      "test_exit": 1,
+      "test_log_sha256": "92eaf6982df1ed4bcd6a1590173d749f24ec3139456fb15900001493e8de5228"
+    },
+    "scale_native_fixture_tests": {
+      "source_head": "3a5fe6d8ac3a58dde0117fe96e7e14905ca0f7ca",
+      "hydrated_existing_fixture": "docs/learning/CELL_EXECUTION_BENCHMARK_MATRIX.json",
+      "fixture_git_blob": "ab5429a1214b8e281e67c332a6e4f9d12787d880",
+      "fixture_sha256": "cb7e6a6e1b362ee1e8d0bbf9e1add217de26d3ab8d48b8804fb5acc5840255f9",
+      "test_exit": 0,
+      "test_log_sha256": "dd10303949678a5929edee9174a87d69461fbe9149276d0d91d1e58d8fc7ef4c",
+      "prior_failure_retained": "1903b60b-tests.log"
+    },
+    "successor_29cb9a": {
+      "head": "c73dbdb799a2bea2b05d5b78cb5ac847fc3f0dfa",
+      "parents": [
+        "a7403b8351fdb92ef54ac7473b5db3a90ba3f24e",
+        "29cb9a2266890dba24cd73f6dbcf2374c36bddcc"
+      ],
+      "actual_base": "bc053097032069ca7c777859e0119fa27d5807d2",
+      "normal_merge_exit": 1,
+      "normal_merge_stdout": "Auto-merging codex-rs/hepta-infer-core/src/cell_batch.rs\nCONFLICT (content): Merge conflict in codex-rs/hepta-infer-core/src/cell_batch.rs\nAuto-merging codex-rs/hepta-infer-core/src/cell_batch_tests.rs\nAuto-merging docs/learning/CELL_EXECUTION_IMPLEMENTATION.md\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+      "normal_merge_stderr": "",
+      "conflicts": [
+        "codex-rs/hepta-infer-core/src/cell_batch.rs"
+      ],
+      "stages": "100644 2857454c0af776eb2511c7bcd95330247711d6f0 1\tcodex-rs/hepta-infer-core/src/cell_batch.rs\n100644 bbb1ce2e3e18eb343ae8b29da2d7c14db7a8e60a 2\tcodex-rs/hepta-infer-core/src/cell_batch.rs\n100644 93ca605bad53437e0886f19d8c5676e8f7ec6d95 3\tcodex-rs/hepta-infer-core/src/cell_batch.rs\n",
+      "semantic_proof": {
+        "with_delta": "exact tokens after comments/whitespace/optional trailing-comma normalization",
+        "with_successor_delta": "exact tokens after comments/whitespace/optional trailing-comma normalization",
+        "active_head_rejects_nonzero_same_generation_parameter_changes": "all function tokens and assertions retained; differences formatting and argument comments only",
+        "candidate_weight_updates_require_an_exact_successor_generation": "all function tokens and assertions retained; differences formatting and argument comments only"
+      },
+      "incoming_docs_lines_already_retained": true,
+      "tree_unchanged": true,
+      "current_full_sources_preserved": true,
+      "native_validation": "existing current gates; zero new source delta is not a new qualification claim"
+    },
+    "receipt_1724c": {
+      "head": "cf9942bea7f927564e4d017204099b79b9524dc4",
+      "parents": [
+        "c1290af1194fb7e22a30c3d3b6228a7a557c2611",
+        "1724c7671016137f9c32c981c6e94fb79ea4976e"
+      ],
+      "actual_base": "44b88e71a3206c227b0ad6ca988b2cbd5872bd2a",
+      "normal_merge_exit": 1,
+      "normal_merge_stdout": "Auto-merging codex-rs/hepta-codex-adapter/src/execution_contract.rs\nCONFLICT (content): Merge conflict in codex-rs/hepta-codex-adapter/src/execution_contract.rs\nAuto-merging codex-rs/hepta-codex-adapter/src/execution_contract_tests.rs\nCONFLICT (content): Merge conflict in codex-rs/hepta-codex-adapter/src/execution_contract_tests.rs\nAuto-merging codex-rs/hepta-codex-adapter/src/lib.rs\nCONFLICT (content): Merge conflict in codex-rs/hepta-codex-adapter/src/lib.rs\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+      "normal_merge_stderr": "",
+      "conflicts": [
+        "codex-rs/hepta-codex-adapter/src/execution_contract.rs",
+        "codex-rs/hepta-codex-adapter/src/execution_contract_tests.rs",
+        "codex-rs/hepta-codex-adapter/src/lib.rs"
+      ],
+      "stages": "100644 4b1c2c29e1cb264437f36302994838750fcc931a 1\tcodex-rs/hepta-codex-adapter/src/execution_contract.rs\n100644 a16255a191278c07d0448931a7e05dfbe7d0b91d 2\tcodex-rs/hepta-codex-adapter/src/execution_contract.rs\n100644 70ecd83d13ace1511bdb0f81b42f63d92357571b 3\tcodex-rs/hepta-codex-adapter/src/execution_contract.rs\n100644 b496c8549b170666772bc0d0ca051b5d7022b90f 1\tcodex-rs/hepta-codex-adapter/src/execution_contract_tests.rs\n100644 6cd655ff715eb65de134c39410ed8b0869a78509 2\tcodex-rs/hepta-codex-adapter/src/execution_contract_tests.rs\n100644 dba118b6c3aeb15df0de5f83a65ef452e54002ab 3\tcodex-rs/hepta-codex-adapter/src/execution_contract_tests.rs\n100644 406c5b8d5e2630c5fe4eaa44c435f131ab6df4ac 1\tcodex-rs/hepta-codex-adapter/src/lib.rs\n100644 32f2d0b42071df04540e894ca217b64183b5457e 2\tcodex-rs/hepta-codex-adapter/src/lib.rs\n100644 a8f74be3a316adbb30d38dc641fc360d2518bafa 3\tcodex-rs/hepta-codex-adapter/src/lib.rs\n",
+      "current_production_and_v1_unchanged": true,
+      "all_existing_v2_tests_prefix_unchanged": true,
+      "source_assertions_retained": [
+        {
+          "name": "codex_binding_rejects_unsupported_protocol_and_noncanonical_version",
+          "original_assertions": 4,
+          "retained_assertions": 4,
+          "mapped_sha256": "fdaf045feea912393450444f647fdfce004eb43b8511df0432b62c8c02c8b8fb"
+        },
+        {
+          "name": "completion_and_unknown_admission_enforce_recovery_posture",
+          "original_assertions": 4,
+          "retained_assertions": 4,
+          "mapped_sha256": "43cf3ae40049f985d292ceb30ac1347e0d1af1811deb832c9165a0af69652885"
+        },
+        {
+          "name": "execution_receipt_status_recovery_matrix_is_fail_closed",
+          "original_assertions": 1,
+          "retained_assertions": 1,
+          "mapped_sha256": "50a27e33e3093069409e7301edc6d2821ceca987850affd583ae3b9944544283"
+        },
+        {
+          "name": "pre_admission_rejection_cannot_claim_observed_native_output",
+          "original_assertions": 3,
+          "retained_assertions": 3,
+          "mapped_sha256": "47021ebb7dfd87cc0ecc8e7e320cf291bb71d200695ec88507057921aaba4f6c"
+        },
+        {
+          "name": "nonzero_process_exit_cannot_be_a_successful_runtime_receipt",
+          "original_assertions": 3,
+          "retained_assertions": 3,
+          "mapped_sha256": "8236d48f17325fd0d22ff55d1e3d73d48d9144c407223a4665093409de7e4196"
+        },
+        {
+          "name": "failed_receipt_never_retries_as_unadmitted",
+          "original_assertions": 2,
+          "retained_assertions": 2,
+          "mapped_sha256": "c05f2546c0c12bfdc9b2777939e899412b3efa215dca1fc5673f0d3ab665be30"
+        },
+        {
+          "name": "native_tool_exit_and_status_must_be_consistent",
+          "original_assertions": 6,
+          "retained_assertions": 6,
+          "mapped_sha256": "7543e381a13cd0ce39927c85f6742d43b979fcc489ee3593b399e8aafb80a740"
+        },
+        {
+          "name": "native_retry_hint_requires_exact_preadmission_recovery",
+          "original_assertions": 6,
+          "retained_assertions": 6,
+          "mapped_sha256": "1daced7d9267ca11cf78b147b7d72b034b06222483f6428e2698921666045ce5"
+        },
+        {
+          "name": "silent_native_process_exit_is_valid_terminal_evidence",
+          "original_assertions": 7,
+          "retained_assertions": 7,
+          "mapped_sha256": "122c9bd49f279de474fe1120040684bdb61ce015f777fe233f9e1c02dc7988e6"
+        }
+      ],
+      "existing_fence_initial_generation_case_retained": true,
+      "v2_mapping": "RuntimeReceiptV2, validate_v2, validate_against_v2, intent_digest_v2 for runtime only; UnsupportedProtocol and InvalidText preserve current V2 error variants. Original binding expect becomes explicit Result propagation.",
+      "donor_fixture_correction": "Original pre_admission_rejection_cannot_claim_observed_native_output keeps retryable=true when asserting Indeterminate+Reconcile is valid, contradicting the same donor production guard. Explicitly false/recompute outcome digest for this legitimate state; restore true/recompute on original Rejected+RetryBeforeAdmission state. All original assertions/input combinations retained. This is a substantive fixture correction, not mechanical API mapping.",
+      "diff_stat": " .../src/execution_contract_v2_tests.rs             | 449 +++++++++++++++++++++\n 1 file changed, 449 insertions(+)\n",
+      "native_validation": "pending original just fmt / scoped tests, no test pass claimed"
+    },
+    "worker_ae93": {
+      "source": "ae93a39132bd938e384984bd15b0bf645d90e3d7",
+      "left": "cf9942bea7f927564e4d017204099b79b9524dc4",
+      "actual_base": "44b88e71a3206c227b0ad6ca988b2cbd5872bd2a",
+      "normal_merge_recovered_from_existing_MERGE_HEAD": true,
+      "MERGE_MSG_before_commit": "Merge commit 'ae93a39132bd938e384984bd15b0bf645d90e3d7' into HEAD\n\n# Conflicts:\n#\tcodex-rs/hepta-infer-core/src/cell_batch_tests.rs\n#\tcodex-rs/hepta-infer-core/src/cell_worker.rs\n#\tcodex-rs/hepta-infer-core/src/cell_worker_tests.rs\n",
+      "original_merge_stdout_not_preserved_in_local_record": true,
+      "recovery": "Pending normal merge was staged before context compaction. It stopped at diff --cached --check on one trailing whitespace line; removed only that whitespace and continued same merge. No replay, artificial base or global ours strategy. Recovery verification initially expected the donor group test inside a module; exact source is top-level, verification corrected, test bytes unchanged.",
+      "production_files_byte_identical_to_left": [
+        "cell_batch.rs",
+        "cell_worker.rs"
+      ],
+      "all_existing_cell_batch_tests_prefix_unchanged": true,
+      "input_bound_source_cases": [
+        {
+          "name": "zero_delta_preserves_the_no_update_baseline",
+          "source_assertions": 1,
+          "retained_assertions": 1
+        },
+        {
+          "name": "active_head_rejects_nonzero_same_generation_parameter_changes",
+          "source_assertions": 3,
+          "retained_assertions": 3
+        },
+        {
+          "name": "candidate_weight_updates_require_an_exact_successor_generation",
+          "source_assertions": 7,
+          "retained_assertions": 7
+        },
+        {
+          "name": "shared_snapshot_is_reused_by_multiple_heads",
+          "source_assertions": 3,
+          "retained_assertions": 3
+        },
+        {
+          "name": "feature_and_activation_batches_preserve_generation",
+          "source_assertions": 3,
+          "retained_assertions": 3
+        },
+        {
+          "name": "same_generation_with_different_encoders_is_not_batch_compatible",
+          "source_assertions": 1,
+          "retained_assertions": 1
+        },
+        {
+          "name": "cell_head_rejects_same_width_features_from_the_wrong_encoder",
+          "source_assertions": 1,
+          "retained_assertions": 1
+        },
+        {
+          "name": "equal_feature_values_do_not_alias_distinct_source_input_digests",
+          "source_assertions": 3,
+          "retained_assertions": 3
+        }
+      ],
+      "compatibility_retained": [
+        "ImmutableFeatureSnapshotV1::new alongside new_for_input",
+        "GroupCommitMetricsV1 unchanged, dequeue metrics remain separate GroupSchedulingMetricsV1",
+        "same-generation deferred scope priority",
+        "current length-framed batch digest domain and u64 lengths"
+      ],
+      "worker_original_group_assertions": 3,
+      "worker_original_dequeue_assertions": {
+        "groups_dequeued": 2,
+        "activations_dequeued": 1025
+      },
+      "changed_paths": [
+        "codex-rs/hepta-infer-core/src/cell_batch_tests.rs",
+        "codex-rs/hepta-infer-core/src/cell_worker_tests.rs"
+      ],
+      "diff_stat": " codex-rs/hepta-infer-core/src/cell_batch_tests.rs  | 240 +++++++++++++++++++++\n codex-rs/hepta-infer-core/src/cell_worker_tests.rs |  21 ++\n 2 files changed, 261 insertions(+)\n",
+      "native_validation": "pending original just fmt / scoped tests; no native pass claimed",
+      "conflict_snapshot_files": {
+        "worker-fences-conflict-cell_batch_tests.rs.txt": "139b256c160b4d13b3f7de74b5573f0e67351bb38acc9b3c29c30edb0717a0c3",
+        "worker-fences-conflict-cell_worker.rs.txt": "c8b36593d6ddec0165accb9308095101743951ab7f64d217d96d5bc5d8b5e5a8",
+        "worker-fences-conflict-cell_worker_tests.rs.txt": "9bb04ec2297beb080d8761c5304ba238b1bf3fa94c7cb6184eb4c5d78145b998"
+      },
+      "head": "fca86c2e5c2b0a73b283e9083732f3d00f42c9a6",
+      "parents": [
+        "cf9942bea7f927564e4d017204099b79b9524dc4",
+        "ae93a39132bd938e384984bd15b0bf645d90e3d7"
+      ],
+      "worktree_clean": true
+    },
+    "b04_stopped_checkpoint": {
+      "head": "e95051dcc4987eb4a35ee2f991c14bd7895f6853",
+      "parent": "1fa7d8d8d2b3778231374c833d35881014c5dedb",
+      "test_only": true,
+      "changed_paths": [
+        "codex-rs/hepta-agentd/tests/b04_ordinary.rs"
+      ],
+      "source_before_sha256": "98d8679fb6a8ec17ab2888bc6adf3c48bc4531ba647aa11acfa347efea472435",
+      "source_after_sha256": "59ea12fbd917ec4534083e881017941dd7763ca9fc10c439d7f5c96762fa77f7",
+      "removing_new_four_lines_recovers_exact_previous_source": true,
+      "actual_failure": {
+        "mac_job": "1a2bba87180-49c7-5699",
+        "native_source": "1d889cc82f348b03ea11e0c16864d735fd766f2e",
+        "tree": "efde11365ffa56b9bdedd4c0930faa4d98aeb8d0",
+        "test_seconds": 60.005,
+        "runs": 1,
+        "timeouts": 1,
+        "skips": 1,
+        "retries": 0,
+        "first_request_complete_seconds": 9.430867709,
+        "restart_queued_seconds": 9.693863292,
+        "child_exit_code": 1,
+        "child_error": "kernel.evidence recovery_required: local evidence/replay/effect/invocation frontier does not match the signed checkpoint",
+        "native_log": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/logs/native-default-host-worker-64e8-original_tests.log"
+      },
+      "existing_checkpoint_contract_review": [
+        "exact harness owner / layout / stopped lifecycle / inactive / no pending release before and after",
+        "original registered recovery file paths retained",
+        "original signed checkpoint and pinned fixture authority verified",
+        "real product maintenance migrate command with current stopped registry generation",
+        "same store binding / database lineage / migration set / monotonic observed row counts",
+        "higher signed floor published before frontier; no ordinary restart auto-refresh"
+      ],
+      "production_and_existing_assertions_timeouts_unchanged": true,
+      "original_wiremock_expected_requests": 2,
+      "native_validation": "pending original B04 60s with 0 retries; no pass claimed"
+    }
+  },
+  "linux_round19_snapshot": {
+    "initial_head": "f71c3840b13423deb3383924b8c9b141360c7e56",
+    "source": "/home/alex/hepta-rust-consolidation-9d500bb94167/native-7cf",
+    "steps": [
+      {
+        "name": "memory-regression-first-tests",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "-E",
+          "test(reopen_rejects_0008_migration_checksum_drift_without_repair) | test(matching_domain_generic_terminal_and_legacy_upgrade_remain_unproven) | test(shared_checksum_corruption_keeps_the_original_error_and_all_three_ledgers)",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit": 0,
+        "seconds": 61.05463747600152,
+        "log_sha256": "c7173e47e62d6e7042b147932cc11a91106a90337e0c47439c38d294b5c44cfa",
+        "expected_test_count": 3,
+        "observed_test_counts": [
+          3
+        ]
+      },
+      {
+        "name": "memory-current-probe-tests",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "-E",
+          "test(cognitive_store::legacy_migration_probe_tests::)",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit": 0,
+        "seconds": 19.72670496199862,
+        "log_sha256": "7e70a3dfa0af6bbbd703ef27639fab2068b60b42277660ef1e554aaaf41c9df4",
+        "expected_test_count": 26,
+        "observed_test_counts": [
+          26
+        ]
+      },
+      {
+        "name": "memory-complete-tests",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit": 0,
+        "seconds": 265.26207393700315,
+        "log_sha256": "cffe8a6ec023fdf447a0d7a50863528b9e4976a1c24f68bfb52b75a4af9f1fcf",
+        "expected_test_count": 760,
+        "observed_test_counts": [
+          760
+        ]
+      },
+      {
+        "name": "fleet-durable-tests",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-fleet",
+          "--features",
+          "durable-store",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit": 0,
+        "seconds": 15.51554566300183,
+        "log_sha256": "ead90df1f193890cf4ffa71b055ae7a9eedeede9eb5ef77ee271f8b728b0ab8e",
+        "expected_test_count": 143,
+        "observed_test_counts": [
+          143
+        ]
+      },
+      {
+        "name": "provider-pq-tests",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-model-provider",
+          "--lib",
+          "-E",
+          "test(provider_effect::pq_tests::)",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit": 0,
+        "seconds": 272.7652550119965,
+        "log_sha256": "dc69683bc791957a34a48012970f94be2c51d4573d4bcbd2f2cfe93df273be1c",
+        "expected_test_count": 1,
+        "observed_test_counts": [
+          1
+        ]
+      },
+      {
+        "name": "provider-effect-tests",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-model-provider",
+          "--lib",
+          "-E",
+          "test(provider_effect::)",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit": 0,
+        "seconds": 2.9118851349921897,
+        "log_sha256": "bd7b397c67ea9b15b9e5b015e6a86c1f4067f7bbf8f7772403d5f27c7ed9d31a"
+      },
+      {
+        "name": "model-provider-complete-tests",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-model-provider",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit": 0,
+        "seconds": 3.03458477499953,
+        "log_sha256": "0cb28f9122b7c2023c9ffd7965f6caf1f6587e39b2b99f4dae05e5da39b7fcbd"
+      },
+      {
+        "name": "agentd-pq-owner-tests",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-agentd",
+          "--lib",
+          "-E",
+          "test(automation_effect_host::pq::)",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit": 101,
+        "seconds": 518.4846572579991,
+        "log_sha256": "b9f9afa2ce29e1afc1df39663338087be45372f124f0b8d2dfcace88ddbba6e3"
+      },
+      {
+        "name": "agentd-mem-direct-parameters-tests",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-agentd",
+          "--test",
+          "mem_direct_parameters",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit": 0,
+        "seconds": 110.41205372200056,
+        "log_sha256": "cdfddd96bfb3ae3aff7c43c3ecec0c8df15493eef915b41fdf88d0c053683d79",
+        "expected_test_count": 5,
+        "observed_test_counts": [
+          5
+        ]
+      },
+      {
+        "name": "agentd-sequence-parameters-tests",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-agentd",
+          "--test",
+          "sequence_parameters",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit": 100,
+        "seconds": 22.54526761401212,
+        "log_sha256": "052131a0cbedd637a94446a7ea73fc65145e7ced662157acd7537669d016fa1b"
+      }
+    ],
+    "v8": {
+      "version": "150.4.0",
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "ptrcomp_sandbox_release",
+      "source": "https://github.com/openai/codex/releases/tag/rusty-v8-v150.4.0",
+      "artifacts": {
+        "archive": {
+          "path": "/home/alex/hepta-rust-consolidation-9d500bb94167/v8-cache/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+          "sha256": "a35c75d1f26e6a983885a45b33490a4ebe54f05050568b32b89cfb421b30b583",
+          "size": 29366352
+        },
+        "binding": {
+          "path": "/home/alex/hepta-rust-consolidation-9d500bb94167/v8-cache/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+          "sha256": "7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506",
+          "size": 39884
+        }
+      }
+    },
+    "initial_integrity": {
+      "frozen_rust_artifacts": 13,
+      "verified_original_evidence_paths": 42,
+      "verified_verbatim_fixture_paths": 47
+    },
+    "guards_before": {
+      "codex-rs/.config/nextest.toml": "a513a9d55d68f80932a6b2aa2ca45ab544c52bc70928ee8323405fa676cb6f68",
+      "codex-rs/hepta-memory/src/production_notes_read_fence_tests.rs": "91f7240adf9244eca0ea6d24b1ff6a8fa10d786ac9ee6743ffd1d5e7a3843bf8"
+    },
+    "cargo_lock_before": "6712287d35a907adf67a1119cac4a16606d078d889cf66f0d76d611f3a27d38f",
+    "reused_successful_setup": [
+      {
+        "name": "fmt",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "fmt",
+          "--base",
+          "07a618084331064362dfc720803a0736cf9cb80c"
+        ],
+        "exit": 0,
+        "seconds": 3.7343205090000993,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "cargo-fmt",
+        "command": [
+          "/home/alex/.cargo/bin/cargo",
+          "fmt",
+          "--",
+          "--config",
+          "imports_granularity=Item"
+        ],
+        "exit": 0,
+        "seconds": 25.67301414400572,
+        "log_sha256": "47a39deb31689dcacadf93a519b2025d0544817d498146b9287d58f91dad92a5"
+      },
+      {
+        "name": "locked-metadata",
+        "command": [
+          "/home/alex/.cargo/bin/cargo",
+          "metadata",
+          "--locked",
+          "--no-deps",
+          "--format-version",
+          "1"
+        ],
+        "exit": 0,
+        "seconds": 0.11237985199841205,
+        "log_sha256": "32e7bb42fc15c82522479a391109d579f8db7b92cd93ad4679e95a28be62dd83"
+      }
+    ],
+    "setup_note": "Round 18 completed formatters and locked metadata. Its only source change is the separately reviewed AST-identical Python fixture formatting commit used as this round initial head.",
+    "prepared_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prepared_head": "f71c3840b13423deb3383924b8c9b141360c7e56",
+    "prepared_tree": "a1792d57102cbd6ca4fc140d595f2f519462e949",
+    "tested_head": "f71c3840b13423deb3383924b8c9b141360c7e56",
+    "qualification_scope_note": "Automation 372 tests passed on f09; its source tree is unchanged here. Candidate contains reviewed repairs for the three actual Worker production expect_used diagnostics. The subsequent explicit MutexGuard fixture dereference repair is also included; Linux parameter tests and full integration remain subject to actual native results.",
+    "agentd_complete_deferred": "A selected Agentd gate failed on this frozen source; its original result is retained and full-package qualification remains pending the concrete fix."
+  },
+  "linux_round19_snapshot_is_terminal": false,
+  "native_summary_counts": {
+    "memory": {
+      "pass": 760,
+      "skip": 12
+    },
+    "fleet_durable": {
+      "pass": 143,
+      "skip": 11
+    },
+    "model_provider": {
+      "pass": 92,
+      "skip": 0
+    },
+    "provider_effect": {
+      "pass": 12,
+      "filtered": 80
+    }
+  },
+  "linux_macro_import_repair": {
+    "error_count": 97,
+    "files": [
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_mem_native_qualification.rs",
+        "before_sha256": "5ee2885926013639122ac79d2067eecc9518d197641b5fd09bdffd70e673ce91",
+        "after_sha256": "a103f17fda6953c74d469289e138558bbf9a1213064d4b7bb4d847a31ff61d0e",
+        "only_change": "explicit pretty_assertions::assert_eq import in failing module"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_forecast_tests.rs",
+        "before_sha256": "51f0e80a3ba337fdf2f6e5bb9f379ff150e915d0cd176da9bf19302bca641fc5",
+        "after_sha256": "faec3c3aa48b322c796ed5d6db050aa04c21c154d039abc9ff0b4c5661296e71",
+        "only_change": "explicit pretty_assertions::assert_eq import in failing module"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_forecast_cold_tests.rs",
+        "before_sha256": "04959811647ee2ee52af00fed197850cd7f863a4ba17445c657bbf945dbae9ca",
+        "after_sha256": "308a8cf27b97b162e0cec01fdb118742a4f0286283fcd9781f92253a2173fbaa",
+        "only_change": "explicit pretty_assertions::assert_eq import in failing module"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_forecast_lookup_tests.rs",
+        "before_sha256": "0a13f2e8a76a1e57874c97e81ccba1a6430f685260d191da80ab4eb406806587",
+        "after_sha256": "1b069392f272bd2bb8a12e07c40e5b2987d970935d99da8a1dc75c44b34ac89c",
+        "only_change": "explicit pretty_assertions::assert_eq import in failing module"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_forecast_handoff_tests.rs",
+        "before_sha256": "30b8f14443d98ed78d2f25c9d70d067ad8c3dcbe302a9bf37c98539d80a88ce3",
+        "after_sha256": "b3771608d918d505ade4e3db8b0dd1ee638a41b7d00cb0263019a5133e0b35a0",
+        "only_change": "explicit pretty_assertions::assert_eq import in failing module"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_sparse_mem_native_records.rs",
+        "before_sha256": "4d184a5e4eaaa395469c672c283ed1e4892c787de011bdc4a844be7668d264f4",
+        "after_sha256": "984be49deb20d5e907b92597f3effe793ffc51a28b55ceae19281ed2f7926ead",
+        "only_change": "explicit pretty_assertions::assert_eq import in failing module"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_sparse_mem_clock_fixture.rs",
+        "before_sha256": "56408583287bcaf5a68991a8837a742297d08fdd61270021053c71840ee046fb",
+        "after_sha256": "e462d3a7104c9e0dc8ebf102f9e8e41ecf5b71704af96a3c88dc48393ef3cc68",
+        "only_change": "explicit pretty_assertions::assert_eq import in failing module"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_sparse_mem_native_qualification.rs",
+        "before_sha256": "ba22e25b5c9fe3f2eb38e8437084b75765f2e3ad1a884c72700a2e06c34a530e",
+        "after_sha256": "86df77dada3941465525e251cbc6689e0d1698b333bd0899db4518b70af004c3",
+        "only_change": "explicit pretty_assertions::assert_eq import in failing module"
+      }
+    ],
+    "assertion_bodies_unchanged": true
+  },
+  "mac_5309_results": {
+    "schema": "hepta.native-macos.agentd-recovery-worker-qualification.v1",
+    "source": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/mount-816b/source-pq-layer1",
+    "base_head": "3d2d2a84187a4db9536dd309e0eedba68759c5e3",
+    "requested_head": "8649a09507e60f53c7f0b92ca679db60ca4d3791",
+    "expected_tree": "c68de86f5905fc26ab31ee1b620e90026f535cfd",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "started": 1798443290.936756,
+    "status": "failed",
+    "steps": [
+      {
+        "name": "fmt",
+        "args": [
+          "just",
+          "fmt",
+          "--base",
+          "c3299902d01315bacc020cb6b99f47e2a871b233"
+        ],
+        "exit_code": 0,
+        "seconds": 4.60829496383667,
+        "log": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/logs/native-agentd-worker-recovery-8649a095-fmt.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "codex_binary",
+        "args": [
+          "cargo",
+          "build",
+          "--manifest-path",
+          "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/mount-816b/source-pq-layer1/codex-rs/Cargo.toml",
+          "--locked",
+          "-p",
+          "codex-cli",
+          "--bin",
+          "codex"
+        ],
+        "exit_code": 0,
+        "seconds": 311.1431221961975,
+        "log": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/logs/native-agentd-worker-recovery-8649a095-codex_binary.log",
+        "bytes": 64522,
+        "sha256": "0d4bc7a044379a07326d60238bae9d607178e374f218973f20b5dbdede79150b"
+      },
+      {
+        "name": "clippy",
+        "args": [
+          "just",
+          "clippy",
+          "--locked",
+          "-p",
+          "codex-hepta-agentd"
+        ],
+        "exit_code": 101,
+        "seconds": 61.710057973861694,
+        "log": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/logs/native-agentd-worker-recovery-8649a095-clippy.log",
+        "bytes": 137695,
+        "sha256": "5490d127ab29830090ec778760c56a4a55f2e3b72fe23a824c6704c41fad7faa"
+      },
+      {
+        "name": "parameter_tests",
+        "args": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-agentd",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail",
+          "--test",
+          "mem_direct_parameters"
+        ],
+        "exit_code": 0,
+        "seconds": 116.72769784927368,
+        "log": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/logs/native-agentd-worker-recovery-8649a095-parameter_tests.log",
+        "bytes": 76764,
+        "sha256": "c37ad1b0536e4cd8638cf15c69eccb53f22d41b7ff49bb9ca852f94be0d3a3c1"
+      },
+      {
+        "name": "proxy_executor_test",
+        "args": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-app-server",
+          "--test",
+          "all",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail",
+          "-E",
+          "test(=suite::v2::executor_mcp::selected_executor_plugin_exposes_its_mcps_only_to_that_thread)"
+        ],
+        "exit_code": 100,
+        "seconds": 110.045175075531,
+        "log": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/logs/native-agentd-worker-recovery-8649a095-proxy_executor_test.log",
+        "bytes": 50857,
+        "sha256": "3bb9dc8bd8de3079b99cd81cd74c2f0462576bb8b6a7c835f4e65a8b53bffebc"
+      },
+      {
+        "name": "original_tests",
+        "args": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-agentd",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail",
+          "--test",
+          "b04_ordinary"
+        ],
+        "exit_code": 100,
+        "seconds": 66.4576199054718,
+        "log": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/logs/native-agentd-worker-recovery-8649a095-original_tests.log",
+        "bytes": 72462,
+        "sha256": "2b25782e7b361753cf8ca70057b5bbb68caa13f80be5567c10d6881de489e4ef"
+      },
+      {
+        "name": "worker_generation_tests",
+        "args": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "--lib",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail",
+          "-E",
+          "test(native_app_server::generation::)"
+        ],
+        "exit_code": 101,
+        "seconds": 87.3421950340271,
+        "log": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/logs/native-agentd-worker-recovery-8649a095-worker_generation_tests.log",
+        "bytes": 68229,
+        "sha256": "829d56f755e96af63b05c7e3e1b244ac00f21aa56c294ce4896f75634a34fad5"
+      },
+      {
+        "name": "tests_codex-execution-core",
+        "args": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-execution-core",
+          "--lib",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "seconds": 11.488911151885986,
+        "log": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/logs/native-agentd-worker-recovery-8649a095-tests_codex-execution-core.log",
+        "bytes": 6876,
+        "sha256": "1637aadc617deb43072180821cc39c4def4472ef20b72def2b06e8d2d3aa4959"
+      },
+      {
+        "name": "tests_codex-hepta-codex-adapter",
+        "args": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-codex-adapter",
+          "--lib",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "seconds": 173.29463005065918,
+        "log": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/logs/native-agentd-worker-recovery-8649a095-tests_codex-hepta-codex-adapter.log",
+        "bytes": 66053,
+        "sha256": "f02099d1bc5cb1a0a698adb8ac8d52dc7f4a431bff0dbf1ca531a9e93c445464"
+      }
+    ],
+    "source_identity_verified": true,
+    "dotslash_cache": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/dotslash-cache-pq",
+    "gate_hashes_before": {
+      "codex-rs/Cargo.lock": "6712287d35a907adf67a1119cac4a16606d078d889cf66f0d76d611f3a27d38f",
+      "codex-rs/.config/nextest.toml": "a513a9d55d68f80932a6b2aa2ca45ab544c52bc70928ee8323405fa676cb6f68",
+      "justfile": "cd75da846f68054e60eaa46fb78f7431497cd9dbb8a6187bd0bc8c0a1e84e0a9",
+      "scripts/run-nextest.py": "b939d9c06af3269924e05de14abb1cc7e4c44be32024325a593300b5199dd385"
+    },
+    "cargo_home": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/cargo-home-pq-layer1",
+    "target_dir": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/target-pq-layer1",
+    "phase": "tests_codex-hepta-codex-adapter",
+    "preceding_package_compile_failure": "Prior3d2d: b04 timed out at original60s; mem fixture E0308 fixedff12; proxy plugin test passed, executor test requires exact codex binary; prior strict dependency3expects fixed770",
+    "qualification_scope": "Build exact-source codex CLI; strict Agentd Clippy; original mem5, missing-binary executor proxy regression, b04 diagnostic at original60s, native worker generation tests, execution-core and hepta-codex-adapter full library tests. Linux-only PQ and projection tests remain independently qualified.",
+    "source_changes": {
+      "path": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/logs/native-agentd-worker-recovery-8649a095-source-changes.patch",
+      "bytes": 6244,
+      "sha256": "8b8b805ec66d53cef898ea941ca856cc6b39bc9d2030f218f424a1a0d33d41d1",
+      "paths": [
+        ".github/scripts/test_run_bazel_with_buildbuddy.py",
+        "codex-rs/execution-core/src/journal_tests.rs"
+      ]
+    },
+    "tested_head": "5309f615b3dba2ff7eccde30703c8a086c8d3891",
+    "tested_tree": "e5b4d589b2ab69c359ea03612ae3253e803f3039",
+    "tested_commit_base64": "dHJlZSBlNWI0ZDU4OWIyYWI2OWMzNTllYTAzNjEyYWUzMjUzZTgwM2YzMDM5CnBhcmVudCA4NjQ5YTA5NTA3ZTYwZjUzYzdmMGI5MmNhNjc5ZGI2MGNhNGQzNzkxCmF1dGhvciBDb2RleCA8Y29kZXhAb3BlbmFpLmNvbT4gMTc5ODQ0MzI5NyArMDgwMApjb21taXR0ZXIgQ29kZXggPGNvZGV4QG9wZW5haS5jb20+IDE3OTg0NDMyOTcgKzA4MDAKCnN0eWxlOiBhcHBseSBuYXRpdmUgZm9ybWF0dGVyIGJlZm9yZSBzY29wZWQgcmVncmVzc2lvbgo=",
+    "codex_binary": {
+      "path": "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/target-pq-layer1/debug/codex",
+      "bytes": 646846352,
+      "sha256": "e261b3f23f89d20123b1e0bc0d506d5558d5dcc580116375537269a6275ee2cb"
+    },
+    "failed_qualification_steps": [
+      "clippy",
+      "proxy_executor_test",
+      "original_tests",
+      "worker_generation_tests"
+    ],
+    "error": "RuntimeError('qualification failed: clippy, proxy_executor_test, original_tests, worker_generation_tests')",
+    "source_status_after": "",
+    "gate_hashes_after": {
+      "codex-rs/Cargo.lock": "6712287d35a907adf67a1119cac4a16606d078d889cf66f0d76d611f3a27d38f",
+      "codex-rs/.config/nextest.toml": "a513a9d55d68f80932a6b2aa2ca45ab544c52bc70928ee8323405fa676cb6f68",
+      "justfile": "cd75da846f68054e60eaa46fb78f7431497cd9dbb8a6187bd0bc8c0a1e84e0a9",
+      "scripts/run-nextest.py": "b939d9c06af3269924e05de14abb1cc7e4c44be32024325a593300b5199dd385"
+    },
+    "ended": 1798444239.842826
+  },
+  "workspace_relocation": {
+    "original_path": "/workspace/scratch/9d500bb94167",
+    "verified_storage": "/tmp/hepta-task-workspace-9d500bb94167",
+    "source_files": 9054,
+    "source_bytes": 473438092,
+    "manifest_sha256": "c933c606fa955d2c0e165433f098f8c7cd73209c24d6f8a10999677615c2ab32",
+    "git_refs_sha256": "47d9241264bf132b40e72e00b113fbc1d511cd4d13064287b228e0410edc119f",
+    "git_refs_unchanged": true,
+    "all_source_bytes_and_modes_equal": true,
+    "root_head": "38b02ae0c24c639ecb705b8ad6e1a6555be50c66",
+    "backup_removed_after_verification": false,
+    "backup_cleanup_error": "Permission denied removing protected .codex entry; no permissions changed and protected entry retained.",
+    "storage_free_after": 3062247424,
+    "original_path_preserved": true,
+    "root_worktree_status": ""
+  },
+  "qualification_boundary": "Frozen native source identities are not relabeled as tests of later commits; public PQ entry, new adapter/worker cases and NDU Rust tests still need native validation."
+}

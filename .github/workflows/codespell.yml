@@ -23,6 +23,11 @@ jobs:
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: "3.13"
+      - name: Prepare retained spelling evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/codespell-evidence"
       - name: Test original historical spelling evidence guard
         run: python3 -B -m unittest discover -s scripts -p test_codespell_evidence.py -v
       - name: Test archived source spelling boundary
@@ -73,9 +78,38 @@ jobs:
           "$RUNNER_TEMP/codespell-historical-venv/bin/python" -B \
             scripts/check_historical_codespell_evidence.py
 
+      - name: Test exact reviewed findings and frozen input boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/codespell-historical-venv/bin/python" -B -m unittest discover \
+            -s scripts/tests -p test_hepta_codespell_guard.py -v \
+            2>&1 | tee "$RUNNER_TEMP/codespell-evidence/guard-tests.log"
+          "$RUNNER_TEMP/codespell-historical-venv/bin/python" -B -m unittest discover \
+            -s scripts/tests -p test_riccati_codespell_snapshot.py -v \
+            2>&1 | tee "$RUNNER_TEMP/codespell-evidence/snapshot-tests.log"
+
+      - name: Verify frozen Riccati spelling review
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/codespell-historical-venv/bin/python" -B \
+            scripts/check_riccati_codespell_snapshot.py \
+            --codespell "$RUNNER_TEMP/codespell-historical-venv/bin/codespell" \
+            --audit-dir "$RUNNER_TEMP/codespell-evidence/riccati-frozen"
+
       - name: Recheck excluded archived source bytes
         if: always() && !cancelled() && steps.custody.outcome == 'success'
         run: python3 -B .github/scripts/codespell_custody.py
+
+      - name: Retain native output and review decisions
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: codespell-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/codespell-evidence/
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Check for a clean worktree
         if: always() && !cancelled()

@@ -1,5 +1,6 @@
 //! Qualification-only trusted Linux clock; no production provider installation.
 use super::*;
+use pretty_assertions::assert_eq;
 use std::io::Read;
 use std::os::unix::fs::MetadataExt;
 
