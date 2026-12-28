@@ -320,6 +320,210 @@ nonlinear plug-in even with an unbiased $\widehat m$. A frozen or cross-fitted c
 documented proposal objective; record its bias and uncertainty separately from the exact
 finite-model identity.
 
+#### Exact mean coins and an unbiased sensitivity estimator
+
+A nonlinear mean transform needs more than an unbiased estimate of its input. The following
+construction evaluates the fixed-$E$ Riccati transform from a fresh bounded-sample oracle and
+provides a nonnegative estimator of its mean derivative. It leaves the original conditional
+law, clock, objective and cost placement fixed.
+
+Let $X\in[-4,0]$, $m=\mathbb E X$, $p=-m/4$, and let $1\le E<\infty$ be known.
+A fresh independent $X$ and continuous $U\sim{\rm Unif}[0,1]$ give the coin
+$B=\mathbf 1\{U\le-X/4\}\sim{\rm Bern}(p)$. Continuous-to-coin reduction and Bernoulli
+races are existing tools; see Dughmi, Hartline, Kleinberg and Niazadeh,
+[Bernoulli Factories and Black-Box Reductions in Mechanism Design, STOC 2017,
+Section 2.2, Lemma 2.4 and Section 3.1](https://www.cs.cornell.edu/~rdk/papers/stoc17-rad.pdf).
+The Riccati identities and resource bounds below follow directly.
+
+Each trial draws a fresh $B$. If $B=1$, return $Y=1$. Otherwise draw an independent
+$A\sim{\rm Bern}(1/E)$; return $Y=0$ if $A=1$, and retry otherwise. Define
+
+$$
+r=(1-p)(1-1/E),\qquad s=1-r=p+(1-p)/E.
+$$
+
+Then $1/E\le s\le1$, and for every $t\ge1$,
+
+$$
+\Pr(T=t,Y=1)=r^{t-1}p,\qquad
+\Pr(T=t,Y=0)=r^{t-1}(1-p)/E.
+$$
+
+Consequently $T$ is geometric on $\{1,2,\ldots\}$, independent of the final $Y$, and
+
+$$
+\mathbb E[-4Y]=-\frac{4p}{s}=\Phi_E(m),\qquad
+\mathbb E T=\frac1s\le E.
+$$
+
+The expected numbers of $B$ and $A$ requests are $1/s$ and $(1-p)/s$, respectively.
+This is expected oracle work. The stopping time has unbounded support when $r>0$.
+Exact coins and fresh conditional independence are assumptions about the sampler;
+a finite RNG, an approximate exponential for $E$, or a scripted callback does not establish them.
+
+**Sensitivity and variance.** With the point derivative
+$\chi_E(m)=16E/[4+(1-E)m]^2$, set $C=T(T+1)/(2E)$.
+The geometric probability generating function $sz/(1-rz)$ yields
+
+$$
+\begin{aligned}
+\mu_1&=1/s,&
+\mu_2&=(1+r)/s^2,\\
+\mu_3&=(1+4r+r^2)/s^3,&
+\mu_4&=(1+11r+11r^2+r^3)/s^4.
+\end{aligned}
+$$
+
+These also follow from the falling factorial moments
+$\mathbb E(T)_j=j!r^{j-1}/s^j$ for $j\ge1$, with $r^0=1$.
+Since $4+(1-E)m=4Es$,
+
+$$
+\mathbb E C=\frac1{Es^2}=\chi_E(m),\quad
+\mathbb E C^2=\frac{1+4r+r^2}{E^2s^4},\quad
+\frac{\operatorname{Var}C}{\chi_E(m)^2}=4r+r^2<5.
+$$
+
+For independent copies $T_1,T_2$, $C_2=T_1T_2/E$ has the same mean and relative variance
+$2r+r^2$, using $2/s$ expected $B$ requests. The product of variance and expected $B$
+requests for $C_2$ exceeds that for $C$ by $\chi_E(m)^2r^2/s$.
+This compares those two estimators under the stated work proxy; it does not establish
+optimality among all estimators or justify a hard production budget.
+At $E=1$, $C=1$; at $p=1$, $C=1/E$; at $p=0$, $\mathbb EC=E$.
+A score involving $1/p$ still requires its own open-support condition.
+
+**The sample joins matter.** For $E=2$, $p=1/2$ and $X=-4B$,
+
+$$
+\chi_2(\mathbb EX)=8/9,\qquad
+\mathbb E[\chi_2(X)]=5/4,
+$$
+
+so the plug-in bias is $13/36$. More generally,
+
+$$
+\partial_m^2\chi_E(m)
+=\frac{96E(E-1)^2}{[4+(1-E)m]^4}\ge0.
+$$
+
+Thus an unbiased nondegenerate $\widehat m\in[-4,0]$ gives an upward-biased
+$\chi_E(\widehat m)$ when $E>1$. This statement fixes $E$.
+For $p\in(0,1)$, the local seed $S=-4B_{\rm first}/p$ has mean $m'(p)=-4$.
+Reusing the first factory coin in that seed gives $B_{\rm first}=1\Rightarrow T=1$, hence
+
+$$
+\mathbb E[CS]=-4/E.
+$$
+
+At $E=2,p=1/2$ this is $-2$, whereas the correct derivative is $-32/9$:
+the bias is $14/9$. With conditional independence at the same public state and an
+integrable, correctly specified seed, $\mathbb E[CS]=\chi_E(m)\mathbb ES$.
+The factory does not supply missing law, clock, reset or shared-parameter derivatives.
+Changes in $E$ require the separate direct derivative already present in the full adjoint.
+Reusing one $B$ for the entire retry loop instead gives $Y=B$, changing the example's
+value from $-8/3$ to $-2$. Fresh samples from a fixed empirical law establish the
+conditional empirical identity; they do not identify the physical generative law.
+
+**Hard caps retain a censored result.** With a cap of $K\ge0$ complete trials, an unfinished
+factory returns CENSORED and its actual prefix, with no numeric value or sensitivity.
+Its censoring probability is $r^K$, including $r^0=1$ at $K=0$. On a positive-probability
+tail, memorylessness gives $T=K+G$ with $G\sim{\rm Geom}(s)$. Therefore
+
+$$
+\mathbb E[C;T>K]
+=\frac{r^K}{E}\left(\frac{K(K+1)}2+\frac K s+\frac1{s^2}\right).
+$$
+
+Zero-imputing $C$ loses this positive tail. Zero-imputing $-4Y$ produces
+$\mathbb E[-4Y\mathbf1_{\{T\le K\}}]=\Phi_E(m)(1-r^K)$, an optimistic bias
+$-\Phi_E(m)r^K$. Independence of $Y$ and $T$ does not remove the sensitivity tail.
+With $a=K(K+1)$ and $b=2K+1$,
+
+$$
+\mathbb E[C^2;T>K]
+=\frac{r^K}{4E^2}
+\left(a^2+2ab\mu_1+(b^2+2a)\mu_2+2b\mu_3+\mu_4\right).
+$$
+
+The tails of $T$ and $T^2$ are $r^K(K+\mu_1)$ and
+$r^K(K^2+2K\mu_1+\mu_2)$. These formulas also give zero for zero-probability tails,
+without conditioning on an impossible event. Callback exceptions retain the same first
+exception and completed prefix; an error is distinct from censoring.
+
+A fixed query cap cannot generally retain exact unbiasedness. Suppose an algorithm has
+only an unknown-$p$ Bernoulli oracle, uses at most $K$ queries, and has fixed code and
+additional randomness independent of $p$. Pre-sample all $K$ coins, including unused ones.
+For a real output absolutely integrable at one $p_0\in(0,1)$, its conditional mean $a_b$
+given each word $b\in\{0,1\}^K$ is independent of $p$ and finite. Its mean is
+
+$$
+\sum_{b\in\{0,1\}^K}a_b\,p^{|b|}(1-p)^{K-|b|},
+$$
+
+a polynomial of degree at most $K$. For $E>1$, neither
+$Ep/[1+(E-1)p]$ nor $E/[1+(E-1)p]^2$ is polynomial on an open interval.
+Multiplication by the denominator gives a polynomial identity; substitution of
+$p_*=-1/(E-1)$ then gives respectively $0=Ep_*$ or $0=E$, both impossible.
+Thus no such fixed-cap algorithm is unbiased for all $p$ for the Riccati coin
+or its sensitivity. At $E=1$ one coin gives the linear value and the sensitivity
+is the constant one. A CENSORED result or conditioning on DONE is not an unconditional
+numeric estimator; retrying until DONE removes the fixed total cap. Direct access
+to $p$, an extra tail oracle, and explicit approximation are different computational models.
+
+**Fixed-policy finite DAG extension.** For a finite public DAG with normalized conditional
+kernels and bounded terminal utilities, suppose its service nodes have exactly the form
+
+$$
+J_v=\Phi_{E_v}\left(\sum_wP_{vw}J_w\right),\qquad
+g_{\rm leaf}\in[-4,0].
+$$
+
+At a leaf draw $\operatorname{Bern}(-g/4)$. At each nonterminal trial sample $w$ from
+the original complete conditional kernel and call a fresh child factory before the
+local factory gate. Reverse induction gives $\mathbb E[-4Y_v]=J_v$. Shared code or
+fixed laws may be reused; realized child coins may not be reused as independent trials.
+A public policy coin outside a service flow remains an independent mixture node
+with $E=1$; introducing a hidden source or another risk clock changes the model.
+
+If one terminal oracle query costs one unit, expected leaf work satisfies
+
+$$
+L_{\rm leaf}=1,\qquad
+L_v=\frac{\sum_wP_{vw}L_w}{s_v}
+\le\max_{\text{paths from }v\text{ to a leaf}}\prod_{h\text{ on path}}E_h.
+$$
+
+Indeed the first trial's child cost $W$ may be correlated with its outcome, but the
+fresh remainder after a retry has mean $L_v$, so $L_v=\mathbb EW+r_vL_v$.
+No independence between $W$ and the current stopping event is needed. The bound can
+grow multiplicatively with depth and is not a bound linear in the number of DAG nodes.
+
+This construction requires repeatable access to the same conditional generative law.
+It evaluates a fixed feasible policy. It does not turn physical actions into free
+retries, replace environment transitions with a Head posterior, or solve a max-control
+problem by sampling one policy. Added running costs or continuations must themselves
+have a proved sampler within the stated utility range; a general $c+J_w$ is insufficient.
+The original terminal net-cost and reset-cost placement remain in force.
+
+**Executed bounded reference.** The exact source
+[riccati_coin_reference.cjs](../../experiments/multimodal_output_portfolio/riccati_coin_reference.cjs)
+and its retained
+[actual result](../../experiments/multimodal_output_portfolio/riccati_coin_reference.actual.json)
+cover $E\in\{1,3/2,2,4\}$ and $p\in\{0,1/4,1/2,3/4,1\}$: 20 profiles, each with
+$K\in\{0,1,2,8,16\}$, giving 100 finite prefix/tail decompositions.
+Independent hand values, quotient forward duals, geometric factorial moments,
+direct prefix sums and analytic tails are compared. The fixed negative controls retain
+the plug-in, correlated-seed and reused-coin errors. Eight scripted traces and five
+expected rejection cases cover completion, censoring and the original callback error.
+
+One V8 execution completed all 1,587 assertions, using 23,887 exact rationals,
+75,166 GCD remainders, a maximum observed integer size of 139 bits and 52 callbacks.
+The frozen caps were 100,000 rationals, 1,000,000 GCD remainders, 1,024 bits,
+128 callbacks and 10 seconds. It made no random, model, optimizer, native or H calls.
+These are exact reference identities and failure-semantics checks; the conditional
+sampler assumptions, real costs, real encoder data, learned critic error and full
+multimodal training results remain separate implementation obligations.
+
 #### Conditioning order and deployment can change the sign
 
 Keep conditional averaging at the original node. With $E=2$ and $F=-4,0$ with equal probabilities,
