@@ -2,6 +2,7 @@
 
 use pretty_assertions::assert_eq;
 
+use super::tests::prepared_current_v25_store;
 use super::tests::prepared_store;
 use super::*;
 use crate::AuthorizedEffectError;
@@ -104,6 +105,27 @@ async fn admitted_attempt(store: &AutomationStore, fence: &TaskFlowFence) {
         )
         .await
         .expect("admit provider attempt");
+}
+
+async fn legacy_admitted_attempt(store: &AutomationStore) {
+    // Persist the original v25 row before the profile migrations. Current
+    // admission correctly requires columns and guards that did not yet exist.
+    sqlx::query(
+        "INSERT INTO taskflow_effect_dispatch_attempts (
+            owner_agent_id, run_id, step_id, attempt, intent_digest, payload_digest,
+            binding_digest, destination_id, authority_epoch, grant_id,
+            grant_nonce_digest, record_command_id, started_at_ms, provider_effect_key
+         ) VALUES (?, 'effect-run', 'work', 1, ?, ?, ?, 'provider:test', 7,
+                   'grant-1', ?, 'record-effect', 21, NULL)",
+    )
+    .bind(store.taskflow_owner_agent_id().as_str())
+    .bind(Sha256Digest::for_bytes(b"effect-intent").as_str())
+    .bind(Sha256Digest::for_bytes(b"effect-payload").as_str())
+    .bind(Sha256Digest::for_bytes(b"effect-binding").as_str())
+    .bind(Sha256Digest::for_bytes(b"effect-nonce").as_str())
+    .execute(store.taskflow_pool())
+    .await
+    .expect("actual pre-profile first barrier");
 }
 
 async fn claim_second_attempt(store: &AutomationStore, fence: &TaskFlowFence) -> Sha256Digest {
@@ -299,9 +321,9 @@ async fn only_one_unfinished_effect_crosses_the_run_dispatch_barrier() {
 async fn legacy_multiple_admitted_effects_retain_their_recovery_fence_and_evidence() {
     let intent = Sha256Digest::for_bytes(b"effect-intent");
     let payload = Sha256Digest::for_bytes(b"effect-payload");
-    let (_temp, layout, store, fence) = prepared_store(&intent, &payload).await;
+    let (_temp, layout, store, fence) = prepared_current_v25_store(&intent, &payload).await;
     let second_intent = claim_second_attempt(&store, &fence).await;
-    admitted_attempt(&store, &fence).await;
+    legacy_admitted_attempt(&store).await;
     // Model an old store that permitted a second provider barrier before this
     // admission guard existed. Preserve the actual old immutable row shape.
     sqlx::query(
@@ -321,6 +343,10 @@ async fn legacy_multiple_admitted_effects_retain_their_recovery_fence_and_eviden
     .execute(store.taskflow_pool())
     .await
     .expect("legacy second barrier");
+    store.close().await;
+    let store = AutomationStore::open(&layout)
+        .await
+        .expect("migrate actual pre-profile barriers through the current owner");
     let run = store
         .taskflow_run("effect-run")
         .await
@@ -648,9 +674,9 @@ async fn reconciled_provider_absence_allows_a_new_fenced_owner() {
 async fn legacy_two_non_absent_observations_keep_the_original_recovery_owner() {
     let intent = Sha256Digest::for_bytes(b"effect-intent");
     let payload = Sha256Digest::for_bytes(b"effect-payload");
-    let (_temp, layout, store, fence) = prepared_store(&intent, &payload).await;
+    let (_temp, layout, store, fence) = prepared_current_v25_store(&intent, &payload).await;
     let second_intent = claim_second_attempt(&store, &fence).await;
-    admitted_attempt(&store, &fence).await;
+    legacy_admitted_attempt(&store).await;
     // Use the same historical row fixture as the existing legacy test. This
     // models persisted old data, not fresh admission or real provider contact.
     sqlx::query(
@@ -670,6 +696,10 @@ async fn legacy_two_non_absent_observations_keep_the_original_recovery_owner() {
     .execute(store.taskflow_pool())
     .await
     .expect("legacy second barrier");
+    store.close().await;
+    let store = AutomationStore::open(&layout)
+        .await
+        .expect("migrate actual pre-profile barriers through the current owner");
     let original = store
         .taskflow_run("effect-run")
         .await
