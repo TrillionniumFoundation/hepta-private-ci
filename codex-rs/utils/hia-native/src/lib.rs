@@ -87,6 +87,7 @@ impl Error for NativeAbiError {}
     feature = "native-observation-admission",
     feature = "artifact-registry-decision",
     feature = "control-prepare-plan",
+    feature = "control-ndu-binding",
     feature = "prompt-lifecycle-revision",
     feature = "prompt-portfolio-step",
     feature = "agent-run-deadline",
@@ -316,6 +317,11 @@ pub use learning_ledger_append::learning_ledger_append;
 mod agent_run_deadline;
 #[cfg(feature = "agent-run-deadline")]
 pub use agent_run_deadline::agent_run_deadline;
+
+#[cfg(feature = "control-ndu-binding")]
+mod control_ndu_binding;
+#[cfg(feature = "control-ndu-binding")]
+pub use control_ndu_binding::control_ndu_binding;
 
 #[cfg(feature = "control-prepare-plan")]
 mod control_prepare_plan;
