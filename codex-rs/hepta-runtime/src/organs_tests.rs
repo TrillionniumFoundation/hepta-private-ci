@@ -122,10 +122,24 @@ fn governed_topology_for_runtime(
     current: &crate::RuntimeTopologySnapshotV1,
     successor: &crate::RuntimeTopologySnapshotV1,
 ) -> (codex_hepta_plasticity::GovernedTopologyProposalV1, StableId) {
+    governed_topology_for_runtime_operation(
+        label,
+        current,
+        successor,
+        codex_hepta_plasticity::TopologyOperationV2::Replace,
+    )
+}
+
+#[cfg(unix)]
+fn governed_topology_for_runtime_operation(
+    label: &str,
+    current: &crate::RuntimeTopologySnapshotV1,
+    successor: &crate::RuntimeTopologySnapshotV1,
+    operation: codex_hepta_plasticity::TopologyOperationV2,
+) -> (codex_hepta_plasticity::GovernedTopologyProposalV1, StableId) {
     use codex_hepta_plasticity::ProposalWindowV2;
     use codex_hepta_plasticity::TopologyCandidateKindV2;
     use codex_hepta_plasticity::TopologyChangeV2;
-    use codex_hepta_plasticity::TopologyOperationV2;
     use codex_hepta_plasticity::TopologyProposalRequestV2;
     use codex_hepta_plasticity::admit_governed_topology_v1;
     use codex_hepta_plasticity::build_writer_handoff_plan_v1;
@@ -169,7 +183,7 @@ fn governed_topology_for_runtime(
         rollback_predecessor_digest: selected,
         changes: vec![TopologyChangeV2 {
             module_id: handoff.module_id.clone(),
-            operation: TopologyOperationV2::Replace,
+            operation,
             predecessor_digest: Some(current.hierarchy_digest()),
             candidate_digest: Some(successor.hierarchy_digest()),
             capability_typing_digest: Digest32::of_bytes(b"runtime-capability-typing"),
@@ -936,8 +950,13 @@ fn cell_split_cns_runtime_port_executes_real_governed_runtime() -> Result<()> {
     let successor = RuntimeTopologySuccessorV1::new(successor_host.host, successor_host.route)
         .map_err(|e| anyhow::anyhow!("{e}"))?;
     let expected = successor.snapshot();
-    let (governed, candidate_id) =
-        governed_topology_for_runtime("cell-split-port", &before, &expected);
+    // Build the typed Split before computing proposal and final-use bindings.
+    let (governed, candidate_id) = governed_topology_for_runtime_operation(
+        "cell-split-port",
+        &before,
+        &expected,
+        codex_hepta_plasticity::TopologyOperationV2::Split,
+    );
     let (migration, migration_calls, rollback_calls) =
         runtime_topology_migration_for(&governed, &candidate_id);
     let request = RuntimeTopologyApplyRequestV1 {

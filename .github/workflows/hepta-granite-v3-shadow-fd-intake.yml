@@ -118,4 +118,3 @@ jobs:
           test "$(git --no-replace-objects rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
           git --no-replace-objects diff --exit-code --quiet
           git --no-replace-objects diff --cached --exit-code --quiet
-

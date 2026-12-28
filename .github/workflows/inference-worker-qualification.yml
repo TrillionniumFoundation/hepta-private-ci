@@ -1000,7 +1000,15 @@ jobs:
   current-status:
     name: Exact-candidate CURRENT_STATUS receipt
     if: ${{ always() }}
-    needs: [linux-package-tests, macos-package-tests, worker-static, native-core-arm, native-owner-tests, derived-projections]
+    needs:
+      [
+        linux-package-tests,
+        macos-package-tests,
+        worker-static,
+        native-core-arm,
+        native-owner-tests,
+        derived-projections,
+      ]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -1048,7 +1056,16 @@ jobs:
   qualification-result:
     name: Inference worker qualification result
     if: ${{ always() }}
-    needs: [linux-package-tests, macos-package-tests, worker-static, native-core-arm, native-owner-tests, derived-projections, current-status]
+    needs:
+      [
+        linux-package-tests,
+        macos-package-tests,
+        worker-static,
+        native-core-arm,
+        native-owner-tests,
+        derived-projections,
+        current-status,
+      ]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

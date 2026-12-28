@@ -61,10 +61,10 @@ permissions:
   contents: read
 
 env:
-  HF_HUB_DISABLE_TELEMETRY: '1'
-  OMP_NUM_THREADS: '1'
-  MKL_NUM_THREADS: '1'
-  PYTHONDONTWRITEBYTECODE: '1'
+  HF_HUB_DISABLE_TELEMETRY: "1"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
 
 jobs:
   source-negative-tests:
@@ -87,7 +87,7 @@ jobs:
           git --no-replace-objects rev-parse HEAD 'HEAD^{tree}'
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: "3.13"
       - name: Record checkout and run offline original-source denial tests
         shell: bash
         run: |
@@ -137,7 +137,7 @@ jobs:
           git --no-replace-objects rev-parse HEAD 'HEAD^{tree}'
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: "3.13"
       - name: Pin public upstream material by immutable HF revision
         shell: bash
         run: |
@@ -211,7 +211,7 @@ jobs:
           git --no-replace-objects rev-parse HEAD 'HEAD^{tree}'
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: "3.13"
       - uses: actions/download-artifact@v4
         with:
           name: granite-v9-exact-material-and-constructed-source
@@ -283,7 +283,7 @@ jobs:
           git --no-replace-objects rev-parse HEAD 'HEAD^{tree}'
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: "3.13"
       - uses: actions/download-artifact@v4
         with:
           name: granite-v9-exact-material-and-constructed-source
@@ -371,7 +371,7 @@ jobs:
           target: x86_64-unknown-linux-gnu
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: "3.13"
       - uses: actions/download-artifact@v4
         with:
           name: granite-v9-exact-material-and-constructed-source
@@ -478,7 +478,7 @@ jobs:
           git --no-replace-objects rev-parse HEAD 'HEAD^{tree}'
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: "3.13"
       - name: Exact-source offline physical accounting negative controls
         shell: bash
         run: |
@@ -523,7 +523,7 @@ jobs:
           git --no-replace-objects rev-parse HEAD 'HEAD^{tree}'
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: "3.13"
       - uses: actions/download-artifact@v4
         with:
           name: granite-v9-exact-material-and-constructed-source
@@ -555,8 +555,8 @@ jobs:
           retention-days: 1
           if-no-files-found: warn
           path: ${{ runner.temp }}/granite-v9/weight-residency.json
-  # Prevent queue-induced expiration across different Actions jobs.
-  # Historical lock is ONLY a content reference, never renewed authority.
+      # Prevent queue-induced expiration across different Actions jobs.
+      # Historical lock is ONLY a content reference, never renewed authority.
       - name: Verify tracked sources after this stage
         if: always() && !cancelled()
         env:
@@ -573,8 +573,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 85
     env:
-      HF_HUB_OFFLINE: '1'
-      TRANSFORMERS_OFFLINE: '1'
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -604,7 +604,7 @@ jobs:
           target: x86_64-unknown-linux-gnu
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: "3.13"
       - uses: actions/download-artifact@v4
         with:
           name: granite-v9-exact-material-and-constructed-source
@@ -759,4 +759,3 @@ jobs:
           test "$(git --no-replace-objects rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
           git --no-replace-objects diff --exit-code --quiet
           git --no-replace-objects diff --cached --exit-code --quiet
-

@@ -393,3 +393,6 @@ async fn cold_reopen_does_not_materialize_retained_payload_history() {
         "cold reopen retained {growth} KiB; fixture budget is {MAX_REOPEN_GROWTH_KIB} KiB"
     );
 }
+
+#[path = "durable_fence_tests.rs"]
+mod contract_fence_tests;

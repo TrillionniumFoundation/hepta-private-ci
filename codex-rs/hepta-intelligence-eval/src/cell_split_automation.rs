@@ -79,17 +79,31 @@ pub struct CellSplitProposalSignalV1 {
     signal_digest: Digest32,
 }
 
+/// Unvalidated parent observation passed to the signal constructor.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellSplitProposalSignalInputV1 {
+    pub parent_cell_id: StableId,
+    pub parent_generation: Generation,
+    pub parent_bundle_digest: Digest32,
+    pub trigger: CellSplitProposalTriggerV1,
+    pub trigger_evidence_digest: Digest32,
+    pub policy_digest: Digest32,
+    pub observation_sequence: u64,
+    pub observed_at_micros: u64,
+}
+
 impl CellSplitProposalSignalV1 {
-    pub fn new(
-        parent_cell_id: StableId,
-        parent_generation: Generation,
-        parent_bundle_digest: Digest32,
-        trigger: CellSplitProposalTriggerV1,
-        trigger_evidence_digest: Digest32,
-        policy_digest: Digest32,
-        observation_sequence: u64,
-        observed_at_micros: u64,
-    ) -> Result<Self, CellSplitAutomationErrorV1> {
+    pub fn new(input: CellSplitProposalSignalInputV1) -> Result<Self, CellSplitAutomationErrorV1> {
+        let CellSplitProposalSignalInputV1 {
+            parent_cell_id,
+            parent_generation,
+            parent_bundle_digest,
+            trigger,
+            trigger_evidence_digest,
+            policy_digest,
+            observation_sequence,
+            observed_at_micros,
+        } = input;
         if parent_cell_id.as_str().is_empty()
             || parent_bundle_digest.is_zero()
             || trigger_evidence_digest.is_zero()

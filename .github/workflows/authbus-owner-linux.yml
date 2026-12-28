@@ -5,17 +5,17 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'codex-rs/hepta-authbus/**'
-      - 'codex-rs/hepta-authbus-p1-3-qualification/**'
-      - 'codex-rs/Cargo.toml'
-      - 'codex-rs/Cargo.lock'
-      - 'codex-rs/rust-toolchain.toml'
-      - 'codex-rs/.cargo/**'
-      - 'codex-rs/.config/nextest.toml'
-      - 'justfile'
-      - 'scripts/run-nextest.py'
-      - 'scripts/just-shell.py'
-      - '.github/workflows/authbus-owner-linux.yml'
+      - "codex-rs/hepta-authbus/**"
+      - "codex-rs/hepta-authbus-p1-3-qualification/**"
+      - "codex-rs/Cargo.toml"
+      - "codex-rs/Cargo.lock"
+      - "codex-rs/rust-toolchain.toml"
+      - "codex-rs/.cargo/**"
+      - "codex-rs/.config/nextest.toml"
+      - "justfile"
+      - "scripts/run-nextest.py"
+      - "scripts/just-shell.py"
+      - ".github/workflows/authbus-owner-linux.yml"
 permissions:
   contents: read
 concurrency:
@@ -24,7 +24,7 @@ concurrency:
 env:
   CARGO_TERM_COLOR: never
   RUST_BACKTRACE: 1
-  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONDONTWRITEBYTECODE: "1"
 jobs:
   owner-linux:
     runs-on: ubuntu-latest

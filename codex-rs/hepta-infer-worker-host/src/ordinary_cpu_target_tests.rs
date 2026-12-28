@@ -27,7 +27,9 @@ fn registration(temp: &TempDir) -> OrdinaryCpuRegistration {
         registration.arguments = vec![
             "/D".to_owned(),
             "/C".to_owned(),
-            "echo ordinary-child>child-marker".to_owned(),
+            // Keep the fixed cmd script outside CRT argument quotes.
+            "echo".to_owned(),
+            "ordinary-child>child-marker".to_owned(),
         ];
     }
     registration

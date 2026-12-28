@@ -34,17 +34,31 @@ pub struct CellSplitCanaryReceiptV1 {
     pub receipt_digest: Digest32,
 }
 
+/// Canary observations validated and bound by the receipt constructor.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellSplitCanaryReceiptInputV1 {
+    pub split_id: StableId,
+    pub candidate_generation: Generation,
+    pub dispatch_receipt_digest: Digest32,
+    pub old_route_fence_digest: Digest32,
+    pub child_route_digest: Digest32,
+    pub observed_requests: u64,
+    pub failed_requests: u64,
+    pub rollback_verified: bool,
+}
+
 impl CellSplitCanaryReceiptV1 {
-    pub fn new(
-        split_id: StableId,
-        candidate_generation: Generation,
-        dispatch_receipt_digest: Digest32,
-        old_route_fence_digest: Digest32,
-        child_route_digest: Digest32,
-        observed_requests: u64,
-        failed_requests: u64,
-        rollback_verified: bool,
-    ) -> Result<Self, CellSplitLifecycleErrorV1> {
+    pub fn new(input: CellSplitCanaryReceiptInputV1) -> Result<Self, CellSplitLifecycleErrorV1> {
+        let CellSplitCanaryReceiptInputV1 {
+            split_id,
+            candidate_generation,
+            dispatch_receipt_digest,
+            old_route_fence_digest,
+            child_route_digest,
+            observed_requests,
+            failed_requests,
+            rollback_verified,
+        } = input;
         let mut receipt = Self {
             split_id,
             candidate_generation,

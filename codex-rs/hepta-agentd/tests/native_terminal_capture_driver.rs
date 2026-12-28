@@ -88,13 +88,18 @@ async fn run_fixture() -> TestResult<()> {
         initial_run.generation, 2,
         "Running generation differs from the control spawn"
     );
+    // An unauthenticated handoff retains its reservation. Keep that negative
+    // probe in its own one-slot journal instead of borrowing the positive slot.
+    let mut stale_control =
+        DurableInferenceControl::open(host.root.path().join("stale-native.journal"), 8)?;
     let mut stale = host.request();
     stale.admission.request_id.push_str(".stale-fence");
     stale.intelligence.expected_revision += 1;
+    let stale_request_id = stale.admission.request_id.clone();
     let stale_error = match host
         .driver
         .run_intelligence_with_learning(
-            &mut control,
+            &mut stale_control,
             stale,
             Some(&learning),
             &CancellationToken::new(),
@@ -122,7 +127,21 @@ async fn run_fixture() -> TestResult<()> {
         "stale handoff must stop before the physical model"
     );
 
+    let stale_record = stale_control
+        .native_record(&stale_request_id)
+        .ok_or("stale handoff must retain its reservation")?
+        .clone();
+    assert_eq!(
+        stale_record.state,
+        codex_hepta_infer_core::durable_control::native::NativeReservationState::Reserved
+    );
+    assert!(stale_record.owner_binding.is_none());
+    assert!(stale_record.dispatch.is_none());
+    assert!(stale_record.observation.is_none());
+    assert!(stale_record.pre_dispatch_stop.is_none());
+    assert!(control.native_record(&stale_request_id).is_none());
     let request_id = host.request().admission.request_id;
+    assert!(control.native_record(&request_id).is_none());
     let result = host
         .driver
         .run_intelligence_with_learning(
@@ -353,6 +372,11 @@ async fn run_fixture() -> TestResult<()> {
             .filter(|request| request.url.path().ends_with("/responses"))
             .count(),
         2
+    );
+    assert_eq!(
+        stale_control.native_record(&stale_request_id),
+        Some(&stale_record),
+        "successful captures must not release the unauthenticated reservation"
     );
     host.shutdown().await;
     Ok(())

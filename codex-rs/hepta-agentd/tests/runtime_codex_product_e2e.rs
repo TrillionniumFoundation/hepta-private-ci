@@ -85,11 +85,15 @@ async fn runtime_codex_product_caller_commits_one_authorized_terminal_turn() -> 
         fleet.start(&agent)?;
         let (_, health) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
         ensure!(health.ready && !health.fenced);
+        let identity = fleet.live_identity(&agent)?;
+        let running_generation = fleet.registry.load_agent(&agent.agent_id)?.lifecycle.generation;
+        ensure!(identity.spawn_generation == 1);
+        ensure!(running_generation == 2);
 
         let agentd = AgentdClient::new(
             agent.layout.agentd_control_socket().to_path_buf(),
             agent.agent_id.clone(),
-            1,
+            identity.spawn_generation,
         )?;
         let deadline_ms = u64::try_from(
             SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis(),
@@ -98,8 +102,8 @@ async fn runtime_codex_product_caller_commits_one_authorized_terminal_turn() -> 
         .context("runtime.codex product deadline overflow")?;
         let mut fence = b"hepta:agentd:objective-fence:v1\0".to_vec();
         fence.extend_from_slice(agent.agent_id.as_str().as_bytes());
-        fence.extend_from_slice(&1_u64.to_be_bytes());
-        fence.extend_from_slice(&1_u64.to_be_bytes());
+        fence.extend_from_slice(&identity.spawn_generation.to_be_bytes());
+        fence.extend_from_slice(&running_generation.to_be_bytes());
         let snapshot = AgentRunSnapshot {
             run_id: REQUEST_ID.to_string(),
             request_digest: "1".repeat(64),
@@ -107,7 +111,7 @@ async fn runtime_codex_product_caller_commits_one_authorized_terminal_turn() -> 
             body_digest: "3".repeat(64),
             artifact_set_digest: "4".repeat(64),
             authority_epoch: 9,
-            generation: 1,
+            generation: running_generation,
             fence_digest: Sha256Digest::for_bytes(&fence).as_str().to_string(),
             deadline_ms,
         };
@@ -183,7 +187,7 @@ async fn runtime_codex_product_caller_commits_one_authorized_terminal_turn() -> 
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
             agentd_socket: agent.layout.agentd_control_socket().to_path_buf(),
             agent_id: agent.agent_id.clone(),
-            generation: 1,
+            generation: identity.spawn_generation,
             model: MODEL.to_string(),
             timeout: Duration::from_secs(20),
         })

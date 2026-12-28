@@ -14,6 +14,7 @@ use codex_network_proxy::NetworkProxyState;
 use codex_network_proxy::build_config_state;
 use codex_windows_sandbox::ConsoleMode;
 use codex_windows_sandbox::LocalSid;
+use codex_windows_sandbox::WindowsFilesystemIsolationUnavailable;
 use codex_windows_sandbox::create_process_as_user;
 use codex_windows_sandbox::create_readonly_token_with_caps_and_user_from;
 use codex_windows_sandbox::get_current_token_for_restriction;
@@ -50,6 +51,12 @@ const SECOND_ENVIRONMENT_ID: &str = "second-environment";
 const DECIDER_DENIED_HOST: &str = "not-allowed.invalid";
 const CHILD_TIMEOUT_MS: u32 = 30_000;
 const WAIT_OBJECT_0: u32 = 0;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum RestrictedChildOutcome {
+    Exited,
+    RefusedUnqualified,
+}
 
 #[derive(Clone)]
 struct StaticReloader(ConfigState);
@@ -116,7 +123,7 @@ async fn restricted_tokens_select_stable_routes_and_cleanup() -> anyhow::Result<
         .network_proxy_restricting_sid(Some(SECOND_ENVIRONMENT_ID))
         .expect("second environment should have a route SID");
 
-    run_restricted_child(
+    let first_environment_outcome = run_restricted_child(
         &first_environment_sid,
         stable_addrs,
         origin_port,
@@ -130,6 +137,7 @@ async fn restricted_tokens_select_stable_routes_and_cleanup() -> anyhow::Result<
         DECIDER_DENIED_HOST,
         origin_port,
         &[NetworkProtocol::Http],
+        first_environment_outcome,
     );
     assert!(
         second_requests
@@ -138,7 +146,7 @@ async fn restricted_tokens_select_stable_routes_and_cleanup() -> anyhow::Result<
             .is_empty()
     );
 
-    run_restricted_child(
+    let second_environment_outcome = run_restricted_child(
         &second_environment_sid,
         stable_addrs,
         origin_port,
@@ -152,6 +160,7 @@ async fn restricted_tokens_select_stable_routes_and_cleanup() -> anyhow::Result<
         DECIDER_DENIED_HOST,
         origin_port,
         &[NetworkProtocol::Http],
+        first_environment_outcome,
     );
     assert_recorded_requests(
         &second_requests,
@@ -159,7 +168,9 @@ async fn restricted_tokens_select_stable_routes_and_cleanup() -> anyhow::Result<
         DECIDER_DENIED_HOST,
         origin_port,
         &[NetworkProtocol::Http, NetworkProtocol::Socks5Tcp],
+        second_environment_outcome,
     );
+    assert_eq!(second_environment_outcome, first_environment_outcome);
 
     run_restricted_child(
         &first_sid,
@@ -333,10 +344,17 @@ fn assert_recorded_requests(
     host: &str,
     port: u16,
     expected_protocols: &[NetworkProtocol],
+    outcome: RestrictedChildOutcome,
 ) {
     let requests = requests
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
+    if outcome == RestrictedChildOutcome::RefusedUnqualified {
+        // The actual public token request was refused, so no child may have
+        // produced a proxy request. This does not qualify restricted routing.
+        assert!(requests.is_empty());
+        return;
+    }
     assert_eq!(requests.len(), expected_protocols.len());
     let actual_protocols = requests
         .iter()
@@ -381,14 +399,13 @@ async fn run_restricted_child(
     origin_port: u16,
     policy: Option<(&str, &str)>,
     expect_socks: bool,
-) -> anyhow::Result<()> {
+) -> anyhow::Result<RestrictedChildOutcome> {
     let route_sid = route_sid.to_string();
     let policy = policy.map(|(allowed, denied)| (allowed.to_string(), denied.to_string()));
     tokio::task::spawn_blocking(move || {
         run_restricted_child_blocking(&route_sid, proxy_addrs, origin_port, policy, expect_socks)
     })
-    .await??;
-    Ok(())
+    .await?
 }
 
 fn run_restricted_child_blocking(
@@ -397,7 +414,7 @@ fn run_restricted_child_blocking(
     origin_port: u16,
     policy: Option<(String, String)>,
     expect_socks: bool,
-) -> anyhow::Result<()> {
+) -> anyhow::Result<RestrictedChildOutcome> {
     let route_sid = LocalSid::from_string(route_sid)?;
     let capability_sid = LocalSid::from_string("S-1-5-21-10-20-30-40")?;
     let base_token = unsafe {
@@ -408,10 +425,24 @@ fn run_restricted_child_blocking(
             base_token.as_raw_handle() as isize,
             &[capability_sid.as_ptr()],
             &[route_sid.as_ptr()],
-        )?
+        )
     };
-    let restricted_token =
-        unsafe { OwnedHandle::from_raw_handle(restricted_token as *mut std::ffi::c_void) };
+    let restricted_token = match restricted_token {
+        Ok(token) => unsafe { OwnedHandle::from_raw_handle(token as *mut std::ffi::c_void) },
+        Err(error) => {
+            if let Some(refusal) = error.downcast_ref::<WindowsFilesystemIsolationUnavailable>() {
+                assert_eq!(
+                    codex_windows_sandbox::require_qualified_windows_filesystem(),
+                    Err(*refusal)
+                );
+                // Keep the actual public entrypoint refusal distinct from a
+                // successful child. Unrelated token or transport errors fail.
+                return Ok(RestrictedChildOutcome::RefusedUnqualified);
+            }
+            return Err(error);
+        }
+    };
+    codex_windows_sandbox::require_qualified_windows_filesystem()?;
 
     let mut env = std::env::vars().collect::<HashMap<_, _>>();
     env.insert(HTTP_ADDR_ENV.to_string(), http_addr.to_string());
@@ -476,7 +507,7 @@ fn run_restricted_child_blocking(
         wait == WAIT_OBJECT_0 && exit_code == 0,
         "restricted proxy child failed (wait={wait}, exit={exit_code})"
     );
-    Ok(())
+    Ok(RestrictedChildOutcome::Exited)
 }
 
 fn required_env(key: &str) -> anyhow::Result<String> {

@@ -16,6 +16,11 @@ codex_rust_crate(
         "@platforms//os:macos": ["--test-threads=1"],
         "//conditions:default": [],
     }),
+    # The Windows launcher executes several libtest batches within one target.
+    unit_test_timeout = select({
+        "@platforms//os:windows": "long",
+        "//conditions:default": "moderate",
+    }),
 )
 
 # Caller evidence inspected by the Hepta contracts tests.

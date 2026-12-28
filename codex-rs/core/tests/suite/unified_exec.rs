@@ -1148,19 +1148,29 @@ async fn unified_exec_network_denial_emits_failed_background_end_event() -> Resu
     let (end_event, completed_item, turn_completed) =
         wait_for_unified_exec_end(&test, call_id, &response_mock).await;
 
-    assert_eq!(end_event.status, ExecCommandStatus::Failed);
-    assert_eq!(completed_item.exit_code, Some(end_event.exit_code));
+    assert_eq!(
+        completed_item.exit_code,
+        end_event.as_ref().map(|event| event.exit_code)
+    );
     assert_eq!(completed_item.status, CommandExecutionStatus::Failed);
-    assert_eq!(completed_item.process_id, end_event.process_id);
+    let aggregated_output = completed_item
+        .aggregated_output
+        .as_deref()
+        .expect("failed command completion should retain its output");
     assert!(
-        end_event.aggregated_output.contains("Network access"),
-        "expected network denial message in aggregated output: {:?}",
-        end_event.aggregated_output
+        aggregated_output.contains("Network access"),
+        "expected network denial message in aggregated output: {aggregated_output:?}"
     );
     assert!(
-        end_event.process_id.is_some(),
+        completed_item.process_id.is_some(),
         "background denial should end the stored unified exec process"
     );
+    if let Some(end_event) = end_event {
+        assert_eq!(end_event.status, ExecCommandStatus::Failed);
+        assert_eq!(completed_item.exit_code, Some(end_event.exit_code));
+        assert_eq!(completed_item.process_id, end_event.process_id);
+        assert_eq!(aggregated_output, end_event.aggregated_output);
+    }
 
     if !turn_completed {
         wait_for_event(&test.codex, |event| {
@@ -1194,19 +1204,29 @@ async fn unified_exec_short_lived_network_denial_emits_failed_end_event() -> Res
     let (end_event, completed_item, turn_completed) =
         wait_for_unified_exec_end(&test, call_id, &response_mock).await;
 
-    assert_eq!(end_event.status, ExecCommandStatus::Failed);
-    assert_eq!(completed_item.exit_code, Some(end_event.exit_code));
+    assert_eq!(
+        completed_item.exit_code,
+        end_event.as_ref().map(|event| event.exit_code)
+    );
     assert_eq!(completed_item.status, CommandExecutionStatus::Failed);
-    assert_eq!(completed_item.process_id, end_event.process_id);
+    let aggregated_output = completed_item
+        .aggregated_output
+        .as_deref()
+        .expect("failed command completion should retain its output");
     assert!(
-        end_event.aggregated_output.contains("Network access"),
-        "expected network denial message in aggregated output: {:?}",
-        end_event.aggregated_output
+        aggregated_output.contains("Network access"),
+        "expected network denial message in aggregated output: {aggregated_output:?}"
     );
     assert!(
-        end_event.process_id.is_some(),
+        completed_item.process_id.is_some(),
         "short-lived denial should still emit an end event for the command"
     );
+    if let Some(end_event) = end_event {
+        assert_eq!(end_event.status, ExecCommandStatus::Failed);
+        assert_eq!(completed_item.exit_code, Some(end_event.exit_code));
+        assert_eq!(completed_item.process_id, end_event.process_id);
+        assert_eq!(aggregated_output, end_event.aggregated_output);
+    }
 
     if !turn_completed {
         wait_for_event(&test.codex, |event| {
@@ -1364,7 +1384,7 @@ async fn wait_for_unified_exec_end(
     call_id: &str,
     response_mock: &core_test_support::responses::ResponseMock,
 ) -> (
-    codex_protocol::protocol::ExecCommandEndEvent,
+    Option<codex_protocol::protocol::ExecCommandEndEvent>,
     CommandExecutionItem,
     bool,
 ) {
@@ -1410,11 +1430,17 @@ async fn wait_for_unified_exec_end(
             }
             _ => {}
         }
-        // Either event may be observed first. A legacy end requires an observed
-        // native exit; the canonical item's Option keeps that distinction.
+        // A policy failure can complete before a native exit is observed.
+        // Only an observed exit requires a legacy end event. For an unknown
+        // exit, consume the turn boundary before checking that no legacy
+        // event fabricated an exit code.
         if let Some(item) = completed_item.take() {
-            if let Some(end) = end_event.take() {
-                break (end, item);
+            if item.exit_code.is_none() {
+                if turn_completed {
+                    break (end_event.take(), item);
+                }
+            } else if let Some(end) = end_event.take() {
+                break (Some(end), item);
             }
             completed_item = Some(item);
         }

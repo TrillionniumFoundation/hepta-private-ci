@@ -75,21 +75,8 @@ fn production_ceiling_capacity_profile() {
     let source_snapshot = snapshot_key();
     // Cover the full history-input budget without exceeding the current
     // source snapshot's independent bound on distinct heads.
-    let mut inputs = Vec::with_capacity(SOURCE_RECORDS);
-    for index in 0..SOURCE_HEADS {
-        let mut predecessor = None;
-        for revision_number in 1..=REVISIONS_PER_HEAD {
-            let row = input(
-                index,
-                revision_number,
-                predecessor,
-                &tokenizer,
-                &tokenizer_key,
-            );
-            predecessor = Some(row.record.record_digest());
-            inputs.push(row);
-        }
-    }
+    let inputs = history_inputs(SOURCE_HEADS, REVISIONS_PER_HEAD, &tokenizer, &tokenizer_key);
+    assert_eq!(inputs.len(), SOURCE_RECORDS);
     let source_memory_snapshot = memory_snapshot(&inputs);
     let policy = CompactionPolicyV2 {
         policy_id: id("policy:capacity"),
@@ -210,6 +197,30 @@ fn production_ceiling_capacity_profile() {
         rss_before,
         rss_after,
     );
+}
+
+fn history_inputs(
+    source_heads: usize,
+    revisions_per_head: u64,
+    tokenizer: &TrustedTokenizerV1,
+    tokenizer_key: &SigningKey,
+) -> Vec<CompactionInputRecordV2> {
+    let mut inputs = Vec::with_capacity(source_heads * revisions_per_head as usize);
+    for index in 0..source_heads {
+        let mut predecessor = None;
+        for revision_number in 1..=revisions_per_head {
+            let row = input(
+                index,
+                revision_number,
+                predecessor,
+                tokenizer,
+                tokenizer_key,
+            );
+            predecessor = Some(row.record.record_digest());
+            inputs.push(row);
+        }
+    }
+    inputs
 }
 
 fn input(
@@ -355,3 +366,6 @@ fn generation(value: u64) -> Generation {
 fn revision(value: u64) -> Revision {
     Revision::new(value).unwrap_or_else(|error| panic!("valid revision: {error:?}"))
 }
+
+#[path = "capacity_profile/history_tests.rs"]
+mod history_tests;

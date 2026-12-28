@@ -85,7 +85,7 @@ enum Material {
         source: SourceDraft,
         draft: MemoryDraft,
         facts: KgFactSetDraft,
-        query: Option<ProductionCognitiveMutationQueryV1>,
+        query: Box<Option<ProductionCognitiveMutationQueryV1>>,
     },
     Submitted(ProductionCognitiveMutationQueryV1),
 }
@@ -166,21 +166,20 @@ impl OrdinaryMemoryHostV1 {
             {
                 return Err(OrdinaryMemoryHostError::Busy);
             }
-            if current.thread_id == thread_id {
-                if let Some(installed) = thread
+            if current.thread_id == thread_id
+                && let Some(installed) = thread
                     .thread_extension_data()
                     .get::<VisibleProviderCaptureV1>()
-                {
-                    if !Arc::ptr_eq(&installed, &current.capture) {
-                        return Err(OrdinaryMemoryHostError::SelectionMismatch);
-                    }
-                    current
-                        .capture
-                        .restart()
-                        .map_err(|_| OrdinaryMemoryHostError::Busy)?;
-                    current.stopped = false;
-                    return Ok(());
+            {
+                if !Arc::ptr_eq(&installed, &current.capture) {
+                    return Err(OrdinaryMemoryHostError::SelectionMismatch);
                 }
+                current
+                    .capture
+                    .restart()
+                    .map_err(|_| OrdinaryMemoryHostError::Busy)?;
+                current.stopped = false;
+                return Ok(());
             }
         }
         // get_or_init returns the exact Arc installed under the extension lock.
@@ -228,7 +227,7 @@ impl OrdinaryMemoryHostV1 {
         current.stopped = true;
         let query = match &current.material {
             Material::Empty => None,
-            Material::Prepared { query, .. } => query.clone(),
+            Material::Prepared { query, .. } => query.as_ref().clone(),
             Material::Submitted(query) => Some(query.clone()),
         };
         current.material = Material::Empty;
@@ -282,21 +281,23 @@ impl OrdinaryMemoryHostV1 {
                     source,
                     draft,
                     facts: KgFactSetDraft::default(),
-                    query: None,
+                    query: Box::default(),
                 };
             }
             match &current.material {
                 Material::Empty => return Err(OrdinaryMemoryHostError::NoObservation),
-                Material::Submitted(query)
-                | Material::Prepared {
-                    query: Some(query), ..
-                } => return Ok(query.clone()),
+                Material::Submitted(query) => return Ok(query.clone()),
                 Material::Prepared {
                     source,
                     draft,
                     facts,
-                    query: None,
-                } => (source.clone(), draft.clone(), facts.clone()),
+                    query,
+                } => {
+                    if let Some(query) = query.as_ref() {
+                        return Ok(query.clone());
+                    }
+                    (source.clone(), draft.clone(), facts.clone())
+                }
             }
         };
         // Keep the operation permit across this await, but not the data lock.
@@ -325,7 +326,7 @@ impl OrdinaryMemoryHostV1 {
         };
         // No enable, disable, prepare or commit can replace this selection
         // before the operation permit is released.
-        *prepared = Some(query.clone());
+        **prepared = Some(query.clone());
         Ok(query)
     }
 
@@ -348,9 +349,8 @@ impl OrdinaryMemoryHostV1 {
                 .ok_or(OrdinaryMemoryHostError::SelectionMismatch)?;
             match &current.material {
                 Material::Prepared {
-                    query: Some(prepared),
-                    ..
-                } if prepared == query => {}
+                    query: prepared, ..
+                } if prepared.as_ref().as_ref() == Some(query) => {}
                 Material::Submitted(submitted) if submitted == query => {
                     return Err(OrdinaryMemoryHostError::AlreadySubmitted);
                 }

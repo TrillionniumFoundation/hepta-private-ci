@@ -23,6 +23,36 @@ fn path(label: &str) -> PathBuf {
     std::env::temp_dir().join(format!("hepta-native-{label}-{nonce}.journal"))
 }
 
+// Read the complete committed bytes without opening a competing Windows handle.
+// This module is test-only. Keep the owner lock held and restore its seek position.
+fn read_held_journal(
+    control: &mut DurableInferenceControl,
+    path: &std::path::Path,
+) -> std::io::Result<Vec<u8>> {
+    #[cfg(windows)]
+    {
+        use std::io::Read;
+        use std::io::Seek;
+        use std::io::SeekFrom;
+
+        assert_eq!(control.path.as_path(), path, "the original journal path");
+        let position = control.file.stream_position()?;
+        let result: std::io::Result<Vec<u8>> = (|| {
+            control.file.rewind()?;
+            let mut bytes = Vec::new();
+            control.file.read_to_end(&mut bytes)?;
+            Ok(bytes)
+        })();
+        control.file.seek(SeekFrom::Start(position))?;
+        result
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = control;
+        std::fs::read(path)
+    }
+}
+
 fn request(id: &str) -> NativeRequest {
     NativeRequest {
         request_id: id.to_string(),
@@ -966,7 +996,7 @@ fn owner_abort_checkpoint_preserves_charge_and_rejects_changed_ack_without_write
         control.reserve_native(request("r2"), /*maximum_in_flight*/ 1),
         Err(Error::CapacityExceeded)
     );
-    let before_bytes = std::fs::read(&journal).unwrap();
+    let before_bytes = read_held_journal(&mut control, &journal).unwrap();
     let mutations: &[fn(&mut NativeOwnerBinding)] = &[
         |v| v.run_id.push_str("-other"),
         |v| v.generation += 1,
@@ -989,7 +1019,10 @@ fn owner_abort_checkpoint_preserves_charge_and_rejects_changed_ack_without_write
                 .is_err()
         );
         assert_eq!(control.native_record("r1"), Some(&pending));
-        assert_eq!(std::fs::read(&journal).unwrap(), before_bytes);
+        assert_eq!(
+            read_held_journal(&mut control, &journal).unwrap(),
+            before_bytes
+        );
     }
     let released = control
         .acknowledge_native_owner_abort(
@@ -999,7 +1032,7 @@ fn owner_abort_checkpoint_preserves_charge_and_rejects_changed_ack_without_write
             /*owner_revision*/ 3,
         )
         .unwrap();
-    let committed_bytes = std::fs::read(&journal).unwrap();
+    let committed_bytes = read_held_journal(&mut control, &journal).unwrap();
     assert_eq!(
         control
             .acknowledge_native_owner_abort(
@@ -1011,7 +1044,10 @@ fn owner_abort_checkpoint_preserves_charge_and_rejects_changed_ack_without_write
             .unwrap(),
         released
     );
-    assert_eq!(std::fs::read(&journal).unwrap(), committed_bytes);
+    assert_eq!(
+        read_held_journal(&mut control, &journal).unwrap(),
+        committed_bytes
+    );
     control.compact_native_journal().unwrap();
     drop(control);
     let control = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();

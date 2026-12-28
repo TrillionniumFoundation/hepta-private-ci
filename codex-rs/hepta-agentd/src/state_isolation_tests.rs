@@ -429,7 +429,12 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
     assert_eq!(released.phase, crate::AgentRunPhase::Succeeded);
     assert_eq!(released, terminal);
     let journal_path = state.identity.home_root.join("runtime-codex-effects.jsonl");
-    let journal_before = fs::read(&journal_path).expect("released durable run history");
+    let journal_before = state
+        .runs
+        .lock()
+        .expect("retained run owner")
+        .effect_journal_bytes_for_test(&journal_path)
+        .expect("released durable run history");
 
     let status = state
         .response(
@@ -465,7 +470,12 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
     assert_eq!(state.active_run_count().expect("active runs"), 0);
     assert_eq!(state.unresolved_run_count().expect("unresolved runs"), 0);
     assert_eq!(
-        fs::read(&journal_path).expect("retained durable run history"),
+        state
+            .runs
+            .lock()
+            .expect("retained run owner")
+            .effect_journal_bytes_for_test(&journal_path)
+            .expect("retained durable run history"),
         journal_before
     );
 }

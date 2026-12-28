@@ -1,4 +1,5 @@
 use super::*;
+use crate::CellSplitCanaryReceiptInputV1;
 use crate::CellSplitEvaluationDispositionV1;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentManifest;
@@ -192,17 +193,19 @@ impl CellSplitAutomationExecutorV1 for Executor {
     }
 
     fn canary(&mut self, split: &CellSplitV1) -> Result<CellSplitCanaryReceiptV1, Self::Error> {
-        Ok(CellSplitCanaryReceiptV1::new(
-            split.split_id.clone(),
-            split.successor_generation,
-            digest(/*seed*/ 31),
-            digest(/*seed*/ 32),
-            digest(/*seed*/ 33),
-            /*observed_requests*/ 10,
-            self.canary_failures,
-            /*rollback_verified*/ true,
+        Ok(
+            CellSplitCanaryReceiptV1::new(CellSplitCanaryReceiptInputV1 {
+                split_id: split.split_id.clone(),
+                candidate_generation: split.successor_generation,
+                dispatch_receipt_digest: digest(/*seed*/ 31),
+                old_route_fence_digest: digest(/*seed*/ 32),
+                child_route_digest: digest(/*seed*/ 33),
+                observed_requests: 10,
+                failed_requests: self.canary_failures,
+                rollback_verified: true,
+            })
+            .expect("canary"),
         )
-        .expect("canary"))
     }
 
     fn retire(&mut self, split: &CellSplitV1) -> Result<Digest32, Self::Error> {
@@ -212,16 +215,16 @@ impl CellSplitAutomationExecutorV1 for Executor {
 }
 
 fn proposal(split: &CellSplitV1) -> CellSplitProposalReceiptV1 {
-    let signal = CellSplitProposalSignalV1::new(
-        split.parent_cell_id.clone(),
-        split.predecessor_generation,
-        split.parent_bundle_digest,
-        CellSplitProposalTriggerV1::TaskCoverageOpportunity,
-        digest(/*seed*/ 41),
-        digest(/*seed*/ 42),
-        /*observation_sequence*/ 1,
-        /*observed_at_micros*/ 10,
-    )
+    let signal = CellSplitProposalSignalV1::new(CellSplitProposalSignalInputV1 {
+        parent_cell_id: split.parent_cell_id.clone(),
+        parent_generation: split.predecessor_generation,
+        parent_bundle_digest: split.parent_bundle_digest,
+        trigger: CellSplitProposalTriggerV1::TaskCoverageOpportunity,
+        trigger_evidence_digest: digest(/*seed*/ 41),
+        policy_digest: digest(/*seed*/ 42),
+        observation_sequence: 1,
+        observed_at_micros: 10,
+    })
     .expect("signal");
     CellSplitProposalSourceV1
         .emit(split, &signal)
@@ -335,16 +338,16 @@ async fn taskflow_owner_replays_complete_retire_chain_in_one_fenced_commit() {
     journal
         .begin_canary(evaluation.binding().evaluation_receipt_digest)
         .expect("canary start");
-    let canary = CellSplitCanaryReceiptV1::new(
-        split.split_id.clone(),
-        split.successor_generation,
-        digest(/*seed*/ 151),
-        digest(/*seed*/ 152),
-        digest(/*seed*/ 153),
-        /*observed_requests*/ 10,
-        /*failed_requests*/ 0,
-        /*rollback_verified*/ true,
-    )
+    let canary = CellSplitCanaryReceiptV1::new(CellSplitCanaryReceiptInputV1 {
+        split_id: split.split_id.clone(),
+        candidate_generation: split.successor_generation,
+        dispatch_receipt_digest: digest(/*seed*/ 151),
+        old_route_fence_digest: digest(/*seed*/ 152),
+        child_route_digest: digest(/*seed*/ 153),
+        observed_requests: 10,
+        failed_requests: 0,
+        rollback_verified: true,
+    })
     .expect("canary receipt");
     journal.finish_canary(&canary).expect("canary finish");
     journal.retire(&split).expect("retire");
@@ -383,16 +386,16 @@ fn proposal_source_is_deterministic_and_binds_parent_observation() {
     let second = proposal(&split);
     assert_eq!(first, second);
 
-    let bad_signal = CellSplitProposalSignalV1::new(
-        id("other-parent"),
-        split.predecessor_generation,
-        split.parent_bundle_digest,
-        CellSplitProposalTriggerV1::ResourcePressure,
-        digest(/*seed*/ 41),
-        digest(/*seed*/ 42),
-        /*observation_sequence*/ 1,
-        /*observed_at_micros*/ 10,
-    )
+    let bad_signal = CellSplitProposalSignalV1::new(CellSplitProposalSignalInputV1 {
+        parent_cell_id: id("other-parent"),
+        parent_generation: split.predecessor_generation,
+        parent_bundle_digest: split.parent_bundle_digest,
+        trigger: CellSplitProposalTriggerV1::ResourcePressure,
+        trigger_evidence_digest: digest(/*seed*/ 41),
+        policy_digest: digest(/*seed*/ 42),
+        observation_sequence: 1,
+        observed_at_micros: 10,
+    })
     .expect("signal");
     assert_eq!(
         CellSplitProposalSourceV1.emit(&split, &bad_signal),
@@ -678,16 +681,16 @@ fn learning_ledger_replays_retained_to_rollback_chain() {
     journal
         .begin_canary(evaluation.binding().evaluation_receipt_digest)
         .expect("canary start");
-    let canary = CellSplitCanaryReceiptV1::new(
-        split.split_id.clone(),
-        split.successor_generation,
-        digest(/*seed*/ 172),
-        digest(/*seed*/ 173),
-        digest(/*seed*/ 174),
-        /*observed_requests*/ 10,
-        /*failed_requests*/ 0,
-        /*rollback_verified*/ true,
-    )
+    let canary = CellSplitCanaryReceiptV1::new(CellSplitCanaryReceiptInputV1 {
+        split_id: split.split_id.clone(),
+        candidate_generation: split.successor_generation,
+        dispatch_receipt_digest: digest(/*seed*/ 172),
+        old_route_fence_digest: digest(/*seed*/ 173),
+        child_route_digest: digest(/*seed*/ 174),
+        observed_requests: 10,
+        failed_requests: 0,
+        rollback_verified: true,
+    })
     .expect("canary");
     journal.finish_canary(&canary).expect("retained");
     journal

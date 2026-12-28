@@ -306,10 +306,12 @@ async fn native_preserves_committed_but_unacknowledged_receipt_on_real_witness_f
         })
         .await
         .err()
-        .expect("read-only witness cannot acknowledge");
+        .expect("faulted witness cannot acknowledge");
     let Some(Recovery::LedgerCommittedUnacknowledged(receipt)) = error.recovery() else {
         panic!("must retain exact committed receipt without promoting it to ACK")
     };
+    #[cfg(windows)]
+    fixture.signing.remove_injected_witness_tail();
     let Reply::Snapshot(snapshot) = fixture
         .handle
         .call(Request::Snapshot)

@@ -55,6 +55,28 @@ impl CodexEffectFile {
         Ok(result)
     }
 
+    // Test byte comparisons use the locked owner handle on Windows.
+    // Always restore its shared seek position, including when reading fails.
+    #[cfg(all(test, windows))]
+    pub(crate) fn bytes_for_test(&mut self, path: &Path) -> std::io::Result<Vec<u8>> {
+        use std::io::Read;
+
+        assert_eq!(
+            self.parent.join(&self.name),
+            path,
+            "the original journal path"
+        );
+        let position = self.file.stream_position()?;
+        let result: std::io::Result<Vec<u8>> = (|| {
+            self.file.rewind()?;
+            let mut bytes = Vec::new();
+            self.file.read_to_end(&mut bytes)?;
+            Ok(bytes)
+        })();
+        self.file.seek(SeekFrom::Start(position))?;
+        result
+    }
+
     pub(crate) fn reader(&self) -> Result<File, AgentRunError> {
         self.validate(None)?;
         let mut file = self.file.try_clone().map_err(unavailable)?;

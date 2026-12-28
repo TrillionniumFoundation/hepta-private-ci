@@ -1,4 +1,5 @@
 //! Synthetic test credentials, actual durable owners and Fleet/Memory stores.
+#[cfg(not(windows))]
 use std::fs::File;
 use std::path::Path;
 use std::sync::Arc;
@@ -31,14 +32,23 @@ use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 mod owners;
 pub(crate) use owners::digest;
 
+#[cfg(windows)]
+#[path = "witness_failure_test_support.rs"]
+mod witness_failure;
+
 pub(crate) enum WitnessMode {
     Writable,
+    // Preserve the existing fixture selector. Unix recovers a read-only handle;
+    // Windows injects the post-initialization witness length fault below.
     ReadOnly,
 }
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
-pub(super) struct Signing(owners::Signing);
+pub(super) struct Signing(
+    owners::Signing,
+    #[cfg(windows)] Option<witness_failure::WitnessTailFault>,
+);
 
 impl std::ops::Deref for Signing {
     type Target = owners::Signing;
@@ -48,6 +58,15 @@ impl std::ops::Deref for Signing {
 }
 
 impl Signing {
+    #[cfg(windows)]
+    pub(super) fn remove_injected_witness_tail(&self) {
+        self.1
+            .as_ref()
+            .expect("witness fault was armed")
+            .remove_injected_tail()
+            .expect("remove only the injected witness byte");
+    }
+
     pub fn sign(
         &self,
         role: codex_hepta_learning_ledger::LearningEvidenceRoleV1,
@@ -88,14 +107,28 @@ pub(super) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> (Arc<IntuitionPolicyLearningSink>, Signing) {
-    let (writer, signing) = owners::learning(
+    #[cfg(windows)]
+    let mut witness_fault = None;
+    let (writer, signing) = owners::learning_with_witness_file(
         path,
-        |writable, binding| {
+        |witness_file, binding| {
             let witness = match mode {
-                WitnessMode::Writable => writable,
+                WitnessMode::Writable => LedgerWitnessStore::create(witness_file, binding)?,
                 WitnessMode::ReadOnly => {
-                    drop(writable);
-                    LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)?
+                    #[cfg(windows)]
+                    {
+                        let writable =
+                            LedgerWitnessStore::create(witness_file.try_clone()?, binding)?;
+                        witness_fault =
+                            Some(witness_failure::WitnessTailFault::capture(witness_file)?);
+                        writable
+                    }
+                    #[cfg(not(windows))]
+                    {
+                        let writable = LedgerWitnessStore::create(witness_file, binding)?;
+                        drop(writable);
+                        LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)?
+                    }
                 }
             };
             Ok(witness)
@@ -103,10 +136,17 @@ pub(super) fn learning(
         now,
     )
     .expect("fixture learning owner");
-    (
-        Arc::new(IntuitionPolicyLearningSink::new(writer)),
-        Signing(signing),
-    )
+    #[cfg(windows)]
+    if let Some(fault) = &witness_fault {
+        fault
+            .arm()
+            .expect("arm witness tail fault after owner initialization");
+    }
+    #[cfg(windows)]
+    let signing = Signing(signing, witness_fault);
+    #[cfg(not(windows))]
+    let signing = Signing(signing);
+    (Arc::new(IntuitionPolicyLearningSink::new(writer)), signing)
 }
 
 pub(crate) struct Fixture {

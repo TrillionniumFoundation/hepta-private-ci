@@ -9,6 +9,10 @@ use std::sync::atomic::Ordering;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
+
+#[cfg(windows)]
+use crate::writer_handoff::file_fixture;
 
 use super::*;
 
@@ -180,8 +184,12 @@ fn externally_tampered_open_journal_cannot_sign_a_cached_terminal_checkpoint() {
     .expect("original fsynced handoff");
     owner.finalize_once().expect("real terminal record");
 
+    #[cfg(not(windows))]
     let path = root.path().join("writer-handoff.log");
+    #[cfg(not(windows))]
     let original = fs::read(&path).expect("original journal");
+    #[cfg(windows)]
+    let original = file_fixture::read_locked_journal(&mut owner.journal).expect("original journal");
     let marker = b"\"phase\":\"prepared\"";
     let start = original
         .windows(marker.len())
@@ -190,14 +198,22 @@ fn externally_tampered_open_journal_cannot_sign_a_cached_terminal_checkpoint() {
     let mut corrupted = original.clone();
     // Preserve the byte count so a length-only check cannot hide this edit.
     corrupted[start + 9] = b'x';
+    #[cfg(not(windows))]
     fs::write(&path, corrupted).expect("out-of-band corruption");
+    #[cfg(windows)]
+    file_fixture::replace_locked_journal(&mut owner.journal, &corrupted)
+        .expect("out-of-band corruption");
     assert!(matches!(
         owner.read_retired_receipt_bytes(),
         Err(CellSplitFinalizationErrorV1::Handoff(
             WriterHandoffErrorV1::Corrupt
         )),
     ));
+    #[cfg(not(windows))]
     fs::write(&path, original).expect("restore original journal");
+    #[cfg(windows)]
+    file_fixture::replace_locked_journal(&mut owner.journal, &original)
+        .expect("restore original journal");
     assert!(matches!(
         owner.finalize_once(),
         Err(CellSplitFinalizationErrorV1::Handoff(
@@ -217,10 +233,18 @@ fn externally_appended_uncommitted_tail_cannot_reuse_a_signed_checkpoint() {
         LiveAuthority::allowed(),
     )
     .expect("original handoff");
+    #[cfg(not(windows))]
     let path = root.path().join("writer-handoff.log");
+    #[cfg(not(windows))]
     let mut bytes = fs::read(&path).expect("original");
+    #[cfg(windows)]
+    let mut bytes = file_fixture::read_locked_journal(&mut owner.journal).expect("original");
     bytes.extend_from_slice(b"{\"unacknowledged\":");
+    #[cfg(not(windows))]
     fs::write(&path, bytes).expect("interrupted external append");
+    #[cfg(windows)]
+    file_fixture::replace_locked_journal(&mut owner.journal, &bytes)
+        .expect("interrupted external append");
     assert!(matches!(
         owner.read_retired(),
         Err(CellSplitFinalizationErrorV1::Handoff(
@@ -272,7 +296,10 @@ fn actually_appends_retired_checkpoint_and_reopens_identical_receipt() {
             original_bytes,
             original.canonical_receipt_bytes_v1().expect("record")
         );
+        #[cfg(not(windows))]
         let journal_file = fs::read(root.path().join("writer-handoff.log")).expect("disk");
+        #[cfg(windows)]
+        let journal_file = file_fixture::read_locked_journal(&mut owner.journal).expect("disk");
         let raw_last = journal_file
             .split(|byte| *byte == b'\n')
             .rev()

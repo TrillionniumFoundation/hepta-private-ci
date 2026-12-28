@@ -1219,9 +1219,14 @@ async fn apply_patch_cli_preserves_existing_hard_link_outside_workspace() -> Res
         .await?;
 
     let out = harness.apply_patch_output(call_id).await;
+    let expected_rejection = "patch rejected: writing outside of the project".to_string();
+    #[cfg(windows)]
+    let expected_rejection = codex_windows_sandbox::require_qualified_windows_filesystem()
+        .err()
+        .map_or(expected_rejection, |error| error.to_string());
     if cfg!(windows) {
         assert!(
-            out.contains("patch rejected: writing outside of the project"),
+            out.contains(&expected_rejection),
             "Windows sandboxing intentionally rejects writes through existing hard links to files outside the workspace; tool output: {out}"
         );
         assert_eq!(

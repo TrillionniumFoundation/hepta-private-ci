@@ -795,10 +795,15 @@ fn push_text(bytes: &mut Vec<u8>, value: &str) {
     bytes.extend_from_slice(value.as_bytes());
 }
 
+#[cfg(all(test, windows))]
+#[path = "writer_handoff_file_fixture.rs"]
+pub(crate) mod file_fixture;
+
 #[cfg(test)]
 mod tests {
     use std::fs::OpenOptions;
 
+    use pretty_assertions::assert_eq;
     use tempfile::TempDir;
 
     use super::*;
@@ -959,8 +964,12 @@ mod tests {
         let temp = TempDir::new().expect("temp");
         let mut journal =
             DurableWriterHandoffJournalV1::create(file(&temp), plan()).expect("original journal");
+        #[cfg(not(windows))]
         let path = temp.path().join("writer-handoff.log");
+        #[cfg(not(windows))]
         let original = std::fs::read(&path).expect("original bytes");
+        #[cfg(windows)]
+        let original = file_fixture::read_locked_journal(&mut journal).expect("original bytes");
         let marker = b"\"phase\":\"prepared\"";
         let start = original
             .windows(marker.len())
@@ -968,13 +977,20 @@ mod tests {
             .expect("original prepared phase");
         let mut corrupted = original.clone();
         corrupted[start + 9] = b'x';
+        #[cfg(not(windows))]
         std::fs::write(&path, corrupted).expect("uncooperative writer changed file");
+        #[cfg(windows)]
+        file_fixture::replace_locked_journal(&mut journal, &corrupted)
+            .expect("uncooperative writer changed file");
         // This would previously have been a successful cached no-op.
         assert_eq!(
             journal.advance(step(WriterHandoffPhaseV1::Prepared, "migration-plan")),
             Err(WriterHandoffErrorV1::Corrupt)
         );
+        #[cfg(not(windows))]
         std::fs::write(&path, original).expect("restore disk bytes");
+        #[cfg(windows)]
+        file_fixture::replace_locked_journal(&mut journal, &original).expect("restore disk bytes");
         assert_eq!(
             journal.advance(step(WriterHandoffPhaseV1::Prepared, "migration-plan")),
             Err(WriterHandoffErrorV1::Poisoned)
@@ -986,8 +1002,15 @@ mod tests {
         let temp = TempDir::new().expect("temp");
         let mut journal =
             DurableWriterHandoffJournalV1::create(file(&temp), plan()).expect("journal");
+        #[cfg(not(windows))]
         let path = temp.path().join("writer-handoff.log");
+        #[cfg(not(windows))]
         let original = std::fs::read_to_string(&path).expect("original canonical WAL");
+        #[cfg(windows)]
+        let original = String::from_utf8(
+            file_fixture::read_locked_journal(&mut journal).expect("original canonical WAL"),
+        )
+        .expect("original canonical WAL");
         let from = "\"revision\":1,\"phase\":\"prepared\"";
         let to = "\"phase\":\"prepared\",\"revision\":1";
         assert!(original.contains(from));
@@ -996,7 +1019,11 @@ mod tests {
         assert_eq!(original.len(), replaced.len());
         // Same parsed checkpoint and valid semantic receipt digest, but
         // different actual fsynced bytes: no normalized receipt laundering.
+        #[cfg(not(windows))]
         std::fs::write(&path, replaced).expect("reordered JSON fields");
+        #[cfg(windows)]
+        file_fixture::replace_locked_journal(&mut journal, replaced.as_bytes())
+            .expect("reordered JSON fields");
         assert_eq!(
             journal.advance(step(WriterHandoffPhaseV1::Prepared, "migration-plan")),
             Err(WriterHandoffErrorV1::Corrupt)
@@ -1008,10 +1035,17 @@ mod tests {
         let temp = TempDir::new().expect("temp");
         let mut journal =
             DurableWriterHandoffJournalV1::create(file(&temp), plan()).expect("original journal");
+        #[cfg(not(windows))]
         let path = temp.path().join("writer-handoff.log");
+        #[cfg(not(windows))]
         let mut bytes = std::fs::read(&path).expect("original");
+        #[cfg(windows)]
+        let mut bytes = file_fixture::read_locked_journal(&mut journal).expect("original");
         bytes.extend_from_slice(b"{\"uncommitted\":");
+        #[cfg(not(windows))]
         std::fs::write(&path, bytes).expect("external torn append");
+        #[cfg(windows)]
+        file_fixture::replace_locked_journal(&mut journal, &bytes).expect("external torn append");
         assert_eq!(
             journal.advance(step(
                 WriterHandoffPhaseV1::AdmissionStopped,

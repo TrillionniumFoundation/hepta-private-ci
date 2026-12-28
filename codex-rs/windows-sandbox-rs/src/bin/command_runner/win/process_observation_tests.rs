@@ -34,7 +34,8 @@ fn command(script: &str) -> Result<Command> {
     let shell = std::path::PathBuf::from(std::env::var_os("SystemRoot").context("SystemRoot")?)
         .join("System32/cmd.exe");
     let mut command = Command::new(shell);
-    command.args(["/D", "/C", script]);
+    // These test-owned scripts use cmd syntax, not CRT argument quoting.
+    command.args(["/D", "/C"]).raw_arg(script);
     // Run the original real cmd.exe child in a redirected headless test worker.
     // Keep its actual exit-status, owned-handle and pending-state assertions.
     command.creation_flags(CREATE_NO_WINDOW);

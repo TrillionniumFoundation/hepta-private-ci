@@ -49,7 +49,7 @@ fn exact_terminal_receipt_survives_restart_without_generic_same_phase_ack() {
     assert!(!expected.idempotent);
     assert!(expected.terminal_observed);
     assert_eq!(owner.unresolved_run_count(), 0);
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     drop(owner);
     let mut owner = open(&path);
     expected.idempotent = true;
@@ -71,7 +71,7 @@ fn exact_terminal_receipt_survives_restart_without_generic_same_phase_ack() {
         owner.observe_terminal("run.1", 3, RunPhase::Failed, true),
         Err(AgentRunError::StaleRevision)
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[test]
@@ -88,7 +88,7 @@ fn old_indeterminate_ack_keeps_its_receipt_after_later_terminal_observation() {
         .observe_terminal("run.1", 4, RunPhase::Succeeded, true)
         .unwrap();
     assert_eq!(completed.revision, 5);
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     drop(owner);
     let mut owner = open(&path);
     uncertain.idempotent = true;
@@ -107,7 +107,7 @@ fn old_indeterminate_ack_keeps_its_receipt_after_later_terminal_observation() {
     );
     assert_eq!(owner.run("run.1").unwrap().phase, RunPhase::Succeeded);
     assert_eq!(owner.run("run.1").unwrap().revision, 5);
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[test]
@@ -150,7 +150,7 @@ fn competing_terminal_and_downgrade_intents_have_one_exact_cas_winner() {
         } else {
             (RunPhase::Succeeded, true)
         };
-        let bytes = std::fs::read(&path).unwrap();
+        let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
         assert_eq!(first.revision, 4);
         assert_eq!(
             owner.observe_terminal("run.1", 3, other_phase, other_observed),
@@ -169,7 +169,7 @@ fn competing_terminal_and_downgrade_intents_have_one_exact_cas_winner() {
             owner.observe_terminal("run.1", 3, other_phase, other_observed),
             Err(AgentRunError::StaleRevision)
         );
-        assert_eq!(std::fs::read(&path).unwrap(), bytes);
+        assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
     }
 }
 
@@ -267,7 +267,7 @@ fn full_enter_owner_and_read_only_effect_query_survive_reply_loss() {
         .decide_codex_effect(300, binding(), CodexEffectDecision::Entered, None)
         .unwrap();
     let before = owner.run("run.1").unwrap();
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     drop(owner);
     let mut owner = open(&path);
     committed.idempotent = true;
@@ -301,7 +301,7 @@ fn full_enter_owner_and_read_only_effect_query_survive_reply_loss() {
         }
     }
     assert!(owner.start_run(400, snapshot()).is_err());
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[test]
@@ -317,7 +317,7 @@ fn read_only_abort_query_preserves_negative_evidence() {
             Some("unsent".to_string()),
         )
         .unwrap();
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     drop(owner);
     let mut owner = open(&path);
     committed.idempotent = true;
@@ -330,7 +330,7 @@ fn read_only_abort_query_preserves_negative_evidence() {
         owner.observe_terminal("run.1", 3, RunPhase::Cancelled, true),
         Err(AgentRunError::InvalidTransition)
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[test]
@@ -343,7 +343,7 @@ fn released_terminal_keeps_exact_receipt_and_cannot_reuse_run_identity() {
         .unwrap();
     owner.remove_closed_run("run.1", 4).unwrap();
     assert_eq!(owner.run("run.1"), Some(terminal.clone()));
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     drop(owner);
     let mut owner = open(&path);
     terminal.idempotent = true;
@@ -361,7 +361,7 @@ fn released_terminal_keeps_exact_receipt_and_cannot_reuse_run_identity() {
         })
     );
     assert!(owner.start_run(400, snapshot()).is_err());
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[test]
@@ -472,7 +472,7 @@ fn schema_one_replays_decisions_without_inventing_a_full_owner() {
             Err(AgentRunError::RunNotFound)
         );
         assert!(owner.start_run(400, snapshot()).is_err());
-        assert_eq!(std::fs::read(&path).unwrap(), bytes);
+        assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
     }
 }
 
@@ -596,7 +596,7 @@ fn cancellation_winner_is_not_a_terminal_ack_and_remains_queryable_after_release
     assert_eq!(second.observation, None);
     assert_eq!(second.record.phase, RunPhase::Indeterminate);
     assert_eq!(second.record.revision, 5);
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     assert_eq!(
         owner.cancel_run(3500, "run.1", 5, "cancelled"),
         Err(AgentRunError::TerminalObservationRequired)
@@ -605,14 +605,14 @@ fn cancellation_winner_is_not_a_terminal_ack_and_remains_queryable_after_release
         owner.mark_unresolved_indeterminate("owner lost").unwrap(),
         0
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
     let mut terminal = owner
         .observe_terminal("run.1", 5, RunPhase::Cancelled, true)
         .unwrap();
     owner.remove_closed_run("run.1", 6).unwrap();
     drop(owner);
     let mut owner = open(&path);
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     let first = owner.codex_revision_status(&binding(), 3).unwrap().unwrap();
     let second = owner.codex_revision_status(&binding(), 4).unwrap().unwrap();
     let observed = owner.codex_revision_status(&binding(), 5).unwrap().unwrap();
@@ -636,7 +636,7 @@ fn cancellation_winner_is_not_a_terminal_ack_and_remains_queryable_after_release
             .unwrap()
             .is_none()
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[test]
@@ -655,7 +655,7 @@ fn historical_observation_query_keeps_the_exact_old_false_receipt() {
     let mut owner = open(&path);
     uncertain.idempotent = true;
     terminal.idempotent = true;
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     let first = owner.codex_revision_status(&binding(), 3).unwrap().unwrap();
     let second = owner.codex_revision_status(&binding(), 4).unwrap().unwrap();
     assert_eq!(first.record.snapshot, snapshot());
@@ -670,7 +670,7 @@ fn historical_observation_query_keeps_the_exact_old_false_receipt() {
             ..terminal.clone()
         })
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[test]
@@ -681,7 +681,7 @@ fn historical_revision_query_rejects_every_mismatched_binding_field() {
     owner
         .observe_terminal("run.1", 3, RunPhase::Succeeded, true)
         .unwrap();
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     for variant in 0..6 {
         let mut changed = binding();
         match variant {
@@ -710,7 +710,7 @@ fn historical_revision_query_rejects_every_mismatched_binding_field() {
             AgentRunError::InvalidIdentity("revision query")
         );
     }
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[test]
@@ -741,7 +741,7 @@ fn schema_one_has_no_invented_revision_history() {
             .is_none()
     );
     assert_eq!(owner.reconciled_run_status("run.1").unwrap(), None);
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[test]
@@ -814,16 +814,16 @@ fn configured_recovery_cannot_import_or_reuse_a_ram_only_owner() {
         compilation_receipt_digest: "8".repeat(64),
         cancel_reason: Some("owner lost".to_string()),
     };
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     let retained = owner.recover_indeterminate(recovery.clone()).unwrap();
     assert!(retained.idempotent);
     assert_eq!(retained.revision, 4);
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
     let terminal = owner
         .observe_terminal("run.1", 4, RunPhase::Failed, true)
         .unwrap();
     owner.remove_closed_run("run.1", 5).unwrap();
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     assert_eq!(
         owner.recover_indeterminate(recovery.clone()),
         Err(AgentRunError::Conflict)
@@ -842,7 +842,7 @@ fn configured_recovery_cannot_import_or_reuse_a_ram_only_owner() {
     );
     assert_eq!(owner.run("run.1"), Some(terminal));
     assert_eq!(owner.run("absent"), None);
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[test]
@@ -858,7 +858,8 @@ fn released_success_retains_exact_read_only_history_without_recreating_active_ru
         .unwrap_or_else(|error| panic!("release terminal success: {error:?}"));
     assert_eq!(released, terminal);
     assert_eq!(owner.run("run.1"), Some(terminal.clone()));
-    let bytes = std::fs::read(&path)
+    let bytes = owner
+        .effect_journal_bytes_for_test(&path)
         .unwrap_or_else(|error| panic!("read committed owner journal: {error}"));
     drop(owner);
 
@@ -890,7 +891,8 @@ fn released_success_retains_exact_read_only_history_without_recreating_active_ru
     );
     assert!(owner.start_run(400, snapshot()).is_err());
     assert_eq!(
-        std::fs::read(&path)
+        owner
+            .effect_journal_bytes_for_test(&path)
             .unwrap_or_else(|error| panic!("re-read committed owner journal: {error}")),
         bytes
     );

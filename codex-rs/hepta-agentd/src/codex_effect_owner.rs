@@ -10,6 +10,24 @@ use crate::CodexEffectReceipt;
 use crate::codex_effect_journal::CodexEffectJournal;
 
 impl AgentRunCoordinator {
+    #[cfg(test)]
+    pub(crate) fn effect_journal_bytes_for_test(
+        &mut self,
+        path: &Path,
+    ) -> std::io::Result<Vec<u8>> {
+        #[cfg(windows)]
+        {
+            self.effects
+                .as_mut()
+                .expect("opened effect frontier for byte comparison")
+                .bytes_for_test(path)
+        }
+        #[cfg(not(windows))]
+        {
+            std::fs::read(path)
+        }
+    }
+
     pub(crate) fn supports_codex_effect_frontier(&self) -> bool {
         self.effects.is_some() || self.effect_path.is_some()
     }

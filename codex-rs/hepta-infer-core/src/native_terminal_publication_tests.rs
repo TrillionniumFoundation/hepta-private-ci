@@ -62,7 +62,7 @@ fn full_terminal_owner_is_durable_before_entry_and_cannot_change_identity() {
     );
     control.dispatch_native("r1", dispatch()).unwrap();
     let before = control.native_record("r1").unwrap().clone();
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_held_journal(&mut control, &path).unwrap();
     let mutations: &[fn(&mut NativeTerminalOwnerBinding)] = &[
         |value| value.owner.run_id.push_str("-other"),
         |value| value.owner.generation += 1,
@@ -80,7 +80,7 @@ fn full_terminal_owner_is_durable_before_entry_and_cannot_change_identity() {
         mutate(&mut changed);
         assert!(control.bind_native_terminal_owner("r1", changed).is_err());
         assert_eq!(control.native_record("r1"), Some(&before));
-        assert_eq!(std::fs::read(&path).unwrap(), bytes);
+        assert_eq!(read_held_journal(&mut control, &path).unwrap(), bytes);
     }
     let entered = control
         .bind_native_terminal_owner("r1", entered_owner())
@@ -134,14 +134,14 @@ fn prepared_owner_keeps_negative_abort_but_entered_owner_cannot_claim_no_effect(
         .bind_native_terminal_owner("r1", entered_owner())
         .unwrap();
     let before = control.native_record("r1").unwrap().clone();
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_held_journal(&mut control, &path).unwrap();
     assert!(
         control
             .abort_native_before_effect(token, "cancelled".to_string())
             .is_err()
     );
     assert_eq!(control.native_record("r1"), Some(&before));
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(read_held_journal(&mut control, &path).unwrap(), bytes);
     drop(control);
     std::fs::remove_file(path).unwrap();
 }
@@ -173,14 +173,14 @@ fn terminal_outbox_is_atomic_with_observation_and_replayable() {
     assert_eq!(publication.attempts, 2);
     assert_eq!(publication.acknowledged_revision, Some(4));
     assert!(!publication.pending());
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_held_journal(&mut control, &path).unwrap();
     assert_eq!(
         control
             .acknowledge_native_terminal_publication("r1", &digest, /*owner_revision*/ 4,)
             .unwrap(),
         acknowledged
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(read_held_journal(&mut control, &path).unwrap(), bytes);
     drop(control);
     let control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     assert_eq!(control.native_record("r1"), Some(&acknowledged));
@@ -283,7 +283,7 @@ fn wrong_terminal_digest_or_revision_never_writes_and_usage_keeps_pending_identi
         record_headroom(&first),
         USAGE_HEADROOM_BYTES + TERMINAL_PUBLICATION_ACK_HEADROOM_BYTES
     );
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_held_journal(&mut control, &path).unwrap();
     for (digest, revision) in [
         ("e".repeat(/*n*/ 64), 4),
         (publication.publication_digest.clone(), 3),
@@ -295,7 +295,7 @@ fn wrong_terminal_digest_or_revision_never_writes_and_usage_keeps_pending_identi
                 .is_err()
         );
         assert_eq!(control.native_record("r1"), Some(&first));
-        assert_eq!(std::fs::read(&path).unwrap(), bytes);
+        assert_eq!(read_held_journal(&mut control, &path).unwrap(), bytes);
     }
     observed.observed_output_tokens = Some(14);
     let refined = control.settle_native("r1", observed.clone()).unwrap();
@@ -344,7 +344,7 @@ fn terminal_failures_retain_ack_headroom_and_reject_changed_intent() {
         .record_native_terminal_publication_failure("r1", &digest, &"e".repeat(/*n*/ 64))
         .unwrap();
     assert_eq!(record_headroom(&failed), before);
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_held_journal(&mut control, &path).unwrap();
     assert!(
         control
             .record_native_terminal_publication_failure(
@@ -354,7 +354,7 @@ fn terminal_failures_retain_ack_headroom_and_reject_changed_intent() {
             )
             .is_err()
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(read_held_journal(&mut control, &path).unwrap(), bytes);
     let event = Event::TerminalPublicationAcknowledged {
         request_id: "r1".to_string(),
         publication_digest: digest.clone(),
@@ -569,13 +569,13 @@ fn terminal_qualification_loss_retains_both_fixed_intents_and_only_exact_winner(
                 let mut advanced = acknowledged.terminal_owner.clone().unwrap();
                 advanced.owner_revision += 1;
                 if original_won {
-                    let before = std::fs::read(&journal).unwrap();
+                    let before = read_held_journal(&mut control, &journal).unwrap();
                     assert_eq!(
                         control.bind_native_terminal_owner("r1", advanced),
                         Err(Error::Conflict)
                     );
                     assert_eq!(control.native_record("r1"), Some(&acknowledged));
-                    assert_eq!(std::fs::read(&journal).unwrap(), before);
+                    assert_eq!(read_held_journal(&mut control, &journal).unwrap(), before);
                 } else {
                     acknowledged = control.bind_native_terminal_owner("r1", advanced).unwrap();
                     assert_eq!(
@@ -583,7 +583,7 @@ fn terminal_qualification_loss_retains_both_fixed_intents_and_only_exact_winner(
                         5
                     );
                 }
-                let bytes = std::fs::read(&journal).unwrap();
+                let bytes = read_held_journal(&mut control, &journal).unwrap();
                 assert_eq!(
                     control
                         .acknowledge_native_terminal_publication(
@@ -599,7 +599,7 @@ fn terminal_qualification_loss_retains_both_fixed_intents_and_only_exact_winner(
                         )
                         .is_err()
                 );
-                assert_eq!(std::fs::read(&journal).unwrap(), bytes);
+                assert_eq!(read_held_journal(&mut control, &journal).unwrap(), bytes);
                 observed.observed_output_tokens = Some(2);
                 let refined = control.settle_native("r1", observed).unwrap();
                 assert_eq!(
@@ -656,14 +656,14 @@ fn loss_after_ack_preserves_delivery_without_restoring_current_qualification() {
         drop(control);
         let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
         assert_eq!(control.native_record("r1"), Some(&updated));
-        let bytes = std::fs::read(&path).unwrap();
+        let bytes = read_held_journal(&mut control, &path).unwrap();
         assert_eq!(
             control
                 .acknowledge_native_terminal_publication("r1", &digest, /*owner_revision*/ 4,)
                 .unwrap(),
             updated
         );
-        assert_eq!(std::fs::read(&path).unwrap(), bytes);
+        assert_eq!(read_held_journal(&mut control, &path).unwrap(), bytes);
         drop(control);
         std::fs::remove_file(path).unwrap();
     }
@@ -682,11 +682,11 @@ fn terminal_stop_reason_cannot_be_removed_to_upgrade_qualification() {
         settled.terminal_publication.as_ref().unwrap().phase,
         NativeTerminalPublicationPhase::Indeterminate
     );
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_held_journal(&mut control, &path).unwrap();
     observed.stop_reason = None;
     assert_eq!(control.settle_native("r1", observed), Err(Error::Conflict));
     assert_eq!(control.native_record("r1"), Some(&settled));
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(read_held_journal(&mut control, &path).unwrap(), bytes);
     let mut changed = settled.clone();
     changed.observation.as_mut().unwrap().stop_reason = None;
     assert!(validate_checkpoint_record(&changed).is_err());
@@ -747,7 +747,7 @@ fn exact_cancel_winner_retires_unknown_notice_without_late_success_or_fake_ack()
         record_headroom(&reconciled),
         TERMINAL_PUBLICATION_ACK_HEADROOM_BYTES - TERMINAL_STATE_WINNER_HEADROOM_BYTES
     );
-    let bytes = std::fs::read(&journal).unwrap();
+    let bytes = read_held_journal(&mut control, &journal).unwrap();
     assert!(
         control
             .acknowledge_native_terminal_publication(
@@ -757,7 +757,7 @@ fn exact_cancel_winner_retires_unknown_notice_without_late_success_or_fake_ack()
             )
             .is_err()
     );
-    assert_eq!(std::fs::read(&journal).unwrap(), bytes);
+    assert_eq!(read_held_journal(&mut control, &journal).unwrap(), bytes);
     control.compact_native_journal().unwrap();
     drop(control);
     let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
@@ -787,14 +787,14 @@ fn exact_cancel_winner_retires_unknown_notice_without_late_success_or_fake_ack()
             .retired_state_winners,
         current.retired_state_winners
     );
-    let bytes = std::fs::read(&journal).unwrap();
+    let bytes = read_held_journal(&mut control, &journal).unwrap();
     assert_eq!(
         control
             .reconcile_native_terminal_state_winner("r1", &old.publication_digest, winner,)
             .unwrap(),
         done
     );
-    assert_eq!(std::fs::read(&journal).unwrap(), bytes);
+    assert_eq!(read_held_journal(&mut control, &journal).unwrap(), bytes);
     assert_eq!(record_headroom(&done), 0);
     drop(control);
     std::fs::remove_dir_all(directory).unwrap();
@@ -847,7 +847,7 @@ fn state_winner_retains_both_pending_qualified_intents_without_erasing_provider_
                 .publication_digest,
             old.publication_digest
         );
-        let bytes = std::fs::read(&path).unwrap();
+        let bytes = read_held_journal(&mut control, &path).unwrap();
         for digest in [&old.publication_digest, &fallback.publication_digest] {
             assert!(
                 control
@@ -856,7 +856,7 @@ fn state_winner_retains_both_pending_qualified_intents_without_erasing_provider_
                     )
                     .is_err()
             );
-            assert_eq!(std::fs::read(&path).unwrap(), bytes);
+            assert_eq!(read_held_journal(&mut control, &path).unwrap(), bytes);
         }
         let digest = publication.publication_digest.clone();
         let done = control
@@ -933,7 +933,7 @@ fn two_exact_state_winners_survive_replay_and_reject_a_third_or_changed_binding(
             .resulting_revision,
         5
     );
-    let bytes = std::fs::read(&journal).unwrap();
+    let bytes = read_held_journal(&mut control, &journal).unwrap();
     for phase in [
         NativeTerminalOwnerState::Cancelling,
         NativeTerminalOwnerState::Indeterminate,
@@ -949,7 +949,7 @@ fn two_exact_state_winners_survive_replay_and_reject_a_third_or_changed_binding(
                 .is_err()
         );
         assert_eq!(control.native_record("r1"), Some(&record));
-        assert_eq!(std::fs::read(&journal).unwrap(), bytes);
+        assert_eq!(read_held_journal(&mut control, &journal).unwrap(), bytes);
     }
     control.compact_native_journal().unwrap();
     drop(control);
@@ -981,10 +981,10 @@ fn pending_state_reconciliation_rejects_inexact_identity_and_checkpoint_history(
     let entered = control.native_record("r1").unwrap().clone();
     let mut blind = entered_owner();
     blind.owner_revision += 1;
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_held_journal(&mut control, &path).unwrap();
     assert!(control.bind_native_terminal_owner("r1", blind).is_err());
     assert_eq!(control.native_record("r1"), Some(&entered));
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(read_held_journal(&mut control, &path).unwrap(), bytes);
     let pending = control
         .settle_native("r1", ready_output(NativeRunStatus::Completed, Some(3)))
         .unwrap();
@@ -1005,7 +1005,7 @@ fn pending_state_reconciliation_rejects_inexact_identity_and_checkpoint_history(
         |winner| winner.resulting_revision += 1,
         |winner| winner.receipt_digest.clear(),
     ];
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_held_journal(&mut control, &path).unwrap();
     for mutate in mutations {
         let mut wrong = valid.clone();
         mutate(&mut wrong);
@@ -1019,7 +1019,7 @@ fn pending_state_reconciliation_rejects_inexact_identity_and_checkpoint_history(
                 .is_err()
         );
         assert_eq!(control.native_record("r1"), Some(&pending));
-        assert_eq!(std::fs::read(&path).unwrap(), bytes);
+        assert_eq!(read_held_journal(&mut control, &path).unwrap(), bytes);
     }
     let reconciled = control
         .reconcile_native_terminal_state_winner("r1", &publication.publication_digest, valid)
@@ -1153,7 +1153,7 @@ fn an_exact_terminal_ack_winner_cannot_later_be_replaced_by_owner_state() {
             /*owner_revision*/ 4,
         )
         .unwrap();
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = read_held_journal(&mut control, &path).unwrap();
     for phase in [
         NativeTerminalOwnerState::Cancelling,
         NativeTerminalOwnerState::Indeterminate,
@@ -1168,7 +1168,7 @@ fn an_exact_terminal_ack_winner_cannot_later_be_replaced_by_owner_state() {
                 .is_err()
         );
         assert_eq!(control.native_record("r1"), Some(&acknowledged));
-        assert_eq!(std::fs::read(&path).unwrap(), bytes);
+        assert_eq!(read_held_journal(&mut control, &path).unwrap(), bytes);
     }
     drop(control);
     std::fs::remove_file(path).unwrap();

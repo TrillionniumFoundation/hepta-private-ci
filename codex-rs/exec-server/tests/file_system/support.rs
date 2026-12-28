@@ -205,3 +205,27 @@ fn sandbox_context(mut entries: Vec<FileSystemSandboxEntry>) -> FileSystemSandbo
     }
     sandbox
 }
+
+/// Verify the current public Windows isolation refusal through the real helper.
+/// This is a refusal contract, not successful Windows filesystem isolation.
+/// Other platforms and explicitly unsandboxed operations retain their positive
+/// assertions. A newly admitted Windows backend must update this contract with
+/// its native qualification rather than silently passing an unavailable lane.
+pub(crate) fn assert_windows_isolation_refusal<T>(
+    result: &std::io::Result<T>,
+    sandboxed: bool,
+) -> bool {
+    if !cfg!(windows) || !sandboxed {
+        return false;
+    }
+    let Err(error) = result else {
+        panic!("the unqualified Windows filesystem backend admitted an operation");
+    };
+    assert!(
+        error.to_string().contains(
+            "Windows filesystem isolation is unavailable: neither the direct token nor the account broker is qualified"
+        ),
+        "an unrelated transport or filesystem error cannot satisfy isolation refusal: {error}"
+    );
+    true
+}

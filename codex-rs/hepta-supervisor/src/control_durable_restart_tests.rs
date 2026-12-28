@@ -213,7 +213,10 @@ impl Fixture {
             #[cfg(unix)]
             pending_launch_ack: false,
         });
-        slot.last_command = Some(AgentCommand::new("/unused-test-child", Vec::new())?);
+        slot.last_command = Some(AgentCommand::new(
+            workspace.canonicalize()?.join("unused-test-child"),
+            Vec::new(),
+        )?);
         Ok(Self {
             _temp: temp,
             registry,

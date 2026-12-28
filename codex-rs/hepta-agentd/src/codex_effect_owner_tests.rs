@@ -539,7 +539,7 @@ fn early_admission_abort_is_exact_negative_evidence_not_a_compiled_enter() {
     assert_eq!(negative.decision, CodexEffectDecision::AbortedBeforeEffect);
     assert!(!negative.idempotent);
     assert!(!owner.run("run.1").unwrap().terminal_observed);
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     drop(owner);
 
     let mut owner = open(&path);
@@ -577,7 +577,7 @@ fn early_admission_abort_is_exact_negative_evidence_not_a_compiled_enter() {
             .is_err()
     );
     assert!(owner.start_run(/*now_ms*/ 400, snapshot()).is_err());
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[path = "codex_effect_terminal_tests.rs"]

@@ -1,0 +1,58 @@
+{
+  "schema": "ndu-recursive-derivative-verification-v1",
+  "seed": 20261224,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "execution": "local CPU",
+  "natural_model_training_performed": false,
+  "population_error_bound_established": false,
+  "scalar_kernel": {
+    "cases": 144,
+    "maximum_value_error": 6.661338147750939e-16,
+    "maximum_directional_error": 4.440892098500626e-16,
+    "reference": "65-digit Decimal central differences, step 1e-9"
+  },
+  "recursive_channels": {
+    "channel_maximum_errors": {
+      "reward": 1.5005857667560463e-11,
+      "continuation": 1.8804180434983664e-11,
+      "discount": 6.462420876207631e-12,
+      "event_logits": 6.753212572485623e-12,
+      "prior_logits": 4.570920031365944e-12
+    },
+    "shared_successor_coordinates": 2
+  },
+  "shared_parameter_tree": {
+    "trees": 24,
+    "coordinates": 120,
+    "maximum_error": 5.1256665578591765e-11,
+    "maximum_error_when_law_term_omitted": 0.16440212634051787
+  },
+  "counterexamples": {
+    "probability_only": {
+      "before": -0.4337808304830273,
+      "correct_derivative": 0.3807970779778824,
+      "frozen_law_derivative": 0.0,
+      "parameter_step": 0.03807970779778824,
+      "after": -0.4191758049572192
+    },
+    "emit_profile_mismatch": {
+      "emit_expected_payoff": 0.5,
+      "emit_entropic_value": 0.04554140720675948,
+      "refine_certain_value": 0.1,
+      "wrong_mean_choice": "Emit",
+      "same_profile_choice": "Refine"
+    }
+  },
+  "tv_modulus": {
+    "random_pairs": 1000,
+    "sharp_two_point_pairs": 20,
+    "maximum_bound_violation": 0.0,
+    "sharp_equality_error": 2.220446049250313e-16
+  },
+  "elapsed_seconds": 1.2245339720000175,
+  "source_sha256": {
+    "verify_derivatives.py": "5cd06a5fc6678bc305965c015698df62c557f858e6ac498f67fb7ddc80a2729c",
+    "risk_kernel.py": "04ee914265fca87a3998f021a5f3e569224d8a3bcca2890aabcf7579724a037c"
+  }
+}

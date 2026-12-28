@@ -26,8 +26,14 @@ fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
+#[cfg(windows)]
+#[path = "witness_failure_test_support.rs"]
+mod witness_failure;
+
 enum WitnessMode {
     Writable,
+    // Preserve the existing fixture selector. Unix recovers a read-only handle;
+    // Windows injects the post-initialization witness length fault below.
     ReadOnly,
 }
 
@@ -36,6 +42,8 @@ struct Signing {
     pub verifier: Arc<LearningEvidenceVerifierV1>,
     pub principals: Vec<AuthenticatedPrincipalV1>,
     keys: [SigningKey; 3],
+    #[cfg(windows)]
+    witness_fault: Option<witness_failure::WitnessTailFault>,
 }
 
 impl Signing {
@@ -174,7 +182,9 @@ fn learning(path: &Path, mode: WitnessMode, now: u64) -> TestResult<(LedgerWrite
     };
     let binding = digest("native-ledger-binding");
     let ledger = DurableLedger::create(create("ledger")?, binding, /*max_records*/ 64)?;
+    #[cfg(not(windows))]
     let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
+    #[cfg(not(windows))]
     let witness = match mode {
         WitnessMode::Writable => writable,
         WitnessMode::ReadOnly => {
@@ -182,8 +192,25 @@ fn learning(path: &Path, mode: WitnessMode, now: u64) -> TestResult<(LedgerWrite
             LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)?
         }
     };
+    #[cfg(windows)]
+    let (witness, witness_fault) = match mode {
+        WitnessMode::Writable => (
+            LedgerWitnessStore::create(create("witness")?, binding)?,
+            None,
+        ),
+        WitnessMode::ReadOnly => {
+            let file = create("witness")?;
+            let writable = LedgerWitnessStore::create(file.try_clone()?, binding)?;
+            let fault = witness_failure::WitnessTailFault::capture(file)?;
+            (writable, Some(fault))
+        }
+    };
     let parent = open_directory(path)?;
     let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
+    #[cfg(windows)]
+    if let Some(fault) = &witness_fault {
+        fault.arm()?;
+    }
     Ok((
         writer,
         Signing {
@@ -191,6 +218,8 @@ fn learning(path: &Path, mode: WitnessMode, now: u64) -> TestResult<(LedgerWrite
             verifier,
             principals,
             keys,
+            #[cfg(windows)]
+            witness_fault,
         },
     ))
 }
@@ -441,6 +470,13 @@ fn committed_unacknowledged_fact_survives_a_poisoned_witness_and_expiry() -> Tes
     let Knowledge::LedgerCommittedUnacknowledged(committed) = receipt.knowledge else {
         return Err("committed ledger fact was lost with the witness failure".into());
     };
+    #[cfg(windows)]
+    fixture
+        .signing
+        .witness_fault
+        .as_ref()
+        .ok_or("missing witness fault")?
+        .remove_injected_tail()?;
     let stored = fixture
         .host
         .outbox
@@ -488,6 +524,13 @@ fn known_commit_without_matching_recovered_history_is_not_rejected_or_reappended
         receipt.knowledge,
         Knowledge::LedgerCommittedUnacknowledged(_)
     ));
+    #[cfg(windows)]
+    first
+        .signing
+        .witness_fault
+        .as_ref()
+        .ok_or("missing witness fault")?
+        .remove_injected_tail()?;
     let intent_id = receipt.intent_id;
     let Fixture {
         host,

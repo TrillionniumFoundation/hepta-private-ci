@@ -1,5 +1,6 @@
 use super::build::*;
 use super::*;
+use crate::CellSplitProposalSignalInputV1;
 
 /// Immutable owner context for references that cannot be invented from a
 /// trigger. In production these digests are resolved from the parent artifact,
@@ -89,16 +90,16 @@ pub fn cell_split_signal_from_telemetry_v1(
     } else {
         return Err(CellSplitPlannerErrorV1::NoTrigger);
     };
-    CellSplitProposalSignalV1::new(
-        telemetry.parent_cell_id.clone(),
-        telemetry.parent_generation,
-        telemetry.parent_bundle_digest,
+    CellSplitProposalSignalV1::new(CellSplitProposalSignalInputV1 {
+        parent_cell_id: telemetry.parent_cell_id.clone(),
+        parent_generation: telemetry.parent_generation,
+        parent_bundle_digest: telemetry.parent_bundle_digest,
         trigger,
-        telemetry.content_digest(),
-        policy.policy_digest(),
-        telemetry.observation_sequence,
-        telemetry.observed_at_micros,
-    )
+        trigger_evidence_digest: telemetry.content_digest(),
+        policy_digest: policy.policy_digest(),
+        observation_sequence: telemetry.observation_sequence,
+        observed_at_micros: telemetry.observed_at_micros,
+    })
     .map_err(CellSplitPlannerErrorV1::Signal)
 }
 

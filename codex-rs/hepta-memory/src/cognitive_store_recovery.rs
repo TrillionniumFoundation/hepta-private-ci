@@ -118,7 +118,7 @@ impl CognitiveStore {
             .await
             .map_err(unavailable)?;
         #[cfg(all(test, unix))]
-        super::custody_test_support::pause_acquired_if_armed(&mut *transaction, &self.path)
+        super::custody_test_support::pause_acquired_if_armed(&mut transaction, &self.path)
             .await
             .map_err(unavailable)?;
         let anchor = capture(&mut transaction, &self.owner_agent_id).await?;

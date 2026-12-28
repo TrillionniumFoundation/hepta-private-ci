@@ -56,10 +56,11 @@ pub(crate) struct ControlFixture {
 impl ControlFixture {
     pub(crate) async fn new() -> Self {
         let root = private_tempdir();
-        let fleet_path = root.path().join("fleet");
+        let canonical_root = root.path().canonicalize().expect("canonical fixture root");
+        let fleet_path = canonical_root.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone()).expect("fleet root");
         let registry = FleetRegistry::initialize(fleet.clone()).expect("real fleet registry");
-        let workspace = root.path().join("workspace");
+        let workspace = canonical_root.join("workspace");
         std::fs::create_dir(&workspace).expect("workspace");
         let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c81").expect("owner");
         let registered = registry

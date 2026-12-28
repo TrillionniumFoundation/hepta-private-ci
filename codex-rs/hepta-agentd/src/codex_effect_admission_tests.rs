@@ -41,7 +41,7 @@ fn admission_and_context_reopen_with_the_complete_snapshot_without_an_effect_rec
     drop(owner);
 
     let mut owner = open(&path);
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     assert_eq!(owner.run("run.1"), Some(attached.clone()));
     assert_eq!(
         owner.run_observation("run.1"),
@@ -65,7 +65,7 @@ fn admission_and_context_reopen_with_the_complete_snapshot_without_an_effect_rec
             .unwrap(),
         replay
     );
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[test]
@@ -115,7 +115,7 @@ fn pre_decision_cancellation_retains_an_idempotently_released_tombstone() {
             );
             drop(owner);
             let mut owner = open(&path);
-            let bytes = std::fs::read(&path).unwrap();
+            let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
             assert_eq!(owner.run("run.1"), Some(closed.clone()));
             assert_eq!(
                 owner.run_observation("run.1"),
@@ -144,7 +144,7 @@ fn pre_decision_cancellation_retains_an_idempotently_released_tombstone() {
             );
             assert_eq!(owner.active_run_count(), 0);
             assert_eq!(owner.unresolved_run_count(), 0);
-            assert_eq!(std::fs::read(&path).unwrap(), bytes);
+            assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
             let mut next = snapshot();
             next.run_id = "run.2".to_string();
             let admitted = owner.start_run(400, next.clone()).unwrap();
@@ -172,7 +172,7 @@ fn released_pre_effect_abort_stays_negative_after_reopen() {
     assert_eq!(owner.remove_closed_run("run.1", 3).unwrap(), closed);
     drop(owner);
     let mut owner = open(&path);
-    let bytes = std::fs::read(&path).unwrap();
+    let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
     assert_eq!(owner.run("run.1"), Some(closed.clone()));
     assert_eq!(
         owner.run_observation("run.1"),
@@ -198,7 +198,7 @@ fn released_pre_effect_abort_stays_negative_after_reopen() {
     );
     assert_eq!(owner.active_run_count(), 0);
     assert_eq!(owner.unresolved_run_count(), 0);
-    assert_eq!(std::fs::read(&path).unwrap(), bytes);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
 }
 
 #[test]
@@ -310,7 +310,7 @@ fn schema_two_decisions_and_released_receipts_remain_readable_without_schema_thr
             .unwrap()
             .idempotent
     );
-    assert_eq!(std::fs::read(&path).unwrap(), legacy);
+    assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), legacy);
 }
 
 #[test]
@@ -394,7 +394,7 @@ fn actual_process_kill_replays_admission_and_context_cuts() {
                 "native child did not reach {full_cut}: {status}"
             );
             let mut owner = open(&path);
-            let bytes = std::fs::read(&path).unwrap();
+            let bytes = owner.effect_journal_bytes_for_test(&path).unwrap();
             if action == "admission" && cut == "before-write" {
                 assert_eq!(owner.run("run.1"), None);
                 assert_eq!(owner.active_run_count(), 0);
@@ -424,7 +424,7 @@ fn actual_process_kill_replays_admission_and_context_cuts() {
                     .unwrap()
                     .is_none()
             );
-            assert_eq!(std::fs::read(&path).unwrap(), bytes);
+            assert_eq!(owner.effect_journal_bytes_for_test(&path).unwrap(), bytes);
         }
     }
 }

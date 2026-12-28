@@ -18,8 +18,14 @@ use std::sync::atomic::Ordering;
 use std::time::Duration;
 use std::time::Instant;
 
+#[cfg(windows)]
+#[path = "witness_failure_test_support.rs"]
+mod witness_failure;
+
 enum WitnessMode {
     Writable,
+    // Preserve the existing fixture selector. Unix recovers a read-only handle;
+    // Windows injects the post-initialization witness length fault below.
     ReadOnly,
 }
 
@@ -32,6 +38,8 @@ struct Fixture {
     evidence: SignedLearningEvidenceV1,
     agent: AgentId,
     binding: Digest32,
+    #[cfg(windows)]
+    witness_fault: Option<witness_failure::WitnessTailFault>,
     root: tempfile::TempDir,
 }
 
@@ -55,12 +63,27 @@ impl Fixture {
             binding,
             /*max_records*/ 64,
         )?;
+        #[cfg(not(windows))]
         let writable = LedgerWitnessStore::create(open_rw(&root.path().join("witness"))?, binding)?;
+        #[cfg(not(windows))]
         let witness = match mode {
             WitnessMode::Writable => writable,
             WitnessMode::ReadOnly => {
                 drop(writable);
                 LedgerWitnessStore::recover(File::open(root.path().join("witness"))?, binding)?
+            }
+        };
+        #[cfg(windows)]
+        let (witness, witness_fault) = match mode {
+            WitnessMode::Writable => (
+                LedgerWitnessStore::create(open_rw(&root.path().join("witness"))?, binding)?,
+                None,
+            ),
+            WitnessMode::ReadOnly => {
+                let file = open_rw(&root.path().join("witness"))?;
+                let writable = LedgerWitnessStore::create(file.try_clone()?, binding)?;
+                let fault = witness_failure::WitnessTailFault::capture(file)?;
+                (writable, Some(fault))
             }
         };
         let parent = open_directory_for_sync(root.path())?;
@@ -145,6 +168,10 @@ impl Fixture {
             /*evidence_id*/ "recording:decision",
             &payload,
         )?;
+        #[cfg(windows)]
+        if let Some(fault) = &witness_fault {
+            fault.arm()?;
+        }
         Ok(Self {
             host: Some(host),
             learning,
@@ -154,6 +181,8 @@ impl Fixture {
             evidence,
             agent,
             binding,
+            #[cfg(windows)]
+            witness_fault,
             root,
         })
     }
@@ -237,8 +266,12 @@ impl Fixture {
             evidence,
             agent,
             binding,
+            #[cfg(windows)]
+            witness_fault,
             root,
         } = self;
+        #[cfg(windows)]
+        drop(witness_fault);
         drop(host);
         drop(learning);
         let parent = open_directory_for_sync(root.path())?;
@@ -273,6 +306,8 @@ impl Fixture {
             evidence,
             agent,
             binding,
+            #[cfg(windows)]
+            witness_fault: None,
             root,
         })
     }
@@ -503,13 +538,19 @@ fn real_committed_unwitnessed_policy_stays_known_after_admission_expiry() -> Res
     let first = fixture
         .commit(NOW)
         .err()
-        .ok_or_else(|| anyhow::anyhow!("read-only witness"))?;
+        .ok_or_else(|| anyhow::anyhow!("faulted witness"))?;
     let AgentdIntuitionPolicyError::AdmissionWithRetainedLearning { knowledge, .. } = first else {
         anyhow::bail!("actual ledger commit must be retained");
     };
     let Knowledge::LedgerCommittedUnacknowledged(committed) = *knowledge else {
         anyhow::bail!("actual ledger receipt is required without a witness acknowledgement");
     };
+    #[cfg(windows)]
+    fixture
+        .witness_fault
+        .as_ref()
+        .ok_or_else(|| anyhow::anyhow!("missing witness fault"))?
+        .remove_injected_tail()?;
     let bytes = fixture.journal_bytes()?;
     let ledger_bytes = fixture.learning_bytes()?.0;
     let witness_bytes = fixture.learning_bytes()?.1;

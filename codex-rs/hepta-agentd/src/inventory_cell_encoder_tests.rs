@@ -29,9 +29,14 @@ impl Fixture {
             "# Wire-test-only source; no language model.\n",
         )
         .unwrap();
+        let python_name = if cfg!(windows) {
+            "python.exe"
+        } else {
+            "python3"
+        };
         let python: PathBuf =
             std::env::split_paths(&std::env::var_os("PATH").expect("Python test PATH"))
-                .map(|directory| directory.join("python3"))
+                .map(|directory| directory.join(python_name))
                 .find(|path| path.is_absolute() && path.is_file())
                 .expect("stdlib Python 3 is required for actual semantic worker transport tests");
         let config = InventoryCellEncoderWorkerConfigV1 {
@@ -133,6 +138,9 @@ async fn inventory_semantic_worker_cancellation_and_changed_pins_do_not_reuse_ch
 
 const MOCK: &str = r#"import argparse, hashlib, json, os, sys, time
 from pathlib import Path
+if os.name == 'nt':
+    import msvcrt
+    msvcrt.setmode(sys.stdout.fileno(), os.O_BINARY)
 p = argparse.ArgumentParser()
 p.add_argument('--encoder-source'); p.add_argument('--source-sha256'); p.add_argument('--encoder'); p.add_argument('--encoder-digest')
 args = p.parse_args()
@@ -158,7 +166,8 @@ for raw in sys.stdin.buffer:
     if text == 'duplicate': output = output.replace(b'"truncated":false', b'"truncated":false,"truncated":false')
     if text == 'unsolicited':
         frames = output + b'\n' + output + b'\n'
-        assert len(frames) <= os.fpathconf(sys.stdout.fileno(), 'PC_PIPE_BUF')
+        if os.name != 'nt':
+            assert len(frames) <= os.fpathconf(sys.stdout.fileno(), 'PC_PIPE_BUF')
         assert os.write(sys.stdout.fileno(), frames) == len(frames)
         continue
     sys.stdout.buffer.write(output + b'\n'); sys.stdout.buffer.flush()

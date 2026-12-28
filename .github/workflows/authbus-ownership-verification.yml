@@ -6,29 +6,29 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'codex-rs/hepta-authbus/**'
-      - 'codex-rs/hepta-authbus-p1-3-qualification/**'
-      - 'codex-rs/hepta-evidence/**'
-      - 'codex-rs/hepta-bao-adapter/**'
-      - 'codex-rs/hepta-agentd/tests/kernel_evidence_product.rs'
-      - 'codex-rs/Cargo.toml'
-      - 'codex-rs/Cargo.lock'
-      - 'codex-rs/rust-toolchain.toml'
-      - 'codex-rs/.cargo/**'
-      - 'codex-rs/.config/nextest.toml'
-      - 'justfile'
-      - 'scripts/run-nextest.py'
-      - 'scripts/just-shell.py'
-      - 'scripts/format.py'
-      - 'scripts/hepta_ci_v8.py'
-      - 'scripts/codex_package/**'
-      - 'docs/modules/auth.authbus/**'
-      - 'scripts/check-authbus-closed-world.py'
-      - 'scripts/test_check_authbus_closed_world.py'
-      - 'scripts/authbus_verification_evidence.py'
-      - 'scripts/test_authbus_verification_evidence.py'
-      - 'codex-rs/hepta-agentd/src/objective_runtime.rs'
-      - '.github/workflows/authbus-ownership-verification.yml'
+      - "codex-rs/hepta-authbus/**"
+      - "codex-rs/hepta-authbus-p1-3-qualification/**"
+      - "codex-rs/hepta-evidence/**"
+      - "codex-rs/hepta-bao-adapter/**"
+      - "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs"
+      - "codex-rs/Cargo.toml"
+      - "codex-rs/Cargo.lock"
+      - "codex-rs/rust-toolchain.toml"
+      - "codex-rs/.cargo/**"
+      - "codex-rs/.config/nextest.toml"
+      - "justfile"
+      - "scripts/run-nextest.py"
+      - "scripts/just-shell.py"
+      - "scripts/format.py"
+      - "scripts/hepta_ci_v8.py"
+      - "scripts/codex_package/**"
+      - "docs/modules/auth.authbus/**"
+      - "scripts/check-authbus-closed-world.py"
+      - "scripts/test_check_authbus_closed_world.py"
+      - "scripts/authbus_verification_evidence.py"
+      - "scripts/test_authbus_verification_evidence.py"
+      - "codex-rs/hepta-agentd/src/objective_runtime.rs"
+      - ".github/workflows/authbus-ownership-verification.yml"
 
 permissions:
   contents: read
@@ -40,7 +40,7 @@ concurrency:
 env:
   CARGO_TERM_COLOR: never
   RUST_BACKTRACE: 1
-  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONDONTWRITEBYTECODE: "1"
   AUTHBUS_EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 
 jobs:

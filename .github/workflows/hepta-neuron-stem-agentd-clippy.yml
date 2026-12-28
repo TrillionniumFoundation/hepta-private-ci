@@ -4,18 +4,18 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'codex-rs/**'
-      - 'apps/hepta-control-ui/rust/**'
-      - 'third_party/**'
-      - 'scripts/**'
-      - '.cargo/**'
-      - '.github/actions/**'
-      - '.github/scripts/**'
-      - '.github/workflows/hepta-neuron-stem-agentd-clippy.yml'
-      - 'justfile'
-      - 'rust-toolchain'
-      - 'rust-toolchain.toml'
-      - 'qualification/neuron-stem/AGENTD_STRICT_CLIPPY.md'
+      - "codex-rs/**"
+      - "apps/hepta-control-ui/rust/**"
+      - "third_party/**"
+      - "scripts/**"
+      - ".cargo/**"
+      - ".github/actions/**"
+      - ".github/scripts/**"
+      - ".github/workflows/hepta-neuron-stem-agentd-clippy.yml"
+      - "justfile"
+      - "rust-toolchain"
+      - "rust-toolchain.toml"
+      - "qualification/neuron-stem/AGENTD_STRICT_CLIPPY.md"
 
 permissions:
   contents: read
@@ -26,8 +26,8 @@ env:
   BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
   HEPTA_CI_LANE: source-head
   RUSTUP_TOOLCHAIN: 1.96.0
-  CARGO_INCREMENTAL: '0'
-  PYTHONDONTWRITEBYTECODE: '1'
+  CARGO_INCREMENTAL: "0"
+  PYTHONDONTWRITEBYTECODE: "1"
 
 jobs:
   exact-source-format:

@@ -67,7 +67,13 @@ fn registered_worker(
         registration.arguments = vec![
             "/D".to_owned(),
             "/C".to_owned(),
-            format!("echo x>>child-marker & exit /b {code}"),
+            // Eight fixed arguments retain the original registration bound.
+            "echo".to_owned(),
+            "x>>child-marker".to_owned(),
+            "&".to_owned(),
+            "exit".to_owned(),
+            "/b".to_owned(),
+            code.to_string(),
         ];
     }
     registration

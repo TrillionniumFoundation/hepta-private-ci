@@ -159,7 +159,7 @@ async fn writer_wait_releases_selection_data_but_serializes_all_mutations() -> R
             .expect("external preparation must not retain the selection data lock");
         assert!(matches!(
             &selection.as_ref().unwrap().material,
-            Material::Prepared { query: None, .. }
+            Material::Prepared { query, .. } if query.is_none()
         ));
     }
     let mut disable = Box::pin(bridge.disable(thread));

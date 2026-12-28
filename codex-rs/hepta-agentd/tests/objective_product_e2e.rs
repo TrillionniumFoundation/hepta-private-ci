@@ -373,17 +373,30 @@ async fn signed_compiled_objective_executes_once_reaches_terminal_and_does_not_r
     checkpoint_evidence_and_restart(&mut fleet, &agent).await?;
     let (restarted, second_health) = fleet.wait_new_spawn(&agent, 1).await?;
     ensure!(second_health.process_id != first_health.process_id);
+    // Restart retains the complete terminal identity; it does not create a
+    // fresh run or erase the old generation's durable receipt.
     ensure!(
         restarted
-            .run_status(receipt.admission.run_id)
+            .run_status(receipt.admission.run_id.clone())
             .await?
-            .is_none()
+            == Some(terminal.clone())
     );
     let stale = restarted
         .checkpointed_objective_start(request)
         .await
         .expect_err("old generation objective unexpectedly resurrected after restart");
     ensure!(stale.to_string().contains("agentd rejected request"));
+    ensure!(restarted.run_status(receipt.admission.run_id).await? == Some(terminal));
+    ensure!(
+        provider
+            .received_requests()
+            .await
+            .unwrap_or_default()
+            .iter()
+            .filter(|observed| observed.url.path().ends_with("/responses"))
+            .count()
+            == 1
+    );
     assert_checkpoint(&files.objective_checkpoint_file, &agent.agent_id, 1)?;
     Ok(())
 }

@@ -141,6 +141,11 @@ impl CodexEffectJournal {
         Ok(result)
     }
 
+    #[cfg(all(test, windows))]
+    pub(crate) fn bytes_for_test(&mut self, path: &Path) -> std::io::Result<Vec<u8>> {
+        self.file.bytes_for_test(path)
+    }
+
     fn validate_path(&self) -> Result<(), AgentRunError> {
         self.file.validate(Some(self.bytes))
     }
