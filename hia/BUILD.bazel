@@ -465,3 +465,12 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-intuition:__pkg__"],
 )
+
+filegroup(
+    name = "control_prepare_plan_original_fixture",
+    srcs = [
+        "tests/fixtures/control_prepare_plan/original_prepare_expression.rs.txt",
+        "tests/fixtures/control_prepare_plan/original_validation_helpers.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
+)

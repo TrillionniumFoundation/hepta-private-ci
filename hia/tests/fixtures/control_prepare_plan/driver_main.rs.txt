@@ -1,0 +1,33 @@
+#![allow(dead_code)]
+use std::io::{Read,Write};
+#[path="planner.rs"] mod planner;
+pub use planner::*;
+#[path="planner_ingress.rs"] mod planner_ingress;
+mod wire;
+fn main() {
+    let mut input=Vec::new();std::io::stdin().read_to_end(&mut input).expect("input");
+    let mode=std::env::args().nth(1).expect("mode");
+    if mode=="frames" {
+        #[cfg(not(feature="hia-native"))] {
+            let values:Vec<_>=wire::records(&input).into_iter().map(planner::raw_oracle::frame).collect();
+            std::io::stdout().write_all(&wire::write_records(&values)).expect("frames");
+            return;
+        }
+        #[cfg(feature="hia-native")] panic!("actual caller never replaces the original oracle");
+    }
+    assert_eq!(mode,"plans");
+    let mut output=std::io::BufWriter::new(std::io::stdout().lock());
+    for (index,raw) in wire::records(&input).into_iter().enumerate() {
+        let (snapshot,request)=wire::plan(raw);
+        match snapshot {
+            Err(error)=>writeln!(output,"{index}:snapshot:{error:?}").expect("output"),
+            Ok(snapshot)=>{
+                let original_snapshot=snapshot.clone();
+                let inner=planner::prepare_plan(&snapshot,request.clone());
+                let public=planner_ingress::prepare_plan(&snapshot,request);
+                assert_eq!(snapshot,original_snapshot);
+                writeln!(output,"{index}:inner:{inner:?}\n{index}:public:{public:?}").expect("output");
+            }
+        }
+    }
+}

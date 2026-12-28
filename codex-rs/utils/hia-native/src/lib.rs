@@ -93,6 +93,7 @@ impl Error for NativeAbiError {}
     feature = "native-event-admission",
     feature = "native-observation-admission",
     feature = "artifact-registry-decision",
+    feature = "control-prepare-plan",
     feature = "prompt-lifecycle-revision",
     feature = "prompt-portfolio-step",
     feature = "agent-run-deadline",
@@ -323,6 +324,11 @@ pub use learning_ledger_append::learning_ledger_append;
 mod agent_run_deadline;
 #[cfg(feature = "agent-run-deadline")]
 pub use agent_run_deadline::agent_run_deadline;
+
+#[cfg(feature = "control-prepare-plan")]
+mod control_prepare_plan;
+#[cfg(feature = "control-prepare-plan")]
+pub use control_prepare_plan::control_prepare_plan;
 
 #[cfg(feature = "prompt-lifecycle-revision")]
 mod prompt_lifecycle_revision;
