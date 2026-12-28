@@ -134,7 +134,8 @@ async fn local_terminal_recovery_preserves_uncertain_history_without_provider_lo
     .expect("write host file");
     fs::set_permissions(&host_file, fs::Permissions::from_mode(0o600)).expect("private host file");
     let host =
-        AgentdAutomationEffectHost::open_classical_qualification(&fixture.identity, &host_file).expect("effect host");
+        AgentdAutomationEffectHost::open_classical_qualification(&fixture.identity, &host_file)
+            .expect("effect host");
     let grant = signed_final_use(&intent, now_ms, &final_use_signer);
     let command_id = "agentd-product-effect-dispatch";
     let first = host
