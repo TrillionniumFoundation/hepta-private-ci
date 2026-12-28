@@ -117,8 +117,14 @@ map by at most epsilon in weighted norm. Publication is atomic for that
 transition. Every active block is updated at least once in each H completed
 transitions. This includes a retiring block until its final anchor state has
 actually been published. A new block starts at its anchor, and coverage starts
-as soon as its effective row becomes nonconstant. Dormancy requires both a
+as soon as its effective row ceases to be the constant anchor map. Dormancy requires both a
 constant anchor map and the stored anchor state, as specified below.
+
+A constant output different from the anchor still activates this obligation.
+For example, let U(x)=0, V(x)=d with 0<d<=R and alpha=0. Each ramp map
+Phi_g(x)=g*d is constant, but its fixed point moves with g. Leaving the stored
+state at zero while excluding the Cell from coverage produces error g*d and
+violates the last-update premise. Nonconstancy is therefore the wrong trigger.
 
 A dormant anchor can be treated mathematically as exact no-op updates under
 its constant map. This permits the last prebirth anchor value in the argument.
@@ -155,6 +161,9 @@ E0=max(2R,Ebar). Then
  e_t\le Ebar+\alpha^{\lfloor t/L\rfloor}(E0-Ebar).       \tag{2}
 \]
 
+For alpha=0, use alpha^0=1 and alpha^m=0 for every integer m>=1;
+the initial window retains E0 and the first complete window reaches the floor.
+
 To prove this, use the constant E0 on the first block of L times. On each next
 block, the preceding L entries are bounded by the preceding block's maximum
 and already bounded entries of the current block. Because E0 >= Ebar, these
@@ -180,7 +189,7 @@ blocks have H=ceil(N/B). Thus dimension-independent contraction does not imply
 dimension-independent tracking under fixed nonzero drift. Additional users
 must provide enough actual scheduling/communication capacity, or the admitted
 drift must decrease. Logical batches do not establish physical concurrency,
-and no finite uniform H covers infinitely many nonconstant Cells on finitely
+and no finite uniform H covers infinitely many active nonanchor Cells on finitely
 many serial workers.
 
 ## Integer implementation and cost

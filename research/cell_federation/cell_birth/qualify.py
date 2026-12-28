@@ -18,7 +18,7 @@ from .reference import from_protocol
 
 PROTOCOL_SHA256 = "ed6437e7aafa8a388f76e97f9b405030d26d0af7e21532d055af29dce918ccce"
 SOURCE_NAMES = ("THEORY.md", "PROTOCOL.json", "README.md", "REVIEW_NOTES.md",
-                "reference.py", "test_reference.py", "qualify.py")
+                "reference.py", "test_reference.py", "qualify.py", "test_qualify.py")
 VECTOR_KINDS = ("endpoint", "uniform_blend", "heterogeneous_blend", "fixed_point_residual")
 
 
@@ -53,6 +53,7 @@ class Journal:
         self.counts = {}
         self.records = 0
         self.phases = {}
+        self.active_phase = None
 
     def append(self, event, data):
         self.handle.write(json.dumps(plain(dict(sequence=self.records, event=event, data=data)),
@@ -70,11 +71,24 @@ class Journal:
         self.append("returned", dict(kind=kind, ordinal=count["returned"]-1, result=result))
         return result
 
-    def finish_phase(self, name, began):
+    def start_phase(self, name):
+        require(self.active_phase is None, "phase already active")
+        began = (time.perf_counter_ns(), time.process_time_ns())
+        self.active_phase = (name, began)
+        self.append("phase_started", dict(name=name))
+        return began
+
+    def finish_phase(self, name, began, complete=True):
+        require(self.active_phase == (name, began), "phase identity mismatch")
         value = dict(wall_ns=time.perf_counter_ns()-began[0],
-                     process_cpu_ns=time.process_time_ns()-began[1])
+                     process_cpu_ns=time.process_time_ns()-began[1], complete=complete)
         self.phases[name] = value
+        self.active_phase = None
         self.append("phase", dict(name=name, **value))
+
+    def finish_interrupted_phase(self):
+        if self.active_phase is not None:
+            self.finish_phase(*self.active_phase, complete=False)
 
     def snapshot(self):
         return {k: dict(v, unfinished_internal_work=None if v["attempted"] != v["returned"] else 0)
@@ -114,6 +128,12 @@ def independent_endpoint(protocol, prefix, state):
     return tuple(result)
 
 
+def compare_fixed_points(birth, first_gates, second_gates, first, second, i, j):
+    distance = max(abs(a-b)/p for a, b, p in zip(first, second, birth.old.scales))
+    bound = birth.drift(first_gates, second_gates)/(1-birth.old.alpha)
+    return dict(first=i, second=j, distance=distance, bound=bound, passed=distance <= bound)
+
+
 def experiment(protocol, journal):
     birth = from_protocol(protocol)
     require(len(birth.old.scales) == 4 and birth.old.alpha == F(5, 8), "registered dimension and gain")
@@ -121,7 +141,7 @@ def experiment(protocol, journal):
             "exact row separations")
     vertices = list(itertools.product((F(-1), F(1)), repeat=4))
     endpoints = {}
-    phase = (time.perf_counter_ns(), time.process_time_ns())
+    phase = journal.start_phase("independent_endpoint_calls")
     for vertex_index, state in enumerate(vertices):
         for prefix in ("old", "new"):
             result = journal.call("endpoint", dict(prefix=prefix, state=state),
@@ -129,7 +149,7 @@ def experiment(protocol, journal):
             require(all(abs(x) <= 1 for x in result), "endpoint image outside common box")
             endpoints[(vertex_index, prefix)] = result
     journal.finish_phase("independent_endpoint_calls", phase)
-    phase = (time.perf_counter_ns(), time.process_time_ns())
+    phase = journal.start_phase("blended_maps_and_cached_endpoint_checks")
     uniforms = [tuple(F(j, 8) for _ in range(4)) for j in range(9)]
     heterogeneous = list(itertools.product((F(0), F(1)), repeat=4))
     comparison_coordinates = 0
@@ -154,7 +174,7 @@ def experiment(protocol, journal):
                                     equal=result == expected, new_endpoint_evaluations=0))
                 require(result == expected, "functional blend differs from independent retained endpoints")
     journal.finish_phase("blended_maps_and_cached_endpoint_checks", phase)
-    phase = (time.perf_counter_ns(), time.process_time_ns())
+    phase = journal.start_phase("exact_solves_and_residual_calls")
     solutions = []
     for gates in uniforms:
         solution = journal.call("fixed_point_solve", dict(gates=gates), lambda gates=gates: birth.fixed_point(gates))
@@ -163,16 +183,16 @@ def experiment(protocol, journal):
         require(residual_image == solution.state, "nonzero exact fixed-point residual")
         solutions.append(solution)
     journal.finish_phase("exact_solves_and_residual_calls", phase)
-    phase = (time.perf_counter_ns(), time.process_time_ns())
+    phase = journal.start_phase("fixed_point_pair_comparisons")
     for i, first in enumerate(solutions):
         for j, second in enumerate(solutions):
-            distance = max(abs(a-b)/p for a, b, p in zip(first.state, second.state, birth.old.scales))
-            bound = birth.drift(uniforms[i], uniforms[j])/(1-birth.old.alpha)
-            comparison = dict(first=i, second=j, distance=distance, bound=bound, passed=distance <= bound)
-            journal.call("fixed_point_pair_check", dict(first=i, second=j), lambda comparison=comparison: comparison)
+            comparison = journal.call(
+                "fixed_point_pair_check", dict(first=i, second=j),
+                lambda i=i, j=j, first=first, second=second: compare_fixed_points(
+                    birth, uniforms[i], uniforms[j], first.state, second.state, i, j))
             require(comparison["passed"], "fixed-point continuity bound")
     journal.finish_phase("fixed_point_pair_comparisons", phase)
-    phase = (time.perf_counter_ns(), time.process_time_ns())
+    phase = journal.start_phase("stage_and_weight_controls")
     active = (F(0),)*4
     first = birth.stage(active, None, (F(1, 1024),)*4, F(11, 16384))
     second = birth.stage(active, first.pending, (F(2, 1024),)*4, F(11, 16384))
@@ -214,18 +234,23 @@ def run(output, expected):
                   production_owner=False, energy=None, external_costs_complete=False,
                   performance_claim=False, main_runs=1, retry_for_success=False)
     try:
+        phase = journal.start_phase("source_binding_and_input_retention")
         source = source_binding(expected)
         report["source_before"] = source
         protocol = json.loads((Path(__file__).resolve().parent/"PROTOCOL.json").read_text())
         durable_json(output/"BOUND_INPUT.json", dict(protocol=protocol, source=source))
+        journal.finish_phase("source_binding_and_input_retention", phase)
         report["result"] = experiment(protocol, journal)
+        phase = journal.start_phase("source_recheck")
         report["source_after"] = source_binding(expected)
         require(report["source_after"] == source, "source changed during experiment")
+        journal.finish_phase("source_recheck", phase)
         report["passed"] = True
     except Exception as exc:
         report["error"] = dict(type=type(exc).__name__, message=str(exc), traceback=traceback.format_exc())
         journal.append("failure", report["error"])
     finally:
+        journal.finish_interrupted_phase()
         report["work"] = journal.snapshot()
         report["phases"] = journal.phases
         report["journal_records"] = journal.records
