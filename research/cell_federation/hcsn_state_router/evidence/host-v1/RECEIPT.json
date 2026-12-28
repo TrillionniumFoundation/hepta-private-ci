@@ -1,0 +1,201 @@
+{
+  "HIA_router": false,
+  "actual_interval_recomputations": {
+    "alternating": 15,
+    "taylor": 8
+  },
+  "archive": {
+    "bytes": 632522,
+    "entries": 47,
+    "filename": "STATE_ROUTER_EVIDENCE.zip",
+    "sha256": "be1b3e12a1c4e86743df4896b07258cc000fece8d72a208b417ab67444ced450"
+  },
+  "artifact_audit": {
+    "artifact_verification_process_cpu_ns": 292263000,
+    "artifact_verification_wall_ns": 456655042,
+    "checked_counterexample_pairs": 18,
+    "checked_edges": 1024,
+    "checked_edit_probes": 8,
+    "checked_vertices": 256,
+    "derived_cache_calls": {
+      "alternating": 2078,
+      "taylor": 2061
+    },
+    "derived_cache_recomputations": {
+      "alternating": 15,
+      "taylor": 8
+    },
+    "independent_probability_bindings": 2060,
+    "no_exponential_or_native_evaluation_rerun": true,
+    "raw_local_integer_bindings": 2060,
+    "requests_returns_checked": 515,
+    "schema": "hepta.hcsn.state-router.artifact-audit.v1"
+  },
+  "bounds": {
+    "edit_budget": "3276775/12884901888",
+    "epsilon": "5/67108864",
+    "gain_bound": "27/32",
+    "hard_top1_gain_range": [
+      "2829153/524288",
+      "2829153/8"
+    ],
+    "low_temperature_gain_lower_min": "472353654979617208554967717926080613412052479232950556362366312113/189421237723298555679905825910301316032551713576769086911508119552",
+    "maximum_edge_output_distance": "6707259/16777216",
+    "maximum_independent_physical_error": "8589900704016231551824630240270985054747201500838074714231163724277809827886885915750263/190596472641622558588661685816707271204748021700792968362542493355188730376260883276146319294464",
+    "maximum_sample_functional_drift": "7782311570343457876590655071680960063458220974388388843799448840777594208271051414492232126535013773758944482061166891082799310523951511914478300993412320995610738509108613112925888157650792375713325777419759845893714630901736732779215494912739765844741320514196553596928/45525844047658238609933116088677184926717952973457644145066232597652200140239385825979867201780759872128788065928394772203651273767257321248894515400683640401587681160308453091380187372660553430951895703598730649905672801449343770417657009169513514130205391205105031440544507"
+  },
+  "cache_after": {
+    "alternating": {
+      "currsize": 15,
+      "hits": 2063,
+      "maxsize": 256,
+      "misses": 15
+    },
+    "taylor": {
+      "currsize": 8,
+      "hits": 2053,
+      "maxsize": 256,
+      "misses": 8
+    }
+  },
+  "cache_before": {
+    "alternating": {
+      "currsize": 0,
+      "hits": 0,
+      "maxsize": 256,
+      "misses": 0
+    },
+    "taylor": {
+      "currsize": 0,
+      "hits": 0,
+      "maxsize": 256,
+      "misses": 0
+    }
+  },
+  "core_tests_passed": 11,
+  "decimal_diagnostics": {
+    "hard_top1_gain_range": [
+      5.396181106567383,
+      353644.125
+    ],
+    "maximum_drift": 0.00017094271908932933,
+    "maximum_edge_distance": 0.39978379011154175,
+    "maximum_physical_error": 4.5068518766177654e-08,
+    "minimum_low_temperature_gain": 2.4936678730270927
+  },
+  "durable_jobs": {
+    "state_router_count_fix": {
+      "exit_code": 0,
+      "job_id": "1a2bac90ef4-49c7-37de",
+      "output_durable": true,
+      "request_digest": "0e889e728bd06d71bb779231eb946ff3e03c8f7819e6b6dd8b97fdc44220e9f7"
+    },
+    "state_router_execution": {
+      "exit_code": 0,
+      "job_id": "1a2bacbba81-49c7-382a",
+      "output_durable": true,
+      "request_digest": "eb2350b3cc72bf6f88ab6c4cec5279924cbe46415a830b7ef7c3e6b103690c5e"
+    },
+    "state_router_oracle_source": {
+      "exit_code": 0,
+      "job_id": "1a2bac4832c-49c7-374c",
+      "output_durable": true,
+      "request_digest": "f79614ead806aa2a0469cd15f754b26722885be07c67aba843846ba695c02a80"
+    },
+    "state_router_package": {
+      "exit_code": 0,
+      "job_id": "1a2bac61144-49c7-377e",
+      "output_durable": true,
+      "request_digest": "ec41602d529ceccc96e84911459b33986f8edab17a442a19b748973f57438b37"
+    },
+    "state_router_package_v2": {
+      "exit_code": 0,
+      "job_id": "1a2baca5418-49c7-3809",
+      "output_durable": true,
+      "request_digest": "86f589ec46ec126c5e8062169ea01181331322d99b20184c5f096250936d9130"
+    },
+    "state_router_protocol": {
+      "exit_code": 0,
+      "job_id": "1a2bab90274-49c7-35c8",
+      "output_durable": true,
+      "request_digest": "ed9c122702c6e9085e55653adf6e76c8096d6a31f997736033e5be3d70b67244"
+    },
+    "state_router_source": {
+      "exit_code": 1,
+      "job_id": "1a2babcb914-49c7-3658",
+      "output_durable": true,
+      "request_digest": "e2c2cee396edc2efbdd1064de15ee93a9153f8c716a4ad070b203799b3084bb5"
+    },
+    "state_router_source_fix": {
+      "exit_code": 0,
+      "job_id": "1a2babd4efe-49c7-3679",
+      "output_durable": true,
+      "request_digest": "8c7d3549ac4c9df479ac898d6562e5b24185cdb5eb23d1a11dc1618e55bfd510"
+    }
+  },
+  "external_costs_complete": false,
+  "external_model_tokens": null,
+  "initial_import_failure_retained": true,
+  "journal": {
+    "closed": true,
+    "complete": true,
+    "durable_bytes": 3886024,
+    "durable_prefix_sha256": "2e28c02f79cc72decf735b9a4c543ed15ecb75eff361dbaa5efd4cc854391b65",
+    "durable_records": 2864,
+    "failed": false,
+    "last_sha256": "2decfca8099aecc33b85579daf911c805d0c4f9746cddf7d2c2f50abc7153b69",
+    "path": "EVENTS.jsonl"
+  },
+  "live_state_owner": false,
+  "metrics": {
+    "evaluation_attempts": 515,
+    "evaluations_returned": 515,
+    "local_evaluations_in_returned_outputs": 2060,
+    "native_FFI_calls": 0,
+    "oracle_groups_attempted": 524,
+    "oracle_groups_completed": 524,
+    "probability_evaluations_in_completed_groups": 2078
+  },
+  "model_weights_trained": false,
+  "native_FFI_calls": 0,
+  "observed": {
+    "edges": 1024,
+    "edit_probes": 8,
+    "hard_top1_pairs": 9,
+    "low_temperature_pairs": 9,
+    "vertices": 256
+  },
+  "old_scale_calls_rerun": 0,
+  "oracle_tests_passed": 5,
+  "output_selected_interval_orders": {
+    "8": 2060
+  },
+  "passed": true,
+  "preregistration_commit": "d31fff39593b0bd3826d87ab7e14a6a7217d0f23",
+  "prior_source_package_never_executed": true,
+  "process": {
+    "child_system_cpu_seconds": 0.275115,
+    "child_user_cpu_seconds": 0.47770599999999996,
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "-m",
+      "tools.hcsn.direct_stem_20261227.hia_renewal.qualify_state_router",
+      "--source-commit",
+      "5e67e062ef86a4387b2fbe22c2fa763a354f8c0c",
+      "--output",
+      "/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/state-router-host-v2/runs/registered-v1"
+    ],
+    "complete_child_wall_ns": 826261167,
+    "cost_scope": "Actual cached child process and wrapper; no uncached or cross-host speed estimate",
+    "execution_exception": null,
+    "external_costs_complete": false,
+    "external_model_tokens": null,
+    "returncode": 0,
+    "wrapper_process_cpu_ns": 1154000
+  },
+  "scheduler_executed": false,
+  "schema": "hepta.hcsn.state-router.receipt.v1",
+  "scientific_run_count": 1,
+  "semantic_utility_measured": false,
+  "source_commit": "5e67e062ef86a4387b2fbe22c2fa763a354f8c0c"
+}
