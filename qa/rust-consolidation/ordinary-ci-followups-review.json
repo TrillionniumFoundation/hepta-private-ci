@@ -568,10 +568,333 @@
       "merged_file_sha256": "f473172eb7adf6083cbdd483b380352d8b087ed8de576d8be88d9a565690e31d",
       "source_changes": 0,
       "validation_scope": "Full outer JSON and complete nested added value parsed with duplicate-key rejection. No Bazel lock regeneration or Rust build is claimed."
+    },
+    {
+      "head": "3c1408af15b5284c62869a6e8dfbd96d782a3daa",
+      "left": "295ecab4472878840a38ca0e508e452b17c869df",
+      "natural_merge_bases": [
+        "6c342f42d48901c7a48a5635f114597ddd5c78cb"
+      ],
+      "normal_merge_exit": 1,
+      "conflict_path": ".github/workflows/blocking-ci.yml",
+      "conflict_count": 3,
+      "conflict_decisions": [
+        {
+          "ours": "    # Shard 0 retains one feature-unified workspace run, including cold helpers.\n    # Keep bounded time for cold compilation and unchanged per-test limits.\n    timeout-minutes: ${{ matrix.shard == 0 && 120 || 75 }}\n    env:\n      CARGO_BUILD_JOBS: \"2\"\n      CARGO_INCREMENTAL: \"0\"\n",
+          "donor": "    timeout-minutes: 40\n    # Only native CI runner resources change: preserve exact affected-owner/reverse-consumer coverage.\n    env:\n      CARGO_INCREMENTAL: \"0\"\n      CARGO_BUILD_JOBS: \"2\"\n",
+          "decision": "Retain the current four shards, bounded per-shard cold-build time, and all four exact Cargo environment values. The donor only introduced the same resource values on the older unsharded job."
+        },
+        {
+          "ours": "      - name: Fetch exact base snapshot for native dependency planning\n        env:\n          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}\n          GH_TOKEN: ${{ github.token }}\n        run: python3 scripts/hepta_ci_history.py --with-blobs --commit \"$BASE_SHA\"\n\n      - name: Reclaim unused SDKs and verify runner disk capacity\n        run: >-\n          python3 .github/scripts/hepta_runner_disk.py --phase prepare\n          --output \"$RUNNER_TEMP/scoped-disk-prepare.json\"\n",
+          "donor": "      - name: Reclaim preinstalled SDKs unused by this Linux Rust native job\n        shell: bash\n        run: |\n          set -euo pipefail\n          echo \"Disk before native-only SDK cleanup:\"\n          df -h \"$GITHUB_WORKSPACE\"\n          # Never modify checkout, Cargo.lock, compiled outputs, or test evidence.\n          for unused_sdk in /usr/local/lib/android /opt/ghc; do\n            if [ -d \"$unused_sdk\" ]; then\n              sudo rm -rf -- \"$unused_sdk\"\n            fi\n          done\n          echo \"Disk after native-only SDK cleanup:\"\n          df -h \"$GITHUB_WORKSPACE\"\n",
+          "decision": "Retain exact-base snapshot acquisition and the existing fixed-SDK prepare wrapper. It includes both donor SDK roots, before/after observations, existing path/mount/owner protections, and the current capacity floor."
+        },
+        {
+          "ours": "      - name: Install pinned Supervisor qualification tools\n        if: matrix.shard == 0\n        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532\n        with:\n          tool: just@1.43.0,nextest@0.9.111\n\n      - name: Verify Supervisor authority distribution and production caller\n        if: matrix.shard == 0\n        working-directory: codex-rs\n        shell: bash\n        run: |\n          set -euo pipefail\n          cargo build --locked -p codex-hepta-supervisor --features qualification,production-authority --bin hepta-supervisor-production-caller\n          just test --locked -p codex-hepta-supervisor --features qualification,production-authority --lib --test authority_distribution --test production_caller --test qualification_256 --retries 0\n          git diff --exit-code\n\n      - name: Clippy correctness of this shard of exact affected Cargo owners\n        if: ${{ !cancelled() && steps.v8_ready.outcome == 'success' }}\n        env:\n          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}\n          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}\n          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}\n          HEPTA_CI_LANE: source-head\n          SHARD_INDEX: ${{ matrix.shard }}\n        run: >-\n          python3 scripts/hepta_ci_dependencies.py --base \"$BASE_SHA\" --tested \"$TESTED_SHA\"\n          --shard-count 4 --shard-index \"$SHARD_INDEX\"\n          --action clippy --record-output \"$RUNNER_TEMP/impact-clippy.json\"\n\n      - name: Record expiring learning.plasticity command observations\n        if: always()\n        env:\n          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}\n          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}\n          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}\n          HEPTA_CI_LANE: source-head\n          PYTHONDONTWRITEBYTECODE: \"1\"\n        shell: bash\n        run: |\n          set -euo pipefail\n          # Missing or non-applicable records remain not_observed in the artifact.\n          # This observation never replaces the original command or fan-in results.\n          status=0\n          python3 scripts/hepta-learning-plasticity-status.py \\\n            --output \"$RUNNER_TEMP/learning-plasticity-shard-status.json\" \\\n            --ttl-hours 336 \\\n            --receipt test=\"$RUNNER_TEMP/impact-test.json\" \\\n            --receipt format=\"$RUNNER_TEMP/impact-fmt.json\" \\\n            --receipt clippy=\"$RUNNER_TEMP/impact-clippy.json\" || status=$?\n          case \"$status\" in\n            0|1) ;;\n            *) exit \"$status\" ;;\n          esac\n      - name: Record disk and target usage after native checks\n        if: always()\n        run: >-\n          python3 .github/scripts/hepta_runner_disk.py --phase after-tests\n          --output \"$RUNNER_TEMP/scoped-disk-after-tests.json\"\n",
+          "donor": "      - name: Record disk use after real native impact testing\n        if: always()\n        shell: bash\n        run: |\n          set -euo pipefail\n          df -h \"$GITHUB_WORKSPACE\"\n          if [ -d codex-rs/target ]; then\n            du -sh codex-rs/target\n          fi\n",
+          "decision": "Retain the complete Supervisor production/qualification, affected-owner Clippy, expiring observation, and after-tests wrapper sequence. The current always-run wrapper preserves the donor disk/target diagnostics, and its JSON reports remain in the original upload step."
+        }
+      ],
+      "original_delta": "Four Cargo resource variables, fixed Android/GHC SDK cleanup before compilation, disk observations before and after cleanup, and always-run disk/target observations after real tests.",
+      "entire_current_workflow_byte_identical": true,
+      "resolved_file_sha256": "0a7c62f9391f65a1ad38b4c45dcb99e9706ef4d62ed0fbb1c6ae43e004d2133d",
+      "complete_current_job_coverage": {
+        "scope": {
+          "complete_job_sha256": "00a9e832fb481a47deb20db17e1e4507ce99568a6f8dc3b8cef52cbe328a53b0",
+          "if": null,
+          "needs": null,
+          "timeout_minutes": "5",
+          "strategy": null,
+          "step_count": 7,
+          "step_names": [
+            "Checkout exact candidate",
+            "Fetch exact base snapshot for dependency selection",
+            "Select dependency impact",
+            "Verify learning.plasticity grammar and status contracts",
+            "Record expiring learning.plasticity contract observation",
+            "Retain learning.plasticity contract observations",
+            "Regression-test scoped fan-in policy"
+          ]
+        },
+        "hepta-contract-gate": {
+          "complete_job_sha256": "68685a4ec419c39a42698e1714c32c7ed7fed1df861f9f77e531ad1865d0c683",
+          "if": "needs.scope.outputs.native == 'true' || needs.scope.outputs.full_repo == 'true'",
+          "needs": "scope",
+          "timeout_minutes": null,
+          "strategy": null,
+          "step_count": 0,
+          "step_names": []
+        },
+        "inference-worker-profile": {
+          "complete_job_sha256": "e80f71caf3cc86b027824a41bf8f2a730b84aa0284b6a1caa4386c0d80e7fdae",
+          "if": "needs.scope.outputs.native == 'true'",
+          "needs": "scope",
+          "timeout_minutes": null,
+          "strategy": null,
+          "step_count": 0,
+          "step_names": []
+        },
+        "memory-federation": {
+          "complete_job_sha256": "fe53d2355daf60efbedc97bb7bccfc7ce029266fcaad8ed04b59c6a9310dd193",
+          "if": "needs.scope.outputs.memory_federation == 'true'",
+          "needs": "scope",
+          "timeout_minutes": null,
+          "strategy": null,
+          "step_count": 0,
+          "step_names": []
+        },
+        "bazel": {
+          "complete_job_sha256": "5cdc1e31fefa7f4d098e4b5dca7fe6dda49dfd0e2a7b97b023d14beda462aeb2",
+          "if": "needs.scope.outputs.full_repo == 'true'",
+          "needs": "scope",
+          "timeout_minutes": null,
+          "strategy": null,
+          "step_count": 0,
+          "step_names": []
+        },
+        "blob-size-policy": {
+          "complete_job_sha256": "4fa6eb9cd52b45cc76f09ba9b30709c752e8a2cc187432e3a0586a2eb5bfd5f1",
+          "if": null,
+          "needs": null,
+          "timeout_minutes": null,
+          "strategy": null,
+          "step_count": 0,
+          "step_names": []
+        },
+        "cargo-deny": {
+          "complete_job_sha256": "24f981daf733e0318b74cb7dedf906aea76b5dbe055499ef793043d941a0ca15",
+          "if": "needs.scope.outputs.full_repo == 'true'",
+          "needs": "scope",
+          "timeout_minutes": null,
+          "strategy": null,
+          "step_count": 0,
+          "step_names": []
+        },
+        "codespell": {
+          "complete_job_sha256": "2db492f5c3de9f4674104eae197067a1b97318a7b95fe7682bbdeec2ff16104e",
+          "if": null,
+          "needs": null,
+          "timeout_minutes": null,
+          "strategy": null,
+          "step_count": 0,
+          "step_names": []
+        },
+        "repo-checks": {
+          "complete_job_sha256": "06b74b68f7fa00c675e859091632c7d89bd277ac6539119e830f284873a846ef",
+          "if": "needs.scope.outputs.full_repo == 'true'",
+          "needs": "scope",
+          "timeout_minutes": null,
+          "strategy": null,
+          "step_count": 0,
+          "step_names": []
+        },
+        "rust-ci": {
+          "complete_job_sha256": "3aa0740328f99fda79749336192f0f07d3ea4cbab980c2a0dbb29354f4e9319c",
+          "if": "needs.scope.outputs.full_repo == 'true'",
+          "needs": "scope",
+          "timeout_minutes": null,
+          "strategy": null,
+          "step_count": 0,
+          "step_names": []
+        },
+        "sdk": {
+          "complete_job_sha256": "6930d2f167c4fb3415224214efc0cb0e491ff98585392cc4ac423e59e57e2e3e",
+          "if": "needs.scope.outputs.full_repo == 'true'",
+          "needs": "scope",
+          "timeout_minutes": null,
+          "strategy": null,
+          "step_count": 0,
+          "step_names": []
+        },
+        "hepta-scoped": {
+          "complete_job_sha256": "f5ba54de8f862e0712b0bd478ee0725ecb9d0fa8a5db93433b0e70d240de94e6",
+          "if": "needs.scope.outputs.native == 'true'",
+          "needs": "scope",
+          "timeout_minutes": "${{ matrix.shard == 0 && 120 || 75 }}",
+          "strategy": {
+            "fail-fast": "false",
+            "matrix": {
+              "shard": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ]
+            }
+          },
+          "step_count": 17,
+          "step_names": [
+            "Checkout exact candidate",
+            "Fetch exact base snapshot for native dependency planning",
+            "Reclaim unused SDKs and verify runner disk capacity",
+            "Prepare native test prerequisites before compilation",
+            null,
+            null,
+            null,
+            "Resolve verified V8 artifacts for affected host crates",
+            "Check formatting of this shard of exact affected Cargo owners",
+            "Test this shard of the exact affected owners and reverse consumers",
+            "Install pinned Supervisor qualification tools",
+            "Verify Supervisor authority distribution and production caller",
+            "Clippy correctness of this shard of exact affected Cargo owners",
+            "Record expiring learning.plasticity command observations",
+            "Record disk and target usage after native checks",
+            "Retain dependency plan and real command output",
+            "Verify generated projections when applicable"
+          ]
+        },
+        "windows-scope-wal": {
+          "complete_job_sha256": "dc1765a9f3ae9d280973eb1b45eedf2771a0c10976c946b3812ef40a2ad8564a",
+          "if": "needs.scope.outputs.windows_wal == 'true'",
+          "needs": "scope",
+          "timeout_minutes": null,
+          "strategy": null,
+          "step_count": 0,
+          "step_names": []
+        },
+        "lightweight": {
+          "complete_job_sha256": "bd5d33a126b32d4f7c96332ecceb759d823bdc90f9d27d0f71c561a1f965eb57",
+          "if": "needs.scope.outputs.native != 'true' && needs.scope.outputs.full_repo != 'true'",
+          "needs": "scope",
+          "timeout_minutes": "15",
+          "strategy": null,
+          "step_count": 3,
+          "step_names": [
+            "Checkout exact candidate",
+            "Fetch exact comparison history for lightweight verification",
+            "Verify lightweight repository consistency"
+          ]
+        },
+        "required": {
+          "complete_job_sha256": "7f9a8b597ecef7750e01cd41d01f5be7382ef70008821738c1a2ddecfbbf4ad6",
+          "if": "${{ !cancelled() }}",
+          "needs": [
+            "scope",
+            "hepta-contract-gate",
+            "memory-federation",
+            "bazel",
+            "blob-size-policy",
+            "cargo-deny",
+            "codespell",
+            "repo-checks",
+            "rust-ci",
+            "sdk",
+            "hepta-scoped",
+            "inference-worker-profile",
+            "windows-scope-wal",
+            "lightweight"
+          ],
+          "timeout_minutes": "30",
+          "strategy": null,
+          "step_count": 2,
+          "step_names": [
+            null,
+            "Require successful applicable dependencies"
+          ]
+        }
+      },
+      "resource_environment": {
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0"
+      },
+      "wrapper": {
+        "path": ".github/scripts/hepta_runner_disk.py",
+        "sha256": "fa749673cb75bf6f2b4d9af4877f187c02c238ba8b7e2befd8a5fb520b7b78f4",
+        "host_gate": "Only GitHub-hosted Linux; all other hosts return before filesystem inspection or cleanup.",
+        "fixed_roots": [
+          "/usr/local/lib/android",
+          "/opt/ghc",
+          "/usr/local/.ghcup"
+        ],
+        "protections": [
+          "Existing absolute non-root workspace and runner-temp paths",
+          "Preserved workspace, temp, HOME, Cargo, Rustup, V8 binding/archive, target, installed tools, PowerShell, .NET, and hosted tool cache",
+          "Reject symlink components, non-directories, preserved-path overlaps, mounted roots, and nested mounts",
+          "Fresh path/mount recheck after size observation and immediately before the recorded fixed-path command",
+          "No arbitrary cleanup-root CLI parameter; one-file-system and preserve-root removal flags",
+          "Check workspace and temp independently against the unchanged 6 GiB floor",
+          "Keep before/after/error observations, fail on removal or capacity errors, and write reports atomically",
+          "After-tests only observes capacity and existing target size; it does not repeat cleanup or the preparation floor"
+        ],
+        "workflow_registration": {
+          "prepare_step": 2,
+          "native_test_step": 9,
+          "after_tests_step": 14,
+          "artifact_step": 15,
+          "artifact_patterns": [
+            "${{ runner.temp }}/cargo-impact.json",
+            "${{ runner.temp }}/impact-test.json*",
+            "${{ runner.temp }}/impact-fmt.json*",
+            "${{ runner.temp }}/impact-clippy.json*",
+            "${{ runner.temp }}/learning-plasticity-shard-status.json",
+            "${{ runner.temp }}/scoped-disk-*.json"
+          ],
+          "both_disk_reports_matched": true,
+          "tests_registered_in_scope_job": true
+        }
+      },
+      "original_tests": {
+        "path": ".github/scripts/test_hepta_runner_disk.py",
+        "source_sha256": "937c3e68d6204ae6f82b8690491f50cd36bd1ca771bb12e2b04f32c7e4a0decd",
+        "original_test_names": [
+          "test_preparation_records_capacity_and_fixed_nonfollowing_removals",
+          "test_other_hosts_do_not_inspect_or_clean_filesystems",
+          "test_workspace_nested_in_sdk_is_preserved",
+          "test_runner_temp_nested_in_sdk_is_preserved",
+          "test_cargo_rustup_v8_and_target_bindings_are_preserved",
+          "test_resolved_required_executable_is_preserved",
+          "test_symlink_sdk_root_is_not_followed",
+          "test_symlink_parent_is_not_followed",
+          "test_mount_root_and_nested_mount_are_retained",
+          "test_missing_sdk_does_not_block_other_fixed_directories",
+          "test_non_directory_sdk_path_is_retained",
+          "test_non_allowlisted_cleanup_path_is_rejected",
+          "test_path_is_rechecked_after_size_observation",
+          "test_failed_size_diagnostic_is_retained_without_faking_cleanup_failure",
+          "test_failed_removal_stops_and_keeps_before_after_and_error",
+          "test_each_location_must_meet_capacity_floor_even_on_same_device",
+          "test_exact_capacity_floor_is_accepted",
+          "test_separate_devices_remain_separate_diagnostics",
+          "test_after_tests_only_observes_and_does_not_reapply_prepare_floor",
+          "test_invalid_location_fails_before_any_cleanup",
+          "test_missing_mount_information_is_not_permission_to_clean",
+          "test_cli_writes_complete_report_for_success_and_capacity_failure",
+          "test_cli_does_not_accept_arbitrary_cleanup_roots",
+          "test_helper_and_workflow_changes_require_full_native_scope"
+        ],
+        "test_count": 24,
+        "exit": 0,
+        "stdout": "",
+        "stderr": "test_helper_and_workflow_changes_require_full_native_scope (__main__.RunnerDiskScopeTests.test_helper_and_workflow_changes_require_full_native_scope) ... ok\ntest_after_tests_only_observes_and_does_not_reapply_prepare_floor (__main__.RunnerDiskTests.test_after_tests_only_observes_and_does_not_reapply_prepare_floor) ... ok\ntest_cargo_rustup_v8_and_target_bindings_are_preserved (__main__.RunnerDiskTests.test_cargo_rustup_v8_and_target_bindings_are_preserved) ... ok\ntest_cli_does_not_accept_arbitrary_cleanup_roots (__main__.RunnerDiskTests.test_cli_does_not_accept_arbitrary_cleanup_roots) ... ok\ntest_cli_writes_complete_report_for_success_and_capacity_failure (__main__.RunnerDiskTests.test_cli_writes_complete_report_for_success_and_capacity_failure) ... ok\ntest_each_location_must_meet_capacity_floor_even_on_same_device (__main__.RunnerDiskTests.test_each_location_must_meet_capacity_floor_even_on_same_device) ... ok\ntest_exact_capacity_floor_is_accepted (__main__.RunnerDiskTests.test_exact_capacity_floor_is_accepted) ... ok\ntest_failed_removal_stops_and_keeps_before_after_and_error (__main__.RunnerDiskTests.test_failed_removal_stops_and_keeps_before_after_and_error) ... ok\ntest_failed_size_diagnostic_is_retained_without_faking_cleanup_failure (__main__.RunnerDiskTests.test_failed_size_diagnostic_is_retained_without_faking_cleanup_failure) ... ok\ntest_invalid_location_fails_before_any_cleanup (__main__.RunnerDiskTests.test_invalid_location_fails_before_any_cleanup) ... ok\ntest_missing_mount_information_is_not_permission_to_clean (__main__.RunnerDiskTests.test_missing_mount_information_is_not_permission_to_clean) ... ok\ntest_missing_sdk_does_not_block_other_fixed_directories (__main__.RunnerDiskTests.test_missing_sdk_does_not_block_other_fixed_directories) ... ok\ntest_mount_root_and_nested_mount_are_retained (__main__.RunnerDiskTests.test_mount_root_and_nested_mount_are_retained) ... ok\ntest_non_allowlisted_cleanup_path_is_rejected (__main__.RunnerDiskTests.test_non_allowlisted_cleanup_path_is_rejected) ... ok\ntest_non_directory_sdk_path_is_retained (__main__.RunnerDiskTests.test_non_directory_sdk_path_is_retained) ... ok\ntest_other_hosts_do_not_inspect_or_clean_filesystems (__main__.RunnerDiskTests.test_other_hosts_do_not_inspect_or_clean_filesystems) ... ok\ntest_path_is_rechecked_after_size_observation (__main__.RunnerDiskTests.test_path_is_rechecked_after_size_observation) ... ok\ntest_preparation_records_capacity_and_fixed_nonfollowing_removals (__main__.RunnerDiskTests.test_preparation_records_capacity_and_fixed_nonfollowing_removals) ... ok\ntest_resolved_required_executable_is_preserved (__main__.RunnerDiskTests.test_resolved_required_executable_is_preserved) ... ok\ntest_runner_temp_nested_in_sdk_is_preserved (__main__.RunnerDiskTests.test_runner_temp_nested_in_sdk_is_preserved) ... ok\ntest_separate_devices_remain_separate_diagnostics (__main__.RunnerDiskTests.test_separate_devices_remain_separate_diagnostics) ... ok\ntest_symlink_parent_is_not_followed (__main__.RunnerDiskTests.test_symlink_parent_is_not_followed) ... ok\ntest_symlink_sdk_root_is_not_followed (__main__.RunnerDiskTests.test_symlink_sdk_root_is_not_followed) ... ok\ntest_workspace_nested_in_sdk_is_preserved (__main__.RunnerDiskTests.test_workspace_nested_in_sdk_is_preserved) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 0.288s\n\nOK\n",
+        "elapsed_seconds": 1.0189740657806396,
+        "log_sha256": "54e826c6a138f03e932fe1ec59e81c7f5d7e34b99eb1b74badbf2c906451ea70",
+        "source_bytes_after_unchanged": true
+      },
+      "validation_scope": "All 24 unchanged original tests ran using temporary filesystems and recording-only command mocks. No real hosted SDK removal or GitHub runner execution is claimed.",
+      "new_test_bodies": 0,
+      "source_changes": 0
     }
   ],
   "remaining_native_validation": [
     "Run normal Bazel lock verification and actual relevant Bazel targets on the integrated candidate.",
     "No zlib package download success or fallback availability is inferred from patch application."
-  ]
+  ],
+  "overall_validation": {
+    "unchanged_original_python_tests": {
+      "v8_range_selection": 11,
+      "runner_disk": 24,
+      "total": 35,
+      "skipped": 0
+    },
+    "rules_rs_full_patch_sequence": {
+      "baseline_and_candidate": true,
+      "check_and_apply_commands": 12,
+      "failed_commands": 0,
+      "pinned_archive_and_registry_integrity_verified": true
+    },
+    "source_delta_from_review_base": "Only two third-priority zlib mirror URLs and the necessary unified-patch hunk line count. V8, BM25 lock, blocking CI, all helper implementations, and original tests remain byte-identical.",
+    "native_builds": "No new Rust build, Bazel lock regeneration/build, zlib package download, or GitHub-hosted workflow execution is claimed by this review."
+  }
 }
