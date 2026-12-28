@@ -658,3 +658,244 @@ fn run_local_sequence_turns(rotate_generation: bool) {
     assert_ne!(previous[0].1, previous[2].1);
     assert_ne!(previous[1].1, previous[2].1);
 }
+
+// Separate research fixture. One test process supervises five ordinary child
+// processes using only this test binary and a fresh private directory.
+const LOCAL_SLOT_CASE: &str = "sequence_reader_provider_v1::tests::host_tests::integration::three_writer_exits_then_two_independent_history_readers";
+const LOCAL_SLOT_ROLE: &str = "P148_ORDINARY_TURN_ROLE";
+
+#[test]
+fn three_writer_exits_then_two_independent_history_readers() {
+    if let Some(value) = std::env::var_os(LOCAL_SLOT_ROLE) {
+        let role = turn_value(value.to_string_lossy().parse::<usize>());
+        assert!((1..=5).contains(&role));
+        replay_local_generation(role);
+        return;
+    }
+    let scratch = turn_value(tempfile::tempdir());
+    let root = scratch.path().join("ordinary-local-turn");
+    turn_value(fs::create_dir(&root));
+    let mut known = Vec::<Vec<String>>::new();
+    let mut previous = Vec::<Vec<u8>>::new();
+    let parent = std::process::id();
+    let mut processes = BTreeSet::new();
+    for role in 1..=5 {
+        let child = turn_value(
+            std::process::Command::new(turn_value(std::env::current_exe()))
+                .arg("--exact")
+                .arg(LOCAL_SLOT_CASE)
+                .arg("--nocapture")
+                .arg("--test-threads=1")
+                .current_dir(&root)
+                .env(LOCAL_SLOT_ROLE, role.to_string())
+                .stdout(std::process::Stdio::piped())
+                .stderr(std::process::Stdio::piped())
+                .spawn(),
+        );
+        let os_id = child.id();
+        let result = turn_value(child.wait_with_output());
+        assert!(
+            result.status.success(),
+            "child stage {role} exited {:?}",
+            result.status.code()
+        );
+        let output = turn_value(String::from_utf8(result.stdout));
+        let mut observed = 0;
+        let mut pid = None;
+        for line in output.lines().filter_map(|s| s.strip_prefix("P148_CHILD ")) {
+            let fields: Vec<_> = line.split_whitespace().map(str::to_owned).collect();
+            assert_eq!(fields.len(), 11);
+            let n = turn_value(fields[0].parse::<u32>());
+            assert_ne!(n, parent);
+            assert_eq!(n, os_id);
+            assert_eq!(*pid.get_or_insert(n), n);
+            observed += 1;
+            assert_eq!(turn_value(fields[1].parse::<usize>()), role);
+            assert_eq!(turn_value(fields[2].parse::<usize>()), observed);
+            if observed > known.len() {
+                assert_eq!(role, observed);
+                assert_eq!(fields[3], "1");
+                known.push(fields[4..].to_vec());
+            } else {
+                assert_eq!(fields[3], "0");
+                assert_eq!(fields[4..], known[observed - 1]);
+            }
+            println!("P148_EVENT {}", fields[1..].join(" "));
+        }
+        let active = role.min(3);
+        assert_eq!(observed, active);
+        assert!(processes.insert(pid));
+        let mut files = vec![turn_value(fs::read(root.join("control")))];
+        for generation in 1..=active {
+            files.push(turn_value(fs::read(
+                root.join(format!("metrics-{generation}")),
+            )));
+        }
+        if role <= 3 {
+            assert!(!files[0].is_empty());
+            if !previous.is_empty() {
+                assert!(files[0].starts_with(&previous[0]));
+                assert!(files[0].len() > previous[0].len());
+                assert_eq!(files[1..role], previous[1..]);
+            }
+        } else {
+            assert_eq!(files, previous);
+        }
+        let total: usize = files.iter().skip(1).map(Vec::len).sum();
+        println!("P148_CLOSE {role} {active} {} {total}", files[0].len());
+        previous = files;
+    }
+    assert_eq!(processes.len(), 5);
+    assert_eq!(known.len(), 3);
+}
+
+fn replay_local_generation(role: usize) {
+    let root = turn_value(std::env::current_dir());
+    assert_eq!(
+        root.file_name().and_then(|s| s.to_str()),
+        Some("ordinary-local-turn")
+    );
+    let profile = runtime_profile();
+    let current_deadline = turn_value(unix_ms()) + 60_000;
+    let mut owner = Host::new(current_deadline);
+    let control_path = root.join("control");
+    if role > 1 {
+        assert!(control_path.is_file());
+    }
+    let mut control = turn_value(DurableInferenceControl::open(&control_path, 8));
+    assert_eq!(control.journal_path(), control_path.as_path());
+    let names = [
+        ("read-first", "reserve-first"),
+        ("read-second", "reserve-second"),
+        ("read-third", "reserve-third"),
+    ];
+    for (i, (request, reservation)) in names.into_iter().take(role.min(3)).enumerate() {
+        let slot = i + 1;
+        let append = role == slot;
+        let generation = turn_value(Generation::new(turn_value(u64::try_from(slot))));
+        let expiry_path = root.join(format!("cut-{slot}"));
+        let expiry = if append {
+            let deadline = current_deadline;
+            turn_value(fs::write(&expiry_path, deadline.to_string()));
+            deadline
+        } else {
+            turn_value(turn_value(fs::read_to_string(&expiry_path)).parse::<u64>())
+        };
+        let mut identity_at = identity(FeatureModalityV3::Text);
+        identity_at.base.generation = generation;
+        let source = sequence(
+            identity_at,
+            vec![Q, 0, 0, Q],
+            vec![1, 1],
+            vec![FeatureCoordinatesV3::default(); 2],
+            expiry,
+        );
+        let mut object: serde_json::Value = turn_value(serde_json::from_slice(&artifact_bytes(
+            source.identity(),
+            2,
+        )));
+        let bias = if slot == 2 { Q / 8 } else { 0 };
+        object["bias_q24"] = serde_json::json!(bias);
+        let material = turn_value(serde_json::to_vec(&object));
+        let id_expected = Digest32::of_bytes(&material);
+        let file = root.join(if slot == 2 { "b.json" } else { "a.json" });
+        if append && slot <= 2 {
+            turn_value(fs::write(&file, &material));
+        }
+        let reader = turn_value(SequenceReaderProviderV1::bind(
+            turn_value(LoadedSequenceHeadV1::load(
+                turn_value(File::open(&file)),
+                id_expected,
+            )),
+            Arc::clone(&source),
+            profile.clone(),
+            SequenceReaderHostConfigV1 {
+                model_id: id("loaded-reader"),
+                maximum_attention_pairs: 3,
+            },
+        ));
+        owner.context = context(expiry);
+        owner.context.request_id = id(request);
+        owner.context.reservation_id = id(reservation);
+        let plan = turn_value(reader.freeze_plan(&owner.context));
+        let path = root.join(format!("metrics-{slot}"));
+        if !append {
+            assert!(path.is_file());
+        }
+        let input = turn_value(
+            OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create(append)
+                .truncate(false)
+                .open(&path),
+        );
+        let writer = turn_value(NeuronMetricsGroupCommitWriterV1::open(
+            input,
+            owner.context.scope_digest,
+            generation,
+        ));
+        let mut worker = turn_value(NeuronMicrobatchWorkerV1::new_authorized(
+            owner.context.worker_id.clone(),
+            generation,
+            owner.context.scope_digest,
+            writer,
+            owner.authority(),
+        ));
+        if append {
+            owner.assign_turn(&mut control, &plan, generation);
+        }
+        let before = control.get(request).cloned();
+        let assigned = before.as_ref().and_then(|x| x.assignment.as_ref());
+        assert_eq!(
+            assigned.map(|x| x.worker_generation),
+            Some(generation.get())
+        );
+        let receipt = if append {
+            let signed = owner.signed_turn(&plan, turn_value(u8::try_from(i)));
+            turn_value(reader.run_authorized(SequenceReaderDispatchV1 {
+                worker: &mut worker,
+                control: &mut control,
+                context: &owner.context,
+                signed: &signed,
+                resources: NeuronHostResourceSampleV1::default(),
+            }))
+        } else {
+            match turn_value(recover_neuron_feature_v2(&control, &worker, &plan)) {
+                Some(receipt) => receipt,
+                None => panic!("no historical receipt"),
+            }
+        };
+        assert_eq!(control.get(request).cloned(), before);
+        assert!(!receipt.authority.grants_any());
+        assert_eq!(&receipt.runtime_tuple, reader.runtime());
+        assert_eq!(receipt.drive_q24, vec![10_485_760 + bias]);
+        turn_value(codex_hepta_infer_core::verify_neuron_feature_receipt_v1(
+            plan.request(),
+            &receipt,
+        ));
+        drop(worker);
+        let closed = turn_value(OpenOptions::new().read(true).write(true).open(&path));
+        let metrics = turn_value(NeuronMetricsGroupCommitWriterV1::open(
+            closed,
+            owner.context.scope_digest,
+            generation,
+        ));
+        assert_eq!(metrics.generation(), generation);
+        assert_eq!(metrics.recorded_sequence(), 2);
+        assert_eq!(metrics.completed_execution_count(), 1);
+        assert!(metrics.contains_committed_plan(plan.digest()));
+        println!(
+            "\nP148_CHILD {} {role} {slot} {} {} {} {} {} {} {} {}",
+            std::process::id(),
+            u8::from(append),
+            receipt.drive_q24[0],
+            reader.artifact_digest(),
+            receipt.head_digest,
+            plan.digest(),
+            receipt.receipt_digest,
+            metrics.recorded_sequence(),
+            metrics.completed_execution_count()
+        );
+    }
+}
