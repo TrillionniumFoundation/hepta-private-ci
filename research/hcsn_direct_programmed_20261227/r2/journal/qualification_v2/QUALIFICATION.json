@@ -1,0 +1,267 @@
+{
+  "cases": [
+    {
+      "evidence": {
+        "after_reopen": {
+          "generation": 1,
+          "head_digest": "a2a1ac6eaad41fd556bbb33f0a2452b8c0cec3793e24b0b9cb89ebf337e059f6",
+          "revision": 0,
+          "state": {
+            "count": 0,
+            "generation": 1,
+            "model_identity": "9db40cc2e8f642ded6f0b3a2ec45d7639a7af6b808fad3b6ab6078786a73a504"
+          }
+        },
+        "audit": {
+          "committed_events": 2,
+          "complete": true,
+          "generation": 1,
+          "head_digest": "0e4db61c720462f39e20fd261cdf91cb1b4eef10e59826f121b00b135422d409",
+          "revision": 1,
+          "schema": "hepta.hcsn.skill-journal.v1"
+        },
+        "execution": {
+          "exit_code": 73,
+          "stderr": "",
+          "stdout": ""
+        },
+        "resumed": {
+          "count": 1,
+          "generation": 1,
+          "model_identity": "9db40cc2e8f642ded6f0b3a2ec45d7639a7af6b808fad3b6ab6078786a73a504",
+          "ok": true,
+          "request_id": "advance",
+          "revision": 1,
+          "scope": {
+            "cell": "a",
+            "principal": "qualification",
+            "run": "journal"
+          }
+        }
+      },
+      "name": "crash_before_commit",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "audit": {
+          "committed_events": 2,
+          "complete": true,
+          "generation": 1,
+          "head_digest": "0e4db61c720462f39e20fd261cdf91cb1b4eef10e59826f121b00b135422d409",
+          "revision": 1,
+          "schema": "hepta.hcsn.skill-journal.v1"
+        },
+        "committed": {
+          "generation": 1,
+          "head_digest": "0e4db61c720462f39e20fd261cdf91cb1b4eef10e59826f121b00b135422d409",
+          "revision": 1,
+          "state": {
+            "count": 1,
+            "generation": 1,
+            "model_identity": "9db40cc2e8f642ded6f0b3a2ec45d7639a7af6b808fad3b6ab6078786a73a504"
+          }
+        },
+        "execution": {
+          "exit_code": 74,
+          "stderr": "",
+          "stdout": ""
+        },
+        "replay": {
+          "count": 1,
+          "generation": 1,
+          "model_identity": "9db40cc2e8f642ded6f0b3a2ec45d7639a7af6b808fad3b6ab6078786a73a504",
+          "ok": true,
+          "request_id": "advance",
+          "revision": 1,
+          "scope": {
+            "cell": "a",
+            "principal": "qualification",
+            "run": "journal"
+          }
+        }
+      },
+      "name": "crash_after_commit_before_reply",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "audit": {
+          "committed_events": 2,
+          "complete": true,
+          "generation": 1,
+          "head_digest": "bdf5b067a4366b5fca79364d0dc46cbaf1cbf01eec4211e3895134873e51f448",
+          "revision": 1,
+          "schema": "hepta.hcsn.skill-journal.v1"
+        },
+        "executions": [
+          {
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "{\"count\":1,\"generation\":1,\"model_identity\":\"9db40cc2e8f642ded6f0b3a2ec45d7639a7af6b808fad3b6ab6078786a73a504\",\"ok\":true,\"request_id\":\"left\",\"revision\":1,\"scope\":{\"cell\":\"a\",\"principal\":\"qualification\",\"run\":\"journal\"}}\n"
+          },
+          {
+            "exit_code": 2,
+            "stderr": "",
+            "stdout": "{\"error\":\"ValueError\",\"message\":\"stale session revision or generation\"}\n"
+          }
+        ],
+        "final": {
+          "generation": 1,
+          "head_digest": "bdf5b067a4366b5fca79364d0dc46cbaf1cbf01eec4211e3895134873e51f448",
+          "revision": 1,
+          "state": {
+            "count": 1,
+            "generation": 1,
+            "model_identity": "9db40cc2e8f642ded6f0b3a2ec45d7639a7af6b808fad3b6ab6078786a73a504"
+          }
+        }
+      },
+      "name": "independent_process_revision_race",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "audit": {
+          "committed_events": 3,
+          "complete": true,
+          "generation": 1,
+          "head_digest": "2adf57edc95dde45e9893b85c9f3ac7e597f013a06fde7a769a745a604c2642c",
+          "revision": 2,
+          "schema": "hepta.hcsn.skill-journal.v1"
+        },
+        "rejections": [
+          {
+            "message": "stale session revision or generation",
+            "name": "stale_revision",
+            "type": "ValueError"
+          },
+          {
+            "message": "invalid expected_revision",
+            "name": "bool_revision",
+            "type": "ValueError"
+          },
+          {
+            "message": "invalid expected_generation",
+            "name": "generation_zero",
+            "type": "ValueError"
+          },
+          {
+            "message": "stale session revision or generation",
+            "name": "stale_generation",
+            "type": "ValueError"
+          },
+          {
+            "message": "request_id reused for a different request",
+            "name": "duplicate_different_payload",
+            "type": "ValueError"
+          },
+          {
+            "message": "'unknown session scope'",
+            "name": "unknown_scope",
+            "type": "KeyError"
+          },
+          {
+            "message": "Out of range float values are not JSON compliant: nan",
+            "name": "nonfinite_request",
+            "type": "ValueError"
+          },
+          {
+            "message": "transition output shadows journal bindings",
+            "name": "reserved_response_binding",
+            "type": "ValueError"
+          },
+          {
+            "message": "model change requires a new generation",
+            "name": "model_change_without_generation",
+            "type": "ValueError"
+          }
+        ],
+        "unchanged": {
+          "generation": 1,
+          "head_digest": "2adf57edc95dde45e9893b85c9f3ac7e597f013a06fde7a769a745a604c2642c",
+          "revision": 2,
+          "state": {
+            "count": 2,
+            "generation": 1,
+            "model_identity": "9db40cc2e8f642ded6f0b3a2ec45d7639a7af6b808fad3b6ab6078786a73a504"
+          }
+        }
+      },
+      "name": "bindings_and_atomic_rejection",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "adopted": {
+          "count": 1,
+          "generation": 2,
+          "model_identity": "6201e275c993fded1b6a1b7b64f106686c702d9fdff8af32b560aad5d781015c",
+          "ok": true,
+          "request_id": "adopt",
+          "revision": 2,
+          "scope": {
+            "cell": "a",
+            "principal": "qualification",
+            "run": "journal"
+          }
+        },
+        "audit": {
+          "committed_events": 4,
+          "complete": true,
+          "generation": 3,
+          "head_digest": "a9a0df7da0c648d18fc00bf5c5742885989c24c79a1ff72a20c138167e783d0a",
+          "revision": 3,
+          "schema": "hepta.hcsn.skill-journal.v1"
+        },
+        "restored": {
+          "count": 1,
+          "generation": 3,
+          "model_identity": "9db40cc2e8f642ded6f0b3a2ec45d7639a7af6b808fad3b6ab6078786a73a504",
+          "ok": true,
+          "request_id": "rollback",
+          "revision": 3,
+          "scope": {
+            "cell": "a",
+            "principal": "qualification",
+            "run": "journal"
+          }
+        }
+      },
+      "name": "monotone_generation_and_weight_rollback",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "detected": true,
+        "message": "session and event head differ",
+        "scope": "accidental state/event divergence"
+      },
+      "name": "state_corruption_detection",
+      "passed": true
+    },
+    {
+      "evidence": {
+        "audit": {
+          "committed_events": 2,
+          "complete": true,
+          "generation": 1,
+          "head_digest": "3c064dc85546779f8790c1e3437ade07eb5e860df0d3fadb8435017cd8d749a7",
+          "revision": 1,
+          "schema": "hepta.hcsn.skill-journal.v1"
+        },
+        "in_place_model_edit_rejected": true,
+        "scope_binding_frozen": true
+      },
+      "name": "callback_alias_isolation",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "schema": "hepta.hcsn.journal-qualification.v1",
+  "scope": "local journal semantics; not production authentication, remote effects or HCSN task quality",
+  "source_sha256": {
+    "journal.py": "4a1ae672cc3b86d99935b052253b5fdda661b7ee067b71e097bfeec780257d56",
+    "qualify_journal.py": "82f5be83057aeafcab7585aa1b4838a0f728464048f6e8552581a81e63215218"
+  }
+}
