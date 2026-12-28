@@ -33,6 +33,8 @@ Finite samples validate the implementation; the analytic gain proof supplies
 the global statement. Before/after cache statistics distinguish each output\'s
 selected interval order from actual Taylor/oracle recomputations. Measured cost
 includes the cached execution; no uncached-cost estimate is substituted.
+Attempted groups and completed-output counts are separate. If a group raises,
+its unobserved internal evaluation count is explicitly null, not a fabricated total.
 
 The physical error allowance is 5/(4Q), including probability quantization,
 host mixer rounding and local-map rounding. The aggregate edit budget is

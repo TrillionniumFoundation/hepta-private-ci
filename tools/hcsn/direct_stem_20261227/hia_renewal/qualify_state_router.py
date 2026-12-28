@@ -81,9 +81,10 @@ def qualify(output, source_commit):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     started, cpu = time.perf_counter_ns(), time.process_time_ns()
-    journal = None
-    metrics = dict(evaluation_attempts=0, evaluations_returned=0, local_integer_evaluations=0,
-                   independent_probability_evaluations=0, native_FFI_calls=0)
+    journal = cache_before = None
+    metrics = dict(evaluation_attempts=0, evaluations_returned=0, local_evaluations_in_returned_outputs=0,
+                   oracle_groups_attempted=0, oracle_groups_completed=0,
+                   probability_evaluations_in_completed_groups=0, native_FFI_calls=0)
     observed = dict(vertices=0, edges=0, low_temperature_pairs=0, hard_top1_pairs=0, edit_probes=0)
     orders, maximum_error, maximum_drift, maximum_edge = {}, F(0), F(0), F(0)
     try:
@@ -118,10 +119,12 @@ def qualify(output, source_commit):
             metrics["evaluation_attempts"] += 1
             result = router.evaluate(versions[label], state)
             metrics["evaluations_returned"] += 1
-            metrics["local_integer_evaluations"] += result.local_integer_evaluations
+            metrics["local_evaluations_in_returned_outputs"] += result.local_integer_evaluations
             journal.append("evaluation_returned", dict(label=label, tag=tag, result=result))
-            metrics["independent_probability_evaluations"] += 4
+            metrics["oracle_groups_attempted"] += 1
             independent = oracle.inspect(versions[label], state, result, router.EPSILON)
+            metrics["oracle_groups_completed"] += 1
+            metrics["probability_evaluations_in_completed_groups"] += 4
             journal.append("evaluation_checked", dict(label=label, tag=tag, independent=independent))
             maximum_error = max(maximum_error, independent["physical_error_upper"])
             for p in result.probabilities:
@@ -205,8 +208,11 @@ def qualify(output, source_commit):
             h = F(1, 2**exponent)
             pair = tuple(((router.Q//2, int((F(1, 2)+sign*h)*router.Q)), (0, router.Q//2),
                           (router.Q, router.Q//2), (router.Q//2, router.Q//2)) for sign in (-1, 1))
-            metrics["independent_probability_evaluations"] += 2
+            journal.append("counterexample_request", dict(exponent=exponent, states=pair))
+            metrics["oracle_groups_attempted"] += 1
             pminus, pplus = (oracle.probability(low_temperature.rows[0], state) for state in pair)
+            metrics["oracle_groups_completed"] += 1
+            metrics["probability_evaluations_in_completed_groups"] += 2
             lower_gain = F(db, router.Q)*(pplus.lower-pminus.upper)/(2*h)
             journal.append("low_temperature_expansion", dict(exponent=exponent, states=pair,
                 probabilities=(pminus, pplus), ideal_gain_lower=lower_gain))
@@ -247,6 +253,12 @@ def qualify(output, source_commit):
         return plain(report)
     except BaseException as error:
         failure = dict(passed=False, exception=exception_record(error), observed=observed, metrics=metrics,
+                       uncompleted_internal_evaluations=dict(
+                           local=None if metrics["evaluation_attempts"] != metrics["evaluations_returned"] else 0,
+                           oracle_probability=None if metrics["oracle_groups_attempted"] != metrics["oracle_groups_completed"] else 0),
+                       cache_before=cache_before, cache_after=dict(taylor=router.exp_bounds.cache_info()._asdict(),
+                           alternating=oracle.negative_exponential.cache_info()._asdict()),
+                       cache_failure_scope="Misses can include failed computations; completed internal calls are not inferred.",
                        retention_errors=[], wall_ns=time.perf_counter_ns()-started,
                        process_cpu_ns=time.process_time_ns()-cpu)
         if journal is not None:
