@@ -14,6 +14,42 @@ use super::timeout_at;
 use tokio_util::sync::CancellationToken;
 
 impl NativeDurableTerminalLearningV1 {
+    /// Read the ledger-local event digest of a saved, witnessed historical Outcome.
+    ///
+    /// The original physical request, Decision and signed Outcome must still match.
+    /// Returns None when a saved response or either historical receipt is absent.
+    /// An append ahead of the witness is an error. Use saved_history_pair to
+    /// inspect the original receipt states. This reference carries no rating,
+    /// proof of capture admission, disclosure permission or current authority.
+    pub async fn saved_outcome_event_digest(
+        &self,
+        control: &DurableInferenceControl,
+        request_id: &str,
+        cancellation: &CancellationToken,
+    ) -> Result<Option<Digest32>> {
+        let Some(pair) = self
+            .saved_history_pair(control, request_id, cancellation)
+            .await?
+        else {
+            return Ok(None);
+        };
+        let [
+            Recovery::HistoricalAppend(decision),
+            Recovery::HistoricalAppend(outcome),
+        ] = pair
+        else {
+            return Err("unexpected saved history pair".into());
+        };
+        // The pair already proves a single witness frontier and strict event order.
+        // The ledger acknowledges an append exactly when its sequence is covered.
+        if decision.state != outcome.state
+            || outcome.append.sequence.get() > outcome.witness.anchor.sequence
+        {
+            return Err("saved Outcome is not witness-acknowledged".into());
+        }
+        Ok(Some(outcome.append.event_digest))
+    }
+
     /// Read the original Decision followed by the signed Outcome of one physical request.
     /// Returns None if the local attempt, saved response or either receipt is absent.
     /// Preserves each original witness status. These records grant no current access

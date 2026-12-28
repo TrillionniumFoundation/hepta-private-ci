@@ -233,6 +233,16 @@ async fn run_fixture(next: Continuation) -> TestResult<()> {
     if !matches!(next, Continuation::Timeout) {
         // Only this synthetic, local qualification carries a prior event reference.
         // A censored observation is neither a reward nor permission for the next turn.
+        let reference = recovered
+            .saved_outcome_event_digest(&control, &first_id, &CancellationToken::new())
+            .await?
+            .ok_or("missing witnessed Outcome reference")?;
+        let prompt = format!(
+            "Return the qualification response. Prior local observation {reference} was censored."
+        );
+        assert!(capture_bytes()? == unchanged);
+        assert_eq!(observer.calls.load(Ordering::SeqCst), 1);
+        // Retain the full receipt as an independent test oracle for the new projection.
         let Some(
             [
                 SharedTerminalRuntimeRecoveryV1::HistoricalAppend(_),
@@ -246,10 +256,7 @@ async fn run_fixture(next: Continuation) -> TestResult<()> {
         };
         assert_eq!(origin, receipt);
         assert_eq!(origin.append.chain_digest, before[1].chain_digest);
-        let prompt = format!(
-            "Return the qualification response. Prior local observation {} was censored.",
-            origin.append.event_digest
-        );
+        assert_eq!(reference, origin.append.event_digest);
         let second = response::mount_response(&server, "durable-next").await;
         let (id, answer, mode) = if matches!(next, Continuation::Plain) {
             // Same ordinary driver entry as SelectedInput::submit. No Intelligence
@@ -396,6 +403,16 @@ async fn run_fixture(next: Continuation) -> TestResult<()> {
         let reopened = DurableInferenceControl::open(&journal, 8)?;
         assert_eq!(reopened.native_record(&id), Some(&stored));
         assert_eq!(reopened.native_capture_record(&first_id)?, Some(&saved));
+        // Read the original reference even after another admitted run has
+        // advanced the ledger frontier in the captured branch.
+        let stable = capture_bytes()?;
+        assert_eq!(
+            recovered
+                .saved_outcome_event_digest(&reopened, &first_id, &CancellationToken::new())
+                .await?,
+            Some(reference)
+        );
+        assert!(capture_bytes()? == stable);
         assert!(std::fs::read(&journal)? == bytes);
         assert_eq!(first.requests().len(), 1);
         assert_eq!(second.requests().len(), 1);
@@ -415,6 +432,9 @@ async fn run_fixture(next: Continuation) -> TestResult<()> {
                 .filter(|r| r.url.path().ends_with("/responses"))
                 .count(),
             2
+        );
+        eprintln!(
+            "B04_OUTCOME_REFERENCE next={mode} witnessed=true reopened=true files_unchanged=true"
         );
         eprintln!(
             "B04_OBSERVER_HANDOFF next={mode} physical=2 previous=censored reference_in_user_input=true journal_reopened=true"
@@ -471,6 +491,12 @@ async fn run_fixture(next: Continuation) -> TestResult<()> {
             .await?
             .is_none()
     );
+    assert!(
+        learning
+            .saved_outcome_event_digest(&control, &second_id, &CancellationToken::new())
+            .await?
+            .is_none()
+    );
     assert_eq!(endpoint.queries.load(Ordering::SeqCst), 0);
     assert_eq!(control.native_capture_record(&second_id)?, Some(&pending));
     assert_eq!(endpoint.submits.load(Ordering::SeqCst), 1);
@@ -521,7 +547,14 @@ async fn run_fixture(next: Continuation) -> TestResult<()> {
             .await?
             .is_none()
     );
+    assert!(
+        learning
+            .saved_outcome_event_digest(&control, &second_id, &CancellationToken::new())
+            .await?
+            .is_none()
+    );
     assert_eq!(control.native_capture_record(&second_id)?, Some(&after));
+    eprintln!("B04_OUTCOME_REFERENCE pending=absent signed_without_append=absent");
     eprintln!("B04_SAVED_HISTORY pending_read=absent signed_without_append=absent");
     assert_eq!(endpoint.submits.load(Ordering::SeqCst), 0);
     assert_eq!(endpoint.queries.load(Ordering::SeqCst), 1);
