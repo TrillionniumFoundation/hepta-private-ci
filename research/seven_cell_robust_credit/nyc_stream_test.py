@@ -95,8 +95,8 @@ def run(ab,native,path,library,signature):
             reads+=len(actual["trace"])
     sizes=[x for row in records.values() for x in row]
     return dict(credit=grid,rejected=rejected,tests=len(tests),synthetic=digest(tests),table=records,
-                candidates=sum(sizes),max_kept=max(sizes),pairs=len(sizes)*462**2,
-                visited=sum(sizes)*462,reads=reads)
+                blocks=len(sizes),max_visits=max(sizes),pairs=len(sizes)*462**2,
+                visited=sum(sizes),reads=reads)
 
 
 if __name__=="__main__":

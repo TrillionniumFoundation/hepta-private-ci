@@ -12,10 +12,11 @@ from lineage_source import check,wire
 ORDER=("ENR","ERN","NER","NRE","REN","RNE")
 
 
-def timed(mode,params):
+def timed(mode,params,stream=False):
+    worker="nyc_stream_worker.py" if stream else "nyc_worker.py"
     with TemporaryFile() as out,TemporaryFile() as err:
         start=perf_counter_ns()
-        with subprocess.Popen([sys.executable,"-B","nyc_worker.py",mode,*params],
+        with subprocess.Popen([sys.executable,"-B",worker,mode,*params],
                               stdout=out,stderr=err,stdin=subprocess.DEVNULL) as p:
             pid,status,u=os.wait4(p.pid,0)
             wall=perf_counter_ns()-start
@@ -32,7 +33,7 @@ def timed(mode,params):
     return x,meter
 
 
-def run(params,order_set=ORDER):
+def run(params,order_set=ORDER,stream=False):
     env=os.environ
     for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS"):
         check(env[k]=="1")
@@ -43,11 +44,12 @@ def run(params,order_set=ORDER):
     runs=[]
     for order in (*order_set,*reversed(order_set)):
         for kind in order:
-            result,timing=timed(kind,params)
+            result,timing=timed(kind,params,stream)
             check(result==meta.setdefault(kind,result))
             runs.append([kind,timing])
     return dict(cpu=cpu,results=meta,runs=runs)
 
 
 if __name__=="__main__":
-    sys.stdout.buffer.write(wire(run(sys.argv[1:])))
+    stream=sys.argv[1:2]==["--stream"]
+    sys.stdout.buffer.write(wire(run(sys.argv[2 if stream else 1:],stream=stream)))

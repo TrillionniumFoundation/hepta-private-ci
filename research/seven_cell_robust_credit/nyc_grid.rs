@@ -77,36 +77,118 @@ fn dist(i: usize, j: usize) -> u64 {
     total
 }
 
-fn choices(t: &[u64; N], loss: Loss, reset: bool) -> Option<([usize; N], usize, usize)> {
-    let anchor = (0..N).min_by_key(|&i| t[i])?;
-    let mut shortlist = [0; N];
-    let mut n = 0;
-    for i in 0..N {
-        let delta = t[i] - t[anchor];
-        let bound = refund(&W[anchor], &W[i]);
-        if delta < bound || (delta == bound && i <= anchor) {
-            shortlist[n] = i;
-            n += 1;
-        }
+const STEP: [usize; K] = [1, 7, 49, 343, 2401, 0];
+const VOLUME: [usize; 7] = [1, 6, 21, 56, 126, 252, 462];
+
+const fn code(w: &[u64; K]) -> usize {
+    let mut i = 0;
+    let mut key = 0;
+    while i < K - 1 {
+        key += w[i] as usize * STEP[i];
+        i += 1;
     }
-    let mut result = [PARENT; N];
-    for (v, answer) in result.iter_mut().enumerate() {
-        if reset && v != BASE {
+    key
+}
+
+struct Lookup {
+    index: [u16; 16807],
+    rest: [[u16; N]; 7],
+}
+
+const fn build() -> Lookup {
+    let mut index = [u16::MAX; 16807];
+    let mut rest = [[0; N]; 7];
+    let mut size = [0; 7];
+    let mut j = 0;
+    while j < N {
+        let key = code(&W[j]);
+        assert!(index[key] == u16::MAX);
+        index[key] = j as u16;
+        let mut r = 6 - W[j][K - 1] as usize;
+        while r <= 6 {
+            rest[r][size[r]] = key as u16;
+            size[r] += 1;
+            r += 1;
+        }
+        j += 1;
+    }
+    let mut r = 0;
+    while r <= 6 {
+        assert!(size[r] == VOLUME[r]);
+        r += 1;
+    }
+    Lookup { index, rest }
+}
+
+static TABLE: Lookup = build();
+
+// A global minimizer must beat each one-unit transfer. For every donor,
+// find the minimum coordinate forced by the individual and summed bounds.
+fn region(q: &[i64; N], j: usize) -> Option<(usize, usize)> {
+    let mut remaining = K;
+    let mut offset = 0;
+    let key = code(&W[j]);
+    let den = 2 * S2 as i64;
+    for donor in 0..K {
+        if W[j][donor] == 0 {
             continue;
         }
-        let mut best = u64::MAX;
-        for &i in &shortlist[..n] {
-            let val = loss(t[i], 0, dist(v, i));
-            if val == u64::MAX {
+        let mut sum = 6;
+        let mut low = 0;
+        for receiver in 0..K {
+            if donor == receiver {
+                continue;
+            }
+            let other = TABLE.index[key - STEP[donor] + STEP[receiver]] as usize;
+            let strict = i64::from(other < j);
+            let c = (q[j] - q[other] + strict + den - 1).div_euclid(den);
+            low = low.max(c);
+            sum += c;
+        }
+        low = low.max((sum + 5).div_euclid(6));
+        remaining = remaining.checked_sub(low as usize)?;
+        offset += low as usize * STEP[donor];
+    }
+    Some((offset, remaining))
+}
+
+fn choices(t: &[u64; N], loss: Loss, reset: bool) -> Option<([usize; N], usize, usize)> {
+    let anchor = (0..N).min_by_key(|&i| t[i])?;
+    let q = std::array::from_fn(|j| t[j] as i64 + norm(&W[j]) * S2 as i64);
+    let mut best = [u64::MAX; N];
+    let mut result = [PARENT; N];
+    let mut visits = 0;
+    for j in 0..N {
+        let delta = t[j] - t[anchor];
+        let limit = refund(&W[anchor], &W[j]);
+        if delta > limit || (delta == limit && j > anchor) {
+            continue;
+        }
+        let mut price = |v: usize| -> Option<()> {
+            let value = loss(t[j], 0, dist(v, j));
+            if value == u64::MAX {
                 return None;
             }
-            if val < best {
-                best = val;
-                *answer = i;
+            visits += 1;
+            if value < best[v] {
+                best[v] = value;
+                result[v] = j;
+            }
+            Some(())
+        };
+        if reset {
+            price(BASE)?;
+        } else if let Some((offset, r)) = region(&q, j) {
+            for &extra in &TABLE.rest[r][..VOLUME[r]] {
+                let v = TABLE.index[offset + extra as usize] as usize;
+                price(v)?;
             }
         }
     }
-    Some((result, n, anchor))
+    if best[BASE] == u64::MAX || (!reset && best.contains(&u64::MAX)) {
+        return None;
+    }
+    Some((result, visits, anchor))
 }
 
 fn run(raw: &[[u64; M]; 10], loss: Loss, reset: bool) -> Option<[u64; LEN]> {
@@ -176,4 +258,57 @@ pub unsafe extern "C" fn nyc_grid(
     };
     unsafe { output.write(result) };
     1
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    extern "C" fn penalty(a: u64, b: u64, d: u64) -> u64 {
+        a - b + S2 * d
+    }
+
+    fn exact(t: &[u64; N]) -> [usize; N] {
+        std::array::from_fn(|v| (0..N).min_by_key(|&j| t[j] + dist(v, j) * S2).unwrap())
+    }
+
+    #[test]
+    fn strict_tie_on_the_refund_boundary() {
+        for (a, b) in [(0, PARENT), (PARENT, 0)] {
+            for offset in [0, 1, 2] {
+                let mut t = [100 * S2; N];
+                t[a] = 0;
+                t[b] = 72 * S2 + offset - 1;
+                let (chosen, _, _) = choices(&t, penalty, false).unwrap();
+                assert_eq!(chosen, exact(&t));
+                assert_eq!(chosen[b], [b, a.min(b), a][offset as usize]);
+            }
+        }
+    }
+
+    #[test]
+    fn arbitrary_integer_scores() {
+        let mut seed = 71_u64;
+        for k in 0..128 {
+            let scores = std::array::from_fn(|_| {
+                seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+                let v = seed >> 16;
+                match k % 4 {
+                    0 => v % (90 * S2),
+                    1 => (v % 19) * 2 * S2,
+                    2 => v % 2,
+                    _ => v % (36 * 288 * S2),
+                }
+            });
+            let (chosen, _, _) = choices(&scores, penalty, false).unwrap();
+            assert_eq!(chosen, exact(&scores));
+        }
+    }
+
+    #[test]
+    fn flat_scores_visit_only_the_diagonal() {
+        let (chosen, visits, _) = choices(&[0; N], penalty, false).unwrap();
+        assert_eq!(chosen, std::array::from_fn(|i| i));
+        assert_eq!(visits, N);
+    }
 }
