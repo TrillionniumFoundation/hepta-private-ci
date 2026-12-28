@@ -64,13 +64,13 @@ impl AutomationStore {
         let mut after_attempt = 0_i64;
         loop {
             let rows = sqlx::query(&query)
-            .bind(self.taskflow_owner_agent_id().as_str())
-            .bind(run_id)
-            .bind(&after_step)
-            .bind(after_attempt)
-            .fetch_all(&mut **transaction)
-            .await
-            .map_err(|_| TaskFlowError::Unavailable)?;
+                .bind(self.taskflow_owner_agent_id().as_str())
+                .bind(run_id)
+                .bind(&after_step)
+                .bind(after_attempt)
+                .fetch_all(&mut **transaction)
+                .await
+                .map_err(|_| TaskFlowError::Unavailable)?;
             if rows.is_empty() {
                 return Ok(false);
             }

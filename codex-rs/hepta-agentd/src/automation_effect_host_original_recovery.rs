@@ -7,7 +7,12 @@ impl AgentdAutomationEffectHost {
         pending: &AuthorizedEffectPending,
         before_lookup: &(dyn Fn() -> Result<(), AgentdError> + Sync),
     ) -> Option<crate::AutomationEffectChainObservation> {
-        self.observe_chain_with_wire_at_boundary(pending, pending.wire_payload.as_deref(), before_lookup).await
+        self.observe_chain_with_wire_at_boundary(
+            pending,
+            pending.wire_payload.as_deref(),
+            before_lookup,
+        )
+        .await
     }
 
     pub(super) async fn observe_chain_with_wire_at_boundary(
@@ -16,14 +21,17 @@ impl AgentdAutomationEffectHost {
         wire_payload: Option<&[u8]>,
         before_lookup: &(dyn Fn() -> Result<(), AgentdError> + Sync),
     ) -> Option<crate::AutomationEffectChainObservation> {
-        let EffectProvider::Adapter(adapter @ AgentdProviderEffectAdapter::Pon(_)) = &self.adapter else {
+        let EffectProvider::Adapter(adapter @ AgentdProviderEffectAdapter::Pon(_)) = &self.adapter
+        else {
             return None;
         };
         before_lookup().ok()?;
         let intent = self.provider_intent(pending).ok()?;
-        let observation = adapter.current_chain_observation_at_contact(
-            &intent, wire_payload, before_lookup,
-        ).await.ok().flatten();
+        let observation = adapter
+            .current_chain_observation_at_contact(&intent, wire_payload, before_lookup)
+            .await
+            .ok()
+            .flatten();
         before_lookup().ok()?;
         observation
     }
@@ -51,7 +59,10 @@ impl AgentdAutomationEffectHost {
             } else {
                 None
             };
-            return Ok(AgentdAutomationEffectReconcileOutcome::observed(Box::new(receipt), chain));
+            return Ok(AgentdAutomationEffectReconcileOutcome::observed(
+                Box::new(receipt),
+                chain,
+            ));
         }
         if store
             .read_settled_authorized_taskflow_effect_absence(run_id, step_id, attempt)
@@ -113,7 +124,9 @@ impl AgentdAutomationEffectHost {
                     } else {
                         None
                     };
-                    return Ok(AgentdAutomationEffectReconcileOutcome::observed(receipt, chain));
+                    return Ok(AgentdAutomationEffectReconcileOutcome::observed(
+                        receipt, chain,
+                    ));
                 }
                 AuthorizedEffectRecoveryResult::ProvenAbsent => {
                     return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
@@ -126,11 +139,17 @@ impl AgentdAutomationEffectHost {
         }
         let provider_intent = self.provider_intent(&pending)?;
         let EffectProvider::Adapter(adapter) = &self.adapter else {
-            return Err(AgentdError::Invalid("exact ordinary recovery requires its original provider adapter".into()));
+            return Err(AgentdError::Invalid(
+                "exact ordinary recovery requires its original provider adapter".into(),
+            ));
         };
-        let observation = adapter.lookup_for_reconciliation_at_contact(
-            &provider_intent, pending.wire_payload.as_deref(), before_lookup,
-        ).await?;
+        let observation = adapter
+            .lookup_for_reconciliation_at_contact(
+                &provider_intent,
+                pending.wire_payload.as_deref(),
+                before_lookup,
+            )
+            .await?;
         before_lookup()?;
         match observation {
             ProviderEffectLookup::Ack(ack) => {
@@ -160,7 +179,9 @@ impl AgentdAutomationEffectHost {
                         let chain = self
                             .observe_chain_at_boundary(&pending, before_lookup)
                             .await;
-                        Ok(AgentdAutomationEffectReconcileOutcome::observed(receipt, chain))
+                        Ok(AgentdAutomationEffectReconcileOutcome::observed(
+                            receipt, chain,
+                        ))
                     }
                     AuthorizedEffectRecoveryResult::ProvenAbsent => Err(AgentdError::Protocol(
                         "status lookup cannot manufacture provider absence".to_string(),
@@ -175,5 +196,4 @@ impl AgentdAutomationEffectHost {
             }
         }
     }
-
 }

@@ -1,9 +1,9 @@
 //! Ordinary effect composition. Public keys and signed feeds come from the
 //! operator; this host creates neither a root nor an external frontier.
-use super::*;
 use super::pon_adapter::PonLocalProviderEffectAdapter;
 use super::pon_config::verify_pinned_binary;
 use super::pon_observation::lower_hex_64;
+use super::*;
 use crate::pq_final_use::PqDispatchLease;
 use crate::pq_final_use::PqFinalUseConfig;
 use crate::pq_final_use::PqFinalUseGate;
@@ -285,7 +285,9 @@ impl PqEffectRuntime {
         authority: &FinalUseAuthority,
         path: &Path,
     ) -> Result<(), AgentdError> {
-        let _refresh = self.refresh.lock()
+        let _refresh = self
+            .refresh
+            .lock()
             .map_err(|_| invalid("revocation refresh lock poisoned"))?;
         self.gate.refresh(authority, path).map_err(invalid)
     }
@@ -306,9 +308,14 @@ impl PqEffectRuntime {
         path: &Path,
         grant: &SignedFinalUseGrant,
     ) -> Result<PqDispatchLease, AgentdError> {
-        let _refresh = self.refresh.lock()
+        let _refresh = self
+            .refresh
+            .lock()
             .map_err(|_| invalid("revocation refresh lock poisoned"))?;
-        let lease = self.gate.authenticate(authority, path, grant).map_err(invalid)?;
+        let lease = self
+            .gate
+            .authenticate(authority, path, grant)
+            .map_err(invalid)?;
         lease.check().map_err(invalid)?;
         Ok(lease)
     }
