@@ -1,0 +1,44 @@
+{
+  "schema": "pft.physical-path-floor.read-operation-errors.v1",
+  "affects": "observation/transport only; scientific jobs were not restarted",
+  "errors": [
+    {
+      "operation": "status",
+      "error": "Error: direct SSH original deadline expired; no automatic retry"
+    },
+    {
+      "operation": "controller_info",
+      "error": "Error: direct SSH original deadline expired; no automatic retry"
+    },
+    {
+      "operation": "pullback_json_info",
+      "error": "Error: direct SSH original deadline expired; no automatic retry"
+    },
+    {
+      "operation": "pullback_npz_info",
+      "error": "Error: direct SSH original deadline expired; no automatic retry"
+    },
+    {
+      "operation": "stdout_info",
+      "error": "Error: direct SSH original deadline expired; no automatic retry"
+    },
+    {
+      "operation": "exec_and_stderr",
+      "error": "Error: multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+    }
+  ],
+  "failed_read_durations_not_individually_recorded": true,
+  "recovery": {
+    "same_job_id": "1a296dc598b-d253-2424",
+    "state": "succeeded",
+    "exit_code": 0,
+    "terminal_publication_confirmed": true,
+    "new_scientific_jobs_for_recovery": 0
+  },
+  "local_archive_error": {
+    "stage": "local artifact materialization",
+    "error": "NameError: name 'null' is not defined in generated Python metadata-only assembly script",
+    "effects": "No remote call or scientific dispatch; verified local transport chunks preserved. Corrected Python null literal for archive copying only.",
+    "scientific_source_changes": 0
+  }
+}

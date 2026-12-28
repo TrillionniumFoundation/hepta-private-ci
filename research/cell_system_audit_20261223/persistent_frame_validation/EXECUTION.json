@@ -1,0 +1,152 @@
+[
+  {
+    "name": "baseline_expected_failure",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "hepta_cells.test_native_persistent_semantics"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "wall_ns": 96422683
+  },
+  {
+    "name": "patched_unittests",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "hepta_cells.test_native_persistent_semantics",
+      "hepta_cells.test_native_persistent_contract"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_ns": 103004791
+  },
+  {
+    "name": "native_qualification",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/workspace/scratch/fcf2ff80ef6d/cell-research/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_native.py",
+      "--build",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/new-build",
+      "--output",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/final-source-qualification/native"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_ns": 89896441
+  },
+  {
+    "name": "owner_live",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/workspace/scratch/fcf2ff80ef6d/cell-research/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "--phase",
+      "live",
+      "--build",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/new-build",
+      "--numeric-evidence",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/final-source-qualification/native",
+      "--evidence",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/final-source-qualification/owner"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_ns": 570877249
+  },
+  {
+    "name": "owner_cold",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/workspace/scratch/fcf2ff80ef6d/cell-research/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "--phase",
+      "cold",
+      "--build",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/new-build",
+      "--numeric-evidence",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/final-source-qualification/native",
+      "--evidence",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/final-source-qualification/owner"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_ns": 360167196
+  },
+  {
+    "name": "owner_pending-kill",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/workspace/scratch/fcf2ff80ef6d/cell-research/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "--phase",
+      "pending-kill",
+      "--build",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/new-build",
+      "--numeric-evidence",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/final-source-qualification/native",
+      "--evidence",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/final-source-qualification/owner"
+    ],
+    "exit_code": 79,
+    "expected_exit_code": 79,
+    "wall_ns": 282316021
+  },
+  {
+    "name": "owner_pending-cold",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/workspace/scratch/fcf2ff80ef6d/cell-research/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/verify_owner.py",
+      "--phase",
+      "pending-cold",
+      "--build",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/new-build",
+      "--numeric-evidence",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/final-source-qualification/native",
+      "--evidence",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/final-source-qualification/owner"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_ns": 247892766
+  },
+  {
+    "name": "independent_owner_check",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/workspace/scratch/fcf2ff80ef6d/cell-research/research/cell_biomimetic_20261221/continuation_v2/persistent_memory/check_owner_evidence.py",
+      "--evidence",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/final-source-qualification/owner",
+      "--output",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/final-source-qualification/INDEPENDENT_OWNER_CHECK.json"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_ns": 70469064
+  },
+  {
+    "name": "fault_owner",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/reproduce_fault_owner.py",
+      "--repository",
+      "/workspace/scratch/fcf2ff80ef6d/cell-research",
+      "--build",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/new-build",
+      "--output",
+      "/workspace/scratch/fcf2ff80ef6d/persistent-validation/final-source-qualification/fault_owner"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_ns": 340784548
+  }
+]

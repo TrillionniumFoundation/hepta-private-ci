@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.wsp.runtime-owner-join.root-static-review.v1",
+  "commit": "9b44effdde2fc586e5a385bd6a744210514f47da",
+  "sources": [
+    {
+      "path": "src/mcp/weight_gzip_tools.rs",
+      "blob": "a6e211eb31d573e77c1600609e966a555378163e",
+      "bytes": 10866,
+      "sha256": "596967f097070f8fdd271f8540f556ff83b7cc2f17e8bc10221a09de48577dc5"
+    },
+    {
+      "path": "src/mcp/weight_artifact_f64_gzip.rs",
+      "blob": "946e57b649ee478d0c3ed1fc288d3e9c52856cde",
+      "bytes": 34525,
+      "sha256": "dacb6b04e711c8363d8c76304f6256e0c47e8d9d46da9eb14ef93bd6fb4a0226"
+    }
+  ],
+  "verified_functions": [
+    "AcceptanceGate",
+    "implementation",
+    "owner_identity",
+    "restore_owned",
+    "check_gate",
+    "validate_owned",
+    "MCP Installation and route adapter"
+  ],
+  "findings": [
+    "Existing conditional inverse uses stable request key on rejected or unknown validation.",
+    "Current inverse publishes a restoration artifact; does not modify live incumbent pointer.",
+    "Eight implementation inputs in total, including Cargo.lock; owner changes require explicit version qualification.",
+    "SavedPolicyIdentity binds old 13452-state/33-world/14-native-call receipt; no current gate consumes new original46686 or NDU evidence."
+  ],
+  "new_execution": {
+    "model": 0,
+    "dp": 0,
+    "native": 0,
+    "tests": 0
+  },
+  "review_scope": "Functional correctness and integration, no active route edits."
+}

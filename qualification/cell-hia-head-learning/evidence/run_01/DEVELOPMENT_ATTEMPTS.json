@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.native-head-development-history.v1",
+  "records": [
+    {
+      "directory": "head-learning-development-001",
+      "training_status": "PASS_NATIVE_CANDIDATE_TRAINING",
+      "confirmation": {
+        "candidate_freeze_sha256": "7ef707e42d65a9a4010f0592795efdd048beadafd715dfc8f484afb7b5f3e4b5",
+        "cpu_seconds": 0.018665382000000008,
+        "development_only": true,
+        "error": "ValueError('matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 4 is different from 5)')",
+        "family": "constant_mode",
+        "learner_update_rule": "eea104621bafd294b399892f6a15b5e8774de8aa6020863415daf27d77efdaf3",
+        "phase": 150,
+        "protocol_sha256": "b974fa13e60029e147d03c8a51dee45ae2ae51aff8dbc6426eae926b6d540807",
+        "rows": 512,
+        "schema": "hepta.native-head-confirmation.v1",
+        "seed": 27011,
+        "source": {
+          "commit": "37dde668244fd43f5a34ca6395eaef9f371e2547",
+          "committed_inputs_required": false,
+          "files": {
+            "qualification/cell-complementarity/task.py": "aca58747e56616aec4a6642fa3b435c5868efadc4af0ceac5c8e446a311d142b",
+            "qualification/cell-hia-head-learning/PROTOCOL.json": "b974fa13e60029e147d03c8a51dee45ae2ae51aff8dbc6426eae926b6d540807",
+            "qualification/cell-hia-head-learning/README.md": "8e0e2107075b655ec02099406a21fad52bce02a9f8ebbd4daebeb6e963463fb2",
+            "qualification/cell-hia-head-learning/experiment.py": "6edad4ec2aba27a66c350eddb6facfe7c0bc154a0b1395bb869341a66e1a93c3",
+            "qualification/cell-hia-head-learning/native_update.py": "3b308d1c106c0e98c7483e6ab8df53e5a6f74a2f98b29702cdb51565f3344328",
+            "qualification/cell-hia-head-learning/run.py": "deb1db0cae245888a64f32d8e2cf4fe016dce808ff16ed3a91249d1a8dd47089"
+          }
+        },
+        "status": "FAILED",
+        "wall_seconds": 0.018664963001356227
+      },
+      "freeze_sha256": "7ef707e42d65a9a4010f0592795efdd048beadafd715dfc8f484afb7b5f3e4b5"
+    },
+    {
+      "directory": "head-learning-development-002",
+      "training_status": "PASS_NATIVE_CANDIDATE_TRAINING",
+      "confirmation": {
+        "arms": {
+          "float_original": {
+            "accuracy": 1.0,
+            "logloss": 0.009088719145647732
+          },
+          "float_quantized": {
+            "accuracy": 1.0,
+            "logloss": 0.009088719141816798
+          },
+          "native": {
+            "accuracy": 1.0,
+            "logloss": 0.009088717751504848
+          },
+          "parent": {
+            "accuracy": 0.490234375,
+            "logloss": 0.6931471805599453
+          }
+        },
+        "candidate_files_unchanged": true,
+        "candidate_freeze_sha256": "4c3a00ed58a4e15036874f800d4d0ec6c2853064e26b46f344536650e68de241",
+        "confirmation_array_digest": "c6a42c7ebb7d918e985595b7d6bc290fadc8f0df8afc78753443fffc9bb4512d",
+        "cpu_seconds": 0.04012828700000001,
+        "criteria": {
+          "accuracy_lower_bound": false,
+          "empirical_accuracy": true,
+          "float_original": true,
+          "float_quantized": true,
+          "paired_improvement": true
+        },
+        "development_only": true,
+        "export_max_logit_difference": 0.0,
+        "family": "constant_mode",
+        "float_comparisons": {
+          "float_original": {
+            "accuracy_difference": 0.0,
+            "decision_mismatches": 0,
+            "logloss_difference": -1.3941428844699288e-09,
+            "maximum_probability_difference": 2.4879696969293263e-08
+          },
+          "float_quantized": {
+            "accuracy_difference": 0.0,
+            "decision_mismatches": 0,
+            "logloss_difference": -1.3903119506358808e-09,
+            "maximum_probability_difference": 2.1999992938503965e-08
+          }
+        },
+        "learner_update_rule": "db601ab46dd5e0d6edbe1ad65054620f8c6148f408c2910385456b26a3d58000",
+        "native_accuracy_lower_bound": 0.9399798255425049,
+        "native_calls_in_confirmation": 0,
+        "paired_gap": 0.509765625,
+        "paired_lower_bound": 0.3897252760850099,
+        "paired_radius": 0.12004034891499009,
+        "phase": 150,
+        "protocol_sha256": "b974fa13e60029e147d03c8a51dee45ae2ae51aff8dbc6426eae926b6d540807",
+        "raw_sha256": "2a9a9bd86477dbcf7eafcc134dfbb41baa8c986ee2dcb2b7b130d80e3f193429",
+        "restored_native_candidate": true,
+        "rows": 512,
+        "schema": "hepta.native-head-confirmation.v1",
+        "scope": "independent synthetic goal panel; candidate parameters learned natively, inference remains hosted",
+        "seed": 27011,
+        "source": {
+          "commit": "37dde668244fd43f5a34ca6395eaef9f371e2547",
+          "committed_inputs_required": false,
+          "files": {
+            "qualification/cell-complementarity/task.py": "aca58747e56616aec4a6642fa3b435c5868efadc4af0ceac5c8e446a311d142b",
+            "qualification/cell-hia-head-learning/PROTOCOL.json": "b974fa13e60029e147d03c8a51dee45ae2ae51aff8dbc6426eae926b6d540807",
+            "qualification/cell-hia-head-learning/README.md": "ada2f10a5d27c9328d6418edb4614afb0afcd5c7b7e1716480c5a6c6db725e0c",
+            "qualification/cell-hia-head-learning/experiment.py": "1a3bf447bba42384ff456e03427deeaa76244994a510fd2931a4e36c2efed400",
+            "qualification/cell-hia-head-learning/native_update.py": "3b308d1c106c0e98c7483e6ab8df53e5a6f74a2f98b29702cdb51565f3344328",
+            "qualification/cell-hia-head-learning/run.py": "deb1db0cae245888a64f32d8e2cf4fe016dce808ff16ed3a91249d1a8dd47089"
+          }
+        },
+        "status": "FAIL_FROZEN_LEARNING_CRITERIA",
+        "wall_seconds": 0.09019034700031625
+      },
+      "freeze_sha256": "4c3a00ed58a4e15036874f800d4d0ec6c2853064e26b46f344536650e68de241"
+    }
+  ],
+  "phase_151_generated": false,
+  "notes": [
+    "001 retained a host export-shape failure before all evaluation metrics; fixed four feature columns plus explicit bias.",
+    "002 preserved failed confidence gate: 512-row development panel has insufficient Hoeffding accuracy lower bound for the formal 0.95 threshold. No protocol thresholds or learner hyperparameters were changed."
+  ]
+}

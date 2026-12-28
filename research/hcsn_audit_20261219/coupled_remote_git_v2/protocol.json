@@ -1,0 +1,107 @@
+{
+  "schema": "hcsn.coupled.remote-reproduction-refinement.v1",
+  "scope": "Independent cross-host numerical reproduction of the known negative-case N128 values, followed only by predetermined N256 and N512 refinement; original offline run remains separate.",
+  "source_commit": "3a507c58e802a2968fdd10a2e0c5a358bb47c11a",
+  "original_source_manifest_sha256": "e7f7c4b6846d25a5edfe4c9271636837af7a53e92617c72ff78f75c5891e3019",
+  "parameters": {
+    "name": "negative_flux_feedback",
+    "x0": 0.35,
+    "xr": 0.5,
+    "sigma": 0.5,
+    "delay": 0.29,
+    "horizon": 1.2,
+    "drift": 0.04,
+    "target_speed": -0.08,
+    "speed_limit": 0.3,
+    "b0": -0.05,
+    "boundary_weight": 0.15,
+    "flux_weight": -0.2,
+    "boundary_scale": 0.7
+  },
+  "grids": [
+    128,
+    256,
+    512
+  ],
+  "gauss_order": 24,
+  "independent_rule_order": 48,
+  "interior_cell_fractions": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "density_queries": "linspace(0,2.4,33) union [-.03,-.001] union xr+[-.01,-.001,0,.001,.01], in the exact terminal boundary frame",
+  "stability_domain": {
+    "maximum_absolute_rate": 4,
+    "maximum_absolute_rate_integral": 6,
+    "rate_lower": -0.01,
+    "weight_search": [
+      0.5,
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "target_block_contraction": 0.75
+  },
+  "acceptance": {
+    "last_error_order_minimum": 1.7,
+    "error_order_channels": [
+      "flux_sup_sample",
+      "boundary_sup_sample",
+      "density_sup_queries"
+    ],
+    "node_equation_residual_absolute": 2e-11,
+    "gauss_rule_difference_absolute": 2e-9,
+    "negative_flux_tolerance": 1e-12
+  },
+  "required_environment": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "machine": "x86_64"
+  },
+  "reproduction": {
+    "grid": 128,
+    "expected_scalars": {
+      "flux_sup_sample": 0.0049970740233355425,
+      "boundary_sup_sample": 1.1689377179407989e-7,
+      "density_sup_queries": 0.0000012791283722224378,
+      "minimum_flux": 0,
+      "minimum_density_queries": 3.3557544441842335e-7,
+      "mass_balance_defect": -4.32983542797416e-7,
+      "active_mass_error": -2.656582431814769e-7,
+      "refractory_mass_error": -1.6732529956042796e-7
+    },
+    "absolute_tolerance": 2e-10,
+    "relative_tolerance": 0.00001,
+    "source": "OFFLINE_OBSERVATION.json scalar tool-output transcription",
+    "not_an_original_array_comparison": true,
+    "stop_if_scalar_agreement_fails": true,
+    "never_replace_original_gate": true
+  },
+  "execution_limits": {
+    "wall_seconds": 600,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "minimum_free_bytes": 16777216
+  },
+  "comparison": "Report 128-to-256 and 256-to-512; keep the original final-pair gate at 1.7. N128 is a declared new reproduction because original arrays are inaccessible. No additional grids or parameter selection.",
+  "limits": [
+    "No NPZ arrays or raw-review file were reconstructed from these scalar observations.",
+    "The original failed qualification remains failed.",
+    "An O(h^2) upper bound does not imply every two-grid empirical order meets 1.7.",
+    "The mathematical regularity/feedback theorem is conditional and unchanged.",
+    "No already-passed positive case is rerun.",
+    "Original scientific modules and old global PROTOCOL remain byte-identical.",
+    "Every new array, scalar gate failure, solver flag, negative density and mass deficit is retained."
+  ]
+}

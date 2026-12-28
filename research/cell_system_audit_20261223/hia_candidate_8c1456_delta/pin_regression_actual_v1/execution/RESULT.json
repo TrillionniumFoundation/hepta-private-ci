@@ -1,0 +1,89 @@
+{
+  "actual_runs": [
+    {
+      "actual_statuses": {
+        "test_complete_postflight_rejects_content_replacement_metadata_and_population_changes": "ok",
+        "test_duplicate_json_and_nonfinite_json_are_rejected": "ok",
+        "test_encoder_and_exact_minilm_assets_cannot_mint_generation_identity": "ok",
+        "test_exact_selection_and_whole_manifest_are_retained": "ok",
+        "test_missing_manifest_and_missing_model_assets_fail_before_engine_load": "ok",
+        "test_physical_input_pins_reject_changes_and_aliases_but_allow_own_read": "ok",
+        "test_profile_types_and_asset_inventory_are_exact": "ok",
+        "test_provider_model_revision_and_counting_profile_are_not_aliases": "ok",
+        "test_rust_producer_pin_matches_complete_repository_source": "FAIL"
+      },
+      "argv": [
+        "/usr/bin/python3.14",
+        "-I",
+        "-B",
+        "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/regression-once-v1/before-fixture/scripts/test_generation_tokenizer_manifest.py",
+        "-v"
+      ],
+      "elapsed_ns": 65698374,
+      "finished_monotonic_ns": 2330609161559828,
+      "returncode": 1,
+      "role": "before",
+      "started_monotonic_ns": 2330609095861454,
+      "stderr": {
+        "bytes": 2629,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/regression-once-v1/before/stderr.log",
+        "sha256": "826d0fbac662055f6c455eaabe6e7cd338b9c11aa9261691e391bb5240eded1d"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/regression-once-v1/before/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "actual_statuses": {
+        "test_complete_postflight_rejects_content_replacement_metadata_and_population_changes": "ok",
+        "test_duplicate_json_and_nonfinite_json_are_rejected": "ok",
+        "test_encoder_and_exact_minilm_assets_cannot_mint_generation_identity": "ok",
+        "test_exact_selection_and_whole_manifest_are_retained": "ok",
+        "test_missing_manifest_and_missing_model_assets_fail_before_engine_load": "ok",
+        "test_physical_input_pins_reject_changes_and_aliases_but_allow_own_read": "ok",
+        "test_profile_types_and_asset_inventory_are_exact": "ok",
+        "test_provider_model_revision_and_counting_profile_are_not_aliases": "ok",
+        "test_rust_producer_pin_matches_complete_repository_source": "ok"
+      },
+      "argv": [
+        "/usr/bin/python3.14",
+        "-I",
+        "-B",
+        "/home/alex/work/cell-fcf2-hia-tokenizer-repair-8c14-20261224-v1/scripts/test_generation_tokenizer_manifest.py",
+        "-v"
+      ],
+      "elapsed_ns": 48354442,
+      "finished_monotonic_ns": 2330609211832820,
+      "returncode": 0,
+      "role": "after",
+      "started_monotonic_ns": 2330609163478378,
+      "stderr": {
+        "bytes": 1615,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/regression-once-v1/after/stderr.log",
+        "sha256": "8cc60485c9b15e79527e6c6628932555a7a8a8fc6427e00636ae066837626715"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/regression-once-v1/after/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "after": "9 PASS",
+  "automatic_retry": false,
+  "base": "8c1456bad6b6169c68591fece26f2da111d82b06",
+  "before": "8 PASS and the one original independent pin FAIL; not a baseline suite PASS",
+  "cargo_builds": 0,
+  "distinct_test_names": 9,
+  "elapsed_ns_to_result": 134138284,
+  "final_receipt_tail_additional": true,
+  "model_calls": 0,
+  "prepared_sha256": "266368c7ae465e43b34b4d2e9f90b9f71cfa3d0bbbd40561a87f5be7298e50f9",
+  "rust_tests": 0,
+  "schema": "hepta.tokenizer-pin-regression-before-after.v1",
+  "status": "PASS",
+  "tests_invoked": 18,
+  "tokenizer_engine_calls": 0
+}

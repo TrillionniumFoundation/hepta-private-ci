@@ -2,8 +2,10 @@
 
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
+use std::io::Write;
+use std::os::unix::ffi::OsStrExt;
+use std::os::unix::fs::OpenOptionsExt;
 use std::os::unix::fs::PermissionsExt;
-use std::path::Path;
 use std::path::PathBuf;
 use std::process::Stdio;
 use std::time::Duration;
@@ -29,16 +31,30 @@ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
 #[tokio::test]
 async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Result<()> {
     // Bazel's scratch ancestors are not necessarily trusted by the issuer.
-    // Use the system sticky directory by default, or the same explicit private
-    // test location as the native capture fixtures. Both use the real checks.
-    let fixture_root = std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR");
-    let directory = tempfile::tempdir_in(
-        fixture_root
-            .as_deref()
-            .map_or_else(|| Path::new("/tmp"), Path::new),
-    )?;
+    // An explicit private disk root retains the same production ancestry checks.
+    let socket_tmp = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR")
+        .or_else(|| std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR"))
+        .or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"))
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("/tmp"));
+    if !socket_tmp.is_absolute() {
+        return Err("HEPTA_TEST_SOCKET_TMPDIR must be an absolute existing directory".into());
+    }
+    let socket_tmp = socket_tmp.canonicalize()?;
+    if !socket_tmp.is_dir() {
+        return Err("HEPTA_TEST_SOCKET_TMPDIR must be a directory".into());
+    }
+    let directory = tempfile::tempdir_in(socket_tmp)?;
     std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
     let socket = directory.path().join("process-bound.sock");
+    if socket.as_os_str().as_bytes().len() >= 104 {
+        return Err(format!(
+            "fixture socket exceeds portable Unix limit: {}",
+            socket.display()
+        )
+        .into());
+    }
+    std::os::unix::net::SocketAddr::from_pathname(&socket)?;
     let signer = SigningKey::from_bytes(&[45; 32]);
     let issuer = codex_utils_cargo_bin::cargo_bin("test_final_use_issuer")?;
     let mut peer = Command::new(&issuer)
@@ -68,7 +84,10 @@ async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Resu
     let executable = std::fs::read(peer_proc.join("exe"))?;
     let cgroup = std::fs::read(peer_proc.join("cgroup"))?;
     let boot_id = std::fs::read("/proc/sys/kernel/random/boot_id")?;
-    let authorizer = UnixFinalUseAuthorizer::from_config(FinalUseAuthorizerConfig {
+    // This test owns the child it just started. Its expected identity is
+    // provisioned into protected configuration before the production connect;
+    // production code never learns a pin from a connected, untrusted peer.
+    let config = FinalUseAuthorizerConfig {
         issuer_socket: socket,
         issuer_uid: rustix::process::geteuid().as_raw(),
         signer_id: "authority-owner".to_string(),
@@ -83,7 +102,16 @@ async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Resu
             cgroup_sha256: format!("{:x}", Sha256::digest(cgroup.trim_ascii_end())),
             boot_id_sha256: format!("{:x}", Sha256::digest(boot_id.trim_ascii_end())),
         }),
-    })?;
+    };
+    let config_path = directory.path().join("final-use-authorizer.json");
+    let mut config_file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&config_path)?;
+    config_file.write_all(&serde_json::to_vec(&config)?)?;
+    drop(config_file);
+    let authorizer = UnixFinalUseAuthorizer::open_production(&config_path)?;
     let server_signer = signer.clone();
     let server = tokio::spawn(async move {
         issuer_fixture::serve_connection(

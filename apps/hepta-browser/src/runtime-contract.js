@@ -166,6 +166,29 @@ export function admitNewOperation(state, input, now) {
   ) {
     throw new TypeError("stale page generation");
   }
+  // Semantic observations can advance without loading a different document.
+  // A new effect must name the observed snapshot instead of silently taking
+  // whichever digest happens to be current when the request is admitted.
+  if (
+    !bootstrapNavigation &&
+    (state.observationRevision ?? 0) > 0 &&
+    input.expectedDocumentDigest === undefined
+  ) {
+    throw new TypeError(
+      "expectedDocumentDigest is required for a semantic observation",
+    );
+  }
+  if (input.expectedDocumentDigest !== undefined) {
+    const expectedDocumentDigest = bootstrapNavigation
+      ? null
+      : state.documentDigest;
+    const suppliedDocumentDigest = input.expectedDocumentDigest === null
+      ? null
+      : digest(input.expectedDocumentDigest, "expectedDocumentDigest");
+    if (suppliedDocumentDigest !== expectedDocumentDigest) {
+      throw new TypeError("stale observed document digest");
+    }
+  }
   const destinationOrigin = canonicalOrigin(input.destinationOrigin);
   if (!state.allowedOrigins.has(destinationOrigin)) {
     throw new TypeError("destination origin is outside the profile grant");
@@ -231,6 +254,17 @@ export function admitNewOperation(state, input, now) {
 }
 
 export function reconciliationRequestDigest(state, input, stored) {
+  // Replay observes the retained operation, even after a newer observation.
+  // Legacy requests may omit this field; an explicit snapshot must always
+  // match the original stored digest, never the latest live profile digest.
+  if (input.expectedDocumentDigest !== undefined) {
+    const suppliedDocumentDigest = input.expectedDocumentDigest === null
+      ? null
+      : digest(input.expectedDocumentDigest, "expectedDocumentDigest");
+    if (suppliedDocumentDigest !== stored.documentDigest) {
+      throw new TypeError("replay changed the observed document digest");
+    }
+  }
   const typedAction = normalizeBrowserAction(input.typedAction);
   const candidate = Object.freeze({
     profileId: state.profileId,

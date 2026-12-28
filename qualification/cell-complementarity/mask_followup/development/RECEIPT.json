@@ -1,0 +1,51 @@
+{
+  "cpu_seconds": 23.291036799,
+  "development_only": true,
+  "fmt": {
+    "command": "/workspace/scratch/dbbcea0714cb/task-bin/just fmt",
+    "cwd": "codex-rs",
+    "exit_code": 0,
+    "observed_stdout": "No changed files need formatting. Use --all for a full repository check."
+  },
+  "full_raw_reports_verified": 8,
+  "heldout_development_rows_rechecked": 4096,
+  "reproduction": {
+    "constant_mode": {
+      "raw_candidate_weights_sha256": "2f809c1e9d36979790efad74682fb263f6a9bc28fb5f50c16291463fd9834c29",
+      "raw_original_pilot_weights_exact": true,
+      "raw_training_data_exact": true
+    },
+    "hidden_goal": {
+      "raw_candidate_weights_sha256": "787be1ac4be9a504483ead11d7ddeadcc621d7e7587e46a03f497645950cee2c",
+      "raw_original_pilot_weights_exact": true,
+      "raw_training_data_exact": true
+    },
+    "hidden_mode": {
+      "raw_candidate_weights_sha256": "e18569e7b758cd431d88e6e82f374df1b738d3066753f7e3afab5bd50c527aaf",
+      "raw_original_pilot_weights_exact": true,
+      "raw_training_data_exact": true
+    },
+    "observed_switch": {
+      "raw_candidate_weights_sha256": "b1ba22e55a421047c55fb853c9d145787ce364d0ef1170ed1a987e42e4786d2a",
+      "raw_original_pilot_weights_exact": true,
+      "raw_training_data_exact": true
+    }
+  },
+  "runtime": {
+    "blas_threads": 1,
+    "execution": "local CPU",
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "tests": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 HEPTA_CELL_SOURCE_ROOT=/workspace/scratch/dbbcea0714cb/cell-joint-source-b983/scripts python -B -m unittest discover -s qualification/cell-complementarity/mask_followup -p test_mask.py -v",
+    "count": 8,
+    "exit_code": 0,
+    "source_sha256": {
+      "intervention.py": "80ed2154d1629d0282152eb6f333455f83a07406b5ae95a8ed9c6a558774f92d",
+      "run_mask.py": "c20bbb01351fe4c52526b39d45c2039f31a471aacb7e17953b44f6c3ac814dda",
+      "test_mask.py": "6dfbe08c78eb94dbd5925b7eb54ea22166093502553c4c0e674d29bad2c3758e"
+    }
+  },
+  "wall_seconds": 27.908216640998944
+}

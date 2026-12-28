@@ -1,0 +1,21 @@
+{
+  "schema": "pft.two-token-protected-boundary.first-scientific-launch-intent.v1",
+  "source_commit": "fcf60065d9c931c8482c90c3bc28c62d630b9237",
+  "source_freeze_sha256": "9cab7d8be6994e7e42ba4175156661d513283d948beef529fbe920173159281d",
+  "argv": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "-X",
+    "pycache_prefix=/dev/null",
+    "-c",
+    "import hashlib,sys\nfrom pathlib import Path\npath=Path('/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/two_token_protected_boundary_bundle_v1/two_token_protected_boundary/deployment/supervise_two_token_protected_boundary.py')\nif not path.is_absolute() or any(p.is_symlink() for p in (path,*path.parents)): raise ValueError('absolute non-symlink wrapper required')\nraw=path.read_bytes()\nif hashlib.sha256(raw).hexdigest()!='189aec025cd4b597b7241418a1388c594968385bcf6c1fe0986c9e0cc6249936': raise ValueError('outer wrapper SHA differs before execution')\nsys.argv=[str(path),'--source-manifest-sha256','9cab7d8be6994e7e42ba4175156661d513283d948beef529fbe920173159281d']\nexec(compile(raw,str(path),'exec'),{'__name__':'__main__','__file__':str(path)})\n"
+  ],
+  "automatic_retry": false,
+  "monotonic_before_launch": 1285340.564734913,
+  "concurrent_physical_v7": {
+    "pid": 3907443,
+    "observed_returncode": null
+  },
+  "isolated_speed_benchmark": false
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.mem.direct-quarter.render-request.v1",
+  "status": "R0_SOURCE_REVIEW_PASSED_WAITING_ROOT_DISPATCH",
+  "source_manifest": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/candidate-v1/SOURCE_MANIFEST_V1.json",
+    "bytes": 4609,
+    "sha256": "25326d9b008939fc615848ed321fe169b742fe6d87c823da6bd82beda255c51e"
+  },
+  "root_review": "Root fully read23 sources/ABI/33+6/raw custody/build/checker and explicitly passed R0; this file does not issue execution GO.",
+  "metadata_observation": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/r1-preparation-v1/METADATA_RESULT.json",
+    "bytes": 3555,
+    "sha256": "ad0e9ef01885236ebcaae0fc4907d2db4e9ab7cda51c2f06f12f69c794c5fc31",
+    "job_id": "1a2a6e18e39-d253-19459",
+    "authoritative_exit": 0,
+    "source_count": 23,
+    "compiler_count": 254,
+    "actual_candidate_imports": 0
+  },
+  "exact_tools": {
+    "python": {
+      "path": "/usr/bin/python3.14",
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "device": 66306,
+      "inode": 17174579,
+      "mtime_ns": 1787222518000000000,
+      "ctime_ns": 1791090998714626300
+    },
+    "bootstrap": {
+      "path": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/B3.image.bin",
+      "bytes": 679927,
+      "sha256": "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a",
+      "device": 66306,
+      "inode": 39074719,
+      "mtime_ns": 1797817845170743800,
+      "ctime_ns": 1797817845170743800
+    },
+    "recovery": {
+      "path": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/RECOVERY_BUILD_RESULT.json",
+      "bytes": 130795,
+      "sha256": "785f230c6c259db086d93242549bb21e2658496413d4fd770e9995e80e6f1fda",
+      "device": 66306,
+      "inode": 39074720,
+      "mtime_ns": 1797817845179020500,
+      "ctime_ns": 1797817845179020500
+    }
+  },
+  "cache_admission": {
+    "existing_candidate_compiler_pycache_directories": [],
+    "private_prefix": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/r1-preparation-v1/render-empty-cache-prefix-v1",
+    "observed_absent": true,
+    "no_old_cache_delete": true,
+    "argv_required": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/r1-preparation-v1/render-empty-cache-prefix-v1"
+    ],
+    "scope": "Only new dedicated empty cache prefix may be used; it must remain absent before dispatch. -B alone is not the proof."
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/r1-preparation-v1/render-empty-cache-prefix-v1",
+      "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/candidate-v1/source/build_direct.py",
+      "--stage",
+      "render",
+      "--source-manifest",
+      "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/candidate-v1/SOURCE_MANIFEST_V1.json",
+      "--source-manifest-sha256",
+      "25326d9b008939fc615848ed321fe169b742fe6d87c823da6bd82beda255c51e",
+      "--compiler-root",
+      "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_source",
+      "--bootstrap",
+      "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/B3.image.bin",
+      "--recovery-receipt",
+      "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/RECOVERY_BUILD_RESULT.json",
+      "--output",
+      "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/render-once-v1"
+    ],
+    "cwd": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/r1-preparation-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "cell-fcf2-mem-direct-quarter-render-v1",
+    "timeout_seconds": 60,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "permitted_actions": [
+    "one fixed generator render",
+    "host assembly/type verification of that exact Core",
+    "write exact text/prepared/program/receipt",
+    "source/compiler identity guards"
+  ],
+  "forbidden_actions": [
+    "B3/compiler native entry",
+    "direct-quarter application f0",
+    "old MEM or trace calls",
+    "Rust/Cargo",
+    "formal data/model/training",
+    "automatic retry or source replacement"
+  ],
+  "expected_new_calls": {
+    "render": 1,
+    "host_assembly": 1,
+    "B3": 0,
+    "application": 0,
+    "old_MEM": 0,
+    "old_trace": 0,
+    "Reader": 0
+  },
+  "expected_outputs": [
+    "direct_quarter.hepta",
+    "prepared.hepta",
+    "program.json",
+    "BUILD_INPUT.json",
+    "BUILD_RESULT.json"
+  ],
+  "failure_policy": "Preserve the single failure and all originals; no automatic retry. Root inspects actual render before the new Colab build request is frozen."
+}

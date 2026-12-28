@@ -59,7 +59,14 @@ impl Endpoint {
             loop {
                 let (mut stream, _) = listener.accept().await?;
                 let mut prefix = [0_u8; 4];
-                stream.read_exact(&mut prefix).await?;
+                if let Err(error) = stream.read_exact(&mut prefix).await {
+                    // The actual opt-in Worker probes only peer identity before
+                    // dispatch. That empty connection is not an Observer Submit.
+                    if error.kind() == std::io::ErrorKind::UnexpectedEof {
+                        continue;
+                    }
+                    return Err(error.into());
+                }
                 let size = usize::try_from(u32::from_be_bytes(prefix))?;
                 if size == 0 || size > 64 * 1024 * 6 + 4096 {
                     return Err("fixture request frame bound".into());

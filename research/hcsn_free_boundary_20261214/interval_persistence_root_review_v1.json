@@ -1,0 +1,26 @@
+{
+  "schema": "hcsn-interval-persistence-root-review-v1",
+  "method": "Independent read-only inspection of core interval operations, analytic bounds, interval AD, matching formulas and persistence argument; no rerun or formal theorem-prover claim",
+  "sources": {
+    "interval_boundary_certificate.py": "f51635141745c39ef0a9a491b0ddf6c83703871bfb5a6e13c4aece23213bc2ff",
+    "INTERVAL_BOUNDARY_PROOF_ZH.md": "71be9edbdd779002260a43dd2f32dbc42166cb2be1de944f97d848e95f1dcf16",
+    "HYPERBOLIC_ADAPTIVE_PERSISTENCE_ZH.md": "3ac31766427bf8435782cf8a42269e4823d94c235d7e13d39f1893d00bfb9bf0",
+    "interval_boundary_exact_anchor.py": "d52fb4b6562fa74aac80a367fab3c218005f72d21520948000cc450cf47b9ffd"
+  },
+  "findings": {
+    "directed_reciprocal_including_negative_intervals": "correct when denominator excludes zero",
+    "integer_sqrt_roundout": "correct",
+    "machin_pi_and_alternating_remainder": "correct with branch identification",
+    "exp48_geometric_tail": "correct for asserted [0,2], including zero",
+    "cdf32_next_term_ratio": "65/(66*67), correct on asserted [0,1]; negative symmetry and monotonic endpoint enclosure valid",
+    "cdf_jet_derivative": "uses exact density enclosure rather than derivative of approximating polynomial",
+    "tail_diagonal_derivative": "uses the analytic diagonal expression before AD",
+    "continuous_liquidity_cover": "exact rational shared endpoints, outward covered in integer grid",
+    "source_vector_field_identity": "Pinned original proof.cpp uses E/B and K=1+cA/(1+A), R=1-M/Minf, matching the stated model",
+    "hyperbolic_extension": "triangular driven z adds exp(-eta*T); two nontrivial multipliers within unit circle",
+    "persistence_and_transverse_crossings": "C1 Poincare implicit function argument valid; tangent zero implies strict minimum at the old model",
+    "precise_parameter_identity": "binary64 interval family kept distinct from exact-decimal anchor",
+    "scope": "no quantified epsilon radius, floating trajectory certificate, global basin, multi-cell synchronization or training advantage"
+  },
+  "result": "accepted_with_stated_conditional_scope"
+}

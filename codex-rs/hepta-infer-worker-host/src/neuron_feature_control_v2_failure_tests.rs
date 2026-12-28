@@ -4,13 +4,13 @@ use super::*;
 fn complete_control_fact_without_terminal_worker_metric_never_recovers_as_success() {
     let fixture = Fixture::new();
     let authority = fixture.authority();
-    let mut worker = fixture.worker(&authority);
+    let (mut worker, metrics_tail) = fixture.worker_with_metrics_handle(&authority);
     let mut control = fixture.control();
     fixture.assign(&mut control);
     let signed = fixture.signed(fixture.plan.final_use_binding());
     let mut backend = MatrixBackend {
         calls: 0,
-        fault: Fault::MetricsTail(fixture.root.path().join("metrics")),
+        fault: Fault::MetricsTail(Some(metrics_tail)),
     };
     assert!(matches!(
         fixture.run(&mut control, &mut worker, &mut backend, &signed),
@@ -33,13 +33,17 @@ fn complete_control_fact_without_terminal_worker_metric_never_recovers_as_succes
             NeuronMicrobatchErrorV1::Poisoned
         ))
     );
+    drop(backend);
     drop(worker);
     drop(control);
-    let mut worker = fixture.worker(&authority);
+    let mut expected_metrics = fs::read(fixture.root.path().join("metrics")).expect("metrics tail");
+    assert_eq!(expected_metrics.pop(), Some(0));
+    let control_bytes = fs::read(fixture.root.path().join("control")).expect("complete control");
+    let (mut worker, mut metrics_handle) = fixture.worker_with_metrics_handle(&authority);
     let mut control = fixture.control();
     assert_eq!(worker.metrics.recorded_sequence(), 1);
-    let metrics_bytes = fs::read(fixture.root.path().join("metrics")).expect("recovered metrics");
-    let control_bytes = fs::read(fixture.root.path().join("control")).expect("complete control");
+    let metrics_bytes = snapshot_metrics_bytes(&mut metrics_handle);
+    assert_eq!(metrics_bytes, expected_metrics);
     assert_eq!(
         recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("unresolved"),
         None
@@ -50,10 +54,10 @@ fn complete_control_fact_without_terminal_worker_metric_never_recovers_as_succes
         Err(NeuronFeatureControlErrorV2::ReconcileOnly)
     );
     assert_eq!(after.calls, 0);
-    assert_eq!(
-        fs::read(fixture.root.path().join("metrics")).expect("metrics"),
-        metrics_bytes
-    );
+    assert_eq!(snapshot_metrics_bytes(&mut metrics_handle), metrics_bytes);
+    drop(metrics_handle);
+    drop(worker);
+    drop(control);
     assert_eq!(
         fs::read(fixture.root.path().join("control")).expect("control"),
         control_bytes
@@ -82,6 +86,7 @@ fn worker_completion_with_different_numeric_digest_cannot_qualify_a_control_rece
         .create_new(true)
         .open(fixture.root.path().join("other-metrics"))
         .expect("distinct owner file");
+    let mut metrics_handle = file.try_clone().expect("original other-metrics handle");
     let mut metrics = NeuronMetricsGroupCommitWriterV1::open(file, d("scope"), generation())
         .expect("other writer");
     metrics
@@ -109,15 +114,12 @@ fn worker_completion_with_different_numeric_digest_cannot_qualify_a_control_rece
         authority,
     )
     .expect("other worker");
-    let before = fs::read(fixture.root.path().join("other-metrics")).expect("bytes");
+    let before = snapshot_metrics_bytes(&mut metrics_handle);
     assert_eq!(
         recover_neuron_feature_v2(&control, &other, &fixture.plan),
         Err(NeuronFeatureControlErrorV2::BindingMismatch)
     );
-    assert_eq!(
-        fs::read(fixture.root.path().join("other-metrics")).expect("bytes"),
-        before
-    );
+    assert_eq!(snapshot_metrics_bytes(&mut metrics_handle), before);
 }
 
 #[test]
@@ -127,6 +129,9 @@ fn legacy_grant_and_current_revocation_fail_before_intent_or_computation() {
     let mut worker = fixture.worker(&authority);
     let mut control = fixture.control();
     fixture.assign(&mut control);
+    drop(control);
+    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
+    let mut control = fixture.control();
     let legacy = NeuronMicrobatchPlanV1::freeze(
         id("worker"),
         fixture.plan.plan.snapshot.clone(),
@@ -135,7 +140,6 @@ fn legacy_grant_and_current_revocation_fail_before_intent_or_computation() {
     )
     .expect("legacy plan");
     let mut backend = MatrixBackend::default();
-    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     assert!(
         fixture
             .run(
@@ -171,6 +175,8 @@ fn legacy_grant_and_current_revocation_fail_before_intent_or_computation() {
             .expect("lookup"),
         None
     );
+    drop(worker);
+    drop(control);
     assert_eq!(
         fs::read(fixture.root.path().join("control")).expect("bytes"),
         bytes

@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.ndu.runtime-preflight.v1",
+  "recorded_local_date": "2026-12-23 America/New_York",
+  "observed_at": "2026-12-24T02:05:18.418737+00:00",
+  "source_pins": {
+    "Hepta": "17a779bd834e64f50acdef296e2813e9d23daea1",
+    "hepta-runtime": "8851e60101ab33a1418e14145c66c67141036a0f",
+    "hepta-private-ci": "8ff72549f6972c29fa4466e1b77be918ad353b83"
+  },
+  "controller_terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "candidates": [
+    {
+      "provider": "kaggle",
+      "observation_index": 1,
+      "authenticated": false,
+      "ready": false,
+      "resource": {
+        "accelerator": "T4"
+      },
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    {
+      "provider": "kaggle",
+      "observation_index": 2,
+      "authenticated": false,
+      "ready": false,
+      "resource": {
+        "accelerator": "T4"
+      },
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    {
+      "provider": "kaggle",
+      "observation_index": 3,
+      "authenticated": false,
+      "ready": false,
+      "resource": {
+        "accelerator": "T4"
+      },
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    {
+      "provider": "colab",
+      "observation_index": 4,
+      "authenticated": true,
+      "ready": true,
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "active_runtime_count": 0,
+      "blockers": [],
+      "allocation_blockers": [],
+      "profile_binding_ready": true
+    },
+    {
+      "provider": "colab",
+      "observation_index": 5,
+      "authenticated": true,
+      "ready": true,
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "active_runtime_count": 0,
+      "blockers": [],
+      "allocation_blockers": [],
+      "profile_binding_ready": true
+    },
+    {
+      "provider": "colab",
+      "observation_index": 6,
+      "authenticated": true,
+      "ready": true,
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "active_runtime_count": 0,
+      "blockers": [],
+      "allocation_blockers": [],
+      "profile_binding_ready": true
+    }
+  ],
+  "quota_is_allocation_guarantee": false,
+  "new_cloud_job_created": false,
+  "existing_unknown_job_replayed": false,
+  "credential_contents_read": false
+}

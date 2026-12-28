@@ -1,0 +1,218 @@
+{
+  "allocations": 0,
+  "declared_source_expressions": {
+    "colab_private_cpu600.py": [
+      {
+        "expression": "(16, 4 << 20, 8 << 20, 9 << 20)",
+        "source_line": 18,
+        "targets": [
+          "(MAX_FILES, MAX_FILE, MAX_TOTAL, MAX_BUNDLE)"
+        ]
+      },
+      {
+        "expression": "{'name': 'private-cpu-process-600-as16g-v1', 'wall_seconds': 600, 'cpu_soft_seconds': 550, 'cpu_hard_seconds': 560, 'address_space_bytes': 16 << 30, 'file_bytes': 4 << 20, 'nofile': 64, 'core_bytes': 0, 'nice': 15, 'affinity_count': 1, 'scope': 'scientific-child-process', 'cgroup_enforced': False, 'aggregate_memory_or_CPU_quota_claimed': False}",
+        "source_line": 19,
+        "targets": [
+          "PROCESS_PROFILE"
+        ]
+      }
+    ],
+    "colab_private_owned_encoder.py": [
+      {
+        "expression": "1560",
+        "source_line": 16,
+        "targets": [
+          "TASK_WALL_SECONDS"
+        ]
+      },
+      {
+        "expression": "'7cbb6e016b0294cb69d280ef90cc17c74405490ecd051b7b7acd6b3c4ace8db5'",
+        "source_line": 18,
+        "targets": [
+          "SCIENCE_SOURCE_SHA256"
+        ]
+      },
+      {
+        "expression": "frozenset(['SCIENCE_SOURCES.json', 'CURRENT.f32', 'BANK_ORIGINALS.tar.gz', 'QUALIFIED_COHORT.json', 'ROOT_QUALIFICATION.json', 'ENCODER_REQUEST.json'])",
+        "source_line": 22,
+        "targets": [
+          "OWNED_INPUT_NAMES"
+        ]
+      },
+      {
+        "expression": "(16, 4 << 20, 8 << 20, 9 << 20)",
+        "source_line": 25,
+        "targets": [
+          "(MAX_FILES, MAX_FILE, MAX_TOTAL, MAX_BUNDLE)"
+        ]
+      },
+      {
+        "expression": "{'name': 'private-cpu-process-600-as16g-v1', 'wall_seconds': 600, 'cpu_soft_seconds': 550, 'cpu_hard_seconds': 560, 'address_space_bytes': 16 << 30, 'file_bytes': 4 << 20, 'nofile': 64, 'core_bytes': 0, 'nice': 15, 'affinity_count': 1, 'scope': 'scientific-child-process', 'cgroup_enforced': False, 'aggregate_memory_or_CPU_quota_claimed': False}",
+        "source_line": 26,
+        "targets": [
+          "PROCESS_PROFILE"
+        ]
+      }
+    ],
+    "colab_private_protocol.py": [
+      {
+        "expression": "(16, 4 << 20, 8 << 20, 9 << 20)",
+        "source_line": 18,
+        "targets": [
+          "(MAX_FILES, MAX_FILE, MAX_TOTAL, MAX_BUNDLE)"
+        ]
+      },
+      {
+        "expression": "{'name': 'private-cpu-process-60-v1', 'wall_seconds': 60, 'cpu_soft_seconds': 45, 'cpu_hard_seconds': 46, 'address_space_bytes': 1 << 30, 'file_bytes': 4 << 20, 'nofile': 64, 'core_bytes': 0, 'nice': 15, 'affinity_count': 1, 'scope': 'scientific-child-process', 'cgroup_enforced': False, 'aggregate_memory_or_CPU_quota_claimed': False}",
+        "source_line": 19,
+        "targets": [
+          "PROCESS_PROFILE"
+        ]
+      }
+    ],
+    "resource_profiles.py": [
+      {
+        "expression": "{LEGACY: (600, 32 << 20, 8 << 20), RESEARCH: (3600, 128 << 20, 8 << 20), PUBLIC_ML: (600, 32 << 20, 8 << 20), PRIVATE_CPU600: (600, 96 << 20, 8 << 20), PRIVATE_OWNED_ENCODER: (1560, 96 << 20, 2 << 20)}",
+        "source_line": 17,
+        "targets": [
+          "LIMITS"
+        ]
+      },
+      {
+        "expression": "('max_wall_seconds', 'max_artifact_bytes', 'max_output_bytes')",
+        "source_line": 24,
+        "targets": [
+          "FIELDS"
+        ]
+      }
+    ]
+  },
+  "evaluate_job": "1a2a5a33d1f-d253-1728a",
+  "observed_at": "2026-12-24T01:21:25.650052+00:00",
+  "original_evaluation": {
+    "automatic_account_rotation": false,
+    "candidates": [
+      {
+        "account": "qiqian",
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "completed_at": "2026-12-24T01:21:11.609488+00:00",
+        "observed_at": "2026-12-24T01:21:08.986426+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "cpu"
+        }
+      },
+      {
+        "account": "sunfo",
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "completed_at": "2026-12-24T01:21:11.518066+00:00",
+        "observed_at": "2026-12-24T01:21:08.986749+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "cpu"
+        }
+      },
+      {
+        "account": "tomas",
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "completed_at": "2026-12-24T01:21:11.506052+00:00",
+        "observed_at": "2026-12-24T01:21:08.986967+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "cpu"
+        }
+      },
+      {
+        "account": "qiqian",
+        "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+        "active_runtime_count": 2,
+        "allocation_blockers": [],
+        "authenticated": true,
+        "blockers": [
+          "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+        ],
+        "completed_at": "2026-12-24T01:21:25.622121+00:00",
+        "observed_at": "2026-12-24T01:21:08.987199+00:00",
+        "profile_binding_ready": true,
+        "provider": "colab",
+        "ready": false,
+        "resource": {
+          "accelerator": "cpu",
+          "eligibility_evidence": "public_runtime_specs_eligible_true",
+          "eligible": true
+        }
+      },
+      {
+        "account": "sunfo",
+        "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+        "active_runtime_count": 0,
+        "allocation_blockers": [],
+        "authenticated": true,
+        "blockers": [],
+        "completed_at": "2026-12-24T01:21:25.649377+00:00",
+        "observed_at": "2026-12-24T01:21:08.988645+00:00",
+        "profile_binding_ready": true,
+        "provider": "colab",
+        "ready": true,
+        "resource": {
+          "accelerator": "cpu",
+          "eligibility_evidence": "public_runtime_specs_eligible_true",
+          "eligible": true
+        }
+      },
+      {
+        "account": "tomas",
+        "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+        "active_runtime_count": 0,
+        "allocation_blockers": [],
+        "authenticated": true,
+        "blockers": [],
+        "completed_at": "2026-12-24T01:21:25.089923+00:00",
+        "observed_at": "2026-12-24T01:21:08.988839+00:00",
+        "profile_binding_ready": true,
+        "provider": "colab",
+        "ready": true,
+        "resource": {
+          "accelerator": "cpu",
+          "eligibility_evidence": "public_runtime_specs_eligible_true",
+          "eligible": true
+        }
+      }
+    ],
+    "elapsed_seconds": 16.664,
+    "observed_at": "2026-12-24T01:21:25.650052+00:00",
+    "quota_is_allocation_guarantee": false,
+    "schema": "hepta-compute-evaluation-v1"
+  },
+  "read_only": true,
+  "ready_colab": 2,
+  "ready_kaggle": 0,
+  "schema": "hepta.learn.har.a4-cloud-read-only-observation.v1",
+  "scientific_runs": 0,
+  "task_fit": {
+    "A2_binary_bytes": 73264664,
+    "A2_binary_sha256": "f447a5078ee05e42913efdf10d8a500a5528b035a84e3c5ab8953106eb34bf3e",
+    "A4_h_owner_cgroup_contract_unchanged": true,
+    "CPU600_scientific_wall_seconds": 600,
+    "colab_utf8_source_limit_bytes": 262144,
+    "current_task_cloud_admitted": false,
+    "owned_encoder_1560_is_different_fixed_recipe": true,
+    "payload_splitting_or_limit_config_changes": false,
+    "private_bundle_bytes": 9437184,
+    "private_single_input_bytes": 4194304,
+    "private_total_input_bytes": 8388608,
+    "reason": "Actual frozen A2 executable alone exceeds the supported private per-file and total input bounds; current A4 requires an authenticated h supervisor/controller cgroup contract absent from these process-only Colab profiles."
+  }
+}

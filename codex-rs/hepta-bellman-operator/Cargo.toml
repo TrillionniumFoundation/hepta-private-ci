@@ -13,7 +13,14 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+# Explicit qualification fixtures may exercise the retained structural APIs.
+# Ordinary dependencies keep the opaque owner-qualified surface.
+qualification-unverified-input = []
+
 [dependencies]
+codex-hepta-bellman-core = { path = "../hepta-bellman-core" }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 codex-hepta-types = { path = "../hepta-types" }
 

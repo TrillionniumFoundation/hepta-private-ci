@@ -1,0 +1,168 @@
+{
+  "schema": "hcsn.kaggle.t4.intent-serialization-audit.v1",
+  "scientific_request": "hcsn-confined-flow-crosscheck-20261214-v2",
+  "deployed_source_contract": {
+    "hepta_compute_base.py": {
+      "sha256": "c718f2d067d634e6aa930d93ecf136fe3c93c601945487aae9eaaf134e559b2b",
+      "excerpts": [
+        {
+          "start": 322,
+          "end": 340,
+          "lines": [
+            "322: def kaggle_submit_args(record, execution_path):",
+            "323:     \"\"\"The only network/input policy for submission is the frozen intent.\"\"\"",
+            "324:     intent = record[\"intent\"]",
+            "325:     model = \"cpu\" if intent[\"accelerator\"] == \"cpu\" else \"NvidiaTeslaT4\"",
+            "326:     args = [\"batch\", \"submit\", \"--request-id\", record[\"provider_request_id\"],",
+            "327:             \"--source\", execution_path, \"--timeout\", str(intent[\"timeout\"]),",
+            "328:             \"--accelerator\", model]",
+            "329:     if intent.get(\"kaggle_internet\") is True:",
+            "330:         args.append(\"--internet\")",
+            "331:     for kind in INPUT_REFERENCE_KINDS:",
+            "332:         for reference in input_references(intent.get(\"kaggle_\" + kind + \"_sources\", []), kind):",
+            "333:             args.extend([\"--\" + kind + \"-source\", reference])",
+            "334:     if intent.get(\"private_input_manifest_sha256\") and not record.get(\"private_input_receipt\"):",
+            "335:         raise RouterError(\"PRIVATE_INPUT_RECEIPT_UNVERIFIED\")",
+            "336:     if record.get(\"private_input_receipt\"):",
+            "337:         if not private_input_ready(record, record[\"private_input_receipt\"]):",
+            "338:             raise RouterError(\"PRIVATE_INPUT_RECEIPT_UNVERIFIED\")",
+            "339:         args.extend([\"--dataset-source\", record[\"private_input_receipt\"][\"dataset_ref\"]])",
+            "340:     return args"
+          ]
+        }
+      ]
+    },
+    "kaggle_jobs.py": {
+      "sha256": "b3611eeef6624952ac0ec6b655e08dcb2ef9b757f12229dc16e060dcd4a14931",
+      "excerpts": [
+        {
+          "start": 550,
+          "end": 610,
+          "lines": [
+            "550:                         evidence = verify_adoption_preflight(_adoption_target, account, current, self.transport)",
+            "551:                         self.ledger.event(record, \"adopted_target_preflight_complete\", evidence)",
+            "552:                     else:",
+            "553:                         evidence = verify_bound_preflight(_bound_target, account, current)",
+            "554:                         self.ledger.event(record, \"bound_target_preflight_complete\", evidence)",
+            "555:                 if _adoption_target is not None:",
+            "556:                     # Live reads can outlast a short grant. Recheck immediately",
+            "557:                     # before publishing the one dispatch intent, while both",
+            "558:                     # target/request coordination locks are still held.",
+            "559:                     frozen = {k:v for k,v in intent.items() if k != \"adoption_target\"}",
+            "560:                     verify_submit_intent(_adoption_target, self.adoption_authority,",
+            "561:                                          request_id, frozen, self.ledger.root)",
+            "562:             except BaseException as exc:",
+            "563:                 record[\"submission_state\"] = \"REJECTED\"",
+            "564:                 record[\"last_error\"] = exc.as_dict() if isinstance(exc, AdapterError) else {\"code\": \"PREFLIGHT_INCOMPLETE\", \"type\": type(exc).__name__}",
+            "565:                 self.ledger.event(record, \"preflight_failed\", record[\"last_error\"])",
+            "566:                 raise",
+            "567:             values = {\"slug\": ref, \"new_title\": slug, \"text\": code, \"language\": \"python\", \"kernel_type\": kernel_type,",
+            "568:                       \"is_private\": True, \"enable_gpu\": accelerator.lower() != \"cpu\" and not accelerator.lower().startswith(\"tpu\"),",
+            "569:                       \"enable_tpu\": accelerator.lower().startswith(\"tpu\"), \"enable_internet\": bool(internet),",
+            "570:                       \"session_timeout_seconds\": timeout, \"kernel_execution_type\": \"SAVE_AND_RUN_ALL\",",
+            "571:                       \"dataset_data_sources\": list(dataset_sources), \"kernel_data_sources\": list(kernel_sources),",
+            "572:                       \"model_data_sources\": list(model_sources), \"competition_data_sources\": list(competition_sources)}",
+            "573:             if accelerator.lower() != \"cpu\": values[\"machine_shape\"] = accelerator",
+            "574:             if _adoption_target is not None: values = adoption_save_payload(_adoption_target, values)",
+            "575:             elif _bound_target is not None: values = bind_save_payload(_bound_target, values)",
+            "576:             record[\"submission_state\"] = \"SUBMITTING\"",
+            "577:             # Persist uncertainty before dispatch. This does not claim that bytes",
+            "578:             # necessarily reached Kaggle; it prevents false rollback assumptions.",
+            "579:             record[\"remote_submission_state\"] = \"MAY_HAVE_BEEN_SENT\"",
+            "580:             record[\"remote_effect_unknown\"] = True",
+            "581:             self.ledger.event(record, \"remote_submit_intent\", {\"rpc\": \"SaveKernel\", \"payload_sha256\": digest(values)})",
+            "582:             try:",
+            "583:                 if _adoption_target is not None:",
+            "584:                     verify_submit_intent(_adoption_target, self.adoption_authority, request_id,",
+            "585:                                          {k:v for k,v in intent.items() if k != \"adoption_target\"}, self.ledger.root)",
+            "586:                 response = self.transport.call(\"submit\", values, mutation=True)",
+            "587:             except BaseException as exc:",
+            "588:                 record[\"submission_state\"] = \"UNKNOWN\"",
+            "589:                 if isinstance(exc, AdapterError):",
+            "590:                     exc.details[\"remote_effect_unknown\"] = True",
+            "591:                     if isinstance(exc, RemoteError): exc.ambiguous = True",
+            "592:                 record[\"last_error\"] = exc.as_dict() if isinstance(exc, AdapterError) else {\"code\": \"INTERRUPTED_OR_UNCERTAIN\", \"type\": type(exc).__name__}",
+            "593:                 self.ledger.event(record, \"remote_submit_incomplete\", record[\"last_error\"])",
+            "594:                 raise",
+            "595:             self.ledger.event(record, \"remote_submit_response\", response)",
+            "596:             if response.get(\"error\"):",
+            "597:                 record[\"submission_state\"] = \"UNKNOWN\"",
+            "598:                 record[\"last_error\"] = {\"code\": \"PROVIDER_REJECTED\", \"message\": scrub(str(response[\"error\"]))[:1000]}",
+            "599:                 self.ledger.event(record, \"remote_submit_rejected\")",
+            "600:                 return self.receipt(record, reused=False)",
+            "601:             version = positive_int(attr(response, \"versionNumber\", \"version_number\"))",
+            "602:             actual_ref = bound_response_ref(response.get(\"ref\"), ref)",
+            "603:             kernel_id = positive_int(attr(response, \"kernelId\", \"kernel_id\"))",
+            "604:             if actual_ref != ref or version is None or kernel_id is None or not bound_ack_matches(fixed_target_identity(record), kernel_id=kernel_id, ref=actual_ref, version=version):",
+            "605:                 record[\"submission_state\"] = \"UNKNOWN\"",
+            "606:                 record[\"last_error\"] = {\"code\": \"SUBMIT_IDENTITY_INCOMPLETE\", \"message\": \"SaveKernel did not confirm the intended reference, notebook ID and exact version.\"}",
+            "607:                 self.ledger.event(record, \"remote_submit_identity_unknown\")",
+            "608:                 return self.receipt(record, reused=False)",
+            "609:             record[\"notebook_version\"] = version",
+            "610:             record[\"kernel_id\"] = kernel_id"
+          ]
+        }
+      ]
+    },
+    "kaggle_transport.py": {
+      "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c",
+      "excerpts": []
+    }
+  },
+  "transport_sdk_payload_excerpt": {
+    "source_sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c",
+    "start_line": 181,
+    "end_line": 201,
+    "lines": [
+      "def sdk_payload(action: str, values: dict) -> dict:",
+      "    try:",
+      "        _, _, module, cls_name = RPC[action]",
+      "        cls = getattr(importlib.import_module(module), cls_name)",
+      "        obj = cls()",
+      "        enums = importlib.import_module(\"kagglesdk.kernels.types.kernels_enums\")",
+      "        for key, value in values.items():",
+      "            if not isinstance(getattr(cls, key, None), property):",
+      "                raise AttributeError(\"Unknown SDK request field\")",
+      "            if key == \"kernel_execution_type\": value = enums.KernelExecutionType[value]",
+      "            elif key == \"group\": value = enums.KernelsListViewType[value]",
+      "            elif key == \"sort_by\": value = enums.KernelsListSortType[value]",
+      "            elif key == \"api_version\":",
+      "                value = getattr(importlib.import_module(\"kagglesdk.users.types.account_service\"), \"ApiVersion\")[value]",
+      "            elif key == \"expiration_duration\": value = dt.timedelta(seconds=value)",
+      "            setattr(obj, key, value)",
+      "        return obj.to_dict()",
+      "    except (ImportError, AttributeError, KeyError, TypeError, ValueError) as exc:",
+      "        raise AdapterError(\"SDK_CONTRACT\", \"Installed Kaggle SDK does not satisfy the pinned request contract.\", details={\"action\": action, \"type\": type(exc).__name__}) from None",
+      "",
+      ""
+    ]
+  },
+  "pure_sdk_serialization": {
+    "scope": "Pure official SDK serialization only; no credentials loaded and no network request",
+    "input": {
+      "enable_gpu": true,
+      "machine_shape": "NvidiaTeslaT4",
+      "is_private": true,
+      "enable_internet": false
+    },
+    "serialized_fields": {
+      "isPrivate": true,
+      "enableGpu": true,
+      "enableInternet": false,
+      "machineShape": "NvidiaTeslaT4"
+    },
+    "dependencies": {
+      "kaggle": "2.2.5",
+      "kagglesdk": "0.1.38",
+      "requests": "2.34.2",
+      "certifi": "2026.10.23",
+      "python-dateutil": "2.9.0.post0",
+      "six": "1.17.0"
+    }
+  },
+  "source_observation_job": "1a2747e13f1-10ced-18e7c",
+  "sdk_serialization_job": "1a27480824a-10ced-18ec7",
+  "conclusion": "Client intent and installed SDK serialization carry enableGpu:true and machineShape:NvidiaTeslaT4, while the completed provider run reports torch2.11.0+cpu with no CUDA backend. This audit does not establish the physical GPU assigned by Kaggle or repair its image.",
+  "credentials_read": false,
+  "network_calls_in_serialization_check": 0
+}

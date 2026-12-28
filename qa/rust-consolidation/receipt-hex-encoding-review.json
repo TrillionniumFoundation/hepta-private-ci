@@ -1,0 +1,412 @@
+{
+  "scope": "Replace the production UTF-8 assertion in exact digest encoding with a private cold standard-format fallback.",
+  "source": {
+    "path": "codex-rs/hepta-contracts/src/receipt.rs",
+    "before_sha256": "40f957689c058a67bc4a918d6cfed42fc07c1a2a8fba3279d1c5b08bbca7ba5f",
+    "after_sha256": "6b4bde9a0f516487165abbd9ddf1b53710b3d77cdf7063592c2ea478e462eef0"
+  },
+  "changes": [
+    "The existing 64-byte lowercase ASCII table and byte loop are unchanged.",
+    "Successful String::from_utf8 conversion returns the exact encoded bytes.",
+    "A private cold, non-inlined fallback formats the same original SHA-256 output with the standard LowerHex implementation.",
+    "The original all-byte test propagates parse failure through Result while retaining both assertions, its complete 256-value loop, and every existing streaming test."
+  ],
+  "unchanged": [
+    "SHA-256 algorithm, implementation and version",
+    "every hash input and canonical digest byte",
+    "public constructor signature",
+    "all original test assertions, iteration counts and timeout values",
+    "workspace lint levels",
+    "absence of unsafe code"
+  ],
+  "candidate_context": {
+    "source_head": "7cf643bd6f1a636e4773b48a3439d5b8c4df874a",
+    "payload_candidate_commit": "ae85c67ab1ee2d42ec97b68b2203430d482b5a4a",
+    "minimal_profile_commit": "9ce9b977d2dcf1134996ee2e185cfdac0d8dad34",
+    "native_cargo_sha256": "19484ad55a494f5419b032f00774f210286de26eb67034e63ae6deec563e5458",
+    "sqlx_profile_override": false,
+    "source_instrumentation": false,
+    "external_process_sampling": true,
+    "controls": {
+      "cpu.max": "100000 100000",
+      "memory.max": "3221225472",
+      "cargo_build_jobs": 1,
+      "test_threads": 1,
+      "retries": 0,
+      "original_timeout_seconds": 60,
+      "original_operation_count": 1025
+    },
+    "original_guards_verified": true,
+    "payload_candidate_unchanged": true
+  },
+  "prior_failed_candidate": {
+    "native_job": "1a2baf29dc5-49c7-3d39",
+    "result_path": "/home/alex/hepta-rust-consolidation-9d500bb94167/capacity-detail-7cf-9d500/receipt-fallback-r1/result.json",
+    "result_sha256": "84e50c2917d3f5610f7923b8ff18b73509fb862444e2bb8ad2b7c064b28b6884",
+    "receipt_sha256": "da23275afda8a9d5484b67b36c9c03cacb09b4cb8da6e11f418fbec4e6132aae",
+    "candidate": "inline unwrap_or_else with the same standard formatting fallback",
+    "capacity": {
+      "label": "capacity",
+      "command": [
+        "/home/alex/.cargo/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-memory",
+        "--lib",
+        "--run-ignored",
+        "only",
+        "-E",
+        "test(notes_document_floor_history_cap_refuses_without_ignoring_later_commits)",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "--no-tests",
+        "fail"
+      ],
+      "exit_code": 100,
+      "elapsed_seconds": 140.1,
+      "log_sha256": "c4faf55bb8f1d5aa17902fb4153cc6b8d53eb0c853a312656e2c54098449c05a",
+      "summaries": [
+        "     TIMEOUT [  60.007s] (1/1) codex-hepta-memory production_writer::notes_owner::tests::read_floor::notes_document_floor_history_cap_refuses_without_ignoring_later_commits",
+        "     Summary [  60.260s] 1 test run: 0 passed, 1 timed out, 737 skipped",
+        "     TIMEOUT [  60.007s] (1/1) codex-hepta-memory production_writer::notes_owner::tests::read_floor::notes_document_floor_history_cap_refuses_without_ignoring_later_commits",
+        "error: test run failed",
+        "error: recipe `test` failed on line 89 with exit code 100"
+      ]
+    },
+    "per_test_cpu_samples_available": false,
+    "attribution_limit": "The job included compilation and linting. Its cumulative CPU usage cannot reconstruct the failed test's CPU consumption."
+  },
+  "encoding_diagnostic": {
+    "qualification": false,
+    "native_job": "1a2bafa86a9-49c7-3e0f",
+    "source_sha256": "c98e9f2fdd52ebbdb859fd15d7337a6cbdcf512f4f001285396c31c6f81d349f",
+    "measurements_sha256": "907b6af1905349cf6be5b338ae7f61811b5ea8ab980c68342a84c80e1b2d407b",
+    "summary_nanoseconds": {
+      "closure": {
+        "median_ns": 372.91649,
+        "min_ns": 353.19893,
+        "max_ns": 503.27087
+      },
+      "explicit": {
+        "median_ns": 375.38486,
+        "min_ns": 357.90624,
+        "max_ns": 477.16721
+      },
+      "original": {
+        "median_ns": 388.5462,
+        "min_ns": 353.69567,
+        "max_ns": 455.6794
+      },
+      "push_string": {
+        "median_ns": 493.2603,
+        "min_ns": 438.65605,
+        "max_ns": 580.47656
+      }
+    },
+    "same_64_byte_lowercase_output_on_all_256_fixture_rotations": true,
+    "interpretation": "This standalone standard-library diagnostic did not establish an independent slowdown from the closure fallback or an independent speedup from the final cold fallback."
+  },
+  "r2_native_validation": {
+    "native_job": "1a2bb021016-49c7-3ef8",
+    "result_path": "/home/alex/hepta-rust-consolidation-9d500bb94167/capacity-detail-7cf-9d500/receipt-and-fixture-r2/result.json",
+    "result_sha256": "e29e42705d0208485614793354f24b4057b34c2303e1df03c1bb88b2f47cefe1",
+    "whole_job_passed": false,
+    "remaining_error": "The pre-existing helper enrollment() in authority_lease_paired_boundary_tests.rs used unwrap outside a test function. The receipt unit test was not this error; allow-unwrap-in-tests is already true in clippy.toml.",
+    "runs": [
+      {
+        "label": "fmt",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "fmt",
+          "--base",
+          "7cf643bd6f1a636e4773b48a3439d5b8c4df874a"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.535,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "summaries": []
+      },
+      {
+        "label": "digest-output-tests",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-contracts",
+          "--lib",
+          "-E",
+          "test(digest_output_tests)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 57.928,
+        "log_sha256": "32a52862d7c787c768d42af40cd36f94406da6ccf7e909b22371a49e8acf4d11",
+        "summaries": [
+          "     Summary [   0.021s] 2 tests run: 2 passed, 402 skipped"
+        ]
+      },
+      {
+        "label": "memory-clippy",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "clippy",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 97.136,
+        "log_sha256": "1c584d5ae27dbcec0e29f2eef1bb3ef3dfea848b3a915d42fbb0fa47df0801a2",
+        "summaries": []
+      },
+      {
+        "label": "regressions",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "-E",
+          "test(operation) | test(notes_) | test(row_digest) | test(verified_payload) | test(sqlite_fetch_all)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 184.727,
+        "log_sha256": "f5d76ddcf208f613f0e77e8f9950444c45e6e8aa16a8792c4d324e5868a063e5",
+        "summaries": [
+          "     Summary [  28.364s] 74 tests run: 74 passed, 664 skipped"
+        ]
+      },
+      {
+        "label": "capacity",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "--run-ignored",
+          "only",
+          "-E",
+          "test(notes_document_floor_history_cap_refuses_without_ignoring_later_commits)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 54.378,
+        "log_sha256": "c0891569bc838c773da365848bda9fc689ba2393db4e0f313cc0808b38583007",
+        "summaries": [
+          "     Summary [  52.512s] 1 test run: 1 passed (1 slow), 737 skipped"
+        ]
+      }
+    ],
+    "capacity_test_seconds": 52.501,
+    "process_observation": {
+      "interval_seconds": 0.25,
+      "samples": 208,
+      "cpu_seconds_observed_max": 51.94,
+      "sampled_cpu_delta_seconds": 51.71,
+      "sampled_wall_span_seconds": 52.049022594990674,
+      "major_faults_observed_max": 0,
+      "read_bytes_observed_last": 0,
+      "rss_bytes_observed_max": 70955008,
+      "samples_sha256": "dbe1705b68ae40e3be83d1b11340b79f056792842634e623ced5995424cec71f",
+      "sampling_may_miss_final_subinterval": true,
+      "interpretation": "This successful run spent nearly all of the sampled wall interval on CPU. This does not retrospectively attribute the earlier timeout to CPU, scheduling, or disk."
+    }
+  },
+  "strict_clippy_followup": {
+    "native_job": "1a2bb0b60d4-49c7-4020",
+    "result_path": "/home/alex/hepta-rust-consolidation-9d500bb94167/capacity-detail-7cf-9d500/paired-clippy-r3/result.json",
+    "result_sha256": "4a396bc12d6af30deeb358b2fb9ccd6df70ac039e38af77a64bddba2c2639c5d",
+    "separate_existing_fix_commit": "30e0f35b4a49feb3b61de96c1804ee76ad21e695",
+    "separate_file_sha256": "1b4260b518672f0fc9be0e5e0551cbc6fbf4790b4440fd077fa8a0360b3e78e6",
+    "receipt_and_memory_candidate_source_sha256_unchanged": true,
+    "production_source_changes_from_r2": false,
+    "runs": [
+      {
+        "label": "contracts-fix",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "fix",
+          "--locked",
+          "-p",
+          "codex-hepta-contracts",
+          "--lib"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 89.78,
+        "log_sha256": "02e2c6c58753c36f28a86c8487c0a3f4af9d9cf6bbad8296f62a37972dd14788",
+        "summaries": []
+      },
+      {
+        "label": "fmt",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "fmt",
+          "--base",
+          "7cf643bd6f1a636e4773b48a3439d5b8c4df874a"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.894,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "summaries": []
+      },
+      {
+        "label": "contracts-clippy",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "clippy",
+          "--locked",
+          "-p",
+          "codex-hepta-contracts",
+          "--lib"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 24.261,
+        "log_sha256": "940671687a35fcd5c3cf6935679bd19f5bdb14aff02fd99a84a2b358c0085aa8",
+        "summaries": []
+      },
+      {
+        "label": "paired-tests",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-contracts",
+          "--lib",
+          "-E",
+          "test(paired_four_records)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 50.967,
+        "log_sha256": "f40ba459c019a752f34706934fe6d5e3654f2e5d7e258117c1e2074aa8c6511c",
+        "summaries": [
+          "     Summary [   0.072s] 3 tests run: 3 passed, 401 skipped"
+        ]
+      }
+    ],
+    "capacity_test_rerun": false
+  },
+  "restored_unrequested_automatic_fixes": {
+    "r2": [
+      {
+        "fix_scope": "codex-hepta-contracts",
+        "path": "codex-rs/hepta-contracts/src/authority_trust_unix.rs",
+        "auto_fix_sha256": "0e98b91c3cb5ece2f5b7c8e86c846effe753192848d06957cbd346fc1691500e",
+        "restored_sha256": "d9d9427e5bfbec6377185ccb4210a642e4d39de7fce38dfcdab43fd2f2c38135"
+      },
+      {
+        "fix_scope": "codex-hepta-contracts",
+        "path": "codex-rs/hepta-contracts/src/final_use_retained_tests.rs",
+        "auto_fix_sha256": "90e90cf9bfd12eab9963f8c3e04698896e3af6bb720ea5ecfd2f9758ccaa8708",
+        "restored_sha256": "846d6157f0a8b0de3a1e48e7352abeb9a0cde8f9b287586723a3e08c6173b84c"
+      },
+      {
+        "fix_scope": "codex-hepta-contracts",
+        "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
+        "auto_fix_sha256": "f46096e476ca5e25b1af3b72f239481aeb9e128f4b3923568743235aa7568ff1",
+        "restored_sha256": "19c5cf10fa5f2700b1beb9cc0932f1bb4be794defb9fc5193e255a305074774a"
+      },
+      {
+        "fix_scope": "codex-hepta-contracts",
+        "path": "codex-rs/hepta-contracts/src/final_use_tests.rs",
+        "auto_fix_sha256": "6076871da7bb18c1e92e7940c3aeb55ac3d73265af250ce1f5c5d633bf736e92",
+        "restored_sha256": "07da84164281d10581572040ee425ee85432ba13cb57743141f49c862fef054c"
+      },
+      {
+        "fix_scope": "codex-hepta-contracts",
+        "path": "codex-rs/hepta-contracts/src/receipt.rs",
+        "auto_fix_sha256": "9daecd71ad83551e29edce8e7fa62e43828767544a675142cb43f41d15597acf",
+        "restored_sha256": "6b4bde9a0f516487165abbd9ddf1b53710b3d77cdf7063592c2ea478e462eef0"
+      },
+      {
+        "fix_scope": "codex-hepta-memory",
+        "path": "codex-rs/hepta-memory/src/cognitive_checkpoint.rs",
+        "auto_fix_sha256": "6a3ff87ca5db6d4f29003129252fa920bfef2d18be1218d4b868a3b35fd77c01",
+        "restored_sha256": "f4412b521646af44bd169679fc70d96e172ef366d1c0e1062be8e8be2fabc1b8"
+      },
+      {
+        "fix_scope": "codex-hepta-memory",
+        "path": "codex-rs/hepta-memory/src/cognitive_lease_clock.rs",
+        "auto_fix_sha256": "1fe9e19551477dbd921089c62b91ad8c9a293923198710b8fffc1a6b79f6a1d2",
+        "restored_sha256": "4324443a2b4ddf018ba99a3b2e18ff7f347c54dc6af8fbb495edb7d4b11a5035"
+      },
+      {
+        "fix_scope": "codex-hepta-memory",
+        "path": "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+        "auto_fix_sha256": "364f991e2a6c79fc0ee3bc1c2c7db6c4b3570548541eae574d35beb95496b03f",
+        "restored_sha256": "6603f2753dd3fa184e14b7a7d9e61038c4775b8068f012436677aa0e5b2e3103"
+      },
+      {
+        "fix_scope": "codex-hepta-memory",
+        "path": "codex-rs/hepta-memory/src/cognitive_store_gate.rs",
+        "auto_fix_sha256": "042000fcacb314496cab7581a943ca47353accc59680cb08b4fcceded594b49c",
+        "restored_sha256": "d977cc4eff0c8bbff218d4303608584e6c407a6dadfd9446528b3f953c41e5a3"
+      },
+      {
+        "fix_scope": "codex-hepta-memory",
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox_row_digest.rs",
+        "auto_fix_sha256": "8482232d5e145f0137037c6184e406ba322ad112c47b7356c244b974bf158859",
+        "restored_sha256": "72e2225c8377f1754dbabe0e699f4f37edb4b85d43738536e2d49fbe56e965f2"
+      }
+    ],
+    "r3": [
+      {
+        "path": "codex-rs/hepta-contracts/src/authority_trust_unix.rs",
+        "auto_fix_sha256": "0e98b91c3cb5ece2f5b7c8e86c846effe753192848d06957cbd346fc1691500e",
+        "restored_sha256": "d9d9427e5bfbec6377185ccb4210a642e4d39de7fce38dfcdab43fd2f2c38135"
+      },
+      {
+        "path": "codex-rs/hepta-contracts/src/final_use_retained_tests.rs",
+        "auto_fix_sha256": "90e90cf9bfd12eab9963f8c3e04698896e3af6bb720ea5ecfd2f9758ccaa8708",
+        "restored_sha256": "846d6157f0a8b0de3a1e48e7352abeb9a0cde8f9b287586723a3e08c6173b84c"
+      },
+      {
+        "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
+        "auto_fix_sha256": "f46096e476ca5e25b1af3b72f239481aeb9e128f4b3923568743235aa7568ff1",
+        "restored_sha256": "19c5cf10fa5f2700b1beb9cc0932f1bb4be794defb9fc5193e255a305074774a"
+      },
+      {
+        "path": "codex-rs/hepta-contracts/src/final_use_tests.rs",
+        "auto_fix_sha256": "6076871da7bb18c1e92e7940c3aeb55ac3d73265af250ce1f5c5d633bf736e92",
+        "restored_sha256": "07da84164281d10581572040ee425ee85432ba13cb57743141f49c862fef054c"
+      },
+      {
+        "path": "codex-rs/hepta-contracts/src/receipt.rs",
+        "auto_fix_sha256": "9daecd71ad83551e29edce8e7fa62e43828767544a675142cb43f41d15597acf",
+        "restored_sha256": "6b4bde9a0f516487165abbd9ddf1b53710b3d77cdf7063592c2ea478e462eef0"
+      }
+    ]
+  },
+  "qualification_of_current_merged_main": false
+}

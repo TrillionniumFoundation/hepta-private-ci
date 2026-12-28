@@ -1,0 +1,23 @@
+{
+  "schema": "msp-bw01-calibration-intake-v1",
+  "dataset_repository": "dengzhe-hou/Model-Space-Programming",
+  "dataset_revision": "469f8c659c5e67ebb6b9e70118fbad80e5a056ea",
+  "manifest_sha256": "043bea6ba5149a2bbe0c65c4ae5923b8e335ce61543c9b36a16a59b20f59aeec",
+  "method_repository_commit": "9ed2aebf8a03c66efb418c1c19b5c4c096947ce6",
+  "task": "B-W01",
+  "task_model": "WeightBench TR02-SUPER-001 level3 K8 d4; 64 stored float32 parameters",
+  "metadata_request": "pinned HF API tree for track_b/B-W01, recursive=true; no file content from evaluation/scoring paths",
+  "download_only": [
+    {"path": "track_b/B-W01/checkpoint/original.npz", "bytes": 762},
+    {"path": "track_b/B-W01/calibration.pt", "bytes": 3952}
+  ],
+  "pin_before_download": "Verify API metadata sizes against frozen manifest, freeze all five file Git/LFS identities to ASSET_INDEX.json before downloading the two allowed files",
+  "verification": "Exact byte sizes and independent Git blob SHA1 or LFS SHA256 from pinned API; record complete SHA256 for every received body",
+  "http_limits": {"logical_requests": 3, "metadata_bytes": 524288, "redirects_per_request": 3, "socket_timeout_seconds": 15, "total_alarm_seconds": 90},
+  "allowed_https_hosts": ["huggingface.co", "cas-bridge.xethub.hf.co", "cdn-lfs.huggingface.co", "cdn-lfs-us-1.huggingface.co", "cdn-lfs-eu-1.huggingface.co", "us.aws.cdn.hf.co", "eu.aws.cdn.hf.co"],
+  "credentials": "No application auth, cookies, netrc or proxy credentials; public service download signatures are not emitted",
+  "prohibited_in_this_stage": ["evaluation_inputs.pt", "scoring file bodies", "Torch/NumPy deserialization", "model execution", "fitting", "checkpoint mutation"],
+  "host": "pocket4",
+  "idempotency_key": "wsp-r22-msp-bw01-cal-intake-ef7f2d66edc9-v1",
+  "artifact_policy": "Weights and calibration stay in private remote task storage and do not enter Git"
+}

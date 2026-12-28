@@ -1,0 +1,804 @@
+{
+  "actual_backward_calls": 38,
+  "adoption": false,
+  "baseline": {
+    "choices": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "episode_clusters": 8,
+    "events": 30,
+    "heldout_generalization": false,
+    "per_source": {
+      "bounded_transfer": {
+        "correct": 2,
+        "events": 15
+      },
+      "quota_adjustment": {
+        "correct": 2,
+        "events": 15
+      }
+    },
+    "static_all_recorded_steps_agreement_episodes": 0,
+    "student_environment_rollout_performed": false,
+    "teacher_action_agreement": 4
+  },
+  "best_candidate_selected": false,
+  "bp": {
+    "actual_backward_calls": 38,
+    "actual_func_evals": 38,
+    "actual_iterations": 24,
+    "continuous_objective": 24.603610799314737,
+    "exact_relation": {
+      "absolute_gap_le_one_millionth": true,
+      "artifact_relation": "standalone_parameter_readback",
+      "elapsed_ns": 41583500,
+      "full_head_output_bounds_checked": true,
+      "heldout_evaluation_performed": false,
+      "improvement": {
+        "approximate": 0.5690975221001947,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "22544275483709684316070315943"
+      },
+      "integer_kernel_all_rows_equal": true,
+      "model_update_lineage_verified": false,
+      "objective": {
+        "approximate": 24.60361079931665,
+        "denominator": "9903520314283042199192993792",
+        "numerator": "243662359355746105800298526939"
+      },
+      "objective_gap_upper_bound": {
+        "approximate": 9.981513518077579e-12,
+        "denominator": "22300745198530623141535718272648361505980416",
+        "numerator": "222595189662337060313880493358285"
+      },
+      "optimum_lower_bound": {
+        "approximate": 24.603610799306672,
+        "denominator": "22300745198530623141535718272648361505980416",
+        "numerator": "548678855399154430750734408752544746901537587"
+      },
+      "parent_objective": {
+        "approximate": 25.17270832141685,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "997193712906694107517264423699"
+      },
+      "scope": "exact declared affine objective, not provenance or usefulness",
+      "training_only": true
+    },
+    "method": "cpu_float64_lbfgs",
+    "metrics": {
+      "choices": [
+        0,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "episode_clusters": 8,
+      "events": 30,
+      "heldout_generalization": false,
+      "per_source": {
+        "bounded_transfer": {
+          "correct": 9,
+          "events": 15
+        },
+        "quota_adjustment": {
+          "correct": 6,
+          "events": 15
+        }
+      },
+      "static_all_recorded_steps_agreement_episodes": 0,
+      "student_environment_rollout_performed": false,
+      "teacher_action_agreement": 15
+    },
+    "native_readback": {
+      "candidate_persisted": false,
+      "exit_code": 0,
+      "fit_result_present": false,
+      "map_result_present": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "728bb576a812287eb92a847aebd1841f8eb57f3447ccc8664b74b78f8be593da",
+      "whole_child_cpu_seconds": 0.005837999999999996,
+      "whole_child_wall_ns": 29678042
+    },
+    "optimizer_compute_ns": 33471750,
+    "optimizer_cpu_ns": 15807000,
+    "optimizer_setup_ns": 435709792,
+    "parameter_sha256": "632323374706519c8448d77fbbff9d15ebf8bc8c356047f2cb4944c20e213291",
+    "successor_or_model_update_lineage": false,
+    "torch_version": "2.8.0"
+  },
+  "bp_paths": 1,
+  "fresh_evaluations": 0,
+  "heldout_evaluations": 0,
+  "main_elapsed_ns": 2657497583,
+  "native": {
+    "exact_relation": {
+      "absolute_gap_le_one_millionth": true,
+      "artifact_relation": "native_successor",
+      "elapsed_ns": 63472750,
+      "full_head_output_bounds_checked": true,
+      "heldout_evaluation_performed": false,
+      "improvement": {
+        "approximate": 0.5690975221003861,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "22544275483717264210457756499"
+      },
+      "integer_kernel_all_rows_equal": true,
+      "model_update_lineage_verified": false,
+      "objective": {
+        "approximate": 24.60361079931646,
+        "denominator": "618970019642690137449562112",
+        "numerator": "15228897459734013176668854175"
+      },
+      "objective_gap_upper_bound": {
+        "approximate": 5.452262958044979e-12,
+        "denominator": "11150372599265311570767859136324180752990208",
+        "numerator": "60794763491373966642741386073335"
+      },
+      "optimum_lower_bound": {
+        "approximate": 24.60361079931101,
+        "denominator": "11150372599265311570767859136324180752990208",
+        "numerator": "274339427699625584656110824877159244699609865"
+      },
+      "parent_objective": {
+        "approximate": 25.17270832141685,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "997193712906694107517264423699"
+      },
+      "scope": "exact declared affine objective, not provenance or usefulness",
+      "training_only": true
+    },
+    "execution": {
+      "candidate_persisted": true,
+      "exit_code": 0,
+      "fit_result_present": true,
+      "map_result_present": false,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "98a11e038fb3241975829c7507282bd7068763a8a55caf155a50560d126b2fa7",
+      "whole_child_cpu_seconds": 0.02257,
+      "whole_child_wall_ns": 1356850250
+    },
+    "method": "native_dual_ridge",
+    "metrics": {
+      "choices": [
+        0,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "episode_clusters": 8,
+      "events": 30,
+      "heldout_generalization": false,
+      "per_source": {
+        "bounded_transfer": {
+          "correct": 9,
+          "events": 15
+        },
+        "quota_adjustment": {
+          "correct": 6,
+          "events": 15
+        }
+      },
+      "static_all_recorded_steps_agreement_episodes": 0,
+      "student_environment_rollout_performed": false,
+      "teacher_action_agreement": 15
+    },
+    "native": {
+      "adoption": false,
+      "backward_calls": 0,
+      "candidate_generation": 2,
+      "candidate_recipe_digest": "531ea587bf0e79919cfa75412beabb430af24c81c8bfb71631236e4a2fb325d4",
+      "candidate_train": [
+        [
+          3432707,
+          3334696,
+          2200479,
+          3347426,
+          2219923,
+          2260556
+        ],
+        [
+          3432707,
+          3334696,
+          2200479,
+          3347426,
+          2219923,
+          2260556
+        ],
+        [
+          3458505,
+          3362196,
+          2217031,
+          3609912,
+          2203297,
+          2261023
+        ],
+        [
+          3448623,
+          3347765,
+          2172089,
+          3502003,
+          2190555,
+          2250976
+        ],
+        [
+          3448623,
+          3347765,
+          2172089,
+          3502003,
+          2190555,
+          2250976
+        ],
+        [
+          3458505,
+          3362196,
+          2217031,
+          3609912,
+          2203297,
+          2261023
+        ],
+        [
+          3419560,
+          3321663,
+          2218594,
+          3440260,
+          2246902,
+          2267518
+        ],
+        [
+          3419560,
+          3321663,
+          2218594,
+          3440260,
+          2246902,
+          2267518
+        ],
+        [
+          3353470,
+          3435068,
+          2291409,
+          3260856,
+          2224207,
+          2245811
+        ],
+        [
+          3373369,
+          3426681,
+          2289694,
+          3274131,
+          2220183,
+          2227997
+        ],
+        [
+          3458505,
+          3362196,
+          2217031,
+          3609912,
+          2203297,
+          2261023
+        ],
+        [
+          3408814,
+          3353615,
+          2181026,
+          3451157,
+          2197793,
+          2316445
+        ],
+        [
+          3448623,
+          3347765,
+          2172089,
+          3502003,
+          2190555,
+          2250976
+        ],
+        [
+          3393239,
+          3343361,
+          2196159,
+          3548969,
+          2222768,
+          2330751
+        ],
+        [
+          3371448,
+          3404905,
+          2311865,
+          3330501,
+          2250297,
+          2241751
+        ],
+        [
+          3335374,
+          3401349,
+          2306028,
+          3286171,
+          2240490,
+          2240544
+        ],
+        [
+          3209972,
+          3311578,
+          2276615,
+          3188178,
+          2294994,
+          2279707
+        ],
+        [
+          3240824,
+          3336149,
+          2297831,
+          3135364,
+          2294878,
+          2209569
+        ],
+        [
+          3419560,
+          3321663,
+          2218594,
+          3440260,
+          2246902,
+          2267518
+        ],
+        [
+          3432707,
+          3334696,
+          2200479,
+          3347426,
+          2219923,
+          2260556
+        ],
+        [
+          3297586,
+          3403169,
+          2262249,
+          3251102,
+          2240208,
+          2276586
+        ],
+        [
+          3288208,
+          3390132,
+          2310710,
+          3164156,
+          2264281,
+          2230992
+        ],
+        [
+          3243941,
+          3297476,
+          2272787,
+          3193471,
+          2406914,
+          2274653
+        ],
+        [
+          3338983,
+          3404586,
+          2305498,
+          3288751,
+          2239301,
+          2239511
+        ],
+        [
+          3348715,
+          3416179,
+          2307199,
+          3291344,
+          2217547,
+          2244903
+        ],
+        [
+          3200893,
+          3260314,
+          2253729,
+          3137514,
+          2392894,
+          2251725
+        ],
+        [
+          3300370,
+          3399131,
+          2303952,
+          3166073,
+          2240921,
+          2228409
+        ],
+        [
+          3243858,
+          3382074,
+          2338652,
+          3265557,
+          2290779,
+          2246865
+        ],
+        [
+          3206140,
+          3268699,
+          2263344,
+          3184846,
+          2389547,
+          2235880
+        ],
+        [
+          3218780,
+          3284554,
+          2273524,
+          3178503,
+          2403041,
+          2297224
+        ]
+      ],
+      "candidate_validation": [],
+      "cold_binding_digest": "a742fbefbf601787de98c095e1089145fabd7592d3fa206b0d66de7c3ddc7d3f",
+      "dual_condition_estimate": 116.85343749584862,
+      "dual_maximum_relative_residual": 5.810455635883686e-17,
+      "elapsed_nanos_before_result_write": 32502333,
+      "encoder_digest": "d07c0e8e25acd65f07b5dc724a7c9050cb232150ee8c115e0b7dc989e13b10ec",
+      "event_sum_weights": 1,
+      "fit_count": 1,
+      "fit_elapsed_nanos": 1981084,
+      "freeze_elapsed_nanos": 828833,
+      "heldout_evaluation_performed": false,
+      "parent_generation": 1,
+      "parent_recipe_digest": "9359995606b203debf98d91958b993b55e70e4e5885e4ecf9a86febc9a271991",
+      "parent_train": [
+        [
+          3313580,
+          3237752,
+          2941370,
+          2599220,
+          3306197,
+          3535415
+        ],
+        [
+          3313580,
+          3237752,
+          2941370,
+          2599220,
+          3306197,
+          3535415
+        ],
+        [
+          3359371,
+          3295437,
+          3016183,
+          2714702,
+          3339165,
+          3528228
+        ],
+        [
+          3358208,
+          3278389,
+          2950327,
+          2645516,
+          3309542,
+          3509920
+        ],
+        [
+          3358208,
+          3278389,
+          2950327,
+          2645516,
+          3309542,
+          3509920
+        ],
+        [
+          3359371,
+          3295437,
+          3016183,
+          2714702,
+          3339165,
+          3528228
+        ],
+        [
+          3288978,
+          3238747,
+          2980976,
+          2664095,
+          3336570,
+          3544030
+        ],
+        [
+          3288978,
+          3238747,
+          2980976,
+          2664095,
+          3336570,
+          3544030
+        ],
+        [
+          3332562,
+          3255682,
+          2969479,
+          2597954,
+          3271138,
+          3518543
+        ],
+        [
+          3344745,
+          3240401,
+          2978027,
+          2591281,
+          3285385,
+          3507268
+        ],
+        [
+          3359371,
+          3295437,
+          3016183,
+          2714702,
+          3339165,
+          3528228
+        ],
+        [
+          3318962,
+          3282429,
+          2946139,
+          2645027,
+          3313373,
+          3541911
+        ],
+        [
+          3358208,
+          3278389,
+          2950327,
+          2645516,
+          3309542,
+          3509920
+        ],
+        [
+          3293321,
+          3286723,
+          2984251,
+          2711832,
+          3344143,
+          3555061
+        ],
+        [
+          3318980,
+          3242291,
+          3014200,
+          2633270,
+          3307722,
+          3530438
+        ],
+        [
+          3300292,
+          3225586,
+          2994643,
+          2613609,
+          3287563,
+          3523602
+        ],
+        [
+          3217882,
+          3201962,
+          2941277,
+          2560175,
+          3255757,
+          3515512
+        ],
+        [
+          3235164,
+          3185359,
+          2934940,
+          2536014,
+          3266672,
+          3487431
+        ],
+        [
+          3288978,
+          3238747,
+          2980976,
+          2664095,
+          3336570,
+          3544030
+        ],
+        [
+          3313580,
+          3237752,
+          2941370,
+          2599220,
+          3306197,
+          3535415
+        ],
+        [
+          3290188,
+          3248845,
+          2939923,
+          2592845,
+          3275439,
+          3517965
+        ],
+        [
+          3273557,
+          3227120,
+          2955261,
+          2546799,
+          3270021,
+          3508641
+        ],
+        [
+          3252640,
+          3189646,
+          2937337,
+          2591881,
+          3296101,
+          3551867
+        ],
+        [
+          3305627,
+          3228565,
+          2993540,
+          2615079,
+          3286566,
+          3522585
+        ],
+        [
+          3323724,
+          3235394,
+          2995409,
+          2609906,
+          3277757,
+          3519095
+        ],
+        [
+          3202437,
+          3148519,
+          2914021,
+          2535176,
+          3293932,
+          3533432
+        ],
+        [
+          3288882,
+          3226892,
+          2945521,
+          2548979,
+          3256105,
+          3505233
+        ],
+        [
+          3248466,
+          3234688,
+          2993483,
+          2625837,
+          3282374,
+          3516070
+        ],
+        [
+          3204178,
+          3157934,
+          2926811,
+          2566483,
+          3303209,
+          3520760
+        ],
+        [
+          3214217,
+          3188489,
+          2946633,
+          2575089,
+          3292509,
+          3569254
+        ]
+      ],
+      "parent_validation": [],
+      "persisted_bytes_signed_port_reconstruction": true,
+      "plan_digest": "dddb46950cb3c6db182fcc630ef521660e3f1284cd4100f8df5f38c6cb7cf722",
+      "port_reconstruction_is_in_fit_process": true,
+      "profile": "native-action-trace-training-only-v1",
+      "solver_elapsed_nanos": 70542,
+      "solver_multiply_adds": 1359715,
+      "solver_payload_bytes_bound": 18240,
+      "source_profile_sha256": "a79b7f6063ef15ae9a57ebe209dae40338ee087e3ca9db2533364140f80bd6c1",
+      "training_authority": "DENY_ALL",
+      "training_digest": "8fd107473760348e72efac8a1f999411c62e573c4dbef1742374cad40c4e0d97",
+      "training_only": true,
+      "training_rows": 30,
+      "usefulness_qualified": false,
+      "validation_rows": 0
+    }
+  },
+  "native_fits": 1,
+  "new_full_model_forwards": 0,
+  "ridge": 1.0,
+  "shared_lifecycle_cost": {
+    "current_agent_full_dollar_cost": null,
+    "current_agent_internal_compute": null,
+    "current_agent_internal_token_usage": null,
+    "frozen_encoder_actual_cpu_seconds": 3.998918,
+    "frozen_encoder_actual_whole_child_wall_seconds": 7.450466833,
+    "include_native_build_test_and_failed_attempts": true,
+    "nested_times_not_added": true,
+    "shared_costs_count_once": true,
+    "teacher_environment_children_cpu_seconds": 0.369822,
+    "teacher_environment_children_wall_seconds": 0.412031,
+    "teacher_trace_actual_collection_elapsed_seconds": 263.505
+  },
+  "source_profile_sha256": "a79b7f6063ef15ae9a57ebe209dae40338ee087e3ca9db2533364140f80bd6c1",
+  "status": "completed",
+  "usefulness_qualified": false
+}

@@ -10,11 +10,17 @@ name = "codex_hepta_ndu"
 path = "src/lib.rs"
 doctest = false
 
+[[bin]]
+name = "ndu-generation-rollout"
+path = "src/bin/ndu-generation-rollout.rs"
+
 [lints]
 workspace = true
 
 [dependencies]
+codex-hepta-bellman-core = { path = "../hepta-bellman-core" }
 codex-hepta-contracts = { path = "../hepta-contracts" }
+codex-hepta-encoder-core = { path = "../hepta-encoder-core" }
 codex-hepta-types = { path = "../hepta-types" }
 
 [dev-dependencies]

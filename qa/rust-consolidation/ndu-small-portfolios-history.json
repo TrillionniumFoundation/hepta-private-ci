@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "frozen_review_head": "a515eb5bc0e6a9b18911cba5c0c80891b984b1ed",
+  "scope": "Normal ancestry merges of two ordinary NDU branches after exact source and registration review. No remote refs or HIA branches are modified.",
+  "normalization": "Rust token comparison removes comments and whitespace and optional trailing commas before closing delimiters; version mappings apply only to identifier tokens; strings, numeric literals, assertion operators and bodies remain compared. Function extraction starts at fn, excluding module visibility.",
+  "completed_merges": [
+    {
+      "branch": "codex/cell-q32-nochange-residual-20261022",
+      "right": "b9e22262500a265b40f3c9f2472ec686f4b1f43e",
+      "left": "a515eb5bc0e6a9b18911cba5c0c80891b984b1ed",
+      "natural_merge_bases": [
+        "d37b25407a60adfe6ba61df389cbf91ad9d27346"
+      ],
+      "normal_merge_exit": 1,
+      "conflict_paths": [
+        "codex-rs/hepta-ndu/src/output_portfolio_tests.rs"
+      ],
+      "incoming_changed_paths": [
+        "codex-rs/hepta-ndu/src/output_portfolio_tests.rs"
+      ],
+      "decision": "Retain the current registered Q32 test: all donor assertions and literals are already present. The one conflict also pulls in unchanged old V1 composition-domain test context; that domain-aware family is already registered under V2 and is not a new delta of this head. The current V1 API and V2 gates stay unchanged.",
+      "proof": [
+        {
+          "name": "fractional_portfolio_counts_the_no_change_residual_against_max_selected",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_tests.rs",
+          "identifier_mapping": null,
+          "equal": true,
+          "donor_token_sha256": "086eaac08dae83aa24560b16dd63ae3f67d9b38ff56d708bb24738849aa376a4",
+          "current_token_sha256": "086eaac08dae83aa24560b16dd63ae3f67d9b38ff56d708bb24738849aa376a4",
+          "token_count": 285
+        },
+        {
+          "name": "fractional_portfolio_counts_the_no_change_residual_against_max_selected",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_tests.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "51ef4f679b843eda629c6d005fc4bd3d33c7e885a6872519dea7c4ed378b9d78",
+          "current_token_sha256": "51ef4f679b843eda629c6d005fc4bd3d33c7e885a6872519dea7c4ed378b9d78",
+          "token_count": 285
+        }
+      ],
+      "source_diff_after_resolution": [],
+      "rust_test_names": [
+        "output_portfolio::tests::fractional_portfolio_counts_the_no_change_residual_against_max_selected",
+        "output_portfolio_v2::tests::fractional_portfolio_counts_the_no_change_residual_against_max_selected"
+      ]
+    },
+    {
+      "branch": "codex/ndu-fixed-switch-cost-20261022",
+      "right": "1a8d3f2d2f08f5b8a5eff803c3e8fccdd8bddaa6",
+      "left": "59003ff1a11b85c6f5a67d9a5af6da10e61da76f",
+      "natural_merge_bases": [
+        "d37b25407a60adfe6ba61df389cbf91ad9d27346"
+      ],
+      "normal_merge_exit": 1,
+      "conflict_paths": [
+        "codex-rs/hepta-ndu/src/output_portfolio.rs"
+      ],
+      "auto_merged_test_path": "codex-rs/hepta-ndu/src/output_portfolio_tests.rs",
+      "conflict_hunks": 2,
+      "incoming_changed_paths": [
+        "codex-rs/hepta-ndu/src/output_portfolio.rs",
+        "codex-rs/hepta-ndu/src/output_portfolio_tests.rs"
+      ],
+      "decision": "The donor fixes are already present in the registered versioned V2 contract. Keep V1 compatibility and current V2 source bytes. Preserve both donor tests in their existing V2 regression module, rather than duplicating their old V1 API calls against a different contract. Every assertion, numeric literal, complete fixture, full covariance helper and actual argument list compare equal after only the recorded version/format normalization.",
+      "source_provenance": {
+        "restored_v1_commit": "ee130fc3cffc6095aa35a1f945b6d32303d10be9",
+        "reviewed_versioned_restoration_commit": "b3949a67294ea4a1f5891442538dc21b4585e4bf",
+        "v2_contract_header": [
+          "//! Opt-in V2 output portfolios bind each proposal to its source and composition",
+          "//! domain. Receipts remain advisory and carry no execution authority. The V1",
+          "//! API, its digest contract, and its callers remain unchanged."
+        ]
+      },
+      "proof": [
+        {
+          "name": "covariance_positive_gain_weight",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_math.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "b51cf88e8a9f85998f6ca95f9bb990f7ce4b0ea4d243a0ff80df39d9b8fdff75",
+          "current_token_sha256": "b51cf88e8a9f85998f6ca95f9bb990f7ce4b0ea4d243a0ff80df39d9b8fdff75",
+          "token_count": 469
+        },
+        {
+          "name": "fixed_switch_cost_cannot_be_amortized_by_fractional_weight",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_regression_tests.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "3b84b98cf9782581a445347541884c350ddd2d492b8e9072248436ea96283172",
+          "current_token_sha256": "3b84b98cf9782581a445347541884c350ddd2d492b8e9072248436ea96283172",
+          "token_count": 198
+        },
+        {
+          "name": "covariance_pricing_does_not_hide_fixed_switch_cost",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_regression_tests.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "d4b5752345d5537b7d7a4d672a75345be40168effc9fb28dfebaf403f73d6d2a",
+          "current_token_sha256": "d4b5752345d5537b7d7a4d672a75345be40168effc9fb28dfebaf403f73d6d2a",
+          "token_count": 111
+        },
+        {
+          "name": "id",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_tests.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "66b2afe4f4b4d39bdfd40650308067ee86f233bfbef0579f687e17cc29d9627e",
+          "current_token_sha256": "66b2afe4f4b4d39bdfd40650308067ee86f233bfbef0579f687e17cc29d9627e",
+          "token_count": 23
+        },
+        {
+          "name": "q",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_tests.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "a20fd4c0539b2936a6b7cd1ce5f753a4793c24026f6618422718b9285642f68d",
+          "current_token_sha256": "a20fd4c0539b2936a6b7cd1ce5f753a4793c24026f6618422718b9285642f68d",
+          "token_count": 26
+        },
+        {
+          "name": "future_window",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_tests.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "a9fe9c10c49c0802a60cc2059a2d070d577f6297e6214800b3e283d976bf714a",
+          "current_token_sha256": "a9fe9c10c49c0802a60cc2059a2d070d577f6297e6214800b3e283d976bf714a",
+          "token_count": 14
+        },
+        {
+          "name": "probability",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_tests.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "0be95b39e90cb1ac10f4ea214c9f57fa4d4d462f93eb1dade54b85326046e1a8",
+          "current_token_sha256": "0be95b39e90cb1ac10f4ea214c9f57fa4d4d462f93eb1dade54b85326046e1a8",
+          "token_count": 31
+        },
+        {
+          "name": "risk",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_tests.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "adfa0dad598193c434bd8c16de120c2de061e02feeb08c16dfda1fa94093ea15",
+          "current_token_sha256": "adfa0dad598193c434bd8c16de120c2de061e02feeb08c16dfda1fa94093ea15",
+          "token_count": 44
+        },
+        {
+          "name": "candidate",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_tests.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "4fd895af55cf107dad66722d7678f01ab6da571bb216a139a203b71bc185f547",
+          "current_token_sha256": "4fd895af55cf107dad66722d7678f01ab6da571bb216a139a203b71bc185f547",
+          "token_count": 169
+        },
+        {
+          "name": "context",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_tests.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "4567ebebd80b9e1338a6446719e39e9fec88f02dcde557192b3d4532a5d3fe8e",
+          "current_token_sha256": "4567ebebd80b9e1338a6446719e39e9fec88f02dcde557192b3d4532a5d3fe8e",
+          "token_count": 74
+        },
+        {
+          "name": "budget",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_tests.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "77905e6da405fefd691da8e48a550c0fc81709bc8781d58403d5e3c42641eb21",
+          "current_token_sha256": "77905e6da405fefd691da8e48a550c0fc81709bc8781d58403d5e3c42641eb21",
+          "token_count": 78
+        },
+        {
+          "name": "actual_covariance_call_arguments",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2.rs",
+          "equal": true,
+          "donor_token_sha256": "0dedaca8b6a397186123dde4089fc1cd447c5eed9b6c5e1fef4c357fb4ed496d",
+          "current_token_sha256": "0dedaca8b6a397186123dde4089fc1cd447c5eed9b6c5e1fef4c357fb4ed496d",
+          "tokens": [
+            "covariance_positive_gain_weight",
+            "(",
+            "index",
+            ",",
+            "weight",
+            ",",
+            "&",
+            "weights",
+            ",",
+            "&",
+            "scores",
+            ",",
+            "&",
+            "covariance",
+            ",",
+            "budget",
+            ".",
+            "risk_aversion",
+            ",",
+            "budget",
+            ".",
+            "switch_penalty",
+            ",",
+            "candidates",
+            "[",
+            "index",
+            "]",
+            ".",
+            "protocol",
+            ".",
+            "requires_whole_candidate",
+            "(",
+            ")",
+            ")"
+          ]
+        }
+      ],
+      "registration": [
+        {
+          "path": "codex-rs/hepta-ndu/src/lib.rs",
+          "required_source": "mod output_portfolio_v2;",
+          "present": true,
+          "source_blob": "c6c2fb8743f6325562219abcc68d55fc3154a297"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/lib.rs",
+          "required_source": "pub use output_portfolio_v2::select_output_portfolio_v2;",
+          "present": true,
+          "source_blob": "c6c2fb8743f6325562219abcc68d55fc3154a297"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/output_portfolio_v2.rs",
+          "required_source": "#[path = \"output_portfolio_v2_math.rs\"]\nmod math;",
+          "present": true,
+          "source_blob": "470e7ec0b3c0538170e96e880caac252e904b80c"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/output_portfolio_v2.rs",
+          "required_source": "#[cfg(test)]\n#[path = \"output_portfolio_v2_tests.rs\"]\nmod tests;",
+          "present": true,
+          "source_blob": "470e7ec0b3c0538170e96e880caac252e904b80c"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/output_portfolio_v2_tests.rs",
+          "required_source": "#[path = \"output_portfolio_v2_regression_tests.rs\"]\nmod regression_tests;",
+          "present": true,
+          "source_blob": "c6265eedd5a550cb9cc0dbefd8f18eec92a75083"
+        }
+      ],
+      "current_protections_preserved": [
+        "exact i128 covariance accumulation with one ties-even rounding",
+        "hard-zero risk/resource/latency checks",
+        "generation and encoder identity binding",
+        "composition-domain and protocol compatibility",
+        "atomic tool/unmask directions",
+        "bounded candidate count and max_selected including NoChange",
+        "full public receipt replay and objective-bound entry points"
+      ],
+      "source_diff_after_resolution": [],
+      "rust_test_names": [
+        "output_portfolio_v2::tests::regression_tests::fixed_switch_cost_cannot_be_amortized_by_fractional_weight",
+        "output_portfolio_v2::tests::regression_tests::covariance_pricing_does_not_hide_fixed_switch_cost"
+      ]
+    }
+  ],
+  "validation": {
+    "static_equivalence": "PASS, exact full function tokens with explicitly described normalization",
+    "source_execution_semantics": "unchanged",
+    "rust_execution": "not run in this cloud worktree; parent owns native qualification",
+    "repository_wide_claim": "none",
+    "full_function_and_call_comparisons": 14,
+    "all_function_and_call_comparisons_equal": true,
+    "new_or_removed_rust_tests": 0,
+    "new_rust_source_bytes": 0,
+    "native_followup": "Run the already registered V1/V2 output portfolio tests as part of the parent NDU package qualification. These ancestry merges do not introduce new Rust code or alter tests."
+  },
+  "protection_review": [
+    {
+      "file": "branch-audit-after-988070.json",
+      "sha256": "a2d14d4048aaafc200e2dfc673e0a9f500962fd4c59ba6ab76d8c4eae7b38216",
+      "ordinary_heads_absent_from_protected_records": true
+    },
+    {
+      "file": "branch-audit-protection-summary.json",
+      "sha256": "29abb3628ae9812ef5119a1e9926c757780acedfe7013e26914d21758a98aa98",
+      "ordinary_heads_absent_from_protected_records": true
+    }
+  ]
+}

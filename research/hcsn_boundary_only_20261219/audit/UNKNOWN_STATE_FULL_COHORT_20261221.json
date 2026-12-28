@@ -1,0 +1,855 @@
+{
+  "schema": "hcsn.unknown-state.complete-cohort-summary.v1",
+  "recorded_utc": "2026-12-21T17:28:28.574853+00:00",
+  "science_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+  "capsule_manifest_commit": "d20a502a01a18cb7c8b9f10096d9db206c5aa7a9",
+  "collector_sha256": "33722478b06b85750cf0773e474193ca6ba6408623f97db28dc522db6400b496",
+  "arithmetic_evidence_inputs": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/audit/cloud_admitted/WAVE3_AVAILABLE_ARITHMETIC_REVIEW.json",
+      "sha256": "2c1f0dfa67cfac32da6ea3bf39bf18c87234bf48ffaca4ebc69bb6fc82452735"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/audit/cloud_admitted/Q8203_LEVEL2_ARITHMETIC_REVIEW.json",
+      "sha256": "f04393e26035ad6b825ac72b96bdb48a451b36060f221df2bf23c61d657fcb46"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/audit/cloud_admitted/Q8201_LEVEL1_REPLICA1_ARITHMETIC_REVIEW.json",
+      "sha256": "7694c94e4cb5147d173f5e6b254e73b2f45d808242de5c14d468648dfa245319"
+    }
+  ],
+  "exact_all_level_pairing": true,
+  "source_provider_admission": "12 independent MAIN_ADMISSION records; case8201/1 completed by explicit late Colab replication frozen in9bbfc0f8",
+  "provider": "colab",
+  "development_case_count": 3,
+  "qualification_case_count": 9,
+  "qualification_counts": {
+    "nominal": 2,
+    "latent": 9,
+    "oracle": 9
+  },
+  "rows": [
+    {
+      "seed": 6203,
+      "level": 0,
+      "noise_std": 0.0,
+      "cohort": "development",
+      "methods": {
+        "nominal": {
+          "scientific_gate_pass": false,
+          "train_forecast_rmse": 0.0006242875586172842,
+          "new_forecast_rmse": 0.0006979482742256187,
+          "train_initial_state_mean_l1_error": 1.2269919327157737,
+          "new_initial_state_mean_l1_error": 1.249357075701802,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 35.48608720399989,
+          "counts": {
+            "forward_trajectories": 287,
+            "reverse_trajectories": 258,
+            "scalar_qvi_solves": 41808,
+            "scalar_root_iterations": 2189067,
+            "finite_cell_steps": 41808,
+            "local_adjoint_steps": 37152,
+            "gradient_evaluations": 86,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        },
+        "latent": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 2.887808700588093e-06,
+          "new_forecast_rmse": 5.171389548810241e-06,
+          "train_initial_state_mean_l1_error": 0.36554428658309596,
+          "new_initial_state_mean_l1_error": 0.5039657450781714,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "inclusive_seconds": 239.8866647829999,
+          "counts": {
+            "forward_trajectories": 2230,
+            "reverse_trajectories": 2185,
+            "scalar_qvi_solves": 284784,
+            "scalar_root_iterations": 14858180,
+            "finite_cell_steps": 284784,
+            "local_adjoint_steps": 278592,
+            "gradient_evaluations": 1229,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6
+          }
+        },
+        "oracle": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 6.812994908796951e-11,
+          "new_forecast_rmse": 8.592503586669391e-11,
+          "train_initial_state_mean_l1_error": 0.0,
+          "new_initial_state_mean_l1_error": 0.0,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 38.06825585599984,
+          "counts": {
+            "forward_trajectories": 293,
+            "reverse_trajectories": 264,
+            "scalar_qvi_solves": 42672,
+            "scalar_root_iterations": 2253359,
+            "finite_cell_steps": 42672,
+            "local_adjoint_steps": 38016,
+            "gradient_evaluations": 88,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 6203,
+      "level": 1,
+      "noise_std": 1e-05,
+      "cohort": "development",
+      "methods": {
+        "nominal": {
+          "scientific_gate_pass": false,
+          "train_forecast_rmse": 0.0006229265754464463,
+          "new_forecast_rmse": 0.0006966723018608884,
+          "train_initial_state_mean_l1_error": 1.2269919327157737,
+          "new_initial_state_mean_l1_error": 1.249357075701802,
+          "maximum_mass_error": 1.3322676295501878e-15,
+          "inclusive_seconds": 37.436479351,
+          "counts": {
+            "forward_trajectories": 287,
+            "reverse_trajectories": 258,
+            "scalar_qvi_solves": 41808,
+            "scalar_root_iterations": 2189282,
+            "finite_cell_steps": 41808,
+            "local_adjoint_steps": 37152,
+            "gradient_evaluations": 86,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        },
+        "latent": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 1.8429480427282361e-06,
+          "new_forecast_rmse": 3.2409980859904082e-06,
+          "train_initial_state_mean_l1_error": 0.3789583355084935,
+          "new_initial_state_mean_l1_error": 0.490824689909764,
+          "maximum_mass_error": 1.5543122344752192e-15,
+          "inclusive_seconds": 265.02930648800003,
+          "counts": {
+            "forward_trajectories": 2437,
+            "reverse_trajectories": 2392,
+            "scalar_qvi_solves": 305808,
+            "scalar_root_iterations": 15960595,
+            "finite_cell_steps": 305808,
+            "local_adjoint_steps": 299616,
+            "gradient_evaluations": 1420,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6
+          }
+        },
+        "oracle": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 1.4352624737082345e-06,
+          "new_forecast_rmse": 1.4093083151721779e-06,
+          "train_initial_state_mean_l1_error": 0.0,
+          "new_initial_state_mean_l1_error": 0.0,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 37.433843412000044,
+          "counts": {
+            "forward_trajectories": 293,
+            "reverse_trajectories": 264,
+            "scalar_qvi_solves": 42672,
+            "scalar_root_iterations": 2253146,
+            "finite_cell_steps": 42672,
+            "local_adjoint_steps": 38016,
+            "gradient_evaluations": 88,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 6203,
+      "level": 2,
+      "noise_std": 0.0001,
+      "cohort": "development",
+      "methods": {
+        "nominal": {
+          "scientific_gate_pass": false,
+          "train_forecast_rmse": 0.0006106781031251421,
+          "new_forecast_rmse": 0.0006851886791023681,
+          "train_initial_state_mean_l1_error": 1.2269919327157737,
+          "new_initial_state_mean_l1_error": 1.249357075701802,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 25.71222663100002,
+          "counts": {
+            "forward_trajectories": 296,
+            "reverse_trajectories": 267,
+            "scalar_qvi_solves": 43104,
+            "scalar_root_iterations": 2257135,
+            "finite_cell_steps": 43104,
+            "local_adjoint_steps": 38448,
+            "gradient_evaluations": 89,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        },
+        "latent": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 2.6583769613603328e-05,
+          "new_forecast_rmse": 2.2810520060172776e-05,
+          "train_initial_state_mean_l1_error": 0.4264967640555725,
+          "new_initial_state_mean_l1_error": 1.061727850511832,
+          "maximum_mass_error": 1.3322676295501878e-15,
+          "inclusive_seconds": 178.45583762899992,
+          "counts": {
+            "forward_trajectories": 2460,
+            "reverse_trajectories": 2415,
+            "scalar_qvi_solves": 308304,
+            "scalar_root_iterations": 16064122,
+            "finite_cell_steps": 308304,
+            "local_adjoint_steps": 302112,
+            "gradient_evaluations": 1439,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6
+          }
+        },
+        "oracle": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 1.4355281754655803e-05,
+          "new_forecast_rmse": 1.4096766487267994e-05,
+          "train_initial_state_mean_l1_error": 0.0,
+          "new_initial_state_mean_l1_error": 0.0,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 26.26970045899975,
+          "counts": {
+            "forward_trajectories": 305,
+            "reverse_trajectories": 276,
+            "scalar_qvi_solves": 44400,
+            "scalar_root_iterations": 2345310,
+            "finite_cell_steps": 44400,
+            "local_adjoint_steps": 39744,
+            "gradient_evaluations": 92,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 8201,
+      "level": 0,
+      "noise_std": 0.0,
+      "cohort": "qualification",
+      "methods": {
+        "nominal": {
+          "scientific_gate_pass": false,
+          "train_forecast_rmse": 0.0007331209346239136,
+          "new_forecast_rmse": 0.0007381527247626523,
+          "train_initial_state_mean_l1_error": 1.2816391008328492,
+          "new_initial_state_mean_l1_error": 1.258311972775159,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 24.96341272199993,
+          "counts": {
+            "forward_trajectories": 203,
+            "reverse_trajectories": 174,
+            "scalar_qvi_solves": 29712,
+            "scalar_root_iterations": 1554320,
+            "finite_cell_steps": 29712,
+            "local_adjoint_steps": 25056,
+            "gradient_evaluations": 58,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        },
+        "latent": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 1.3028193155178077e-06,
+          "new_forecast_rmse": 2.9125766904841177e-06,
+          "train_initial_state_mean_l1_error": 0.528284564601828,
+          "new_initial_state_mean_l1_error": 0.5131714151472513,
+          "maximum_mass_error": 1.3322676295501878e-15,
+          "inclusive_seconds": 255.29825035799968,
+          "counts": {
+            "forward_trajectories": 2353,
+            "reverse_trajectories": 2308,
+            "scalar_qvi_solves": 297744,
+            "scalar_root_iterations": 15665616,
+            "finite_cell_steps": 297744,
+            "local_adjoint_steps": 291552,
+            "gradient_evaluations": 1336,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6
+          }
+        },
+        "oracle": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 3.600839892768788e-11,
+          "new_forecast_rmse": 3.5169713017433874e-11,
+          "train_initial_state_mean_l1_error": 0.0,
+          "new_initial_state_mean_l1_error": 0.0,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 39.00621975299987,
+          "counts": {
+            "forward_trajectories": 302,
+            "reverse_trajectories": 273,
+            "scalar_qvi_solves": 43968,
+            "scalar_root_iterations": 2305445,
+            "finite_cell_steps": 43968,
+            "local_adjoint_steps": 39312,
+            "gradient_evaluations": 91,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 8201,
+      "level": 1,
+      "noise_std": 1e-05,
+      "cohort": "qualification",
+      "methods": {
+        "nominal": {
+          "scientific_gate_pass": false,
+          "train_forecast_rmse": 0.0007334512771146794,
+          "new_forecast_rmse": 0.0007384846766705686,
+          "train_initial_state_mean_l1_error": 1.2816391008328492,
+          "new_initial_state_mean_l1_error": 1.258311972775159,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 25.225221942000076,
+          "counts": {
+            "forward_trajectories": 203,
+            "reverse_trajectories": 174,
+            "scalar_qvi_solves": 29712,
+            "scalar_root_iterations": 1554270,
+            "finite_cell_steps": 29712,
+            "local_adjoint_steps": 25056,
+            "gradient_evaluations": 58,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        },
+        "latent": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 3.6753576450033136e-06,
+          "new_forecast_rmse": 5.545174111567661e-06,
+          "train_initial_state_mean_l1_error": 0.551923333946577,
+          "new_initial_state_mean_l1_error": 0.5807539106312677,
+          "maximum_mass_error": 1.9984014443252818e-15,
+          "inclusive_seconds": 232.22411121700003,
+          "counts": {
+            "forward_trajectories": 2294,
+            "reverse_trajectories": 2249,
+            "scalar_qvi_solves": 291360,
+            "scalar_root_iterations": 15312256,
+            "finite_cell_steps": 291360,
+            "local_adjoint_steps": 285168,
+            "gradient_evaluations": 1287,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6
+          }
+        },
+        "oracle": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 1.542147651385076e-07,
+          "new_forecast_rmse": 1.8500951904603742e-07,
+          "train_initial_state_mean_l1_error": 0.0,
+          "new_initial_state_mean_l1_error": 0.0,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 37.32922506999995,
+          "counts": {
+            "forward_trajectories": 311,
+            "reverse_trajectories": 282,
+            "scalar_qvi_solves": 45264,
+            "scalar_root_iterations": 2373299,
+            "finite_cell_steps": 45264,
+            "local_adjoint_steps": 40608,
+            "gradient_evaluations": 94,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 8201,
+      "level": 2,
+      "noise_std": 0.0001,
+      "cohort": "qualification",
+      "methods": {
+        "nominal": {
+          "scientific_gate_pass": false,
+          "train_forecast_rmse": 0.0007364327383260934,
+          "new_forecast_rmse": 0.0007414806441685425,
+          "train_initial_state_mean_l1_error": 1.2816391008328492,
+          "new_initial_state_mean_l1_error": 1.258311972775159,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "inclusive_seconds": 27.191464207999843,
+          "counts": {
+            "forward_trajectories": 209,
+            "reverse_trajectories": 180,
+            "scalar_qvi_solves": 30576,
+            "scalar_root_iterations": 1599255,
+            "finite_cell_steps": 30576,
+            "local_adjoint_steps": 25920,
+            "gradient_evaluations": 60,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        },
+        "latent": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 1.0938633601495746e-05,
+          "new_forecast_rmse": 1.1471350973453582e-05,
+          "train_initial_state_mean_l1_error": 0.5926055153944778,
+          "new_initial_state_mean_l1_error": 0.6500275811338605,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 261.42252787699977,
+          "counts": {
+            "forward_trajectories": 2433,
+            "reverse_trajectories": 2388,
+            "scalar_qvi_solves": 303840,
+            "scalar_root_iterations": 15966645,
+            "finite_cell_steps": 303840,
+            "local_adjoint_steps": 297648,
+            "gradient_evaluations": 1438,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6
+          }
+        },
+        "oracle": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 1.5409182908300806e-06,
+          "new_forecast_rmse": 1.8135287278244701e-06,
+          "train_initial_state_mean_l1_error": 0.0,
+          "new_initial_state_mean_l1_error": 0.0,
+          "maximum_mass_error": 1.3322676295501878e-15,
+          "inclusive_seconds": 38.11764791499968,
+          "counts": {
+            "forward_trajectories": 290,
+            "reverse_trajectories": 261,
+            "scalar_qvi_solves": 42240,
+            "scalar_root_iterations": 2213979,
+            "finite_cell_steps": 42240,
+            "local_adjoint_steps": 37584,
+            "gradient_evaluations": 87,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 8202,
+      "level": 0,
+      "noise_std": 0.0,
+      "cohort": "qualification",
+      "methods": {
+        "nominal": {
+          "scientific_gate_pass": false,
+          "train_forecast_rmse": 8.66663807005787e-05,
+          "new_forecast_rmse": 0.00011027479152033478,
+          "train_initial_state_mean_l1_error": 1.3932815563059575,
+          "new_initial_state_mean_l1_error": 1.471463341851301,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 20.51013149499977,
+          "counts": {
+            "forward_trajectories": 230,
+            "reverse_trajectories": 201,
+            "scalar_qvi_solves": 33600,
+            "scalar_root_iterations": 1759233,
+            "finite_cell_steps": 33600,
+            "local_adjoint_steps": 28944,
+            "gradient_evaluations": 67,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        },
+        "latent": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 3.0787703475365e-06,
+          "new_forecast_rmse": 3.330171160682338e-06,
+          "train_initial_state_mean_l1_error": 0.7485428319980486,
+          "new_initial_state_mean_l1_error": 0.45044406972596135,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 176.4146824469999,
+          "counts": {
+            "forward_trajectories": 2416,
+            "reverse_trajectories": 2371,
+            "scalar_qvi_solves": 301776,
+            "scalar_root_iterations": 15928413,
+            "finite_cell_steps": 301776,
+            "local_adjoint_steps": 295584,
+            "gradient_evaluations": 1427,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6
+          }
+        },
+        "oracle": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 2.3051431129742062e-09,
+          "new_forecast_rmse": 2.3716546986948372e-09,
+          "train_initial_state_mean_l1_error": 0.0,
+          "new_initial_state_mean_l1_error": 0.0,
+          "maximum_mass_error": 1.3322676295501878e-15,
+          "inclusive_seconds": 24.654910487000052,
+          "counts": {
+            "forward_trajectories": 281,
+            "reverse_trajectories": 252,
+            "scalar_qvi_solves": 40944,
+            "scalar_root_iterations": 2146570,
+            "finite_cell_steps": 40944,
+            "local_adjoint_steps": 36288,
+            "gradient_evaluations": 84,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 8202,
+      "level": 1,
+      "noise_std": 1e-05,
+      "cohort": "qualification",
+      "methods": {
+        "nominal": {
+          "scientific_gate_pass": false,
+          "train_forecast_rmse": 8.707970464644397e-05,
+          "new_forecast_rmse": 0.00011047028446081932,
+          "train_initial_state_mean_l1_error": 1.3932815563059575,
+          "new_initial_state_mean_l1_error": 1.471463341851301,
+          "maximum_mass_error": 1.5543122344752192e-15,
+          "inclusive_seconds": 28.643232849000015,
+          "counts": {
+            "forward_trajectories": 227,
+            "reverse_trajectories": 198,
+            "scalar_qvi_solves": 33168,
+            "scalar_root_iterations": 1736443,
+            "finite_cell_steps": 33168,
+            "local_adjoint_steps": 28512,
+            "gradient_evaluations": 66,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        },
+        "latent": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 1.8439071743999057e-06,
+          "new_forecast_rmse": 2.462023598476583e-06,
+          "train_initial_state_mean_l1_error": 0.751500099629499,
+          "new_initial_state_mean_l1_error": 0.4193474044854147,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 254.66214055699993,
+          "counts": {
+            "forward_trajectories": 2441,
+            "reverse_trajectories": 2396,
+            "scalar_qvi_solves": 304752,
+            "scalar_root_iterations": 16086026,
+            "finite_cell_steps": 304752,
+            "local_adjoint_steps": 298560,
+            "gradient_evaluations": 1444,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6
+          }
+        },
+        "oracle": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 4.825387222169136e-07,
+          "new_forecast_rmse": 4.833530423657662e-07,
+          "train_initial_state_mean_l1_error": 0.0,
+          "new_initial_state_mean_l1_error": 0.0,
+          "maximum_mass_error": 1.5543122344752192e-15,
+          "inclusive_seconds": 34.91380766299994,
+          "counts": {
+            "forward_trajectories": 287,
+            "reverse_trajectories": 258,
+            "scalar_qvi_solves": 41808,
+            "scalar_root_iterations": 2192049,
+            "finite_cell_steps": 41808,
+            "local_adjoint_steps": 37152,
+            "gradient_evaluations": 86,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 8202,
+      "level": 2,
+      "noise_std": 0.0001,
+      "cohort": "qualification",
+      "methods": {
+        "nominal": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 9.090920730128389e-05,
+          "new_forecast_rmse": 0.00011237323266413132,
+          "train_initial_state_mean_l1_error": 1.3932815563059575,
+          "new_initial_state_mean_l1_error": 1.471463341851301,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 28.007018360000018,
+          "counts": {
+            "forward_trajectories": 218,
+            "reverse_trajectories": 189,
+            "scalar_qvi_solves": 31872,
+            "scalar_root_iterations": 1668460,
+            "finite_cell_steps": 31872,
+            "local_adjoint_steps": 27216,
+            "gradient_evaluations": 63,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        },
+        "latent": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 5.465684874959542e-06,
+          "new_forecast_rmse": 5.544071811104275e-06,
+          "train_initial_state_mean_l1_error": 0.7654259214027791,
+          "new_initial_state_mean_l1_error": 0.5409772674664168,
+          "maximum_mass_error": 1.3322676295501878e-15,
+          "inclusive_seconds": 249.93471991800004,
+          "counts": {
+            "forward_trajectories": 2323,
+            "reverse_trajectories": 2278,
+            "scalar_qvi_solves": 293424,
+            "scalar_root_iterations": 15450913,
+            "finite_cell_steps": 293424,
+            "local_adjoint_steps": 287232,
+            "gradient_evaluations": 1326,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6
+          }
+        },
+        "oracle": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 4.801958088264351e-06,
+          "new_forecast_rmse": 4.8103804670979264e-06,
+          "train_initial_state_mean_l1_error": 0.0,
+          "new_initial_state_mean_l1_error": 0.0,
+          "maximum_mass_error": 1.3322676295501878e-15,
+          "inclusive_seconds": 37.66775398400003,
+          "counts": {
+            "forward_trajectories": 284,
+            "reverse_trajectories": 255,
+            "scalar_qvi_solves": 41376,
+            "scalar_root_iterations": 2170117,
+            "finite_cell_steps": 41376,
+            "local_adjoint_steps": 36720,
+            "gradient_evaluations": 85,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 8203,
+      "level": 0,
+      "noise_std": 0.0,
+      "cohort": "qualification",
+      "methods": {
+        "nominal": {
+          "scientific_gate_pass": false,
+          "train_forecast_rmse": 0.00014849998841734896,
+          "new_forecast_rmse": 0.00019409695517119327,
+          "train_initial_state_mean_l1_error": 1.2128519057957687,
+          "new_initial_state_mean_l1_error": 1.2304798756642539,
+          "maximum_mass_error": 1.3322676295501878e-15,
+          "inclusive_seconds": 19.41020351100002,
+          "counts": {
+            "forward_trajectories": 167,
+            "reverse_trajectories": 138,
+            "scalar_qvi_solves": 24528,
+            "scalar_root_iterations": 1284567,
+            "finite_cell_steps": 24528,
+            "local_adjoint_steps": 19872,
+            "gradient_evaluations": 46,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        },
+        "latent": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 2.6533719988843623e-06,
+          "new_forecast_rmse": 3.1027761136716563e-06,
+          "train_initial_state_mean_l1_error": 0.553906991016619,
+          "new_initial_state_mean_l1_error": 0.42384454028244756,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 234.339073725,
+          "counts": {
+            "forward_trajectories": 2449,
+            "reverse_trajectories": 2404,
+            "scalar_qvi_solves": 306096,
+            "scalar_root_iterations": 15931678,
+            "finite_cell_steps": 306096,
+            "local_adjoint_steps": 299904,
+            "gradient_evaluations": 1444,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6
+          }
+        },
+        "oracle": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 1.7059282004463114e-12,
+          "new_forecast_rmse": 3.244569370544699e-12,
+          "train_initial_state_mean_l1_error": 0.0,
+          "new_initial_state_mean_l1_error": 0.0,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 31.17767678299998,
+          "counts": {
+            "forward_trajectories": 263,
+            "reverse_trajectories": 234,
+            "scalar_qvi_solves": 38352,
+            "scalar_root_iterations": 2010212,
+            "finite_cell_steps": 38352,
+            "local_adjoint_steps": 33696,
+            "gradient_evaluations": 78,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 8203,
+      "level": 1,
+      "noise_std": 1e-05,
+      "cohort": "qualification",
+      "methods": {
+        "nominal": {
+          "scientific_gate_pass": false,
+          "train_forecast_rmse": 0.00014651737495675364,
+          "new_forecast_rmse": 0.00019395317888421993,
+          "train_initial_state_mean_l1_error": 1.2128519057957687,
+          "new_initial_state_mean_l1_error": 1.2304798756642539,
+          "maximum_mass_error": 1.1102230246251565e-15,
+          "inclusive_seconds": 21.206992533999994,
+          "counts": {
+            "forward_trajectories": 170,
+            "reverse_trajectories": 141,
+            "scalar_qvi_solves": 24960,
+            "scalar_root_iterations": 1306652,
+            "finite_cell_steps": 24960,
+            "local_adjoint_steps": 20304,
+            "gradient_evaluations": 47,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        },
+        "latent": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 3.995383676606045e-06,
+          "new_forecast_rmse": 4.362436136731423e-06,
+          "train_initial_state_mean_l1_error": 0.5599504466244553,
+          "new_initial_state_mean_l1_error": 0.46039285165053423,
+          "maximum_mass_error": 1.5543122344752192e-15,
+          "inclusive_seconds": 256.403636887,
+          "counts": {
+            "forward_trajectories": 2454,
+            "reverse_trajectories": 2409,
+            "scalar_qvi_solves": 306288,
+            "scalar_root_iterations": 15941258,
+            "finite_cell_steps": 306288,
+            "local_adjoint_steps": 300096,
+            "gradient_evaluations": 1453,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6
+          }
+        },
+        "oracle": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 2.431600656105358e-06,
+          "new_forecast_rmse": 2.3737614061175203e-06,
+          "train_initial_state_mean_l1_error": 0.0,
+          "new_initial_state_mean_l1_error": 0.0,
+          "maximum_mass_error": 1.5543122344752192e-15,
+          "inclusive_seconds": 37.31643739399999,
+          "counts": {
+            "forward_trajectories": 293,
+            "reverse_trajectories": 264,
+            "scalar_qvi_solves": 42672,
+            "scalar_root_iterations": 2236981,
+            "finite_cell_steps": 42672,
+            "local_adjoint_steps": 38016,
+            "gradient_evaluations": 88,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 8203,
+      "level": 2,
+      "noise_std": 0.0001,
+      "cohort": "qualification",
+      "methods": {
+        "nominal": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 0.00012991333511624929,
+          "new_forecast_rmse": 0.00019441577793745537,
+          "train_initial_state_mean_l1_error": 1.2128519057957687,
+          "new_initial_state_mean_l1_error": 1.2304798756642539,
+          "maximum_mass_error": 1.3322676295501878e-15,
+          "inclusive_seconds": 23.47350052700017,
+          "counts": {
+            "forward_trajectories": 170,
+            "reverse_trajectories": 141,
+            "scalar_qvi_solves": 24960,
+            "scalar_root_iterations": 1306861,
+            "finite_cell_steps": 24960,
+            "local_adjoint_steps": 20304,
+            "gradient_evaluations": 47,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        },
+        "latent": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 1.1406555085540253e-05,
+          "new_forecast_rmse": 1.212040075825874e-05,
+          "train_initial_state_mean_l1_error": 0.6285404581487953,
+          "new_initial_state_mean_l1_error": 0.5738428628683655,
+          "maximum_mass_error": 1.3322676295501878e-15,
+          "inclusive_seconds": 269.54414097099993,
+          "counts": {
+            "forward_trajectories": 2458,
+            "reverse_trajectories": 2413,
+            "scalar_qvi_solves": 306672,
+            "scalar_root_iterations": 15932051,
+            "finite_cell_steps": 306672,
+            "local_adjoint_steps": 300480,
+            "gradient_evaluations": 1457,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6
+          }
+        },
+        "oracle": {
+          "scientific_gate_pass": true,
+          "train_forecast_rmse": 2.4408613621253765e-05,
+          "new_forecast_rmse": 2.3829546311593794e-05,
+          "train_initial_state_mean_l1_error": 0.0,
+          "new_initial_state_mean_l1_error": 0.0,
+          "maximum_mass_error": 1.3322676295501878e-15,
+          "inclusive_seconds": 38.380169298000055,
+          "counts": {
+            "forward_trajectories": 302,
+            "reverse_trajectories": 273,
+            "scalar_qvi_solves": 43968,
+            "scalar_root_iterations": 2304753,
+            "finite_cell_steps": 43968,
+            "local_adjoint_steps": 39312,
+            "gradient_evaluations": 91,
+            "loss_evaluations": 8,
+            "optimizer_calls": 2
+          }
+        }
+      }
+    }
+  ],
+  "preserved_separate_records": [
+    "Original q8201/l1 Colab ownership rejection, zero dispatch",
+    "Local q8201/l1 supplement, input bit differences and separate arithmetic review"
+  ],
+  "forecast_gate": "both forecast RMSE<=max(1e-5,3*noise_std);mass error<=3e-13; frozen protocol",
+  "cost_scope": "Recorded per-arm inclusive stage times from separate Colab processes; source-bound accounting, not a randomized hardware-isolated speed experiment. All arms, starts, QA and calibration retained."
+}

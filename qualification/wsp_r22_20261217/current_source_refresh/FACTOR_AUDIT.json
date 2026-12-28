@@ -1,0 +1,149 @@
+{
+  "captured_complete_parent_ACT_B_zero": true,
+  "new_candidate_written": false,
+  "new_model_execution": false,
+  "original_parent_ACT_absent": true,
+  "parent_complete_state_from_actual_capture_sha256": "5e33dafd52c752865bfbee8c49cf90da2f6d3f9a9e907a959dfe8f1d03e53ce3",
+  "parent_original_tensors": 4,
+  "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "schema": "wsp.r22.current-source-factor-audit.v1",
+  "source_ACT_B_nonzero_count": 2,
+  "source_parameters": 2379,
+  "source_parent_all_six_byte_identical": false,
+  "source_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "source_tensors": 6,
+  "tensors": {
+    "model.act_head.2.A": {
+      "complete_parent_payload_sha256": "8d6466a185720a117323468d11d8eeb891aa2798cd0d007f214492303c6a2a78",
+      "data_offsets": [
+        0,
+        256
+      ],
+      "dtype": "F32",
+      "factor_difference_l2": 0.060151463603960384,
+      "factor_difference_max_abs": 0.010343477129936218,
+      "parameter_norm_is_not_effective_profile_denominator": true,
+      "parent_factor_l2": 0.08193814713545731,
+      "payload_sha256": "cd44e16092a00abfefd88451f0ac33492eeb9b7135c6ffe549833c9726878999",
+      "shape": [
+        1,
+        64
+      ],
+      "source_factor_l2": 0.09753384388265646,
+      "source_max": 0.029471490532159805,
+      "source_min": -0.016147127375006676,
+      "source_vs_complete_parent_bit_changes": 35,
+      "source_vs_complete_parent_numeric_changes": 35
+    },
+    "model.act_head.2.B": {
+      "complete_parent_payload_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "data_offsets": [
+        256,
+        264
+      ],
+      "dtype": "F32",
+      "factor_difference_l2": 0.014113333205028455,
+      "factor_difference_max_abs": 0.00997963361442089,
+      "parameter_norm_is_not_effective_profile_denominator": true,
+      "parent_factor_l2": 0.0,
+      "payload_sha256": "21f3e60d588f19467fdade8d513fff9ceb9403d1837c3cf919c3d3959b0dbc4f",
+      "shape": [
+        2,
+        1
+      ],
+      "source_factor_l2": 0.014113333205028455,
+      "source_max": 0.00997963361442089,
+      "source_min": -0.00997963361442089,
+      "source_vs_complete_parent_bit_changes": 2,
+      "source_vs_complete_parent_numeric_changes": 2
+    },
+    "model.scorer.1.A": {
+      "complete_parent_payload_sha256": "3304544c5067dfdc4ed533dd1cfc63ec7cd120ac79edb1a457f9260d363f6e41",
+      "data_offsets": [
+        264,
+        6408
+      ],
+      "dtype": "F32",
+      "factor_difference_l2": 0.22634080363940623,
+      "factor_difference_max_abs": 0.006442560814321041,
+      "parameter_norm_is_not_effective_profile_denominator": true,
+      "parent_factor_l2": 0.3829571642880203,
+      "payload_sha256": "0df83a748ddb2bb16c70f77b293f2977a3c0d984c843f8a70c2bfbfc15dc8607",
+      "shape": [
+        2,
+        768
+      ],
+      "source_factor_l2": 0.46668151296783095,
+      "source_max": 0.03662294149398804,
+      "source_min": -0.03811582922935486,
+      "source_vs_complete_parent_bit_changes": 1536,
+      "source_vs_complete_parent_numeric_changes": 1536
+    },
+    "model.scorer.1.B": {
+      "complete_parent_payload_sha256": "4b11e0a36481bd118c3b100eb6792f35c8893e1f28b1e12c14ca7411e2abe6e0",
+      "data_offsets": [
+        6408,
+        6440
+      ],
+      "dtype": "F32",
+      "factor_difference_l2": 0.015054620699654372,
+      "factor_difference_max_abs": 0.006202839897014201,
+      "parameter_norm_is_not_effective_profile_denominator": true,
+      "parent_factor_l2": 0.002662887364301474,
+      "payload_sha256": "8d94f739bb987cbe39966e4ffd75084245a97b2ea6ce7d06f1987bfcb3f13832",
+      "shape": [
+        4,
+        2
+      ],
+      "source_factor_l2": 0.016919389069491992,
+      "source_max": 0.007376534398645163,
+      "source_min": -0.0015187012031674385,
+      "source_vs_complete_parent_bit_changes": 8,
+      "source_vs_complete_parent_numeric_changes": 8
+    },
+    "model.scorer.3.A": {
+      "complete_parent_payload_sha256": "d5a373621c69d9c9b67cf52507fa77889c57041da9749289f8ac6a26dd1158ee",
+      "data_offsets": [
+        6440,
+        9512
+      ],
+      "dtype": "F32",
+      "factor_difference_l2": 0.09839367454371775,
+      "factor_difference_max_abs": 0.006534854182973504,
+      "parameter_norm_is_not_effective_profile_denominator": true,
+      "parent_factor_l2": 0.2938725472625728,
+      "payload_sha256": "0fd9497da3a574aad9b97d5527487f9d9a07f4339433961c24cff033657bd595",
+      "shape": [
+        1,
+        768
+      ],
+      "source_factor_l2": 0.3129663226919341,
+      "source_max": 0.03756873309612274,
+      "source_min": -0.041795581579208374,
+      "source_vs_complete_parent_bit_changes": 669,
+      "source_vs_complete_parent_numeric_changes": 669
+    },
+    "model.scorer.3.B": {
+      "complete_parent_payload_sha256": "bf42cd08f7a28335523b91c682499031f3d63f4675ae164fc72894404bbe934d",
+      "data_offsets": [
+        9512,
+        9516
+      ],
+      "dtype": "F32",
+      "factor_difference_l2": 0.0061244756216183305,
+      "factor_difference_max_abs": 0.0061244756216183305,
+      "parameter_norm_is_not_effective_profile_denominator": true,
+      "parent_factor_l2": 0.000986992265097797,
+      "payload_sha256": "7017ca1b53a4f2036ae5da8e9bf7a46245097e8cfac0b9db83da539aca048370",
+      "shape": [
+        1,
+        1
+      ],
+      "source_factor_l2": 0.007111467886716127,
+      "source_max": 0.007111467886716127,
+      "source_min": 0.007111467886716127,
+      "source_vs_complete_parent_bit_changes": 1,
+      "source_vs_complete_parent_numeric_changes": 1
+    }
+  }
+}

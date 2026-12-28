@@ -1,0 +1,224 @@
+{
+  "scalar_grid_checks": 3420,
+  "C": {
+    "edges": 253,
+    "point_count": 119055,
+    "per_edge_unique_sum": 18589,
+    "globally_distinct": 6405,
+    "complete": 306,
+    "robust": 59,
+    "robust_every_day": 0,
+    "positive_cash": 71,
+    "positive_ndu": 83,
+    "randomized": {
+      "whole_window": {
+        "verified_lower": "3520745186590310860034163/562949953421312000000000",
+        "verified_upper": "3520745186831057269753279/562949953421312000000000",
+        "lower": 6.25409979198521,
+        "upper": 6.254099792412862,
+        "strictly_positive": true,
+        "strictly_excluded": false,
+        "support": [
+          {
+            "left": "matched_random_0.125",
+            "right": "adam_ce_2.0",
+            "mix": "6660646/8389607",
+            "probability": "358224613/500000000"
+          },
+          {
+            "left": "adam_ce_0.5",
+            "right": "prior",
+            "mix": "641415/4940677",
+            "probability": "141775387/500000000"
+          }
+        ],
+        "stress": [
+          [
+            6,
+            "175263449/500000000"
+          ],
+          [
+            7,
+            "324736551/500000000"
+          ]
+        ]
+      },
+      "daywise": {
+        "verified_lower": "1648893830495404478159659/1125899906842624000000000",
+        "verified_upper": "164889383433484417443491/112589990684262400000000",
+        "lower": 1.4645119166226945,
+        "upper": 1.464511920032802,
+        "strictly_positive": true,
+        "strictly_excluded": false,
+        "support": [
+          {
+            "left": "adam_ce_0.125",
+            "right": "adam_ce_0.5",
+            "mix": "9028913/9744717",
+            "probability": "151826553/1000000000"
+          },
+          {
+            "left": "matched_random_0.125",
+            "right": "adam_ce_2.0",
+            "mix": "6660646/8389607",
+            "probability": "609455583/1000000000"
+          },
+          {
+            "left": "adam_ce_0.5",
+            "right": "prior",
+            "mix": "641415/4940677",
+            "probability": "29839733/125000000"
+          }
+        ],
+        "stress": [
+          [
+            19,
+            "98644243/200000000"
+          ],
+          [
+            42,
+            "98749867/1000000000"
+          ],
+          [
+            68,
+            "204014459/500000000"
+          ]
+        ]
+      }
+    },
+    "max_min_cash": 7.953441555551912,
+    "max_min_ndu": 6.925474332577669,
+    "best": {
+      "left": "adam_ce_0.5",
+      "right": "prior",
+      "mix": "641415/4940677",
+      "worst_cash": 5.010144741623403,
+      "worst_ndu": 6.925474332577669
+    }
+  },
+  "F": {
+    "calls": 4,
+    "puts": 4,
+    "worst_cash_known": -11.289812041556573,
+    "worst_ndu": -11.12824097402277,
+    "nominal": [
+      -5.231671011256042,
+      -8.639373786522768,
+      -1.6081237865227687,
+      1.0
+    ],
+    "max_holes": 1,
+    "passes": 0
+  },
+  "F_whole_window": {
+    "support_with_holes": 2,
+    "worst_ndu": -16.115862078972118,
+    "worst_cash_known": -11.897159880890573,
+    "nominal": [
+      -7.623035519390976,
+      -12.963465777852013,
+      -0.20062196985201242,
+      1.716449226
+    ]
+  },
+  "F_daywise": {
+    "support_with_holes": 3,
+    "worst_ndu": -15.06813418947037,
+    "worst_cash_known": -10.973347571571454,
+    "nominal": [
+      -6.311457848633208,
+      -11.95259423036996,
+      -0.04569956636996153,
+      1.609455583
+    ]
+  },
+  "F_oracle": {
+    "edges": 253,
+    "point_count": 116885,
+    "per_edge_unique_sum": 18977,
+    "globally_distinct": 5901,
+    "complete": 159,
+    "robust": 0,
+    "robust_every_day": 0,
+    "positive_cash": 1,
+    "positive_ndu": 46,
+    "randomized": {
+      "whole_window": {
+        "verified_lower": "14410290890565857845141/56294995342131200000000",
+        "verified_upper": "720514551604537477703/2814749767106560000000",
+        "lower": 0.2559781878120379,
+        "upper": 0.255978190326025,
+        "strictly_positive": true,
+        "strictly_excluded": false,
+        "support": [
+          {
+            "left": "matched_random_0.125",
+            "right": "adam_ce_0.5",
+            "mix": "1996298/2873037",
+            "probability": "14329699/100000000"
+          },
+          {
+            "left": "adam_gross_0.5",
+            "right": "prior",
+            "mix": "3163106/6378025",
+            "probability": "85670301/100000000"
+          }
+        ],
+        "stress": [
+          [
+            14,
+            "12515221/50000000"
+          ],
+          [
+            15,
+            "37484779/50000000"
+          ]
+        ]
+      },
+      "daywise": {
+        "verified_lower": "-2525481719225703011681/2814749767106560000000",
+        "verified_upper": "-2020385366735900039194957/2251799813685248000000000",
+        "lower": -0.8972313449453762,
+        "upper": -0.8972313411063748,
+        "strictly_positive": false,
+        "strictly_excluded": true,
+        "support": [
+          {
+            "left": "adam_ce_0.125",
+            "right": "direct_gross_0.5",
+            "mix": "3741945/8200904",
+            "probability": "108929929/1000000000"
+          },
+          {
+            "left": "matched_random_0.125",
+            "right": "adam_ce_0.5",
+            "mix": "4123909/6080551",
+            "probability": "88234087/1000000000"
+          },
+          {
+            "left": "adam_gross_0.5",
+            "right": "prior",
+            "mix": "3163106/6378025",
+            "probability": "50177249/62500000"
+          }
+        ],
+        "stress": [
+          [
+            20,
+            "64155403/500000000"
+          ],
+          [
+            46,
+            "5599479/50000000"
+          ],
+          [
+            67,
+            "379849807/500000000"
+          ]
+        ]
+      }
+    },
+    "max_min_cash": 2.4226597453823393,
+    "max_min_ndu": 5.428281276744429
+  }
+}

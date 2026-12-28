@@ -1,0 +1,81 @@
+name: Hepta P0 Safe YAML Dependency Migration Shadow Trial
+
+on:
+  pull_request:
+    paths:
+      - "codex-rs/Cargo.toml"
+      - "codex-rs/Cargo.lock"
+      - "codex-rs/rust-toolchain.toml"
+      - "codex-rs/utils/yaml/**"
+      - "codex-rs/third_party/serde-saphyr-2.0.0/**"
+      - ".github/workflows/hepta-p0-safe-yaml-qualification.yml"
+      - "codex-rs/skills/**"
+      - "codex-rs/core-plugins/**"
+      - "codex-rs/ext/skills/**"
+      - "codex-rs/external-agent-migration/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate-and-qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: codex-rs
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install stable pinned Rust
+        run: rustup toolchain install 1.96.0 --profile minimal --component rustfmt,clippy
+      - name: Re-resolve only workspace dependency requests in disposable checkout
+        run: cargo +1.96.0 update --workspace
+      - name: Verify retired parsers are absent and the current YAML engine is retained
+        run: |
+          python3 - <<'PY'
+          import tomllib
+          from pathlib import Path
+
+          manifest = tomllib.loads(Path('Cargo.toml').read_text(encoding='utf-8'))
+          lock = tomllib.loads(Path('Cargo.lock').read_text(encoding='utf-8'))
+          packages = lock['package']
+          for banned in ('unsafe-libyaml', 'serde_yaml', 'serde_yml'):
+              if any(package['name'] == banned for package in packages):
+                  raise SystemExit(f'banned retired YAML parser remains in lock: {banned}')
+          if manifest['workspace']['dependencies']['serde-saphyr'] != '2.0.0':
+              raise SystemExit('current serde-saphyr workspace request changed')
+          expected_path = 'third_party/serde-saphyr-2.0.0'
+          if manifest['patch']['crates-io']['serde-saphyr'] != {'path': expected_path}:
+              raise SystemExit('current maintained YAML source patch changed')
+          engine = [package for package in packages if package['name'] == 'serde-saphyr']
+          if (len(engine) != 1 or engine[0]['version'] != '2.0.0'
+                  or 'source' in engine[0] or 'checksum' in engine[0]):
+              raise SystemExit('exact maintained YAML path source is not the resolved engine')
+          vendor = tomllib.loads(Path(expected_path, 'Cargo.toml').read_text(encoding='utf-8'))
+          if vendor['package']['name'] != 'serde-saphyr' or vendor['package']['version'] != '2.0.0':
+              raise SystemExit('maintained YAML source package identity changed')
+          wrapper = tomllib.loads(Path('utils/yaml/Cargo.toml').read_text(encoding='utf-8'))
+          request = wrapper['dependencies']['serde-saphyr']
+          if request.get('workspace') is not True or 'hepta-legacy-scalars' not in request.get('features', []):
+              raise SystemExit('shared YAML compatibility feature is not selected')
+          print('SAFE YAML LOCK GRAPH: retired parsers absent; current serde-saphyr 2.0.0 path source retained')
+          PY
+      - name: Compile/test actual YAML-consuming crates with locked graph
+        run: |
+          cargo +1.96.0 test --locked -p codex-skills -p codex-core-plugins -p codex-external-agent-migration -p codex-skills-extension --lib
+      - name: Test the shared parser and complete frozen legacy projections
+        run: cargo +1.96.0 test --locked -p codex-utils-yaml
+      - name: Strict Clippy on changed parser surface
+        run: cargo +1.96.0 clippy --locked -p codex-utils-yaml -p codex-skills -p codex-core-plugins -p codex-external-agent-migration -p codex-skills-extension --all-targets -- -D warnings
+      - name: Preserve generated lock for independent SHA/diff review
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-p0-safe-yaml-cargo-lock
+          path: codex-rs/Cargo.lock
+          if-no-files-found: error
+          retention-days: 7

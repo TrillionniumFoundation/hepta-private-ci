@@ -1,0 +1,56 @@
+{
+  "schema": "hcsn.formatter.failure-path-checks.v1",
+  "driver_sha256": "9801efde2dea45e8fb68cf72945d6b4c9b404ec64e16814f96ae9e3640aed5af",
+  "actual_just_fmt_invoked": false,
+  "checks": [
+    {
+      "case": "invalid_json",
+      "exit_code": 1,
+      "record": {
+        "schema": "hcsn.scoped.just-fmt.v2",
+        "started_unix_ns": 1797645319432453951,
+        "phase": "read_payload",
+        "format_command_succeeded": false,
+        "required_just_fmt_executed": false,
+        "input_bytes_unchanged": null,
+        "source_worktree_mutated": false,
+        "commands": [],
+        "failure": {
+          "type": "JSONDecodeError",
+          "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/807cd6d0a6c0/hepta-private-ci/research/hcsn_continuation_20261218/native/run_isolated_formatter.py\", line 42, in main\n    payload = json.load(sys.stdin)\n              ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py\", line 354, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n"
+        },
+        "cleanup_failure": null,
+        "owned_temporary_root_created": false,
+        "owned_temporary_root_removed": true,
+        "finished_unix_ns": 1797645319434423430
+      }
+    },
+    {
+      "case": "bad_recipe_digest_after_temp_creation",
+      "exit_code": 1,
+      "record": {
+        "schema": "hcsn.scoped.just-fmt.v2",
+        "started_unix_ns": 1797645319434724763,
+        "phase": "verify_and_write_recipes",
+        "format_command_succeeded": false,
+        "required_just_fmt_executed": false,
+        "input_bytes_unchanged": null,
+        "source_worktree_mutated": false,
+        "commands": [],
+        "failure": {
+          "type": "AssertionError",
+          "message": "",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/807cd6d0a6c0/hepta-private-ci/research/hcsn_continuation_20261218/native/run_isolated_formatter.py\", line 43, in main\n    return execute(payload, record)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/807cd6d0a6c0/hepta-private-ci/research/hcsn_continuation_20261218/native/run_isolated_formatter.py\", line 117, in execute\n    assert sha(data) == item[\"sha256\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        },
+        "cleanup_failure": null,
+        "owned_temporary_root_created": true,
+        "owned_temporary_root_removed": true,
+        "recipe_ref": "fault-injection-only",
+        "git_snapshot_is_full_checkout": false,
+        "source_snapshot_scope": "Supplied continuation Python files",
+        "finished_unix_ns": 1797645319436570931
+      }
+    }
+  ]
+}

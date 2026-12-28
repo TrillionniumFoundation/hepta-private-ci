@@ -20,9 +20,9 @@ use crate::ParameterCandidateRequestV2;
 use crate::ParameterDeltaV2;
 use crate::ParameterMutationPolicyErrorV1;
 use crate::ParameterMutationPolicyV1;
+use crate::ParameterMutationSurfaceV1;
 use crate::ProposalWindowV2;
-use crate::authorize_parameter_mutation_v1;
-use crate::verify_parameter_mutation_policy_v1;
+use crate::parameter_mutation_policy_v1::VerifiedParameterMutationPolicyV1;
 
 const MAX_V3_CANDIDATES: usize = 32;
 const MAX_V3_UPDATE_SCALES: usize = MAX_V3_CANDIDATES - 1;
@@ -122,7 +122,8 @@ impl GeneratorCoverageTerminalV1 {
 /// Coverage proof for the exact bounded search profile consumed by V3.
 ///
 /// `expected_parameter_set_digest` is reconstructed from the union of the actual
-/// signal identities and the explicitly explained gaps. A caller therefore cannot
+/// signal identities and the explicitly explained gaps. That complete set must
+/// cover every learnable parameter in the owner mutation policy, so a caller cannot
 /// manufacture a no-change result by silently omitting a learnable parameter.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct GeneratorCoverageReceiptV1 {
@@ -347,6 +348,23 @@ pub fn build_generator_coverage_receipt_v1(
     {
         return Err(ParameterGeneratorErrorV3::DuplicateCoverageGap(duplicate));
     }
+    // The owner policy defines the minimum complete set. A caller must not
+    // erase a learnable parameter from both the expected set and its gaps.
+    if let Some(missing) = profile
+        .mutation_policy
+        .rules
+        .iter()
+        .filter(|rule| rule.surface == ParameterMutationSurfaceV1::LearnableParameter)
+        .find(|rule| {
+            expected_parameters
+                .binary_search(&rule.parameter_id)
+                .is_err()
+        })
+    {
+        return Err(ParameterGeneratorErrorV3::MissingCoverageGap(
+            missing.parameter_id.to_string(),
+        ));
+    }
     for expected in &expected_parameters {
         if actual.binary_search(expected).is_err()
             && gaps
@@ -503,7 +521,7 @@ fn validate_header(profile: &ParameterGeneratorProfileV3) -> Result<(), Paramete
 fn canonicalize_profile(
     profile: &mut ParameterGeneratorProfileV3,
 ) -> Result<(), ParameterGeneratorErrorV3> {
-    verify_parameter_mutation_policy_v1(&profile.mutation_policy)?;
+    let mutation_policy = VerifiedParameterMutationPolicyV1::new(&profile.mutation_policy)?;
     if profile.mutation_policy.selected_artifact_digest != profile.selected_artifact_digest {
         return Err(ParameterMutationPolicyErrorV1::ArtifactMismatch.into());
     }
@@ -570,8 +588,7 @@ fn canonicalize_profile(
                 signal.parameter_id.to_string(),
             ));
         }
-        authorize_parameter_mutation_v1(
-            &profile.mutation_policy,
+        mutation_policy.authorize(
             profile.selected_artifact_digest,
             &profile.window,
             &signal.layer_id,
@@ -961,7 +978,61 @@ mod tests {
             ParameterCandidateKindV2::NoChange
         ));
     }
+
+    #[test]
+    fn generator_authorizes_the_maximum_bounded_signal_set() {
+        let mut value = profile();
+        let template = value.signals[0].clone();
+        value.update_scales = vec![FixedQ32::ONE];
+        value.signals = (0..MAX_V3_PARAMETER_DELTAS)
+            .map(|index| ParameterPlasticitySignalV3 {
+                parameter_id: id(&format!("parameter:{index:04}")),
+                learning_rate: FixedQ32::from_raw(1),
+                ..template.clone()
+            })
+            .collect();
+        let rules = value
+            .signals
+            .iter()
+            .map(|signal| ParameterMutationRuleV1 {
+                parameter_id: signal.parameter_id.clone(),
+                layer_id: signal.layer_id.clone(),
+                surface: ParameterMutationSurfaceV1::LearnableParameter,
+                minimum_delta: signal.lower_bound,
+                maximum_delta: signal.upper_bound,
+            })
+            .collect();
+        value.mutation_policy = build_parameter_mutation_policy_v1(
+            id("policy:maximum-signals"),
+            digest(b"mutation-grammar"),
+            value.selected_artifact_digest,
+            value.window.clone(),
+            rules,
+        )
+        .expect("maximum policy");
+
+        let generated =
+            generate_parameter_candidates_v3(value.clone()).expect("maximum generation");
+        assert_eq!(generated.candidates.len(), 2);
+        let update = generated
+            .candidates
+            .iter()
+            .find(|candidate| candidate.kind == ParameterCandidateKindV2::Update)
+            .expect("maximum update");
+        assert_eq!(update.parameter_deltas.len(), MAX_V3_PARAMETER_DELTAS);
+        assert!(
+            update
+                .parameter_deltas
+                .iter()
+                .all(|delta| delta.delta == FixedQ32::from_raw(1))
+        );
+        verify_generated_parameter_candidates_v3(value, &generated).expect("maximum verification");
+    }
 }
+
+#[cfg(test)]
+#[path = "generator_policy_coverage_tests.rs"]
+mod policy_coverage_tests;
 
 #[cfg(test)]
 mod coverage_tests {
@@ -970,13 +1041,13 @@ mod coverage_tests {
     use crate::ParameterMutationSurfaceV1;
     use crate::build_parameter_mutation_policy_v1;
 
-    fn id(value: &str) -> StableId {
+    pub(super) fn id(value: &str) -> StableId {
         StableId::new(value).unwrap_or_else(|error| panic!("id {value}: {error}"))
     }
-    fn digest(value: &[u8]) -> Digest32 {
+    pub(super) fn digest(value: &[u8]) -> Digest32 {
         Digest32::of_bytes(value)
     }
-    fn profile_with(
+    pub(super) fn profile_with(
         signals: Vec<ParameterPlasticitySignalV3>,
         scales: Vec<FixedQ32>,
     ) -> ParameterGeneratorProfileV3 {
@@ -1014,7 +1085,7 @@ mod coverage_tests {
             signals,
         }
     }
-    fn signal(parameter: &str) -> ParameterPlasticitySignalV3 {
+    pub(super) fn signal(parameter: &str) -> ParameterPlasticitySignalV3 {
         ParameterPlasticitySignalV3 {
             layer_id: id("layer:coverage"),
             parameter_id: id(parameter),
@@ -1026,7 +1097,10 @@ mod coverage_tests {
             evidence_digest: digest(parameter.as_bytes()),
         }
     }
-    fn gap(parameter: &str, reason: GeneratorCoverageGapReasonV1) -> GeneratorCoverageGapV1 {
+    pub(super) fn gap(
+        parameter: &str,
+        reason: GeneratorCoverageGapReasonV1,
+    ) -> GeneratorCoverageGapV1 {
         GeneratorCoverageGapV1 {
             parameter_id: id(parameter),
             reason,
@@ -1055,7 +1129,7 @@ mod coverage_tests {
         );
         verify_generator_coverage_receipt_v1(&profile, &generated, &receipt).expect("verify");
 
-        let mut changed = receipt.clone();
+        let mut changed = receipt;
         changed.owner_frontier_digest = digest(b"other-frontier");
         assert_eq!(
             verify_generator_coverage_receipt_v1(&profile, &generated, &changed),

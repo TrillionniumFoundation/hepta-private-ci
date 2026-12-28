@@ -1,0 +1,2762 @@
+{
+  "after_restoration_equals_ready": true,
+  "current_sources_verified": 47,
+  "gate_started_files": [
+    "prepare.started.json",
+    "initial.started.json"
+  ],
+  "phase_changes": {
+    "initial-fix": {
+      "changed": [
+        "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context.rs"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 296.3787293769419
+    },
+    "initial-format": {
+      "changed": [
+        "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs",
+        "codex-rs/hepta-agentd/tests/cell_head_source_set_model_update_owner.rs",
+        "codex-rs/hepta-agentd/tests/support/cell_head_source_set_model_update.rs"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.317399594001472
+    },
+    "ready-format": {
+      "changed": [],
+      "exit_code": 0,
+      "wall_seconds": 1.6701792520470917
+    }
+  },
+  "prepared_to_ready_token_changes": {
+    "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs": {
+      "changes": [
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ",",
+            "revision",
+            ":",
+            "u64",
+            ",",
+            ")",
+            "->",
+            "Result",
+            "<"
+          ],
+          "old": [],
+          "old_context": [
+            ",",
+            "revision",
+            ":",
+            "u64",
+            ")",
+            "->",
+            "Result",
+            "<"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ",",
+            "lease_id",
+            ",",
+            "revision",
+            ",",
+            "}",
+            ")",
+            "}",
+            "pub"
+          ],
+          "old": [],
+          "old_context": [
+            ",",
+            "lease_id",
+            ",",
+            "revision",
+            "}",
+            ")",
+            "}",
+            "pub"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "{"
+          ],
+          "new_context": [
+            "(",
+            "|",
+            "grant",
+            "|",
+            "{",
+            "(",
+            "grant",
+            ".",
+            "owner_id"
+          ],
+          "old": [],
+          "old_context": [
+            "(",
+            "|",
+            "grant",
+            "|",
+            "(",
+            "grant",
+            ".",
+            "owner_id"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "{"
+          ],
+          "new_context": [
+            "(",
+            "|",
+            "row",
+            "|",
+            "{",
+            "(",
+            "match",
+            "row",
+            "."
+          ],
+          "old": [],
+          "old_context": [
+            "(",
+            "|",
+            "row",
+            "|",
+            "(",
+            "match",
+            "row",
+            "."
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "}"
+          ],
+          "new_context": [
+            "(",
+            ")",
+            ",",
+            ")",
+            "}",
+            ")",
+            ".",
+            "collect",
+            "::"
+          ],
+          "old": [],
+          "old_context": [
+            "(",
+            ")",
+            ",",
+            ")",
+            ")",
+            ".",
+            "collect",
+            "::"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "}"
+          ],
+          "new_context": [
+            "(",
+            ")",
+            ",",
+            ")",
+            "}",
+            ")",
+            ".",
+            "collect",
+            "("
+          ],
+          "old": [],
+          "old_context": [
+            "(",
+            ")",
+            ",",
+            ")",
+            ")",
+            ".",
+            "collect",
+            "("
+          ],
+          "tag": "insert"
+        }
+      ],
+      "prepared_sha256": "4a157ffc4cd640642561cb65e5eb8d8f549d782c45d52d6d73db865f9764f781",
+      "prepared_tokens": 1289,
+      "ready_sha256": "69dad06a98907a4ad7505a90622d13808b409790e505fbd665b55275c2d3a606",
+      "ready_tokens": 1295
+    },
+    "codex-rs/hepta-agentd/tests/cell_head_source_set_model_update_owner.rs": {
+      "changes": [
+        {
+          "new": [],
+          "new_context": [
+            "sync",
+            "::",
+            "atomic",
+            "::",
+            "AtomicBool",
+            ";",
+            "use",
+            "std"
+          ],
+          "old": [
+            "{"
+          ],
+          "old_context": [
+            "sync",
+            "::",
+            "atomic",
+            "::",
+            "{",
+            "AtomicBool",
+            ",",
+            "Ordering",
+            "}"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            ";",
+            "use",
+            "std",
+            "::",
+            "sync",
+            "::",
+            "atomic",
+            "::"
+          ],
+          "new_context": [
+            "::",
+            "atomic",
+            "::",
+            "AtomicBool",
+            ";",
+            "use",
+            "std",
+            "::",
+            "sync",
+            "::",
+            "atomic",
+            "::",
+            "Ordering",
+            ";",
+            "#",
+            "["
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "atomic",
+            "::",
+            "{",
+            "AtomicBool",
+            ",",
+            "Ordering",
+            "}",
+            ";",
+            "#"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "::",
+            "atomic",
+            "::",
+            "Ordering",
+            ";",
+            "#",
+            "[",
+            "path"
+          ],
+          "old": [
+            "}"
+          ],
+          "old_context": [
+            "{",
+            "AtomicBool",
+            ",",
+            "Ordering",
+            "}",
+            ";",
+            "#",
+            "[",
+            "path"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ",",
+            "Replaced",
+            ",",
+            "EpochReissued",
+            ",",
+            "}",
+            "#",
+            "[",
+            "test"
+          ],
+          "old": [],
+          "old_context": [
+            ",",
+            "Replaced",
+            ",",
+            "EpochReissued",
+            "}",
+            "#",
+            "[",
+            "test"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ",",
+            "AuthorityChange",
+            "::",
+            "EpochReissued",
+            ",",
+            "]",
+            "{",
+            "let",
+            "root"
+          ],
+          "old": [],
+          "old_context": [
+            ",",
+            "AuthorityChange",
+            "::",
+            "EpochReissued",
+            "]",
+            "{",
+            "let",
+            "root"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [],
+          "new_context": [
+            ",",
+            "0",
+            ")",
+            "}",
+            "AuthorityChange",
+            "::",
+            "FinalEntryExpired",
+            "=>"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            ",",
+            "0",
+            ")",
+            "}",
+            ",",
+            "AuthorityChange",
+            "::",
+            "FinalEntryExpired",
+            "=>"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [],
+          "new_context": [
+            ",",
+            "0",
+            ")",
+            "}",
+            "AuthorityChange",
+            "::",
+            "Revoked",
+            "=>"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            ",",
+            "0",
+            ")",
+            "}",
+            ",",
+            "AuthorityChange",
+            "::",
+            "Revoked",
+            "=>"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ".",
+            "into_array",
+            "(",
+            ")",
+            ",",
+            ")",
+            "?",
+            ";",
+            "("
+          ],
+          "old": [],
+          "old_context": [
+            ".",
+            "into_array",
+            "(",
+            ")",
+            ")",
+            "?",
+            ";",
+            "("
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [],
+          "new_context": [
+            ",",
+            "0",
+            ")",
+            "}",
+            "AuthorityChange",
+            "::",
+            "Replaced",
+            "=>"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            ",",
+            "0",
+            ")",
+            "}",
+            ",",
+            "AuthorityChange",
+            "::",
+            "Replaced",
+            "=>"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [],
+          "new_context": [
+            ",",
+            "0",
+            ")",
+            "}",
+            "AuthorityChange",
+            "::",
+            "EpochReissued",
+            "=>"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            ",",
+            "0",
+            ")",
+            "}",
+            ",",
+            "AuthorityChange",
+            "::",
+            "EpochReissued",
+            "=>"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ".",
+            "store_revision",
+            ",",
+            "8",
+            ",",
+            ")",
+            "?",
+            ";",
+            "let"
+          ],
+          "old": [],
+          "old_context": [
+            ".",
+            "store_revision",
+            ",",
+            "8",
+            ")",
+            "?",
+            ";",
+            "let"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [],
+          "new_context": [
+            ",",
+            "1",
+            ")",
+            "}",
+            "}",
+            ";",
+            "assert_eq",
+            "!"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            ",",
+            "1",
+            ")",
+            "}",
+            ",",
+            "}",
+            ";",
+            "assert_eq",
+            "!"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            "{"
+          ],
+          "new_context": [
+            "InputChange",
+            "::",
+            "RowContent",
+            "=>",
+            "{",
+            "changed",
+            ".",
+            "data",
+            "."
+          ],
+          "old": [],
+          "old_context": [
+            "InputChange",
+            "::",
+            "RowContent",
+            "=>",
+            "changed",
+            ".",
+            "data",
+            "."
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "}"
+          ],
+          "new_context": [
+            "d",
+            "(",
+            "\"changed-original-row-content\"",
+            ")",
+            "}",
+            "InputChange",
+            "::",
+            "Label",
+            "=>"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "d",
+            "(",
+            "\"changed-original-row-content\"",
+            ")",
+            ",",
+            "InputChange",
+            "::",
+            "Label",
+            "=>"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [
+            "{"
+          ],
+          "new_context": [
+            "InputChange",
+            "::",
+            "SolverPayloadBudget",
+            "=>",
+            "{",
+            "changed",
+            ".",
+            "plan",
+            "."
+          ],
+          "old": [],
+          "old_context": [
+            "InputChange",
+            "::",
+            "SolverPayloadBudget",
+            "=>",
+            "changed",
+            ".",
+            "plan",
+            "."
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "}"
+          ],
+          "new_context": [
+            "maximum_solver_payload_bytes",
+            "+",
+            "=",
+            "1",
+            "}",
+            "InputChange",
+            "::",
+            "SolverWorkBudget",
+            "=>"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "maximum_solver_payload_bytes",
+            "+",
+            "=",
+            "1",
+            ",",
+            "InputChange",
+            "::",
+            "SolverWorkBudget",
+            "=>"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [
+            "{"
+          ],
+          "new_context": [
+            "InputChange",
+            "::",
+            "RetentionErrorBudget",
+            "=>",
+            "{",
+            "changed",
+            ".",
+            "plan",
+            "."
+          ],
+          "old": [],
+          "old_context": [
+            "InputChange",
+            "::",
+            "RetentionErrorBudget",
+            "=>",
+            "changed",
+            ".",
+            "plan",
+            "."
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "}"
+          ],
+          "new_context": [
+            "maximum_retention_error_increase_q48",
+            "+",
+            "=",
+            "1",
+            "}",
+            "InputChange",
+            "::",
+            "RetentionOutputBudget",
+            "=>"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "maximum_retention_error_increase_q48",
+            "+",
+            "=",
+            "1",
+            ",",
+            "InputChange",
+            "::",
+            "RetentionOutputBudget",
+            "=>"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [
+            "{"
+          ],
+          "new_context": [
+            "InputChange",
+            "::",
+            "RetentionOutputBudget",
+            "=>",
+            "{",
+            "changed",
+            ".",
+            "plan",
+            "."
+          ],
+          "old": [],
+          "old_context": [
+            "InputChange",
+            "::",
+            "RetentionOutputBudget",
+            "=>",
+            "changed",
+            ".",
+            "plan",
+            "."
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "}"
+          ],
+          "new_context": [
+            "maximum_retention_output_delta_q24",
+            "+",
+            "=",
+            "1",
+            "}",
+            "InputChange",
+            "::",
+            "Ridge",
+            "=>"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "maximum_retention_output_delta_q24",
+            "+",
+            "=",
+            "1",
+            ",",
+            "InputChange",
+            "::",
+            "Ridge",
+            "=>"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [
+            "{"
+          ],
+          "new_context": [
+            "InputChange",
+            "::",
+            "ParameterDeltaBudget",
+            "=>",
+            "{",
+            "changed",
+            ".",
+            "plan",
+            "."
+          ],
+          "old": [],
+          "old_context": [
+            "InputChange",
+            "::",
+            "ParameterDeltaBudget",
+            "=>",
+            "changed",
+            ".",
+            "plan",
+            "."
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "}"
+          ],
+          "new_context": [
+            "maximum_parameter_delta_q24",
+            "+",
+            "=",
+            "1",
+            "}",
+            "InputChange",
+            "::",
+            "Parent",
+            "|"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "maximum_parameter_delta_q24",
+            "+",
+            "=",
+            "1",
+            ",",
+            "InputChange",
+            "::",
+            "Parent",
+            "|"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "WorkingBudget",
+            "=>",
+            "{",
+            "}",
+            "}",
+            "let",
+            "sources",
+            "="
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "WorkingBudget",
+            "=>",
+            "{",
+            "}",
+            ",",
+            "}",
+            "let",
+            "sources",
+            "="
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            "{"
+          ],
+          "new_context": [
+            "InputChange",
+            "::",
+            "GrantFrontier",
+            "=>",
+            "{",
+            "owners",
+            ".",
+            "sources",
+            "["
+          ],
+          "old": [],
+          "old_context": [
+            "InputChange",
+            "::",
+            "GrantFrontier",
+            "=>",
+            "owners",
+            ".",
+            "sources",
+            "["
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "}"
+          ],
+          "new_context": [
+            "d",
+            "(",
+            "\"another-frozen-slice\"",
+            ")",
+            "}",
+            "InputChange",
+            "::",
+            "GrantIdentity",
+            "=>"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "d",
+            "(",
+            "\"another-frozen-slice\"",
+            ")",
+            ",",
+            "InputChange",
+            "::",
+            "GrantIdentity",
+            "=>"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [
+            "{"
+          ],
+          "new_context": [
+            "InputChange",
+            "::",
+            "GrantIdentity",
+            "=>",
+            "{",
+            "owners",
+            ".",
+            "sources",
+            "["
+          ],
+          "old": [],
+          "old_context": [
+            "InputChange",
+            "::",
+            "GrantIdentity",
+            "=>",
+            "owners",
+            ".",
+            "sources",
+            "["
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "}"
+          ],
+          "new_context": [
+            "id",
+            "(",
+            "\"another-original-grant\"",
+            ")",
+            "}",
+            "InputChange",
+            "::",
+            "GrantCover",
+            "=>"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "id",
+            "(",
+            "\"another-original-grant\"",
+            ")",
+            ",",
+            "InputChange",
+            "::",
+            "GrantCover",
+            "=>"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "0",
+            ")",
+            ";",
+            "}",
+            "InputChange",
+            "::",
+            "MissingCoauthor",
+            "=>"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "0",
+            ")",
+            ";",
+            "}",
+            ",",
+            "InputChange",
+            "::",
+            "MissingCoauthor",
+            "=>"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "(",
+            ")",
+            ";",
+            "}",
+            "InputChange",
+            "::",
+            "MaterialBudget",
+            "=>"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "(",
+            ")",
+            ";",
+            "}",
+            ",",
+            "InputChange",
+            "::",
+            "MaterialBudget",
+            "=>"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "ParameterDeltaBudget",
+            "=>",
+            "{",
+            "}",
+            "}",
+            "let",
+            "alternate",
+            "="
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "ParameterDeltaBudget",
+            "=>",
+            "{",
+            "}",
+            ",",
+            "}",
+            "let",
+            "alternate",
+            "="
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ",",
+            "\"provider.read\"",
+            ",",
+            "\"absent\"",
+            ",",
+            "]",
+            "{",
+            "let",
+            "root"
+          ],
+          "old": [],
+          "old_context": [
+            ",",
+            "\"provider.read\"",
+            ",",
+            "\"absent\"",
+            "]",
+            "{",
+            "let",
+            "root"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ",",
+            "next",
+            ":",
+            "JournalAnchor",
+            ",",
+            ")",
+            "->",
+            "Result",
+            "<"
+          ],
+          "old": [],
+          "old_context": [
+            ",",
+            "next",
+            ":",
+            "JournalAnchor",
+            ")",
+            "->",
+            "Result",
+            "<"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ".",
+            "into_array",
+            "(",
+            ")",
+            ",",
+            ")",
+            ".",
+            "map_err",
+            "("
+          ],
+          "old": [],
+          "old_context": [
+            ".",
+            "into_array",
+            "(",
+            ")",
+            ")",
+            ".",
+            "map_err",
+            "("
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ".",
+            "clone",
+            "(",
+            ")",
+            ",",
+            "}",
+            ";",
+            "let",
+            "mut"
+          ],
+          "old": [],
+          "old_context": [
+            ".",
+            "clone",
+            "(",
+            ")",
+            "}",
+            ";",
+            "let",
+            "mut"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ".",
+            "clone",
+            "(",
+            ")",
+            ",",
+            ")",
+            "?",
+            ";",
+            "let"
+          ],
+          "old": [],
+          "old_context": [
+            ".",
+            "clone",
+            "(",
+            ")",
+            ")",
+            "?",
+            ";",
+            "let"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "?",
+            ")",
+            ",",
+            "0",
+            ",",
+            ")",
+            "?",
+            ";",
+            "let"
+          ],
+          "old": [],
+          "old_context": [
+            "?",
+            ")",
+            ",",
+            "0",
+            ")",
+            "?",
+            ";",
+            "let"
+          ],
+          "tag": "insert"
+        }
+      ],
+      "prepared_sha256": "ea5d27a3eeb55090377da320e3fefaf31a18fda2d2080357df546d4b8455abf6",
+      "prepared_tokens": 3319,
+      "ready_sha256": "ff30b1616a3c6e186103d3767a4947fb9ac652da895383d505a770622a2ff419",
+      "ready_tokens": 3332
+    },
+    "codex-rs/hepta-agentd/tests/support/cell_head_source_set_model_update.rs": {
+      "changes": [
+        {
+          "new": [],
+          "new_context": [
+            ";",
+            "use",
+            "codex_hepta_contracts",
+            "::",
+            "AuthorityClock",
+            ";",
+            "use",
+            "codex_hepta_contracts"
+          ],
+          "old": [
+            "{"
+          ],
+          "old_context": [
+            ";",
+            "use",
+            "codex_hepta_contracts",
+            "::",
+            "{",
+            "AuthorityClock",
+            ",",
+            "AuthorityFrontierStore",
+            ","
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            ";",
+            "use",
+            "codex_hepta_contracts",
+            "::"
+          ],
+          "new_context": [
+            "use",
+            "codex_hepta_contracts",
+            "::",
+            "AuthorityClock",
+            ";",
+            "use",
+            "codex_hepta_contracts",
+            "::",
+            "AuthorityFrontierStore",
+            ";",
+            "use",
+            "codex_hepta_contracts"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "codex_hepta_contracts",
+            "::",
+            "{",
+            "AuthorityClock",
+            ",",
+            "AuthorityFrontierStore",
+            ",",
+            "AuthorityTrustError",
+            "}"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [
+            ";",
+            "use",
+            "codex_hepta_contracts",
+            "::"
+          ],
+          "new_context": [
+            "use",
+            "codex_hepta_contracts",
+            "::",
+            "AuthorityFrontierStore",
+            ";",
+            "use",
+            "codex_hepta_contracts",
+            "::",
+            "AuthorityTrustError",
+            ";",
+            "use",
+            "codex_hepta_contracts"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "{",
+            "AuthorityClock",
+            ",",
+            "AuthorityFrontierStore",
+            ",",
+            "AuthorityTrustError",
+            "}",
+            ";",
+            "use"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "use",
+            "codex_hepta_contracts",
+            "::",
+            "AuthorityTrustError",
+            ";",
+            "use",
+            "codex_hepta_contracts",
+            "::"
+          ],
+          "old": [
+            "}"
+          ],
+          "old_context": [
+            ",",
+            "AuthorityFrontierStore",
+            ",",
+            "AuthorityTrustError",
+            "}",
+            ";",
+            "use",
+            "codex_hepta_contracts",
+            "::"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [],
+          "new_context": [
+            ";",
+            "use",
+            "codex_hepta_types",
+            "::",
+            "Digest32",
+            ";",
+            "use",
+            "codex_hepta_types"
+          ],
+          "old": [
+            "{"
+          ],
+          "old_context": [
+            ";",
+            "use",
+            "codex_hepta_types",
+            "::",
+            "{",
+            "Digest32",
+            ",",
+            "Generation",
+            ","
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            ";",
+            "use",
+            "codex_hepta_types",
+            "::"
+          ],
+          "new_context": [
+            "use",
+            "codex_hepta_types",
+            "::",
+            "Digest32",
+            ";",
+            "use",
+            "codex_hepta_types",
+            "::",
+            "Generation",
+            ";",
+            "use",
+            "codex_hepta_types"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "codex_hepta_types",
+            "::",
+            "{",
+            "Digest32",
+            ",",
+            "Generation",
+            ",",
+            "StableId",
+            "}"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [
+            ";",
+            "use",
+            "codex_hepta_types",
+            "::"
+          ],
+          "new_context": [
+            "use",
+            "codex_hepta_types",
+            "::",
+            "Generation",
+            ";",
+            "use",
+            "codex_hepta_types",
+            "::",
+            "StableId",
+            ";",
+            "use",
+            "std"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "{",
+            "Digest32",
+            ",",
+            "Generation",
+            ",",
+            "StableId",
+            "}",
+            ";",
+            "use"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "use",
+            "codex_hepta_types",
+            "::",
+            "StableId",
+            ";",
+            "use",
+            "std",
+            "::"
+          ],
+          "old": [
+            "}"
+          ],
+          "old_context": [
+            ",",
+            "Generation",
+            ",",
+            "StableId",
+            "}",
+            ";",
+            "use",
+            "std",
+            "::"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "std",
+            "::",
+            "fs",
+            "::",
+            "File",
+            ";",
+            "use",
+            "std"
+          ],
+          "old": [
+            "{"
+          ],
+          "old_context": [
+            "std",
+            "::",
+            "fs",
+            "::",
+            "{",
+            "File",
+            ",",
+            "OpenOptions",
+            "}"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            ";",
+            "use",
+            "std",
+            "::",
+            "fs",
+            "::"
+          ],
+          "new_context": [
+            "::",
+            "fs",
+            "::",
+            "File",
+            ";",
+            "use",
+            "std",
+            "::",
+            "fs",
+            "::",
+            "OpenOptions",
+            ";",
+            "use",
+            "std"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "fs",
+            "::",
+            "{",
+            "File",
+            ",",
+            "OpenOptions",
+            "}",
+            ";",
+            "use"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "::",
+            "fs",
+            "::",
+            "OpenOptions",
+            ";",
+            "use",
+            "std",
+            "::"
+          ],
+          "old": [
+            "}"
+          ],
+          "old_context": [
+            "{",
+            "File",
+            ",",
+            "OpenOptions",
+            "}",
+            ";",
+            "use",
+            "std",
+            "::"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "std",
+            "::",
+            "sync",
+            "::",
+            "Arc",
+            ";",
+            "use",
+            "std"
+          ],
+          "old": [
+            "{"
+          ],
+          "old_context": [
+            "std",
+            "::",
+            "sync",
+            "::",
+            "{",
+            "Arc",
+            ",",
+            "Mutex",
+            "}"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            ";",
+            "use",
+            "std",
+            "::",
+            "sync",
+            "::"
+          ],
+          "new_context": [
+            "::",
+            "sync",
+            "::",
+            "Arc",
+            ";",
+            "use",
+            "std",
+            "::",
+            "sync",
+            "::",
+            "Mutex",
+            ";",
+            "use",
+            "std"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "sync",
+            "::",
+            "{",
+            "Arc",
+            ",",
+            "Mutex",
+            "}",
+            ";",
+            "use"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "::",
+            "sync",
+            "::",
+            "Mutex",
+            ";",
+            "use",
+            "std",
+            "::"
+          ],
+          "old": [
+            "}"
+          ],
+          "old_context": [
+            "{",
+            "Arc",
+            ",",
+            "Mutex",
+            "}",
+            ";",
+            "use",
+            "std",
+            "::"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "sync",
+            "::",
+            "atomic",
+            "::",
+            "AtomicBool",
+            ";",
+            "use",
+            "std"
+          ],
+          "old": [
+            "{"
+          ],
+          "old_context": [
+            "sync",
+            "::",
+            "atomic",
+            "::",
+            "{",
+            "AtomicBool",
+            ",",
+            "AtomicU64",
+            ","
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            ";",
+            "use",
+            "std",
+            "::",
+            "sync",
+            "::",
+            "atomic",
+            "::"
+          ],
+          "new_context": [
+            "::",
+            "atomic",
+            "::",
+            "AtomicBool",
+            ";",
+            "use",
+            "std",
+            "::",
+            "sync",
+            "::",
+            "atomic",
+            "::",
+            "AtomicU64",
+            ";",
+            "use",
+            "std"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "atomic",
+            "::",
+            "{",
+            "AtomicBool",
+            ",",
+            "AtomicU64",
+            ",",
+            "AtomicUsize",
+            ","
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [
+            ";",
+            "use",
+            "std",
+            "::",
+            "sync",
+            "::",
+            "atomic",
+            "::"
+          ],
+          "new_context": [
+            "::",
+            "atomic",
+            "::",
+            "AtomicU64",
+            ";",
+            "use",
+            "std",
+            "::",
+            "sync",
+            "::",
+            "atomic",
+            "::",
+            "AtomicUsize",
+            ";",
+            "use",
+            "std"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            "{",
+            "AtomicBool",
+            ",",
+            "AtomicU64",
+            ",",
+            "AtomicUsize",
+            ",",
+            "Ordering",
+            "}"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [
+            ";",
+            "use",
+            "std",
+            "::",
+            "sync",
+            "::",
+            "atomic",
+            "::"
+          ],
+          "new_context": [
+            "::",
+            "atomic",
+            "::",
+            "AtomicUsize",
+            ";",
+            "use",
+            "std",
+            "::",
+            "sync",
+            "::",
+            "atomic",
+            "::",
+            "Ordering",
+            ";",
+            "pub",
+            "type"
+          ],
+          "old": [
+            ","
+          ],
+          "old_context": [
+            ",",
+            "AtomicU64",
+            ",",
+            "AtomicUsize",
+            ",",
+            "Ordering",
+            "}",
+            ";",
+            "pub"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [],
+          "new_context": [
+            "::",
+            "atomic",
+            "::",
+            "Ordering",
+            ";",
+            "pub",
+            "type",
+            "TestResult"
+          ],
+          "old": [
+            "}"
+          ],
+          "old_context": [
+            ",",
+            "AtomicUsize",
+            ",",
+            "Ordering",
+            "}",
+            ";",
+            "pub",
+            "type",
+            "TestResult"
+          ],
+          "tag": "delete"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ")",
+            "?",
+            ",",
+            "2",
+            ",",
+            ")",
+            "?",
+            ")",
+            "}"
+          ],
+          "old": [],
+          "old_context": [
+            ")",
+            "?",
+            ",",
+            "2",
+            ")",
+            "?",
+            ")",
+            "}"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ",",
+            "owners",
+            ":",
+            "CellHeadSourceSetTrainingOwnerBindingV1",
+            ",",
+            ")",
+            "->",
+            "TestResult",
+            "<"
+          ],
+          "old": [],
+          "old_context": [
+            ",",
+            "owners",
+            ":",
+            "CellHeadSourceSetTrainingOwnerBindingV1",
+            ")",
+            "->",
+            "TestResult",
+            "<"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ")",
+            "?",
+            ",",
+            "owners",
+            ",",
+            ")",
+            "?",
+            ")",
+            "}"
+          ],
+          "old": [],
+          "old_context": [
+            ")",
+            "?",
+            ",",
+            "owners",
+            ")",
+            "?",
+            ")",
+            "}"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "0",
+            ".",
+            "lock"
+          ],
+          "new_context": [
+            ";",
+            "}",
+            "self",
+            ".",
+            "0",
+            ".",
+            "lock",
+            "(",
+            ")",
+            ".",
+            "map"
+          ],
+          "old": [
+            "0.lock"
+          ],
+          "old_context": [
+            ";",
+            "}",
+            "self",
+            ".",
+            "0.lock",
+            "(",
+            ")",
+            ".",
+            "map"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "next",
+            ":",
+            "&",
+            "AuthorityLeaseFrontier",
+            ",",
+            ")",
+            "->",
+            "Result",
+            "<"
+          ],
+          "old": [],
+          "old_context": [
+            "next",
+            ":",
+            "&",
+            "AuthorityLeaseFrontier",
+            ")",
+            "->",
+            "Result",
+            "<"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "0",
+            ".",
+            "lock"
+          ],
+          "new_context": [
+            "current",
+            "=",
+            "self",
+            ".",
+            "0",
+            ".",
+            "lock",
+            "(",
+            ")",
+            ".",
+            "map_err"
+          ],
+          "old": [
+            "0.lock"
+          ],
+          "old_context": [
+            "current",
+            "=",
+            "self",
+            ".",
+            "0.lock",
+            "(",
+            ")",
+            ".",
+            "map_err"
+          ],
+          "tag": "replace"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "Arc",
+            "<",
+            "FixtureFrontier",
+            ">",
+            ",",
+            ")",
+            "->",
+            "TestResult",
+            "<"
+          ],
+          "old": [],
+          "old_context": [
+            "Arc",
+            "<",
+            "FixtureFrontier",
+            ">",
+            ")",
+            "->",
+            "TestResult",
+            "<"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "root",
+            ":",
+            "&",
+            "Path",
+            ",",
+            ")",
+            "->",
+            "TestResult",
+            "<"
+          ],
+          "old": [],
+          "old_context": [
+            "root",
+            ":",
+            "&",
+            "Path",
+            ")",
+            "->",
+            "TestResult",
+            "<"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "(",
+            "7",
+            ")",
+            "?",
+            ",",
+            ")",
+            ")",
+            ")",
+            ";"
+          ],
+          "old": [],
+          "old_context": [
+            "(",
+            "7",
+            ")",
+            "?",
+            ")",
+            ")",
+            ")",
+            ";"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "&",
+            "bias",
+            ",",
+            "Q",
+            ",",
+            ")",
+            ";",
+            "let",
+            "parent"
+          ],
+          "old": [],
+          "old_context": [
+            "&",
+            "bias",
+            ",",
+            "Q",
+            ")",
+            ";",
+            "let",
+            "parent"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ",",
+            "bias",
+            ",",
+            "Q",
+            ",",
+            ")",
+            "?",
+            ")",
+            ";"
+          ],
+          "old": [],
+          "old_context": [
+            ",",
+            "bias",
+            ",",
+            "Q",
+            ")",
+            "?",
+            ")",
+            ";"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ")",
+            "]",
+            ",",
+            "}",
+            ",",
+            ")",
+            "?",
+            ".",
+            "binding"
+          ],
+          "old": [],
+          "old_context": [
+            ")",
+            "]",
+            ",",
+            "}",
+            ")",
+            "?",
+            ".",
+            "binding"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "Q",
+            ",",
+            "0",
+            "]",
+            ",",
+            "}",
+            ")",
+            ";",
+            "}"
+          ],
+          "old": [],
+          "old_context": [
+            "Q",
+            ",",
+            "0",
+            "]",
+            "}",
+            ")",
+            ";",
+            "}"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "d",
+            "(",
+            "\"fixture-principal\"",
+            ")",
+            ",",
+            "}",
+            ",",
+            "source_frontier",
+            ":"
+          ],
+          "old": [],
+          "old_context": [
+            "d",
+            "(",
+            "\"fixture-principal\"",
+            ")",
+            "}",
+            ",",
+            "source_frontier",
+            ":"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ",",
+            "maximum_solver_multiply_adds",
+            ":",
+            "1_000_000",
+            ",",
+            "}",
+            ",",
+            "maximum_retention_error_increase_q48",
+            ":"
+          ],
+          "old": [],
+          "old_context": [
+            ",",
+            "maximum_solver_multiply_adds",
+            ":",
+            "1_000_000",
+            "}",
+            ",",
+            "maximum_retention_error_increase_q48",
+            ":"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "<",
+            "'",
+            "_",
+            ">",
+            ",",
+            ")",
+            "->",
+            "TestResult",
+            "<"
+          ],
+          "old": [],
+          "old_context": [
+            "<",
+            "'",
+            "_",
+            ">",
+            ")",
+            "->",
+            "TestResult",
+            "<"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ".",
+            "working_bytes_bound",
+            "(",
+            ")",
+            ",",
+            "}",
+            ",",
+            "}",
+            ")"
+          ],
+          "old": [],
+          "old_context": [
+            ".",
+            "working_bytes_bound",
+            "(",
+            ")",
+            "}",
+            ",",
+            "}",
+            ")"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "index",
+            "+",
+            "1",
+            "]",
+            ",",
+            ")",
+            "?",
+            ")",
+            ";"
+          ],
+          "old": [],
+          "old_context": [
+            "index",
+            "+",
+            "1",
+            "]",
+            ")",
+            "?",
+            ")",
+            ";"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ",",
+            "groups",
+            ",",
+            "contexts",
+            ",",
+            "}",
+            ")",
+            "}",
+            "pub"
+          ],
+          "old": [],
+          "old_context": [
+            ",",
+            "groups",
+            ",",
+            "contexts",
+            "}",
+            ")",
+            "}",
+            "pub"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "groups",
+            ",",
+            ")",
+            "?",
+            ",",
+            ")",
+            "}",
+            "pub",
+            "fn"
+          ],
+          "old": [],
+          "old_context": [
+            "groups",
+            ",",
+            ")",
+            "?",
+            ")",
+            "}",
+            "pub",
+            "fn"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "{"
+          ],
+          "new_context": [
+            ",",
+            "row",
+            ")",
+            "|",
+            "{",
+            "CellHeadSourceGrantRowV1",
+            "{",
+            "kind",
+            ":"
+          ],
+          "old": [],
+          "old_context": [
+            ",",
+            "row",
+            ")",
+            "|",
+            "CellHeadSourceGrantRowV1",
+            "{",
+            "kind",
+            ":"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            "}"
+          ],
+          "new_context": [
+            "[",
+            "index",
+            "]",
+            ",",
+            "}",
+            "}",
+            ")",
+            ")",
+            "."
+          ],
+          "old": [],
+          "old_context": [
+            "[",
+            "index",
+            "]",
+            ",",
+            "}",
+            ")",
+            ")",
+            "."
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ":",
+            "64",
+            "*",
+            "1_048_576",
+            ",",
+            "}",
+            ",",
+            "training_owner_id",
+            ":"
+          ],
+          "old": [],
+          "old_context": [
+            ":",
+            "64",
+            "*",
+            "1_048_576",
+            "}",
+            ",",
+            "training_owner_id",
+            ":"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "grant",
+            ":",
+            "&",
+            "CellHeadSourceGrantBindingV1",
+            ",",
+            ")",
+            "->",
+            "Result",
+            "<"
+          ],
+          "old": [],
+          "old_context": [
+            "grant",
+            ":",
+            "&",
+            "CellHeadSourceGrantBindingV1",
+            ")",
+            "->",
+            "Result",
+            "<"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            ":",
+            "d",
+            "(",
+            "\"explicit-fixture-consent-over-complete-use-and-required-grants\"",
+            ",",
+            ")",
+            ",",
+            "use_digest",
+            ":"
+          ],
+          "old": [],
+          "old_context": [
+            ":",
+            "d",
+            "(",
+            "\"explicit-fixture-consent-over-complete-use-and-required-grants\"",
+            ")",
+            ",",
+            "use_digest",
+            ":"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "<",
+            "'",
+            "_",
+            ">",
+            ",",
+            ")",
+            "->",
+            "Result",
+            "<"
+          ],
+          "old": [],
+          "old_context": [
+            "<",
+            "'",
+            "_",
+            ">",
+            ")",
+            "->",
+            "Result",
+            "<"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "T",
+            ",",
+            "E",
+            ">",
+            ",",
+            ")",
+            "->",
+            "Result",
+            "<"
+          ],
+          "old": [],
+          "old_context": [
+            "T",
+            ",",
+            "E",
+            ">",
+            ")",
+            "->",
+            "Result",
+            "<"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "preview",
+            ":",
+            "&",
+            "CellHeadSourceSetTrainingPreviewV1",
+            ",",
+            ")",
+            "->",
+            "TestResult",
+            "<"
+          ],
+          "old": [],
+          "old_context": [
+            "preview",
+            ":",
+            "&",
+            "CellHeadSourceSetTrainingPreviewV1",
+            ")",
+            "->",
+            "TestResult",
+            "<"
+          ],
+          "tag": "insert"
+        },
+        {
+          "new": [
+            ","
+          ],
+          "new_context": [
+            "LEASE",
+            ")",
+            ",",
+            "1",
+            ",",
+            ")",
+            "?",
+            ",",
+            "source_use"
+          ],
+          "old": [],
+          "old_context": [
+            "LEASE",
+            ")",
+            ",",
+            "1",
+            ")",
+            "?",
+            ",",
+            "source_use"
+          ],
+          "tag": "insert"
+        }
+      ],
+      "prepared_sha256": "9a21f377191311c16e956ed35f52d613765687b9437c7b1cb121ab20c7dce42a",
+      "prepared_tokens": 2911,
+      "ready_sha256": "ea561a09ec056860b3ac7de6c142adc1d44ef42f825f426d77bc8deddb2a5944",
+      "ready_tokens": 2975
+    }
+  },
+  "ready_tree": "1df6789f93b8aa5dcb50d927bfa5b41526a350b4",
+  "restored": [
+    {
+      "before_mode": 384,
+      "mechanical_mode": 384,
+      "mechanical_sha256": "c04ad627bc6b1b6f2673a04ad6723433d4363b55ad1a1abbd8aca252e2e79451",
+      "path": "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+      "restored_mode": 384,
+      "restored_sha256": "8e6a4ce07ceb2d487b0376d2c6fba91d70dea14a63715d4f6ace4126f3f6cb4c"
+    },
+    {
+      "before_mode": 384,
+      "mechanical_mode": 384,
+      "mechanical_sha256": "a5ef3ac5d831945ac893dd10a40f8b1dfe3b4f1983ae1cd62c24f969fada7172",
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "restored_mode": 384,
+      "restored_sha256": "b558d5aca7fad33cd1b7adaa97df23fd4df90efcb8a2f0ecb797216a0a3730e3"
+    }
+  ]
+}

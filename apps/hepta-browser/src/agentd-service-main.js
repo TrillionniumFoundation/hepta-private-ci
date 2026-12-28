@@ -8,6 +8,8 @@ import {
   ParentFinalUseAuthority,
 } from "./agentd-service.js";
 import { FileBrowserOperationJournal } from "./journal.js";
+import { FilePersistedEffectReconciler } from "./persisted-reconciler.js";
+import { runOwnedBrowserService } from "./service-lifecycle.js";
 import { BrowserProfileHost } from "./runtime.js";
 import {
   LinuxBubblewrapLauncher,
@@ -46,6 +48,14 @@ function optionalPositiveInteger(name, fallback) {
   return value;
 }
 
+function requiredPositiveInteger(name) {
+  const value = Number(required(name));
+  if (!Number.isSafeInteger(value) || value < 1) {
+    throw new TypeError(`${name} must be a positive safe integer`);
+  }
+  return value;
+}
+
 if (process.platform !== "linux") {
   throw new TypeError(
     "current Agentd Browser service requires the qualified Linux launcher",
@@ -68,19 +78,49 @@ const driver = new SubprocessBrowserDriver({
 const journal = new FileBrowserOperationJournal(
   requiredAbsolutePath("HEPTA_BROWSER_JOURNAL_PATH"),
 );
+const driverCallTimeoutMs = optionalPositiveInteger(
+  "HEPTA_BROWSER_DRIVER_TIMEOUT_MS",
+  30_000,
+);
+const reconciliationRoot = process.env.HEPTA_BROWSER_RECONCILIATION_ROOT;
+const persistedReconciler = reconciliationRoot === undefined
+  ? null
+  : new FilePersistedEffectReconciler(
+      requiredAbsolutePath("HEPTA_BROWSER_RECONCILIATION_ROOT"),
+      {
+        observerId: required("HEPTA_BROWSER_RECONCILIATION_OBSERVER_ID"),
+        verifyingKeyHex: requiredDigest("HEPTA_BROWSER_RECONCILIATION_VERIFYING_KEY"),
+        minimumObserverGeneration: requiredPositiveInteger(
+          "HEPTA_BROWSER_RECONCILIATION_MIN_OBSERVER_GENERATION",
+        ),
+        minimumObservedAtUnixMs: requiredPositiveInteger(
+          "HEPTA_BROWSER_RECONCILIATION_MIN_OBSERVED_AT_UNIX_MS",
+        ),
+        currentFrontierDigest: requiredDigest(
+          "HEPTA_BROWSER_RECONCILIATION_CURRENT_FRONTIER_DIGEST",
+        ),
+        maxFutureSkewMs: optionalPositiveInteger(
+          "HEPTA_BROWSER_RECONCILIATION_MAX_FUTURE_SKEW_MS", 60_000,
+        ),
+      },
+    );
 const host = new BrowserProfileHost({
   driver,
   authority,
   journal,
-  driverCallTimeoutMs: optionalPositiveInteger(
-    "HEPTA_BROWSER_DRIVER_TIMEOUT_MS",
-    30_000,
-  ),
+  persistedReconciler,
+  driverCallTimeoutMs,
 });
 const service = new BrowserAgentdService({ host, channel, authority });
 
 try {
-  await service.run();
+  await runOwnedBrowserService({
+    service,
+    channel,
+    host,
+    driver,
+    timeoutMs: driverCallTimeoutMs,
+  });
 } catch (error) {
   process.stderr.write(
     `hepta-browser Agentd service failed: ${String(error?.message ?? error)}\n`,

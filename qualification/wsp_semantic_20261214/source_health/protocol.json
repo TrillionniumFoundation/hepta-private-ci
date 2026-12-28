@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.wsp.source-health-readonly-scope.v1",
+  "task": "Diagnose configured active feed without usable quotes and establish last existing valid source/label clocks.",
+  "audit_scope_documented_after_initial_observation": true,
+  "not_a_new_statistical_experiment_or_preregistration": true,
+  "host": "pocket4",
+  "allowed_inputs": ["Configured feed/source archive", "Configured driver and export caches", "Existing dataset identities and receipt clocks", "Bounded service status and rejection journal", "Pinned runtime source and release manifest/binary bytes"],
+  "prohibited_operations_performed": false,
+  "network_requests": 0,
+  "native_market_client_calls": 0,
+  "production_changes": 0,
+  "orders_sent": 0,
+  "credential_reads": 0,
+  "source_or_access_rotation": false,
+  "model_training_or_selection": false,
+  "evaluation_labels_outside_existing_datasets": false,
+  "compute": {
+    "archive_clock": {"memory_max_bytes": 536870912, "cpu_quota_percent": 100, "nice": 15},
+    "release_and_cache_probes": {"memory_max_bytes": 134217728, "cpu_quota_percent": 100, "nice": 15},
+    "offline_contract": "Local CPU, stdlib only, selected pinned AST definitions; no network or native process invocation"
+  },
+  "closure_criteria": {
+    "mechanical_diagnosis": "Bound actual process/data/socket/rejection evidence and retain ambiguity of the private failing execution branch.",
+    "archive_clock": "Complete scan of possible newer valid chains plus an explicit conditional upper bound for older ended files; preserve non-atomic active-prefix limitation.",
+    "cache_search": "Only configured roots; report complete driver quote-object maxima and export metadata without publishing market values.",
+    "parser_check": "Replay observed error fingerprint and focused synthetic boundary cases using exact pinned pure definitions.",
+    "production_repair": "Not claimed or attempted by this read-only research task."
+  },
+  "publication": "Explicit whitelist of code, hashes, aggregate clocks/states and process receipts only."
+}

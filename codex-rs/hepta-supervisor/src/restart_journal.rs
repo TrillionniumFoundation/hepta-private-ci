@@ -209,7 +209,10 @@ fn read_record_file(run_root: &Path) -> Result<Option<(File, Vec<u8>)>, Supervis
         ));
     }
     let mut bytes = Vec::new();
+    #[cfg(unix)]
     let mut file = open_record_file(&path, &metadata)?;
+    #[cfg(not(unix))]
+    let mut file = open_record_file(&path)?;
     (&mut file)
         .take(MAX_RESTART_JOURNAL_BYTES + 1)
         .read_to_end(&mut bytes)?;
@@ -221,7 +224,10 @@ fn read_record_file(run_root: &Path) -> Result<Option<(File, Vec<u8>)>, Supervis
     Ok(Some((file, bytes)))
 }
 
-fn open_record_file(path: &Path, metadata: &std::fs::Metadata) -> Result<File, SupervisorError> {
+fn open_record_file(
+    path: &Path,
+    #[cfg(unix)] metadata: &std::fs::Metadata,
+) -> Result<File, SupervisorError> {
     let mut options = OpenOptions::new();
     options.read(true);
     #[cfg(unix)]
@@ -377,6 +383,11 @@ fn write_record_with_io(
     Ok(())
 }
 
+/// Read and validate the complete current record, including companion-only state.
+pub(crate) fn restart_record_is_present(run_root: &Path) -> Result<bool, SupervisorError> {
+    Ok(read_record(run_root)?.is_some())
+}
+
 pub(crate) fn read_main_restart_budget(
     run_root: &Path,
 ) -> Result<Option<RestartBudgetState>, SupervisorError> {
@@ -526,7 +537,7 @@ mod tests {
                 window_started_unix_millis: Some(2_000),
             },
             now,
-            1_000,
+            /*now_unix_millis*/ 1_000,
         );
         assert_eq!(attempts, RESTART_ATTEMPT_BUDGET);
         assert_eq!(started, Some(now));
@@ -538,3 +549,7 @@ mod tests {
 #[cfg(all(test, unix))]
 #[path = "restart_journal_persistence_tests.rs"]
 mod persistence_tests;
+
+#[cfg(test)]
+#[path = "restart_journal_canonical_history_tests.rs"]
+mod historical_record_tests;

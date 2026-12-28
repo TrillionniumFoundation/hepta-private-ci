@@ -20,6 +20,8 @@ use serde::Serialize;
 
 use crate::BuildRouteAwareHttpClientError;
 use crate::ClientRouteClass;
+use crate::HttpAddressPolicy;
+use crate::HttpAddressPolicyError;
 use crate::HttpClient;
 use crate::HttpClientBuilder;
 use crate::HttpClientFactory;
@@ -37,6 +39,9 @@ use crate::tls_backend_fallback::has_tls_error;
 use crate::tls_backend_fallback::should_retry_with_rustls;
 
 const MAX_CACHED_ROUTES: usize = 16;
+
+#[path = "restricted_request.rs"]
+mod restricted_request;
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 enum CustomCaFallback {
@@ -100,6 +105,12 @@ pub enum RouteAwareRequestError {
     TooManyRedirects,
     #[error("route-aware request timed out")]
     Timeout,
+    #[error(transparent)]
+    AddressPolicy(#[from] HttpAddressPolicyError),
+    #[error("restricted HTTP tunnel transport failed")]
+    RestrictedTransport(#[source] io::Error),
+    #[error("HTTP proxy refused the restricted CONNECT request with status {0}")]
+    ProxyConnect(StatusCode),
 }
 
 impl RouteAwareRequestError {
@@ -134,9 +145,12 @@ impl RouteAwareRequestError {
                 Some(RouteFailureClass::ProxyResolutionUnavailable)
             }
             Self::Request(_)
+            | Self::RestrictedTransport(_)
+            | Self::ProxyConnect(_)
             | Self::Build(_)
             | Self::UnsupportedRedirectScheme(_)
             | Self::TooManyRedirects
+            | Self::AddressPolicy(_)
             | Self::Timeout => None,
         }
     }
@@ -144,16 +158,21 @@ impl RouteAwareRequestError {
     pub fn status(&self) -> Option<StatusCode> {
         match self {
             Self::Request(error) => error.status(),
+            Self::ProxyConnect(status) => Some(*status),
+            Self::RestrictedTransport(_) => None,
             Self::Route(_)
             | Self::Build(_)
             | Self::UnsupportedRedirectScheme(_)
             | Self::TooManyRedirects
+            | Self::AddressPolicy(_)
             | Self::Timeout => None,
         }
     }
 
     pub fn is_timeout(&self) -> bool {
-        matches!(self, Self::Timeout) || matches!(self, Self::Request(error) if error.is_timeout())
+        matches!(self, Self::Timeout)
+            || matches!(self, Self::Request(error) if error.is_timeout())
+            || matches!(self, Self::RestrictedTransport(error) if error.kind() == io::ErrorKind::TimedOut)
     }
 
     pub fn is_connect(&self) -> bool {
@@ -166,6 +185,7 @@ impl RouteAwareRequestError {
 
     pub fn is_request(&self) -> bool {
         matches!(self, Self::Request(error) if error.is_request())
+            || matches!(self, Self::RestrictedTransport(_) | Self::ProxyConnect(_))
     }
 
     /// Removes a request URL from the underlying transport error before it is logged or returned.
@@ -303,6 +323,16 @@ impl RouteAwareRequestBuilder {
 
     pub async fn send(self) -> Result<reqwest::Response, RouteAwareRequestError> {
         self.pool.send(self.request?).await
+    }
+
+    /// Enforces the original configured resource capability at each redirect
+    /// and inside the actual connector's DNS resolver. Selected proxies that
+    /// cannot enforce this capability fail explicitly without a direct fallback.
+    pub async fn send_restricted(
+        self,
+        policy: &HttpAddressPolicy,
+    ) -> Result<reqwest::Response, RouteAwareRequestError> {
+        self.pool.send_restricted(self.request?, policy).await
     }
 }
 
@@ -444,6 +474,23 @@ impl RouteAwareClientPool {
             HttpClientBuilder::new()
                 .with_chatgpt_cloudflare_cookie_store()
                 .without_redirects()
+                .without_request_logging(),
+        )
+    }
+
+    /// Preserves the original route and cookie policy while disabling redirects
+    /// and every reqwest request retry. Do not enable TLS fallback on this pool.
+    pub fn with_chatgpt_cloudflare_cookies_for_single_attempts(
+        http_client_factory: HttpClientFactory,
+        route_class: ClientRouteClass,
+    ) -> Self {
+        Self::with_builder(
+            http_client_factory,
+            route_class,
+            HttpClientBuilder::new()
+                .with_chatgpt_cloudflare_cookie_store()
+                .without_redirects()
+                .without_request_retries()
                 .without_request_logging(),
         )
     }

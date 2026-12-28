@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.hcsn.learning-run-provenance.v1",
+  "source_commit": "f3bbaf91883be02325e7e2bb22c63b5dc2193f45",
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "command": [
+    "python",
+    "-u",
+    "learn.py",
+    "--output",
+    "results/learning_v1"
+  ],
+  "removed_exact_duplicates": [
+    "seed_1801_progress.json",
+    "seed_1801_full_polygon.json",
+    "seed_1801_endpoint_chord.json",
+    "seed_1801_frozen_boundary.json",
+    "seed_1801_logistic_features.json",
+    "seed_1802_progress.json",
+    "seed_1802_full_polygon.json",
+    "seed_1802_endpoint_chord.json",
+    "seed_1802_frozen_boundary.json",
+    "seed_1802_logistic_features.json",
+    "seed_1803_progress.json",
+    "seed_1803_full_polygon.json",
+    "seed_1803_endpoint_chord.json",
+    "seed_1803_frozen_boundary.json",
+    "seed_1803_logistic_features.json"
+  ],
+  "retained": "summary.json contains every complete per-model result and full per-seed metadata; NPZ data and start record are unchanged."
+}

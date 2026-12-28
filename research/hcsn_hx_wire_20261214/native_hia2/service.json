@@ -1,0 +1,47 @@
+{
+  "format": "Selected HeptaRuntime HIA digest fields. No worker identifiers, object bytes, private paths or execution handles.",
+  "repo_runtime": "70ff5927b1605cef632ea5c15c2bd6847a2d4886",
+  "compiler_checkout": "dafd797f12c3175241d5977166a243db51b2cea7",
+  "installation": {
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+  },
+  "target": {
+    "id": "hia-target-v1",
+    "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+  },
+  "backend": {
+    "id": "hia-backend-v1",
+    "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+  },
+  "assembly_sha256": "8fe80f743ae6aa04fe384c083262efb3441cab6cbbca4734c0a4f35d63ca9ec7",
+  "workload_sha256": "0d59b2cb3dabe380c76bce7cd96a485f2dbbadedb96b7f3e0d32f05d352a0f6b",
+  "cost_policy_sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+  "objective_sha256": "d6884e787f8cd148ae0f59046e8ef8eb5f9ef6b64a136775c70f7a83387222f0",
+  "context_sha256": "56ebb7bc79b62f6cfad7e482a22c339438ff27fc17259c278564e006dc1fb494",
+  "core_sha256": "17684d214bfcddb09e71e5a9844c1bcd7dc3f11d76722e9491cf6fa476e84d36",
+  "admission": {
+    "claim": "core_admission",
+    "status": "proved",
+    "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+    "checker": "hepta.hia_program.verify_program",
+    "receipt_sha256": "cc6955a724025406de6174f3df77ea8a0300714f57e9037f94fb566c5e711c1c"
+  },
+  "emit": {
+    "native_sha256": "efab47b1aeb1a6baaf6b40774a80b92ff966e6e31a1561e52cfaa55ba37a6108",
+    "build_receipt_sha256": "74db2484f1c3f3e1bb8361c2af6279b542e9c35717bb6a1e2cc48a7b319eeca1",
+    "codegen": "hia-direct",
+    "adopted": false,
+    "native_execution_observed": false,
+    "linker_used": true,
+    "llvm_codegen_used": false,
+    "external_assembler_used": false
+  },
+  "service_observations": {
+    "encoding_check": "unconfirmed (MCP timeout and internal error, original request re-observed)",
+    "artifact_read": "unconfirmed (MCP timeout and internal error)",
+    "evaluate": "not requested"
+  },
+  "local_replay": "Hepta direct native rebuild checked against emitted Core and shared artifact SHA-256. Local Linux CPU results in native.json."
+}

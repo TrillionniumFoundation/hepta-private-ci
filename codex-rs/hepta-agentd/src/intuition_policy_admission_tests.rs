@@ -55,6 +55,7 @@ fn receipt(disposition: ProductionDispositionV1) -> AgentdIntuitionDecisionRecei
         production_record_id: None,
         learning: None,
         service_receipt_digest: digest("service"),
+        original_decision: None,
     }
 }
 
@@ -111,7 +112,7 @@ fn intuition_policy_admission_mismatch_keeps_policy_receipt_and_typed_cause() {
     else {
         panic!("lost post-policy error classification");
     };
-    assert_eq!(receipt, expected);
+    assert_eq!(*receipt, expected);
     assert!(matches!(*source, AgentdError::Protocol(_)));
 }
 

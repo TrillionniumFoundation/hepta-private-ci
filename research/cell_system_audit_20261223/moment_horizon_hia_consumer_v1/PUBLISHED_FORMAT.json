@@ -1,0 +1,65 @@
+{
+  "actual_just_fmt_job": "1a2a359995c-d253-13a85",
+  "all_six_Python_AST_equal": {
+    "research/cell_system_audit_20261223/moment_horizon_hia_consumer_v1/boundary_checks.py": true,
+    "research/cell_system_audit_20261223/moment_horizon_hia_consumer_v1/qualification_checks.py": true,
+    "research/cell_system_audit_20261223/moment_horizon_hia_consumer_v1/qualify_consumer.py": true,
+    "research/cell_system_audit_20261223/moment_horizon_hia_consumer_v1/run_candidate.py": true,
+    "research/cell_system_audit_20261223/moment_horizon_hia_consumer_v1/service_workflow.py": true,
+    "scripts/hepta_cells/hia_moment_horizon_consumer.py": true
+  },
+  "changed_paths": [
+    "scripts/hepta_cells/hia_moment_horizon_consumer.py"
+  ],
+  "command": [
+    "just",
+    "fmt"
+  ],
+  "complete_format_evidence": {
+    "bytes": 166041,
+    "file": "format/FORMAT_EVIDENCE_COMPLETE_V3.tar.gz",
+    "members": 30,
+    "sha256": "f631b13063e92c41525ce49c02209f90eaaeb1fe33f7200fc38fdd6fe72eab5c"
+  },
+  "exit_code": 0,
+  "new_scientific_executions": 0,
+  "original_environment_preflight_failure": {
+    "cause": "Standalone Ruff was not on PATH; repository invokes it through uv run --frozen --project scripts",
+    "exit_code": 1,
+    "formatter_executed": false,
+    "job_id": "1a2a357c029-d253-13a5c"
+  },
+  "post_format_tests": 0,
+  "preexisting_dirty_count": 326,
+  "preexisting_unchanged": true,
+  "published_adapter": {
+    "bytes": 15335,
+    "sha256": "054fdfc874653bd12f53acd81205919191a5e94f5bf55c08094828e4ebc38829"
+  },
+  "qualification_binds": "The executed V2 source bytes retained in immutable source manifest and raw archives. Published adapter differs only by recorded formatting; no post-format qualification is claimed.",
+  "qualified_adapter": {
+    "bytes": 13685,
+    "sha256": "f6b3268f5e751d496dff5df5b3eff532277d2fd1fabd858204aad91bd0dab4a2"
+  },
+  "qualified_source_manifest_sha256": "6490cd8a68ca82d505058f2f5695fc95adcf9042c7a3cb8a6b30bcf18c2ad703",
+  "research_scope": "research Python files not selected by repository format.py; no research Python lint claim",
+  "ruff_frozen_project": {
+    "path": "/home/alex/work/cell-fcf2-journal-20261223/scripts/.venv/bin/ruff",
+    "sha256": "e7fe044c1215edf671c497dc77312d329237f827e50ecfcb7266a662a110dc97",
+    "version": "ruff 0.15.13"
+  },
+  "schema": "hepta.cell.h12-consumer.published-format.v1",
+  "status": "PASS_FORMAT_ONLY",
+  "tools": {
+    "just": {
+      "path": "/home/alex/.cargo/bin/just",
+      "sha256": "a02830e94d72f8f2540d9bdafceb85b7c15b3eac23102dd082593e9e9f4929e4",
+      "version": "just 1.58.0"
+    },
+    "uv": {
+      "path": "/home/alex/work/cell-fcf2-format-tools-20261223-v2/venv/bin/uv",
+      "sha256": "e930174cfb1365088be3adfe0c11fc34bf7416696210a38d696fc028c9b0d001",
+      "version": "uv 0.14.0 (x86_64-unknown-linux-gnu)"
+    }
+  }
+}

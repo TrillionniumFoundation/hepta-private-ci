@@ -1,0 +1,152 @@
+{
+  "schema": "pft.dense-population.independent-hidden-readback.0bf8.v1",
+  "completed": true,
+  "model_calls": 0,
+  "fitting_calls": 0,
+  "sample_draws": 0,
+  "runner_imported": false,
+  "corpus_read_or_retokenized": false,
+  "new_base_model_parameter_reads": false,
+  "script_sha256": "e70f7a2e34bd5976f0edaf95e9b2813f5352a7e4e35bfabe31831c7da77a375b",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "observed_resources": {
+    "observer": "current_process_proc_and_cgroup_v2",
+    "complete": true,
+    "ancestor_limits_evaluated": false,
+    "nice": 15,
+    "cpu_quota_us": 200000,
+    "cpu_period_us": 100000,
+    "memory_max_bytes": 2147483648
+  },
+  "external_authoritative_exit0_receipt_still_required": true,
+  "new_confidence_claim_issued": false,
+  "limits": [
+    "Checks stored arrays and records; does not independently regenerate model hidden or observe historical calls.",
+    "Original CPU/backend arithmetic and finite outputs at unsampled population points remain assumptions.",
+    "No independent entropy or sampling-time certification; saved duplicate rows are retained.",
+    "Inactive full logits are not archived here; only native supports and recorded alias/hash checks can be replayed.",
+    "Passing numerical readback is distinct from passing the registered zero-hit test and from external delivery acceptance."
+  ],
+  "original_status": {
+    "completed": true,
+    "completed_draws": 5391,
+    "support_hits": 0,
+    "registered_zero_hit_risk_gate_passed": true
+  },
+  "original_result": {
+    "bytes": 17573,
+    "sha256": "714891fb8349ce22df8d8cdf1bfdf92dd6cdeaf02f9e9393730ee8433d5956d6"
+  },
+  "checked_files": 30,
+  "original_artifacts": 11,
+  "complete_draws_verified": 5391,
+  "support_pairs_verified": 177903,
+  "coordinate_terms": 22771584,
+  "unique_positions": 5341,
+  "duplicate_draws_retained": 50,
+  "recomputed_support_hits": 0,
+  "routing": {
+    "ACTIVE": {
+      "bitwise_equal": true,
+      "recomputed_array": {
+        "shape": [
+          5391,
+          33
+        ],
+        "dtype": "uint8",
+        "sha256": "63072b896a1f7b8865fe773c8088770e0e17fb222381817892869cc31a5f4e43"
+      },
+      "maximum_absolute_difference": 0.0
+    },
+    "DISTANCES2": {
+      "bitwise_equal": true,
+      "recomputed_array": {
+        "shape": [
+          5391,
+          33
+        ],
+        "dtype": "float64",
+        "sha256": "3468e97cf8e490898e5cbe7369de5fa1602b1a2a1e41f8273dd24b4d7e3f27ae"
+      },
+      "maximum_absolute_difference": 0.0
+    },
+    "GAIN": {
+      "bitwise_equal": true,
+      "recomputed_array": {
+        "shape": [
+          5391,
+          33
+        ],
+        "dtype": "float64",
+        "sha256": "20a0c921fec89bb21eae0e34d02b5d213694ad21f1ba3fafca859884359a43a3"
+      },
+      "maximum_absolute_difference": 0.0
+    },
+    "GATES": {
+      "bitwise_equal": true,
+      "recomputed_array": {
+        "shape": [
+          5391,
+          33
+        ],
+        "dtype": "float64",
+        "sha256": "69e0dd0cf886d4e549f7652dc6cf2fa4ed492839eee14a0b497620720345981a"
+      },
+      "maximum_absolute_difference": 0.0
+    }
+  },
+  "hit_details": [],
+  "rounding_margin_bound": {
+    "minimum_recomputed_ratio": 2.7372525722451297,
+    "normal_positive_ratio_condition": true,
+    "exact_global_lower_ratio": {
+      "numerator": "4626506488243604564609665508989",
+      "denominator": "1690200800304306056312255414272"
+    },
+    "strict_global_lower_greater_than_one": true,
+    "pairs_without_this_strict_margin_bound": 0,
+    "unresolved_pair_examples": [],
+    "formula": "m*(1-260*2**-53)/(1+2**-53)",
+    "scope": "Saved finite F32 hidden only, conditional on ordinary RN F64 gamma130 distance and normal division contracts; no universal backend or unsampled-population proof.",
+    "failure_of_extra_margin_changes_original_registered_test": false
+  },
+  "registered_zero_hit_gate_recomputed": true,
+  "exact_integer_design": true,
+  "previous_n_insufficient": true,
+  "all_independent_checks_passed": true,
+  "checks_by_group": {
+    "execution_resources": 4,
+    "location": 1,
+    "file_exists": 35,
+    "file_identity": 35,
+    "identity": 2,
+    "completion": 9,
+    "record": 31,
+    "manifest": 3,
+    "relative_path": 16,
+    "artifact": 3,
+    "sampling": 9,
+    "array_contract": 6,
+    "rows": 1,
+    "row_payload": 5391,
+    "row_order": 5391,
+    "row_support": 5391,
+    "row_array_hash": 21564,
+    "inactive_record": 5391,
+    "duplicate_determinism": 50,
+    "hit_archive": 1,
+    "geometry": 5,
+    "native_routing_bitwise": 4,
+    "margin": 1,
+    "native_routing": 3,
+    "counts": 7,
+    "statistics": 3,
+    "inputs_unchanged": 30
+  },
+  "failed_checks_total": 0,
+  "failed_check_examples": [],
+  "wall_seconds": 0.23539653001353145,
+  "cpu_seconds": 0.232942011,
+  "maximum_rss_kib": 70868
+}

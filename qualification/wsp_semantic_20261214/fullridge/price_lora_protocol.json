@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.wsp.actual-price-lora-gradient-protocol.v1",
+  "status": "frozen_before_execution",
+  "question": "Does conventional training of every available price-LoRA factor improve on the weak final-row controls and the fixed B class prior?",
+  "data": "Same source-bound B200 labels, C208 validation labels, reused historical F426 labels. Cached Z is post-LN, not an encoder surrogate learned here.",
+  "parameters": "2313: scorer.1.A/B and scorer.3.A/B. Base, encoder, tokenizer, LN, and ACT parameters remain frozen.",
+  "forward": "Recompute all 768 hidden preactivations from actual Z and the frozen full first-layer base. Recompute the four adapted GELU channels on every training step; the remaining 764 channels are invariant.",
+  "optimizer": "Full-batch deterministic Adam, lr 0.001/0.01/0.1; prior-centered effective-product L2 coefficient 0/0.0001; gradient norm clip 1; checkpoints 100/300/1000.",
+  "C_selection": "Lowest day-mean NLL, original included. Ties by lower effective product norm, fewer steps, lower learning rate, higher regularization. Candidate finite/logit-range gates inspect B/C only; F-domain checks occur after selection and cannot change the selected candidate.",
+  "F_readout": "Only C-selected candidate, fixed lr0.01/reg0.0001/1000 candidate, original and fixed Jeffreys-0.5 B prior, after selection.",
+  "physical_checks": "Actual ABI and F32 parameter bytes, independent write/read/restore, cached baseline parity, four float64 directional gradient checks, original checkpoint hash unchanged.",
+  "resource": "Small private head control on pocket4 using existing CPU torch; two threads and 2GiB cap. Public SCAN comparison uses HeptaRuntime Kaggle GPU.",
+  "limits": "One deterministic original initialization, not multiple independent seeds. Expanded trainable factors compared with final-row editors. Nonconvex optimizer has no global-optimality claim. No trading adoption or prospective performance claim."
+}

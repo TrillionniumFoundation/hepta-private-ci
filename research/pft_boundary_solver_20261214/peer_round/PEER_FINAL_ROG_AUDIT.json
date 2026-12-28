@@ -1,0 +1,132 @@
+{
+  "actual_raw_oracle_checks": {
+    "independent_raw_row_gram_exact": true,
+    "independent_raw_row_rhs_exact": true,
+    "independent_raw_row_weights_exact": true,
+    "rows_count": true,
+    "two_order_candidate_bytes_equal": true
+  },
+  "actual_raw_oracle_result": {
+    "bytes": 8569,
+    "sha256": "17ccac4d221d5b1410fd279e3200d198a677d3f02a49a66089d19e856611072a"
+  },
+  "both_rog_remote_artifact_records_independently_verified": {
+    "rog-generate": {
+      "peer_round_manifest.json": {
+        "bytes": 2409,
+        "sha256": "449e221505b60f4b7299fa3e8624ac312aec177110a75d54843b5ecf3eaf0233"
+      },
+      "peer_round_package.zip": {
+        "bytes": 27104,
+        "sha256": "40faf84403985d2df227bf56d2d24d94c3b91f205cce9adfb52ec17acd2ae008"
+      },
+      "peer_round_summary.json": {
+        "bytes": 1637,
+        "sha256": "8a41d55866c594077ccbad779c9a150b8da063c2b9ed59645c41de18fc5befa5"
+      }
+    },
+    "rog-merge": {
+      "peer_round_manifest.json": {
+        "bytes": 2545,
+        "sha256": "61e8e1810e3d76d3fe3ec1d829bb99d8effb426e9087cb84a80ce85016461474"
+      },
+      "peer_round_package.zip": {
+        "bytes": 44463,
+        "sha256": "b318d023e76573fe6fd7d4c712d9a57b86566b62ac4a68735c0af19eec667fd2"
+      },
+      "peer_round_summary.json": {
+        "bytes": 9919,
+        "sha256": "e3ac1b7d5275228478299b41e33396398fe6a4f87b20910a65b1240bb68c402b"
+      }
+    }
+  },
+  "final_stage": {
+    "all_six_input_files_equal_original_frozen_actual_bytes": true,
+    "all_zip_members_sha_bytes_and_extracted_files_verified": true,
+    "candidate": {
+      "bytes": 3794,
+      "sha256": "a60a6fb871c65f27b35a694d6a1b901801f3e5e5ae472594d4ee6964ae6a3ff5"
+    },
+    "candidate_full_canonical_bytes_equal_colab_and_actual_raw_oracle": true,
+    "controller_worker_span_s": 0.10046657198108733,
+    "controls": {
+      "rejection_controls": {
+        "content_sha_mismatch": {
+          "reason": "content digest",
+          "rejected": true
+        },
+        "duplicate_role": {
+          "reason": "duplicate role",
+          "rejected": true
+        },
+        "matrix_shape": {
+          "reason": "matrix shape",
+          "rejected": true
+        },
+        "missing_participant": {
+          "reason": "missing or extra participant",
+          "rejected": true
+        },
+        "out_of_allocation_sample": {
+          "reason": "allocated sample identities",
+          "rejected": true
+        },
+        "stale_generation_rehashed": {
+          "reason": "stale generation or epoch",
+          "rejected": true
+        },
+        "wrong_common_rehashed": {
+          "reason": "common digest",
+          "rejected": true
+        }
+      },
+      "rejections": 7,
+      "semantic_forgery": {
+        "candidate_sha256": "aea1f079ad60d066da3011425650b5aed547f5d6afbb19c5ba291b698d6ce6ba",
+        "meaning": "content binding is not proof that moments came from declared rows",
+        "structurally_accepted": true,
+        "weights_changed": true
+      }
+    },
+    "core_execution": {
+      "cpu_s": 0.033838401000000004,
+      "machine": "x86_64",
+      "mode": "replica",
+      "own_raw_rows_present": false,
+      "peer_raw_rows_present": false,
+      "python": "3.14.4",
+      "role": "rog",
+      "source_sha256": {
+        "affine_transport.py": "8ea1f0609840d660a145e295c47359c9dcac25515f48a1b78a064acc1d13db2c",
+        "peer_round.py": "03a817f01cf9d4a7a5f008e0cdefae719c8e6f03e92c9fbf1a67c4d9875c83a9"
+      },
+      "system": "Linux",
+      "wall_s": 0.03385844698641449
+    },
+    "exact_normal_residual": "0/1",
+    "execution_mode": "replica",
+    "outer_worker_wall_ns": 70665161,
+    "own_raw_rows_present": false,
+    "peer_raw_rows_present": false,
+    "provider_artifacts": 3,
+    "reverse_received_order": [
+      "rog",
+      "colab"
+    ],
+    "solve_cpu_s": 0.007500731,
+    "solve_wall_s": 0.007506990106776357,
+    "summary_equals_core_result": true,
+    "worker": {
+      "bytes": 115793,
+      "sha256": "251f5f0a26fd34bbe1aaa84e4c22cc9831203d3d7e595cfba353554aa2fcff20"
+    },
+    "zip": {
+      "bytes": 44463,
+      "sha256": "b318d023e76573fe6fd7d4c712d9a57b86566b62ac4a68735c0af19eec667fd2"
+    },
+    "zip_members": 9
+  },
+  "passed": true,
+  "schema": "peer.final-rog-independent-review.v1",
+  "scope": "fixed 768-row synthetic objective, real ROG/Colab statistical exchange and independent replica solve; no end-to-end model training or semantic honesty claim"
+}

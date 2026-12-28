@@ -240,8 +240,14 @@ async fn two_exec_servers_isolate_workspace_write_roots() -> Result<()> {
         second_output.contains("cross-write-denied"),
         "{second_output}"
     );
-    assert!(!first_output.contains("cross-write-unexpected"));
-    assert!(!second_output.contains("cross-write-unexpected"));
+    assert!(
+        !first_output.contains("cross-write-unexpected"),
+        "{first_output}"
+    );
+    assert!(
+        !second_output.contains("cross-write-unexpected"),
+        "{second_output}"
+    );
     assert_eq!(
         std::fs::read_to_string(first_workspace.path().join("own-first.txt"))?,
         "first"

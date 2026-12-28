@@ -1,0 +1,65 @@
+{
+  "broker_requests_sent": 0,
+  "capture_file_sha256": "021a47399b873b79a6cee262dfbfe0246a6ddb827a4eab2bc54384df66808156",
+  "checkpoint_at_ms": 1793743883318,
+  "checkpoint_sha256": "d8cd76d6474bd318bbc30b7be80399fbb017f58cd8ec755bb9f942b17e57b447",
+  "compile_flags": [
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math"
+  ],
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "does_not_establish_current_order_or_fill_status": true,
+  "fixture_header_policy": "EXACT_STRUCT_DECLARATIONS_EXTRACTED_FROM_PINNED_HEADERS; ORIGINAL_FUNCTION_UNMODIFIED",
+  "identified_branch": "ACCEPTED_SUBMISSION_WITHOUT_COMPLETE_EXECUTION_OR_PROVEN_ZERO_FILL_TERMINAL",
+  "input_record_pins": [
+    {
+      "bytes": 920,
+      "line": 47511,
+      "offset": 53084321,
+      "sha256": "e698a7dc13dca8303780c5705196dbd54ab84433551d26d2ec4a5efccdd1b32c"
+    },
+    {
+      "bytes": 1088,
+      "line": 47512,
+      "offset": 53085241,
+      "sha256": "8d60bd235a8884a5a9449dc62dbcce45b4a9bc7ff642d16df085138a127106d1"
+    },
+    {
+      "bytes": 988,
+      "line": 47513,
+      "offset": 53086329,
+      "sha256": "a90ac6cb460ca494c9b6d92a030bce54d65b54db7c01fad47201ea62e9b0905c"
+    }
+  ],
+  "journal_bytes": 53092563,
+  "journal_lines": 47519,
+  "journal_sha256": "1ca0aac88a70ba36cac799b2e6b91805f2a08ab2debc5cf0682a8048a04a2e80",
+  "native_result": {
+    "accepted": false,
+    "baseline_unchanged": true,
+    "reason": "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID"
+  },
+  "orders_submitted_or_cancelled": 0,
+  "post_checkpoint_counts": {
+    "broker_error": 7,
+    "broker_order_accepted": 1,
+    "broker_order_status": 1,
+    "order_intent": 1,
+    "place_send_attempt": 1,
+    "place_sent": 1
+  },
+  "private_fixture_sha256": "5801abc1276e6061bef47d3175bc9eed4928cf9d9718a780e28f49f5864d2f25",
+  "private_replay_binary_sha256": "d19d85f31e689281753f2d4f3c0c59e19fe238433102fff82896f3335b7b7240",
+  "production_state_modified": false,
+  "schema": "hepta.wsp.source-cause.offline-catchup-replay.v1",
+  "scope": "PURE_FUNCTION_REPLAY_OF_CAPTURED_ROWS_NO_PRODUCTION_RUNTIME",
+  "source_commit": "9682ccade08f936c1ffe48952e3036d06244a684",
+  "source_git_blobs": {
+    "deployed_ib_paper_fx_cash_restart_catchup.cpp": "2c25816274a91aa33021b3b5a4d39cbd92aaa503",
+    "ib_economic_evidence.h": "ba617963b4e2eb1cf47bd38cc891320821d345d3",
+    "ib_paper_execution_runtime_config.h": "65cde2f92ba8f140a49c5691fbb48ae6a1bc7e61",
+    "ib_paper_fx_cash_restart_catchup.h": "48a60996a3c23ea6d2d94ace2b9ef12cc35b6464",
+    "oms_journal.h": "8b6b11d8084d06f0009ed00f57844076d2ce8e67"
+  }
+}

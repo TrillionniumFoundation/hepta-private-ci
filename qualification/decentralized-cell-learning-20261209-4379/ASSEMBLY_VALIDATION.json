@@ -1,0 +1,50 @@
+{
+  "schema": "hepta-research-assembly-validation-v1",
+  "mode": "Read-only byte identity and original-array arithmetic; no new model experiment",
+  "source_freezes": [
+    {
+      "manifest": "circuit/SOURCE_FREEZE.json",
+      "sha256": "977d9f39f6c8fa302a298a0d040dbb6e0a03f246f86c221493629201754258eb",
+      "verified_members": 45
+    },
+    {
+      "manifest": "circuit/HISTORY_FREEZE.json",
+      "sha256": "05a0fa63dfe8abdfb18445651a2ee8c99c0a3e82d052c8cfcc969d09ab984de6",
+      "verified_members": 59
+    },
+    {
+      "manifest": "weight_space/SOURCE_FREEZE.json",
+      "sha256": "7a279076132c48f1c275ac231b810c6554f1d378edae11f9105f789b548d42df",
+      "verified_members": 6
+    }
+  ],
+  "bp_portable_review": {
+    "reader_sha256": "3b10676bc60df7bb607765128373a06e1379b858d68fdc3e9aaeed18168e97df",
+    "original_review_sha256": "8097c396753b9afe735ba1d5b70347210aab98d5195261cc4f7babe9db5bd109",
+    "relocated_review_sha256": "943cadad1cabcce4091ca8d3486e06e1a803b14d6804e0f75c276313f999f84d",
+    "checks_count": 2199,
+    "all_checks_passed": true,
+    "raw_prediction_audit_performed": true,
+    "only_differences_from_original_review": "Absolute source/archive paths",
+    "relocated_path_fields": [
+      "/raw_prediction_audit/sealed_split/path",
+      "/raw_prediction_audit/prediction_files/0/path",
+      "/raw_prediction_audit/prediction_files/1/path",
+      "/raw_prediction_audit/prediction_files/2/path",
+      "/preexisting_official_edit_replay/result_path",
+      "/artifact_files/sealed_readout/ALL_SELECTIONS_FROZEN.json/path",
+      "/artifact_files/implementation/PROTOCOL.json/path",
+      "/artifact_files/sealed_readout/SEALED_READOUT_RESULT.json/path",
+      "/artifact_files/implementation/CODE_FREEZE.json/path",
+      "/artifact_files/TERMINAL_MANIFEST.json/path",
+      "/artifact_files/terminal_evidence/EXTERNAL_STOP_STATEMENT.json/path"
+    ],
+    "all_nonpath_values_equal": true
+  },
+  "zip_crc": "All 6 original ZIP archives passed CRC during assembly",
+  "new_model_calls": 0,
+  "new_backward_calls": 0,
+  "new_native_executions_in_assembly": 0,
+  "native_qualification_reference": "weight_space/native_formatted_v1/FORMATTED_NATIVE_QUALIFICATION.json",
+  "formal_hia_reference": "circuit/hia_closure/official/VERIFICATION_RECEIPT.json"
+}

@@ -1,0 +1,142 @@
+{
+  "actual_duplicate_rejection_attempts": 0,
+  "actual_epoch_rejection_attempts": 0,
+  "actual_forward_examples": 6,
+  "actual_merge_solves": 0,
+  "actual_observe_calls": 5,
+  "actual_propose_calls": 2,
+  "baseline_partial_vs_partition_features": [
+    {
+      "differing_feature_indices": [
+        3
+      ],
+      "feature_bits_equal": false,
+      "row_id": "original-unit-batch-row-0/observation-0"
+    },
+    {
+      "differing_feature_indices": [
+        3
+      ],
+      "feature_bits_equal": false,
+      "row_id": "original-unit-batch-row-1/observation-0"
+    }
+  ],
+  "cloud_inner_elapsed_seconds": 32.07699949200003,
+  "costs": {
+    "baseline": {
+      "charge": {
+        "backward_examples": 0,
+        "development_queries": 0,
+        "encoder_events": 2,
+        "forward_examples": 2,
+        "proposals": 0,
+        "training_examples": 2
+      },
+      "observe_calls": 1,
+      "process": {
+        "elapsed_seconds": 9.053668705000064,
+        "exit_code": 1,
+        "name": "baseline"
+      },
+      "propose_calls": 0,
+      "settled_operation_wall_seconds": 0.10761885199997323,
+      "snapshot_failure_is_after_settled_observe": true
+    },
+    "episode-0": {
+      "charge": {
+        "backward_examples": 0,
+        "development_queries": 0,
+        "encoder_events": 2,
+        "forward_examples": 2,
+        "proposals": 1,
+        "training_examples": 2
+      },
+      "observe_calls": 2,
+      "process": {
+        "elapsed_seconds": 12.639627057999974,
+        "exit_code": 0,
+        "name": "episode-0"
+      },
+      "propose_calls": 1,
+      "settled_operation_wall_seconds": 0.12821466000002602,
+      "snapshot_failure_is_after_settled_observe": false
+    },
+    "episode-1": {
+      "charge": {
+        "backward_examples": 0,
+        "development_queries": 0,
+        "encoder_events": 2,
+        "forward_examples": 2,
+        "proposals": 1,
+        "training_examples": 2
+      },
+      "observe_calls": 2,
+      "process": {
+        "elapsed_seconds": 12.688129237999988,
+        "exit_code": 0,
+        "name": "episode-1"
+      },
+      "propose_calls": 1,
+      "settled_operation_wall_seconds": 0.10278929499997957,
+      "snapshot_failure_is_after_settled_observe": false
+    }
+  },
+  "earlier_desktop_import_attempt": {
+    "exit_code": 1,
+    "job_id": "1a25e89ce7c-10ced-14fd",
+    "observe_calls": 0,
+    "propose_calls": 0,
+    "reason": "torch unavailable before modules loaded"
+  },
+  "epoch_digest": "dddfd946e91fd3f1bfd466cd4f79858abdab1a23ddb20f82d17597a67df63a70",
+  "experiment_exit_code": 1,
+  "failure_message": "invalid ridge sufficient-statistic matrix",
+  "failure_stage": "baseline snapshot after first batch2 observe",
+  "gram_asymmetry": [
+    {
+      "adjacent_representations": 1,
+      "ij_bits_hex": "3ee30a5a650f06d1",
+      "indices": [
+        1,
+        6
+      ],
+      "ji_bits_hex": "3ee30a5a650f06d0",
+      "same_sign": true
+    },
+    {
+      "adjacent_representations": 1,
+      "ij_bits_hex": "bedd916d64066671",
+      "indices": [
+        2,
+        6
+      ],
+      "ji_bits_hex": "bedd916d64066670",
+      "same_sign": true
+    }
+  ],
+  "new_backward_calls": 0,
+  "new_task_episodes": 0,
+  "original_source_unchanged": true,
+  "original_unique_unit_rows": 4,
+  "partition_aggregation_qualified": false,
+  "runtime": {
+    "device": "cpu",
+    "dtype": "float64",
+    "machine": "x86_64",
+    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "torch": "2.14.1+cpu",
+    "torch_interop_threads": 1,
+    "torch_threads": 1
+  },
+  "schema": "hepta.original-hcsn-failure-review.v1",
+  "scientific_experiment_passed": false,
+  "source_authentication_qualified": false,
+  "transport_success_is_not_experiment_success": true,
+  "verified_archive": {
+    "bytes": 78808,
+    "sha256": "0eea66f83440f63f3838f5dc48521782b5c1022b062ea9ce3f78bf6a7212539d"
+  },
+  "verified_archive_logical_files": 47,
+  "verified_frozen_input_files": 13
+}

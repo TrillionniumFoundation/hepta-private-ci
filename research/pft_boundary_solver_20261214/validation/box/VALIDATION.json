@@ -1,0 +1,69 @@
+{
+  "schema": "hepta-cell-head-box-validation-v1",
+  "commit": "39bc0180232acf033cd6ea1ca5d2d5093509c187",
+  "format_base": "c43def49cfc0cd4bc1a6e681094d55411c7a9865",
+  "host": "rog",
+  "job_id": "1a274d6856e-10ced-1963b",
+  "rust_toolchain": "1.96.0",
+  "nextest_version": "0.9.111",
+  "test": {
+    "argv": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "cell_head_box"
+    ],
+    "returncode": 0,
+    "passed": 9,
+    "skipped": 318,
+    "binaries": 6,
+    "nextest_seconds": 0.01,
+    "command_seconds": 4.084120191982947
+  },
+  "fix": {
+    "argv": [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-neuron"
+    ],
+    "returncode": 0,
+    "seconds": 6.356561213964596
+  },
+  "format": {
+    "argv": [
+      "just",
+      "fmt",
+      "--base",
+      "c43def49cfc0cd4bc1a6e681094d55411c7a9865"
+    ],
+    "returncode": 0,
+    "seconds": 0.1645441739819944,
+    "files": [
+      "codex-rs/hepta-neuron/src/cell_head_box.rs",
+      "codex-rs/hepta-neuron/src/cell_head_box_tests.rs"
+    ],
+    "patch_bytes": 14281,
+    "patch_sha256": "7b13b1a991ce3c6b84c4a845b80a123ba684f931006ecbf0f9a948453e6ab03a"
+  },
+  "scope": "Only the new output-box module test filter ran. The existing 318 tests were skipped. No tests rerun after fix/fmt per repository instructions. Rust ran on ROG, separate from Colab mathematical qualification.",
+  "evidence_files": {
+    "39bc-fix-fmt.patch": {
+      "bytes": 14281,
+      "sha256": "7b13b1a991ce3c6b84c4a845b80a123ba684f931006ecbf0f9a948453e6ab03a"
+    },
+    "39bc-test-fix-fmt.status.json": {
+      "bytes": 740,
+      "sha256": "84dbdb75e806d9211a1df5d97f520052584fe01e0f78eab47e9d85ca3ca77131"
+    },
+    "39bc-test-fix-fmt.stderr.txt": {
+      "bytes": 4633,
+      "sha256": "384984fc6518ebb22b81c01fe062d5c7113f45d594279ac7bb81d10a55484480"
+    },
+    "39bc-test-fix-fmt.stdout.txt": {
+      "bytes": 2054,
+      "sha256": "81d8682d4770ebbb7d250f36bc5b8c369d9f7bbc30afc78ae0e59cbc638f818e"
+    }
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "schema": "pft.path-floor-v2-synthetic-review.v1",
+  "passed": true,
+  "V1_unmodified_original_test_control": {
+    "expected_tests": 7,
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "test_analytic_gradient_finite_difference_and_Q_orientation (test_path_probability_floor.WholePathFloorChecks.test_analytic_gradient_finite_difference_and_Q_orientation) ... ok\ntest_bounded_rejection_and_hard_evaluation_counters (test_path_probability_floor.WholePathFloorChecks.test_bounded_rejection_and_hard_evaluation_counters) ... ok\ntest_closed_scalar_solution_and_exact_q_upper_bound (test_path_probability_floor.WholePathFloorChecks.test_closed_scalar_solution_and_exact_q_upper_bound) ... ok\ntest_full_50304_vocabulary_matches_frozen_group (test_path_probability_floor.WholePathFloorChecks.test_full_50304_vocabulary_matches_frozen_group) ... ok\ntest_input_and_parameter_errors (test_path_probability_floor.WholePathFloorChecks.test_input_and_parameter_errors) ... ok\ntest_original_coordinate_SLSQP_references (test_path_probability_floor.WholePathFloorChecks.test_original_coordinate_SLSQP_references) ... ok\ntest_zero_already_feasible_zero_rank_rejection_and_protection_rank (test_path_probability_floor.WholePathFloorChecks.test_zero_already_feasible_zero_rank_rejection_and_protection_rank) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.389s\n\nOK\n"
+  },
+  "V2_tests": 26,
+  "V2_failures": 0,
+  "V2_errors": 0,
+  "V2_test_modules": [
+    "test_v2_regressions",
+    "independent_review",
+    "test_newton_cg_refinement"
+  ],
+  "V2_test_output": "test_analytic_gradient_finite_difference_and_Q_orientation (test_v2_regressions.WholePathFloorChecks.test_analytic_gradient_finite_difference_and_Q_orientation) ... ok\ntest_bounded_rejection_and_hard_evaluation_counters (test_v2_regressions.WholePathFloorChecks.test_bounded_rejection_and_hard_evaluation_counters) ... ok\ntest_closed_scalar_solution_and_exact_q_upper_bound (test_v2_regressions.WholePathFloorChecks.test_closed_scalar_solution_and_exact_q_upper_bound) ... ok\ntest_full_50304_vocabulary_matches_frozen_group (test_v2_regressions.WholePathFloorChecks.test_full_50304_vocabulary_matches_frozen_group) ... ok\ntest_input_and_parameter_errors (test_v2_regressions.WholePathFloorChecks.test_input_and_parameter_errors) ... ok\ntest_original_coordinate_SLSQP_references (test_v2_regressions.WholePathFloorChecks.test_original_coordinate_SLSQP_references) ... ok\ntest_zero_already_feasible_zero_rank_rejection_and_protection_rank (test_v2_regressions.WholePathFloorChecks.test_zero_already_feasible_zero_rank_rejection_and_protection_rank) ... ok\ntest_conflicting_identical_prefixes_have_positive_entropy_floor (independent_review.IndependentChecks.test_conflicting_identical_prefixes_have_positive_entropy_floor) ... ok\ntest_full_space_dual_scalar_closed_solution_non_diagonal_metric (independent_review.IndependentChecks.test_full_space_dual_scalar_closed_solution_non_diagonal_metric) ... ok\ntest_joint_path_beats_equal_probability_with_unequal_feature_cost (independent_review.IndependentChecks.test_joint_path_beats_equal_probability_with_unequal_feature_cost) ... ok\ntest_original_logit_rounding_rejects_swallowed_updates (independent_review.IndependentChecks.test_original_logit_rounding_rejects_swallowed_updates) ... ok\ntest_tiny_protection_residual_does_not_validate_rotated_tangent_bound (independent_review.IndependentChecks.test_tiny_protection_residual_does_not_validate_rotated_tangent_bound) ... ok\ntest_HVP_exception_retains_attempted_and_completed_PCG_progress (test_newton_cg_refinement.NewtonCGChecks.test_HVP_exception_retains_attempted_and_completed_PCG_progress) ... ok\ntest_PCG_actual_residual_budget_and_nonpositive_curvature_rejection (test_newton_cg_refinement.NewtonCGChecks.test_PCG_actual_residual_budget_and_nonpositive_curvature_rejection) ... ok\ntest_PCG_recomputes_residual_after_recursive_zero (test_newton_cg_refinement.NewtonCGChecks.test_PCG_recomputes_residual_after_recursive_zero) ... ok\ntest_hvp_independent_dense_covariance_and_spectral_bounds (test_newton_cg_refinement.NewtonCGChecks.test_hvp_independent_dense_covariance_and_spectral_bounds) ... ok\ntest_hvp_matches_independent_full_vocabulary_gradient_difference (test_newton_cg_refinement.NewtonCGChecks.test_hvp_matches_independent_full_vocabulary_gradient_difference) ... ok\ntest_internal_F64_probability_loss_is_a_bounded_numeric_rejection (test_newton_cg_refinement.NewtonCGChecks.test_internal_F64_probability_loss_is_a_bounded_numeric_rejection) ... ok\ntest_lambda_zero_identity_hessian_and_zero_step_budget (test_newton_cg_refinement.NewtonCGChecks.test_lambda_zero_identity_hessian_and_zero_step_budget) ... ok\ntest_line_search_fault_never_replaces_last_admitted_point (test_newton_cg_refinement.NewtonCGChecks.test_line_search_fault_never_replaces_last_admitted_point) ... ok\ntest_original_final_gates_and_preparation_are_unchanged (test_newton_cg_refinement.NewtonCGChecks.test_original_final_gates_and_preparation_are_unchanged) ... ok\ntest_refinement_input_validation_and_complete_accounting (test_newton_cg_refinement.NewtonCGChecks.test_refinement_input_validation_and_complete_accounting) ... ok\ntest_rejected_finite_candidate_remains_rejected_and_can_be_independently_checked (test_newton_cg_refinement.NewtonCGChecks.test_rejected_finite_candidate_remains_rejected_and_can_be_independently_checked) ... ok\ntest_stationarity_improves_when_F64_objective_does_not_change (test_newton_cg_refinement.NewtonCGChecks.test_stationarity_improves_when_F64_objective_does_not_change) ... ok\ntest_tiny_target_probability_recomputed_without_cancellation (test_newton_cg_refinement.NewtonCGChecks.test_tiny_target_probability_recomputed_without_cancellation) ... ok\ntest_trial_numeric_failure_is_counted_and_preserves_current_point (test_newton_cg_refinement.NewtonCGChecks.test_trial_numeric_failure_is_counted_and_preserves_current_point) ... ok\n\n----------------------------------------------------------------------\nRan 26 tests in 0.842s\n\nOK\n",
+  "original_7_mathematical_fixtures_unchanged": true,
+  "V2_counter_assertions_adapted": 2,
+  "counter_adaptation": "Every refinement grouped call is included; old V1 test bytes remain separate.",
+  "independent_original_space_records": [
+    {
+      "name": "test_conflicting_identical_prefixes_have_positive_entropy_floor",
+      "analytic_nll_floor": 1.3862943611198906,
+      "path_probability_supremum": 0.25,
+      "sampled_minimum_nll": 1.7293937639071153,
+      "sampling_checks_are_not_the_proof": true
+    },
+    {
+      "name": "test_full_space_dual_scalar_closed_solution_non_diagonal_metric",
+      "oracle_energy": 42.98461897622364,
+      "diagnostic": {
+        "schema": "pft.original-space-path-dual.v1",
+        "ordinary_F64_diagnostics_only": true,
+        "bound_derivation_space": "all_original_output_head_coordinates",
+        "depends_on_numerical_null_basis_or_target_rank": false,
+        "original_complete_vocabulary_nll": 0.05129325167971745,
+        "alpha": 0.05129329438755058,
+        "rho": 0.95,
+        "path_probability_F64": 0.9500000405724423,
+        "energy_cholesky_metric_F64": 42.98463713855453,
+        "multiplier": 425.26953125,
+        "max_abs_P_U_F64": 1.7763568394002505e-15,
+        "equality_multiplier_rank_diagnostic": 1,
+        "equality_multiplier_singular_values": [
+          1.0063989277179501
+        ],
+        "equality_multiplier_l1": 15.603186337481775,
+        "equality_multiplier_dot_P_U": -2.7716826767022296e-14,
+        "original_white_stationarity_norm": 1.0722982351819383e-11,
+        "expanded_white_stationarity_norm": 1.0721414704204246e-11,
+        "white_stationarity_expression_difference_norm": 1.8888189339020338e-15,
+        "strict_equality_lower_diagnostic": 42.98461897621433,
+        "strict_equality_gap_diagnostic": 1.81623402042419e-05,
+        "protection_tolerance": 1e-08,
+        "protection_tolerance_dual_penalty": 1.5603186337481775e-07,
+        "protection_tolerance_lower_diagnostic": 42.98461882018246,
+        "protection_tolerance_gap_diagnostic": 1.8318372070780242e-05,
+        "relative_strict_equality_gap_diagnostic": 4.225309648584056e-07,
+        "relative_protection_tolerance_gap_diagnostic": 4.261609098090957e-07,
+        "F64_probability_gate": true,
+        "F64_protection_tolerance_gate": true,
+        "strict_original_feasibility_machine_proven": false,
+        "finite_precision_lower_bound_machine_proven": false,
+        "metric_input_max_asymmetry": 0.0,
+        "normal_lstsq_rcond": 1e-12
+      }
+    },
+    {
+      "name": "test_joint_path_beats_equal_probability_with_unequal_feature_cost",
+      "same_rho": 0.95,
+      "joint_energy": 69.30536618368978,
+      "equal_probability_energy": 95.88637073617367,
+      "SLSQP_energy": 69.305337737249,
+      "joint_per_token_probabilities": [
+        0.9612924106396089,
+        0.9913767111298365,
+        0.9973708749485921,
+        0.9994767983086407
+      ],
+      "diagnostic": {
+        "schema": "pft.original-space-path-dual.v1",
+        "ordinary_F64_diagnostics_only": true,
+        "bound_derivation_space": "all_original_output_head_coordinates",
+        "depends_on_numerical_null_basis_or_target_rank": false,
+        "original_complete_vocabulary_nll": 0.051293249277218754,
+        "alpha": 0.05129329438755058,
+        "rho": 0.95,
+        "path_probability_F64": 0.9500000428548162,
+        "energy_cholesky_metric_F64": 69.30536618368978,
+        "multiplier": 630.591796875,
+        "max_abs_P_U_F64": 0.0,
+        "equality_multiplier_rank_diagnostic": 0,
+        "equality_multiplier_singular_values": [],
+        "equality_multiplier_l1": 0.0,
+        "equality_multiplier_dot_P_U": 0.0,
+        "original_white_stationarity_norm": 2.2498860656765438e-13,
+        "expanded_white_stationarity_norm": 2.2498860656765438e-13,
+        "white_stationarity_expression_difference_norm": 0.0,
+        "strict_equality_lower_diagnostic": 69.30533773748458,
+        "strict_equality_gap_diagnostic": 2.8446205206478226e-05,
+        "protection_tolerance": 1e-08,
+        "protection_tolerance_dual_penalty": 0.0,
+        "protection_tolerance_lower_diagnostic": 69.30533773748458,
+        "protection_tolerance_gap_diagnostic": 2.8446205206478226e-05,
+        "relative_strict_equality_gap_diagnostic": 4.104473689827024e-07,
+        "relative_protection_tolerance_gap_diagnostic": 4.104473689827024e-07,
+        "F64_probability_gate": true,
+        "F64_protection_tolerance_gate": true,
+        "strict_original_feasibility_machine_proven": false,
+        "finite_precision_lower_bound_machine_proven": false,
+        "metric_input_max_asymmetry": 0.0,
+        "normal_lstsq_rcond": 1e-12
+      }
+    },
+    {
+      "name": "test_original_logit_rounding_rejects_swallowed_updates",
+      "status": "final_original_coordinate_gates_rejected",
+      "loss": 1.0986122886681098,
+      "alpha": 0.05129329438755058
+    },
+    {
+      "name": "test_tiny_protection_residual_does_not_validate_rotated_tangent_bound",
+      "original_oracle_energy": 4.334860451017354,
+      "rotated_tangent_energy": 17.339441804069416,
+      "diagnostic": {
+        "schema": "pft.original-space-path-dual.v1",
+        "ordinary_F64_diagnostics_only": true,
+        "bound_derivation_space": "all_original_output_head_coordinates",
+        "depends_on_numerical_null_basis_or_target_rank": false,
+        "original_complete_vocabulary_nll": 0.05129329438755054,
+        "alpha": 0.05129329438755058,
+        "rho": 0.95,
+        "path_probability_F64": 0.95,
+        "energy_cholesky_metric_F64": 17.339441804069416,
+        "multiplier": 235.55511833331522,
+        "max_abs_P_U_F64": 2.94443897916644e-11,
+        "equality_multiplier_rank_diagnostic": 1,
+        "equality_multiplier_singular_values": [
+          1.0
+        ],
+        "equality_multiplier_l1": 1177775591666.5771,
+        "equality_multiplier_dot_P_U": -34.67888360813887,
+        "original_white_stationarity_norm": 5.888877958332891,
+        "expanded_white_stationarity_norm": 5.888877958332891,
+        "white_stationarity_expression_difference_norm": 0.0,
+        "strict_equality_lower_diagnostic": -34.67888360813894,
+        "strict_equality_gap_diagnostic": 52.018325412208355,
+        "protection_tolerance": 1e-08,
+        "protection_tolerance_dual_penalty": 11777.755916665772,
+        "protection_tolerance_lower_diagnostic": -11812.434800273912,
+        "protection_tolerance_gap_diagnostic": 11829.774242077981,
+        "relative_strict_equality_gap_diagnostic": 3.000000000000006,
+        "relative_protection_tolerance_gap_diagnostic": 682.246543790218,
+        "F64_probability_gate": true,
+        "F64_protection_tolerance_gate": true,
+        "strict_original_feasibility_machine_proven": false,
+        "finite_precision_lower_bound_machine_proven": false,
+        "metric_input_max_asymmetry": 0.0,
+        "normal_lstsq_rcond": 1e-12
+      }
+    }
+  ],
+  "F64_objective_plateau_refinement": {
+    "schema": "pft.bounded-newton-cg-refinement.v1",
+    "converged": true,
+    "ordinary_F64_diagnostics_only": true,
+    "counts": {
+      "grouped_loss_gradient_evaluations": 2,
+      "probability_evaluations": 1,
+      "hvp_evaluations": 2,
+      "jacobi_builds": 1,
+      "cg_iterations": 1,
+      "newton_steps_attempted": 1,
+      "newton_steps_accepted": 1,
+      "backtracking_evaluations": 1
+    },
+    "steps": [
+      {
+        "step": 1,
+        "gradient_norm_before": 1.0000000005838672e-07,
+        "gradient_target_before": 1.0000001000000001e-10,
+        "objective_before": 1e+20,
+        "accepted": true,
+        "pcg": {
+          "iterations": 1,
+          "completed_iterations": 1,
+          "accepted": true,
+          "forcing_eta": 0.0003162277502977683,
+          "iterations_count_attempted_steps": true,
+          "recursive_residual_is_not_the_admission_gate": true,
+          "phase": "actual_residual_HVP",
+          "actual_unpreconditioned_residual": 0.0,
+          "actual_relative_residual": 0.0,
+          "merit_slope_over_gradient_norm_squared": -1.0,
+          "status": "accepted"
+        },
+        "line_search": [
+          {
+            "step_length": 1.0,
+            "gradient_norm": 0.0,
+            "squared_gradient_norm_ratio": 0.0,
+            "armijo_right_ratio": 0.9998,
+            "objective": 1e+20,
+            "accepted": true
+          }
+        ]
+      }
+    ],
+    "gradient_rtol": 1e-10,
+    "maximum_steps": 8,
+    "maximum_cg_iterations_per_step": 128,
+    "maximum_backtracking_evaluations_per_step": 24,
+    "maximum_hvp_evaluations": 16,
+    "maximum_grouped_loss_gradient_evaluations": 193,
+    "armijo": 0.0001,
+    "backtracking_factor": 0.5,
+    "forcing_rule": "min(0.25,sqrt(||g||_2/max(1,||V||_F)))",
+    "inner_objective_decrease_not_used_as_stopping_gate": true,
+    "probability_rho_or_outer_acceptance_gates_changed": false,
+    "initial_gradient_norm": 1.0000000005838672e-07,
+    "initial_objective": 1e+20,
+    "status": "gradient_target_met",
+    "final_gradient_norm": 0.0,
+    "final_gradient_target": 1e-10,
+    "final_objective": 1e+20
+  },
+  "actual_case_array_reads": 0,
+  "actual_model_loads": 0,
+  "actual_model_forwards": 0,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ]
+  },
+  "source_sha256": {
+    "independent_review.py": "b33371b6d8b87eb9e06137217903c1093fd53ab5355dcfa10c7c7342bb1f3feb",
+    "newton_cg_refinement.py": "4c87485836b7639d0b24a218e398afd980c055f6228021e2955931e4ae6fde5e",
+    "original_space_dual.py": "5b7bd9b2ad8637c7c4f11c5467a10567c6270efba2c7f7080f7661e54cc930da",
+    "parent_v1/PROTOCOL.json": "2477fd46f6bb3dbe5edf35d04253cafb751968b706e99bcd8e5a433163679a57",
+    "parent_v1/path_probability_floor.py": "22c3bd99789fe503bb687e6a42cecd43c1cb499cef6b2be5d0867bd527ceca57",
+    "parent_v1/test_path_probability_floor.py": "e21f7178b39d90877e2082882324972d71eab55d4e2715aaa0dde3c6ed76924c",
+    "path_probability_floor.py": "72c4bb488b8c97ad37066ebcac65f7a9de2331fcd8f9712cca54f7663fc02ab5",
+    "run_synthetic_review.py": "30efe3a18cee4b83278019f9f25d8fcdb8cc06c47c06a52e18fad11b2bf6c397",
+    "test_newton_cg_refinement.py": "1df516f15f7d2229ff76bd641d745968cd02319a7eaabccdbcecad158ae2ab64",
+    "test_path_probability_floor.py": "e21f7178b39d90877e2082882324972d71eab55d4e2715aaa0dde3c6ed76924c",
+    "test_v2_regressions.py": "e40662916f6fa7efb51b013da37b9a148b77d285ec5fb8ca8fcfa7247e71a463"
+  },
+  "wall_seconds": 2.239560428999539
+}

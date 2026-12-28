@@ -1,0 +1,51 @@
+--- preserved_runtime_draft/functional_runtime.py
++++ source/functional_runtime.py
+@@ -171,11 +171,9 @@
+     libm = ctypes.CDLL(metadata["runtime_images"]["libm"]["path"])
+     libm.fegetround.argtypes = []; libm.fegetround.restype = ctypes.c_int
+     need(libm.fegetround() == 0, "observed FE_TONEAREST")
+-    libc = ctypes.CDLL(metadata["runtime_images"]["libc"]["path"],
+-                      mode=os.RTLD_NOW | os.RTLD_NOLOAD)
+     audit = deny_hook(work, private, denied)
+     seccomp = install_process_filter(metadata["runtime_images"]["libseccomp"]["path"])
+-    return {"images": images, "libm": libm, "libc": libc,
++    return {"images": images, "libm": libm,
+             "base": {"observed_images": observed, "python_version": sys.version,
+                      "uname": list(os.uname()), "environment": dict(ENV),
+                      "affinity": sorted(os.sched_getaffinity(0)), "nice": 15,
+@@ -184,23 +182,12 @@
+                      "no_full_MXCSR_or_universal_BLAS_proof_claim": True,
+                      "audit": audit, "seccomp": seccomp,
+                      "library_global_RNG_construction_not_inferred_from_import": True},
+-            "threadpool_cache_bound": False}
++            "threadpoolctl_runtime_unmodified": True}
+ 
+ def loaded_profile(context, np, threadpoolctl, stage, checkpoint):
+     need(np.__version__ == "2.4.6", "loaded NumPy version")
+-    # Explicitly bind the already loaded, fully pinned libc object.  This is
+-    # transparent cache integration, not a call to find_library or a warm-up
+-    # subprocess, and fails if the installed threadpoolctl API differs.
+-    controller = threadpoolctl.ThreadpoolController
+-    cache = getattr(controller, "_system_libraries", None)
+-    need(type(cache) is dict, "known threadpoolctl system-library cache")
+-    current = cache.get("libc")
+-    if current is not None:
+-        need(getattr(current, "_handle", None) == context["libc"]._handle,
+-             "existing libc cache handle equals pinned object")
+-    else:
+-        cache["libc"] = context["libc"]
+-    context["threadpool_cache_bound"] = True
++    # The pinned upstream 3.8.0 source uses CDLL(None, RTLD_NOLOAD) on this
++    # Python 3.13 POSIX path. No find_library, warm-up or cache mutation.
+     pools = threadpoolctl.threadpool_info()
+     need(bool(pools) and all(row.get("num_threads") == 1 for row in pools),
+          "actual loaded BLAS pools are single threaded")
+@@ -228,7 +215,7 @@
+     checkpoint()
+     return {"stage": stage, "base": context["base"], "loaded_module_images": module_images,
+             "threadpools": pools, "NumPy_geterr": np.geterr(),
+-            "explicit_pinned_libc_cache_integration": True,
++            "threadpoolctl_runtime_unmodified": True,
+             "threadpool_info_calls_in_this_profile": 1,
+             "not_complete_dynamic_library_closure": True}
+ 

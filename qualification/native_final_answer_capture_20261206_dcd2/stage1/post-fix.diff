@@ -1,0 +1,20 @@
+--- tested/codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs
++++ final/codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs
+@@ -163,7 +163,7 @@
+     let owner = Arc::new(make_owner()?);
+     let make_driver =
+         |observations: Arc<NativeTurnObservationOwnerV1>| -> Result<AppServerModelDriver> {
+-            Ok(AppServerModelDriver::new(NativeWorkerConfig {
++            AppServerModelDriver::new(NativeWorkerConfig {
+                 agentd_socket: host.control_socket().to_path_buf(),
+                 agent_id: host.agent_id().clone(),
+                 generation: 1,
+@@ -171,7 +171,7 @@
+                 timeout: Duration::from_secs(20),
+             })?
+             .with_turn_start_authorizer(authorizer.clone())
+-            .with_observation_owner(observations)?)
++            .with_observation_owner(observations)
+         };
+     let driver = make_driver(owner.clone())?;
+     let mut control = DurableInferenceControl::open(root.join("journal.json"), 16_384)?;

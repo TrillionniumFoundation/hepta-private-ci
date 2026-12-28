@@ -1,0 +1,17 @@
+{
+  "v1": {
+    "chunk_id": "41c72b",
+    "wall_time_seconds": 9.220310763,
+    "exit_code": 1,
+    "original_token_count": 515,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '/workspace/scratch/f14e5a18275d/r18_weightcode/offline_v4/supervise_command.py', '--timeout', '2', '--report', '/workspace/scratch/f14e5a18275d/r18_weightcode/offline_v4/supervisor_checks_v1/new_session_timeout.json', '--', '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '-c', 'import subprocess,sys,time;from pathlib import Path;p=subprocess.Popen([sys.executable,\"-c\",\"import os,json,time;from pathlib import Path;Path(\\'/workspace/scratch/f14e5a18275d/r18_weightcode/offline_v4/supervisor_checks_v1/new_session_timeout_descendant.json\\').write_text(json.dumps(dict(pid=os.getpid(),ppid=os.getppid(),pgid=os.getpgrp(),parent_pgid=os.getpgid(os.getppid()))));time.sleep(30)\"],start_new_session=True);m=Path(\\'/workspace/scratch/f14e5a18275d/r18_weightcode/offline_v4/supervisor_checks_v1/new_session_timeout_descendant.json\\');deadline=time.monotonic()+1\\nwhile not m.exists() and time.monotonic()<deadline:time.sleep(.01)\\nassert m.exists()\\ntime.sleep(30)']' timed out after 9 seconds\n"
+  },
+  "v2": {
+    "chunk_id": "63bcd1",
+    "wall_time_seconds": 0.267193443,
+    "exit_code": 1,
+    "original_token_count": 22,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\nAssertionError\n"
+  },
+  "scope": "Exact command-tool receipts; local report files are not reconstructed from these."
+}

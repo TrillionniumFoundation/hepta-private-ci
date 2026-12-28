@@ -5,6 +5,9 @@
 //! prove that the supplied snapshot is the latest revocation view. See
 //! `../PINNED_LOAD.md` for the host obligations.
 
+use codex_hepta_types::StableId;
+use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 use std::error::Error;
 use std::fmt;
 use std::fs::File;
@@ -72,6 +75,9 @@ pub enum PinnedCandidateLoadError {
     Ineligible,
     /// An earlier failed refresh requires a newly admitted consumer.
     Unavailable,
+    /// The signed CURRENT or its trusted signer expired, was revoked, or the
+    /// consuming clock moved behind the time at which it was verified.
+    CurrentValidity,
     /// Snapshot, lineage, eligibility, file, or payload validation failed.
     Storage(ArtifactStorageError),
 }
@@ -83,6 +89,7 @@ impl fmt::Display for PinnedCandidateLoadError {
             Self::FrontierMismatch => formatter.write_str("candidate registry frontier mismatch"),
             Self::Ineligible => formatter.write_str("candidate lineage is not eligible"),
             Self::Unavailable => formatter.write_str("candidate refresh failed; reload required"),
+            Self::CurrentValidity => formatter.write_str("authenticated CURRENT validity ended"),
             Self::Storage(error) => write!(formatter, "pinned candidate storage error: {error}"),
         }
     }
@@ -91,9 +98,11 @@ impl fmt::Display for PinnedCandidateLoadError {
 impl Error for PinnedCandidateLoadError {
     fn source(&self) -> Option<&(dyn Error + 'static)> {
         match self {
-            Self::PinMismatch | Self::FrontierMismatch | Self::Ineligible | Self::Unavailable => {
-                None
-            }
+            Self::PinMismatch
+            | Self::FrontierMismatch
+            | Self::Ineligible
+            | Self::Unavailable
+            | Self::CurrentValidity => None,
             Self::Storage(error) => Some(error),
         }
     }
@@ -140,6 +149,56 @@ pub struct VerifiedCurrentRegistryViewV1 {
     witness_digest: Digest32,
     trust_digest: Digest32,
     signed_head: crate::SignedCurrentArtifactHeadV1,
+    validity: CurrentRegistryValidityV1,
+    ineligible_artifacts: BTreeSet<StableId>,
+    source_datasets: BTreeMap<StableId, BTreeSet<Digest32>>,
+    use_window: Option<currentness::VerifiedCurrentRegistryUseWindowV1>,
+    provenance_withdrawal_head: Option<Digest32>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum CurrentProvenanceRequirement {
+    V1Compatible,
+    Complete,
+}
+
+/// Original signed CURRENT and signer time bounds, retained after verification.
+/// Times use the same unit and epoch as the owner's signed head and trust. A
+/// product consumer must supply its own trusted clock in that domain; receiving
+/// an opaque view does not freeze the time at which it remains valid.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct CurrentRegistryValidityV1 {
+    verified_at: u64,
+    expires_at: u64,
+    signer_revoked_at: Option<u64>,
+}
+
+impl CurrentRegistryValidityV1 {
+    pub(crate) const fn new(
+        verified_at: u64,
+        expires_at: u64,
+        signer_revoked_at: Option<u64>,
+    ) -> Self {
+        Self {
+            verified_at,
+            expires_at,
+            signer_revoked_at,
+        }
+    }
+
+    /// Recheck the original window, including already-known signer revocation.
+    /// New upstream revocations still require a freshly verified owner view.
+    pub fn validate_at(self, now: u64) -> Result<(), PinnedCandidateLoadError> {
+        if now < self.verified_at
+            || now > self.expires_at
+            || self
+                .signer_revoked_at
+                .is_some_and(|revoked_at| now >= revoked_at)
+        {
+            return Err(PinnedCandidateLoadError::CurrentValidity);
+        }
+        Ok(())
+    }
 }
 
 impl VerifiedCurrentRegistryViewV1 {
@@ -149,6 +208,7 @@ impl VerifiedCurrentRegistryViewV1 {
         witness_digest: Digest32,
         trust_digest: Digest32,
         signed_head: crate::SignedCurrentArtifactHeadV1,
+        validity: CurrentRegistryValidityV1,
     ) -> Self {
         Self {
             receipt,
@@ -156,7 +216,114 @@ impl VerifiedCurrentRegistryViewV1 {
             witness_digest,
             trust_digest,
             signed_head,
+            validity,
+            ineligible_artifacts: BTreeSet::new(),
+            source_datasets: BTreeMap::new(),
+            use_window: None,
+            provenance_withdrawal_head: None,
         }
+    }
+
+    /// Current eligibility includes any additional expiry/withdrawal exclusions
+    /// validated by the owner service without mutating signed registry history.
+    #[must_use]
+    pub fn is_eligible(&self, artifact_id: &StableId) -> bool {
+        !self.ineligible_artifacts.contains(artifact_id) && self.registry.is_eligible(artifact_id)
+    }
+
+    /// Inspect an exact manifest in this verified view without exposing the
+    /// mutable registry. The host must acquire and revalidate CURRENT again at
+    /// final use; this borrowed projection grants no publication or selection.
+    #[must_use]
+    pub fn eligible_manifest(&self, artifact_id: &StableId) -> Option<&ArtifactManifest> {
+        self.is_eligible(artifact_id)
+            .then(|| self.registry.manifest(artifact_id))
+            .flatten()
+    }
+
+    pub(crate) fn restrict_eligibility(&mut self, ineligible: BTreeSet<StableId>) {
+        self.ineligible_artifacts.extend(ineligible);
+    }
+
+    /// Check an exact eligible manifest's dataset binding. Owner-service views
+    /// use complete V2 source membership, including an explicitly empty set for
+    /// dataset-independent artifacts. Raw V1 views retain the historical direct
+    /// support-digest binding and cannot supply full V2 provenance.
+    #[must_use]
+    pub fn supports_dataset(&self, manifest: &ArtifactManifest, dataset: Digest32) -> bool {
+        !dataset.is_zero()
+            && self.registry.manifest(&manifest.artifact_id) == Some(manifest)
+            && self.is_eligible(&manifest.artifact_id)
+            && self.source_datasets.get(&manifest.artifact_id).map_or_else(
+                || manifest.support_digest == dataset,
+                |datasets| datasets.contains(&dataset),
+            )
+    }
+
+    /// Owner-local historical membership for an irreversible withdrawal. This
+    /// does not make a withdrawn artifact eligible for delivery or publication.
+    pub(crate) fn has_complete_dataset_binding(
+        &self,
+        manifest: &ArtifactManifest,
+        dataset: Digest32,
+    ) -> bool {
+        !dataset.is_zero()
+            && self.registry.manifest(&manifest.artifact_id) == Some(manifest)
+            && self
+                .source_datasets
+                .get(&manifest.artifact_id)
+                .is_some_and(|datasets| datasets.contains(&dataset))
+    }
+
+    pub(crate) fn bind_source_datasets(
+        &mut self,
+        datasets: BTreeMap<StableId, BTreeSet<Digest32>>,
+    ) {
+        self.source_datasets = datasets;
+    }
+
+    pub(crate) fn provenance_requirement(
+        &self,
+        artifact: &StableId,
+    ) -> CurrentProvenanceRequirement {
+        if self.source_datasets.contains_key(artifact) {
+            CurrentProvenanceRequirement::Complete
+        } else {
+            CurrentProvenanceRequirement::V1Compatible
+        }
+    }
+
+    pub(crate) fn bind_provenance_currentness(
+        &mut self,
+        withdrawal_head: Digest32,
+        eligible_until: Option<u64>,
+    ) {
+        self.provenance_withdrawal_head = Some(withdrawal_head);
+        if let Some(expires_at) = eligible_until {
+            self.validity.expires_at = self.validity.expires_at.min(expires_at);
+        }
+        if let Some(window) = &mut self.use_window {
+            window.bind_provenance_expiry(eligible_until);
+        }
+    }
+
+    pub(crate) fn revalidate_provenance_currentness(
+        &self,
+        withdrawal_head: Digest32,
+        now: u64,
+    ) -> Result<(), crate::ArtifactOwnerHostError> {
+        if self.provenance_withdrawal_head != Some(withdrawal_head) {
+            return Err(crate::ArtifactOwnerHostError::WithdrawalFloorConflict);
+        }
+        self.revalidate_at(now)
+    }
+
+    /// Whole registered historical identity from this authenticated prefix.
+    /// Registration history does not restore eligibility, selection or use;
+    /// current consumers must separately call `eligible_manifest`.
+    #[must_use]
+    pub fn registered_manifest(&self, artifact: &StableId) -> Option<&ArtifactManifest> {
+        self.registry.manifest(artifact)
     }
 
     pub(crate) fn signed_head(&self) -> &crate::SignedCurrentArtifactHeadV1 {
@@ -178,6 +345,11 @@ impl VerifiedCurrentRegistryViewV1 {
         self.trust_digest
     }
 
+    #[must_use]
+    pub const fn validity(&self) -> CurrentRegistryValidityV1 {
+        self.validity
+    }
+
     /// Inspect the authenticated registry without granting mutation or publication.
     #[must_use]
     pub fn registry(&self) -> &ArtifactRegistry {
@@ -192,6 +364,7 @@ impl fmt::Debug for VerifiedCurrentRegistryViewV1 {
             .field("receipt", &self.receipt)
             .field("witness_digest", &self.witness_digest)
             .field("trust_digest", &self.trust_digest)
+            .field("validity", &self.validity)
             .finish_non_exhaustive()
     }
 }
@@ -206,6 +379,8 @@ impl fmt::Debug for VerifiedCurrentRegistryViewV1 {
 pub struct RevalidatingCandidate {
     candidate: LoadedPinnedCandidate,
     unavailable: bool,
+    expected_trust_digest: Option<Digest32>,
+    provenance_requirement: CurrentProvenanceRequirement,
 }
 
 impl RevalidatingCandidate {
@@ -214,12 +389,27 @@ impl RevalidatingCandidate {
         Self {
             candidate,
             unavailable: false,
+            expected_trust_digest: None,
+            provenance_requirement: CurrentProvenanceRequirement::V1Compatible,
         }
     }
 
     #[must_use]
     pub const fn spec(&self) -> &PinnedCandidateSpec {
         self.candidate.spec()
+    }
+
+    pub(crate) const fn new_with_current_trust(
+        candidate: LoadedPinnedCandidate,
+        expected_trust_digest: Digest32,
+        provenance_requirement: CurrentProvenanceRequirement,
+    ) -> Self {
+        Self {
+            candidate,
+            unavailable: false,
+            expected_trust_digest: Some(expected_trust_digest),
+            provenance_requirement,
+        }
     }
 
     /// Invoke a bounded, read-only consumer only after checking an authenticated
@@ -230,8 +420,40 @@ impl RevalidatingCandidate {
     pub fn with_current<T>(
         &mut self,
         current: VerifiedCurrentRegistryViewV1,
+        now: u64,
         consume: impl FnOnce(&[u8]) -> T,
     ) -> Result<T, PinnedCandidateLoadError> {
+        if self.unavailable {
+            return Err(PinnedCandidateLoadError::Unavailable);
+        }
+        if let Err(error) = current.validity.validate_at(now) {
+            self.unavailable = true;
+            return Err(error);
+        }
+        if self
+            .expected_trust_digest
+            .is_some_and(|expected| expected != current.trust_digest())
+        {
+            self.unavailable = true;
+            return Err(PinnedCandidateLoadError::FrontierMismatch);
+        }
+        if !current.is_eligible(&self.candidate.spec.manifest.artifact_id) {
+            self.unavailable = true;
+            return Err(PinnedCandidateLoadError::Ineligible);
+        }
+        let provenance_requirement =
+            current.provenance_requirement(&self.candidate.spec.manifest.artifact_id);
+        if self.provenance_requirement == CurrentProvenanceRequirement::Complete
+            && provenance_requirement != CurrentProvenanceRequirement::Complete
+        {
+            self.unavailable = true;
+            return Err(PinnedCandidateLoadError::FrontierMismatch);
+        }
+        // Selected consumers carry their independently verified owner trust;
+        // explicitly host-pinned consumers bind the first accepted authority.
+        // Trust rotation requires a new admission rather than cache migration.
+        self.expected_trust_digest = Some(current.trust_digest());
+        self.provenance_requirement = provenance_requirement;
         self.with_verified_registry(current.receipt, current.registry, consume)
     }
 
@@ -241,10 +463,11 @@ impl RevalidatingCandidate {
     pub fn with_current_result<T>(
         &mut self,
         current: Result<VerifiedCurrentRegistryViewV1, PinnedCandidateLoadError>,
+        now: u64,
         consume: impl FnOnce(&[u8]) -> T,
     ) -> Result<T, PinnedCandidateLoadError> {
         match current {
-            Ok(current) => self.with_current(current, consume),
+            Ok(current) => self.with_current(current, now, consume),
             Err(error) => {
                 if self.unavailable {
                     return Err(PinnedCandidateLoadError::Unavailable);
@@ -321,3 +544,30 @@ impl RevalidatingCandidate {
 #[cfg(test)]
 #[path = "pinned_tests.rs"]
 mod tests;
+
+#[cfg(target_os = "linux")]
+#[path = "pinned_read_channel.rs"]
+mod read_channel;
+
+#[path = "pinned_currentness.rs"]
+mod currentness;
+pub use currentness::VerifiedCurrentRegistryUseWindowV1;
+
+impl VerifiedCurrentRegistryViewV1 {
+    pub(crate) fn bind_use_window(&mut self, window: VerifiedCurrentRegistryUseWindowV1) {
+        self.use_window = Some(window);
+    }
+    /// Immutable head/actor time facts retained only by the signed CURRENT owner.
+    pub fn use_window(
+        &self,
+    ) -> Result<VerifiedCurrentRegistryUseWindowV1, crate::ArtifactOwnerHostError> {
+        self.use_window
+            .ok_or(crate::ArtifactOwnerHostError::CurrentHeadContext)
+    }
+    pub fn revalidate_at(&self, now: u64) -> Result<(), crate::ArtifactOwnerHostError> {
+        self.validity
+            .validate_at(now)
+            .map_err(|_| crate::ArtifactOwnerHostError::CurrentHeadExpired)?;
+        self.use_window()?.revalidate_at(now)
+    }
+}

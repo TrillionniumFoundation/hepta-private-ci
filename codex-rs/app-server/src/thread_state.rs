@@ -7,7 +7,9 @@ use codex_app_server_protocol::ThreadItem;
 use codex_app_server_protocol::ThreadSettings;
 use codex_app_server_protocol::Turn;
 use codex_app_server_protocol::TurnError;
+use codex_app_server_protocol::TurnStatus;
 use codex_core::CodexThread;
+use codex_core::TerminalEventObservation;
 use codex_core::ThreadConfigSnapshot;
 use codex_file_watcher::WatchRegistration;
 use codex_protocol::ThreadId;
@@ -32,6 +34,33 @@ use tokio::sync::watch;
 use tracing::error;
 
 type PendingInterruptQueue = Vec<ConnectionRequestId>;
+
+// These are volatile observations for one currently loaded ephemeral runtime.
+// Crossing either bound invalidates the complete readback instead of evicting
+// an older turn and hiding a duplicate client message.
+const MAX_EPHEMERAL_TERMINAL_TURNS: usize = 64;
+const MAX_EPHEMERAL_TERMINAL_BYTES: usize = 1024 * 1024;
+
+struct TerminalTurnBytes {
+    bytes: Vec<u8>,
+    limit: usize,
+}
+
+impl std::io::Write for TerminalTurnBytes {
+    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+        if self.bytes.len().saturating_add(bytes.len()) > self.limit {
+            return Err(std::io::Error::other(
+                "ephemeral terminal observation byte capacity exceeded",
+            ));
+        }
+        self.bytes.extend_from_slice(bytes);
+        Ok(bytes.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
 
 pub(crate) struct PendingThreadResumeRequest {
     pub(crate) request_id: ConnectionRequestId,
@@ -98,6 +127,9 @@ pub(crate) struct ThreadState {
     pub(crate) pending_rollbacks: Option<ConnectionRequestId>,
     pub(crate) turn_summary: TurnSummary,
     pub(crate) last_terminal_turn_id: Option<String>,
+    pub(crate) ephemeral_terminal_turns: Option<Vec<Vec<u8>>>,
+    pub(crate) ephemeral_terminal_observation: Option<TerminalEventObservation>,
+    pub(crate) ephemeral_turn_active: bool,
     /// Lets an internal runtime replacement wait until the old listener has processed Core's
     /// `ShutdownComplete` event before that listener is superseded.
     shutdown_drain_waiter: Option<oneshot::Sender<()>>,
@@ -125,7 +157,15 @@ impl ThreadState {
         conversation: &Arc<CodexThread>,
         watch_registration: WatchRegistration,
         thread_settings_baseline: ThreadSettings,
+        config_snapshot: &ThreadConfigSnapshot,
     ) -> (mpsc::UnboundedReceiver<ThreadListenerCommand>, u64) {
+        self.ephemeral_terminal_turns = (config_snapshot.ephemeral
+            && self.listener_generation == 0
+            && self.last_terminal_turn_id.is_none()
+            && !self.current_turn_history.has_active_turn())
+        .then(Vec::new);
+        self.ephemeral_terminal_observation = None;
+        self.ephemeral_turn_active = self.current_turn_history.has_active_turn();
         if let Some(previous) = self.cancel_tx.replace(cancel_tx) {
             let _ = previous.send(());
         }
@@ -145,6 +185,9 @@ impl ThreadState {
         self.shutdown_drain_waiter = None;
         self.listener_command_tx = None;
         self.current_turn_history.reset();
+        self.ephemeral_terminal_turns = None;
+        self.ephemeral_terminal_observation = None;
+        self.ephemeral_turn_active = false;
         self.listener_thread = None;
         self.watch_registration = WatchRegistration::default();
     }
@@ -188,11 +231,46 @@ impl ThreadState {
                 Some(ThreadItem::from(CoreTurnItem::AgentMessage(item.clone())));
         }
         self.current_turn_history.handle_event(event);
+        self.ephemeral_turn_active = self.current_turn_history.has_active_turn();
+        if matches!(event, EventMsg::ThreadRolledBack(_)) {
+            // A rewritten history cannot be represented by this complete
+            // append-only observation set. Keep the live read unavailable.
+            self.ephemeral_terminal_turns = None;
+        }
         if matches!(event, EventMsg::TurnAborted(_) | EventMsg::TurnComplete(_)) {
             self.last_terminal_turn_id = Some(event_turn_id.to_string());
             if !self.current_turn_history.has_active_turn() {
-                self.current_turn_history.reset();
+                let completed = std::mem::take(&mut self.current_turn_history).finish();
+                if let Some(mut retained) = self.ephemeral_terminal_turns.take() {
+                    let mut complete = completed.len() == 1
+                        && completed[0].id == event_turn_id
+                        && completed[0].status != TurnStatus::InProgress
+                        && retained.len() < MAX_EPHEMERAL_TERMINAL_TURNS;
+                    let mut bytes_used: usize = retained.iter().map(Vec::len).sum();
+                    for turn in completed {
+                        if !complete {
+                            break;
+                        }
+                        let mut encoded = TerminalTurnBytes {
+                            bytes: Vec::new(),
+                            limit: MAX_EPHEMERAL_TERMINAL_BYTES.saturating_sub(bytes_used),
+                        };
+                        if serde_json::to_writer(&mut encoded, &turn).is_err() {
+                            complete = false;
+                            break;
+                        }
+                        bytes_used += encoded.bytes.len();
+                        encoded.bytes.shrink_to_fit();
+                        retained.push(encoded.bytes);
+                    }
+                    if complete {
+                        self.ephemeral_terminal_turns = Some(retained);
+                    }
+                }
             }
+        }
+        if self.ephemeral_terminal_turns.is_none() {
+            self.ephemeral_terminal_observation = None;
         }
     }
 
@@ -234,6 +312,10 @@ pub(crate) async fn resolve_server_request_on_thread_listener(
         error!("failed to remove pending client request: {err}");
     }
 }
+
+#[cfg(test)]
+#[path = "thread_state_live_read_tests.rs"]
+mod live_read_tests;
 
 #[cfg(test)]
 mod tests {

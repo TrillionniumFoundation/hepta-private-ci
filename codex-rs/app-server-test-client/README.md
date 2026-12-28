@@ -43,8 +43,38 @@ cargo run -p codex-app-server-test-client -- \
   --region us-west-2
 ```
 
-The test client redacts `apiKey` from its outbound request log. After login, start a fresh Codex
-process with the same `CODEX_HOME` to verify that it uses the persisted managed credential.
+The test client omits account request, response, and notification bodies from its automatic
+JSON-RPC diagnostics. Account RPC failures keep their numeric code without the server-provided
+message or data; login completion failures use a fixed diagnostic.
+
+After login, start a fresh Codex process with the same `CODEX_HOME` to verify that it uses the
+persisted managed credential.
+
+## Account command output
+
+For browser and device-code login, `test-login` displays the authorization URL or verification
+URL and code on stdout when stdout is a terminal. When stdout is redirected and stderr is still
+a terminal, it displays those instructions on stderr instead. If neither stream is a terminal,
+the command fails before connecting to the app-server or starting login.
+
+To intentionally capture those sensitive instructions, pass `test-login --allow-sensitive-output`
+(or `test-login --device-code --allow-sensitive-output`). This explicit option keeps the original
+instruction text on stdout even when piped or redirected. Existing pipelines that consume login
+instructions must add this flag. Use it only for a trusted consumer; authorization URLs and device
+codes can authorize access to the account. Terminal detection does not protect a terminal that is
+being recorded. Amazon Bedrock login does not display these instructions, so its noninteractive
+flow continues to work without the flag.
+
+`get-account-rate-limits` prints a JSON summary after the `< account/rateLimits/read summary:`
+prefix. Its stable fields are `primary`, `secondary`, and `bucketCount`; each present window contains
+only `usedPercent`, `windowDurationMins`, and `resetsAt`. A missing window or unknown bucket count
+is `null`, while a known empty bucket map has count zero. The summary omits account names, bucket
+identifiers, plan metadata, balances, spend-control amounts, and reset-credit details.
+
+Use `get-account-rate-limits --details` to explicitly request the historical complete Debug result,
+including those account details, on stdout. Existing consumers that need the complete snapshot
+must add `--details`. General command progress remains on stdout; neither mode is a JSON-only
+stream. Automatic account RPC diagnostics remain redacted in both modes.
 
 ## Testing logout
 
@@ -146,8 +176,8 @@ them so cleanup targets the same backend and account.
 
 ## Watching Raw Inbound Traffic
 
-Initialize a connection, then print every inbound JSON-RPC message until you stop it with
-`Ctrl+C`:
+Initialize a connection, then print inbound JSON-RPC diagnostics until you stop it with `Ctrl+C`.
+Account notification bodies and unexpected response bodies are omitted:
 
 ```bash
 cargo run -p codex-app-server-test-client -- watch

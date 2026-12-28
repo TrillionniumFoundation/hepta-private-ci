@@ -1,0 +1,5 @@
+# Paired preview timing, after the first bounded kernel
+
+The scalar screen reduced row evaluations to 3.68% including fallbacks, but the first timing ratio 6.57% did not clear the 4.76% unused-head threshold. Keep that result. Reduce invocation overhead by testing both signs in one call. Use an SSE2 comparison of old binary32 logits to a per-position downward-rounded cutoff, with the identical margin test and dense fallback. Use no architecture-specific fast-math option. Compare with the same Python scalar screen, two dense Torch calls and a single Torch matrix multiply for both signs. The batched reference is eligible only if it emits the exact same byte strings. All methods use the same precomputed changed input vectors. Include output extraction and the actual fallback.
+
+Repeat on all 240 root graphs and time only the 16 full-input pairs. Perform all 24 permutations of the four implementations in a fixed random order. Report raw times, median paired ratios and a separate conversion of ratios into the old fee. Retain both numerator conventions from the earlier test. No total-cost saving is assumed, and the original 16-person archive is not a fresh test.

@@ -26,6 +26,9 @@ use crate::AuthBusTextIngress;
 use crate::authbus_ingress::authbus_text_claims;
 use crate::authbus_ingress::submit;
 
+#[path = "intelligence_product_objective_start_tests.rs"]
+mod product_objective_start;
+
 struct Fixture {
     _temp: tempfile::TempDir,
     state: Arc<AgentdState>,
@@ -44,6 +47,10 @@ impl Fixture {
     }
 
     async fn with_profile(profile: crate::intuition_policy_serving::ServingProfile) -> Self {
+        // Keep real control sockets below Darwin's path bound.
+        #[cfg(target_os = "macos")]
+        let temp = tempfile::tempdir_in("/tmp").unwrap();
+        #[cfg(not(target_os = "macos"))]
         let temp = tempfile::tempdir().unwrap();
         let root = temp.path().canonicalize().unwrap();
         std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700)).unwrap();
@@ -391,7 +398,7 @@ async fn ready_generation_and_owner_private_trust_are_required_before_admission(
         .authbus
         .take();
     assert!(
-        submit(&unconfigured.state, unconfigured.request(1))
+        submit(&unconfigured.state, unconfigured.request(/*sequence*/ 1))
             .await
             .is_err()
     );
@@ -483,3 +490,9 @@ async fn matching_receipt_metadata_with_different_queue_input_never_acknowledges
 
 #[path = "objective_input_tests.rs"]
 mod objective_input_tests;
+
+#[path = "authbus_lookup_tests.rs"]
+mod authbus_lookup_tests;
+
+#[path = "authbus_ack_readiness_tests.rs"]
+mod ack_readiness;

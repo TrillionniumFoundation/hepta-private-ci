@@ -1,0 +1,109 @@
+{
+  "checks": {
+    "exact_update_descent": true,
+    "float_central_difference": true,
+    "fraction_central_difference": true,
+    "readout_spectral_bound": true,
+    "sensitivity_infinity_bound": true,
+    "state_bound": true
+  },
+  "diagonal_trace": [
+    "1/2",
+    "0"
+  ],
+  "float_absolute_errors": [
+    0.0,
+    0.0
+  ],
+  "float_central_difference": [
+    0.140625,
+    0.0
+  ],
+  "fraction_central_difference": [
+    "9/64",
+    "0"
+  ],
+  "gradients": {
+    "diagonal_broadcast": [
+      "-3/16",
+      "0"
+    ],
+    "diagonal_readout": [
+      "0",
+      "0"
+    ],
+    "exact_coupled": [
+      "9/64",
+      "0"
+    ]
+  },
+  "horizon": 2,
+  "input_family": "impulse_first",
+  "loss": "9/128",
+  "max_sensitivity_infinity_norm": "1",
+  "max_state_absolute_value": "1",
+  "output": "-3/8",
+  "row_id": 36,
+  "sensitivity": [
+    [
+      "1/2",
+      "0"
+    ],
+    [
+      "-3/8",
+      "0"
+    ]
+  ],
+  "spectral_sensitivity_bound": "13/8",
+  "state": [
+    "1/2",
+    "-3/8"
+  ],
+  "state_unit_input_bound": "15/8",
+  "target": "0",
+  "theta": [
+    "1",
+    "0"
+  ],
+  "updates": {
+    "diagonal_broadcast": {
+      "loss": "40401/524288",
+      "loss_change": "3537/524288",
+      "missing_nonzero_coordinates": 0,
+      "output": "-201/512",
+      "sign_reversals": 1,
+      "spurious_nonzero_coordinates": 0,
+      "theta": [
+        "67/64",
+        "0"
+      ],
+      "true_gradient_dot_proposed_gradient": "-27/1024"
+    },
+    "diagonal_readout": {
+      "loss": "9/128",
+      "loss_change": "0",
+      "missing_nonzero_coordinates": 1,
+      "output": "-3/8",
+      "sign_reversals": 0,
+      "spurious_nonzero_coordinates": 0,
+      "theta": [
+        "1",
+        "0"
+      ],
+      "true_gradient_dot_proposed_gradient": "0"
+    },
+    "exact_coupled": {
+      "loss": "549081/8388608",
+      "loss_change": "-40743/8388608",
+      "missing_nonzero_coordinates": 0,
+      "output": "-741/2048",
+      "sign_reversals": 0,
+      "spurious_nonzero_coordinates": 0,
+      "theta": [
+        "247/256",
+        "0"
+      ],
+      "true_gradient_dot_proposed_gradient": "81/4096"
+    }
+  }
+}

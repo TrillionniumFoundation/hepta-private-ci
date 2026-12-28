@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.frozen-format-candidate-manifest.v1",
+  "base_commit": "780177fcc42ea65f4410d14116d9c342ab3dc871",
+  "receipt": {
+    "schema": "hepta.frozen-format-ruff-gate.v1",
+    "host": "cloud-linux-x86_64",
+    "wheel_sha256": "cc411dfebe5eebe55ce041c6ae080eb7668955e866daa2fbb16692a784f1c4ca",
+    "locked_ruff_version": "0.15.13",
+    "wheel_matches_repository_uv_lock": true,
+    "tests_rerun": false,
+    "steps": [
+      {
+        "name": "format",
+        "exit_code": 0,
+        "wall_seconds": 0.014617413000451052,
+        "log_sha256": "ecadcab6ba8db65f26e491b8a5abf181e94e6e96cf96718dc2e4c83e7c8ab2c5"
+      },
+      {
+        "name": "check",
+        "exit_code": 0,
+        "wall_seconds": 0.008109739999781596,
+        "log_sha256": "177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de"
+      }
+    ],
+    "AST_equal": true,
+    "seals13_unchanged": true,
+    "status": "succeeded"
+  },
+  "final_sources": [
+    {
+      "path": "scripts/format.py",
+      "mode": "100644",
+      "bytes": 23087,
+      "sha256": "a7a5aa8f40e446ffae8e7928b7bd349b7883c53cd59d266ac9127e2bd047bbb9",
+      "git_blob_sha1": "bc173bb53fb2e58cf330be747635add9ec95e0a6"
+    },
+    {
+      "path": "scripts/test_hepta_format_scope.py",
+      "mode": "100644",
+      "bytes": 24736,
+      "sha256": "a1aaad70afe2720d8d87611237dd5dfdbaf62a197c11564f0eb1c17c7e1eb170",
+      "git_blob_sha1": "ac7ffd8cf1cef4f6101087a86f4295eb35ee4ae0"
+    },
+    {
+      "path": "scripts/test_format_rustfmt.py",
+      "mode": "100644",
+      "bytes": 6290,
+      "sha256": "15eb3daaca8d2c78fcebbff8dbf137eeedf19071394567e7967d1a7582f1c0bd",
+      "git_blob_sha1": "f5ff965f3033746761f2d1fb5b7d5846ba64d8ee"
+    },
+    {
+      "path": "scripts/test_format_frozen_artifacts.py",
+      "mode": "100644",
+      "bytes": 9162,
+      "sha256": "80adb0c5d6905c46f9cd32e9015586db2be6ffbed8d406addd78f41472524954",
+      "git_blob_sha1": "5579c182eb9f60ebfa5c9492fb27ecac46c437d7"
+    },
+    {
+      "path": "scripts/FORMAT_FROZEN_ARTIFACTS.md",
+      "mode": "100644",
+      "bytes": 2820,
+      "sha256": "ab01f714896901e555d7d104b27ec8819361f51fec7bb9b9223d4d8ac0836e92",
+      "git_blob_sha1": "37454c61d5f47d756a1ae487bbdbfdb9622d0767"
+    },
+    {
+      "path": ".github/format-frozen-artifacts.json",
+      "mode": "100644",
+      "bytes": 5741,
+      "sha256": "bcdd0859f2b764a04b4ce25687b98224035df7d74722275c97e8c62f73a7a09a",
+      "git_blob_sha1": "632a7a565ea2e00f3fed63b3ac5494620d96bd1e"
+    }
+  ]
+}

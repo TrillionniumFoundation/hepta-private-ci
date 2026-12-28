@@ -16,6 +16,7 @@ use sqlx::SqlitePool;
 use sqlx::Transaction;
 use sqlx::sqlite::SqliteRow;
 
+use crate::AuthBusAdmissionError;
 use crate::EvidenceError;
 use crate::HeptaEvidenceStore;
 use crate::authbus_store::advance_replay;
@@ -279,6 +280,10 @@ impl QualificationEvidenceEnvelopeV1 {
                 }
             }
         }
+        if self.payload.get("payload_type").and_then(Value::as_str) == Some("hepta.verify1.report")
+        {
+            crate::parse_verify1_payload(&self.payload)?;
+        }
         Ok(())
     }
 }
@@ -430,6 +435,25 @@ impl StoredQualificationEvidence {
     }
 }
 
+fn qualification_authbus_admission_error(error: AuthBusAdmissionError) -> EvidenceError {
+    match error {
+        AuthBusAdmissionError::Storage(error) => error,
+        error => {
+            EvidenceError::InvalidRecord(format!("qualification issuer admission failed: {error}"))
+        }
+    }
+}
+
+fn validate_qualification_authbus_deadline(
+    issuer: &IssuerRegistration,
+    expires_at_ms: u64,
+) -> Result<(), EvidenceError> {
+    let now = u64::try_from(now_millis()?)
+        .map_err(|_| EvidenceError::Unavailable("clock predates Unix epoch".into()))?;
+    crate::authbus_issuer_floor::require_bounded_deadline(issuer, expires_at_ms, now)
+        .map_err(qualification_authbus_admission_error)
+}
+
 #[derive(Clone, Copy)]
 pub struct QualificationEvidenceStore<'a> {
     store: &'a HeptaEvidenceStore,
@@ -467,8 +491,17 @@ impl QualificationEvidenceStore<'_> {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(classify_sqlx_error)?;
+        crate::authbus_issuer_floor::require_current_issuer(&mut transaction, issuer)
+            .await
+            .map_err(qualification_authbus_admission_error)?;
         let now = u64::try_from(now_millis()?)
             .map_err(|_| EvidenceError::Unavailable("clock predates Unix epoch".into()))?;
+        crate::authbus_issuer_floor::require_bounded_deadline(
+            issuer,
+            message.claims.expires_at_ms,
+            now,
+        )
+        .map_err(qualification_authbus_admission_error)?;
         let authenticated = message
             .authenticate(
                 issuer,
@@ -512,6 +545,7 @@ impl QualificationEvidenceStore<'_> {
                 && existing.payload_sha256 == payload_sha256
                 && existing.envelope_sha256 == envelope_sha256
             {
+                validate_qualification_authbus_deadline(issuer, message.claims.expires_at_ms)?;
                 transaction.commit().await.map_err(classify_sqlx_error)?;
                 return Ok(envelope.evidence_id.clone());
             }
@@ -603,6 +637,7 @@ impl QualificationEvidenceStore<'_> {
         .execute(&mut *transaction)
         .await
         .map_err(classify_sqlx_error)?;
+        validate_qualification_authbus_deadline(issuer, message.claims.expires_at_ms)?;
         transaction.commit().await.map_err(classify_sqlx_error)?;
         Ok(envelope.evidence_id.clone())
     }
@@ -740,7 +775,7 @@ impl QualificationEvidenceStore<'_> {
                 return Ok(EvidenceDispositionV1::Missing);
             }
         }
-        if !roles_have_distinct_authenticated_identities(&request.required_roles, &active) {
+        if !roles_have_distinct_authenticated_identities(&request.required_roles, &active)? {
             return Ok(EvidenceDispositionV1::Conflicting {
                 evidence: active.iter().map(StoredQualificationEvidence::reference).collect(),
                 reason: "required independent roles cannot be assigned to distinct authenticated principals and signing identities"
@@ -1235,40 +1270,12 @@ fn verify_rows_integrity(rows: &[StoredQualificationEvidence]) -> Result<(), Evi
 fn roles_have_distinct_authenticated_identities(
     required_roles: &[EvidenceIssuerRoleV1],
     rows: &[StoredQualificationEvidence],
-) -> bool {
-    fn assign(
-        index: usize,
-        roles: &[EvidenceIssuerRoleV1],
-        identities: &BTreeMap<EvidenceIssuerRoleV1, BTreeSet<(String, String)>>,
-        used_principals: &mut BTreeSet<String>,
-        used_signing_identities: &mut BTreeSet<String>,
-    ) -> bool {
-        if index == roles.len() {
-            return true;
-        }
-        let Some(candidates) = identities.get(&roles[index]) else {
-            return false;
-        };
-        for (principal, signing_identity) in candidates {
-            if used_principals.insert(principal.clone())
-                && used_signing_identities.insert(signing_identity.clone())
-            {
-                if assign(
-                    index + 1,
-                    roles,
-                    identities,
-                    used_principals,
-                    used_signing_identities,
-                ) {
-                    return true;
-                }
-                used_signing_identities.remove(signing_identity);
-            }
-            used_principals.remove(principal);
-        }
-        false
+) -> Result<bool, EvidenceError> {
+    // Preserve the raw-role API's existing empty-role behavior. Profile policy
+    // is separate from bounded assignment of the roles actually requested.
+    if required_roles.is_empty() {
+        return Ok(true);
     }
-
     let mut identities = BTreeMap::<EvidenceIssuerRoleV1, BTreeSet<(String, String)>>::new();
     for row in rows {
         identities
@@ -1279,13 +1286,16 @@ fn roles_have_distinct_authenticated_identities(
                 row.issuer_signing_identity_sha256.as_str().to_string(),
             ));
     }
-    assign(
-        0,
+    crate::identity_assignment::distinct_identity_assignment(
         required_roles,
         &identities,
-        &mut BTreeSet::<String>::new(),
-        &mut BTreeSet::<String>::new(),
+        crate::identity_assignment::DEFAULT_ASSIGNMENT_BUDGET,
     )
+    .map_err(|_| {
+        EvidenceError::InvalidRecord(
+            "qualification identity assignment exceeds the bounded search budget".to_string(),
+        )
+    })
 }
 
 fn read_u64_blob(row: &SqliteRow, column: &str) -> Result<u64, EvidenceError> {
@@ -1325,3 +1335,7 @@ fn push_part(bytes: &mut Vec<u8>, part: &[u8]) {
     bytes.extend_from_slice(&u64::try_from(part.len()).unwrap_or(u64::MAX).to_be_bytes());
     bytes.extend_from_slice(part);
 }
+
+#[cfg(test)]
+#[path = "qualification_identity_assignment_tests.rs"]
+mod identity_assignment_tests;

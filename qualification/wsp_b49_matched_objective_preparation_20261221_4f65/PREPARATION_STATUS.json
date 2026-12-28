@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.b49-identical-objective-comparison.preparation.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTABLE_NOT_ADMITTED",
+  "execution_admitted": false,
+  "independent_review_complete": false,
+  "scientific_execution_key": null,
+  "automatic_retry": false,
+  "objective": "mean paired squared distance to original retained logit inner intervals",
+  "objective_exact_normalization": "1/(2*2271)",
+  "conic_raw_objective_multiplier": 2271,
+  "source": {
+    "path": "matched_interval_core.py",
+    "bytes": 10168,
+    "sha256": "05e16ed7a1d4d18fd9f0f6c4396cd8712871e18cb8df924899ab35c99c4d2c5c"
+  },
+  "method": {
+    "path": "MATCHED_COMPARISON_PROPOSAL_ZH.md",
+    "bytes": 11329,
+    "sha256": "35b4a30eafaac57124237e34ec2ebc6d7c24a8f9f329e6ab9616079a81b3af4e"
+  },
+  "original_input_pins": {
+    "BASELINE_ACTIONS": {
+      "bytes": 2288,
+      "name": "BASELINE_ACTIONS.uint8",
+      "sha256": "a679c7f078d9222c120924bb0b6456ccbb963a85ab861ae4aa0740c7807b2745"
+    },
+    "BASELINE_MATCHES": {
+      "bytes": 2288,
+      "name": "BASELINE_MATCHES.uint8",
+      "sha256": "9fd8cec519a7d8e7848627fc2ff21a0bd00feacc9bdaad9ca2068b359f65b4e4"
+    },
+    "BASELINE_Q6": {
+      "bytes": 109824,
+      "name": "BASELINE_Q6.f64le",
+      "sha256": "8c41ee120d6dc07b2ac3a6c6f00986e297d2dc17eb25a7aeca5f74db683c37b1"
+    },
+    "BP4": {
+      "bytes": 17592,
+      "name": "BP4.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "H2288": {
+      "bytes": 878592,
+      "name": "CURRENT_H48.f64le",
+      "sha256": "09503668f821fa85c051c132f5f508fdaf5c999c57f40fedc3c0e1d39f634c0f"
+    },
+    "IDENTITIES": {
+      "bytes": 199502,
+      "name": "ROW_IDENTITIES.json",
+      "sha256": "532c35ffc953b190090b15266cda62008c927a29b4ce04ea2cfd5e6e21c7e5f6"
+    },
+    "LABELS": {
+      "bytes": 2288,
+      "name": "LABELS.uint8",
+      "sha256": "99651de4c5bfee28a944a669ff9048cbef7ac222a52db196f4401d8caf93e9c2"
+    },
+    "MASKS": {
+      "bytes": 13728,
+      "name": "MASKS.uint8",
+      "sha256": "b54ee6d1adec130f281fde9e57e68eae3b51150191ffa247b53b71bb927655b1"
+    },
+    "PAIRED_RESULT": {
+      "bytes": 13587,
+      "name": "PAIRED2288_RESULT.json",
+      "sha256": "e8f808cfe34af37bc36e46e8b8d866babca27aa0cb25f80efbcdeaab7396b062"
+    },
+    "R": {
+      "bytes": 17592,
+      "name": "R.safetensors",
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429"
+    },
+    "REFERENCES": {
+      "bytes": 111812,
+      "name": "REFERENCE_ORIGINAL_BYTES.json",
+      "sha256": "455ecb8ab06401e0c3e98c829ae63f5319383439b086fc2bfb5066f6613bcb32"
+    },
+    "SELECTION": {
+      "bytes": 44190,
+      "name": "SELECTION.json",
+      "sha256": "dfa06e21ca570b03e4ef6f58da9c2a72968cd8fe6c53af1dade5e183a882b610"
+    }
+  },
+  "original_selected_states": 2271,
+  "original_comparisons": 7515,
+  "exposed_evaluation_states": 2288,
+  "trainable_parameters": 49,
+  "fixed_Q_parameters": 147,
+  "original_eta": {
+    "numerator": "1",
+    "denominator": "2"
+  },
+  "original_full196_R_norm_squared_max": 16,
+  "common_continuous_domain": "inward F32 endpoints of original BP4-centered box; shared downward F64 radius around original R_B after subtracting exact Q147 cost",
+  "frozen_interval_artifact": {
+    "status": "not_yet_materialized_or_pinned_in_this_preparation",
+    "library_file_id": "libfile_fde3_f-fddff3163a2881919bb5ac4ebef9c1ff_8da960a3c0b48191a74898256d846263",
+    "archive_bytes": 3671758,
+    "archive_sha256": "08f530faebcc92f3e46bb4a50571b2c051ed6c5c7c6c1ec37600e109dba90b75",
+    "required_member": "INNER_ROWS.jsonl"
+  },
+  "planned_counts": {
+    "maximum_conic_constructs": 1,
+    "maximum_conic_solves": 1,
+    "maximum_conic_iterations": 200,
+    "bp_updates": 1000,
+    "bp_neural_backward": 1000,
+    "bp_surrogate_forwards": 1001,
+    "maximum_bp_projections": 1000,
+    "maximum_bp_projection_norms": 66000,
+    "maximum_stored_checkpoints": 2,
+    "maximum_original_row_heads": 6864,
+    "maximum_exact_shared_objective_row_dots": 6813,
+    "maximum_actual_model_body_Actor_DP": 0,
+    "maximum_OOS": 0
+  },
+  "actual_counts_so_far": {
+    "solver": 0,
+    "gradient": 0,
+    "training": 0,
+    "model_or_head": 0,
+    "candidate": 0,
+    "objective_evaluation": 0,
+    "blind_reads": 0
+  },
+  "required_before_any_execution": [
+    "complete input and environment pins",
+    "frozen shared compiler and exact output/quality gates",
+    "synthetic mathematical functional qualification",
+    "independent source/protocol review",
+    "root single-key execution admission"
+  ],
+  "excluded_claims": [
+    "strictly matched old SAME50 versus old Adam-CE",
+    "zero numerical derivatives inside conic solver",
+    "GPT search reproduction",
+    "equal compute budget",
+    "global NDU optimum",
+    "fresh quality validation",
+    "full-model BP comparison",
+    "original NumPy family universal infeasibility"
+  ]
+}

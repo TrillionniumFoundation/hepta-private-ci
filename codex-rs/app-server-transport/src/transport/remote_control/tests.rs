@@ -128,6 +128,14 @@ fn remote_control_auth_dot_json(account_id: Option<&str>) -> AuthDotJson {
 }
 
 async fn remote_control_state_runtime(codex_home: &TempDir) -> Arc<StateRuntime> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+
+        // This helper owns the fresh fixture home; its privacy must not depend on umask.
+        std::fs::set_permissions(codex_home.path(), std::fs::Permissions::from_mode(0o700))
+            .expect("private SQLite fixture home");
+    }
     StateRuntime::init(
         codex_state::SqliteConfig::new_for_testing(codex_home.path().abs()),
         "test-provider".to_string(),
@@ -740,9 +748,11 @@ async fn remote_control_transport_manages_virtual_clients_and_routes_messages() 
         })
     );
 
+    let write_tracker = crate::OutgoingWriteTracker::default();
+    let (write_complete_tx, write_complete_rx) = oneshot::channel();
     writer
-        .send(QueuedOutgoingMessage::new(
-            OutgoingMessage::AppServerNotification(ServerNotificationEnvelope {
+        .send(QueuedOutgoingMessage {
+            message: OutgoingMessage::AppServerNotification(ServerNotificationEnvelope {
                 notification: ServerNotification::ConfigWarning(ConfigWarningNotification {
                     summary: "test".to_string(),
                     details: None,
@@ -751,7 +761,8 @@ async fn remote_control_transport_manages_virtual_clients_and_routes_messages() 
                 }),
                 emitted_at_ms: Some(1_234),
             }),
-        ))
+            write_complete_tx: Some(write_tracker.track(Some(write_complete_tx))),
+        })
         .await
         .expect("remote writer should accept outgoing message");
     assert_eq!(
@@ -769,6 +780,19 @@ async fn remote_control_transport_manages_virtual_clients_and_routes_messages() 
                 "emittedAtMs": 1_234,
             }
         })
+    );
+
+    timeout(Duration::from_secs(/*secs*/ 5), write_complete_rx)
+        .await
+        .expect("original remote writer acknowledgement deadline")
+        .expect("actual remote socket write completes original caller");
+    assert!(
+        timeout(
+            Duration::from_secs(/*secs*/ 5),
+            write_tracker.wait_for_all_writes(),
+        )
+        .await
+        .expect("remote writer drain deadline")
     );
 
     send_client_event(
@@ -1623,6 +1647,7 @@ async fn remote_control_http_mode_enrolls_before_connecting() {
                 result: Box::new(
                     codex_app_server_protocol::ClientResponsePayload::Initialize(
                         codex_app_server_protocol::InitializeResponse {
+                            process_indeterminate: false,
                             user_agent: "codex-test-agent".to_string(),
                             codex_home: codex_home.path().abs(),
                             platform_family: "test-family".to_string(),
@@ -1959,7 +1984,9 @@ async fn remote_control_waits_for_account_id_before_enrolling() {
     .expect("auth with account id should save");
     auth_manager.reload().await;
 
-    let enroll_request = accept_http_request(&listener).await;
+    let enroll_request = timeout(Duration::from_millis(100), accept_http_request(&listener))
+        .await
+        .expect("auth change should wake remote control before the retry delay");
     assert_eq!(
         enroll_request.request_line,
         "POST /backend-api/wham/remote/control/server/enroll HTTP/1.1"

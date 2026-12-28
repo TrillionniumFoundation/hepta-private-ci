@@ -1,0 +1,622 @@
+{
+  "actual_environment": {
+    "automatic_retry": false,
+    "cloud_execution": false,
+    "filename_note": "CLOUD_* are immutable wrapper artifact names, not evidence of cloud execution",
+    "host_class": "HeptaRuntime operator host ROG, local CPU",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "qualification_job_id": "1a2a31e53eb-d253-13573",
+    "scientific_executions": 1
+  },
+  "artifacts": {
+    "original_qualification_result": {
+      "bytes": 1739,
+      "sha256": "b465c35a99c1dc9f32e30cf1e50af8ab20f0403e31ceae4f0dc6e157a5de680f"
+    },
+    "raw_archive": {
+      "bytes": 126001,
+      "sha256": "56a121263fdb10d50ac584d8646a1d0b4b49bcac015c76d99c459bbef07358f6"
+    },
+    "raw_execution": {
+      "bytes": 2225,
+      "sha256": "7da9bff1cf99bbb152482c7f89a9405d1a582bca368a2f5b5e22a581d23bffd1"
+    },
+    "raw_manifest": {
+      "bytes": 9251,
+      "sha256": "781e0cb501c08b22e6f41a85fddaa336d5ff6448d7efcadba0e5d508a9df9013"
+    },
+    "read_only_check": {
+      "bytes": 11514,
+      "sha256": "d711b732e51bc96f17844f2a919e0c1adae80a2678e87ffd9b787f8980da35a3"
+    }
+  },
+  "counts": {
+    "claimed_optional_attempts": 16,
+    "generic_calls": 18,
+    "generic_completed": 16,
+    "generic_rejected": 2,
+    "hold_attempts": 8,
+    "merge_attempts": 6,
+    "natural_complete_merges": 3,
+    "reused_claim_rejections": 1,
+    "roster_rows": 20
+  },
+  "findings": [
+    "At B256, all four original completed generic unresolved results survive unchanged; optional HOLD is skipped because the declared reserve does not fit.",
+    "At B512, original fixtures 0 and 1 complete with total charged work 351 and 354, respectively; fixture 0 yields exact HOLD, fixture 1 remains unresolved.",
+    "Three-tag natural work and checked-bit failures preserve the independently saved generic result and retain their actual partial work.",
+    "The original B128 generic failure still fails; no result is fabricated.",
+    "Complete optional merge replaces the result once; partial merge and internal errors retain the base with distinct statuses."
+  ],
+  "frozen_source": {
+    "all_14_inputs_unchanged": true,
+    "archive": {
+      "bytes": 37290,
+      "sha256": "dc4cb9ff73eff231e6b5db1b821314378a88f3ae202b30734da78079c8c01b13"
+    },
+    "existing_dependency_files": 7,
+    "manifest": {
+      "bytes": 4005,
+      "sha256": "5632750ad732330ebfb3a701f61e5f89a535bd931dc401ff011eef10a1ebe75e"
+    },
+    "new_files": 7
+  },
+  "limitations": [
+    "Fixed finite proxy only, at most eight declared tags and horizon two in this slice.",
+    "No claim of universal equal-budget dominance, global planning convergence, hard wall-time bound, default Agentd deployment, effect authority or RSI.",
+    "Semantic work counters are separate from Python/runtime overhead and measured timings.",
+    "Fixture-injected faults are distinct from the two natural HOLD resource failures."
+  ],
+  "other_terminal_rows": [
+    {
+      "kind": "generic_rejection",
+      "record": {
+        "exception_type": "BudgetExceeded",
+        "generic_completed": false,
+        "hold_started": false,
+        "kind": "generic_rejection",
+        "message": "bounded planner logical work; no plan returned",
+        "name": "original_0_B128_failure",
+        "outcome": "generic_work_failure",
+        "params": {
+          "belief": {
+            "payload_scale": 1,
+            "rows": [
+              {
+                "tag": 0,
+                "values": [
+                  "1",
+                  "1",
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ]
+              }
+            ]
+          },
+          "cost": "41943/4194304",
+          "discount": "99/100",
+          "epsilon": "0",
+          "future_steps": 2,
+          "max_expansions": 13,
+          "max_nodes": 100000,
+          "max_work": 128,
+          "memory": {
+            "first": 0,
+            "latest": 0,
+            "valid": true
+          },
+          "model": {
+            "edges": [
+              {
+                "event": 0,
+                "observation": 0,
+                "payload": 0,
+                "probability": "1",
+                "source": 0,
+                "target": 0
+              }
+            ],
+            "payload_scale": 1
+          },
+          "payload": 0,
+          "root_mass": "1"
+        },
+        "partial_work_units": null,
+        "sequence": 21
+      }
+    },
+    {
+      "kind": "generic_rejection",
+      "record": {
+        "exception_type": "ValueError",
+        "generic_completed": false,
+        "hold_started": false,
+        "kind": "generic_rejection",
+        "message": "infinite discounted target requires discount below one",
+        "name": "gamma_one_even_zero_rejected",
+        "outcome": "invalid_gamma",
+        "params": {
+          "belief": {
+            "payload_scale": 1,
+            "rows": [
+              {
+                "tag": 0,
+                "values": [
+                  "1",
+                  "1",
+                  "0",
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ]
+              }
+            ]
+          },
+          "cost": "41943/4194304",
+          "discount": "1",
+          "epsilon": "0",
+          "future_steps": 2,
+          "max_expansions": 13,
+          "max_nodes": 100000,
+          "max_work": 256,
+          "memory": {
+            "first": 0,
+            "latest": 0,
+            "valid": true
+          },
+          "model": {
+            "edges": [
+              {
+                "event": 0,
+                "observation": 0,
+                "payload": 0,
+                "probability": "1",
+                "source": 0,
+                "target": 0
+              }
+            ],
+            "payload_scale": 1
+          },
+          "payload": 0,
+          "root_mass": "0"
+        },
+        "partial_work_units": null,
+        "sequence": 35
+      }
+    },
+    {
+      "kind": "interface_rejection",
+      "record": {
+        "exceptions": [
+          {
+            "message": "optional refinement already attempted; no retry",
+            "type": "ValueError"
+          }
+        ],
+        "extra_generic_calls": 0,
+        "kind": "interface_rejection",
+        "name": "same_completion_second_attempt",
+        "outcome": "reuse_rejected",
+        "sequence": 40
+      }
+    },
+    {
+      "kind": "interface_rejection",
+      "record": {
+        "exceptions": [
+          {
+            "message": "use complete_generic; arbitrary completed values are not accepted",
+            "type": "TypeError"
+          },
+          {
+            "message": "locally owned generic completion required",
+            "type": "ValueError"
+          }
+        ],
+        "extra_generic_calls": 0,
+        "kind": "interface_rejection",
+        "name": "foreign_completion_rejected",
+        "outcome": "foreign_rejected",
+        "sequence": 42
+      }
+    }
+  ],
+  "public_projection_note": "Raw exception tracebacks and private machine paths remain in the immutable raw evidence archive; this result projection omits them.",
+  "qualified_cases": [
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 4,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 212,
+        "hold_cap": 0,
+        "hold_work_units": 0,
+        "merge_work_units": 0,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 0,
+        "original_budget": 256,
+        "post_reserved_units": 64,
+        "remaining_units": 44,
+        "total_work_units": 212
+      },
+      "action": null,
+      "hold_peak_checked_bits": null,
+      "name": "original_0_B256",
+      "refinement": "skipped_budget",
+      "selected_status": "unresolved"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 4,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 212,
+        "hold_cap": 0,
+        "hold_work_units": 0,
+        "merge_work_units": 0,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 0,
+        "original_budget": 256,
+        "post_reserved_units": 64,
+        "remaining_units": 44,
+        "total_work_units": 212
+      },
+      "action": null,
+      "hold_peak_checked_bits": null,
+      "name": "original_1_B256",
+      "refinement": "skipped_budget",
+      "selected_status": "unresolved"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 4,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 212,
+        "hold_cap": 0,
+        "hold_work_units": 0,
+        "merge_work_units": 0,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 0,
+        "original_budget": 256,
+        "post_reserved_units": 64,
+        "remaining_units": 44,
+        "total_work_units": 212
+      },
+      "action": null,
+      "hold_peak_checked_bits": null,
+      "name": "original_2_B256",
+      "refinement": "skipped_budget",
+      "selected_status": "unresolved"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 4,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 212,
+        "hold_cap": 0,
+        "hold_work_units": 0,
+        "merge_work_units": 0,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 0,
+        "original_budget": 256,
+        "post_reserved_units": 64,
+        "remaining_units": 44,
+        "total_work_units": 212
+      },
+      "action": null,
+      "hold_peak_checked_bits": null,
+      "name": "original_3_B256",
+      "refinement": "skipped_budget",
+      "selected_status": "unresolved"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 6,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 212,
+        "hold_cap": 229,
+        "hold_work_units": 115,
+        "merge_work_units": 18,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 6,
+        "original_budget": 512,
+        "post_reserved_units": 64,
+        "remaining_units": 161,
+        "total_work_units": 351
+      },
+      "action": 0,
+      "hold_peak_checked_bits": 28,
+      "name": "original_0_B512",
+      "refinement": "complete",
+      "selected_status": "exact_action"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 6,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 212,
+        "hold_cap": 229,
+        "hold_work_units": 115,
+        "merge_work_units": 21,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 6,
+        "original_budget": 512,
+        "post_reserved_units": 64,
+        "remaining_units": 158,
+        "total_work_units": 354
+      },
+      "action": null,
+      "hold_peak_checked_bits": 29,
+      "name": "original_1_B512",
+      "refinement": "complete",
+      "selected_status": "unresolved"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 4,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 42,
+        "hold_cap": 143,
+        "hold_work_units": 144,
+        "merge_work_units": 0,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 6,
+        "original_budget": 256,
+        "post_reserved_units": 64,
+        "remaining_units": 64,
+        "total_work_units": 192
+      },
+      "action": null,
+      "hold_peak_checked_bits": 4,
+      "name": "three_tag_work_failure",
+      "refinement": "work_limit",
+      "selected_status": "unresolved"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 4,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 42,
+        "hold_cap": 999887,
+        "hold_work_units": 98,
+        "merge_work_units": 0,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 6,
+        "original_budget": 1000000,
+        "post_reserved_units": 64,
+        "remaining_units": 999854,
+        "total_work_units": 146
+      },
+      "action": null,
+      "hold_peak_checked_bits": 6136,
+      "name": "three_tag_checked_bits_failure",
+      "refinement": "checked_bits_limit",
+      "selected_status": "unresolved"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 4,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 44,
+        "hold_cap": 0,
+        "hold_work_units": 0,
+        "merge_work_units": 0,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 0,
+        "original_budget": 256,
+        "post_reserved_units": 64,
+        "remaining_units": 212,
+        "total_work_units": 44
+      },
+      "action": 0,
+      "hold_peak_checked_bits": null,
+      "name": "already_exact_skip",
+      "refinement": "skipped_already_decided",
+      "selected_status": "exact_action"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 4,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 7,
+        "hold_cap": 0,
+        "hold_work_units": 0,
+        "merge_work_units": 0,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 0,
+        "original_budget": 256,
+        "post_reserved_units": 64,
+        "remaining_units": 249,
+        "total_work_units": 7
+      },
+      "action": 0,
+      "hold_peak_checked_bits": null,
+      "name": "formal_zero_skip",
+      "refinement": "skipped_already_decided",
+      "selected_status": "formal_zero"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 6,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 42,
+        "hold_cap": 399,
+        "hold_work_units": 115,
+        "merge_work_units": 21,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 6,
+        "original_budget": 512,
+        "post_reserved_units": 64,
+        "remaining_units": 328,
+        "total_work_units": 184
+      },
+      "action": 1,
+      "hold_peak_checked_bits": 24,
+      "name": "original_epsilon_preserved",
+      "refinement": "complete",
+      "selected_status": "epsilon_action"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 2,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 212,
+        "hold_cap": 0,
+        "hold_work_units": 0,
+        "merge_work_units": 0,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 0,
+        "original_budget": 512,
+        "post_reserved_units": 64,
+        "remaining_units": 300,
+        "total_work_units": 212
+      },
+      "action": null,
+      "hold_peak_checked_bits": null,
+      "name": "context_fault_is_internal",
+      "refinement": "internal_error",
+      "selected_status": "unresolved"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 2,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 212,
+        "hold_cap": 0,
+        "hold_work_units": 0,
+        "merge_work_units": 0,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 0,
+        "original_budget": 512,
+        "post_reserved_units": 64,
+        "remaining_units": 300,
+        "total_work_units": 212
+      },
+      "action": null,
+      "hold_peak_checked_bits": null,
+      "name": "epsilon_fault_is_internal",
+      "refinement": "internal_error",
+      "selected_status": "unresolved"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 5,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 212,
+        "hold_cap": 229,
+        "hold_work_units": 115,
+        "merge_work_units": 9,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 6,
+        "original_budget": 512,
+        "post_reserved_units": 64,
+        "remaining_units": 170,
+        "total_work_units": 342
+      },
+      "action": null,
+      "hold_peak_checked_bits": 28,
+      "name": "partial_merge_checked_bits",
+      "refinement": "checked_bits_limit",
+      "selected_status": "unresolved"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 5,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 212,
+        "hold_cap": 229,
+        "hold_work_units": 115,
+        "merge_work_units": 1,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 6,
+        "original_budget": 512,
+        "post_reserved_units": 64,
+        "remaining_units": 178,
+        "total_work_units": 334
+      },
+      "action": null,
+      "hold_peak_checked_bits": 28,
+      "name": "merge_internal_is_not_budget",
+      "refinement": "internal_error",
+      "selected_status": "unresolved"
+    },
+    {
+      "accounting": {
+        "admission_host_units_outside_numeric_budget": 5,
+        "budget_respected": true,
+        "failure_trigger_reserved_units": 1,
+        "generic_work_units": 212,
+        "hold_cap": 229,
+        "hold_work_units": 115,
+        "merge_work_units": 65,
+        "orchestration_reserved_units": 6,
+        "orchestration_work_units": 6,
+        "original_budget": 512,
+        "post_reserved_units": 64,
+        "remaining_units": 114,
+        "total_work_units": 398
+      },
+      "action": null,
+      "hold_peak_checked_bits": 28,
+      "name": "merge_failure_trigger_count",
+      "refinement": "work_limit",
+      "selected_status": "unresolved"
+    }
+  ],
+  "raw_records": 58,
+  "read_only_verification": {
+    "checks": 281,
+    "cloud_execution": false,
+    "completed_generic_files": 16,
+    "environment": "HeptaRuntime operator host rog, local CPU",
+    "frozen_inputs": 14,
+    "manifest_files": 50,
+    "native_calls": 0,
+    "new_planner_calls": 0,
+    "original_generic_calls": 18,
+    "original_hold_attempts": 8,
+    "raw_records": 58,
+    "scope": "Read-only retained-data identity and algebra; no scientific rerun",
+    "source_modules_imported": 0,
+    "status": "PASS",
+    "terminal_cases": 20
+  },
+  "resource_route": {
+    "colab_plan": "NO_READY_ACCOUNT / ACCOUNT_OR_REQUEST_BUSY, no allocation or science",
+    "kaggle": "3 accounts HTTP_ERROR; no ready cloud slot",
+    "later_colab": "3 accounts busy",
+    "local_dispatch": "Explicit parent-authorized execution of the same frozen wrapper in a fresh directory",
+    "raw_route_receipt": {
+      "bytes": 10233,
+      "sha256": "bbbd1d0a388fdedd7f9553e5bf85229c3cf5c91c21c4225601362cb1230f86dc"
+    }
+  },
+  "schema": "hepta.hold-residual-budget.results.v1",
+  "scientific_scope": {
+    "T_D_E_reads": 0,
+    "native_calls": 0,
+    "new_planner_calls_during_postrun_verification": 0,
+    "new_reference_oracle_calls": 0,
+    "owner_calls": 0,
+    "training": 0
+  },
+  "status": "PASS_ON_FIXED_20_ROW_ROSTER"
+}

@@ -1,0 +1,40 @@
+{
+  "phase": "client-fix",
+  "command": [
+    "just",
+    "fix",
+    "-p",
+    "codex-app-server-client",
+    "--locked",
+    "--offline",
+    "--lib"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 193.0528988330625,
+  "child_user_seconds": 246.247343,
+  "child_system_seconds": 27.173882000000003,
+  "source_after": {
+    "codex-rs/hepta-infer-worker-host/src/native_app_server.rs": "1718b312cae231d5551b851fbff7a660ce25d3b03d481aeb3de7c64b5184f5bc",
+    "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs": "8bf2f28b600d5e7e2d5eb36f7e4e3e9fdc5a10e71cab2e496e2240a214340b92",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs": "1c1cb19a90c0f7c0595dbfd77d02377160a3c08ed2907b6904010c404eda6731",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs": "625ebc7c3362b83134c2ab126e8f25de771751661cd32952999a6a4618a7cb47",
+    "codex-rs/hepta-infer-worker-host/src/native_final_answer.rs": "d883d3aaf0780626f536a4a4b8ac7ad12dea7a50a70006536c5944a1d18e237c",
+    "codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs": "09de4b7198bbe36a3cb5c2e9103d93126c9136c979234cbd4e7ab5b53cf46b8b",
+    "codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs": "8d8d22401dd842d4774c2c99d5089c92206ed2a6db16960ef4f72334592b2392",
+    "codex-rs/app-server-client/src/remote.rs": "58ddd9dea38bd47c30e5f261d797976926cf389b9079531fab7917561ca3a2b4",
+    "codex-rs/app-server-client/src/lib.rs": "e70096efd3db170f8da98773ff6840405b696fb394042bebeeaf7becd28d6ada",
+    "codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs": "055f50d8c9c58e343734bbfecfb4d84c93f3c1a38e84e0d33a67cb2255ce2bb2"
+  },
+  "git_status": " M codex-rs/app-server-client/src/lib.rs\u0000 M codex-rs/app-server-client/src/remote.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs\u0000 M codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs\u0000?? codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer.rs\u0000?? codex-rs/hepta-infer-worker-host/src/native_final_answer_tests.rs\u0000?? codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs\u0000",
+  "unexpected_source_paths": [],
+  "logs": {
+    "client-fix.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "client-fix.stderr.log": {
+      "bytes": 48293,
+      "sha256": "6ad31891f871c10dce4fe9f16dbffd44c112a0d96bd373c30a2503e892c93964"
+    }
+  }
+}

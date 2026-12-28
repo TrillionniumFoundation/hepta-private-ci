@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.derived-parent-cold-cli.qualification.v1",
+  "status": "actual_separate_process_parent_recovery_after_original_expiry_passed",
+  "base_remote": "d2e533911721428ff6ea361841da10ce13eabf38",
+  "source": {
+    "local_base": "20d8df2ca41a93f393af9b0468fc0ed6f4e38f6d",
+    "tested_codex_rs_tree": "2c6d68ebe0a4077d235b46bacbb1c9595fd45dac",
+    "tested_projection_tree": "5e84af23047eeee216cd9e15e6833e15df0abc83",
+    "formatted_codex_rs_tree": "9b61b6db475b72ace9a5e157ee1731137d5822c6",
+    "formatted_projection_tree": "ee62bc3f4534f0e50d6a3da3136802cbf711e91b",
+    "tests_after_style": false,
+    "full_upstream_repository_test": false
+  },
+  "runs": [
+    {
+      "directory": "parent-use-cold-attempt-01",
+      "phase": "compile_failed",
+      "reason": "shared ACK helper initially private to sibling module; corrected to pub(super) only",
+      "tests_run": 0,
+      "native_observations": 0,
+      "authorized_fits": 0,
+      "publications": 0
+    },
+    {
+      "directory": "parent-use-cold-attempt-02",
+      "phase": "passed",
+      "nextest_run_id": "b417be5a-603f-4dca-bc66-9f7cfd8459b9",
+      "tests_run": 1,
+      "tests_passed": 1,
+      "skipped": 0,
+      "nextest_elapsed_seconds": 53.582,
+      "individual_test_seconds": 53.581,
+      "whole_command_ns": 72418532417,
+      "native_observations": 6,
+      "authorized_fits": 1,
+      "publications": 2
+    }
+  ],
+  "binaries": {
+    "tested_operator_sha256": "4b7ab51b2096ab7ca3327675da63e479fddb26b90264e4436f48d6d306876d8c",
+    "existing_native_codex_driver_sha256": "9212a7aed168dcf097314f1782c1f6a71605361290c5c1009dd211d2e88a8b91",
+    "driver_rebuilt_for_stage7": false
+  },
+  "observed": {
+    "new_source_window_seconds": 30,
+    "default_source_window_seconds": 300,
+    "allowed_new_source_window_seconds": [
+      15,
+      300
+    ],
+    "window_301_refused_before_provider": true,
+    "original_memory_and_replay_expired": true,
+    "expiry_ms": 1796621264000,
+    "observed_expiry_ms": 1796621264032,
+    "parent_use_issued_before_original_expiry": true,
+    "parent_use_lifetime_ms": 120000,
+    "full_process_cold_successes_after_expiry": 4,
+    "full_process_cold_without_writer_key": true,
+    "producer_and_issuer_processes_exited_before_cold_read": true,
+    "old_published_value_retained_by_test_or_cold_process": false,
+    "old_replay_actual_error": "cognitive scope denied: shared use unavailable",
+    "forged_origin_even_with_recomputed_outer_pin_actual_error": "current-cut Memory authority rejected: BindingMismatch",
+    "missing_lease_actual_error": "current-cut Memory authority rejected: LeaseNotFound",
+    "missing_ack_actual_error": "dense CellHead publication binding: original publication has no durable acknowledgement",
+    "missing_memory_and_artifact_floor_refused_without_initialization": true,
+    "wrong_work_and_current_refused": true,
+    "actual_ancestor_withdrawal_independent_clean_lineage": true,
+    "ancestor_actual_error": "Artifact manifest: WithdrawnDataset",
+    "original_journal_and_witness_unchanged": true,
+    "source_registry_unchanged_during_cold_reads": true,
+    "original_shared_experience_use_reconstructed": false,
+    "cold_publication_requests": 0
+  },
+  "cold_time_ns_through_boundary_receipts": {
+    "cold_first": 1943420708,
+    "cold_second": 2235629750,
+    "cold_without_key": 2686336500,
+    "cold_after_refusals": 2976224625
+  },
+  "limits": {
+    "same_authenticated_agent_only": true,
+    "synthetic_authored_native_choices": true,
+    "external_provider_calls": 0,
+    "real_user_traces": 0,
+    "new_model_update_after_expiry": false,
+    "new_candidate_trained_after_expiry": false,
+    "artifact_manifest_or_writer_renewal": false,
+    "memory_recovery_owner_renewal": false,
+    "host_clock_renewal": false,
+    "globally_single_use_parent_lease": false,
+    "independent_source_revocation_test_in_this_stage": false,
+    "runtime_adoption": false,
+    "evaluation_purpose": false,
+    "independent_usefulness": false,
+    "proof_of_useful_work": false,
+    "settlement": false,
+    "whole_host_rollback_protection": false
+  },
+  "gates": {
+    "targeted_just_test": "passed",
+    "just_fix": "passed_with_complete_warnings",
+    "just_fmt": "passed",
+    "strict_clippy": false,
+    "bazel_lock_update": "passed_original_just_recipe",
+    "bazel_full_build_or_test": false
+  },
+  "bazel": {
+    "invocation_id": "52e39398-25df-4af6-965c-61768693dd71",
+    "original_command": [
+      "/opt/homebrew/bin/just",
+      "bazel-lock-update"
+    ],
+    "actual_command": "bazel mod deps --lockfile_mode=update",
+    "returncode": 0,
+    "elapsed_ns": 128928837541,
+    "llvm_bytes": 171128113,
+    "llvm_sha256": "0a120cd02aa4319887b938ed98f34907563e9b4bcdd4a2aed23a1a05dd5a8157",
+    "standard_http_ranges": 8,
+    "whole_original_hash_verified": true,
+    "normal_bazel_cache_fetch": true,
+    "manual_cache_entries_created": false,
+    "original_hash_or_pin_changed": false,
+    "module_lock_changed": false,
+    "cargo_dependency_inputs_unchanged_from_stage6": true,
+    "direct_dependency_version_warnings_retained": [
+      "platforms 1.0.0 requested / 1.1.0 resolved",
+      "rules_cc 0.2.18 requested / 0.2.20 resolved"
+    ]
+  },
+  "style": {
+    "fix_elapsed_ns": 43701709000,
+    "fmt_elapsed_ns": 325447708,
+    "selected_integration_test_warnings": 41,
+    "unrelated_legacy_fixes_restored": [
+      "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+      "codex-rs/hepta-agentd/src/cognitive_context.rs"
+    ],
+    "tests_rerun_after_style": false
+  }
+}

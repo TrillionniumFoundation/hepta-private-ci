@@ -38,13 +38,19 @@ struct ActiveAgents {
 struct RegisteredAgent {
     path: String,
     evicted_environments: Option<Vec<TurnEnvironmentSelection>>,
+    owner: AgentRegistration,
 }
+
+/// Identity of one metadata registration, independent of its reusable thread ID.
+#[derive(Clone)]
+pub(crate) struct AgentRegistration(Arc<()>);
 
 impl RegisteredAgent {
     fn new(path: String) -> Self {
         Self {
             path,
             evicted_environments: None,
+            owner: AgentRegistration(Arc::new(())),
         }
     }
 }
@@ -121,21 +127,59 @@ impl AgentRegistry {
     }
 
     pub(crate) fn release_spawned_thread(&self, thread_id: ThreadId) {
-        let removed_counted_agent = {
+        self.release_registration(thread_id, /*expected*/ None);
+    }
+
+    pub(crate) fn registration_for_thread(&self, thread_id: ThreadId) -> Option<AgentRegistration> {
+        self.active_agents
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .thread_paths
+            .get(&thread_id)
+            .map(|agent| agent.owner.clone())
+    }
+
+    pub(crate) fn release_spawned_thread_if_current(
+        &self,
+        thread_id: ThreadId,
+        expected: &AgentRegistration,
+    ) -> bool {
+        self.release_registration(thread_id, Some(expected))
+    }
+
+    fn release_registration(
+        &self,
+        thread_id: ThreadId,
+        expected: Option<&AgentRegistration>,
+    ) -> bool {
+        let (removed, removed_counted_agent) = {
             let mut active_agents = self
                 .active_agents
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner);
-            active_agents
+            if expected.is_some_and(|expected| {
+                !active_agents
+                    .thread_paths
+                    .get(&thread_id)
+                    .is_some_and(|agent| Arc::ptr_eq(&agent.owner.0, &expected.0))
+            }) {
+                return false;
+            }
+            let metadata = active_agents
                 .thread_paths
                 .remove(&thread_id)
-                .and_then(|agent| active_agents.agent_tree.remove(agent.path.as_str()))
-                .as_ref()
-                .is_some_and(AgentMetadata::counts_against_spawn_budget)
+                .and_then(|agent| active_agents.agent_tree.remove(agent.path.as_str()));
+            (
+                metadata.is_some(),
+                metadata
+                    .as_ref()
+                    .is_some_and(AgentMetadata::counts_against_spawn_budget),
+            )
         };
         if removed_counted_agent {
             self.total_count.fetch_sub(1, Ordering::AcqRel);
         }
+        removed
     }
 
     pub(crate) fn register_root_thread(&self, thread_id: ThreadId) {

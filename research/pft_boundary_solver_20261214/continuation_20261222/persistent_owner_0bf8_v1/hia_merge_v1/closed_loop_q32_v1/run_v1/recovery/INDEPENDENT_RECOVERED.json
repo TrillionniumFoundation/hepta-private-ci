@@ -1,0 +1,1622 @@
+{
+  "all_gates_passed": true,
+  "cost_summary": {
+    "ffi_cpu_ns_sum": 1266673,
+    "ffi_wall_ns_max": 20218,
+    "ffi_wall_ns_median": 712.0,
+    "ffi_wall_ns_sum": 1716810,
+    "independent_verifier_cpu_through_checks": 0.399505133,
+    "independent_verifier_wall_through_checks": 0.4108658339828253,
+    "native_loop_controller_cpu": 0.018689231,
+    "native_loop_full_wall": 0.10358327091671526,
+    "no_speedup_claim": true,
+    "owner_compute_cpu_sum_nested": 0.002730343000000024,
+    "owner_compute_wall_sum_nested": 0.0027344468981027603,
+    "owner_reaped_child_cpu": 0.132069,
+    "request_bytes_reconstructed": 59930,
+    "response_bytes_reconstructed": 69177
+  },
+  "counts": {
+    "model_backward_calls": 0,
+    "model_forward_calls": 0,
+    "native_bigint_mismatches": 0,
+    "native_calls_observed": 2304,
+    "owner_gradient_responses": 48,
+    "quantization_mismatches": 0,
+    "torch_module_calls": 0
+  },
+  "curvature": {
+    "anchor_mass_gradient_defect_norm_upper": {
+      "approximate_float": 1.7970651008947236e-17,
+      "denominator": "730750818665451459101842416358141509827966271488",
+      "numerator": "13132067936739314040903750058649"
+    },
+    "exact_stored_field_hessian_upper": {
+      "approximate_float": 1.625,
+      "denominator": "44601490397061246283071436545296723011960832",
+      "numerator": "72477421895224525372553918035187806810581837"
+    },
+    "exact_stored_literal_kl_hessian_upper": {
+      "approximate_float": 1.625,
+      "denominator": "6277101735386680763835789423207666416102355444464034512896",
+      "numerator": "10200290320003356248884206800697068662653151212217492984123"
+    },
+    "maximum_anchor_mass_deviation_from_one": {
+      "approximate_float": 2.636779683484747e-16,
+      "denominator": "72057594037927936",
+      "numerator": "19"
+    },
+    "mu": 1,
+    "q_contracting_curvature_condition": true,
+    "q_curvature_condition": "alpha*upper <= 1+q; alpha*mu=1-q",
+    "registered_nominal_L": "13/8",
+    "registered_step": "8/13",
+    "scope": "Original p-target field and literal saved KL are distinguished. The known target-mass derivative defect is bounded; ordinary matrix/exp/gradient errors are not interval-certified."
+  },
+  "final_envelope": {
+    "approximate_float": 2.5058573165298176e-09,
+    "denominator": "413510650462389483228192627846335716506801035200692224",
+    "numerator": "1036198688924182696189582740011916845265063097"
+  },
+  "freeze_commit": "09d01ad6464d1ea65aadff68b95440113851c487",
+  "gates": {
+    "all_input_source_and_raw_file_identities": true,
+    "all_paired_observed_q_envelopes": true,
+    "all_same_input_local_defects_le_5_over_Q": true,
+    "complete_24_round_native_feedback_and_independent_f64": true,
+    "exact_owner_calls_process_counts_and_ipc_bytes": true,
+    "exact_ties_even_quantization_mismatches_zero": true,
+    "fresh_f64_terminal_residual_le_1e_6": true,
+    "fresh_native_terminal_residual_le_1e_6": true,
+    "host_gradient_discrepancy_within_registered_tolerance": true,
+    "host_loss_discrepancy_within_registered_tolerance": true,
+    "model_forward_backward_torch_module_calls_zero": true,
+    "native_bigint_mismatches_zero": true,
+    "native_vs_independent_f64_within_1e_7": true,
+    "no_sentinel_and_all_integer_state_guards": true,
+    "stored_feature_q_curvature_condition": true
+  },
+  "gradient_implementation_discrepancy": {
+    "epsilon_true_math_gradient": null,
+    "interpretation": "Finite observed NumPy/scalar disagreement; not a bound on either implementation's error against the mathematical gradient.",
+    "loss_max_abs": 2.220446049250313e-16,
+    "max_abs": 2.0816681711721685e-17,
+    "rounds": [
+      {
+        "numpy_vs_scalar_max_abs": 1.3877787807814457e-17,
+        "round": 0,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 2.0816681711721685e-17,
+        "round": 1,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 2.0816681711721685e-17,
+        "round": 2,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.3877787807814457e-17,
+        "round": 3,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.734723475976807e-17,
+        "round": 4,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.734723475976807e-17,
+        "round": 5,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.0408340855860843e-17,
+        "round": 6,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.0408340855860843e-17,
+        "round": 7,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.734723475976807e-17,
+        "round": 8,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.734723475976807e-17,
+        "round": 9,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.3877787807814457e-17,
+        "round": 10,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 2.0816681711721685e-17,
+        "round": 11,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.734723475976807e-17,
+        "round": 12,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.0408340855860843e-17,
+        "round": 13,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.0408340855860843e-17,
+        "round": 14,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.0408340855860843e-17,
+        "round": 15,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 2.0816681711721685e-17,
+        "round": 16,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.734723475976807e-17,
+        "round": 17,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.3877787807814457e-17,
+        "round": 18,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.734723475976807e-17,
+        "round": 19,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.0408340855860843e-17,
+        "round": 20,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.0408340855860843e-17,
+        "round": 21,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.0408340855860843e-17,
+        "round": 22,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      },
+      {
+        "numpy_vs_scalar_max_abs": 1.0408340855860843e-17,
+        "round": 23,
+        "scope": "Observed implementation discrepancy, not true-gradient error bound."
+      }
+    ]
+  },
+  "limits": [
+    "Rational norm brackets certify algebra on saved gradient outputs, not exp/BLAS accuracy.",
+    "Observed mapping excess does not prove universal ideal-gradient contraction or future behavior.",
+    "Recorded process/FFI observations are consistency checked, not independent hardware attestation.",
+    "Full wrapper, supervisor and external control-plane/transfer receipts must be combined without double counting."
+  ],
+  "maximum_native_vs_historical_saved_f64_parameter_error_diagnostic": 4.5776465257274523e-10,
+  "maximum_native_vs_independent_f64_parameter_error": {
+    "approximate_float": 4.5776465257274523e-10,
+    "denominator": "144115188075855872",
+    "numerator": "65970839"
+  },
+  "native_artifact_sha256": "5611dcb92cebacab7574e122756b3d0a0486e1f64e1a1cdd2a366c86888321bf",
+  "observed_q_recurrence": [
+    {
+      "envelope": {
+        "approximate_float": 1.4598959632626196e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "115664874631289310809"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 6.51090815419487e-18,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "128961822339"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 2.913265998464128e-10,
+        "denominator": "59951918239556042752",
+        "numerator": "17465588495"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.4598959318389815e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "115664872141652201765"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.4598959350651253e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "115664872397253636187"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 2.4912729982001494e-17,
+        "denominator": "9903520314283042199192993792",
+        "numerator": "246723727461"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 2.4912729982001494e-17,
+        "denominator": "9903520314283042199192993792",
+        "numerator": "246723727461"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": false,
+      "previous_error_lower": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "previous_error_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 0,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 1.8955936907122283e-09,
+        "denominator": "1029966112685436388716071354368",
+        "numerator": "1952397264853913331589"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 8.94144836018955e-18,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "354207261897"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.468718868161106e-10,
+        "denominator": "29975959119778021376",
+        "numerator": "10397817499"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.3340952343620801e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "52848957018772229547"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.7205904121721305e-09,
+        "denominator": "9903520314283042199192993792",
+        "numerator": "17039902099507326805"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 5.50716014578715e-10,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "21816108951125200749"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.4598959350651253e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "57832436198626818093"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.4598959350651253e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "115664872397253636187"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 1,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.1217773559691157e-09,
+        "denominator": "418423733278458532915903987712",
+        "numerator": "887802002470294304265"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.268559317582543e-18,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "287937299429"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.1959004526661305e-10,
+        "denominator": "7493989779944505344",
+        "numerator": "2395004533"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.3927028522727764e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "110341287913947005157"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.8421797766851122e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "145952518727699256773"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 6.491012571936024e-10,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "25713549946574013887"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.7205904121721305e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "136319216796058614439"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.7205904121721305e-09,
+        "denominator": "9903520314283042199192993792",
+        "numerator": "17039902099507326805"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 2,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.010881797255089e-09,
+        "denominator": "87032136521919374846508029444096",
+        "numerator": "175011339108147496251717"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.309335065037475e-18,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "144776296601"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 2.9639758536159205e-10,
+        "denominator": "14987979559889010688",
+        "numerator": "4442400951"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.1948135761114785e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "47331442091204781359"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.7518722808390756e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "138797621770553218439"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 6.937911973197346e-10,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "13741950433053493203"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.8421797766851122e-09,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "36488129681924814193"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.8421797766851122e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "145952518727699256773"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 3,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.0503894166301695e-09,
+        "denominator": "2262835549569903746009208765546496",
+        "numerator": "4639694062412643936351885"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 6.926823288009405e-18,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "274399740585"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.0562647818515715e-10,
+        "denominator": "936748722493063168",
+        "numerator": "286295213"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.2769733338360043e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "101172250819540877145"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.7843477438215316e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "70685296514726607225"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 6.600205533094773e-10,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "52292215660357938699"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.7518722808390756e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "69398810885276609219"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.7518722808390756e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "138797621770553218439"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 4,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.1797147680750536e-09,
+        "denominator": "14708431072204374349059856976052224",
+        "numerator": "32060184423297866915291351"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.09947351634882e-18,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "562478241519"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.25455879660682e-10,
+        "denominator": "1873497444986126336",
+        "numerator": "609740759"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.3911034468870532e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "55107284982060367985"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.9367261040137134e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "153443250514416504291"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 6.72850165754485e-10,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "53308682280146036425"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.7843477438215316e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "141370593029453214449"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.7843477438215316e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "70685296514726607225"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 5,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.112648940409279e-09,
+        "denominator": "191209603938656866537778140688678912",
+        "numerator": "403958767157081351448709599"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.83609286828056e-18,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "620839239245"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.2872224707227215e-10,
+        "denominator": "936748722493063168",
+        "numerator": "307930145"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.2742970986981657e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "100960217627113814987"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.813195049740263e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "143656112070881160001"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 7.302416156501238e-10,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "57855701399406959487"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.9367261040137134e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "76721625257208252145"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.9367261040137134e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "153443250514416504291"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 6,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.177031488580626e-09,
+        "denominator": "4971449702405078529982231657905651712",
+        "numerator": "10823002546030638412279134715"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 8.246517578952672e-18,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "326678217461"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 2.69691451996478e-10,
+        "denominator": "7493989779944505344",
+        "numerator": "2021064985"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.3644741955613088e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "108104783312451472503"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.8874771675675685e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "74770673887003335285"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 6.832899479323731e-10,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "54135807039149276695"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.813195049740263e-09,
+        "denominator": "1237940039285380274899124224",
+        "numerator": "2244626751107518125"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.813195049740263e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "143656112070881160001"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 7,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.2286957360005714e-09,
+        "denominator": "32314423065633010444884505776386736128",
+        "numerator": "72019016897694797166818157791"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.998602491518155e-18,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "633714578085"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.0239376867908957e-10,
+        "denominator": "1873497444986126336",
+        "numerator": "566533953"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.391375924701728e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "55118078940351660841"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.9228015645973887e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "152340034842603642211"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 7.110341536548084e-10,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "56333929478955559319"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.8874771675675685e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "149541347774006670569"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.8874771675675685e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "74770673887003335285"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 8,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.1392287998624894e-09,
+        "denominator": "840174999706458271566997150186055139328",
+        "numerator": "1797326556296514010185556126955"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.59977730610115e-18,
+        "denominator": "9903520314283042199192993792",
+        "numerator": "75264548935"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 2.7319139401937653e-10,
+        "denominator": "29975959119778021376",
+        "numerator": "8189174059"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.2820381245701846e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "101573524882929251185"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.8300041324191744e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "144987864805081668785"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 7.246589377515009e-10,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "14353349021897519101"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.9228015645973887e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "76170017421301821105"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.9228015645973887e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "152340034842603642211"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 9,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.2293351355776153e-09,
+        "denominator": "5461137498091978765185481476209358405632",
+        "numerator": "12174705704716879412667452028967"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 6.8766819986505264e-18,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "136206719737"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 2.84921306366635e-10,
+        "denominator": "3746994889972252672",
+        "numerator": "1067598679"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.406554821061514e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "111438753948283641243"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.953846748585787e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "77399843862460859921"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 6.896496821283689e-10,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "54639677093577155515"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.8300041324191744e-09,
+        "denominator": "4951760157141521099596496896",
+        "numerator": "9061741550317604299"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.8300041324191744e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "144987864805081668785"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 10,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.23114348739775e-09,
+        "denominator": "141989574950391447894822518381443318546432",
+        "numerator": "316799115428940576757064736512875"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.576986941138756e-18,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "600310752741"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 2.954628518343665e-10,
+        "denominator": "936748722493063168",
+        "numerator": "276774449"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.373706889213988e-09,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "27209068166402588931"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.9490459869689163e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "77209666101674016543"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 7.371261463138054e-10,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "58401150113663563511"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.953846748585787e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "154799687724921719841"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.953846748585787e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "77399843862460859921"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 11,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.157752908569874e-09,
+        "denominator": "461466118588772205658173184739690785275904",
+        "numerator": "995729859591373682813612799552455"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.157826023339849e-18,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "283550701713"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.0510815455327883e-10,
+        "denominator": "468374361246531584",
+        "numerator": "142904837"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.299620790874452e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "102966567226317826419"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.8773505517577167e-09,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "37184758652726054127"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 7.358089112349789e-10,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "58296787998768808543"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.9490459869689163e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "154419332203348033085"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.9490459869689163e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "77209666101674016543"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 12,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.2272535439678834e-09,
+        "denominator": "2999529770827019336778125700807990104293376",
+        "numerator": "6680713312311651775294964742993133"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.669883131211003e-18,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "607670747185"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.0850675099494473e-10,
+        "denominator": "7493989779944505344",
+        "numerator": "2311946439"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.3973485714634332e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "110709359708980003803"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.9707494665615686e-09,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "39034714752909924583"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 7.084889401262537e-10,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "56132276887881729759"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.8773505517577167e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "148739034610904216507"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.8773505517577167e-09,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "37184758652726054127"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 13,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.0569208635576104e-09,
+        "denominator": "77987774041502502756231268221007742711627776",
+        "numerator": "160414679528383114998961500568828303"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.048965584080676e-18,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "558476590853"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.1377513301298e-10,
+        "denominator": "936748722493063168",
+        "numerator": "293928455"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.2002848780594588e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "95096365382308759375"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.80102633794612e-09,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "35673001848816388181"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 7.438347240210692e-10,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "14733164599623558567"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.9707494665615686e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "156138859011639698331"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.9707494665615686e-09,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "39034714752909924583"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 14,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.070145510897505e-09,
+        "denominator": "4055364250158130143324025947492402621004644352",
+        "numerator": "8395194097519080450305883724418113251"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 6.993844121883269e-18,
+        "denominator": "1237940039285380274899124224",
+        "numerator": "8657959667"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.1689680153494765e-10,
+        "denominator": "468374361246531584",
+        "numerator": "148426337"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.2790220948430418e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "101334570389559324875"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.8132529197850709e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "71830348504097956405"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 6.794206612282466e-10,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "13457312640835114111"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.80102633794612e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "142692007395265552723"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.80102633794612e-09,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "35673001848816388181"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 15,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.045334075792813e-09,
+        "denominator": "52719735252055691863212337317401234073060376576",
+        "numerator": "107829470977805108645010921572671548375"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.065693785466911e-18,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "559801935511"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.0803810675761217e-10,
+        "denominator": "59951918239556042752",
+        "numerator": "18467475391"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.2491242568434634e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "98965819621703577809"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.81428176510793e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "143742210532637449901"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 6.8311770777847e-10,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "54122160768244357839"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.8132529197850709e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "143660697008195912809"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.8132529197850709e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "71830348504097956405"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 16,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.158141109255681e-09,
+        "denominator": "685356558276723994221760385126216042949784895488",
+        "numerator": "1479096162914984780569788472378664838561"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 6.478542565588188e-18,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "256641511621"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.0194635360401523e-10,
+        "denominator": "936748722493063168",
+        "numerator": "282847861"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.3714741505491333e-09,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "27164844220954841575"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.954423849521572e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "77422705185824600081"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 6.841430235698677e-10,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "27101697327196827197"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.81428176510793e-09,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "35935552633159362475"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.81428176510793e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "143742210532637449901"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 17,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.166219803091402e-09,
+        "denominator": "4454817628798705962441442503320404279173601820672",
+        "numerator": "9650114166664439547728600116902137541107"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.748666408670912e-18,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "613912601495"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 3.13663323946701e-10,
+        "denominator": "468374361246531584",
+        "numerator": "146911859"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.3361655225520892e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "52930969583356926913"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 1.9848722071563885e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "157257777798632888713"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 7.370786774202962e-10,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "29198694620227124165"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.954423849521572e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "154845410371649200161"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.954423849521572e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "77422705185824600081"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 18,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.2578404972473223e-09,
+        "denominator": "57912629174383177511738752543165255629256823668736",
+        "numerator": "130757479451989086984120813611007743477413"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 5.8044269496368e-18,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "114968520417"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 2.5785900471488365e-10,
+        "denominator": "3746994889972252672",
+        "numerator": "966196373"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.4246790287154329e-09,
+        "denominator": "9903520314283042199192993792",
+        "numerator": "14109337702216322595"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 2.1223772796598838e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "84076026014737757459"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 7.483635455432585e-10,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "29645734303026170687"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 1.9848722071563885e-09,
+        "denominator": "9903520314283042199192993792",
+        "numerator": "19657222224829111089"
+      },
+      "previous_error_upper": {
+        "approximate_float": 1.9848722071563885e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "157257777798632888713"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 19,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.4138808617594124e-09,
+        "denominator": "376432089633490653826301891530574161590169353846784",
+        "numerator": "908662216918386847702117501035664850189693"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.47701481594181e-18,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "592390144959"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 2.576601699094256e-10,
+        "denominator": "936748722493063168",
+        "numerator": "241362835"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.5454806630334276e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "122445593133465410083"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 2.3381283212288786e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "185245610613525645053"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 8.001295154736338e-10,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "31696395642202321047"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 2.1223772796598838e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "168152052029475514917"
+      },
+      "previous_error_upper": {
+        "approximate_float": 2.1223772796598838e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "84076026014737757459"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 20,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.473896385898287e-09,
+        "denominator": "19574468660941513998967698359589856402688806400032768",
+        "numerator": "48425207276182488985499115056625076760568849"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 6.803546587022663e-18,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "269516247335"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 2.576601699094256e-10,
+        "denominator": "936748722493063168",
+        "numerator": "241362835"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.5454806630334276e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "122445593133465410083"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 2.425613007350005e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "192176861543039649091"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 8.811350840805667e-10,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "69810713638555108483"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 2.3381283212288786e-09,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "46311402653381411263"
+      },
+      "previous_error_upper": {
+        "approximate_float": 2.3381283212288786e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "185245610613525645053"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 21,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.4969792794982367e-09,
+        "denominator": "63617023148059920496645019668667033308738620800106496",
+        "numerator": "158850388624065313149119404764736604213696937"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 6.503929578213123e-18,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "128823597401"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 2.576601699094256e-10,
+        "denominator": "936748722493063168",
+        "numerator": "241362835"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.5454806630334276e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "122445593133465410083"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 2.4592952586375524e-09,
+        "denominator": "9903520314283042199192993792",
+        "numerator": "24355680552736967829"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 9.139930067057822e-10,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "72413986472186805945"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 2.425613007350005e-09,
+        "denominator": "39614081257132168796771975168",
+        "numerator": "96088430771519824545"
+      },
+      "previous_error_upper": {
+        "approximate_float": 2.425613007350005e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "192176861543039649091"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 22,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    },
+    {
+      "envelope": {
+        "approximate_float": 2.5058573165298176e-09,
+        "denominator": "413510650462389483228192627846335716506801035200692224",
+        "numerator": "1036198688924182696189582740011916845265063097"
+      },
+      "f64_arithmetic_local_defect_norm_upper": {
+        "approximate_float": 7.535529611677043e-18,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "597026164705"
+      },
+      "native_local_defect_maximum": {
+        "approximate_float": 2.576601699094256e-10,
+        "denominator": "936748722493063168",
+        "numerator": "241362835"
+      },
+      "native_local_defect_norm_upper": {
+        "approximate_float": 1.5454806630334276e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "122445593133465410083"
+      },
+      "native_same_input_defect_le_5_over_q": true,
+      "next_error_le_envelope_exact_squared_test": true,
+      "next_error_norm_upper": {
+        "approximate_float": 2.4720701522055065e-09,
+        "denominator": "19807040628566084398385987584",
+        "numerator": "48964393941400014577"
+      },
+      "observed_mapping_excess_upper": {
+        "approximate_float": 0.0,
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "observed_mapping_norm_upper": {
+        "approximate_float": 9.266451601136925e-10,
+        "denominator": "4951760157141521099596496896",
+        "numerator": "4588524583659007839"
+      },
+      "paired_observed_map_is_q_contracting_exact_squared_test": true,
+      "previous_error_lower": {
+        "approximate_float": 2.4592952586375524e-09,
+        "denominator": "79228162514264337593543950336",
+        "numerator": "194845444421895742631"
+      },
+      "previous_error_upper": {
+        "approximate_float": 2.4592952586375524e-09,
+        "denominator": "9903520314283042199192993792",
+        "numerator": "24355680552736967829"
+      },
+      "q": {
+        "approximate_float": 0.38461538461538464,
+        "denominator": "13",
+        "numerator": "5"
+      },
+      "round": 23,
+      "scope": "Exact rational algebra on observed binary64 gradients; no certified real-gradient error bound."
+    }
+  ],
+  "protocol_sha256": "8cafcd70ceb7380bc608d8ff58244d785aef233b344b0ab61d907de8d8d369e8",
+  "raw_manifest_sha256": "ca3d794ec471f22c27954580964bdf3b36d2419b11f47c99b2d6c6dc793e278e",
+  "schema": "pft.hia.closed-loop-q32.independent.v1",
+  "scope": "Finite real feedback execution of a previously emitted HIA integer kernel. Gradients are host F64, two owner processes are on one host, and the scalar reference is not a matched performance baseline.",
+  "terminal": {
+    "independent_f64": {
+      "fresh_full_gradient_norm": 1.0592538939853122e-11,
+      "objective": 1.9974742020073657,
+      "scope": "Fresh ordinary-F64 legacy p-target field norm/gap. If stored anchor mass differs from one, this is not the exact derivative of the literal saved KL. A true-gradient bound additionally requires the recorded mass defect and still-unknown exp/BLAS errors.",
+      "stationarity_gap_diagnostic": 5.610094059615234e-23
+    },
+    "native_q32": {
+      "fresh_full_gradient_norm": 2.5114060801908587e-09,
+      "objective": 1.997474202007366,
+      "scope": "Fresh ordinary-F64 legacy p-target field norm/gap. If stored anchor mass differs from one, this is not the exact derivative of the literal saved KL. A true-gradient bound additionally requires the recorded mass defect and still-unknown exp/BLAS errors.",
+      "stationarity_gap_diagnostic": 3.153580249809807e-18
+    }
+  },
+  "verification_computation": {
+    "bigint_checks": 2304,
+    "exact_quantization_checks": 4608,
+    "independent_f64_gradient_calls": 24,
+    "independent_f64_rows": 9216,
+    "independent_owner_gradient_calls": 48,
+    "independent_owner_rows": 9216,
+    "model_backward_calls": 0,
+    "model_forward_calls": 0,
+    "native_execution_calls": 0,
+    "terminal_gradient_calls": 2,
+    "terminal_gradient_rows": 768,
+    "torch_module_calls": 0
+  }
+}

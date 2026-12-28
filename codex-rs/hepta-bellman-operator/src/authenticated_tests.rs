@@ -52,13 +52,13 @@ fn verifier(evaluator_controller: &str) -> LearningEvidenceVerifierV1 {
             trusted_signer(
                 "generator",
                 "generator-controller",
-                1,
+                /*seed*/ 1,
                 LearningEvidenceRoleV1::Generator,
             ),
             trusted_signer(
                 "evaluator",
                 evaluator_controller,
-                2,
+                /*seed*/ 2,
                 LearningEvidenceRoleV1::Evaluator,
             ),
         ],
@@ -98,14 +98,14 @@ fn evidence(verifier: &LearningEvidenceVerifierV1, payload: &[u8]) -> SignedOper
             verifier,
             "generator",
             LearningEvidenceRoleV1::Generator,
-            1,
+            /*seed*/ 1,
             payload,
         ),
         evaluator: sign(
             verifier,
             "evaluator",
             LearningEvidenceRoleV1::Evaluator,
-            2,
+            /*seed*/ 2,
             payload,
         ),
     }
@@ -144,12 +144,12 @@ fn regularity() -> OperatorRegularityAssessmentV1 {
         error_components: vec![
             OperatorErrorComponentV1 {
                 component_id: id("model"),
-                normalized_error: FixedQ32::from_raw(10),
+                normalized_error: FixedQ32::from_raw(/*raw*/ 10),
                 evidence_digest: digest("model-error"),
             },
             OperatorErrorComponentV1 {
                 component_id: id("sensor"),
-                normalized_error: FixedQ32::from_raw(10),
+                normalized_error: FixedQ32::from_raw(/*raw*/ 10),
                 evidence_digest: digest("sensor-error"),
             },
         ],
@@ -163,11 +163,15 @@ fn regularity() -> OperatorRegularityAssessmentV1 {
 fn op_02_signed_applicability_requires_authenticated_independent_evaluator() {
     let auth_verifier = verifier("evaluator-controller");
     let certificate = applicability();
-    let digest = validate_applicability_certificate(&certificate, 50).expect("structural");
+    let digest = validate_applicability_certificate(&certificate, /*now*/ 50).expect("structural");
     let signed = evidence(&auth_verifier, digest.as_array());
-    let admitted =
-        validate_applicability_with_signed_evidence_v2(&certificate, &signed, &auth_verifier, 50)
-            .expect("authenticated applicability");
+    let admitted = validate_applicability_with_signed_evidence_v2(
+        &certificate,
+        &signed,
+        &auth_verifier,
+        /*now*/ 50,
+    )
+    .expect("authenticated applicability");
     assert_eq!(admitted.certificate_digest, digest);
     assert!(!admitted.authority.grants_any());
 
@@ -178,7 +182,7 @@ fn op_02_signed_applicability_requires_authenticated_independent_evaluator() {
             &certificate,
             &collision_evidence,
             &colliding,
-            50,
+            /*now*/ 50,
         ),
         Err(AuthenticatedOperatorError::Evidence(
             SignedEvidenceError::ControllerCollision
@@ -196,7 +200,7 @@ fn op_02_signed_regularity_binds_evaluator_identity_and_exact_assessment() {
         assessment.clone(),
         &signed,
         &verifier,
-        50,
+        /*now*/ 50,
     )
     .expect("authenticated regularity");
     assert_eq!(
@@ -214,7 +218,7 @@ fn op_02_signed_regularity_binds_evaluator_identity_and_exact_assessment() {
             wrong_identity,
             &changed_signed,
             &verifier,
-            50,
+            /*now*/ 50,
         ),
         Err(AuthenticatedOperatorError::IdentityBinding)
     );

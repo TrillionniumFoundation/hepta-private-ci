@@ -8,6 +8,7 @@ use codex_hepta_types::Digest32;
 
 use super::NeuronRuntime;
 use super::PendingWitness;
+use super::transaction::PreparedPublication;
 use crate::JournalAnchor;
 use crate::JournalError;
 use crate::SparseCheckpoint;
@@ -17,8 +18,9 @@ use crate::runtime_types::*;
 /// Unpublished computation from one live runtime and its actual model adapter.
 /// Fields are private; this token cannot be cloned, decoded or constructed from
 /// a checkpoint. Reopening even the same journal creates a different owner.
-/// Dropping a token performs no journal or witness operation.
-pub(super) struct PreparedNeuronTickV1 {
+/// Preparation already executes the model. Dropping a token performs no journal
+/// or witness operation, but does not undo or refund that computation.
+pub struct PreparedNeuronTickV1 {
     owner: Weak<()>,
     config: NeuronRuntimeConfigV1,
     input: NeuronTickInputV1,
@@ -30,12 +32,13 @@ pub(super) struct PreparedNeuronTickV1 {
     output: NeuronRuntimeOutputV1,
 }
 
-#[cfg(test)]
 impl PreparedNeuronTickV1 {
-    pub(super) fn input(&self) -> &NeuronTickInputV1 {
+    /// Inspect the original input without changing the prepared computation.
+    pub fn input(&self) -> &NeuronTickInputV1 {
         &self.input
     }
 
+    #[cfg(test)]
     pub(super) fn checkpoint(&self) -> &SparseCheckpoint {
         &self.checkpoint
     }
@@ -43,17 +46,44 @@ impl PreparedNeuronTickV1 {
     /// Provisional measurements omit journal publication time. Neither this
     /// receipt nor its checkpoint is a durable acknowledgement. Journal bytes
     /// and write amplification are projected commit sizes until publication.
-    pub(super) fn preview(&self) -> &NeuronRuntimeOutputV1 {
+    /// Inspection grants no model-use, signal-use or publication authority.
+    pub fn preview(&self) -> &NeuronRuntimeOutputV1 {
         &self.output
     }
 }
 
 impl<W: AnchorWitnessStore> NeuronRuntime<W> {
+    /// Prepare through the same inference-control receipt adapter as `tick`.
+    /// The actual model runs now; dropping the returned token only declines
+    /// journal publication and does not refund model work. The host retains
+    /// responsibility for model-use and publication authorization.
+    /// The token belongs to this live owner. Before `commit_prepared`, the host
+    /// must recheck current request authority, deadline and RunStart. A pending
+    /// witness must be reconciled through the original tick entry; a new
+    /// preparation cannot repeat its model execution.
+    pub fn prepare_with_inference_control(
+        &mut self,
+        model: &mut crate::InferenceControlModelPort<'_, impl crate::NeuronInferenceControlPort>,
+        input: NeuronTickInputV1,
+    ) -> Result<PreparedNeuronTickV1, NeuronRuntimeError> {
+        self.prepare_model(model, input)
+    }
+
     pub(super) fn prepare_model(
         &mut self,
         model: &mut impl NeuronModelPort,
         input: NeuronTickInputV1,
     ) -> Result<PreparedNeuronTickV1, NeuronRuntimeError> {
+        if self.terminals.is_some() {
+            if self.pending.is_some() {
+                return Err(NeuronRuntimeError::PendingReconciliation);
+            }
+            self.model_request(&input)?;
+            self.terminals
+                .as_mut()
+                .ok_or(crate::NeuronTerminalStoreErrorV1::Disabled)?
+                .ensure_new(&input.tick_id)?;
+        }
         let (request, expected_anchor) = self.preflight(&input)?;
         let started = Instant::now();
         let model = model.execute(&request)?;
@@ -95,10 +125,15 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
     /// Consume a preparation within its live runtime. Identity, request,
     /// frontier and witness are rechecked without another model call.
     /// Journal/witness uncertainty retains the original recovery protocol.
-    pub(super) fn commit_prepared(
+    /// The Ready wait remains outside the existing execution-time accounting;
+    /// it does not extend the original latency envelope or confer authority.
+    pub fn commit_prepared(
         &mut self,
         prepared: PreparedNeuronTickV1,
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        if self.terminals.is_some() {
+            return self.commit_terminal_prepared(prepared);
+        }
         let started = Instant::now();
         if !Weak::ptr_eq(&prepared.owner, &Arc::downgrade(&self.owner_incarnation))
             || prepared.config != self.config
@@ -159,6 +194,9 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         input: &NeuronTickInputV1,
         expected_anchor: JournalAnchor,
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        if self.terminals.is_some() {
+            self.verify_terminal_pending()?;
+        }
         let pending = self
             .pending
             .clone()
@@ -186,7 +224,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         }
     }
 
-    fn preflight(
+    pub(super) fn preflight(
         &self,
         input: &NeuronTickInputV1,
     ) -> Result<(NeuronModelRequestV1, Option<JournalAnchor>), NeuronRuntimeError> {
@@ -234,6 +272,49 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         if self.witness.current()? != expected_anchor {
             return Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict));
         }
+        self.witness.check_append_capacity()?;
         Ok((request, expected_anchor))
+    }
+}
+
+impl<W: AnchorWitnessStore> NeuronRuntime<W> {
+    pub(super) fn commit_terminal_prepared(
+        &mut self,
+        prepared: PreparedNeuronTickV1,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        let started = Instant::now();
+        if !Weak::ptr_eq(&prepared.owner, &Arc::downgrade(&self.owner_incarnation))
+            || prepared.config != self.config
+        {
+            return Err(NeuronRuntimeError::CheckpointMismatch);
+        }
+        let (request, expected_anchor) = self.preflight(&prepared.input)?;
+        if request.input_digest != prepared.tick.input_digest
+            || expected_anchor != prepared.expected_anchor
+        {
+            return Err(NeuronRuntimeError::CheckpointMismatch);
+        }
+        validate_model_output(&self.config, &prepared.model)?;
+        let terminals = self
+            .terminals
+            .as_mut()
+            .ok_or(crate::NeuronTerminalStoreErrorV1::Disabled)?;
+        terminals.ensure_new(&prepared.input.tick_id)?;
+        super::terminal::publish_terminal(
+            &self.config,
+            &mut self.journal,
+            &mut self.witness,
+            &mut self.pending,
+            terminals,
+            PreparedPublication {
+                input: prepared.input,
+                input_digest: request.input_digest,
+                tick: prepared.tick,
+                expected_anchor,
+                output: prepared.output,
+                started,
+                p99_latency_micros: self.config.resource_envelope.p99_latency_micros,
+            },
+        )
     }
 }

@@ -1,0 +1,103 @@
+{
+  "schema": "hcsn.qvi-dynamic.original-review-identity.v1",
+  "training_source_commit": "f2ef71ca4165c48b849d7467278a10f083e54e0b",
+  "controller_source_commit": "dcae361b27e6f23b86b6ab4107f5f8ab7ed667d1",
+  "review_source_sha256": "b689dc496c4f22f7a6251ef02dad925ef43e1bb79b4afbc53977382fd84e46e6",
+  "files": [
+    {
+      "path": "ROOT_QUALIFICATION_REVIEW.json",
+      "bytes": 200865,
+      "sha256": "94ce0d9852a084cf47e927e388fdf9020f466f4bfa486c7ee133f6a762bb8d47"
+    },
+    {
+      "path": "root_qualification_review_originals_v1.tar.gz",
+      "bytes": 158476,
+      "sha256": "455aa556578dd9559ded74c0c8cb8424daf3215b03aa228bcfef64e509ccb97c"
+    },
+    {
+      "path": "dynamic_qvi_qualification_v1.tar.gz",
+      "bytes": 391975,
+      "sha256": "42640e87a252f8d85e824ee86a5d94e95e6fac1e554b581b8fc1563073698817"
+    },
+    {
+      "path": "dynamic_qvi_cloud_receipt.json",
+      "bytes": 1700,
+      "sha256": "44f17e8a2cb011030f97e072b8d16b2b60a6923774e1f32fa5704c6539c591dd"
+    },
+    {
+      "path": "COLAB_PROVIDER_OBSERVATION.json",
+      "bytes": 1634,
+      "sha256": "979f0a666625a042abc1d08a006bef7593b1b28034d241f12860774d67fd3d0f"
+    }
+  ],
+  "review_executions": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/56b131d0779f/hepta-private-ci/research/hcsn_boundary_only_20261219/qvi_dynamic_v1/review_qualification.py",
+        "--original-directory",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/colab_dynamic_qualification_v1/extracted",
+        "--archive",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/colab_dynamic_qualification_v1/dynamic_qvi_qualification_v1.tar.gz",
+        "--repo",
+        "/workspace/scratch/56b131d0779f/hepta-private-ci",
+        "--output",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/dynamic_qualification_review_001"
+      ],
+      "exit_code": 1,
+      "process_wall_seconds": 26.951607759000126
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/56b131d0779f/hepta-private-ci/research/hcsn_boundary_only_20261219/qvi_dynamic_v1/review_qualification.py",
+        "--original-directory",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/colab_dynamic_qualification_v1/extracted",
+        "--archive",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/colab_dynamic_qualification_v1/dynamic_qvi_qualification_v1.tar.gz",
+        "--repo",
+        "/workspace/scratch/56b131d0779f/hepta-private-ci",
+        "--output",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/dynamic_qualification_review_002"
+      ],
+      "exit_code": 1,
+      "process_wall_seconds": 6.922698478000257
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/56b131d0779f/hepta-private-ci/research/hcsn_boundary_only_20261219/qvi_dynamic_v1/review_qualification.py",
+        "--original-directory",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/colab_dynamic_qualification_v1/extracted",
+        "--archive",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/colab_dynamic_qualification_v1/dynamic_qvi_qualification_v1.tar.gz",
+        "--repo",
+        "/workspace/scratch/56b131d0779f/hepta-private-ci",
+        "--output",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/dynamic_qualification_review_003"
+      ],
+      "exit_code": 0,
+      "process_wall_seconds": 1998.7781003169998
+    }
+  ],
+  "recorded_review_process_wall_seconds_sum": 2032.6524065540002,
+  "final_run": 3,
+  "failure_preservation": [
+    {
+      "run": 1,
+      "reason": "Reviewer incorrectly assumed controller was in training-source commit; actual controller was committed separately at dcae361b."
+    },
+    {
+      "run": 2,
+      "reason": "Reviewer compared Path order against lexicographic string order; actual file identity dictionaries were identical."
+    }
+  ],
+  "no_reoptimization_or_new_seed": true,
+  "originals_preserved": true,
+  "interpretation": {
+    "structural_counts": "Independently reproduced exactly",
+    "root_iteration_groups": "All18 reported,14 groups differ across binary64 environments; total equality can arise from cancellation and does not establish identical scalar paths",
+    "setup": "Each original seed has3inverse calls and3scalar roundtrips by source. The report setup root_iterations=158 is local replay only; original setup root iterations were not separately logged.",
+    "scope": "Tiny noiseless5param event-only finite mechanism; no general learning or speed superiority claim."
+  }
+}

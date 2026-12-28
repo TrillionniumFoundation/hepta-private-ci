@@ -1,0 +1,86 @@
+--- original/SUPERVISOR
++++ continuation/SUPERVISOR
+@@ -5,7 +5,7 @@
+ KEY="wsp601614-belief49-protected2271-qp-20261220-v1"
+ BOOTSTRAP=r'''import json,os,resource,runpy,sys
+ sys.dont_write_bytecode=True
+-limits={resource.RLIMIT_CPU:(45,46),resource.RLIMIT_AS:(1073741824,1073741824),
++limits={resource.RLIMIT_CPU:(43,44),resource.RLIMIT_AS:(1073741824,1073741824),
+  resource.RLIMIT_FSIZE:(4194304,4194304),resource.RLIMIT_NOFILE:(64,64),resource.RLIMIT_CORE:(0,0)}
+ for k,v in limits.items():resource.setrlimit(k,v)
+ os.sched_setaffinity(0,{min(os.sched_getaffinity(0))});os.setpriority(os.PRIO_PROCESS,0,15)
+@@ -59,9 +59,17 @@
+ def main():
+  need(len(sys.argv)==3 and len(sys.argv[2])==64,"frozen venue amendment and SHA")
+  path=Path(sys.argv[1]).resolve();raw=path.read_bytes();need(sha(raw)==sys.argv[2],"amendment identity")
+- a=json.loads(raw);need(a["schema"]=="hepta.protected2271-qp-local-venue-amendment.v1" and a["scientific_key"]==KEY,"local amendment")
++ a=json.loads(raw);need(a["schema"]=="hepta.protected2271-qp-local-continuation-amendment.v1" and a["scientific_key"]==KEY,"local amendment")
+  need(a["automatic_retry"] is False and a["maximum_scientific_children"]==1 and a["cloud_result_claimed"] is False,"one local child only")
+  need(a["other_venue_execution_permitted"] is False,"no alternative venue execution")
++ need(a["scientific_process_index"]==2 and a["all_venues_combined_maximum_scientific_executions"]==2
++ and a["remaining_QP_calls"]==1 and a["maximum_F32_candidates"]==1,"explicit two-process first-QP continuation")
++ previous=json.loads(regular(Path(a["previous_stopped_supervisor"]["path"]),a["previous_stopped_supervisor"]))
++ prior_claim=json.loads(regular(Path(a["previous_durable_claim"]["path"]),a["previous_durable_claim"]))
++ need(previous["scientific_key"]==prior_claim["scientific_key"]==KEY and previous["child_stopped"] is True
++ and previous["child_exit_code"]==2 and previous["timed_out"] is False
++ and previous["input_and_source_pins_unchanged"] is True,"original completed stopped predecessor")
++ need(previous["parent_RUSAGE_CHILDREN_CPU_delta_seconds"]<2 and previous["wall_seconds"]<2,"two-second prior resource charge")
+  regular(Path(__file__).resolve(),a["supervisor"])
+  py=Path(sys.executable).resolve();need(str(py)==a["python"]["path"],"exact chosen interpreter")
+  regular(py,a["python"],67108864)
+@@ -81,6 +89,8 @@
+  "protocol_sha256":a["protocol"]["sha256"],"maximum_QP_calls":1,"maximum_candidate_checkpoints":1,
+  "supervisor_pid":os.getpid(),"maximum_children":1,"scientific_child_dispatch_not_yet_confirmed":True,
+  "physical_venue":"local_executor","cloud_result_claimed":False,"automatic_retry":False,
++ "scientific_process_index":2,"maximum_cumulative_scientific_processes":2,
++ "previous_stopped_supervisor":a["previous_stopped_supervisor"],"remaining_QP_calls":1,
+  "ordinary_output_root":str(e),"durable_claim_root":str(durable)})
+  e.mkdir(mode=0o700)
+  with (e/"EXECUTION_CLAIM.json").open("xb") as f:f.write((durable/"EXECUTION_CLAIM.json").read_bytes())
+@@ -89,7 +99,7 @@
+  for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS","VECLIB_MAXIMUM_THREADS","BLIS_NUM_THREADS"):env[k]="1"
+  argv=[str(py),"-I","-B","-u","-c",BOOTSTRAP,str(entry_path)]
+  dump(e/"CHILD_REQUEST.json",{"argv":argv,"cwd":str(e),"changed_environment_keys":sorted(k for k in env if os.environ.get(k)!=env[k]),
+- "removed_environment_key":"HEPTA_PRIVATE_INPUT_ATTESTATION","child_CPU_seconds":[45,46],"child_wall_seconds":60,
++ "removed_environment_key":"HEPTA_PRIVATE_INPUT_ATTESTATION","child_CPU_seconds":[43,44],"child_wall_seconds":58,
+  "child_AS_bytes":1073741824,"child_FSIZE_bytes":4194304,"child_NOFILE":64,"child_CORE":0,"child_affinity_count":1,"child_nice":15})
+  libc=ctypes.CDLL(None,use_errno=True);libc.prctl.argtypes=[ctypes.c_int,ctypes.c_ulong,ctypes.c_ulong,ctypes.c_ulong,ctypes.c_ulong];libc.prctl.restype=ctypes.c_int
+  parent=os.getpid()
+@@ -111,7 +121,7 @@
+    def interrupted(signum,frame):raise RuntimeError("supervisor signal "+str(signum))
+    for sig in (signal.SIGTERM,signal.SIGINT,signal.SIGXCPU):signal.signal(sig,interrupted)
+    while proc.poll() is None:
+-    if time.monotonic()-start>=60:timed_out=True;break
++    if time.monotonic()-start>=58:timed_out=True;break
+     need(stdout.tell()<=4194304 and stderr.tell()<=4194304,"bounded child logs")
+     time.sleep(.05)
+    if proc.poll() is None or group_live(proc.pid):stopped=stop(proc)
+@@ -150,16 +160,23 @@
+  for q in sorted(e.rglob("*")):
+   if q.is_file():
+    b=q.read_bytes();files.append({"path":q.relative_to(e).as_posix(),"bytes":len(b),"sha256":sha(b)})
+- result={"schema":"hepta.protected2271-qp-local-supervisor-result.v1","scientific_key":KEY,"physical_venue":"local_executor",
++ child_cpu_delta=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime
++ supervisor_elapsed=time.monotonic()-start
++ result={"schema":"hepta.protected2271-qp-local-continuation-supervisor-result.v1","scientific_key":KEY,"physical_venue":"local_executor",
+  "cloud_result_claimed":False,"dispatch_attempted":attempted,"child_started":started,"child_stopped":stopped,"child_exit_code":exit_code,
+  "scientific_completed":good,"ideal_protected2271_candidate_verified":bool(good and scientific.get("ideal_protected2271_R4_eta_feasibility_verified")),
+  "ideal_protected_B49_excluded":bool(good and scientific.get("ideal_protected_B49_excluded")),
+  "scientific_status":None if scientific is None else scientific.get("status"),"input_and_source_pins_unchanged":source_unchanged,
+- "wall_seconds":time.monotonic()-start,"timed_out":timed_out,
+- "parent_RUSAGE_CHILDREN_CPU_delta_seconds":after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,
++ "wall_seconds":supervisor_elapsed,"timed_out":timed_out,
++ "parent_RUSAGE_CHILDREN_CPU_delta_seconds":child_cpu_delta,
++ "prior_observed_child_CPU_seconds":previous["parent_RUSAGE_CHILDREN_CPU_delta_seconds"],
++ "prior_observed_supervisor_wall_seconds":previous["wall_seconds"],
++ "cumulative_observed_child_CPU_seconds":previous["parent_RUSAGE_CHILDREN_CPU_delta_seconds"]+child_cpu_delta,
++ "cumulative_observed_supervisor_wall_seconds":previous["wall_seconds"]+supervisor_elapsed,
++ "maximum_cumulative_scientific_processes":2,"scientific_children_started_including_predecessor":1+int(started),
+  "parent_RUSAGE_CHILDREN_scope":"Parent reaped-child delta; not a kernel aggregate CPU quota.",
+- "scientific_child_limits":{"CPU":[45,46],"AS":[1073741824,1073741824],"FSIZE":[4194304,4194304],
+- "NOFILE":[64,64],"CORE":[0,0],"wall_seconds":60,"affinity_count":1,"nice":15},
++ "scientific_child_limits":{"CPU":[43,44],"AS":[1073741824,1073741824],"FSIZE":[4194304,4194304],
++ "NOFILE":[64,64],"CORE":[0,0],"wall_seconds":58,"affinity_count":1,"nice":15},
+  "supervisor_limits_applied_after_child_spawn":{"CPU":[10,11],"AS":[536870912,536870912],"FSIZE":[4194304,4194304],
+  "NOFILE":[64,64],"CORE":[0,0],"affinity_count":1,"nice":15},"aggregate_CPU_or_memory_limit_claimed":False,
+  "files":files,"error":error,"automatic_retry":False,"actual_FP_exclusion_admitted":False,

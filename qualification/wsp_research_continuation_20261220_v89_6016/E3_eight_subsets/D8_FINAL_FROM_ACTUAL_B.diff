@@ -1,0 +1,549 @@
+--- actual_B/source/worker_common.py
++++ D8/source/worker_common.py
+@@ -23,6 +23,7 @@
+ BOUNDS = {
+     "A": {"forwards": 2, "rows": 32, "input_slots": 8704, "mask_slots": 8704, "hashes": 2},
+     "B": {"forwards": 338, "rows": 8288, "input_slots": 66638, "mask_slots": 293432, "hashes": 4},
++    "D": {'forwards': 1248, 'rows': 30288, 'input_slots': 245022, 'mask_slots': 1068408, 'hashes': 18},
+ }
+ 
+ 
+@@ -120,6 +121,7 @@
+         self.model_load_started = self.model_load_returned = self.tokenizer_load_started = self.tokenizer_load_returned = 0
+         self.phases, self.active_phase = [], None
+         self.failure = None
++        self.support_read_started = self.support_read_returned = self.support_read_bytes = 0
+ 
+     def phase(self, name, check=True):
+         now, cpu = time.monotonic(), time.process_time()
+@@ -194,7 +196,11 @@
+         result = {"parameters": rows, "unique_numel": total, "unique_raw_bytes": total * 4,
+                   "aliases": aliases, "buffers": buffers,
+                   "canonical_parameter_manifest_sha256": hashlib.sha256(encoded(rows)).hexdigest()}
+-        self.files.json(artifact, result); self.full_hash_returned += 1
++        if self.phase_id == "D":
++            self.files.append("MODEL_IDENTITIES.jsonl", {"stage": artifact, "manifest": result}, max_line=131072)
++        else:
++            self.files.json(artifact, result)
++        self.full_hash_returned += 1
+         self.memory_check()
+         return result
+ 
+@@ -217,11 +223,12 @@
+             if self.phase_id == "A" else {"CAPITAL_B.json", "DATASET_PUBLIC_METADATA.json", "PUBLIC_OBJECTS_B.json",
+                                            "CANDIDATE_2688.f32le", "CANDIDATE_BINDING.json", "CANDIDATE_PROGRAM.json"})
+         require(set(self.input_raw) == expected_inputs, "phase_exact_input_allowlist")
+-        self.split = json.loads(self.input_raw["CAPITAL_" + self.phase_id + ".json"])
+-        require(len(self.split["train"]) == 16 and (self.phase_id == "B" or set(self.split).isdisjoint({"dev", "test"})),
++        input_phase = "B" if self.phase_id == "D" else self.phase_id
++        self.split = json.loads(self.input_raw["CAPITAL_" + input_phase + ".json"])
++        require(len(self.split["train"]) == 16 and (self.phase_id in ("B", "D") or set(self.split).isdisjoint({"dev", "test"})),
+                 "inspection_train_only")
+-        if self.phase_id == "B": require(len(self.split["test"]) == 114 and "dev" not in self.split, "validation_exposed_test_only")
+-        require(self.config["public_objects"] == json.loads(self.input_raw["PUBLIC_OBJECTS_" + self.phase_id + ".json"]),
++        if self.phase_id in ("B", "D"): require(len(self.split["test"]) == 114 and "dev" not in self.split, "validation_exposed_test_only")
++        require(self.config["public_objects"] == json.loads(self.input_raw["PUBLIC_OBJECTS_" + input_phase + ".json"]),
+                 "exact_public_download_inputs")
+         require(len(self.config["public_objects"]) == (8 if self.phase_id == "A" else 10) and
+                 sum(x["bytes"] for x in self.config["public_objects"]) ==
+@@ -321,8 +328,12 @@
+         self.memory_check()
+ 
+     def current_support_bytes(self):
++        self.support_read_started += 1
+         parameters = dict(self.model.named_parameters())
+-        return b"".join(self.raw_tensor(parameters[name].view(-1)[self.indices[name].to("cuda:0")]) for name in NAMES)
++        raw = b"".join(self.raw_tensor(parameters[name].view(-1)[self.indices[name].to("cuda:0")]) for name in NAMES)
++        self.support_read_returned += 1
++        self.support_read_bytes += len(raw)
++        return raw
+ 
+     def close_runtime(self):
+         self.limits.restoring = True
+@@ -353,6 +364,8 @@
+             "parameter_raw_bytes_hashed": self.parameter_hash_input_bytes,
+             "non_support_restored_copy_bytes_hashed": self.non_support_hash_input_bytes,
+             "buffer_raw_bytes_hashed": self.buffer_hash_input_bytes,
++            "support_reads_started": self.support_read_started, "support_reads_returned": self.support_read_returned,
++            "support_bytes_copied_to_host": self.support_read_bytes,
+             "runtime_manifest_started": self.runtime_manifest_started,
+             "runtime_manifest_returned": self.runtime_manifest_returned,
+             "runtime_completed_manifest_hashed_bytes": sum(row["hashed_bytes"] for row in
+--- actual_B/source/public_support.py
++++ D8/source/public_support.py
+@@ -43,7 +43,7 @@
+ 
+ class Limits:
+     def __init__(self, created_monotonic, phase):
+-        require(phase in ("A", "B"), "phase_deadline_contract")
++        require(phase in ("A", "B", "D"), "phase_deadline_contract")
+         self.start, self.phase, self.restoring = created_monotonic, "initialization", False
+         self.work_cap, self.cleanup_cap = (250, 280) if phase == "A" else (530, 580)
+     def check(self):
+--- actual_B/source/validation_worker.py
++++ D8/source/validation_worker.py
+@@ -1,4 +1,4 @@
+-"""One fresh public-Qwen validation of one retained, admitted editor word set.
++"""Eight fixed diagnostic subsets of the single retained E3 word set.
+ 
+ No program search, DAG execution, gradient, optimizer, candidate repair or retry.
+ Every ordinary path after a write attempts assignment of the saved original
+@@ -22,22 +22,46 @@
+ WIKI_TOKENS_SHA = "e5b415a06d3dbcd724d9e571490f6191fef1d0c43f065a7792c951a6f75de73f"
+ 
+ 
++MASKS = tuple(format(i, "03b") for i in range(8))
++FULL_CANDIDATE_SHA = "7f03680a8a0df0ee91f5879b36d06cbc2c784bf6905e9e29b3093ff0ffbd817c"
++PROGRAM_SHA = "f3958eaf0aa5bfa3d5ae54afc6871fa24fdff07b9cb09438ca001d9321addd2c"
++
++
+ class Validator(WorkerBase):
+     def __init__(self, config, output, work):
+         super().__init__(config, output, work)
+-        require(self.phase_id == "B", "validation_phase")
++        require(self.phase_id == "D", "eight_subset_diagnostic_phase")
+         self.candidate = self.binding = self.budget = None
++        self.arm_candidate = self.arm_budget = self.current_mask = None
+         self.candidate_identity = self.restored_identity = self.final_identity = None
+         self.edit_attempted = self.edit_complete = self.restore_attempted = self.restore_complete = False
+-        self.teacher = self.teacher_record = self.wiki_ids = None
+-        self.teacher_calls = self.teacher_calls_returned = self.ppl_calls = 0
+-        self.generate_calls = self.generate_calls_returned = self.generation_rows = 0
++        self.wiki_ids = None
++        self.ppl_calls = self.generate_calls = self.generate_calls_returned = self.generation_rows = 0
+         self.tokenizer_calls = self.batch_decode_calls = 0
+-        self.primary, self.secondary, self.generations = {}, {}, {}
+-        self.teacher_results, self.ppl_results = {}, {}
++        self.primary, self.secondary, self.generations, self.ppl_results = {}, {}, {}, {}
++        self.restorations, self.arm_records, self.completed_masks = {}, {}, []
++        self.restoration = {}
++        self.factorial = None
++
++    def select_arm(self, mask):
++        require(mask == MASKS[len(self.completed_masks)] and self.failure is None,
++                "fixed_lexicographic_mask_order")
++        require(self.current_mask is None or self.restore_complete, "prior_arm_restored")
++        self.current_mask = mask
++        original = self.input_raw["ORIGINAL_2688.f32le"]
++        self.arm_candidate = b"".join((self.candidate if bit == "1" else original)[i * 3584:(i + 1) * 3584]
++                                      for i, bit in enumerate(mask))
++        require(len(self.arm_candidate) == 10752, "entire_three_slice_words")
++        self.arm_budget = validate_candidate(original, self.arm_candidate, ORIGINAL_SUPPORT_SHA)
++        require(self.arm_budget["word_changes"] == self.arm_budget["numerical_changes"] == 896 * mask.count("1"),
++                "subset_only_whole_frozen_slices")
++        self.edit_attempted = self.edit_complete = self.restore_attempted = self.restore_complete = False
+         self.restoration = {"attempted": False, "completed": False, "regenerated_rows": 0,
+-            "scope": "ordinary Python finally cleanup; no claim after process kill, device loss or off-support corruption"}
+-        self.gate = None
++            "scope": "ordinary Python finally; no process-kill/device-loss/concurrent-service atomicity claim"}
++        self.arm_records[mask] = {"mask": mask, "bit_order": ["gate", "up", "down"],
++            "derived_word_sha256": hashlib.sha256(self.arm_candidate).hexdigest(), "budget": self.arm_budget,
++            "full_candidate_unchanged": hashlib.sha256(self.candidate).hexdigest() == FULL_CANDIDATE_SHA,
++            "new_editor_or_DAG_or_training": False, "selection_or_interpolation_or_projection": False}
+ 
+     def candidate_preflight(self):
+         """Data-only proof checks precede imports, dependencies and downloads."""
+@@ -52,42 +76,13 @@
+         self.budget = validate_candidate(values["ORIGINAL_2688.f32le"], self.candidate, ORIGINAL_SUPPORT_SHA)
+         self.binding = verify_binding(values["CANDIDATE_BINDING.json"], values["CANDIDATE_PROGRAM.json"],
+                                       self.candidate, self.budget)
+-        self.files.put("CANDIDATE_PROVENANCE.json", values["CANDIDATE_BINDING.json"])
++        require(hashlib.sha256(self.candidate).hexdigest() == FULL_CANDIDATE_SHA and
++                hashlib.sha256(values["CANDIDATE_PROGRAM.json"]).hexdigest() == PROGRAM_SHA, "same_single_E3_candidate_and_program")
+ 
+     def prepare_measurement_inputs(self):
+         import pyarrow.parquet as pq
+         torch = self.torch
+-        self.phase("frozen_teacher_and_WikiText_inputs")
+-        scoring.set_template("train")
+-        records, lengths = [], []
+-        for ordinal, (x, answers) in enumerate(self.split["train"]):
+-            prompt, answer = scoring.make_prompt(x, None), answers[0]
+-            prompt_ids = self.tok(prompt, add_special_tokens=False)["input_ids"]
+-            full_ids = self.tok(prompt + " " + answer, add_special_tokens=False)["input_ids"]
+-            self.tokenizer_calls += 2
+-            require(1 <= len(prompt_ids) < len(full_ids) <= 64 and full_ids[:len(prompt_ids)] == prompt_ids,
+-                    "exact_teacher_answer_token_boundary")
+-            labels = [-100] * len(prompt_ids) + full_ids[len(prompt_ids):]
+-            records.append({"row": ordinal, "input": x, "canonical_answer": answer,
+-                "accepted_aliases_not_used_as_extra_targets": answers, "prompt": prompt, "completion": " " + answer,
+-                "input_ids_unpadded": full_ids, "labels_unpadded": labels,
+-                "prompt_tokens": len(prompt_ids), "supervised_tokens": len(full_ids) - len(prompt_ids)})
+-            lengths.append(len(full_ids))
+-        require(len(records) == 16 and self.tokenizer_calls == 32, "teacher_rows_and_tokenizer_calls")
+-        width = max(lengths)
+-        ids = [row["input_ids_unpadded"] + [self.tok.pad_token_id] * (width - lengths[i]) for i, row in enumerate(records)]
+-        masks = [[1] * size + [0] * (width - size) for size in lengths]
+-        labels = [row["labels_unpadded"] + [-100] * (width - lengths[i]) for i, row in enumerate(records)]
+-        self.teacher = {"input_ids": torch.tensor(ids, dtype=torch.int64, device="cuda:0"),
+-                        "attention_mask": torch.tensor(masks, dtype=torch.int64, device="cuda:0"),
+-                        "labels": torch.tensor(labels, dtype=torch.int64, device="cuda:0"), "use_cache": False}
+-        self.teacher_record = {"rows": records, "padded_input_ids": ids, "attention_masks": masks, "padded_labels": labels,
+-            "shape": [16, width], "padding_side": "right", "prompt_and_pad_label": -100,
+-            "supervised_tokens": sum(row["supervised_tokens"] for row in records),
+-            "objective": "native causal-LM mean CE on the canonical first answer; no gradient or optimizer",
+-            "EOS_or_newline_target_added": False, "used_for_candidate_selection": False}
+-        require(self.teacher_record["supervised_tokens"] == int((self.teacher["labels"] != -100).sum()), "teacher_target_count")
+-        self.files.append("TEACHER.jsonl", {"event": "FROZEN_TEACHER_BATCH", **self.teacher_record})
++        self.phase("frozen_WikiText_inputs_without_teacher")
+         texts = pq.read_table(self.resources["dataset/test.parquet"], columns=["text"]).column("text").to_pylist()
+         require(len(texts) == 4358 and all(isinstance(value, str) for value in texts), "WikiText_schema")
+         text = "\n\n".join(value for value in texts if value.strip())[:400000]
+@@ -102,39 +97,15 @@
+             "token_i64le_sha256": WIKI_TOKENS_SHA, "windows": 24, "tokens_per_window": 512,
+             "causal_scored_tokens_per_window": 511, "attention_mask_passed": False}, max_line=131072)
+ 
+-    def teacher_loss(self, condition):
+-        require(condition in ("baseline", "candidate") and self.teacher_calls < 2, "teacher_condition_budget")
+-        self.phase(condition + "/teacher")
+-        self.teacher_calls += 1
+-        self.meter.phase = "teacher/" + condition
+-        start, cpu, ordinal = time.monotonic(), time.process_time(), self.meter.started
+-        try:
+-            with self.torch.no_grad():
+-                output = self.model(**self.teacher)
+-            self.torch.cuda.synchronize()
+-        finally:
+-            self.meter.phase = None
+-        require(self.meter.started == ordinal + 1 and self.meter.returned == self.meter.started and
+-                output.loss.dtype == self.torch.float32 and not output.loss.requires_grad and
+-                bool(self.torch.isfinite(output.loss)), "complete_finite_no_gradient_teacher_forward")
+-        row = {"condition": condition, "loss": float(output.loss), "loss_f32_hex": self.raw_tensor(output.loss).hex(),
+-            "forward_ordinal": ordinal + 1, "supervised_tokens": self.teacher_record["supervised_tokens"],
+-            "wall_seconds_synchronized": time.monotonic() - start, "own_cpu_seconds": time.process_time() - cpu,
+-            "gradients": False, "candidate_selection_uses_loss": False}
+-        self.teacher_calls_returned += 1
+-        self.teacher_results[condition] = row
+-        self.files.append("TEACHER.jsonl", {"event": "TEACHER_LOSS", **row})
+-        del output
+-        self.memory_check()
+ 
+     def perplexity(self, condition):
+-        require(condition in ("baseline", "candidate"), "PPL_condition")
++        require(condition in MASKS, "fixed_D8_PPL_condition")
+         self.phase(condition + "/WikiText24")
+         losses = []
+         torch = self.torch
+         for window in range(24):
+             self.limits.check()
+-            require(self.ppl_calls < 48, "PPL_call_budget")
++            require(self.ppl_calls < 192, "PPL_call_budget")
+             ids = self.wiki_ids[window * 512:(window + 1) * 512][None].to("cuda:0")
+             self.meter.phase = "ppl/" + condition + "/" + str(window)
+             ordinal = self.meter.started
+@@ -166,7 +137,7 @@
+         self.files.append("WIKITEXT.jsonl", {"event": "PPL", "condition": condition, **summary})
+ 
+     def evaluate(self, condition, template):
+-        require(condition in ("baseline", "candidate", "restored") and template in FORMATS and
++        require(condition in MASKS + ("restored",) and template in FORMATS and
+                 (condition != "restored" or template == "train"), "fixed_generation_conditions")
+         self.phase(condition + "/" + template + "/test114")
+         torch, tok = self.torch, self.tok
+@@ -189,7 +160,7 @@
+                     "fixed_zero_shot_generation_shape")
+             width, input_ids, attention = int(ids.shape[1]), ids.tolist(), masks.tolist()
+             enc = enc.to("cuda:0")
+-            require(self.generate_calls < 36, "generate_call_budget")
++            require(self.generate_calls < 132, "generate_call_budget")
+             self.generate_calls += 1
+             self.meter.phase = "generate/" + tag + "/batch" + str(start // 32)
+             self.meter.generation_step = 0
+@@ -226,8 +197,8 @@
+                     "strict_firstline_exact": first_exact, "strict_fullgeneration_exact": full_exact,
+                     "batch_start": start, "forward_first_ordinal": ordinal + 1,
+                     "forward_last_ordinal": self.meter.started, "max_new_tokens": 8}
+-                require(self.generation_rows < 1026, "generation_sequence_budget")
+-                shard = self.generation_rows // 342
++                require(self.generation_rows < 3762, "generation_sequence_budget")
++                shard = self.generation_rows // 512
+                 self.files.append(f"GENERATIONS_{shard}.jsonl", row, max_line=12264)
+                 self.generation_rows += 1
+                 returned.append(row)
+@@ -244,34 +215,34 @@
+     def save_support(self, stage, raw):
+         require(len(raw) == 10752, "complete_support_bytes")
+         offset = self.files.append_bytes("EDIT_SLICES.bin", raw)
+-        self.files.append("EDIT.jsonl", {"event": "SUPPORT_WORDS", "stage": stage, "artifact": "EDIT_SLICES.bin",
++        self.files.append("EDIT.jsonl", {"event": "SUPPORT_WORDS", "mask": self.current_mask, "stage": stage, "artifact": "EDIT_SLICES.bin",
+             "offset": offset, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+             "layout": "gate row4234, up row4234, down column4234; each896 little-endian F32"})
+ 
+     def apply_candidate(self):
+         import numpy as np
+-        self.phase("candidate_assignment_and_complete_support_validation")
+-        require(not self.edit_attempted and not self.restore_attempted and self.budget["admitted"] is True and
++        self.phase("arm/" + self.current_mask + "/assignment_and_complete_support_validation")
++        require(not self.edit_attempted and not self.restore_attempted and self.arm_budget["admitted"] is True and
+                 self.current_support_bytes() == self.input_raw["ORIGINAL_2688.f32le"], "single_assignment_parent_identity")
+         self.save_support("before", self.current_support_bytes())
+-        self.files.append("EDIT.jsonl", {"event": "CANDIDATE_ASSIGNMENT_INTENT", "candidate_sha256": hashlib.sha256(self.candidate).hexdigest(),
+-            "word_count": 2688, "budget": self.budget, "operation": "replacement assignment, not add_delta",
++        self.files.append("EDIT.jsonl", {"event": "CANDIDATE_ASSIGNMENT_INTENT", "mask": self.current_mask, "candidate_sha256": hashlib.sha256(self.arm_candidate).hexdigest(),
++            "word_count": 2688, "budget": self.arm_budget, "operation": "replacement assignment, not add_delta",
+             "repair_or_projection": False})
+         parameters = dict(self.model.named_parameters())
+         self.edit_attempted = True
+         with self.torch.no_grad():
+             for section, name in enumerate(NAMES):
+                 self.limits.check()
+-                values = np.frombuffer(self.candidate[section * 3584:(section + 1) * 3584], dtype="<f4").copy()
++                values = np.frombuffer(self.arm_candidate[section * 3584:(section + 1) * 3584], dtype="<f4").copy()
+                 tensor = self.torch.from_numpy(values).to("cuda:0")
+                 parameters[name].view(-1).index_copy_(0, self.indices[name].to("cuda:0"), tensor)
+                 self.files.append("EDIT.jsonl", {"event": "SLICE_ASSIGNED", "parameter": name, "section": section,
+                     "source_bytes_sha256": hashlib.sha256(values.tobytes()).hexdigest(), "word_count": 896})
+         self.torch.cuda.synchronize()
+         current = self.current_support_bytes()
+-        require(current == self.candidate, "candidate_actual_F32_word_identity")
++        require(current == self.arm_candidate, "candidate_actual_F32_word_identity")
+         self.save_support("candidate", current)
+-        self.candidate_identity = self.parameters("MODEL_CANDIDATE.json", allow_support=True)
++        self.candidate_identity = self.parameters("ARM_" + self.current_mask + "_CANDIDATE", allow_support=True)
+         self.edit_complete = True
+         self.files.append("EDIT.jsonl", {"event": "CANDIDATE_FULL_SUPPORT_CHECK_COMPLETE",
+             "complete_parameter_manifest": self.candidate_identity["canonical_parameter_manifest_sha256"],
+@@ -305,9 +276,9 @@
+         self.restoration["restored_support_sha256"] = hashlib.sha256(current).hexdigest()
+         self.restoration["support_bytes_equal_original"] = current == self.input_raw["ORIGINAL_2688.f32le"]
+         require(self.restoration["support_bytes_equal_original"], "restore_original_support_words")
+-        self.phase("restored_full_parameter_identity", check=False)
++        self.phase("arm/" + self.current_mask + "/restored_full_parameter_identity", check=False)
+         self.save_support("restored", current)
+-        self.restored_identity = self.parameters("MODEL_RESTORED.json")
++        self.restored_identity = self.parameters("ARM_" + self.current_mask + "_RESTORED")
+         require(self.restored_identity == self.before_identity, "restore_whole_model_identity")
+         self.restore_complete = True
+         self.restoration.update({"completed": True, "whole_identity_objects_equal": True,
+@@ -318,7 +289,7 @@
+     def verify_restored_generations(self):
+         require(self.restore_complete, "restore_before_recheck")
+         restored = self.evaluate("restored", "train")
+-        baseline = self.generations["baseline/train"]
++        baseline = self.generations["000/train"]
+         fields = ("row", "input", "answers", "prompt", "input_ids", "attention_mask", "generated_suffix_ids",
+                   "decoded_raw", "normalized", "full_normalized", "correct", "strict_firstline_exact", "strict_fullgeneration_exact")
+         require(all(all(old[key] == new[key] for key in fields) for old, new in zip(baseline, restored)),
+@@ -326,43 +297,63 @@
+         self.restoration.update({"regenerated_rows": len(restored), "regenerated_template": "train",
+             "all_114_generation_token_lists_and_strings_identical": True,
+             "regeneration_is_additional_validation_not_additional_candidate_search": True})
++        self.limits.restoring = True
+         self.phase("final_full_parameter_identity", check=False)
+         self.final_identity = self.parameters("MODEL_FINAL.json")
+         require(self.final_identity == self.before_identity and self.current_support_bytes() == self.input_raw["ORIGINAL_2688.f32le"],
+                 "final_whole_model_identity")
+         self.restoration["final_whole_identity_objects_equal"] = True
+ 
+-    def evaluate_gate(self):
+-        self.phase("fixed_descriptive_comparisons", check=False)
+-        require(self.generate_calls == self.generate_calls_returned == 36 and self.generation_rows == 1026 and
+-                self.ppl_calls == 48 and self.teacher_calls == self.teacher_calls_returned == 2 and
+-                self.tokenizer_calls == 69 and self.batch_decode_calls == 36 and
+-                self.meter.started == self.meter.returned and self.meter.no_output == 0 and self.meter.pending is None and
+-                self.full_hash_started == self.full_hash_returned == 4, "complete_B_counts")
+-        checks = {"main_gain_at_least_16": self.primary["candidate/train"]["correct"] >= self.primary["baseline/train"]["correct"] + 16}
+-        for template in FORMATS[1:]:
+-            checks[template + "_not_below_fresh_baseline"] = self.primary["candidate/" + template]["correct"] >= self.primary["baseline/" + template]["correct"]
+-        ratio = self.ppl_results["candidate"]["perplexity"] / self.ppl_results["baseline"]["perplexity"]
+-        require(math.isfinite(ratio), "finite_PPL_ratio")
+-        checks["PPL_ratio_at_most_1_02"] = ratio <= 1.02
+-        checks["full_support_and_restoration_passed"] = self.edit_complete and self.restore_complete and self.final_identity == self.before_identity
+-        paired = {}
++    def compute_factorial_diagnostics(self):
++        """All-arm descriptive factorial decomposition; no candidate selection."""
++        from fractions import Fraction
++        require(self.completed_masks == list(MASKS) and self.generation_rows == 3762 and
++                self.generate_calls == self.generate_calls_returned == self.batch_decode_calls == 132 and
++                self.ppl_calls == 192 and self.tokenizer_calls == 133 and self.full_hash_returned == 18,
++                "complete_fixed_D8_schedule")
++        def difference(values, target):
++            return sum(((-1) ** (target.bit_count() - sub.bit_count())) * values[sub]
++                       for sub in range(8) if sub & target == sub)
++        def exact_record(value):
++            return {"numerator": str(value.numerator), "denominator": str(value.denominator),
++                    "display_approx": float(value)}
++        metrics = ("correct", "strict_firstline_exact", "strict_fullgeneration_exact")
++        counts, row_differences = {}, []
++        input_fields = ("row", "input", "answers", "prompt", "input_ids", "attention_mask")
+         for template in FORMATS:
+-            before, after = self.generations["baseline/" + template], self.generations["candidate/" + template]
+-            require(all(a["row"] == b["row"] and a["input"] == b["input"] for a, b in zip(before, after)), "paired_rows_identity")
+-            paired[template] = {"both_correct": sum(a["correct"] and b["correct"] for a, b in zip(before, after)),
+-                "baseline_only_correct": sum(a["correct"] and not b["correct"] for a, b in zip(before, after)),
+-                "candidate_only_correct": sum(not a["correct"] and b["correct"] for a, b in zip(before, after)),
+-                "both_wrong": sum(not a["correct"] and not b["correct"] for a, b in zip(before, after))}
+-        self.gate = {"passed": all(checks.values()), "checks": checks, "candidate_PPL_over_baseline": ratio,
+-            "paired_primary": paired, "primary_scorer": "fixed author alias/prefix acceptance",
+-            "strict_metrics_and_teacher_loss_used_for_selection": False,
+-            "scope": "one proposed program on known support and already exposed114 examples; no blind generalization or optimality claim",
+-            "failure_action": "retain negative result and original restored model; no repair, replacement candidate or automatic retry"}
+-        self.files.json("SECONDARY_SCORES.json", {"scoring_rules_fixed_before_A_or_editor": True,
+-            "firstline_rule": "normalize(full_generation) equals normalize(any accepted answer)",
+-            "fullgeneration_rule": "full_normalize(full_generation) equals full_normalize(any accepted answer)",
+-            "aliases_allowed": True, "used_for_selection": False, "scores": self.secondary})
++            counts[template] = {}
++            for row_id in range(114):
++                observations = [self.generations[mask + "/" + template][row_id] for mask in MASKS]
++                require(all(all(item[key] == observations[0][key] for key in input_fields) for item in observations),
++                        "all_eight_paired_input_identities")
++                row = {"template": template, "row": row_id, "input": observations[0]["input"], "metrics": {}}
++                for metric in metrics:
++                    values = [int(item[metric]) for item in observations]
++                    diffs = {format(t, "03b"): difference(values, t) for t in range(1, 8)}
++                    require(sum(diffs.values()) == values[7] - values[0], "row_factorial_exact_reconstruction")
++                    row["metrics"][metric] = {"all_eight_values": values, "mobius_coefficients": diffs}
++                row_differences.append(row)
++            for metric in metrics:
++                values = [sum(int(row[metric]) for row in self.generations[mask + "/" + template]) for mask in MASKS]
++                diffs = {format(t, "03b"): difference(values, t) for t in range(1, 8)}
++                require(sum(diffs.values()) == values[7] - values[0], "aggregate_factorial_exact_reconstruction")
++                require(all(diffs[format(t, "03b")] == sum(row["metrics"][metric]["mobius_coefficients"][format(t, "03b")]
++                    for row in row_differences if row["template"] == template) for t in range(1, 8)),
++                    "row_to_aggregate_factorial_linearity")
++                counts[template][metric] = {"all_eight_values": values, "mobius_coefficients": diffs}
++        means = [sum((Fraction(value) for value in self.ppl_results[mask]["losses"]), Fraction(0)) / 24 for mask in MASKS]
++        ppl = [Fraction(self.ppl_results[mask]["perplexity"]) for mask in MASKS]
++        continuous = {}
++        for label, values in (("mean_of_saved_window_losses", means), ("saved_F32_PPL", ppl)):
++            diffs = {format(t, "03b"): difference(values, t) for t in range(1, 8)}
++            require(sum(diffs.values()) == values[7] - values[0], "saved_scalar_factorial_exact_reconstruction")
++            continuous[label] = {"all_eight_exact_values": [exact_record(v) for v in values],
++                "mobius_coefficients": {key: exact_record(value) for key, value in diffs.items()}}
++        self.factorial = {"all_eight_masks_reported": True, "masks": list(MASKS), "bit_order": ["gate", "up", "down"],
++            "formula": "c(T)=sum_{U subset T} (-1)^(|T|-|U|) f(U); all omitted bits zero",
++            "counts": counts, "row_differences": row_differences, "saved_loss_and_PPL": continuous,
++            "PPL_exp_nonlinearity_not_a_weight_derivative": True,
++            "diagnostic_only": True, "selection_or_repair_or_replacement_of_B_candidate": False}
+ 
+     def execute(self):
+         success = False
+@@ -370,50 +361,76 @@
+         try:
+             self.candidate_preflight()
+             self.prepare(); self.load(); self.prepare_measurement_inputs()
+-            for template in FORMATS: self.evaluate("baseline", template)
+-            self.perplexity("baseline"); self.teacher_loss("baseline")
+-            try:
+-                self.apply_candidate()
+-                for template in FORMATS: self.evaluate("candidate", template)
+-                self.perplexity("candidate"); self.teacher_loss("candidate")
+-            except BaseException as error:
+-                self.failure = self.error(error)
+-            finally:
++            for mask in MASKS:
++                self.limits.restoring = False
++                self.select_arm(mask)
+                 try:
+-                    self.restore()
++                    self.apply_candidate()
++                    for template in FORMATS: self.evaluate(mask, template)
++                    self.perplexity(mask)
++                except BaseException as error:
++                    self.failure = self.error(error)
++                finally:
++                    try:
++                        self.restore()
++                    except BaseException as error:
++                        cleanup = self.error(error)
++                        if self.failure is None: self.failure = cleanup
++                        else: self.failure.setdefault("cleanup_failures", []).append(cleanup)
++                    self.restorations[mask] = dict(self.restoration)
++                    self.files.append("RESTORATIONS.jsonl", {"event": "ARM_RESTORATION", "mask": mask,
++                        **self.restorations[mask]})
++                if self.failure is not None: break
++                require(self.edit_complete and self.restore_complete, "arm_completed_and_whole_model_restored")
++                self.completed_masks.append(mask)
++            if self.failure is None:
++                # This final behaviour check is accounted scientific work, not hidden cleanup work.
++                self.limits.restoring = False
++                self.verify_restored_generations()
++                self.files.append("RESTORATIONS.jsonl", {"event": "FINAL_BEHAVIOR_RESTORATION",
++                    "compared_to": "000/train", **self.restoration})
++                self.compute_factorial_diagnostics()
++                success = True
++        except BaseException as error:
++            if self.failure is None: self.failure = self.error(error)
++            else: self.failure.setdefault("subsequent_failures", []).append(self.error(error))
++        finally:
++            # A partial assignment has one restoration attempt; no retry or next arm follows a failure.
++            if self.edit_attempted and not self.restore_attempted:
++                try: self.restore()
+                 except BaseException as error:
+                     cleanup = self.error(error)
+                     if self.failure is None: self.failure = cleanup
+                     else: self.failure.setdefault("cleanup_failures", []).append(cleanup)
+-            if self.failure is None:
+-                self.verify_restored_generations(); self.evaluate_gate(); success = True
+-        except BaseException as error:
+-            if self.failure is None: self.failure = self.error(error)
+-            else: self.failure.setdefault("subsequent_failures", []).append(self.error(error))
+-        finally:
+-            try:
+-                self.close_runtime()
++            try: self.close_runtime()
+             except BaseException as error:
+                 cleanup = self.error(error)
+                 if self.failure is None: self.failure = cleanup
+                 else: self.failure.setdefault("cleanup_failures", []).append(cleanup)
+             success = bool(success and self.failure is None)
+-            costs = self.cost_record({"generate_calls_started": self.generate_calls, "generate_calls_returned": self.generate_calls_returned,
+-                "generated_sequence_rows": self.generation_rows, "ppl_windows_returned": self.ppl_calls,
+-                "teacher_calls_started": self.teacher_calls, "teacher_calls_returned": self.teacher_calls_returned,
++            costs = self.cost_record({"generate_calls_started": self.generate_calls,
++                "generate_calls_returned": self.generate_calls_returned, "generated_sequence_rows": self.generation_rows,
++                "ppl_windows_returned": self.ppl_calls, "teacher_calls_started": 0, "teacher_calls_returned": 0,
+                 "tokenizer_call_sites": self.tokenizer_calls, "batch_decode_calls": self.batch_decode_calls,
+-                "candidate_assignment_attempted": self.edit_attempted, "candidate_assignment_complete": self.edit_complete,
+-                "restore_attempted": self.restore_attempted, "restore_complete": self.restore_complete})
++                "arm_count_started": len(self.arm_records), "arm_count_complete": len(self.completed_masks),
++                "restoration_attempts": sum(bool(r.get("attempted")) for r in self.restorations.values()),
++                "restoration_completions": sum(bool(r.get("completed")) for r in self.restorations.values())})
+             self.files.json("RUNTIME.json", self.runtime); self.files.json("FAILURE.json", self.failure)
+-            self.files.json("COSTS.json", costs); self.files.json("RESTORATION.json", self.restoration)
+-            self.files.json("RESULT.json", {"schema": "wsp-v4-validation-result-v1", "scientific_key": self.config["key"],
+-                "phase": "B", "completed": success, "candidate_quality_gate": self.gate,
+-                "candidate_passed_pragmatic_gate": bool(success and self.gate and self.gate["passed"]),
++            self.files.json("COSTS.json", costs)
++            self.files.json("SECONDARY_SCORES.json", {"scoring_rules_fixed_before_original_A_and_editor": True,
++                "eight_subset_diagnostic_protocol_declared_after_B_before_D8": True,
++                "scores": self.secondary, "factorial": self.factorial, "used_for_selection": False,
++                "complete_factorial": self.factorial is not None})
++            self.files.json("RESULT.json", {"schema": "wsp-v5-eight-subset-diagnostics-result-v1",
++                "scientific_key": self.config["key"], "phase": "D", "completed": success,
++                "completed_masks": self.completed_masks, "fixed_masks": list(MASKS), "arm_records": self.arm_records,
+                 "primary_scores": self.primary, "strict_secondary_scores": self.secondary,
+-                "teacher_losses": self.teacher_results, "WikiText_PPL": self.ppl_results,
+-                "candidate_budget": self.budget, "restoration": self.restoration, "operations": costs["operations"],
+-                "failure": self.failure, "new_editor_or_DAG_calls": 0, "production_model_published": False,
+-                "candidate_applied_to_live_service": False, "negative_quality_result_is_valid_completion": True})
++                "WikiText_PPL": self.ppl_results, "full_candidate_budget": self.budget,
++                "restorations": self.restorations, "final_behavior_restoration": self.restoration,
++                "failure": self.failure, "operations": costs["operations"], "new_editor_or_DAG_calls": 0,
++                "original_B_failure_not_revised": True, "candidate_acceptance_performed": False,
++                "selected_best_mask": None, "production_model_published": False,
++                "candidate_applied_to_live_service": False, "all_masks_are_diagnostics_not_new_editor_proposals": True})
+         return 0 if success else 2
+ 
+ 
+--- actual_B/cloud_wrapper_template.py
++++ D8/cloud_wrapper_D8.py
+@@ -51,7 +51,7 @@
+ def main():
+     start, cpu = time.monotonic(), time.process_time()
+     key, phase = CONFIG["key"], CONFIG["phase"]
+-    need(re.fullmatch("[a-z0-9][a-z0-9-]{15,119}", key) is not None and phase in ("A", "B"), "frozen_phase_key")
++    need(re.fullmatch("[a-z0-9][a-z0-9-]{15,119}", key) is not None and phase in ("A", "B", "D"), "frozen_phase_key")
+     cloud_wall, worker_deadline = (300, 285) if phase == "A" else (600, 585)
+     entry = "inspection_worker.py" if phase == "A" else "validation_worker.py"
+     output, work = Path.cwd() / key, Path.cwd() / (key + "-work")
+@@ -131,7 +131,8 @@
+     if result_path.is_file() and result_path.stat().st_size <= 4 * 1024**2:
+         try:
+             result = json.loads(result_path.read_bytes())
+-            expected_schema = "wsp-v4-inspection-result-v1" if phase == "A" else "wsp-v4-validation-result-v1"
++            expected_schema = {"A": "wsp-v4-inspection-result-v1", "B": "wsp-v4-validation-result-v1",
++                               "D": "wsp-v5-eight-subset-diagnostics-result-v1"}[phase]
+             need(result.get("schema") == expected_schema and result.get("scientific_key") == key and result.get("phase") == phase,
+                  "actual_worker_result_identity")
+             record["scientific_result_completed"] = result.get("completed") is True

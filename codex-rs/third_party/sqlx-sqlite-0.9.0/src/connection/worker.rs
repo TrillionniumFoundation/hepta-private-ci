@@ -61,7 +61,7 @@ impl WorkerSharedState {
     }
 }
 
-enum Command {
+pub(super) enum Command {
     Prepare {
         query: SqlStr,
         tx: oneshot::Sender<Result<SqliteStatement, Error>>,
@@ -77,6 +77,12 @@ enum Command {
         persistent: bool,
         tx: flume::Sender<Result<Either<SqliteQueryResult, SqliteRow>, Error>>,
         limit: Option<usize>,
+    },
+    FetchAll {
+        query: SqlStr,
+        arguments: Option<SqliteArguments>,
+        persistent: bool,
+        tx: oneshot::Sender<Result<Vec<SqliteRow>, Error>>,
     },
     #[cfg(feature = "deserialize")]
     Serialize {
@@ -220,6 +226,41 @@ impl ConnectionWorker {
                             }
 
                             update_cached_statements_size(&conn, &shared.cached_statements_size);
+                        }
+                        Command::FetchAll {
+                            query,
+                            arguments,
+                            persistent,
+                            tx,
+                        } => {
+                            let iter = match execute::iter(&mut conn, query, arguments, persistent)
+                            {
+                                Ok(iter) => iter,
+                                Err(error) => {
+                                    tx.send(Err(error)).ok();
+                                    continue;
+                                }
+                            };
+                            let mut rows = Vec::new();
+                            let mut result = Ok(());
+                            for step in iter {
+                                // Match the streaming path's cancellation boundary after
+                                // each SQLite step. Dropping the iterator resets the statement
+                                // before the worker processes a queued rollback or next query.
+                                if tx.is_canceled() {
+                                    break;
+                                }
+                                match step {
+                                    Ok(Either::Right(row)) => rows.push(row),
+                                    Ok(Either::Left(_)) => {}
+                                    Err(error) => {
+                                        result = Err(error);
+                                        break;
+                                    }
+                                }
+                            }
+                            update_cached_statements_size(&conn, &shared.cached_statements_size);
+                            let _ = tx.send(result.map(|()| rows));
                         }
                         Command::Begin { tx, statement } => {
                             let depth = shared.transaction_depth.load(Ordering::Acquire);
@@ -449,7 +490,7 @@ impl ConnectionWorker {
             .await?
     }
 
-    async fn oneshot_cmd<F, T>(&mut self, command: F) -> Result<T, Error>
+    pub(super) async fn oneshot_cmd<F, T>(&mut self, command: F) -> Result<T, Error>
     where
         F: FnOnce(oneshot::Sender<T>) -> Command,
     {

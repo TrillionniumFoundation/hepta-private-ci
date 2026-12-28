@@ -61,8 +61,11 @@ impl ChatWidget {
             } else {
                 preset.label.to_string()
             };
-            let base_description =
-                Some(preset.description.replace(" (Identical to Agent mode)", ""));
+            let base_description = if preset.id == "auto" && windows_degraded_sandbox_enabled {
+                Some("The configured non-admin sandbox is unavailable; sandboxed commands will be refused.".to_string())
+            } else {
+                Some(preset.description.replace(" (Identical to Agent mode)", ""))
+            };
             let approval_disabled_reason = match self
                 .config
                 .permissions
@@ -148,7 +151,7 @@ impl ChatWidget {
 
         let footer_note = show_elevate_sandbox_hint.then(|| {
             vec![
-                "The non-admin sandbox protects your files and prevents network access under most circumstances. However, it carries greater risk if prompt injected. To upgrade to the default sandbox, run ".dim(),
+                "The configured non-admin sandbox is unavailable because it cannot enforce filesystem isolation. To explicitly request admin setup, run ".dim(),
                 "/setup-default-sandbox".cyan(),
                 ".".dim(),
             ]

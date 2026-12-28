@@ -26,7 +26,7 @@ use crate::ThreadStore;
 #[tokio::test]
 async fn revert_keeps_thread_id_and_hides_suffix_across_repeated_reverts() {
     let home = TempDir::new().expect("temp dir");
-    let config = test_config(home.path());
+    let config = test_config(home.path()).expect("canonical test SQLite home");
     let state_db = codex_state::StateRuntime::init(
         config.sqlite.clone(),
         config.default_model_provider_id.clone(),

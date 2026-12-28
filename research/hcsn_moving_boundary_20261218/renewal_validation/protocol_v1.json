@@ -1,0 +1,40 @@
+{
+  "profile": "calendar-renewal-v1",
+  "development_disclosure": "Constant-boundary development and five unit tests preceded this freeze; the five parameterized formal cases below have not been run by this qualifier.",
+  "times": [0, 0.25, 0.6, 1.1, 1.6],
+  "initial_margin": 0.17,
+  "reset_margin": 0.13,
+  "drift": 0.03,
+  "sigma": 0.31,
+  "refractory": 0.2,
+  "cutoff": 4.0,
+  "space_nodes": [256, 384],
+  "time_intervals": [32, 64, 128, 256],
+  "monte_carlo_paths_per_case": 65536,
+  "family_alpha_mean": 0.0005,
+  "family_alpha_affine_histogram": 0.0005,
+  "high_precision_digits": 100,
+  "acceptance": {
+    "finest_time_refinement_absolute": 0.0002,
+    "finest_space_mean_absolute": 0.0000002,
+    "finest_space_flux_absolute": 0.000002,
+    "mass_and_count_residual_absolute": 0.0002,
+    "affine_mean_reference_absolute": 0.0002,
+    "affine_first_hit_flux_absolute": 0.0000002
+  },
+  "cases": [
+    {"name": "affine_neutral", "boundary": [0, 0.0075, 0.018, 0.033, 0.048], "affine_relative_drift": 0, "seed": 912181},
+    {"name": "affine_toward", "boundary": [0, 0.03, 0.072, 0.132, 0.192], "affine_relative_drift": -0.09, "seed": 912182},
+    {"name": "affine_escape", "boundary": [0, -0.02, -0.048, -0.088, -0.128], "affine_relative_drift": 0.11, "seed": 912183},
+    {"name": "hump", "boundary": [0, 0.045, 0.085, 0.02, -0.025], "seed": 912184},
+    {"name": "alternating", "boundary": [0, -0.03, 0.05, -0.04, 0.035], "seed": 912185}
+  ],
+  "execution": {
+    "blas_threads": 1,
+    "performance_claim": false,
+    "all_failed_grids_retained": true,
+    "source_and_protocol_published_before_formal_run": true,
+    "stored": "Every attempted grid: event intensity, initial first-hit laws and mass diagnostics. MC: all-count histogram and RNG seed, no discarded paths. Internal cohort matrices are reproducible workspaces, not separately serialized."
+  },
+  "scope": "Deterministic piecewise-affine boundary, positive fixed reset margin and refractory period, uniform aligned time grid. No trainable-reset VJP, nonlinear stochastic feedback, multimodal training or speed claim."
+}

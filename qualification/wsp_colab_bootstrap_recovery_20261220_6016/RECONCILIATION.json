@@ -1,0 +1,75 @@
+{
+  "schema": "wsp-colab-bootstrap-partial-original-evidence-reconciliation-v1",
+  "status": "PARTIAL_OBSERVATIONS_RECOVERED_EXIT_UNKNOWN",
+  "original_controller_launch_count": 1,
+  "original_child_Popen_confirmed": {
+    "pid": 6,
+    "Popen_returned_after_seconds": 0.39843213700078195
+  },
+  "current_old_tool_session_result": "Unknown process id 18075",
+  "original_child_returncode": null,
+  "original_outer_returncode": null,
+  "diagnostic_receipt_present": false,
+  "source_test_body_calls": 0,
+  "source_scientific_executions": 0,
+  "restarted": false,
+  "sample_count": 4,
+  "samples": [
+    {
+      "sample_begin_elapsed_wall_seconds": 0.4213442370019038,
+      "CPU_ns": 39315684,
+      "runqueue_wait_ns": 1366275200,
+      "timeslices": 59,
+      "state": "State:\tR (running)",
+      "threads": "Threads:\t1",
+      "wchan": "0",
+      "stderr_size": 0,
+      "stdout_size": 0,
+      "io": "rchar: 7532\nwchar: 0\nsyscr: 12\nsyscw: 0\nread_bytes: 69632\nwrite_bytes: 0\ncancelled_write_bytes: 0\n"
+    },
+    {
+      "sample_begin_elapsed_wall_seconds": 2.341995645001589,
+      "CPU_ns": 45320794,
+      "runqueue_wait_ns": 1829089005,
+      "timeslices": 63,
+      "state": "State:\tR (running)",
+      "threads": "Threads:\t1",
+      "wchan": "0",
+      "stderr_size": 0,
+      "stdout_size": 0,
+      "io": "rchar: 7532\nwchar: 0\nsyscr: 12\nsyscw: 0\nread_bytes: 69632\nwrite_bytes: 0\ncancelled_write_bytes: 0\n"
+    },
+    {
+      "sample_begin_elapsed_wall_seconds": 2.844207728001493,
+      "CPU_ns": 51879934,
+      "runqueue_wait_ns": 2027575771,
+      "timeslices": 64,
+      "state": "State:\tR (running)",
+      "threads": "Threads:\t1",
+      "wchan": "0",
+      "stderr_size": 0,
+      "stdout_size": 0,
+      "io": "rchar: 7532\nwchar: 0\nsyscr: 12\nsyscw: 0\nread_bytes: 69632\nwrite_bytes: 0\ncancelled_write_bytes: 0\n"
+    },
+    {
+      "sample_begin_elapsed_wall_seconds": 3.3480026590004854,
+      "CPU_ns": 65433260,
+      "runqueue_wait_ns": 2932873256,
+      "timeslices": 74,
+      "state": "State:\tD (disk sleep)",
+      "threads": "Threads:\t1",
+      "wchan": "reclaim_throttle",
+      "stderr_size": 0,
+      "stdout_size": 0,
+      "io": "rchar: 7532\nwchar: 0\nsyscr: 12\nsyscw: 0\nread_bytes: 69632\nwrite_bytes: 0\ncancelled_write_bytes: 0\n"
+    }
+  ],
+  "delta_first_to_last_schedstat": {
+    "CPU_ns": 26117576,
+    "runqueue_wait_ns": 1566598056,
+    "timeslices": 15
+  },
+  "sampling_is_not_atomic": true,
+  "sample_timestamps_are_begin_times_not_per_proc_read_times": true,
+  "interpretation": "Observed runnable waiting and one D/reclaim_throttle state in this diagnostic before any marker emission in saved samples; no inferred old timeout cause or whole-run completion."
+}

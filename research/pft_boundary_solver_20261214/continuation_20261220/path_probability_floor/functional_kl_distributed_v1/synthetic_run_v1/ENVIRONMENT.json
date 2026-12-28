@@ -1,0 +1,50 @@
+{
+  "CPU_affinity": [
+    0
+  ],
+  "numpy": "2.3.5",
+  "scientific_import_and_threadpool_gate_wall_seconds": 0.3908553439996467,
+  "scipy": "1.17.0",
+  "threadpools": [
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    },
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    }
+  ],
+  "upstream": [
+    {
+      "bytes": 7128,
+      "module": "functional_kl",
+      "path": "/dev/shm/pft-functional-quality-aa90530a/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/functional_kl_solver_v1/functional_kl.py",
+      "sha256": "a71528bf5bf5df1b42f5ed48f871f70c73996b367fce93a032ae928e6c546d01"
+    },
+    {
+      "bytes": 9995,
+      "module": "newton_cg",
+      "path": "/dev/shm/pft-functional-quality-aa90530a/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/functional_kl_solver_v1/newton_cg.py",
+      "sha256": "d7614235d4ac757ee1562b576d01074ccd5f67e949d07a1e50a14b138f0dc4c7"
+    },
+    {
+      "bytes": 36503,
+      "module": "joint_solver",
+      "path": "/dev/shm/pft-functional-quality-aa90530a/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/functional_kl_solver_v1/joint_solver.py",
+      "sha256": "eff79a6db246108692a68899355a60a2925be434bdb79424e715ed10b13425a7"
+    }
+  ]
+}

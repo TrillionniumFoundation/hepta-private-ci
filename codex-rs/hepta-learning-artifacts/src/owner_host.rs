@@ -21,6 +21,7 @@ use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::path::PathBuf;
 use std::str::FromStr;
+use std::sync::Arc;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
@@ -30,7 +31,6 @@ use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
 
 use crate::ArtifactEvent;
-use crate::ArtifactManifest;
 use crate::ArtifactPublicationError;
 use crate::ArtifactPublicationPhaseV1;
 use crate::ArtifactPublicationTransactionSnapshotV1;
@@ -55,15 +55,136 @@ use crate::write_candidate_payload_beneath;
 use crate::write_registry_head_witness_beneath;
 use crate::write_registry_snapshot_beneath;
 
+#[cfg(target_os = "linux")]
+#[path = "owner_read_channel.rs"]
+pub(crate) mod read_channel;
+#[cfg(target_os = "linux")]
+pub use read_channel::ArtifactOwnerReadErrorV1;
+#[cfg(target_os = "linux")]
+pub use read_channel::ArtifactReadLocalProgramV1;
+#[cfg(target_os = "linux")]
+pub use read_channel::ArtifactReadProcessV1;
+#[cfg(target_os = "linux")]
+pub use read_channel::ArtifactReadSessionPolicyV1;
+#[cfg(target_os = "linux")]
+pub use read_channel::ArtifactRootReadClientV1;
+#[cfg(target_os = "linux")]
+pub use read_channel::RootArtifactCurrentReadV1;
+#[cfg(not(unix))]
+#[path = "owner_portable_withdrawal_floor.rs"]
+mod portable_withdrawal_floor;
+#[cfg(not(unix))]
+pub(crate) use portable_withdrawal_floor::PortableWithdrawalFloorV1;
+
+#[path = "owner_admission_recovery.rs"]
+mod admission_recovery;
+#[path = "owner_admissions.rs"]
+mod admissions;
+#[path = "owner_file_boundary.rs"]
+mod file_boundary;
+#[path = "owner_pending_retirement.rs"]
+mod pending_retirement;
+#[path = "owner_publication_suffix.rs"]
+mod publication_suffix;
+#[path = "owner_read_admissions.rs"]
+mod read_admissions;
+pub use pending_retirement::ArtifactPublicationRetirementV1;
+#[path = "owner_current_closure.rs"]
+mod current_closure;
+pub use current_closure::ArtifactCurrentClosureV1;
+pub use current_closure::ArtifactCurrentClosureWithdrawalV1;
+pub use current_closure::ArtifactWithdrawnCurrentClosureV1;
+
+#[path = "owner_head_source.rs"]
+mod head_source;
+#[cfg(target_os = "linux")]
+#[path = "owner_original_reader.rs"]
+mod original_reader;
+#[path = "owner_host_preparation.rs"]
+mod preparation;
+#[path = "owner_host_readback.rs"]
+mod readback;
+#[path = "owner_host_registry_durable.rs"]
+mod registry_durable;
+pub use head_source::ArtifactHeadSigningConfigV1;
+pub use head_source::UntrustedArtifactRegistryDurableV1;
+pub use head_source::decode_artifact_head_bytes_v1;
+pub use head_source::encode_artifact_head_bytes_v1;
+pub use registry_durable::OriginalArtifactRegistryDurableV1;
+#[path = "owner_recovery_view.rs"]
+mod recovery_view;
+#[path = "owner_withdrawal_frontier.rs"]
+mod withdrawal_frontier;
+#[cfg(target_os = "linux")]
+pub use original_reader::LearningArtifactReadViewV1;
+pub use readback::OriginalArtifactPublicationReadbackErrorV1;
+pub use readback::OriginalArtifactPublicationReadbackV1;
+
+#[path = "owner_retained_fence.rs"]
+mod retained_fence;
+pub(crate) use retained_fence::RetainedArtifactOwnerFence;
+
 #[path = "owner_current_reader.rs"]
 mod current_reader;
 
 #[path = "owner_drain_control.rs"]
 mod drain_control;
 
+#[path = "owner_current_validity.rs"]
+mod current_validity;
+
+#[path = "owner_artifact_revalidation.rs"]
+mod artifact_revalidation;
+
+#[path = "owner_checkpoint_codec.rs"]
+mod checkpoint_codec;
+#[path = "owner_checkpoint_durability.rs"]
+mod checkpoint_durability;
+#[path = "owner_durability.rs"]
+mod durability;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+#[path = "owner_current_store.rs"]
+mod owner_current_store;
+#[path = "owner_observation.rs"]
+mod owner_observation;
+#[cfg(all(test, windows))]
+#[path = "owner_recovered_sync_tests.rs"]
+mod recovered_sync_tests;
+#[cfg(windows)]
+#[path = "owner_recovered_sync_windows.rs"]
+mod recovered_sync_windows;
+#[path = "owner_revocation_host.rs"]
+mod revocation;
+#[path = "owner_revocation_current.rs"]
+mod revocation_current;
+#[path = "owner_revocation_persistence.rs"]
+mod revocation_persistence;
+use checkpoint_codec::decode_checkpoint;
+use checkpoint_codec::encode_checkpoint;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+use checkpoint_durability::bounded_entries;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+use checkpoint_durability::read_checkpoint_entries;
+pub use revocation::ArtifactRevocationBindingV2;
+
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
+
+#[path = "owner_manifest_provenance.rs"]
+mod manifest_provenance;
+#[path = "owner_manifest_provenance_restore.rs"]
+mod manifest_provenance_restore;
+pub use manifest_provenance_restore::ManifestProvenanceRestorePlanV1;
+pub use manifest_provenance_restore::ManifestProvenanceRestoreReceiptV1;
+
+#[path = "owner_revocation.rs"]
+mod dataset_revocation_transaction;
+
+#[path = "owner_revocation_records.rs"]
+mod revocation_records;
+
 pub(crate) use pft_sidecars::PublicationPayloadV1;
+pub use revocation_records::DatasetRevocationPublicationReceiptV1;
 
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
 use current_reader::ArtifactOwnerStoreReader;
@@ -72,6 +193,7 @@ const MAX_TRUSTED_SIGNERS: usize = 32;
 const MAX_HEAD_RECORDS: usize = 4_096;
 const MAX_SMALL_RECORD_BYTES: usize = 16 * 1024;
 const CHECKPOINT_MAGIC: &str = "HEPTA-ARTIFACT-CHECKPOINT-V1";
+const REVOCATION_CHECKPOINT_MAGIC: &str = "HEPTA-ARTIFACT-REVOCATION-CHECKPOINT-V2";
 const CURRENT_HEAD_MAGIC: &str = "HEPTA-ARTIFACT-CURRENT-HEAD-V1";
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -170,6 +292,7 @@ pub struct VerifiedCurrentArtifactHeadV1 {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ArtifactOwnerPublicationCheckpointV1 {
+    pub revocation: Option<ArtifactRevocationBindingV2>,
     pub operation_id: StableId,
     pub phase: ArtifactPublicationPhaseV1,
     pub intent_digest: Digest32,
@@ -271,13 +394,26 @@ impl ArtifactOwnerVerifierV1 {
         if registry.snapshot().head_digest != signed_head.witness.head_digest {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
-        Ok(VerifiedCurrentRegistryViewV1::new(
+        let mut view = VerifiedCurrentRegistryViewV1::new(
             snapshot_receipt,
             registry,
             verified.witness_digest,
             verified.trust_digest,
             verified.signed,
-        ))
+            self.current_validity(signed_head, requirement.now)?,
+        );
+        let signer = self
+            .head_signers
+            .get(&signed_head.witness.signer_id)
+            .ok_or(ArtifactOwnerHostError::UnknownSigner)?;
+        view.bind_use_window(
+            crate::VerifiedCurrentRegistryUseWindowV1::from_verified_head(
+                &signed_head.witness,
+                signer,
+                requirement.now,
+            ),
+        );
+        Ok(view)
     }
 
     fn verify_writer_lease(
@@ -367,11 +503,20 @@ impl ArtifactOwnerVerifierV1 {
 /// generation requires constructing a new host.
 pub struct LearningArtifactOwnerHost {
     root: PathBuf,
-    writer_fence: File,
+    writer_fence: Arc<RetainedArtifactOwnerFence>,
+    observation_fence: File,
     verifier: ArtifactOwnerVerifierV1,
     lease: SignedArtifactWriterLeaseV1,
     verified_lease: VerifiedArtifactWriterLeaseV1,
     required_current_head: Option<SignedCurrentArtifactHeadV1>,
+    complete_provenance_required: bool,
+    #[cfg(test)]
+    pub(crate) acknowledgement_sync_fault: std::sync::atomic::AtomicBool,
+    #[cfg(test)]
+    pub(crate) witness_checkpoint_obstruction: std::sync::atomic::AtomicBool,
+    #[cfg(test)]
+    pub(crate) revocation_checkpoint_sync_fault:
+        std::sync::Mutex<Option<ArtifactPublicationPhaseV1>>,
 }
 
 impl fmt::Debug for LearningArtifactOwnerHost {
@@ -385,18 +530,13 @@ impl fmt::Debug for LearningArtifactOwnerHost {
     }
 }
 
-impl Drop for LearningArtifactOwnerHost {
-    fn drop(&mut self) {
-        let _ = self.writer_fence.unlock();
-    }
-}
-
 impl LearningArtifactOwnerHost {
     fn store_reader(&self) -> ArtifactOwnerStoreReader<'_> {
         ArtifactOwnerStoreReader {
             root: &self.root,
             verifier: &self.verifier,
             required_current_head: self.required_current_head.as_ref(),
+            maximum_directory_entries: usize::MAX,
         }
     }
 
@@ -434,7 +574,9 @@ impl LearningArtifactOwnerHost {
         required_current_head: Option<SignedCurrentArtifactHeadV1>,
         now: u64,
     ) -> Result<Self, ArtifactOwnerHostError> {
-        fs::create_dir_all(root.as_ref())?;
+        let verifier = ArtifactOwnerVerifierV1::new(trust)?;
+        let verified_lease = verifier.verify_writer_lease(&lease, now)?;
+        durability::create_root(root.as_ref())?;
         let root = fs::canonicalize(root)?;
         for directory in [
             "writer",
@@ -446,26 +588,41 @@ impl LearningArtifactOwnerHost {
         ] {
             ensure_real_directory(&root, directory)?;
         }
-        let verifier = ArtifactOwnerVerifierV1::new(trust)?;
-        let verified_lease = verifier.verify_writer_lease(&lease, now)?;
         let fence_path = root.join("writer").join("owner.lock");
         let mut options = OpenOptions::new();
         options.read(true).write(true).create(true);
         #[cfg(unix)]
         options.mode(0o600);
-        let writer_fence = options.open(fence_path)?;
+        match fs::symlink_metadata(&fence_path) {
+            Ok(_) => {
+                owner_file_metadata(&fence_path)?;
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error.into()),
+        }
+        let writer_fence = options.open(&fence_path)?;
+        verify_owner_file(&writer_fence, &fence_path)?;
         match writer_fence.try_lock() {
             Ok(()) => {}
             Err(TryLockError::WouldBlock) => return Err(ArtifactOwnerHostError::WriterFenceBusy),
             Err(TryLockError::Error(error)) => return Err(error.into()),
         }
+        let observation_fence = owner_observation::create_for_writer(&root)?;
         Ok(Self {
             root,
-            writer_fence,
+            writer_fence: Arc::new(RetainedArtifactOwnerFence { file: writer_fence }),
+            observation_fence,
             verifier,
             lease,
             verified_lease,
             required_current_head,
+            complete_provenance_required: false,
+            #[cfg(test)]
+            acknowledgement_sync_fault: std::sync::atomic::AtomicBool::new(/*v*/ false),
+            #[cfg(test)]
+            witness_checkpoint_obstruction: std::sync::atomic::AtomicBool::new(/*v*/ false),
+            #[cfg(test)]
+            revocation_checkpoint_sync_fault: std::sync::Mutex::new(/*t*/ None),
         })
     }
 
@@ -488,6 +645,10 @@ impl LearningArtifactOwnerHost {
         &self,
         now: u64,
     ) -> Result<VerifiedArtifactWriterLeaseV1, ArtifactOwnerHostError> {
+        verify_owner_file(
+            &self.writer_fence.file,
+            &self.root.join("writer").join("owner.lock"),
+        )?;
         self.verifier.verify_writer_lease(&self.lease, now)
     }
 
@@ -501,6 +662,9 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
+        self.require_no_pending_dataset_revocation()?;
+        self.require_settled_revocations()?;
+        self.require_unretired_operation(&operation_id)?;
         if admission.validated_manifest.manifest.producer_id != writer.producer_id
             || admission.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
             || withdrawal_registry.scope_digest()
@@ -516,6 +680,11 @@ impl LearningArtifactOwnerHost {
             expected_registry_predecessor_head,
             now,
         )?;
+        if self.complete_provenance_required {
+            self.store_reader()
+                .validate_parent_provenance(&transaction.intent().admission, registry)?;
+            self.persist_admission(&transaction.intent().admission)?;
+        }
         self.persist_checkpoint(&transaction)?;
         Ok(transaction)
     }
@@ -529,6 +698,9 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistryAppendReceipt, ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
+        self.require_no_pending_dataset_revocation()?;
+        self.require_settled_revocations()?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         let admission = &transaction.intent().admission;
         let v2 = &admission.validated_manifest.manifest;
         if v2.producer_id != writer.producer_id {
@@ -539,30 +711,18 @@ impl LearningArtifactOwnerHost {
         {
             return Err(ArtifactOwnerHostError::RegistryPredecessorMismatch);
         }
+        if self.complete_provenance_required {
+            self.store_reader()
+                .validate_parent_provenance(admission, registry)?;
+        }
         let event_id = StableId::new(format!(
             "artifact-publication:{}",
             transaction.intent().intent_digest
         ))
         .map_err(|_| ArtifactOwnerHostError::InternalInvariant)?;
-        let predecessor_id = if v2.predecessor_ids.len() == 1 {
-            v2.predecessor_ids.first().cloned()
-        } else {
-            None
-        };
         Ok(registry.append(ArtifactEvent::Register {
             event_id,
-            manifest: ArtifactManifest {
-                artifact_id: v2.artifact_id.clone(),
-                kind: v2.kind,
-                generation: v2.generation,
-                predecessor_id,
-                content_digest: v2.bytes_digest,
-                objective_digest: v2.objective_class_digest,
-                support_digest: admission.validated_manifest.manifest_digest,
-                producer_id: v2.producer_id.clone(),
-                compatibility_digest: v2.compatibility_digest,
-                encoded_size_bytes: v2.encoded_size_bytes,
-            },
+            manifest: admission.validated_manifest.compatibility_manifest(),
         })?)
     }
 
@@ -590,11 +750,26 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<PathBuf, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_no_pending_dataset_revocation()?;
+        self.require_settled_revocations()?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
+        let phase = transaction.phase();
+        self.require_original_publication_checkpoint(transaction, phase)?;
         let manifest = &transaction.intent().admission.validated_manifest.manifest;
         let relative = PathBuf::from("payloads").join(format!(
             "{}-{}.bin",
             manifest.artifact_id, manifest.bytes_digest
         ));
+        if phase != ArtifactPublicationPhaseV1::Prepared {
+            // A persisted later phase still exposes metadata or content drift.
+            // Inspect its actual payload without recreating it or advancing the
+            // original transaction; only Prepared may enter the write below.
+            let path = self.root.join(&relative);
+            let file = open_owner_file(&path)?;
+            read_candidate_payload(file.try_clone()?, staged_registry, &manifest.artifact_id)?;
+            verify_owner_file(&file, &path)?;
+            return Err(ArtifactPublicationError::InvalidPhase.into());
+        }
         let (digest, length) = match write_candidate_payload_beneath(
             &self.root,
             &relative,
@@ -604,13 +779,15 @@ impl LearningArtifactOwnerHost {
         ) {
             Ok(digest) => (digest, bytes.len() as u64),
             Err(crate::ArtifactStorageError::AlreadyExists) => {
-                let file = File::open(self.root.join(&relative))?;
+                let path = self.root.join(&relative);
+                let file = open_owner_file(&path)?;
                 let loaded = read_candidate_payload(
                     file.try_clone()?,
                     staged_registry,
                     &manifest.artifact_id,
                 )?;
-                sync_recovered_owner_file(&file)?;
+                verify_owner_file(&file, &path)?;
+                sync_recovered_owner_file(&file, &path)?;
                 (Digest32::of_bytes(&loaded), loaded.len() as u64)
             }
             Err(error) => return Err(error.into()),
@@ -621,6 +798,28 @@ impl LearningArtifactOwnerHost {
         Ok(relative)
     }
 
+    /// Read immutable payload bytes through the current owner-file checks.
+    /// The service supplies the independently pinned, authenticated CURRENT.
+    pub(crate) fn read_current_payload(
+        &self,
+        current: &VerifiedCurrentRegistryViewV1,
+        artifact_id: &StableId,
+    ) -> Result<Vec<u8>, ArtifactOwnerHostError> {
+        let manifest = current
+            .registry()
+            .manifest(artifact_id)
+            .ok_or(ArtifactOwnerHostError::CheckpointMismatch)?;
+        let path = self
+            .root
+            .join("payloads")
+            .join(format!("{artifact_id}-{}.bin", manifest.content_digest));
+        Ok(read_candidate_payload(
+            open_owner_file(&path)?,
+            current.registry(),
+            artifact_id,
+        )?)
+    }
+
     pub fn ensure_registry_durable(
         &self,
         transaction: &mut ArtifactPublicationTransactionV1,
@@ -629,6 +828,8 @@ impl LearningArtifactOwnerHost {
         binding: Digest32,
         now: u64,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
+        self.require_no_pending_dataset_revocation()?;
+        self.require_settled_revocations()?;
         self.require_ordinary_payload(transaction, now)?;
         self.ensure_registry_durable_inner(transaction, registry, withdrawal_registry, binding, now)
     }
@@ -642,6 +843,23 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_no_pending_dataset_revocation()?;
+        self.require_settled_revocations()?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
+        self.require_original_publication_checkpoint(
+            transaction,
+            ArtifactPublicationPhaseV1::PayloadDurable,
+        )?;
+        if registry.records().last().is_some_and(|record| {
+            matches!(
+                &record.event,
+                ArtifactEvent::Quarantine(_) | ArtifactEvent::Revoke(_)
+            )
+        }) {
+            self.require_state_change_transaction(transaction, now)?;
+            Self::require_suffix_registry_binding(transaction, registry)?;
+        }
+        self.persist_manifest_provenance(transaction, registry)?;
         let encoded = encode_snapshot(registry, binding)?;
         let expected = RegistrySnapshotReceipt {
             binding,
@@ -658,12 +876,14 @@ impl LearningArtifactOwnerHost {
             match write_registry_snapshot_beneath(&self.root, &relative, registry, binding) {
                 Ok(receipt) => receipt,
                 Err(crate::ArtifactStorageError::AlreadyExists) => {
-                    let file = File::open(self.root.join(&relative))?;
+                    let path = self.root.join(&relative);
+                    let file = open_owner_file(&path)?;
                     let reopened = read_registry_snapshot(file.try_clone()?, expected)?;
+                    verify_owner_file(&file, &path)?;
                     if reopened.snapshot().head_digest != expected.head_digest {
                         return Err(ArtifactOwnerHostError::CheckpointMismatch);
                     }
-                    sync_recovered_owner_file(&file)?;
+                    sync_recovered_owner_file(&file, &path)?;
                     expected
                 }
                 Err(error) => return Err(error.into()),
@@ -684,6 +904,8 @@ impl LearningArtifactOwnerHost {
         withdrawal_registry: &DatasetWithdrawalRegistry,
         now: u64,
     ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
+        self.require_no_pending_dataset_revocation()?;
+        self.require_settled_revocations()?;
         self.require_ordinary_payload(transaction, now)?;
         self.ensure_witness_durable_inner(transaction, signed, withdrawal_registry, now)
     }
@@ -696,6 +918,13 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_no_pending_dataset_revocation()?;
+        self.require_settled_revocations()?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
+        self.require_original_publication_checkpoint(
+            transaction,
+            ArtifactPublicationPhaseV1::RegistryDurable,
+        )?;
         let current = self.discover_current_head(now)?;
         let expected_predecessor = transaction.intent().expected_registry_predecessor_head;
         let requirement = match current.as_ref() {
@@ -745,6 +974,16 @@ impl LearningArtifactOwnerHost {
             file_digest: Digest32::of_bytes(&encoded),
             encoded_bytes: encoded.len(),
         };
+        // Validate the full transition before publishing any witness or CURRENT.
+        // Keep the original state until the durable head is read back exactly.
+        let mut staged = transaction.clone();
+        staged.record_witness_durable(
+            &signed.witness,
+            &requirement,
+            expected_receipt,
+            withdrawal_registry,
+            now,
+        )?;
         let relative = Self::witness_path(signed.witness.generation, verified.witness_digest);
         let receipt = match write_registry_head_witness_beneath(
             &self.root,
@@ -755,17 +994,22 @@ impl LearningArtifactOwnerHost {
         ) {
             Ok(receipt) => receipt,
             Err(crate::ArtifactStorageError::AlreadyExists) => {
-                let file = File::open(self.root.join(&relative))?;
+                let path = self.root.join(&relative);
+                let file = open_owner_file(&path)?;
                 let reopened =
                     read_registry_head_witness(file.try_clone()?, expected_receipt, &requirement)?;
+                verify_owner_file(&file, &path)?;
                 if reopened != signed.witness {
                     return Err(ArtifactOwnerHostError::CurrentHeadConflict);
                 }
-                sync_recovered_owner_file(&file)?;
+                sync_recovered_owner_file(&file, &path)?;
                 expected_receipt
             }
             Err(error) => return Err(error.into()),
         };
+        if receipt != expected_receipt {
+            return Err(ArtifactPublicationError::WitnessReceiptMismatch.into());
+        }
         sync_owner_directory(&self.root.join("witnesses"))?;
         self.persist_signed_head_record(signed)?;
         let discovered = self
@@ -774,13 +1018,7 @@ impl LearningArtifactOwnerHost {
         if discovered.signed != *signed {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
-        transaction.record_witness_durable(
-            &signed.witness,
-            &requirement,
-            receipt,
-            withdrawal_registry,
-            now,
-        )?;
+        *transaction = staged;
         self.persist_checkpoint(transaction)?;
         Ok(receipt)
     }
@@ -791,6 +1029,8 @@ impl LearningArtifactOwnerHost {
         withdrawal_registry: &DatasetWithdrawalRegistry,
         now: u64,
     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
+        self.require_no_pending_dataset_revocation()?;
+        self.require_settled_revocations()?;
         self.require_ordinary_payload(transaction, now)?;
         self.acknowledge_inner(transaction, withdrawal_registry, now)
     }
@@ -802,6 +1042,13 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_no_pending_dataset_revocation()?;
+        self.require_settled_revocations()?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
+        self.require_original_publication_checkpoint(
+            transaction,
+            ArtifactPublicationPhaseV1::WitnessDurable,
+        )?;
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadConflict)?;
@@ -829,10 +1076,12 @@ impl LearningArtifactOwnerHost {
             witness.generation,
             witness_receipt.witness_digest,
         ));
-        if read_registry_head_witness(File::open(path)?, witness_receipt, &requirement)? != *witness
+        let file = open_owner_file(&path)?;
+        if read_registry_head_witness(file.try_clone()?, witness_receipt, &requirement)? != *witness
         {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
+        verify_owner_file(&file, &path)?;
         let receipt = transaction.acknowledge(withdrawal_registry, now)?;
         self.persist_checkpoint(transaction)?;
         Ok(receipt)
@@ -851,6 +1100,9 @@ impl LearningArtifactOwnerHost {
         &self,
         head_digest: Digest32,
     ) -> Result<ArtifactRegistry, ArtifactOwnerHostError> {
+        if self.complete_provenance_required {
+            admission_recovery::all_checkpoints(self)?;
+        }
         if head_digest == self.verifier.trust.genesis_predecessor_head_digest {
             return Ok(ArtifactRegistry::new());
         }
@@ -885,6 +1137,14 @@ impl LearningArtifactOwnerHost {
                 None => matched = Some(receipt),
             }
         }
+        if let Some(receipt) =
+            revocation_records::registry_receipt(&self.root, head_digest, /*current*/ None)?
+        {
+            if matched.is_some_and(|existing| existing != receipt) {
+                return Err(ArtifactOwnerHostError::IdentityConflict);
+            }
+            matched = Some(receipt);
+        }
         let receipt = matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
         self.read_durable_registry(receipt)
     }
@@ -897,7 +1157,10 @@ impl LearningArtifactOwnerHost {
             "{}-{}.snapshot",
             receipt.head_digest, receipt.file_digest
         ));
-        Ok(read_registry_snapshot(File::open(path)?, receipt)?)
+        let file = open_owner_file(&path)?;
+        let registry = read_registry_snapshot(file.try_clone()?, receipt)?;
+        verify_owner_file(&file, &path)?;
+        Ok(registry)
     }
 
     /// Return the authenticated exact registry view backing the newest signed
@@ -958,69 +1221,29 @@ impl LearningArtifactOwnerHost {
     pub fn recovery_required_operations(
         &self,
     ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
-        let mut latest: BTreeMap<StableId, ArtifactOwnerPublicationCheckpointV1> = BTreeMap::new();
-        for entry in fs::read_dir(self.root.join("transactions"))? {
-            let entry = entry?;
-            let metadata = fs::symlink_metadata(entry.path())?;
-            if metadata.file_type().is_symlink() || !metadata.is_file() {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            if entry.path().extension().and_then(|value| value.to_str()) != Some("checkpoint") {
-                continue;
-            }
-            let checkpoint =
-                decode_checkpoint(&read_small_record(&entry.path(), MAX_SMALL_RECORD_BYTES)?)?;
-            match latest.get(&checkpoint.operation_id) {
-                Some(existing) if phase_code(existing.phase) >= phase_code(checkpoint.phase) => {}
-                Some(_) | None => {
-                    latest.insert(checkpoint.operation_id.clone(), checkpoint);
-                }
-            }
+        if self.complete_provenance_required {
+            return admission_recovery::recovery_required_operations(self);
         }
-        Ok(latest
-            .into_values()
-            .filter(|checkpoint| checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged)
-            .collect())
+        recovery_view::recovery_required_operations(&self.root, usize::MAX)
     }
 
     pub fn recover_publication(
         &self,
         operation_id: &StableId,
     ) -> Result<Option<ArtifactOwnerRecoveryV1>, ArtifactOwnerHostError> {
-        let mut latest = None;
-        let mut missing_seen = false;
-        let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32)> = None;
-        for phase in ordered_phases() {
-            let path = self.checkpoint_path(operation_id, phase);
-            if !path.exists() {
-                missing_seen = true;
-                continue;
+        if self.complete_provenance_required {
+            let latest = admission_recovery::recover_checkpoint_chain(self, operation_id)?;
+            if let Some(checkpoint) = latest.as_ref() {
+                admission_recovery::validate_recovered_registry(&self.store_reader(), checkpoint)?;
             }
-            if missing_seen {
-                return Err(ArtifactOwnerHostError::CheckpointGap);
-            }
-            let bytes = read_small_record(&path, MAX_SMALL_RECORD_BYTES)?;
-            let checkpoint = decode_checkpoint(&bytes)?;
-            if checkpoint.operation_id != *operation_id || checkpoint.phase != phase {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            let key = (
-                checkpoint.intent_digest,
-                checkpoint.admission_digest,
-                checkpoint.withdrawal_scope_digest,
-                checkpoint.expected_registry_predecessor_head,
-            );
-            if invariant.is_some_and(|value| value != key) {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            invariant = Some(key);
-            latest = Some(checkpoint);
+            return Ok(latest.map(|checkpoint| ArtifactOwnerRecoveryV1 {
+                requires_exact_snapshot: checkpoint.phase
+                    != ArtifactPublicationPhaseV1::Acknowledged,
+                checkpoint,
+                authority: AuthorityPosture::DENY_ALL,
+            }));
         }
-        Ok(latest.map(|checkpoint| ArtifactOwnerRecoveryV1 {
-            requires_exact_snapshot: checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged,
-            checkpoint,
-            authority: AuthorityPosture::DENY_ALL,
-        }))
+        recovery_view::recover_publication(&self.root, operation_id)
     }
 
     /// Resume only when the caller can reproduce the exact digest-bound
@@ -1031,6 +1254,9 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_no_pending_dataset_revocation()?;
+        self.require_settled_revocations()?;
+        self.require_unretired_operation(&snapshot.intent.operation_id)?;
         let recovery = self
             .recover_publication(&snapshot.intent.operation_id)?
             .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
@@ -1055,11 +1281,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<(), ArtifactOwnerHostError> {
         let checkpoint =
             checkpoint_from_snapshot(&transaction.snapshot(), self.verified_lease.lease_digest);
-        let bytes = encode_checkpoint(&checkpoint);
-        write_create_only_or_exact(
-            &self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase),
-            &bytes,
-        )
+        self.persist_publication_checkpoint(&checkpoint)
     }
 
     fn checkpoint_path(
@@ -1067,12 +1289,7 @@ impl LearningArtifactOwnerHost {
         operation_id: &StableId,
         phase: ArtifactPublicationPhaseV1,
     ) -> PathBuf {
-        let operation_digest = Digest32::of_bytes(operation_id.as_str().as_bytes());
-        self.root.join("transactions").join(format!(
-            "{}-{}.checkpoint",
-            operation_digest,
-            phase_code(phase)
-        ))
+        recovery_view::checkpoint_path(&self.root, operation_id, phase)
     }
 
     fn persist_signed_head_record(
@@ -1095,6 +1312,7 @@ fn checkpoint_from_snapshot(
     original_writer_lease_digest: Digest32,
 ) -> ArtifactOwnerPublicationCheckpointV1 {
     ArtifactOwnerPublicationCheckpointV1 {
+        revocation: None,
         operation_id: snapshot.intent.operation_id.clone(),
         phase: snapshot.phase,
         intent_digest: snapshot.intent.intent_digest,
@@ -1140,74 +1358,6 @@ fn phase_from_code(value: &str) -> Result<ArtifactPublicationPhaseV1, ArtifactOw
         "4" => Ok(ArtifactPublicationPhaseV1::Acknowledged),
         _ => Err(ArtifactOwnerHostError::CheckpointMismatch),
     }
-}
-
-fn encode_checkpoint(value: &ArtifactOwnerPublicationCheckpointV1) -> Vec<u8> {
-    let registry = value.registry_receipt.map_or_else(
-        || "-".to_owned(),
-        |receipt| {
-            format!(
-                "{},{},{},{},{}",
-                receipt.binding,
-                receipt.head_digest,
-                receipt.file_digest,
-                receipt.records,
-                receipt.encoded_bytes
-            )
-        },
-    );
-    let witness = value.witness_receipt.map_or_else(
-        || "-".to_owned(),
-        |receipt| {
-            format!(
-                "{},{},{},{}",
-                receipt.binding, receipt.witness_digest, receipt.file_digest, receipt.encoded_bytes
-            )
-        },
-    );
-    format!(
-        "{CHECKPOINT_MAGIC}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{registry}\n{witness}\n{}\n",
-        value.operation_id,
-        phase_code(value.phase),
-        value.intent_digest,
-        value.admission_digest,
-        value.withdrawal_scope_digest,
-        value.withdrawal_head_digest,
-        value.expected_registry_predecessor_head,
-        value.state_digest,
-        value.original_writer_lease_digest,
-        value
-            .acknowledged_at
-            .map_or_else(|| "-".to_owned(), |at| at.to_string()),
-    )
-    .into_bytes()
-}
-
-fn decode_checkpoint(
-    bytes: &[u8],
-) -> Result<ArtifactOwnerPublicationCheckpointV1, ArtifactOwnerHostError> {
-    let text =
-        std::str::from_utf8(bytes).map_err(|_| ArtifactOwnerHostError::CheckpointMismatch)?;
-    let fields = text.lines().collect::<Vec<_>>();
-    if fields.len() != 13 || fields[0] != CHECKPOINT_MAGIC {
-        return Err(ArtifactOwnerHostError::CheckpointMismatch);
-    }
-    Ok(ArtifactOwnerPublicationCheckpointV1 {
-        operation_id: StableId::new(fields[1].to_owned())
-            .map_err(|_| ArtifactOwnerHostError::CheckpointMismatch)?,
-        phase: phase_from_code(fields[2])?,
-        intent_digest: parse_digest(fields[3])?,
-        admission_digest: parse_digest(fields[4])?,
-        withdrawal_scope_digest: parse_digest(fields[5])?,
-        withdrawal_head_digest: parse_digest(fields[6])?,
-        expected_registry_predecessor_head: parse_digest(fields[7])?,
-        state_digest: parse_digest(fields[8])?,
-        original_writer_lease_digest: parse_digest(fields[9])?,
-        registry_receipt: parse_registry_receipt(fields[10])?,
-        witness_receipt: parse_witness_receipt(fields[11])?,
-        acknowledged_at: parse_optional_u64(fields[12])?,
-        authority: AuthorityPosture::DENY_ALL,
-    })
 }
 
 fn parse_registry_receipt(
@@ -1404,13 +1554,22 @@ fn sync_owner_directory(path: &Path) -> Result<(), ArtifactOwnerHostError> {
     Ok(())
 }
 
-fn sync_recovered_owner_file(file: &File) -> Result<(), ArtifactOwnerHostError> {
+fn sync_recovered_owner_file(file: &File, path: &Path) -> Result<(), ArtifactOwnerHostError> {
     #[cfg(unix)]
-    file.sync_all()
-        .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
-    #[cfg(not(unix))]
-    let _ = file;
-    Ok(())
+    {
+        let _ = path;
+        file.sync_all()
+            .map_err(|_| ArtifactOwnerHostError::Indeterminate)
+    }
+    #[cfg(windows)]
+    {
+        recovered_sync_windows::sync(file, path)
+    }
+    #[cfg(not(any(unix, windows)))]
+    {
+        let _ = (file, path);
+        Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::Unsupported))
+    }
 }
 
 fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactOwnerHostError> {
@@ -1429,7 +1588,7 @@ fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactO
             if existing != bytes {
                 return Err(ArtifactOwnerHostError::IdentityConflict);
             }
-            sync_recovered_owner_file(&file)?;
+            sync_recovered_owner_file(&file, path)?;
         }
         Err(error) => return Err(error.into()),
     }
@@ -1437,7 +1596,10 @@ fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactO
     sync_owner_directory(parent)
 }
 
-fn read_small_record(path: &Path, limit: usize) -> Result<Vec<u8>, ArtifactOwnerHostError> {
+pub(super) fn read_small_record(
+    path: &Path,
+    limit: usize,
+) -> Result<Vec<u8>, ArtifactOwnerHostError> {
     open_small_record(path, limit).map(|(_, bytes)| bytes)
 }
 
@@ -1472,9 +1634,18 @@ fn verify_owner_file(file: &File, path: &Path) -> Result<(), ArtifactOwnerHostEr
 }
 
 fn open_owner_file(path: &Path) -> Result<File, ArtifactOwnerHostError> {
-    owner_file_metadata(path)?;
+    let before = owner_file_metadata(path)?;
     let file = File::open(path)?;
     verify_owner_file(&file, path)?;
+    #[cfg(unix)]
+    {
+        let opened = file.metadata()?;
+        if (before.dev(), before.ino()) != (opened.dev(), opened.ino()) {
+            return Err(ArtifactOwnerHostError::PathBoundary);
+        }
+    }
+    #[cfg(not(unix))]
+    let _ = before;
     Ok(file)
 }
 
@@ -1483,7 +1654,7 @@ fn open_small_record(path: &Path, limit: usize) -> Result<(File, Vec<u8>), Artif
     if metadata.file_type().is_symlink() || !metadata.is_file() || metadata.len() > limit as u64 {
         return Err(ArtifactOwnerHostError::Capacity);
     }
-    let mut file = File::open(path)?;
+    let mut file = open_owner_file(path)?;
     match file.try_lock_shared() {
         Ok(()) => {}
         Err(TryLockError::WouldBlock) => return Err(ArtifactOwnerHostError::WriterFenceBusy),
@@ -1491,6 +1662,7 @@ fn open_small_record(path: &Path, limit: usize) -> Result<(File, Vec<u8>), Artif
     }
     let mut bytes = Vec::new();
     (&mut file).take(limit as u64 + 1).read_to_end(&mut bytes)?;
+    verify_owner_file(&file, path)?;
     let _ = file.unlock();
     if bytes.len() > limit {
         return Err(ArtifactOwnerHostError::Capacity);
@@ -1562,6 +1734,26 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 
 #[derive(Debug)]
 pub enum ArtifactOwnerHostError {
+    WithdrawalFloorConflict,
+    PublicationRetired,
+    RetirementNotPermitted,
+    RetirementFrontierConflict,
+    RetirementMismatch,
+    PublicationClosedWithoutAcknowledgement,
+    CurrentClosureNotPermitted,
+    CurrentClosureFrontierConflict,
+    CurrentClosureMismatch,
+    ProvenanceMismatch,
+    UnsupportedObservationPlatform,
+    CurrentObservationFence,
+    CurrentObservationBusy,
+    CurrentObservationUnsettled,
+    DatasetRevocationRecoveryRequired(StableId),
+    DatasetRevocationNoticeMismatch,
+    DatasetRevocationNoChange,
+    DatasetRevocation(crate::DatasetRevocationError),
+    ManifestProvenanceMissing,
+    ManifestProvenanceMismatch,
     ParameterShards(crate::PftParameterShardErrorV1),
     ShardedPayloadRequired,
     LegacyShardedCheckpoint,
@@ -1626,6 +1818,10 @@ impl From<ArtifactRegistryError> for ArtifactOwnerHostError {
 }
 
 #[cfg(test)]
+#[path = "owner_host_witness_preflight_tests.rs"]
+mod witness_preflight_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use crate::ArtifactKind;
@@ -1634,9 +1830,11 @@ mod tests {
     use std::process::Stdio;
     use std::thread;
     use std::time::Duration;
+    use std::time::Instant;
 
     use ed25519_dalek::Signer;
     use ed25519_dalek::SigningKey;
+    use pretty_assertions::assert_eq;
 
     use crate::DatasetWithdrawalScopeV1;
     use crate::LearningArtifactManifestV2;
@@ -1851,6 +2049,19 @@ mod tests {
             .resume_publication(snapshot, 21)
             .fixture("exact snapshot resumes");
         assert_eq!(resumed.phase(), ArtifactPublicationPhaseV1::PayloadDurable);
+        assert_eq!(
+            reopened
+                .recovery_required_operations()
+                .fixture("startup recovery"),
+            vec![recovery.checkpoint],
+        );
+        let operation = id("operation");
+        let prepared = reopened.checkpoint_path(&operation, ArtifactPublicationPhaseV1::Prepared);
+        fs::remove_file(prepared).fixture("model a missing earlier phase");
+        assert!(matches!(
+            reopened.recovery_required_operations(),
+            Err(ArtifactOwnerHostError::CheckpointGap)
+        ));
     }
 
     #[test]
@@ -2069,18 +2280,30 @@ mod tests {
         worker_stage(&root, &stage);
     }
 
-    fn wait_for_worker_marker(child: &mut std::process::Child, root: &Path, stage: &str) {
+    fn wait_for_worker_marker(
+        child: &mut std::process::Child,
+        root: &Path,
+        stage: &str,
+    ) -> Result<(), String> {
         let marker = root.join(format!("worker-{stage}.ready"));
-        for _ in 0..500 {
+        let deadline = Instant::now() + Duration::from_secs(/*secs*/ 30);
+        loop {
             if marker.is_file() {
-                return;
+                return Ok(());
             }
-            if child.try_wait().fixture("poll worker").is_some() {
-                panic!("owner worker exited before durable marker at stage {stage}");
+            if let Some(status) = child
+                .try_wait()
+                .map_err(|error| format!("poll owner worker at stage {stage}: {error}"))?
+            {
+                return Err(format!(
+                    "owner worker exited with {status} before durable marker at stage {stage}"
+                ));
             }
-            thread::sleep(Duration::from_millis(10));
+            if Instant::now() >= deadline {
+                return Err(format!("owner worker did not reach stage marker: {stage}"));
+            }
+            thread::sleep(Duration::from_millis(/*millis*/ 10));
         }
-        panic!("owner worker did not reach stage marker: {stage}");
     }
 
     #[test]
@@ -2122,9 +2345,13 @@ mod tests {
                 .stderr(Stdio::null())
                 .spawn()
                 .fixture("spawn owner worker");
-            wait_for_worker_marker(&mut child, directory.path(), stage);
-            child.kill().fixture("kill owner worker");
-            child.wait().fixture("reap owner worker");
+            let marker_result = wait_for_worker_marker(&mut child, directory.path(), stage);
+            // A failed marker wait must not leave an infinite worker behind.
+            let kill_result = child.kill();
+            let wait_result = child.wait();
+            marker_result.fixture("wait for durable owner marker");
+            kill_result.fixture("kill owner worker");
+            wait_result.fixture("reap owner worker");
 
             let key = signer();
             let scope_digest = withdrawal_scope().digest();
@@ -2299,8 +2526,426 @@ mod tests {
             ArtifactOwnerHostError::InvalidSignature
         ));
     }
+    #[cfg(unix)]
+    #[test]
+    fn owner_writer_fence_rejects_symbolic_hard_and_overpermissive_files() {
+        use std::os::unix::fs::PermissionsExt;
+
+        for attack in ["symlink", "hardlink", "overpermissive"] {
+            let directory = artifact_test_dir();
+            let writer = directory.path().join("writer");
+            fs::create_dir(&writer).fixture("create writer dir");
+            let victim = directory.path().join("unrelated-data");
+            fs::write(&victim, b"unaltered").fixture("create unrelated file");
+            let lock = writer.join("owner.lock");
+            match attack {
+                "symlink" => {
+                    std::os::unix::fs::symlink(&victim, &lock).fixture("place symbolic link")
+                }
+                "hardlink" => fs::hard_link(&victim, &lock).fixture("place hard link"),
+                "overpermissive" => {
+                    fs::write(&lock, b"lock-data").fixture("create insecure lock");
+                    fs::set_permissions(&lock, fs::Permissions::from_mode(/*mode*/ 0o644))
+                        .fixture("make lock group/world readable");
+                }
+                _ => unreachable!("listed attack"),
+            }
+            let key = signer();
+            let scope_digest = withdrawal_scope().digest();
+            let error = LearningArtifactOwnerHost::open(
+                directory.path(),
+                trust(&key, scope_digest),
+                lease(&key, scope_digest),
+                /*now*/ 20,
+            )
+            .fixture_error("untrusted owner lock must not be opened");
+            assert!(matches!(error, ArtifactOwnerHostError::PathBoundary));
+            assert_eq!(
+                fs::read(&victim)
+                    .fixture("read victim after denial")
+                    .as_slice(),
+                b"unaltered"
+            );
+        }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn owner_artifact_recovery_reader_rejects_link_and_permission_substitution() {
+        use std::os::unix::fs::OpenOptionsExt;
+        use std::os::unix::fs::PermissionsExt;
+
+        let directory = artifact_test_dir();
+        let trusted = directory.path().join("trusted-checkpoint");
+        let mut options = OpenOptions::new();
+        options.write(true).create_new(true).mode(0o600);
+        let mut file = options.open(&trusted).fixture("create private evidence");
+        file.write_all(b"immutable-recovery-evidence")
+            .fixture("write private evidence");
+        file.sync_all().fixture("sync private evidence");
+        drop(file);
+        open_owner_file(&trusted).fixture("private regular evidence");
+
+        let symbolic = directory.path().join("symbolic-checkpoint");
+        std::os::unix::fs::symlink(&trusted, &symbolic).fixture("symbolic alias");
+        assert!(matches!(
+            open_owner_file(&symbolic),
+            Err(ArtifactOwnerHostError::PathBoundary)
+        ));
+
+        let linked = directory.path().join("linked-checkpoint");
+        fs::hard_link(&trusted, &linked).fixture("hardlink alias");
+        assert!(matches!(
+            open_owner_file(&trusted),
+            Err(ArtifactOwnerHostError::PathBoundary)
+        ));
+        assert!(matches!(
+            open_owner_file(&linked),
+            Err(ArtifactOwnerHostError::PathBoundary)
+        ));
+
+        fs::remove_file(&linked).fixture("remove alias");
+        fs::set_permissions(&trusted, fs::Permissions::from_mode(/*mode*/ 0o644))
+            .fixture("widen evidence permissions");
+        assert!(matches!(
+            open_owner_file(&trusted),
+            Err(ArtifactOwnerHostError::PathBoundary)
+        ));
+    }
+
+    #[test]
+    fn recovery_rejects_cross_phase_withdrawal_head_drift() {
+        let directory = artifact_test_dir();
+        let key = signer();
+        let scope = withdrawal_scope();
+        let scope_digest = scope.digest();
+        let owner = LearningArtifactOwnerHost::open(
+            directory.path(),
+            trust(&key, scope_digest),
+            lease(&key, scope_digest),
+            /*now*/ 20,
+        )
+        .fixture("owner");
+        let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope);
+        let admission = admit_manifest_at_withdrawal_head_v3(
+            &withdrawals,
+            withdrawals.head_digest(),
+            manifest(),
+            /*now*/ 20,
+        )
+        .fixture("admission");
+        let mut transaction = owner
+            .begin_publication(
+                id("head-drift-operation"),
+                admission,
+                &withdrawals,
+                &ArtifactRegistry::new(),
+                Digest32::ZERO,
+                /*now*/ 20,
+            )
+            .fixture("begin");
+        transaction
+            .record_payload_durable(digest("payload"), /*encoded_bytes*/ 7)
+            .fixture("payload phase");
+        owner
+            .persist_checkpoint(&transaction)
+            .fixture("checkpoint payload phase");
+
+        // Model a disk-corrupted later checkpoint which still claims the
+        // same operation, intent, admission, scope and registry predecessor.
+        // Withdrawal-head identity is a frozen admission property, not
+        // mutable progress metadata.
+        let mut corrupt =
+            checkpoint_from_snapshot(&transaction.snapshot(), owner.writer_lease_digest());
+        corrupt.withdrawal_head_digest = digest("different-withdrawal-head");
+        fs::write(
+            owner.checkpoint_path(
+                &id("head-drift-operation"),
+                ArtifactPublicationPhaseV1::PayloadDurable,
+            ),
+            encode_checkpoint(&corrupt),
+        )
+        .fixture("inject withdrawal head drift");
+        assert!(matches!(
+            owner.recover_publication(&id("head-drift-operation")),
+            Err(ArtifactOwnerHostError::CheckpointMismatch)
+        ));
+        assert!(matches!(
+            owner.recovery_required_operations(),
+            Err(ArtifactOwnerHostError::CheckpointMismatch)
+        ));
+    }
+
+    #[test]
+    fn startup_rejects_orphan_terminal_checkpoint_and_missing_phases() {
+        let directory = artifact_test_dir();
+        let key = signer();
+        let scope = withdrawal_scope();
+        let scope_digest = scope.digest();
+        let owner = LearningArtifactOwnerHost::open(
+            directory.path(),
+            trust(&key, scope_digest),
+            lease(&key, scope_digest),
+            /*now*/ 20,
+        )
+        .fixture("owner");
+        let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope);
+        let admission = admit_manifest_at_withdrawal_head_v3(
+            &withdrawals,
+            withdrawals.head_digest(),
+            manifest(),
+            /*now*/ 20,
+        )
+        .fixture("admission");
+        let transaction = owner
+            .begin_publication(
+                id("gap-operation"),
+                admission,
+                &withdrawals,
+                &ArtifactRegistry::new(),
+                Digest32::ZERO,
+                /*now*/ 20,
+            )
+            .fixture("begin");
+        let mut forged =
+            checkpoint_from_snapshot(&transaction.snapshot(), owner.writer_lease_digest());
+        forged.phase = ArtifactPublicationPhaseV1::Acknowledged;
+        forged.acknowledged_at = Some(20);
+        write_create_only_or_exact(
+            &owner.checkpoint_path(
+                &id("gap-operation"),
+                ArtifactPublicationPhaseV1::Acknowledged,
+            ),
+            &encode_checkpoint(&forged),
+        )
+        .fixture("write forged terminal checkpoint");
+        assert!(matches!(
+            owner.recovery_required_operations(),
+            Err(ArtifactOwnerHostError::CheckpointGap)
+        ));
+    }
+
+    #[test]
+    fn startup_rejects_noncanonical_checkpoint_filenames() {
+        let directory = artifact_test_dir();
+        let key = signer();
+        let scope = withdrawal_scope();
+        let scope_digest = scope.digest();
+        let owner = LearningArtifactOwnerHost::open(
+            directory.path(),
+            trust(&key, scope_digest),
+            lease(&key, scope_digest),
+            /*now*/ 20,
+        )
+        .fixture("owner");
+        let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope);
+        let admission = admit_manifest_at_withdrawal_head_v3(
+            &withdrawals,
+            withdrawals.head_digest(),
+            manifest(),
+            /*now*/ 20,
+        )
+        .fixture("admission");
+        let transaction = owner
+            .begin_publication(
+                id("filename-operation"),
+                admission,
+                &withdrawals,
+                &ArtifactRegistry::new(),
+                Digest32::ZERO,
+                /*now*/ 20,
+            )
+            .fixture("begin");
+        let checkpoint =
+            checkpoint_from_snapshot(&transaction.snapshot(), owner.writer_lease_digest());
+        write_create_only_or_exact(
+            &directory
+                .path()
+                .join("transactions")
+                .join("orphan.checkpoint"),
+            &encode_checkpoint(&checkpoint),
+        )
+        .fixture("write orphan alias");
+        assert!(matches!(
+            owner.recovery_required_operations(),
+            Err(ArtifactOwnerHostError::CheckpointMismatch)
+        ));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn replaced_owner_lock_inode_revokes_current_writer() {
+        use std::os::unix::fs::PermissionsExt as _;
+
+        let directory = artifact_test_dir();
+        let key = signer();
+        let scope_digest = withdrawal_scope().digest();
+        let owner = LearningArtifactOwnerHost::open(
+            directory.path(),
+            trust(&key, scope_digest),
+            lease(&key, scope_digest),
+            /*now*/ 20,
+        )
+        .fixture("original fenced writer");
+
+        let path = directory.path().join("writer").join("owner.lock");
+        fs::remove_file(&path).fixture("unlink original locked inode");
+        File::create(&path).fixture("create replacement lock file");
+        fs::set_permissions(&path, fs::Permissions::from_mode(/*mode*/ 0o600))
+            .fixture("set replacement lock mode");
+        assert!(matches!(
+            owner
+                .require_current_writer(/*now*/ 20)
+                .fixture_error("a replacement inode must revoke the original writer"),
+            ArtifactOwnerHostError::PathBoundary
+        ));
+    }
+
+    #[test]
+    fn recovered_payload_phase_requires_the_payload_file() {
+        let directory = artifact_test_dir();
+        let key = signer();
+        let scope = withdrawal_scope();
+        let scope_digest = scope.digest();
+        let owner = LearningArtifactOwnerHost::open(
+            directory.path(),
+            trust(&key, scope_digest),
+            lease(&key, scope_digest),
+            /*now*/ 20,
+        )
+        .fixture("owner");
+        let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope);
+        let admission = admit_manifest_at_withdrawal_head_v3(
+            &withdrawals,
+            withdrawals.head_digest(),
+            manifest(),
+            /*now*/ 20,
+        )
+        .fixture("admission");
+        let mut staged = ArtifactRegistry::new();
+        let mut transaction = owner
+            .begin_publication(
+                id("recovery-payload-operation"),
+                admission,
+                &withdrawals,
+                &staged,
+                Digest32::ZERO,
+                /*now*/ 20,
+            )
+            .fixture("begin");
+        owner
+            .stage_compatibility_registration(&transaction, &mut staged, /*now*/ 20)
+            .fixture("stage registration");
+        owner
+            .ensure_payload_durable(&mut transaction, &staged, b"payload", /*now*/ 20)
+            .fixture("payload durable");
+
+        let signed = signed_head(&key, scope_digest, staged.snapshot().head_digest);
+        let payload = directory.path().join("payloads").join(format!(
+            "{}-{}.bin",
+            id("candidate"),
+            digest("payload")
+        ));
+        owner
+            .revalidate_recovered_artifacts(&transaction, &staged, &signed, /*now*/ 20)
+            .fixture("payload recovery revalidation");
+        fs::remove_file(payload).fixture("remove payload after checkpoint");
+        assert!(
+            owner
+                .revalidate_recovered_artifacts(&transaction, &staged, &signed, /*now*/ 20)
+                .is_err()
+        );
+        write_candidate_payload_beneath(
+            directory.path(),
+            PathBuf::from("payloads").join(format!(
+                "{}-{}.bin",
+                id("candidate"),
+                digest("payload")
+            )),
+            &staged,
+            &id("candidate"),
+            b"payload",
+        )
+        .fixture("restore payload");
+        owner
+            .ensure_registry_durable(
+                &mut transaction,
+                &staged,
+                &withdrawals,
+                signed.binding,
+                /*now*/ 20,
+            )
+            .fixture("registry durable");
+        let registry_receipt = transaction
+            .snapshot()
+            .registry_receipt
+            .fixture("registry receipt");
+        let registry = directory.path().join("registries").join(format!(
+            "{}-{}.snapshot",
+            registry_receipt.head_digest, registry_receipt.file_digest
+        ));
+        fs::remove_file(registry).fixture("remove registry after checkpoint");
+        assert!(
+            owner
+                .revalidate_recovered_artifacts(&transaction, &staged, &signed, /*now*/ 20)
+                .is_err()
+        );
+
+        write_registry_snapshot_beneath(
+            directory.path(),
+            PathBuf::from("registries").join(format!(
+                "{}-{}.snapshot",
+                registry_receipt.head_digest, registry_receipt.file_digest
+            )),
+            &staged,
+            signed.binding,
+        )
+        .fixture("restore registry");
+        owner
+            .ensure_witness_durable(&mut transaction, &signed, &withdrawals, /*now*/ 20)
+            .fixture("witness durable");
+        let requirement = RegistryHeadRequirementV1 {
+            registry_id: id("learning-artifacts"),
+            minimum_generation: Generation::new(/*value*/ 1).fixture("generation"),
+            expected_predecessor_head_digest: Digest32::ZERO,
+            minimum_authority_epoch: 1,
+            now: 20,
+        };
+        let witness_digest = owner
+            .verifier
+            .verify_signed_head(&signed, &requirement, /*require_current_signer*/ true)
+            .fixture("verify witness")
+            .witness_digest;
+        let witness = directory.path().join("witnesses").join(format!(
+            "{}-{}.witness",
+            signed.witness.generation.get(),
+            witness_digest
+        ));
+        fs::remove_file(witness).fixture("remove witness after checkpoint");
+        assert!(
+            owner
+                .revalidate_recovered_artifacts(&transaction, &staged, &signed, /*now*/ 20)
+                .is_err()
+        );
+    }
 }
 
 #[cfg(test)]
 #[path = "owner_current_reader_tests.rs"]
 mod current_reader_tests;
+
+#[cfg(test)]
+#[path = "owner_current_validity_tests.rs"]
+mod current_validity_tests;
+
+#[cfg(test)]
+#[path = "owner_host_open_tests.rs"]
+mod open_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_file_boundary_tests.rs"]
+mod file_boundary_tests;
+
+#[cfg(test)]
+#[path = "owner_manifest_provenance_tests.rs"]
+mod manifest_provenance_tests;

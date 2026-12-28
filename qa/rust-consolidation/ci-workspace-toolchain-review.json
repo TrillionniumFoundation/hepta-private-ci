@@ -1,0 +1,15 @@
+{
+  "source_pin": "codex-rs/rust-toolchain.toml",
+  "workspace_release": "1.99.0",
+  "observed_failure": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52215542236/job/161469175469",
+  "failure_message": "installed compiler differs from the repository toolchain",
+  "repair": "Wire the existing exact-release installer scripts/hepta_ci_toolchain.py into the NDU bridge and Windows private-state workflows. It installs the source-pinned release and components, verifies the actual compiler, and publishes RUSTUP_TOOLCHAIN only after success.",
+  "windows_identity": "Keep the native x86_64-pc-windows-msvc host check and require the exact installed workspace release. Preserve every original native test, timeout, source cleanliness check, and durable-state assertion.",
+  "failure_artifacts": "The Windows artifact path is fixed under runner.temp and includes the compiler receipt, so a preflight failure cannot erase the artifact input path.",
+  "validation": {
+    "existing_installer_regressions": "4 passed",
+    "workflow_yaml_parse": "both passed",
+    "git_diff_check": "passed",
+    "native_workflow_execution": "pending CI on the resulting source"
+  }
+}

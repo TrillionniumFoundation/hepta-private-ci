@@ -1,0 +1,116 @@
+{
+  "schema": "pft.physical-ce.continuous-chain.v1",
+  "id": "pft-physical-continuous-chain-20261219-v1",
+  "root": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_continuous_chain_run_v1",
+  "source_root": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_transport_bundle_v7",
+  "science_root": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_owner_bundle_v4",
+  "provision_key": "pft-ce-ray-53fa14228509-cloud-v3",
+  "run_id": "pft-phys-twoowners-53fa-v7",
+  "scientific_output": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v7",
+  "scientific_freeze_sha256": "9461236022f28011553490237d133b4f1e342e062c7bc1176f2687f175e95a63",
+  "management_argv": {
+    "create": [
+      "/home/qian-qi/.local/bin/hepta-colab-account",
+      "qiqian",
+      "manage",
+      "create",
+      "--key",
+      "pft-ce-ray-53fa14228509-cloud-v3",
+      "--kind",
+      "cpu",
+      "--accelerator",
+      "NONE",
+      "--shape",
+      "standard",
+      "--resource-profile",
+      "legacy-600s-32m-v1"
+    ],
+    "bind": [
+      "/home/qian-qi/.local/bin/hepta-colab-account",
+      "qiqian",
+      "--provision-key",
+      "pft-ce-ray-53fa14228509-cloud-v3",
+      "manage",
+      "bind",
+      "--key",
+      "pft-ce-ray-53fa14228509-cloud-v3"
+    ]
+  },
+  "management_limits": {
+    "wall_seconds": 120,
+    "address_space_bytes": 2147483648,
+    "cpu_seconds": 120
+  },
+  "overall_wall_seconds": 2100,
+  "dependency_wall_seconds": 60,
+  "runtime_bootstrap": {
+    "wrapper": {
+      "path": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "sha256": "783869c4188386b38a798d1eadf37dfb55fd56a921cb154934ae91592849d95a"
+    },
+    "interpreter": {
+      "path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "dispatcher": {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-inputs-process-dispatch-v1/release_dispatcher.py",
+      "sha256": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba"
+    }
+  },
+  "release_map": {
+    "path": "/home/qian-qi/.config/hepta-colab/release-map.json",
+    "size": 14565,
+    "sha256": "65f82444a9db032f46ed329b7c1c2bfe61afe5992bff5b2151bbb2aba0174491"
+  },
+  "manage_control": {
+    "base_job_release": "private-inputs-process-v1",
+    "base_job_release_sha256": "6237bda73ac49b9baa6c81922bb1dd9b560fc4c8fb64474671aeae1b84ee5292",
+    "directory": "/home/qian-qi/.hepta-colab-releases/private-inputs-process-control-v1",
+    "files": {
+      "account_launcher.py": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+      "authorize_colab.py": "2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9",
+      "colab_private_protocol.py": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+      "hepta_colab.py": "906eb5d98e44274c1f2638aa90203293cb11ffc63c919eee7be942ace716f594",
+      "launch_authorization.py": "67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8",
+      "manage_colab.py": "02d1441298864825d8cba9250393e8be90242a70667fbe334b66cddbc72640a6",
+      "remote_runner.py": "c9f2abbcb97d77735fe5a811a80d61669a8e34cf27591e877469e9bf34097ec0",
+      "resource_profiles.py": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+      "stale_bound_contract.py": "bd8a835d662add2459ededdcb68a8abe04390173dd16cdd06f3d142c86654f16",
+      "stale_bound_current.py": "32b83e6386073fd75334dc3f8e4c0ccb6052f1e8b60e62d226fc0889f71566ad",
+      "stale_bound_legacy.py": "56b681862470d62e285a7eeae31083327bd9d05359ca30767f6e5c4951614708",
+      "stale_bound_v5.py": "cc3ae5a4ffee79ace9b0337054860b60216f0509e4a109a463d8506374ca9127"
+    },
+    "label": "private-inputs-process-control-v1",
+    "python": "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "runner_sha256": "c9f2abbcb97d77735fe5a811a80d61669a8e34cf27591e877469e9bf34097ec0",
+    "schema": "hepta-colab-control-release-v1",
+    "sha256": "eb59390fcf87f21f75860e318c6b48a971b375f7b89cd99954c1d5f78608c94b"
+  },
+  "sdk_sources": [
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/lib/python3.14/site-packages/colab_cli/client.py",
+      "size": 11772,
+      "sha256": "7081d2c9decbc9a4cafb4ab89202c7e7a644f72bd74a7e846bffce5344839a06"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/lib/python3.14/site-packages/colab_cli/runtime.py",
+      "size": 14820,
+      "sha256": "33e3daf0e2ccef3cfa94a1283e631f7da45b4310e91dc55de82e4b3cc9f005d0"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/lib/python3.14/site-packages/colab_cli/auth.py",
+      "size": 14145,
+      "sha256": "e1afbd014ed5cd660186cb5a7a5016592eca4964500054bbabf3b89f20d7dc74"
+    }
+  ],
+  "account_config_path": "/home/qian-qi/.config/hepta-colab/accounts.json",
+  "account_alias": "qiqian",
+  "account_state_directory": "/home/qian-qi/.local/state/hepta-colab",
+  "source_rule": "All ten static members verified before compiling non-stdlib code. Pin complete manage closure, release map, wrapper/interpreter/dispatcher, 12 control files, reviewed job files and three SDK files. No installed source changes.",
+  "management_rule": "Exactly one create and at most one bind through original wrapper/shared reviewed process runner. Preflight first. Require owned/fresh complete phases. No automatic replay, reconcile, replacement, cancellation, release, authorization or fallback.",
+  "handoff_rule": "Exactly eight finalized data fields. Same process and same verified core/signal state enter main with independent science clock capped by the chain deadline. No nested supervisor subprocess.",
+  "failure_rule": "Persist fixed key and all original receipts/intents. Unknown/nonzero/partial/source drift/signal/deadline stops. Existing output/finalized files never reused.",
+  "account_rule": "Only qiqian; old successful CPU account hash must match. Preflight does not read credential contents.",
+  "cost_rule": "Whole-chain wall/self/children CPU separate from command/scientific session scopes. Root deployment/PTY external; do not sum overlapping intervals."
+}

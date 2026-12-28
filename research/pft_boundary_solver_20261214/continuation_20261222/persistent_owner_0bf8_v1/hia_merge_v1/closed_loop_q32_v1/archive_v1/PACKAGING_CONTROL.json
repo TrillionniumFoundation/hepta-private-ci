@@ -1,0 +1,117 @@
+{
+  "schema": "pft.hia.closed-loop-q32.packaging-control.v1",
+  "job_id": "1a2a122af3e-d253-f78b",
+  "status": {
+    "at_unix_ms": 1797999735181,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a122af3e-d253-f78b",
+    "launch_nonce": "769573d09100237b57548ff25df8bda8",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1335,
+        "stored": 1335
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"archive\": {\"bytes\": 443324, \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/archive_v1/CLOSED_LOOP_FULL_ARCHIVE.tar.gz\", \"payload_entries\": 56, \"raw_payload_bytes\": 1282365, \"sha256\": \"5f88b683a0d8cb8b32632551f7d8981bb184d1d5b48c0299efd7ce1e6bde5dd7\", \"tar_entries\": 57}, \"archive_member_bytes_verified\": true, \"cpu_seconds_through_verification\": 0.048173658999999994, \"directory\": \"/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/archive_v1\", \"gradient_evaluations\": 0, \"manifest\": {\"bytes\": 19453, \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/archive_v1/ARCHIVE_MANIFEST.json\", \"sha256\": \"2182c231187383f74e5dfbea9b6110792371c265b574035f6b33a193820139a2\"}, \"model_execution_calls\": 0, \"native_execution_calls\": 0, \"original_files_unchanged\": true, \"original_results_exact_file_set\": 17, \"recovery_results_exact_file_set\": 2, \"schema\": \"pft.hia.closed-loop-q32.packaging-receipt.v1\", \"scope\": \"Read-only exact-byte collection, hashing, deterministic tar/gzip and member verification. Timer begins after interpreter startup and excludes final receipt write, supervisor and later transfer. No scientific or saved-verifier re-execution.\", \"source_files_checked_before_and_after\": 40, \"status\": \"succeeded\", \"wall_seconds_through_verification\": 0.052673282101750374}\n",
+  "stderr": "",
+  "transfer": {
+    "task": "closedloop_archive_transfer",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/archive_v1/CLOSED_LOOP_FULL_ARCHIVE.tar.gz",
+    "size": 443324,
+    "sha256": "5f88b683a0d8cb8b32632551f7d8981bb184d1d5b48c0299efd7ce1e6bde5dd7",
+    "pages": 7,
+    "all_chunk_sha256_checked": true,
+    "version": "66306:45616953:443324:1797999735149070871:1797999735149070871"
+  },
+  "page_receipts": [
+    {
+      "offset": 0,
+      "next_offset": 65536,
+      "chunk_sha256": "85ff1aa782ebc9731ca369737005b2d43705e8d025eedf0e916747931b19bdb5",
+      "version": "66306:45616953:443324:1797999735149070871:1797999735149070871",
+      "key": "closedloop_archive_transfer_page_0",
+      "eof": false,
+      "caller_wall_ms": 2354
+    },
+    {
+      "offset": 65536,
+      "next_offset": 131072,
+      "chunk_sha256": "fb51e496a4c303ea4db754e3228cb61d04a24b221ffecb02f4296caafaa036b2",
+      "version": "66306:45616953:443324:1797999735149070871:1797999735149070871",
+      "key": "closedloop_archive_transfer_page_65536",
+      "eof": false,
+      "caller_wall_ms": 2024
+    },
+    {
+      "offset": 131072,
+      "next_offset": 196608,
+      "chunk_sha256": "db0c764f6e2342c47e1da51f62aabdf00138d739061fe14c33078d6f5b264a60",
+      "version": "66306:45616953:443324:1797999735149070871:1797999735149070871",
+      "key": "closedloop_archive_transfer_page_131072",
+      "eof": false,
+      "caller_wall_ms": 2025
+    },
+    {
+      "offset": 196608,
+      "next_offset": 262144,
+      "chunk_sha256": "9209ed35631fee03ac2bd226b223d5c37835ee1c4a49f87031f579602ca303eb",
+      "version": "66306:45616953:443324:1797999735149070871:1797999735149070871",
+      "key": "closedloop_archive_transfer_page_196608",
+      "eof": false,
+      "caller_wall_ms": 2027
+    },
+    {
+      "offset": 262144,
+      "next_offset": 327680,
+      "chunk_sha256": "3b2077714e8350c3ed71ba6201686605de5c506290db5612a613105092203180",
+      "version": "66306:45616953:443324:1797999735149070871:1797999735149070871",
+      "key": "closedloop_archive_transfer_page_262144",
+      "eof": false,
+      "caller_wall_ms": 2338
+    },
+    {
+      "offset": 327680,
+      "next_offset": 393216,
+      "chunk_sha256": "d017c9c4ef7a75c6805d6ed9be877558c50bfcf7ca5c07f34f9fa8d4e8a455dd",
+      "version": "66306:45616953:443324:1797999735149070871:1797999735149070871",
+      "key": "closedloop_archive_transfer_page_327680",
+      "eof": false,
+      "caller_wall_ms": 1792
+    },
+    {
+      "offset": 393216,
+      "next_offset": 443324,
+      "chunk_sha256": "be55bd90909839e2c8f6a4af66097b7f810e437dcd130ee7a7d0b987ef36d94f",
+      "version": "66306:45616953:443324:1797999735149070871:1797999735149070871",
+      "key": "closedloop_archive_transfer_page_393216",
+      "eof": true,
+      "caller_wall_ms": 1754
+    }
+  ]
+}

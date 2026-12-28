@@ -1,0 +1,153 @@
+{
+  "schema": "hepta-wsp-pocket4-readonly-refresh-v71",
+  "scope": "non-atomic read-only status and original-artifact identity; no new model execution",
+  "device_clock_unix_ms": {
+    "control": 1797898385818,
+    "evaluation": 1797898421081,
+    "artifact_observed": 1797898647942
+  },
+  "source_files": [
+    {
+      "name": "control/status.json",
+      "bytes": 7037,
+      "sha256": "af743bb68e26f1d438f1dbb857a964de882f1ca22986cce5b8fc50fae420ee6e",
+      "stable_during_single_file_read": true
+    },
+    {
+      "name": "evaluation/status.json",
+      "bytes": 2893,
+      "sha256": "69bb7504e87e0ea8e35a840733de90ec286075cb08e2207960d7d898c3b4b68c",
+      "stable_during_single_file_read": true
+    }
+  ],
+  "training": {
+    "state": "WAITING_FOR_NEW_MATURE_LABELS",
+    "current_blockers": [
+      "WAITING_FOR_NEW_MATURE_LABELS"
+    ],
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "new_mature_rows": 0,
+    "selected_primary_anchors": 0,
+    "old_anchors_excluded": 136821,
+    "latest_quote_ms_from_cached_status": 1793768352990,
+    "fresh_source_scan_performed": false,
+    "completed_jobs_are_cumulative_updates": false,
+    "optimizer_reset_each_job": true
+  },
+  "candidate": {
+    "id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "registration_state": "NO_FORWARD_TRIAL",
+    "registration_reason": "NO_CONTINUOUS_OPEN_WINDOW_FITS",
+    "future_observations": 0,
+    "trial_allocated": false,
+    "registration_is_performance_result": false,
+    "artifacts": [
+      {
+        "name": "adapter.safetensors",
+        "bytes": 9988,
+        "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+        "same_as_frozen_input": true
+      },
+      {
+        "name": "candidate.json",
+        "bytes": 219353,
+        "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+        "same_as_frozen_input": true
+      }
+    ],
+    "f32_parameters": 2379,
+    "tensors": {
+      "model.act_head.2.A": {
+        "dtype": "F32",
+        "shape": [
+          1,
+          64
+        ],
+        "data_offsets": [
+          0,
+          256
+        ]
+      },
+      "model.act_head.2.B": {
+        "dtype": "F32",
+        "shape": [
+          2,
+          1
+        ],
+        "data_offsets": [
+          256,
+          264
+        ]
+      },
+      "model.scorer.1.A": {
+        "dtype": "F32",
+        "shape": [
+          2,
+          768
+        ],
+        "data_offsets": [
+          264,
+          6408
+        ]
+      },
+      "model.scorer.1.B": {
+        "dtype": "F32",
+        "shape": [
+          4,
+          2
+        ],
+        "data_offsets": [
+          6408,
+          6440
+        ]
+      },
+      "model.scorer.3.A": {
+        "dtype": "F32",
+        "shape": [
+          1,
+          768
+        ],
+        "data_offsets": [
+          6440,
+          9512
+        ]
+      },
+      "model.scorer.3.B": {
+        "dtype": "F32",
+        "shape": [
+          1,
+          1
+        ],
+        "data_offsets": [
+          9512,
+          9516
+        ]
+      }
+    }
+  },
+  "evaluation": {
+    "observed": 1005,
+    "censored": 3431,
+    "counts": {
+      "REJECTED": 71
+    },
+    "active_prediction_workers": 0,
+    "promotion_performed": false
+  },
+  "reads_only": {
+    "model_imports": 0,
+    "forward_calls": 0,
+    "parameter_writes": 0,
+    "trainer_control_writes": 0
+  },
+  "limitations": [
+    "Device clock is retained as observed, not asserted to equal client calendar time.",
+    "Control, evaluation and artifact reads are separate snapshots.",
+    "No fresh data-source health scan or efficacy evaluation was performed."
+  ]
+}

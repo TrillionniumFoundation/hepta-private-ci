@@ -8,6 +8,9 @@ use std::sync::Arc;
 use std::sync::Weak;
 
 use codex_hepta_contracts::AgentId;
+use codex_hepta_intelligence::OutcomeCreditHistoryRequestV1;
+use codex_hepta_intelligence::read_outcome_credit_history_v1;
+use codex_hepta_learning_artifacts::ArtifactSelectionVerifierV1;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use tokio::sync::mpsc;
 use tokio_util::sync::CancellationToken;
@@ -22,8 +25,11 @@ use crate::PublishedHcsnPenPhaseModelV1;
 use crate::PublishedSharedTerminalModelV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
+use crate::hcsn_native24_model::PublishedHcsnNative24ModelV1;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
+#[path = "shared_terminal_native24_runtime.rs"]
+mod native24;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
@@ -47,6 +53,14 @@ const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
 #[path = "hcsn_pen_runtime_tests.rs"]
 mod pen_tests;
 
+#[cfg(test)]
+#[path = "hcsn_native24_runtime_tests.rs"]
+mod native24_tests;
+
+#[cfg(test)]
+#[path = "hcsn_native24_research_tests.rs"]
+mod native24_research_tests;
+
 /// Consumed once by AgentdConfig. Signed ledger/artifact lifetimes use the native
 /// Agentd Unix millisecond clock. Memory grants keep their own seconds clock.
 /// No request executes until the real daemon runs this exact owner composition.
@@ -69,21 +83,45 @@ impl SharedTerminalRuntimeBootstrapV1 {
             ));
         }
         let (sender, receiver) = mpsc::channel(capacity);
+        let identity = Arc::new(());
         Ok((
             Self {
                 owner: SharedTerminalRuntimeOwnerV1 {
                     agent_id,
                     spawn_generation,
+                    capture: NativeTerminalCaptureOwnerV1::new(
+                        replay.clone(),
+                        Arc::clone(&learning),
+                        Arc::clone(&identity),
+                    ),
                     replay,
                     learning,
                     artifacts,
+                    native24: None,
                     receiver,
-                    identity: Arc::new(()),
+                    identity,
                     models: Vec::new(),
                 },
             },
             SharedTerminalRuntimeHandleV1 { sender },
         ))
+    }
+
+    /// Bind a dedicated native24 Replay host and independent selector together.
+    /// Requests cannot replace either dependency or change the Replay scope.
+    pub fn with_native24_family(
+        mut self,
+        replay: AgentdSharedReplayHostV1,
+        verifier: ArtifactSelectionVerifierV1,
+    ) -> Result<Self, SharedTerminalRuntimeErrorV1> {
+        if self.owner.native24.is_some() {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "native24 family already configured",
+            ));
+        }
+        replay.require_parameter_scope(crate::HcsnNative24ModelProfileV1::parameter_scope())?;
+        self.owner.native24 = Some(Native24Family { replay, verifier });
+        Ok(self)
     }
 
     pub(crate) fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
@@ -103,12 +141,20 @@ impl SharedTerminalRuntimeBootstrapV1 {
     }
 }
 
+// Both dependencies belong to this daemon generation, never a load request.
+struct Native24Family {
+    replay: AgentdSharedReplayHostV1,
+    verifier: ArtifactSelectionVerifierV1,
+}
+
 pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     agent_id: AgentId,
     spawn_generation: u64,
     replay: AgentdSharedReplayHostV1,
     learning: Arc<IntuitionPolicyLearningSink>,
+    capture: NativeTerminalCaptureOwnerV1,
     artifacts: LearningArtifactOwnerService,
+    native24: Option<Native24Family>,
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
     models: Vec<ResidentModel>,
@@ -124,6 +170,7 @@ struct ResidentModel {
 enum ResidentValue {
     Terminal(Box<PublishedSharedTerminalModelV1>),
     PenPhase(Box<PublishedHcsnPenPhaseModelV1>),
+    Native24(Box<PublishedHcsnNative24ModelV1>),
 }
 
 impl SharedTerminalRuntimeOwnerV1 {
@@ -136,7 +183,14 @@ impl SharedTerminalRuntimeOwnerV1 {
         }
         self.replay
             .require_native_consumer(&identity.agent_id, &identity.workspace)
-            .map_err(|error| AgentdError::Invalid(error.to_string()))
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        if let Some(family) = &self.native24 {
+            family
+                .replay
+                .require_native_consumer(&identity.agent_id, &identity.workspace)
+                .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        }
+        Ok(())
     }
 
     pub(crate) async fn run(
@@ -198,13 +252,17 @@ impl SharedTerminalRuntimeOwnerV1 {
                                     SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
                                 })
                             }
+                            SharedTerminalRuntimeReplyV1::HistoricalOutcomeCredit(receipt) => Some(
+                                SharedTerminalRuntimeRecoveryV1::HistoricalOutcomeCredit(receipt),
+                            ),
                             SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
                             | SharedTerminalRuntimeReplyV1::Snapshot(_)
                             | SharedTerminalRuntimeReplyV1::Dataset(_)
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
                             | SharedTerminalRuntimeReplyV1::Loaded(_)
                             | SharedTerminalRuntimeReplyV1::Prediction(_)
-                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
+                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_)
+                            | SharedTerminalRuntimeReplyV1::Native24Prediction(_) => None,
                         };
                         Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
                             recovery: recovery.map(Box::new),
@@ -262,17 +320,19 @@ impl SharedTerminalRuntimeOwnerV1 {
                 observation,
                 decision,
             } => Reply::NativeTerminalPrepared(Box::new(
-                self.prepare_native_terminal(
-                    policy_id,
-                    *observation,
-                    *decision,
-                    state,
-                    cancellation,
-                )
-                .await?,
+                self.capture
+                    .prepare_native_terminal(
+                        policy_id,
+                        *observation,
+                        *decision,
+                        state,
+                        cancellation,
+                    )
+                    .await?,
             )),
             Request::CommitNativeTerminal { prepared, signed } => Reply::Append(Box::new(
-                self.commit_native_terminal(*prepared, *signed, state, cancellation)
+                self.capture
+                    .commit_native_terminal(*prepared, *signed, state, cancellation)
                     .await?,
             )),
             Request::Snapshot => {
@@ -352,11 +412,38 @@ impl SharedTerminalRuntimeOwnerV1 {
                 )??;
                 Reply::HistoricalAppend(receipt.map(Box::new))
             }
+            Request::HistoricalOutcomeCredit {
+                decision_predecessor,
+                decision,
+                decision_evidence,
+                closure,
+            } => {
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        Ok(read_outcome_credit_history_v1(
+                            writer,
+                            OutcomeCreditHistoryRequestV1 {
+                                decision_predecessor,
+                                decision: &decision,
+                                decision_evidence: &decision_evidence,
+                                closure: &closure,
+                            },
+                        )?)
+                    },
+                )??;
+                Reply::HistoricalOutcomeCredit(Box::new(receipt))
+            }
             Request::Freeze { plan, evidence } => {
                 let dataset = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
                         Self::require_admission(state, cancellation)?;
-                        Ok(writer.freeze_dataset(plan, &evidence, clock.now()?)?)
+                        Ok(codex_hepta_learning_ledger::LedgerWriter::freeze_dataset(
+                            writer,
+                            plan,
+                            &evidence,
+                            clock.now()?,
+                        )?)
                     },
                 )??;
                 Reply::Dataset(Box::new(dataset))
@@ -485,6 +572,13 @@ impl SharedTerminalRuntimeOwnerV1 {
             }
             Request::PredictPenPhase { model, points } => {
                 self.predict_pen_phase(&model, &points, state, cancellation)
+                    .await?
+            }
+            Request::LoadNative24(request) => {
+                self.load_native24(*request, state, cancellation).await?
+            }
+            Request::PredictNative24 { model, selection } => {
+                self.predict_native24(&model, &selection, state, cancellation)
                     .await?
             }
         })

@@ -143,7 +143,12 @@ The [module-specific implementation design](../../../qualification/module-execut
 
 ## 11. Observability and operations
 
-JavaScript presentation/client boundary, not a server or authority issuer. Connect an authenticated versioned backend, preserve request IDs over reconnect and visibly distinguish stale/pending/indeterminate states. Browser packaging, real backend integration and accessibility acceptance must match the selected host deployment.
+The presentation/client boundary includes the retained JavaScript contracts,
+the authenticated Rust/web application and the Robrix-derived Rust/Makepad
+renderer. It does not issue authority. Connect an authenticated versioned owner,
+preserve request IDs over reconnect and visibly distinguish stale, pending and
+indeterminate states. Browser packaging, real owner integration and accessibility
+acceptance must match the selected host deployment.
 
 Current operating and state-format references:
 
@@ -241,3 +246,76 @@ The bootstrap source-location obligation for `ui.control` is implemented by work
 - `apps/hepta-control-ui`
 
 The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+## 18. Rust presentation and gateway composition
+
+The standalone `apps/hepta-control-ui/rust` workspace retains all three members:
+`core`, `web` and `robrix-ui`. The current core/web controller, authenticated
+transport, recovery, tests and dependency versions remain in place. The
+JavaScript module-port adapter still accepts only injected `readRuntime` and
+`submitProposal` methods; it is not a physical-effect executor or an attached
+production owner.
+
+The Robrix renderer and exact SDK packaging are described in
+[MAIN_INTEGRATION.md](../../../apps/hepta-control-ui/MAIN_INTEGRATION.md).
+Stable host tooling uses Rust 1.96.0. WASM packaging independently retains the
+pinned `nightly-2026-10-02` compiler, reviewed SDK transformations, lock and
+resource hashes. `PORT_SOURCE.json` records a historical source import and does
+not identify the current baseline or qualify this composition.
+
+From `apps/hepta-control-ui`, `npm test` runs all existing JavaScript contract
+tests. `npm run test:rust` uses the repository `just test` entry with the explicit
+UI manifest and configuration, the current 60-second case budget and zero
+retries. `npm run build` creates the source-bound WASM artifact;
+`npm run test:tooling` and `npm run test:python` check the associated tools.
+The dedicated UI source/merge workflow and actual browser suites must retain
+their original network, font, input, cancellation, screenshot and artifact
+identity checks. These commands and source references are not pass receipts.
+
+Gateway integration preserves the legacy no-bundle HTML shell when compatible
+runtime state exists. An explicitly selected verified bundle takes precedence;
+missing or invalid selected artifacts fail closed. With a valid bundle and
+missing legacy state, the runtime endpoints return their actual unavailable
+response instead of creating SQL databases, keys or an owner.
+
+The separate `hepta.owner-lease-observation.v1` endpoint returns token-free
+generation/disposition observations and fixed sanitized failures. A weak async
+adapter must be supplied by an already-owning layer. A timed-out inspection
+retains its single-flight permit until the underlying scan finishes; the response
+deadline does not cancel SQL or prove owner shutdown. Host/Origin checks form a
+loopback browser boundary and do not authenticate a user.
+
+The Console reads only on explicit refresh and clears observations across
+navigation, background and epoch changes. Unsigned generations remain lossless
+through raw HTTP bytes and Rust serde. Local drafts, fixture transcripts and
+NotAttached observations never establish live chat or current authority.
+Production principal/signing/Agentd dispatch, actual attached-owner composition,
+physical IME/accessibility and installed/native product qualification remain
+distinct work. Send and mutation controls stay disabled.
+
+### Historical source-retention boundary
+
+The original `85c03628f108290a02ae1ee48a6b5711352cbc38` source-selection
+record and its reported 212 changed paths remain historical retention inputs.
+Its parent edge, imported source inventory and old browser/SDK results are
+separate from qualification of the current source. The complete earlier record
+is retained in
+[history/814/MAIN_INTEGRATION.md](../../../apps/hepta-control-ui/history/814/MAIN_INTEGRATION.md);
+its old toolchain, counts and pending statuses do not replace the live recipe.
+Source selection alone does not establish branch ancestry, retirement or a
+current test result.
+
+The shared `robrix_chat` export aliases the actual current chat module. It
+retains the incoming presentation namespace and accepted-navigation regression
+alongside the current Objective/native-presentation owners. Optional gateway
+assets and owner-status reads do not replace the authenticated DOM session or
+mutation APIs, create an owner or signer, or supply FinalUse authority. The
+current compatibility core, authenticated-session ticket, shared chat transport,
+DOM application and canonical registry identities remain authoritative for their
+existing routes. The original no-bundle read-only root entry is retained as
+described above.
+
+Dependency resolution on the selected pins, generated-source closure, explicit
+CI selection and exact source/merge execution require their own current
+receipts. Source reading and per-path retention do not establish installed
+product acceptance, activation, promotion or release.

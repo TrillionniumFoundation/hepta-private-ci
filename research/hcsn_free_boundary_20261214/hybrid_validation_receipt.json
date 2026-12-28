@@ -1,0 +1,92 @@
+{
+  "schema": "hcsn-hybrid-validator-engineering-v2",
+  "status": "pass",
+  "scope": "bounded non-authorizing Rust evidence validator; not a trained worker, production admission or scientific quality certificate",
+  "recorded_git_head": "2345772ec55f71473511819adc27385e98753e3d",
+  "git_head_semantics": "recorded after the run; executed dirty source identities below are authoritative",
+  "toolchain": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "just": "just 1.40.0",
+    "nextest": "0.9.152"
+  },
+  "test": {
+    "command": "just test -p codex-hepta-learning-artifacts",
+    "working_directory": "codex-rs",
+    "exit_code": 0,
+    "nextest_run_id": "1bae6a8e-d323-4d98-b91e-1617ad75233f",
+    "passed": 174,
+    "skipped": 2,
+    "new_hybrid_tests_passed": 6,
+    "compile_reported_seconds": 48.6,
+    "test_reported_seconds": 8.668,
+    "duration_scope": "observed engineering run, not a speed benchmark",
+    "skips": [
+      "pft_parameter_shards_publication_tests.rs: parent-only new-process worker",
+      "owner_host.rs: parent-only process-kill/reopen worker"
+    ]
+  },
+  "checks": [
+    {
+      "command": "just fmt",
+      "exit_code": 0,
+      "stage": "before test"
+    },
+    {
+      "command": "just fix -p codex-hepta-learning-artifacts",
+      "exit_code": 0,
+      "source_changes": false
+    },
+    {
+      "command": "just fmt",
+      "exit_code": 0,
+      "stage": "final"
+    }
+  ],
+  "executed_source_sha256": {
+    "codex-rs/hepta-learning-artifacts/src/hcsn_hybrid.rs": "39fec77818160bd6ad02fae2b4df6747b5960eaf9fe424205bb98137412a1fda",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_hybrid_tests.rs": "8a65d23321e7abc9e9698c20920be8bc69030945b7652dd99f8aaa69f3ed032a",
+    "codex-rs/hepta-learning-artifacts/src/lib.rs": "0eceef5f961d145340265426124bc8821c0cad17652ba2688f8fa6a6fd3ecbbf"
+  },
+  "final_source_sha256": {
+    "codex-rs/hepta-learning-artifacts/src/hcsn_hybrid.rs": "027bc7f438e3aa97e9ccaef90dc8f08023dc73567e9006c0d5211a4e82763c8d",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_hybrid_tests.rs": "8a65d23321e7abc9e9698c20920be8bc69030945b7652dd99f8aaa69f3ed032a",
+    "codex-rs/hepta-learning-artifacts/src/lib.rs": "0eceef5f961d145340265426124bc8821c0cad17652ba2688f8fa6a6fd3ecbbf",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs": "6ed338bf71d1ece130f35ab7e318dc1dbaaba8adb9bc5c629ae01285c7548de6"
+  },
+  "post_test_change": {
+    "kind": "documentation-only",
+    "path": "codex-rs/hepta-learning-artifacts/src/hcsn_hybrid.rs",
+    "replace_once_from": "/// All numeric values use BE f64, finite and with +0 as the only zero encoding.",
+    "replace_once_to": "/// Array values use BE f64, finite and with +0 as the only zero encoding;\n/// the two header counts use BE u64.",
+    "reverse_reconstruction_sha256": "39fec77818160bd6ad02fae2b4df6747b5960eaf9fe424205bb98137412a1fda",
+    "logic_changed": false,
+    "tests_rerun": false,
+    "reason": "AGENTS.md says not to rerun tests after fix/fmt; header comment clarification only"
+  },
+  "raw_log": {
+    "path": "hybrid_validation.raw.log",
+    "capture": "concatenation of two original tool output chunks; dependency download/compile output and all 174 test results through final summary; initial dependency-discovery prefix is not retained",
+    "output_stream": "tool-combined stdout/stderr",
+    "chunk_ids": [
+      "668733",
+      "6e2e21"
+    ],
+    "edited": false,
+    "sha256": "c6db4519081027ae4663ae34fc830dec7e0cefd3e2a7becf1ebf7b0655be33a7",
+    "bytes": 29092
+  },
+  "review": {
+    "independent_static_reviewer": "learning_research",
+    "blocking_findings": 0
+  },
+  "limits": [
+    "source and receipt identity does not prove actual execution",
+    "gradient arrays and declared cell coverage are not derivative-correctness proofs",
+    "H is not replayed from graph",
+    "floating residual tolerance is not a rigorous rounding or optimality certificate",
+    "only final supplied H/Y/W stationarity is recomputed",
+    "no V1 bypass, publisher, selection or activation API",
+    "2..16 cells required; old one-cell demo is not an admitted V2 runtime job"
+  ]
+}

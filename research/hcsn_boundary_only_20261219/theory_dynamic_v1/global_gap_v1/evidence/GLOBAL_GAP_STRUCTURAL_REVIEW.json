@@ -1,0 +1,121 @@
+{
+  "schema": "hcsn.global-gap.structural-review.v1",
+  "runs": [
+    "run_001"
+  ],
+  "source_input_freeze": {
+    "utc_start": "2026-12-20T00:00:48.400181+00:00",
+    "source_sha256": "8e4678503897a661deea5588fd6951970f04ae12848315d47b14af2da8305c1f",
+    "protocol_sha256": "3b4d1673d5ca1181d5ebd6cce7b8df90b5e5cb7555911da6406489b7897920f2",
+    "frozen_numerical_sources": {
+      "qvi_meanfield_v1/meanfield.py": "4d3a91c3480612aaf4be6a019ef3039c8766ac9700c3d59749aba44ed3f7bc37",
+      "qvi_meanfield_v1/run_qualification.py": "4ecf482a227f12750d5bf3d61d121dbc2bb25bb5455861b0c72a18b87bad81ed",
+      "qvi_meanfield_v1/QUALIFICATION_PROTOCOL.json": "3b4d1673d5ca1181d5ebd6cce7b8df90b5e5cb7555911da6406489b7897920f2"
+    },
+    "mpmath_digits": 90,
+    "mpmath_version": "1.3.0",
+    "scalar_bisection_steps": 260,
+    "absolute_numerical_check_tolerance": "1e-65",
+    "times": [
+      "0",
+      "0.2",
+      "1",
+      "10",
+      "100"
+    ],
+    "constant_drives": [
+      "-20",
+      "-2",
+      "0",
+      "2",
+      "20"
+    ],
+    "window_rule": "delta=(H-b0)/2; lower_boundary=b0-2/5; endpoints use exact-real inverse formula",
+    "scope": "Structural constant-drive checks only; no population simulation, task learning, qualification or roundoff proof",
+    "environment": {
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    }
+  },
+  "summary": {
+    "windows": 3,
+    "windows_passed": 3,
+    "constant_drive_records": 75,
+    "constant_drive_records_passed": 75,
+    "record_checks": 750,
+    "record_checks_passed": 750,
+    "euler_counterexamples": 3,
+    "euler_counterexamples_verified": 3,
+    "maximum_ode_residual": "8.437504393480467513133358047632661261363651662108428940035475045165337156552949128e-92",
+    "maximum_inverse_residual": "4.623648113275371057220855923725514205464594773273094478799753673469084455654776482e-78",
+    "maximum_parameter_derivative_error": "6.314800873397921260028137436081076174257630251342309527496322976700389437133338438e-89",
+    "minimum_observed_gap_minus_delta": "0.000000005665557304879008145908905698091375891922026081015018862418229751792277524671902138",
+    "counts": {
+      "mp_scalar_bisections": 84,
+      "mp_bisection_steps": 21840,
+      "population_solver_calls": 0,
+      "optimization_steps": 0,
+      "training_examples": 0
+    },
+    "failures": [],
+    "frozen_numerical_sources_unchanged": true,
+    "verification_source_unchanged": true,
+    "wall_seconds_after_imports": 36.518583817000035,
+    "scope": "Structural constant-drive checks only; no population simulation, task learning, qualification or roundoff proof",
+    "passed": true
+  },
+  "archive": {
+    "file": "global_gap_structural_v1.tar.gz",
+    "bytes": 42666,
+    "sha256": "58f961bfa34a30c2cfc3dfa1f28b9fc6261f90a327b5b7eae8b43e5664d26d02",
+    "members_verified": [
+      {
+        "path": "run_001/FILES.json",
+        "bytes": 678,
+        "sha256": "e6a4bcb16a8d84fb022da2946bbf47e384dcf78d593f808a88d43b4cdbfb7ab3"
+      },
+      {
+        "path": "run_001/RAW.json",
+        "bytes": 199883,
+        "sha256": "6a1a33d0d3156c733ba66e0acadfd1ca08eceffb90812b21d6068e43147e3e4a"
+      },
+      {
+        "path": "run_001/SOURCE_INPUT_FREEZE.json",
+        "bytes": 1256,
+        "sha256": "2d3a2839be04a2faa452c13f0011f8f6a82cea93119d4d9d51b26b4089818aa9"
+      },
+      {
+        "path": "run_001/SUMMARY.json",
+        "bytes": 1215,
+        "sha256": "cb657cf8263fb967d63602ea0c42fff10f639a4dc671fdca0352c0104cb53cc5"
+      },
+      {
+        "path": "run_001/sources/QUALIFICATION_PROTOCOL.json",
+        "bytes": 2385,
+        "sha256": "3b4d1673d5ca1181d5ebd6cce7b8df90b5e5cb7555911da6406489b7897920f2"
+      },
+      {
+        "path": "run_001/sources/verify_global_gap.py",
+        "bytes": 13206,
+        "sha256": "8e4678503897a661deea5588fd6951970f04ae12848315d47b14af2da8305c1f"
+      }
+    ]
+  },
+  "source_manifest_sha256": "e6a4bcb16a8d84fb022da2946bbf47e384dcf78d593f808a88d43b4cdbfb7ab3",
+  "current_theory": {
+    "file": "GLOBAL_GAP_CONTROL_ZH.md",
+    "sha256": "200d93b499cd4aa8391ac192b96e79d59f8b2c6acffbc00186a5e942361eed3c"
+  },
+  "results_sha256": "c85192c05e1bbd4b6e309a7da8927c3d55344e198a82cb64723f54ff1d4aea21",
+  "peer_review": {
+    "reviewer": "/root/dynamic",
+    "scope": "Read-only conceptual review of GLOBAL_GAP_CONTROL_ZH.md sections 4 to 6",
+    "finding": "No blocker found in Gamma derivative bounds, old-history increment bound, delayed fixed-H renewal, finite-T uniform continuation, or control-parameter neighborhood conditions",
+    "not_claimed": "No new qualification, numerical replay, machine verification or formal proof certification"
+  },
+  "scope": "Constant-drive structural development checks on known inputs; mathematical global-in-time result comes from the separate proof, not these points",
+  "frozen_population_sources_unchanged": true,
+  "population_solver_calls": 0,
+  "optimization_steps": 0,
+  "training_examples": 0
+}

@@ -1,0 +1,885 @@
+{
+  "schema": "pft.nonlinear-boundary-synthetic.v1",
+  "passed": true,
+  "source_sha256": "062e41763136a5fe5dfeca3ceb4fd73393478b4de200edb8c4846eabaf1b9e93",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "constants": {
+    "jacobian_L": 0.3,
+    "minimum_singular_value": 1.0,
+    "radius": 1.0,
+    "comparison_absolute_slack": 1e-13,
+    "stop_residual": 1e-12
+  },
+  "arms": [
+    {
+      "name": "exact",
+      "eta_solver": 0.0,
+      "jacobian_perturbation_bound": 0.0,
+      "eta": 0.0,
+      "beta": 1.0,
+      "trace": [
+        {
+          "iteration": 0,
+          "z_before": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_after": [
+            0.09420160570918823,
+            -0.002854594112399643,
+            0.023193577163247103,
+            -0.0003568242640499554
+          ],
+          "residual_before": 0.1,
+          "residual_after": 5.812125366185606e-07,
+          "step_norm": 0.09705751166663415,
+          "true_linear_residual": 4.336808689942018e-19,
+          "taylor_remainder": 5.812125366187546e-07,
+          "protection_residual_after": -2.5992539104966253e-07
+        },
+        {
+          "iteration": 1,
+          "z_before": [
+            0.09420160570918823,
+            -0.002854594112399643,
+            0.023193577163247103,
+            -0.0003568242640499554
+          ],
+          "z_after": [
+            0.09420208801768454,
+            -0.002854356669148317,
+            0.02319372738036449,
+            -0.0003567945836454291
+          ],
+          "residual_before": 5.812125366185606e-07,
+          "residual_after": 7.663399883020687e-17,
+          "step_norm": 5.589694911053409e-07,
+          "true_linear_residual": 5.293955920339377e-23,
+          "taylor_remainder": 7.663397636087955e-17,
+          "protection_residual_after": -3.252606517456513e-17
+        }
+      ],
+      "checks": [
+        {
+          "name": "initial_curvature_budget",
+          "passed": true,
+          "left": 0.015,
+          "right": 0.5
+        },
+        {
+          "name": "initial_ball_budget",
+          "passed": true,
+          "length_bound": 0.2,
+          "radius": 1.0
+        },
+        {
+          "name": "linear_error_0",
+          "passed": true
+        },
+        {
+          "name": "step_budget_0",
+          "passed": true
+        },
+        {
+          "name": "taylor_0",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_0",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_0",
+          "passed": true
+        },
+        {
+          "name": "weighted_two_owner_equivalence_0",
+          "passed": true
+        },
+        {
+          "name": "linear_error_1",
+          "passed": true
+        },
+        {
+          "name": "step_budget_1",
+          "passed": true
+        },
+        {
+          "name": "taylor_1",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_1",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_1",
+          "passed": true
+        },
+        {
+          "name": "weighted_two_owner_equivalence_1",
+          "passed": true
+        },
+        {
+          "name": "converged_within_fixed_20_steps",
+          "passed": true
+        },
+        {
+          "name": "total_length_bound",
+          "passed": true
+        },
+        {
+          "name": "first_step_protection_not_exact",
+          "passed": true
+        }
+      ],
+      "endpoint": [
+        0.09420208801768454,
+        -0.002854356669148317,
+        0.02319372738036449,
+        -0.0003567945836454291
+      ],
+      "endpoint_residual": [
+        -6.938893903907228e-17,
+        -3.252606517456513e-17
+      ],
+      "path_length": 0.09705807063612526,
+      "passed": true
+    },
+    {
+      "name": "inexact_linear",
+      "eta_solver": 0.05,
+      "jacobian_perturbation_bound": 0.0,
+      "eta": 0.05,
+      "beta": 1.0,
+      "trace": [
+        {
+          "iteration": 0,
+          "z_before": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_after": [
+            0.08949152542372882,
+            -0.0027118644067796608,
+            0.022033898305084745,
+            -0.0003389830508474576
+          ],
+          "residual_before": 0.1,
+          "residual_after": 0.005000445714822133,
+          "step_norm": 0.09220463608330244,
+          "true_linear_residual": 0.0050000000000000044,
+          "taylor_remainder": 4.983184054087856e-07,
+          "protection_residual_after": -2.2285411658109003e-07
+        },
+        {
+          "iteration": 1,
+          "z_before": [
+            0.08949152542372882,
+            -0.0027118644067796608,
+            0.022033898305084745,
+            -0.0003389830508474576
+          ],
+          "z_after": [
+            0.09396661857630746,
+            -0.00284720316343158,
+            0.023135486787974543,
+            -0.0003559003944569656
+          ],
+          "residual_before": 0.005000445714822133,
+          "residual_after": 0.00025002568349642544,
+          "step_norm": 0.00461070045496979,
+          "true_linear_residual": 0.00025002228574110664,
+          "taylor_remainder": 3.798712079117538e-09,
+          "protection_residual_after": -1.2841536584529828e-08
+        },
+        {
+          "iteration": 2,
+          "z_before": [
+            0.09396661857630746,
+            -0.00284720316343158,
+            0.023135486787974543,
+            -0.0003559003944569656
+          ],
+          "z_after": [
+            0.09419037686422886,
+            -0.0028539683140502573,
+            0.023190565972252063,
+            -0.0003567460382307435
+          ],
+          "residual_before": 0.00025002568349642544,
+          "residual_after": 1.2501292954539902e-05,
+          "step_norm": 0.00023053843569018333,
+          "true_linear_residual": 1.2501284174821278e-05,
+          "taylor_remainder": 9.81576361179089e-12,
+          "protection_residual_after": -6.46466559103831e-10
+        },
+        {
+          "iteration": 3,
+          "z_before": [
+            0.09419037686422886,
+            -0.0028539683140502573,
+            0.023190565972252063,
+            -0.0003567460382307435
+          ],
+          "z_after": [
+            0.09420156478799283,
+            -0.0028543065669693257,
+            0.023193319930869483,
+            -0.0003567883198429365
+          ],
+          "residual_before": 1.2501292954539902e-05,
+          "residual_after": 6.250646697078978e-07,
+          "step_norm": 1.1526930596936919e-05,
+          "true_linear_residual": 6.250646477269954e-07,
+          "taylor_remainder": 2.4575652701719456e-14,
+          "protection_residual_after": -3.233432011723325e-11
+        },
+        {
+          "iteration": 4,
+          "z_before": [
+            0.09420156478799283,
+            -0.0028543065669693257,
+            0.023193319930869483,
+            -0.0003567883198429365
+          ],
+          "z_after": [
+            0.09420212418420447,
+            -0.0028543234796037315,
+            0.02319345762879886,
+            -0.0003567904339221026
+          ],
+          "residual_before": 6.250646697078978e-07,
+          "residual_after": 3.125323354298916e-08,
+          "step_norm": 5.763465519091807e-07,
+          "true_linear_residual": 3.125323348539487e-08,
+          "taylor_remainder": 6.406443179179434e-17,
+          "protection_residual_after": -1.6167440650138865e-12
+        },
+        {
+          "iteration": 5,
+          "z_before": [
+            0.09420212418420447,
+            -0.0028543234796037315,
+            0.02319345762879886,
+            -0.0003567904339221026
+          ],
+          "z_after": [
+            0.09420215215401512,
+            -0.0028543243252354225,
+            0.023193464513695326,
+            -0.0003567905396260573
+          ],
+          "residual_before": 3.125323354298916e-08,
+          "residual_after": 1.5626616688227876e-09,
+          "step_norm": 2.8817327653035133e-08,
+          "true_linear_residual": 1.5626616771494567e-09,
+          "taylor_remainder": 8.326784299039684e-18,
+          "protection_residual_after": -8.083724661878122e-14
+        },
+        {
+          "iteration": 6,
+          "z_before": [
+            0.09420215215401512,
+            -0.0028543243252354225,
+            0.023193464513695326,
+            -0.0003567905396260573
+          ],
+          "z_after": [
+            0.09420215355250564,
+            -0.002854324367517007,
+            0.023193464857940146,
+            -0.00035679054491125496
+          ],
+          "residual_before": 1.5626616688227876e-09,
+          "residual_after": 7.813309731895185e-11,
+          "step_norm": 1.4408663749859868e-09,
+          "true_linear_residual": 7.813308344113959e-11,
+          "taylor_remainder": 1.388598445926172e-17,
+          "protection_residual_after": -4.042339379894955e-15
+        },
+        {
+          "iteration": 7,
+          "z_before": [
+            0.09420215355250564,
+            -0.002854324367517007,
+            0.023193464857940146,
+            -0.00035679054491125496
+          ],
+          "z_after": [
+            0.09420215362243017,
+            -0.0028543243696310863,
+            0.023193464875152392,
+            -0.0003567905451755148
+          ],
+          "residual_before": 7.813309731895185e-11,
+          "residual_after": 3.9066527842783025e-12,
+          "step_norm": 7.204333153219358e-11,
+          "true_linear_residual": 3.9066548659475984e-12,
+          "taylor_remainder": 2.0817811109995533e-18,
+          "protection_residual_after": -2.0209528495129803e-16
+        },
+        {
+          "iteration": 8,
+          "z_before": [
+            0.09420215362243017,
+            -0.0028543243696310863,
+            0.023193464875152392,
+            -0.0003567905451755148
+          ],
+          "z_after": [
+            0.0942021536259264,
+            -0.0028543243697367903,
+            0.023193464876013002,
+            -0.0003567905451887278
+          ],
+          "residual_before": 3.9066527842783025e-12,
+          "residual_after": 1.9532986367229775e-13,
+          "step_norm": 3.602164657790218e-12,
+          "true_linear_residual": 1.953326392139161e-13,
+          "taylor_remainder": 2.7921100515613274e-18,
+          "protection_residual_after": -1.0408340855860843e-17
+        }
+      ],
+      "checks": [
+        {
+          "name": "initial_curvature_budget",
+          "passed": true,
+          "left": 0.015,
+          "right": 0.475
+        },
+        {
+          "name": "initial_ball_budget",
+          "passed": true,
+          "length_bound": 0.2105263157894737,
+          "radius": 1.0
+        },
+        {
+          "name": "linear_error_0",
+          "passed": true
+        },
+        {
+          "name": "step_budget_0",
+          "passed": true
+        },
+        {
+          "name": "taylor_0",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_0",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_0",
+          "passed": true
+        },
+        {
+          "name": "linear_error_1",
+          "passed": true
+        },
+        {
+          "name": "step_budget_1",
+          "passed": true
+        },
+        {
+          "name": "taylor_1",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_1",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_1",
+          "passed": true
+        },
+        {
+          "name": "linear_error_2",
+          "passed": true
+        },
+        {
+          "name": "step_budget_2",
+          "passed": true
+        },
+        {
+          "name": "taylor_2",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_2",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_2",
+          "passed": true
+        },
+        {
+          "name": "linear_error_3",
+          "passed": true
+        },
+        {
+          "name": "step_budget_3",
+          "passed": true
+        },
+        {
+          "name": "taylor_3",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_3",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_3",
+          "passed": true
+        },
+        {
+          "name": "linear_error_4",
+          "passed": true
+        },
+        {
+          "name": "step_budget_4",
+          "passed": true
+        },
+        {
+          "name": "taylor_4",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_4",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_4",
+          "passed": true
+        },
+        {
+          "name": "linear_error_5",
+          "passed": true
+        },
+        {
+          "name": "step_budget_5",
+          "passed": true
+        },
+        {
+          "name": "taylor_5",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_5",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_5",
+          "passed": true
+        },
+        {
+          "name": "linear_error_6",
+          "passed": true
+        },
+        {
+          "name": "step_budget_6",
+          "passed": true
+        },
+        {
+          "name": "taylor_6",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_6",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_6",
+          "passed": true
+        },
+        {
+          "name": "linear_error_7",
+          "passed": true
+        },
+        {
+          "name": "step_budget_7",
+          "passed": true
+        },
+        {
+          "name": "taylor_7",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_7",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_7",
+          "passed": true
+        },
+        {
+          "name": "linear_error_8",
+          "passed": true
+        },
+        {
+          "name": "step_budget_8",
+          "passed": true
+        },
+        {
+          "name": "taylor_8",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_8",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_8",
+          "passed": true
+        },
+        {
+          "name": "converged_within_fixed_20_steps",
+          "passed": true
+        },
+        {
+          "name": "total_length_bound",
+          "passed": true
+        }
+      ],
+      "endpoint": [
+        0.0942021536259264,
+        -0.0028543243697367903,
+        0.023193464876013002,
+        -0.0003567905451887278
+      ],
+      "endpoint_residual": [
+        -1.9532986339498848e-13,
+        -1.0408340855860843e-17
+      ],
+      "path_length": 0.09705800858495077,
+      "passed": true
+    },
+    {
+      "name": "perturbed_jacobian",
+      "eta_solver": 0.0,
+      "jacobian_perturbation_bound": 0.01,
+      "eta": 0.010101010101010102,
+      "beta": 1.0101010101010102,
+      "trace": [
+        {
+          "iteration": 0,
+          "z_before": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_after": [
+            0.09337403648574537,
+            -0.0027754207829738366,
+            0.022768892597588724,
+            -0.00034349267116012827
+          ],
+          "residual_before": 0.1,
+          "residual_after": 0.0009346370822679827,
+          "step_norm": 0.09615068438393738,
+          "true_linear_residual": 0.0009341527525069892,
+          "taylor_remainder": 5.498673522080144e-07,
+          "protection_residual_after": 2.7508300349573644e-05
+        },
+        {
+          "iteration": 1,
+          "z_before": [
+            0.09337403648574537,
+            -0.0027754207829738366,
+            0.022768892597588724,
+            -0.00034349267116012827
+          ],
+          "z_after": [
+            0.09424715524341508,
+            -0.002827786432891453,
+            0.0229784758666199,
+            -0.00034997356804482847
+          ],
+          "residual_before": 0.0009346370822679827,
+          "residual_after": 8.74699814625592e-06,
+          "step_norm": 0.0008994696631728188,
+          "true_linear_residual": 8.746876735647032e-06,
+          "taylor_remainder": 1.4018825613611297e-10,
+          "protection_residual_after": 5.235938058088807e-07
+        },
+        {
+          "iteration": 2,
+          "z_before": [
+            0.09424715524341508,
+            -0.002827786432891453,
+            0.0229784758666199,
+            -0.00034997356804482847
+          ],
+          "z_after": [
+            0.09425532278893352,
+            -0.0028285320808202614,
+            0.022980404743797558,
+            -0.000350065851198683
+          ],
+          "residual_before": 8.74699814625592e-06,
+          "residual_after": 8.201512499289815e-08,
+          "step_norm": 8.425786252716979e-06,
+          "true_linear_residual": 8.201511484445813e-08,
+          "taylor_remainder": 1.1940460153241668e-14,
+          "protection_residual_after": 7.456473945233189e-09
+        },
+        {
+          "iteration": 3,
+          "z_before": [
+            0.09425532278893352,
+            -0.0028285320808202614,
+            0.022980404743797558,
+            -0.000350065851198683
+          ],
+          "z_after": [
+            0.09425539926171797,
+            -0.0028285415159553184,
+            0.022980422500300236,
+            -0.00035006701891334617
+          ],
+          "residual_before": 8.201512499289815e-08,
+          "residual_after": 7.705263542380619e-10,
+          "step_norm": 7.908075290093448e-08,
+          "true_linear_residual": 7.705263483141619e-10,
+          "taylor_remainder": 6.0481905188159734e-18,
+          "protection_residual_after": 9.435135008353801e-11
+        },
+        {
+          "iteration": 4,
+          "z_before": [
+            0.09425539926171797,
+            -0.0028285415159553184,
+            0.022980422500300236,
+            -0.00035006701891334617
+          ],
+          "z_after": [
+            0.09425539997841374,
+            -0.002828541627888266,
+            0.022980422663803908,
+            -0.00035006703276643287
+          ],
+          "residual_before": 7.705263542380619e-10,
+          "residual_after": 7.253829004779595e-12,
+          "step_norm": 7.437117498217025e-10,
+          "true_linear_residual": 7.253839038507668e-12,
+          "taylor_remainder": 1.0094757345758036e-17,
+          "protection_residual_after": 1.1193290218314278e-12
+        },
+        {
+          "iteration": 5,
+          "z_before": [
+            0.09425539997841374,
+            -0.002828541627888266,
+            0.022980422663803908,
+            -0.00035006703276643287
+          ],
+          "z_after": [
+            0.09425539998513706,
+            -0.0028285416291633178,
+            0.022980422665309894,
+            -0.0003500670329242363
+          ],
+          "residual_before": 7.253829004779595e-12,
+          "residual_after": 6.843626913169478e-14,
+          "step_norm": 7.008683776480817e-12,
+          "true_linear_residual": 6.843153637275476e-14,
+          "taylor_remainder": 4.743503620549026e-18,
+          "protection_residual_after": 1.275108491016752e-14
+        }
+      ],
+      "checks": [
+        {
+          "name": "initial_curvature_budget",
+          "passed": true,
+          "left": 0.015304560759106215,
+          "right": 0.494949494949495
+        },
+        {
+          "name": "initial_ball_budget",
+          "passed": true,
+          "length_bound": 0.20408163265306126,
+          "radius": 1.0
+        },
+        {
+          "name": "linear_error_0",
+          "passed": true
+        },
+        {
+          "name": "step_budget_0",
+          "passed": true
+        },
+        {
+          "name": "taylor_0",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_0",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_0",
+          "passed": true
+        },
+        {
+          "name": "linear_error_1",
+          "passed": true
+        },
+        {
+          "name": "step_budget_1",
+          "passed": true
+        },
+        {
+          "name": "taylor_1",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_1",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_1",
+          "passed": true
+        },
+        {
+          "name": "linear_error_2",
+          "passed": true
+        },
+        {
+          "name": "step_budget_2",
+          "passed": true
+        },
+        {
+          "name": "taylor_2",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_2",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_2",
+          "passed": true
+        },
+        {
+          "name": "linear_error_3",
+          "passed": true
+        },
+        {
+          "name": "step_budget_3",
+          "passed": true
+        },
+        {
+          "name": "taylor_3",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_3",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_3",
+          "passed": true
+        },
+        {
+          "name": "linear_error_4",
+          "passed": true
+        },
+        {
+          "name": "step_budget_4",
+          "passed": true
+        },
+        {
+          "name": "taylor_4",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_4",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_4",
+          "passed": true
+        },
+        {
+          "name": "linear_error_5",
+          "passed": true
+        },
+        {
+          "name": "step_budget_5",
+          "passed": true
+        },
+        {
+          "name": "taylor_5",
+          "passed": true
+        },
+        {
+          "name": "nonlinear_recurrence_5",
+          "passed": true
+        },
+        {
+          "name": "inside_ball_5",
+          "passed": true
+        },
+        {
+          "name": "converged_within_fixed_20_steps",
+          "passed": true
+        },
+        {
+          "name": "total_length_bound",
+          "passed": true
+        }
+      ],
+      "endpoint": [
+        0.09425539998513706,
+        -0.0028285416291633178,
+        0.022980422665309894,
+        -0.0003500670329242363
+      ],
+      "endpoint_residual": [
+        -6.723788192886104e-14,
+        1.275108491016752e-14
+      ],
+      "path_length": 0.09705865966483626,
+      "passed": true
+    }
+  ],
+  "global_energy_counterexample": [
+    {
+      "point": [
+        0.0,
+        1.0
+      ],
+      "residual": 0.0,
+      "energy": 0.5
+    },
+    {
+      "point": [
+        0.7071067811865475,
+        0.5
+      ],
+      "residual": -1.1102230246251565e-16,
+      "energy": 0.37499999999999994
+    },
+    {
+      "point": [
+        -0.7071067811865475,
+        0.5
+      ],
+      "residual": -1.1102230246251565e-16,
+      "energy": 0.37499999999999994
+    }
+  ],
+  "wall_seconds": 0.0024503810000169324,
+  "scope": "Three algorithm variants on one fixed four-parameter smooth synthetic problem and one explicit two-parameter counterexample. Floating-point checks of the stated derivation, not an interval proof or model experiment.",
+  "llm_calls": 0,
+  "model_parameters_trained": 0,
+  "physical_owners": 0
+}

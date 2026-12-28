@@ -73,7 +73,22 @@ impl OperationIntentV1 {
 
     /// Domain-separated canonical semantic identity for cross-owner use.
     pub fn semantic_digest(&self) -> Digest32 {
-        let mut bytes = b"hepta.kernel.operations.operation-intent.v1\0".to_vec();
+        let domain = b"hepta.kernel.operations.operation-intent.v1\0";
+        let capacity = domain.len()
+            + 3 * std::mem::size_of::<u32>()
+            + self.operation_id.as_str().len()
+            + self.subject_id.as_str().len()
+            + self.destination_id.as_str().len()
+            + self.payload_digest.as_array().len()
+            + self.scope_digest.as_array().len()
+            + std::mem::size_of::<u64>()
+            + 1
+            + self
+                .expected_predecessor
+                .as_ref()
+                .map_or(/*default*/ 0, |digest| digest.as_array().len());
+        let mut bytes = Vec::with_capacity(capacity);
+        bytes.extend_from_slice(domain);
         push_stable_id(&mut bytes, &self.operation_id);
         push_stable_id(&mut bytes, &self.subject_id);
         push_stable_id(&mut bytes, &self.destination_id);
@@ -341,7 +356,7 @@ mod operation_intent_tests {
             "provider.matrix",
             b"payload",
             b"scope",
-            7,
+            /*generation*/ 7,
             Some(b"predecessor"),
         );
         let expected = base.semantic_digest();
@@ -352,7 +367,7 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"payload",
                 b"scope",
-                7,
+                /*generation*/ 7,
                 Some(b"predecessor"),
             ),
             intent(
@@ -361,7 +376,7 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"payload",
                 b"scope",
-                7,
+                /*generation*/ 7,
                 Some(b"predecessor"),
             ),
             intent(
@@ -370,7 +385,7 @@ mod operation_intent_tests {
                 "provider.other",
                 b"payload",
                 b"scope",
-                7,
+                /*generation*/ 7,
                 Some(b"predecessor"),
             ),
             intent(
@@ -379,7 +394,7 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"other",
                 b"scope",
-                7,
+                /*generation*/ 7,
                 Some(b"predecessor"),
             ),
             intent(
@@ -388,7 +403,7 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"payload",
                 b"other",
-                7,
+                /*generation*/ 7,
                 Some(b"predecessor"),
             ),
             intent(
@@ -397,7 +412,7 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"payload",
                 b"scope",
-                8,
+                /*generation*/ 8,
                 Some(b"predecessor"),
             ),
             intent(
@@ -406,7 +421,7 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"payload",
                 b"scope",
-                7,
+                /*generation*/ 7,
                 Some(b"other-predecessor"),
             ),
             intent(
@@ -415,8 +430,8 @@ mod operation_intent_tests {
                 "provider.matrix",
                 b"payload",
                 b"scope",
-                7,
-                None,
+                /*generation*/ 7,
+                /*predecessor*/ None,
             ),
         ] {
             assert_ne!(expected, changed.semantic_digest());
@@ -431,8 +446,8 @@ mod operation_intent_tests {
             StableId::new("destination").expect("destination"),
             Digest32::ZERO,
             Digest32::of_bytes(b"scope"),
-            Generation::new(1).expect("generation"),
-            None,
+            Generation::new(/*value*/ 1).expect("generation"),
+            /*expected_predecessor*/ None,
         );
         assert!(matches!(result, Err(OperationError::InvalidDigest(_))));
     }

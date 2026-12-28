@@ -1,0 +1,21 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "-"
+  ],
+  "cwd": "/home/qian-qi/wsp-r21-scan-recovery-ef7f2d66edc9",
+  "env": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "idempotency_key": "wsp-r21-scan-final64-preflight-0428edde92b08778-ef7f2d66edc9",
+  "memory_max_bytes": 4294967296,
+  "cpu_quota_percent": 200,
+  "nice": 10,
+  "timeout_seconds": 120,
+  "stdin": "\"\"\"Bounded environment inspection before the single frozen SCAN final read.\"\"\"\nimport json\nfrom pathlib import Path\nimport sys\nroot = Path(\"/home/qian-qi/wsp-r21-scan-recovery-ef7f2d66edc9\")\nresult = {\"schema\":\"wsp.scan.final64.preflight.v1\", \"python\":sys.version,\n          \"executable\":sys.executable, \"python_requirement\":\">=3.12\",\n          \"numpy_requirement\":\">=2.3\", \"F_started\":False,\n          \"recovery_root\":str(root), \"root_exists\":root.is_dir()}\ntry:\n    import numpy as np\n    result[\"numpy\"] = np.__version__\n    numpy_ok = tuple(int(x) for x in np.__version__.split(\".\")[:2]) >= (2,3)\nexcept Exception as error:\n    numpy_ok = False\n    result[\"numpy_error\"] = type(error).__name__ + \": \" + str(error)\nresult[\"compatible\"] = sys.version_info >= (3,12) and numpy_ok\nresult[\"top_level_entries\"] = sorted(p.name for p in root.iterdir())[:64] if root.is_dir() else []\nresult[\"existing_final_start_marker\"] = (root/\"final64\"/\"F_started.json\").exists()\nprint(json.dumps(result,sort_keys=True))\nraise SystemExit(0 if result[\"compatible\"] else 3)\n"
+}

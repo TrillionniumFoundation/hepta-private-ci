@@ -50,7 +50,12 @@ jobs:
           python3 scripts/hepta_module_registry.py --strict
           python3 scripts/hepta-docs.py self-test
           # Discovery includes test_hepta_module_registry.py; do not run it twice.
-          python3 -m unittest discover -v -s scripts -p 'test_hepta_*.py'
+          workflow_test_env="$(mktemp -d "$RUNNER_TEMP/hepta-workflow-tests.XXXXXX")"
+          python3 -m venv "$workflow_test_env"
+          "$workflow_test_env/bin/python" -m pip install --disable-pip-version-check \
+            --require-hashes --only-binary=:all: --no-deps \
+            -r scripts/requirements-hepta-workflow-tests.txt
+          "$workflow_test_env/bin/python" -m unittest discover -v -s scripts -p 'test_hepta_*.py'
           python3 scripts/hepta-docs.py inventory-legacy
           python3 scripts/hepta-docs.py generate-status
           git diff --exit-code -- docs/STATUS.md

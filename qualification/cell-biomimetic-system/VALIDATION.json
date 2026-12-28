@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.cell-audit.verification-scope.v1",
+  "base_commit": "7c2c37af4de526e2e8372eb06b54ccb6bb0fafb6",
+  "development_document_check": {
+    "command": "python scripts/hepta-docs.py verify --profile development",
+    "exit_code": 0,
+    "original_output_sha256": "079e958668a861388c9af0daaf22c4b2cc90f112ba6d715178b3d8955aa3e934",
+    "result": {
+      "adaptiveSpecifications": 6,
+      "cnsOrgans": 24,
+      "cnsReferenceGaps": 22,
+      "contracts": 205,
+      "dataDomains": 67,
+      "declaredLeaseCount": 1,
+      "externallyAttestedLeaseCount": 0,
+      "historicalEvidenceRevalidated": false,
+      "hnmfReferenceGaps": 18,
+      "leaseActivationEvaluated": false,
+      "leasedPathCount": 1,
+      "legacyPaths": 0,
+      "moduleTechnicalDocuments": 40,
+      "modules": 40,
+      "paperSources": 4,
+      "planVersion": "8.0.0",
+      "protocols": 58,
+      "readinessDocumentationGaps": 54,
+      "readinessProtocols": 31,
+      "readinessSpecifications": 9,
+      "sourceBindings": 40,
+      "status": "PASS_HEPTA_DEVELOPMENT_DOCS_V8",
+      "touchedLeaseCount": 0,
+      "unresolvedPathConflicts": 0,
+      "verificationProfile": "development",
+      "workPackages": 91
+    }
+  },
+  "research_checks": {
+    "prior_rsi_evaluator_tests": {
+      "observed_tests_passed": 11,
+      "source_commit": "f46cd6015255cde27bed9e180dd14b46dc6f1b09",
+      "evidence_kind": "tool-output observation; no verbatim log reconstructed"
+    },
+    "seven_role_numerics": {
+      "tests_passed": 25,
+      "log": "../cell-role-identifiability/cells_numerics_tests.log"
+    },
+    "candidate_credit_scorer": {
+      "tests_passed": 5,
+      "command": "python -B -m unittest discover -s qualification/cell-credit-assignment -p 'test_*.py' -v"
+    },
+    "scalar_state_and_plasticity": {
+      "native_calls": 18680,
+      "archive_manifest": "../cell_biomimetic_kernel/evidence/MANIFEST.json"
+    },
+    "vector_eligibility": {
+      "native_calls": 2928,
+      "archive_manifest": "../cell_biomimetic_kernel/evidence/vector_state_run_01/MANIFEST.json"
+    },
+    "frozen_candidate_credit": {
+      "completed_conditions": 36,
+      "manifest": "../cell-credit-assignment/evidence/local_run_01/MANIFEST.json",
+      "executor": "local CPU"
+    }
+  },
+  "formatting": {
+    "command": "just fmt",
+    "outcome": "No changed files need formatting; new qualification paths have no applicable formatter group"
+  },
+  "limitations": {
+    "full_repository_rust_test_suite_run": false,
+    "production_owner_integration_validated": false,
+    "all_remote_branches_line_reviewed": false,
+    "cloud_execution_confirmed": false,
+    "RSI_demonstrated": false
+  }
+}

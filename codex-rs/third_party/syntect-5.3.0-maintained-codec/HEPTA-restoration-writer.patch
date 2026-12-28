@@ -1,0 +1,169 @@
+diff --git a/codex-rs/third_party/syntect-5.3.0-maintained-codec/src/dumps/maintained_codec.rs b/codex-rs/third_party/syntect-5.3.0-maintained-codec/src/dumps/maintained_codec.rs
+index 56abc6e1beac1a611aeeca4fb71588323e7697cf..bebd8655999b6189fa5461f6057f7037a6145992 100644
+--- a/codex-rs/third_party/syntect-5.3.0-maintained-codec/src/dumps/maintained_codec.rs
++++ b/codex-rs/third_party/syntect-5.3.0-maintained-codec/src/dumps/maintained_codec.rs
+@@ -9,16 +9,54 @@
+     std::result::Result<T, Box<dyn std::error::Error + Send + Sync + 'static>>;
+ 
+ #[cfg(feature = "dump-create")]
+-pub(super) fn serialize_into<W: std::io::Write, T: serde::Serialize>(
+-    mut writer: W,
+-    value: &T,
+-) -> Result<()> {
+-    // The maintained serde convenience writer drops its final buffer, which can
+-    // hide an I/O error during Drop. Explicitly flush while errors can propagate.
+-    let mut buffered = bincode::IoWriter::new(&mut writer);
+-    bincode::serde::encode_into_writer(value, &mut buffered, bincode::config::legacy())?;
+-    buffered.flush()?;
+-    Ok(())
++struct DirectWriter<'a, W> {
++    writer: &'a mut W,
++    bytes_written: usize,
++}
++
++#[cfg(feature = "dump-create")]
++impl<W: std::io::Write> bincode::enc::write::Writer for DirectWriter<'_, W> {
++    fn write(&mut self, mut bytes: &[u8]) -> std::result::Result<(), bincode::error::EncodeError> {
++        while !bytes.is_empty() {
++            let count = match self.writer.write(bytes) {
++                Ok(0) => {
++                    return Err(bincode::error::EncodeError::Io {
++                        inner: std::io::Error::new(
++                            std::io::ErrorKind::WriteZero,
++                            "failed to write whole buffer",
++                        ),
++                        index: self.bytes_written,
++                    });
++                }
++                Ok(count) => count,
++                Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
++                Err(inner) => {
++                    return Err(bincode::error::EncodeError::Io {
++                        inner,
++                        index: self.bytes_written,
++                    });
++                }
++            };
++            self.bytes_written = self.bytes_written.saturating_add(count);
++            bytes = &bytes[count..];
++        }
++        Ok(())
++    }
++}
++
++#[cfg(feature = "dump-create")]
++pub(super) fn serialize_into<W: std::io::Write, T: serde::Serialize>(
++    mut writer: W,
++    value: &T,
++) -> Result<()> {
++    // Keep write_all's partial-write, Interrupted and WriteZero behavior without
++    // a second buffered flush during Drop after a returned write error.
++    let mut direct = DirectWriter {
++        writer: &mut writer,
++        bytes_written: 0,
++    };
++    bincode::serde::encode_into_writer(value, &mut direct, bincode::config::legacy())
++        .map_err(Into::into)
+ }
+ 
+ #[cfg(feature = "dump-load")]
+diff --git a/codex-rs/third_party/syntect-5.3.0-maintained-codec/src/dumps/maintained_codec_tests.rs b/codex-rs/third_party/syntect-5.3.0-maintained-codec/src/dumps/maintained_codec_tests.rs
+index 643dec456131dd88d208416af9f0e886f9786442..63df540185373d9b681e8a81f7e86bd128dd6fa0 100644
+--- a/codex-rs/third_party/syntect-5.3.0-maintained-codec/src/dumps/maintained_codec_tests.rs
++++ b/codex-rs/third_party/syntect-5.3.0-maintained-codec/src/dumps/maintained_codec_tests.rs
+@@ -78,3 +78,95 @@
+         assert!(result.is_err());
+     }
+ }
++
++struct RecoveringWriter {
++    remaining: usize,
++    failure_kind: Option<io::ErrorKind>,
++    failed: bool,
++    writes_after_failure: usize,
++    written: Vec<u8>,
++}
++
++impl Write for RecoveringWriter {
++    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
++        if self.failed {
++            self.writes_after_failure += 1;
++            self.written.extend_from_slice(bytes);
++            return Ok(bytes.len());
++        }
++        if self.remaining == 0 {
++            self.failed = true;
++            return match self.failure_kind {
++                Some(kind) => Err(io::Error::new(kind, "one injected write failure")),
++                None => Ok(0),
++            };
++        }
++        let count = self.remaining.min(bytes.len());
++        self.written.extend_from_slice(&bytes[..count]);
++        self.remaining -= count;
++        Ok(count)
++    }
++
++    fn flush(&mut self) -> io::Result<()> {
++        Ok(())
++    }
++}
++
++#[test]
++fn transient_write_error_stops_without_drop_replay() {
++    for limit in [0, 1, 7, 8, 39] {
++        let mut writer = RecoveringWriter {
++            remaining: limit,
++            failure_kind: Some(io::ErrorKind::Other),
++            failed: false,
++            writes_after_failure: 0,
++            written: Vec::new(),
++        };
++        let error = serialize_into(&mut writer, &vec![1_u64, 2, 3, u64::MAX]).unwrap_err();
++        assert!(matches!(
++            error.downcast_ref::<bincode::error::EncodeError>(),
++            Some(bincode::error::EncodeError::Io { inner, index })
++                if inner.kind() == io::ErrorKind::Other && *index == limit
++        ));
++        assert!(writer.failed);
++        assert_eq!(writer.written.as_slice(), &LEGACY_VECTOR[..limit]);
++        assert_eq!(writer.writes_after_failure, 0);
++    }
++}
++
++#[test]
++fn zero_progress_stops_without_drop_retry() {
++    for limit in [0, 1, 7, 8, 39] {
++        let mut writer = RecoveringWriter {
++            remaining: limit,
++            failure_kind: None,
++            failed: false,
++            writes_after_failure: 0,
++            written: Vec::new(),
++        };
++        let error = serialize_into(&mut writer, &vec![1_u64, 2, 3, u64::MAX]).unwrap_err();
++        assert!(matches!(
++            error.downcast_ref::<bincode::error::EncodeError>(),
++            Some(bincode::error::EncodeError::Io { inner, index })
++                if inner.kind() == io::ErrorKind::WriteZero && *index == limit
++        ));
++        assert!(writer.failed);
++        assert_eq!(writer.written.as_slice(), &LEGACY_VECTOR[..limit]);
++        assert_eq!(writer.writes_after_failure, 0);
++    }
++}
++
++#[test]
++fn interrupted_write_preserves_standard_retry_behavior() {
++    let mut writer = RecoveringWriter {
++        remaining: 1,
++        failure_kind: Some(io::ErrorKind::Interrupted),
++        failed: false,
++        writes_after_failure: 0,
++        written: Vec::new(),
++    };
++    serialize_into(&mut writer, &vec![1_u64, 2, 3, u64::MAX]).unwrap();
++    assert!(writer.failed);
++    assert!(writer.writes_after_failure > 0);
++    assert_eq!(writer.written, LEGACY_VECTOR);
++}

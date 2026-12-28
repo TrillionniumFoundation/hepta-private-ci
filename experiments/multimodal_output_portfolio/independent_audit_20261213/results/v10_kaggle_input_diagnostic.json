@@ -1,0 +1,31 @@
+{
+  "schema": "hepta-v10-kaggle-private-input-diagnostic-v1",
+  "request_id": "ndu-output-portfolio-46f2-coupling-additional-v1",
+  "provider_request_id": "hc-862a03045c98a667574001e3255e9fb3a470f088",
+  "requested_provider": "kaggle",
+  "requested_accelerator": "cpu",
+  "router_state": "RECONCILIATION_REQUIRED",
+  "diagnostic_route": "hepta-compute diagnose-inputs",
+  "provider_action": "input_get",
+  "error_code": "HTTP_ERROR",
+  "error_details": {
+    "api_error_code": 403,
+    "api_error_status": "PERMISSION_DENIED",
+    "denied_permission": "datasets.get",
+    "http_status": 403,
+    "remote_effect_unknown": false,
+    "rpc_action": "input_get"
+  },
+  "typed_absence": false,
+  "observation_is_new_not_reconstructed_historical_HTTP": true,
+  "upload_or_create_calls": 0,
+  "provider_ledger_unchanged": true,
+  "router_record_unchanged": true,
+  "router_business_ledger_writes": 0,
+  "compute_execute_called_by_diagnostic": false,
+  "reservation_released": false,
+  "kernel_submit_effect_observed": false,
+  "interpretation": "The diagnostic GetDataset read was denied datasets.get. This does not establish dataset absence or reconstruct the earlier discarded HTTP response. Stop retries on this permission-denied route; preserve the original record and reservation.",
+  "source_wrapper_sha256": "66213676630370f9c65caec2d73aff3bc5083fe8ef6249939a9fea36a30cf4ef",
+  "diagnostic_source_sha256": "2db75fd120edeb0ebd3a41b0fa53bd9a08f96e4fdfd0eddb442bab440ed192c2"
+}

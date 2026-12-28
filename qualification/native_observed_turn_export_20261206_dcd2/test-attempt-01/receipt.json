@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.native.observed-turn-validation.v1",
+  "source_baseline_commit": "9c0dd24a40723fb1b4529530eb35d4c2bf11928f",
+  "source_projection_commit": "43a9b7eb8f398fc49633fef63c0a701a376b1d08",
+  "source": "/home/qian-qi/hepta-observed-turn-dcd208d0bfcd/source",
+  "source_before": {
+    "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs": "798c3ee755932f567bc8986981e64c63002041340f048eb84ee3a8fd32f51405",
+    "codex-rs/hepta-infer-worker-host/src/native_cli.rs": "e698e4a10f3cc5b5c929c4ac3aad52998f1238b25185cad9054ee9f3fd2d619f",
+    "codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs": "29ea1304e226d51966898015f16d8d8245986e55c8269de6dd0fccd83f395b65",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_export.rs": "454ba27eb67886f92a7afdfdebbd344cf49119e5ede69a8bbf8681fdf7618349",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_export_tests.rs": "e2aaccfab6f614f729cb62e04b64bc91f76567a5601e6534fa180793e8f283bc",
+    "codex-rs/hepta-infer-worker-host/tests/native_observed_turn_export.rs": "7b716a6c4e7ef8333a061c9a9259d647d6cfd9d5172d341ef7423f9d6b2b3007"
+  },
+  "cache": "/home/qian-qi/hepta-reserved-decision-core-native-5362-v1/target-recovered-v1",
+  "lock": "/home/qian-qi/hepta-reserved-decision-core-native-5362-v1/runner.lock",
+  "started_utc": "2026-12-06T11:27:31Z",
+  "stages": [
+    {
+      "phase": "codex-build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 718.544111658819,
+      "child_user_seconds": 1085.017552,
+      "child_system_seconds": 105.189198,
+      "logs": {
+        "codex-build.stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "codex-build.stderr.log": {
+          "bytes": 63332,
+          "sha256": "bca3bc17bbef9cd8899687b480728b766bf8aa50cff24c987daa1d0b8301b5d2"
+        }
+      }
+    },
+    {
+      "phase": "worker-tests",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--bin",
+        "hepta-infer-worker",
+        "--test",
+        "native_observed_turn_export",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 89.08699426008388,
+      "child_user_seconds": 72.28002500000002,
+      "child_system_seconds": 17.502007000000006,
+      "logs": {
+        "worker-tests.stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "worker-tests.stderr.log": {
+          "bytes": 55091,
+          "sha256": "35c923f28bbecf64da517a21da4091facb02a32e97a66693cced35d0a47d8d1e"
+        }
+      }
+    }
+  ],
+  "lock_identity": [
+    2050,
+    55876396
+  ],
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "state": "completed",
+  "codex_executable": {
+    "path": "/home/qian-qi/hepta-reserved-decision-core-native-5362-v1/target-recovered-v1/debug/codex",
+    "bytes": 563509552,
+    "sha256": "d9d167943ecbe9efad7c5e412212713b932b6d6abcaf120d0a93df9c58fb342d"
+  },
+  "exit_code": 0,
+  "source_after": {
+    "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs": "798c3ee755932f567bc8986981e64c63002041340f048eb84ee3a8fd32f51405",
+    "codex-rs/hepta-infer-worker-host/src/native_cli.rs": "e698e4a10f3cc5b5c929c4ac3aad52998f1238b25185cad9054ee9f3fd2d619f",
+    "codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs": "29ea1304e226d51966898015f16d8d8245986e55c8269de6dd0fccd83f395b65",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_export.rs": "454ba27eb67886f92a7afdfdebbd344cf49119e5ede69a8bbf8681fdf7618349",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_export_tests.rs": "e2aaccfab6f614f729cb62e04b64bc91f76567a5601e6534fa180793e8f283bc",
+    "codex-rs/hepta-infer-worker-host/tests/native_observed_turn_export.rs": "7b716a6c4e7ef8333a061c9a9259d647d6cfd9d5172d341ef7423f9d6b2b3007"
+  },
+  "source_unchanged": true,
+  "git_status": " M codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs\n M codex-rs/hepta-infer-worker-host/src/native_cli.rs\n M codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs\n?? codex-rs/hepta-infer-worker-host/src/native_turn_export.rs\n?? codex-rs/hepta-infer-worker-host/src/native_turn_export_tests.rs\n?? codex-rs/hepta-infer-worker-host/tests/native_observed_turn_export.rs\n"
+}

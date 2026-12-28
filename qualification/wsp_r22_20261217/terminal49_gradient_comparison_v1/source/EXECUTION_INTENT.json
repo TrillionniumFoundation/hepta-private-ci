@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.wsp.r22.terminal49-gradient.execution-intent.v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "root_review_before_dispatch": true,
+  "host": "rog",
+  "idempotency_key": "wsp-r22-terminal49-gradient-ef7f2d66edc9-v1",
+  "cwd": "/home/qian-qi/wsp-r22-terminal49-gradient-ef7f2d66edc9-v1",
+  "remote_source_directory": "/home/qian-qi/wsp-r22-terminal49-gradient-ef7f2d66edc9-v1/source",
+  "argv": [
+    "/home/qian-qi/wsp28_native_margin_20261214_5177_v1/host_run_v1/python_install/python/bin/python3.12",
+    "/home/qian-qi/wsp-r22-terminal49-gradient-ef7f2d66edc9-v1/source/run_training.py",
+    "affdcba4d082dccf6177b1c48824d7ee7a563e7f0d339945b7db52a78047ed2a"
+  ],
+  "source_lock": {
+    "bytes": 3922,
+    "sha256": "affdcba4d082dccf6177b1c48824d7ee7a563e7f0d339945b7db52a78047ed2a"
+  },
+  "protocol": {
+    "bytes": 7633,
+    "sha256": "11673c4ddb9daf9773ff642fe0f90ef9b867229bc7d69db68fa3b6792bdd360f"
+  },
+  "frozen_gradient_protocol": {
+    "bytes": 6692,
+    "sha256": "703ce2b2d304ad8f3c059113fc2123e6a4d9fc1d890ed2de8bdb8b41834d264c"
+  },
+  "qualification": {
+    "bytes": 3553,
+    "sha256": "365d628c22cdb3f2dd1d0d67d915161de920c708ec864ac726a6989f777155db"
+  },
+  "direct_comparator": {
+    "directory": "/home/qian-qi/wsp-r22-terminal-weight-realization-ef7f2d66edc9-v2/evidence",
+    "complete": {
+      "bytes": 1689,
+      "sha256": "c276d4630093faf4639022899d2187d076ad597b541f54eed4e13a8905e9ebb1"
+    },
+    "manifest": {
+      "bytes": 18730,
+      "sha256": "e3590173f04584224ced94b4aff01661efd2ad9e0cd885fe16b5815bbcaf4dc0"
+    },
+    "result": {
+      "bytes": 5909,
+      "sha256": "1af2b35d3919e6abc43ee6a66f2d6311072ce23c7f2fec4ab92e1856cbb14f96"
+    },
+    "source_lock": {
+      "bytes": 3345,
+      "sha256": "8ccd56f89b8fa29a6a7ca187df9590392f27a907682ddc242a2d3b360eb11d95"
+    },
+    "candidate": {
+      "bytes": 34592,
+      "sha256": "276828bf7b834c002ab186b8f70d084fb0b8174bb781c1755669f3ef829049c9"
+    },
+    "rerun_or_retune": false,
+    "raw_private_reference_read_not_required_for_already_completed_score": true
+  },
+  "execution": {
+    "host": "rog",
+    "python_path": "/home/qian-qi/wsp28_native_margin_20261214_5177_v1/host_run_v1/python_install/python/bin/python3.12",
+    "python_sha256": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+    "cpu_affinity": [
+      0
+    ],
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "address_space_bytes": 1610612736,
+    "science_seconds": 650,
+    "alarm_seconds": 700,
+    "H_timeout_seconds": 750,
+    "cpu_soft_seconds": 660,
+    "cpu_hard_seconds": 680,
+    "nice": 15,
+    "minimum_free_output_bytes": 536870912,
+    "thread_environment_all": "1",
+    "dependency_paths": [
+      "/home/qian-qi/wsp_global_root12_rog_20261215_5177_v1/stage_b_metadata_v2/support",
+      "/home/qian-qi/wsp28_native_margin_20261214_5177_v1/host_run_v1/deps"
+    ],
+    "PYTHONPATH": "/home/qian-qi/wsp_global_root12_rog_20261215_5177_v1/stage_b_metadata_v2/support:/home/qian-qi/wsp28_native_margin_20261214_5177_v1/host_run_v1/deps"
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/home/qian-qi/wsp_global_root12_rog_20261215_5177_v1/stage_b_metadata_v2/support:/home/qian-qi/wsp28_native_margin_20261214_5177_v1/host_run_v1/deps"
+  },
+  "output_directory": "/home/qian-qi/wsp-r22-terminal49-gradient-ef7f2d66edc9-v1/evidence",
+  "existing_output_behavior": "Create-only. Unknown result is reconciled under the same key; no automatic retry or method/candidate tuning.",
+  "actual_tools_request_created_at_source_freeze": false
+}

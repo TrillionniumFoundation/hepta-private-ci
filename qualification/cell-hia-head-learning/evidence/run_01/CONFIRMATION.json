@@ -1,0 +1,76 @@
+{
+  "arms": {
+    "float_original": {
+      "accuracy": 1.0,
+      "logloss": 0.009118553916646519
+    },
+    "float_quantized": {
+      "accuracy": 1.0,
+      "logloss": 0.009118553942245334
+    },
+    "native": {
+      "accuracy": 1.0,
+      "logloss": 0.009118552867742838
+    },
+    "parent": {
+      "accuracy": 0.498046875,
+      "logloss": 0.6931471805599453
+    }
+  },
+  "candidate_files_unchanged": true,
+  "candidate_freeze_sha256": "4210b9a86f62cbc6bce5cce79c7ed1c98fadd8da89a67040cde0771df72cdb1a",
+  "confirmation_array_digest": "f7a46c443ef3d9b869a7476069d43ab484be943ae6a82d86a8390f2790223b6e",
+  "cpu_seconds": 0.17150608099999998,
+  "criteria": {
+    "accuracy_lower_bound": true,
+    "empirical_accuracy": true,
+    "float_original": true,
+    "float_quantized": true,
+    "paired_improvement": true
+  },
+  "development_only": false,
+  "export_max_logit_difference": 0.0,
+  "family": "constant_mode",
+  "float_comparisons": {
+    "float_original": {
+      "accuracy_difference": 0.0,
+      "decision_mismatches": 0,
+      "logloss_difference": -1.0489036809252505e-09,
+      "maximum_probability_difference": 4.341888330122723e-08
+    },
+    "float_quantized": {
+      "accuracy_difference": 0.0,
+      "decision_mismatches": 0,
+      "logloss_difference": -1.0745024956598792e-09,
+      "maximum_probability_difference": 4.107337914227571e-08
+    }
+  },
+  "learner_update_rule": "db601ab46dd5e0d6edbe1ad65054620f8c6148f408c2910385456b26a3d58000",
+  "native_accuracy_lower_bound": 0.9787796638165528,
+  "native_calls_in_confirmation": 0,
+  "paired_gap": 0.501953125,
+  "paired_lower_bound": 0.45951245263310564,
+  "paired_radius": 0.04244067236689436,
+  "phase": 151,
+  "protocol_sha256": "b974fa13e60029e147d03c8a51dee45ae2ae51aff8dbc6426eae926b6d540807",
+  "raw_sha256": "a7effca84e678c96628c0a75a85dfc09f9250006bfcd83a1de82961d3d8ab60e",
+  "restored_native_candidate": true,
+  "rows": 4096,
+  "schema": "hepta.native-head-confirmation.v1",
+  "scope": "independent synthetic goal panel; candidate parameters learned natively, inference remains hosted",
+  "seed": 27011,
+  "source": {
+    "commit": "3467bd04764b03b64e6d7519b4f444cd2850c0ce",
+    "committed_inputs_required": true,
+    "files": {
+      "qualification/cell-complementarity/task.py": "aca58747e56616aec4a6642fa3b435c5868efadc4af0ceac5c8e446a311d142b",
+      "qualification/cell-hia-head-learning/PROTOCOL.json": "b974fa13e60029e147d03c8a51dee45ae2ae51aff8dbc6426eae926b6d540807",
+      "qualification/cell-hia-head-learning/README.md": "ada2f10a5d27c9328d6418edb4614afb0afcd5c7b7e1716480c5a6c6db725e0c",
+      "qualification/cell-hia-head-learning/experiment.py": "1a3bf447bba42384ff456e03427deeaa76244994a510fd2931a4e36c2efed400",
+      "qualification/cell-hia-head-learning/native_update.py": "3b308d1c106c0e98c7483e6ab8df53e5a6f74a2f98b29702cdb51565f3344328",
+      "qualification/cell-hia-head-learning/run.py": "deb1db0cae245888a64f32d8e2cf4fe016dce808ff16ed3a91249d1a8dd47089"
+    }
+  },
+  "status": "PASS_NATIVE_HEAD_LEARNING",
+  "wall_seconds": 0.37927242899968405
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "boundary-adoption-protocol-v1",
+  "reason": "Independent review found that the unchanged prefix estimator does not itself enforce the invariant-box premise.",
+  "ordering": "Freeze guard and check source before executing this guard check; all underlying trajectories and fit results already exist.",
+  "source_sha256": {
+    "adoption.py": "7c1f067343b1f8dd29f6b44a2aeb39e61ea1b9ed2ae6e2240b9822575add5a1a",
+    "adoption_checks.py": "95953a8a0fcd65abc868d5d19c0e41000491ce503e16e9cc24a57a679999ca7b",
+    "identify.py": "1d59dd12befd8f81cc2739cd4e673699c6ee87ef56d7c81b810f9f04252e3b31",
+    "model.py": "cbc36ef8d2f9542fafc9a2dd5e702200b4aa31fff4de44ea8db0d71db6b5582e",
+    "decoder.py": "c0f273a0715e862b44c8b026f522333d625d11700be6042fb7b6d3ed1b5e3cde"
+  },
+  "reference_protocol_sha256": "31488be42d1b9181d3d03556f792895edc18c8b8b87ca4a8504b950b1c889e78",
+  "existing_summary_sha256": "32140cf3d2e6f916a85f0f44321d1a03b76bef84288be94d3f45ea58402fca4e",
+  "existing_raw_compressed_sha256": "777afeb771586d0a0d6cf9be7839d06109ca6c5177bed85c4777ee4b93a37620",
+  "controls": [
+    "negative_recovery",
+    "excess_recovery",
+    "negative_cropped_h0",
+    "excess_cropped_h0",
+    "margin_below_box",
+    "adaptation_above_box",
+    "nonfinite_state",
+    "future_inference_time",
+    "self_connection",
+    "excess_row_budget",
+    "nonpositive_gain",
+    "excess_gain",
+    "nonfinite_gain"
+  ],
+  "adoption": "All 8 existing prediction initial states pass; all 13 invalid premises reject without clipping or mutation.",
+  "scope": "Post-review adapter only. Does not change frozen v1 sources or regenerate any trajectory."
+}

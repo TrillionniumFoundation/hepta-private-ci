@@ -1,0 +1,158 @@
+{
+  "scope": "Route nine existing in-memory SQLite test connections through codex-state's existing centralized shim.",
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_test_support.rs",
+      "after_sha256": "0730aa74c8e82b7942a33b8f4262658ada1340b653504a16050e8b777a2c9123"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox_row_digest_tests.rs",
+      "after_sha256": "a450615f4bcddb63c12f298a2b48d6b4dc779775c28b9e249c80fb2eebd1adf1"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/sqlite_fetch_all_tests.rs",
+      "after_sha256": "203d5d34054d9baf0a796b8c004ee5b942296e1d111fc3a04367c793f2970092"
+    }
+  ],
+  "changes": {
+    "direct_connection_sites_replaced": 9,
+    "row_digest_tests": 5,
+    "sqlite_fetch_all_tests": 4,
+    "shared_helper": "cognitive_test_support::sqlite_connection_for_testing",
+    "central_shim": "codex_state::SqliteConfig::open_in_memory_pool_for_testing",
+    "ownership": "Acquire and detach the single owned connection, close the empty pool, and return SqliteConnection so original fixture close behavior remains available."
+  },
+  "static_equivalence": {
+    "test_files_exact_except_import_and_constructor_replacement": true,
+    "support_file_exact_except_new_helper": true,
+    "original_sql_assertions_timeouts_and_operation_order_unchanged": true,
+    "production_code_changed": false,
+    "lint_exceptions_added": false
+  },
+  "native_validation": {
+    "native_job": "1a2bb021016-49c7-3ef8",
+    "result_path": "/home/alex/hepta-rust-consolidation-9d500bb94167/capacity-detail-7cf-9d500/receipt-and-fixture-r2/result.json",
+    "result_sha256": "e29e42705d0208485614793354f24b4057b34c2303e1df03c1bb88b2f47cefe1",
+    "source_head": "7cf643bd6f1a636e4773b48a3439d5b8c4df874a",
+    "cargo_sha256": "19484ad55a494f5419b032f00774f210286de26eb67034e63ae6deec563e5458",
+    "controls": {
+      "cpu.max": "100000 100000",
+      "memory.max": "3221225472",
+      "cargo_build_jobs": 1,
+      "test_threads": 1,
+      "retries": 0,
+      "original_timeout_seconds": 60,
+      "original_operation_count": 1025
+    },
+    "runs": [
+      {
+        "label": "codex-hepta-memory-fix",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "fix",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 106.631,
+        "log_sha256": "15fc5011fb5f5705f5c47b491651cc22c221f60e1035ccfb79824ba5cac9f5c9",
+        "summaries": []
+      },
+      {
+        "label": "fmt",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "fmt",
+          "--base",
+          "7cf643bd6f1a636e4773b48a3439d5b8c4df874a"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.535,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "summaries": []
+      },
+      {
+        "label": "memory-clippy",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "clippy",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 97.136,
+        "log_sha256": "1c584d5ae27dbcec0e29f2eef1bb3ef3dfea848b3a915d42fbb0fa47df0801a2",
+        "summaries": []
+      },
+      {
+        "label": "regressions",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "-E",
+          "test(operation) | test(notes_) | test(row_digest) | test(verified_payload) | test(sqlite_fetch_all)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 184.727,
+        "log_sha256": "f5d76ddcf208f613f0e77e8f9950444c45e6e8aa16a8792c4d324e5868a063e5",
+        "summaries": [
+          "     Summary [  28.364s] 74 tests run: 74 passed, 664 skipped"
+        ]
+      },
+      {
+        "label": "capacity",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "--run-ignored",
+          "only",
+          "-E",
+          "test(notes_document_floor_history_cap_refuses_without_ignoring_later_commits)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 54.378,
+        "log_sha256": "c0891569bc838c773da365848bda9fc689ba2393db4e0f313cc0808b38583007",
+        "summaries": [
+          "     Summary [  52.512s] 1 test run: 1 passed (1 slow), 737 skipped"
+        ]
+      }
+    ],
+    "regression_count": 74,
+    "regression_test_seconds": 28.364,
+    "capacity_test_seconds": 52.501,
+    "whole_job_passed": false,
+    "separate_contracts_lint_error": "authority_lease_paired_boundary_tests.rs:14; fixed by 30e0f35b4a49feb3b61de96c1804ee76ad21e695 and independently passed strict clippy plus its three original tests in paired-clippy-r3."
+  },
+  "retained_failure_evidence": {
+    "prior_result_sha256": "84e50c2917d3f5610f7923b8ff18b73509fb862444e2bb8ad2b7c064b28b6884",
+    "prior_capacity": "TIMEOUT at 60.007s; not erased or reclassified",
+    "prior_memory_clippy_errors": 9
+  },
+  "qualification_of_current_merged_main": false,
+  "candidate_receipt_commit": "c6202eb3290ffbe7b7a72aa7fd0e4726d5cffba4",
+  "candidate_receipt_source_sha256": "6b4bde9a0f516487165abbd9ddf1b53710b3d77cdf7063592c2ea478e462eef0"
+}

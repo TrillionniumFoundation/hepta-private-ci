@@ -1,0 +1,48 @@
+{
+  "actual_input_pins_hashed": true,
+  "actual_theta_decodes": 0,
+  "blocking_findings": [],
+  "frozen_pins_verified": 17,
+  "helper_sha256": "377ad1672e4fc7ad73601771e98c8fd8b8b2664a44c0043b33d92df06d2fab3b",
+  "independent_synthetic_checks": {
+    "actual_theta_decodes": 0,
+    "candidate_checkpoints_created": 0,
+    "exact_dyadic_host_RN32_comparisons": 2625,
+    "exact_feasible_lattice_comparisons": 18245,
+    "fully_enumerated_local_interval_queries": 2630,
+    "helper_sha256": "377ad1672e4fc7ad73601771e98c8fd8b8b2664a44c0043b33d92df06d2fab3b",
+    "independent_decode_roundtrip_checks": 526,
+    "model_calls": 0,
+    "nonfinite_rejection_checks": 4,
+    "schema": "hepta.independent-f32-box-synthetic-review.v1",
+    "source_sha256": "2bb97dfeb8c35d99095b68426772aa05eaff6c587dd799aa6639a790e1571dc6",
+    "status": "PASS",
+    "wall_seconds": 1.2435925130012038
+  },
+  "launcher_sha256": "a1850ffca95d98a7926e0efa5ee4ed7cb154f2b515c4bce4da38f38e54c15b90",
+  "limitations": [
+    "No efficacy, OOS, NDU-global-value or deployment conclusion follows from static review or synthetic rounding checks.",
+    "The prior failed key remains 1000 updates, one candidate, zero actual heads. New key is an additional second candidate with zero new training.",
+    "Scientific runtime, actual theta projection, exact geometry result and paired-head quality are not executed by this reviewer."
+  ],
+  "mathematical_verdict": "PASS for coordinate-box nearest finite F32 point only; full box-and-R4 intersection optimality is explicitly not claimed; R4 is separately exact-gated.",
+  "model_calls": 0,
+  "new_checkpoint_candidates": 0,
+  "new_training_calls": 0,
+  "protocol_sha256": "548ec329343a6769536621a323cd53b34d2b8eda1b14bd3fdc4b292bc95d9edf",
+  "reviewed_at_utc": "2026-12-21T05:37:40.726870+00:00",
+  "reviewer": "/root/pocket4_checkpoint",
+  "schema": "hepta.b49-f32box-independent-review.v1",
+  "scientific_key": "wsp601614-b49-adam-f32box-repair-20261221-v1",
+  "scientific_worker_executed": false,
+  "scope": [
+    "Reviewed exact Fraction F32 decoder, monotone key interval, inward endpoint binary searches, nearest-even rounding, clipping proof and immediate-neighbor certificate.",
+    "Independently checked finite word extremes, signed zero/subnormal and binade midpoint rounding, local full-lattice nearest-point optimality, and nonfinite rejection with synthetic queries only.",
+    "Reviewed new worker and launcher, original pinned worker paired_heads/actual_head, exact source validation, source differential, original failure/counters, full196 R4 gate and non-B-byte identity.",
+    "Verified new one-shot key, one second candidate only, reuse of saved theta64, no training/objective/search call, at most 2288 baseline plus 2288 candidate native NumPy heads, all exposed states and original first-legal argmax.",
+    "Verified original paired code enforces 7515 selected comparisons, 392 exact F32-to-F64 lift checks, before/after numerical profile identity, unchanged input/source pins, and no fallback on geometry/protection failure.",
+    "Verified exclusive claim/output files and resource-bound isolated launcher; review does not execute scientific worker or replace root execution authorization."
+  ],
+  "status": "PASS",
+  "worker_sha256": "5ee65be022caf6079a67b9a5f3c541825990f0f11c143a34cefa5d0ef9a74456"
+}

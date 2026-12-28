@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.hcsn.renewal-cusp.refinement-result.v2",
+  "created_utc": "2026-12-18T09:53:39.309004+00:00",
+  "source_commit": "5aa2d88759b67f35de88d16a283068dace42d7a0",
+  "raw_summary": "results/run_v2/summary.json",
+  "raw_summary_sha256": "f30007648b0b10b7a665cf439ec9c2ba42847fc2a60e34b76580c5c6b5694ab5",
+  "qualification_passed": true,
+  "paths_passed": 3,
+  "paths_total": 3,
+  "new_grids_run": 6,
+  "source_unchanged": true,
+  "reused_inputs_unchanged": true,
+  "acceptance": {
+    "time_count_change_absolute": 0.0002,
+    "space_count_change_absolute": 2e-07,
+    "space_intensity_change_absolute": 2e-06,
+    "flat_affine_count_absolute": 0.0002
+  },
+  "cases": {
+    "flat": {
+      "passed": true,
+      "checks": {
+        "time_count_change": true,
+        "space_count_change": true,
+        "space_intensity_change": true,
+        "affine_count_reference": true
+      },
+      "comparisons": {
+        "anchor_mean_count": 1.2533577069382709,
+        "time_count_signed_change": -4.155624852675288e-06,
+        "baseline_time_count_signed_change": -4.155624852675288e-06,
+        "time_change_ratio_corrected_over_baseline": 1.0,
+        "space_count_signed_change": -1.3572032386832689e-11,
+        "space_max_intensity_change": 1.2154943718201139e-11,
+        "baseline_space_count_signed_change": -1.3572254431437614e-11,
+        "reused_affine_reference": 1.2533536584329648,
+        "affine_reference_signed_error": -1.0713311859866792e-07
+      },
+      "finest_corrected_mean": 1.2533535512998462,
+      "finest_uncorrected_mean": 1.253353551299846,
+      "minimum_reinjection_weight": 0.003125,
+      "minimum_count_weight": 0.0015625
+    },
+    "hump": {
+      "passed": true,
+      "checks": {
+        "time_count_change": true,
+        "space_count_change": true,
+        "space_intensity_change": true
+      },
+      "comparisons": {
+        "anchor_mean_count": 1.3632622026388403,
+        "time_count_signed_change": -1.3849441362623338e-06,
+        "baseline_time_count_signed_change": -0.00020229606414901014,
+        "time_change_ratio_corrected_over_baseline": 0.006846124970786341,
+        "space_count_signed_change": -1.3276268973072547e-11,
+        "space_max_intensity_change": 1.0885070622634885e-11,
+        "baseline_space_count_signed_change": -1.3277601240702097e-11
+      },
+      "finest_corrected_mean": 1.3632608176814278,
+      "finest_uncorrected_mean": 1.3633721422473772,
+      "minimum_reinjection_weight": 0.003079904577429343,
+      "minimum_count_weight": 0.0015625
+    },
+    "alternating": {
+      "passed": true,
+      "checks": {
+        "time_count_change": true,
+        "space_count_change": true,
+        "space_intensity_change": true
+      },
+      "comparisons": {
+        "anchor_mean_count": 1.2552699240721676,
+        "time_count_signed_change": 1.8267167397834072e-05,
+        "baseline_time_count_signed_change": -2.3959480722091087e-05,
+        "time_change_ratio_corrected_over_baseline": 0.7624191696688737,
+        "space_count_signed_change": -1.3707035506627108e-11,
+        "space_max_intensity_change": 1.5502266137445986e-11,
+        "baseline_space_count_signed_change": -1.3707257551232033e-11
+      },
+      "finest_corrected_mean": 1.2552881912258584,
+      "finest_uncorrected_mean": 1.2553113710371293,
+      "minimum_reinjection_weight": 0.003049577246460773,
+      "minimum_count_weight": 0.0015625
+    }
+  },
+  "retained_development_status": {
+    "passed": 6,
+    "total": 7,
+    "failed_hypothesis": "N=64 no-reset hump correction halves the error",
+    "receipt_sha256": "6a89a77bd00f5651aab88bbd3f7e201cbce75856d7b35d404a56d2fb627f4920"
+  },
+  "retained_v1_status": {
+    "passed": false,
+    "paths_passed": 0,
+    "paths_total": 3,
+    "raw_summary_sha256": "0a2bc9fc561ec3037c847c1c1708e0de058ae6a423c8f86fe8cc7a36e7f530cd",
+    "failure": "All original 128-to-256 corrected mean-count differences exceed 2e-4."
+  },
+  "reused_successful_stages": [
+    "sqrt_error",
+    "local_asymptotics",
+    "domain"
+  ],
+  "artifact_consistency": {
+    "path_flat": true,
+    "flat_512_384": true,
+    "flat_512_512": true,
+    "path_hump": true,
+    "hump_512_384": true,
+    "hump_512_512": true,
+    "path_alternating": true,
+    "alternating_512_384": true,
+    "alternating_512_512": true,
+    "current_refinement_hashes": true,
+    "current_operator_hashes": true,
+    "retained_v1_summary": true,
+    "retained_development_receipt": true
+  },
+  "runtime": {
+    "body_seconds": 79.16173012999934,
+    "process_seconds": 79.71219898900017,
+    "exit_code": 0,
+    "unified_session_id": 82750,
+    "scope": "Shared-host correctness run, no speed comparison."
+  },
+  "scope": "Only the frozen three-path six-grid refinement panel. No global order theorem, guaranteed improvement on every coarse grid, new Monte Carlo, independent corrected mass certificate or new VJP qualification."
+}

@@ -122,7 +122,7 @@ fn parse_sha256(value: &str) -> Result<[u8; 32], FleetAuthorityError> {
         return Err(FleetAuthorityError::InvalidSemanticDigest);
     }
     let mut digest = [0_u8; 32];
-    for (index, pair) in value.as_bytes().chunks_exact(2).enumerate() {
+    for (index, pair) in value.as_bytes().as_chunks::<2>().0.iter().enumerate() {
         digest[index] = (hex(pair[0])? << 4) | hex(pair[1])?;
     }
     Ok(digest)
@@ -224,7 +224,7 @@ mod tests {
         let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
             directory,
             "security-authority".into(),
-            AuthorityLeaseFrontier::for_empty_epoch(7)?,
+            AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 7)?,
             Arc::new(FixedClock(2_000)),
         )?;
         registry.put_lease(
@@ -237,9 +237,35 @@ mod tests {
                 issued_at_unix_ms: 1_000,
                 expires_at_unix_ms: 8_000,
             },
-            0,
+            /*expected_revision*/ 0,
         )?;
         Ok(registry)
+    }
+
+    #[test]
+    fn invalid_fixture_host_never_authorizes_allocation() {
+        use pretty_assertions::assert_eq;
+
+        let mut ledger = LeaseLedger::new();
+        assert_eq!(
+            ledger.admit_host(HostObservation {
+                host_id: "host-one".into(),
+                failure_domain_id: "rack-one".into(),
+                generation: 0,
+                observed_at_ms: 1_000,
+                valid_until_ms: 10_000,
+                capacity: Resources {
+                    cpu_millis: 1_000,
+                    memory_bytes: 1 << 20,
+                    accelerator_millis: 1_000,
+                },
+            }),
+            Err(LeaseLedgerError::HostCapacity)
+        );
+        assert_eq!(
+            ledger.issue(/*now_ms*/ 2_000, grant()).err(),
+            Some(LeaseLedgerError::HostNotFound)
+        );
     }
 
     #[test]
@@ -282,10 +308,16 @@ mod tests {
             other => panic!("unexpected authority witness: {other:?}"),
         }
 
-        registry.revoke("fleet-issue-one", 1, [9; 32])?;
+        registry.revoke("fleet-issue-one", /*expected_revision*/ 1, [9; 32])?;
         assert_eq!(
-            port.issue(&mut ledger, "fleet-issue-one", 2, 2_001, grant)
-                .err(),
+            port.issue(
+                &mut ledger,
+                "fleet-issue-one",
+                /*expected_lease_revision*/ 2,
+                /*now_ms*/ 2_001,
+                grant
+            )
+            .err(),
             Some(FleetAuthorityError::Authority(AuthorityLeaseError::Revoked))
         );
         Ok(())
@@ -312,6 +344,47 @@ mod tests {
             Some(FleetAuthorityError::Fleet(LeaseLedgerError::InvalidTime))
         );
         assert!(ledger.get(&allocation_id).is_none());
+        Ok(())
+    }
+
+    #[test]
+    fn caller_clock_cannot_backdate_an_expired_allocation() -> FixtureResult<()> {
+        let directory = tempfile::tempdir()?;
+        std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
+        let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
+            directory.path(),
+            "security-authority".into(),
+            AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 7)?,
+            Arc::new(FixedClock(9_500)),
+        )?;
+        let grant = grant();
+        let binding = FleetAuthorityPort::binding_for_issue(&grant)?;
+        registry.put_lease(
+            AuthorityLease {
+                schema_version: 1,
+                lease_id: "fleet-expired-allocation".into(),
+                authority_epoch: 7,
+                revision: 1,
+                binding,
+                issued_at_unix_ms: 1_000,
+                expires_at_unix_ms: 9_800,
+            },
+            /*expected_revision*/ 0,
+        )?;
+
+        let port = FleetAuthorityPort::new(registry.verifier());
+        let mut ledger = ledger()?;
+        assert_eq!(
+            port.issue(
+                &mut ledger,
+                "fleet-expired-allocation",
+                /*expected_lease_revision*/ 1,
+                /*now_ms*/ 2_000,
+                grant,
+            )
+            .err(),
+            Some(FleetAuthorityError::Fleet(LeaseLedgerError::InvalidTime))
+        );
         Ok(())
     }
 

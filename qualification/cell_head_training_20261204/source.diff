@@ -1,0 +1,2736 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training.rs b/codex-rs/hepta-neuron/src/cell_head_training.rs
+new file mode 100644
+index 0000000..bf32d9b
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_training.rs
+@@ -0,0 +1,209 @@
++//! Durable admission and original-result readback for one action-only head fit.
++//!
++//! The host routes an attempt ID to its unique original file and independently
++//! scoped witness. Duplicating files is not an ownership transfer. File locks
++//! exclude cooperating processes on that original file; live Rust borrows only
++//! constrain this handle. No cross-host lease or production grant is invented.
++
++use std::fs::File;
++
++use codex_hepta_types::Digest32;
++
++use crate::AnchorWitnessStore;
++use crate::CellHeadUpdateLearnerV1;
++use crate::CellUpdatePortV1;
++use crate::CellUpdateRequestV1;
++use crate::cell_head_update::request;
++
++#[path = "cell_head_training_types.rs"]
++mod types;
++pub use types::*;
++#[path = "cell_head_training_codec.rs"]
++mod codec;
++#[path = "cell_head_training_completion.rs"]
++mod completion;
++#[path = "cell_head_training_material.rs"]
++mod material;
++#[path = "cell_head_training_storage.rs"]
++mod storage;
++
++use CellHeadTrainingErrorV1 as E;
++
++pub struct CellHeadTrainingJournalV1<W: AnchorWitnessStore> {
++    store: storage::Store<W>,
++}
++
++/// A single live original permit, never Clone/Serialize or recovered from disk.
++/// Dropping it leaves an honest unknown admission. A different explicit attempt
++/// may be admitted under current permissions and a new budget; that does not
++/// create new utility credit for previously used rows or revive withdrawn use.
++pub struct CellHeadTrainingPermitV1<
++    'a,
++    'data,
++    W: AnchorWitnessStore,
++    A: CellHeadTrainingAuthorizationOwnerV1,
++> {
++    journal: &'a mut CellHeadTrainingJournalV1<W>,
++    learner: &'a mut CellHeadUpdateLearnerV1<'data>,
++    authorization: &'a mut A,
++}
++
++impl<W: AnchorWitnessStore> CellHeadTrainingJournalV1<W> {
++    /// Supplied regular file and witness must be the host's original durable
++    /// objects, with directory durability already established by their owner.
++    pub fn open(file: File, witness: W, owners: CellHeadTrainingOwnerBindingV1) -> Result<Self, E> {
++        Ok(Self {
++            store: storage::Store::open(file, witness, owners)?,
++        })
++    }
++
++    /// Reconcile original bytes after an uncertain write, without fitting or
++    /// issuing a permit. Complete lost-ack results remain exact historical data.
++    pub fn recover(&mut self) -> Result<(), E> {
++        self.store.recover()
++    }
++
++    /// Exact-request historical readback. Neither a retained grant observation
++    /// nor a completed artifact authorizes current source use or model adoption.
++    pub fn readback(
++        &mut self,
++        request: &CellUpdateRequestV1,
++    ) -> Result<CellHeadTrainingStatusV1, E> {
++        self.store.require_healthy()?;
++        let fingerprint = Digest32::of_bytes(&request::encode(request)?);
++        if request.proposal_id != self.store.owners.attempt_id {
++            return Err(E::ContextMismatch);
++        }
++        let admission = match &self.store.status {
++            CellHeadTrainingStatusV1::Empty => None,
++            CellHeadTrainingStatusV1::AdmittedUnknown(a)
++            | CellHeadTrainingStatusV1::Completed { admission: a, .. } => Some(a),
++        };
++        if let Some(a) = admission
++            && Digest32::of_bytes(&request::encode(&a.inputs.request)?) != fingerprint
++        {
++            return Err(E::ContextMismatch);
++        }
++        Ok(self.store.status.clone())
++    }
++
++    /// Retain the complete canonical actual learner inputs before numerical
++    /// entry. This first profile accepts ordinary per-row action-only learners;
++    /// a moments-backed learner needs its own complete durable input admission.
++    /// Authorization, validation, allocation and disk costs are outside the
++    /// fitter's numerical receipt and must be metered by the enclosing host.
++    pub fn admit<'a, 'data, A: CellHeadTrainingAuthorizationOwnerV1>(
++        &'a mut self,
++        learner: &'a mut CellHeadUpdateLearnerV1<'data>,
++        request: &CellUpdateRequestV1,
++        authorization: &'a mut A,
++    ) -> Result<CellHeadTrainingPermitV1<'a, 'data, W, A>, E> {
++        self.store.require_healthy()?;
++        if self.store.status != CellHeadTrainingStatusV1::Empty {
++            return Err(E::AttemptAlreadyAdmitted);
++        }
++        if learner.attempt_receipt().is_some() {
++            return Err(E::AttemptAlreadyAdmitted);
++        }
++        learner.check_request(request)?;
++        let (parent, observations, binding, supervision) = learner.training_admission_material()?;
++        let inputs = CellHeadTrainingInputsV1 {
++            request: request.clone(),
++            parent: parent.clone(),
++            binding: binding.clone(),
++            supervision: supervision.clone(),
++            dataset_observations: observations.to_vec(),
++        };
++        codec::validate_inputs(&self.store.owners, &inputs)?;
++        let use_digest = codec::use_digest(&self.store.owners, &inputs)?;
++        let usage = CellHeadTrainingUseV1 {
++            owners: &self.store.owners,
++            inputs: &inputs,
++            digest: use_digest,
++        };
++        let source_use = authorization.read_source_use(&usage)?;
++        codec::validate_auth(
++            &self.store.owners,
++            &inputs,
++            use_digest,
++            &source_use,
++            codec::AuthorizationRole::SourceUse,
++        )?;
++        let model_update = authorization.read_model_update(&usage)?;
++        codec::validate_auth(
++            &self.store.owners,
++            &inputs,
++            use_digest,
++            &model_update,
++            codec::AuthorizationRole::ModelUpdate,
++        )?;
++        let admission = CellHeadTrainingAdmissionV1 {
++            inputs,
++            use_digest,
++            source_use,
++            model_update,
++        };
++        let bytes = codec::encode_admission(&admission)?;
++        self.store.persist(&bytes)?;
++        self.store.status = CellHeadTrainingStatusV1::AdmittedUnknown(Box::new(admission));
++        Ok(CellHeadTrainingPermitV1 {
++            journal: self,
++            learner,
++            authorization,
++        })
++    }
++}
++
++impl<W: AnchorWitnessStore, A: CellHeadTrainingAuthorizationOwnerV1>
++    CellHeadTrainingPermitV1<'_, '_, W, A>
++{
++    /// Consume this live permit. Both original authorization owners are read
++    /// again immediately before fitting. A changed/unavailable grant consumes
++    /// the permit without fitting; cold state remains unknown, never successful.
++    /// Hard process CPU/time limits remain the enclosing host's responsibility.
++    pub fn run(self) -> Result<CellHeadTrainingCompletionV1, E> {
++        self.journal.store.require_healthy()?;
++        let admission = match &self.journal.store.status {
++            CellHeadTrainingStatusV1::AdmittedUnknown(a) => a.clone(),
++            _ => return Err(E::AttemptAlreadyAdmitted),
++        };
++        let usage = CellHeadTrainingUseV1 {
++            owners: &self.journal.store.owners,
++            inputs: &admission.inputs,
++            digest: admission.use_digest,
++        };
++        let source = self.authorization.read_source_use(&usage)?;
++        let update = self.authorization.read_model_update(&usage)?;
++        if source != admission.source_use || update != admission.model_update {
++            return Err(E::AuthorizationChanged);
++        }
++        let result = self.learner.propose(&admission.inputs.request);
++        let attempt = self
++            .learner
++            .attempt_receipt()
++            .ok_or(E::InvalidInput)?
++            .clone();
++        if result != attempt.result {
++            return Err(E::ContextMismatch);
++        }
++        let completion = CellHeadTrainingCompletionV1 {
++            attempt,
++            artifact: self.learner.candidate_artifact().cloned(),
++        };
++        completion::validate(&completion, &admission)?;
++        let bytes = completion::encode(&completion)?;
++        if completion::decode(&bytes, &admission)? != completion {
++            return Err(E::ContextMismatch);
++        }
++        self.journal.store.persist(&bytes)?;
++        self.journal.store.status = CellHeadTrainingStatusV1::Completed {
++            admission,
++            completion: Box::new(completion.clone()),
++        };
++        Ok(completion)
++    }
++}
++
++#[cfg(test)]
++#[path = "cell_head_training_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training_codec.rs b/codex-rs/hepta-neuron/src/cell_head_training_codec.rs
+new file mode 100644
+index 0000000..7a5206c
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_training_codec.rs
+@@ -0,0 +1,338 @@
++//! Canonical observation records. Decoding never constructs Encoder batches.
++
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++use serde::Deserialize;
++use serde::Serialize;
++
++use super::CellHeadTrainingErrorV1 as E;
++use super::*;
++use crate::CellActionHeadBindingV1;
++use crate::CellActionHeadSpecV1;
++use crate::CellActionHeadTrainingSpecV1;
++use crate::CellHeadArtifactV1;
++use crate::CellScopeV1;
++use crate::cell_head_ridge::TargetChannels;
++use crate::cell_head_update::request;
++
++pub(super) const MAX_FRAME_BYTES: usize = 8 * 1_048_576;
++
++#[derive(Clone, Copy, Eq, PartialEq)]
++pub(super) enum AuthorizationRole {
++    SourceUse,
++    ModelUpdate,
++}
++
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct InputsWire {
++    request: String,
++    parent: String,
++    binding: BindingWire,
++    supervision: SupervisionWire,
++    dataset_observations: String,
++}
++
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct BindingWire {
++    artifact_digest: [u8; 32],
++    source_profile_digest: [u8; 32],
++    source_input_width: usize,
++    candidate_ids: Vec<String>,
++    binding_digest: [u8; 32],
++}
++
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct SupervisionWire {
++    scope: [String; 3],
++    principal: [u8; 32],
++    route: [u8; 32],
++    action_semantics: [u8; 32],
++    target_recipe: [u8; 32],
++}
++
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct AuthorizationWire {
++    owner: String,
++    authorization: String,
++    revision: u64,
++    frontier: [u8; 32],
++    authorization_digest: [u8; 32],
++    use_digest: [u8; 32],
++}
++
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct AdmissionWire {
++    profile: String,
++    inputs: InputsWire,
++    use_digest: [u8; 32],
++    source_use: AuthorizationWire,
++    model_update: AuthorizationWire,
++}
++
++pub(super) fn owners_bytes(b: &CellHeadTrainingOwnerBindingV1) -> Result<Vec<u8>, E> {
++    serde_json::to_vec(&(
++        "hepta.cell-head-training.original-owners.v1",
++        [
++            b.training_owner_id.as_str(),
++            b.attempt_id.as_str(),
++            b.source_owner_id.as_str(),
++            b.source_authorization_id.as_str(),
++            b.update_owner_id.as_str(),
++            b.update_authorization_id.as_str(),
++        ],
++    ))
++    .map_err(|_| E::InvalidInput)
++}
++
++fn text(bytes: Vec<u8>) -> Result<String, E> {
++    String::from_utf8(bytes).map_err(|_| E::InvalidInput)
++}
++
++fn input_wire(i: &CellHeadTrainingInputsV1) -> Result<InputsWire, E> {
++    if i.dataset_observations.len() > 1_048_576 {
++        return Err(E::CapacityExceeded);
++    }
++    let s = &i.supervision;
++    let spec = &i.binding.spec;
++    Ok(InputsWire {
++        request: text(request::encode(&i.request)?)?,
++        parent: text(i.parent.to_bytes().map_err(|_| E::InvalidInput)?)?,
++        binding: BindingWire {
++            artifact_digest: spec.artifact_digest.into_array(),
++            source_profile_digest: spec.source_profile_digest.into_array(),
++            source_input_width: spec.source_input_width,
++            candidate_ids: spec
++                .candidate_ids
++                .iter()
++                .map(|id| id.as_str().to_owned())
++                .collect(),
++            binding_digest: i.binding.binding_digest.into_array(),
++        },
++        supervision: SupervisionWire {
++            scope: [
++                s.source_scope.agent_id.as_str().to_owned(),
++                s.source_scope.cell_id.as_str().to_owned(),
++                s.source_scope.run_id.as_str().to_owned(),
++            ],
++            principal: s.source_scope.principal_digest.into_array(),
++            route: s.route_policy_digest.into_array(),
++            action_semantics: s.action_semantics_digest.into_array(),
++            target_recipe: s.target_recipe_digest.into_array(),
++        },
++        dataset_observations: text(i.dataset_observations.clone())?,
++    })
++}
++
++fn id(s: String) -> Result<StableId, E> {
++    StableId::new(s).map_err(|_| E::JournalCorrupt)
++}
++
++fn decode_inputs(w: InputsWire) -> Result<CellHeadTrainingInputsV1, E> {
++    let request = request::decode(w.request.as_bytes())?;
++    let parent =
++        CellHeadArtifactV1::from_bytes(w.parent.as_bytes()).map_err(|_| E::JournalCorrupt)?;
++    let binding = CellActionHeadBindingV1::for_head(
++        CellActionHeadSpecV1 {
++            artifact_digest: Digest32::from_array(w.binding.artifact_digest),
++            source_profile_digest: Digest32::from_array(w.binding.source_profile_digest),
++            source_input_width: w.binding.source_input_width,
++            candidate_ids: w
++                .binding
++                .candidate_ids
++                .into_iter()
++                .map(id)
++                .collect::<Result<_, _>>()?,
++        },
++        parent.head(),
++        parent.head().generation(),
++    )
++    .map_err(|_| E::JournalCorrupt)?;
++    if binding.binding_digest.as_array() != &w.binding.binding_digest {
++        return Err(E::JournalCorrupt);
++    }
++    let [agent, cell, run] = w.supervision.scope;
++    let supervision = CellActionHeadTrainingSpecV1 {
++        source_scope: CellScopeV1 {
++            agent_id: id(agent)?,
++            cell_id: id(cell)?,
++            run_id: id(run)?,
++            principal_digest: Digest32::from_array(w.supervision.principal),
++        },
++        route_policy_digest: Digest32::from_array(w.supervision.route),
++        action_semantics_digest: Digest32::from_array(w.supervision.action_semantics),
++        target_recipe_digest: Digest32::from_array(w.supervision.target_recipe),
++    };
++    Ok(CellHeadTrainingInputsV1 {
++        request,
++        parent,
++        binding,
++        supervision,
++        dataset_observations: w.dataset_observations.into_bytes(),
++    })
++}
++
++pub(super) fn use_digest(
++    b: &CellHeadTrainingOwnerBindingV1,
++    i: &CellHeadTrainingInputsV1,
++) -> Result<Digest32, E> {
++    let input = serde_json::to_vec(&input_wire(i)?).map_err(|_| E::InvalidInput)?;
++    Ok(Digest32::of_parts(&[
++        b"hepta.cell-head-training.complete-use.v1",
++        &owners_bytes(b)?,
++        &input,
++    ]))
++}
++
++pub(super) fn validate_inputs(
++    b: &CellHeadTrainingOwnerBindingV1,
++    i: &CellHeadTrainingInputsV1,
++) -> Result<(), E> {
++    let r = &i.request;
++    let head = i.parent.head();
++    let context = i.supervision.context_digest(
++        &i.binding,
++        &r.scope,
++        &i.parent,
++        TargetChannels::ActionOnlyOneHot,
++    )?;
++    if r.proposal_id != b.attempt_id
++        || r.base_bundle_digest != context
++        || r.from_generation != head.generation()
++        || r.from_generation.get().checked_add(1) != Some(r.candidate_generation.get())
++        || r.scope.principal_digest.is_zero()
++        || r.source_frontier.is_zero()
++        || r.dataset_bytes != i.dataset_observations.len() as u64
++        || r.dataset_bytes > r.budget.maximum_dataset_bytes
++        || r.dataset_digest != Digest32::of_bytes(&i.dataset_observations)
++        || r.budget.maximum_elapsed_micros == 0
++        || r.budget.maximum_steps == 0
++        || r.budget.maximum_working_bytes == 0
++    {
++        return Err(E::ContextMismatch);
++    }
++    super::material::validate(i)?;
++    let mut mask = b"hepta.cell.trainable-mask.v1".to_vec();
++    let mut expected = Vec::new();
++    for row in 0..head.action_width() {
++        for column in 0..head.input_width() {
++            expected.push(id(format!("head:row:{row}:weight:{column}"))?);
++        }
++        expected.push(id(format!("head:row:{row}:bias"))?);
++    }
++    for p in &expected {
++        mask.extend_from_slice(&(p.as_str().len() as u32).to_be_bytes());
++        mask.extend_from_slice(p.as_str().as_bytes());
++    }
++    if expected.len() > 1024
++        || r.trainable_parameters != expected
++        || r.trainable_mask_digest != Digest32::of_bytes(&mask)
++    {
++        return Err(E::ContextMismatch);
++    }
++    Ok(())
++}
++
++fn auth_wire(a: &CellHeadTrainingAuthorizationReadbackV1) -> AuthorizationWire {
++    AuthorizationWire {
++        owner: a.owner_id.as_str().to_owned(),
++        authorization: a.authorization_id.as_str().to_owned(),
++        revision: a.revision,
++        frontier: a.current_frontier.into_array(),
++        authorization_digest: a.authorization_digest.into_array(),
++        use_digest: a.use_digest.into_array(),
++    }
++}
++
++fn decode_auth(w: AuthorizationWire) -> Result<CellHeadTrainingAuthorizationReadbackV1, E> {
++    Ok(CellHeadTrainingAuthorizationReadbackV1 {
++        owner_id: id(w.owner)?,
++        authorization_id: id(w.authorization)?,
++        revision: w.revision,
++        current_frontier: Digest32::from_array(w.frontier),
++        authorization_digest: Digest32::from_array(w.authorization_digest),
++        use_digest: Digest32::from_array(w.use_digest),
++    })
++}
++
++pub(super) fn validate_auth(
++    owners: &CellHeadTrainingOwnerBindingV1,
++    inputs: &CellHeadTrainingInputsV1,
++    digest: Digest32,
++    a: &CellHeadTrainingAuthorizationReadbackV1,
++    role: AuthorizationRole,
++) -> Result<(), E> {
++    let source = role == AuthorizationRole::SourceUse;
++    let (owner, authorization) = if source {
++        (&owners.source_owner_id, &owners.source_authorization_id)
++    } else {
++        (&owners.update_owner_id, &owners.update_authorization_id)
++    };
++    if &a.owner_id != owner
++        || &a.authorization_id != authorization
++        || a.revision == 0
++        || a.authorization_digest.is_zero()
++        || a.current_frontier.is_zero()
++        || a.use_digest != digest
++        || (source && a.current_frontier != inputs.request.source_frontier)
++    {
++        return Err(E::AuthorizationChanged);
++    }
++    Ok(())
++}
++
++pub(super) fn encode_admission(a: &CellHeadTrainingAdmissionV1) -> Result<Vec<u8>, E> {
++    serde_json::to_vec(&AdmissionWire {
++        profile: "hepta.cell-head-training.admission.v1".to_owned(),
++        inputs: input_wire(&a.inputs)?,
++        use_digest: a.use_digest.into_array(),
++        source_use: auth_wire(&a.source_use),
++        model_update: auth_wire(&a.model_update),
++    })
++    .map_err(|_| E::InvalidInput)
++}
++
++pub(super) fn decode_admission(
++    bytes: &[u8],
++    owners: &CellHeadTrainingOwnerBindingV1,
++) -> Result<CellHeadTrainingAdmissionV1, E> {
++    if bytes.len() > MAX_FRAME_BYTES {
++        return Err(E::CapacityExceeded);
++    }
++    let w: AdmissionWire = serde_json::from_slice(bytes).map_err(|_| E::JournalCorrupt)?;
++    if w.profile != "hepta.cell-head-training.admission.v1" {
++        return Err(E::JournalCorrupt);
++    }
++    let a = CellHeadTrainingAdmissionV1 {
++        inputs: decode_inputs(w.inputs)?,
++        use_digest: Digest32::from_array(w.use_digest),
++        source_use: decode_auth(w.source_use)?,
++        model_update: decode_auth(w.model_update)?,
++    };
++    validate_inputs(owners, &a.inputs)?;
++    if use_digest(owners, &a.inputs)? != a.use_digest {
++        return Err(E::JournalCorrupt);
++    }
++    validate_auth(
++        owners,
++        &a.inputs,
++        a.use_digest,
++        &a.source_use,
++        AuthorizationRole::SourceUse,
++    )?;
++    validate_auth(
++        owners,
++        &a.inputs,
++        a.use_digest,
++        &a.model_update,
++        AuthorizationRole::ModelUpdate,
++    )?;
++    if encode_admission(&a)? != bytes {
++        return Err(E::JournalCorrupt);
++    }
++    Ok(a)
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training_completion.rs b/codex-rs/hepta-neuron/src/cell_head_training_completion.rs
+new file mode 100644
+index 0000000..b91cae0
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_training_completion.rs
+@@ -0,0 +1,240 @@
++//! Canonical original attempt readback through the ordinary dense-artifact codec.
++
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++use serde::Deserialize;
++use serde::Serialize;
++
++use super::CellHeadTrainingErrorV1 as E;
++use super::*;
++use crate::CellExecutionError;
++use crate::CellHeadArtifactV1;
++use crate::CellHeadUpdateAttemptReceiptV1;
++use crate::CellUpdateCandidateV1;
++use crate::CellUpdateOutcomeV1;
++use crate::cell_head_update::request;
++
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct CandidateWire {
++    artifact_digest: [u8; 32],
++    changed_parameters: Vec<String>,
++    executed_steps: u64,
++    elapsed_micros: u64,
++    peak_working_bytes: u64,
++}
++
++#[derive(Serialize, Deserialize)]
++enum OutcomeWire {
++    NoUpdate,
++    Candidate(CandidateWire),
++    InvalidInput,
++    DeadlineExceeded,
++    CapacityExceeded,
++}
++
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct CompletionWire {
++    profile: String,
++    request_digest: [u8; 32],
++    dataset_digest: [u8; 32],
++    parent_head_digest: [u8; 32],
++    fit_attempted: bool,
++    parent_retention: u32,
++    candidate_retention: u32,
++    elapsed_nanos: u128,
++    result: OutcomeWire,
++    artifact: Option<String>,
++}
++
++pub(super) fn encode(c: &CellHeadTrainingCompletionV1) -> Result<Vec<u8>, E> {
++    let a = &c.attempt;
++    let result = match &a.result {
++        Ok(CellUpdateOutcomeV1::NoUpdate) => OutcomeWire::NoUpdate,
++        Ok(CellUpdateOutcomeV1::Candidate(c)) => OutcomeWire::Candidate(CandidateWire {
++            artifact_digest: c.candidate_artifact_digest.into_array(),
++            changed_parameters: c
++                .changed_parameters
++                .iter()
++                .map(|p| p.as_str().to_owned())
++                .collect(),
++            executed_steps: c.executed_steps,
++            elapsed_micros: c.elapsed_micros,
++            peak_working_bytes: c.peak_working_bytes,
++        }),
++        Err(CellExecutionError::InvalidInput) => OutcomeWire::InvalidInput,
++        Err(CellExecutionError::DeadlineExceeded) => OutcomeWire::DeadlineExceeded,
++        Err(CellExecutionError::CapacityExceeded) => OutcomeWire::CapacityExceeded,
++        Err(_) => return Err(E::InvalidInput),
++    };
++    let artifact = c
++        .artifact
++        .as_ref()
++        .map(|artifact| {
++            String::from_utf8(artifact.to_bytes().map_err(|_| E::InvalidInput)?)
++                .map_err(|_| E::InvalidInput)
++        })
++        .transpose()?;
++    serde_json::to_vec(&CompletionWire {
++        profile: "hepta.cell-head-training.completion.v1".to_owned(),
++        request_digest: a.request_digest.into_array(),
++        dataset_digest: a.dataset_digest.into_array(),
++        parent_head_digest: a.parent_head_digest.into_array(),
++        fit_attempted: a.fit_attempted,
++        parent_retention: a.parent_retention_evaluations_attempted,
++        candidate_retention: a.candidate_retention_evaluations_attempted,
++        elapsed_nanos: a.elapsed_nanos,
++        result,
++        artifact,
++    })
++    .map_err(|_| E::InvalidInput)
++}
++
++pub(super) fn decode(
++    bytes: &[u8],
++    admission: &CellHeadTrainingAdmissionV1,
++) -> Result<CellHeadTrainingCompletionV1, E> {
++    if bytes.len() > super::codec::MAX_FRAME_BYTES {
++        return Err(E::CapacityExceeded);
++    }
++    let w: CompletionWire = serde_json::from_slice(bytes).map_err(|_| E::JournalCorrupt)?;
++    if w.profile != "hepta.cell-head-training.completion.v1" {
++        return Err(E::JournalCorrupt);
++    }
++    let r = &admission.inputs.request;
++    let result = match w.result {
++        OutcomeWire::NoUpdate => Ok(CellUpdateOutcomeV1::NoUpdate),
++        OutcomeWire::Candidate(c) => Ok(CellUpdateOutcomeV1::Candidate(Box::new(
++            CellUpdateCandidateV1 {
++                proposal_id: r.proposal_id.clone(),
++                base_bundle_digest: r.base_bundle_digest,
++                dataset_digest: r.dataset_digest,
++                credit_profile_digest: r.credit_profile_digest,
++                trainable_mask_digest: r.trainable_mask_digest,
++                candidate_generation: r.candidate_generation,
++                candidate_artifact_digest: Digest32::from_array(c.artifact_digest),
++                changed_parameters: c
++                    .changed_parameters
++                    .into_iter()
++                    .map(|s| StableId::new(s).map_err(|_| E::JournalCorrupt))
++                    .collect::<Result<_, _>>()?,
++                executed_steps: c.executed_steps,
++                elapsed_micros: c.elapsed_micros,
++                peak_working_bytes: c.peak_working_bytes,
++                authority: AuthorityPosture::DENY_ALL,
++            },
++        ))),
++        OutcomeWire::InvalidInput => Err(CellExecutionError::InvalidInput),
++        OutcomeWire::DeadlineExceeded => Err(CellExecutionError::DeadlineExceeded),
++        OutcomeWire::CapacityExceeded => Err(CellExecutionError::CapacityExceeded),
++    };
++    let artifact = w
++        .artifact
++        .map(|bytes| {
++            CellHeadArtifactV1::from_bytes(bytes.as_bytes()).map_err(|_| E::JournalCorrupt)
++        })
++        .transpose()?;
++    let c = CellHeadTrainingCompletionV1 {
++        attempt: CellHeadUpdateAttemptReceiptV1 {
++            request_digest: Digest32::from_array(w.request_digest),
++            dataset_digest: Digest32::from_array(w.dataset_digest),
++            parent_head_digest: Digest32::from_array(w.parent_head_digest),
++            fit_attempted: w.fit_attempted,
++            parent_retention_evaluations_attempted: w.parent_retention,
++            candidate_retention_evaluations_attempted: w.candidate_retention,
++            elapsed_nanos: w.elapsed_nanos,
++            result,
++            authority: AuthorityPosture::DENY_ALL,
++        },
++        artifact,
++    };
++    validate(&c, admission)?;
++    if encode(&c)? != bytes {
++        return Err(E::JournalCorrupt);
++    }
++    Ok(c)
++}
++
++pub(super) fn validate(
++    c: &CellHeadTrainingCompletionV1,
++    a: &CellHeadTrainingAdmissionV1,
++) -> Result<(), E> {
++    let r = &a.inputs.request;
++    let parent = a.inputs.parent.head();
++    let attempt = &c.attempt;
++    let rows = super::material::validate(&a.inputs)? as u32;
++    let before = attempt.parent_retention_evaluations_attempted;
++    let after = attempt.candidate_retention_evaluations_attempted;
++    if attempt.authority.grants_any()
++        || attempt.request_digest != Digest32::of_bytes(&request::encode(r)?)
++        || attempt.dataset_digest != r.dataset_digest
++        || attempt.parent_head_digest != parent.head_digest()
++        || before > rows
++        || after > before
++        || before - after > 1
++        || (!attempt.fit_attempted && (before != 0 || after != 0))
++        || (!attempt.fit_attempted
++            && !matches!(
++                &attempt.result,
++                Err(CellExecutionError::DeadlineExceeded | CellExecutionError::CapacityExceeded)
++            ))
++        || (attempt.result.is_ok() && (!attempt.fit_attempted || before != rows || after != rows))
++    {
++        return Err(E::ContextMismatch);
++    }
++    let candidate = match (&attempt.result, &c.artifact) {
++        (Ok(CellUpdateOutcomeV1::Candidate(candidate)), Some(_)) => candidate,
++        (Ok(CellUpdateOutcomeV1::NoUpdate), None) | (Err(_), None) => return Ok(()),
++        _ => return Err(E::ContextMismatch),
++    };
++    let artifact = c.artifact.as_ref().ok_or(E::ContextMismatch)?;
++    let bytes = artifact.to_bytes().map_err(|_| E::ContextMismatch)?;
++    let head = artifact.head();
++    let frozen_weights = parent.action_width() * parent.input_width();
++    if candidate.proposal_id != r.proposal_id
++        || candidate.base_bundle_digest != r.base_bundle_digest
++        || candidate.dataset_digest != r.dataset_digest
++        || candidate.credit_profile_digest != r.credit_profile_digest
++        || candidate.trainable_mask_digest != r.trainable_mask_digest
++        || candidate.candidate_generation != r.candidate_generation
++        || candidate.candidate_artifact_digest != Digest32::of_bytes(&bytes)
++        || candidate.authority.grants_any()
++        || candidate.executed_steps == 0
++        || candidate.executed_steps > r.budget.maximum_steps
++        || candidate.elapsed_micros > r.budget.maximum_elapsed_micros
++        || candidate.peak_working_bytes > r.budget.maximum_working_bytes
++        || attempt.elapsed_nanos < u128::from(candidate.elapsed_micros) * 1_000
++        || head.cell_id() != parent.cell_id()
++        || head.encoder_digest() != parent.encoder_digest()
++        || head.generation() != r.candidate_generation
++        || head.input_width() != parent.input_width()
++        || head.action_width() != parent.action_width()
++        || head.abstain_threshold_q24() != parent.abstain_threshold_q24()
++        || head.weights_q24()[frozen_weights..] != parent.weights_q24()[frozen_weights..]
++        || head.bias_q24()[parent.action_width()..] != parent.bias_q24()[parent.action_width()..]
++    {
++        return Err(E::ContextMismatch);
++    }
++    let mut changed = Vec::new();
++    let d = parent.input_width();
++    for row in 0..parent.action_width() {
++        for column in 0..d {
++            if head.weights_q24()[row * d + column] != parent.weights_q24()[row * d + column] {
++                changed.push(r.trainable_parameters[row * (d + 1) + column].clone());
++            }
++        }
++        if head.bias_q24()[row] != parent.bias_q24()[row] {
++            changed.push(r.trainable_parameters[row * (d + 1) + d].clone());
++        }
++    }
++    if changed.is_empty() || candidate.changed_parameters != changed {
++        return Err(E::ContextMismatch);
++    }
++    // Exercise the same public cold codec before any durable completion is made.
++    if CellHeadArtifactV1::from_bytes(&bytes).map_err(|_| E::ContextMismatch)? != *artifact {
++        return Err(E::ContextMismatch);
++    }
++    Ok(())
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training_crash_tests.rs b/codex-rs/hepta-neuron/src/cell_head_training_crash_tests.rs
+new file mode 100644
+index 0000000..64cf135
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_training_crash_tests.rs
+@@ -0,0 +1,100 @@
++use super::*;
++use pretty_assertions::assert_eq;
++use std::process::Command;
++
++const DIRECTORY: &str = "HEPTA_TRAINING_CRASH_FIXTURE_DIRECTORY";
++const PHASE: &str = "HEPTA_TRAINING_CRASH_FIXTURE_PHASE";
++
++#[test]
++fn crash_child() -> TestResult {
++    let Some(root) = std::env::var_os(DIRECTORY) else {
++        return Ok(());
++    };
++    let phase = std::env::var(PHASE)?;
++    let temp = Temp(root.into());
++    let (numerical, mut authorization) = numerical(&temp, "candidate")?;
++    let mut learner = numerical.learner()?;
++    let request = numerical.request(&learner)?;
++    temp.write("original-request", &request::encode(&request)?)?;
++    let mut journal = temp.open()?;
++    let permit = journal.admit(&mut learner, &request, &mut authorization)?;
++    if phase == "completed" {
++        let completion = permit.run()?;
++        temp.write("original-completion", &completion::encode(&completion)?)?;
++        temp.write(
++            "original-artifact",
++            &completion.artifact.ok_or("missing candidate")?.to_bytes()?,
++        )?;
++    } else if phase != "admitted" {
++        return Err("unknown crash phase".into());
++    }
++    // Deliberately bypass Drop and all normal unwinding. The parent opens the
++    // actual files and independent witness after OS process exit releases locks.
++    std::process::exit(42)
++}
++
++#[test]
++fn actual_process_exit_preserves_unknown_and_exact_completed_readback() -> TestResult {
++    for phase in ["admitted", "completed"] {
++        let temp = Temp::new()?;
++        let child = Command::new(std::env::current_exe()?)
++            .args([
++                "--exact",
++                "cell_head_training::tests::crash::crash_child",
++                "--nocapture",
++            ])
++            .env(DIRECTORY, &temp.0)
++            .env(PHASE, phase)
++            .output()?;
++        assert_eq!(
++            child.status.code(),
++            Some(42),
++            "{}",
++            String::from_utf8_lossy(&child.stderr)
++        );
++        let request = request::decode(&fs::read(temp.0.join("original-request"))?)?;
++        let bytes_before = fs::read(temp.0.join("training"))?;
++        let mut cold = temp.open()?;
++        let state = cold.readback(&request)?;
++        if phase == "completed" {
++            let CellHeadTrainingStatusV1::Completed {
++                completion: restored,
++                ..
++            } = &state
++            else {
++                return Err("missing original process result".into());
++            };
++            assert_eq!(
++                completion::encode(restored)?,
++                fs::read(temp.0.join("original-completion"))?
++            );
++            assert_eq!(
++                restored
++                    .artifact
++                    .as_ref()
++                    .ok_or("missing cold ordinary artifact")?
++                    .to_bytes()?,
++                fs::read(temp.0.join("original-artifact"))?
++            );
++        } else {
++            assert!(matches!(
++                state,
++                CellHeadTrainingStatusV1::AdmittedUnknown(_)
++            ));
++            let (numerical, mut authorization) = numerical(&temp, "candidate")?;
++            let mut fresh = numerical.learner()?;
++            assert!(matches!(
++                cold.admit(&mut fresh, &request, &mut authorization),
++                Err(E::AttemptAlreadyAdmitted)
++            ));
++            assert!(fresh.attempt_receipt().is_none());
++            assert_eq!(authorization.reads, (0, 0));
++        }
++        assert_eq!(cold.readback(&request)?, state);
++        assert_eq!(
++            crate::journal_lock::snapshot_bytes(&mut cold.store.file)?,
++            bytes_before
++        );
++    }
++    Ok(())
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training_material.rs b/codex-rs/hepta-neuron/src/cell_head_training_material.rs
+new file mode 100644
+index 0000000..2ed77b5
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_training_material.rs
+@@ -0,0 +1,160 @@
++//! Validate retained scalar observations without minting feature capabilities.
++
++use std::collections::BTreeSet;
++
++use codex_hepta_types::Digest32;
++
++use super::CellHeadTrainingErrorV1 as E;
++use super::CellHeadTrainingInputsV1;
++use crate::MAX_CELL_HEAD_Q24_V1;
++use crate::canonical_shared_encoder_feature_digest_v1;
++
++#[derive(Clone, Copy, Eq, PartialEq)]
++enum RowKind {
++    Training,
++    Retention,
++}
++
++type Hash = [u8; 32];
++type TrainingRow = (Hash, Hash, Hash, u64, Hash, Hash, Vec<i64>, Vec<i64>);
++type RetentionRow = (Hash, Hash, Hash, [u64; 2], Hash, Hash, Vec<i64>, Vec<i64>);
++type Plan = (u64, i64, u64, u64, u128, u64);
++type Material = (
++    String,
++    Hash,
++    Hash,
++    Hash,
++    Hash,
++    Hash,
++    Hash,
++    Plan,
++    Vec<TrainingRow>,
++    Vec<RetentionRow>,
++);
++
++pub(super) fn validate(i: &CellHeadTrainingInputsV1) -> Result<usize, E> {
++    let bytes = &i.dataset_observations;
++    if bytes.is_empty() || bytes.len() > 1_048_576 {
++        return Err(E::CapacityExceeded);
++    }
++    let material: Material = serde_json::from_slice(bytes).map_err(|_| E::JournalCorrupt)?;
++    if serde_json::to_vec(&material).map_err(|_| E::JournalCorrupt)? != *bytes {
++        return Err(E::JournalCorrupt);
++    }
++    let (
++        domain,
++        context,
++        parent,
++        scope,
++        frontier,
++        source_receipt,
++        credit,
++        plan,
++        training,
++        retention,
++    ) = material;
++    let r = &i.request;
++    let head = i.parent.head();
++    if domain != "hepta.cell.action-only-onehot.update-dataset.v1"
++        || context != r.base_bundle_digest.into_array()
++        || parent != i.binding.spec.artifact_digest.into_array()
++        || scope != r.scope.digest().into_array()
++        || frontier != r.source_frontier.into_array()
++        || credit != r.credit_profile_digest.into_array()
++        || source_receipt == [0; 32]
++        || !(1..=256).contains(&training.len())
++        || !(1..=256).contains(&retention.len())
++        || head.input_width() > 64
++    {
++        return Err(E::ContextMismatch);
++    }
++    let (ridge_bits, delta, payload_limit, products_limit, _retention_error, retention_delta) =
++        plan;
++    let ridge = f64::from_bits(ridge_bits);
++    if !ridge.is_finite()
++        || ridge <= 0.0
++        || ridge > 1e6
++        || !(0..=2 * MAX_CELL_HEAD_Q24_V1).contains(&delta)
++        || retention_delta > 2 * MAX_CELL_HEAD_Q24_V1 as u64
++    {
++        return Err(E::ContextMismatch);
++    }
++    let mut ids = BTreeSet::new();
++    let mut inputs = BTreeSet::new();
++    let mut row = |id: Hash,
++                   source: Hash,
++                   encoder: Hash,
++                   input: Hash,
++                   feature: Hash,
++                   values: &[i64],
++                   targets: &[i64],
++                   kind: RowKind|
++     -> Result<(), E> {
++        let new_input = inputs.insert(input);
++        if id == [0; 32]
++            || source == [0; 32]
++            || input == [0; 32]
++            || !ids.insert(id)
++            || (kind == RowKind::Retention && !new_input)
++            || encoder != head.encoder_digest().into_array()
++            || values.len() != head.input_width()
++            || values
++                .iter()
++                .any(|v| !(-MAX_CELL_HEAD_Q24_V1..=MAX_CELL_HEAD_Q24_V1).contains(v))
++            || Digest32::from_array(feature) != canonical_shared_encoder_feature_digest_v1(values)
++            || targets.len() != head.action_width()
++            || targets.iter().filter(|v| **v == 1 << 24).count() != 1
++            || targets.iter().any(|v| *v != 0 && *v != 1 << 24)
++        {
++            return Err(E::ContextMismatch);
++        }
++        Ok(())
++    };
++    for (id, source, encoder, generation, input, feature, values, targets) in &training {
++        if *generation != r.from_generation.get() {
++            return Err(E::ContextMismatch);
++        }
++        row(
++            *id,
++            *source,
++            *encoder,
++            *input,
++            *feature,
++            values,
++            targets,
++            RowKind::Training,
++        )?;
++    }
++    for (id, source, encoder, generations, input, feature, values, targets) in &retention {
++        if *generations != [r.from_generation.get(), r.candidate_generation.get()] {
++            return Err(E::ContextMismatch);
++        }
++        row(
++            *id,
++            *source,
++            *encoder,
++            *input,
++            *feature,
++            values,
++            targets,
++            RowKind::Retention,
++        )?;
++    }
++    let d = head.input_width() as u64;
++    let p = d + 1;
++    let k = head.action_width() as u64;
++    let payload = 8 * (2 * p * p + 2 * k * p + 4 * p);
++    let solver = training.len() as u64 * p * (p + k)
++        + k * p
++        + (p * p * p - p) / 6
++        + (p + k) * p * (2 * p - 1);
++    let steps = solver + 2 * retention.len() as u64 * (k + 2) * d;
++    if payload > payload_limit
++        || solver > products_limit
++        || steps > r.budget.maximum_steps
++        || 524_288 + payload > r.budget.maximum_working_bytes
++    {
++        return Err(E::CapacityExceeded);
++    }
++    Ok(retention.len())
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training_storage.rs b/codex-rs/hepta-neuron/src/cell_head_training_storage.rs
+new file mode 100644
+index 0000000..3524723
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_training_storage.rs
+@@ -0,0 +1,225 @@
++//! One original attempt, two bounded witnessed frames, exclusive file ownership.
++
++use std::fs::File;
++use std::io::Read;
++use std::io::Seek;
++use std::io::SeekFrom;
++use std::io::Write;
++
++use codex_hepta_types::Digest32;
++
++use super::CellHeadTrainingErrorV1 as E;
++use super::*;
++use crate::AnchorWitnessStore;
++use crate::JournalAnchor;
++use crate::journal_lock::LockedFile;
++
++const MAGIC: &[u8; 8] = b"HPTCTJ01";
++const HEADER_BYTES: usize = 40;
++const MAX_BYTES: usize = HEADER_BYTES + 2 * (codec::MAX_FRAME_BYTES + 36);
++
++pub(super) struct Store<W: AnchorWitnessStore> {
++    pub(super) owners: CellHeadTrainingOwnerBindingV1,
++    pub(super) status: CellHeadTrainingStatusV1,
++    pub(super) file: LockedFile,
++    pub(super) witness: W,
++    header: Vec<u8>,
++    head: Option<JournalAnchor>,
++    length: u64,
++    healthy: bool,
++}
++
++impl<W: AnchorWitnessStore> Store<W> {
++    pub(super) fn open(
++        file: File,
++        witness: W,
++        owners: CellHeadTrainingOwnerBindingV1,
++    ) -> Result<Self, E> {
++        let mut header = MAGIC.to_vec();
++        header.extend_from_slice(Digest32::of_bytes(&codec::owners_bytes(&owners)?).as_array());
++        let mut file = LockedFile::acquire(file).map_err(|_| E::OwnerUnavailable)?;
++        if file.metadata().map_err(|_| E::OwnerUnavailable)?.len() == 0 {
++            if witness
++                .current()
++                .map_err(|_| E::OwnerUnavailable)?
++                .is_some()
++            {
++                return Err(E::AcknowledgedHistoryMissing);
++            }
++            file.seek(SeekFrom::Start(0))
++                .map_err(|_| E::OwnerUnavailable)?;
++            file.write_all(&header).map_err(|_| E::CommitUncertain)?;
++            file.sync_all().map_err(|_| E::CommitUncertain)?;
++        }
++        let mut store = Self {
++            owners,
++            status: CellHeadTrainingStatusV1::Empty,
++            file,
++            witness,
++            header,
++            head: None,
++            length: 0,
++            healthy: false,
++        };
++        store.recover()?;
++        Ok(store)
++    }
++
++    pub(super) fn require_healthy(&mut self) -> Result<(), E> {
++        if !self.healthy {
++            return Err(E::CommitUncertain);
++        }
++        let current = match self.witness.current() {
++            Ok(current) => current,
++            Err(_) => {
++                self.healthy = false;
++                return Err(E::OwnerUnavailable);
++            }
++        };
++        if current != self.head {
++            self.healthy = false;
++            return Err(E::CommitUncertain);
++        }
++        Ok(())
++    }
++
++    /// Retain complete lost-ack frames and witness them; never regenerate a
++    /// learner or permit. Verify acknowledged history before trimming a tail.
++    pub(super) fn recover(&mut self) -> Result<(), E> {
++        self.healthy = false;
++        let expected = self.witness.current().map_err(|_| E::OwnerUnavailable)?;
++        let length = self.file.metadata().map_err(|_| E::OwnerUnavailable)?.len();
++        if !(HEADER_BYTES as u64..=MAX_BYTES as u64).contains(&length) {
++            return Err(E::JournalCorrupt);
++        }
++        self.file.rewind().map_err(|_| E::OwnerUnavailable)?;
++        let mut bytes = vec![0; length as usize];
++        self.file
++            .read_exact(&mut bytes)
++            .map_err(|_| E::OwnerUnavailable)?;
++        if bytes[..HEADER_BYTES] != self.header {
++            return Err(E::ContextMismatch);
++        }
++        let mut status = CellHeadTrainingStatusV1::Empty;
++        let mut head = None;
++        let mut witnessed = expected.is_none();
++        let mut offset = HEADER_BYTES;
++        while offset < bytes.len() {
++            if bytes.len() - offset < 4 {
++                break;
++            }
++            let size = u32::from_be_bytes(
++                bytes[offset..offset + 4]
++                    .try_into()
++                    .map_err(|_| E::JournalCorrupt)?,
++            ) as usize;
++            if !(1..=codec::MAX_FRAME_BYTES).contains(&size) {
++                return Err(E::JournalCorrupt);
++            }
++            let end = offset.checked_add(4 + size + 32).ok_or(E::JournalCorrupt)?;
++            if end > bytes.len() {
++                break;
++            }
++            let payload = &bytes[offset + 4..end - 32];
++            let anchor = self.next_anchor(head, payload)?;
++            if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {
++                return Err(E::JournalCorrupt);
++            }
++            status = match status {
++                CellHeadTrainingStatusV1::Empty => CellHeadTrainingStatusV1::AdmittedUnknown(
++                    Box::new(codec::decode_admission(payload, &self.owners)?),
++                ),
++                CellHeadTrainingStatusV1::AdmittedUnknown(admission) => {
++                    let completion = Box::new(super::completion::decode(payload, &admission)?);
++                    CellHeadTrainingStatusV1::Completed {
++                        admission,
++                        completion,
++                    }
++                }
++                CellHeadTrainingStatusV1::Completed { .. } => return Err(E::JournalCorrupt),
++            };
++            if expected == Some(anchor) {
++                witnessed = true;
++            }
++            head = Some(anchor);
++            offset = end;
++        }
++        if !witnessed {
++            return Err(E::AcknowledgedHistoryMissing);
++        }
++        if offset < bytes.len() {
++            self.file
++                .set_len(offset as u64)
++                .map_err(|_| E::CommitUncertain)?;
++        }
++        self.file.sync_all().map_err(|_| E::CommitUncertain)?;
++        if let Some(next) = head
++            && expected != Some(next)
++        {
++            self.witness
++                .compare_and_swap(expected, next)
++                .map_err(|_| E::CommitUncertain)?;
++        }
++        self.status = status;
++        self.head = head;
++        self.length = offset as u64;
++        self.healthy = true;
++        Ok(())
++    }
++
++    pub(super) fn persist(&mut self, payload: &[u8]) -> Result<(), E> {
++        self.require_healthy()?;
++        if payload.is_empty() || payload.len() > codec::MAX_FRAME_BYTES {
++            return Err(E::CapacityExceeded);
++        }
++        let next = self.next_anchor(self.head, payload)?;
++        if self.length + payload.len() as u64 + 36 > MAX_BYTES as u64 {
++            return Err(E::CapacityExceeded);
++        }
++        let mut frame = Vec::with_capacity(payload.len() + 36);
++        frame.extend_from_slice(&(payload.len() as u32).to_be_bytes());
++        frame.extend_from_slice(payload);
++        frame.extend_from_slice(next.checkpoint_digest.as_array());
++        self.healthy = false;
++        if self.file.metadata().map_err(|_| E::CommitUncertain)?.len() != self.length {
++            return Err(E::CommitUncertain);
++        }
++        self.file
++            .seek(SeekFrom::Start(self.length))
++            .map_err(|_| E::CommitUncertain)?;
++        self.file
++            .write_all(&frame)
++            .map_err(|_| E::CommitUncertain)?;
++        self.file.sync_all().map_err(|_| E::CommitUncertain)?;
++        self.witness
++            .compare_and_swap(self.head, next)
++            .map_err(|_| E::CommitUncertain)?;
++        self.head = Some(next);
++        self.length += frame.len() as u64;
++        self.healthy = true;
++        Ok(())
++    }
++
++    fn next_anchor(
++        &self,
++        previous: Option<JournalAnchor>,
++        payload: &[u8],
++    ) -> Result<JournalAnchor, E> {
++        let sequence = previous.map_or(1, |a| a.sequence + 1);
++        if sequence > 2 {
++            return Err(E::CapacityExceeded);
++        }
++        let prior =
++            previous.map_or_else(|| Digest32::of_bytes(&self.header), |a| a.checkpoint_digest);
++        Ok(JournalAnchor {
++            sequence,
++            checkpoint_digest: Digest32::of_parts(&[
++                b"hepta.cell-head-training.frame.v1",
++                prior.as_array(),
++                &sequence.to_be_bytes(),
++                &(payload.len() as u64).to_be_bytes(),
++                payload,
++            ]),
++        })
++    }
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training_test_support.rs b/codex-rs/hepta-neuron/src/cell_head_training_test_support.rs
+new file mode 100644
+index 0000000..e3d47fc
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_training_test_support.rs
+@@ -0,0 +1,514 @@
++use super::*;
++use crate::cell_test_support::d;
++use crate::cell_test_support::definition;
++use crate::cell_test_support::id;
++use crate::cell_test_support::input;
++use crate::cell_test_support::scope;
++use codex_hepta_types::Generation;
++use pretty_assertions::assert_eq;
++use serde::Deserialize;
++use serde::Serialize;
++use std::fs::File;
++use std::fs::OpenOptions;
++use std::fs::{self};
++use std::io::Write;
++use std::path::PathBuf;
++use std::sync::atomic::AtomicU64;
++use std::sync::atomic::Ordering;
++
++pub(super) type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
++pub(super) const Q: i64 = 1 << 24;
++static NEXT: AtomicU64 = AtomicU64::new(0);
++
++pub(super) struct Temp(pub(super) PathBuf);
++impl Temp {
++    pub(super) fn new() -> TestResult<Self> {
++        let root = std::env::temp_dir().join(format!(
++            "hepta-training-owner-{}-{}",
++            std::process::id(),
++            NEXT.fetch_add(1, Ordering::Relaxed)
++        ));
++        fs::create_dir(&root)?;
++        Ok(Self(root))
++    }
++    pub(super) fn file(&self, name: &str) -> TestResult<File> {
++        Ok(OpenOptions::new()
++            .read(true)
++            .write(true)
++            .create(true)
++            .truncate(false)
++            .open(self.0.join(name))?)
++    }
++    pub(super) fn write(&self, name: &str, bytes: &[u8]) -> TestResult {
++        let mut file = OpenOptions::new()
++            .write(true)
++            .create(true)
++            .truncate(true)
++            .open(self.0.join(name))?;
++        file.write_all(bytes)?;
++        file.sync_all()?;
++        #[cfg(unix)]
++        File::open(&self.0)?.sync_all()?;
++        Ok(())
++    }
++    pub(super) fn witness(&self) -> TestResult<FileAnchorWitnessStore> {
++        Ok(FileAnchorWitnessStore::open(
++            self.file("training-witness")?,
++            JournalScope {
++                scope_digest: Digest32::of_bytes(&codec::owners_bytes(&owners())?),
++                objective_digest: d("original-training-attempt-fixture"),
++            },
++            Generation::new(1)?,
++            2,
++        )?)
++    }
++    pub(super) fn open(&self) -> TestResult<CellHeadTrainingJournalV1<FileAnchorWitnessStore>> {
++        Ok(CellHeadTrainingJournalV1::open(
++            self.file("training")?,
++            self.witness()?,
++            owners(),
++        )?)
++    }
++    pub(super) fn change_policy(&self, source: bool, revision: u64) -> TestResult {
++        let mut policy: TestPolicy =
++            serde_json::from_slice(&fs::read(self.0.join("fixture-authority-policy"))?)?;
++        if source {
++            policy.source_revision = revision;
++        } else {
++            policy.update_revision = revision;
++        }
++        self.write("fixture-authority-policy", &serde_json::to_vec(&policy)?)
++    }
++}
++impl Drop for Temp {
++    fn drop(&mut self) {
++        let _ = fs::remove_dir_all(&self.0);
++    }
++}
++
++pub(super) fn owners() -> CellHeadTrainingOwnerBindingV1 {
++    CellHeadTrainingOwnerBindingV1 {
++        training_owner_id: id("original-training-owner"),
++        attempt_id: id("explicit-action-only-attempt"),
++        source_owner_id: id("fixture-source-use-owner"),
++        source_authorization_id: id("fixture-source-authorization"),
++        update_owner_id: id("fixture-model-update-owner"),
++        update_authorization_id: id("fixture-update-authorization"),
++    }
++}
++
++type QueryWire = (u64, [u8; 32], [u8; 32]);
++type Source = CellOwnerJournalV1<FileAnchorWitnessStore>;
++fn original_history(
++    temp: &Temp,
++) -> TestResult<(
++    Source,
++    Vec<CellHistoricalCheckpointQueryV1>,
++    CellWitnessedHistoryV1,
++)> {
++    let witness = FileAnchorWitnessStore::open(
++        temp.file("source-witness")?,
++        JournalScope {
++            scope_digest: d("original-source-fixture"),
++            objective_digest: d("source-qualification"),
++        },
++        Generation::new(1)?,
++        64,
++    )?;
++    let mut source = CellOwnerJournalV1::open(
++        temp.file("source-state")?,
++        witness,
++        vec![CellJournalPartitionV1 {
++            scope: scope("training-source"),
++            definition: definition(),
++            source_frontier: d("frontier"),
++            writer_epoch: 1,
++        }],
++        64,
++    )?;
++    if !temp.0.join("source-queries").exists() {
++        let mut queries: Vec<QueryWire> = Vec::new();
++        let mut model = crate::cell_test_support::Model {
++            calls: 0,
++            latency: 20,
++        };
++        for index in 0..6 {
++            let mut input = input("training-source");
++            input.operation_id = id(&format!("source-operation-{index}"));
++            input.monotonic_micros = 10 + index * 10;
++            input.deadline_micros = input.monotonic_micros + 100;
++            let now = input.monotonic_micros;
++            let prepared = prepare_cell_step(
++                &definition(),
++                &source,
++                &crate::cell_test_support::Encoder,
++                input,
++                now,
++            )?;
++            let inferred = infer_cell(prepared, &mut source, &mut model, now + 1)?;
++            let proposal = decide_cell(inferred, now + 2)?;
++            let receipt = commit_cell_step(&mut source, proposal, now + 3)?;
++            let witnessed = source.witnessed_checkpoint(
++                &receipt.scope,
++                &receipt.operation_id,
++                receipt.semantic_request_digest,
++            )?;
++            queries.push((
++                witnessed.shared_frame_anchor.sequence,
++                witnessed.shared_frame_anchor.checkpoint_digest.into_array(),
++                receipt.semantic_request_digest.into_array(),
++            ));
++        }
++        assert_eq!(model.calls, 6);
++        temp.write("source-queries", &serde_json::to_vec(&queries)?)?;
++    }
++    let wire: Vec<QueryWire> = serde_json::from_slice(&fs::read(temp.0.join("source-queries"))?)?;
++    let queries = wire
++        .into_iter()
++        .enumerate()
++        .map(
++            |(index, (sequence, digest, semantic))| CellHistoricalCheckpointQueryV1 {
++                commit_frame_anchor: JournalAnchor {
++                    sequence,
++                    checkpoint_digest: Digest32::from_array(digest),
++                },
++                scope: scope("training-source"),
++                operation_id: id(&format!("source-operation-{index}")),
++                semantic_request_digest: Digest32::from_array(semantic),
++            },
++        )
++        .collect::<Vec<_>>();
++    let history = source.witnessed_history(&queries)?;
++    Ok((source, queries, history))
++}
++
++fn history_digest(history: &CellWitnessedHistoryV1) -> Digest32 {
++    let mut result = Digest32::of_parts(&[
++        b"controlled-original-source-history",
++        history.journal_header_digest.as_array(),
++        history.observed_current_head.checkpoint_digest.as_array(),
++    ]);
++    for row in &history.checkpoints {
++        result = Digest32::of_parts(&[
++            result.as_array(),
++            row.commit_frame_anchor.checkpoint_digest.as_array(),
++            row.receipt.checkpoint_after.as_array(),
++            row.receipt.semantic_request_digest.as_array(),
++        ]);
++    }
++    result
++}
++
++pub(super) struct Numerical {
++    pub(super) parent: CellHeadArtifactV1,
++    binding: CellActionHeadBindingV1,
++    supervision: CellActionHeadTrainingSpecV1,
++    pub(super) data: CellHeadUpdateDatasetV1,
++    pub(super) plan: CellHeadUpdatePlanV1,
++}
++impl Numerical {
++    pub(super) fn learner(&self) -> TestResult<CellHeadUpdateLearnerV1<'_>> {
++        Ok(CellHeadUpdateLearnerV1::new_for_action_only(
++            &self.binding,
++            &self.supervision,
++            &self.parent,
++            &self.data,
++            &self.plan,
++        )?)
++    }
++    pub(super) fn request(
++        &self,
++        learner: &CellHeadUpdateLearnerV1<'_>,
++    ) -> TestResult<CellUpdateRequestV1> {
++        let mut bytes = b"hepta.cell.trainable-mask.v1".to_vec();
++        for p in learner.trainable_parameters() {
++            bytes.extend_from_slice(&(p.as_str().len() as u32).to_be_bytes());
++            bytes.extend_from_slice(p.as_str().as_bytes());
++        }
++        Ok(CellUpdateRequestV1 {
++            proposal_id: owners().attempt_id,
++            scope: self.data.scope.clone(),
++            base_bundle_digest: learner.proposal_base_digest(),
++            source_frontier: self.data.source_frontier,
++            dataset_digest: learner.dataset_digest(),
++            dataset_bytes: learner.dataset_bytes(),
++            credit_profile_digest: self.data.credit_profile_digest,
++            trainable_mask_digest: Digest32::of_bytes(&bytes),
++            trainable_parameters: learner.trainable_parameters().to_vec(),
++            from_generation: self.parent.head().generation(),
++            candidate_generation: self.parent.head().generation().next()?,
++            budget: CellUpdateBudgetV1 {
++                maximum_dataset_bytes: learner.dataset_bytes(),
++                maximum_steps: learner.steps_bound(),
++                maximum_elapsed_micros: 5_000_000,
++                maximum_working_bytes: learner.working_bytes_bound(),
++            },
++        })
++    }
++}
++
++/// Trusted dependency-injected fixture administration, deliberately not a
++/// production Memory permission adapter. Policy is held by this original owner;
++/// no journal caller can submit a permission boolean or unsigned receipt.
++#[derive(Serialize, Deserialize)]
++struct TestPolicy {
++    complete_use: [u8; 32],
++    history: [u8; 32],
++    source_revision: u64,
++    update_revision: u64,
++}
++pub(super) struct FixtureAuthority {
++    root: PathBuf,
++    source: Source,
++    queries: Vec<CellHistoricalCheckpointQueryV1>,
++    pub(super) reads: (u32, u32),
++}
++impl FixtureAuthority {
++    fn observe(
++        &mut self,
++        usage: &CellHeadTrainingUseV1<'_>,
++        source: bool,
++    ) -> Result<CellHeadTrainingAuthorizationReadbackV1, E> {
++        if source {
++            self.reads.0 += 1;
++        } else {
++            self.reads.1 += 1;
++        }
++        let bytes = fs::read(self.root.join("fixture-authority-policy"))
++            .map_err(|_| E::AuthorizationUnavailable)?;
++        let policy: TestPolicy =
++            serde_json::from_slice(&bytes).map_err(|_| E::AuthorizationUnavailable)?;
++        let revision = if source {
++            policy.source_revision
++        } else {
++            policy.update_revision
++        };
++        if revision == 0 {
++            return Err(if source {
++                E::SourceUseDenied
++            } else {
++                E::ModelUpdateDenied
++            });
++        }
++        if policy.complete_use != usage.digest().into_array() {
++            return Err(E::AuthorizationChanged);
++        }
++        if source {
++            let history = self.source.witnessed_history(&self.queries)?;
++            let current = self
++                .source
++                .snapshot(&usage.inputs().supervision.source_scope)?;
++            if policy.history != history_digest(&history).into_array()
++                || current.source_frontier != usage.inputs().request.source_frontier
++            {
++                return Err(E::AuthorizationChanged);
++            }
++        }
++        let b = usage.owners();
++        Ok(CellHeadTrainingAuthorizationReadbackV1 {
++            owner_id: if source {
++                b.source_owner_id.clone()
++            } else {
++                b.update_owner_id.clone()
++            },
++            authorization_id: if source {
++                b.source_authorization_id.clone()
++            } else {
++                b.update_authorization_id.clone()
++            },
++            revision,
++            current_frontier: if source {
++                usage.inputs().request.source_frontier
++            } else {
++                d("fixture-current-update-frontier")
++            },
++            authorization_digest: Digest32::of_bytes(&bytes),
++            use_digest: usage.digest(),
++        })
++    }
++}
++impl CellHeadTrainingAuthorizationOwnerV1 for FixtureAuthority {
++    fn read_source_use(
++        &mut self,
++        usage: &CellHeadTrainingUseV1<'_>,
++    ) -> Result<CellHeadTrainingAuthorizationReadbackV1, E> {
++        self.observe(usage, true)
++    }
++    fn read_model_update(
++        &mut self,
++        usage: &CellHeadTrainingUseV1<'_>,
++    ) -> Result<CellHeadTrainingAuthorizationReadbackV1, E> {
++        self.observe(usage, false)
++    }
++}
++
++pub(super) fn numerical(temp: &Temp, mode: &str) -> TestResult<(Numerical, FixtureAuthority)> {
++    let (source, queries, history) = original_history(temp)?;
++    let generation = Generation::new(1)?;
++    let profile = definition().semantic_digest()?;
++    let driver = CellActivationIdentityEncoderV1::new(profile, generation, 5)?;
++    let encoder_digest = driver.encoder_digest();
++    let mut encoder = driver.into_owner()?;
++    let mut next_encoder =
++        CellActivationIdentityEncoderV1::new(profile, generation.next()?, 5)?.into_owner()?;
++    let cell = id("independent-training-head");
++    let weights = vec![0; 25];
++    let candidate_ids = vec![id("a"), id("b"), id("abstain")];
++    let mut bias = vec![0, 0, 0, Q / 7, Q / 2];
++    if mode == "no-update" {
++        let original_action = &history.checkpoints[0].receipt.selected_candidate;
++        assert!(
++            history
++                .checkpoints
++                .iter()
++                .all(|row| &row.receipt.selected_candidate == original_action)
++        );
++        let label = candidate_ids
++            .iter()
++            .position(|id| id == original_action)
++            .ok_or("unbound original action")?;
++        bias[label] = Q;
++    }
++    let digest =
++        canonical_cell_head_digest_v1(&cell, generation, encoder_digest, 5, 3, &weights, &bias, Q);
++    let parent = CellHeadArtifactV1::from_head(CellHeadV1::new(
++        cell.clone(),
++        generation,
++        encoder_digest,
++        digest,
++        5,
++        3,
++        weights,
++        bias,
++        Q,
++    )?);
++    let bytes = parent.to_bytes()?;
++    let port = FrozenCellActionHeadV1::from_activation_identity_bytes(
++        &bytes,
++        CellActionHeadSpecV1 {
++            artifact_digest: Digest32::of_bytes(&bytes),
++            source_profile_digest: profile,
++            source_input_width: 5,
++            candidate_ids,
++        },
++    )?;
++    let binding = port.binding().clone();
++    let mut head_scope = scope("training-source");
++    head_scope.cell_id = cell.clone();
++    let supervision = CellActionHeadTrainingSpecV1 {
++        source_scope: scope("training-source"),
++        route_policy_digest: d("controlled-source-route"),
++        action_semantics_digest: d("original-ordered-a-b-abstain"),
++        target_recipe_digest: d("original-witnessed-action-onehot-no-value"),
++    };
++    let mut training = Vec::new();
++    let mut retention = Vec::new();
++    for (index, row) in history.checkpoints.iter().enumerate() {
++        let values = row
++            .activation_q24()
++            .ok_or("missing original activation")?
++            .to_vec();
++        let mut request = SharedEncoderRequestV1 {
++            request_id: id(&format!("original-source-feature-{index}")),
++            generation,
++            encoder_digest,
++            input_digest: canonical_shared_encoder_input_digest_v1(&values),
++            input_features_q24: values,
++        };
++        let features = encoder.encode_for_cells(&request, std::slice::from_ref(&cell))?;
++        let mut targets = vec![0; 3];
++        let label = binding
++            .spec
++            .candidate_ids
++            .iter()
++            .position(|id| *id == row.receipt.selected_candidate)
++            .ok_or("unbound original action")?;
++        targets[label] = Q;
++        let row_id = row.commit_frame_anchor.checkpoint_digest;
++        let source_digest = row.receipt.checkpoint_after;
++        if index < 4 {
++            training.push(CellHeadFitSampleV1 {
++                row_id,
++                source_digest,
++                features,
++                targets_q24: targets,
++            });
++        } else {
++            request.generation = generation.next()?;
++            let candidate_features =
++                next_encoder.encode_for_cells(&request, std::slice::from_ref(&cell))?;
++            retention.push(CellHeadRetentionSampleV1 {
++                row_id,
++                source_digest,
++                parent_features: features,
++                candidate_features,
++                targets_q24: targets,
++            });
++        }
++    }
++    let data = CellHeadUpdateDatasetV1 {
++        scope: head_scope,
++        source_frontier: d("frontier"),
++        source_receipt_digest: history_digest(&history),
++        credit_profile_digest: d("action-only-fixture-no-reward"),
++        training,
++        retention,
++    };
++    let plan = CellHeadUpdatePlanV1 {
++        ridge: CellHeadRidgePlanV1 {
++            ridge: 4.0,
++            maximum_parameter_delta_q24: if matches!(mode, "no-update" | "fitter-refusal") {
++                0
++            } else {
++                8 * Q
++            },
++            maximum_solver_payload_bytes: 1_048_576,
++            maximum_solver_multiply_adds: 100_000_000,
++        },
++        maximum_retention_error_increase_q48: 0,
++        maximum_retention_output_delta_q24: if mode == "retention-refusal" {
++            0
++        } else {
++            8 * Q as u64
++        },
++    };
++    let numerical = Numerical {
++        parent,
++        binding,
++        supervision,
++        data,
++        plan,
++    };
++    let learner = numerical.learner()?;
++    let request = numerical.request(&learner)?;
++    let (parent, observations, binding, supervision) = learner.training_admission_material()?;
++    let inputs = CellHeadTrainingInputsV1 {
++        request,
++        parent: parent.clone(),
++        binding: binding.clone(),
++        supervision: supervision.clone(),
++        dataset_observations: observations.to_vec(),
++    };
++    let digest = codec::use_digest(&owners(), &inputs)?;
++    if !temp.0.join("fixture-authority-policy").exists() {
++        temp.write(
++            "fixture-authority-policy",
++            &serde_json::to_vec(&TestPolicy {
++                complete_use: digest.into_array(),
++                history: history_digest(&history).into_array(),
++                source_revision: 1,
++                update_revision: 1,
++            })?,
++        )?;
++    }
++    drop(learner);
++    Ok((
++        numerical,
++        FixtureAuthority {
++            root: temp.0.clone(),
++            source,
++            queries,
++            reads: (0, 0),
++        },
++    ))
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training_tests.rs b/codex-rs/hepta-neuron/src/cell_head_training_tests.rs
+new file mode 100644
+index 0000000..58c9e80
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_training_tests.rs
+@@ -0,0 +1,362 @@
++use super::*;
++use crate::*;
++use pretty_assertions::assert_eq;
++use std::fs;
++
++#[path = "cell_head_training_test_support.rs"]
++mod support;
++use support::*;
++#[path = "cell_head_training_crash_tests.rs"]
++mod crash;
++
++#[test]
++fn durable_original_fit_cold_loads_exact_receipt_rows_and_ordinary_artifact() -> TestResult {
++    let temp = Temp::new()?;
++    let (numerical, mut authorization) = numerical(&temp, "candidate")?;
++    let original_parent = numerical.parent.to_bytes()?;
++    let mut learner = numerical.learner()?;
++    let request = numerical.request(&learner)?;
++    let mut journal = temp.open()?;
++    let completion = journal
++        .admit(&mut learner, &request, &mut authorization)?
++        .run()?;
++    assert_eq!(authorization.reads, (2, 2));
++    assert_eq!(learner.attempt_receipt(), Some(&completion.attempt));
++    let CellUpdateOutcomeV1::Candidate(candidate) = completion
++        .attempt
++        .result
++        .as_ref()
++        .map_err(|_| "expected actual candidate")?
++    else {
++        return Err("expected fitted candidate".into());
++    };
++    let artifact = completion
++        .artifact
++        .as_ref()
++        .ok_or("missing ordinary artifact")?;
++    let bytes = artifact.to_bytes()?;
++    assert_eq!(
++        candidate.candidate_artifact_digest,
++        Digest32::of_bytes(&bytes)
++    );
++    assert_eq!(candidate.authority, AuthorityPosture::DENY_ALL);
++    let expected = journal.readback(&request)?;
++    assert!(
++        matches!(&expected, CellHeadTrainingStatusV1::Completed { admission, .. } if admission.inputs.dataset_observations == learner.training_admission_material().unwrap().1)
++    );
++    assert_eq!(numerical.parent.to_bytes()?, original_parent);
++    drop(journal);
++    let mut reopened = temp.open()?;
++    assert_eq!(reopened.readback(&request)?, expected);
++    let CellHeadTrainingStatusV1::Completed {
++        admission,
++        completion: restored,
++    } = reopened.readback(&request)?
++    else {
++        return Err("missing completion".into());
++    };
++    assert_eq!(*restored, completion);
++    let loaded = restored.artifact.ok_or("lost cold artifact")?;
++    assert_eq!(loaded.to_bytes()?, bytes);
++    let mut spec = admission.inputs.binding.spec;
++    spec.artifact_digest = candidate.candidate_artifact_digest;
++    let mut cold = FrozenCellActionHeadV1::from_activation_identity_bytes(&bytes, spec)?;
++    let row = &numerical.data.retention[0];
++    let input = row.candidate_features.feature_vector_q24().to_vec();
++    let output = cold
++        .execute(&CellActionHeadRequestV1 {
++            request_id: crate::cell_test_support::id("cold-original-trained-head"),
++            binding_digest: cold.binding().binding_digest,
++            source_cell_id: admission.inputs.supervision.source_scope.cell_id,
++            source_evidence_digest: row.source_digest,
++            source_profile_digest: cold.binding().spec.source_profile_digest,
++            input_digest: canonical_shared_encoder_input_digest_v1(&input),
++            input_q24: input,
++        })
++        .outcome?;
++    assert_eq!(output, artifact.head().evaluate(&row.candidate_features)?);
++    let mut fresh = numerical.learner()?;
++    assert!(matches!(
++        reopened.admit(&mut fresh, &request, &mut authorization),
++        Err(E::AttemptAlreadyAdmitted)
++    ));
++    assert!(fresh.attempt_receipt().is_none());
++    assert_eq!(authorization.reads, (2, 2));
++    let mut changed = request.clone();
++    changed.budget.maximum_steps += 1;
++    assert_eq!(reopened.readback(&changed), Err(E::ContextMismatch));
++    assert_eq!(reopened.readback(&request)?, expected);
++    Ok(())
++}
++
++#[test]
++fn no_update_and_real_retention_failure_are_durable_original_outcomes() -> TestResult {
++    for mode in ["no-update", "fitter-refusal", "retention-refusal"] {
++        let temp = Temp::new()?;
++        let (numerical, mut authorization) = numerical(&temp, mode)?;
++        let mut learner = numerical.learner()?;
++        let request = numerical.request(&learner)?;
++        let mut journal = temp.open()?;
++        let completion = journal
++            .admit(&mut learner, &request, &mut authorization)?
++            .run()?;
++        assert_eq!(
++            completion.attempt.result,
++            if mode == "no-update" {
++                Ok(CellUpdateOutcomeV1::NoUpdate)
++            } else {
++                Err(CellExecutionError::InvalidInput)
++            }
++        );
++        assert!(completion.artifact.is_none());
++        assert!(completion.attempt.fit_attempted);
++        assert_eq!(
++            completion.attempt.parent_retention_evaluations_attempted,
++            match mode {
++                "no-update" => 2,
++                "fitter-refusal" => 0,
++                _ => 1,
++            }
++        );
++        let expected = journal.readback(&request)?;
++        drop(journal);
++        assert_eq!(temp.open()?.readback(&request)?, expected);
++    }
++    Ok(())
++}
++
++#[test]
++fn source_permission_and_model_update_permission_are_independently_required() -> TestResult {
++    for source in [true, false] {
++        let temp = Temp::new()?;
++        let (numerical, mut authorization) = numerical(&temp, "candidate")?;
++        temp.change_policy(source, 0)?;
++        let mut learner = numerical.learner()?;
++        let request = numerical.request(&learner)?;
++        let mut journal = temp.open()?;
++        let before = crate::journal_lock::snapshot_bytes(&mut journal.store.file)?;
++        let expected = if source {
++            E::SourceUseDenied
++        } else {
++            E::ModelUpdateDenied
++        };
++        assert!(
++            matches!(journal.admit(&mut learner, &request, &mut authorization), Err(error) if error == expected)
++        );
++        assert!(learner.attempt_receipt().is_none());
++        assert_eq!(journal.readback(&request)?, CellHeadTrainingStatusV1::Empty);
++        assert_eq!(
++            crate::journal_lock::snapshot_bytes(&mut journal.store.file)?,
++            before
++        );
++        assert_eq!(authorization.reads, if source { (1, 0) } else { (1, 1) });
++    }
++    Ok(())
++}
++
++#[test]
++fn changed_or_withdrawn_permission_consumes_live_permit_without_fitting() -> TestResult {
++    for (source, revision) in [(true, 0), (false, 0), (true, 2), (false, 2)] {
++        let temp = Temp::new()?;
++        let (numerical, mut authorization) = numerical(&temp, "candidate")?;
++        let mut learner = numerical.learner()?;
++        let request = numerical.request(&learner)?;
++        let mut journal = temp.open()?;
++        let permit = journal.admit(&mut learner, &request, &mut authorization)?;
++        // An independent fixture administrator changes its own durable policy;
++        // this is not a caller-supplied allow/deny flag passed to the journal.
++        temp.change_policy(source, revision)?;
++        let expected = if revision != 0 {
++            E::AuthorizationChanged
++        } else if source {
++            E::SourceUseDenied
++        } else {
++            E::ModelUpdateDenied
++        };
++        assert_eq!(permit.run(), Err(expected));
++        assert!(learner.attempt_receipt().is_none());
++        let original = journal.readback(&request)?;
++        assert!(matches!(
++            original,
++            CellHeadTrainingStatusV1::AdmittedUnknown(_)
++        ));
++        drop(journal);
++        let mut cold = temp.open()?;
++        assert_eq!(cold.readback(&request)?, original);
++        assert!(matches!(
++            cold.admit(&mut learner, &request, &mut authorization),
++            Err(E::AttemptAlreadyAdmitted)
++        ));
++    }
++    Ok(())
++}
++
++#[test]
++fn request_budget_conflicts_are_rejected_before_original_owner_reads() -> TestResult {
++    let temp = Temp::new()?;
++    let (numerical, mut authorization) = numerical(&temp, "candidate")?;
++    let mut learner = numerical.learner()?;
++    let request = numerical.request(&learner)?;
++    let mut bad = request.clone();
++    bad.budget.maximum_steps -= 1;
++    let mut journal = temp.open()?;
++    assert!(matches!(
++        journal.admit(&mut learner, &bad, &mut authorization),
++        Err(E::Learner(CellExecutionError::InvalidInput))
++    ));
++    assert_eq!(authorization.reads, (0, 0));
++    assert!(learner.attempt_receipt().is_none());
++    assert_eq!(journal.readback(&request)?, CellHeadTrainingStatusV1::Empty);
++    let permit = journal.admit(&mut learner, &request, &mut authorization)?;
++    drop(permit);
++    assert!(temp.open().is_err());
++    assert!(learner.attempt_receipt().is_none());
++    Ok(())
++}
++
++#[test]
++fn misbound_original_owner_readback_cannot_admit_rows_or_enter_fit() -> TestResult {
++    struct Misbound(FixtureAuthority, usize);
++    impl CellHeadTrainingAuthorizationOwnerV1 for Misbound {
++        fn read_source_use(
++            &mut self,
++            usage: &CellHeadTrainingUseV1<'_>,
++        ) -> Result<CellHeadTrainingAuthorizationReadbackV1, E> {
++            let mut observed = self.0.read_source_use(usage)?;
++            match self.1 {
++                0 => observed.owner_id = crate::cell_test_support::id("other-owner"),
++                1 => observed.authorization_id = crate::cell_test_support::id("other-permission"),
++                2 => observed.current_frontier = crate::cell_test_support::d("other-frontier"),
++                3 => observed.use_digest = crate::cell_test_support::d("other-request-and-rows"),
++                _ => observed.revision = 0,
++            }
++            Ok(observed)
++        }
++        fn read_model_update(
++            &mut self,
++            usage: &CellHeadTrainingUseV1<'_>,
++        ) -> Result<CellHeadTrainingAuthorizationReadbackV1, E> {
++            self.0.read_model_update(usage)
++        }
++    }
++    for field in 0..5 {
++        let temp = Temp::new()?;
++        let (numerical, authority) = numerical(&temp, "candidate")?;
++        let mut authority = Misbound(authority, field);
++        let mut learner = numerical.learner()?;
++        let request = numerical.request(&learner)?;
++        let mut journal = temp.open()?;
++        assert!(matches!(
++            journal.admit(&mut learner, &request, &mut authority),
++            Err(E::AuthorizationChanged)
++        ));
++        assert!(learner.attempt_receipt().is_none());
++        assert_eq!(journal.readback(&request)?, CellHeadTrainingStatusV1::Empty);
++        assert_eq!(authority.0.reads, (1, 0));
++    }
++    Ok(())
++}
++
++struct LostAck {
++    inner: FileAnchorWitnessStore,
++    sequence: u64,
++    fired: bool,
++}
++impl AnchorWitnessStore for LostAck {
++    fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError> {
++        self.inner.current()
++    }
++    fn compare_and_swap(
++        &mut self,
++        expected: Option<JournalAnchor>,
++        next: JournalAnchor,
++    ) -> Result<(), WitnessStoreError> {
++        self.inner.compare_and_swap(expected, next)?;
++        if next.sequence == self.sequence && !self.fired {
++            self.fired = true;
++            return Err(WitnessStoreError::Indeterminate);
++        }
++        Ok(())
++    }
++}
++
++#[test]
++fn lost_ack_reads_original_admission_or_result_without_reissuing_a_permit() -> TestResult {
++    for sequence in [1, 2] {
++        let temp = Temp::new()?;
++        let (numerical, mut authorization) = numerical(&temp, "candidate")?;
++        let mut learner = numerical.learner()?;
++        let request = numerical.request(&learner)?;
++        let witness = LostAck {
++            inner: temp.witness()?,
++            sequence,
++            fired: false,
++        };
++        let mut journal =
++            CellHeadTrainingJournalV1::open(temp.file("training")?, witness, owners())?;
++        let result = match journal.admit(&mut learner, &request, &mut authorization) {
++            Ok(permit) => permit.run().map(|_| ()),
++            Err(error) => Err(error),
++        };
++        assert_eq!(result, Err(E::CommitUncertain));
++        assert_eq!(journal.readback(&request), Err(E::CommitUncertain));
++        let original = learner.attempt_receipt().cloned();
++        journal.recover()?;
++        let expected = journal.readback(&request)?;
++        match &expected {
++            CellHeadTrainingStatusV1::AdmittedUnknown(_) => {
++                assert_eq!(sequence, 1);
++                assert!(original.is_none());
++            }
++            CellHeadTrainingStatusV1::Completed { completion, .. } => {
++                assert_eq!(sequence, 2);
++                assert_eq!(Some(&completion.attempt), original.as_ref());
++            }
++            _ => return Err("lost original admission".into()),
++        }
++        drop(journal);
++        assert_eq!(temp.open()?.readback(&request)?, expected);
++        assert_eq!(learner.attempt_receipt(), original.as_ref());
++        assert_eq!(
++            authorization.reads,
++            if sequence == 1 { (1, 1) } else { (2, 2) }
++        );
++    }
++    Ok(())
++}
++
++#[test]
++fn acknowledged_completion_cannot_be_rolled_back_or_hidden_by_a_partial_tail() -> TestResult {
++    let temp = Temp::new()?;
++    let (numerical, mut authorization) = numerical(&temp, "candidate")?;
++    let mut learner = numerical.learner()?;
++    let request = numerical.request(&learner)?;
++    let mut journal = temp.open()?;
++    let permit = journal.admit(&mut learner, &request, &mut authorization)?;
++    let completion = permit.run()?;
++    let complete_bytes = crate::journal_lock::snapshot_bytes(&mut journal.store.file)?;
++    let first_size = u32::from_be_bytes(complete_bytes[40..44].try_into()?) as usize;
++    let first_end = 40 + 4 + first_size + 32;
++    drop(journal);
++    let mut tail = complete_bytes.clone();
++    tail.extend_from_slice(&[0, 0]);
++    temp.write("training", &tail)?;
++    let mut recovered = temp.open()?;
++    assert!(
++        matches!(recovered.readback(&request)?, CellHeadTrainingStatusV1::Completed { completion: c, .. } if *c == completion)
++    );
++    assert_eq!(
++        crate::journal_lock::snapshot_bytes(&mut recovered.store.file)?,
++        complete_bytes
++    );
++    drop(recovered);
++    let mut rolled_back = complete_bytes[..first_end].to_vec();
++    rolled_back.extend_from_slice(&[0, 0]);
++    temp.write("training", &rolled_back)?;
++    assert!(matches!(
++        CellHeadTrainingJournalV1::open(temp.file("training")?, temp.witness()?, owners()),
++        Err(E::AcknowledgedHistoryMissing)
++    ));
++    assert_eq!(fs::read(temp.0.join("training"))?, rolled_back);
++    Ok(())
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training_types.rs b/codex-rs/hepta-neuron/src/cell_head_training_types.rs
+new file mode 100644
+index 0000000..2b0faa4
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_training_types.rs
+@@ -0,0 +1,162 @@
++//! Observations at the durable training owner boundary, never use capabilities.
++
++use std::error::Error;
++use std::fmt;
++
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use crate::CellActionHeadBindingV1;
++use crate::CellActionHeadTrainingSpecV1;
++use crate::CellExecutionError;
++use crate::CellHeadArtifactV1;
++use crate::CellHeadUpdateAttemptReceiptV1;
++use crate::CellUpdateRequestV1;
++
++/// The host pins the original attempt and two independent authorization owners.
++/// Possession of these names or their matching hashes grants no permission.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadTrainingOwnerBindingV1 {
++    pub training_owner_id: StableId,
++    pub attempt_id: StableId,
++    pub source_owner_id: StableId,
++    pub source_authorization_id: StableId,
++    pub update_owner_id: StableId,
++    pub update_authorization_id: StableId,
++}
++
++/// Actual learner inputs retained as data. Observation bytes contain row values
++/// and targets, not serialized SharedFeatureBatch capabilities. There is no API
++/// that reconstructs a learner or a private batch from this record.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadTrainingInputsV1 {
++    pub request: CellUpdateRequestV1,
++    pub parent: CellHeadArtifactV1,
++    pub binding: CellActionHeadBindingV1,
++    pub supervision: CellActionHeadTrainingSpecV1,
++    pub dataset_observations: Vec<u8>,
++}
++
++/// A direct observation returned by the authenticated original owner's adapter.
++/// Public copies are not signed evidence and cannot be submitted as permissions.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadTrainingAuthorizationReadbackV1 {
++    pub owner_id: StableId,
++    pub authorization_id: StableId,
++    pub revision: u64,
++    /// This conservative profile requires source-use current_frontier to equal
++    /// the request's frozen source_frontier, and all observations to stay exactly
++    /// equal until run. A harmless append or policy revision that changes this
++    /// observation also refuses the original permit. Frozen cuts and evolving
++    /// current policy are not made interchangeable; a more permissive profile
++    /// needs an explicit authenticated proof of continued use at the frozen cut.
++    pub current_frontier: Digest32,
++    pub authorization_digest: Digest32,
++    pub use_digest: Digest32,
++}
++
++/// Borrowed complete input, constructed only by the durable attempt owner.
++/// Implementations must inspect the actual rows and their admitted target law;
++/// equality with a caller-claimed digest alone does not authorize their use.
++pub struct CellHeadTrainingUseV1<'a> {
++    pub(crate) owners: &'a CellHeadTrainingOwnerBindingV1,
++    pub(crate) inputs: &'a CellHeadTrainingInputsV1,
++    pub(crate) digest: Digest32,
++}
++
++impl CellHeadTrainingUseV1<'_> {
++    pub fn owners(&self) -> &CellHeadTrainingOwnerBindingV1 {
++        self.owners
++    }
++    pub fn inputs(&self) -> &CellHeadTrainingInputsV1 {
++        self.inputs
++    }
++    pub fn digest(&self) -> Digest32 {
++        self.digest
++    }
++}
++
++/// Host-owned live adapters, not a verifier for caller-supplied receipts.
++///
++/// Source Replay permission and permission to update this exact model are
++/// distinct. Each method must read its authenticated original owner's current
++/// scope, revision, revocation and expiry state and refuse unavailable/withdrawn
++/// authority. The complete rows, source interpretation, parent, target law and
++/// budget must be allowed. A source-only Memory grant cannot authorize an update.
++///
++/// No production adapter is supplied here. Hosts must not replace either method
++/// with a raw caller boolean, unsigned stored receipt or fixture policy. A
++/// successful observation authorizes only this start; later artifact use still
++/// needs current withdrawal/adoption checks owned by the host.
++/// Sequential reads across owners are not an atomic revocation transaction: a
++/// grant may change after the read. A fit that started still has an original
++/// attempt fact to retain, even when subsequent artifact use is withdrawn.
++pub trait CellHeadTrainingAuthorizationOwnerV1 {
++    fn read_source_use(
++        &mut self,
++        usage: &CellHeadTrainingUseV1<'_>,
++    ) -> Result<CellHeadTrainingAuthorizationReadbackV1, CellHeadTrainingErrorV1>;
++
++    fn read_model_update(
++        &mut self,
++        usage: &CellHeadTrainingUseV1<'_>,
++    ) -> Result<CellHeadTrainingAuthorizationReadbackV1, CellHeadTrainingErrorV1>;
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadTrainingAdmissionV1 {
++    pub inputs: CellHeadTrainingInputsV1,
++    pub use_digest: Digest32,
++    pub source_use: CellHeadTrainingAuthorizationReadbackV1,
++    pub model_update: CellHeadTrainingAuthorizationReadbackV1,
++}
++
++/// Exact original attempt and canonical artifact readback, including errors and
++/// NoUpdate. It grants no activation, publication, reward or fresh use authority.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadTrainingCompletionV1 {
++    pub attempt: CellHeadUpdateAttemptReceiptV1,
++    pub artifact: Option<CellHeadArtifactV1>,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum CellHeadTrainingStatusV1 {
++    Empty,
++    /// The owner cannot infer whether numerical work started or finished. Cold
++    /// readback never mints the original live permit or automatically refits.
++    AdmittedUnknown(Box<CellHeadTrainingAdmissionV1>),
++    Completed {
++        admission: Box<CellHeadTrainingAdmissionV1>,
++        completion: Box<CellHeadTrainingCompletionV1>,
++    },
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum CellHeadTrainingErrorV1 {
++    InvalidInput,
++    ContextMismatch,
++    CapacityExceeded,
++    AttemptAlreadyAdmitted,
++    SourceUseDenied,
++    ModelUpdateDenied,
++    AuthorizationUnavailable,
++    AuthorizationChanged,
++    OwnerUnavailable,
++    CommitUncertain,
++    JournalCorrupt,
++    AcknowledgedHistoryMissing,
++    Learner(CellExecutionError),
++}
++
++impl fmt::Display for CellHeadTrainingErrorV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "{self:?}")
++    }
++}
++impl Error for CellHeadTrainingErrorV1 {}
++
++impl From<CellExecutionError> for CellHeadTrainingErrorV1 {
++    fn from(error: CellExecutionError) -> Self {
++        Self::Learner(error)
++    }
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update.rs b/codex-rs/hepta-neuron/src/cell_head_update.rs
+index ebf824b..c587a09 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_update.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_update.rs
+@@ -10,8 +10,6 @@ use codex_hepta_types::StableId;
+ use crate::CellExecutionError;
+ use crate::CellHeadActionOnlyStatisticsV1;
+ use crate::CellHeadArtifactV1;
+-use crate::CellScopeV1;
+-use crate::CellUpdateBudgetV1;
+ use crate::CellUpdateCandidateV1;
+ use crate::CellUpdateOutcomeV1;
+ use crate::CellUpdatePortV1;
+@@ -29,6 +27,9 @@ mod action_head;
+ #[path = "cell_head_update_statistics.rs"]
+ mod statistics;
+ 
++#[path = "cell_head_update_request.rs"]
++pub(crate) mod request;
++
+ pub use action_head::CellActionHeadTrainingSpecV1;
+ pub use data::CellHeadRetentionSampleV1;
+ pub use data::CellHeadUpdateDatasetV1;
+@@ -77,6 +78,9 @@ pub struct CellHeadUpdateLearnerV1<'a> {
+     bundle: Digest32,
+     dataset_digest: Digest32,
+     dataset_bytes: u64,
++    // Canonical observations only; never decoded back into private batches.
++    admission_material: Vec<u8>,
++    action_context: Option<(crate::CellActionHeadBindingV1, CellActionHeadTrainingSpecV1)>,
+     parameters: Vec<StableId>,
+     steps: u64,
+     working_bytes: u64,
+@@ -106,7 +110,8 @@ impl CellHeadUpdateLearnerV1<'_> {
+     pub fn steps_bound(&self) -> u64 {
+         self.steps
+     }
+-    /// Internal payload bound, excluding borrowed inputs, allocator and RSS.
++    /// Proposal numerical payload bound, excluding retained admission input,
++    /// borrowed batches, allocator and process RSS.
+     pub fn working_bytes_bound(&self) -> u64 {
+         self.working_bytes
+     }
+@@ -120,7 +125,31 @@ impl CellHeadUpdateLearnerV1<'_> {
+         self.attempt.as_ref()
+     }
+ 
+-    fn check_request(&self, r: &CellUpdateRequestV1) -> Result<(), CellExecutionError> {
++    /// A durable host can retain these observations, but cannot cold-rebuild
++    /// SharedFeatureBatch capabilities. This initial owner accepts per-row
++    /// action-only proposals; moments-backed ownership is a separate admission.
++    pub(crate) fn training_admission_material(
++        &self,
++    ) -> Result<
++        (
++            &CellHeadArtifactV1,
++            &[u8],
++            &crate::CellActionHeadBindingV1,
++            &CellActionHeadTrainingSpecV1,
++        ),
++        CellExecutionError,
++    > {
++        if self.target_channels != TargetChannels::ActionOnlyOneHot || self.statistics.is_some() {
++            return Err(CellExecutionError::InvalidInput);
++        }
++        let (binding, supervision) = self
++            .action_context
++            .as_ref()
++            .ok_or(CellExecutionError::InvalidInput)?;
++        Ok((self.parent, &self.admission_material, binding, supervision))
++    }
++
++    pub(crate) fn check_request(&self, r: &CellUpdateRequestV1) -> Result<(), CellExecutionError> {
+         let mut mask = b"hepta.cell.trainable-mask.v1".to_vec();
+         for parameter in &self.parameters {
+             mask.extend_from_slice(&(parameter.as_str().len() as u32).to_be_bytes());
+@@ -283,73 +312,7 @@ impl CellUpdatePortV1 for CellHeadUpdateLearnerV1<'_> {
+         request: &CellUpdateRequestV1,
+     ) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
+         let started = Instant::now();
+-        // Bound request encoding even when called directly through the trait.
+-        if request.trainable_parameters.len() > 1024
+-            || request
+-                .trainable_parameters
+-                .iter()
+-                .any(|id| id.as_str().len() > 64)
+-        {
+-            return Err(CellExecutionError::InvalidInput);
+-        }
+-        let CellUpdateRequestV1 {
+-            proposal_id,
+-            scope:
+-                CellScopeV1 {
+-                    agent_id,
+-                    cell_id,
+-                    run_id,
+-                    principal_digest,
+-                },
+-            base_bundle_digest,
+-            source_frontier,
+-            dataset_digest,
+-            dataset_bytes,
+-            credit_profile_digest,
+-            trainable_mask_digest,
+-            trainable_parameters,
+-            from_generation,
+-            candidate_generation,
+-            budget:
+-                CellUpdateBudgetV1 {
+-                    maximum_dataset_bytes,
+-                    maximum_steps,
+-                    maximum_elapsed_micros,
+-                    maximum_working_bytes,
+-                },
+-        } = request;
+-        let bytes = serde_json::to_vec(&(
+-            "hepta.cell.dense-head.update-request.v1",
+-            [
+-                proposal_id.as_str(),
+-                agent_id.as_str(),
+-                cell_id.as_str(),
+-                run_id.as_str(),
+-            ],
+-            [
+-                principal_digest.as_array(),
+-                base_bundle_digest.as_array(),
+-                source_frontier.as_array(),
+-                dataset_digest.as_array(),
+-                credit_profile_digest.as_array(),
+-                trainable_mask_digest.as_array(),
+-            ],
+-            [
+-                *dataset_bytes,
+-                from_generation.get(),
+-                candidate_generation.get(),
+-                *maximum_dataset_bytes,
+-                *maximum_steps,
+-                *maximum_elapsed_micros,
+-                *maximum_working_bytes,
+-            ],
+-            trainable_parameters
+-                .iter()
+-                .map(StableId::as_str)
+-                .collect::<Vec<_>>(),
+-        ))
+-        .map_err(|_| CellExecutionError::InvalidInput)?;
+-        let fingerprint = Digest32::of_bytes(&bytes);
++        let fingerprint = Digest32::of_bytes(&request::encode(request)?);
+         if let Some(original) = &self.attempt {
+             return if original.request_digest == fingerprint {
+                 original.result.clone()
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update_action.rs b/codex-rs/hepta-neuron/src/cell_head_update_action.rs
+index 6daadaa..267e9f1 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_update_action.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_update_action.rs
+@@ -2,6 +2,7 @@
+ 
+ use super::*;
+ use crate::CellActionHeadBindingV1;
++use crate::CellScopeV1;
+ 
+ /// Admitted interpretation of the observed source and action/value targets.
+ /// Digests bind assertions, not teacher truth, consent, fresh tasks or adoption.
+@@ -112,7 +113,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
+             TargetChannels::ActionAndValue => "hepta.cell.action-head.update-dataset.v1",
+             TargetChannels::ActionOnlyOneHot => "hepta.cell.action-only-onehot.update-dataset.v1",
+         };
+-        Self::build_bound(
++        let mut learner = Self::build_bound(
+             data::UpdateDatasetBinding {
+                 target_channels: channels,
+                 domain: dataset_domain,
+@@ -124,6 +125,8 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
+             parent,
+             data,
+             plan,
+-        )
++        )?;
++        learner.action_context = Some((binding.clone(), supervision.clone()));
++        Ok(learner)
+     }
+ }
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update_data.rs b/codex-rs/hepta-neuron/src/cell_head_update_data.rs
+index b8c1526..2dde58e 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_update_data.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_update_data.rs
+@@ -4,6 +4,7 @@ use super::*;
+ use crate::CellDefinitionV1;
+ use crate::CellHeadFitSampleV1;
+ use crate::CellHeadRidgePlanV1;
++use crate::CellScopeV1;
+ use crate::MAX_CELL_HEAD_Q24_V1;
+ use crate::SharedFeatureBatchV1;
+ use crate::canonical_shared_encoder_space_digest_v1;
+@@ -258,6 +259,8 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
+             bundle: binding.proposal_base_digest,
+             dataset_digest: Digest32::of_bytes(&bytes),
+             dataset_bytes: bytes.len() as u64,
++            admission_material: bytes,
++            action_context: None,
+             parameters,
+             // Full inference still computes both frozen readouts in ActionOnly.
+             steps: solver_terms
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update_request.rs b/codex-rs/hepta-neuron/src/cell_head_update_request.rs
+new file mode 100644
+index 0000000..ffbe6a7
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_update_request.rs
+@@ -0,0 +1,133 @@
++//! Exact existing request encoding, shared with durable attempt readback.
++
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use crate::CellExecutionError;
++use crate::CellScopeV1;
++use crate::CellUpdateBudgetV1;
++use crate::CellUpdateRequestV1;
++
++pub(crate) fn encode(request: &CellUpdateRequestV1) -> Result<Vec<u8>, CellExecutionError> {
++    // Bound request encoding even when called directly through the trait.
++    if request.trainable_parameters.len() > 1024
++        || request
++            .trainable_parameters
++            .iter()
++            .any(|id| id.as_str().len() > 64)
++    {
++        return Err(CellExecutionError::InvalidInput);
++    }
++    let CellUpdateRequestV1 {
++        proposal_id,
++        scope:
++            CellScopeV1 {
++                agent_id,
++                cell_id,
++                run_id,
++                principal_digest,
++            },
++        base_bundle_digest,
++        source_frontier,
++        dataset_digest,
++        dataset_bytes,
++        credit_profile_digest,
++        trainable_mask_digest,
++        trainable_parameters,
++        from_generation,
++        candidate_generation,
++        budget:
++            CellUpdateBudgetV1 {
++                maximum_dataset_bytes,
++                maximum_steps,
++                maximum_elapsed_micros,
++                maximum_working_bytes,
++            },
++    } = request;
++    let bytes = serde_json::to_vec(&(
++        "hepta.cell.dense-head.update-request.v1",
++        [
++            proposal_id.as_str(),
++            agent_id.as_str(),
++            cell_id.as_str(),
++            run_id.as_str(),
++        ],
++        [
++            principal_digest.as_array(),
++            base_bundle_digest.as_array(),
++            source_frontier.as_array(),
++            dataset_digest.as_array(),
++            credit_profile_digest.as_array(),
++            trainable_mask_digest.as_array(),
++        ],
++        [
++            *dataset_bytes,
++            from_generation.get(),
++            candidate_generation.get(),
++            *maximum_dataset_bytes,
++            *maximum_steps,
++            *maximum_elapsed_micros,
++            *maximum_working_bytes,
++        ],
++        trainable_parameters
++            .iter()
++            .map(StableId::as_str)
++            .collect::<Vec<_>>(),
++    ))
++    .map_err(|_| CellExecutionError::InvalidInput)?;
++    Ok(bytes)
++}
++
++pub(crate) fn decode(bytes: &[u8]) -> Result<CellUpdateRequestV1, CellExecutionError> {
++    if bytes.len() > 131_072 {
++        return Err(CellExecutionError::CapacityExceeded);
++    }
++    type Wire = (String, [String; 4], [[u8; 32]; 6], [u64; 7], Vec<String>);
++    let (domain, ids, hashes, numbers, parameters): Wire =
++        serde_json::from_slice(bytes).map_err(|_| CellExecutionError::InvalidInput)?;
++    if domain != "hepta.cell.dense-head.update-request.v1" {
++        return Err(CellExecutionError::InvalidInput);
++    }
++    let [proposal, agent, cell, run] = ids;
++    let [principal, base, frontier, dataset, credit, mask] = hashes.map(Digest32::from_array);
++    let [
++        dataset_bytes,
++        from,
++        next,
++        maximum_dataset_bytes,
++        maximum_steps,
++        maximum_elapsed_micros,
++        maximum_working_bytes,
++    ] = numbers;
++    let id = |s| StableId::new(s).map_err(|_| CellExecutionError::InvalidInput);
++    let generation = |g| Generation::new(g).map_err(|_| CellExecutionError::InvalidInput);
++    let request = CellUpdateRequestV1 {
++        proposal_id: id(proposal)?,
++        scope: CellScopeV1 {
++            agent_id: id(agent)?,
++            cell_id: id(cell)?,
++            run_id: id(run)?,
++            principal_digest: principal,
++        },
++        base_bundle_digest: base,
++        source_frontier: frontier,
++        dataset_digest: dataset,
++        dataset_bytes,
++        credit_profile_digest: credit,
++        trainable_mask_digest: mask,
++        trainable_parameters: parameters.into_iter().map(id).collect::<Result<_, _>>()?,
++        from_generation: generation(from)?,
++        candidate_generation: generation(next)?,
++        budget: CellUpdateBudgetV1 {
++            maximum_dataset_bytes,
++            maximum_steps,
++            maximum_elapsed_micros,
++            maximum_working_bytes,
++        },
++    };
++    if encode(&request)? != bytes {
++        return Err(CellExecutionError::InvalidInput);
++    }
++    Ok(request)
++}
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+index 48e2214..e97b6ec 100644
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -32,6 +32,7 @@ mod cell_head_artifact;
+ mod cell_head_retention;
+ mod cell_head_ridge;
+ mod cell_head_ridge_solver;
++mod cell_head_training;
+ mod cell_head_update;
+ mod cell_inference;
+ mod cell_journal;
+@@ -163,6 +164,17 @@ pub use cell_head_ridge::CellHeadRidgePlanV1;
+ pub use cell_head_ridge::CellHeadRidgeStatisticsV1;
+ pub use cell_head_ridge::fit_cell_head_action_only_ridge;
+ pub use cell_head_ridge::fit_cell_head_ridge;
++pub use cell_head_training::CellHeadTrainingAdmissionV1;
++pub use cell_head_training::CellHeadTrainingAuthorizationOwnerV1;
++pub use cell_head_training::CellHeadTrainingAuthorizationReadbackV1;
++pub use cell_head_training::CellHeadTrainingCompletionV1;
++pub use cell_head_training::CellHeadTrainingErrorV1;
++pub use cell_head_training::CellHeadTrainingInputsV1;
++pub use cell_head_training::CellHeadTrainingJournalV1;
++pub use cell_head_training::CellHeadTrainingOwnerBindingV1;
++pub use cell_head_training::CellHeadTrainingPermitV1;
++pub use cell_head_training::CellHeadTrainingStatusV1;
++pub use cell_head_training::CellHeadTrainingUseV1;
+ pub use cell_head_update::CELL_HEAD_ACTION_ONLY_STATISTICS_UPDATE_PROFILE_V1;
+ pub use cell_head_update::CellActionHeadTrainingSpecV1;
+ pub use cell_head_update::CellHeadRetentionSampleV1;

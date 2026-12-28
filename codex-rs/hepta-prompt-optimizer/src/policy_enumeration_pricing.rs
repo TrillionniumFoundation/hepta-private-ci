@@ -183,7 +183,7 @@ pub fn price_factors(
         let (receipt, _) = price_one_factor(
             candidates,
             candidate_set_digest,
-            None,
+            /*binding*/ None,
             estimate,
             cost,
         )?;
@@ -290,7 +290,10 @@ fn validate_enumeration_inputs(
     }
     for (digest, label) in [
         (registry_snapshot.registry_digest, "registry snapshot"),
-        (registry_snapshot.source_evidence_digest, "registry source evidence"),
+        (
+            registry_snapshot.source_evidence_digest,
+            "registry source evidence",
+        ),
         (objective.objective_digest, "objective"),
         (objective.state_digest, "state"),
         (objective.selection_grammar_digest, "selection grammar"),
@@ -332,7 +335,9 @@ fn index_causal_estimates(
     let mut index = BTreeMap::new();
     for estimate in causal_estimates {
         if index.insert(estimate.factor_id.clone(), estimate).is_some() {
-            return Err(PolicyError::DuplicatePricing(estimate.factor_id.to_string()));
+            return Err(PolicyError::DuplicatePricing(
+                estimate.factor_id.to_string(),
+            ));
         }
     }
     Ok(index)
@@ -521,6 +526,8 @@ fn sum_costs(cost: &PromptFactorCostV1) -> Result<FixedQ32, PolicyError> {
     ]
     .into_iter()
     .try_fold(FixedQ32::ZERO, |total, value| {
-        total.checked_add(value).map_err(|_| PolicyError::Arithmetic)
+        total
+            .checked_add(value)
+            .map_err(|_| PolicyError::Arithmetic)
     })
 }

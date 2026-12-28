@@ -1,0 +1,37 @@
+{
+  "archive": {
+    "bytes": 62031,
+    "name": "precision_diagnostic_bundle_v1.zip",
+    "sha256": "86d86dbfe7c128d88affd4710aea8542aa81af85b75efeb883a508eb1a018c6d"
+  },
+  "automatic_retry": false,
+  "extract_argv": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "-c",
+    "import hashlib,io,json,os,stat,zipfile\nfrom pathlib import Path,PurePosixPath\narchive=Path('/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/precision_diagnostic_bundle_v1.zip')\ndestination=Path('/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/precision_diagnostic_bundle_v1')\nexpected={'calibration_forward/PROTOCOL.json': {'bytes': 5586, 'sha256': '882d14bc747c2c87a1621510c661e68ec91cc24517bd1d7edfa11d15a9e4086a'}, 'calibration_forward/SOURCE_FREEZE.json': {'bytes': 484, 'sha256': '65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d'}, 'calibration_forward/calibration_forward.py': {'bytes': 22725, 'sha256': '87bbdf7f03dabb21d4a4c9d5af870c2c06da5027cef7e80106c1677aa92f6612'}, 'calibration_forward/original_worker/natural_protocol.py': {'bytes': 1251, 'sha256': '78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad'}, 'calibration_forward/original_worker/natural_runtime.py': {'bytes': 15233, 'sha256': '91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450'}, 'full_parameter_inverse/PROTOCOL.json': {'bytes': 7373, 'sha256': 'be4b483efe384abbb07a9c3698aa38b7816aa5ec4e06777fad7682423d29265f'}, 'full_parameter_inverse/SOURCE_FREEZE.json': {'bytes': 1265, 'sha256': '73b9b18072c755c39c5ec501aaadbccf1f1c88953821c4dbc9e567dbcaa33f9f'}, 'full_parameter_inverse/deployment/supervise_full_parameter.py': {'bytes': 16617, 'sha256': 'cfe9ab2665204ff7854792c924442dd70e2f9d724e31838f9129ab23f2e60f27'}, 'full_parameter_inverse/full_parameter_probe.py': {'bytes': 14427, 'sha256': '7486be5bbf59690e83f27aabc66dbeb6bce87a022083752ede8fc48a2cb22a83'}, 'full_parameter_inverse/inverse_math.py': {'bytes': 9909, 'sha256': '0625c242acf8362330483adc72bc03862c760e909e96a50ab76f52fa1828c7eb'}, 'full_parameter_inverse/launch_registered.py': {'bytes': 4696, 'sha256': '5612e9a2467d77cd7bc2ff6959d4736c445b3178b1b0af24a7b06c40ad25a7cd'}, 'full_parameter_inverse/parameter_identity.py': {'bytes': 7831, 'sha256': 'f9101a4de5443b852e964d0147c224cde5905bb13aba4c7b7affab71c24d9244'}, 'full_parameter_inverse/precision_diagnostic/PROTOCOL.json': {'bytes': 4235, 'sha256': 'aff9a62298337f1feb5d99d9dfdbc3a7d0c78d0ae7c09aa156a4df84e1e81a8f'}, 'full_parameter_inverse/precision_diagnostic/SOURCE_FREEZE.json': {'bytes': 2379, 'sha256': '67e1262c687cc9d28575f076c3f0de476146b21f2efefd1e32afca6b48242876'}, 'full_parameter_inverse/precision_diagnostic/deployment/supervise_precision_diagnostic.py': {'bytes': 7137, 'sha256': 'c2b99f777be0f931d965d9326aecefc99ac2b3abdd36f620eb361bf40c408776'}, 'full_parameter_inverse/precision_diagnostic/diagnose_modes.py': {'bytes': 18208, 'sha256': 'fd23d0068c9d0a39972a62fcceef9e3aae004bb9e7d81b0978a70eca91c600cc'}, 'full_parameter_inverse/precision_diagnostic/diagnostic_math.py': {'bytes': 3899, 'sha256': '2bab6e3b72a17f1e2efaf040c02cf022fd02e5814c40a1f2d716a1199893233b'}, 'full_parameter_inverse/precision_diagnostic/launch_diagnostic.py': {'bytes': 5169, 'sha256': 'c4570df919eb8571633d499c99c477d375b0904c60adf14ce8549cdc677eb9cc'}, 'full_parameter_inverse/precision_diagnostic/run_diagnostic.py': {'bytes': 18882, 'sha256': 'd8bbac6f8ab011df664d3439394f8f2791b2028a3e5b5a0cc19927b4770368bb'}, 'full_parameter_inverse/run_full_parameter.py': {'bytes': 10405, 'sha256': 'cebc9c92899dd8c2df6fbe56c4e3dcb263308a8bf253a0b5c864c1ccc1d1acd0'}}\ndef need(ok,message):\n    if not ok: raise ValueError(message)\nfor path in (archive,destination):\n    need(path.is_absolute() and not any(p.is_symlink() for p in (path,*path.parents)),'absolute non-symlink path required')\nneed(not destination.exists(),'fresh destination required; no retry')\nneed(archive.is_file() and archive.stat().st_size==62031,'archive size differs')\nraw=archive.read_bytes()\nneed(hashlib.sha256(raw).hexdigest()=='86d86dbfe7c128d88affd4710aea8542aa81af85b75efeb883a508eb1a018c6d','archive SHA differs')\ncontents={}\nwith zipfile.ZipFile(io.BytesIO(raw)) as package:\n    need(len(package.namelist())==len(expected) and set(package.namelist())==set(expected),'exact archive members required')\n    for name,record in expected.items():\n        relative=PurePosixPath(name)\n        need(not relative.is_absolute() and '..' not in relative.parts,'invalid member path')\n        item=package.getinfo(name)\n        need(not item.is_dir() and not stat.S_ISLNK(item.external_attr >> 16),'regular source member required')\n        need(item.file_size==record['bytes'],'source member size differs')\n        content=package.read(name)\n        need(hashlib.sha256(content).hexdigest()==record['sha256'],'source member SHA differs')\n        contents[name]=content\ndestination.mkdir(mode=0o700,exist_ok=False)\nfor name,content in sorted(contents.items()):\n    target=destination/name\n    target.parent.mkdir(parents=True,exist_ok=True)\n    with target.open('xb') as stream:\n        stream.write(content);stream.flush();os.fsync(stream.fileno())\nreceipt={'schema':'pft.precision-diagnostic.source-unpack.v1','archive_sha256':'86d86dbfe7c128d88affd4710aea8542aa81af85b75efeb883a508eb1a018c6d','archive_members':len(contents),'source_manifest_sha256':'67e1262c687cc9d28575f076c3f0de476146b21f2efefd1e32afca6b48242876','deployed':True,'scientific_experiment_executed':False,'automatic_retry':False}\nwith (destination/'DEPLOYMENT_RECEIPT.json').open('x') as stream:\n    json.dump(receipt,stream,sort_keys=True);stream.write('\\n');stream.flush();os.fsync(stream.fileno())\nprint(json.dumps(receipt,sort_keys=True),flush=True)\n"
+  ],
+  "extract_script_sha256": "7579fe353c44dcc7c6a99eaefbfeb381831b6bdb9765b5e3742b471460fa810f",
+  "launch_argv": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "-X",
+    "pycache_prefix=/dev/null",
+    "-c",
+    "import hashlib,sys\nfrom pathlib import Path\npath=Path('/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/precision_diagnostic_bundle_v1/full_parameter_inverse/precision_diagnostic/deployment/supervise_precision_diagnostic.py')\nif not path.is_absolute() or any(p.is_symlink() for p in (path,*path.parents)): raise ValueError('absolute non-symlink wrapper required')\nraw=path.read_bytes()\nif hashlib.sha256(raw).hexdigest()!='c2b99f777be0f931d965d9326aecefc99ac2b3abdd36f620eb361bf40c408776': raise ValueError('outer wrapper SHA differs before execution')\nsys.argv=[str(path),'--source-manifest-sha256','67e1262c687cc9d28575f076c3f0de476146b21f2efefd1e32afca6b48242876']\nexec(compile(raw,str(path),'exec'),{'__name__':'__main__','__file__':str(path)})\n"
+  ],
+  "launch_bootstrap_sha256": "62907e65311bf09b473c15b0e461bd074da5d2060617ee943a64189305f8f9d6",
+  "remote_execution_performed_by_builder": false,
+  "schema": "pft.precision-diagnostic.argv-template.v1",
+  "separate_ordered_actions": [
+    "upload exact ZIP",
+    "verify and unpack once",
+    "review admission and start once"
+  ],
+  "source_manifest_sha256": "67e1262c687cc9d28575f076c3f0de476146b21f2efefd1e32afca6b48242876",
+  "status": "prepared_locally_not_executed",
+  "upload_requires_absent_destination": true,
+  "upload_target": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/precision_diagnostic_bundle_v1.zip"
+}

@@ -1,0 +1,40 @@
+{
+  "Reader": 0,
+  "automatic_retries": 0,
+  "case_names": [
+    "portable_actual_complete",
+    "parent_local_wrong_bytes",
+    "parent_local_wrong_identity",
+    "outer_h_nonzero",
+    "outer_observed_fail",
+    "outer_observed_deadline_equal",
+    "outer_request_nonce_mismatch"
+  ],
+  "execution_manifest_sha256": "2f1eb5e26efbe28bafbc23297f3e40549451152d62c201b2f1f0c44e4a7552d5",
+  "formal_study_authorized": false,
+  "h_limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "timeout_seconds": 60
+  },
+  "inputs_sha256": "dd90f9b5cefb0f4553058456d1937ff71170d866e25f20b669088f269e4cb6fc",
+  "metadata_calls": 7,
+  "models": 0,
+  "native": 0,
+  "official_payload_reads": 0,
+  "original_budget_seconds": 45,
+  "original_qualifications_reexecuted": 0,
+  "plan_sha256": "ddded8d0e9b95427c8f8e1ad1507ca7a56e0152a81e93d850dfc89949e882153",
+  "required_external_gates": [
+    "original h authoritative exit0/no timeout/no cancel",
+    "all7 matching actual outcomes",
+    "RESULT PASS",
+    "TERMINAL PASS before original45s"
+  ],
+  "root_review": "Full 3 changed portable modules, 83-vs-77 manifest delta, 14,003-byte runner, inputs and complete plan read. Independently reviewed by neuroscience; artificial mutations remain separate and repin every linked metadata layer.",
+  "schema": "hepta.research.har.a4-portable-metadata-root-go.v1",
+  "source_manifest_sha256": "439f768a54c896725949f8ae176aa1fe21d2e1826d6977facf9b14193a004959",
+  "stage": "portable_capacity_metadata",
+  "status": "GO"
+}

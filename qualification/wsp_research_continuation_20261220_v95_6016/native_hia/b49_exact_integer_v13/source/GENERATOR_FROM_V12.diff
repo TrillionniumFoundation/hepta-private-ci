@@ -1,0 +1,84 @@
+--- V12/generate_preflight_core_v12.py
++++ V13/generate_b49_preflight_v13.py
+@@ -3,7 +3,7 @@
+ """Generate closed HIA v9 integer Core; no HIA execution or model IO.
+ 
+ The emitted Core computes finite checks, protected word equality and the exact
+-original-center Q147 squared norm. This generator uses only fixed layout and
++original-center B49 squared norm over the196-word body. This generator uses only fixed layout and
+ radius constants. It imports no compiler, model, evaluator or owner.
+ """
+ from pathlib import Path
+@@ -11,20 +11,21 @@
+ import json
+ import os
+ 
+-MODULE = "wsp_q147_exact_preflight_v12"
++MODULE = "wsp_b49_exact_preflight_v13"
+ SCHEMA = "hepta.hia.program.v9"
+-MAGIC = int.from_bytes(b"HPQ147V1", "little")
+-CERT_MAGIC = int.from_bytes(b"HPQ147C1", "little")
+-NETWORK_WORDS, PROTECTED_WORDS, Q_WORDS = 4324, 4177, 147
+-INPUT_BYTES, CERT_BYTES, WORK_BYTES = 70424, 640, 8192
++MAGIC = int.from_bytes(b"HPB049V1", "little")
++CERT_MAGIC = int.from_bytes(b"HPB049C1", "little")
++# Q_WORDS is the inherited internal editable-count name, fixed to B49 here.
++NETWORK_WORDS, PROTECTED_WORDS, Q_WORDS = 196, 147, 49
++INPUT_BYTES, CERT_BYTES, WORK_BYTES = 3592, 640, 8192
+ PARENT_BASE = 64
+ CANDIDATE_BASE = PARENT_BASE + NETWORK_WORDS * 8
+ CENTER_BASE = CANDIDATE_BASE + NETWORK_WORDS * 8
+ P_BASE, N_BASE, TMP_BASE, S_BASE = 0, 2112, 4224, 4288
+ DIGITS, BASE, MASK = 264, 65536, 65535
+ EXP_MASK, FRAC_MASK = 0x7FF0000000000000, (1 << 52) - 1
+-RADIUS_NUMERATOR = 501547100544088579179142412049
+-RADIUS_DENOMINATOR_BITS = 100
++RADIUS_NUMERATOR = 7473634191514381335401
++RADIUS_DENOMINATOR_BITS = 74
+ THRESHOLD = RADIUS_NUMERATOR << (2148 - RADIUS_DENOMINATOR_BITS)
+ THRESHOLD_DIGITS = tuple((THRESHOLD >> (16 * i)) & MASK for i in range(DIGITS))
+ U64_MAX = (1 << 64) - 1
+@@ -242,8 +243,8 @@
+     failure = c.finish_env(e, 3, network=e["i"], protected=e["protected"], kind=1, index=e["i"])
+     c.branch(good, "scan_network_finite", e, "finish", failure)
+     e = c.at("scan_network_finite")
+-    weight_q = c.land(c.ge(e["i"], c.const(4128, "usize")), c.lt(e["i"], c.const(4272, "usize")))
+-    bias_q = c.land(c.ge(e["i"], c.const(4320, "usize")), c.lt(e["i"], c.const(4323, "usize")))
++    weight_q = c.land(c.ge(e["i"], c.const(144, "usize")), c.lt(e["i"], c.const(192, "usize")))
++    bias_q = c.land(c.ge(e["i"], c.const(195, "usize")), c.lt(e["i"], c.const(196, "usize")))
+     editable = c.lor(weight_q, bias_q)
+     good = c.lor(editable, c.eq(e["parent"], e["candidate"]))
+     pnext = c.add(e["protected"], c.choose(editable, c.const(0, "usize"), c.const(1, "usize")))
+@@ -273,8 +274,8 @@
+     e = c.at("decode_q")
+     row = c.binary("int.div.checked", e["q"], c.const(49, "usize"))
+     within = c.binary("int.rem.checked", e["q"], c.const(49, "usize"))
+-    weight_index = c.add(c.const(4128, "usize"), c.add(c.mul(row, c.const(48, "usize")), within))
+-    bias_index = c.add(c.const(4320, "usize"), row)
++    weight_index = c.add(c.const(144, "usize"), c.add(c.mul(row, c.const(48, "usize")), within))
++    bias_index = c.add(c.const(195, "usize"), row)
+     index = c.choose(c.eq(within, c.const(48, "usize")), bias_index, weight_index)
+     wx = c.load(e["image"], c.offset(CANDIDATE_BASE, index))
+     wc = c.load(e["image"], c.offset(CENTER_BASE, e["q"]))
+@@ -469,7 +470,7 @@
+ 
+ 
+ def main():
+-    root = Path(__file__).resolve().parent / "generated_revision02"
++    root = Path(__file__).resolve().parent / "generated_v1"
+     root.mkdir(mode=0o700, exist_ok=False)
+     core = build_core()
+     # Bounded source-construction checks, not verifier/VM/native tests.
+@@ -486,9 +487,9 @@
+         raise ValueError("unexpected generated source scope")
+     if reference_frame > 65536 or THRESHOLD.bit_length() > 4224:
+         raise ValueError("static frame or original threshold width exceeded")
+-    files = [create(root / "q147_exact_preflight_v12.core.json", canonical(core)),
+-             create(root / "q147_exact_preflight_v12.hepta", assembly(core))]
+-    record = {"schema": "hepta.wsp.hia-exact-preflight-source-construction.v12",
++    files = [create(root / "b49_exact_preflight_v13.core.json", canonical(core)),
++             create(root / "b49_exact_preflight_v13.hepta", assembly(core))]
++    record = {"schema": "hepta.wsp.hia-b49-source-construction.v13",
+               "source_only": True, "selected_parser_calls": 0, "vm_calls": 0,
+               "native_calls": 0, "model_calls": 0, "input_data_reads": 0,
+               "functions": 1, "blocks": len(fn["blocks"]), "static_ops": total_ops,

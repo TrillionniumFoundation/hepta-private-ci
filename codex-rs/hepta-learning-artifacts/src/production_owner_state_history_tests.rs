@@ -1,0 +1,175 @@
+//! Original state-history controls retained as source; no filesystem or host
+//! durability is established by the in-memory snapshot reconstruction here.
+
+use super::*;
+use pretty_assertions::assert_eq;
+
+fn id(value: &str) -> StableId {
+    StableId::new(value).expect("id")
+}
+
+#[test]
+fn idempotent_state_operation_cannot_change_attestation_or_predecessor() {
+    let key = SigningKey::from_bytes(&[53; 32]);
+    let mut owner = StateCheckpointOwnerV1::new(id("state.owner.idempotent"), key).expect("owner");
+    let cell = id("cell.idempotent");
+    let operation = id("operation.idempotent");
+    let generation = Generation::new(/*value*/ 1).expect("generation");
+    let schema = Digest32::of_bytes(b"schema");
+    let host = Some(Digest32::of_bytes(b"host.one"));
+    let observer = Some(Digest32::of_bytes(b"observer.one"));
+    let first = owner
+        .commit(
+            operation.clone(),
+            cell.clone(),
+            generation,
+            schema,
+            Digest32::ZERO,
+            b"state".to_vec(),
+            host,
+            observer,
+        )
+        .expect("first commit");
+    assert_eq!(
+        owner
+            .commit(
+                operation.clone(),
+                cell.clone(),
+                generation,
+                schema,
+                Digest32::ZERO,
+                b"state".to_vec(),
+                host,
+                observer,
+            )
+            .expect("identical retry"),
+        first
+    );
+    for (predecessor, new_host, new_observer) in [
+        (Digest32::of_bytes(b"foreign"), host, observer),
+        (
+            Digest32::ZERO,
+            Some(Digest32::of_bytes(b"host.other")),
+            observer,
+        ),
+        (
+            Digest32::ZERO,
+            host,
+            Some(Digest32::of_bytes(b"observer.other")),
+        ),
+    ] {
+        assert_eq!(
+            owner.commit(
+                operation.clone(),
+                cell.clone(),
+                generation,
+                schema,
+                predecessor,
+                b"state".to_vec(),
+                new_host,
+                new_observer,
+            ),
+            Err(ProductionOwnerError::StateConflict(cell.clone()))
+        );
+    }
+}
+
+#[test]
+fn tombstone_rejects_signed_historical_reload_and_rollback_after_reopen() {
+    let key = SigningKey::from_bytes(&[54; 32]);
+    let owner_id = id("state.owner.terminal");
+    let cell = id("cell.terminal");
+    let mut owner = StateCheckpointOwnerV1::new(owner_id.clone(), key.clone()).expect("owner");
+    let first = owner
+        .commit(
+            id("operation.terminal"),
+            cell.clone(),
+            Generation::new(/*value*/ 2).expect("generation"),
+            Digest32::of_bytes(b"schema"),
+            Digest32::ZERO,
+            b"state".to_vec(),
+            /*host_evidence_digest*/ None,
+            /*observer_evidence_digest*/ None,
+        )
+        .expect("first commit");
+    assert!(matches!(
+        owner.tombstone(
+            cell.clone(),
+            Generation::new(/*value*/ 1).expect("generation"),
+            Digest32::of_bytes(b"retire")
+        ),
+        Err(ProductionOwnerError::StateConflict(_))
+    ));
+    owner
+        .tombstone(
+            cell.clone(),
+            Generation::new(/*value*/ 3).expect("generation"),
+            Digest32::of_bytes(b"retire"),
+        )
+        .expect("tombstone");
+    assert_eq!(
+        owner.reload(&cell, &first),
+        Err(ProductionOwnerError::StateTombstoned(cell.clone()))
+    );
+    assert_eq!(
+        owner.rollback(&cell, &first),
+        Err(ProductionOwnerError::StateTombstoned(cell.clone()))
+    );
+    let mut reopened = StateCheckpointOwnerV1::from_snapshot(owner.snapshot(), owner_id, key)
+        .expect("reopen tombstoned");
+    assert_eq!(
+        reopened.reload(&cell, &first),
+        Err(ProductionOwnerError::StateTombstoned(cell.clone()))
+    );
+    assert_eq!(
+        reopened.rollback(&cell, &first),
+        Err(ProductionOwnerError::StateTombstoned(cell))
+    );
+}
+
+#[test]
+fn reopen_rejects_signed_history_gap_or_duplicate_head() {
+    let key = SigningKey::from_bytes(&[55; 32]);
+    let owner_id = id("state.owner.chain");
+    let cell = id("cell.chain");
+    let schema = Digest32::of_bytes(b"schema");
+    let generation = Generation::new(/*value*/ 1).expect("generation");
+    let mut owner = StateCheckpointOwnerV1::new(owner_id.clone(), key.clone()).expect("owner");
+    let first = owner
+        .commit(
+            id("operation.chain.1"),
+            cell.clone(),
+            generation,
+            schema,
+            Digest32::ZERO,
+            b"state.first".to_vec(),
+            /*host_evidence_digest*/ None,
+            /*observer_evidence_digest*/ None,
+        )
+        .expect("first");
+    owner
+        .commit(
+            id("operation.chain.2"),
+            cell,
+            generation,
+            schema,
+            first.state_digest,
+            b"state.second".to_vec(),
+            /*host_evidence_digest*/ None,
+            /*observer_evidence_digest*/ None,
+        )
+        .expect("second");
+    let mut gap = owner.snapshot();
+    gap.entries.remove(/*index*/ 0);
+    assert!(StateCheckpointOwnerV1::from_snapshot(gap, owner_id.clone(), key.clone()).is_err());
+    let mut duplicate = owner.snapshot();
+    duplicate
+        .active_heads
+        .push(duplicate.active_heads[0].clone());
+    assert!(
+        StateCheckpointOwnerV1::from_snapshot(duplicate, owner_id.clone(), key.clone()).is_err()
+    );
+    let mut reordered = owner.snapshot();
+    reordered.entries.reverse();
+    assert!(StateCheckpointOwnerV1::from_snapshot(reordered, owner_id, key).is_err());
+}

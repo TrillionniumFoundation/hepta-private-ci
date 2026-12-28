@@ -410,3 +410,7 @@ pub fn create_fake_rollout_with_text_elements(
     fs::write(file_path, lines.join("\n") + "\n")?;
     Ok(uuid_str)
 }
+
+#[cfg(test)]
+#[path = "rollout_tests.rs"]
+mod tests;

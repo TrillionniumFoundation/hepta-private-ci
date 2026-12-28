@@ -15,6 +15,16 @@ const OBSERVATION_FIELDS = new Set([
   "observationReason",
 ]);
 
+// Historical V1 reconciliation sometimes spread the wire receipt over the
+// durable record. Only this exact, authority-free metadata is replay data.
+const LEGACY_RECEIPT_FIELDS = new Map([
+  ["kind", "BrowserEffectObservationV1"],
+  ["networkAuthority", false],
+  ["filesystemAuthority", false],
+  ["credentialExportAuthority", false],
+]);
+const LEGACY_RECEIPT_KEYS = new Set(LEGACY_RECEIPT_FIELDS.keys());
+
 function requireRecord(value, name) {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
     throw new TypeError(`${name} must be an object`);
@@ -54,9 +64,61 @@ function snapshotRecord(value, name) {
   return deepFreeze(requireRecord(snapshot, name));
 }
 
+function hasReceiptMetadata(record) {
+  return [...LEGACY_RECEIPT_KEYS].some((key) => Object.hasOwn(record, key));
+}
+
+function snapshotLiveRecord(record, name) {
+  const snapshot = snapshotRecord(record, name);
+  if (hasReceiptMetadata(snapshot)) {
+    throw new TypeError(
+      "receipt metadata is admitted only from checksummed V1 history",
+    );
+  }
+  return snapshot;
+}
+
+// This is called only after checking the raw V1 envelope checksum.
+function snapshotReplayRecord(record, type) {
+  const snapshot = snapshotRecord(record, "journal record");
+  if (!hasReceiptMetadata(snapshot)) return snapshot;
+  if (
+    type !== "observation" ||
+    snapshot.kind !== "BrowserEffectObservationV1"
+  ) {
+    throw new TypeError("historical V1 receipt metadata is invalid");
+  }
+  // Preserve the current kind-only V1 normalization as well as the original
+  // full receipt shape. A partially present authority-field set is invalid.
+  const authorityKeys = [...LEGACY_RECEIPT_KEYS].filter(
+    (key) => key !== "kind",
+  );
+  if (authorityKeys.every((key) => !Object.hasOwn(snapshot, key))) {
+    const { kind, ...legacyObservation } = snapshot;
+    return snapshotRecord(legacyObservation, "journal record");
+  }
+  if (
+    ![...LEGACY_RECEIPT_FIELDS].every(
+      ([key, value]) =>
+        Object.hasOwn(snapshot, key) && snapshot[key] === value,
+    )
+  ) {
+    throw new TypeError("historical V1 receipt metadata is invalid");
+  }
+  return snapshot;
+}
+
+function withoutReceiptMetadata(record) {
+  return Object.fromEntries(
+    Object.entries(record).filter(([name]) => !LEGACY_RECEIPT_KEYS.has(name)),
+  );
+}
+
 function immutableProjection(record) {
   return Object.fromEntries(
-    Object.entries(record).filter(([name]) => !OBSERVATION_FIELDS.has(name)),
+    Object.entries(record).filter(
+      ([name]) => !OBSERVATION_FIELDS.has(name) && !LEGACY_RECEIPT_KEYS.has(name),
+    ),
   );
 }
 
@@ -93,13 +155,15 @@ function applyObservation(records, snapshot) {
   if (prior.terminalObserved === true) {
     if (
       snapshot.terminalObserved !== true ||
-      !isDeepStrictEqual(prior, merged)
+      !isDeepStrictEqual(
+        withoutReceiptMetadata(prior),
+        withoutReceiptMetadata(merged),
+      )
     ) {
       throw new TypeError(
         "journal terminal observation cannot be changed or rolled back",
       );
     }
-    return false;
   }
   if (isDeepStrictEqual(prior, merged)) return false;
   records.set(key, merged);
@@ -126,6 +190,36 @@ async function closePreserving(handle, primaryError) {
   } catch (closeError) {
     return primaryError ?? closeError;
   }
+}
+
+async function readStableBoundedJournal(handle, before) {
+  const size = Number(before.size);
+  const chunks = [];
+  let total = 0;
+  // Probe at most one byte beyond the observed size. A growing file must
+  // not turn the initial capacity check into an unbounded read.
+  while (total <= size) {
+    const length = Math.min(64 * 1024, size - total + 1);
+    const chunk = Buffer.allocUnsafe(length);
+    const { bytesRead } = await handle.read(chunk, 0, length, total);
+    if (bytesRead === 0) break;
+    total += bytesRead;
+    if (total > size) {
+      throw new TypeError("browser journal changed during bounded reading");
+    }
+    chunks.push(chunk.subarray(0, bytesRead));
+  }
+  if (total !== size) {
+    throw new TypeError("browser journal changed during bounded reading");
+  }
+  const after = await handle.stat({ bigint: true });
+  const identityFields = [
+    "dev", "ino", "mode", "nlink", "uid", "gid", "size", "mtimeNs", "ctimeNs",
+  ];
+  if (identityFields.some((field) => before[field] !== after[field])) {
+    throw new TypeError("browser journal changed during bounded reading");
+  }
+  return Buffer.concat(chunks, size).toString("utf8");
 }
 
 async function syncDirectory(path) {
@@ -178,12 +272,12 @@ export class MemoryBrowserOperationJournal {
   #records = new Map();
 
   async recordDispatch(record) {
-    const snapshot = snapshotRecord(record, "dispatch record");
+    const snapshot = snapshotLiveRecord(record, "dispatch record");
     applyDispatch(this.#records, snapshot);
   }
 
   async recordObservation(record) {
-    const snapshot = snapshotRecord(record, "observation record");
+    const snapshot = snapshotLiveRecord(record, "observation record");
     applyObservation(this.#records, snapshot);
   }
 
@@ -217,7 +311,7 @@ export class FileBrowserOperationJournal {
   }
 
   async recordDispatch(record) {
-    const snapshot = snapshotRecord(record, "dispatch record");
+    const snapshot = snapshotLiveRecord(record, "dispatch record");
     return this.#serialize(async () => {
       const records = await this.#load();
       if (!applyDispatch(records, snapshot)) return;
@@ -226,7 +320,7 @@ export class FileBrowserOperationJournal {
   }
 
   async recordObservation(record) {
-    const snapshot = snapshotRecord(record, "observation record");
+    const snapshot = snapshotLiveRecord(record, "observation record");
     return this.#serialize(async () => {
       const records = await this.#load();
       if (!applyObservation(records, snapshot)) return;
@@ -261,14 +355,14 @@ export class FileBrowserOperationJournal {
     let error = null;
     try {
       await validateCanonicalParent(this.#path);
-      const info = await handle.stat();
-      if (!info.isFile() || info.size > MAX_FILE_BYTES) {
+      const info = await handle.stat({ bigint: true });
+      if (!info.isFile() || info.size > BigInt(MAX_FILE_BYTES)) {
         throw new TypeError("browser journal is not a bounded regular file");
       }
-      if (process.platform !== "win32" && (info.mode & 0o077) !== 0) {
+      if (process.platform !== "win32" && (info.mode & 0o077n) !== 0n) {
         throw new TypeError("browser journal permissions are too broad");
       }
-      bytes = await handle.readFile({ encoding: "utf8" });
+      bytes = await readStableBoundedJournal(handle, info);
     } catch (caught) {
       error = caught;
     }
@@ -307,18 +401,11 @@ export class FileBrowserOperationJournal {
       if (checksum(unsigned) !== envelope.checksum) {
         throw new TypeError("browser journal checksum mismatch");
       }
-      const record = snapshotRecord(envelope.record, "journal record");
+      const record = snapshotReplayRecord(envelope.record, envelope.type);
       if (envelope.type === "dispatch") {
         applyDispatch(records, record);
       } else if (envelope.type === "observation") {
-        // Earlier v1 hosts persisted the receipt's wire discriminator during
-        // reconciliation. It is not part of the durable operation identity.
-        if (record.kind === "BrowserEffectObservationV1") {
-          const { kind, ...legacyObservation } = record;
-          applyObservation(records, legacyObservation);
-        } else {
-          applyObservation(records, record);
-        }
+        applyObservation(records, record);
       } else {
         throw new TypeError("browser journal record type is unsupported");
       }

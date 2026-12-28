@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.wsp.raw-chain-parity.v1",
+  "source_npz_sha256": "0f24be9610e2a9d1874c5edccb56dfae4341274d631a7d6566885c47d9773f25",
+  "selection_sha256": "f39494807bd4216cb5986de926b3f8d6821c65c0872d77d6dbadb88edce115f2",
+  "protocol_sha256": "0455d01c49c0b5008bea2fc7c89f033adaf05f8c02fefa866c23613fb87c8d51",
+  "coverage": {
+    "B": {
+      "dates": 3,
+      "labels": {
+        "1": 2,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 2,
+        "-1": 1
+      },
+      "producers": {
+        "0": 8
+      },
+      "rows": 8
+    },
+    "C": {
+      "dates": 8,
+      "labels": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 2,
+        "-1": 1
+      },
+      "producers": {
+        "0": 8
+      },
+      "rows": 8
+    },
+    "F": {
+      "dates": 16,
+      "labels": {
+        "0": 1,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 3,
+        "6": 1,
+        "-1": 3
+      },
+      "producers": {
+        "0": 15,
+        "1": 1
+      },
+      "rows": 16
+    }
+  },
+  "rows": 32,
+  "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "base_id": "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7",
+  "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "candidate_sha256": "90baa30f9e57f1e484f96fd39cf3ec3727a9f739d76de80686ed0e1d2d08d5af",
+  "candidate_changed_f32_words": 676,
+  "candidate_role": "predeclared maximum-radius direct edit, parity only",
+  "source_bindings": {
+    "release_modules": {
+      "dataset.py": "bdc75bbfbe2b6d6ff674d36b86ddc5502f263cb5cca7ba3f01fb9cb878fea22b",
+      "model.py": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+      "resident_model.py": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+    },
+    "laya_common_sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+    "tokenizer_sha256": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+    "tokenizer_config_sha256": "424b69444bf7b5809dc2cd2e36d0bd71b8055124dd24274d6db3c655d38205e7",
+    "encoder_config_sha256": "83f6916d13ef0f556ac461f28308dc2bffa7ebeadee8ec9e2db5812020ea5bb4",
+    "native_binary_sha256": "fe3d71645e9b57f53abdc4fa421d3c1bb3d3ae2c4f2fcfb148e8c58e3b3dc672"
+  },
+  "token_digest_matches": 32,
+  "sequence_length_min": 832,
+  "sequence_length_max": 844,
+  "cache_layer_max_abs": {
+    "Z": 0,
+    "S": 0,
+    "H": 0,
+    "price": 0,
+    "act": 0
+  },
+  "cache_layer_exact_rows": {
+    "Z": 32,
+    "S": 32,
+    "H": 32,
+    "price": 32,
+    "act": 32
+  },
+  "edited_upstream_max_abs": {
+    "encoder": 0,
+    "head0": 0,
+    "head1": 0,
+    "pre_norm": 0,
+    "Z": 0,
+    "linear1": 0,
+    "H": 0
+  },
+  "native_scorer": {
+    "baseline": {
+      "max_abs": 0.000001430511474609375,
+      "mean_abs": 2.948301179068429e-7,
+      "argmax_disagreements": 0
+    },
+    "candidate": {
+      "max_abs": 0.000030517578125,
+      "mean_abs": 0.000005585806710379464,
+      "argmax_disagreements": 0
+    }
+  },
+  "native_frontend_implemented": false,
+  "fresh_z_sha256": "bfbdbcbf64734e30e2af66bf4443e139b8c8576db5fb98b88631a513d80774e9",
+  "source_files_unchanged": true,
+  "frozen_tensors_unchanged": true,
+  "in_memory_rollbacks": 32,
+  "full_rollback_forward_max_abs": 0,
+  "candidate_changed_price_rows": 32,
+  "candidate_price_max_abs_change": 142.04042100906372,
+  "compute": {
+    "device": "cpu",
+    "threads": 2,
+    "interop_threads": 1,
+    "torch": "2.11.0+rocm7.13.0",
+    "transformers": "5.3.0",
+    "load_seconds": 12.212213664781302,
+    "forward_seconds": 165.69239729642868,
+    "total_seconds": 190.14247148600407,
+    "peak_rss_bytes": 2633895936,
+    "minimum_host_available_bytes": 5197975552
+  },
+  "interpretation": "fresh end-to-end PyTorch and native scorer parity, not a native encoder implementation or evidence of economic improvement"
+}

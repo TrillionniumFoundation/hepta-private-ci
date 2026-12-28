@@ -1,0 +1,39 @@
+hia-asm.v1 hepta.hia.program.v6 route
+exports(propose)
+fn propose(x:u32) -> (u32) effects() entry(entry)
+block entry(x:u32)
+  v4:u32 = const() {"value":2}
+  v5:u32 = const() {"value":0}
+  v6:bool = compare.eq(x,v5)
+  v7:u32 = const() {"value":0}
+  v8:u32 = select(v6,v7,v4)
+  v9:u32 = const() {"value":1}
+  v10:bool = compare.eq(x,v9)
+  v11:u32 = const() {"value":1}
+  v12:u32 = select(v10,v11,v8)
+  v13:u32 = const() {"value":2}
+  v14:bool = compare.eq(x,v13)
+  v15:u32 = const() {"value":1}
+  v16:u32 = select(v14,v15,v12)
+  v17:u32 = const() {"value":3}
+  v18:bool = compare.eq(x,v17)
+  v19:u32 = const() {"value":1}
+  v20:u32 = select(v18,v19,v16)
+  v21:u32 = const() {"value":4}
+  v22:bool = compare.eq(x,v21)
+  v23:u32 = const() {"value":0}
+  v24:u32 = select(v22,v23,v20)
+  v25:u32 = const() {"value":5}
+  v26:bool = compare.eq(x,v25)
+  v27:u32 = const() {"value":1}
+  v28:u32 = select(v26,v27,v24)
+  v29:u32 = const() {"value":6}
+  v30:bool = compare.eq(x,v29)
+  v31:u32 = const() {"value":1}
+  v32:u32 = select(v30,v31,v28)
+  v33:u32 = const() {"value":7}
+  v34:bool = compare.eq(x,v33)
+  v35:u32 = const() {"value":1}
+  v36:u32 = select(v34,v35,v32)
+  ret(v36)
+end

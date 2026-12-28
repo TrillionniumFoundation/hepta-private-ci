@@ -1,0 +1,147 @@
+{
+  "source_donor": "bb27055be5e4ee6f69f8940b9f142cd0f1b78805",
+  "final": {
+    "head": "96380f8c272ad4e1bb4b80b588a946eabf20ae63",
+    "tree": "5432a48e79f7753c0ed011fbc0aad1cbfcb88e70",
+    "base": "7773c4d2094ea73de12116c8238030ceace744cc",
+    "blobs": {
+      "codex-rs/hepta-control-plane/src/lib.rs": "4a760cd98f5bd1d279843ac4a3ccfb4697c30f4f",
+      "codex-rs/hepta-control-plane/src/planner_execution/coordinator.rs": "0717fba336df64086b63f0b271d77c6828d12e9d",
+      "codex-rs/hepta-control-plane/src/planner_execution/digest.rs": "01a2e71422016dfb8ff8069cd645409a12b0717e",
+      "codex-rs/hepta-control-plane/src/planner_execution/mod.rs": "7885f3c496e5e62db7b84a3b746c7c04d272beab",
+      "codex-rs/hepta-control-plane/src/planner_execution/recovery.rs": "443028e6037d459dd213a2fd7ddb5a8fb9981dd6",
+      "codex-rs/hepta-control-plane/src/planner_execution/storage.rs": "39b3048f8ce4df62b1b35d34739bd9dbd4858284",
+      "codex-rs/hepta-control-plane/src/planner_execution/tests/cases.rs": "7bf225f672a1dd75b02ee7ba54e2f8e349743ab8",
+      "codex-rs/hepta-control-plane/src/planner_execution/tests/fixtures.rs": "a753c7c6e62aa733dbc2bf44723bc9fc9c334015",
+      "codex-rs/hepta-control-plane/src/planner_execution/tests/mod.rs": "89642d2b9414116a48993ad51cbe10b893ac1823",
+      "codex-rs/hepta-control-plane/src/planner_execution/tests/recovery_cases.rs": "812f6281d7c0b7722b4d1153669f0c7c0fcff23a",
+      "codex-rs/hepta-control-plane/src/planner_execution/tests/storage_tests.rs": "558c391d99a9dd839546b47455889d4244a1c783",
+      "codex-rs/hepta-control-plane/src/planner_execution/types.rs": "bf24eadc6dded854325564539e6927121d258b35",
+      "codex-rs/hepta-control-plane/src/planner_store.rs": "bff372bf020fe20f8b127f02176c840a1e0e00ef"
+    },
+    "history_pack": {
+      "size": 44153,
+      "sha256": "c3b712be254fda924c55d136661394716510b6994977765f96c118a0558946ff"
+    },
+    "red_reconciliation": {
+      "head": "3fd8a1050fe357048c06e0dfef3dd450e1b7f29a",
+      "tree": "f8a13547590a52071925c772055a53a750c31be4",
+      "base": "7773c4d2094ea73de12116c8238030ceace744cc"
+    },
+    "red_dispatch": {
+      "head": "ac851b0b00607b2e21820cc08b7d3adb56e642cf",
+      "tree": "fef9a7fc738e0c4670a5e623949cbe759f82e7f7",
+      "base": "7773c4d2094ea73de12116c8238030ceace744cc"
+    },
+    "tested_green": {
+      "head": "b5731de3e518f602a7aa7622e32d7ae69fe04077",
+      "tree": "5432a48e79f7753c0ed011fbc0aad1cbfcb88e70",
+      "base": "7773c4d2094ea73de12116c8238030ceace744cc"
+    },
+    "clean": true
+  },
+  "native_host": "Linux x86_64 desktop",
+  "configured_toolchain": "Rust 1.96.0",
+  "jobs": [
+    {
+      "phase": "initial sparse checkout; setup failure before compilation",
+      "job_id": "1a25af016fb-e37d-2312d"
+    },
+    {
+      "phase": "tracked scripts restored; two actual behavior failures",
+      "job_id": "1a25af29d1a-e37d-23158"
+    },
+    {
+      "phase": "one dispatch failure, three targeted passes, full package, scoped lint",
+      "job_id": "1a25af636f5-e37d-2318d"
+    }
+  ],
+  "results": {
+    "reconciliation_red": {
+      "passed": 0,
+      "failed": 2,
+      "filtered": 221,
+      "exit_code": 100,
+      "default_retry": 1
+    },
+    "dispatch_red": {
+      "passed": 0,
+      "failed": 1,
+      "filtered": 223,
+      "exit_code": 100,
+      "default_retry": 1
+    },
+    "targeted_green": {
+      "passed": 3,
+      "failed": 0,
+      "filtered": 221,
+      "exit_code": 0
+    },
+    "full_package": {
+      "passed": 228,
+      "failed": 0,
+      "skipped": 0,
+      "binaries": 2,
+      "exit_code": 0
+    },
+    "scoped_fix_and_format": {
+      "exit_code": 0,
+      "source_diff_bytes": 0,
+      "tree_equal_to_tested_green": true
+    }
+  },
+  "initial_harness_failure": "Sparse checkout omitted scripts/just-shell.py, so fmt could not start. Restoring tracked scripts corrected the harness; this setup failure is not a behavior-test failure.",
+  "storage_port": "Typed execution evidence uses domain-separated identities inside existing OwnerObservation records. The current pinned Ed25519 checkpoint, WAL, quotas and record schema are retained.",
+  "fixed_regressions": [
+    "Reconciliation cannot hide a durable authority grant by downgrading the pending stage.",
+    "Multiple durable authority grants for one request are rejected as ambiguous.",
+    "A lost pinned checkpoint or revocation at the last dispatch clock check prevents the executor call."
+  ],
+  "limitations": [
+    "Authority, executor and reconciliation fixtures are trusted-port test doubles; this does not certify production signing adapters or remote effects.",
+    "The integration is additive and is not wired into a production effect dispatcher by this change.",
+    "No Windows execution is claimed."
+  ],
+  "packaging": {
+    "method": "Read-only bounded downloads with version and chunk hashes, then local deterministic archive construction.",
+    "verified_command_streams": 56,
+    "original_native_files": 64,
+    "remote_packaging_launch": {
+      "audit_recorded": true,
+      "business_effects_reverted": false,
+      "created_unix_ms": 1796822788712,
+      "current_process_quiescence_verified": false,
+      "directory_identity": {
+        "device": 2050,
+        "inode": 12717931,
+        "uid": 1000
+      },
+      "fence_bytes": 823,
+      "fence_sha256": "2c4fe7284e4a22e0c64b4f8cac68a95c6afcf5c84d8dc2291453d2e6d15bd4a5",
+      "future_original_launch_fenced": true,
+      "historical_execution_outcome": "unknown",
+      "job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25afada67-e37d-231d5",
+      "job_id": "1a25afada67-e37d-231d5",
+      "launch_lock_identity": {
+        "device": 2050,
+        "inode": 12717932,
+        "uid": 1000
+      },
+      "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+      "original_request_must_not_be_replayed": true,
+      "request_digest": "861ac8e4e951bdf5fa18c893c4c57e78dc5c0292d8998d93aedc3cc691459fed",
+      "retirement_observed_unix_ms": 1796822788759,
+      "retirement_publication_confirmed": true,
+      "reused_retirement": false,
+      "schema": "hepta.process-retire-unobserved-result.v1",
+      "state": "retired_unobserved",
+      "unit": "hepta-runtime-job-1a25afada67-e37d-231d5"
+    },
+    "note": "The remote packaging launch had unknown historical outcome. Its original identity was fenced, and was not replayed. This local package does not depend on that launch."
+  },
+  "archive": {
+    "members": 68,
+    "size": 36567,
+    "sha256": "1c869f3bd22291d1ba04c47a8985cded57ff0a48859b6c759f80ab2485dd85e7"
+  }
+}

@@ -1,0 +1,641 @@
+{
+  "schema": "hcsn.rocm-crosscheck.execution.v1",
+  "request_id": "hcsn-confined-flow-rocm-crosscheck-execute-20261214-v1",
+  "source_sha256": "04970d3032a76de0689b123b93068fbf0ae439ddeecefdb250d5841799adf560",
+  "host": "rog",
+  "physical_backend": "AMD HIP/ROCm",
+  "interface": "cuda:0",
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport hashlib,os,json,torch\nsource=Path.home()/\"HeptaRuntimeTasks/hcsn-confined-flow-crosscheck-20261214-v2/source.py\"\nif source.is_symlink() or hashlib.sha256(source.read_bytes()).hexdigest()!=\"04970d3032a76de0689b123b93068fbf0ae439ddeecefdb250d5841799adf560\":raise RuntimeError(\"SOURCE_CHANGED\")\nif torch.version.hip is None or torch.cuda.device_count()!=1:raise RuntimeError(\"ROCM_DEVICE_IDENTITY_CHANGED\")\np=torch.cuda.get_device_properties(0)\nidentity={\"schema\":\"hcsn-rocm-crosscheck-device-v1\",\"torch\":torch.__version__,\"hip_build\":torch.version.hip,\"cuda_build\":torch.version.cuda,\"device_index\":0,\"device_interface\":\"cuda:0\",\"physical_backend\":\"AMD HIP/ROCm\",\"device_name\":p.name,\"gcn_arch_name\":getattr(p,\"gcnArchName\",None),\"total_memory\":p.total_memory,\"exclusive_reservation\":False,\"source_sha256\":\"04970d3032a76de0689b123b93068fbf0ae439ddeecefdb250d5841799adf560\"}\nroot=Path.home()/\"HeptaRuntimeTasks/hcsn-confined-flow-rocm-crosscheck-20261214-v1\"\nroot.mkdir(exist_ok=False)\nos.chdir(root)\n(root/\"runtime_rocm_identity.json\").write_text(json.dumps(identity,indent=2)+\"\\n\")\nprint(json.dumps(identity),flush=True)\npython=Path.home()/\".venvs/rocm10/bin/python\"\nos.execv(str(python),[str(python),\"-I\",\"-B\",str(source),\"--device\",\"cuda\"])\n"
+      ],
+      "created_unix_ms": 1797250536226,
+      "cwd": null,
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS"
+      ],
+      "executable": "$REMOTE_HOME/.venvs/rocm10/bin/python",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2747ad322-10ced-18e25",
+      "idempotency_key": "hcsn-confined-flow-rocm-crosscheck-execute-20261214-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a2747ad322-10ced-18e25",
+      "request_digest": "5e151af07a074990267e786e7848dd372f8640b68ba5ad1c2fbefa40eb4719ec",
+      "request_fingerprint": 6779354434217920000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2747ad322-10ced-18e25"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2747ad322-10ced-18e25"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal_status": {
+    "at_unix_ms": 1797250542937,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2747ad322-10ced-18e25",
+    "launch_nonce": "61371a70fbdb82e8979b10a4264f8965",
+    "log_bytes": {
+      "stderr": {
+        "seen": 61,
+        "stored": 61
+      },
+      "stdout": {
+        "seen": 575,
+        "stored": 575
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"schema\": \"hcsn-rocm-crosscheck-device-v1\", \"torch\": \"2.13.0+rocm10.0.0\", \"hip_build\": \"7.15.26333\", \"cuda_build\": null, \"device_index\": 0, \"device_interface\": \"cuda:0\", \"physical_backend\": \"AMD HIP/ROCm\", \"device_name\": \"AMD Radeon 8060S Graphics\", \"gcn_arch_name\": \"gfx1151\", \"total_memory\": 107374182400, \"exclusive_reservation\": false, \"source_sha256\": \"04970d3032a76de0689b123b93068fbf0ae439ddeecefdb250d5841799adf560\"}\n{\"runtime_probe\": {\"torch_import_error\": null, \"torch_version\": \"2.13.0+rocm10.0.0\", \"cuda_available\": true, \"cuda_build\": null, \"device_count\": 1}}\n",
+  "stderr": "LLVM ERROR: IO failure on output stream: Disk quota exceeded\n",
+  "scientific_status": "incomplete_before_setup",
+  "completed_scientific_cases": 0,
+  "completion_inference": "No setup/progress artifact; native LLVM error terminated the process while the precreated JSON retained status running.",
+  "progress_file_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'confined_flow_crosscheck.cuda.progress.jsonl'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "hardware_before": {
+    "accel_devices": [
+      "/dev/accel/accel0"
+    ],
+    "bios": "GZ302EA.314",
+    "board": "GZ302EA",
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "gpus": [
+      {
+        "busy_percent": 1,
+        "card": "card1",
+        "device": "0x1586",
+        "gtt_total": 107374182400,
+        "gtt_used": 536498176,
+        "mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz *",
+        "sclk": "0: 600Mhz \n1: 738Mhz *\n2: 2900Mhz",
+        "vendor": "0x1002",
+        "vram_total": 536870912,
+        "vram_used": 482480128
+      }
+    ],
+    "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+    "hwmon": [
+      {
+        "name": "acpi_fan",
+        "path": "/sys/class/hwmon/hwmon1",
+        "values": {
+          "fan1_input": "3512"
+        }
+      },
+      {
+        "name": "mt7925_phy0",
+        "path": "/sys/class/hwmon/hwmon11",
+        "values": {
+          "temp1_input": "36000"
+        }
+      },
+      {
+        "name": "amdgpu",
+        "path": "/sys/class/hwmon/hwmon12",
+        "values": {
+          "freq1_input": "740000000",
+          "power1_average": "17223000",
+          "power1_input": "17223000",
+          "temp1_input": "42000"
+        }
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon2",
+        "values": {
+          "temp1_input": "38000",
+          "temp2_input": "45000",
+          "temp3_input": "20000"
+        }
+      },
+      {
+        "name": "BAT0",
+        "path": "/sys/class/hwmon/hwmon3",
+        "values": {
+          "power1_input": "0"
+        }
+      },
+      {
+        "name": "nvme",
+        "path": "/sys/class/hwmon/hwmon5",
+        "values": {
+          "temp1_input": "32850",
+          "temp2_input": "32850"
+        }
+      },
+      {
+        "name": "k10temp",
+        "path": "/sys/class/hwmon/hwmon8",
+        "values": {
+          "temp1_input": "45875"
+        }
+      },
+      {
+        "name": "asus",
+        "path": "/sys/class/hwmon/hwmon9",
+        "values": {
+          "fan1_input": "3400",
+          "fan2_input": "3500"
+        }
+      }
+    ],
+    "kernel": "7.0.0-44-generic",
+    "machine": "x86_64",
+    "memory": {
+      "MemAvailable": "18949392 kB",
+      "MemTotal": "128651320 kB",
+      "SwapFree": "296 kB",
+      "SwapTotal": "8388604 kB"
+    },
+    "platform": "linux",
+    "platform_profile": "performance",
+    "power_limit_semantics": "Driver-reported requests/cached values; not measured sustained power.",
+    "power_limits": {
+      "legacy_ppt_apu_sppt": "120",
+      "legacy_ppt_fppt": "120",
+      "legacy_ppt_pl1_spl": "120",
+      "legacy_ppt_pl2_sppt": "120",
+      "legacy_ppt_platform_sppt": "5",
+      "ppt_pl1_spl": {
+        "current_value": "120",
+        "default_value": "60",
+        "max_value": "120",
+        "min_value": "28"
+      },
+      "ppt_pl2_sppt": {
+        "current_value": "120",
+        "default_value": "75",
+        "max_value": "120",
+        "min_value": "32"
+      },
+      "ppt_pl3_fppt": {
+        "current_value": "120",
+        "default_value": "86",
+        "max_value": "120",
+        "min_value": "45"
+      }
+    },
+    "power_supplies": [
+      {
+        "path": "/sys/class/power_supply/AC0",
+        "values": {
+          "POWER_SUPPLY_NAME": "AC0",
+          "POWER_SUPPLY_ONLINE": "1",
+          "POWER_SUPPLY_TYPE": "Mains"
+        }
+      },
+      {
+        "path": "/sys/class/power_supply/BAT0",
+        "values": {
+          "POWER_SUPPLY_CAPACITY": "100",
+          "POWER_SUPPLY_NAME": "BAT0",
+          "POWER_SUPPLY_POWER_NOW": "0",
+          "POWER_SUPPLY_STATUS": "Full",
+          "POWER_SUPPLY_TYPE": "Battery"
+        }
+      },
+      {
+        "path": "/sys/class/power_supply/hid-0018:04F3:43C7.0001-battery",
+        "values": {
+          "POWER_SUPPLY_CAPACITY": "0",
+          "POWER_SUPPLY_NAME": "hid-0018:04F3:43C7.0001-battery",
+          "POWER_SUPPLY_ONLINE": "1",
+          "POWER_SUPPLY_STATUS": "Unknown",
+          "POWER_SUPPLY_TYPE": "Battery"
+        }
+      },
+      {
+        "path": "/sys/class/power_supply/ucsi-source-psy-USBC000:001",
+        "values": {
+          "POWER_SUPPLY_NAME": "ucsi-source-psy-USBC000:001",
+          "POWER_SUPPLY_ONLINE": "1",
+          "POWER_SUPPLY_STATUS": "Charging",
+          "POWER_SUPPLY_TYPE": "USB"
+        }
+      },
+      {
+        "path": "/sys/class/power_supply/ucsi-source-psy-USBC000:002",
+        "values": {
+          "POWER_SUPPLY_NAME": "ucsi-source-psy-USBC000:002",
+          "POWER_SUPPLY_ONLINE": "0",
+          "POWER_SUPPLY_STATUS": "Not charging",
+          "POWER_SUPPLY_TYPE": "USB"
+        }
+      }
+    ],
+    "product": "ROG Flow Z13 GZ302EA_GZ302EA",
+    "sampled_at_unix_ms": 1797250454217,
+    "schema": "hepta-hardware-v1",
+    "sensors": [
+      {
+        "available": true,
+        "sensor": "acpi_fan",
+        "source": "/sys/class/hwmon/hwmon1/fan1_input",
+        "unit": "RPM",
+        "value": 3512
+      },
+      {
+        "available": true,
+        "sensor": "mt7925_phy0",
+        "source": "/sys/class/hwmon/hwmon11/temp1_input",
+        "unit": "C",
+        "value": 36
+      },
+      {
+        "available": true,
+        "sensor": "amdgpu",
+        "source": "/sys/class/hwmon/hwmon12/temp1_input",
+        "unit": "C",
+        "value": 42
+      },
+      {
+        "available": true,
+        "sensor": "amdgpu",
+        "source": "/sys/class/hwmon/hwmon12/power1_average",
+        "unit": "W",
+        "value": 17.223
+      },
+      {
+        "available": true,
+        "sensor": "amdgpu",
+        "source": "/sys/class/hwmon/hwmon12/power1_input",
+        "unit": "W",
+        "value": 17.223
+      },
+      {
+        "available": true,
+        "sensor": "amdgpu",
+        "source": "/sys/class/hwmon/hwmon12/freq1_input",
+        "unit": "Hz",
+        "value": 740000000
+      },
+      {
+        "available": true,
+        "sensor": "acpitz",
+        "source": "/sys/class/hwmon/hwmon2/temp1_input",
+        "unit": "C",
+        "value": 38
+      },
+      {
+        "available": true,
+        "sensor": "acpitz",
+        "source": "/sys/class/hwmon/hwmon2/temp2_input",
+        "unit": "C",
+        "value": 45
+      },
+      {
+        "available": true,
+        "sensor": "acpitz",
+        "source": "/sys/class/hwmon/hwmon2/temp3_input",
+        "unit": "C",
+        "value": 20
+      },
+      {
+        "available": true,
+        "sensor": "BAT0",
+        "source": "/sys/class/hwmon/hwmon3/power1_input",
+        "unit": "W",
+        "value": 0
+      },
+      {
+        "available": true,
+        "sensor": "nvme",
+        "source": "/sys/class/hwmon/hwmon5/temp1_input",
+        "unit": "C",
+        "value": 32.85
+      },
+      {
+        "available": true,
+        "sensor": "nvme",
+        "source": "/sys/class/hwmon/hwmon5/temp2_input",
+        "unit": "C",
+        "value": 32.85
+      },
+      {
+        "available": true,
+        "sensor": "k10temp",
+        "source": "/sys/class/hwmon/hwmon8/temp1_input",
+        "unit": "C",
+        "value": 45.875
+      },
+      {
+        "available": true,
+        "sensor": "asus",
+        "source": "/sys/class/hwmon/hwmon9/fan1_input",
+        "unit": "RPM",
+        "value": 3400
+      },
+      {
+        "available": true,
+        "sensor": "asus",
+        "source": "/sys/class/hwmon/hwmon9/fan2_input",
+        "unit": "RPM",
+        "value": 3500
+      }
+    ],
+    "thunderbolt": [
+      {
+        "generation": "4",
+        "name": "0-0",
+        "unique_id": "9b453804-f07c-64f2-ffff-ffffffffffff"
+      },
+      {
+        "generation": "4",
+        "name": "1-0",
+        "unique_id": "9b453804-f17c-64f2-ffff-ffffffffffff"
+      },
+      {
+        "name": "domain0",
+        "security": "user"
+      },
+      {
+        "name": "domain1",
+        "security": "user"
+      }
+    ]
+  },
+  "host_capabilities": {
+    "allow_execute": true,
+    "allow_pty": true,
+    "allow_write": true,
+    "execution_mode": "operator",
+    "name": "rog",
+    "operator_tools": true,
+    "platform": "linux",
+    "privileged_actions": []
+  },
+  "same_account_client_observation": {
+    "same_account_device_clients": [
+      {
+        "pid": 9237,
+        "comm": "gnome-shell",
+        "device_paths": [
+          "/dev/dri/card1",
+          "/dev/dri/renderD128"
+        ]
+      },
+      {
+        "pid": 9610,
+        "comm": "warp-taskbar",
+        "device_paths": [
+          "/dev/dri/renderD128"
+        ]
+      },
+      {
+        "pid": 9695,
+        "comm": "Xwayland",
+        "device_paths": [
+          "/dev/dri/card1",
+          "/dev/dri/renderD128"
+        ]
+      },
+      {
+        "pid": 10729,
+        "comm": "mutter-x11-fram",
+        "device_paths": [
+          "/dev/dri/renderD128"
+        ]
+      },
+      {
+        "pid": 10740,
+        "comm": "ibus-x11",
+        "device_paths": [
+          "/dev/dri/renderD128"
+        ]
+      }
+    ],
+    "same_account_unreadable_or_changed_processes": 14,
+    "other_account_processes_inspected": false,
+    "reservation_acquired": false,
+    "gpu_tensors_created": false
+  },
+  "storage_observation": {
+    "filesystems": {
+      "home": {
+        "path": "$REMOTE_HOME",
+        "bytes_available": 4034936832,
+        "bytes_free": 9171714048,
+        "files_free": 44910467,
+        "files_total": 62447616
+      },
+      "tmp": {
+        "path": "/var/tmp",
+        "bytes_available": 4034936832,
+        "bytes_free": 9171714048,
+        "files_free": 44910467,
+        "files_total": 62447616
+      },
+      "shm": {
+        "path": "/dev/shm",
+        "bytes_available": 13172822016,
+        "bytes_free": 13172822016,
+        "files_free": 15799802,
+        "files_total": 16081415
+      },
+      "torch_kernel_cache": {
+        "path": "$REMOTE_HOME/.cache/torch/kernels",
+        "bytes_available": 4034936832,
+        "bytes_free": 9171714048,
+        "files_free": 44910467,
+        "files_total": 62447616
+      },
+      "amd_comgr_cache": {
+        "path": "$REMOTE_HOME/.cache/comgr",
+        "bytes_available": 4034936832,
+        "bytes_free": 9171714048,
+        "files_free": 44910467,
+        "files_total": 62447616
+      },
+      "torchinductor_cache": {
+        "path": "/var/tmp/torchinductor_qian-qi",
+        "bytes_available": 4034936832,
+        "bytes_free": 9171714048,
+        "files_free": 44910467,
+        "files_total": 62447616
+      }
+    },
+    "rlimit_fsize": [
+      -1,
+      -1
+    ],
+    "cache_env": {
+      "TMPDIR": null,
+      "AMD_COMGR_CACHE": null,
+      "AMD_COMGR_CACHE_DIR": null,
+      "HIP_CACHE_DIR": null,
+      "MIOPEN_USER_DB_PATH": null,
+      "TORCHINDUCTOR_CACHE_DIR": null,
+      "PYTORCH_KERNEL_CACHE_PATH": null
+    },
+    "quota_tool": null,
+    "quota_observation": null
+  },
+  "mount_observation": {
+    "stats": {
+      "/": {
+        "bytes_available": 3085602816,
+        "bytes_free": 8222380032,
+        "bytes_total": 1005867986944,
+        "inodes_free": 44910327,
+        "device_id": 66306,
+        "mode": "0o755",
+        "is_symlink": false
+      },
+      "/tmp": {
+        "bytes_available": 12085420032,
+        "bytes_free": 12085420032,
+        "bytes_total": 65869475840,
+        "inodes_free": 329185,
+        "device_id": 51,
+        "mode": "0o1777",
+        "is_symlink": false
+      },
+      "/var/tmp": {
+        "bytes_available": 3085602816,
+        "bytes_free": 8222380032,
+        "bytes_total": 1005867986944,
+        "inodes_free": 44910327,
+        "device_id": 66306,
+        "mode": "0o1777",
+        "is_symlink": false
+      },
+      "/dev/shm": {
+        "bytes_available": 13172822016,
+        "bytes_free": 13172822016,
+        "bytes_total": 65869475840,
+        "inodes_free": 15799802,
+        "device_id": 29,
+        "mode": "0o1777",
+        "is_symlink": false
+      },
+      "$REMOTE_HOME": {
+        "bytes_available": 3085602816,
+        "bytes_free": 8222380032,
+        "bytes_total": 1005867986944,
+        "inodes_free": 44910327,
+        "device_id": 66306,
+        "mode": "0o755",
+        "is_symlink": false
+      },
+      "$REMOTE_HOME/HeptaRuntimeTasks": {
+        "bytes_available": 3085602816,
+        "bytes_free": 8222380032,
+        "bytes_total": 1005867986944,
+        "inodes_free": 44910327,
+        "device_id": 66306,
+        "mode": "0o700",
+        "is_symlink": false
+      }
+    },
+    "mounts": [
+      "33 2 259:2 / / rw,relatime shared:1 - ext4 /dev/nvme0n1p2 rw",
+      "35 30 0:29 / /dev/shm rw,nosuid,nodev shared:4 - tmpfs tmpfs rw,inode64,usrquota",
+      "300 33 0:51 / /tmp rw,nosuid,nodev shared:264 - tmpfs tmpfs rw,nr_inodes=1048576,inode64,usrquota"
+    ],
+    "scope": "read-only capacity and mount metadata; no private file contents"
+  },
+  "own_uid_quota_observation": {
+    "operation": "Q_GETQUOTA only; own uid; no mutation",
+    "header_sha256": "ce5484b654f33927e42fcd1eaa59cdb0f33237032a845a2c85770b52b3dd212d",
+    "syscall_header_sha256": "261fc370ad799ba94c342ce4a3f8a83232e5e76339ca3cea5e5090efcc22370a",
+    "syscall_number": 443,
+    "q_getquota": 8388615,
+    "subcmd_shift": 8,
+    "usrquota": 0,
+    "dqblk_bytes": 72,
+    "quotas": {
+      "/tmp": {
+        "returncode": 0,
+        "errno": 0,
+        "error": null,
+        "values": {
+          "bhardlimit": 52509103,
+          "bsoftlimit": 52509103,
+          "curspace": 53769318400,
+          "ihardlimit": 0,
+          "isoftlimit": 0,
+          "curinodes": 719059,
+          "btime": 0,
+          "itime": 0,
+          "valid": 63
+        }
+      },
+      "/dev/shm": {
+        "returncode": 0,
+        "errno": 0,
+        "error": null,
+        "values": {
+          "bhardlimit": 51460527,
+          "bsoftlimit": 51460527,
+          "curspace": 52695576576,
+          "ihardlimit": 0,
+          "isoftlimit": 0,
+          "curinodes": 281266,
+          "btime": 0,
+          "itime": 0,
+          "valid": 63
+        }
+      },
+      "$REMOTE_HOME": {
+        "returncode": -1,
+        "errno": 3,
+        "error": "No such process",
+        "values": null
+      }
+    }
+  },
+  "resource_limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "timeout_seconds": 300
+  },
+  "formal_quota_mutation": false,
+  "files_deleted": false,
+  "scientific_pass": false
+}

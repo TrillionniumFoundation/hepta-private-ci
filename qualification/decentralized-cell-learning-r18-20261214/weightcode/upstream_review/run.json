@@ -1,0 +1,61 @@
+{
+  "budget": 8,
+  "created_at": "2026-11-06T05:04:52.808862+00:00",
+  "editor": {
+    "effort": "max",
+    "launcher": "claude",
+    "model": "claude-opus-5-5"
+  },
+  "final": {
+    "broken": 0,
+    "child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+    "dir": "final",
+    "edit_frac": 0.003829721073416462,
+    "edit_size": 3079,
+    "editor_patch": null,
+    "fixed": 2567,
+    "is_base_noop": false,
+    "kind": "checked",
+    "model": "final/model.npz",
+    "n_changed": 257,
+    "parent": "instance",
+    "patch_id": "centroid_meanrow_floor.py",
+    "program": {
+      "deltas": "final/deltas.npz",
+      "deltas_sha256": "8057047b4015f31fd76ebc03411d0e5f8e0bac37ed747bdfe63354329fc3c005",
+      "file": "final/centroid_meanrow_floor.py",
+      "patch": "final/patch.json",
+      "patch_sha256": "94f927f856464dbaa93d57fb73ad5e8ef1c58a2e53db17c99ac759291d64b44b",
+      "run_record": "final/program_run.json",
+      "sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320"
+    },
+    "query_index": 1,
+    "reason": "final-patch rule (contract 5.2)",
+    "score": 2567,
+    "score_new": 2567,
+    "score_old": 0
+  },
+  "finalized_at": "2026-11-06T05:36:38.384838+00:00",
+  "flags": {
+    "audit_status": "done",
+    "audit_verdict": "SOFT_FLAGS",
+    "edit_limits_enforced": true,
+    "infra": false
+  },
+  "instance": {
+    "condition": "addprim_jump",
+    "dataset": "scan",
+    "evidence_rule": "scanskill-v1",
+    "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+    "instance_id": "ncc5c260f",
+    "params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+    "split_role": "dev"
+  },
+  "method": "LEARN",
+  "queries_used": 3,
+  "repeat": 0,
+  "schema": "wrsi.editor_run.v0",
+  "session_id": "s9be29c2c302e4daa",
+  "session_result": "session_result.json",
+  "status": "complete"
+}

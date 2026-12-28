@@ -894,6 +894,9 @@ pub struct ThreadQueueAddResponse {
 pub enum ThreadQueueReconcileMode {
     AllowIfAbsent,
     ReconcileOnly,
+    // Preserve a durable cancellation only when this exact input is absent
+    // from both the original queue and rollout. Never deletes queued input.
+    CloseIfAbsent,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, JsonSchema, TS)]
@@ -1706,6 +1709,24 @@ pub struct ThreadReadParams {
 #[serde(rename_all = "camelCase")]
 #[ts(export_to = "v2/")]
 pub struct ThreadReadResponse {
+    pub thread: Thread,
+}
+
+/// Read bounded, completed observations from the same loaded ephemeral runtime.
+/// This never materializes, resumes, or reconstructs a thread from storage.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, JsonSchema, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export_to = "v2/")]
+pub struct ThreadReadLiveParams {
+    pub thread_id: String,
+    /// The exact runtime session returned by thread/start.
+    pub session_id: String,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, JsonSchema, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export_to = "v2/")]
+pub struct ThreadReadLiveResponse {
     pub thread: Thread,
 }
 

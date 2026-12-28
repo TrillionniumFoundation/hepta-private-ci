@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.current-cut-native-qualification.v1",
+  "baseline_commit": "9c0dd24a40723fb1b4529530eb35d4c2bf11928f",
+  "composition_commit": "e2ca84135f0dba6307087ff7649470ea08c71e7d",
+  "projection_commit": "c6cfd1ce312ae557adca70acc510bf4988bd42db",
+  "source_projection_verified_blobs": 11451,
+  "complete_product_delta": 28,
+  "source": "/home/qian-qi/hepta-memory-current-cut-dcd208d0bfcd/source",
+  "candidate_paths": [
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_host.rs",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_host_tests.rs",
+    "codex-rs/hepta-agentd/src/lib.rs"
+  ],
+  "declared_test_count": 8,
+  "custody": "authored isolated local test directories; no attestation or real-user claim",
+  "frontier_limit": "16 MiB each, complete history validation; no reset/truncation and no 20-hour high-frequency daemon claim",
+  "lock": "/home/qian-qi/hepta-reserved-decision-core-native-5362-v1/runner.lock",
+  "stages": [
+    {
+      "name": "fmt-before",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.30956017109565437,
+      "child_user_seconds": 0.231212,
+      "child_system_seconds": 0.11445999999999998,
+      "source_changed": [
+        "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs",
+        "codex-rs/hepta-agentd/src/cognitive_current_cut_host.rs",
+        "codex-rs/hepta-agentd/src/cognitive_current_cut_host_tests.rs"
+      ],
+      "logs": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "test-01",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "-E",
+        "test(cognitive_current_cut_host::tests::current_cut_)",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 339.88891962193884,
+      "child_user_seconds": 413.702339,
+      "child_system_seconds": 33.274013000000004,
+      "source_changed": [],
+      "logs": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 65979,
+          "sha256": "745ff92d5d6e0c857180da6527bffd411cef08f024f16d2df6e0af9339cc2492"
+        }
+      }
+    },
+    {
+      "name": "scoped-fix",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 197.63534182216972,
+      "child_user_seconds": 199.015516,
+      "child_system_seconds": 23.358595,
+      "source_changed": [],
+      "logs": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 71631,
+          "sha256": "e39fded6a9a7e02ec857934ca816c54a3ca1394d77ab7564ae73fa5b0332bdea"
+        }
+      }
+    }
+  ],
+  "automatic_scope_repairs": [],
+  "lock_identity": [
+    2050,
+    55876396
+  ],
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "started_utc": "2026-12-06T13:30:38Z",
+  "error_type": "RuntimeError",
+  "error": "unexpected source mutation ['codex-rs/hepta-agentd/src/cell_split_owner_tests.rs', 'codex-rs/hepta-agentd/src/cognitive_context.rs']",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/hepta-memory-current-cut-dcd208d0bfcd/native-runner-01.py\", line 71, in <module>\n    scope_guard('scoped-fix',repair_known=True)\n  File \"/home/qian-qi/hepta-memory-current-cut-dcd208d0bfcd/native-runner-01.py\", line 41, in scope_guard\n    else: raise RuntimeError('unexpected source mutation '+repr(sorted(unexpected)))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: unexpected source mutation ['codex-rs/hepta-agentd/src/cell_split_owner_tests.rs', 'codex-rs/hepta-agentd/src/cognitive_context.rs']\n",
+  "exit_code": 1,
+  "wall_seconds": 539.433430962963,
+  "child_user_seconds": 613.190411,
+  "child_system_seconds": 57.208923,
+  "final_changed_paths": [
+    "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+    "codex-rs/hepta-agentd/src/cognitive_context.rs",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_host.rs",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_host_tests.rs",
+    "codex-rs/hepta-agentd/src/lib.rs"
+  ]
+}

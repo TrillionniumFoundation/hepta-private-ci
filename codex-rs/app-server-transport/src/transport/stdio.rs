@@ -12,6 +12,7 @@ use std::io::ErrorKind;
 use std::io::Result as IoResult;
 use tokio::io;
 use tokio::io::AsyncBufReadExt;
+use tokio::io::AsyncWrite;
 use tokio::io::AsyncWriteExt;
 use tokio::io::BufReader;
 use tokio::sync::mpsc;
@@ -27,7 +28,7 @@ pub async fn start_stdio_connection(
     initialize_client_name_tx: oneshot::Sender<String>,
 ) -> IoResult<()> {
     let connection_id = next_connection_id();
-    let (writer_tx, mut writer_rx) = mpsc::channel::<QueuedOutgoingMessage>(CHANNEL_CAPACITY);
+    let (writer_tx, writer_rx) = mpsc::channel::<QueuedOutgoingMessage>(CHANNEL_CAPACITY);
     let writer_tx_for_reader = writer_tx.clone();
     transport_event_tx
         .send(TransportEvent::ConnectionOpened {
@@ -80,23 +81,30 @@ pub async fn start_stdio_connection(
     }));
 
     stdio_handles.push(tokio::spawn(async move {
-        let mut stdout = io::stdout();
-        while let Some(queued_message) = writer_rx.recv().await {
-            let Some(mut json) = serialize_outgoing_message(queued_message.message) else {
-                continue;
-            };
-            json.push('\n');
-            if let Err(err) = stdout.write_all(json.as_bytes()).await {
-                error!("Failed to write to stdout: {err}");
-                break;
-            }
-            if let Some(write_complete_tx) = queued_message.write_complete_tx {
-                let _ = write_complete_tx.send(());
-            }
+        if let Err(err) = run_stdio_outbound_loop(io::stdout(), writer_rx).await {
+            error!("Failed to write or flush stdout: {err}");
         }
         info!("stdout writer exited (channel closed)");
     }));
 
+    Ok(())
+}
+
+async fn run_stdio_outbound_loop(
+    mut writer: impl AsyncWrite + Unpin,
+    mut writer_rx: mpsc::Receiver<QueuedOutgoingMessage>,
+) -> IoResult<()> {
+    while let Some(queued_message) = writer_rx.recv().await {
+        let Some(mut json) = serialize_outgoing_message(queued_message.message) else {
+            continue;
+        };
+        json.push('\n');
+        writer.write_all(json.as_bytes()).await?;
+        writer.flush().await?;
+        if let Some(write_complete_tx) = queued_message.write_complete_tx {
+            let _ = write_complete_tx.send(());
+        }
+    }
     Ok(())
 }
 
@@ -111,3 +119,7 @@ fn stdio_initialize_client_name(line: &str) -> Option<String> {
     let params = serde_json::from_value::<InitializeParams>(params?).ok()?;
     Some(params.client_info.name)
 }
+
+#[cfg(test)]
+#[path = "stdio_write_completion_tests.rs"]
+mod write_completion_tests;

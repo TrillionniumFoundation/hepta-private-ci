@@ -1,0 +1,69 @@
+{
+  "id": "pft-metric-refinement-20261219-v1",
+  "status": "preregistered_before_real_cache_run",
+  "rho": 1e-06,
+  "beta": 16,
+  "eta": 1,
+  "max_steps": 8,
+  "epsilon": 0,
+  "tau": 1e-08,
+  "full_gap_tolerance": 1e-10,
+  "ray_gap_tolerance": 1e-14,
+  "ray_max_iterations": 100,
+  "projection_penalty": 1,
+  "projection_max_iterations": 1000,
+  "projection_gap_tolerance": 1e-12,
+  "objective_agreement_tolerance": 1e-10,
+  "nonincrease_tolerance": 1e-12,
+  "dimensions": {
+    "training_rows": 2048,
+    "protected_training_rows": 256,
+    "features": 128,
+    "writable_classes": 846,
+    "vocabulary": 50304,
+    "adaptation_calibration_rows": 512,
+    "protection_calibration_rows": 128
+  },
+  "reference_protocol_id": "pft-ce-ray-cache-20261219-recovered-v3-f16",
+  "inputs": {
+    "training": {
+      "sha256": "ce7a47f71ab6ff97e147ae10d0ed4d7c53205776b85554256b7eb366b6f37fa4",
+      "file_bytes": 9389444
+    },
+    "calibration": {
+      "sha256": "4fcb56b23ea5ba5f3e489ec245e013d8f7327f64338b92412e6567e18debd5b1",
+      "file_bytes": 119128733
+    },
+    "initial": {
+      "sha256": "d2e0bdc1989880eec1153d40247d554684e394697fc44b1ae15be5a95d1c2c79",
+      "file_bytes": 1608785
+    },
+    "parent_model": {
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "file_bytes": 28143920
+    },
+    "reference_result": {
+      "sha256": "d9973491917be4c25519be0db87f7565db82ec373d47eaf7153183e5ee638a57",
+      "file_bytes": 35524
+    }
+  },
+  "dependency_sha256": {
+    "../ce_ray_experiment/run_cache_ray.py": "ef738ec8afe9aaff7ad4639a7ff1397889af0771ff2bd7bb6e80287a7a5d186d",
+    "../ce_ray_experiment/PROTOCOL.json": "9ad23bb3273ddac7d1cb3e8cb4fe89069c1f0a679cbaef53c1cf913e8b1544ce",
+    "../ce_ray/ce_ray.py": "7b3e1add59ba2c88106da8586b6564cd080934ae13fbd81b7e07a9d9e2cc9a32",
+    "../ce_ray/curvature_gap.py": "49b6ae47a1bf2bfe968248229df930f256aea327ab0f8d8ba1c5323832cdc7d0",
+    "../ce_ray/preservation_projection.py": "62a802202f4c854d3e8f89bafe331fd5b42d5f80c961bd09e68ea9baafdbf41f",
+    "../field_spd/preservation_interval.py": "30e5032e9d27e6a3e069a1a78557a459560fa45c50554721cdc4af35d7967d5a"
+  },
+  "initialization": "Use only the ideal F64 delta from the fixed Q_parent_gradient ray artifact; never its rounded installed_delta. Initial constraint multipliers are zero. This is incremental refinement: the earlier Q direction construction and Q-ray solve occurred before this experiment and are excluded from all refinement timers.",
+  "objective": "Complete-vocabulary cached CE plus the fixed lambda/beta training regularizer. g is this objective gradient before adding constraint multipliers. Q=lambda I+beta P.T@P/M, using original protected_training.",
+  "constraint_set": "Fixed original protection calibration parent winners and gamma=2*epsilon+tau for the entire run, all 50304 classes through exact writable/immutable compression. No recalibration of winners, margins or hyperparameters.",
+  "step": "V=E-Q^{-1}g(E). If V is numerically feasible, bypass the metric projection solver; still report feasibility-check cost. Otherwise use frozen structured Q-metric projection and its already penalty-scaled nonnegative multipliers. Then minimize genuine CE on Ray(base=E,direction=P-E), alpha in [0,1], with x_tolerance=0.",
+  "projection_failure": "A verified strict zero anchor is preferred; otherwise current E must be strict. No margin relaxation. Nonconverged projection retains E and reevaluates its CE gap with the returned valid dual; stop with explicit unclosed status unless that current-point bound already meets the goal.",
+  "ray_failure": "Recheck actual E+alpha(P-E). Negative actual slack, unclosed ray gap or objective inconsistency rejects that update and retains preceding verified E. No negative slack is clipped to zero; no stale candidate gap is reused as accepted-point evidence.",
+  "rounding": "All iterative states, gradients and constraints are F64. Only after the loop, lift original F16 parent rows to F32 and perform one RN64-add/RN32-store operation for the final artifact. Reevaluate effective delta separately. No physical model install or model forward occurs.",
+  "scope": "Numerical floating-point diagnostics in fixed 128x846 writable-head subspace. Previously exposed calibration, no new holdout, no final data, no winner selection, no full-LLM inverse-weight claim.",
+  "cost": "Count proposal Q factorizations/solves, full gradient evaluations, matrix-gap helper calls, structured projection calls/iterations and ray evaluations separately. Timings include validation and raw F64 state artifact/readback costs. Projection has its own Q factorizations for diagnostics; these are not hidden inside proposal solve counts. The proposal factor count excludes the separately counted Q validation Cholesky and the factorizations inside the matrix-gap and projection helpers. All helper time is included. The initial frozen Q-ray construction and solve are excluded; report the historical reference-cache cost separately without adding it to or attributing all of it to this refinement.",
+  "sources": "External launcher verifies this source freeze before interpreter start and uses a fresh bytecode-free bundle. In-process checks supplement that freeze. NumPy and SciPy are required; report actual versions.",
+  "optimality_bound": "At every saved actual E, recompute full objective gradient and actual slacks. Evaluate zero-dual bound and, when nonzero, latest projection-dual bound. Use the smaller valid bound by a fixed rule, recording both. Every adjoint/slack/gradient belongs to that same E. A nonzero raw gradient is not a failure at an active constraint."
+}

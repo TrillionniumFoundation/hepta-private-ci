@@ -309,7 +309,7 @@ fn malformed_extent_manifests_cannot_reinterpret_or_trim_committed_bytes() {
                     {"realization_id": "realization:0", "payload": [1]}
                 ])
             }
-            "schema" => value["schema"] = 4.into(),
+            "schema" => value["schema"] = 6.into(),
             _ => unreachable!(),
         }
         std::fs::write(&manifest, serde_json::to_vec(&value).must("encode")).must("mutate");
@@ -325,3 +325,6 @@ fn malformed_extent_manifests_cannot_reinterpret_or_trim_committed_bytes() {
         );
     }
 }
+
+#[path = "durable_relation_tests.rs"]
+mod relation_tests;

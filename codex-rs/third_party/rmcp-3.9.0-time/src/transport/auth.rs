@@ -77,6 +77,18 @@ pub enum OAuthHttpRedirectPolicy {
     Stop,
 }
 
+/// The discovery role carried in an outbound HTTP request's extensions.
+///
+/// Resource metadata and authorization metadata can share an origin. HTTP
+/// adapters must not attach resource credentials to authorization metadata.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum OAuthDiscoveryRequestRole {
+    /// The protected resource probe or its resource metadata document.
+    ProtectedResource,
+    /// Authorization server metadata, including its same-origin redirects.
+    AuthorizationServer,
+}
+
 /// A complete outbound HTTP operation requested by the OAuth implementation.
 #[non_exhaustive]
 pub struct OAuthHttpRequest {
@@ -2748,7 +2760,10 @@ impl AuthorizationManager {
     ) -> Result<Option<AuthorizationMetadata>, AuthError> {
         debug!("discovery url: {:?}", discovery_url);
         let response = self
-            .discovery_get(discovery_url)
+            .discovery_get(
+                discovery_url,
+                OAuthDiscoveryRequestRole::AuthorizationServer,
+            )
             .await
             .map_err(|error| Self::discovery_failed(discovery_url, error))?;
 
@@ -3090,7 +3105,7 @@ impl AuthorizationManager {
             }
 
             let response = self
-                .discovery_get(&candidate_url)
+                .discovery_get(&candidate_url, OAuthDiscoveryRequestRole::ProtectedResource)
                 .await
                 .map_err(|error| Self::discovery_failed(&candidate_url, error))?;
 
@@ -3146,7 +3161,7 @@ impl AuthorizationManager {
     /// https://www.rfc-editor.org/rfc/rfc9728.html#name-use-of-www-authenticate-for
     async fn probe_resource_endpoint_for_challenge(&self) -> Result<Option<Url>, AuthError> {
         let response = self
-            .discovery_get(&self.base_url)
+            .discovery_get(&self.base_url, OAuthDiscoveryRequestRole::ProtectedResource)
             .await
             .map_err(|error| Self::discovery_failed(&self.base_url, error))?;
 
@@ -3203,7 +3218,10 @@ impl AuthorizationManager {
             resource_metadata_url
         );
         let response = self
-            .discovery_get(resource_metadata_url)
+            .discovery_get(
+                resource_metadata_url,
+                OAuthDiscoveryRequestRole::ProtectedResource,
+            )
             .await
             .map_err(|error| Self::discovery_failed(resource_metadata_url, error))?;
 
@@ -3315,12 +3333,17 @@ impl AuthorizationManager {
         Ok(response)
     }
 
-    async fn discovery_get(&self, url: &Url) -> Result<HttpResponse, OAuthHttpClientError> {
+    async fn discovery_get(
+        &self,
+        url: &Url,
+        role: OAuthDiscoveryRequestRole,
+    ) -> Result<HttpResponse, OAuthHttpClientError> {
         let mut current_url = url.clone();
         for _ in 0..MAX_OAUTH_REDIRECTS {
             let request = oauth2::http::Request::builder()
                 .method("GET")
                 .uri(current_url.as_str())
+                .extension(role)
                 .header(HEADER_MCP_PROTOCOL_VERSION, "2024-11-05")
                 .body(Vec::new())
                 .map_err(|error| Box::new(error) as OAuthHttpClientError)?;
@@ -6817,7 +6840,10 @@ mod tests {
         .unwrap();
 
         let response = manager
-            .discovery_get(&Url::parse("https://mcp.example.com/start").unwrap())
+            .discovery_get(
+                &Url::parse("https://mcp.example.com/start").unwrap(),
+                super::OAuthDiscoveryRequestRole::ProtectedResource,
+            )
             .await
             .unwrap();
         let requests = client.requests();
@@ -6853,7 +6879,10 @@ mod tests {
         .unwrap();
 
         let err = manager
-            .discovery_get(&Url::parse("https://mcp.example.com/start").unwrap())
+            .discovery_get(
+                &Url::parse("https://mcp.example.com/start").unwrap(),
+                super::OAuthDiscoveryRequestRole::ProtectedResource,
+            )
             .await
             .unwrap_err();
 

@@ -1,0 +1,17 @@
+--- executed_source
++++ portable_reproducer
+@@ -3,8 +3,12 @@
+ import hashlib, io, json, math, os, resource, signal, time, zipfile
+ from pathlib import Path
+ 
+-HERE=Path(__file__).resolve().parent
+-ARCHIVE=Path('/workspace/scratch/da8d4b2df479/audit/reachable_inverse_v3_run3/RESULTS.zip')
++import sys
++if len(sys.argv)!=3:
++    raise SystemExit('usage: reproduce_saved_quadratics.py RAW_RESULTS.zip NEW_OUTPUT_DIR')
++ARCHIVE=Path(sys.argv[1]).resolve(strict=True)
++HERE=Path(sys.argv[2]).resolve()
++HERE.mkdir(parents=True,exist_ok=False)
+ EXPECTED='f603c43fc9ba102dba7add4e27a7cb80ec8ec4b3a2574c4235fee5ecaeaaff73'
+ START=time.monotonic()
+ CPU=time.process_time()

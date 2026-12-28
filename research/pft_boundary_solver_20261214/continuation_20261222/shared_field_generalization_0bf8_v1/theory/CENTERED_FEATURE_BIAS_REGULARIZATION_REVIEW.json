@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.pft.centered-feature-theory-review.v1",
+  "date": "2026-12-22",
+  "document": "theory/CENTERED_FEATURE_BIAS_REGULARIZATION_ZH.md",
+  "document_blob": "01812260e0364e8ec8f343fc1d37e105f9fd1155",
+  "status": "PURE_MATHEMATICAL_DERIVATION_READY_FOR_ROOT_REVIEW",
+  "performed": {
+    "new_fit": false,
+    "new_validation_read": false,
+    "numerical_experiment": false,
+    "git_ref_update": false,
+    "blob_readback_equal": true
+  },
+  "exact_results": {
+    "constant_u_penalty_ratio": "1/(1+||m||^2), for nonzero fixed constant logit shift",
+    "general_design_constant_penalty_ratio": "1/(1+||Proj_{span(u_i-m)^perp} m||^2)",
+    "average_response_coupling": "a=b+Wm; penalty=mu/2*(||a-Wm||^2+||W||_F^2)",
+    "centered_feature": "phi_c=(1,(u-m)/2)/sqrt(2), with task-weighted train-only frozen m",
+    "centered_constant_penalty": "mu*||c||^2, equal to bias-only",
+    "disclosed_slope_change": "same physical centered slope W corresponds to V_c=2W, so new isotropic ridge has coefficient 4 on ||W||^2",
+    "norm_bound": "R<=1",
+    "strong_convexity": "mu in Euclidean coefficient coordinates",
+    "smoothing_bias_bound": 0.00046875,
+    "safe_gradient_lipschitz_bound": 6401.1,
+    "data_dependent_center_drift": "sup_x ||phi_S-phi_Sprime|| <= 1/(sqrt(2)*N)",
+    "no_population_NDU_guarantee": true
+  },
+  "scope_limits": [
+    "No claim that observed features are constant, nearly constant, or rank deficient; actual feature statistics were not read.",
+    "Training CE advantage alone can arise without context under an exact binary counterexample.",
+    "Centering matches constant-response ridge cost, not all function-space capacity or regularization.",
+    "Fixed-feature 4/(mu*N) mean-ERM stability is not silently reused when center is reestimated from training data.",
+    "Teacher probability identities assume exact normalization; stored finite-precision mass discrepancy is separate.",
+    "No previous failed heldout outcome is reclassified or used for tuning."
+  ],
+  "future_freeze_requirements": [
+    "train-only task weighting, fixed center and feature schema hashes",
+    "one fixed scaling rule and unchanged bias column",
+    "predeclared numeric tolerances and complete cost ledger",
+    "coefficient-to-feature-schema binding, including aliases",
+    "all new source/candidate/test order preregistered"
+  ]
+}

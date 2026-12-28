@@ -1,0 +1,90 @@
+{
+  "baseline_selection": "first registered pre-run observation in each mode; report all repetitions, no averaging or selection",
+  "batch": 16,
+  "calibration_splits": {
+    "adaptation_calibration": {
+      "rows": 512,
+      "sha256": "7f97e09c155f0c45370581bb16e01e316a4cd54b9f8dcc58f57013b728d58497"
+    },
+    "protection_calibration": {
+      "rows": 128,
+      "sha256": "5a63f2e4032bd771eb004d140c98b277a4d9ea9342bb0e0ddea9502e2964fa25"
+    }
+  },
+  "config_sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+  "directions": "reuse each exact original inverse arm coefficient and original pinned full Jacobian blocks; +/- independently install from exact parent",
+  "epsilon_order": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "final_data_read": false,
+  "forward_protocol_sha256": "882d14bc747c2c87a1621510c661e68ec91cc24517bd1d7edfa11d15a9e4086a",
+  "forward_source_manifest_sha256": "65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d",
+  "full_state_restoration_required": true,
+  "id": "pft-full-parameter-execution-mode-diagnostic-v1",
+  "input_manifest_sha256": "793add3cdab303f79082c033ebb512a5d89e3cd78492c9f42db59b79f14e8e74",
+  "input_sequence_length": 128,
+  "interop_threads": 1,
+  "jvp": "one torch.func.jvp over torch.func.functional_call at parent, direction RN32(J^T solve(K,[1,1])); compare with stored full-J F64 contraction on the same RN32 tangent",
+  "jvp_attempts": 1,
+  "jvp_failure": "record unsupported/failure without fallback; continue fixed differences only after verified full parent restoration",
+  "loader_probes_separate": 2,
+  "maximum_jvp_function_calls": 1,
+  "maximum_jvp_input_token_visits": 256,
+  "maximum_jvp_model_prompts": 2,
+  "maximum_observation_forward_calls": 18,
+  "maximum_observation_input_token_visits": 4608,
+  "maximum_observation_prompts": 36,
+  "mode_meanings": {
+    "grad": "all canonical parameters requires_grad=True; frozen collect_observation with torch.enable_grad",
+    "inference": "all canonical parameters requires_grad=False; frozen collect_observation with torch.inference_mode"
+  },
+  "model_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+  "modes": [
+    "grad",
+    "inference"
+  ],
+  "new_training_or_quality_comparison": false,
+  "observation_labels": [
+    285,
+    190
+  ],
+  "observation_rows": [
+    0,
+    1
+  ],
+  "old_inverse_arm_names": [
+    "epsilon_1e-3__inverse",
+    "epsilon_1e-2__inverse",
+    "epsilon_5e-2__inverse"
+  ],
+  "original_design_freeze_sha256": "d2fcdb74f8fc9a8a6382ecc07977ddbe4ab32f2d6dc436bd705ee15e01be9f07",
+  "original_protocol_sha256": "be4b483efe384abbb07a9c3698aa38b7816aa5ec4e06777fad7682423d29265f",
+  "original_worker_sha256": {
+    "natural_protocol.py": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad",
+    "natural_runtime.py": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450"
+  },
+  "parent_artifact_admission": "verify exact old PARENT_OBSERVATIONS.npz file SHA, then materialize only observation_contexts/labels/log_probs; container also contains already exposed protection arrays",
+  "parent_repeats_after": 1,
+  "parent_repeats_before": 2,
+  "parent_result_filename": "FULL_PARAMETER_INVERSE_RESULT.json",
+  "positive_installed_state_must_match_original": true,
+  "precision_flags_changed": false,
+  "protection_forward_performed": false,
+  "reference_result_sha256": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d",
+  "reference_run_directory": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/full_parameter_inverse_run_v1",
+  "reference_source_freeze_sha256": "73b9b18072c755c39c5ec501aaadbccf1f1c88953821c4dbc9e567dbcaa33f9f",
+  "required_torch": "2.13.0+cpu",
+  "required_transformers": "4.57.3",
+  "sign_order": [
+    1,
+    -1
+  ],
+  "startup_requirement": "new stdlib launcher and outer supervisor verify the complete 19-entry source manifest before ML import; the child rechecks admission, original result, all Jacobian file/array identities and frozen input pins",
+  "status": "registered-executable-before-first-diagnostic-run",
+  "threads": 4,
+  "threads_changed": false,
+  "uniform_hessian_or_jacobian_error_bound_claim": false,
+  "vocabulary": 50304
+}

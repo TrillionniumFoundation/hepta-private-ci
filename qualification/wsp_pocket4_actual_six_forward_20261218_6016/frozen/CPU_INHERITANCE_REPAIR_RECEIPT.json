@@ -1,0 +1,23 @@
+{
+  "inherited_hard_limit_required": "RLIM_INFINITY or >= 245",
+  "model_forwards": 0,
+  "model_imports": 0,
+  "new_bytes": 6031,
+  "new_launcher_sha256": "f60567906ff6ad17d8c6a74d714586e4ad90a48dcc713f52aa3541c155e5ce93",
+  "old_bytes": 5700,
+  "old_launcher_sha256": "439468b28d687e4c03f455e21e08d212a85bc693413bfd9c9577c7dd5b1297d8",
+  "operator_jobs": 0,
+  "reason": "Popen child inherits hard limits; parent cannot lower hard CPU limit to 15 before child sets its 245-second hard limit",
+  "schema": "hepta.pocket4.cpu-inheritance-static-repair.v1",
+  "scientific_inputs_changed": false,
+  "supervisor_cpu_seconds_soft_hard": [
+    10,
+    15
+  ],
+  "validation": "AST parse only; no launcher execution; manifest/protocol finalization pending owner",
+  "worker_cpu_seconds_soft_hard": [
+    240,
+    245
+  ],
+  "worker_unchanged_sha256": "938782a712094ae666985e5b1247b81392b7dda027095ebefb260170f5777547"
+}

@@ -1,0 +1,22 @@
+--- before_finalization_gate/analyse_three.py
++++ source/analyse_three.py
+@@ -288,9 +288,18 @@
+                         "worker_wall_seconds":time.monotonic()-wall0,
+                         "parent_wait4_needed_for_whole_child":True}
+         result["subset_or_direction_endpoints_are_not_new_FP_checkpoints"]=True
+-        try:event("TERMINAL",status=result["status"],scientific_completed=result["scientific_completed"])
++        terminal_complete=False
++        try:
++            event("TERMINAL",status=result["status"],provisional_scientific_completed=result["scientific_completed"],
++                  final_result_not_yet_confirmed=True)
++            if "EVENTS.jsonl" in evidence.streams:evidence.finish("EVENTS.jsonl")
++            terminal_complete=True
+         except BaseException as error:result["errors"].append({"stage":"terminal_event","message":str(error)})
+         result["partial_streams"]=evidence.close_open()
++        result["finalization_complete"]=bool(terminal_complete and not result["partial_streams"]
++                                               and not result["errors"] and not denied)
++        result["scientific_completed"]=bool(result["scientific_completed"] and result["finalization_complete"])
++        if not result["scientific_completed"] and completed:result["status"]="FAILED_FINALIZATION"
+         result["outputs_before_result"]=list(evidence.records.values())
+         result["provider_attestation"]=False;result["ENTRY_RESULT_is_independent_watchdog"]=False
+         save("RESULT.json",result)

@@ -1,0 +1,49 @@
+{
+  "schema": "msp-bw01-portable-comparison-v1",
+  "task": "B-W01 / WeightBench TR02-SUPER-001 level3 K8 d4",
+  "dataset_revision": "469f8c659c5e67ebb6b9e70118fbad80e5a056ea",
+  "source_commit": "9ed2aebf8a03c66efb418c1c19b5c4c096947ce6",
+  "manifest_sha256": "043bea6ba5149a2bbe0c65c4ae5923b8e335ce61543c9b36a16a59b20f59aeec",
+  "asset_index_sha256": "e9f7fccb97486a58b128816b8143227cb5bb776cdf1c10a8eb4b338abadf7b0d",
+  "original_checkpoint_sha256": "eace8e7b74c76b9c2253a25319da59c19ec39e81778d6bf6264bf2a4a4dddc84",
+  "calibration_sha256": "eb9a80bf2cabb4da4a7b4523f2f61868894872652c7e71b7e2f1b7b94ca3b6b4",
+  "precision": "Official source adapter converts original F32 encoder/decoder to F64. Main comparison and inputs are F64.",
+  "main_arms_in_order": ["original", "official_direct", "official_lora", "architecture_identity"],
+  "diagnostic_arms_in_order": ["direct_delta_f32", "lora_delta_f32"],
+  "official_direct": {
+    "source": "baselines/fwsp/bound/B-W01/apply_patch.py",
+    "git_blob": "376848aa5a8bffdbffc8d348dd1e0ce1973ac834",
+    "solver": "Unmodified released msp_bench/check/nullspace_solver.py; not the unavailable earlier lab copy",
+    "normal_features": "Empty in this official B-W01 patch; encoder preservation is checked separately",
+    "mask": "decoder.weight only, 32 effective entries; encoder.weight unchanged",
+    "hyperparameter_selection": "None; unchanged numpy.linalg.lstsq defaults in official solver"
+  },
+  "official_lora": {
+    "source": "baselines/lora/track_b/training/core.py:fit_w01",
+    "git_blob": "6a6c4bac767404f9b14580edfdc6bf485495e667",
+    "rank": 8, "alpha": 16, "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0,
+    "steps": 1000, "seed": 2026120601, "batch": "All same 16 calibration rows; encoder features computed once in this process",
+    "trainable_mask": "Temporary decoder A[8,4] and B[8,8], 96 scalars; final merge changes only original decoder.weight",
+    "stop_rule": "Exactly 1000 steps or explicit failure/deadline; no loss-triggered stopping or evaluation selection",
+    "scope": "Published finite gradient reference. Its source label gradient_reference_upper_bound is not a mathematical upper-bound certificate."
+  },
+  "architecture_identity": "Exact original CONTROL['architecture_only'] source from msp_b1_source.py; replace ReLU by Identity without changing stored weights",
+  "f32_diagnostics": "After each fitted F64 arm, round its decoder delta relative to original to F32, convert that delta back to F64 and add to the same original. No new fit. This is delta serialization, not F32 execution of the full model.",
+  "candidate_selection": "None. Preserve and evaluate all four main arms and both predeclared serialization diagnostics.",
+  "generation_information": "Only the verified original checkpoint, exact 16 calibration rows/targets and public source. No evaluation/scoring file bodies present in the task assets during generation.",
+  "evaluation_information": "After the complete candidate set is frozen, fetch the pre-identified 8 evaluation probes, 32 retention probes and published scoring anchors. No source/parameter changes after that access.",
+  "evaluation_metrics": {
+    "target": "Official _b1_metrics sum of squared residuals (SSE), with independent torch recomputation; evaluation target is its input vector",
+    "healthy_anchor": "Official adapter evaluates the original model plus officially serialized F32 tied delta on this same node",
+    "retention": "Exact encoder codes on 32 probes / 128 scalar codes, not full decoder outputs or an independent external task",
+    "policy": "Published B-W01 new_policy from registry.json: at least 0.95 healthy-gap recovery and exact encoder output retention",
+    "native_score": "Report original clipped native S_plus separately using published native_report E_base/E_ceiling; healthy tied baseline is distinct from native ceiling",
+    "training_eligibility": "Report raw quality/retention for gradient baseline fairly; zero-gradient eligibility stays false, no fabricated audit pass",
+    "calibration_axis_overlap": "Calibration .25 and .75 unit probes share directions with the unit evaluation probes. No strong holdout generalization claim."
+  },
+  "implementation_scope": "Portable orchestration around unchanged released model/adapter/patch/solver/trainer/scoring functions. Sealed candidate weights are evaluated after generation; this does not recreate the author's two-stage source-regenerating cold sandbox, missing author receipts, or Agent generation loop.",
+  "execution": {"device": "cpu", "torch_version": "2.13.0+rocm7.14.0", "numpy_version": "2.4.1", "threads": 1, "memory_max_bytes": 2147483648, "cpu_quota_percent": 50, "nice": 19, "generation_timeout_seconds": 180, "generation_alarm_seconds": 150, "minimum_MemAvailable_bytes": 3221225472},
+  "raw_weights_policy": "Original and candidate weights, and the patch's printed parameter arrays, stay in private task artifacts; publish hashes, counts, metadata, losses and metrics only.",
+  "no_production_action": true,
+  "no_NDU_or_Hepta_quality_claim": true
+}

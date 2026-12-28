@@ -16,6 +16,12 @@ pub struct MatrixRecoveryPolicy {
     pub pass_budget: Duration,
 }
 
+pub(super) struct RecoveryAttempt {
+    event_id: MatrixEventId,
+    number: u64,
+    result: Result<ProcessedInbox, MatrixRuntimeError>,
+}
+
 impl Default for MatrixRecoveryPolicy {
     fn default() -> Self {
         Self {
@@ -37,13 +43,30 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
             ));
         }
         let started = Instant::now();
+        // Waiting for another scheduled attempt consumes the same pass budget.
+        // Once reserved, this permit stays held until its durable finish.
+        let _recovery_attempt = match tokio::time::timeout_at(
+            started + self.recovery_policy.pass_budget,
+            self.acquire_recovery_attempt(),
+        )
+        .await
+        {
+            Ok(permit) => permit?,
+            Err(_) => {
+                return Ok(MatrixRuntimeRecovery {
+                    budget_exhausted: true,
+                    ..MatrixRuntimeRecovery::default()
+                });
+            }
+        };
         let ids = self
             .store
             .due_inbox_recovery(limit.min(self.recovery_policy.max_batch), now_ms)
             .await?;
         let mut report = MatrixRuntimeRecovery::default();
+        let mut remaining_pages = TURN_PAGE_BUDGET;
         for id in ids {
-            if started.elapsed() >= self.recovery_policy.pass_budget {
+            if started.elapsed() >= self.recovery_policy.pass_budget || remaining_pages < 2 {
                 report.budget_exhausted = true;
                 break;
             }
@@ -63,10 +86,26 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
             // event or use the bridge's existing timeout/uncertainty contract.
             let at_ms = now_ms
                 .saturating_add(u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX));
-            match self
-                .recover_one_locked(&id, MatrixRecoveryPurpose::Scheduled, at_ms)
-                .await
-            {
+            let attempt = self
+                .begin_recovery_attempt_locked(&id, MatrixRecoveryPurpose::Scheduled, at_ms)
+                .await;
+            // Live projection can wait for Admission while holding Projection.
+            // Release Admission before the read, and finish the bridge read
+            // (releasing its permit) before catch-up acquires Projection.
+            drop(operation);
+            let result = match attempt {
+                Ok(Some(attempt)) => self
+                    .recover_after_admission(attempt, at_ms, &mut remaining_pages)
+                    .await
+                    .map(Some),
+                Ok(None) => Ok(None),
+                Err(error) => Err(error),
+            };
+            match result {
+                Ok(Some(outcome @ MatrixDispatchOutcome::Quarantined { .. })) => {
+                    report.quarantined = report.quarantined.saturating_add(1);
+                    report.outcomes.push(outcome);
+                }
                 Ok(Some(outcome)) => report.outcomes.push(outcome),
                 Ok(None) => report.deferred = report.deferred.saturating_add(1),
                 Err(error) => match recovery_disposition(&error) {
@@ -75,10 +114,17 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
                     Some(MatrixRecoveryDisposition::Ready) | None => return Err(error),
                 },
             }
-            drop(operation);
             tokio::task::yield_now().await;
         }
         Ok(report)
+    }
+
+    pub(super) async fn acquire_recovery_attempt(
+        &self,
+    ) -> Result<tokio::sync::SemaphorePermit<'_>, MatrixRuntimeError> {
+        self.recovery_attempt.acquire().await.map_err(|_| {
+            MatrixRuntimeError::Protocol("Matrix recovery attempt gate closed".to_string())
+        })
     }
 
     pub(super) async fn recover_one_locked(
@@ -87,6 +133,26 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
         purpose: MatrixRecoveryPurpose,
         now_ms: u64,
     ) -> Result<Option<MatrixDispatchOutcome>, MatrixRuntimeError> {
+        let Some(attempt) = self
+            .begin_recovery_attempt_locked(id, purpose, now_ms)
+            .await?
+        else {
+            return Ok(None);
+        };
+        // The live projector already holds Projection. It only reconciles the
+        // original input here; it must never recursively start persisted catch-up.
+        let result = attempt.result.map(|processed| processed.outcome);
+        self.finish_recovery_result(id, attempt.number, result, now_ms)
+            .await
+            .map(Some)
+    }
+
+    pub(super) async fn begin_recovery_attempt_locked(
+        &self,
+        id: &MatrixEventId,
+        purpose: MatrixRecoveryPurpose,
+        now_ms: u64,
+    ) -> Result<Option<RecoveryAttempt>, MatrixRuntimeError> {
         let Some(attempt) = self
             .store
             .begin_inbox_recovery(id, purpose, now_ms)
@@ -101,14 +167,93 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
                 .inbox(id)
                 .await?
                 .ok_or(MatrixRuntimeError::MissingInbox)?;
-            self.process_inbox_locked(&inbox, purpose, now_ms).await
+            let processed = self
+                .process_inbox_with_context_locked(&inbox, purpose, now_ms)
+                .await?;
+            if purpose != MatrixRecoveryPurpose::Scheduled {
+                return Ok(processed);
+            }
+            let MatrixDispatchOutcome::Admitted { dispatch } = &processed.outcome else {
+                return Ok(processed);
+            };
+            // Preserve the original second, strictly read-only reconciliation:
+            // even a Begun input reported as already persisted must prove its
+            // exact current Core identity before any history is observed.
+            let inbox = self
+                .store
+                .inbox(id)
+                .await?
+                .ok_or(MatrixRuntimeError::MissingInbox)?;
+            let revalidated = self
+                .process_inbox_with_context_locked(
+                    &inbox,
+                    MatrixRecoveryPurpose::Projection,
+                    now_ms.max(dispatch.updated_at_ms),
+                )
+                .await?;
+            match &revalidated.outcome {
+                MatrixDispatchOutcome::Admitted { dispatch: current }
+                | MatrixDispatchOutcome::Completed { dispatch: current }
+                    if super::catch_up::same_dispatch_identity(dispatch, current) =>
+                {
+                    Ok(revalidated)
+                }
+                MatrixDispatchOutcome::Quarantined { event_id } if event_id == id => {
+                    Ok(revalidated)
+                }
+                _ => Err(MatrixRuntimeError::IdentityConflict),
+            }
         }
         .await;
+        Ok(Some(RecoveryAttempt {
+            event_id: id.clone(),
+            number: attempt,
+            result,
+        }))
+    }
+
+    pub(super) async fn recover_after_admission(
+        &self,
+        attempt: RecoveryAttempt,
+        now_ms: u64,
+        remaining_pages: &mut usize,
+    ) -> Result<MatrixDispatchOutcome, MatrixRuntimeError> {
+        let result = match attempt.result {
+            Ok(processed) => {
+                self.catch_up_persisted_turn(processed, attempt.number, now_ms, remaining_pages)
+                    .await
+            }
+            Err(error) => Err(error),
+        };
+        self.finish_recovery_result(&attempt.event_id, attempt.number, result, now_ms)
+            .await
+    }
+
+    async fn finish_recovery_result(
+        &self,
+        id: &MatrixEventId,
+        attempt: u64,
+        result: Result<MatrixDispatchOutcome, MatrixRuntimeError>,
+        now_ms: u64,
+    ) -> Result<MatrixDispatchOutcome, MatrixRuntimeError> {
+        let result = match result {
+            Err(error) if error.is_scope_fence_error() => {
+                match self.quarantined_dispatch_outcome(id).await? {
+                    Some(outcome) => Ok(outcome),
+                    None => Err(error),
+                }
+            }
+            other => other,
+        };
         let (disposition, next) = match &result {
+            Ok(MatrixDispatchOutcome::Quarantined { .. }) => (
+                MatrixRecoveryDisposition::Quarantine(MatrixRecoveryFailure::BindingUnrecoverable),
+                now_ms,
+            ),
             Ok(_) => (MatrixRecoveryDisposition::Ready, now_ms),
             Err(error) => {
                 let Some(disposition) = recovery_disposition(error) else {
-                    return result.map(Some);
+                    return result;
                 };
                 let delay = 1_000_u64.saturating_mul(1_u64 << attempt.min(6));
                 (
@@ -123,7 +268,7 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
             .finish_inbox_recovery(id, attempt, disposition, next)
             .await
             .map_err(MatrixRuntimeError::RecoveryPersistence)?;
-        result.map(Some)
+        result
     }
 
     pub(super) async fn dispatch_for_projection(
@@ -208,9 +353,11 @@ fn recovery_disposition(error: &MatrixRuntimeError) -> Option<MatrixRecoveryDisp
         | MatrixRuntimeError::Bridge(MatrixBridgeError::Protocol(_)) => {
             Some(Quarantine(BindingUnrecoverable))
         }
-        MatrixRuntimeError::Bridge(MatrixBridgeError::AppServer(_) | MatrixBridgeError::Io(_)) => {
-            Some(Retry(DependencyUnavailable))
-        }
+        MatrixRuntimeError::Bridge(
+            MatrixBridgeError::AppServer(_)
+            | MatrixBridgeError::Io(_)
+            | MatrixBridgeError::IncompleteHistory(_),
+        ) => Some(Retry(DependencyUnavailable)),
         MatrixRuntimeError::Bridge(MatrixBridgeError::Invalid(_)) => Some(Quarantine(InvalidInput)),
         // Store corruption, unavailable persistence, protocol invariants and
         // Agentd lifecycle/owner errors cannot safely be hidden as a bad event.

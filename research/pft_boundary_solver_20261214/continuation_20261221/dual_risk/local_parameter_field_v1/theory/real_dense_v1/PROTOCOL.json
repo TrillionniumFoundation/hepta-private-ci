@@ -1,0 +1,116 @@
+{
+  "schema": "real_dense_cached_protocol_v1",
+  "status": "Prepared for Git freeze; real execution forbidden before explicit root authorization.",
+  "input_sha256": {
+    "shared_parent": "4095e7464e7def4124941ec1febfac5b5a6d2fa3359082e801671ce1b6681a98",
+    "field": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+    "fit_result": "dd658e7898789dbd41f9520c68f911b0485ebe6a642b16a10bf782dc0ed2f256",
+    "scalar_source": "38b235a5dff9c8620a5af6628eefca4f4d75f0804d9739264a3be58a6c6efa91"
+  },
+  "teacher_raw_sha256": "2308ecd07a0aa6c1ae334c72def1a37999fa12f8a92869f6c8c4ec7adf93028a",
+  "teacher_shape": [
+    33,
+    50304
+  ],
+  "teacher_dtype": "float32",
+  "alpha": 0.05024120643674679,
+  "objective": "min sum ||v_i||^2/(2*FIELD.norms2_i), full saved teacher vocabulary, sum CE <= same saved alpha",
+  "budgets": {
+    "real_runs": 1,
+    "dense_solves": 1,
+    "scalar_solves": 1,
+    "complete_evaluations_total": 512,
+    "final_evaluation_reserve": 24,
+    "optimization_wall_seconds": 96,
+    "final_arithmetic_wall_seconds": 108,
+    "external_process_wall_seconds": 120,
+    "memory_max_bytes": 1073741824,
+    "threads": 1,
+    "outer_steps_max": 32,
+    "prox_newton_steps_max": 16,
+    "line_search_steps_max": 12,
+    "scalar_outer_steps": 80,
+    "scalar_inner_steps": 80,
+    "scalar_bracket_steps_max": 64
+  },
+  "evaluation_definition": "Every complete full-vocabulary probability/loss/gradient recomputation, rival-margin construction and independent F64/F32 panel check. Hessian inverse vector products and storage-only passes counted separately and included in time; none is a model forward. Calls are charged before execution, including failed or incomplete attempts; the latest charge is persisted.",
+  "algorithm": {
+    "full_hessian_matrices": false,
+    "warm_start": true,
+    "zero_mean_projection_each_proposal": true,
+    "rank_one_inverse_formula": true,
+    "gradient_fallback_step": "1/(1/q+lambda/2)",
+    "inner_stationarity_max": 5e-8,
+    "inner_loss_band_width_max": 2e-8,
+    "inner_penalty_max": "max(1e-14,1e-10*energy)",
+    "predicted_relative_gap_stop": 1e-7,
+    "outer_guard_fraction": 0.05,
+    "fixed_final_loss_margin": 1e-8,
+    "final_mixing_steps": 1,
+    "directed_F32_storage_steps": 1
+  },
+  "comparison_order": [
+    "one scalar solve from complete retained margins",
+    "scalar one mixing/storage/check",
+    "same saved scalar zero-sum gauge baseline/check",
+    "one dense solve",
+    "dense one mixing/check/storage/check"
+  ],
+  "gauge": {
+    "formula": "a*(e_y-1/V)",
+    "exact_real_energy_factor": "1-1/V",
+    "own_subspace_multiplier": "(1-1/V)*scalar_lambda",
+    "full_dense_lower_reported_separately": true,
+    "F32_invariance_assumed": false
+  },
+  "quality": {
+    "strict_F64_loss": "<= same binary64 alpha",
+    "strict_F64_path_min": 0.951,
+    "strict_F32_path_min": 0.951,
+    "whitened_stationarity_max": 1e-7,
+    "relative_gap_min": -1e-10,
+    "relative_gap_max": 0.000001,
+    "representation_energy_error": "<=1e-10*max(1,energy)",
+    "all_lower_bounds": "F64 diagnostics, not interval arithmetic proofs"
+  },
+  "storage": "One fixed directed F32 mapping after mixing: target up, all allowable rivals down; scalar only changes target. Uses adjacent F64 sum bounds and verifies F32 roundtrip. No search, no quality-gate adjustment.",
+  "outputs": [
+    "RESULTS.json",
+    "CANDIDATES.npz",
+    "RUNNING.json",
+    "PROGRESS.json"
+  ],
+  "costs": [
+    "imports",
+    "hashing/loading/preparation",
+    "both solver times/counts",
+    "all failed backtracking/prox/outer work",
+    "mixing/storage",
+    "independent checks",
+    "candidate serialization/hash",
+    "total elapsed and authoritative external process status"
+  ],
+  "forbidden": {
+    "new_model_calls": true,
+    "new_corpus_reads": true,
+    "IID_arrays_reads": true,
+    "existing_FIELD_writes": true,
+    "automatic_retry": true,
+    "parameter_tuning_after_result": true,
+    "old_G17_inheritance": true
+  },
+  "failure_policy": "Keep flags, statuses, trace, partial arrays and costs. No restart or alternative fit. External timeout is incomplete even if RUNNING.json exists; collect authoritative process state.",
+  "preparation_checks": {
+    "runs": 1,
+    "synthetic_only": true,
+    "external_timeout_seconds": 60,
+    "real_teacher_arrays_read": false,
+    "tests": [
+      "rank-one inverse vs dense SPD solve",
+      "gauge invariance and energy identity",
+      "directed F32 monotonicity/roundtrip",
+      "hard evaluation/time budget exhaustion",
+      "one fixed n=2,V=7 synthetic end-to-end probe"
+    ]
+  }
+}

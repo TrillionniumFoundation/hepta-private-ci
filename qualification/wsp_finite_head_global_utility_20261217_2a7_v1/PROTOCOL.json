@@ -1,0 +1,80 @@
+{
+  "cases": [
+    {
+      "features": [
+        0,
+        -1,
+        1
+      ],
+      "name": "separable"
+    },
+    {
+      "features": [
+        0,
+        0,
+        1
+      ],
+      "name": "aliased"
+    }
+  ],
+  "constants": {
+    "child_1_rewards": [
+      "1/1",
+      "-1/1"
+    ],
+    "child_2_rewards": [
+      "-1/1",
+      "1/1"
+    ],
+    "child_probabilities": [
+      "1/2",
+      "1/2"
+    ],
+    "minimum_margin": "1/20",
+    "parent_theta": [
+      "0/1",
+      "-1/5"
+    ],
+    "read_reward": "-3/10",
+    "root_stop_reward": "1/10",
+    "theta_lower": [
+      "-1/2",
+      "-7/10"
+    ],
+    "theta_upper": [
+      "1/2",
+      "3/10"
+    ]
+  },
+  "exact_grid_points_per_case": 1681,
+  "formulation_sha256": "8ce0fab0365aacffb56a7995f5fa765e2106b5ee87b1f33541ab743d1ad9fbe3",
+  "kill_after_seconds": 2,
+  "maximum_execution_attempts": 1,
+  "maximum_solver_calls": 4,
+  "model_artifact_output": false,
+  "neural_training_backward": false,
+  "numeric_check_tolerance": 1e-07,
+  "outer_timeout_seconds": 45,
+  "profile": {
+    "numpy": "2.3.5",
+    "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "scipy": "1.17.0"
+  },
+  "real_model_or_world_input": false,
+  "root_review_required_before_execute": true,
+  "schema": "hepta.finite-head-global-utility-control.protocol.v1",
+  "scipy_milp_options": {
+    "disp": false,
+    "mip_rel_gap": 0.0,
+    "node_limit": 1024,
+    "presolve": true,
+    "time_limit": 5.0
+  },
+  "source_sha256": "9343b1bdc32e0b442b5662fdc7d5c22cb66268eaf0137eb9596b80153184ea12",
+  "stages": [
+    "maximum_expected_additive_utility",
+    "minimum_L1_at_exact_primary_policy_value",
+    "independent_exact_grid_oracle_after_both_numeric_endpoints_saved"
+  ],
+  "state": "frozen_source_not_executed"
+}

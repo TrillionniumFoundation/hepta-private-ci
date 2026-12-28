@@ -443,6 +443,7 @@ async fn failed_initial_end_for_unstored_process_uses_fallback_output() {
 
     emit_failed_initial_exec_end_if_unstored(
         /*process_started_alive*/ false,
+        /*exit_code*/ Some(-1),
         &context,
         &request,
         #[allow(deprecated)]
@@ -452,6 +453,7 @@ async fn failed_initial_end_for_unstored_process_uses_fallback_output() {
         "PRE_DENIAL_MARKER".to_string(),
         "Network access denied".to_string(),
         Duration::from_millis(7),
+        /*approval_terminal*/ None,
     )
     .await;
 
@@ -606,4 +608,118 @@ async fn pruning_does_not_evict_live_process_while_exited_process_is_finalizing(
         (pruned.map(|entry| entry.process_id), store.processes.len()),
         (None, MAX_UNIFIED_EXEC_PROCESSES)
     );
+}
+
+#[cfg(unix)]
+fn retained_process_entry(process_id: i32, process: Arc<UnifiedExecProcess>) -> ProcessEntry {
+    ProcessEntry {
+        process,
+        plugin_metrics_sidecar: None,
+        call_id: "retained-owner".to_string(),
+        process_id,
+        cwd: PathUri::parse("file:///tmp").expect("fixture path"),
+        initial_exec_command_active: Arc::new(AtomicBool::new(/*v*/ false)),
+        hook_command: "fixture".to_string(),
+        tty: false,
+        network_approval: None,
+        session: std::sync::Weak::new(),
+        last_used: Instant::now(),
+    }
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn failure_release_and_bulk_cleanup_retain_owner_and_id_until_actual_exit() {
+    let manager = UnifiedExecProcessManager::default();
+    let process_id = manager.allocate_process_id().await;
+    let process = Arc::new(
+        crate::unified_exec::process_tests::remote_process(
+            codex_exec_server::WriteStatus::Accepted,
+            /*terminate_error*/ None,
+            codex_sandboxing::SandboxType::None,
+        )
+        .await,
+    );
+    let original = Arc::downgrade(&process);
+    manager.process_store.lock().await.processes.insert(
+        process_id,
+        retained_process_entry(process_id, Arc::clone(&process)),
+    );
+    process.fail_and_terminate("lost observation".to_string());
+    manager.release_process_id(process_id).await;
+    manager.terminate_all_processes().await;
+    {
+        let store = manager.process_store.lock().await;
+        let entry = store
+            .processes
+            .get(&process_id)
+            .expect("same retained owner");
+        assert!(Arc::ptr_eq(&entry.process, &process));
+        assert!(store.reserved_process_ids.contains(&process_id));
+        assert!(!entry.process.has_exited());
+        assert_eq!(entry.process.exit_code(), None);
+    }
+    assert!(manager.check_process_admission().await.is_err());
+    // This fixture now supplies an actual same-handle retained exit code. The
+    // successful cleanup path remains distinct from its earlier unit ACK.
+    process
+        .terminate_confirmed()
+        .await
+        .expect("actual exit observation");
+    assert_eq!(process.exit_code(), Some(0));
+    manager.release_process_id(process_id).await;
+    assert!(
+        !manager
+            .process_store
+            .lock()
+            .await
+            .reserved_process_ids
+            .contains(&process_id)
+    );
+    assert!(
+        !manager
+            .process_store
+            .lock()
+            .await
+            .processes
+            .contains_key(&process_id)
+    );
+    drop(process);
+    assert!(original.upgrade().is_none());
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn capacity_cleanup_request_cannot_evict_an_unconfirmed_lru_owner() {
+    let manager = UnifiedExecProcessManager::default();
+    let process = Arc::new(
+        crate::unified_exec::process_tests::remote_process(
+            codex_exec_server::WriteStatus::Accepted,
+            /*terminate_error*/ None,
+            codex_sandboxing::SandboxType::None,
+        )
+        .await,
+    );
+    {
+        let mut store = manager.process_store.lock().await;
+        for index in 0..MAX_UNIFIED_EXEC_PROCESSES {
+            let id = i32::try_from(index).expect("bounded process count");
+            store.reserved_process_ids.insert(id);
+            store
+                .processes
+                .insert(id, retained_process_entry(id, Arc::clone(&process)));
+        }
+    }
+    assert!(manager.check_process_admission().await.is_err());
+    let store = manager.process_store.lock().await;
+    assert_eq!(store.processes.len(), MAX_UNIFIED_EXEC_PROCESSES);
+    assert_eq!(store.reserved_process_ids.len(), MAX_UNIFIED_EXEC_PROCESSES);
+    assert!(
+        store
+            .processes
+            .values()
+            .all(|entry| Arc::ptr_eq(&entry.process, &process))
+    );
+    assert!(!process.has_exited());
+    assert_eq!(process.exit_code(), None);
 }

@@ -1,0 +1,427 @@
+{
+  "host": "mac",
+  "job_purpose": "preserve strict legacy field rejection including null, then final second-patch qualification",
+  "results": [
+    {
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "head_sdd_compile",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "seconds": 4.1756283750000005
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "head_sdd_compile",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "seconds": 0.820238292
+    },
+    {
+      "command": [
+        "python3",
+        "/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/repo/research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py",
+        "/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/repo/research/pft_boundary_solver_20261214/psd_sum_replay/request.json",
+        "/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/native-plan.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.05277470800000028
+    },
+    {
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "head_sdd_compile",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "seconds": 2.672975709
+    },
+    {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "seconds": 0.15870479199999998
+    },
+    {
+      "command": [
+        "just",
+        "fmt",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1403030420000002
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.019422291999999786
+    }
+  ],
+  "first_patch_unchanged": true,
+  "tested_overlay": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_sdd_compile.rs",
+      "sha256": "58f6d28ec318856234a49c29741a8f21a8581897cc5a8e94b3bd794900c631ca"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_sdd_compile/tests.rs",
+      "sha256": "f9fdd622ae431f222b6080859da3c8c72c0d70313006c2bce62c7d2d4779ba11"
+    }
+  ],
+  "plan_bytes_unchanged_after_legacy_fix": true,
+  "source_archive_sha256": "db329dab65c9f56257c65c29b221050b21a285b4dc294a05be1d650cf983547d",
+  "files": {
+    "codex-rs/hepta-neuron/examples/head_sdd_compile.rs": {
+      "sha256": "58f6d28ec318856234a49c29741a8f21a8581897cc5a8e94b3bd794900c631ca"
+    },
+    "codex-rs/hepta-neuron/examples/head_sdd_compile/tests.rs": {
+      "sha256": "f9fdd622ae431f222b6080859da3c8c72c0d70313006c2bce62c7d2d4779ba11"
+    }
+  },
+  "tool_versions": [
+    {
+      "command": [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "--version"
+      ],
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n"
+    },
+    {
+      "command": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "stdout": "cargo-nextest 0.9.143 (60fa45f63 2026-08-04)\nrelease: 0.9.143\ncommit-hash: 60fa45f638ffc3f35e74afa65737f45fcd32db2a\ncommit-date: 2026-08-04\nhost: aarch64-apple-darwin\n"
+    },
+    {
+      "command": [
+        "just",
+        "--version"
+      ],
+      "stdout": "just 1.58.0\n"
+    }
+  ],
+  "native_plan": {
+    "action_execution_allowed": false,
+    "candidate": {
+      "abstain_threshold_q24": 8388608,
+      "action_width": 2,
+      "bias_q24": [
+        7325263,
+        -7325263,
+        2097152,
+        4194304
+      ],
+      "cell_id": "cell:synthetic-psd-example",
+      "encoder_digest": "a6d1c29fd94232ac59e80eae9b8474dcb344230ec71fd5357265b853757246a9",
+      "generation": 1,
+      "head_digest": "fe2d50acb2c4af555f5e5a5bf15e02d1564093d395df831f1ea2018193f4c5f7",
+      "input_width": 2,
+      "weights_q24": [
+        11342343,
+        0,
+        -11342343,
+        0,
+        4194304,
+        0,
+        0,
+        2097152
+      ]
+    },
+    "central_row_oracle": {
+      "complete_solution_equal": true,
+      "moments_equal": true,
+      "sample_coverage_equal": true,
+      "solver": "existing native ridge; independent row-to-moment construction",
+      "statistics_digest": "afc629517b93cbcedd95a5344a546aefd96c5c52e9951f90b8c4d5d182f47664"
+    },
+    "contract_digest": "259bebf56780ca4677de3cc04c285b3e7af6901d2a414eea17806b12fa84295a",
+    "delta_squared_q48_decimal": "364616445497636",
+    "gram_q48_decimal": [
+      "3659174697238528",
+      "0",
+      "1407374883553280",
+      "0",
+      "0",
+      "0",
+      "1407374883553280",
+      "0",
+      "844424930131968"
+    ],
+    "head_installed": false,
+    "maximum_normal_residual_q72_decimal": "1407374883553280",
+    "objective_digest": "20bcc369335df4f6822a2e713a9303fb44165a53746f7ff13e3c24da85a19c4b",
+    "per_action_error_upper_q24_decimal": "5",
+    "prior_digest": "2f942d51b112779dd1087179fd2d36e643b7e17043de2b081a2cf66e8bfcc486",
+    "profile": "hepta.head-psd-sum.row-oracle-result.research.v1",
+    "provenance_claims": {
+      "canonical_candidate_sha256": "255e1a043069c812e616e3880824ebc9ae25388fb3b6813bd402520200967404",
+      "common_sha256": "41b0385b19c37287a6ee2bd4322a84987606c6374f5682d666848e3f5e396d44",
+      "packet_sha256": [
+        "c4d1b67b9b881fa632764f0defd6b4f52546a3892ffae6cb77573f153a1a53ec",
+        "ac7351b6b5be1cd5ac2de63f48c01c32f1d33632d07b844cd8bd06e6dfc8d32c",
+        "9ae39b70987342a2b1eccb9f0008539feeaaefe21652862cb8682cfacb7107a3"
+      ]
+    },
+    "request_sha256": "9c83c4e7c2250a3221395bd5668968f623227d154a627b610489c84524802573",
+    "rhs_q48_decimal": [
+      "3659174697238528",
+      "0",
+      "1688849860263936",
+      "-3659174697238528",
+      "0",
+      "-1688849860263936"
+    ],
+    "sample_count": 3,
+    "sample_ids": [
+      "a6ede14fdb09498a2724d5bbccf191222a433b700bfef6cf87e4b9cebf50d043",
+      "a9be9f3fdc814783b3779afd3a2214a2c9c37bd08ac129c1d8c9b50091cc721c",
+      "f0f4669248262938b871296ad6f49e6691acad433cec987b6dd3299d35363e0e"
+    ],
+    "scope": "Local declared-PSD conformance plan; no source authentication, independent operator or installation claim",
+    "shards": [
+      {
+        "admission": "integer_congruence",
+        "packet_sha256_claim": "c4d1b67b9b881fa632764f0defd6b4f52546a3892ffae6cb77573f153a1a53ec",
+        "sample_count": 1,
+        "sample_ids": [
+          "f0f4669248262938b871296ad6f49e6691acad433cec987b6dd3299d35363e0e"
+        ],
+        "source_digests": [
+          "9916807a2a57d0f26b86bc4d536def25c867b8477f40fdbc052331d672604904"
+        ]
+      },
+      {
+        "admission": "integer_congruence",
+        "packet_sha256_claim": "ac7351b6b5be1cd5ac2de63f48c01c32f1d33632d07b844cd8bd06e6dfc8d32c",
+        "sample_count": 1,
+        "sample_ids": [
+          "a6ede14fdb09498a2724d5bbccf191222a433b700bfef6cf87e4b9cebf50d043"
+        ],
+        "source_digests": [
+          "f8dfa151b5b80bfd57642bd8b04d00043466c084500d4627dd236486ee7c73c1"
+        ]
+      },
+      {
+        "admission": "sdd",
+        "packet_sha256_claim": "9ae39b70987342a2b1eccb9f0008539feeaaefe21652862cb8682cfacb7107a3",
+        "sample_count": 1,
+        "sample_ids": [
+          "a9be9f3fdc814783b3779afd3a2214a2c9c37bd08ac129c1d8c9b50091cc721c"
+        ],
+        "source_digests": [
+          "0a262bd01bc693c47ff1eee79a9f20c9650f7414458c69b53a42223a4f46dcea"
+        ]
+      }
+    ],
+    "source_digests": [
+      "0a262bd01bc693c47ff1eee79a9f20c9650f7414458c69b53a42223a4f46dcea",
+      "9916807a2a57d0f26b86bc4d536def25c867b8477f40fdbc052331d672604904",
+      "f8dfa151b5b80bfd57642bd8b04d00043466c084500d4627dd236486ee7c73c1"
+    ],
+    "source_head_digest": "a24d578c3de1f88162d7e5b714af6dfa9bcc8e1028f607731d5960219b8ff261",
+    "statistics_digest": "1a1735f206caedf7df1016471b7ea02af8344b2198e41acd7fd52c6defd27926"
+  },
+  "fraction_verified": {
+    "exact_error_bound_verified": true,
+    "independent_operator_authentication": false,
+    "local_fixture_content_hashes_verified": true,
+    "method": "Python Fraction Gaussian elimination on independent central rows",
+    "moments_equal": true,
+    "native_plan": {
+      "action_execution_allowed": false,
+      "candidate": {
+        "abstain_threshold_q24": 8388608,
+        "action_width": 2,
+        "bias_q24": [
+          7325263,
+          -7325263,
+          2097152,
+          4194304
+        ],
+        "cell_id": "cell:synthetic-psd-example",
+        "encoder_digest": "a6d1c29fd94232ac59e80eae9b8474dcb344230ec71fd5357265b853757246a9",
+        "generation": 1,
+        "head_digest": "fe2d50acb2c4af555f5e5a5bf15e02d1564093d395df831f1ea2018193f4c5f7",
+        "input_width": 2,
+        "weights_q24": [
+          11342343,
+          0,
+          -11342343,
+          0,
+          4194304,
+          0,
+          0,
+          2097152
+        ]
+      },
+      "central_row_oracle": {
+        "complete_solution_equal": true,
+        "moments_equal": true,
+        "sample_coverage_equal": true,
+        "solver": "existing native ridge; independent row-to-moment construction",
+        "statistics_digest": "afc629517b93cbcedd95a5344a546aefd96c5c52e9951f90b8c4d5d182f47664"
+      },
+      "contract_digest": "259bebf56780ca4677de3cc04c285b3e7af6901d2a414eea17806b12fa84295a",
+      "delta_squared_q48_decimal": "364616445497636",
+      "gram_q48_decimal": [
+        "3659174697238528",
+        "0",
+        "1407374883553280",
+        "0",
+        "0",
+        "0",
+        "1407374883553280",
+        "0",
+        "844424930131968"
+      ],
+      "head_installed": false,
+      "maximum_normal_residual_q72_decimal": "1407374883553280",
+      "objective_digest": "20bcc369335df4f6822a2e713a9303fb44165a53746f7ff13e3c24da85a19c4b",
+      "per_action_error_upper_q24_decimal": "5",
+      "prior_digest": "2f942d51b112779dd1087179fd2d36e643b7e17043de2b081a2cf66e8bfcc486",
+      "profile": "hepta.head-psd-sum.row-oracle-result.research.v1",
+      "provenance_claims": {
+        "canonical_candidate_sha256": "255e1a043069c812e616e3880824ebc9ae25388fb3b6813bd402520200967404",
+        "common_sha256": "41b0385b19c37287a6ee2bd4322a84987606c6374f5682d666848e3f5e396d44",
+        "packet_sha256": [
+          "c4d1b67b9b881fa632764f0defd6b4f52546a3892ffae6cb77573f153a1a53ec",
+          "ac7351b6b5be1cd5ac2de63f48c01c32f1d33632d07b844cd8bd06e6dfc8d32c",
+          "9ae39b70987342a2b1eccb9f0008539feeaaefe21652862cb8682cfacb7107a3"
+        ]
+      },
+      "request_sha256": "9c83c4e7c2250a3221395bd5668968f623227d154a627b610489c84524802573",
+      "rhs_q48_decimal": [
+        "3659174697238528",
+        "0",
+        "1688849860263936",
+        "-3659174697238528",
+        "0",
+        "-1688849860263936"
+      ],
+      "sample_count": 3,
+      "sample_ids": [
+        "a6ede14fdb09498a2724d5bbccf191222a433b700bfef6cf87e4b9cebf50d043",
+        "a9be9f3fdc814783b3779afd3a2214a2c9c37bd08ac129c1d8c9b50091cc721c",
+        "f0f4669248262938b871296ad6f49e6691acad433cec987b6dd3299d35363e0e"
+      ],
+      "scope": "Local declared-PSD conformance plan; no source authentication, independent operator or installation claim",
+      "shards": [
+        {
+          "admission": "integer_congruence",
+          "packet_sha256_claim": "c4d1b67b9b881fa632764f0defd6b4f52546a3892ffae6cb77573f153a1a53ec",
+          "sample_count": 1,
+          "sample_ids": [
+            "f0f4669248262938b871296ad6f49e6691acad433cec987b6dd3299d35363e0e"
+          ],
+          "source_digests": [
+            "9916807a2a57d0f26b86bc4d536def25c867b8477f40fdbc052331d672604904"
+          ]
+        },
+        {
+          "admission": "integer_congruence",
+          "packet_sha256_claim": "ac7351b6b5be1cd5ac2de63f48c01c32f1d33632d07b844cd8bd06e6dfc8d32c",
+          "sample_count": 1,
+          "sample_ids": [
+            "a6ede14fdb09498a2724d5bbccf191222a433b700bfef6cf87e4b9cebf50d043"
+          ],
+          "source_digests": [
+            "f8dfa151b5b80bfd57642bd8b04d00043466c084500d4627dd236486ee7c73c1"
+          ]
+        },
+        {
+          "admission": "sdd",
+          "packet_sha256_claim": "9ae39b70987342a2b1eccb9f0008539feeaaefe21652862cb8682cfacb7107a3",
+          "sample_count": 1,
+          "sample_ids": [
+            "a9be9f3fdc814783b3779afd3a2214a2c9c37bd08ac129c1d8c9b50091cc721c"
+          ],
+          "source_digests": [
+            "0a262bd01bc693c47ff1eee79a9f20c9650f7414458c69b53a42223a4f46dcea"
+          ]
+        }
+      ],
+      "source_digests": [
+        "0a262bd01bc693c47ff1eee79a9f20c9650f7414458c69b53a42223a4f46dcea",
+        "9916807a2a57d0f26b86bc4d536def25c867b8477f40fdbc052331d672604904",
+        "f8dfa151b5b80bfd57642bd8b04d00043466c084500d4627dd236486ee7c73c1"
+      ],
+      "source_head_digest": "a24d578c3de1f88162d7e5b714af6dfa9bcc8e1028f607731d5960219b8ff261",
+      "statistics_digest": "1a1735f206caedf7df1016471b7ea02af8344b2198e41acd7fd52c6defd27926"
+    },
+    "nearest_q24_words_equal": true,
+    "optimum_parameter_words_rational": [
+      [
+        "805306368/71",
+        "0",
+        "520093696/71"
+      ],
+      [
+        "-805306368/71",
+        "0",
+        "-520093696/71"
+      ]
+    ],
+    "per_action_l2_error_squared_parameter_words": [
+      "754/5041",
+      "754/5041"
+    ],
+    "profile": "hepta.head-psd-sum.fraction-oracle.research.v1",
+    "sample_coverage_equal": true
+  },
+  "negative_control": {
+    "command": [
+      "python3",
+      "/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/repo/research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py",
+      "/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/repo/research/pft_boundary_solver_20261214/psd_sum_replay/request.json",
+      "/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/tampered-plan.json"
+    ],
+    "exit_code": 1,
+    "seconds": 0.041596499999999814
+  },
+  "negative_control_log": "Traceback (most recent call last):\n  File \"/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/repo/research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py\", line 118, in <module>\n    main()\n    ~~~~^^\n  File \"/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/repo/research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py\", line 113, in main\n    result = verify(json.loads(request_bytes), plan)\n  File \"/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/repo/research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py\", line 75, in verify\n    require(p == [nearest_word(value) for value in exact], \"candidate differs from nearest exact rational optimum\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/repo/research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py\", line 15, in require\n    raise ValueError(message)\nValueError: candidate differs from nearest exact rational optimum\n",
+  "logs": {
+    "example-final-test": "RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py \"$@\"\nwarning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata\nwarning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata\nwarning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata\nwarning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata\nwarning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata\nwarning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata\nwarning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata\nwarning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata\n   Compiling codex-hepta-neuron v0.0.0 (/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/repo/codex-rs/hepta-neuron)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.69s\n────────────\n Nextest run ID b3b47714-d600-495b-809c-c3b9f8552808 with nextest profile: local\n    Starting 7 tests across 1 binary\n        PASS [   0.019s] (1/7) codex-hepta-neuron::example/head_sdd_compile tests::mixed_declared_sources_compile_and_match_central_rows\n        PASS [   0.019s] (2/7) codex-hepta-neuron::example/head_sdd_compile tests::bad_transform_noncanonical_moment_and_prior_tampering_are_rejected\n        PASS [   0.019s] (3/7) codex-hepta-neuron::example/head_sdd_compile tests::every_shard_requires_the_same_contract_and_base\n        PASS [   0.020s] (4/7) codex-hepta-neuron::example/head_sdd_compile tests::row_oracle_rejects_a_valid_but_different_rhs_or_coverage\n        PASS [   0.020s] (5/7) codex-hepta-neuron::example/head_sdd_compile tests::overlapping_shards_and_duplicate_packet_claims_are_rejected\n        PASS [   0.021s] (6/7) codex-hepta-neuron::example/head_sdd_compile tests::version_and_authority_fields_cannot_be_silently_ignored\n        PASS [   0.021s] (7/7) codex-hepta-neuron::example/head_sdd_compile tests::legacy_sdd_profile_remains_available_without_psd_fields\n────────────\n     Summary [   0.022s] 7 tests run: 7 passed, 0 skipped\n",
+    "native-final-run": "   Compiling codex-hepta-neuron v0.0.0 (/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/repo/codex-rs/hepta-neuron)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.30s\n     Running `/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/target/debug/examples/head_sdd_compile`\n",
+    "fraction-final-oracle": "",
+    "clippy-final-fix": "cargo clippy --fix --tests --allow-dirty {args}\n    Checking codex-hepta-neuron v0.0.0 (/Users/qianqi/hepta-tasks/pft-psd-cli-2b6-20261214/repo/codex-rs/hepta-neuron)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.57s\n",
+    "fmt-final": "",
+    "fmt-final-check": "",
+    "git-final-diff-check": ""
+  }
+}

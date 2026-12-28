@@ -1,0 +1,163 @@
+{
+  "calls": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wsp_toolkit.cli",
+        "inspect",
+        "--weights",
+        "/workspace/scratch/601614ff46a5/research_tmp/wsp_toolkit_preflight_20261218/BP4_converted.private.npz"
+      ],
+      "exit_code": 0,
+      "label": "inspect",
+      "report": {
+        "config": {},
+        "kind": "npz",
+        "num_matched": 4,
+        "num_tensors_total": 4,
+        "tensors": [
+          {
+            "dtype": "float32",
+            "name": "network.w1",
+            "shape": [
+              48,
+              85
+            ]
+          },
+          {
+            "dtype": "float32",
+            "name": "network.b1",
+            "shape": [
+              48
+            ]
+          },
+          {
+            "dtype": "float32",
+            "name": "network.w2",
+            "shape": [
+              4,
+              48
+            ]
+          },
+          {
+            "dtype": "float32",
+            "name": "network.b2",
+            "shape": [
+              4
+            ]
+          }
+        ],
+        "total_params": 4324,
+        "truncated": false
+      },
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 581,
+      "stdout_sha256": "6d9bd85ccf3d1dcdd51d906e1946abb6db8d7a4d86a45adae1b600dc64dca7cb",
+      "wall_seconds": 1.8556256440001562
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "wsp_toolkit.cli",
+        "check-patch",
+        "--delta",
+        "/workspace/scratch/601614ff46a5/research_tmp/wsp_toolkit_preflight_20261218/DELTA.private.npz",
+        "--weights",
+        "/workspace/scratch/601614ff46a5/research_tmp/wsp_toolkit_preflight_20261218/BP4_converted.private.npz",
+        "--max-l0",
+        "0.01",
+        "--max-rank",
+        "1"
+      ],
+      "exit_code": 0,
+      "label": "check_patch",
+      "report": {
+        "l0_fraction": 0.0226642,
+        "max_rank": 2,
+        "n_tensors": 2,
+        "ok": true,
+        "tensors": [
+          {
+            "dtype": "float32",
+            "frobenius_norm": 0.045485,
+            "name": "network.w2",
+            "nnz": 96,
+            "nonfinite": false,
+            "rank": 2,
+            "rel_norm_to_base": 0.025549,
+            "shape": [
+              4,
+              48
+            ]
+          },
+          {
+            "dtype": "float32",
+            "frobenius_norm": 0.000569,
+            "name": "network.b2",
+            "nnz": 2,
+            "nonfinite": false,
+            "rank": null,
+            "rel_norm_to_base": 0.003523,
+            "shape": [
+              4
+            ]
+          }
+        ],
+        "tensors_truncated": false,
+        "total_nnz": 98,
+        "warnings": [
+          "exceeds_both_l0_and_rank_budget"
+        ],
+        "within_l0_budget": false,
+        "within_rank_budget": false
+      },
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 745,
+      "stdout_sha256": "071728eefd1ec043670d9eeb38266660153a202286fd2b238670aa1bad510e2c",
+      "wall_seconds": 0.9957395319997886
+    }
+  ],
+  "consumer_admission": false,
+  "consumer_policy": "both explicitly requested budgets must pass; diagnostic ok alone is not admission",
+  "cpu_affinity": [
+    0
+  ],
+  "cpu_seconds": 0.68559064,
+  "delta_F32_reconstruction_changed_words": {
+    "network.b2": 0,
+    "network.w2": 0
+  },
+  "delta_reconstructs_existing_candidate_exactly": true,
+  "existing_quality_decision": "rejected by four BP4 root regressions; unchanged",
+  "inputs": {
+    "BP4": {
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/q147_evidence_verified/v2/output/FALLBACK_BP4.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "candidate": {
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/q147_evidence_verified/v2/output/CANDIDATE_FROZEN.safetensors",
+      "sha256": "a9324c360dba72b18e30fd30175176ed5b7b85b1d3937fcec6e28005b44b8e9f"
+    }
+  },
+  "maxrss_kib": 25896,
+  "new_DP_calls": 0,
+  "new_backward_calls": 0,
+  "new_candidates": 0,
+  "new_forward_calls": 0,
+  "new_solver_calls": 0,
+  "npz_conversion_bit_equal": true,
+  "protocol_sha256": "2fcda899cf3a90225eb36cfd2f3891541230fd63d8864409507ed5afbe4a1b43",
+  "schema": "hepta.wsp_toolkit.actual-checkpoint-preflight.v1",
+  "scope": "actual pinned upstream inspect and check-patch CLI; no paper agent-score replication, model edit, or quality evaluation",
+  "upstream_commit": "ca2afba7a241038b22952af3921e6131fb4e285f",
+  "versions": {
+    "numpy": "2.3.5",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "scipy": "1.17.0"
+  },
+  "wall_seconds": 5.0356438179996985
+}

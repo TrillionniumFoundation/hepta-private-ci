@@ -2,6 +2,8 @@
 
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 from contextlib import contextmanager
@@ -9,6 +11,7 @@ from collections.abc import Mapping
 from collections.abc import Sequence
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from tempfile import TemporaryFile
 
 
 OPENAI_REPOSITORY = "openai/codex"
@@ -25,6 +28,7 @@ NATIVE_CI_CONFIGS = {
     "ci-bazel",
     "ci-linux-native",
     "ci-macos-native",
+    "ci-v8-native",
     "ci-windows",
     "clippy",
     "argument-comment-lint",
@@ -150,9 +154,19 @@ def is_private_native_invocation(args: Sequence[str], env: Mapping[str, str]) ->
                 value = prefix[idx + 1]
             if value not in NATIVE_CI_CONFIGS:
                 return False
+        if option == "--strategy":
+            if not separator:
+                if idx + 1 == len(prefix):
+                    return False
+                value = prefix[idx + 1]
+            # The checked-in Linux acceptance jobs only override TestRunner
+            # with these native strategies. Keep every other caller strategy
+            # under its original strict remote policy.
+            if value not in {"TestRunner=local", "TestRunner=sandboxed"}:
+                return False
+            continue
         if option in {
             "--bazelrc",
-            "--strategy",
             "--strategy_regexp",
             "--spawn_strategy",
             "--genrule_strategy",
@@ -209,7 +223,7 @@ def option_contains_value(args: Sequence[str], option: str, value: str) -> bool:
 def bazel_args_without_remote_execution(
     args: Sequence[str], env: Mapping[str, str]
 ) -> list[str]:
-    """Remove credentialed RBE configs and select a coherent local Windows ABI.
+    """Keep local CI policy and select a coherent credential-free platform.
 
     The pinned hermetic LLVM toolchain builds GNU Windows target C/C++ inputs,
     while native MSVC Rust targets and host-loaded proc macros must consume
@@ -225,14 +239,34 @@ def bazel_args_without_remote_execution(
         separator_idx = len(args)
 
     prefix = list(args[:separator_idx])
+    suffix = list(args[separator_idx:])
+    if env.get("RUNNER_OS") != "Windows":
+        command = next((arg for arg in prefix if not arg.startswith("-")), None)
+        local_ci_configs = {}
+        if command in {"build", "test", "run", "coverage", "info"}:
+            # Keep CI's cache, diagnostics and Rust compilation settings at
+            # their original position so later caller options still win.
+            # Only ci-linux itself selects an RBE target platform; the macOS
+            # and V8 configs contain local policy without remote endpoints.
+            local_ci_configs = {
+                "--config=ci-linux": "--config=ci-bazel",
+                "--config=ci-macos": "--config=ci-macos",
+                "--config=ci-v8": "--config=ci-v8",
+            }
+        return [
+            *(
+                local_ci_configs.get(arg, arg)
+                for arg in prefix
+                if arg not in REMOTE_EXECUTION_CONFIGS or arg in local_ci_configs
+            ),
+            *suffix,
+        ]
+
     requested_windows_cross = "--config=ci-windows-cross" in prefix
     requested_native_windows_msvc = option_contains_value(
         prefix, "--platforms", "//:windows_x86_64_msvc"
     )
     prefix = [arg for arg in prefix if arg not in REMOTE_EXECUTION_CONFIGS]
-    suffix = list(args[separator_idx:])
-    if env.get("RUNNER_OS") != "Windows":
-        return [*prefix, *suffix]
 
     command_idx = next(
         (idx for idx, arg in enumerate(prefix) if not arg.startswith("-")),
@@ -270,6 +304,22 @@ def bazel_args_without_remote_execution(
         ):
             if not option_contains_value(prefix, option, value):
                 injected_args.append(f"{option}={value}")
+
+    if requested_native_windows_msvc and not requested_windows_cross:
+        # The rules_rs target_triple select needs the fully constrained x86_64/MSVC
+        # host platform. The ci-windows config otherwise supplies the gnullvm
+        # host platform by default.
+        if not any(
+            arg == "--host_platform" or arg.startswith("--host_platform=")
+            for arg in prefix
+        ):
+            injected_args.append("--host_platform=//:windows_x86_64_msvc")
+        if not option_contains_value(
+            prefix, "--extra_execution_platforms", LOCAL_WINDOWS_MSVC_EXEC_PLATFORM
+        ):
+            injected_args.append(
+                f"--extra_execution_platforms={LOCAL_WINDOWS_MSVC_EXEC_PLATFORM}"
+            )
 
     if requested_windows_cross or requested_native_windows_msvc:
         # Keep native archives on the same ABI as the Rust action that links
@@ -361,12 +411,29 @@ def bazel_args_with_remote_config(
         for env_name, option_prefix in (
             ("BAZEL_REPO_CONTENTS_CACHE", "--repo_contents_cache="),
             ("BAZEL_REPOSITORY_CACHE", "--repository_cache="),
+            ("BAZEL_DISK_CACHE", "--disk_cache="),
         )
         if env.get(env_name)
         and not any(
-            arg.startswith(option_prefix) for arg in configured_args[:separator_idx]
+            arg == option_prefix.removesuffix("=") or arg.startswith(option_prefix)
+            for arg in configured_args[:separator_idx]
         )
     ]
+    native_disk_cache = env.get("BAZEL_NATIVE_DISK_CACHE")
+    if (
+        native_disk_cache
+        and not env.get("BAZEL_DISK_CACHE")
+        and args[command_idx] in {"build", "test", "run", "coverage"}
+        and env.get("RUNNER_OS") in {"Linux", "macOS"}
+        and is_private_native_invocation(args, env)
+        and not any(
+            arg.split("=", 1)[0] in {"--disk_cache", "--nodisk_cache"}
+            for arg in configured_args[:separator_idx]
+        )
+    ):
+        # The workflow restores this cache; preserve explicit caller opt-outs.
+        cache_args.append(f"--disk_cache={native_disk_cache}")
+
     return [
         *configured_args[:separator_idx],
         *cache_args,
@@ -432,34 +499,149 @@ def windows_target_patterns(args: Sequence[str], env: Mapping[str, str]):
         path.unlink()
 
 
+def is_source_failure(line: str) -> bool:
+    return line.startswith(("FAIL:", "TIMEOUT:", "error[", "error:")) or bool(
+        re.match(r"^//\S+\s+(?:\(cached\)\s+)?(?:FAILED|TIMEOUT)\b", line)
+    )
+
+
+def run_with_generic_cache(
+    command: Sequence[str], env: Mapping[str, str]
+) -> tuple[int, bool]:
+    """Identify a generic cache outage without retrying a failed source test."""
+    unavailable = False
+    source_failed = False
+    # A failed query can emit a partial target list. Only the chosen attempt may
+    # put its stdout into the caller's query/shard pipeline.
+    with TemporaryFile() as output:
+        with subprocess.Popen(
+            command,
+            env=env,
+            stdout=output,
+            stderr=subprocess.PIPE,
+            text=True,
+            errors="replace",
+        ) as process:
+            assert process.stderr is not None
+            for line in process.stderr:
+                print(line, file=sys.stderr, end="", flush=True)
+                if is_source_failure(line):
+                    source_failed = True
+                if (
+                    line.startswith("ERROR:")
+                    and "https://buildbuddy.io/contact" in line
+                    and (
+                        (
+                            "RemoteExecutionCapabilitiesException:" in line
+                            and "StatusRuntimeException: UNAVAILABLE:" in line
+                            and (
+                                "Error computing the main repository mapping:" in line
+                                or "Error loading option @" in line
+                                or "no such package '@@" in line
+                            )
+                        )
+                        or (
+                            " failed: Failed to query remote execution capabilities: UNAVAILABLE:"
+                            in line
+                        )
+                    )
+                ):
+                    unavailable = True
+            status = process.wait()
+        if status > 0 and unavailable and not source_failed:
+            # Bazel test summaries and compiler diagnostics can also be on
+            # stdout. Keep those failures terminal before discarding a partial
+            # query result or trying the native command without the cache.
+            output.seek(0)
+            source_failed = any(
+                is_source_failure(line.decode("utf-8", errors="replace"))
+                for line in output
+            )
+        retry_local = status > 0 and unavailable and not source_failed
+        if not retry_local:
+            output.seek(0)
+            shutil.copyfileobj(output, sys.stdout.buffer)
+        return status, retry_local
+
+
 def main() -> None:
     args = invocation_args(sys.argv[1:])
-    config = remote_config(args, os.environ)
+    env = os.environ
+    config = remote_config(args, env)
+    command_name = next((arg for arg in args if not arg.startswith("-")), None)
     if config is None:
         print(
             "BuildBuddy key unavailable; using local Bazel configuration.",
             file=sys.stderr,
         )
     else:
-        host_description = (
-            "OpenAI tenant" if uses_openai_host(os.environ) else "generic"
-        )
+        host_description = "OpenAI tenant" if uses_openai_host(env) else "generic"
         print(
             f"Using {host_description} BuildBuddy configuration: {config}.",
             file=sys.stderr,
         )
 
-    with windows_target_patterns(bazel_command(*args), os.environ) as (
+    prefix = args[: args.index("--")] if "--" in args else args
+    explicit_remote = any(
+        arg.split("=", 1)[0]
+        in {
+            "--remote_executor",
+            "--remote_cache",
+            "--experimental_remote_downloader",
+            "--bes_backend",
+            "--remote_header",
+        }
+        for arg in prefix
+    ) or any(
+        option_contains_value(prefix, "--config", name)
+        for name in (
+            "remote",
+            "buildbuddy-generic-rbe",
+            "buildbuddy-openai",
+            "buildbuddy-openai-rbe",
+        )
+    )
+    if (
+        config == GENERIC_REMOTE_CONFIG
+        and not explicit_remote
+        and command_name
+        in {
+            "build",
+            "test",
+            "coverage",
+            "query",
+            "cquery",
+            "aquery",
+        }
+    ):
+        with windows_target_patterns(bazel_command(*args, env=env), env) as (
+            command,
+            _,
+        ):
+            status, retry_local = run_with_generic_cache(command, env)
+        if not retry_local:
+            raise SystemExit(status)
+        # Only our generic cache-only requests can fail over. Preserve the
+        # complete roster, local execution policies and target ABI.
+        print(
+            "Generic BuildBuddy is unavailable; retrying native Bazel without its cache or downloader.",
+            file=sys.stderr,
+            flush=True,
+        )
+        env = env.copy()
+        env.pop("BUILDBUDDY_API_KEY", None)
+
+    with windows_target_patterns(bazel_command(*args, env=env), env) as (
         command,
         target_file,
     ):
         if os.name == "nt" or target_file is not None:
             # Wait for the real child so its pattern file stays available and
             # its failure status reaches CI without CRT exec argument splitting.
-            result = subprocess.run(command, check=False)
+            result = subprocess.run(command, env=env, check=False)
             raise SystemExit(result.returncode)
 
-        os.execvp(command[0], command)
+        os.execvpe(command[0], command, env)
 
 
 if __name__ == "__main__":

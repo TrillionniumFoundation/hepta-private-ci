@@ -1,0 +1,72 @@
+{
+  "name": "Raw-feature norm budget repair of frozen HCSN comparison heads",
+  "version": 1,
+  "created_at_utc": "2026-12-07T10:29:31.358343+00:00",
+  "source_sha256": {
+    "fit_raw_norm.py": "2ad35770a9f0a7a22a5f02321908714c1b12dd0740ae430b50e165374c42f7a9"
+  },
+  "input_sha256": {
+    "fit_arrays.npz": "01d8daac05c33b7f2baa16eb1a1ab3a52efad53bb77e301cb7b79b1c514ffa94",
+    "candidates.npz": "f366f4afbdd3c780a3c094b75e916a4aaa5f20a6dc8fe709246882552d367906",
+    "FIT.json": "53111fe11127b6cc447d85edb41083410364037eeec0830358375da932222786"
+  },
+  "model_seeds": [
+    860201,
+    860203,
+    860209,
+    860213,
+    860221,
+    860239
+  ],
+  "arms": [
+    "hcsn",
+    "financial_polynomial",
+    "generic_financial",
+    "generic_polynomial",
+    "affine_financial",
+    "affine_polynomial",
+    "quadratic_financial",
+    "quadratic_polynomial",
+    "tanh"
+  ],
+  "conditions": [
+    "id",
+    "amplitude",
+    "timing",
+    "distractor",
+    "half_step",
+    "quarter_step"
+  ],
+  "train_latent_examples": 256,
+  "validation_latent_examples": 128,
+  "views_per_example": 6,
+  "views_are_independent_labels": false,
+  "feature_count": 24,
+  "finite_caps": [
+    10.0,
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "uncapped_diagnostic_included": true,
+  "uncapped_diagnostic_eligible_for_selection": false,
+  "training_objective": "min mean((X_raw @ a + b - y)^2) subject to ||a||_2 <= B; all six training views equally weighted",
+  "intercept": "Unpenalized; fitted by training-only centering",
+  "solver": "FP64 SVD of centered raw features; nonnegative secular multiplier solved by monotone bisection, not reverse-mode differentiation",
+  "rank_tolerance": "eps64 * max(n,d) * largest singular value for unconstrained minimum-norm solution",
+  "serialization": "FP32 center, unit scale, raw coefficients and centered intercept; radial shrink after cast if FP64-readback norm exceeds finite B",
+  "prediction_arithmetic": "FP32 ((features-center)/ones) @ weights[:-1] + weights[-1]",
+  "selection": "One finite cap minimizes maximum validation NMSE over all 9 arms, 6 model seeds, and 6 conditions; absolute ties within 1e-12 choose smaller cap",
+  "hcsn_specific_optimum_claimed": false,
+  "nmse_denominator": "per-condition mean squared validation target (zero-predictor MSE)",
+  "retention": "Every cap, arm, seed, training fit and validation prediction is retained",
+  "sensitivity_scope": "For the mathematical serialized affine head, |delta prediction| <= ||a32||_2 * ||delta raw features||_2 <= B * ||delta raw features||_2. FP32 operation error is additional. No distribution-wide physical feature error is assumed.",
+  "fixed_encoder": true,
+  "hidden_optimizer_steps": 0,
+  "holdout_access_by_this_program": false,
+  "input_access_allowlist": [
+    "fit_arrays.npz",
+    "candidates.npz",
+    "FIT.json"
+  ]
+}

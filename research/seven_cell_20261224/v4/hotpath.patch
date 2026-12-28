@@ -1,0 +1,75 @@
+--- a/source/study_driver.py
++++ b/source/study_driver.py
+@@ -110 +110 @@
+-    report=modules["cost_ledger"].audit(records)
++    report=records.full_report()
+@@ -154 +154,2 @@
+-    records=[]
++    from incremental_cost import VerifiedCostPrefix
++    records=VerifiedCostPrefix(modules,root,source_root,config_pin,go_pin)
+--- a/source/session_runtime.py
++++ b/source/session_runtime.py
+@@ -19,0 +20,2 @@
++        if type(records) is not list:
++            records.check_owner(references,self.root.parent.parent,self.source_root,config_pin,go_pin)
+@@ -21 +23,3 @@
+-        report=references["cost_ledger"].audit(records)["units"][self.identity]
++        audit=(references["cost_ledger"].audit(records) if type(records) is list
++               else records.full_report())
++        report=audit["units"][self.identity]
+--- a/source/study_terminal.py
++++ b/source/study_terminal.py
+@@ -13 +13 @@
+-    cost=modules["cost_ledger"].audit(records)
++    cost=records.full_report()
+@@ -15 +15 @@
+-    rows=put_json(root/"COST_RECORDS.json",records,64*1048576)
++    rows=put_json(root/"COST_RECORDS.json",list(records),64*1048576)
+--- a/source/invocations.py
++++ b/source/invocations.py
+@@ -81,2 +81,4 @@
+-    report = references["cost_ledger"].audit(original_cost_records)
+-    costs = report["units"][identity]
++    if type(original_cost_records) is list:
++        costs = references["cost_ledger"].audit(original_cost_records)["units"][identity]
++    else:
++        costs = original_cost_records.unit_report(identity)
+--- a/source/phase_finalize.py
++++ b/source/phase_finalize.py
+@@ -185,5 +185,6 @@
+-    session.references["cost_ledger"].audit([*session.records, projection["cost_record"]])
+-    put_json(phase.root / "COST_PROJECTION.json", projection, 8 * 1048576)
+-    # Missing/partial COST blocks cold entry. A complete COST omitted from the
+-    # supplied record list also blocks cold entry; there is no zero-ledger reset.
+-    session.records.append(projection["cost_record"])
++    if type(session.records) is list:
++        session.references["cost_ledger"].audit([*session.records, projection["cost_record"]])
++        put_json(phase.root / "COST_PROJECTION.json", projection, 8 * 1048576)
++        session.records.append(projection["cost_record"])
++    else:
++        session.records.retain(phase.root / "COST_PROJECTION.json", projection)
+--- a/source/runtime_measure.py
++++ b/source/runtime_measure.py
+@@ -32,0 +33 @@
++    import stat
+@@ -34,9 +35,11 @@
+-    for directory,dirs,files in os.walk(root,followlinks=False):
+-        for name in dirs:
+-            require(not (pathlib.Path(directory)/name).is_symlink(),"no output directory alias")
+-        for name in files:
+-            path=pathlib.Path(directory)/name
+-            stat=path.lstat()
+-            require(path.is_file() and not path.is_symlink() and stat.st_nlink==1,
+-                    "independent retained regular files")
+-            total+=stat.st_size
++    pending=[root]
++    while pending:
++        with os.scandir(pending.pop()) as entries:
++            for entry in entries:
++                info=entry.stat(follow_symlinks=False)
++                if stat.S_ISDIR(info.st_mode):
++                    pending.append(entry.path)
++                else:
++                    require(stat.S_ISREG(info.st_mode) and info.st_nlink==1,
++                            "independent retained regular files")
++                    total+=info.st_size

@@ -1,0 +1,401 @@
+{
+  "schema": "hepta.qualification.terminal-ingress-static-inventory.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "4bc24cc98e5ed93657a8f53b2df42b56ceee9d32",
+  "source_tree": "6ba406d3c6b4bd88043a26d98b7833b7b82f79a5",
+  "scope": "All tracked codex-rs/**/*.rs at the exact source commit, including tests",
+  "tracked_rust_paths": 6583,
+  "method": "Exact fixed-string git grep; human review distinguishes definitions, calls and fixtures",
+  "claims": {
+    "static_inventory_only": true,
+    "rust_executed_by_this_collector": false,
+    "external_teacher_observed_by_this_collector": false,
+    "absence_proved_outside_this_source_tree": false
+  },
+  "queries": {
+    "shared_terminal_constructor": {
+      "needle": "SharedTerminalRuntimeBootstrapV1::new(",
+      "count": 3,
+      "matches": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+          "line": 187,
+          "text": "        let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+          "line": 358,
+          "text": "    let (bootstrap, _) = SharedTerminalRuntimeBootstrapV1::new("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+          "line": 124,
+          "text": "        let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new("
+        }
+      ]
+    },
+    "shared_terminal_config_call": {
+      "needle": ".with_shared_terminal_runtime(",
+      "count": 3,
+      "matches": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+          "line": 199,
+          "text": "            .with_shared_terminal_runtime(bootstrap)"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+          "line": 372,
+          "text": "        .with_shared_terminal_runtime(bootstrap)"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+          "line": 134,
+          "text": "            .with_shared_terminal_runtime(bootstrap)?;"
+        }
+      ]
+    },
+    "intuition_product_constructor": {
+      "needle": "AgentdIntuitionPolicyHostV1::new_product(",
+      "count": 6,
+      "matches": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cell_head_reserved_memory_owner_tests.rs",
+          "line": 55,
+          "text": "        let host = AgentdIntuitionPolicyHostV1::new_product("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+          "line": 156,
+          "text": "            AgentdIntuitionPolicyHostV1::new_product("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/intuition_policy_commit_boundary.rs",
+          "line": 36,
+          "text": "    let host = AgentdIntuitionPolicyHostV1::new_product("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/intuition_policy_commit_boundary.rs",
+          "line": 119,
+          "text": "        let other = AgentdIntuitionPolicyHostV1::new_product("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/intuition_policy_product_v3.rs",
+          "line": 377,
+          "text": "    let host = AgentdIntuitionPolicyHostV1::new_product("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+          "line": 85,
+          "text": "        let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product("
+        }
+      ]
+    },
+    "invocation_provider_references": {
+      "needle": "AgentdIntelligenceInvocationProviderV1",
+      "count": 6,
+      "matches": [
+        {
+          "path": "codex-rs/hepta-agentd/src/config.rs",
+          "line": 98,
+          "text": "        Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/config.rs",
+          "line": 556,
+          "text": "        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/config.rs",
+          "line": 569,
+          "text": "    ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+          "line": 128,
+          "text": "pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/lib.rs",
+          "line": 230,
+          "text": "pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/state.rs",
+          "line": 37,
+          "text": "        std::sync::OnceLock<Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,"
+        }
+      ]
+    },
+    "invocation_provider_config_call": {
+      "needle": ".with_intelligence_invocation_provider(",
+      "count": 0,
+      "matches": []
+    },
+    "durable_capture_constructor": {
+      "needle": "NativeDurableTerminalLearningV1::new(",
+      "count": 7,
+      "matches": [
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+          "line": 52,
+          "text": "    let learning = NativeDurableTerminalLearningV1::new("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+          "line": 109,
+          "text": "    let recovered = NativeDurableTerminalLearningV1::new("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+          "line": 154,
+          "text": "    let learning = NativeDurableTerminalLearningV1::new("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+          "line": 204,
+          "text": "    let learning = NativeDurableTerminalLearningV1::new("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+          "line": 251,
+          "text": "    let wrong = NativeDurableTerminalLearningV1::new("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+          "line": 54,
+          "text": "    let learning = NativeDurableTerminalLearningV1::new("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+          "line": 144,
+          "text": "    let learning = NativeDurableTerminalLearningV1::new("
+        }
+      ]
+    },
+    "durable_capture_driver_call": {
+      "needle": ".run_intelligence_with_durable_learning(",
+      "count": 4,
+      "matches": [
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+          "line": 62,
+          "text": "        .run_intelligence_with_durable_learning("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+          "line": 163,
+          "text": "    let call = host.driver.run_intelligence_with_durable_learning("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+          "line": 233,
+          "text": "        .run_intelligence_with_durable_learning("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+          "line": 64,
+          "text": "        host.driver.run_intelligence_with_durable_learning("
+        }
+      ]
+    },
+    "turn_observation_attachment": {
+      "needle": ".with_observation_owner(",
+      "count": 2,
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+          "line": 549,
+          "text": "    .with_observation_owner(Arc::clone(&capture))?;"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs",
+          "line": 99,
+          "text": "            .with_observation_owner(Arc::new(owner(1024)))"
+        }
+      ]
+    },
+    "turn_observation_constructor": {
+      "needle": "NativeTurnObservationOwnerV1::new(",
+      "count": 2,
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+          "line": 532,
+          "text": "    let capture = Arc::new(NativeTurnObservationOwnerV1::new("
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs",
+          "line": 15,
+          "text": "    NativeTurnObservationOwnerV1::new("
+        }
+      ]
+    },
+    "parameter_plasticity_submission": {
+      "needle": ".submit_parameter_plasticity_v1(",
+      "count": 2,
+      "matches": [
+        {
+          "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+          "line": 989,
+          "text": "        .submit_parameter_plasticity_v1(request.clone(), 50)"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+          "line": 1065,
+          "text": "        .submit_parameter_plasticity_v1(request, 50)"
+        }
+      ]
+    },
+    "topology_plasticity_submission": {
+      "needle": ".submit_topology_plasticity_v1(",
+      "count": 2,
+      "matches": [
+        {
+          "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+          "line": 1000,
+          "text": "        .submit_topology_plasticity_v1(topology_request.clone(), 50)"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+          "line": 1076,
+          "text": "        .submit_topology_plasticity_v1(topology_request, 50)"
+        }
+      ]
+    }
+  },
+  "sources": {
+    "codex-rs/hepta-agentd/src/config.rs": {
+      "git_blob_sha1": "f1d955a41410a3247a83aaa06eff8db2145cbcc3",
+      "sha256": "d3f3ac989c5a1e6bea64f21518a13f0943ffe1c4b60757038f4cb37100129974",
+      "bytes": 26022,
+      "lines": 669
+    },
+    "codex-rs/hepta-agentd/src/main.rs": {
+      "git_blob_sha1": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319",
+      "bytes": 9303,
+      "lines": 203
+    },
+    "codex-rs/hepta-agentd/src/runtime.rs": {
+      "git_blob_sha1": "0dc49b2417d816c620730ad19069c45259de1ff8",
+      "sha256": "85241e698b5e42bbf31f0c6a9d699953586f84228df22df653152d3730f8c0a2",
+      "bytes": 22617,
+      "lines": 589
+    },
+    "codex-rs/hepta-agentd/src/state.rs": {
+      "git_blob_sha1": "40114e4d74186411881047da88f9061881c90c0a",
+      "sha256": "0bd244fe9a3b735724311941b47c96145c4779aedc969953d699b2f03ed1f274",
+      "bytes": 38807,
+      "lines": 944
+    },
+    "codex-rs/hepta-agentd/src/intelligence_ingress.rs": {
+      "git_blob_sha1": "ffbe3b17e4dd1926ba87dfeea7764c9b30ff08e4",
+      "sha256": "81ac1f8798c0825c2866a46bc241c1dc5d1c89ba05592e0e8d7ae6ea8074b689",
+      "bytes": 6023,
+      "lines": 134
+    },
+    "codex-rs/hepta-agentd/src/intelligence_product.rs": {
+      "git_blob_sha1": "1781996175ec7f16f44b9f58ac3e2c2bd41358af",
+      "sha256": "1414950ed26915503f4a3bb1bf75f356129cb1ed594ce67d45aeca481a949fae",
+      "bytes": 28456,
+      "lines": 743
+    },
+    "codex-rs/hepta-agentd/src/intuition_policy.rs": {
+      "git_blob_sha1": "02028c8d9ca64c0ce454986f4dacc141b2946167",
+      "sha256": "ff3d8352ab97d00fda3f870eaa324d88abb5ecccae32630a525f4c852132e0d2",
+      "bytes": 46627,
+      "lines": 1193
+    },
+    "codex-rs/hepta-agentd/src/intuition_policy_service.rs": {
+      "git_blob_sha1": "5295c23a179b55a4e997640cc5e2d82abb7e4e86",
+      "sha256": "f58f21f753d2ba916f45d9a41d59e4b125a15032770da6e333d906597db817a2",
+      "bytes": 7513,
+      "lines": 211
+    },
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs": {
+      "git_blob_sha1": "6a265ec0890e4b8abc2e9facfd485a4b05428c58",
+      "sha256": "269458ee7bf70ce8232f177a72dab8dc28a177e3d3ef5b525ba3e684920f2f8e",
+      "bytes": 19217,
+      "lines": 492
+    },
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs": {
+      "git_blob_sha1": "e0c0e264320d166ecc1d90fba2ab394e95baa24c",
+      "sha256": "a4c1d5835f0800fcfb7e1112a656002be0193b5849487370f3bfa013c1c1abeb",
+      "bytes": 9801,
+      "lines": 262
+    },
+    "codex-rs/hepta-agentd/src/shared_terminal_cell.rs": {
+      "git_blob_sha1": "cf41ee70b14473f8c590e3b593b0021642268709",
+      "sha256": "922161f7e21e82a2034423b5b20081dffa30e853086baaab4ec1e49b9b95bb66",
+      "bytes": 21017,
+      "lines": 541
+    },
+    "codex-rs/hepta-agentd/src/native_terminal_capture.rs": {
+      "git_blob_sha1": "ddb47127755547b6f964e838f5a37ce503bf690a",
+      "sha256": "98a40cc3fbbaca0826c8fa8445796e44aeb8eab386a877f35521b5601f2a7779",
+      "bytes": 9475,
+      "lines": 226
+    },
+    "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs": {
+      "git_blob_sha1": "9916ec5ab7751b981738d993bd441480fd672b29",
+      "sha256": "af6719de095d777c5ea83552cb0db612127735fa7102c82f5cb15caba7f9bf60",
+      "bytes": 34348,
+      "lines": 936
+    },
+    "codex-rs/hepta-agent-protocol/src/lib.rs": {
+      "git_blob_sha1": "cc664cece280c87e6281035c3895efe9c37e8948",
+      "sha256": "64f2f5a57515153f92076fdc6eff2db69cf57962b9d540bfd86bc85e87d41f8e",
+      "bytes": 47023,
+      "lines": 1415
+    },
+    "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs": {
+      "git_blob_sha1": "e1722f4f219ef60c0672159508239531c106be58",
+      "sha256": "e0ed77fa3be06615ab8ebe4a104084c3b2cd123324084e841b6e420da88373d8",
+      "bytes": 4046,
+      "lines": 98
+    },
+    "codex-rs/hepta-infer-worker-host/src/native_cli.rs": {
+      "git_blob_sha1": "c8d43e5469dacbe094a7ef40f7d0c2132dfe4586",
+      "sha256": "43339915fa3c41930cb112a0f7019be8daa1383d15660761013d86abc51e417f",
+      "bytes": 5076,
+      "lines": 130
+    },
+    "codex-rs/hepta-infer-worker-host/src/native_app_server.rs": {
+      "git_blob_sha1": "4c37a81ef2c1598d509de053cb4a95dfaea14464",
+      "sha256": "be62125d34134051881bb31d79952b496dc5d5013a12f84b9958fdef0118dec8",
+      "bytes": 66237,
+      "lines": 1558
+    },
+    "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs": {
+      "git_blob_sha1": "a09659a2811107415306935ea6bb054d839289a2",
+      "sha256": "1b2d0da1cf1177a9bc84354df0d036956ea06cf68b40157e033aa636d494b276",
+      "bytes": 11046,
+      "lines": 300
+    },
+    "codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs": {
+      "git_blob_sha1": "01f5f2095c414e8f56b011d017ba0af92b96394b",
+      "sha256": "1a742055dbbc56e3818c1a2cf68cfe4a0e897b6b837e08dfc75959e28181a89a",
+      "bytes": 15134,
+      "lines": 369
+    },
+    "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs": {
+      "git_blob_sha1": "53336447ef0547710f0dcde66e888f95e2b49f1e",
+      "sha256": "e4a74934c3e346ed380273f4594f11651f9e718b3a075e98f133eb8df078af23",
+      "bytes": 21167,
+      "lines": 513
+    },
+    "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs": {
+      "git_blob_sha1": "df8ca60a751af7112044f2049ff8a23a9eb11884",
+      "sha256": "7369f9e9145f12cee81f586c798731138cb0bb1f6f7846f3f0dd60487d84fb36",
+      "bytes": 8608,
+      "lines": 227
+    },
+    "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs": {
+      "git_blob_sha1": "1a59a211111a8cc62743ee505384f942116c5fcc",
+      "sha256": "10f58a0d05aea618fc54f14300053b94dd8a3ac7f8cf070a02aa53a9fcea3857",
+      "bytes": 20205,
+      "lines": 547
+    }
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "conclusion": "Every positive uniform randomized mixture violates each of three independent original gate families; lambda=0 has no strict primary improvement.",
+  "mode_count": 4,
+  "modes": {
+    "FORK_IDENTITY": {
+      "CVaR_obstructing_roots": [],
+      "ES0_obstructing_roots_report_only": [],
+      "counts": {
+        "CVaR_decrease_roots": 0,
+        "ES0_increase_roots": 0,
+        "loss_probability_increase_roots": 0,
+        "negative_root_count": 0,
+        "positive_root_count": 0
+      },
+      "group_delta_display": {
+        "iid/independent": 0.0,
+        "iid/learned": 0.0,
+        "ood/independent": 0.0,
+        "ood/learned": 0.0
+      },
+      "group_delta_exact": {
+        "iid/independent": "0",
+        "iid/learned": "0",
+        "ood/independent": "0",
+        "ood/learned": "0"
+      },
+      "loss_obstructing_roots": [],
+      "overall_delta_exact": "0",
+      "strictly_negative_groups": [],
+      "uniform_mixture_feasible_under_nonregression": "not excluded by these necessary conditions"
+    },
+    "INPUT_ONLY": {
+      "CVaR_obstructing_roots": [
+        {
+          "law": "independent",
+          "world": "iid_01"
+        },
+        {
+          "law": "learned",
+          "world": "iid_01"
+        },
+        {
+          "law": "independent",
+          "world": "iid_11"
+        },
+        {
+          "law": "learned",
+          "world": "iid_11"
+        },
+        {
+          "law": "independent",
+          "world": "iid_15"
+        },
+        {
+          "law": "learned",
+          "world": "iid_15"
+        }
+      ],
+      "ES0_obstructing_roots_report_only": [
+        {
+          "law": "independent",
+          "world": "iid_01"
+        },
+        {
+          "law": "learned",
+          "world": "iid_01"
+        },
+        {
+          "law": "independent",
+          "world": "iid_11"
+        },
+        {
+          "law": "learned",
+          "world": "iid_11"
+        },
+        {
+          "law": "independent",
+          "world": "iid_13"
+        },
+        {
+          "law": "learned",
+          "world": "iid_13"
+        },
+        {
+          "law": "independent",
+          "world": "iid_15"
+        },
+        {
+          "law": "learned",
+          "world": "iid_15"
+        },
+        {
+          "law": "independent",
+          "world": "ood_13"
+        }
+      ],
+      "counts": {
+        "CVaR_decrease_roots": 6,
+        "ES0_increase_roots": 9,
+        "loss_probability_increase_roots": 9,
+        "negative_root_count": 9,
+        "positive_root_count": 5
+      },
+      "group_delta_display": {
+        "iid/independent": -0.0038364193399643243,
+        "iid/learned": -0.004009870865972716,
+        "ood/independent": 0.013545870482731731,
+        "ood/learned": 0.009943259099498591
+      },
+      "group_delta_exact": {
+        "iid/independent": "-557691627784528287146755622102231052956960675126215634083284698250305445863845256502315784036704621626252492156081070810318420942139/145367744859120226184333208748616802164897897755407529916599512918882484630103204719197515229376349214095209158076399280733645988429824",
+        "iid/learned": "-2233355881083277389513674131559205318209560487412432726866406308481608495628011635208608636509170614153709240236289814909178493851/556964539690110274859416298234995494469600973099958369882754884740455021447229429356999501896652656147086339759837907657782754017280",
+        "ood/independent": "356636665795472205041835251576601288263258464989057349538579445/26328072917138284584595655281116511582972483304958299638771744768",
+        "ood/learned": "128879680298137969875478789590582822406529812491566877126044181/12961512820744759167283138350283667189161298600466661245867524096"
+      },
+      "loss_obstructing_roots": [
+        {
+          "law": "independent",
+          "world": "iid_01"
+        },
+        {
+          "law": "learned",
+          "world": "iid_01"
+        },
+        {
+          "law": "independent",
+          "world": "iid_11"
+        },
+        {
+          "law": "learned",
+          "world": "iid_11"
+        },
+        {
+          "law": "independent",
+          "world": "iid_13"
+        },
+        {
+          "law": "learned",
+          "world": "iid_13"
+        },
+        {
+          "law": "independent",
+          "world": "iid_15"
+        },
+        {
+          "law": "learned",
+          "world": "iid_15"
+        },
+        {
+          "law": "independent",
+          "world": "ood_13"
+        }
+      ],
+      "overall_delta_exact": "2097333683747609204823104051464871502745706312918725792059499015267222287357336026823603442123229123493200197686876885390126299405804763208869167765198784682874480632171530038364481429166638449479886499679663169146322989356568547502634519557745628716361505663807972170216427303821007015619881075140906179609976248800896989110945640512658284283/536305112721701318754456545527934077097111933332454951692670576023766604379636274433113862593096272682557366906897321234254044184615789545961861365574697606841223667729578266083695432460355948914852935935101618692880785964276299283991710178934780531589268366673973560457156108405704514556078349748696348817026322145725459878047448235104052183040",
+      "strictly_negative_groups": [
+        "iid/learned",
+        "iid/independent"
+      ],
+      "uniform_mixture_feasible_under_nonregression": "lambda=0 only"
+    },
+    "PROJECTED_BELIEF": {
+      "CVaR_obstructing_roots": [
+        {
+          "law": "independent",
+          "world": "iid_01"
+        },
+        {
+          "law": "learned",
+          "world": "iid_01"
+        },
+        {
+          "law": "independent",
+          "world": "iid_11"
+        },
+        {
+          "law": "learned",
+          "world": "iid_11"
+        },
+        {
+          "law": "independent",
+          "world": "iid_15"
+        },
+        {
+          "law": "learned",
+          "world": "iid_15"
+        }
+      ],
+      "ES0_obstructing_roots_report_only": [
+        {
+          "law": "independent",
+          "world": "iid_01"
+        },
+        {
+          "law": "learned",
+          "world": "iid_01"
+        },
+        {
+          "law": "independent",
+          "world": "iid_11"
+        },
+        {
+          "law": "learned",
+          "world": "iid_11"
+        },
+        {
+          "law": "independent",
+          "world": "iid_13"
+        },
+        {
+          "law": "learned",
+          "world": "iid_13"
+        },
+        {
+          "law": "independent",
+          "world": "iid_15"
+        },
+        {
+          "law": "learned",
+          "world": "iid_15"
+        },
+        {
+          "law": "independent",
+          "world": "ood_13"
+        }
+      ],
+      "counts": {
+        "CVaR_decrease_roots": 6,
+        "ES0_increase_roots": 9,
+        "loss_probability_increase_roots": 9,
+        "negative_root_count": 9,
+        "positive_root_count": 5
+      },
+      "group_delta_display": {
+        "iid/independent": -0.0038364193399643243,
+        "iid/learned": -0.004009870865972716,
+        "ood/independent": 0.013545870482731731,
+        "ood/learned": 0.009943259099498591
+      },
+      "group_delta_exact": {
+        "iid/independent": "-557691627784528287146755622102231052956960675126215634083284698250305445863845256502315784036704621626252492156081070810318420942139/145367744859120226184333208748616802164897897755407529916599512918882484630103204719197515229376349214095209158076399280733645988429824",
+        "iid/learned": "-2233355881083277389513674131559205318209560487412432726866406308481608495628011635208608636509170614153709240236289814909178493851/556964539690110274859416298234995494469600973099958369882754884740455021447229429356999501896652656147086339759837907657782754017280",
+        "ood/independent": "356636665795472205041835251576601288263258464989057349538579445/26328072917138284584595655281116511582972483304958299638771744768",
+        "ood/learned": "128879680298137969875478789590582822406529812491566877126044181/12961512820744759167283138350283667189161298600466661245867524096"
+      },
+      "loss_obstructing_roots": [
+        {
+          "law": "independent",
+          "world": "iid_01"
+        },
+        {
+          "law": "learned",
+          "world": "iid_01"
+        },
+        {
+          "law": "independent",
+          "world": "iid_11"
+        },
+        {
+          "law": "learned",
+          "world": "iid_11"
+        },
+        {
+          "law": "independent",
+          "world": "iid_13"
+        },
+        {
+          "law": "learned",
+          "world": "iid_13"
+        },
+        {
+          "law": "independent",
+          "world": "iid_15"
+        },
+        {
+          "law": "learned",
+          "world": "iid_15"
+        },
+        {
+          "law": "independent",
+          "world": "ood_13"
+        }
+      ],
+      "overall_delta_exact": "2097333683747609204823104051464871502745706312918725792059499015267222287357336026823603442123229123493200197686876885390126299405804763208869167765198784682874480632171530038364481429166638449479886499679663169146322989356568547502634519557745628716361505663807972170216427303821007015619881075140906179609976248800896989110945640512658284283/536305112721701318754456545527934077097111933332454951692670576023766604379636274433113862593096272682557366906897321234254044184615789545961861365574697606841223667729578266083695432460355948914852935935101618692880785964276299283991710178934780531589268366673973560457156108405704514556078349748696348817026322145725459878047448235104052183040",
+      "strictly_negative_groups": [
+        "iid/learned",
+        "iid/independent"
+      ],
+      "uniform_mixture_feasible_under_nonregression": "lambda=0 only"
+    },
+    "WEIGHTS_ONLY": {
+      "CVaR_obstructing_roots": [
+        {
+          "law": "independent",
+          "world": "iid_01"
+        },
+        {
+          "law": "learned",
+          "world": "iid_01"
+        },
+        {
+          "law": "independent",
+          "world": "iid_11"
+        },
+        {
+          "law": "learned",
+          "world": "iid_11"
+        },
+        {
+          "law": "independent",
+          "world": "iid_15"
+        },
+        {
+          "law": "learned",
+          "world": "iid_15"
+        }
+      ],
+      "ES0_obstructing_roots_report_only": [
+        {
+          "law": "independent",
+          "world": "iid_01"
+        },
+        {
+          "law": "learned",
+          "world": "iid_01"
+        },
+        {
+          "law": "independent",
+          "world": "iid_11"
+        },
+        {
+          "law": "learned",
+          "world": "iid_11"
+        },
+        {
+          "law": "independent",
+          "world": "iid_13"
+        },
+        {
+          "law": "learned",
+          "world": "iid_13"
+        },
+        {
+          "law": "independent",
+          "world": "iid_15"
+        },
+        {
+          "law": "learned",
+          "world": "iid_15"
+        },
+        {
+          "law": "independent",
+          "world": "ood_13"
+        }
+      ],
+      "counts": {
+        "CVaR_decrease_roots": 6,
+        "ES0_increase_roots": 9,
+        "loss_probability_increase_roots": 9,
+        "negative_root_count": 9,
+        "positive_root_count": 5
+      },
+      "group_delta_display": {
+        "iid/independent": -0.0038364193399643243,
+        "iid/learned": -0.004009870865972716,
+        "ood/independent": 0.013545870482731731,
+        "ood/learned": 0.009943259099498591
+      },
+      "group_delta_exact": {
+        "iid/independent": "-557691627784528287146755622102231052956960675126215634083284698250305445863845256502315784036704621626252492156081070810318420942139/145367744859120226184333208748616802164897897755407529916599512918882484630103204719197515229376349214095209158076399280733645988429824",
+        "iid/learned": "-2233355881083277389513674131559205318209560487412432726866406308481608495628011635208608636509170614153709240236289814909178493851/556964539690110274859416298234995494469600973099958369882754884740455021447229429356999501896652656147086339759837907657782754017280",
+        "ood/independent": "356636665795472205041835251576601288263258464989057349538579445/26328072917138284584595655281116511582972483304958299638771744768",
+        "ood/learned": "128879680298137969875478789590582822406529812491566877126044181/12961512820744759167283138350283667189161298600466661245867524096"
+      },
+      "loss_obstructing_roots": [
+        {
+          "law": "independent",
+          "world": "iid_01"
+        },
+        {
+          "law": "learned",
+          "world": "iid_01"
+        },
+        {
+          "law": "independent",
+          "world": "iid_11"
+        },
+        {
+          "law": "learned",
+          "world": "iid_11"
+        },
+        {
+          "law": "independent",
+          "world": "iid_13"
+        },
+        {
+          "law": "learned",
+          "world": "iid_13"
+        },
+        {
+          "law": "independent",
+          "world": "iid_15"
+        },
+        {
+          "law": "learned",
+          "world": "iid_15"
+        },
+        {
+          "law": "independent",
+          "world": "ood_13"
+        }
+      ],
+      "overall_delta_exact": "2097333683747609204823104051464871502745706312918725792059499015267222287357336026823603442123229123493200197686876885390126299405804763208869167765198784682874480632171530038364481429166638449479886499679663169146322989356568547502634519557745628716361505663807972170216427303821007015619881075140906179609976248800896989110945640512658284283/536305112721701318754456545527934077097111933332454951692670576023766604379636274433113862593096272682557366906897321234254044184615789545961861365574697606841223667729578266083695432460355948914852935935101618692880785964276299283991710178934780531589268366673973560457156108405704514556078349748696348817026322145725459878047448235104052183040",
+      "strictly_negative_groups": [
+        "iid/learned",
+        "iid/independent"
+      ],
+      "uniform_mixture_feasible_under_nonregression": "lambda=0 only"
+    }
+  },
+  "new_DP": 0,
+  "new_candidate_checkpoint": false,
+  "new_forward": 0,
+  "new_training": 0,
+  "new_worlds": 0,
+  "original_aggregation_sha256": "e15b814f0f244b90dcc8901d7d0e0a2344198d71d480d9848eb7d801e7442feb",
+  "original_results_sha256": "fdd4cbdfbf323e2a7ad74b721be8862019b628a0473322afeaa15c2eb206078d",
+  "parameter_or_logit_interpolation_excluded": false,
+  "production_writes": 0,
+  "protocol_sha256": "3de672f2ec3689901df466da1a8a32582b91656f19bf29a48f47a3dcc898f8f5",
+  "qualification": {
+    "checks": 829,
+    "constructive_conservatism": {
+      "new": [
+        [
+          "1/4",
+          "1"
+        ]
+      ],
+      "new_at_old_threshold": "-14",
+      "new_cvar": "1/4",
+      "old": [
+        [
+          "-1",
+          "1/40"
+        ],
+        [
+          "1",
+          "39/40"
+        ]
+      ],
+      "old_cvar": "0",
+      "old_threshold": "1"
+    },
+    "neural_quality_evaluated": false,
+    "passed": true
+  },
+  "records_checked": 256,
+  "risk_source_sha256": "984b2479af95795746aa708a1b4f3cc899b1636bfc07e96d6209744c0cf7d248",
+  "schema": "hepta.wsp.ndu-terminal-control.retained-result.v1",
+  "source_sha256": "d0b6cab6dc1fce3e7cd2e47c140a2d515abfcdbf39e9712f9a677723643c445e",
+  "state_dependent_or_new_readout_edits_excluded": false,
+  "unique_projected_outcome_families": 1
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.pft.decentralized-coupling-check.protocol.v1",
+  "source_and_input_sha256": {
+    "decentralized_coupling_check.py": "ef7cc8b60e65d881bfe5014825d10791493db700361988fef9ae5bd02e919a1b",
+    "inputs/INPUTS.npz": "a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01",
+    "zero_risk_design_energy_local_v1/CANDIDATE.npz": "27bf18b5823073fd4baddcc44722054980b7cb83729ef65eb1f52acb995c2c02",
+    "positive_risk_tangent_bound_local_v1/RESULTS.json": "553efd2c2ad07c2508d25c9ab9bd7a4b73c454add2e865526f267e0d4a38ed4f",
+    "positive_risk_tangent_bound_local_v1/DUAL_WITNESSES.npz": "641d5ef61e50a8745050887a66bd18923c6b0233c45a6e5ec1ef4b35bd621dee"
+  },
+  "logical_shards_only": true,
+  "physical_decentralization_claim": false,
+  "speed_claim": false,
+  "row_shard_counts": [
+    2,
+    3
+  ],
+  "output_column_sizes": [
+    [
+      16,
+      12
+    ],
+    [
+      10,
+      9,
+      9
+    ]
+  ],
+  "feature_shard_counts": [
+    2,
+    3
+  ],
+  "probes": [
+    "zero_update",
+    "frozen_design951",
+    "diagnostic_perturbation_only"
+  ],
+  "original_rho": 0.95,
+  "risk_budget": 2.5e-05,
+  "scalar_tolerance_scaled": 2e-10,
+  "matrix_tolerance_scaled": 2e-09,
+  "fresh64_access": false,
+  "new_model_forward_calls": 0,
+  "new_network_backprop_calls": 0,
+  "candidate_refitted": false,
+  "source_candidates_modified": false
+}

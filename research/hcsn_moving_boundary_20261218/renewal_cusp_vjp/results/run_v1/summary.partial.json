@@ -1,0 +1,2556 @@
+{
+  "source_commit": "99f0a760369c1c2ee6ff5f20cec59918e070008c",
+  "started_utc": "2026-12-18T09:54:22.277371+00:00",
+  "protocol": {
+    "schema": "cusp_renewal_first_order_vjp_v1",
+    "scope": "Fixed deterministic path, time grid, refractory and cutoff; CPU float64; derivative of finite positive-weight quadrature only.",
+    "times": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "nodes": 128,
+    "cutoff": 4,
+    "mass_tolerance": 1e-08,
+    "array_budget_bytes": 67108864,
+    "initial_margin": 0.18,
+    "reset_margin": 0.12,
+    "drift": 0.02,
+    "sigma": 0.3,
+    "cases": [
+      {
+        "name": "hump_with_reset",
+        "refractory": 0.2,
+        "boundary": [
+          0.12,
+          0.135,
+          0.15,
+          0.145,
+          0.135,
+          0.12,
+          0.1,
+          0.11,
+          0.12
+        ]
+      },
+      {
+        "name": "flat_no_reset",
+        "refractory": 1,
+        "boundary": [
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05
+        ]
+      }
+    ],
+    "upstream": [
+      0.3,
+      0.2,
+      -0.4,
+      0.1,
+      0.35,
+      -0.2,
+      0.1,
+      0.25,
+      -0.15
+    ],
+    "objectives": [
+      "signed intensity projection",
+      "cusp-corrected mean count"
+    ],
+    "central_difference_steps": [
+      1e-06,
+      5e-07
+    ],
+    "finite_difference_absolute_tolerance": 5e-07,
+    "finite_difference_relative_tolerance": 2e-06,
+    "bridge_absolute_tolerance": 2e-12,
+    "bridge_relative_tolerance": 2e-12,
+    "invariances": {
+      "boundary_shift": 0.7,
+      "drift_and_boundary_velocity_shift": 0.04,
+      "value_absolute_tolerance": 2e-12,
+      "gradient_identity_absolute_tolerance": 2e-10
+    },
+    "directional": {
+      "case": "hump_with_reset",
+      "intervals": 16,
+      "nodes": 192,
+      "upstream": "cos(0.7 * arange(number_of_times))",
+      "count_upstream": 0.35,
+      "direction": "sin(arange(number_of_physical_coordinates) + 0.4) / sqrt(number_of_physical_coordinates)"
+    },
+    "contracts": [
+      "Full-coordinate finite differences for both paths and both objectives at both fixed steps",
+      "Forward intensity and count agree with the separately frozen cusp wrapper",
+      "Flat no-reset: beta is zero, reset-margin gradients are zero, recursive beta adjoint is zero, direct count beta boundary chain exceeds 1e-6",
+      "Hump: intensity objective recursive beta adjoint and count reset-margin gradient each exceed 1e-6",
+      "A budget equal to the old estimate rejects the new additional adjoint workspace",
+      "Trainable times, refractory and cutoff reject",
+      "Negative corrected weights reject before cohort evaluation",
+      "Torch in-place input mutation is rejected by version checking",
+      "An attempted second derivative raises RuntimeError"
+    ],
+    "one_step_torch": {
+      "case": "hump_with_reset",
+      "target_reset_margin": 0.15,
+      "learning_rate": 0.001,
+      "loss": "0.5 * (corrected_count - fixed_family_target_count)^2",
+      "updates": 1,
+      "acceptance": "finite positive updated reset margin and strictly decreased finite loss"
+    },
+    "execution": {
+      "threads": 1,
+      "publish_sources_before_execution": true,
+      "retain_all_stencils_and_failures": true,
+      "atomic_stage_checkpoints": true,
+      "new_monte_carlo": false,
+      "performance_claim": false,
+      "bytecode_cache_disabled": true
+    },
+    "not_supported": [
+      "second derivatives",
+      "GPU",
+      "trainable time nodes or delay",
+      "derivatives of rejection boundaries",
+      "continuum-gradient error bounds",
+      "mass conservation of the corrected map",
+      "production network training"
+    ]
+  },
+  "source_before": {
+    "renewal_cusp_vjp/__init__.py": "56ed1cccc26a52d5347ae72d68af96c1a20209c9bc29378419f1ebcbf297bc48",
+    "renewal_cusp_vjp/cohort.py": "9144f71fbde86ddb84f933c0aec820fdd10b3987ee28bebc0e4b4005e1fcf54f",
+    "renewal_cusp_vjp/manual.py": "15ca7f956f2f8eb99c4f99dcdc88704c192d705616c06eccda17d80c56a8460a",
+    "renewal_cusp_vjp/qualify.py": "a2706b1169949fee7a2a21f15cb9c90b0889635c76399d9b472698a935dcf172",
+    "renewal_cusp_vjp/torch_bridge.py": "0ffa64bb516cf96bb431c2280ea2aba5f251ff5b07d6725ea6b18dfa1f4da819",
+    "renewal_cusp_vjp/verify_extraction.py": "fcb0ac966a9a2696fe3609d44522004b0a5f65731ed7abe9c4255274a3d77171",
+    "renewal_cusp_vjp/protocol_v1.json": "bc0595ce32c67e932c9de0c0accaafab88c73770d2d99f7f7f575ea917f47da7",
+    "renewal_vjp/manual.py": "7d0083e0c006f39e07b3de5ffa3cb8ab1389030de51850ccca02d52a999e5c1d",
+    "renewal_cusp/cusp.py": "4b6977d7871fe971131c3e5e8497e6c195f4d797f2c1e19b0b0409385beb2c15",
+    "renewal_transport.py": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f"
+  },
+  "stages": [
+    {
+      "kind": "started",
+      "data": {
+        "source_commit": "99f0a760369c1c2ee6ff5f20cec59918e070008c"
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 0,
+        "plus": [
+          0.11107330871330094,
+          0.6867676281959308
+        ],
+        "minus": [
+          0.11108420201338876,
+          0.6867755652617319
+        ],
+        "derivative": [
+          -5.44665004390682,
+          -3.968532900522348
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 1,
+        "plus": [
+          0.11109150285848811,
+          0.6867727620716614
+        ],
+        "minus": [
+          0.11106600781158726,
+          0.6867704313690076
+        ],
+        "derivative": [
+          12.74752345042235,
+          1.1653513268816695
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 2,
+        "plus": [
+          0.11106941278027067,
+          0.6867722579617649
+        ],
+        "minus": [
+          0.11108809777520706,
+          0.6867709354762275
+        ],
+        "derivative": [
+          -9.3424974681941,
+          0.6612427687069378
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 3,
+        "plus": [
+          0.11107628792847667,
+          0.6867718428880334
+        ],
+        "minus": [
+          0.11108122272472978,
+          0.6867713505584686
+        ],
+        "derivative": [
+          -2.467398126558551,
+          0.2461647823914781
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 4,
+        "plus": [
+          0.1110853931773173,
+          0.6867718391643532
+        ],
+        "minus": [
+          0.11107211746390762,
+          0.6867713542827889
+        ],
+        "derivative": [
+          6.637856704842793,
+          0.2424407821721708
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 5,
+        "plus": [
+          0.11107531811861798,
+          0.6867718775091882
+        ],
+        "minus": [
+          0.11108219247526822,
+          0.6867713159415451
+        ],
+        "derivative": [
+          -3.437178325120527,
+          0.28078382158236437
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 6,
+        "plus": [
+          0.11107759427733885,
+          0.6867718091245453
+        ],
+        "minus": [
+          0.11107991636066568,
+          0.6867713843285664
+        ],
+        "derivative": [
+          -1.1610416634152965,
+          0.21239798941863341
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 7,
+        "plus": [
+          0.11108284632205347,
+          0.6867720006449555
+        ],
+        "minus": [
+          0.11107466431298532,
+          0.686771192809356
+        ],
+        "derivative": [
+          4.0910045340722405,
+          0.4039177997627874
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 8,
+        "plus": [
+          0.11107713368184544,
+          0.6867723529633094
+        ],
+        "minus": [
+          0.11108037691996984,
+          0.6867708404960506
+        ],
+        "derivative": [
+          -1.6216190622045379,
+          0.756233629384262
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 9,
+        "plus": [
+          0.11107521961536801,
+          0.6867683270489973
+        ],
+        "minus": [
+          0.11108229104040435,
+          0.6867748663827294
+        ],
+        "derivative": [
+          -3.5357125181684212,
+          -3.269666866090315
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 10,
+        "plus": [
+          0.11107817045623844,
+          0.6867710759239763
+        ],
+        "minus": [
+          0.11107934014469231,
+          0.6867721175067452
+        ],
+        "derivative": [
+          -0.5848442269362764,
+          -0.520791384406305
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 11,
+        "plus": [
+          0.11107828293868191,
+          0.6867700215586483
+        ],
+        "minus": [
+          0.1110792276783996,
+          0.6867731718976523
+        ],
+        "derivative": [
+          -0.4723698588462999,
+          -1.5751695019994294
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 1e-06,
+        "coordinate": 12,
+        "plus": [
+          0.11108137172332845,
+          0.6867737424390731
+        ],
+        "minus": [
+          0.11107613888769749,
+          0.6867694509907691
+        ],
+        "derivative": [
+          2.616417815480554,
+          2.1457241519695636
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 0,
+        "plus": [
+          0.11107603199676593,
+          0.6867696124612608
+        ],
+        "minus": [
+          0.11108147864680959,
+          0.6867735809941613
+        ],
+        "derivative": [
+          -5.446650043663959,
+          -3.968532900522348
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 1,
+        "plus": [
+          0.11108512907643593,
+          0.6867721794012501
+        ],
+        "minus": [
+          0.11107238155298596,
+          0.6867710140499234
+        ],
+        "derivative": [
+          12.747523449971322,
+          1.1653513267706472
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 2,
+        "plus": [
+          0.11107408405165216,
+          0.6867719273466364
+        ],
+        "minus": [
+          0.11108342654912014,
+          0.6867712661038676
+        ],
+        "derivative": [
+          -9.342497467978994,
+          0.6612427687624489
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 3,
+        "plus": [
+          0.11107752161353907,
+          0.6867717198087069
+        ],
+        "minus": [
+          0.11107998901166548,
+          0.6867714736439244
+        ],
+        "derivative": [
+          -2.467398126412834,
+          0.24616478244698925
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 4,
+        "plus": [
+          0.11108207423945696,
+          0.6867717179467868
+        ],
+        "minus": [
+          0.11107543638275225,
+          0.6867714755060047
+        ],
+        "derivative": [
+          6.637856704710954,
+          0.24244078211665965
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 5,
+        "plus": [
+          0.1110770367160247,
+          0.6867717371187556
+        ],
+        "minus": [
+          0.11108047389434987,
+          0.6867714563349339
+        ],
+        "derivative": [
+          -3.437178325169099,
+          0.2807838217488978
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 6,
+        "plus": [
+          0.11107817478987032,
+          0.6867717029261367
+        ],
+        "minus": [
+          0.11107933583153382,
+          0.6867714905281472
+        ],
+        "derivative": [
+          -1.1610416634916243,
+          0.21239798941863341
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 7,
+        "plus": [
+          0.11108080081259843,
+          0.686771798686192
+        ],
+        "minus": [
+          0.11107670980806429,
+          0.6867713947683921
+        ],
+        "derivative": [
+          4.09100453413469,
+          0.4039177998738097
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 8,
+        "plus": [
+          0.11107794449664729,
+          0.6867719748447378
+        ],
+        "minus": [
+          0.11107956611570953,
+          0.6867712186111085
+        ],
+        "derivative": [
+          -1.6216190622392324,
+          0.756233629384262
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 9,
+        "plus": [
+          0.11107698745666385,
+          0.686769961891036
+        ],
+        "minus": [
+          0.11108052316918213,
+          0.6867732315579019
+        ],
+        "derivative": [
+          -3.5357125182794436,
+          -3.2696668659237815
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 10,
+        "plus": [
+          0.1110784628839544,
+          0.6867713363286508
+        ],
+        "minus": [
+          0.11107904772818128,
+          0.6867718571200354
+        ],
+        "derivative": [
+          -0.5848442268807652,
+          -0.5207913845728385
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 11,
+        "plus": [
+          0.11107851912315733,
+          0.6867708091427898
+        ],
+        "minus": [
+          0.1110789914930162,
+          0.6867723843122917
+        ],
+        "derivative": [
+          -0.4723698588671166,
+          -1.5751695019439182
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "hump_with_reset",
+        "step": 5e-07,
+        "coordinate": 12,
+        "plus": [
+          0.11108006351623781,
+          0.6867726695863094
+        ],
+        "minus": [
+          0.11107744709842161,
+          0.686770523862157
+        ],
+        "derivative": [
+          2.61641781619526,
+          2.145724152469164
+        ]
+      }
+    },
+    {
+      "kind": "case_complete",
+      "data": {
+        "name": "hump_with_reset",
+        "passed": true
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 0,
+        "plus": [
+          0.08517174960340557,
+          0.4844223934824462
+        ],
+        "minus": [
+          0.08517735988956965,
+          0.4844272969245045
+        ],
+        "derivative": [
+          -2.8051430820408285,
+          -2.4517210291397085
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 1,
+        "plus": [
+          0.0851832945527826,
+          0.48442535342430315
+        ],
+        "minus": [
+          0.08516581491385346,
+          0.48442433697456194
+        ],
+        "derivative": [
+          8.739819464573252,
+          0.5082248706045345
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 2,
+        "plus": [
+          0.08516673062519467,
+          0.48442517884610464
+        ],
+        "minus": [
+          0.08518237872131891,
+          0.4844245115498472
+        ],
+        "derivative": [
+          -7.824048062120282,
+          0.33364812870861904
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 3,
+        "plus": [
+          0.08517355108999962,
+          0.4844251521754766
+        ],
+        "minus": [
+          0.08517555834970966,
+          0.48442453822331727
+        ],
+        "derivative": [
+          -1.003629855021726,
+          0.30697607966700957
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 4,
+        "plus": [
+          0.08517854103464725,
+          0.4844251046272088
+        ],
+        "minus": [
+          0.08517056840762759,
+          0.48442458577365655
+        ],
+        "derivative": [
+          3.986313509833639,
+          0.2594267761169
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 5,
+        "plus": [
+          0.08517260632770006,
+          0.4844250782675635
+        ],
+        "minus": [
+          0.08517650307143168,
+          0.4844246121347864
+        ],
+        "derivative": [
+          -1.9483718658105942,
+          0.2330663885496964
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 6,
+        "plus": [
+          0.08517440455375491,
+          0.48442507547344354
+        ],
+        "minus": [
+          0.08517470487217042,
+          0.4844246149301818
+        ],
+        "derivative": [
+          -0.15015920775546254,
+          0.23027163087441238
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 7,
+        "plus": [
+          0.08517617958871883,
+          0.48442513376366175
+        ],
+        "minus": [
+          0.08517292983811225,
+          0.4844245566416725
+        ],
+        "derivative": [
+          1.6248753032868657,
+          0.2885609946268186
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 8,
+        "plus": [
+          0.08517393504726269,
+          0.4844251367495898
+        ],
+        "minus": [
+          0.08517517435967284,
+          0.4844245536572702
+        ],
+        "derivative": [
+          -0.6196562050767018,
+          0.2915461597974289
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 9,
+        "plus": [
+          0.08517297607320835,
+          0.48442275678194674
+        ],
+        "minus": [
+          0.08517613337016178,
+          0.48442693361031025
+        ],
+        "derivative": [
+          -1.578648476711908,
+          -2.088414181755649
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 10,
+        "plus": [
+          0.08517455470719389,
+          0.484424845202188
+        ],
+        "minus": [
+          0.08517455470719389,
+          0.484424845202188
+        ],
+        "derivative": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 11,
+        "plus": [
+          0.08517437469207041,
+          0.48442384186092097
+        ],
+        "minus": [
+          0.08517473472221462,
+          0.4844258485438093
+        ],
+        "derivative": [
+          -0.18001507210568812,
+          -1.0033414441779076
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 1e-06,
+        "coordinate": 12,
+        "plus": [
+          0.08517551389939192,
+          0.484426165133499
+        ],
+        "minus": [
+          0.08517359551921033,
+          0.4844235252576217
+        ],
+        "derivative": [
+          0.9591900907920947,
+          1.3199379386430454
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 0,
+        "plus": [
+          0.08517315214547634,
+          0.4844236193419952
+        ],
+        "minus": [
+          0.08517595728855837,
+          0.48442607106302443
+        ],
+        "derivative": [
+          -2.8051430820269507,
+          -2.4517210292507308
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 1,
+        "plus": [
+          0.08517892462345722,
+          0.48442509931393457
+        ],
+        "minus": [
+          0.08517018480399245,
+          0.4844245910890639
+        ],
+        "derivative": [
+          8.73981946476754,
+          0.5082248706878012
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 2,
+        "plus": [
+          0.08517064267467839,
+          0.48442501202519944
+        ],
+        "minus": [
+          0.08517846672274051,
+          0.48442467837707065
+        ],
+        "derivative": [
+          -7.82404806212722,
+          0.33364812879188577
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 3,
+        "plus": [
+          0.0851740528954316,
+          0.48442499868953004
+        ],
+        "minus": [
+          0.08517505652528662,
+          0.4844246917134504
+        ],
+        "derivative": [
+          -1.003629855014787,
+          0.30697607966700957
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 4,
+        "plus": [
+          0.0851765478674347,
+          0.4844249749151373
+        ],
+        "minus": [
+          0.08517256155392483,
+          0.4844247154883611
+        ],
+        "derivative": [
+          3.9863135098683333,
+          0.2594267762279223
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 5,
+        "plus": [
+          0.08517358051935395,
+          0.484424961735129
+        ],
+        "minus": [
+          0.08517552889121979,
+          0.4844247286687405
+        ],
+        "derivative": [
+          -1.9483718658452887,
+          0.23306638852194084
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 6,
+        "plus": [
+          0.08517447962903224,
+          0.4844249603379096
+        ],
+        "minus": [
+          0.08517462978823999,
+          0.4844247300662787
+        ],
+        "derivative": [
+          -0.15015920774852365,
+          0.23027163092992353
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 7,
+        "plus": [
+          0.08517536714640095,
+          0.4844249894828051
+        ],
+        "minus": [
+          0.08517374227109767,
+          0.48442470092181045
+        ],
+        "derivative": [
+          1.6248753032799268,
+          0.2885609946545742
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 8,
+        "plus": [
+          0.0851742448781598,
+          0.4844249909755784
+        ],
+        "minus": [
+          0.08517486453436487,
+          0.48442469942941857
+        ],
+        "derivative": [
+          -0.6196562050697629,
+          0.2915461598251845
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 9,
+        "plus": [
+          0.08517376538657827,
+          0.48442380099358207
+        ],
+        "minus": [
+          0.08517534403505496,
+          0.484425889407764
+        ],
+        "derivative": [
+          -1.5786484766910913,
+          -2.0884141819221824
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 10,
+        "plus": [
+          0.08517455470719389,
+          0.484424845202188
+        ],
+        "minus": [
+          0.08517455470719389,
+          0.484424845202188
+        ],
+        "derivative": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 11,
+        "plus": [
+          0.08517446469964479,
+          0.48442434353151015
+        ],
+        "minus": [
+          0.08517464471471696,
+          0.4844253468729543
+        ],
+        "derivative": [
+          -0.18001507216813817,
+          -1.003341444150152
+        ]
+      }
+    },
+    {
+      "kind": "finite_difference",
+      "data": {
+        "case": "flat_no_reset",
+        "step": 5e-07,
+        "coordinate": 12,
+        "plus": [
+          0.08517503430276598,
+          0.4844255051695005
+        ],
+        "minus": [
+          0.08517407511267502,
+          0.4844241852315614
+        ],
+        "derivative": [
+          0.9591900909516893,
+          1.3199379391148902
+        ]
+      }
+    },
+    {
+      "kind": "case_complete",
+      "data": {
+        "name": "flat_no_reset",
+        "passed": true
+      }
+    },
+    {
+      "kind": "directional_difference",
+      "data": {
+        "step": 1e-06,
+        "plus": -2.1181747985739308,
+        "minus": -2.1181817786685735,
+        "derivative": 3.4900473213639316,
+        "absolute_error": 4.704028278013084e-10,
+        "passed": true
+      }
+    },
+    {
+      "kind": "directional_difference",
+      "data": {
+        "step": 5e-07,
+        "plus": -2.1181765436270514,
+        "minus": -2.118180033674374,
+        "derivative": 3.490047322696199,
+        "absolute_error": 1.8026704573514962e-09,
+        "passed": true
+      }
+    }
+  ],
+  "passed": false,
+  "runtime": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "torch": "2.16.0+cpu",
+    "bytecode_disabled": true,
+    "requested_threads": 1
+  },
+  "extraction": {
+    "origin_commit": "203ecfe8ef6db7d846639f943c28e548127fd867",
+    "origin_sha256": "7d0083e0c006f39e07b3de5ffa3cb8ab1389030de51850ccca02d52a999e5c1d",
+    "expected_origin_sha256": "7d0083e0c006f39e07b3de5ffa3cb8ab1389030de51850ccca02d52a999e5c1d",
+    "extracted_sha256": "9144f71fbde86ddb84f933c0aec820fdd10b3987ee28bebc0e4b4005e1fcf54f",
+    "normalized_body_ast_sha256": "cc6a17dfc15829f1df66340f806d82955cd68a9cb7d87cacb46dc742dffb3303",
+    "old_source_unchanged": true,
+    "normalized_ast_equal": true,
+    "normalization": "Only self/state identifiers; ignore line/column locations.",
+    "qualification_transferred": false,
+    "passed": true
+  },
+  "cases": [
+    {
+      "name": "hump_with_reset",
+      "parameters": [
+        0.12,
+        0.135,
+        0.15,
+        0.145,
+        0.135,
+        0.12,
+        0.1,
+        0.11,
+        0.12,
+        0.18,
+        0.12,
+        0.02,
+        0.3
+      ],
+      "values": [
+        0.11107875530793535,
+        0.6867715967273376
+      ],
+      "manual_jacobian": [
+        [
+          -5.4466500438132215,
+          12.747523450487403,
+          -9.342497468247826,
+          -2.467398126577948,
+          6.637856704895042,
+          -3.4371783251730146,
+          -1.1610416634429743,
+          4.0910045340886985,
+          -1.621619062216157,
+          -3.5357125183481286,
+          -0.5848442270093396,
+          -0.4723698588206787,
+          2.616417815577897
+        ],
+        [
+          -3.968532900727938,
+          1.16535132715743,
+          0.6612427688105892,
+          0.2461647824288707,
+          0.2424407821580418,
+          0.28078382164167204,
+          0.21239798934036852,
+          0.4039177998114907,
+          0.756233629379475,
+          -3.269666866234624,
+          -0.5207913846019397,
+          -1.5751695018664196,
+          2.145724152106449
+        ]
+      ],
+      "finite_differences": [
+        {
+          "step": 1e-06,
+          "stencils": [
+            {
+              "step": 1e-06,
+              "coordinate": 0,
+              "plus": [
+                0.11107330871330094,
+                0.6867676281959308
+              ],
+              "minus": [
+                0.11108420201338876,
+                0.6867755652617319
+              ],
+              "derivative": [
+                -5.44665004390682,
+                -3.968532900522348
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 1,
+              "plus": [
+                0.11109150285848811,
+                0.6867727620716614
+              ],
+              "minus": [
+                0.11106600781158726,
+                0.6867704313690076
+              ],
+              "derivative": [
+                12.74752345042235,
+                1.1653513268816695
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 2,
+              "plus": [
+                0.11106941278027067,
+                0.6867722579617649
+              ],
+              "minus": [
+                0.11108809777520706,
+                0.6867709354762275
+              ],
+              "derivative": [
+                -9.3424974681941,
+                0.6612427687069378
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 3,
+              "plus": [
+                0.11107628792847667,
+                0.6867718428880334
+              ],
+              "minus": [
+                0.11108122272472978,
+                0.6867713505584686
+              ],
+              "derivative": [
+                -2.467398126558551,
+                0.2461647823914781
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 4,
+              "plus": [
+                0.1110853931773173,
+                0.6867718391643532
+              ],
+              "minus": [
+                0.11107211746390762,
+                0.6867713542827889
+              ],
+              "derivative": [
+                6.637856704842793,
+                0.2424407821721708
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 5,
+              "plus": [
+                0.11107531811861798,
+                0.6867718775091882
+              ],
+              "minus": [
+                0.11108219247526822,
+                0.6867713159415451
+              ],
+              "derivative": [
+                -3.437178325120527,
+                0.28078382158236437
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 6,
+              "plus": [
+                0.11107759427733885,
+                0.6867718091245453
+              ],
+              "minus": [
+                0.11107991636066568,
+                0.6867713843285664
+              ],
+              "derivative": [
+                -1.1610416634152965,
+                0.21239798941863341
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 7,
+              "plus": [
+                0.11108284632205347,
+                0.6867720006449555
+              ],
+              "minus": [
+                0.11107466431298532,
+                0.686771192809356
+              ],
+              "derivative": [
+                4.0910045340722405,
+                0.4039177997627874
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 8,
+              "plus": [
+                0.11107713368184544,
+                0.6867723529633094
+              ],
+              "minus": [
+                0.11108037691996984,
+                0.6867708404960506
+              ],
+              "derivative": [
+                -1.6216190622045379,
+                0.756233629384262
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 9,
+              "plus": [
+                0.11107521961536801,
+                0.6867683270489973
+              ],
+              "minus": [
+                0.11108229104040435,
+                0.6867748663827294
+              ],
+              "derivative": [
+                -3.5357125181684212,
+                -3.269666866090315
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 10,
+              "plus": [
+                0.11107817045623844,
+                0.6867710759239763
+              ],
+              "minus": [
+                0.11107934014469231,
+                0.6867721175067452
+              ],
+              "derivative": [
+                -0.5848442269362764,
+                -0.520791384406305
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 11,
+              "plus": [
+                0.11107828293868191,
+                0.6867700215586483
+              ],
+              "minus": [
+                0.1110792276783996,
+                0.6867731718976523
+              ],
+              "derivative": [
+                -0.4723698588462999,
+                -1.5751695019994294
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 12,
+              "plus": [
+                0.11108137172332845,
+                0.6867737424390731
+              ],
+              "minus": [
+                0.11107613888769749,
+                0.6867694509907691
+              ],
+              "derivative": [
+                2.616417815480554,
+                2.1457241519695636
+              ]
+            }
+          ],
+          "jacobian": [
+            [
+              -5.44665004390682,
+              12.74752345042235,
+              -9.3424974681941,
+              -2.467398126558551,
+              6.637856704842793,
+              -3.437178325120527,
+              -1.1610416634152965,
+              4.0910045340722405,
+              -1.6216190622045379,
+              -3.5357125181684212,
+              -0.5848442269362764,
+              -0.4723698588462999,
+              2.616417815480554
+            ],
+            [
+              -3.968532900522348,
+              1.1653513268816695,
+              0.6612427687069378,
+              0.2461647823914781,
+              0.2424407821721708,
+              0.28078382158236437,
+              0.21239798941863341,
+              0.4039177997627874,
+              0.756233629384262,
+              -3.269666866090315,
+              -0.520791384406305,
+              -1.5751695019994294,
+              2.1457241519695636
+            ]
+          ],
+          "maximum_absolute_error": 2.7576052552547026e-10,
+          "passed": true
+        },
+        {
+          "step": 5e-07,
+          "stencils": [
+            {
+              "step": 5e-07,
+              "coordinate": 0,
+              "plus": [
+                0.11107603199676593,
+                0.6867696124612608
+              ],
+              "minus": [
+                0.11108147864680959,
+                0.6867735809941613
+              ],
+              "derivative": [
+                -5.446650043663959,
+                -3.968532900522348
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 1,
+              "plus": [
+                0.11108512907643593,
+                0.6867721794012501
+              ],
+              "minus": [
+                0.11107238155298596,
+                0.6867710140499234
+              ],
+              "derivative": [
+                12.747523449971322,
+                1.1653513267706472
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 2,
+              "plus": [
+                0.11107408405165216,
+                0.6867719273466364
+              ],
+              "minus": [
+                0.11108342654912014,
+                0.6867712661038676
+              ],
+              "derivative": [
+                -9.342497467978994,
+                0.6612427687624489
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 3,
+              "plus": [
+                0.11107752161353907,
+                0.6867717198087069
+              ],
+              "minus": [
+                0.11107998901166548,
+                0.6867714736439244
+              ],
+              "derivative": [
+                -2.467398126412834,
+                0.24616478244698925
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 4,
+              "plus": [
+                0.11108207423945696,
+                0.6867717179467868
+              ],
+              "minus": [
+                0.11107543638275225,
+                0.6867714755060047
+              ],
+              "derivative": [
+                6.637856704710954,
+                0.24244078211665965
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 5,
+              "plus": [
+                0.1110770367160247,
+                0.6867717371187556
+              ],
+              "minus": [
+                0.11108047389434987,
+                0.6867714563349339
+              ],
+              "derivative": [
+                -3.437178325169099,
+                0.2807838217488978
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 6,
+              "plus": [
+                0.11107817478987032,
+                0.6867717029261367
+              ],
+              "minus": [
+                0.11107933583153382,
+                0.6867714905281472
+              ],
+              "derivative": [
+                -1.1610416634916243,
+                0.21239798941863341
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 7,
+              "plus": [
+                0.11108080081259843,
+                0.686771798686192
+              ],
+              "minus": [
+                0.11107670980806429,
+                0.6867713947683921
+              ],
+              "derivative": [
+                4.09100453413469,
+                0.4039177998738097
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 8,
+              "plus": [
+                0.11107794449664729,
+                0.6867719748447378
+              ],
+              "minus": [
+                0.11107956611570953,
+                0.6867712186111085
+              ],
+              "derivative": [
+                -1.6216190622392324,
+                0.756233629384262
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 9,
+              "plus": [
+                0.11107698745666385,
+                0.686769961891036
+              ],
+              "minus": [
+                0.11108052316918213,
+                0.6867732315579019
+              ],
+              "derivative": [
+                -3.5357125182794436,
+                -3.2696668659237815
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 10,
+              "plus": [
+                0.1110784628839544,
+                0.6867713363286508
+              ],
+              "minus": [
+                0.11107904772818128,
+                0.6867718571200354
+              ],
+              "derivative": [
+                -0.5848442268807652,
+                -0.5207913845728385
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 11,
+              "plus": [
+                0.11107851912315733,
+                0.6867708091427898
+              ],
+              "minus": [
+                0.1110789914930162,
+                0.6867723843122917
+              ],
+              "derivative": [
+                -0.4723698588671166,
+                -1.5751695019439182
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 12,
+              "plus": [
+                0.11108006351623781,
+                0.6867726695863094
+              ],
+              "minus": [
+                0.11107744709842161,
+                0.686770523862157
+              ],
+              "derivative": [
+                2.61641781619526,
+                2.145724152469164
+              ]
+            }
+          ],
+          "jacobian": [
+            [
+              -5.446650043663959,
+              12.747523449971322,
+              -9.342497467978994,
+              -2.467398126412834,
+              6.637856704710954,
+              -3.437178325169099,
+              -1.1610416634916243,
+              4.09100453413469,
+              -1.6216190622392324,
+              -3.5357125182794436,
+              -0.5848442268807652,
+              -0.4723698588671166,
+              2.61641781619526
+            ],
+            [
+              -3.968532900522348,
+              1.1653513267706472,
+              0.6612427687624489,
+              0.24616478244698925,
+              0.24244078211665965,
+              0.2807838217488978,
+              0.21239798941863341,
+              0.4039177998738097,
+              0.756233629384262,
+              -3.2696668659237815,
+              -0.5207913845728385,
+              -1.5751695019439182,
+              2.145724152469164
+            ]
+          ],
+          "maximum_absolute_error": 6.173630495709403e-10,
+          "passed": true
+        }
+      ],
+      "forward_reference_error": 0.0,
+      "torch_jacobian": [
+        [
+          -5.4466500438132215,
+          12.747523450487403,
+          -9.342497468247826,
+          -2.467398126577948,
+          6.637856704895042,
+          -3.4371783251730146,
+          -1.1610416634429743,
+          4.0910045340886985,
+          -1.621619062216157,
+          -3.5357125183481286,
+          -0.5848442270093396,
+          -0.4723698588206787,
+          2.616417815577897
+        ],
+        [
+          -3.968532900727938,
+          1.16535132715743,
+          0.6612427688105892,
+          0.2461647824288707,
+          0.2424407821580418,
+          0.28078382164167204,
+          0.21239798934036852,
+          0.4039177998114907,
+          0.756233629379475,
+          -3.269666866234624,
+          -0.5207913846019397,
+          -1.5751695018664196,
+          2.145724152106449
+        ]
+      ],
+      "torch_maximum_error": 0.0,
+      "invariant_value_errors": [
+        6.661338147750939e-16,
+        3.3306690738754696e-16
+      ],
+      "gradient_identities": [
+        [
+          3.1086244689504383e-15,
+          -1.1102230246251565e-16
+        ],
+        [
+          1.6653345369377348e-16,
+          -2.220446049250313e-16
+        ]
+      ],
+      "special": {
+        "recursive_beta_magnitude": 0.005503457283859275,
+        "count_reset_gradient_magnitude": 0.5207913846019397
+      },
+      "beta": [
+        0.0,
+        -1.4763830173271197e-15,
+        -1.0638460810704868,
+        -0.2659615202676206,
+        -0.2659615202676235,
+        -0.2659615202676206,
+        1.59576912160573,
+        0.0,
+        0.0
+      ],
+      "beta_adjoints": [
+        [
+          0.0,
+          0.005503457283859275,
+          -0.0015429931453751324,
+          0.001473694758676609,
+          0.0017420949592061989,
+          -0.0014063144160126396,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.014090260609402504,
+          0.011441366766704597,
+          0.005999356039823287,
+          0.006046774127110157,
+          0.004583307549474194,
+          0.0030483687662521907,
+          0.00405498400214153,
+          0.0
+        ]
+      ],
+      "count_beta_boundary_chain": [
+        0.7494934265287354,
+        -0.890394193215031,
+        -0.14857232256051614,
+        0.29199536656341146,
+        -0.08036743648638253,
+        -0.0038017712909086537,
+        0.13519111415302737,
+        -0.26923812566642524,
+        0.21569394197408934
+      ],
+      "saved_mass_bytes": 35840,
+      "estimated_array_bytes": 2215520,
+      "passed": true
+    },
+    {
+      "name": "flat_no_reset",
+      "parameters": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.18,
+        0.12,
+        0.02,
+        0.3
+      ],
+      "values": [
+        0.08517455470719389,
+        0.484424845202188
+      ],
+      "manual_jacobian": [
+        [
+          -2.805143081934857,
+          8.739819464607482,
+          -7.824048062125389,
+          -1.0036298550251859,
+          3.9863135098318168,
+          -1.9483718657911782,
+          -0.15015920775873381,
+          1.624875303266481,
+          -0.6196562050704372,
+          -1.5786484766868918,
+          0.0,
+          -0.1800150721401993,
+          0.959190090821473
+        ],
+        [
+          -2.4517210293034335,
+          0.5082248707824497,
+          0.3336481287680521,
+          0.3069760797242972,
+          0.2594267761576938,
+          0.2330663885420391,
+          0.2302716308736686,
+          0.28856099464706786,
+          0.2915461598081652,
+          -2.08841418191755,
+          0.0,
+          -1.0033414441069226,
+          1.3199379387576369
+        ]
+      ],
+      "finite_differences": [
+        {
+          "step": 1e-06,
+          "stencils": [
+            {
+              "step": 1e-06,
+              "coordinate": 0,
+              "plus": [
+                0.08517174960340557,
+                0.4844223934824462
+              ],
+              "minus": [
+                0.08517735988956965,
+                0.4844272969245045
+              ],
+              "derivative": [
+                -2.8051430820408285,
+                -2.4517210291397085
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 1,
+              "plus": [
+                0.0851832945527826,
+                0.48442535342430315
+              ],
+              "minus": [
+                0.08516581491385346,
+                0.48442433697456194
+              ],
+              "derivative": [
+                8.739819464573252,
+                0.5082248706045345
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 2,
+              "plus": [
+                0.08516673062519467,
+                0.48442517884610464
+              ],
+              "minus": [
+                0.08518237872131891,
+                0.4844245115498472
+              ],
+              "derivative": [
+                -7.824048062120282,
+                0.33364812870861904
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 3,
+              "plus": [
+                0.08517355108999962,
+                0.4844251521754766
+              ],
+              "minus": [
+                0.08517555834970966,
+                0.48442453822331727
+              ],
+              "derivative": [
+                -1.003629855021726,
+                0.30697607966700957
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 4,
+              "plus": [
+                0.08517854103464725,
+                0.4844251046272088
+              ],
+              "minus": [
+                0.08517056840762759,
+                0.48442458577365655
+              ],
+              "derivative": [
+                3.986313509833639,
+                0.2594267761169
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 5,
+              "plus": [
+                0.08517260632770006,
+                0.4844250782675635
+              ],
+              "minus": [
+                0.08517650307143168,
+                0.4844246121347864
+              ],
+              "derivative": [
+                -1.9483718658105942,
+                0.2330663885496964
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 6,
+              "plus": [
+                0.08517440455375491,
+                0.48442507547344354
+              ],
+              "minus": [
+                0.08517470487217042,
+                0.4844246149301818
+              ],
+              "derivative": [
+                -0.15015920775546254,
+                0.23027163087441238
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 7,
+              "plus": [
+                0.08517617958871883,
+                0.48442513376366175
+              ],
+              "minus": [
+                0.08517292983811225,
+                0.4844245566416725
+              ],
+              "derivative": [
+                1.6248753032868657,
+                0.2885609946268186
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 8,
+              "plus": [
+                0.08517393504726269,
+                0.4844251367495898
+              ],
+              "minus": [
+                0.08517517435967284,
+                0.4844245536572702
+              ],
+              "derivative": [
+                -0.6196562050767018,
+                0.2915461597974289
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 9,
+              "plus": [
+                0.08517297607320835,
+                0.48442275678194674
+              ],
+              "minus": [
+                0.08517613337016178,
+                0.48442693361031025
+              ],
+              "derivative": [
+                -1.578648476711908,
+                -2.088414181755649
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 10,
+              "plus": [
+                0.08517455470719389,
+                0.484424845202188
+              ],
+              "minus": [
+                0.08517455470719389,
+                0.484424845202188
+              ],
+              "derivative": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 11,
+              "plus": [
+                0.08517437469207041,
+                0.48442384186092097
+              ],
+              "minus": [
+                0.08517473472221462,
+                0.4844258485438093
+              ],
+              "derivative": [
+                -0.18001507210568812,
+                -1.0033414441779076
+              ]
+            },
+            {
+              "step": 1e-06,
+              "coordinate": 12,
+              "plus": [
+                0.08517551389939192,
+                0.484426165133499
+              ],
+              "minus": [
+                0.08517359551921033,
+                0.4844235252576217
+              ],
+              "derivative": [
+                0.9591900907920947,
+                1.3199379386430454
+              ]
+            }
+          ],
+          "jacobian": [
+            [
+              -2.8051430820408285,
+              8.739819464573252,
+              -7.824048062120282,
+              -1.003629855021726,
+              3.986313509833639,
+              -1.9483718658105942,
+              -0.15015920775546254,
+              1.6248753032868657,
+              -0.6196562050767018,
+              -1.578648476711908,
+              0.0,
+              -0.18001507210568812,
+              0.9591900907920947
+            ],
+            [
+              -2.4517210291397085,
+              0.5082248706045345,
+              0.33364812870861904,
+              0.30697607966700957,
+              0.2594267761169,
+              0.2330663885496964,
+              0.23027163087441238,
+              0.2885609946268186,
+              0.2915461597974289,
+              -2.088414181755649,
+              0.0,
+              -1.0033414441779076,
+              1.3199379386430454
+            ]
+          ],
+          "maximum_absolute_error": 1.7791523809762566e-10,
+          "passed": true
+        },
+        {
+          "step": 5e-07,
+          "stencils": [
+            {
+              "step": 5e-07,
+              "coordinate": 0,
+              "plus": [
+                0.08517315214547634,
+                0.4844236193419952
+              ],
+              "minus": [
+                0.08517595728855837,
+                0.48442607106302443
+              ],
+              "derivative": [
+                -2.8051430820269507,
+                -2.4517210292507308
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 1,
+              "plus": [
+                0.08517892462345722,
+                0.48442509931393457
+              ],
+              "minus": [
+                0.08517018480399245,
+                0.4844245910890639
+              ],
+              "derivative": [
+                8.73981946476754,
+                0.5082248706878012
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 2,
+              "plus": [
+                0.08517064267467839,
+                0.48442501202519944
+              ],
+              "minus": [
+                0.08517846672274051,
+                0.48442467837707065
+              ],
+              "derivative": [
+                -7.82404806212722,
+                0.33364812879188577
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 3,
+              "plus": [
+                0.0851740528954316,
+                0.48442499868953004
+              ],
+              "minus": [
+                0.08517505652528662,
+                0.4844246917134504
+              ],
+              "derivative": [
+                -1.003629855014787,
+                0.30697607966700957
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 4,
+              "plus": [
+                0.0851765478674347,
+                0.4844249749151373
+              ],
+              "minus": [
+                0.08517256155392483,
+                0.4844247154883611
+              ],
+              "derivative": [
+                3.9863135098683333,
+                0.2594267762279223
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 5,
+              "plus": [
+                0.08517358051935395,
+                0.484424961735129
+              ],
+              "minus": [
+                0.08517552889121979,
+                0.4844247286687405
+              ],
+              "derivative": [
+                -1.9483718658452887,
+                0.23306638852194084
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 6,
+              "plus": [
+                0.08517447962903224,
+                0.4844249603379096
+              ],
+              "minus": [
+                0.08517462978823999,
+                0.4844247300662787
+              ],
+              "derivative": [
+                -0.15015920774852365,
+                0.23027163092992353
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 7,
+              "plus": [
+                0.08517536714640095,
+                0.4844249894828051
+              ],
+              "minus": [
+                0.08517374227109767,
+                0.48442470092181045
+              ],
+              "derivative": [
+                1.6248753032799268,
+                0.2885609946545742
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 8,
+              "plus": [
+                0.0851742448781598,
+                0.4844249909755784
+              ],
+              "minus": [
+                0.08517486453436487,
+                0.48442469942941857
+              ],
+              "derivative": [
+                -0.6196562050697629,
+                0.2915461598251845
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 9,
+              "plus": [
+                0.08517376538657827,
+                0.48442380099358207
+              ],
+              "minus": [
+                0.08517534403505496,
+                0.484425889407764
+              ],
+              "derivative": [
+                -1.5786484766910913,
+                -2.0884141819221824
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 10,
+              "plus": [
+                0.08517455470719389,
+                0.484424845202188
+              ],
+              "minus": [
+                0.08517455470719389,
+                0.484424845202188
+              ],
+              "derivative": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 11,
+              "plus": [
+                0.08517446469964479,
+                0.48442434353151015
+              ],
+              "minus": [
+                0.08517464471471696,
+                0.4844253468729543
+              ],
+              "derivative": [
+                -0.18001507216813817,
+                -1.003341444150152
+              ]
+            },
+            {
+              "step": 5e-07,
+              "coordinate": 12,
+              "plus": [
+                0.08517503430276598,
+                0.4844255051695005
+              ],
+              "minus": [
+                0.08517407511267502,
+                0.4844241852315614
+              ],
+              "derivative": [
+                0.9591900909516893,
+                1.3199379391148902
+              ]
+            }
+          ],
+          "jacobian": [
+            [
+              -2.8051430820269507,
+              8.73981946476754,
+              -7.82404806212722,
+              -1.003629855014787,
+              3.9863135098683333,
+              -1.9483718658452887,
+              -0.15015920774852365,
+              1.6248753032799268,
+              -0.6196562050697629,
+              -1.5786484766910913,
+              0.0,
+              -0.18001507216813817,
+              0.9591900909516893
+            ],
+            [
+              -2.4517210292507308,
+              0.5082248706878012,
+              0.33364812879188577,
+              0.30697607966700957,
+              0.2594267762279223,
+              0.23306638852194084,
+              0.23027163092992353,
+              0.2885609946545742,
+              0.2915461598251845,
+              -2.0884141819221824,
+              0.0,
+              -1.003341444150152,
+              1.3199379391148902
+            ]
+          ],
+          "maximum_absolute_error": 3.572533380236109e-10,
+          "passed": true
+        }
+      ],
+      "forward_reference_error": 0.0,
+      "torch_jacobian": [
+        [
+          -2.805143081934857,
+          8.739819464607482,
+          -7.824048062125389,
+          -1.0036298550251859,
+          3.9863135098318168,
+          -1.9483718657911782,
+          -0.15015920775873381,
+          1.624875303266481,
+          -0.6196562050704372,
+          -1.5786484766868918,
+          0.0,
+          -0.1800150721401993,
+          0.959190090821473
+        ],
+        [
+          -2.4517210293034335,
+          0.5082248707824497,
+          0.3336481287680521,
+          0.3069760797242972,
+          0.2594267761576938,
+          0.2330663885420391,
+          0.2302716308736686,
+          0.28856099464706786,
+          0.2915461598081652,
+          -2.08841418191755,
+          0.0,
+          -1.0033414441069226,
+          1.3199379387576369
+        ]
+      ],
+      "torch_maximum_error": 0.0,
+      "invariant_value_errors": [
+        0.0,
+        0.0
+      ],
+      "gradient_identities": [
+        [
+          7.771561172376096e-16,
+          -5.551115123125783e-17
+        ],
+        [
+          -8.326672684688674e-17,
+          -2.220446049250313e-16
+        ]
+      ],
+      "special": {
+        "beta_exactly_zero": true,
+        "reset_gradients_exactly_zero": true,
+        "recursive_beta_exactly_zero": true,
+        "direct_count_boundary_chain_magnitude": 0.4413913727578465
+      },
+      "beta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beta_adjoints": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.007302719200785807,
+          0.006307407688074042,
+          0.0045941361961812175,
+          0.003425963511981119,
+          0.002635721264466554,
+          0.0020666216512039166,
+          0.001597864446064004,
+          0.0
+        ]
+      ],
+      "count_beta_boundary_chain": [
+        0.38844846014570905,
+        -0.4413913727578465,
+        -0.03818994551086102,
+        0.02899506151800512,
+        0.020102990699258173,
+        0.011763086240325848,
+        0.005337443882326778,
+        -0.060059815668270206,
+        0.08499409145135275
+      ],
+      "saved_mass_bytes": 35840,
+      "estimated_array_bytes": 2215520,
+      "passed": true
+    }
+  ]
+}

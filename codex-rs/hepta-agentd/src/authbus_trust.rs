@@ -6,63 +6,60 @@ use std::fs::File;
 use std::io::Read;
 use std::path::Path;
 
-use codex_hepta_authbus::IssuerRegistration;
-use codex_hepta_types::Generation;
-use codex_hepta_types::StableId;
-use ed25519_dalek::VerifyingKey;
-use serde::Deserialize;
+use codex_hepta_authbus::MessageIssuerRegistrySnapshot;
+use codex_hepta_authbus::VerifiedIssuerHandle;
 
 use crate::AgentdError;
 use crate::AgentdIdentity;
 
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Clone, Debug)]
 pub(crate) struct TextTrust {
-    schema_version: u32,
-    agent_id: String,
-    issuer_id: String,
-    key_epoch: u64,
-    public_key_hex: String,
-    revoked: bool,
-    thread_ids: Vec<String>,
+    snapshot: MessageIssuerRegistrySnapshot,
 }
 
 impl TextTrust {
-    /// Reload the owner-controlled file for each admission and dispatch stage.
-    /// Updating the public key does not synthesize a signature or a grant.
+    /// Reload the private owner-controlled registry at each admission stage.
     pub fn load(path: &Path, identity: &AgentdIdentity) -> Result<Self, AgentdError> {
-        let bytes = read_private_owner_file(path, identity, 16_384)?;
-        let trust: Self = serde_json::from_slice(&bytes)?;
-        if trust.schema_version != 1
-            || trust.agent_id != identity.agent_id.as_str()
-            || trust.thread_ids.len() > 16
-            || trust
-                .thread_ids
-                .iter()
-                .any(|id| id.is_empty() || id.len() > 128)
-        {
-            return Err(invalid(
-                "trust registry owner, schema or thread bound is invalid",
-            ));
-        }
-        trust.issuer()?;
-        Ok(trust)
+        let snapshot = MessageIssuerRegistrySnapshot::load(
+            path,
+            identity.home_root.as_path(),
+            identity.agent_id.as_str(),
+        )
+        .map_err(|error| invalid(&error.to_string()))?;
+        Ok(Self { snapshot })
     }
 
-    pub fn issuer(&self) -> Result<IssuerRegistration, AgentdError> {
-        Ok(IssuerRegistration {
-            issuer_id: StableId::new(&self.issuer_id)
-                .map_err(|error| invalid(&error.to_string()))?,
-            key_epoch: Generation::new(self.key_epoch)
-                .map_err(|error| invalid(&error.to_string()))?,
-            verifying_key: VerifyingKey::from_bytes(&hex_bytes(&self.public_key_hex)?)
-                .map_err(|_| invalid("invalid registered Ed25519 public key"))?,
-            revoked: self.revoked,
-        })
+    /// Preserve the actual retained descriptor and bytes used by the original
+    /// Root registration. No pathname lookup can replace this input.
+    #[cfg(unix)]
+    pub(crate) fn from_original_file(
+        file: &File,
+        original_bytes: &[u8],
+        identity: &AgentdIdentity,
+        expected_uid: u32,
+        expected_gid: u32,
+    ) -> Result<Self, AgentdError> {
+        let snapshot = MessageIssuerRegistrySnapshot::from_retained_file(
+            file,
+            identity.agent_id.as_str(),
+            expected_uid,
+            expected_gid,
+        )
+        .map_err(|error| invalid(&error.to_string()))?;
+        if original_bytes.len() > 16_384
+            || snapshot.document_digest() != codex_hepta_types::Digest32::of_bytes(original_bytes)
+        {
+            return Err(invalid("original trust descriptor bytes changed"));
+        }
+        Ok(Self { snapshot })
+    }
+
+    pub fn issuer(&self) -> Result<VerifiedIssuerHandle, AgentdError> {
+        Ok(self.snapshot.issuer().clone())
     }
 
     pub fn permits(&self, thread_id: &str) -> bool {
-        !self.revoked && self.thread_ids.iter().any(|id| id == thread_id)
+        self.snapshot.permits_route(thread_id)
     }
 }
 

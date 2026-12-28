@@ -10,7 +10,8 @@ use crate::ProcessExit;
 use crate::ProcessIdentity;
 use crate::ProcessLog;
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct SpawnSpec {
     pub agent_id: AgentId,
     pub generation: u64,
@@ -109,9 +110,15 @@ pub enum Adoption<P> {
 ///
 /// Spawn and adoption must be bounded operations. Runtime polling and control live on each
 /// [`ManagedProcess`] handle so one child has no shared wait path with another child.
+/// Main-child spawn errors are indeterminate by default. A driver may use
+/// [`ProcessDriverError::before_process_creation`] only if it refused before
+/// invoking any process-creation operation; an OS error alone is insufficient.
 pub trait ProcessDriver {
     type Process: ManagedProcess;
 
+    /// An unclassified error may follow child creation. Use
+    /// [`ProcessDriverError::before_process_creation`] only when no process-creation
+    /// operation was attempted.
     fn spawn(
         &mut self,
         spec: &SpawnSpec,

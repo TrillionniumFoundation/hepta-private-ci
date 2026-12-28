@@ -1,10 +1,10 @@
 use std::sync::Arc;
 
 use async_channel::Receiver;
-use async_channel::Sender;
 use codex_async_utils::OrCancelExt;
 use codex_extension_api::LoadedUserInstructions;
 use codex_protocol::protocol::AskForApproval;
+#[cfg(test)]
 use codex_protocol::protocol::Event;
 use codex_protocol::protocol::EventMsg;
 use codex_protocol::protocol::Op;
@@ -21,6 +21,8 @@ use tokio_util::sync::CancellationToken;
 use crate::config::Config;
 use crate::config::Constrained;
 use crate::environment_selection::TurnEnvironmentSnapshot;
+use crate::event_delivery::EventDelivery;
+use crate::event_delivery::EventSender;
 use crate::session::ForkPersistence;
 use crate::session::GitEnrichmentPolicy;
 use crate::session::SUBMISSION_CHANNEL_CAPACITY;
@@ -28,6 +30,7 @@ use crate::session::SessionIo;
 use crate::session::SessionSpawnArgs;
 use crate::session::emit_subagent_session_started;
 use crate::session::session::Session;
+use crate::session::terminal_events::TerminalPublications;
 use crate::session::turn_context::TurnContext;
 use codex_history::InitialHistory;
 use codex_login::AuthManager;
@@ -151,9 +154,14 @@ pub(crate) async fn run_codex_thread_interactive(
     let cancel_token_events = cancel_token.child_token();
     let cancel_token_ops = cancel_token.child_token();
 
-    // Forward public events from the sub-agent to the consumer.
+    // Forward the exact owner with its event. The output queue has its own
+    // publication registry; it stores the same Arc, not a turn-ID lookup.
     let io = Arc::new(io);
+    let terminal_publications = TerminalPublications::default();
+    let tx_sub = EventSender::new(tx_sub, terminal_publications.clone());
     let caller_io = SessionIo {
+        terminal_publications,
+        event_delivery: Default::default(),
         tx_sub: tx_ops,
         rx_event: rx_sub,
         agent_status: io.agent_status.clone(),
@@ -231,18 +239,30 @@ pub(crate) async fn run_codex_thread_one_shot(
 
     // Bridge events so we can observe completion and shut down automatically.
     let (tx_bridge, rx_bridge) = async_channel::bounded(SUBMISSION_CHANNEL_CAPACITY);
+    let terminal_publications = TerminalPublications::default();
+    let tx_bridge = EventSender::new(tx_bridge, terminal_publications.clone());
     let ops_tx = io.tx_sub.clone();
     let agent_status = io.agent_status.clone();
     let session_loop_termination = io.session_loop_termination.clone();
     let io_for_bridge = io;
     tokio::spawn(async move {
-        while let Ok(event) = io_for_bridge.next_event().await {
+        while let Ok(delivery) = io_for_bridge.next_event_with_completion().await {
             let should_shutdown = matches!(
-                event.msg,
+                delivery.event.msg,
                 EventMsg::TurnComplete(_) | EventMsg::TurnAborted(_)
             );
-            let _ = tx_bridge.send(event).await;
+            let terminalization = delivery.terminalization.clone();
+            let _ = tx_bridge.send_delivery(delivery).await;
             if should_shutdown {
+                // The caller may release terminal request waiters now, while
+                // one-shot shutdown retains the current actual-owner fence.
+                if terminalization
+                    .wait_or_terminated(io_for_bridge.session_loop_termination.clone())
+                    .await
+                    .is_err()
+                {
+                    break;
+                }
                 let _ = ops_tx
                     .send(Submission {
                         id: "shutdown".to_string(),
@@ -267,6 +287,8 @@ pub(crate) async fn run_codex_thread_one_shot(
     Ok((
         session,
         SessionIo {
+            terminal_publications,
+            event_delivery: Default::default(),
             rx_event: rx_bridge,
             tx_sub: tx_closed,
             agent_status,
@@ -275,11 +297,7 @@ pub(crate) async fn run_codex_thread_one_shot(
     ))
 }
 
-async fn forward_events(
-    io: Arc<SessionIo>,
-    tx_sub: Sender<Event>,
-    cancel_token: CancellationToken,
-) {
+async fn forward_events(io: Arc<SessionIo>, tx_sub: EventSender, cancel_token: CancellationToken) {
     let cancelled = cancel_token.cancelled();
     tokio::pin!(cancelled);
 
@@ -289,22 +307,18 @@ async fn forward_events(
                 shutdown_delegate(&io).await;
                 break;
             }
-            event = io.next_event() => {
-                let event = match event {
-                    Ok(event) => event,
+            delivery = io.next_event_with_completion() => {
+                let delivery = match delivery {
+                    Ok(delivery) => delivery,
                     Err(_) => break,
                 };
-                match event {
-                    Event {
-                        id: _,
-                        msg:
-                            EventMsg::TokenCount(_)
-                            | EventMsg::SessionConfigured(_)
-                            | EventMsg::McpStartupUpdate(_)
-                            | EventMsg::McpStartupComplete(_),
-                    } => {}
-                    other => {
-                        if !forward_event_or_shutdown(&io, &tx_sub, &cancel_token, other).await
+                match &delivery.event.msg {
+                    EventMsg::TokenCount(_)
+                    | EventMsg::SessionConfigured(_)
+                    | EventMsg::McpStartupUpdate(_)
+                    | EventMsg::McpStartupComplete(_) => {}
+                    _ => {
+                        if !forward_event_or_shutdown(&io, &tx_sub, &cancel_token, delivery).await
                         {
                             break;
                         }
@@ -335,11 +349,11 @@ async fn shutdown_delegate(io: &SessionIo) {
 
 async fn forward_event_or_shutdown(
     io: &SessionIo,
-    tx_sub: &Sender<Event>,
+    tx_sub: &EventSender,
     cancel_token: &CancellationToken,
-    event: Event,
+    delivery: EventDelivery,
 ) -> bool {
-    match tx_sub.send(event).or_cancel(cancel_token).await {
+    match tx_sub.send_delivery(delivery).or_cancel(cancel_token).await {
         Ok(Ok(())) => true,
         _ => {
             shutdown_delegate(io).await;

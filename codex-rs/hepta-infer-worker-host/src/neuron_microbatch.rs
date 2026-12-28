@@ -39,6 +39,15 @@ pub use feature_control_v2::NeuronFeatureDispatchV2;
 pub use feature_control_v2::NeuronFeatureObservedV2;
 pub use feature_control_v2::recover_neuron_feature_v2;
 
+#[path = "stem_durable_owner.rs"]
+mod stem_durable_owner;
+pub use stem_durable_owner::MeteredStemFeatureBackendV2;
+pub use stem_durable_owner::MeteredStemFeatureObservedV2;
+pub use stem_durable_owner::StemDurableDispatchV2;
+pub use stem_durable_owner::StemDurableErrorV2;
+pub use stem_durable_owner::StemDurableReceiptV2;
+pub use stem_durable_owner::StemFeatureUsageLimitsV2;
+
 #[path = "sequence_reader_host_v2.rs"]
 mod sequence_host_v2;
 pub use sequence_host_v2::CellSequenceBridgeErrorV1;

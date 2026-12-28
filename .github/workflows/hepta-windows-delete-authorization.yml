@@ -1,0 +1,121 @@
+name: Windows deletion authorization matrix
+
+on:
+  push:
+    branches:
+      - research/windows-delete-authorization-matrix-20261125-87d09924
+      - fix/windows-delete-authorization-22661
+    paths:
+      - .github/workflows/hepta-windows-delete-authorization.yml
+      - qualification/windows-delete-authorization-20261125/**
+      - codex-rs/windows-sandbox-rs/src/token_delete_*.rs
+      - codex-rs/windows-sandbox-rs/src/token.rs
+  pull_request:
+    paths:
+      - .github/workflows/hepta-windows-delete-authorization.yml
+      - qualification/windows-delete-authorization-20261125/**
+      - codex-rs/windows-sandbox-rs/src/token_delete_*.rs
+      - codex-rs/windows-sandbox-rs/src/token.rs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-delete-authorization-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  native:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      CARGO_INCREMENTAL: "0"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          persist-credentials: false
+      - name: Prepare source-bound evidence before installing tools
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $evidence = Join-Path $env:RUNNER_TEMP 'hepta-delete-evidence'
+          New-Item -ItemType Directory -Path $evidence -Force | Out-Null
+          $head = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot read checked-out commit' }
+          $status = @(git status --porcelain)
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect checked-out source' }
+          $preflight = [ordered]@{
+            schema = 'hepta.windows-delete.preflight.v1'
+            phase = 'before-toolchain-install'
+            head = $head
+            expected_head = $env:EXPECTED_HEAD
+            source_clean = ($status.Count -eq 0)
+            runner_arch = $env:RUNNER_ARCH
+            image_os = $env:ImageOS
+            image_version = $env:ImageVersion
+            run_id = $env:GITHUB_RUN_ID
+            run_attempt = $env:GITHUB_RUN_ATTEMPT
+            native_tests_executed_at_this_phase = 0
+          }
+          $preflight | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $evidence 'preflight.json')
+          if ($head -ne $env:EXPECTED_HEAD -or $status.Count -ne 0) {
+            throw 'Qualification requires the exact clean candidate commit'
+          }
+          if ($env:RUNNER_ARCH -ne 'X64') { throw 'Pinned just archive requires an X64 runner' }
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
+        with:
+          toolchain: 1.96.0
+          components: clippy
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: nextest@0.9.103
+      - name: Install checksum-pinned just for Windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'just-1.51.0-x86_64-pc-windows-msvc.zip'
+          $toolRoot = Join-Path $env:RUNNER_TEMP 'hepta-just-1.51.0'
+          Invoke-WebRequest -Uri 'https://github.com/casey/just/releases/download/1.51.0/just-1.51.0-x86_64-pc-windows-msvc.zip' -OutFile $archive
+          if ((Get-Item -LiteralPath $archive).Length -ne 1974630) { throw 'Unexpected just archive length' }
+          $digest = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne '09d1138b6845e73f04bff5e26be3f57663bddca25e36fe6241d28a5aa310b64e') {
+            throw 'Unexpected just archive digest'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $toolRoot
+          $just = Join-Path $toolRoot 'just.exe'
+          $version = (& $just --version).Trim()
+          if ($LASTEXITCODE -ne 0 -or $version -ne 'just 1.51.0') { throw 'Unexpected just version' }
+          $toolRoot | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          [ordered]@{
+            schema = 'hepta.windows-delete.just-install.v1'
+            version = $version
+            archive_bytes = (Get-Item -LiteralPath $archive).Length
+            archive_sha256 = $digest
+          } | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'hepta-delete-evidence/just-install.json')
+      - name: Execute all four native tests and retain exact-source receipts
+        id: original_native
+        shell: pwsh
+        run: |
+          $env:CARGO_TARGET_DIR = Join-Path $env:RUNNER_TEMP 'hepta-delete-target'
+          python qualification/windows-delete-authorization-20261125/run_native.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Observe auxiliary directory access without qualifying the original matrix
+        if: ${{ always() && !cancelled() && (steps.original_native.outcome == 'success' || steps.original_native.outcome == 'failure') }}
+        shell: pwsh
+        run: |
+          $env:CARGO_TARGET_DIR = Join-Path $env:RUNNER_TEMP 'hepta-delete-target'
+          python qualification/windows-delete-authorization-20261125/run_aux_mask.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve successes and failures without rerunning
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: windows-delete-authorization-${{ env.EXPECTED_HEAD }}
+          path: ${{ runner.temp }}/hepta-delete-evidence
+          if-no-files-found: error
+          retention-days: 14

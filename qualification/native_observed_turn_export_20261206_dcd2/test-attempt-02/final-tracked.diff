@@ -1,0 +1,188 @@
+diff --git a/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs b/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs
+index e1722f4..426e4c9 100644
+--- a/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs
++++ b/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs
+@@ -7,6 +7,8 @@ use codex_hepta_infer_worker_host::final_use_authorizer::UnixFinalUseAuthorizer;
+ use codex_hepta_infer_worker_host::native_app_server::AppServerModelDriver;
+ use codex_hepta_infer_worker_host::native_app_server::NativeAdmission;
+ use codex_hepta_infer_worker_host::native_app_server::NativeIntelligenceRunBinding;
++use codex_hepta_infer_worker_host::native_app_server::NativeTurnCaptureCapacityV1;
++use codex_hepta_infer_worker_host::native_app_server::NativeTurnObservationOwnerV1;
+ use codex_hepta_infer_worker_host::native_app_server::NativeWorkerConfig;
+ use tokio::io::AsyncReadExt;
+ use tokio_util::sync::CancellationToken;
+@@ -14,12 +16,15 @@ use tokio_util::sync::CancellationToken;
+ #[path = "../native_cli.rs"]
+ mod cli;
+ 
++#[path = "../native_turn_export.rs"]
++mod observed_turn_export;
++
+ #[tokio::main]
+ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+     let options = match cli::parse(std::env::args().skip(1))? {
+         cli::Invocation::Help => {
+             println!(
+-                "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port."
++                "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--observed-turn-output ABSOLUTE_NEW_PATH]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port.\n--observed-turn-output opts into a private Unix file under an existing private owner directory with no symlink ancestors. Its capture status is reported separately on stderr; stdout remains the model result. Journal replay never creates a fresh capture. Export failure does not retry the model."
+             );
+             return Ok(());
+         }
+@@ -34,8 +39,29 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+             envelope_digest: binding.envelope_digest,
+         });
+     let agent_id = AgentId::parse(options.agent_id)?;
++    let observation_owner = options
++        .observed_turn_output
++        .as_ref()
++        .map(|_| {
++            NativeTurnObservationOwnerV1::new(
++                agent_id.clone(),
++                options.generation,
++                options.model.clone(),
++                NativeTurnCaptureCapacityV1 {
++                    maximum_records: 1,
++                    maximum_payload_bytes: 2 * 1024 * 1024,
++                },
++            )
++            .map(Arc::new)
++        })
++        .transpose()?;
++    let mut observed_turn_output = options
++        .observed_turn_output
++        .as_ref()
++        .map(|path| observed_turn_export::ObservedTurnOutput::create(path, &options.request_id))
++        .transpose()?;
+     let final_use_authorizer = UnixFinalUseAuthorizer::open(&options.final_use_authority_config)?;
+-    let driver = AppServerModelDriver::new(NativeWorkerConfig {
++    let mut driver = AppServerModelDriver::new(NativeWorkerConfig {
+         agentd_socket: options.agentd_socket,
+         agent_id,
+         generation: options.generation,
+@@ -43,6 +69,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+         timeout: Duration::from_millis(options.timeout_ms),
+     })?
+     .with_turn_start_authorizer(Arc::new(final_use_authorizer));
++    if let Some(owner) = &observation_owner {
++        driver = driver.with_observation_owner(Arc::clone(owner))?;
++    }
+     let mut control = DurableInferenceControl::open(options.journal, /*capacity*/ 16_384)?;
+     let admission = NativeAdmission {
+         request_id: options.request_id,
+@@ -86,8 +115,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+         }
+     };
+     signal_task.abort();
++    if let Ok(output) = &result {
++        println!("{}", serde_json::to_string(output)?);
++    }
++    if let (Some(file), Some(owner)) = (&mut observed_turn_output, &observation_owner) {
++        eprintln!("{}", file.finish(owner));
++    }
+     let output = result?;
+-    println!("{}", serde_json::to_string(&output)?);
+     if !output.terminal_observed {
+         return Err("model outcome is indeterminate; this request was not replayed".into());
+     }
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_cli.rs b/codex-rs/hepta-infer-worker-host/src/native_cli.rs
+index c8d43e5..6b30876 100644
+--- a/codex-rs/hepta-infer-worker-host/src/native_cli.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cli.rs
+@@ -23,6 +23,7 @@ pub(super) struct NativeCliOptions {
+     pub maximum_in_flight: usize,
+     pub context_query: Option<String>,
+     pub final_use_authority_config: PathBuf,
++    pub observed_turn_output: Option<PathBuf>,
+     pub intelligence: Option<IntelligenceCliOptions>,
+     pub timeout_ms: u64,
+ }
+@@ -45,6 +46,7 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
+     let mut maximum_in_flight = None;
+     let mut context_query = None;
+     let mut final_use_authority_config = None;
++    let mut observed_turn_output = None;
+     let mut intelligence_run_id = None;
+     let mut intelligence_revision = None;
+     let mut intelligence_context_digest = None;
+@@ -71,6 +73,11 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
+             "--final-use-authority-config" => {
+                 final_use_authority_config = Some(PathBuf::from(value));
+             }
++            "--observed-turn-output" => {
++                if observed_turn_output.replace(PathBuf::from(value)).is_some() {
++                    return Err("--observed-turn-output must be supplied at most once".into());
++                }
++            }
+             "--intelligence-run-id" => intelligence_run_id = Some(value),
+             "--intelligence-revision" => intelligence_revision = Some(value.parse()?),
+             "--intelligence-context-digest" => intelligence_context_digest = Some(value),
+@@ -109,6 +116,12 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
+     if !journal.is_absolute() {
+         return Err("--journal must be absolute".into());
+     }
++    if observed_turn_output
++        .as_ref()
++        .is_some_and(|path| !path.is_absolute())
++    {
++        return Err("--observed-turn-output must be absolute".into());
++    }
+     Ok(Invocation::Run(Box::new(NativeCliOptions {
+         agentd_socket: socket.ok_or("--agentd-socket is required")?,
+         agent_id: agent_id.ok_or("--agent-id is required")?,
+@@ -120,6 +133,7 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
+         context_query,
+         final_use_authority_config: final_use_authority_config
+             .ok_or("--final-use-authority-config is required")?,
++        observed_turn_output,
+         intelligence,
+         timeout_ms,
+     })))
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs b/codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs
+index 8bd1782..b79a660 100644
+--- a/codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs
+@@ -68,6 +68,7 @@ fn complete_invocation_is_parsed_before_external_io() {
+             maximum_in_flight: 2,
+             context_query: None,
+             final_use_authority_config: PathBuf::from("/authority.json"),
++            observed_turn_output: None,
+             intelligence: Some(IntelligenceCliOptions {
+                 run_id: "run-1".into(),
+                 expected_revision: 3,
+@@ -167,3 +168,36 @@ fn missing_required_arguments_and_invalid_flags_fail_during_parsing() {
+     assert!(parse(["--unknown".to_string(), "value".to_string()]).is_err());
+     assert_eq!(parse(["--help".to_string()]).unwrap(), Invocation::Help);
+ }
++
++#[test]
++fn observed_turn_export_requires_one_explicit_absolute_path() {
++    let mut arguments = required_arguments();
++    arguments.extend([
++        "--observed-turn-output".to_string(),
++        ABSOLUTE_JOURNAL_PATH.to_string(),
++    ]);
++    let Invocation::Run(options) = parse(arguments.clone()).unwrap() else {
++        panic!("explicit observation export should run");
++    };
++    assert_eq!(
++        options.observed_turn_output,
++        Some(PathBuf::from(ABSOLUTE_JOURNAL_PATH))
++    );
++    arguments.extend([
++        "--observed-turn-output".to_string(),
++        ABSOLUTE_JOURNAL_PATH.to_string(),
++    ]);
++    assert_eq!(
++        parse(arguments).unwrap_err().to_string(),
++        "--observed-turn-output must be supplied at most once"
++    );
++    let mut relative = required_arguments();
++    relative.extend([
++        "--observed-turn-output".to_string(),
++        "relative.json".to_string(),
++    ]);
++    assert_eq!(
++        parse(relative).unwrap_err().to_string(),
++        "--observed-turn-output must be absolute"
++    );
++}

@@ -1,0 +1,29 @@
+{
+  "schema": "hcsn.terminal-square.independent-audit-static.v1",
+  "python": "3.12.16",
+  "checks": [
+    {
+      "file": "verify_terminal_arrays.py",
+      "bytes": 45168,
+      "sha256": "c6abfd36b5ab19f1a29e70a331a43d967a6da3e7f83cfbb3fd499f93d885a167",
+      "ast_compile": true,
+      "forbidden_import_or_call": []
+    },
+    {
+      "file": "run_audit_once.py",
+      "bytes": 3403,
+      "sha256": "685c8d511429a28317fb6c0d28f963ec2a9d8850e749b012dc8312613d143dae",
+      "ast_compile": true,
+      "forbidden_import_or_call": []
+    }
+  ],
+  "imported_auditor_or_producer": false,
+  "scientific_calls": 0,
+  "raw_array_audits": 0,
+  "notes": [
+    "Original source and archive member names read; no original NPZ loaded during preparation. Producer aggregate disclosed by root before audit freeze.",
+    "Known original NaN rejected input is explicitly scoped. Four saved SVD matrices are verified by multiplication, not recomputed.",
+    "MP references use exact saved binary64 values, not symbolic replacements.",
+    "No source, result or threshold change after this freeze. All failures retained."
+  ]
+}

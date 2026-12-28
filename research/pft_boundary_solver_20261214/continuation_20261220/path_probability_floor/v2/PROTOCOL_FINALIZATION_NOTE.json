@@ -1,0 +1,26 @@
+{
+  "schema": "pft.v2.protocol-finalization-note.v1",
+  "reviewed_protocol_sha256": "a117872732af8975cc1a71b43238051bb1bc4c86ba2d24d0ea3c52224bb9fe7d",
+  "final_frozen_protocol_sha256": "1907af8764abd41ff9f3e7007ef7896a5d483bb867f7d98bc638ca9879f56484",
+  "independent_review_document_blob": "e6cbe7b789bb53f8d047a29fb047e2554dab4ba8",
+  "exact_JSON_changes": {
+    "status": {
+      "before": "synthetic_implementation_pending_independent_review_and_root_freeze",
+      "after": "independent_implementation_review_passed_pending_root_publication"
+    },
+    "added_fields": {
+      "independent_review_blob": "e6cbe7b789bb53f8d047a29fb047e2554dab4ba8",
+      "synthetic_test_counts": {
+        "V1_original_control": 7,
+        "V2": 26,
+        "all_passed": true
+      }
+    }
+  },
+  "all_other_JSON_values_identical": true,
+  "verification_method": "Decode final JSON, restore previous status, remove exactly the two appended metadata fields, serialize with identical indent=2 ensure_ascii=False and LF; reconstructed SHA256 exactly matches the review table.",
+  "scientific_options_or_gates_changed": false,
+  "core_solver_sha256": "72c4bb488b8c97ad37066ebcac65f7a9de2331fcd8f9712cca54f7663fc02ab5",
+  "helper_sha256": "4c87485836b7639d0b24a218e398afd980c055f6228021e2955931e4ae6fde5e",
+  "reviewed_and_final_protocols_not_claimed_byte_identical": true
+}

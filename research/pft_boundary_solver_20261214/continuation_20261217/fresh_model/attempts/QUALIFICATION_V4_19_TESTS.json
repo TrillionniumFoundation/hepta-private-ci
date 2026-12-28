@@ -1,0 +1,107 @@
+{
+  "language_model_loaded": false,
+  "packages": {
+    "huggingface-hub": "0.36.0",
+    "numpy": "2.5.2",
+    "safetensors": null,
+    "tokenizers": "0.22.2",
+    "torch": "2.13.0+rocm10.0.0",
+    "transformers": null
+  },
+  "passed": true,
+  "root": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-worker-qualification-v4",
+  "schema": "pft66c.natural14m-worker-qualification.v4",
+  "scientific_fit_executed": false,
+  "source_after_sha256": {
+    "natural_evaluate.py": "cad4c5f955efc21e4ac8b1f1736ce6a0f25eb94ee86a8e59a366c17561555a20",
+    "natural_fit.py": "4383e085391587ce082fd6836aff9de31e9b168303286d9bcf6734e638c90b32",
+    "natural_objectives.py": "9fd864ed0c366e0d25d720e4c485775e1fe06f965f374fee7577fe10abdf960c",
+    "natural_protocol.py": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad",
+    "natural_runtime.py": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450",
+    "prepare_natural_inputs.py": "3055172e885e4cf3e219b4f34c157012f5d737e130ab13404551a632d43a4c91",
+    "test_natural_worker.py": "bcb606293ab9a85236e0c0da93e56a5348cda0818c58a45bd535b3febba87bbc"
+  },
+  "source_before": {
+    "natural_evaluate.py": {
+      "bytes": 12732,
+      "git_blob": "9524b12bbfc0763a72f872c8c499a109b4f258f1",
+      "sha256": "cad4c5f955efc21e4ac8b1f1736ce6a0f25eb94ee86a8e59a366c17561555a20"
+    },
+    "natural_fit.py": {
+      "bytes": 16472,
+      "git_blob": "dcbcc1ba4267fb1803c57b5dadb6fb0b2a4d6324",
+      "sha256": "4383e085391587ce082fd6836aff9de31e9b168303286d9bcf6734e638c90b32"
+    },
+    "natural_objectives.py": {
+      "bytes": 13743,
+      "git_blob": "b4490ef702726a75fc4a426f0df0b1efbc3d032b",
+      "sha256": "9fd864ed0c366e0d25d720e4c485775e1fe06f965f374fee7577fe10abdf960c"
+    },
+    "natural_protocol.py": {
+      "bytes": 1251,
+      "git_blob": "098f86c867ff59be83292d997f544616f4b091e2",
+      "sha256": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad"
+    },
+    "natural_runtime.py": {
+      "bytes": 15233,
+      "git_blob": "23c6136369b1b21f344baf87ea05fa8e56b48a62",
+      "sha256": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450"
+    },
+    "prepare_natural_inputs.py": {
+      "bytes": 5233,
+      "git_blob": "8d6e13150ad98094495da76d464ab6a0beb826c8",
+      "sha256": "3055172e885e4cf3e219b4f34c157012f5d737e130ab13404551a632d43a4c91"
+    },
+    "test_natural_worker.py": {
+      "bytes": 15708,
+      "git_blob": "a326b71c7d51af55b33a59890171395a263b6265",
+      "sha256": "bcb606293ab9a85236e0c0da93e56a5348cda0818c58a45bd535b3febba87bbc"
+    }
+  },
+  "source_unchanged": true,
+  "steps": [
+    {
+      "command": [
+        "/home/qian-qi/.venvs/rocm10/bin/python",
+        "-m",
+        "py_compile",
+        "natural_protocol.py",
+        "prepare_natural_inputs.py",
+        "natural_objectives.py",
+        "natural_runtime.py",
+        "natural_fit.py",
+        "natural_evaluate.py",
+        "test_natural_worker.py"
+      ],
+      "exit": 0,
+      "name": "py_compile",
+      "seconds": 0.04263482801616192,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "/home/qian-qi/.venvs/rocm10/bin/python",
+        "test_natural_worker.py"
+      ],
+      "exit": 0,
+      "name": "unit_tests",
+      "seconds": 3.9307561018504202,
+      "stderr": "test_actual_fp32_rows_and_exact_finally_restoration (__main__.InstallationTests.test_actual_fp32_rows_and_exact_finally_restoration) ... ok\ntest_exception_restores_parent (__main__.InstallationTests.test_exception_restores_parent) ... ok\ntest_immutable_row_mutation_is_detected (__main__.InstallationTests.test_immutable_row_mutation_is_detected) ... ok\ntest_nonfinite_update_rejected_without_mutation (__main__.InstallationTests.test_nonfinite_update_rejected_without_mutation) ... ok\ntest_compressed_full_vocabulary_value_and_gradient (__main__.ObjectiveTests.test_compressed_full_vocabulary_value_and_gradient) ... ok\ntest_direct_and_pcg_same_spd_and_zero_rhs_columns (__main__.ObjectiveTests.test_direct_and_pcg_same_spd_and_zero_rhs_columns) ... ok\ntest_final_external_evaluation_failure_preserves_budget_account (__main__.ObjectiveTests.test_final_external_evaluation_failure_preserves_budget_account) ... ok\ntest_global_closure_cap_survives_optimizer_extra_calls (__main__.ObjectiveTests.test_global_closure_cap_survives_optimizer_extra_calls) ... ok\ntest_initial_evaluation_failure_is_counted_without_optimizer (__main__.ObjectiveTests.test_initial_evaluation_failure_is_counted_without_optimizer) ... ok\ntest_low_gradient_trial_after_exception_is_never_converged (__main__.ObjectiveTests.test_low_gradient_trial_after_exception_is_never_converged) ... ok\ntest_nonfinite_exception_trial_keeps_failure_and_call_counts (__main__.ObjectiveTests.test_nonfinite_exception_trial_keeps_failure_and_call_counts) ... ok\ntest_real_lbfgs_accepted_point_matches_external_evaluation (__main__.ObjectiveTests.test_real_lbfgs_accepted_point_matches_external_evaluation) ... ok\ntest_ridge_gradient_and_strong_convexity_bound (__main__.ObjectiveTests.test_ridge_gradient_and_strong_convexity_bound) ... ok\ntest_tiny_rhs_uses_fixed_zero_initial_gradient_denominator (__main__.ObjectiveTests.test_tiny_rhs_uses_fixed_zero_initial_gradient_denominator) ... ok\ntest_zero_parent_oracle_independent_full_softmax (__main__.ObjectiveTests.test_zero_parent_oracle_independent_full_softmax) ... ok\ntest_evaluation_entry_has_no_fit_or_objective_import (__main__.PreparationTests.test_evaluation_entry_has_no_fit_or_objective_import) ... ok\ntest_partition_context_bounds (__main__.PreparationTests.test_partition_context_bounds) ... ok\ntest_repeated_context_fails_without_resampling (__main__.PreparationTests.test_repeated_context_fails_without_resampling) ... ok\ntest_wrapper_ambiguity_rejected (__main__.PreparationTests.test_wrapper_ambiguity_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 1.210s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "/home/qian-qi/.venvs/rocm10/bin/python",
+        "-c",
+        "import json,torch,numpy as np;torch.set_num_threads(4);torch.set_num_interop_threads(1);from test_natural_worker import fixture;_,_,ce=fixture();delta,report=ce.fit(0.1,16);value,gradient,regularizer=ce.evaluate(delta,0.1,16);print(json.dumps({\"schema\":\"pft66c.synthetic-lbfgs-repaired-diagnostic.v1\",\"report\":report,\"independent_value\":value,\"independent_gradient_frobenius\":float(np.linalg.norm(gradient)),\"regularizer\":regularizer,\"natural_model_or_data_used\":False},sort_keys=True))"
+      ],
+      "exit": 0,
+      "name": "synthetic_lbfgs_report",
+      "seconds": 3.0185585708823055,
+      "stderr": "",
+      "stdout": "{\"independent_gradient_frobenius\": 4.271944506746926e-08, \"independent_value\": 2.0331418454683186, \"natural_model_or_data_used\": false, \"regularizer\": 0.04939850001765045, \"report\": {\"accepted_point_recomputed\": true, \"closure_evaluations\": 48, \"converged\": true, \"failure\": null, \"final_evaluation_failure\": null, \"final_objective\": 2.0331418454683186, \"global_fit_evaluations\": 50, \"gradient_frobenius\": 4.271944506746926e-08, \"infinity_stop_tolerance\": 2.886751345948129e-08, \"initial_gradient_frobenius\": 0.38598552199579955, \"initial_objective\": 2.041136241283981, \"iterations\": 28, \"maximum_global_fit_evaluations\": 10000, \"maximum_iterations\": 2000, \"optimization_objective\": \"original_full_vocabulary_JB_minus_parent_NLL_constant\", \"relative_gradient\": 4.271944506746926e-08, \"reserved_postfit_objective_checks\": 2, \"step_return_ignored\": true, \"strong_convexity_suboptimality_bound\": 1.8471724710471524e-14, \"terminal_evaluation_attempted\": true, \"terminal_point_recomputed\": true, \"terminal_point_status\": \"optimizer_returned\", \"tolerance_change\": 0.0, \"torch_version\": \"2.13.0+rocm10.0.0\"}, \"schema\": \"pft66c.synthetic-lbfgs-repaired-diagnostic.v1\"}\n"
+    }
+  ],
+  "test_model_outputs_observed": false
+}

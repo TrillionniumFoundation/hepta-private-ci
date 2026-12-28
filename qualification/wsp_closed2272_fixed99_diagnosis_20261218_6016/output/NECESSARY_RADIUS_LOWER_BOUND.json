@@ -1,0 +1,46 @@
+{
+  "C": {
+    "denominator": "4242002294101348022933069134664171467967792567709707200888832",
+    "numerator": "54039405018524890196995664042806519460474335597496128157091"
+  },
+  "K_upper": {
+    "denominator": "2071290182666673839322787663410239974593648714702005469184",
+    "numerator": "954617965439489805780574877801853701427337917"
+  },
+  "Q_L2_decimal_display": 27640825112.22565,
+  "Q_L2_to_R_lower_bound": {
+    "denominator": "651685864406691707412872449912732126841062684672",
+    "numerator": "18013135006174963398998554680935506486824778532498709385697"
+  },
+  "actor_range_basis": "|h|<=1 and 49*maxFiniteF32<2^134; frozen hidden integer grid >=2^-69 and F32 grid >=2^-149 make nonzero product/sum grid >=2^-218; no F64 overflow or subnormal dot terms in the fixed domain.",
+  "additional_multiplier_searches": 0,
+  "derivation": "For t=||q32-r||, each necessary row obeys A_i(q32-r)>=c_i^0-gamma*t*sqrt(m_i)||h_i||. Weighting by the SAME nonnegative lambda and Cauchy gives C<=(||n||+gamma*sum(lambda alpha_i))*t<=K_upper*t. Thus t>=C/K_upper.",
+  "exceeds_original_R4_squared": true,
+  "fixed_B_distance_squared": {
+    "denominator": "73786976294838206464",
+    "numerator": "572458240119779833"
+  },
+  "full196_L2_decimal_display": 27640825112.22565,
+  "full196_L2_lower_bound": {
+    "denominator": "604462909807314587353088",
+    "numerator": "16707853576811008586209439451749383"
+  },
+  "full196_squared_L2_lower_bound": {
+    "denominator": "7471304055574887439951300035925423791998202357849995103860665853590651462458775106609080681887302938676690944",
+    "numerator": "5708189958545952179996183797874030939126624529184405556905440169480852775958856706458738338372568107629012116284388857045526210937"
+  },
+  "normal_norm_upper": {
+    "denominator": "1208925819614629174706176",
+    "numerator": "5913259763"
+  },
+  "rho2_original": {
+    "denominator": "73786976294838206464",
+    "numerator": "1180019162477291523591"
+  },
+  "schema": "hepta.closed2272-fixed99-radius-necessary-bound.v1",
+  "scope": "Any actual finite F32 Q under the same fixed2272 labels, H, B, terminal and qualified dot model. This is a necessary radius lower bound, not feasibility at that radius or an unbounded impossibility theorem. No clipping/tanh/Belief change was modeled.",
+  "weighted_sqrt_m_Hnorm_upper": {
+    "denominator": "919837620590645259738639096599103624183808",
+    "numerator": "37779463747646742338179226419014013924558405"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "hepta-hcsn-refractory-scope-bounds-v1",
+  "source_sha256": {
+    "proof": "6533ccc94b43237b0e5deafd3f76d297724bd95e9d1755885bfdc89a7bfc5842",
+    "table": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "inward_proof": "eb648ed6cdf52b86afcf91296b31d301d08c2a703a095575ddfbbdbcb48800a1"
+  },
+  "checks": {
+    "initial_h_strictly_inside_state_interval": true,
+    "prescribed_x_inside_force_free_core": true,
+    "linear_z_w_bounds_inside_state_box": true,
+    "drift_coefficient_below_convenient_rational": true,
+    "constructed_drive_strictly_within_budget": true,
+    "positive_uniform_speed_upper_bound": true,
+    "positive_rearming_interval_lower_bound": true,
+    "safe_display_of_rearming_bound": true
+  },
+  "pass": true,
+  "values": {
+    "rho_at_zero_liquidity_coordinate": {
+      "numerator": "287446202034677579785724104048381",
+      "denominator": "324518553658426726783156020576256",
+      "display_only": 0.88576199663835
+    },
+    "initial_h": {
+      "numerator": "49349636261541904559305675103871956530425575537",
+      "denominator": "365375409332725729550921208179070754913983135744",
+      "display_only": 0.135065565445873
+    },
+    "risk_x_abs": {
+      "numerator": "26580216537200774533339268460499818803961767604191764279716139938462561557",
+      "denominator": "30002109138862705787028914606249787646685501127254600034517768082470993920",
+      "display_only": 0.8859449318771578
+    },
+    "risk_ell_abs": {
+      "numerator": "10441498789599695820671425558626191237620580447072932066869243339399769488641",
+      "denominator": "114865752523417767881464971043393018198533143344046748456765592617801352216576",
+      "display_only": 0.09090175757540073
+    },
+    "risk_z_abs": {
+      "numerator": "77044662367077461796992371389138147567531635017197630684369428346977865590693625005952777261",
+      "denominator": "2118899139633544683696350876195233150914605121461740357619090606719803180667667360186304682786816",
+      "display_only": 3.636070303016029e-05
+    },
+    "boundary_z_abs": {
+      "numerator": "1295044919730570023554184706844985744598500673",
+      "denominator": "374144419156711479367142263404336678983683801088",
+      "display_only": 0.0034613503594400448
+    },
+    "oscillatory_speed_A": {
+      "numerator": "1",
+      "denominator": "50",
+      "display_only": 0.02
+    },
+    "omega_min": {
+      "numerator": "32",
+      "denominator": "1",
+      "display_only": 32.0
+    },
+    "derived_drift_coefficient": {
+      "numerator": "6809711875172854072601167820737187771366030865557110153935271227817041304569175732549602557559320050285613422109836335098534245471320927667363112450542365751503947100667321360579393063",
+      "denominator": "7939207893831056866795713388987140201145713795035435415738697105618947183240984384167570444014528236200987937542739135012983539323790772870989410057394571732057926094221444718264320000",
+      "display_only": 0.8577319004915028
+    },
+    "convenient_drift_coefficient": {
+      "numerator": "9",
+      "denominator": "10",
+      "display_only": 0.9
+    },
+    "constructed_drive_upper": {
+      "numerator": "77",
+      "denominator": "1600",
+      "display_only": 0.048125
+    },
+    "whole_network_margin_speed_upper": {
+      "numerator": "2998944950125687075405527729242309597175335534403987728650883706444495022519280549476718087351585734564510489509805186365481243306848207737012704945704358131",
+      "denominator": "297020150708750804116382762807972464790947776020258869701411906110010226814955894441311083253505033596718550477837162148678133305578758686534358455357014016",
+      "display_only": 10.096772703702396
+    },
+    "rearming_margin_a": {
+      "numerator": "1",
+      "denominator": "50",
+      "display_only": 0.02
+    },
+    "rearming_counted_interval_lower": {
+      "numerator": "297020150708750804116382762807972464790947776020258869701411906110010226814955894441311083253505033596718550477837162148678133305578758686534358455357014016",
+      "denominator": "74973623753142176885138193231057739929383388360099693216272092661112375562982013736917952183789643364112762237745129659137031082671205193425317623642608953275",
+      "display_only": 0.003961661926422525
+    }
+  },
+  "construction": "For any Omega>=32 use x=A/Omega*sin(Omega*t), x0=z0=w0=0 and h0=gR(0,0)-d. Solve h,z,w with prescribed x, then choose v=xdot-internal_margin_drift. Over 0<=t<=4*pi/Omega its magnitude is <=A+.9/Omega<.05. Downward crossings at pi/Omega and 3*pi/Omega have speed exactly -A.",
+  "scope": "A deterministic counterexample to a uniform absolute refractory claim under the existing amplitude-only input contract. The positive 2a/M bound is for an added monitoring/rearming rule and does not modify continuous dynamics or messages."
+}

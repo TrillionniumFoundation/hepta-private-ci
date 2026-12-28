@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 #[test]
 fn sha256_round_trip_is_canonical() {
@@ -52,4 +53,27 @@ fn uppercase_and_wrong_length_fail_closed() {
 fn multipart_hash_matches_exact_concatenation() {
     let parts: [&[u8]; 4] = [b"he", b"p", b"", b"ta"];
     assert_eq!(Digest32::of_parts(&parts), Digest32::of_bytes(b"hepta"));
+}
+
+#[test]
+fn digest_display_preserves_canonical_bytes_under_formatter_flags() {
+    for seed in 0..=u8::MAX {
+        let bytes = std::array::from_fn(|index| seed.wrapping_add(index as u8));
+        let digest = Digest32::from_array(bytes);
+        let expected: String = bytes.iter().map(|byte| format!("{byte:02x}")).collect();
+        for encoded in [
+            digest.to_string(),
+            format!("{digest:#}"),
+            format!("{digest:>70.4}"),
+            format!("{digest:064}"),
+            format!("{digest:*<80}"),
+            format!("{digest:*^80.7}"),
+            format!("{digest:+}"),
+            format!("{digest:-}"),
+            format!("{digest:.0}"),
+        ] {
+            assert_eq!(encoded, expected);
+        }
+        assert_eq!(expected.parse::<Digest32>(), Ok(digest));
+    }
 }

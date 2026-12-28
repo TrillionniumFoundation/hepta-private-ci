@@ -1,0 +1,1038 @@
+{
+  "schema": "pft.local-field.fixed-head-norm-bound.v1",
+  "completed": true,
+  "input_source_sha256": {
+    "model": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "field": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+    "fit_result": "dd658e7898789dbd41f9520c68f911b0485ebe6a642b16a10bf782dc0ed2f256",
+    "parent": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc",
+    "source": "503f03a64049ee22d8ff2964d8634182acc5e9e108e7c9cdef79345f42992d09"
+  },
+  "source_inputs_unchanged": true,
+  "head_raw_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+  "head_shape": [
+    50304,
+    128
+  ],
+  "head_dtype": "float32",
+  "head_storage_dtype": "float16",
+  "conversion": "exact F16-to-F32 widening, bound to the specified F32 raw hash",
+  "stored_head_raw_sha256": "7c313f5f56093226a46430a2573b12de61fd553fbd9203f9eb9ce0caab83802f",
+  "parent_rows_match": true,
+  "arithmetic": "exact F32 products in F64; explicit seven-level binary addition tree",
+  "linux_fegetround": 0,
+  "gamma7": {
+    "numerator": "7",
+    "denominator": "9007199254740985",
+    "approximate_F64": 7.771561172376102e-16
+  },
+  "computed_maximum_norm_row": 22322,
+  "maximum_row_norm2_upper": {
+    "numerator": "3004727013526223414709263305",
+    "denominator": "2475880078570756701507551232",
+    "approximate_F64": 1.2135995759781517
+  },
+  "maximum_row_norm_upper": {
+    "numerator": "2480661388360313",
+    "denominator": "2251799813685248",
+    "approximate_F64": 1.1016349558624907
+  },
+  "target_bounds": [
+    {
+      "step": 0,
+      "token_id": 281,
+      "target_norm_upper": {
+        "numerator": "508103003298747",
+        "denominator": "1125899906842624",
+        "approximate_F64": 0.45128612251476863
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "3496867394957807",
+        "denominator": "2251799813685248",
+        "approximate_F64": 1.5529210783772593
+      }
+    },
+    {
+      "step": 1,
+      "token_id": 1642,
+      "target_norm_upper": {
+        "numerator": "2656318330745791",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.2949105771527839
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "3144740971046761",
+        "denominator": "2251799813685248",
+        "approximate_F64": 1.3965455330152747
+      }
+    },
+    {
+      "step": 2,
+      "token_id": 731,
+      "target_norm_upper": {
+        "numerator": "7503020692071831",
+        "denominator": "18014398509481984",
+        "approximate_F64": 0.4165013163288562
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "854634743717323",
+        "denominator": "562949953421312",
+        "approximate_F64": 1.518136272191347
+      }
+    },
+    {
+      "step": 3,
+      "token_id": 752,
+      "target_norm_upper": {
+        "numerator": "6190502030611323",
+        "denominator": "18014398509481984",
+        "approximate_F64": 0.3436418944186738
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "6508948284373457",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.4452768502811646
+      }
+    },
+    {
+      "step": 4,
+      "token_id": 253,
+      "target_norm_upper": {
+        "numerator": "4586106089051289",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.509160057343837
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "7254375821246271",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.6107950132063278
+      }
+    },
+    {
+      "step": 5,
+      "token_id": 1416,
+      "target_norm_upper": {
+        "numerator": "2728321444177073",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.3029045285903945
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "6325483498809163",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.4045394844528853
+      }
+    },
+    {
+      "step": 6,
+      "token_id": 273,
+      "target_norm_upper": {
+        "numerator": "8401348048755035",
+        "denominator": "18014398509481984",
+        "approximate_F64": 0.4663685020808736
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "7061659788909385",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.5680034579433644
+      }
+    },
+    {
+      "step": 7,
+      "token_id": 253,
+      "target_norm_upper": {
+        "numerator": "4586106089051289",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.509160057343837
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "7254375821246271",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.6107950132063278
+      }
+    },
+    {
+      "step": 8,
+      "token_id": 187,
+      "target_norm_upper": {
+        "numerator": "2592186445324811",
+        "denominator": "4503599627370496",
+        "approximate_F64": 0.5755810151441689
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "7553509222045437",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.6772159710066596
+      }
+    },
+    {
+      "step": 9,
+      "token_id": 18362,
+      "target_norm_upper": {
+        "numerator": "7662451630530753",
+        "denominator": "18014398509481984",
+        "approximate_F64": 0.42535151126459075
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "6876935684353315",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.5269864671270816
+      }
+    },
+    {
+      "step": 10,
+      "token_id": 310,
+      "target_norm_upper": {
+        "numerator": "3905974722737757",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.433650307078732
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "6914310138089505",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.5352852629412228
+      }
+    },
+    {
+      "step": 11,
+      "token_id": 13,
+      "target_norm_upper": {
+        "numerator": "5020715587106125",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.5574114044899631
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "7471680570273689",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.659046360352454
+      }
+    },
+    {
+      "step": 12,
+      "token_id": 368,
+      "target_norm_upper": {
+        "numerator": "1804104768663917",
+        "denominator": "4503599627370496",
+        "approximate_F64": 0.40059173060134445
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "6765427545384543",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.5022266864638352
+      }
+    },
+    {
+      "step": 13,
+      "token_id": 871,
+      "target_norm_upper": {
+        "numerator": "1610272923315529",
+        "denominator": "4503599627370496",
+        "approximate_F64": 0.3575524150790719
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "6571595700036155",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.4591873709415626
+      }
+    },
+    {
+      "step": 14,
+      "token_id": 15,
+      "target_norm_upper": {
+        "numerator": "4898894370821367",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.5438865325692451
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "3705384981065655",
+        "denominator": "2251799813685248",
+        "approximate_F64": 1.645521488431736
+      }
+    },
+    {
+      "step": 15,
+      "token_id": 7764,
+      "target_norm_upper": {
+        "numerator": "3148104268827671",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.3495097843173224
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "3267687455567231",
+        "denominator": "2251799813685248",
+        "approximate_F64": 1.4511447401798132
+      }
+    },
+    {
+      "step": 16,
+      "token_id": 13,
+      "target_norm_upper": {
+        "numerator": "5020715587106125",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.5574114044899631
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "7471680570273689",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.659046360352454
+      }
+    },
+    {
+      "step": 17,
+      "token_id": 7057,
+      "target_norm_upper": {
+        "numerator": "6954387732083127",
+        "denominator": "36028797018963968",
+        "approximate_F64": 0.1930230345582353
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "5830621243231017",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.294657990420726
+      }
+    },
+    {
+      "step": 18,
+      "token_id": 457,
+      "target_norm_upper": {
+        "numerator": "8527524984835617",
+        "denominator": "18014398509481984",
+        "approximate_F64": 0.47337272906153954
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "7093204022929531",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.5750076849240304
+      }
+    },
+    {
+      "step": 19,
+      "token_id": 312,
+      "target_norm_upper": {
+        "numerator": "398915622564317",
+        "denominator": "1125899906842624",
+        "approximate_F64": 0.3543082472428667
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "3278492633488947",
+        "denominator": "2251799813685248",
+        "approximate_F64": 1.4559432031053574
+      }
+    },
+    {
+      "step": 20,
+      "token_id": 13,
+      "target_norm_upper": {
+        "numerator": "5020715587106125",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.5574114044899631
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "7471680570273689",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.659046360352454
+      }
+    },
+    {
+      "step": 21,
+      "token_id": 310,
+      "target_norm_upper": {
+        "numerator": "3905974722737757",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.433650307078732
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "6914310138089505",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.5352852629412228
+      }
+    },
+    {
+      "step": 22,
+      "token_id": 436,
+      "target_norm_upper": {
+        "numerator": "3732688850834191",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.41441171059577353
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "3413833601068861",
+        "denominator": "2251799813685248",
+        "approximate_F64": 1.5160466664582644
+      }
+    },
+    {
+      "step": 23,
+      "token_id": 1457,
+      "target_norm_upper": {
+        "numerator": "4616295649974825",
+        "denominator": "18014398509481984",
+        "approximate_F64": 0.25625588595395016
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "6115396689214333",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.357890841816441
+      }
+    },
+    {
+      "step": 24,
+      "token_id": 12123,
+      "target_norm_upper": {
+        "numerator": "4534576930898711",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.5034391715617826
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "3614305621084991",
+        "denominator": "2251799813685248",
+        "approximate_F64": 1.6050741274242735
+      }
+    },
+    {
+      "step": 25,
+      "token_id": 390,
+      "target_norm_upper": {
+        "numerator": "8147239352483535",
+        "denominator": "18014398509481984",
+        "approximate_F64": 0.4522626358129686
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "3499066307420755",
+        "denominator": "2251799813685248",
+        "approximate_F64": 1.5538975916754594
+      }
+    },
+    {
+      "step": 26,
+      "token_id": 6976,
+      "target_norm_upper": {
+        "numerator": "2952565590241765",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.3278006300002373
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "6437605571841509",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.4294355858627281
+      }
+    },
+    {
+      "step": 27,
+      "token_id": 7721,
+      "target_norm_upper": {
+        "numerator": "5749628290387831",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.6383369711024746
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "3918068460957271",
+        "denominator": "2251799813685248",
+        "approximate_F64": 1.7399719269649654
+      }
+    },
+    {
+      "step": 28,
+      "token_id": 187,
+      "target_norm_upper": {
+        "numerator": "2592186445324811",
+        "denominator": "4503599627370496",
+        "approximate_F64": 0.5755810151441689
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "7553509222045437",
+        "denominator": "4503599627370496",
+        "approximate_F64": 1.6772159710066596
+      }
+    },
+    {
+      "step": 29,
+      "token_id": 9,
+      "target_norm_upper": {
+        "numerator": "976510723354503",
+        "denominator": "2251799813685248",
+        "approximate_F64": 0.4336578755446143
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "6752289280693",
+        "denominator": "4398046511104",
+        "approximate_F64": 1.535292831407105
+      }
+    },
+    {
+      "step": 30,
+      "token_id": 395,
+      "target_norm_upper": {
+        "numerator": "7190163452961565",
+        "denominator": "18014398509481984",
+        "approximate_F64": 0.3991342508148124
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "3379431819980509",
+        "denominator": "2251799813685248",
+        "approximate_F64": 1.5007692066773033
+      }
+    },
+    {
+      "step": 31,
+      "token_id": 703,
+      "target_norm_upper": {
+        "numerator": "3441657438195823",
+        "denominator": "9007199254740992",
+        "approximate_F64": 0.38210073307574344
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "3341075747909269",
+        "denominator": "2251799813685248",
+        "approximate_F64": 1.4837356889382343
+      }
+    },
+    {
+      "step": 32,
+      "token_id": 0,
+      "target_norm_upper": {
+        "numerator": "8015518551243383",
+        "denominator": "18014398509481984",
+        "approximate_F64": 0.4449506624950241
+      },
+      "rival_lipschitz_upper": {
+        "numerator": "435325150908217",
+        "denominator": "281474976710656",
+        "approximate_F64": 1.5465856183575148
+      }
+    }
+  ],
+  "exact_integer_norm_spot_checks": [
+    {
+      "token_id": 0,
+      "exact_norm2": {
+        "numerator": "108841256397",
+        "denominator": "549755813888",
+        "approximate_F64": 0.19798109205476067
+      },
+      "upper_norm2": {
+        "numerator": "108928320389347874023259005",
+        "denominator": "550195573015723711446122496",
+        "approximate_F64": 0.19798109205476083
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 9,
+      "exact_norm2": {
+        "numerator": "827092901829",
+        "denominator": "4398046511104",
+        "approximate_F64": 0.18805915302186804
+      },
+      "upper_norm2": {
+        "numerator": "2483263522985242489809253855",
+        "denominator": "13204693752377369074706939904",
+        "approximate_F64": 0.18805915302186818
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 13,
+      "exact_norm2": {
+        "numerator": "341626480341",
+        "denominator": "1099511627776",
+        "approximate_F64": 0.3107074738554729
+      },
+      "upper_norm2": {
+        "numerator": "1025699259709080321049825295",
+        "denominator": "3301173438094342268676734976",
+        "approximate_F64": 0.31070747385547315
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 15,
+      "exact_norm2": {
+        "numerator": "1300997398813",
+        "denominator": "4398046511104",
+        "approximate_F64": 0.2958125603101962
+      },
+      "upper_norm2": {
+        "numerator": "11718342801008413643061450805",
+        "denominator": "39614081257132107224120819712",
+        "approximate_F64": 0.2958125603101964
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 187,
+      "exact_norm2": {
+        "numerator": "91065265237",
+        "denominator": "274877906944",
+        "approximate_F64": 0.3312935049943917
+      },
+      "upper_norm2": {
+        "numerator": "820242989175496528759638445",
+        "denominator": "2475880078570756701507551232",
+        "approximate_F64": 0.331293504994392
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 253,
+      "exact_norm2": {
+        "numerator": "4560668045481",
+        "denominator": "17592186044416",
+        "approximate_F64": 0.2592439639943791
+      },
+      "upper_norm2": {
+        "numerator": "13692948606792495960951579595",
+        "denominator": "52818775009509476298827759616",
+        "approximate_F64": 0.2592439639943793
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 273,
+      "exact_norm2": {
+        "numerator": "239143316953",
+        "denominator": "1099511627776",
+        "approximate_F64": 0.2174995797331576
+      },
+      "upper_norm2": {
+        "numerator": "2154011506235348763774418705",
+        "denominator": "9903520314283026806030204928",
+        "approximate_F64": 0.21749957973315776
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 281,
+      "exact_norm2": {
+        "numerator": "3582809909325",
+        "denominator": "17592186044416",
+        "approximate_F64": 0.20365916437441456
+      },
+      "upper_norm2": {
+        "numerator": "3585675860572306227134576125",
+        "denominator": "17606258336503158766275919872",
+        "approximate_F64": 0.20365916437441473
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 310,
+      "exact_norm2": {
+        "numerator": "13233024515289",
+        "denominator": "70368744177664",
+        "approximate_F64": 0.1880525888294784
+      },
+      "upper_norm2": {
+        "numerator": "39730829517360088354955806555",
+        "denominator": "211275100038037905195311038464",
+        "approximate_F64": 0.18805258882947853
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 312,
+      "exact_norm2": {
+        "numerator": "8833693439285",
+        "denominator": "70368744177664",
+        "approximate_F64": 0.12553433406431225
+      },
+      "upper_norm2": {
+        "numerator": "79566836962938180626498595725",
+        "denominator": "633825300114113715585933115392",
+        "approximate_F64": 0.12553433406431236
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 368,
+      "exact_norm2": {
+        "numerator": "1411541897393",
+        "denominator": "8796093022208",
+        "approximate_F64": 0.16047373462617998
+      },
+      "upper_norm2": {
+        "numerator": "12714039126233905517661752105",
+        "denominator": "79228162514264214448241639424",
+        "approximate_F64": 0.1604737346261801
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 390,
+      "exact_norm2": {
+        "numerator": "14393327906849",
+        "denominator": "70368744177664",
+        "approximate_F64": 0.2045414917524937
+      },
+      "upper_norm2": {
+        "numerator": "129643572395812934369702506265",
+        "denominator": "633825300114113715585933115392",
+        "approximate_F64": 0.20454149175249386
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 395,
+      "exact_norm2": {
+        "numerator": "700644654061",
+        "denominator": "4398046511104",
+        "approximate_F64": 0.15930815017350142
+      },
+      "upper_norm2": {
+        "numerator": "6310846005896494449483390085",
+        "denominator": "39614081257132107224120819712",
+        "approximate_F64": 0.15930815017350153
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 436,
+      "exact_norm2": {
+        "numerator": "94413450427",
+        "denominator": "549755813888",
+        "approximate_F64": 0.17173706587891502
+      },
+      "upper_norm2": {
+        "numerator": "850400760323599332022650595",
+        "denominator": "4951760157141513403015102464",
+        "approximate_F64": 0.17173706587891516
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 457,
+      "exact_norm2": {
+        "numerator": "3942087670129",
+        "denominator": "17592186044416",
+        "approximate_F64": 0.22408174061916952
+      },
+      "upper_norm2": {
+        "numerator": "35507169124509554716016537065",
+        "denominator": "158456325028528428896483278848",
+        "approximate_F64": 0.2240817406191697
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 703,
+      "exact_norm2": {
+        "numerator": "41095619691569",
+        "denominator": "281474976710656",
+        "approximate_F64": 0.1460009702170204
+      },
+      "upper_norm2": {
+        "numerator": "370156435059019244646683255465",
+        "denominator": "2535301200456454862343732461568",
+        "approximate_F64": 0.14600097021702052
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 731,
+      "exact_norm2": {
+        "numerator": "95367980795",
+        "denominator": "549755813888",
+        "approximate_F64": 0.17347334650366975
+      },
+      "upper_norm2": {
+        "numerator": "858998405542876570179383075",
+        "denominator": "4951760157141513403015102464",
+        "approximate_F64": 0.17347334650366988
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 752,
+      "exact_norm2": {
+        "numerator": "129841055005",
+        "denominator": "1099511627776",
+        "approximate_F64": 0.11808975159965485
+      },
+      "upper_norm2": {
+        "numerator": "1169504253875819240412879925",
+        "denominator": "9903520314283026806030204928",
+        "approximate_F64": 0.11808975159965494
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 871,
+      "exact_norm2": {
+        "numerator": "562262668621",
+        "denominator": "4398046511104",
+        "approximate_F64": 0.1278437295288768
+      },
+      "upper_norm2": {
+        "numerator": "5064411889771748612242131685",
+        "denominator": "39614081257132107224120819712",
+        "approximate_F64": 0.1278437295288769
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 1416,
+      "exact_norm2": {
+        "numerator": "6456413444465",
+        "denominator": "70368744177664",
+        "approximate_F64": 0.09175115344056906
+      },
+      "upper_norm2": {
+        "numerator": "58154202365284823945256898025",
+        "denominator": "633825300114113715585933115392",
+        "approximate_F64": 0.09175115344056912
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 1457,
+      "exact_norm2": {
+        "numerator": "18483639556401",
+        "denominator": "281474976710656",
+        "approximate_F64": 0.06566707908604386
+      },
+      "upper_norm2": {
+        "numerator": "18498424937479564197950421665",
+        "denominator": "281700133384050540260414717952",
+        "approximate_F64": 0.06566707908604391
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 1642,
+      "exact_norm2": {
+        "numerator": "1530031976605",
+        "denominator": "17592186044416",
+        "approximate_F64": 0.08697224851658802
+      },
+      "upper_norm2": {
+        "numerator": "13781302879406432196854655925",
+        "denominator": "158456325028528428896483278848",
+        "approximate_F64": 0.0869722485165881
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 6976,
+      "exact_norm2": {
+        "numerator": "472584404589",
+        "denominator": "4398046511104",
+        "approximate_F64": 0.10745325302855235
+      },
+      "upper_norm2": {
+        "numerator": "1418887298938750977213460055",
+        "denominator": "13204693752377369074706939904",
+        "approximate_F64": 0.10745325302855244
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 7057,
+      "exact_norm2": {
+        "numerator": "655447765401",
+        "denominator": "17592186044416",
+        "approximate_F64": 0.03725789187006967
+      },
+      "upper_norm2": {
+        "numerator": "218657356445982636048135555",
+        "denominator": "5868752778834386255425306624",
+        "approximate_F64": 0.0372578918700697
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 7721,
+      "exact_norm2": {
+        "numerator": "448022498517",
+        "denominator": "1099511627776",
+        "approximate_F64": 0.4074740886762811
+      },
+      "upper_norm2": {
+        "numerator": "149460293138870979903022935",
+        "denominator": "366797048677149140964081664",
+        "approximate_F64": 0.40747408867628143
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 7764,
+      "exact_norm2": {
+        "numerator": "268626280275",
+        "denominator": "2199023255552",
+        "approximate_F64": 0.12215708933354108
+      },
+      "upper_norm2": {
+        "numerator": "268841159055202551015507875",
+        "denominator": "2200782292062894845784489984",
+        "approximate_F64": 0.12215708933354118
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 12123,
+      "exact_norm2": {
+        "numerator": "4458757135693",
+        "denominator": "17592186044416",
+        "approximate_F64": 0.2534509994628138
+      },
+      "upper_norm2": {
+        "numerator": "40160913949685038529213477605",
+        "denominator": "158456325028528428896483278848",
+        "approximate_F64": 0.253450999462814
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 18362,
+      "exact_norm2": {
+        "numerator": "3182847051795",
+        "denominator": "17592186044416",
+        "approximate_F64": 0.1809239081350711
+      },
+      "upper_norm2": {
+        "numerator": "9556179197627488427868106025",
+        "denominator": "52818775009509476298827759616",
+        "approximate_F64": 0.18092390813507123
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    },
+    {
+      "token_id": 22322,
+      "exact_norm2": {
+        "numerator": "333591711313",
+        "denominator": "274877906944",
+        "approximate_F64": 1.2135995759781508
+      },
+      "upper_norm2": {
+        "numerator": "3004727013526223414709263305",
+        "denominator": "2475880078570756701507551232",
+        "approximate_F64": 1.2135995759781517
+      },
+      "computed_error": {
+        "numerator": "0",
+        "denominator": "1",
+        "approximate_F64": 0.0
+      }
+    }
+  ],
+  "model_forward_calls": 0,
+  "head_forward_calls": 0,
+  "candidate_fits": 0,
+  "third_panel_reads": 0,
+  "head_element_squares": 6438912,
+  "head_pairwise_additions": 6388608,
+  "parent_reported_provider_state": "failed; post-input confirmation not established; not promoted by this diagnostic",
+  "bound_scope": "real linear head weights; native F32 head evaluation error is a separate condition",
+  "wall_seconds": 0.1556126580107957,
+  "cpu_seconds": 0.125162751
+}

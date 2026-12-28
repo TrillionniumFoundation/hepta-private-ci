@@ -1,0 +1,205 @@
+{
+  "AST_units": [
+    {
+      "AST_parse": "pass",
+      "bytes": 14308,
+      "git_blob_sha": "5867a75dac4141bbb21b2aedf6d4c567ef02604c",
+      "imports": [
+        "base64",
+        "dataclasses",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib"
+      ],
+      "path": "contracts.py",
+      "sha256": "8e10ba6ffaccb908fdebbd9b51b400ac1b093cb580ed74c44da302ff3d0985b6"
+    },
+    {
+      "AST_parse": "pass",
+      "bytes": 24246,
+      "git_blob_sha": "af29773b5e337943bf320b76b27bd226d3f10709",
+      "imports": [
+        "contracts",
+        "dataclasses",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "scipy.linalg",
+        "scipy.special",
+        "upstream"
+      ],
+      "path": "coordinator.py",
+      "sha256": "8263972717c7361976b580c1365eecce0a92b37accd15ad42b1ae340f8006f8e"
+    },
+    {
+      "AST_parse": "pass",
+      "bytes": 12083,
+      "git_blob_sha": "1b30c6b9a372d97cd59443a0f04e0e84a7628ec9",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "importlib.metadata",
+        "json",
+        "os",
+        "pathlib",
+        "platform",
+        "resource",
+        "signal",
+        "subprocess",
+        "sys",
+        "time",
+        "traceback"
+      ],
+      "path": "execute_registered.py",
+      "sha256": "f2cc4187e4055ddfff06e8fc416c1ed965074bd0102f07f6e96bd4bbca22162b"
+    },
+    {
+      "AST_parse": "pass",
+      "bytes": 4312,
+      "git_blob_sha": "a7a1601652967ca75cf83d7d0fd2a2777e4ba32e",
+      "imports": [
+        "contracts",
+        "dataclasses",
+        "numpy",
+        "pathlib",
+        "scipy.linalg"
+      ],
+      "path": "fixture.py",
+      "sha256": "8648a312d3508bea4edfaf595449b2b143f0010402f40042ca3163303fc2ccd4"
+    },
+    {
+      "AST_parse": "pass",
+      "bytes": 9059,
+      "git_blob_sha": "03a362c401943ba14ff3dc24cc4a2cbee93c35f4",
+      "imports": [
+        "contracts",
+        "dataclasses",
+        "numpy",
+        "pathlib",
+        "scipy.linalg"
+      ],
+      "path": "owner.py",
+      "sha256": "16687544ae6c9a737443517393034c062e0329106a53a249805d1fa7648871a9"
+    },
+    {
+      "AST_parse": "pass",
+      "bytes": 32066,
+      "git_blob_sha": "626765cc6b6641b05453bb4c327977076ba48290",
+      "imports": [
+        "argparse",
+        "contracts",
+        "coordinator",
+        "copy",
+        "execute_registered",
+        "fixture",
+        "hashlib",
+        "json",
+        "math",
+        "numpy",
+        "os",
+        "owner",
+        "pathlib",
+        "resource",
+        "scipy",
+        "scipy.linalg",
+        "sys",
+        "threadpoolctl",
+        "time",
+        "traceback",
+        "upstream"
+      ],
+      "path": "run_synthetic.py",
+      "sha256": "66253512d25a791fb95296d5b0f8c1efbdd234034af7643b685ec13032dbf44a"
+    },
+    {
+      "AST_parse": "pass",
+      "bytes": 2115,
+      "git_blob_sha": "a7f24edc25cd488979f38c2ca1404636e597900e",
+      "imports": [
+        "hashlib",
+        "importlib.util",
+        "pathlib",
+        "sys"
+      ],
+      "path": "upstream.py",
+      "sha256": "7f2b949e36c1d646e04df271f9d9fbaab93316040fa6244aa9139ce94177569a"
+    }
+  ],
+  "checks": [
+    "global protection projection, joint H/R rather than H-only range",
+    "block SPD Cholesky solves without jitter",
+    "fixed Gram rank ambiguity gate and full protection row rank",
+    "returned original input W used for owner pullback",
+    "phase4 derivative at received actual MU",
+    "Xi recovery keeps actual PU",
+    "summed local inverse-metric gradient square and retained equality linear term",
+    "independent original H/R/P/Q audit only after immutable owner proposal",
+    "central reference never enters owner update generation",
+    "source/identity/predecessor/exact deterministic request chains",
+    "full cold-worker timing separate from timed scientific-import subset",
+    "operator arm entry separated from returned solver invocation counts",
+    "nonfinite rejected diagnostics preserved as markers and never accepted"
+  ],
+  "dependencies": [
+    {
+      "bytes": 7128,
+      "git_blob_sha": "bf0767bdf3219b4961202db13931a6145c60664c",
+      "path": "../functional_kl_solver_v1/functional_kl.py",
+      "sha256": "a71528bf5bf5df1b42f5ed48f871f70c73996b367fce93a032ae928e6c546d01"
+    },
+    {
+      "bytes": 9995,
+      "git_blob_sha": "cedf0c5cfc702727445fc6cc3bbb718a6899006a",
+      "path": "../functional_kl_solver_v1/newton_cg.py",
+      "sha256": "d7614235d4ac757ee1562b576d01074ccd5f67e949d07a1e50a14b138f0dc4c7"
+    },
+    {
+      "bytes": 36503,
+      "git_blob_sha": "fb029faf57a49ee1e91d68c26d77b28bee4bc326",
+      "path": "../functional_kl_solver_v1/joint_solver.py",
+      "sha256": "eff79a6db246108692a68899355a60a2925be434bdb79424e715ed10b13425a7"
+    },
+    {
+      "bytes": 6959,
+      "git_blob_sha": "1d09cb2cf27122832fc9dd8f740b74b94327c5c4",
+      "path": "../functional_kl_solver_v1/PROTOCOL.json",
+      "sha256": "fadd49c3a5f45a5f534c9d51e6e68ab3d79d5c090f248f05ca4ea43239646aa2"
+    },
+    {
+      "bytes": 1749,
+      "git_blob_sha": "01e0565552c005332ce1670e90b3d5c146452abc",
+      "path": "../functional_kl_solver_v1/SOURCE_FREEZE.json",
+      "sha256": "d966fd6a3be09ef70d1e3829c5ab5c60fa99685df9b8a858aa74562f6a46a3be"
+    },
+    {
+      "bytes": 6605,
+      "git_blob_sha": "85bd69c27c7832eb68f5370496b2dd9ef1731973",
+      "path": "../functional_kl/DISTRIBUTED_JOINT_REDUCTION_ZH.md",
+      "sha256": "35ba1338069d1b02c114009a46be904caeb3a04ab457c4519598e34c12465b22"
+    }
+  ],
+  "limitations": [
+    "Static review is not a functional test",
+    "Fixed Gram rank may reject ill-conditioned inputs",
+    "No actual heldout-quality or training-speed claim",
+    "No Byzantine/statistical honesty proof",
+    "No rigorous floating-point interval certificate"
+  ],
+  "new_numerical_calls": 0,
+  "new_physical_jobs": 0,
+  "new_solver_calls": 0,
+  "pytest_or_mock_runs": 0,
+  "registered_invalid_controls": 18,
+  "result": "Source is reviewable; numerical and functional outcomes remain untested",
+  "reviewer": "/root/matched_recovery",
+  "schema": "pft.functional-kl-distributed.static-review.v1",
+  "scope": "AST/source text/identity only; not execution of new source",
+  "solver_arm_callsites": {
+    "central": 1,
+    "distributed": 1
+  },
+  "solver_options_equal_to_unmodified_upstream_protocol": true,
+  "source_imports_executed": 0
+}

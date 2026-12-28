@@ -1,0 +1,95 @@
+{
+  "device": "cpu",
+  "torch": "2.6.0+cpu",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "source_hashes": {
+    "source": {
+      "THEORY.md": "36379fa8567aefc5b97d5de4af60e14d0d1c1b8a1000d83c6b79c27d62b7d8af",
+      "PROTOCOL.md": "6e0df564a1e5b8a0367ed3c7160952b16c81b15dd35211bf97f59c33d6062e34",
+      "DESIGN_SEAL.json": "9eef2ef353a9bd36f9091ec8fdc0382c6dfdd3b7309512ea7041e64f120302fa",
+      "model.py": "259b05f32fc4c4342db63d130c008eef61032ef40cb026b3dded26871c961751",
+      "data.py": "e24d27523bb3190429657de830454f70ca8676af75564e02a0c1f0cb0309d6ce",
+      "analytic_head.py": "fede51a6f00a3c901dc65e24ef194f705fe14ab76db25faecfaceb39f31ce0fd",
+      "qualify.py": "1b4a58fd5359fe2aa21deb9ce9a1719d66429291fd91af7209252238b085d6e1",
+      "run_task.py": "1e30c1e2422d8f50e44de515a77ae54bdaeec528a86c0930c92188fb44f472d1"
+    },
+    "primitive": {
+      "torch_renewal.py": "3c97543ed37fb0664ca5cf19e428d650d0c859ea6cb8d3549d65bee7532cbd53",
+      "PROTOCOL.md": "b937a05bbff90ec43ee63b1e2b99a06a64ecc343ddd3baba81b71570ad53614c"
+    }
+  },
+  "task_fit_executed": false,
+  "heldout_generated": false,
+  "rows": [
+    {
+      "arm": "renewal_clock",
+      "parameter_count": 121,
+      "logical_state_size": 8,
+      "all_coordinate_fd_scaled_error": 8.102845397788485e-12,
+      "full_direction_scaled_error": 2.1595216651922563e-13,
+      "native_fp32_scaled_error": 4.830918200191438e-07,
+      "invariant_error": 0.0,
+      "gate_gradients": [
+        0.028996268455136427,
+        0.0035450616544946594
+      ],
+      "gauge_error": 0.0,
+      "open_loop_subdivision_errors": {
+        "torch.float64": 1.4988010832439613e-15,
+        "torch.float32": 4.76837158203125e-07
+      },
+      "domain_rejections": 5,
+      "pass": true
+    },
+    {
+      "arm": "linear_clock",
+      "parameter_count": 121,
+      "logical_state_size": 8,
+      "all_coordinate_fd_scaled_error": 3.1256437256747687e-12,
+      "full_direction_scaled_error": 4.362485487249966e-13,
+      "native_fp32_scaled_error": 8.936014322028981e-08,
+      "invariant_error": 0.0,
+      "gate_gradients": [
+        0.023268844807403273,
+        0.002826198400266695
+      ],
+      "gauge_error": 0.0,
+      "open_loop_subdivision_errors": {
+        "torch.float64": 1.4988010832439613e-15,
+        "torch.float32": 4.76837158203125e-07
+      },
+      "domain_rejections": 5,
+      "pass": true
+    },
+    {
+      "arm": "tanh_rnn",
+      "parameter_count": 121,
+      "logical_state_size": 8,
+      "all_coordinate_fd_scaled_error": 2.8142504969002715e-12,
+      "full_direction_scaled_error": 7.268895040715107e-13,
+      "native_fp32_scaled_error": 1.3634349891857195e-07,
+      "invariant_error": 0.0,
+      "gate_gradients": null,
+      "gauge_error": 0.0,
+      "open_loop_subdivision_errors": {
+        "torch.float64": 1.4988010832439613e-15,
+        "torch.float32": 4.470348358154297e-07
+      },
+      "domain_rejections": 5,
+      "pass": true
+    }
+  ],
+  "arithmetic": {
+    "float32_matmul_precision": "highest",
+    "allow_tf32": false
+  },
+  "head_checks": {
+    "active_cap_coefficient_error": 0.0,
+    "active_cap_stationarity": 6.661338147750939e-16,
+    "constant_intercept_error": 0.0,
+    "constant_coefficient_norm": 0.0
+  },
+  "all_pass": true,
+  "seconds": 4.592549085999053
+}

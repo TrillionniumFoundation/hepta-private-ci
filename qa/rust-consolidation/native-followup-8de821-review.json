@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "scope": "Verified original macOS native results at the explicit source commits below. No repository-wide completion or Linux equivalence is claimed. Original failed Worker result is retained next to its later passing repair.",
+  "review_head": "e329a5a04131c0556039d502326b1ec3d2992dbb",
+  "groups": [
+    {
+      "evidence_directory": "macos-b04-host-worker-1a743",
+      "result_file": "native-b04-host-worker-5fb6d878-result.json",
+      "result_sha256": "bd7954cb53e142e6fbe68b4a9d8f97803c59e29e2fb14d9ed14d09bf83a47c68",
+      "status": "failed",
+      "tested_head": "1a7434f1540b55ce38ec4e0dae571da2e4b3ec80",
+      "tested_tree": "2e847b64a0e7dc351bc0f5ff40b47373c6244430",
+      "source_clean": true,
+      "guard_hashes": {
+        "codex-rs/Cargo.lock": "6712287d35a907adf67a1119cac4a16606d078d889cf66f0d76d611f3a27d38f",
+        "codex-rs/.config/nextest.toml": "a513a9d55d68f80932a6b2aa2ca45ab544c52bc70928ee8323405fa676cb6f68",
+        "justfile": "cd75da846f68054e60eaa46fb78f7431497cd9dbb8a6187bd0bc8c0a1e84e0a9",
+        "scripts/run-nextest.py": "b939d9c06af3269924e05de14abb1cc7e4c44be32024325a593300b5199dd385"
+      },
+      "steps": [
+        {
+          "name": "fmt",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "fmt",
+            "--base",
+            "c3299902d01315bacc020cb6b99f47e2a871b233"
+          ],
+          "summary": [],
+          "seconds_including_build": 8.14263391494751,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "codex_binary",
+          "exit_code": 0,
+          "command": [
+            "cargo",
+            "build",
+            "--manifest-path",
+            "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/mount-816b/source-pq-layer1/codex-rs/Cargo.toml",
+            "--locked",
+            "-p",
+            "codex-cli",
+            "--bin",
+            "codex"
+          ],
+          "summary": [],
+          "seconds_including_build": 21.86174511909485,
+          "log_sha256": "f479b700e0acced40455a174045dba204e12f1a7e068b1ec8e0c70e7da8481c4"
+        },
+        {
+          "name": "original_tests",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-agentd",
+            "--test-threads",
+            "1",
+            "--retries",
+            "0",
+            "--no-tests",
+            "fail",
+            "--test",
+            "b04_ordinary"
+          ],
+          "summary": [
+            "Summary [  11.582s] 1 test run: 1 passed, 1 skipped"
+          ],
+          "seconds_including_build": 66.61455011367798,
+          "log_sha256": "d9500676e30d14e6be17fe0b29a4b632c129c1883b05b39c06131a413f445fe4"
+        },
+        {
+          "name": "ordinary_host_tests",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-agentd",
+            "--test-threads",
+            "1",
+            "--retries",
+            "0",
+            "--no-tests",
+            "fail",
+            "--lib",
+            "-E",
+            "test(automation_effect_host::)"
+          ],
+          "summary": [
+            "Summary [   7.518s] 35 tests run: 35 passed, 1506 skipped"
+          ],
+          "seconds_including_build": 63.50735902786255,
+          "log_sha256": "2a7b8e35c2f7654742b2aedbd65c8440379900ec91336092015250bf316bcdb1"
+        },
+        {
+          "name": "clippy",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "clippy",
+            "--locked",
+            "-p",
+            "codex-hepta-agentd"
+          ],
+          "summary": [],
+          "seconds_including_build": 65.14007925987244,
+          "log_sha256": "6ade5e2bcea3279cc648df2398d4e78dffc8f79b3f9e250f92e8ba5296a19a57"
+        },
+        {
+          "name": "worker_generation_failure",
+          "exit_code": 100,
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-infer-worker-host",
+            "--lib",
+            "--test-threads",
+            "1",
+            "--retries",
+            "0",
+            "--no-tests",
+            "fail",
+            "-E",
+            "test(=native_app_server::generation::tests::real_async_worker_binds_actions_validates_output_and_replays_without_dispatch)"
+          ],
+          "summary": [
+            "Summary [   0.209s] 1 test run: 0 passed, 1 failed, 511 skipped"
+          ],
+          "seconds_including_build": 55.16397523880005,
+          "log_sha256": "426a770ae38059439f58396769ea4db085cff34b9437da842530efccbc90c66a"
+        }
+      ]
+    },
+    {
+      "evidence_directory": "macos-worker-generation-db836",
+      "result_file": "native-worker-generation-db836-result.json",
+      "result_sha256": "c22695cbdd29e60267cef27b425dfec7f1fdf212d731126cca528f495d1f87f1",
+      "status": "passed",
+      "tested_head": "db836b2fc007930160b3300977c36e9e28e71af5",
+      "tested_tree": "75e1d0f8631502d4fc6b321284b38bf4ea5ae30a",
+      "source_clean": true,
+      "guard_hashes": {
+        "codex-rs/Cargo.lock": "6712287d35a907adf67a1119cac4a16606d078d889cf66f0d76d611f3a27d38f",
+        "codex-rs/.config/nextest.toml": "a513a9d55d68f80932a6b2aa2ca45ab544c52bc70928ee8323405fa676cb6f68",
+        "justfile": "cd75da846f68054e60eaa46fb78f7431497cd9dbb8a6187bd0bc8c0a1e84e0a9",
+        "scripts/run-nextest.py": "b939d9c06af3269924e05de14abb1cc7e4c44be32024325a593300b5199dd385"
+      },
+      "steps": [
+        {
+          "name": "fmt",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "fmt",
+            "--base",
+            "c3299902d01315bacc020cb6b99f47e2a871b233"
+          ],
+          "summary": [],
+          "seconds_including_build": 5.370153903961182,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "codex_binary",
+          "exit_code": 0,
+          "command": [
+            "cargo",
+            "build",
+            "--manifest-path",
+            "/Users/qianqi/hepta-rust-unify-9d500-macos-20261227/mount-816b/source-pq-layer1/codex-rs/Cargo.toml",
+            "--locked",
+            "-p",
+            "codex-cli",
+            "--bin",
+            "codex"
+          ],
+          "summary": [],
+          "seconds_including_build": 1.873878002166748,
+          "log_sha256": "e9b7212ad352b5dea00689423364361dcf184cdd0b3b596fbccd38152a055c8c"
+        },
+        {
+          "name": "worker_generation_failure",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-infer-worker-host",
+            "--lib",
+            "--test-threads",
+            "1",
+            "--retries",
+            "0",
+            "--no-tests",
+            "fail",
+            "-E",
+            "test(=native_app_server::generation::tests::real_async_worker_binds_actions_validates_output_and_replays_without_dispatch)"
+          ],
+          "summary": [
+            "Summary [   0.569s] 1 test run: 1 passed, 511 skipped"
+          ],
+          "seconds_including_build": 22.675668001174927,
+          "log_sha256": "ce177ac6ec8244c4363d1554196323bc5f2badd91edcc6ec55f374c0de7a7654"
+        }
+      ]
+    },
+    {
+      "evidence_directory": "macos-ndu-retained-8de821",
+      "result_file": "native-ndu-retained-8de821-result.json",
+      "result_sha256": "266bade27c521b60ff7dff9ce4088ff65eeb8b8cc7c58a900a85b522a101d978",
+      "status": "passed",
+      "tested_head": "8de821d639578259e4d084a91ce2d952e55de6ab",
+      "tested_tree": "eb082f61db7e913cf452dbbabc87a73c1c056d0c",
+      "source_clean": true,
+      "guard_hashes": {
+        "codex-rs/Cargo.lock": "6712287d35a907adf67a1119cac4a16606d078d889cf66f0d76d611f3a27d38f",
+        "codex-rs/.config/nextest.toml": "a513a9d55d68f80932a6b2aa2ca45ab544c52bc70928ee8323405fa676cb6f68",
+        "justfile": "cd75da846f68054e60eaa46fb78f7431497cd9dbb8a6187bd0bc8c0a1e84e0a9",
+        "scripts/run-nextest.py": "b939d9c06af3269924e05de14abb1cc7e4c44be32024325a593300b5199dd385"
+      },
+      "steps": [
+        {
+          "name": "fmt",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "fmt",
+            "--base",
+            "c3299902d01315bacc020cb6b99f47e2a871b233"
+          ],
+          "summary": [],
+          "seconds_including_build": 9.587463140487671,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "ndu_library",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-ndu",
+            "--lib",
+            "--test-threads",
+            "1",
+            "--retries",
+            "0",
+            "--no-tests",
+            "fail"
+          ],
+          "summary": [
+            "Summary [   3.172s] 370 tests run: 370 passed, 0 skipped"
+          ],
+          "seconds_including_build": 14.185095071792603,
+          "log_sha256": "57d1295e118dab2b6116e8b9cef27a8ca76b464d6de1cc8f67387746d404e603"
+        },
+        {
+          "name": "ndu_decoder_completion",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-ndu",
+            "--bin",
+            "ndu-modality-portfolio",
+            "--test-threads",
+            "1",
+            "--retries",
+            "0",
+            "--no-tests",
+            "fail",
+            "-E",
+            "test(decoder_completion_join_v1::)"
+          ],
+          "summary": [
+            "Summary [   0.157s] 30 tests run: 30 passed, 19 skipped"
+          ],
+          "seconds_including_build": 3.321805953979492,
+          "log_sha256": "9b061325c76c6030e797f7fb21b64d6c3303a63c9e9f0549d7c8837a137d587b"
+        },
+        {
+          "name": "bellman_learned_strict",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-bellman-operator",
+            "--lib",
+            "--test-threads",
+            "1",
+            "--retries",
+            "0",
+            "--no-tests",
+            "fail",
+            "-E",
+            "test(learned_strict::tests::)"
+          ],
+          "summary": [
+            "Summary [   0.091s] 7 tests run: 7 passed, 210 skipped"
+          ],
+          "seconds_including_build": 13.877243757247925,
+          "log_sha256": "3bc6081916fd4bb32b38ee1b43887c25873b9c65217b351abe5f537cf12c5fea"
+        }
+      ]
+    },
+    {
+      "evidence_directory": "macos-retained-adapter-infer-8de821",
+      "result_file": "native-retained-adapter-infer-8de821-result.json",
+      "result_sha256": "e688a8851c89228dffff6e1aabdd472b7390711640c801940245a4d879da8a28",
+      "status": "passed",
+      "tested_head": "8de821d639578259e4d084a91ce2d952e55de6ab",
+      "tested_tree": "eb082f61db7e913cf452dbbabc87a73c1c056d0c",
+      "source_clean": true,
+      "guard_hashes": {
+        "codex-rs/Cargo.lock": "6712287d35a907adf67a1119cac4a16606d078d889cf66f0d76d611f3a27d38f",
+        "codex-rs/.config/nextest.toml": "a513a9d55d68f80932a6b2aa2ca45ab544c52bc70928ee8323405fa676cb6f68",
+        "justfile": "cd75da846f68054e60eaa46fb78f7431497cd9dbb8a6187bd0bc8c0a1e84e0a9",
+        "scripts/run-nextest.py": "b939d9c06af3269924e05de14abb1cc7e4c44be32024325a593300b5199dd385"
+      },
+      "steps": [
+        {
+          "name": "fmt",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "fmt",
+            "--base",
+            "c3299902d01315bacc020cb6b99f47e2a871b233"
+          ],
+          "summary": [],
+          "seconds_including_build": 5.733827114105225,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "adapter_library",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-codex-adapter",
+            "--lib",
+            "--test-threads",
+            "1",
+            "--retries",
+            "0",
+            "--no-tests",
+            "fail"
+          ],
+          "summary": [
+            "Summary [   0.577s] 71 tests run: 71 passed, 0 skipped"
+          ],
+          "seconds_including_build": 11.940829038619995,
+          "log_sha256": "c543fd117f7da3f8337edd2ad505d08eee98046100d42a67c02d3ae1c32a0b1a"
+        },
+        {
+          "name": "infer_bound_cases",
+          "exit_code": 0,
+          "command": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-infer-core",
+            "--lib",
+            "--test-threads",
+            "1",
+            "--retries",
+            "0",
+            "--no-tests",
+            "fail",
+            "-E",
+            "test(cell_batch::tests::source_input_bound_cases::) or test(=cell_worker::tests::group_digest_frames_id_boundaries_and_cell_identity) or test(=cell_worker::tests::worker_microbatch_limit_matches_immutable_feature_batch)"
+          ],
+          "summary": [
+            "Summary [   0.102s] 10 tests run: 10 passed, 341 skipped"
+          ],
+          "seconds_including_build": 176.0666241645813,
+          "log_sha256": "a271a32a28d91da12e1ae8640bdc7ab9917cb8a14eeadb4d908359680d6a3a5e"
+        }
+      ]
+    }
+  ],
+  "remote_main_modified": false,
+  "remote_branch_deletions": 0,
+  "remaining": [
+    "Linux original public PQ 12, sequence 5, and Agentd complete validation on repaired source.",
+    "Linux Worker complete package and Supervisor five concrete failures remain unresolved on the frozen f71 run.",
+    "The full native round19 is still active on f71; it is not reported as a pass.",
+    "Ordinary branch frontier remains open, v591 natural merge is blocked by the recorded inaccessible object, and hosted required checks are pending.",
+    "No ordinary remote branch is deleted until its source and tested integration are actually retained in main."
+  ],
+  "evidence_archive": {
+    "file": "native-followup-8de821-evidence.tar.gz",
+    "bytes": 110887,
+    "sha256": "ec39f505bb191a480a15a0a409ba7d815ca3479071abcc55aeb834cad73130ee",
+    "members": 25
+  }
+}

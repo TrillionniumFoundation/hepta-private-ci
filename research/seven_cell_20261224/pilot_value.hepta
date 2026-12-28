@@ -1,0 +1,81 @@
+hia-asm.v1 hepta.hia.program.v8 pilot_value
+exports(pilot_value)
+fn pilot_value(count:u64,first:u64,second:u64,horizon:u64,price:u64,future:u64) -> (u64) effects(trap) entry(entry)
+block entry(count:u64,first:u64,second:u64,horizon:u64,price:u64,future:u64)
+  z:u64 = const() {"value":0}
+  limit:u64 = const() {"value":16}
+  maxh:u64 = const() {"value":8}
+  maxc:u64 = const() {"value":64}
+  maxt:u64 = const() {"value":256}
+  maxq:u64 = const() {"value":4096}
+  maxnext:u64 = const() {"value":2624400000000}
+  a:bool = compare.gt(count,z)
+  b:bool = compare.le(count,limit)
+  c:bool = compare.le(horizon,maxh)
+  d:bool = compare.le(price,maxc)
+  e:bool = compare.le(first,maxt)
+  f:bool = compare.le(second,maxq)
+  g:bool = compare.le(future,maxnext)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  abcd:bool = bool.and(ab,cd)
+  efg:bool = bool.and(ef,g)
+  valid:bool = bool.and(abcd,efg)
+  branch valid moments(count,first,second,horizon,price,future) reject()
+block moments(n:u64,s:u64,v:u64,t:u64,cost:u64,cont:u64)
+  mx:u64 = const() {"value":16}
+  base:u64 = const() {"value":1}
+  ns:u64 = int.mul.checked(n,mx)
+  ss:u64 = int.mul.checked(s,s)
+  nv:u64 = int.mul.checked(n,v)
+  sv:u64 = int.mul.checked(s,mx)
+  p:bool = compare.le(s,ns)
+  q:bool = compare.le(v,sv)
+  r:bool = compare.le(ss,nv)
+  pq:bool = bool.and(p,q)
+  good:bool = bool.and(pq,r)
+  branch good power(n,s,v,t,cost,cont,t,base) reject()
+block power(pn:u64,ps:u64,pv:u64,ph:u64,pc:u64,pf:u64,left:u64,scale:u64)
+  nil:u64 = const() {"value":0}
+  done:bool = compare.eq(left,nil)
+  branch done value(pn,ps,pv,ph,pc,pf,scale) iter(pn,ps,pv,ph,pc,pf,left,scale)
+block iter(i1:u64,i2:u64,i3:u64,i4:u64,i5:u64,i6:u64,i7:u64,i8:u64)
+  dec:u64 = const() {"value":1}
+  factor:u64 = const() {"value":15}
+  remain:u64 = int.sub.checked(i7,dec)
+  raised:u64 = int.mul.checked(i8,factor)
+  jump power(i1,i2,i3,i4,i5,i6,remain,raised)
+block value(mass:u64,total:u64,squares:u64,h:u64,fee:u64,child:u64,mul:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  zero:u64 = const() {"value":0}
+  radix:u64 = const() {"value":64}
+  prev:u64 = int.sub.checked(mass,one)
+  tie:u64 = int.div.checked(prev,two)
+  plus:u64 = int.add.checked(total,tie)
+  action:u64 = int.div.checked(plus,mass)
+  squared:u64 = int.mul.checked(action,action)
+  term:u64 = int.mul.checked(squared,mass)
+  linear:u64 = int.mul.checked(action,total)
+  twice:u64 = int.mul.checked(linear,two)
+  quad:u64 = int.add.checked(squares,term)
+  risk:u64 = int.sub.checked(quad,twice)
+  stop:u64 = int.mul.checked(risk,mul)
+  bill:u64 = int.mul.checked(fee,mass)
+  current:u64 = int.mul.checked(bill,mul)
+  acquire:u64 = int.add.checked(child,current)
+  has:bool = compare.gt(h,zero)
+  better:bool = compare.lt(acquire,stop)
+  go:bool = bool.and(has,better)
+  best:u64 = select(go,acquire,stop)
+  flag:u64 = select(go,one,zero)
+  high:u64 = int.mul.checked(best,radix)
+  act:u64 = int.mul.checked(action,two)
+  low:u64 = int.add.checked(act,flag)
+  result:u64 = int.add.checked(high,low)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

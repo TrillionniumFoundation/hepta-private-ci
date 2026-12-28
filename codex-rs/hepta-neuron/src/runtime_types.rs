@@ -160,6 +160,26 @@ pub struct NeuronRuntimeConfigV1 {
 
 impl NeuronRuntimeConfigV1 {
     pub(crate) fn validate_native(&self, native: &SparseConfig) -> Result<(), NeuronRuntimeError> {
+        self.validate_kernel_binding(
+            native.generation,
+            native.model_digest,
+            native.normalization_digest,
+            native
+                .digest()
+                .map_err(JournalError::Mechanism)
+                .map_err(NeuronRuntimeError::from),
+            native.width,
+        )
+    }
+
+    pub(crate) fn validate_kernel_binding(
+        &self,
+        generation: Generation,
+        head_digest: Digest32,
+        normalization_digest: Digest32,
+        config_digest: Result<Digest32, NeuronRuntimeError>,
+        state_width: usize,
+    ) -> Result<(), NeuronRuntimeError> {
         for (field, digest) in [
             ("model manifest", self.model_manifest_digest),
             ("encoder", self.encoder_digest),
@@ -177,11 +197,11 @@ impl NeuronRuntimeConfigV1 {
                 return Err(NeuronRuntimeError::EmptyDigest(field));
             }
         }
-        if self.generation != native.generation
-            || self.head_digest != native.model_digest
-            || self.normalization_digest != native.normalization_digest
-            || self.native_config_digest != native.digest().map_err(JournalError::Mechanism)?
-            || self.state_width != native.width
+        if self.generation != generation
+            || self.head_digest != head_digest
+            || self.normalization_digest != normalization_digest
+            || self.native_config_digest != config_digest?
+            || self.state_width != state_width
             || !(1..=MAX_INPUT_FEATURES).contains(&self.input_feature_dimension)
             || !(1..=MAX_MODULATORS).contains(&self.modulator_dimension)
             || self.resource_envelope.p95_latency_micros == 0
@@ -335,11 +355,29 @@ impl From<io::Error> for WitnessStoreError {
 pub trait AnchorWitnessStore {
     fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError>;
 
+    /// Reject a known inability to append before computing or publishing a tick.
+    /// This read-only check neither reserves a record nor guarantees a later
+    /// CAS. Stores without a known configured limit may keep the default;
+    /// compare-and-swap remains authoritative for all publication failures.
+    fn check_append_capacity(&self) -> Result<(), WitnessStoreError> {
+        Ok(())
+    }
+
     fn compare_and_swap(
         &mut self,
         expected: Option<JournalAnchor>,
         next: JournalAnchor,
     ) -> Result<(), WitnessStoreError>;
+
+    /// Qualification-only original-file observation. Backends without a file
+    /// must refuse; cached state is not a substitute for physical bytes.
+    #[cfg(any(test, feature = "qualification-owned-file-read"))]
+    fn qualification_file_bytes(
+        &mut self,
+        _max_bytes: usize,
+    ) -> Result<Vec<u8>, WitnessStoreError> {
+        Err(WitnessStoreError::Unavailable)
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -404,6 +442,15 @@ pub enum NeuronRuntimeError {
     BootstrapWitnessPresent,
     RecoveryWitnessMismatch,
     PendingReconciliation,
+    NduStaleAfterEffect,
+    Terminal(crate::NeuronTerminalStoreErrorV1),
+    TerminalAfterCommit {
+        anchor: JournalAnchor,
+        error: crate::NeuronTerminalStoreErrorV1,
+    },
+    CommittedResultUnavailable {
+        anchor: JournalAnchor,
+    },
     /// A caller-supplied model callback is not a product inference-control adapter.
     MissingFinalUseAuthorization,
     Binding(crate::NeuronRuntimeBindingErrorV2),
@@ -425,6 +472,12 @@ impl fmt::Display for NeuronRuntimeError {
 }
 
 impl StdError for NeuronRuntimeError {}
+
+impl From<crate::NeuronTerminalStoreErrorV1> for NeuronRuntimeError {
+    fn from(error: crate::NeuronTerminalStoreErrorV1) -> Self {
+        Self::Terminal(error)
+    }
+}
 
 impl From<crate::NeuronRuntimeBindingErrorV2> for NeuronRuntimeError {
     fn from(error: crate::NeuronRuntimeBindingErrorV2) -> Self {
@@ -546,11 +599,26 @@ pub(crate) fn calibrate(
     receipt: &SparseSignalReceipt,
     sequence: u64,
 ) -> Result<(u32, u32, bool), NeuronRuntimeError> {
+    calibrate_kernel_signal(
+        profile,
+        receipt.prediction_error_q24,
+        receipt.active_fraction_ppm,
+        receipt.projection_count,
+        sequence,
+    )
+}
+
+pub(crate) fn calibrate_kernel_signal(
+    profile: &NeuronCalibrationProfileV1,
+    prediction_error_q24: i64,
+    active_fraction_ppm: u32,
+    projection_count: u32,
+    sequence: u64,
+) -> Result<(u32, u32, bool), NeuronRuntimeError> {
     if sequence < profile.valid_from_sequence || sequence > profile.expires_after_sequence {
         return Ok((0, PPM as u32, true));
     }
-    let error =
-        u64::try_from(receipt.prediction_error_q24).map_err(|_| NeuronRuntimeError::Arithmetic)?;
+    let error = u64::try_from(prediction_error_q24).map_err(|_| NeuronRuntimeError::Arithmetic)?;
     let zero_confidence = profile.zero_confidence_error_q24 as u64;
     let in_domain = profile.maximum_in_domain_error_q24 as u64;
     let confidence = PPM
@@ -561,9 +629,9 @@ pub(crate) fn calibrate(
     let ood_ppm = ood as u32;
     let abstain = confidence_ppm < profile.minimum_confidence_ppm
         || ood_ppm > profile.maximum_ood_ppm
-        || receipt.active_fraction_ppm < profile.minimum_active_ppm
-        || receipt.active_fraction_ppm > profile.maximum_active_ppm
-        || receipt.projection_count > profile.maximum_projection_count;
+        || active_fraction_ppm < profile.minimum_active_ppm
+        || active_fraction_ppm > profile.maximum_active_ppm
+        || projection_count > profile.maximum_projection_count;
     Ok((confidence_ppm, ood_ppm, abstain))
 }
 
@@ -601,10 +669,22 @@ pub(crate) fn digest_q24_vector(domain: &[u8], values: &[i64]) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
-fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), NeuronRuntimeError> {
+pub(crate) fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), NeuronRuntimeError> {
     let raw = value.as_str().as_bytes();
     let length = u32::try_from(raw.len()).map_err(|_| NeuronRuntimeError::Arithmetic)?;
     bytes.extend_from_slice(&length.to_be_bytes());
     bytes.extend_from_slice(raw);
     Ok(())
+}
+
+pub(crate) fn body_digest_for_profile(
+    head_digest: Digest32,
+    generation: Generation,
+    input: &NeuronTickInputV1,
+) -> Digest32 {
+    let mut bytes = b"hepta.neuron.body-binding.v1".to_vec();
+    bytes.extend_from_slice(head_digest.as_array());
+    bytes.extend_from_slice(&generation.get().to_be_bytes());
+    bytes.extend_from_slice(&input.body_generation.unwrap_or(/*default*/ 0).to_be_bytes());
+    Digest32::of_bytes(&bytes)
 }

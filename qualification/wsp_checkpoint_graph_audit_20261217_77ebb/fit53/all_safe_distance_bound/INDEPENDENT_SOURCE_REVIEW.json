@@ -1,0 +1,35 @@
+{
+  "schema": "fixed-belief-all-safe-distance-independent-source-review-v1",
+  "status": "no_blocking_defect_in_reviewed_formula_and_source",
+  "reviewer": "neuron_code_audit",
+  "inputs": {
+    "METHOD_ZH.md": {
+      "bytes": 3867,
+      "sha256": "997135e48422ec96f51222a89f1402ae7d5bae507aafbe63817819b69686a064"
+    },
+    "derive_safe_distance.py": {
+      "bytes": 10671,
+      "sha256": "5f0bd43b3566a98eef64ab82fc01654993f1474d45a7dc8b6de0a82be8e5e8a1"
+    },
+    "PROTOCOL_FROZEN.json": {
+      "bytes": 2455,
+      "sha256": "4687b3b7c47dded90780986b1e6585b73f2f3ee5fd7b439575c1608ba05b0c73"
+    }
+  },
+  "reviewed_claims": [
+    "For a nonzero fixed hidden vector, a prescribed scalar-score change has minimum parameter norm squared equal to score_change_squared/hidden_norm_squared; independent Q heads add orthogonally.",
+    "A fixed safe witness is infeasible when a fixed unsafe score is larger. Otherwise clipping only unsafe Q scores is the exact Euclidean projection.",
+    "For an adjustable Q witness, descending pooling followed by the fixed-score lower bound solves the strictly convex one-dimensional objective. The implemented exact stationarity and boundary derivative inequalities have the correct signs.",
+    "The minimum over all safe witnesses is the exact distance to a single group zero-margin weak-inequality union. Taking the maximum of these group distances is a necessary global lower bound, not a constructed simultaneous optimizer.",
+    "The code checks complete group coverage, same cached hidden/mask/fixed scores, recomputed safe intersections, fixed candidate Q/B correspondence and candidate closure feasibility. This is inspection of validation paths, not independent execution of those paths."
+  ],
+  "required_scope_clarification_accepted_by_root": "The candidate distance is directly a feasible upper bound only for the intersection of all zero-margin closures checked by this script. It is not by that check alone an upper bound for the strict first-max-safe exact-coefficient set. Root will record this distinction separately; no new argmax test or runner modification was requested.",
+  "limitations": [
+    "The proof fixes input layer, Belief, cached hidden and actual terminal score words; it interprets continuation dot products as exact real-coefficient forms. It does not certify arbitrary floating dot execution.",
+    "Earlier Actor safety results are separate evidence and do not silently identify the floating Actor feasible set with this real-coefficient closure.",
+    "This review did not read design matrices, candidate weights, group metadata, optimizer results, old test worlds or fresh holdout data.",
+    "No numerical scan, optimizer, Actor, randomness, scientific quality experiment or candidate change occurred in this review."
+  ],
+  "producer_frozen_sources_modified": false,
+  "numerical_result_claim": false
+}

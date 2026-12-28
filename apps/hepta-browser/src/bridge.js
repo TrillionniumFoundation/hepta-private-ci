@@ -141,6 +141,9 @@ export function buildNavigationEffectRequest({
     "page.pageGeneration",
   );
   digest(page.documentDigest, "page.documentDigest");
+  if (page.observationRevision !== undefined) {
+    positiveInteger(page.observationRevision, "page.observationRevision");
+  }
   const typedAction = navigationActionFromIntent(intent);
   return Object.freeze({
     profileId: identity.profileId,
@@ -148,6 +151,9 @@ export function buildNavigationEffectRequest({
     generation: identity.generation,
     operationId: stableId(intent.navigationId, "intent.navigationId"),
     pageGeneration,
+    ...(page.observationRevision === undefined
+      ? {}
+      : { expectedDocumentDigest: page.documentDigest }),
     typedAction,
     destinationOrigin: new URL(typedAction.url).origin,
     finalPayloadDigest: browserActionDigest(typedAction),

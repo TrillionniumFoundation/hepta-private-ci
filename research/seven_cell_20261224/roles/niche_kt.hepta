@@ -1,0 +1,29 @@
+hia-asm.v1 hepta.hia.program.v8 niche_kt
+exports(niche_kt)
+fn niche_kt(word:u64) -> (u64) effects(trap) entry(entry)
+block entry(word:u64)
+  mask:u64 = const() {"value":4294967295}
+  bits:u64 = const() {"value":32}
+  count:u64 = bit.and(word,mask)
+  hits:u64 = int.shr.checked(word,bits)
+  cap:u64 = const() {"value":65535}
+  a:bool = compare.le(count,cap)
+  b:bool = compare.le(hits,count)
+  ok:bool = bool.and(a,b)
+  branch ok compute(count,hits) reject()
+block compute(n:u64,s:u64)
+  unit:u64 = const() {"value":1048576}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  both:u64 = int.add.checked(s,s)
+  top:u64 = int.add.checked(both,one)
+  mid:u64 = int.add.checked(n,one)
+  den:u64 = int.mul.checked(mid,two)
+  num:u64 = int.mul.checked(top,unit)
+  rounded:u64 = int.add.checked(num,mid)
+  answer:u64 = int.div.checked(rounded,den)
+  ret(answer)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

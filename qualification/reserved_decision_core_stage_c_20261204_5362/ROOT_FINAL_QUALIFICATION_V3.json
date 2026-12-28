@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.reserved-decision-core.root-final-qualification.v3",
+  "source_tree": "65af794fa946ac569aba6afea3c052c12d2bb3a8",
+  "source_files": 14,
+  "rust_source_files": 13,
+  "entries": 11798,
+  "ledger_passed": 151,
+  "relation_passed": 8,
+  "existing_ignored_ledger": 1,
+  "final_fix_seconds": 85.76988440705463,
+  "final_fmt_seconds": 0.5909580138977617,
+  "no_tests_after_final_fix_fmt": true,
+  "all_candidate_bytes_and_modes_equal_passing": true,
+  "final_sha256": "ee380d3ea960aee8cefe6b2f3cf214cfd2ffda6db12dfaa4d7abb7b14f7523fb",
+  "tree_manifest_sha256": "1619eafc1e27d9504b0254360b692c962d00a198dd3a36030a1046791e0f9b23",
+  "final_fix_sha256": "c8d29113ab93d2948f9874ed2009e82956598759f3cae58d7c9b49f33d898f03",
+  "final_fmt_sha256": "8b197dd9288ad674c6d91b77ad31c9bfd261095cc72eead56acbfdab307f3cd9",
+  "source": {
+    "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs": {
+      "mode": 420,
+      "sha256": "0be0da55f40ae87bfcb1785b174d70ed1b1fac084ce480ac328d1556935fef5d"
+    },
+    "codex-rs/hepta-learning-ledger/src/checkpoint.rs": {
+      "mode": 420,
+      "sha256": "b75a7b35fc169a1216ce728ac32fb6c12090c8d709abd36732e1c8a1dd7776b1"
+    },
+    "codex-rs/hepta-learning-ledger/src/durable_codec.rs": {
+      "mode": 420,
+      "sha256": "7fb5b4b03b721c2e3abd34e8feec4b22a8159f92ec637d05f6735061e448ef40"
+    },
+    "codex-rs/hepta-learning-ledger/src/error.rs": {
+      "mode": 420,
+      "sha256": "95d60bdf01e2e1fea83f800a02df7655bc05ee3f8cfa6885d81847e0d7338538"
+    },
+    "codex-rs/hepta-learning-ledger/src/input_reservation_tests.rs": {
+      "mode": 420,
+      "sha256": "85298b6ce0944dedd576fe66a6251c3fe1e7d6580d6807be9c28be638a0a5b4d"
+    },
+    "codex-rs/hepta-learning-ledger/src/ledger.rs": {
+      "mode": 420,
+      "sha256": "aefa06dc6c4118bc7bad9459e43d9d7539db3ab90a8f230f0355f1ab65a8c7bb"
+    },
+    "codex-rs/hepta-learning-ledger/src/lib.rs": {
+      "mode": 420,
+      "sha256": "4b45a7840ca597b2d974073c8052e3c8ace583cefdaed34373b83ca3881d7b83"
+    },
+    "codex-rs/hepta-learning-ledger/src/model.rs": {
+      "mode": 420,
+      "sha256": "106a53df75c89922e61c698f8725bc0eb5a4bbbf05e3e7f1e6db351f6c61ca05"
+    },
+    "codex-rs/hepta-learning-ledger/src/production.rs": {
+      "mode": 420,
+      "sha256": "19e956b98d39dde2214b1aaa256e6e5bbfc231cc8831b801dedd4c44c5481d9b"
+    },
+    "codex-rs/hepta-learning-ledger/src/reserved_decision.rs": {
+      "mode": 420,
+      "sha256": "8a2199c043004b38f2c8f92678ac58e1539020a6a1f2919caadfa09cbd02fe9a"
+    },
+    "codex-rs/hepta-learning-ledger/src/reserved_decision_codec.rs": {
+      "mode": 420,
+      "sha256": "cf774b44159697eefe84192edffce3f8bc30541e26da7986e9ec44958c995184"
+    },
+    "codex-rs/hepta-learning-ledger/src/reserved_decision_core.rs": {
+      "mode": 420,
+      "sha256": "b01c181eab45bef78a282ac41b104ac9a264621c51fa2efd806b09d8e1753961"
+    },
+    "codex-rs/hepta-learning-ledger/src/reserved_decision_tests.rs": {
+      "mode": 420,
+      "sha256": "a83268c5a380384ea9a00a1909c3ecc65dc5c47e440a62070488c97961d0c0a8"
+    },
+    "qualification/reserved_decision_core_stage_c_20261204_5362/README.zh-CN.md": {
+      "mode": 420,
+      "sha256": "ddd15732659287d60f1fbd4fd414853c5728e6ff1c6cec5a021639ec374a2ba6"
+    }
+  },
+  "qualification_boundary": "pure core V3 exact reservation ancestry, encoding/revocation and old consumer profile fencing; no production V3 signature, sealed worker completion or training/reward authority",
+  "runtime_jobs": {
+    "initial_continuation": "1a24538a1da-e37d-e1a6",
+    "ledger": "1a2453bd204-e37d-e215",
+    "relation": "1a2453e61e5-e37d-e290",
+    "finish": "1a2454c0e4f-e37d-e451"
+  },
+  "clarification": "The final scoped fix temporarily made the two previously pinned unrelated Clippy changes. The original restore function restored their exact baseline bytes and modes before final formatting and the complete final tree check; no claim of zero temporary change is made.",
+  "root_read_full_final_gate_receipts": true
+}

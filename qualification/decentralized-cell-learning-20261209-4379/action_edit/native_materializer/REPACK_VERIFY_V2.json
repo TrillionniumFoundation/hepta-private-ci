@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.evidence-repack-validation.v1",
+  "initial_decoder_header_rejection": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "767428",
+        "wall_time_seconds": 4.7717e-05,
+        "exit_code": 1,
+        "original_token_count": 904,
+        "output": "Warning: truncated output (original token count: 904)\nTotal output lines: 52\n\nTraceback (most recent call last):\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1967, in gzopen\n    t = cls.taropen(name, mode, fileobj, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1944, in taropen\n    return cls(name, mode, fileobj, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1802, in __init__\n    self.firstmember = self.next()\n                       ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 2815, in next\n    raise e\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 2788, in next\n    tarinfo = self.tarinfo.fromtarfile(self)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1344, in fromtarfile\n    return cls._fromtarfile(tarfile)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1351, in _fromtarfile\n    buf = tarfile.fileobj.read(BLOCKSIZE)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/gzip.py\", line 338, in read\n    return self._buffer.read(size)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py\", line 68, in readinto\n    data = self.read(len(byte_view))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/code\u20264 tokens truncated\u2026dex-primary-runtime/dependencies/python/lib/python3.12/gzip.py\", line 544, in read\n    if not self._read_gzip_header():\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/gzip.py\", line 513, in _read_gzip_header\n    last_mtime = _read_gzip_header(self._fp)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/gzip.py\", line 473, in _read_gzip_header\n    raise BadGzipFile('Not a gzipped file (%r)' % magic)\ngzip.BadGzipFile: Not a gzipped file (b'\\xfd7')\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/workspace/scratch/4379076ac21a/hepta_cellhead_work/qualification/decentralized-cell-learning-20261209-4379/action_edit/native_materializer/scripts/restore_evidence.py\", line 71, in <module>\n    print(json.dumps(restore(arguments.archive, arguments.sha256, arguments.output), sort_keys=True))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4379076ac21a/hepta_cellhead_work/qualification/decentralized-cell-learning-20261209-4379/action_edit/native_materializer/scripts/restore_evidence.py\", line 18, in restore\n    with tarfile.open(archive, \"r:gz\") as source:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1912, in open\n    return func(name, filemode, fileobj, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1971, in gzopen\n    raise ReadError(\"not a gzip file\") from e\ntarfile.ReadError: not a gzip file\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "5e01fb",
+        "wall_time_seconds": 3.859e-05,
+        "exit_code": 1,
+        "original_token_count": 904,
+        "output": "Warning: truncated output (original token count: 904)\nTotal output lines: 52\n\nTraceback (most recent call last):\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1967, in gzopen\n    t = cls.taropen(name, mode, fileobj, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1944, in taropen\n    return cls(name, mode, fileobj, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1802, in __init__\n    self.firstmember = self.next()\n                       ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 2815, in next\n    raise e\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 2788, in next\n    tarinfo = self.tarinfo.fromtarfile(self)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1344, in fromtarfile\n    return cls._fromtarfile(tarfile)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1351, in _fromtarfile\n    buf = tarfile.fileobj.read(BLOCKSIZE)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/gzip.py\", line 338, in read\n    return self._buffer.read(size)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/_compression.py\", line 68, in readinto\n    data = self.read(len(byte_view))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/code\u20264 tokens truncated\u2026dex-primary-runtime/dependencies/python/lib/python3.12/gzip.py\", line 544, in read\n    if not self._read_gzip_header():\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/gzip.py\", line 513, in _read_gzip_header\n    last_mtime = _read_gzip_header(self._fp)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/gzip.py\", line 473, in _read_gzip_header\n    raise BadGzipFile('Not a gzipped file (%r)' % magic)\ngzip.BadGzipFile: Not a gzipped file (b'\\xfd7')\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/workspace/scratch/4379076ac21a/hepta_cellhead_work/qualification/decentralized-cell-learning-20261209-4379/action_edit/native_materializer/scripts/restore_evidence.py\", line 71, in <module>\n    print(json.dumps(restore(arguments.archive, arguments.sha256, arguments.output), sort_keys=True))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4379076ac21a/hepta_cellhead_work/qualification/decentralized-cell-learning-20261209-4379/action_edit/native_materializer/scripts/restore_evidence.py\", line 18, in restore\n    with tarfile.open(archive, \"r:gz\") as source:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1912, in open\n    return func(name, filemode, fileobj, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 1971, in gzopen\n    raise ReadError(\"not a gzip file\") from e\ntarfile.ReadError: not a gzip file\n"
+      }
+    }
+  ],
+  "corrected_decoder_verification": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "6714ab",
+        "wall_time_seconds": 0.098901464,
+        "exit_code": 0,
+        "original_token_count": 78,
+        "output": "{\"archive_sha256\": \"4bdf86c12ae933f20a021b59b43390af150d9e84e117f4ab4e9cffc0064b13f7\", \"files_restored\": 95, \"format\": \"hepta.logical-evidence-tar-xz.v1\", \"logical_bytes\": 9461930, \"output\": \"/workspace/scratch/4379076ac21a/cellhead_materializer_work/native_evidence_repack_verified_v2\", \"stored_members\": 95}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "0d3c21",
+        "wall_time_seconds": 3.7801e-05,
+        "exit_code": 0,
+        "original_token_count": 77,
+        "output": "{\"archive_sha256\": \"a26360d56c3cfa0ac9b05b10f043659e404f9b4fddbef12db5183256b3aeba0f\", \"files_restored\": 109, \"format\": \"hepta.logical-evidence-tar-xz.v1\", \"logical_bytes\": 706731, \"output\": \"/workspace/scratch/4379076ac21a/cellhead_materializer_work/provenance_repack_verified_v2\", \"stored_members\": 109}\n"
+      }
+    }
+  ],
+  "payload_changed": false,
+  "native_experiments_repeated": false
+}

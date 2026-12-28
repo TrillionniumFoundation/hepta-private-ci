@@ -1,0 +1,90 @@
+{
+  "schema": "hcsn.coupled-renewal.manufactured-qualification.v1",
+  "scope": "Two deterministic manufactured affine solutions with nonzero closed-loop weights; no task training, stochastic path feedback, or general nonlinear-boundary qualification.",
+  "grids": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "gauss_order": 24,
+  "independent_rule_order": 48,
+  "interior_cell_fractions": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "cases": [
+    {
+      "name": "positive_flux_feedback",
+      "x0": 0.45,
+      "xr": 0.32,
+      "sigma": 0.65,
+      "delay": 0.37,
+      "horizon": 1.6,
+      "drift": 0.12,
+      "target_speed": 0.17,
+      "speed_limit": 0.35,
+      "b0": 0.1,
+      "boundary_weight": 0.2,
+      "flux_weight": 0.16,
+      "boundary_scale": 0.8
+    },
+    {
+      "name": "negative_flux_feedback",
+      "x0": 0.35,
+      "xr": 0.5,
+      "sigma": 0.5,
+      "delay": 0.29,
+      "horizon": 1.2,
+      "drift": 0.04,
+      "target_speed": -0.08,
+      "speed_limit": 0.3,
+      "b0": -0.05,
+      "boundary_weight": 0.15,
+      "flux_weight": -0.2,
+      "boundary_scale": 0.7
+    }
+  ],
+  "reference": "Cold affine renewal finite sum for J, prescribed affine b, existing independent positive-cohort state density and mass formulas.",
+  "density_queries": "linspace(0,2.4,33) union [-.03,-.001] union xr+[-.01,-.001,0,.001,.01], in the exact terminal boundary frame",
+  "stability_domain": {
+    "maximum_absolute_rate": 4.0,
+    "maximum_absolute_rate_integral": 6.0,
+    "rate_lower": -0.01,
+    "weight_search": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0,
+      64.0,
+      128.0,
+      256.0,
+      512.0,
+      1024.0,
+      2048.0
+    ],
+    "target_block_contraction": 0.75
+  },
+  "acceptance": {
+    "last_error_order_minimum": 1.7,
+    "error_order_channels": [
+      "flux_sup_sample",
+      "boundary_sup_sample",
+      "density_sup_queries"
+    ],
+    "node_equation_residual_absolute": 2e-11,
+    "gauss_rule_difference_absolute": 2e-09,
+    "negative_flux_tolerance": 1e-12
+  },
+  "limits": [
+    "Sampled residual maxima are not certified continuous-interval suprema.",
+    "Gauss-rule and adaptive-quadrature differences are diagnostics, not interval bounds.",
+    "The manufactured true path is affine; feedback weights are nonzero, but this is not an autonomous or general nonaffine trajectory test.",
+    "Theoretical contraction mesh condition is sufficient and is reported even when a coarse grid does not satisfy it.",
+    "No finite-grid VJP or training-time advantage is claimed."
+  ]
+}

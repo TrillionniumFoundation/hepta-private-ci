@@ -1,0 +1,542 @@
+{
+  "schema": "real_dense_preparation_v1",
+  "checks": {
+    "inverse_dense_SPD_reference": true,
+    "real_gauge_numeric_identity": true,
+    "directed_storage_monotone": true,
+    "fixed_synthetic_end_to_end": true,
+    "budget_failure_preserved": true,
+    "source_unchanged": true
+  },
+  "all_passed": true,
+  "details": {
+    "max_inverse_relative_error": 6.660967458065436e-14,
+    "dense": {
+      "trace": [
+        {
+          "iteration": 0,
+          "lambda": 0.015688425315462568,
+          "loss": 0.0379057872863335,
+          "diagnostic_loss_lower": 0.03790578705938042,
+          "diagnostic_loss_upper": 0.037905787513286604,
+          "diagnostic_dual_lower": 0.001316845524449744,
+          "predicted_mixed_energy_upper": 0.0015065846773574187,
+          "predicted_gap": 0.00018973915290767477,
+          "negative_derivative": 2.0164178364415104,
+          "stationarity": 6.129050865362026e-11,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 4,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 16
+        },
+        {
+          "iteration": 1,
+          "lambda": 0.009690554985665317,
+          "loss": 0.05653913112636671,
+          "diagnostic_loss_lower": 0.05653913112596817,
+          "diagnostic_loss_upper": 0.056539131126765244,
+          "diagnostic_dual_lower": 0.0013415586106405152,
+          "predicted_mixed_energy_upper": 0.0014648602640609605,
+          "predicted_gap": 0.00012330165342044528,
+          "negative_derivative": 4.814407384171805,
+          "stationarity": 6.769798649137163e-14,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 4,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 21
+        },
+        {
+          "iteration": 2,
+          "lambda": 0.011048797154341202,
+          "loss": 0.05073030586883294,
+          "diagnostic_loss_lower": 0.05073030585869775,
+          "diagnostic_loss_upper": 0.05073030587896813,
+          "diagnostic_dual_lower": 0.0013463400766645206,
+          "predicted_mixed_energy_upper": 0.0013621203285131905,
+          "predicted_gap": 1.5780251848669918e-05,
+          "negative_derivative": 3.800767613831586,
+          "stationarity": 1.7650646604260882e-12,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 3,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 25
+        },
+        {
+          "iteration": 3,
+          "lambda": 0.013368611234901885,
+          "loss": 0.04331075788809743,
+          "diagnostic_loss_lower": 0.043310757700839225,
+          "diagnostic_loss_upper": 0.043310758075355636,
+          "diagnostic_dual_lower": 0.0013389350245567248,
+          "predicted_mixed_energy_upper": 0.0014283609018068844,
+          "predicted_gap": 8.942587725015963e-05,
+          "negative_derivative": 2.693864537103537,
+          "stationarity": 3.801305482583101e-11,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 3,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 29
+        },
+        {
+          "iteration": 4,
+          "lambda": 0.012208704194621544,
+          "loss": 0.046702109479295456,
+          "diagnostic_loss_lower": 0.04670210947867521,
+          "diagnostic_loss_upper": 0.0467021094799157,
+          "diagnostic_dual_lower": 0.0013447808551171002,
+          "predicted_mixed_energy_upper": 0.0013850438249506285,
+          "predicted_gap": 4.0262969833528266e-05,
+          "negative_derivative": 3.174047870394849,
+          "stationarity": 1.1767572809763333e-13,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 3,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 33
+        },
+        {
+          "iteration": 5,
+          "lambda": 0.011169686934842694,
+          "loss": 0.05027532057133467,
+          "diagnostic_loss_lower": 0.05027532057080231,
+          "diagnostic_loss_upper": 0.05027532057186704,
+          "diagnostic_dual_lower": 0.0013464007716625813,
+          "predicted_mixed_energy_upper": 0.0013524235370287407,
+          "predicted_gap": 6.022765366159397e-06,
+          "negative_derivative": 3.726881121732691,
+          "stationarity": 9.39754944057856e-14,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 3,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 37
+        },
+        {
+          "iteration": 6,
+          "lambda": 0.011243561191182447,
+          "loss": 0.05000163255946001,
+          "diagnostic_loss_lower": 0.05000163254218004,
+          "diagnostic_loss_upper": 0.05000163257673998,
+          "diagnostic_dual_lower": 0.0013464109814767125,
+          "predicted_mixed_energy_upper": 0.0013464472955775702,
+          "predicted_gap": 3.631410085765292e-08,
+          "negative_derivative": 3.6828179841744952,
+          "stationarity": 2.8246687942531425e-12,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 2,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 40
+        },
+        {
+          "iteration": 7,
+          "lambda": 0.011726132692901996,
+          "loss": 0.04829058304781905,
+          "diagnostic_loss_lower": 0.0482905830478178,
+          "diagnostic_loss_upper": 0.0482905830478203,
+          "diagnostic_dual_lower": 0.0013459936988771736,
+          "predicted_mixed_energy_upper": 0.0013660385488859434,
+          "predicted_gap": 2.0044850008769845e-05,
+          "negative_derivative": 3.4138234163319434,
+          "stationarity": 2.2565995497123873e-16,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 3,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 44
+        },
+        {
+          "iteration": 8,
+          "lambda": 0.011484846942042222,
+          "loss": 0.04912988824893226,
+          "diagnostic_loss_lower": 0.049129886537116536,
+          "diagnostic_loss_upper": 0.04912988996074843,
+          "diagnostic_dual_lower": 0.0013463055340123273,
+          "predicted_mixed_energy_upper": 0.0013562986342958126,
+          "predicted_gap": 9.993100283485316e-06,
+          "negative_derivative": 3.5443769416934274,
+          "stationarity": 2.8480266780396197e-10,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 2,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 47
+        },
+        {
+          "iteration": 9,
+          "lambda": 0.011364204066612335,
+          "loss": 0.04956158521196948,
+          "diagnostic_loss_lower": 0.04956158509797143,
+          "diagnostic_loss_upper": 0.049561585325967536,
+          "diagnostic_dual_lower": 0.001346384548944123,
+          "predicted_mixed_energy_upper": 0.0013513667840611223,
+          "predicted_gap": 4.982235116999384e-06,
+          "negative_derivative": 3.6125718363689003,
+          "stationarity": 1.8801773665088376e-11,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 2,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 50
+        },
+        {
+          "iteration": 10,
+          "lambda": 0.01130388262889739,
+          "loss": 0.049780549565415264,
+          "diagnostic_loss_lower": 0.04978054955805797,
+          "diagnostic_loss_upper": 0.04978054957277256,
+          "diagnostic_dual_lower": 0.0013464044012035075,
+          "predicted_mixed_energy_upper": 0.001348885043158914,
+          "predicted_gap": 2.4806419554063847e-06,
+          "negative_derivative": 3.647433325101673,
+          "stationarity": 1.208118076297468e-12,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 2,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 53
+        },
+        {
+          "iteration": 11,
+          "lambda": 0.011273721910039919,
+          "loss": 0.04989082425546341,
+          "diagnostic_loss_lower": 0.04989082425499606,
+          "diagnostic_loss_upper": 0.049890824255930756,
+          "diagnostic_dual_lower": 0.001346409358340597,
+          "predicted_mixed_energy_upper": 0.0013476401753238242,
+          "predicted_gap": 1.2308169832272314e-06,
+          "negative_derivative": 3.6650595963479926,
+          "stationarity": 7.657592419352957e-14,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 2,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 56
+        },
+        {
+          "iteration": 12,
+          "lambda": 0.011258641550611183,
+          "loss": 0.04994616145538247,
+          "diagnostic_loss_lower": 0.04994616145535305,
+          "diagnostic_loss_upper": 0.04994616145541189,
+          "diagnostic_dual_lower": 0.001346410587665593,
+          "predicted_mixed_energy_upper": 0.0013470167365410483,
+          "predicted_gap": 6.06148875455367e-07,
+          "negative_derivative": 3.673922191921818,
+          "stationarity": 4.816058512675648e-15,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 2,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 59
+        },
+        {
+          "iteration": 13,
+          "lambda": 0.011251101370896816,
+          "loss": 0.049973880237024024,
+          "diagnostic_loss_lower": 0.04997388023702212,
+          "diagnostic_loss_upper": 0.049973880237025925,
+          "diagnostic_dual_lower": 0.0013464108891366512,
+          "predicted_mixed_energy_upper": 0.0013467047652376777,
+          "predicted_gap": 2.9387610102652936e-07,
+          "negative_derivative": 3.678365927850656,
+          "stationarity": 3.206746728538656e-16,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 2,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 62
+        },
+        {
+          "iteration": 14,
+          "lambda": 0.011244000456118813,
+          "loss": 0.0500000148808001,
+          "diagnostic_loss_lower": 0.0500000148807987,
+          "diagnostic_loss_upper": 0.050000014880801504,
+          "diagnostic_dual_lower": 0.0013464109818385394,
+          "predicted_mixed_energy_upper": 0.001346411642662037,
+          "predicted_gap": 6.608234974850302e-10,
+          "negative_derivative": 3.6825583938407176,
+          "stationarity": 2.315983748389029e-16,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 2,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 65
+        },
+        {
+          "iteration": 15,
+          "lambda": 0.011247550913507815,
+          "loss": 0.0499869451976359,
+          "diagnostic_loss_lower": 0.0499869372147047,
+          "diagnostic_loss_upper": 0.049986953180576305,
+          "diagnostic_dual_lower": 0.0013464109586850776,
+          "predicted_mixed_energy_upper": 0.0013465577932393353,
+          "predicted_gap": 1.468345542576452e-07,
+          "negative_derivative": 3.6804613564706057,
+          "stationarity": 1.2405367595490877e-09,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 1,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 67
+        },
+        {
+          "iteration": 16,
+          "lambda": 0.011245775684813313,
+          "loss": 0.049993478768350405,
+          "diagnostic_loss_lower": 0.04999347677343631,
+          "diagnostic_loss_upper": 0.049993480763265076,
+          "diagnostic_dual_lower": 0.0013464109760628318,
+          "predicted_mixed_energy_upper": 0.001346484312371152,
+          "predicted_gap": 7.333630832012487e-08,
+          "negative_derivative": 3.68150961436843,
+          "stationarity": 3.0996508298930544e-10,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 1,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 69
+        },
+        {
+          "iteration": 17,
+          "lambda": 0.011244888070466063,
+          "loss": 0.04999674650691374,
+          "diagnostic_loss_lower": 0.0499967460079454,
+          "diagnostic_loss_upper": 0.049996747005882115,
+          "diagnostic_dual_lower": 0.0013464109804011478,
+          "predicted_mixed_energy_upper": 0.0013464475655667408,
+          "predicted_gap": 3.658516559298074e-08,
+          "negative_derivative": 3.6820339388981047,
+          "stationarity": 7.752395729488295e-11,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 1,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 71
+        },
+        {
+          "iteration": 18,
+          "lambda": 0.01124444426329244,
+          "loss": 0.04999838061441943,
+          "diagnostic_loss_lower": 0.04999838048964741,
+          "diagnostic_loss_upper": 0.04999838073919145,
+          "diagnostic_dual_lower": 0.0013464109814824846,
+          "predicted_mixed_energy_upper": 0.0013464291905733862,
+          "predicted_gap": 1.8209090901560518e-08,
+          "negative_derivative": 3.6822961500640394,
+          "stationarity": 1.9385057141330086e-11,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 1,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 73
+        },
+        {
+          "iteration": 19,
+          "lambda": 0.011244222359705626,
+          "loss": 0.049999197727747566,
+          "diagnostic_loss_lower": 0.04999919769655074,
+          "diagnostic_loss_upper": 0.04999919775894439,
+          "diagnostic_dual_lower": 0.0013464109817511755,
+          "predicted_mixed_energy_upper": 0.001346420002678775,
+          "predicted_gap": 9.020927599530382e-09,
+          "negative_derivative": 3.6824272678755614,
+          "stationarity": 4.84678983549081e-12,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 1,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 75
+        },
+        {
+          "iteration": 20,
+          "lambda": 0.011244111407912219,
+          "loss": 0.049999606299307844,
+          "diagnostic_loss_lower": 0.049999606291508195,
+          "diagnostic_loss_upper": 0.049999606307107494,
+          "diagnostic_dual_lower": 0.001346410981817524,
+          "predicted_mixed_energy_upper": 0.001346415408631968,
+          "predicted_gap": 4.426814444093846e-09,
+          "negative_derivative": 3.6824928298388686,
+          "stationarity": 1.211758327676346e-12,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 1,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 77
+        },
+        {
+          "iteration": 21,
+          "lambda": 0.011244055932015516,
+          "loss": 0.04999981058881233,
+          "diagnostic_loss_lower": 0.04999981058686241,
+          "diagnostic_loss_upper": 0.04999981059076225,
+          "diagnostic_dual_lower": 0.0013464109818336983,
+          "predicted_mixed_energy_upper": 0.0013464131115836866,
+          "predicted_gap": 2.1297499883457527e-09,
+          "negative_derivative": 3.6825256115849605,
+          "stationarity": 3.0293067428928503e-13,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 1,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 79
+        },
+        {
+          "iteration": 22,
+          "lambda": 0.0112440044968844,
+          "loss": 0.05000000000073505,
+          "diagnostic_loss_lower": 0.04999999999905875,
+          "diagnostic_loss_upper": 0.050000000002411345,
+          "diagnostic_dual_lower": 0.0013464109818385696,
+          "predicted_mixed_energy_upper": 0.0013464113147549658,
+          "predicted_gap": 3.329163962735582e-10,
+          "negative_derivative": 3.682556006047185,
+          "stationarity": 2.604412801361478e-13,
+          "prox": {
+            "status": "residual_budget_met",
+            "steps": 1,
+            "gradient_fallbacks": 0
+          },
+          "evaluations_so_far": 81
+        }
+      ],
+      "status": "ambiguous_boundary",
+      "budget_stopped": false,
+      "high_endpoint_status": {
+        "status": "residual_budget_met",
+        "steps": 6,
+        "gradient_fallbacks": 0
+      }
+    },
+    "assessment": {
+      "name": "synthetic_dense",
+      "domain": "dense",
+      "energy": 0.0013464113494657264,
+      "floating_domain_lower": 0.001346410981837905,
+      "floating_full_dense_lower": 0.001346410981837905,
+      "floating_gap": 3.676278214140294e-10,
+      "floating_relative_gap": 2.730427232063284e-07,
+      "stationarity": 3.1268479451507236e-08,
+      "representation_energy_error": 0.0,
+      "f64_loss": 0.04999996730465382,
+      "f64_path": 0.9512294556014899,
+      "f32_loss": 0.04999996730465382,
+      "f32_path": 0.9512294556014899,
+      "f64_per_step_loss": [
+        0.029948508246368858,
+        0.020051459058284964
+      ],
+      "f32_per_step_loss": [
+        0.029948508246368858,
+        0.020051459058284964
+      ],
+      "f64_top1": [
+        0,
+        3
+      ],
+      "f32_top1": [
+        0,
+        3
+      ],
+      "max_row_sum": 1.996755599975586e-06,
+      "max_oscillation": 6.116218537092209,
+      "checks": {
+        "finite": true,
+        "strict_f64_loss": true,
+        "strict_f64_path": true,
+        "strict_f32_path": true,
+        "stationarity": true,
+        "relative_gap": true,
+        "representation_energy": true
+      },
+      "all_checks": true,
+      "strict_real_arithmetic_proof": false
+    },
+    "mixing": {
+      "mixing": 4.000293978386614e-07,
+      "reserved_loss_margin": 1e-08,
+      "point_loss": 0.05000000000073505,
+      "point_penalty": 6.618687829962568e-26
+    },
+    "storage": {
+      "step_count": 1,
+      "scalar_only": false,
+      "maximum_delta_from_ideal": 1.62498099654825e-06,
+      "roundtrip_bitwise": true,
+      "searches": 0
+    },
+    "evaluation_budget": {
+      "complete_evaluations": 85,
+      "complete_evaluation_limit": 512,
+      "reserved_final_evaluations": 24,
+      "phase_evaluations": {
+        "synthetic": 1,
+        "synthetic_scalar": 1,
+        "synthetic_gauge": 1,
+        "dense_slater": 1,
+        "dense_prox": 24,
+        "dense_trial": 53,
+        "synthetic_finish_before": 1,
+        "synthetic_finish_slater": 1,
+        "synthetic_dense_independent_f64": 1,
+        "synthetic_dense_independent_f32": 1
+      },
+      "inverse_products": 77,
+      "trial_proposals": 53,
+      "cooperative_seconds": 30,
+      "elapsed_seconds": 0.03369839093647897
+    }
+  },
+  "manifest_sha256": "d3b63e87e9680f6377d88880dfc4774fcf84038c255b7c7b6e267aae9bc15754",
+  "source_before": {
+    "dense_core.py": "77a46753cc9e2696974b7411767a38b76603912f536e09cd808cc932aaf6666a",
+    "independent_check.py": "bfbc4348029d4788f2fb1d5fea1e4bbff953956269896d6b65bbd89f42a1652f",
+    "run_cached.py": "d2fcf323150f7622d55427678c6978556edc2a4c323012ea1dbeb0b7ba9ec919",
+    "prepare_checks.py": "1d05f4ee8a0a0a38baa3dc89d2b85a74088ad5f3c7be695ceb4b1bf6277e57e9",
+    "PROTOCOL.json": "235938fd81757afff16f870592d85c7414e0d4583a4a21b33b6ee2ce35fe3320",
+    "PROOF_AND_SCOPE_ZH.md": "fe29d917e7c8a65b6c7a9901ecedfedbb77fe0808f7741acd840abb2d62f95bd"
+  },
+  "source_after": {
+    "dense_core.py": "77a46753cc9e2696974b7411767a38b76603912f536e09cd808cc932aaf6666a",
+    "independent_check.py": "bfbc4348029d4788f2fb1d5fea1e4bbff953956269896d6b65bbd89f42a1652f",
+    "run_cached.py": "d2fcf323150f7622d55427678c6978556edc2a4c323012ea1dbeb0b7ba9ec919",
+    "prepare_checks.py": "1d05f4ee8a0a0a38baa3dc89d2b85a74088ad5f3c7be695ceb4b1bf6277e57e9",
+    "PROTOCOL.json": "235938fd81757afff16f870592d85c7414e0d4583a4a21b33b6ee2ce35fe3320",
+    "PROOF_AND_SCOPE_ZH.md": "fe29d917e7c8a65b6c7a9901ecedfedbb77fe0808f7741acd840abb2d62f95bd"
+  },
+  "real_teacher_arrays_read": 0,
+  "new_model_calls": 0,
+  "real_dense_fits": 0,
+  "new_corpus_reads": 0,
+  "IID_arrays_read": 0,
+  "wall_seconds": 0.0339817819185555,
+  "cpu_seconds": 0.031816937
+}

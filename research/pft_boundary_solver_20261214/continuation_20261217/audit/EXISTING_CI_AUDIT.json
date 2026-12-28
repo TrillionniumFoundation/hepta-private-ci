@@ -1,0 +1,774 @@
+{
+  "schema": "hepta.pft.existing-ci-read-only-audit.v1",
+  "observed_utc": "2026-12-18 03:13:55 UTC",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "refs": {
+    "main": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+    "native_moment": "5390d01b0c923d4013cc1472cc56680242a974d5",
+    "psd_sum_baseline": "149e8ca264a664e76b8cd2aa5092b647c8b4162a",
+    "inspected_head": "1281d9118461148abe706cbf0c5e9a00ff6c0532"
+  },
+  "inspected_sources": [
+    {
+      "path": ".github/workflows/README.md",
+      "blob_sha": "fc12b78ae36d6b14baecf4b188490f85f3c59bdc",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0a64e0eb92c16b5f19d4de2586ba87d9f91e64c3/.github/workflows/README.md"
+    },
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "blob_sha": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0a64e0eb92c16b5f19d4de2586ba87d9f91e64c3/.github/workflows/blocking-ci.yml"
+    },
+    {
+      "path": ".github/workflows/rust-ci.yml",
+      "blob_sha": "21f1393d5e1ab6b22d64977edf580c6018dac6db",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0a64e0eb92c16b5f19d4de2586ba87d9f91e64c3/.github/workflows/rust-ci.yml"
+    },
+    {
+      "path": ".github/workflows/rust-ci-full.yml",
+      "blob_sha": "eba0ce1e7f04c98d11fc9057805c16349608f505",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0a64e0eb92c16b5f19d4de2586ba87d9f91e64c3/.github/workflows/rust-ci-full.yml"
+    },
+    {
+      "path": ".github/workflows/hepta-converged-learning.yml",
+      "blob_sha": "612b8821d7ff64fb547017845dbed540f838f868",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0a64e0eb92c16b5f19d4de2586ba87d9f91e64c3/.github/workflows/hepta-converged-learning.yml"
+    },
+    {
+      "path": ".github/workflows/hepta-contract-gate.yml",
+      "blob_sha": "fbb94dec6ee59cb9172b6c379f6bb19576f75096",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0a64e0eb92c16b5f19d4de2586ba87d9f91e64c3/.github/workflows/hepta-contract-gate.yml"
+    },
+    {
+      "path": ".github/workflows/hepta-organ-implementation.yml",
+      "blob_sha": "8c9850af7a5816a1895dcaaa6ebfe848071569a6",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1281d9118461148abe706cbf0c5e9a00ff6c0532/.github/workflows/hepta-organ-implementation.yml"
+    },
+    {
+      "path": "scripts/hepta_ci_scope.py",
+      "blob_sha": "a9d5b56f960b142e31a0a3b7c5eb58721b9f8c9e",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1281d9118461148abe706cbf0c5e9a00ff6c0532/scripts/hepta_ci_scope.py"
+    },
+    {
+      "path": "scripts/hepta_ci_dependencies.py",
+      "blob_sha": "8ebc74760c48015fe00978a2d642c40c7b5d2284",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1281d9118461148abe706cbf0c5e9a00ff6c0532/scripts/hepta_ci_dependencies.py"
+    },
+    {
+      "path": "scripts/hepta_ci_candidate.py",
+      "blob_sha": "5149fc59370a12d18a367a9c7cefd15fb738fc00",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1281d9118461148abe706cbf0c5e9a00ff6c0532/scripts/hepta_ci_candidate.py"
+    }
+  ],
+  "workflow_directory_comparison": {
+    "entries_each": 76,
+    "changed_path_or_blob_entries": [],
+    "scope": "All 76 directory entries matched at main and research head; selected relevant workflow bodies were then read."
+  },
+  "manual_choice": {
+    "file": ".github/workflows/hepta-converged-learning.yml",
+    "workflow_id": 350772162,
+    "observed_state": "active",
+    "command": "gh workflow run hepta-converged-learning.yml --repo TrillionniumFoundation/hepta-private-ci --ref research/pft-psd-moment-sum-20261214-2b6f",
+    "execution_performed_by_this_audit": false,
+    "selection": "workflow_dispatch chooses source-head only; SOURCE_SHA=github.sha; absent BASE_SHA becomes SOURCE_SHA^; candidate_plan returns native_execution_required = lane == 'source-head' or not identical. A final research/documentation-only commit does not skip component regressions.",
+    "component_test": "just test --locked -p codex-hepta-learning-ledger -p codex-hepta-learning-artifacts -p codex-hepta-intelligence-eval -p codex-hepta-neuron -p codex-hepta-ndu",
+    "additional_gates": [
+      "selected formatting",
+      "durable_learning_roundtrip integration test",
+      "selected strict clippy",
+      "unchanged checkout"
+    ],
+    "only_selective_step": "measure_ledger may be false for a research-only final commit; that controls the optional long-horizon measurement, not component tests.",
+    "source_binding": "Record the dispatched run's actual head_sha and require equality to the chosen final formatted source; branch name alone is not a test receipt.",
+    "remaining_qualification": "This existing workflow does not run the new five activation fixture inputs. Native fixture qualification remains separate."
+  },
+  "pr_choice": {
+    "automatic_trigger": "blocking-ci pull_request:{} plus architecture convergence; no draft exclusion or workflow-level paths in blocking-ci",
+    "research_push_trigger": "blocking-ci only pushes to main; research-only push is not an automatic trigger",
+    "scope_fallback": "research/* is unknown to hepta_ci_scope.py, selecting full_repo/native. hepta_ci_dependencies.py calls these unowned inputs and uses the whole workspace. A draft PR to the historical native-moment branch would have a smaller review diff but still trigger broad CI.",
+    "existing_pull_requests_for_research_head": [],
+    "base_ref": "research/pft-native-moment-solve-20261214-27970",
+    "base_observed_sha": "5390d01b0c923d4013cc1472cc56680242a974d5",
+    "mutation_performed": false
+  },
+  "rejected_manual_alternative": {
+    "file": ".github/workflows/hepta-organ-implementation.yml",
+    "reason": "Although workflow_dispatch is declared, SOURCE_SHA and BASE_SHA use only pull_request event fields. The first binding test compares HEAD with an empty SOURCE_SHA on a normal dispatch; no manual fallback exists. Do not choose it without separately reviewed workflow repair.",
+    "inference_from_code": true,
+    "execution_observed": false
+  },
+  "availability": {
+    "workflow_state_is_not_test_success": true,
+    "latest_repository_runs_observation": "At 2026-12-18T03:12:33Z another branch produced queued/pending pull_request runs; some runs created at 03:00:27Z remained queued/pending at observation. This establishes event admission, not runner availability or completion.",
+    "example_run_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50215358885"
+  },
+  "review_ranges": [
+    {
+      "base": "5390d01b0c923d4013cc1472cc56680242a974d5",
+      "head": "149e8ca264a664e76b8cd2aa5092b647c8b4162a",
+      "ahead": 2,
+      "behind": 0,
+      "file_count": 25,
+      "native_file_count": 6,
+      "files": [
+        {
+          "filename": "codex-rs/hepta-neuron/examples/head_sdd_compile.rs",
+          "status": "modified",
+          "additions": 217,
+          "deletions": 39,
+          "changes": 256,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/examples/head_sdd_compile/tests.rs",
+          "status": "added",
+          "additions": 150,
+          "deletions": 0,
+          "changes": 150,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_psd_moment_sum.rs",
+          "status": "added",
+          "additions": 164,
+          "deletions": 0,
+          "changes": 164,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_psd_moment_sum_tests.rs",
+          "status": "added",
+          "additions": 446,
+          "deletions": 0,
+          "changes": 446,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_ridge.rs",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 1,
+          "changes": 24,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/lib.rs",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/psd_sum_replay/README.zh-CN.md",
+          "status": "added",
+          "additions": 35,
+          "deletions": 0,
+          "changes": 35,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/psd_sum_replay/request.json",
+          "status": "added",
+          "additions": 187,
+          "deletions": 0,
+          "changes": 187,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py",
+          "status": "added",
+          "additions": 118,
+          "deletions": 0,
+          "changes": 118,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/README.zh-CN.md",
+          "status": "added",
+          "additions": 90,
+          "deletions": 0,
+          "changes": 90,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/build_projection.json",
+          "status": "added",
+          "additions": 821,
+          "deletions": 0,
+          "changes": 821,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/evidence/clippy.log",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/evidence/nextest.log",
+          "status": "added",
+          "additions": 354,
+          "deletions": 0,
+          "changes": 354,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/evidence/nextest.xml",
+          "status": "added",
+          "additions": 361,
+          "deletions": 0,
+          "changes": 361,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_DELIVERY_MANIFEST.json",
+          "status": "added",
+          "additions": 72,
+          "deletions": 0,
+          "changes": 72,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_ENVIRONMENT_NOTES.json",
+          "status": "added",
+          "additions": 49,
+          "deletions": 0,
+          "changes": 49,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_FRACTION_VERIFIED.json",
+          "status": "added",
+          "additions": 147,
+          "deletions": 0,
+          "changes": 147,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_NATIVE_PLAN.json",
+          "status": "added",
+          "additions": 121,
+          "deletions": 0,
+          "changes": 121,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_REMOTE_FINAL_RECEIPT.json",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0,
+          "changes": 42,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_REMOTE_FINAL_TEST.log",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_REMOTE_REPORT.json",
+          "status": "added",
+          "additions": 427,
+          "deletions": 0,
+          "changes": 427,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/head-psd-example-entry.patch",
+          "status": "added",
+          "additions": 848,
+          "deletions": 0,
+          "changes": 848,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/source_manifest.json",
+          "status": "added",
+          "additions": 36,
+          "deletions": 0,
+          "changes": 36,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/test_execution.json",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/tool_versions.json",
+          "status": "added",
+          "additions": 49,
+          "deletions": 0,
+          "changes": 49,
+          "previous_filename": null
+        }
+      ]
+    },
+    {
+      "base": "5390d01b0c923d4013cc1472cc56680242a974d5",
+      "head": "1281d9118461148abe706cbf0c5e9a00ff6c0532",
+      "ahead": 6,
+      "behind": 0,
+      "file_count": 36,
+      "native_file_count": 11,
+      "files": [
+        {
+          "filename": "codex-rs/hepta-neuron/examples/head_sdd_compile.rs",
+          "status": "modified",
+          "additions": 267,
+          "deletions": 39,
+          "changes": 306,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/examples/head_sdd_compile/tests.rs",
+          "status": "added",
+          "additions": 150,
+          "deletions": 0,
+          "changes": 150,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_exact_psd_math.rs",
+          "status": "added",
+          "additions": 200,
+          "deletions": 0,
+          "changes": 200,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_exact_psd_math_tests.rs",
+          "status": "added",
+          "additions": 116,
+          "deletions": 0,
+          "changes": 116,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_exact_psd_moments.rs",
+          "status": "added",
+          "additions": 177,
+          "deletions": 0,
+          "changes": 177,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_exact_psd_moments_tests.rs",
+          "status": "added",
+          "additions": 130,
+          "deletions": 0,
+          "changes": 130,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_exact_psd_primes.rs",
+          "status": "added",
+          "additions": 47,
+          "deletions": 0,
+          "changes": 47,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_psd_moment_sum.rs",
+          "status": "added",
+          "additions": 174,
+          "deletions": 0,
+          "changes": 174,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_psd_moment_sum_tests.rs",
+          "status": "added",
+          "additions": 446,
+          "deletions": 0,
+          "changes": 446,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_ridge.rs",
+          "status": "modified",
+          "additions": 44,
+          "deletions": 1,
+          "changes": 45,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/lib.rs",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 0,
+          "changes": 14,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/continuation_20261217/audit/repository_heads.json",
+          "status": "added",
+          "additions": 451,
+          "deletions": 0,
+          "changes": 451,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/continuation_20261217/automatic_congruence/automatic_congruence.py",
+          "status": "added",
+          "additions": 239,
+          "deletions": 0,
+          "changes": 239,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/continuation_20261217/automatic_congruence/build_native_fixtures.py",
+          "status": "added",
+          "additions": 248,
+          "deletions": 0,
+          "changes": 248,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/continuation_20261217/automatic_congruence/run_native_fixtures.py",
+          "status": "added",
+          "additions": 124,
+          "deletions": 0,
+          "changes": 124,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/continuation_20261217/automatic_congruence/test_automatic_congruence.py",
+          "status": "added",
+          "additions": 123,
+          "deletions": 0,
+          "changes": 123,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/continuation_20261217/recovery/build_native_fixtures_before_environment_disconnect.py",
+          "status": "added",
+          "additions": 223,
+          "deletions": 0,
+          "changes": 223,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/psd_sum_replay/README.zh-CN.md",
+          "status": "added",
+          "additions": 35,
+          "deletions": 0,
+          "changes": 35,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/psd_sum_replay/request.json",
+          "status": "added",
+          "additions": 187,
+          "deletions": 0,
+          "changes": 187,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py",
+          "status": "added",
+          "additions": 118,
+          "deletions": 0,
+          "changes": 118,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/README.zh-CN.md",
+          "status": "added",
+          "additions": 90,
+          "deletions": 0,
+          "changes": 90,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/build_projection.json",
+          "status": "added",
+          "additions": 821,
+          "deletions": 0,
+          "changes": 821,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/evidence/clippy.log",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/evidence/nextest.log",
+          "status": "added",
+          "additions": 354,
+          "deletions": 0,
+          "changes": 354,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/evidence/nextest.xml",
+          "status": "added",
+          "additions": 361,
+          "deletions": 0,
+          "changes": 361,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_DELIVERY_MANIFEST.json",
+          "status": "added",
+          "additions": 72,
+          "deletions": 0,
+          "changes": 72,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_ENVIRONMENT_NOTES.json",
+          "status": "added",
+          "additions": 49,
+          "deletions": 0,
+          "changes": 49,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_FRACTION_VERIFIED.json",
+          "status": "added",
+          "additions": 147,
+          "deletions": 0,
+          "changes": 147,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_NATIVE_PLAN.json",
+          "status": "added",
+          "additions": 121,
+          "deletions": 0,
+          "changes": 121,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_REMOTE_FINAL_RECEIPT.json",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0,
+          "changes": 42,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_REMOTE_FINAL_TEST.log",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/EXAMPLE_REMOTE_REPORT.json",
+          "status": "added",
+          "additions": 427,
+          "deletions": 0,
+          "changes": 427,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/example/head-psd-example-entry.patch",
+          "status": "added",
+          "additions": 848,
+          "deletions": 0,
+          "changes": 848,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/source_manifest.json",
+          "status": "added",
+          "additions": 36,
+          "deletions": 0,
+          "changes": 36,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/test_execution.json",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_psd_moment_sum_20261214/tool_versions.json",
+          "status": "added",
+          "additions": 49,
+          "deletions": 0,
+          "changes": 49,
+          "previous_filename": null
+        }
+      ]
+    },
+    {
+      "base": "149e8ca264a664e76b8cd2aa5092b647c8b4162a",
+      "head": "1281d9118461148abe706cbf0c5e9a00ff6c0532",
+      "ahead": 4,
+      "behind": 0,
+      "file_count": 15,
+      "native_file_count": 9,
+      "files": [
+        {
+          "filename": "codex-rs/hepta-neuron/examples/head_sdd_compile.rs",
+          "status": "modified",
+          "additions": 55,
+          "deletions": 5,
+          "changes": 60,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_exact_psd_math.rs",
+          "status": "added",
+          "additions": 200,
+          "deletions": 0,
+          "changes": 200,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_exact_psd_math_tests.rs",
+          "status": "added",
+          "additions": 116,
+          "deletions": 0,
+          "changes": 116,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_exact_psd_moments.rs",
+          "status": "added",
+          "additions": 177,
+          "deletions": 0,
+          "changes": 177,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_exact_psd_moments_tests.rs",
+          "status": "added",
+          "additions": 130,
+          "deletions": 0,
+          "changes": 130,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_exact_psd_primes.rs",
+          "status": "added",
+          "additions": 47,
+          "deletions": 0,
+          "changes": 47,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_psd_moment_sum.rs",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 0,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/head_ridge.rs",
+          "status": "modified",
+          "additions": 22,
+          "deletions": 1,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-neuron/src/lib.rs",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/continuation_20261217/audit/repository_heads.json",
+          "status": "added",
+          "additions": 451,
+          "deletions": 0,
+          "changes": 451,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/continuation_20261217/automatic_congruence/automatic_congruence.py",
+          "status": "added",
+          "additions": 239,
+          "deletions": 0,
+          "changes": 239,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/continuation_20261217/automatic_congruence/build_native_fixtures.py",
+          "status": "added",
+          "additions": 248,
+          "deletions": 0,
+          "changes": 248,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/continuation_20261217/automatic_congruence/run_native_fixtures.py",
+          "status": "added",
+          "additions": 124,
+          "deletions": 0,
+          "changes": 124,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/continuation_20261217/automatic_congruence/test_automatic_congruence.py",
+          "status": "added",
+          "additions": 123,
+          "deletions": 0,
+          "changes": 123,
+          "previous_filename": null
+        },
+        {
+          "filename": "research/pft_boundary_solver_20261214/continuation_20261217/recovery/build_native_fixtures_before_environment_disconnect.py",
+          "status": "added",
+          "additions": 223,
+          "deletions": 0,
+          "changes": 223,
+          "previous_filename": null
+        }
+      ]
+    }
+  ],
+  "raw_local_receipt_recovery": {
+    "SOURCE_FREEZE": {
+      "original_sha256_reported_before_disconnect": "376f5220c3cff128349defbe41c26cf197ac9dbc0059367b256c87dc8380b1b4",
+      "original_bytes_available": false
+    },
+    "PYTHON_TEST_RUN": {
+      "original_bytes_available": false
+    },
+    "reason": "Local executor disconnected; no exact bytes retained under checked session store keys. Audit does not reconstruct original JSON from summaries or label a reconstruction as an original receipt.",
+    "after_executor_reconnected": {
+      "checked_direct_paths": true,
+      "checked_recursive_filename_search": true,
+      "original_files_found": false
+    }
+  },
+  "fresh_python_reexecution": {
+    "not_an_original_receipt": true,
+    "git_blob_sha": "adcd8e35af26d6a966791d381d9171ab09386fe3",
+    "file_sha256": "1e80541ad5477d970f1bf8e20a20a1fb992cacb164b5c8580fb0f05c8ac90ccd",
+    "source_sha256": {
+      "automatic_congruence.py": "79ef211d5c153235cb2590e8591078690a5a8895eb92c06296bc9d763c394af9",
+      "test_automatic_congruence.py": "29756ba0fb47406712c317ddac09906175b28dd7067382e677d6eab501fb014f"
+    },
+    "exit_code": 0,
+    "test_count": 11,
+    "exhaustive_small_symmetric_3x3_matrices": 15625,
+    "expected_repository_path": "research/pft_boundary_solver_20261214/continuation_20261217/evidence/PYTHON_REEXECUTION_20261218.json"
+  }
+}

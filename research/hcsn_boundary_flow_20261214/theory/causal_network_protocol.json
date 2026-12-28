@@ -1,0 +1,91 @@
+{
+  "schema": "hepta-hcsn-causal-augmented-network-protocol-v1",
+  "model_identity": "New four-state (x,h,z,w) network. Replace the original normalized-boundary coupling by a causal decoded-margin estimate; retain the frozen financial field, additive confinement and coordinate transport. No noise or active saturation in the connected prototype.",
+  "dependency_sha256": {
+    "confinement.py": "611ec6ee3006b4909648e70a3181f2c776b596504a5f223b844f82e76d47df3a",
+    "reference/liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "parameters": ["coupling_gain", "eta", "boundary_amplitude", "receiver_ratio"],
+  "parameter_box": {
+    "coupling_abs_max": 0.5,
+    "eta": [0.3, 1.2],
+    "boundary_amplitude": [0.0003, 0.00049],
+    "receiver_ratio": [0.5, 3.0]
+  },
+  "receiver_alpha": "eta * receiver_ratio",
+  "message_inverse": {
+    "method": "fixed safeguarded Newton iterations in tanh(z), using the same frozen boundary table and known sender amplitude",
+    "iterations": 6,
+    "received_signal": "only normalized boundary b/.001; calibration is shared known theta",
+    "implicit_derivative": "g_inverse(g(z;theta);theta)=z in the clean calibrated model; differentiate both sender and calibration",
+    "z_range": [-2.0, 0.6]
+  },
+  "initial_cell_states": [
+    [-0.9, 0.05, -0.4, 0.5],
+    [0.25, 1.5, -1.6, -1.8],
+    [-0.05, 0.15, 0.4, -0.1],
+    [0.15, 0.1, -1.2, 0.5]
+  ],
+  "cases": [
+    {
+      "name": "two_layer",
+      "graph": [[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.65, 0.35, 0.0, 0.0], [-0.4, 0.6, 0.0, 0.0]],
+      "theta": [0.4, 0.7, 0.0004, 2.0]
+    },
+    {
+      "name": "recurrent_cycle",
+      "graph": [[0.0, 0.0, 0.0, 0.8], [1.0, 0.0, 0.0, 0.0], [0.0, -0.6, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]],
+      "theta": [0.35, 0.7, 0.0004, 2.5]
+    }
+  ],
+  "duration": 20.0,
+  "step": 0.0078125,
+  "refinement_factor": 2,
+  "held_drive_schedule": [
+    {"start": 0.0, "end": 2.0, "value": [0.03, -0.02, 0.01, -0.04]},
+    {"start": 2.0, "end": 6.0, "value": [-0.03, 0.04, 0.0, 0.02]},
+    {"start": 6.0, "end": 12.0, "value": [0.0, 0.0, 0.0, 0.0]},
+    {"start": 12.0, "end": 20.0, "value": [0.02, 0.01, -0.03, 0.04]}
+  ],
+  "independent_reference": {
+    "method": "DOP853",
+    "relative_tolerance": 2e-11,
+    "absolute_tolerance": 2e-13,
+    "max_step": 0.03125,
+    "rhs": "independently assembled frozen-field formula using the exact calibrated clean-wire identity, without calling the prototype rhs or inverse"
+  },
+  "domain_checks": {
+    "coordinates": ["x", "h", "z", "w"],
+    "lower": [-1.0, 0.0, -2.0, -2.0],
+    "upper": [0.3, 1.62, 0.6, 0.6],
+    "all_stages": ["initial", "first_euler", "second_euler", "second_convex", "third_euler", "final_convex"],
+    "corner_rule": "all 16 four-coordinate corners, cyclically shifted between four cells",
+    "corner_parameters": [[0.5, 1.2, 0.00049, 3.0], [-0.5, 0.3, 0.0003, 0.5]],
+    "maximum_excursion": 0.0
+  },
+  "gradients": {
+    "duration": 0.25,
+    "state_difference_step": 1e-5,
+    "parameter_difference_steps": [1e-5, 1e-5, 1e-7, 1e-5],
+    "state_coordinates": "all 16",
+    "parameters": "all 4",
+    "method": "differentiate every SSPRK3 stage then compose the actual discrete maps; compare full-trajectory central differences",
+    "loss": "original absolute-state terminal quadratic plus .05 * sum(w^2)",
+    "independent_local_jacobian": "complex-step on the independently assembled exact clean-wire formula"
+  },
+  "budgets": {
+    "visited_inverse_z_max_error": 5e-12,
+    "independent_rhs_max_error": 2e-11,
+    "local_state_jacobian_max_error": 2e-10,
+    "local_parameter_jacobian_max_error": 2e-9,
+    "trajectory_max_error": 0.0008,
+    "terminal_max_error": 0.0001,
+    "half_step_error_ratio": 0.5,
+    "state_gradient_max_error": 2e-7,
+    "parameter_gradient_max_error": 1e-5,
+    "parameter_gradient_scaled_error": 2e-6
+  },
+  "guard_probes": ["receiver_ratio_above_3", "zero_amplitude", "receiver_state_outside_domain", "step_above_bound"],
+  "scope": "Finite network implementation, numerical integration and discrete-gradient qualification only. No task learning, persistent-spiking, all-network convergence or performance advantage claim."
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.wsp.r22.dyadic_repair_result.v1",
+  "upstream_result_sha256": "f54f3a55aabb25e9698623c8f7024ac20b451d3d188bf0a4075b5e6ba6f0b835",
+  "protocol_sha256": "4e76b3c67ffcac014c590bcef9cc8d2b7424f89b0ebb03a44da113f92b2160c8",
+  "solver_sha256": "133daf9a38be386bac1260ad19fb4957b5095e72b53ff42489332b86dbdc449e",
+  "runner_sha256": "261442a74777ffcce0e2afc576fb2cf26b87fa7d1bbde0056c40de84021ec124",
+  "cases": [
+    {
+      "real_equalities_feasible": true,
+      "enumerated": 25,
+      "exact_equalities_pass": 2,
+      "exact_budget_pass": 2,
+      "status": "found",
+      "candidate": [
+        1.0,
+        -0.15384617447853088,
+        -0.23076921701431274
+      ],
+      "squared_norm": "1212507591984365/1125899906842624",
+      "squared_distance_from_initial": "1/2251799813685248",
+      "optimality_scope": "Exact minimum squared norm among all enumerated admissible F32 candidates; not a global lattice optimum",
+      "case": "bounded_exact_repair_with_budget_269231_over_250000",
+      "candidate_f32_little_endian_sha256": "c3975055d750be4d07c859fec5349fdc3668574e2204cef570524224dacf3c20",
+      "candidate_words_hex": [
+        "3f800000",
+        "be1d89da",
+        "be6c4ec4"
+      ],
+      "ordered_f32_outputs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ordered_f32_outputs_before": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "exact_norm_excess_over_real_minimum": "9/14636698788954112"
+    },
+    {
+      "real_equalities_feasible": true,
+      "enumerated": 25,
+      "exact_equalities_pass": 2,
+      "exact_budget_pass": 0,
+      "status": "not_found_in_declared_neighborhood",
+      "candidate": null,
+      "case": "reject_at_unattainable_real_minimum_budget_14_over_13"
+    },
+    {
+      "real_equalities_feasible": true,
+      "enumerated": 1,
+      "exact_equalities_pass": 0,
+      "exact_budget_pass": 0,
+      "status": "not_found_in_declared_neighborhood",
+      "candidate": null,
+      "case": "zero_radius_reports_only_neighborhood_failure"
+    },
+    {
+      "real_equalities_feasible": false,
+      "enumerated": 0,
+      "exact_equalities_pass": 0,
+      "exact_budget_pass": 0,
+      "status": "infeasible_real_linear_equalities",
+      "candidate": null,
+      "case": "globally_inconsistent_linear_constraints_abstain"
+    },
+    {
+      "real_equalities_feasible": true,
+      "enumerated": 1,
+      "exact_equalities_pass": 1,
+      "exact_budget_pass": 1,
+      "status": "found",
+      "candidate": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "squared_norm": "1",
+      "squared_distance_from_initial": "0",
+      "optimality_scope": "Exact minimum squared norm among all enumerated admissible F32 candidates; not a global lattice optimum",
+      "case": "axis_aligned_already_exact_identity",
+      "candidate_f32_little_endian_sha256": "caccb9a8fbd2401135207066c4b53d6e88467839318ea2f1e8bfadf8fef6844e",
+      "candidate_words_hex": [
+        "00000000",
+        "00000000",
+        "3f800000"
+      ]
+    }
+  ],
+  "execution_seconds": 0.03656322800088674,
+  "scope": "Exact finite synthesis for a constructed small linear circuit; no nonlinear network or Hepta quality result",
+  "quality_evaluation": null,
+  "production_activation": false
+}

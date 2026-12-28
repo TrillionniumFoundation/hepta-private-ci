@@ -1,0 +1,506 @@
+{
+  "BP4_policy_sha256": "2fdea4188c14e79ffc9ed142061c34dc3d75a4005c1b008c03ec64982c9801f0",
+  "BP4_sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134",
+  "audit_binding": {
+    "exact_original_checkpoint_sha256": "6641175e1ba2f967709db2db7ca8f0c0ea79f994bbafc133ba20f93d4fc9fefe",
+    "fresh128": "Exposed, not read or used for selection.",
+    "observed_original_result_source_sha256": "51b9e3ca3b1c1343fd3b8d964411d3654a75b964d3443478e101d54afda7d5b2",
+    "original_desktop_planning": "PAUSED_DO_NOT_RUN",
+    "original_local_numeric_profile": "Retained unchanged in planning_numeric_profile; original desktop Actor profile still loaded from the original manifest and compared exactly by unchanged verifier.",
+    "original_planning_protocol_sha256": "fd3521ee4672185f28e936fe5730de69ac5fd0ecb09e81f502fda36803644430",
+    "permanent_original_planning_gate": true,
+    "plan_result_source_provenance": "Full parsed original result observed in tools before first ephemeral loss; reserialized for unchanged auditor interface. Original raw PLAN_RESULT bytes are not claimed recovered.",
+    "same_checkpoint_restoration": "Exact SHA only. Original and disaster-replay costs are separately retained. No planning occurs in this stage."
+  },
+  "data_root": "/tmp/wsp2a7-matched161-recovery-v2",
+  "direct": {
+    "analytic_projection_count": 1,
+    "ftol": 1e-13,
+    "maxiter": 1000,
+    "method": "SLSQP only if exact target-halfspace projection is not feasible for every frozen inner row and box",
+    "no_target_neural_backward": true,
+    "numerical_solver_calls_max": 1,
+    "rounded_F32_global_optimality_claim": false
+  },
+  "execution_root": "/tmp/wsp601614-original-actor-audit-pair-20261218-v1/autograd2048",
+  "execution_stage": "original_platform_fixed_endpoint_audit_only",
+  "fallback": "complete byte-identical BP4, preserve all finite failed endpoints; no live mutation",
+  "gates": [
+    "completed fixed planning procedure",
+    "exact continuous inner feasibility",
+    "stored F32 box and certified original-Actor margins",
+    "all71433 actual H49/body/fixedB outputs bit-equal to frozen originals",
+    "all1387 protected actual actions equal pi_star under original mask/first-argmax",
+    "every161x2 root >= BP4 and original max(parent,R) floor",
+    "each non-target root exactly equals BP4; target roots exactly equal predeclared one-step gains"
+  ],
+  "limits": {
+    "address_space_bytes": 4294967296,
+    "audit_cpu_seconds": 180,
+    "audit_supervisor_wall_seconds": 200,
+    "audit_wall_seconds": 180,
+    "planning_cpu_seconds": 220,
+    "planning_supervisor_wall_seconds": 240,
+    "single_output_file_bytes": 67108864,
+    "solver_wall_seconds": 60,
+    "threads": 1,
+    "training_wall_seconds": 180
+  },
+  "mode": "autograd2048",
+  "original_planning_numeric_profile": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "byteorder": "little",
+    "fegetround": 0,
+    "float_mant_dig": 53,
+    "float_radix": 2,
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "numpy_core": {
+      "bytes": 10808937,
+      "sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd"
+    },
+    "pointer_bits": 64,
+    "python": [
+      3,
+      12,
+      3
+    ],
+    "python_executable": {
+      "bytes": 8014048,
+      "path": "/usr/bin/python3.12",
+      "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+    },
+    "python_invocation": "/tmp/wsp2a7-matched161-environment-v1/venv/bin/python",
+    "scipy": "1.17.0",
+    "system_numeric_images": {
+      "libc.so.6": {
+        "bytes": 2125328,
+        "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "sha256": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514"
+      },
+      "libm.so.6": {
+        "bytes": 952616,
+        "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416"
+      }
+    },
+    "thread_environment": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "threadpool_apis": [
+      {
+        "architecture": "Haswell",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas",
+        "version": "0.3.30"
+      },
+      {
+        "architecture": "Haswell",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas",
+        "version": "0.3.30"
+      },
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "threadpool_images": {
+      "libgomp.so.1": {
+        "bytes": 253849,
+        "sha256": "78511033caddec6ccae8f4d62b94d56135f377c4cee33120e6d7df2ef499f69f"
+      },
+      "libscipy_openblas-6cdc3b4a.so": {
+        "bytes": 24805561,
+        "sha256": "8fb864c29cac4b25f6e2c139491ea96f2724dde42d51394f84e9c4a622e34790"
+      },
+      "libscipy_openblas64_-fdde5778.so": {
+        "bytes": 25034001,
+        "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12"
+      }
+    },
+    "torch": {
+      "cuda_used": false,
+      "default_dtype": "torch.float64",
+      "deterministic_algorithms": true,
+      "images": {
+        "_C.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 25137,
+          "path": "/tmp/wsp2a7-matched161-environment-v1/venv/lib/python3.12/site-packages/torch/_C.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "2a4e075c33f292a709006fe69bca669e681351fad1fcddd7c957fcf96362d1a8"
+        },
+        "libc10.so": {
+          "bytes": 1374664,
+          "path": "/tmp/wsp2a7-matched161-environment-v1/venv/lib/python3.12/site-packages/torch/lib/libc10.so",
+          "sha256": "79c9a9b5564ed4ac03cfce9e00dd41cafa3ba1372e001842763eb31560efe3aa"
+        },
+        "libtorch_cpu.so": {
+          "bytes": 432269632,
+          "path": "/tmp/wsp2a7-matched161-environment-v1/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+          "sha256": "94fa0a8828acc91faabb2689bc18fa2c4b58ab37feebb8b937d03370d1cf3d1d"
+        }
+      },
+      "interop_threads": 1,
+      "threads": 1,
+      "version": "2.9.1+cpu"
+    }
+  },
+  "pi_star_policy_sha256": "63b13d6f1d823560011194862fd22baaf0c7faf5b8ed8120d4fcafafa76101ad",
+  "planning_numeric_profile": {
+    "affinity": [
+      0
+    ],
+    "byteorder": "little",
+    "fegetround": 0,
+    "float_mant_dig": 53,
+    "float_radix": 2,
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "numpy_core": {
+      "bytes": 10808937,
+      "sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd"
+    },
+    "pointer_bits": 64,
+    "python": [
+      3,
+      12,
+      16
+    ],
+    "python_executable": {
+      "bytes": 13363368,
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "python_invocation": "/workspace/scratch/db834df99332/.venv-hcsn/bin/python",
+    "scipy": "1.17.0",
+    "system_numeric_images": {
+      "libc.so.6": {
+        "bytes": 1995216,
+        "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "sha256": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde"
+      },
+      "libm.so.6": {
+        "bytes": 977112,
+        "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+      }
+    },
+    "thread_environment": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "threadpool_apis": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas",
+        "version": "0.3.30"
+      },
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas",
+        "version": "0.3.30"
+      },
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "threadpool_images": {
+      "libgomp.so.1": {
+        "bytes": 2115417,
+        "sha256": "9dda57ef99949adf64e7106b6a36ab6c51b63fe35559fcaff6ecf2b3b5e624d5"
+      },
+      "libscipy_openblas-6cdc3b4a.so": {
+        "bytes": 24805561,
+        "sha256": "8fb864c29cac4b25f6e2c139491ea96f2724dde42d51394f84e9c4a622e34790"
+      },
+      "libscipy_openblas64_-fdde5778.so": {
+        "bytes": 25034001,
+        "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12"
+      }
+    },
+    "torch": {
+      "cuda_used": false,
+      "default_dtype": "torch.float64",
+      "deterministic_algorithms": true,
+      "images": {
+        "_C.cpython-312-x86_64-linux-gnu.so": {
+          "bytes": 10721,
+          "path": "/workspace/scratch/db834df99332/.venv-hcsn/lib/python3.12/site-packages/torch/_C.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "b09d26e7781dffdf26001f7f89d85fc1e7866c9d241cde7ecc5277e11950d6e0"
+        },
+        "libc10.so": {
+          "bytes": 1646920,
+          "path": "/workspace/scratch/db834df99332/.venv-hcsn/lib/python3.12/site-packages/torch/lib/libc10.so",
+          "sha256": "c8e1417c0c2e1583c45fc635083483be19bb2b072863f068cd575badd306d2de"
+        },
+        "libtorch_cpu.so": {
+          "bytes": 483381976,
+          "path": "/workspace/scratch/db834df99332/.venv-hcsn/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+          "sha256": "a5c589a3f16b1784c8b340f1a94b1568da1342c88cf0badf94a07356c1f016e0"
+        }
+      },
+      "interop_threads": 1,
+      "threads": 1,
+      "version": "2.16.0+cpu"
+    }
+  },
+  "preflight_result_sha256": "ca6608780c6a7df8494e126652f581f0f311014d6b9351a5f82cb0c573a46e8d",
+  "prefreeze_review_amendment_sha256": "6446acb48d944500bc35cfaf9e55864c09887d75aeaddf35f5896526c5e17d64",
+  "problem": {
+    "box_endpoints": "inward nearest binary32 endpoints of exact BP4 +/- 1/1024",
+    "box_halfwidth": "1/1024",
+    "box_inequalities": 294,
+    "center": "deployed BP4 Q147",
+    "editable_comparisons": 3423,
+    "fixed": "body and Belief49 complete stored words",
+    "fixed_comparisons": 1138,
+    "lower_ID_competitor_strict_margin": "1/1099511627776",
+    "numerical_reserve": "1/4398046511104",
+    "objective": "one-half exact squared Q147 distance from BP4",
+    "protected_states": 1387,
+    "rounding": "E32+E64old+E64new around saved BP4 gap; exact rational postproof; fixed terminal words cancel only under actual bit-equality gate",
+    "scope": "new BP4-centered robust convex inner set; not the prior R-centered981 problem or global NDU optimum",
+    "target": "iid_45 state23 global23824 WAIT1 against every other legal action",
+    "target_margin": "1/32768",
+    "variables": "absolute Q147"
+  },
+  "protected_input": {
+    "bytes": 576308,
+    "path": "/tmp/wsp601614-bp4-center-preflight-20261218-v1/output/PROTECTED_INPUTS.private.npz",
+    "sha256": "e175023ff8c0e68077f7dc2409a9430cd4af0951c67bedaf09b516aeab7362c8"
+  },
+  "python_executable": "/tmp/wsp2a7-matched161-environment-v1/venv/bin/python",
+  "qualification_sha256": "6b25653e06cc7ab4ca88398cabcccebfa81d16f0618a81c756eafc81e46ecd51",
+  "resource_decision": {
+    "Colab": "authenticated/ready but no independent input artifact channel; source cap262144; exact576308B NPZ not embedded or truncated",
+    "Kaggle": "three accounts fresh readiness2026-12-18T08:28:12Z to08:28:16Z: ready=false/authenticated=false HTTP_ERROR",
+    "fallback": "authorized isolated desktop CPU, original numeric profile, no Pocket4 mutation",
+    "preferred_cloud": "Colab then Kaggle"
+  },
+  "schema": "hepta.BP4_centered_pistar_Q147.v1",
+  "science_manifest_path": "/tmp/wsp2a7-matched161-complete-snapshot-v1/SCIENTIFIC_OUTPUT_MANIFEST.json",
+  "science_manifest_sha256": "08dfa55d7572556e87145fb3a93a826c857a2729eb6174f171f9b43a6f88c585",
+  "scope": {
+    "Actor_calls_per_arm": 71433,
+    "BP4_training_history_inherited": true,
+    "DP_passes_per_arm": 322,
+    "DP_updates_per_arm": 142866,
+    "candidate_per_arm": 1,
+    "comparison": "same-start fixed-representation head training, not full-model retraining",
+    "fresh128_reads": 0,
+    "laws": "two paired laws per world, not322 independent samples",
+    "new_alpha": 0,
+    "new_worlds": 0,
+    "states": 71433,
+    "worlds": 161
+  },
+  "source_pins": {
+    "source/actor_capture.py": {
+      "bytes": 2357,
+      "sha256": "437bd8b5679ed56d0be1759b9004d360857cf82741092ae8a5ed17224b8bcc9d"
+    },
+    "source/common.py": {
+      "bytes": 4161,
+      "sha256": "eff0bd00828c21a093569d0c12cd5a3f40c0af97503a4fbe0818b8db00cb625f"
+    },
+    "source/environment_profile.py": {
+      "bytes": 2502,
+      "sha256": "7a4a3b7544c2adfef604af7a6b47ae222b564b62c4bece6e3009a3c81c24bd9e"
+    },
+    "source/f32_codec.py": {
+      "bytes": 682,
+      "sha256": "08d0c0b2ceb65121bca0e993277c4072901f3f2eb922d2cf6e07b1ef72a71722"
+    },
+    "source/fit53_saved_importer.py": {
+      "bytes": 9943,
+      "sha256": "a39e1244e23a8549f86199ce46eda268341344a4374e6fa5ba0240d214e8a89a"
+    },
+    "source/fixed_value_core.py": {
+      "bytes": 4912,
+      "sha256": "b98f3c44bbb181f348d9e25e593ad2d160afbfb6a9ccd1af3d6e3c328e4e1314"
+    },
+    "source/limits.py": {
+      "bytes": 1033,
+      "sha256": "1cadae7a22d099f109890500728f04cd88f2c66e896bb9fc23ace77eb66a1e88"
+    },
+    "source/original.py": {
+      "bytes": 5488,
+      "sha256": "76932656db062610375356037a9dd131390ea1ec2ee8ab4022bc89e324eecc76"
+    },
+    "source/plan_autograd.py": {
+      "bytes": 4047,
+      "sha256": "219141542765d05152318da46bf0331038779230c2f6193f5edc4f34a042823d"
+    },
+    "source/plan_direct.py": {
+      "bytes": 5222,
+      "sha256": "cfab431c58d900e6978283faa1795aa7f03e3efe47358d289edace90ea0678b2"
+    },
+    "source/qualify_repair.py": {
+      "bytes": 2296,
+      "sha256": "18c9ec2922436d7be30d79aef4a5a50453265d1d01e7ea28182d4bb99e472508"
+    },
+    "source/repair_io.py": {
+      "bytes": 3120,
+      "sha256": "60ceaf41e1db197cd5984056161095e47b925e1154d0588afbcf76535b662afe"
+    },
+    "source/robust_inner.py": {
+      "bytes": 9612,
+      "sha256": "d89c9fc90982a5217c62ac32df98d5ff2d565fbf7cdf39e2e89bd6081124bf61"
+    },
+    "source/run_endpoint.py": {
+      "bytes": 5971,
+      "sha256": "23afda35bb64180f11e043d4ee5c64163fe87ebdd492c58eb6545df83150d02f"
+    },
+    "source/saved_policy_defect_decomposition.py": {
+      "bytes": 7781,
+      "sha256": "e444de19d09d255fcf36df5329de2ac3a2ab166b70a099318eb9801c5f93da94"
+    },
+    "source/tensor_io_source.py": {
+      "bytes": 5182,
+      "sha256": "7c56040ade3c9ecff9e5b6163bb9ed0097373672af58e55284252f7aaee2c9d3"
+    },
+    "source/verify_full161.py": {
+      "bytes": 10479,
+      "sha256": "26003a8a438be77ae65a07de04cd2966142a2f7d90ebfd316880be304ca909de"
+    }
+  },
+  "staged_revision": {
+    "global_autograd_candidate_cap": 1,
+    "global_direct_candidate_cap": 1,
+    "old_transport_record_sha256": "0073a21e7e7744bb6ef013eed6cc989a5e6535c6149f2fce42fc086cfce93477",
+    "original_Actor_quality_gate": "PENDING_ORIGINAL_PLATFORM; geometry alone does not authorize adoption",
+    "original_desktop_pair_future_start": "PAUSED_DO_NOT_RUN",
+    "original_desktop_pair_launch_requests": 0,
+    "original_desktop_protocol": {
+      "bytes": 8425,
+      "sha256": "4d032f3e2ac336f647728c79d664b3bb17dcb28100a31bf4efc36233ad7f52e0"
+    },
+    "platform_change_reason": "desktop authenticated SSH unreachable; complete original input and BP4 already present locally; use existing library-only Python environment, no installation or other-task data reads",
+    "same_source_except": "run_endpoint environment binding only",
+    "source_diff_sha256": "e0eff5ac68c38368388e2b584486a61ea14a417bec083d8bc261773c319ec395",
+    "stage_Actor_cap": 0,
+    "stage_DP_cap": 0,
+    "unchanged_mathematics_fields": [
+      "problem",
+      "direct",
+      "training",
+      "gates",
+      "scope",
+      "limits",
+      "target_expected_root_gain"
+    ]
+  },
+  "status": "FROZEN_FIXED_EXISTING_ENDPOINT_BEFORE_ANY_ACTOR_AUDIT",
+  "target_expected_root_gain": {
+    "independent": {
+      "denominator": "187072209578354052187092107886267691757008356114432",
+      "numerator": "86548944418685045975478892625231272833847446679627"
+    },
+    "learned": {
+      "denominator": "187072209578363543705749509623093330113554043371520",
+      "numerator": "88928809512428514190559366465645934400013143579279"
+    }
+  },
+  "target_one_step_result_sha256": "ffbcb8b551c58bf65595bd2ec10bf4e598025a13f6b5929d8bf3dc47e22d2090",
+  "training": {
+    "adaptation": "196 nonlinear R-centered head becomes147 linear BP4-centered head with fixed B/body and shared exact comparison inputs",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "explicit_random_draws": 0,
+    "historical_source_sha256": "fff37e2cc7f6952b51ad5147269e959e01fdcfce5790c9163203c2e73586e7d4",
+    "initialization": "BP4 Q147 exactly; no direct endpoint read",
+    "lr": 0.001,
+    "multiplier_update": "lambda=relu(lambda+rho*c) every256 steps",
+    "projection": "same inward binary32 box after each Adam update",
+    "rho": [
+      1,
+      10,
+      100,
+      1000,
+      10000,
+      100000,
+      1000000,
+      1000000
+    ],
+    "selection": "only step2048; no interim endpoint selection or hyperparameter changes",
+    "stage_steps": 256,
+    "steps": 2048,
+    "surrogate": "0.5||Q-BP4||^2 + sum(relu(lambda+rho*c)^2-lambda^2)/(2rho), c=rhs_delta-A(Q-BP4)",
+    "true_autograd": true,
+    "weight_decay": 0
+  }
+}

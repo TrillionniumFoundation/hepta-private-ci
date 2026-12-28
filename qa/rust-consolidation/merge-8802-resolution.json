@@ -1,0 +1,956 @@
+{
+  "base": "506d08c10d7e240d827b55e6dcb57d54322b7945",
+  "donor": "3f962212900842f0f554f0ccd031cfc748da94d3",
+  "resolutions": [
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Equivalent build-budget comments; existing shard limits retained."
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Retain active imbl/anymap compatibility and bounded Matrix cipher initialization patches."
+    },
+    {
+      "path": "codex-rs/apply-patch/src/lib.rs",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Retain write-failure detail required by sandbox-denial classification."
+    },
+    {
+      "path": "codex-rs/core/src/tasks/mod.rs",
+      "blocks": 3,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Retain the completion owner parameter at both callers and the callee."
+    },
+    {
+      "path": "codex-rs/exec-server/README.md",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Retain authorized-read metadata and redacted legacy-error compatibility documentation."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "blocks": 1,
+      "resolution": [
+        {
+          "text": "codex-hepta-operator-acceptance = { path = \"../hepta-operator-acceptance\", optional = true }\nlibc = { workspace = true }\nrustix = { workspace = true, features = [\"event\", \"fs\", \"process\", \"time\"] }\n"
+        }
+      ],
+      "note": "Union Unix dependencies and rustix feature requirements."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Retain platform rejection for both explicit Chain helper and transport."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+      "blocks": 3,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Equivalent recovery calls; retain exact numeric argument comments."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Equivalent recovery call; retain exact numeric argument comment."
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/host.rs",
+      "blocks": 1,
+      "resolution": [
+        "both"
+      ],
+      "note": "Retain seal_unreserved_operation and claim_dispatch_attempt documentation."
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Use active settle API, which loads and authenticates the settlement issuer inside its durable transaction."
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "blocks": 2,
+      "resolution": [
+        "both",
+        "both"
+      ],
+      "note": "Wire both controlled sensor-core and root-entropic modules and exports."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "blocks": 2,
+      "resolution": [
+        {
+          "text": "codex-hepta-intelligence = { path = \"../hepta-intelligence\" }\ncodex-hepta-operations = { workspace = true }\ncodex-hepta-paths = { workspace = true }\n"
+        },
+        "both"
+      ],
+      "note": "Union production and test dependencies; intuition already declared above conflict."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+      "blocks": 1,
+      "resolution": [
+        "both"
+      ],
+      "note": "Retain strict-support/product-publication APIs and paired-cluster IPS/projection APIs."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/ope.rs",
+      "blocks": 1,
+      "resolution": [
+        "both"
+      ],
+      "note": "Wire strict support and paired-cluster IPS exports."
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/dataset_revocation.rs",
+      "blocks": 1,
+      "resolution": [
+        "theirs"
+      ],
+      "note": "Equivalent provenance requirement; retain explicit compatibility versus persisted-V2 API distinction."
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+      "blocks": 3,
+      "resolution": [
+        "both",
+        "both",
+        "both"
+      ],
+      "note": "Wire parameter wire formats, payload closure/bytes loaders, and both revocation types."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "blocks": 2,
+      "resolution": [
+        "both",
+        "both"
+      ],
+      "note": "Wire cognitive-host modules, direct-memory parameter/loss modules, generation-cell and prepared parameter-cell APIs."
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/compact_capacity.rs",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Retain both capacity checks and specific event-append-limit error."
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_compact_executor.rs",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Retain explicit append-count bound before event persistence."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs",
+      "blocks": 2,
+      "resolution": [
+        "theirs",
+        "theirs"
+      ],
+      "note": "Observe bytes through original locked handle using existing snapshot_bytes; retain reopen and equality assertions."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_prepared.rs",
+      "blocks": 4,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Retain detailed no-refund/no-authority/latency semantics on unchanged preparation API."
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_store.rs",
+      "blocks": 1,
+      "resolution": [
+        "both"
+      ],
+      "note": "Retain schema/SQLite safety imports and wire donor recovery scan module."
+    },
+    {
+      "path": "codex-rs/v8-poc/Cargo.toml",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Equivalent sandbox feature comment; feature definition unchanged."
+    },
+    {
+      "path": "scripts/hepta_ci_dependencies.py",
+      "blocks": 1,
+      "resolution": [
+        "both"
+      ],
+      "note": "Retain sandbox V8 features and full-workspace partition arguments together."
+    },
+    {
+      "path": ".github/workflows/hepta-contract-gate.yml",
+      "blocks": 4,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Retain both source and prospective-merge validation lanes, exact history fetch and donor clean-worktree checks."
+    },
+    {
+      "path": "codex-rs/network-proxy/src/http_proxy.rs",
+      "blocks": 2,
+      "resolution": [
+        "theirs",
+        "theirs"
+      ],
+      "note": "Use existing shared deterministic public-DNS helper; preserve proxy mode and environment-ID assertions."
+    },
+    {
+      "path": "scripts/format.py",
+      "blocks": 3,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Retain verified immutable-source filtering and one Starlark selector; accept donor documentation/report exclusions."
+    },
+    {
+      "path": "scripts/test_hepta_format_scope.py",
+      "blocks": 1,
+      "resolution": [
+        "both"
+      ],
+      "note": "Retain both suites of formatter source/evidence-scope regressions."
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "blocks": 4,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Use active per-occurrence replay state with embedded duplicate-kind bitset, preserving full-history fence filtering and all distinct test modules."
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/topology_canary.rs",
+      "blocks": 1,
+      "resolution": [
+        "theirs"
+      ],
+      "note": "Use explicit cumulative distinct-step regression semantics and delayed-report reconciliation; remove duplicate auto-merged fields and redundant validation."
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "blocks": 2,
+      "resolution": [
+        "theirs",
+        "ours"
+      ],
+      "note": "Retain all existing watchdogs and broaden fleet serialization to the donor full-binary scope; consolidate duplicate equivalent serialization groups."
+    },
+    {
+      "path": ".codespellrc",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Retain precise spelling exceptions; add donor exact binary archive paths and bounded SciPy path syntax rather than its unrestricted base64/global identifier exclusions."
+    },
+    {
+      "path": ".github/workflows/codespell.yml",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Use pinned local Codespell over both repository and reviewed projection, preserving custody and historical evidence guards."
+    },
+    {
+      "path": "codex-rs/core/src/tasks/cleanup_tests.rs",
+      "blocks": 4,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Retain exact argument annotations and same-owner interrupted-terminal-event regression."
+    },
+    {
+      "path": "codex-rs/exec-server/src/remote.rs",
+      "blocks": 2,
+      "resolution": [
+        "theirs",
+        "ours"
+      ],
+      "note": "Use bounded complete-POST and response-publication rendezvous fixture; retain 50 ms client timeout and classification assertion."
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "blocks": 2,
+      "resolution": [
+        "ndu-modules",
+        "both"
+      ],
+      "note": "Expose both original portfolio/F32/protocol modules and donor Bellman output planning."
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "blocks": 5,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Retain one cost/eligibility authority and implement donor public eligible_actions using that same ready_menu_v1; restore depth local removed by automatic merge."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "blocks": 2,
+      "resolution": [
+        "bazel-agentd-data",
+        "bazel-agentd-targets"
+      ],
+      "note": "Union integration fixtures and preserve all production/qualification targets plus exported cross-crate fixture files."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "blocks": 1,
+      "resolution": [
+        "bazel-worker-data"
+      ],
+      "note": "Union donor Agentd fixtures with retained-file and operator test data/dependency replacements."
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "blocks": 15,
+      "resolution": "Retain base dependency graph and add six new worker-host workspace dependencies",
+      "note": "All merged Cargo manifest changes are confined to Agentd rustix/time and worker-host internal/test dependencies. Both tips have identical workspace package inventories; no external-package upgrade is required for the donor features. Cargo locked validation remains required."
+    },
+    {
+      "path": "MODULE.bazel.lock",
+      "blocks": 6,
+      "resolution": "Retain base external dependency metadata",
+      "note": "Preserve current external crate versions and Matrix/TLS compatibility patches; just bazel-lock-update remains required for final merged manifests."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_output.rs",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Keep bounded history collector; donor streamed-item functionality is already implemented by active AgentOutput and all donor regressions are ported into its test module."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_output_tests.rs",
+      "blocks": 2,
+      "resolution": [
+        "ours",
+        "ours"
+      ],
+      "note": "Keep terminal witness/history regressions and retain donor streaming regressions in native_output_stream_tests.rs against active AgentOutput."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "blocks": 9,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Use active NativeTurnObservation/AgentOutput and exact owner/witness/deadline admission; preserve donor bounded per-item assembly via the existing stronger implementation."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "blocks": 4,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Use active AgentOutput fixture signature; preserve all observation assertions and donor output assembly tests."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Use active AgentOutput fixture signature without changing capture assertions."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_capture_recovery.rs",
+      "blocks": 6,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Retain CaptureEndpoint abstraction supporting local and process endpoints and bound historical recovery; all original time limits unchanged."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "blocks": 4,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Keep endpoint prepare/commit and current preflight binding while retaining durable recovery interface and tests."
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs",
+      "blocks": 4,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Preserve one bounded restore/startup path, retained session file and existing event-cache readiness rejection."
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "blocks": 1,
+      "resolution": [
+        "ours"
+      ],
+      "note": "Retain typed FinalUse target entry/revocation regression absent from older donor."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_output_stream_tests.rs",
+      "resolution": "Port complete donor test module to active AgentOutput via test-only API adapters",
+      "note": "Every donor test and assertion retained. Summary reconciliation explicitly uses TurnItemsView::Summary; conflicting-completion assertion uses the retained implementation error text."
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
+      "blocks": 11,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Retain bounded reads through the original private journal handle; equivalent Windows-safe donor observation keeps all assertions."
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+      "blocks": 6,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Use active read/effects capability split and BaoAuthBusRead wrapper without changing quota or dispatch assertions."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_chain_transport_tests.rs",
+      "blocks": 10,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Keep bounded drain/kill HelperProcess and deadline-aware nonblocking descriptor receive; donor Child transport is functionally covered without reintroducing pipe or recvmsg stalls."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_memory_hold.rs",
+      "blocks": 4,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Keep fallible established HMAC initialization and error propagation; authenticated wire behavior remains unchanged."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_memory_hold_tests.rs",
+      "blocks": 9,
+      "resolution": [
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours",
+        "ours"
+      ],
+      "note": "Retain exact argument comments and current fallible encoder signatures with all donor wire vectors and acceptance/refusal tests."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_prepared_tests.rs",
+      "blocks": 1,
+      "resolution": [
+        "both"
+      ],
+      "note": "Keep durable/terminal test modules and donor witness-capacity preflight/reopen regression."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "blocks": 2,
+      "resolution": [
+        "ours",
+        "ours"
+      ],
+      "note": "Retain live-owner opaque preparation, authorization rejection, terminal history and descriptor-read APIs; equivalent donor prepare/commit functionality uses the protected owner wrapper."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
+      "blocks": 4,
+      "resolution": [
+        "theirs",
+        "theirs",
+        "theirs",
+        "theirs"
+      ],
+      "note": "Use retained metrics handle for observation and one-shot tail injection with cursor restoration; all runtime/control bindings retained."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs",
+      "blocks": 8,
+      "resolution": [
+        "theirs",
+        "theirs",
+        "metrics-reopen",
+        "theirs",
+        "theirs",
+        "theirs",
+        "ours",
+        "ours"
+      ],
+      "note": "Keep retained-handle byte comparisons, original physical tail-byte assertion, exact cold replay and no-reexecution assertions; remove only redundant second-handle reopen steps."
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/store.rs",
+      "blocks": 3,
+      "resolution": "ours",
+      "note": "Retain retirement fencing and current bounded lineage migrator. Donor pre-migration owner/type safeguards are integrated in store_open.rs."
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+      "blocks": 1,
+      "resolution": "both",
+      "note": "Retain all migration, Windows root and symlink regressions; donor atomic owner-migration and fresh/empty preflight tests exercise active open module."
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/store_open.rs",
+      "resolution": "Integrate metadata SQL storage-type and foreign-task owner preflight into the current immediate migration transaction",
+      "note": "Retain every current supported schema version, exact bounded lineage reconciliation and rollback/commit ownership."
+    },
+    {
+      "file": "qa/meta-network-scale/scale_matrix.py",
+      "resolution": "Retain current exact-field, provenance, independent receipt, integer-count and finite metric validation; current validation covers donor input shape checks while preserving stricter current claims."
+    },
+    {
+      "file": "qa/meta-network-scale/test_scale_matrix.py",
+      "resolution": "Retain current test suite and seven donor regression cases with complete current provenance fixture. Donor large integer acceptance is retained before asserting that unregistered extra claims are denied; signed future-window utility remains valid per current schema."
+    },
+    {
+      "file": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+      "resolution": "Union current archive, predecessor, tamper and backup regressions with donor Unix recovery_scan test module."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/config.rs",
+      "resolution": "Union baseline registered software, physical continuation and original paired owner composition with donor fail-closed canonical runner/provider pairing check and startup regression module."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/runtime.rs",
+      "resolution": "Invoke donor canonical pairing check before current startup consumes protected owners; preserve all original runtime profile compatibility checks and owner handoffs."
+    },
+    {
+      "file": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "resolution": "Combine guarded original-generation header/current checks with donor unified sparse/memory/split profile owner. Private profile constructor carries current binding; guarded path retains pre-write header identity validation and recovery/operation checks. Current API cannot combine guarded sparse ownership with incompatible memory/split profiles."
+    },
+    {
+      "file": "codex-rs/hepta-neuron/src/cell_mem_journal.rs",
+      "resolution": "Adapt donor memory profile constructor to explicit unguarded current=None; its original distinct complete profile header and full table replay remain intact."
+    },
+    {
+      "file": "codex-rs/hepta-neuron/src/cell_split_profile.rs",
+      "resolution": "Adapt donor sparse split constructor to explicit current=None, preserving split descriptor/header validation and dormant owner initialization."
+    },
+    {
+      "file": "codex-rs/hepta-neuron/src/lib.rs",
+      "resolution": "Union both active modules and public exports, deduplicating shared modules and already-exported sparse_memory_hold API. Preserve guarded-generation/observer modules and donor memory credit/direct quarter/version trace/head PSD API."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/test_support.rs",
+      "resolution": "Retain current fallible private-directory fixture setup, exact completion/drain restart handling, owned-file byte reader and current run_app_server model_tools/socket API. Donor conflicting regions contain equivalent older tests/signatures or omit current restart functionality; assertions remain intact."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/test_support_startup_tests.rs",
+      "resolution": "Retain current fallible private-directory fixture setup, exact completion/drain restart handling, owned-file byte reader and current run_app_server model_tools/socket API. Donor conflicting regions contain equivalent older tests/signatures or omit current restart functionality; assertions remain intact."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/lib.rs",
+      "resolution": "Union current physical, authority, memory/generation and original owner modules with donor canonical Sparse/MEM cell, selected evaluation, forecast, learning owner and joint portfolio APIs; deduplicate common ingress/product declarations and exports."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/main.rs",
+      "resolution": "Preserve current arg0 preflight, original Notes and cognitive startup, seven-part authority/independent rollback guard, native capture and borrowed auth paths. Add donor exact daemon bare help before owner creation and paired intuition policy descriptor/digest parse+bootstrap. Help reflects all seven current authority arguments; older three-argument unguarded runner construction is superseded."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+      "resolution": "Preserve current qualified/contextual/physical provider APIs and add typed SuppliedSparse/CommittedCell host contract. CommittedCell requires donor canonical Sparse/MEM/fixed readset owner and selected evaluator; default retains existing explicit Sparse path. Published builder accepts original borrowed host publication without replacing mandatory product qualification."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/state.rs",
+      "resolution": "Production entry accepts original AgentdPublishedRunStartV1 and verifies host identity. Keep current RunStart authentication, physical custody, semantic prediction, predecision capture and final admission work. The bounded Cell preparation result replaces policy request/material only with actual committed result; declared Cell errors never choose Sparse fallback. Existing record-only regression fixtures call a cfg(test) wrapper over the same private body; production only enters through typed publication."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+      "resolution": "Retain finite application and Circuit task routes. Construct typed published start from actual authenticated subject, record and original journal receipt immediately before canonical route; current policy receipt observations remain intact."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_invocation_worker.rs",
+      "resolution": "Acquire declared Cell owner and selected evaluator inside the existing supervised worker with retained invocation context and original deadline; validate context before and after owner access and after awaiting."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "resolution": "Retain current factored owner/evaluation/authority/rollback/learning modules. Export donor Cell result and selected evaluation interface; old inline owner implementation and old authority verifier are superseded by composed current modules with transplanted Cell behavior."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+      "resolution": "Public donor Cell prepare APIs validate all original scope, principal, profile, generation and fence bindings then enter current unified prepare engine with original RunStart provenance. Added qualified Cell route preserves product evaluation, prompt delivery, writer custody and invocation cutoff; no second unguarded authority/timeout implementation."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_product_prepare.rs",
+      "resolution": "Existing ordinary, physical and checkpointed routes remain wrappers over one engine. Cell stage uses same absolute cutoff, worker permit, original writer custody, complete final freshness and canonical-request integrity. Installed selected evaluator replaces only legacy action input; Product mode still rejects mixed evidence and validates current qualification. Signed Product V2 remains verified alongside selected action evidence."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_owner_ports.rs",
+      "resolution": "Integrate donor committed Sparse/MEM/fixed readset scope/output checks in real neural stage, preserve physical neural/prompt/context bindings, and consume exact scored policy. Selected action evidence and any product qualification both validate for actual candidate; receipt combines both. Legacy prebuilt route remains current V2 evaluation session with exact candidate/context checks."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_owner_observability.rs",
+      "resolution": "Preserve latency/failure instrumentation for every real stage; expose private take_cell_policy to return only actual consumed Cell policy after supervised completion."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_evaluation.rs",
+      "resolution": "Retain donor selected-candidate evidence callback with current run/stage/candidate/context and remaining-budget checks, activated trust/current owner evaluation, and no fallback. Prebuilt behavior uses current AgentdEvaluationSessionV2 instead of duplicate older private branch."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+      "resolution": "Retain all current product, published qualification and provenance tests, register donor Cell/selected suites, preserve original non-Cell provenance case separately from committed-Cell variant, and add shared consistent RunStart fixture."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs",
+      "resolution": "Retain current signed_fixture_from and V2 signed input conversion; donor extracted equivalent helper remains available to integration targets."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_evaluation_tests.rs",
+      "resolution": "Retain complete current independent evaluation/product fixture and tests; donor extraction is equivalent and separately used by integration targets."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_product_objective_start_tests.rs",
+      "resolution": "Keep all existing configured product/legacy refusal/physical compatibility regressions; add declared CommittedCell missing-owner refusal asserting no active run and no legacy fallback."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_cell_tests.rs",
+      "resolution": "Retain all donor actual journal/model/scorer/replay cases; add positive committed Cell with current published product qualification in same original-window runner. Fixture runner now uses current authority V2 and independent test rollback floor; strict production guards unchanged."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_product_test_fixture.rs",
+      "resolution": "Shared integration fixture now uses current v2 authority signing, validity window/key epoch and current owner/request structure. All numerical/source fixture definitions retained from reviewed current fixture; donor run_record retained for Cell scope tests."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_signed_test_fixture.rs",
+      "resolution": "Convert donor signed action fixture into current AgentdSignedEvaluationInputV2 using existing From conversion."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/src/intelligence_startup_tests.rs",
+      "resolution": "Provision existing independent test rollback floor before snapshot and supply current signer key epoch; startup composition checks still neither create nor read candidate authority and preserve no-new-files assertions."
+    },
+    {
+      "file": "codex-rs/hepta-agentd/tests/sequence_parameters.rs",
+      "resolution": "Retain actual Reader->committed Cell->Agentd integration suite; use existing independent rollback fixture and private authority directory, explicitly unwrap Action variant for unchanged signed material assertions."
+    },
+    {
+      "file": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd.rs",
+      "resolution": "Retain actual native Reader, replay and sequence evidence regressions; adapt to same current authority/rollback fixture, preserving original owner bytes and no-repeat assertions."
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Union donor dataset-revocation/provenance modules with current named-revocation/current-observation modules under distinct names. Preserve settled-revocation, retirement, original-checkpoint, suffix and CURRENT guards; persist exact V2 manifest provenance only after those guards. Extend dataset pending fences to all corresponding publication entry points. Preserve all current and donor error variants and test module registrations.",
+      "reviewer": "merge_review",
+      "blocks": 3
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Retain full current constructor, withdrawal floor, original frontier, retirement/current/withdrawn closure reconciliation and observation guard. Re-sync readable dataset ACKs before exposure; combine pending original and dataset IDs without deduplicating conflicting protocols. Add donor service module under a distinct name.",
+      "reviewer": "merge_review",
+      "blocks": 2
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation_tests.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Retain current named-revocation suite byte-for-byte, including current and complete-provenance child suites. Donor independent dataset suite moved to its own active test path rather than replacing assertions.",
+      "reviewer": "merge_review"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Keep donor actual dataset transaction. Reconcile exact durable retired/current/withdrawn historical dispositions before evaluating pending originals. Reject retired/closed request IDs. Revalidate and synchronize the actual existing ACK on successful exact retry; expose startup reconciliation for the same record family.",
+      "reviewer": "merge_review"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service_revocation.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Both donor service entry points enforce settled original/complete withdrawal floors, drain, live and permanently fenced original preparation, and monotonic time. Preview obtains a physical observation guard; mutation retains the existing service guard across uncertainty and releases it only after actual current-registry recovery. Multiple pending dataset records remain RecoveryConflict.",
+      "reviewer": "merge_review"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_dataset_revocation_tests.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Register every donor dataset test in its original host-private context. Extend all three explicit pending phases with same-ID named-revoke refusal, original-publication refusal, independent observed-reader refusal without journal advancement, and positive observed read after real completion. Add missing-ACK readback test that cannot recreate a record; only explicit original-writer completion may finish the remaining WitnessDurable phase.",
+      "reviewer": "merge_review"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_dataset_revocation_service_tests.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "New real-owner behavior tests: original observation lock contention and release after ACK; independent observed store after dataset ACK; failed physical withdrawal installation; live original RegistryDurable continuation and physically fenced readback; verified retirement history retained through dataset publication, anchored restart and terminal replay. Compare actual files around refusals and replay.",
+      "reviewer": "merge_review"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation_host.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Refuse pending dataset transactions before a named Revoke can touch the separate original journal, including equal operation IDs.",
+      "reviewer": "merge_review"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host_preparation.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Refuse a pending dataset transaction before the fresh original-publication checkpoint entrance.",
+      "reviewer": "merge_review"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_pft_sidecars.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Refuse pending dataset transactions before PFT contract marker and sidecar writes, preserving current named-revocation and retired-operation guards.",
+      "reviewer": "merge_review"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_publication_suffix.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Apply dataset pending fence alongside current named-revocation fence before suffix qualification/effects.",
+      "reviewer": "merge_review"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_current_store.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Wire donor dataset registry receipt into the active observation-backed CURRENT store with exact signed-head/witness binding and receipt-conflict rejection.",
+      "reviewer": "merge_review"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_observed_reader.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Under original physical observation lock, reject every non-ACK dataset journal record and re-sync only exact existing ACKs before reading CURRENT. Pending phases cannot expose old or visible-new registries as settled.",
+      "reviewer": "merge_review"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation_records.rs",
+      "resolution": [
+        "semantic integration"
+      ],
+      "note": "Add bounded exact-existing-ACK readback and durability reconciliation. Missing records are not created and nonterminal phases are not promoted. Retain existing platform-specific file/directory synchronization contract.",
+      "reviewer": "merge_review"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel; codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "resolution": "Expose the existing authority_test_support fixture in Agentd integration compile_data/export and Worker integration compile_data; both retained Sequence test binaries now use the current independent rollback-floor fixture."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs; native_output_stream_tests.rs",
+      "resolution": "Retain both completed-message regressions with distinct names; remove trailing whitespace in newly adapted collector tests."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state.rs; intelligence_product_runner.rs",
+      "resolution": "Retain an explicit request preparation cutoff across committed Cell preparation and any predecision I/O, min with the original provider context; keep the distinct physical custody deadline. Cell cannot refresh a shorter expired window from a still-live durable record."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_cell_predecision.rs; intelligence_owner_ports.rs; intelligence_owner_observability.rs; intelligence_product_prepare.rs",
+      "resolution": "Capture/bind only the actual post-commit Cell policy, after completion binding and before canonical decision, inside the same supervised worker. Carry exact observation and semantic source back with the policy; no template prewrite, nested worker acquisition, fallback, or renewed deadline. Semantic confidence mismatch rejects before capture; uncertain/late capture prevents admission."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/predecision_input.rs; predecision_input_tests.rs",
+      "resolution": "Reuse a private prepared original-owner capture with its existing source, run, File-backed owner and semaphore permit. Preserve old async capture error/custody behavior. Add actual file+witness tests through the new Cell boundary: no append during preparation, busy reservation, capacity refusal releases ownership, expired cutoff leaves bytes unchanged, final changed request recorded exactly and old template rejected."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_objective_start_tests.rs; intelligence_cell_tests.rs",
+      "resolution": "Add explicit CommittedCell positive owner selection and original Sparse compatibility in the same provider window, missing owner refusal without legacy fallback, actual Cell plus current ProductQualified/boundary execution, and deterministic expired preparation cutoff refusing Cell execution."
+    }
+  ],
+  "validation": {
+    "python_scale_matrix": "python3 -m unittest discover -s qa/meta-network-scale -p test*.py: 60 tests passed",
+    "python_formatter": "python3 scripts/test_hepta_format_scope.py: 66 tests passed after materializing exact tracked sparse fixtures",
+    "rust_delimiters": "Pygments RustLexer delimiter balance checked on 49 reviewed modified Rust files; no mismatches. Not a compiler or test pass.",
+    "rust_execution": "Not run: local environment lacks just/cargo/rustfmt. Parent will run mandatory just fmt/fix/test on remote worker.",
+    "bazel_lock": "Existing lock retained; internal dependency/feature delta requires parent just bazel-lock-update and locked verification.",
+    "learning_artifacts": {
+      "owned_paths": [
+        "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_revocation_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_revocation.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_service_revocation.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_dataset_revocation_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_dataset_revocation_service_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_revocation_host.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_host_preparation.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_pft_sidecars.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_publication_suffix.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_current_store.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_observed_reader.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_revocation_records.rs"
+      ],
+      "stage": "exact 14 owned paths staged; no remaining learning-artifacts unmerged entries",
+      "static_checks": [
+        "git diff --cached --check -- codex-rs/hepta-learning-artifacts passed",
+        "No conflict markers or trailing whitespace in 14 owned sources",
+        "All path module targets exist; host/service module names are distinct",
+        "Current named-revoke test source retained byte-for-byte",
+        "All five donor dataset-revocation tests remain registered"
+      ],
+      "rust_execution": "Not run: cloud has no just, cargo, or rustc. just fmt attempted and exited 127 (command not found). No Rust compilation/test success is claimed.",
+      "required_executor_checks": [
+        "just test -p codex-hepta-learning-artifacts",
+        "just fix -p codex-hepta-learning-artifacts",
+        "just fmt"
+      ],
+      "new_behavior_coverage": [
+        "same-operation cross-protocol fencing",
+        "real observation lock contention and ACK readback",
+        "pending dataset phases on independent observed readers",
+        "physical withdrawal-install uncertainty",
+        "original preparation active and readback fence",
+        "retired original history plus dataset completion and restart",
+        "missing ACK remains missing for durability-only readback"
+      ],
+      "limitations": [
+        "Tests and format/lints remain unexecuted until the real Rust executor consumes this merge.",
+        "Non-Unix legacy persistence behavior is retained; no new cross-platform durability guarantee is asserted."
+      ]
+    },
+    "final_selected_diffcheck": {
+      "exit": 0,
+      "scope": [
+        "hepta-agentd",
+        "hepta-neuron",
+        "hepta-infer-worker-host",
+        "hepta-automation",
+        "scripts",
+        "qa/meta-network-scale"
+      ],
+      "note": "No remaining unmerged or unstaged files at check; Rust compilation pending parent environment."
+    },
+    "cell_followup": {
+      "review": "Independent review found and corrected cutoff propagation and predecision/semantic input mismatch. New Rust regressions added; not executed in cloud because Rust/just unavailable.",
+      "diffcheck": "All staged codex-rs additions and changes pass git diff --check.",
+      "static": "Pygments delimiter scan for the 10 new/changed Agentd integration files passes; not a compiler check."
+    },
+    "remaining_contract_boundaries": [
+      "No Rust compilation, just test/fix/fmt or Bazel lock regeneration performed in this cloud worktree; parent must run real environment gates before landing.",
+      "Cell + physical combined success is not claimed: retained Cell completion binds policy.state_digest to the witnessed checkpoint/readset, while retained physical admission requires prompt-conditioned neural/prompt state. Existing ordinary Cell and physical routes remain; incompatible combination refuses. Supporting this combination requires a versioned scorer/completion contract with authentic provider evidence, not rewriting signed data or weakening either guard.",
+      "Fixture scorer signatures in donor Cell tests are explicit test material; canonical preparation tests do not establish product V3 deployment or FinalUse authority.",
+      "Typed PublishedRunStart reaches State, but the qualified provider still receives identity/record/context without the original append receipt; build_published is not called by the configured product route. A typed publication-facts channel must be added to the qualified contextual API without bypassing ProductQualified."
+    ],
+    "independent_final_review": "Second agent reviewed actual Cell capture after scoring and before decision, original cutoff min, shared ProductQualified/current/final freshness, and retained predecision owner source/run/capacity/permit. No additional direct API mismatch found statically; Rust remains unexecuted."
+  }
+}

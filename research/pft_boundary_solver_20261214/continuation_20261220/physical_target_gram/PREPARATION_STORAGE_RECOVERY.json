@@ -1,0 +1,32 @@
+{
+  "schema": "pft.physical-preparation-storage-recovery.v1",
+  "prior": {
+    "source_commit": "ed5cd3e09d6ea5e4ff672bb84ff7cfc8358c7b29",
+    "source_freeze_sha256": "4c9320520a41f1de10fcbe310b29e9c0bbd8a3252c3963ba8afd0f3cb1c17e0c",
+    "exit_code": 1,
+    "error": "OSError(28, 'No space left on device')",
+    "stage": "prepare_owner_files.directory.mkdir",
+    "before_remote_scientific_dispatch": true,
+    "known_preparation_reads": {
+      "saved_candidate_npz": 1,
+      "offline_reference_npz": 1,
+      "checkpoint_head": 1,
+      "parent_F64_head_products": 1
+    },
+    "terminal_record_write_failed": true,
+    "scientific_candidate_solve_started": false,
+    "full_models_loaded": 0,
+    "wall_seconds": 0.7627351539995288
+  },
+  "observed_output_directory_absent": true,
+  "recovery": {
+    "prepared_input_output_directory": "/dev/shm/hepta-pft-4864/physical_preparation_v2",
+    "registered_worker_run_id": "pft-physical-case03-20261220-4864-v1",
+    "source_commit": "ed5cd3e09d6ea5e4ff672bb84ff7cfc8358c7b29",
+    "source_freeze_unchanged": true,
+    "scientific_input_or_solver_changes": false,
+    "old_remote_scientific_jobs": 0,
+    "reason": "Shared workspace ENOSPC before creating any owner input or run directory; retain failed preparation cost and use available independent temporary filesystem.",
+    "do_not_replay_an_unknown_remote_job": true
+  }
+}

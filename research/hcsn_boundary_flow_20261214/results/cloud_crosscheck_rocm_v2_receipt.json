@@ -1,0 +1,131 @@
+{
+  "schema": "hcsn.rocm-crosscheck.execution.v2",
+  "request_id": "hcsn-confined-flow-rocm-crosscheck-execute-20261214-v2-tmpdir",
+  "source_sha256": "04970d3032a76de0689b123b93068fbf0ae439ddeecefdb250d5841799adf560",
+  "host": "rog",
+  "physical_backend": "AMD HIP/ROCm",
+  "interface": "cuda:0",
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport os,hashlib,json\nparent=Path.home()/\"HeptaRuntimeTasks\"\nsource=parent/\"hcsn-confined-flow-crosscheck-20261214-v2/source.py\"\nif source.is_symlink() or hashlib.sha256(source.read_bytes()).hexdigest()!=\"04970d3032a76de0689b123b93068fbf0ae439ddeecefdb250d5841799adf560\":raise RuntimeError(\"SOURCE_CHANGED\")\nst=os.statvfs(parent)\nif st.f_bavail*st.f_frsize < 1073741824:raise RuntimeError(\"TASK_DISK_HEADROOM_BELOW_1GIB\")\nclients=[];unreadable=0\nfor p in Path(\"/proc\").iterdir():\n if not p.name.isdigit():continue\n try:\n  if p.stat().st_uid!=os.getuid() or int(p.name)==os.getpid():continue\n  for f in (p/\"fd\").iterdir():\n   try:\n    if os.readlink(f)==\"/dev/kfd\":clients.append(int(p.name));break\n   except (FileNotFoundError,PermissionError):pass\n except (FileNotFoundError,PermissionError,ProcessLookupError):unreadable+=1\nif clients:raise RuntimeError(\"EXISTING_SAME_ACCOUNT_GPU_COMPUTE_CLIENT\")\nroot=parent/\"hcsn-confined-flow-rocm-crosscheck-20261214-v2\"\nroot.mkdir(exist_ok=False);tmp=root/\"tmp\";tmp.mkdir()\nos.environ[\"TMPDIR\"]=str(tmp)\nos.chdir(root)\nprint(json.dumps({\"preflight\":\"pass\",\"disk_headroom_bytes\":st.f_bavail*st.f_frsize,\"same_account_gpu_compute_clients\":clients,\"unreadable_or_changed_processes\":unreadable,\"tmpdir\":str(tmp)}),flush=True)\npython=Path.home()/\".venvs/rocm10/bin/python\"\nos.execv(str(python),[str(python),\"-I\",\"-B\",\"-c\",\"from pathlib import Path\\nimport os,json,torch\\nif torch.version.hip is None or torch.cuda.device_count()!=1:raise RuntimeError(\\\"ROCM_DEVICE_IDENTITY_CHANGED\\\")\\np=torch.cuda.get_device_properties(0)\\nidentity={\\\"schema\\\":\\\"hcsn-rocm-crosscheck-device-v2\\\",\\\"torch\\\":torch.__version__,\\\"hip_build\\\":torch.version.hip,\\\"cuda_build\\\":torch.version.cuda,\\\"device_index\\\":0,\\\"device_interface\\\":\\\"cuda:0\\\",\\\"physical_backend\\\":\\\"AMD HIP/ROCm\\\",\\\"device_name\\\":p.name,\\\"gcn_arch_name\\\":getattr(p,\\\"gcnArchName\\\",None),\\\"total_memory\\\":p.total_memory,\\\"exclusive_reservation\\\":False,\\\"source_sha256\\\":\\\"04970d3032a76de0689b123b93068fbf0ae439ddeecefdb250d5841799adf560\\\",\\\"tmpdir\\\":os.environ[\\\"TMPDIR\\\"],\\\"change_from_v1\\\":\\\"Task-local TMPDIR on existing authorized ext4 task filesystem; no quota changes\\\"}\\nPath(\\\"runtime_rocm_identity.json\\\").write_text(json.dumps(identity,indent=2)+\\\"\\\\n\\\")\\nprint(json.dumps(identity),flush=True)\\npython=Path.home()/\\\".venvs/rocm10/bin/python\\\"\\nsource=Path.home()/\\\"HeptaRuntimeTasks/hcsn-confined-flow-crosscheck-20261214-v2/source.py\\\"\\nos.execv(str(python),[str(python),\\\"-I\\\",\\\"-B\\\",str(source),\\\"--device\\\",\\\"cuda\\\"])\\n\"])\n"
+      ],
+      "created_unix_ms": 1797250850118,
+      "cwd": null,
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2747f9d46-10ced-18ea7",
+      "idempotency_key": "hcsn-confined-flow-rocm-crosscheck-execute-20261214-v2-tmpdir",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a2747f9d46-10ced-18ea7",
+      "request_digest": "468c573db04617ca08d14c10901c125bdbeac2239c40e29fefa6da5c6a3e7a46",
+      "request_fingerprint": 5083534001856453000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2747f9d46-10ced-18ea7"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2747f9d46-10ced-18ea7"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal_status": {
+    "at_unix_ms": 1797250879088,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2747f9d46-10ced-18ea7",
+    "launch_nonce": "20cdd461ed1abfe829562248c9ba36cc",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 2809,
+        "stored": 2809
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"preflight\": \"pass\", \"disk_headroom_bytes\": 2802393088, \"same_account_gpu_compute_clients\": [], \"unreadable_or_changed_processes\": 13, \"tmpdir\": \"$REMOTE_HOME/HeptaRuntimeTasks/hcsn-confined-flow-rocm-crosscheck-20261214-v2/tmp\"}\n{\"schema\": \"hcsn-rocm-crosscheck-device-v2\", \"torch\": \"2.13.0+rocm10.0.0\", \"hip_build\": \"7.15.26333\", \"cuda_build\": null, \"device_index\": 0, \"device_interface\": \"cuda:0\", \"physical_backend\": \"AMD HIP/ROCm\", \"device_name\": \"AMD Radeon 8060S Graphics\", \"gcn_arch_name\": \"gfx1151\", \"total_memory\": 107374182400, \"exclusive_reservation\": false, \"source_sha256\": \"04970d3032a76de0689b123b93068fbf0ae439ddeecefdb250d5841799adf560\", \"tmpdir\": \"$REMOTE_HOME/HeptaRuntimeTasks/hcsn-confined-flow-rocm-crosscheck-20261214-v2/tmp\", \"change_from_v1\": \"Task-local TMPDIR on existing authorized ext4 task filesystem; no quota changes\"}\n{\"runtime_probe\": {\"torch_import_error\": null, \"torch_version\": \"2.13.0+rocm10.0.0\", \"cuda_available\": true, \"cuda_build\": null, \"device_count\": 1}}\n{\"checkpoint\": \"setup\", \"device\": \"cuda:0\", \"name\": null, \"passed\": null, \"seconds\": null}\n{\"checkpoint\": \"case\", \"device\": \"cuda:0\", \"name\": \"nominal_32\", \"passed\": true, \"seconds\": null}\n{\"checkpoint\": \"case\", \"device\": \"cuda:0\", \"name\": \"nominal_128\", \"passed\": true, \"seconds\": null}\n{\"checkpoint\": \"case\", \"device\": \"cuda:0\", \"name\": \"joint_C1_contact\", \"passed\": true, \"seconds\": null}\n{\"checkpoint\": \"case\", \"device\": \"cuda:0\", \"name\": \"restoring_core_join\", \"passed\": true, \"seconds\": null}\n{\"checkpoint\": \"case\", \"device\": \"cuda:0\", \"name\": \"both_exterior_strips\", \"passed\": true, \"seconds\": null}\n{\"checkpoint\": \"case\", \"device\": \"cuda:0\", \"name\": \"negative_coupling_and_amplitude\", \"passed\": true, \"seconds\": null}\n{\"checkpoint\": \"case\", \"device\": \"cuda:0\", \"name\": \"zero_amplitude_sensitivity\", \"passed\": true, \"seconds\": null}\n{\"checkpoint\": \"case\", \"device\": \"cuda:0\", \"name\": \"admitted_domain_faces\", \"passed\": true, \"seconds\": null}\n{\"checkpoint\": \"case\", \"device\": \"cuda:0\", \"name\": \"shared_parameter_batch\", \"passed\": true, \"seconds\": null}\n{\"checkpoint\": \"case\", \"device\": \"cuda:0\", \"name\": \"paired_parameter_batch\", \"passed\": true, \"seconds\": null}\n{\"checkpoint\": \"warmup\", \"device\": \"cuda:0\", \"name\": null, \"passed\": null, \"seconds\": null}\n{\"checkpoint\": \"benchmark\", \"device\": \"cuda:0\", \"name\": null, \"passed\": null, \"seconds\": 2.042798719019629}\n{\"checkpoint\": \"benchmark\", \"device\": \"cuda:0\", \"name\": null, \"passed\": null, \"seconds\": 2.3387597600230947}\n{\"checkpoint\": \"benchmark\", \"device\": \"cuda:0\", \"name\": null, \"passed\": null, \"seconds\": 2.476705744978972}\n{\"status\": \"pass\", \"device\": \"cuda\", \"passed_cases\": 10, \"total_cases\": 10, \"artifact_sha256\": \"c3285f074d8f1408a4c4d1c600d651f70e13a9a9cb245a9ed398ea62e4c191f2\", \"error_type\": null, \"message\": null, \"traceback\": null}\n",
+  "stderr": "",
+  "source_readback": [
+    {
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-confined-flow-crosscheck-20261214-v2/source.py",
+      "sha256": "04970d3032a76de0689b123b93068fbf0ae439ddeecefdb250d5841799adf560",
+      "size": 30612
+    }
+  ],
+  "prior_failed_run_receipt": "cloud_crosscheck_rocm_v1_receipt.json",
+  "diagnosed_change": "Only TMPDIR points to this task's ordinary authorized ext4 directory; current uid, /tmp and /dev/shm quotas and shared cache are unchanged. The scientific wrapper and embedded scripts/cases/table are unchanged.",
+  "documentation": [
+    "https://clang.llvm.org/docs/CommandGuide/clang.html#environment",
+    "https://man7.org/linux/man-pages/man2/quotactl.2.html"
+  ],
+  "artifacts": [
+    {
+      "remote_path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-confined-flow-rocm-crosscheck-20261214-v2/confined_flow_crosscheck.json",
+      "sha256": "c3285f074d8f1408a4c4d1c600d651f70e13a9a9cb245a9ed398ea62e4c191f2",
+      "size": 24573,
+      "version": "66306:45682666:24573:1797250878035023033:1797250878035023033"
+    },
+    {
+      "remote_path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-confined-flow-rocm-crosscheck-20261214-v2/confined_flow_crosscheck.cuda.progress.jsonl",
+      "sha256": "792f1b321e39b67c365ac6c985b33abb06955d562a173636db30ef8f0137a7b7",
+      "size": 43431,
+      "version": "66306:45682667:43431:1797250878029315680:1797250878029315680"
+    },
+    {
+      "remote_path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-confined-flow-rocm-crosscheck-20261214-v2/runtime_rocm_identity.json",
+      "sha256": "72b2084b9a7bc3b85e21fe41dda4e4636f2835696d68f492f8e89b2601325c13",
+      "size": 653,
+      "version": "66306:45682665:653:1797250853947124119:1797250853947124119"
+    }
+  ],
+  "resource_limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "timeout_seconds": 300
+  },
+  "scientific_status": "pass",
+  "passed_cases": 10,
+  "total_cases": 10,
+  "exclusive_reservation": false,
+  "NVIDIA_CUDA_qualification": false,
+  "AMD_ROCm_qualification": true,
+  "scientific_source_or_gates_changed": false
+}

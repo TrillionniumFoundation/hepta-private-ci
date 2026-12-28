@@ -1,0 +1,88 @@
+{
+  "left_parent": "816b0399e4e6244576535d67ea7cdb1e21dd262e",
+  "right_parent": "36f37d805e324da3b7fa36519eee01c65cce8238",
+  "normal_merge": true,
+  "decisions": {
+    "matrix_sdk": "Both sides require =0.20.1. Retain current bounded-cipher SQLite patch and event-cache readiness gate; old subscribe API has already been removed.",
+    "dependency_graph": "Keep coherent current Cargo/Bazel locks, including pure compute crates, gix 0.91, local compatibility patches and current feature edges. Donor lock also contains incidental upgrades/downgrades unrelated to its only manifest change (Matrix 0.19.1 to 0.20.1).",
+    "ci": "Retain affected-owner formatter and reverse-consumer test steps and existing timeout. No required step or failure condition removed.",
+    "v8": "Existing argument array already disables default features for both jobs; preserve one copy instead of adding duplicate else flag.",
+    "registry_io_test": "Retain existing bounded complete POST read and real response_written barrier, explicit server join and timeout assertions.",
+    "codespell": "Integrate donor exact historical diagnostics ledger; no production source exclusion or wildcard is added. Existing bytes of all eight additional historical paths match donor blob pins."
+  },
+  "additional_historical_diagnostics": [
+    {
+      "path": "research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py",
+      "expected": "59d3e46efc45bab7623b8dc143d003b540b927b2",
+      "actual": "59d3e46efc45bab7623b8dc143d003b540b927b2",
+      "equal": true,
+      "findings": 7
+    },
+    {
+      "path": "research/wsp_continuation_20261225_3b67/e6_core_gauge_bridge_v2/THEORY.zh.md",
+      "expected": "a82df59540f461a4e4794f9ec56f7b63b1c20f3c",
+      "actual": "a82df59540f461a4e4794f9ec56f7b63b1c20f3c",
+      "equal": true,
+      "findings": 1
+    },
+    {
+      "path": "research/wsp_continuation_20261225_3b67/new_lsq159_matched_study/candidate/threadpoolctl.py",
+      "expected": "aea33509dc5512c0e845d387e01577c22f027676",
+      "actual": "aea33509dc5512c0e845d387e01577c22f027676",
+      "equal": true,
+      "findings": 4
+    },
+    {
+      "path": "research/wsp_continuation_20261225_3b67/official_wsp_reproductions_v1/weightloop_r0/OFFICIAL.stdout",
+      "expected": "9e3416899007e587664469fc0a3d6ff3c2bb371e",
+      "actual": "9e3416899007e587664469fc0a3d6ff3c2bb371e",
+      "equal": true,
+      "findings": 1
+    },
+    {
+      "path": "research/wsp_continuation_20261225_3b67/official_wsp_reproductions_v1/weightloop_r0/RESULT.json",
+      "expected": "44efad1f4426e03d5eaadd5c98f43b94bd87ed26",
+      "actual": "44efad1f4426e03d5eaadd5c98f43b94bd87ed26",
+      "equal": true,
+      "findings": 1
+    },
+    {
+      "path": "research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py",
+      "expected": "4b0c48a1a499e402f315a4aa3ff2bef6944371b9",
+      "actual": "4b0c48a1a499e402f315a4aa3ff2bef6944371b9",
+      "equal": true,
+      "findings": 6
+    },
+    {
+      "path": "research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py",
+      "expected": "ba6c9eb268f24b704148c2093ee418761d859885",
+      "actual": "ba6c9eb268f24b704148c2093ee418761d859885",
+      "equal": true,
+      "findings": 7
+    },
+    {
+      "path": "research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py",
+      "expected": "c9d3a9f158a4499b02fd059c0c9a1834517a225b",
+      "actual": "c9d3a9f158a4499b02fd059c0c9a1834517a225b",
+      "equal": true,
+      "findings": 10
+    }
+  ],
+  "python_regression_run": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "scripts.test_codespell_evidence",
+      "scripts.test_hepta_format_scope"
+    ],
+    "exit": 0,
+    "seconds": 14.096482027000093,
+    "log_sha256": "2e917aeefee8c3290e455b80f08e46045cebf4e8386634cc2668cbab0292bad0",
+    "hydrated_original_fixtures": 47,
+    "previous_environment_error": "47 tracked immutable fixtures were absent from the cloud sparse worktree; exact HEAD bytes restored before this run"
+  },
+  "python_tests_passed": 78,
+  "full_repository_codespell_scan": "not represented by these unit tests"
+}

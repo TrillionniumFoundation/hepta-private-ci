@@ -365,7 +365,11 @@ fn current_view_acquisition_failure_permanently_closes_cached_consumer() {
 
     let error = PinnedCandidateLoadError::from(ArtifactStorageError::Unavailable);
     assert_eq!(
-        cached.with_current_result(Err(error), |_| panic!("failed acquisition consumed")),
+        cached.with_current_result(
+            Err(error),
+            /*now*/ 20,
+            |_| panic!("failed acquisition consumed")
+        ),
         Err::<(), _>(error)
     );
     let (file, current) = write_view(&directory, &registry, "current");
@@ -374,3 +378,6 @@ fn current_view_acquisition_failure_permanently_closes_cached_consumer() {
         Err::<(), _>(PinnedCandidateLoadError::Unavailable)
     );
 }
+
+#[path = "pinned_provenance_tests.rs"]
+mod provenance_tests;

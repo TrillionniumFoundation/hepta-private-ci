@@ -1,0 +1,1877 @@
+{
+  "schema": "hcsn-prospective-confirmation-independent-review-v1",
+  "audit_pass": true,
+  "recorded_scientific_outcome": "pass",
+  "independent_teacher_byte_identity": true,
+  "source_sha256": {
+    "result": "7d4ec2e53c15898773e7302bad055bbab5354511c2b655a93cb138582432bba7",
+    "protocol": "f1edfdd7eb6b5c07e59eb5f62feb277cd5bc9fe5f182c726aa0922e3ace9815f",
+    "review_script": "1037a03a7482bf6ec8ba697ee0207157002771622646c9743406e7ca8fe6e26e",
+    "independent_tangent_source": "0a2a403df7ad0190849f6a6f5881c0fa25b2eb52d97a9190b464b95bdc5c4b14",
+    "independent_qp_lower_bounds": "9565d497302d80704a975802b95ae92b496c187f35bb981ce37586f7cb0e443b"
+  },
+  "review_runtime_numpy": "2.3.5",
+  "recorded_runtime_numpy": "2.5.2",
+  "runs_reviewed": 12,
+  "learning_tasks": 2,
+  "planned_timing_pairs_per_task": 3,
+  "unique_parameter_panel_replays": 35,
+  "run_reviews": [
+    {
+      "case": "moderate_excitatory",
+      "replicate": 1,
+      "method": "adjoint_adam",
+      "teacher_hash_checks": [
+        {
+          "panel": "train",
+          "independent_teacher_sha256": "c5c6f6315523d701832ae0a81ee484303727acf93986d219de11701161677122",
+          "recorded_teacher_sha256": "c5c6f6315523d701832ae0a81ee484303727acf93986d219de11701161677122",
+          "byte_identity": true
+        },
+        {
+          "panel": "heldout",
+          "independent_teacher_sha256": "1f72ba4e79fafafa31db57adf06813bedd7f1624b37247274a9eb234f41bce32",
+          "recorded_teacher_sha256": "1f72ba4e79fafafa31db57adf06813bedd7f1624b37247274a9eb234f41bce32",
+          "byte_identity": true
+        }
+      ],
+      "metric_errors": [
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        }
+      ],
+      "initial_gradient_error": 1.5178830414797062e-18,
+      "update_or_candidate_reviews": [
+        {
+          "iteration": 1,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.5178830414797062e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 2,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.3010426069826053e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 3,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 6.505213034913027e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 4,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 3.2526065174565133e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        }
+      ],
+      "all_cost_counts_agree": true,
+      "first_train_gate_iteration": 4,
+      "scientific_quality_pass": true
+    },
+    {
+      "case": "moderate_excitatory",
+      "replicate": 1,
+      "method": "box_gn",
+      "teacher_hash_checks": [
+        {
+          "panel": "train",
+          "independent_teacher_sha256": "c5c6f6315523d701832ae0a81ee484303727acf93986d219de11701161677122",
+          "recorded_teacher_sha256": "c5c6f6315523d701832ae0a81ee484303727acf93986d219de11701161677122",
+          "byte_identity": true
+        },
+        {
+          "panel": "heldout",
+          "independent_teacher_sha256": "1f72ba4e79fafafa31db57adf06813bedd7f1624b37247274a9eb234f41bce32",
+          "recorded_teacher_sha256": "1f72ba4e79fafafa31db57adf06813bedd7f1624b37247274a9eb234f41bce32",
+          "byte_identity": true
+        }
+      ],
+      "metric_errors": [
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        }
+      ],
+      "initial_gradient_error": 1.5178830414797062e-18,
+      "update_or_candidate_reviews": [
+        {
+          "iteration": 1,
+          "attempt": 1,
+          "independent_candidate_loss_error": 0.0,
+          "independent_predicted_decrease_error": 1.0842021724855044e-19,
+          "reconstructed_convex_quadratic_gap_upper": {
+            "numerator": "1533374444942254386560966764815",
+            "denominator": "5986310706507378352962293074805895248510699696029696",
+            "display_only": 2.5614681898742913e-22
+          },
+          "accepted": true
+        }
+      ],
+      "all_cost_counts_agree": true,
+      "first_train_gate_iteration": 1,
+      "scientific_quality_pass": true
+    },
+    {
+      "case": "inhibitory_fast_adaptation",
+      "replicate": 1,
+      "method": "box_gn",
+      "teacher_hash_checks": [
+        {
+          "panel": "train",
+          "independent_teacher_sha256": "5020e495ef87515a152330bcffbd2d4bf31d48faf09d30ddf067f58a987332bc",
+          "recorded_teacher_sha256": "5020e495ef87515a152330bcffbd2d4bf31d48faf09d30ddf067f58a987332bc",
+          "byte_identity": true
+        },
+        {
+          "panel": "heldout",
+          "independent_teacher_sha256": "2bfaba1373f1bbae479dffcf8d8eb4305b0573444552f09146359ab6562437b1",
+          "recorded_teacher_sha256": "2bfaba1373f1bbae479dffcf8d8eb4305b0573444552f09146359ab6562437b1",
+          "byte_identity": true
+        }
+      ],
+      "metric_errors": [
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        }
+      ],
+      "initial_gradient_error": 2.6020852139652106e-18,
+      "update_or_candidate_reviews": [
+        {
+          "iteration": 1,
+          "attempt": 1,
+          "independent_candidate_loss_error": 0.0,
+          "independent_predicted_decrease_error": 4.336808689942018e-19,
+          "reconstructed_convex_quadratic_gap_upper": {
+            "numerator": "67247101923590897888726507131831",
+            "denominator": "5986310706507378352962293074805895248510699696029696",
+            "display_only": 1.1233480054834173e-20
+          },
+          "accepted": true
+        },
+        {
+          "iteration": 2,
+          "attempt": 1,
+          "independent_candidate_loss_error": 0.0,
+          "independent_predicted_decrease_error": 2.168404344971009e-19,
+          "reconstructed_convex_quadratic_gap_upper": {
+            "numerator": "15857296698999482284499025105131",
+            "denominator": "93536104789177786765035829293842113257979682750464",
+            "display_only": 1.6953129205818912e-19
+          },
+          "accepted": true
+        },
+        {
+          "iteration": 3,
+          "attempt": 1,
+          "independent_candidate_loss_error": 0.0,
+          "independent_predicted_decrease_error": 0.0,
+          "reconstructed_convex_quadratic_gap_upper": {
+            "numerator": "1960697198922476096378263018749077",
+            "denominator": "5986310706507378352962293074805895248510699696029696",
+            "display_only": 3.2753014252853825e-19
+          },
+          "accepted": true
+        }
+      ],
+      "all_cost_counts_agree": true,
+      "first_train_gate_iteration": 3,
+      "scientific_quality_pass": true
+    },
+    {
+      "case": "inhibitory_fast_adaptation",
+      "replicate": 1,
+      "method": "adjoint_adam",
+      "teacher_hash_checks": [
+        {
+          "panel": "train",
+          "independent_teacher_sha256": "5020e495ef87515a152330bcffbd2d4bf31d48faf09d30ddf067f58a987332bc",
+          "recorded_teacher_sha256": "5020e495ef87515a152330bcffbd2d4bf31d48faf09d30ddf067f58a987332bc",
+          "byte_identity": true
+        },
+        {
+          "panel": "heldout",
+          "independent_teacher_sha256": "2bfaba1373f1bbae479dffcf8d8eb4305b0573444552f09146359ab6562437b1",
+          "recorded_teacher_sha256": "2bfaba1373f1bbae479dffcf8d8eb4305b0573444552f09146359ab6562437b1",
+          "byte_identity": true
+        }
+      ],
+      "metric_errors": [
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        }
+      ],
+      "initial_gradient_error": 2.6020852139652106e-18,
+      "update_or_candidate_reviews": [
+        {
+          "iteration": 1,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 2.6020852139652106e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 2,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 2.8189256484623115e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 3,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.3010426069826053e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 4,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 8.673617379884035e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 5,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 2.3852447794681098e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 6,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 5.421010862427522e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 7,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 4.336808689942018e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 8,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 6.505213034913027e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 9,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 7.589415207398531e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 10,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 5.421010862427522e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 11,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 8.673617379884035e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 12,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 4.336808689942018e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 13,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.0842021724855044e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 14,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 8.673617379884035e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 15,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 2.168404344971009e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 16,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.0842021724855044e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 17,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 3.2526065174565133e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 18,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 4.336808689942018e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 19,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.3552527156068805e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        }
+      ],
+      "all_cost_counts_agree": true,
+      "first_train_gate_iteration": 19,
+      "scientific_quality_pass": true
+    },
+    {
+      "case": "moderate_excitatory",
+      "replicate": 2,
+      "method": "box_gn",
+      "teacher_hash_checks": [
+        {
+          "panel": "train",
+          "independent_teacher_sha256": "c5c6f6315523d701832ae0a81ee484303727acf93986d219de11701161677122",
+          "recorded_teacher_sha256": "c5c6f6315523d701832ae0a81ee484303727acf93986d219de11701161677122",
+          "byte_identity": true
+        },
+        {
+          "panel": "heldout",
+          "independent_teacher_sha256": "1f72ba4e79fafafa31db57adf06813bedd7f1624b37247274a9eb234f41bce32",
+          "recorded_teacher_sha256": "1f72ba4e79fafafa31db57adf06813bedd7f1624b37247274a9eb234f41bce32",
+          "byte_identity": true
+        }
+      ],
+      "metric_errors": [
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        }
+      ],
+      "initial_gradient_error": 1.5178830414797062e-18,
+      "update_or_candidate_reviews": [
+        {
+          "iteration": 1,
+          "attempt": 1,
+          "independent_candidate_loss_error": 0.0,
+          "independent_predicted_decrease_error": 1.0842021724855044e-19,
+          "reconstructed_convex_quadratic_gap_upper": {
+            "numerator": "1533374444942254386560966764815",
+            "denominator": "5986310706507378352962293074805895248510699696029696",
+            "display_only": 2.5614681898742913e-22
+          },
+          "accepted": true
+        }
+      ],
+      "all_cost_counts_agree": true,
+      "first_train_gate_iteration": 1,
+      "scientific_quality_pass": true
+    },
+    {
+      "case": "moderate_excitatory",
+      "replicate": 2,
+      "method": "adjoint_adam",
+      "teacher_hash_checks": [
+        {
+          "panel": "train",
+          "independent_teacher_sha256": "c5c6f6315523d701832ae0a81ee484303727acf93986d219de11701161677122",
+          "recorded_teacher_sha256": "c5c6f6315523d701832ae0a81ee484303727acf93986d219de11701161677122",
+          "byte_identity": true
+        },
+        {
+          "panel": "heldout",
+          "independent_teacher_sha256": "1f72ba4e79fafafa31db57adf06813bedd7f1624b37247274a9eb234f41bce32",
+          "recorded_teacher_sha256": "1f72ba4e79fafafa31db57adf06813bedd7f1624b37247274a9eb234f41bce32",
+          "byte_identity": true
+        }
+      ],
+      "metric_errors": [
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        }
+      ],
+      "initial_gradient_error": 1.5178830414797062e-18,
+      "update_or_candidate_reviews": [
+        {
+          "iteration": 1,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.5178830414797062e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 2,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.3010426069826053e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 3,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 6.505213034913027e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 4,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 3.2526065174565133e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        }
+      ],
+      "all_cost_counts_agree": true,
+      "first_train_gate_iteration": 4,
+      "scientific_quality_pass": true
+    },
+    {
+      "case": "inhibitory_fast_adaptation",
+      "replicate": 2,
+      "method": "adjoint_adam",
+      "teacher_hash_checks": [
+        {
+          "panel": "train",
+          "independent_teacher_sha256": "5020e495ef87515a152330bcffbd2d4bf31d48faf09d30ddf067f58a987332bc",
+          "recorded_teacher_sha256": "5020e495ef87515a152330bcffbd2d4bf31d48faf09d30ddf067f58a987332bc",
+          "byte_identity": true
+        },
+        {
+          "panel": "heldout",
+          "independent_teacher_sha256": "2bfaba1373f1bbae479dffcf8d8eb4305b0573444552f09146359ab6562437b1",
+          "recorded_teacher_sha256": "2bfaba1373f1bbae479dffcf8d8eb4305b0573444552f09146359ab6562437b1",
+          "byte_identity": true
+        }
+      ],
+      "metric_errors": [
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        }
+      ],
+      "initial_gradient_error": 2.6020852139652106e-18,
+      "update_or_candidate_reviews": [
+        {
+          "iteration": 1,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 2.6020852139652106e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 2,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 2.8189256484623115e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 3,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.3010426069826053e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 4,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 8.673617379884035e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 5,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 2.3852447794681098e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 6,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 5.421010862427522e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 7,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 4.336808689942018e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 8,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 6.505213034913027e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 9,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 7.589415207398531e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 10,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 5.421010862427522e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 11,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 8.673617379884035e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 12,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 4.336808689942018e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 13,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.0842021724855044e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 14,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 8.673617379884035e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 15,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 2.168404344971009e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 16,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.0842021724855044e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 17,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 3.2526065174565133e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 18,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 4.336808689942018e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 19,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.3552527156068805e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        }
+      ],
+      "all_cost_counts_agree": true,
+      "first_train_gate_iteration": 19,
+      "scientific_quality_pass": true
+    },
+    {
+      "case": "inhibitory_fast_adaptation",
+      "replicate": 2,
+      "method": "box_gn",
+      "teacher_hash_checks": [
+        {
+          "panel": "train",
+          "independent_teacher_sha256": "5020e495ef87515a152330bcffbd2d4bf31d48faf09d30ddf067f58a987332bc",
+          "recorded_teacher_sha256": "5020e495ef87515a152330bcffbd2d4bf31d48faf09d30ddf067f58a987332bc",
+          "byte_identity": true
+        },
+        {
+          "panel": "heldout",
+          "independent_teacher_sha256": "2bfaba1373f1bbae479dffcf8d8eb4305b0573444552f09146359ab6562437b1",
+          "recorded_teacher_sha256": "2bfaba1373f1bbae479dffcf8d8eb4305b0573444552f09146359ab6562437b1",
+          "byte_identity": true
+        }
+      ],
+      "metric_errors": [
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        }
+      ],
+      "initial_gradient_error": 2.6020852139652106e-18,
+      "update_or_candidate_reviews": [
+        {
+          "iteration": 1,
+          "attempt": 1,
+          "independent_candidate_loss_error": 0.0,
+          "independent_predicted_decrease_error": 4.336808689942018e-19,
+          "reconstructed_convex_quadratic_gap_upper": {
+            "numerator": "67247101923590897888726507131831",
+            "denominator": "5986310706507378352962293074805895248510699696029696",
+            "display_only": 1.1233480054834173e-20
+          },
+          "accepted": true
+        },
+        {
+          "iteration": 2,
+          "attempt": 1,
+          "independent_candidate_loss_error": 0.0,
+          "independent_predicted_decrease_error": 2.168404344971009e-19,
+          "reconstructed_convex_quadratic_gap_upper": {
+            "numerator": "15857296698999482284499025105131",
+            "denominator": "93536104789177786765035829293842113257979682750464",
+            "display_only": 1.6953129205818912e-19
+          },
+          "accepted": true
+        },
+        {
+          "iteration": 3,
+          "attempt": 1,
+          "independent_candidate_loss_error": 0.0,
+          "independent_predicted_decrease_error": 0.0,
+          "reconstructed_convex_quadratic_gap_upper": {
+            "numerator": "1960697198922476096378263018749077",
+            "denominator": "5986310706507378352962293074805895248510699696029696",
+            "display_only": 3.2753014252853825e-19
+          },
+          "accepted": true
+        }
+      ],
+      "all_cost_counts_agree": true,
+      "first_train_gate_iteration": 3,
+      "scientific_quality_pass": true
+    },
+    {
+      "case": "moderate_excitatory",
+      "replicate": 3,
+      "method": "adjoint_adam",
+      "teacher_hash_checks": [
+        {
+          "panel": "train",
+          "independent_teacher_sha256": "c5c6f6315523d701832ae0a81ee484303727acf93986d219de11701161677122",
+          "recorded_teacher_sha256": "c5c6f6315523d701832ae0a81ee484303727acf93986d219de11701161677122",
+          "byte_identity": true
+        },
+        {
+          "panel": "heldout",
+          "independent_teacher_sha256": "1f72ba4e79fafafa31db57adf06813bedd7f1624b37247274a9eb234f41bce32",
+          "recorded_teacher_sha256": "1f72ba4e79fafafa31db57adf06813bedd7f1624b37247274a9eb234f41bce32",
+          "byte_identity": true
+        }
+      ],
+      "metric_errors": [
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        }
+      ],
+      "initial_gradient_error": 1.5178830414797062e-18,
+      "update_or_candidate_reviews": [
+        {
+          "iteration": 1,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.5178830414797062e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 2,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.3010426069826053e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 3,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 6.505213034913027e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 4,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 3.2526065174565133e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        }
+      ],
+      "all_cost_counts_agree": true,
+      "first_train_gate_iteration": 4,
+      "scientific_quality_pass": true
+    },
+    {
+      "case": "moderate_excitatory",
+      "replicate": 3,
+      "method": "box_gn",
+      "teacher_hash_checks": [
+        {
+          "panel": "train",
+          "independent_teacher_sha256": "c5c6f6315523d701832ae0a81ee484303727acf93986d219de11701161677122",
+          "recorded_teacher_sha256": "c5c6f6315523d701832ae0a81ee484303727acf93986d219de11701161677122",
+          "byte_identity": true
+        },
+        {
+          "panel": "heldout",
+          "independent_teacher_sha256": "1f72ba4e79fafafa31db57adf06813bedd7f1624b37247274a9eb234f41bce32",
+          "recorded_teacher_sha256": "1f72ba4e79fafafa31db57adf06813bedd7f1624b37247274a9eb234f41bce32",
+          "byte_identity": true
+        }
+      ],
+      "metric_errors": [
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        }
+      ],
+      "initial_gradient_error": 1.5178830414797062e-18,
+      "update_or_candidate_reviews": [
+        {
+          "iteration": 1,
+          "attempt": 1,
+          "independent_candidate_loss_error": 0.0,
+          "independent_predicted_decrease_error": 1.0842021724855044e-19,
+          "reconstructed_convex_quadratic_gap_upper": {
+            "numerator": "1533374444942254386560966764815",
+            "denominator": "5986310706507378352962293074805895248510699696029696",
+            "display_only": 2.5614681898742913e-22
+          },
+          "accepted": true
+        }
+      ],
+      "all_cost_counts_agree": true,
+      "first_train_gate_iteration": 1,
+      "scientific_quality_pass": true
+    },
+    {
+      "case": "inhibitory_fast_adaptation",
+      "replicate": 3,
+      "method": "box_gn",
+      "teacher_hash_checks": [
+        {
+          "panel": "train",
+          "independent_teacher_sha256": "5020e495ef87515a152330bcffbd2d4bf31d48faf09d30ddf067f58a987332bc",
+          "recorded_teacher_sha256": "5020e495ef87515a152330bcffbd2d4bf31d48faf09d30ddf067f58a987332bc",
+          "byte_identity": true
+        },
+        {
+          "panel": "heldout",
+          "independent_teacher_sha256": "2bfaba1373f1bbae479dffcf8d8eb4305b0573444552f09146359ab6562437b1",
+          "recorded_teacher_sha256": "2bfaba1373f1bbae479dffcf8d8eb4305b0573444552f09146359ab6562437b1",
+          "byte_identity": true
+        }
+      ],
+      "metric_errors": [
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        }
+      ],
+      "initial_gradient_error": 2.6020852139652106e-18,
+      "update_or_candidate_reviews": [
+        {
+          "iteration": 1,
+          "attempt": 1,
+          "independent_candidate_loss_error": 0.0,
+          "independent_predicted_decrease_error": 4.336808689942018e-19,
+          "reconstructed_convex_quadratic_gap_upper": {
+            "numerator": "67247101923590897888726507131831",
+            "denominator": "5986310706507378352962293074805895248510699696029696",
+            "display_only": 1.1233480054834173e-20
+          },
+          "accepted": true
+        },
+        {
+          "iteration": 2,
+          "attempt": 1,
+          "independent_candidate_loss_error": 0.0,
+          "independent_predicted_decrease_error": 2.168404344971009e-19,
+          "reconstructed_convex_quadratic_gap_upper": {
+            "numerator": "15857296698999482284499025105131",
+            "denominator": "93536104789177786765035829293842113257979682750464",
+            "display_only": 1.6953129205818912e-19
+          },
+          "accepted": true
+        },
+        {
+          "iteration": 3,
+          "attempt": 1,
+          "independent_candidate_loss_error": 0.0,
+          "independent_predicted_decrease_error": 0.0,
+          "reconstructed_convex_quadratic_gap_upper": {
+            "numerator": "1960697198922476096378263018749077",
+            "denominator": "5986310706507378352962293074805895248510699696029696",
+            "display_only": 3.2753014252853825e-19
+          },
+          "accepted": true
+        }
+      ],
+      "all_cost_counts_agree": true,
+      "first_train_gate_iteration": 3,
+      "scientific_quality_pass": true
+    },
+    {
+      "case": "inhibitory_fast_adaptation",
+      "replicate": 3,
+      "method": "adjoint_adam",
+      "teacher_hash_checks": [
+        {
+          "panel": "train",
+          "independent_teacher_sha256": "5020e495ef87515a152330bcffbd2d4bf31d48faf09d30ddf067f58a987332bc",
+          "recorded_teacher_sha256": "5020e495ef87515a152330bcffbd2d4bf31d48faf09d30ddf067f58a987332bc",
+          "byte_identity": true
+        },
+        {
+          "panel": "heldout",
+          "independent_teacher_sha256": "2bfaba1373f1bbae479dffcf8d8eb4305b0573444552f09146359ab6562437b1",
+          "recorded_teacher_sha256": "2bfaba1373f1bbae479dffcf8d8eb4305b0573444552f09146359ab6562437b1",
+          "byte_identity": true
+        }
+      ],
+      "metric_errors": [
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "train",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "baseline",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_mse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "normalized_rmse",
+          "absolute_difference": 0.0
+        },
+        {
+          "stage": "final",
+          "panel": "heldout",
+          "metric": "physical_channel_rmse",
+          "absolute_difference": 0.0
+        }
+      ],
+      "initial_gradient_error": 2.6020852139652106e-18,
+      "update_or_candidate_reviews": [
+        {
+          "iteration": 1,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 2.6020852139652106e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 2,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 2.8189256484623115e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 3,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.3010426069826053e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 4,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 8.673617379884035e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 5,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 2.3852447794681098e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 6,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 5.421010862427522e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 7,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 4.336808689942018e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 8,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 6.505213034913027e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 9,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 7.589415207398531e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 10,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 5.421010862427522e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 11,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 8.673617379884035e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 12,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 4.336808689942018e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 13,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.0842021724855044e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 14,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 8.673617379884035e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 15,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 2.168404344971009e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 16,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.0842021724855044e-18,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 17,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 3.2526065174565133e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 18,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 4.336808689942018e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        },
+        {
+          "iteration": 19,
+          "independent_pre_loss_error": 0.0,
+          "independent_adjoint_gradient_error": 1.3552527156068805e-19,
+          "moment_update_and_projected_step_error": 0.0,
+          "independent_post_loss_error": 0.0
+        }
+      ],
+      "all_cost_counts_agree": true,
+      "first_train_gate_iteration": 19,
+      "scientific_quality_pass": true
+    }
+  ],
+  "pair_checks": [
+    {
+      "case": "moderate_excitatory",
+      "replicate": 1,
+      "qualified": true,
+      "verified_end_to_end_ratio": 1.4970880908088335
+    },
+    {
+      "case": "inhibitory_fast_adaptation",
+      "replicate": 1,
+      "qualified": true,
+      "verified_end_to_end_ratio": 2.9298016898249513
+    },
+    {
+      "case": "moderate_excitatory",
+      "replicate": 2,
+      "qualified": true,
+      "verified_end_to_end_ratio": 1.4961390689997747
+    },
+    {
+      "case": "inhibitory_fast_adaptation",
+      "replicate": 2,
+      "qualified": true,
+      "verified_end_to_end_ratio": 3.0520026769469912
+    },
+    {
+      "case": "moderate_excitatory",
+      "replicate": 3,
+      "qualified": true,
+      "verified_end_to_end_ratio": 1.5959555450788427
+    },
+    {
+      "case": "inhibitory_fast_adaptation",
+      "replicate": 3,
+      "qualified": true,
+      "verified_end_to_end_ratio": 3.0197957539589195
+    }
+  ],
+  "replay_only_wall_seconds": 17.512324504999924,
+  "training_reexecuted": false,
+  "scope": "Earlier direct tangent-stage oracle reconstructs every recorded Adam gradient/update and box-GN candidate/acceptance, plus baseline/final metrics. Time ratios only recalculated from official paired windows; this replay adds no training timing claim. Teacher byte mismatch, if any, is reported explicitly across NumPy builds and does not silently become a hash pass."
+}

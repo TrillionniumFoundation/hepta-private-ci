@@ -8,6 +8,7 @@ use codex_exec_server::HttpClient;
 use codex_exec_server::HttpHeader;
 use codex_exec_server::HttpRedirectPolicy;
 use codex_exec_server::HttpRequestParams;
+use codex_exec_server::HttpRequestRestrictedParams;
 use http::HeaderMap;
 use http::HeaderValue;
 use http::Method;
@@ -22,6 +23,7 @@ use http::header::USER_AGENT;
 use oauth2::HttpRequest;
 use oauth2::HttpResponse;
 use rmcp::transport::auth::AuthorizationMetadata;
+use rmcp::transport::auth::OAuthDiscoveryRequestRole;
 use rmcp::transport::auth::OAuthHttpClient;
 use rmcp::transport::auth::OAuthHttpClientError;
 use rmcp::transport::auth::OAuthHttpClientFuture;
@@ -138,8 +140,12 @@ impl OAuthHttpClientAdapter {
         let (parts, body) = request.into_parts();
         let mut request_url =
             Url::parse(&parts.uri.to_string()).map_err(oauth_http_client_error)?;
-        let is_resource_origin = request_url.origin() == self.resource_origin;
-        let mut headers = if is_resource_origin {
+        let use_resource_headers = request_url.origin() == self.resource_origin
+            && matches!(
+                parts.extensions.get::<OAuthDiscoveryRequestRole>(),
+                None | Some(OAuthDiscoveryRequestRole::ProtectedResource)
+            );
+        let mut headers = if use_resource_headers {
             self.default_headers.clone()
         } else {
             HeaderMap::new()
@@ -147,12 +153,12 @@ impl OAuthHttpClientAdapter {
         for name in parts.headers.keys() {
             headers.remove(name);
         }
-        let has_resource_only_headers = is_resource_origin
+        let has_resource_only_headers = use_resource_headers
             && headers.iter().any(|(name, value)| {
                 name != USER_AGENT || value != HeaderValue::from_static(MCP_USER_AGENT)
             });
         headers.extend(parts.headers);
-        if !is_resource_origin {
+        if !use_resource_headers {
             headers.insert(USER_AGENT, HeaderValue::from_static(MCP_USER_AGENT));
         }
         let redirect_policy = oauth_redirect_policy(
@@ -208,7 +214,10 @@ impl OAuthHttpClientAdapter {
             params.request_id = format!("oauth-request-{request_id}");
             let (response, mut body_stream) = self
                 .http_client
-                .http_request_stream(params.clone())
+                .http_request_stream_restricted(HttpRequestRestrictedParams {
+                    request: params.clone(),
+                    configured_resource_origin: self.resource_origin.ascii_serialization(),
+                })
                 .await
                 .map_err(oauth_http_client_error)?;
             let mut body = Vec::new();
@@ -331,6 +340,10 @@ impl OAuthHttpClient for OAuthHttpClientAdapter {
 #[cfg(test)]
 #[path = "oauth_http_client_security_tests.rs"]
 mod security_tests;
+
+#[cfg(test)]
+#[path = "oauth_address_capability_tests.rs"]
+mod address_capability_tests;
 
 #[cfg(test)]
 mod tests {

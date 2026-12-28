@@ -1,0 +1,1323 @@
+{
+  "candidate_was_uncommitted_when_frozen": true,
+  "checks": [
+    {
+      "degree": 16,
+      "jacobian_entries": 115200,
+      "margins": [
+        -0.08,
+        -0.01,
+        0.0,
+        1e-12,
+        1e-08,
+        1e-05,
+        0.001,
+        0.01,
+        0.04,
+        0.08
+      ],
+      "max_absolute_value_errors": [
+        2.842170943040401e-14,
+        7.771561172376096e-16,
+        3.122502256758253e-17,
+        4.440892098500626e-16
+      ],
+      "max_near_contact_call_relative_error": 1.5543122344752192e-15,
+      "max_scaled_jacobian_error": 4.933251256540861e-14,
+      "name": "degree_16_full_values_jacobian_and_near_contact",
+      "passed": true,
+      "points": 3200
+    },
+    {
+      "degree": 32,
+      "jacobian_entries": 138240,
+      "margins": [
+        -0.1,
+        -0.01,
+        0.0,
+        1e-12,
+        1e-08,
+        1e-05,
+        0.001,
+        0.01,
+        0.04,
+        0.12,
+        0.2,
+        0.3
+      ],
+      "max_absolute_value_errors": [
+        2.842170943040401e-14,
+        7.771561172376096e-16,
+        3.3306690738754696e-16,
+        1.2212453270876722e-15
+      ],
+      "max_near_contact_call_relative_error": 1.5543122344752192e-15,
+      "max_scaled_jacobian_error": 4.933251256540861e-14,
+      "name": "degree_32_full_values_jacobian_and_near_contact",
+      "passed": true,
+      "points": 3840
+    },
+    {
+      "batch": 128,
+      "degree": 16,
+      "feature_max_abs_error": 6.415007414162233e-15,
+      "gradient_max_scaled_error": 2.55691625720033e-15,
+      "hidden_units": 8,
+      "independent_gradient_entries": 218,
+      "name": "degree_16_same_weight_12_step_forward_and_task_gradient",
+      "passed": true,
+      "readout": "ordinary trainable BP head, not a ridge solve",
+      "sequence_length": 12
+    },
+    {
+      "batch": 128,
+      "degree": 32,
+      "feature_max_abs_error": 6.415007414162233e-15,
+      "gradient_max_scaled_error": 2.55691625720033e-15,
+      "hidden_units": 8,
+      "independent_gradient_entries": 218,
+      "name": "degree_32_same_weight_12_step_forward_and_task_gradient",
+      "passed": true,
+      "readout": "ordinary trainable BP head, not a ridge solve",
+      "sequence_length": 12
+    }
+  ],
+  "cuda_runtime": "13.0",
+  "device": {
+    "compute_capability": [
+      7,
+      5
+    ],
+    "multiprocessor_count": 40,
+    "name": "Tesla T4",
+    "total_memory_bytes": 15637086208
+  },
+  "elapsed_seconds": 20.591149461999976,
+  "fp32_qualified": false,
+  "harness_sha256": "404d5d62f5d0962ed49cb9e97e47f733aea8fa93f08b5fb72f90fd713f834e01",
+  "large_model_training_speedup_claim": false,
+  "model_quality_claim": false,
+  "numpy_version": "2.4.6",
+  "passed": true,
+  "protocol": {
+    "accelerator": "T4",
+    "device": "cuda:0",
+    "dtype": "float64",
+    "point_batches": [
+      32,
+      256
+    ],
+    "preparation_batches": [
+      8,
+      256
+    ],
+    "recurrent_batch": 128,
+    "recurrent_hidden_units": 8,
+    "recurrent_objective": "same fixed weights, ordinary trainable readout, squared task loss and readout ridge penalty; gradients for all independent parameters; no optimizer update or training quality claim",
+    "recurrent_steps": 12,
+    "science_budget_seconds": 180,
+    "seed": 2026121404,
+    "setup_policy": "coefficient/model preparation is inside every complete contact and recurrent forward/backward call; separate preparation-only forward observations also retained",
+    "thresholds": {
+      "boundary_absolute": 1e-10,
+      "jacobian_scaled": 1e-09,
+      "near_call_relative": 1e-10,
+      "other_values_absolute": 1e-12,
+      "recurrent_features_absolute": 1e-11,
+      "recurrent_gradient_scaled": 1e-09
+    },
+    "timed_rounds": 6,
+    "timing": "perf_counter around full eager call and CUDA synchronize; interleaved deterministic variant rotation",
+    "timing_scope": "single owned GPU session, six samples per variant; not a throughput guarantee or training speedup claim",
+    "version": "hcsn-polynomial-cuda-v1",
+    "warmup_rounds": 3
+  },
+  "python": "3.13.18",
+  "qualification_scope": "finite sampled old/new CUDA FP64 value and first derivative comparisons, complete eager per-call timing in one owned T4 session",
+  "request_id": "hcsn-polynomial-tensor-sunfo-gpu-20261214-v1",
+  "schema": "hcsn-polynomial-cuda-qualification-v1",
+  "source_hashes": {
+    "research/hcsn_free_boundary_20261214/polynomial_contact.py": "954db98baf29a9ff55e0297561a6c0c0f5ec5f875e5f1e224f4fa9f305cc9693",
+    "research/hcsn_free_boundary_20261214/recall_benchmark.py": "68d92961b63e277afa47e4253e247b6a9ae8ccb4d178eea0f6d0d2a90c49a74c",
+    "research/hcsn_free_boundary_20261214/recall_protocol.json": "947a06f919174ee79ceb760f7901fcc4a1b5eb03b8ce8ff14c59762de3078ffc",
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3"
+  },
+  "timings": [
+    {
+      "backward": false,
+      "includes_coefficient_preparation": true,
+      "name": "preparation_forward",
+      "physical_parameter_rows": 8,
+      "variants": {
+        "original": {
+          "max_seconds": 0.003315575999977227,
+          "median_seconds": 0.0032239405000495935,
+          "min_seconds": 0.0030713120000882554,
+          "original_median_over_this_median": 1.0,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 27136,
+              "peak_allocated_bytes": 32256,
+              "seconds": 0.0032125160000759934
+            },
+            {
+              "incremental_peak_allocated_bytes": 27136,
+              "peak_allocated_bytes": 32256,
+              "seconds": 0.0030713120000882554
+            },
+            {
+              "incremental_peak_allocated_bytes": 27136,
+              "peak_allocated_bytes": 32256,
+              "seconds": 0.0032353650000231937
+            },
+            {
+              "incremental_peak_allocated_bytes": 27136,
+              "peak_allocated_bytes": 32256,
+              "seconds": 0.003142257999911635
+            },
+            {
+              "incremental_peak_allocated_bytes": 27136,
+              "peak_allocated_bytes": 32256,
+              "seconds": 0.003315575999977227
+            },
+            {
+              "incremental_peak_allocated_bytes": 27136,
+              "peak_allocated_bytes": 32256,
+              "seconds": 0.003257759999996779
+            }
+          ]
+        },
+        "polynomial_16": {
+          "max_seconds": 0.01013570499992511,
+          "median_seconds": 0.007971027999985836,
+          "min_seconds": 0.007682778000003054,
+          "original_median_over_this_median": 0.4044573046356533,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 39424,
+              "peak_allocated_bytes": 44544,
+              "seconds": 0.00812558400002672
+            },
+            {
+              "incremental_peak_allocated_bytes": 39424,
+              "peak_allocated_bytes": 44544,
+              "seconds": 0.01013570499992511
+            },
+            {
+              "incremental_peak_allocated_bytes": 39424,
+              "peak_allocated_bytes": 44544,
+              "seconds": 0.007682778000003054
+            },
+            {
+              "incremental_peak_allocated_bytes": 39424,
+              "peak_allocated_bytes": 44544,
+              "seconds": 0.007685901000058948
+            },
+            {
+              "incremental_peak_allocated_bytes": 39424,
+              "peak_allocated_bytes": 44544,
+              "seconds": 0.008018534000029831
+            },
+            {
+              "incremental_peak_allocated_bytes": 39424,
+              "peak_allocated_bytes": 44544,
+              "seconds": 0.00792352199994184
+            }
+          ]
+        },
+        "polynomial_32": {
+          "max_seconds": 0.013788258000090536,
+          "median_seconds": 0.012962813500053016,
+          "min_seconds": 0.0123899209999081,
+          "original_median_over_this_median": 0.24870684902134926,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 66048,
+              "peak_allocated_bytes": 71168,
+              "seconds": 0.013788258000090536
+            },
+            {
+              "incremental_peak_allocated_bytes": 66048,
+              "peak_allocated_bytes": 71168,
+              "seconds": 0.012646400999983598
+            },
+            {
+              "incremental_peak_allocated_bytes": 66048,
+              "peak_allocated_bytes": 71168,
+              "seconds": 0.012706896000054257
+            },
+            {
+              "incremental_peak_allocated_bytes": 66048,
+              "peak_allocated_bytes": 71168,
+              "seconds": 0.013218731000051775
+            },
+            {
+              "incremental_peak_allocated_bytes": 66048,
+              "peak_allocated_bytes": 71168,
+              "seconds": 0.0123899209999081
+            },
+            {
+              "incremental_peak_allocated_bytes": 66048,
+              "peak_allocated_bytes": 71168,
+              "seconds": 0.013550038999937897
+            }
+          ]
+        }
+      }
+    },
+    {
+      "backward": false,
+      "includes_coefficient_preparation": true,
+      "name": "preparation_forward",
+      "physical_parameter_rows": 256,
+      "variants": {
+        "original": {
+          "max_seconds": 0.005371633999970982,
+          "median_seconds": 0.0032980700000280194,
+          "min_seconds": 0.0030748840000569544,
+          "original_median_over_this_median": 1.0,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 584192,
+              "seconds": 0.003462775999992118
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 584192,
+              "seconds": 0.0031333640000639207
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 584192,
+              "seconds": 0.005371633999970982
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 584192,
+              "seconds": 0.005326022999952329
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 584192,
+              "seconds": 0.0030748840000569544
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 584192,
+              "seconds": 0.0031007569999701445
+            }
+          ]
+        },
+        "polynomial_16": {
+          "max_seconds": 0.013183384999933878,
+          "median_seconds": 0.008288399000036861,
+          "min_seconds": 0.007803082999998878,
+          "original_median_over_this_median": 0.3979140000394952,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 258048,
+              "peak_allocated_bytes": 279040,
+              "seconds": 0.008030466999912278
+            },
+            {
+              "incremental_peak_allocated_bytes": 258048,
+              "peak_allocated_bytes": 279040,
+              "seconds": 0.008477050999999847
+            },
+            {
+              "incremental_peak_allocated_bytes": 258048,
+              "peak_allocated_bytes": 279040,
+              "seconds": 0.013183384999933878
+            },
+            {
+              "incremental_peak_allocated_bytes": 258048,
+              "peak_allocated_bytes": 279040,
+              "seconds": 0.008497601999920334
+            },
+            {
+              "incremental_peak_allocated_bytes": 258048,
+              "peak_allocated_bytes": 279040,
+              "seconds": 0.007803082999998878
+            },
+            {
+              "incremental_peak_allocated_bytes": 258048,
+              "peak_allocated_bytes": 279040,
+              "seconds": 0.008099747000073876
+            }
+          ]
+        },
+        "polynomial_32": {
+          "max_seconds": 0.014909438000017872,
+          "median_seconds": 0.01296409249999897,
+          "min_seconds": 0.01255271200000152,
+          "original_median_over_this_median": 0.2544003755008908,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 421888,
+              "peak_allocated_bytes": 442880,
+              "seconds": 0.012592171000051167
+            },
+            {
+              "incremental_peak_allocated_bytes": 421888,
+              "peak_allocated_bytes": 442880,
+              "seconds": 0.012622342999975444
+            },
+            {
+              "incremental_peak_allocated_bytes": 421888,
+              "peak_allocated_bytes": 442880,
+              "seconds": 0.014909438000017872
+            },
+            {
+              "incremental_peak_allocated_bytes": 421888,
+              "peak_allocated_bytes": 442880,
+              "seconds": 0.013305842000022494
+            },
+            {
+              "incremental_peak_allocated_bytes": 421888,
+              "peak_allocated_bytes": 442880,
+              "seconds": 0.01255271200000152
+            },
+            {
+              "incremental_peak_allocated_bytes": 421888,
+              "peak_allocated_bytes": 442880,
+              "seconds": 0.013401407000060317
+            }
+          ]
+        }
+      }
+    },
+    {
+      "backward": false,
+      "degree_profile": 16,
+      "includes_coefficient_preparation": true,
+      "name": "complete_contact_forward",
+      "rows": 32,
+      "variants": {
+        "original": {
+          "max_seconds": 0.005415405999997347,
+          "median_seconds": 0.005060259999936534,
+          "min_seconds": 0.004802953999956117,
+          "original_median_over_this_median": 1.0,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 76288,
+              "peak_allocated_bytes": 83968,
+              "seconds": 0.004994171000021197
+            },
+            {
+              "incremental_peak_allocated_bytes": 76288,
+              "peak_allocated_bytes": 83968,
+              "seconds": 0.004802953999956117
+            },
+            {
+              "incremental_peak_allocated_bytes": 76288,
+              "peak_allocated_bytes": 83968,
+              "seconds": 0.005088339999929303
+            },
+            {
+              "incremental_peak_allocated_bytes": 76288,
+              "peak_allocated_bytes": 83968,
+              "seconds": 0.005415405999997347
+            },
+            {
+              "incremental_peak_allocated_bytes": 76288,
+              "peak_allocated_bytes": 83968,
+              "seconds": 0.00530055399997309
+            },
+            {
+              "incremental_peak_allocated_bytes": 76288,
+              "peak_allocated_bytes": 83968,
+              "seconds": 0.005032179999943764
+            }
+          ]
+        },
+        "polynomial_16": {
+          "max_seconds": 0.009423777000051814,
+          "median_seconds": 0.009258066999962011,
+          "min_seconds": 0.008973915999945348,
+          "original_median_over_this_median": 0.5465784596241632,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 49152,
+              "peak_allocated_bytes": 56832,
+              "seconds": 0.00901891599994542
+            },
+            {
+              "incremental_peak_allocated_bytes": 49152,
+              "peak_allocated_bytes": 56832,
+              "seconds": 0.009353845999953592
+            },
+            {
+              "incremental_peak_allocated_bytes": 49152,
+              "peak_allocated_bytes": 56832,
+              "seconds": 0.008973915999945348
+            },
+            {
+              "incremental_peak_allocated_bytes": 49152,
+              "peak_allocated_bytes": 56832,
+              "seconds": 0.009423777000051814
+            },
+            {
+              "incremental_peak_allocated_bytes": 49152,
+              "peak_allocated_bytes": 56832,
+              "seconds": 0.009162287999970431
+            },
+            {
+              "incremental_peak_allocated_bytes": 49152,
+              "peak_allocated_bytes": 56832,
+              "seconds": 0.009401514000046518
+            }
+          ]
+        }
+      }
+    },
+    {
+      "backward": true,
+      "degree_profile": 16,
+      "includes_coefficient_preparation": true,
+      "name": "complete_contact_forward_backward",
+      "rows": 32,
+      "variants": {
+        "original": {
+          "max_seconds": 0.01782435899997381,
+          "median_seconds": 0.017247020499951304,
+          "min_seconds": 0.016580808999947294,
+          "original_median_over_this_median": 1.0,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 504320,
+              "peak_allocated_bytes": 512000,
+              "seconds": 0.017490698999949927
+            },
+            {
+              "incremental_peak_allocated_bytes": 504320,
+              "peak_allocated_bytes": 512000,
+              "seconds": 0.017156216999978824
+            },
+            {
+              "incremental_peak_allocated_bytes": 504320,
+              "peak_allocated_bytes": 512000,
+              "seconds": 0.017337823999923785
+            },
+            {
+              "incremental_peak_allocated_bytes": 504320,
+              "peak_allocated_bytes": 512000,
+              "seconds": 0.016751201999909426
+            },
+            {
+              "incremental_peak_allocated_bytes": 504320,
+              "peak_allocated_bytes": 512000,
+              "seconds": 0.016580808999947294
+            },
+            {
+              "incremental_peak_allocated_bytes": 504320,
+              "peak_allocated_bytes": 512000,
+              "seconds": 0.01782435899997381
+            }
+          ]
+        },
+        "polynomial_16": {
+          "max_seconds": 0.04200544900004388,
+          "median_seconds": 0.035054081999930986,
+          "min_seconds": 0.034244363999960115,
+          "original_median_over_this_median": 0.4920117577172684,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 196608,
+              "peak_allocated_bytes": 204288,
+              "seconds": 0.03502290099993388
+            },
+            {
+              "incremental_peak_allocated_bytes": 196608,
+              "peak_allocated_bytes": 204288,
+              "seconds": 0.04200544900004388
+            },
+            {
+              "incremental_peak_allocated_bytes": 196608,
+              "peak_allocated_bytes": 204288,
+              "seconds": 0.03508526299992809
+            },
+            {
+              "incremental_peak_allocated_bytes": 196608,
+              "peak_allocated_bytes": 204288,
+              "seconds": 0.034244363999960115
+            },
+            {
+              "incremental_peak_allocated_bytes": 196608,
+              "peak_allocated_bytes": 204288,
+              "seconds": 0.03577170500000193
+            },
+            {
+              "incremental_peak_allocated_bytes": 196608,
+              "peak_allocated_bytes": 204288,
+              "seconds": 0.0349667519999457
+            }
+          ]
+        }
+      }
+    },
+    {
+      "backward": false,
+      "degree_profile": 16,
+      "includes_coefficient_preparation": true,
+      "name": "complete_contact_forward",
+      "rows": 256,
+      "variants": {
+        "original": {
+          "max_seconds": 0.005531189999942399,
+          "median_seconds": 0.005175746000020354,
+          "min_seconds": 0.004829011999959221,
+          "original_median_over_this_median": 1.0,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 586752,
+              "seconds": 0.0050111699999888515
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 586752,
+              "seconds": 0.005415714000037042
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 586752,
+              "seconds": 0.005531189999942399
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 586752,
+              "seconds": 0.004829011999959221
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 586752,
+              "seconds": 0.005098814999996648
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 586752,
+              "seconds": 0.005252677000044059
+            }
+          ]
+        },
+        "polynomial_16": {
+          "max_seconds": 0.00992758299992147,
+          "median_seconds": 0.009231432500030223,
+          "min_seconds": 0.009092799999962153,
+          "original_median_over_this_median": 0.5606655305125622,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 258048,
+              "peak_allocated_bytes": 281600,
+              "seconds": 0.00923869900009322
+            },
+            {
+              "incremental_peak_allocated_bytes": 258048,
+              "peak_allocated_bytes": 281600,
+              "seconds": 0.009092799999962153
+            },
+            {
+              "incremental_peak_allocated_bytes": 258048,
+              "peak_allocated_bytes": 281600,
+              "seconds": 0.009690057000057095
+            },
+            {
+              "incremental_peak_allocated_bytes": 258048,
+              "peak_allocated_bytes": 281600,
+              "seconds": 0.00921340100001089
+            },
+            {
+              "incremental_peak_allocated_bytes": 258048,
+              "peak_allocated_bytes": 281600,
+              "seconds": 0.00992758299992147
+            },
+            {
+              "incremental_peak_allocated_bytes": 258048,
+              "peak_allocated_bytes": 281600,
+              "seconds": 0.009224165999967227
+            }
+          ]
+        }
+      }
+    },
+    {
+      "backward": true,
+      "degree_profile": 16,
+      "includes_coefficient_preparation": true,
+      "name": "complete_contact_forward_backward",
+      "rows": 256,
+      "variants": {
+        "original": {
+          "max_seconds": 0.027741361000039433,
+          "median_seconds": 0.017169570500016107,
+          "min_seconds": 0.016539292000061323,
+          "original_median_over_this_median": 1.0,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 3832832,
+              "peak_allocated_bytes": 3856384,
+              "seconds": 0.027741361000039433
+            },
+            {
+              "incremental_peak_allocated_bytes": 3832832,
+              "peak_allocated_bytes": 3856384,
+              "seconds": 0.016539292000061323
+            },
+            {
+              "incremental_peak_allocated_bytes": 3832832,
+              "peak_allocated_bytes": 3856384,
+              "seconds": 0.01729373000000578
+            },
+            {
+              "incremental_peak_allocated_bytes": 3832832,
+              "peak_allocated_bytes": 3856384,
+              "seconds": 0.017540804999953252
+            },
+            {
+              "incremental_peak_allocated_bytes": 3832832,
+              "peak_allocated_bytes": 3856384,
+              "seconds": 0.016556841000010536
+            },
+            {
+              "incremental_peak_allocated_bytes": 3832832,
+              "peak_allocated_bytes": 3856384,
+              "seconds": 0.017045411000026434
+            }
+          ]
+        },
+        "polynomial_16": {
+          "max_seconds": 0.03686963300003754,
+          "median_seconds": 0.034912108500009253,
+          "min_seconds": 0.03403675399999884,
+          "original_median_over_this_median": 0.4917941435708919,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 1057792,
+              "peak_allocated_bytes": 1081344,
+              "seconds": 0.03686963300003754
+            },
+            {
+              "incremental_peak_allocated_bytes": 1057792,
+              "peak_allocated_bytes": 1081344,
+              "seconds": 0.03492552299996987
+            },
+            {
+              "incremental_peak_allocated_bytes": 1057792,
+              "peak_allocated_bytes": 1081344,
+              "seconds": 0.03403675399999884
+            },
+            {
+              "incremental_peak_allocated_bytes": 1057792,
+              "peak_allocated_bytes": 1081344,
+              "seconds": 0.03502928799991878
+            },
+            {
+              "incremental_peak_allocated_bytes": 1057792,
+              "peak_allocated_bytes": 1081344,
+              "seconds": 0.034898694000048636
+            },
+            {
+              "incremental_peak_allocated_bytes": 1057792,
+              "peak_allocated_bytes": 1081344,
+              "seconds": 0.03483105500004058
+            }
+          ]
+        }
+      }
+    },
+    {
+      "backward": false,
+      "degree_profile": 32,
+      "includes_coefficient_preparation": true,
+      "name": "complete_contact_forward",
+      "rows": 32,
+      "variants": {
+        "original": {
+          "max_seconds": 0.006004325000048993,
+          "median_seconds": 0.005169459999990522,
+          "min_seconds": 0.004896111999983077,
+          "original_median_over_this_median": 1.0,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 76288,
+              "peak_allocated_bytes": 83968,
+              "seconds": 0.005209308999951645
+            },
+            {
+              "incremental_peak_allocated_bytes": 76288,
+              "peak_allocated_bytes": 83968,
+              "seconds": 0.004896111999983077
+            },
+            {
+              "incremental_peak_allocated_bytes": 76288,
+              "peak_allocated_bytes": 83968,
+              "seconds": 0.006004325000048993
+            },
+            {
+              "incremental_peak_allocated_bytes": 76288,
+              "peak_allocated_bytes": 83968,
+              "seconds": 0.005129611000029399
+            },
+            {
+              "incremental_peak_allocated_bytes": 76288,
+              "peak_allocated_bytes": 83968,
+              "seconds": 0.004902069999957348
+            },
+            {
+              "incremental_peak_allocated_bytes": 76288,
+              "peak_allocated_bytes": 83968,
+              "seconds": 0.005268234999903143
+            }
+          ]
+        },
+        "polynomial_32": {
+          "max_seconds": 0.01933397799996328,
+          "median_seconds": 0.015544762500041998,
+          "min_seconds": 0.014305715999967106,
+          "original_median_over_this_median": 0.3325531670217899,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 81920,
+              "peak_allocated_bytes": 89600,
+              "seconds": 0.014797968999914701
+            },
+            {
+              "incremental_peak_allocated_bytes": 81920,
+              "peak_allocated_bytes": 89600,
+              "seconds": 0.015741144999992684
+            },
+            {
+              "incremental_peak_allocated_bytes": 81920,
+              "peak_allocated_bytes": 89600,
+              "seconds": 0.01933397799996328
+            },
+            {
+              "incremental_peak_allocated_bytes": 81920,
+              "peak_allocated_bytes": 89600,
+              "seconds": 0.016018280000025698
+            },
+            {
+              "incremental_peak_allocated_bytes": 81920,
+              "peak_allocated_bytes": 89600,
+              "seconds": 0.01534838000009131
+            },
+            {
+              "incremental_peak_allocated_bytes": 81920,
+              "peak_allocated_bytes": 89600,
+              "seconds": 0.014305715999967106
+            }
+          ]
+        }
+      }
+    },
+    {
+      "backward": true,
+      "degree_profile": 32,
+      "includes_coefficient_preparation": true,
+      "name": "complete_contact_forward_backward",
+      "rows": 32,
+      "variants": {
+        "original": {
+          "max_seconds": 0.02092888100003165,
+          "median_seconds": 0.017247699999984434,
+          "min_seconds": 0.016722929000025033,
+          "original_median_over_this_median": 1.0,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 504320,
+              "peak_allocated_bytes": 512000,
+              "seconds": 0.016722929000025033
+            },
+            {
+              "incremental_peak_allocated_bytes": 504320,
+              "peak_allocated_bytes": 512000,
+              "seconds": 0.0200063479999244
+            },
+            {
+              "incremental_peak_allocated_bytes": 504320,
+              "peak_allocated_bytes": 512000,
+              "seconds": 0.017334356999981537
+            },
+            {
+              "incremental_peak_allocated_bytes": 504320,
+              "peak_allocated_bytes": 512000,
+              "seconds": 0.02092888100003165
+            },
+            {
+              "incremental_peak_allocated_bytes": 504320,
+              "peak_allocated_bytes": 512000,
+              "seconds": 0.01698432099999536
+            },
+            {
+              "incremental_peak_allocated_bytes": 504320,
+              "peak_allocated_bytes": 512000,
+              "seconds": 0.01716104299998733
+            }
+          ]
+        },
+        "polynomial_32": {
+          "max_seconds": 0.06741161800005102,
+          "median_seconds": 0.05847350050004252,
+          "min_seconds": 0.05749809600001754,
+          "original_median_over_this_median": 0.29496609323007594,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 331776,
+              "peak_allocated_bytes": 339456,
+              "seconds": 0.059697585999970215
+            },
+            {
+              "incremental_peak_allocated_bytes": 331776,
+              "peak_allocated_bytes": 339456,
+              "seconds": 0.05784104200006368
+            },
+            {
+              "incremental_peak_allocated_bytes": 331776,
+              "peak_allocated_bytes": 339456,
+              "seconds": 0.059104165000007924
+            },
+            {
+              "incremental_peak_allocated_bytes": 331776,
+              "peak_allocated_bytes": 339456,
+              "seconds": 0.06741161800005102
+            },
+            {
+              "incremental_peak_allocated_bytes": 331776,
+              "peak_allocated_bytes": 339456,
+              "seconds": 0.05749809600001754
+            },
+            {
+              "incremental_peak_allocated_bytes": 331776,
+              "peak_allocated_bytes": 339456,
+              "seconds": 0.057842836000077114
+            }
+          ]
+        }
+      }
+    },
+    {
+      "backward": false,
+      "degree_profile": 32,
+      "includes_coefficient_preparation": true,
+      "name": "complete_contact_forward",
+      "rows": 256,
+      "variants": {
+        "original": {
+          "max_seconds": 0.005557078000038018,
+          "median_seconds": 0.005280394000010347,
+          "min_seconds": 0.005086170999902606,
+          "original_median_over_this_median": 1.0,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 586752,
+              "seconds": 0.005399697000029846
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 586752,
+              "seconds": 0.005181688999982725
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 586752,
+              "seconds": 0.005245907000016814
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 586752,
+              "seconds": 0.005314881000003879
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 586752,
+              "seconds": 0.005086170999902606
+            },
+            {
+              "incremental_peak_allocated_bytes": 563200,
+              "peak_allocated_bytes": 586752,
+              "seconds": 0.005557078000038018
+            }
+          ]
+        },
+        "polynomial_32": {
+          "max_seconds": 0.015122408000024734,
+          "median_seconds": 0.014739149000035923,
+          "min_seconds": 0.014466158000004725,
+          "original_median_over_this_median": 0.35825636880375367,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 421888,
+              "peak_allocated_bytes": 445440,
+              "seconds": 0.014725483999995959
+            },
+            {
+              "incremental_peak_allocated_bytes": 421888,
+              "peak_allocated_bytes": 445440,
+              "seconds": 0.015122408000024734
+            },
+            {
+              "incremental_peak_allocated_bytes": 421888,
+              "peak_allocated_bytes": 445440,
+              "seconds": 0.014752814000075887
+            },
+            {
+              "incremental_peak_allocated_bytes": 421888,
+              "peak_allocated_bytes": 445440,
+              "seconds": 0.014466158000004725
+            },
+            {
+              "incremental_peak_allocated_bytes": 421888,
+              "peak_allocated_bytes": 445440,
+              "seconds": 0.014914943000007952
+            },
+            {
+              "incremental_peak_allocated_bytes": 421888,
+              "peak_allocated_bytes": 445440,
+              "seconds": 0.014549834000035844
+            }
+          ]
+        }
+      }
+    },
+    {
+      "backward": true,
+      "degree_profile": 32,
+      "includes_coefficient_preparation": true,
+      "name": "complete_contact_forward_backward",
+      "rows": 256,
+      "variants": {
+        "original": {
+          "max_seconds": 0.01804983500005619,
+          "median_seconds": 0.01753596249994871,
+          "min_seconds": 0.01662021699996785,
+          "original_median_over_this_median": 1.0,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 3832832,
+              "peak_allocated_bytes": 3856384,
+              "seconds": 0.0175142790000109
+            },
+            {
+              "incremental_peak_allocated_bytes": 3832832,
+              "peak_allocated_bytes": 3856384,
+              "seconds": 0.01662021699996785
+            },
+            {
+              "incremental_peak_allocated_bytes": 3832832,
+              "peak_allocated_bytes": 3856384,
+              "seconds": 0.017204667999976664
+            },
+            {
+              "incremental_peak_allocated_bytes": 3832832,
+              "peak_allocated_bytes": 3856384,
+              "seconds": 0.017557645999886518
+            },
+            {
+              "incremental_peak_allocated_bytes": 3832832,
+              "peak_allocated_bytes": 3856384,
+              "seconds": 0.017633592000038334
+            },
+            {
+              "incremental_peak_allocated_bytes": 3832832,
+              "peak_allocated_bytes": 3856384,
+              "seconds": 0.01804983500005619
+            }
+          ]
+        },
+        "polynomial_32": {
+          "max_seconds": 0.07498775399994884,
+          "median_seconds": 0.05932742449994066,
+          "min_seconds": 0.05856229899995924,
+          "original_median_over_this_median": 0.2955793656602479,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 1844224,
+              "peak_allocated_bytes": 1867776,
+              "seconds": 0.05856229899995924
+            },
+            {
+              "incremental_peak_allocated_bytes": 1844224,
+              "peak_allocated_bytes": 1867776,
+              "seconds": 0.05930286599993906
+            },
+            {
+              "incremental_peak_allocated_bytes": 1844224,
+              "peak_allocated_bytes": 1867776,
+              "seconds": 0.058765310000012505
+            },
+            {
+              "incremental_peak_allocated_bytes": 1844224,
+              "peak_allocated_bytes": 1867776,
+              "seconds": 0.06232477400010339
+            },
+            {
+              "incremental_peak_allocated_bytes": 1844224,
+              "peak_allocated_bytes": 1867776,
+              "seconds": 0.059351982999942265
+            },
+            {
+              "incremental_peak_allocated_bytes": 1844224,
+              "peak_allocated_bytes": 1867776,
+              "seconds": 0.07498775399994884
+            }
+          ]
+        }
+      }
+    },
+    {
+      "backward": false,
+      "batch": 128,
+      "hidden_units": 8,
+      "includes_coefficient_preparation": true,
+      "independent_parameters": 218,
+      "name": "shared_physical_12_step_forward",
+      "sequence_length": 12,
+      "variants": {
+        "original": {
+          "max_seconds": 0.06648121000000629,
+          "median_seconds": 0.040794401499965716,
+          "min_seconds": 0.040493225000091115,
+          "original_median_over_this_median": 1.0,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 1453056,
+              "peak_allocated_bytes": 68653056,
+              "seconds": 0.04293312300001162
+            },
+            {
+              "incremental_peak_allocated_bytes": 1453056,
+              "peak_allocated_bytes": 68653056,
+              "seconds": 0.040945096999962516
+            },
+            {
+              "incremental_peak_allocated_bytes": 1453056,
+              "peak_allocated_bytes": 68653056,
+              "seconds": 0.04054247099998065
+            },
+            {
+              "incremental_peak_allocated_bytes": 1453056,
+              "peak_allocated_bytes": 68653056,
+              "seconds": 0.040493225000091115
+            },
+            {
+              "incremental_peak_allocated_bytes": 1453056,
+              "peak_allocated_bytes": 68653056,
+              "seconds": 0.06648121000000629
+            },
+            {
+              "incremental_peak_allocated_bytes": 1453056,
+              "peak_allocated_bytes": 68653056,
+              "seconds": 0.040643705999968915
+            }
+          ]
+        },
+        "polynomial_16": {
+          "max_seconds": 0.0409049979999736,
+          "median_seconds": 0.03963020650002136,
+          "min_seconds": 0.03897156799996537,
+          "original_median_over_this_median": 1.0293764555565394,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 205824,
+              "peak_allocated_bytes": 67405824,
+              "seconds": 0.04060715100001744
+            },
+            {
+              "incremental_peak_allocated_bytes": 205824,
+              "peak_allocated_bytes": 67405824,
+              "seconds": 0.03942103899998983
+            },
+            {
+              "incremental_peak_allocated_bytes": 205824,
+              "peak_allocated_bytes": 67405824,
+              "seconds": 0.03897156799996537
+            },
+            {
+              "incremental_peak_allocated_bytes": 205824,
+              "peak_allocated_bytes": 67405824,
+              "seconds": 0.0409049979999736
+            },
+            {
+              "incremental_peak_allocated_bytes": 205824,
+              "peak_allocated_bytes": 67405824,
+              "seconds": 0.039839374000052885
+            },
+            {
+              "incremental_peak_allocated_bytes": 205824,
+              "peak_allocated_bytes": 67405824,
+              "seconds": 0.03926348999993934
+            }
+          ]
+        },
+        "polynomial_32": {
+          "max_seconds": 0.08403265000004012,
+          "median_seconds": 0.06052203400003009,
+          "min_seconds": 0.05757861600000069,
+          "original_median_over_this_median": 0.674042143063887,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 207872,
+              "peak_allocated_bytes": 67407872,
+              "seconds": 0.05757861600000069
+            },
+            {
+              "incremental_peak_allocated_bytes": 207872,
+              "peak_allocated_bytes": 67407872,
+              "seconds": 0.05889380099995378
+            },
+            {
+              "incremental_peak_allocated_bytes": 207872,
+              "peak_allocated_bytes": 67407872,
+              "seconds": 0.058293534999961594
+            },
+            {
+              "incremental_peak_allocated_bytes": 207872,
+              "peak_allocated_bytes": 67407872,
+              "seconds": 0.062150267000106396
+            },
+            {
+              "incremental_peak_allocated_bytes": 207872,
+              "peak_allocated_bytes": 67407872,
+              "seconds": 0.08191729000009218
+            },
+            {
+              "incremental_peak_allocated_bytes": 207872,
+              "peak_allocated_bytes": 67407872,
+              "seconds": 0.08403265000004012
+            }
+          ]
+        }
+      }
+    },
+    {
+      "backward": true,
+      "batch": 128,
+      "hidden_units": 8,
+      "includes_coefficient_preparation": true,
+      "independent_parameters": 218,
+      "name": "shared_physical_12_step_forward_backward",
+      "sequence_length": 12,
+      "variants": {
+        "original": {
+          "max_seconds": 0.1353026790000058,
+          "median_seconds": 0.11895161799998277,
+          "min_seconds": 0.11000136400002702,
+          "original_median_over_this_median": 1.0,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 45412352,
+              "peak_allocated_bytes": 112612352,
+              "seconds": 0.11340234900001178
+            },
+            {
+              "incremental_peak_allocated_bytes": 45412352,
+              "peak_allocated_bytes": 112612352,
+              "seconds": 0.11717612699999336
+            },
+            {
+              "incremental_peak_allocated_bytes": 45412352,
+              "peak_allocated_bytes": 112612352,
+              "seconds": 0.12072710899997219
+            },
+            {
+              "incremental_peak_allocated_bytes": 45412352,
+              "peak_allocated_bytes": 112612352,
+              "seconds": 0.12858035199997175
+            },
+            {
+              "incremental_peak_allocated_bytes": 45412352,
+              "peak_allocated_bytes": 112612352,
+              "seconds": 0.11000136400002702
+            },
+            {
+              "incremental_peak_allocated_bytes": 45412352,
+              "peak_allocated_bytes": 112612352,
+              "seconds": 0.1353026790000058
+            }
+          ]
+        },
+        "polynomial_16": {
+          "max_seconds": 0.11975269399999888,
+          "median_seconds": 0.11148082900001555,
+          "min_seconds": 0.10850019300005442,
+          "original_median_over_this_median": 1.0670141141484173,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 4704256,
+              "peak_allocated_bytes": 71904256,
+              "seconds": 0.11929592199999206
+            },
+            {
+              "incremental_peak_allocated_bytes": 4704256,
+              "peak_allocated_bytes": 71904256,
+              "seconds": 0.11975269399999888
+            },
+            {
+              "incremental_peak_allocated_bytes": 4704256,
+              "peak_allocated_bytes": 71904256,
+              "seconds": 0.11215745100003005
+            },
+            {
+              "incremental_peak_allocated_bytes": 4704256,
+              "peak_allocated_bytes": 71904256,
+              "seconds": 0.1096963310000092
+            },
+            {
+              "incremental_peak_allocated_bytes": 4704256,
+              "peak_allocated_bytes": 71904256,
+              "seconds": 0.11080420700000104
+            },
+            {
+              "incremental_peak_allocated_bytes": 4704256,
+              "peak_allocated_bytes": 71904256,
+              "seconds": 0.10850019300005442
+            }
+          ]
+        },
+        "polynomial_32": {
+          "max_seconds": 0.2223710170000004,
+          "median_seconds": 0.1941032029999974,
+          "min_seconds": 0.18169287199998507,
+          "original_median_over_this_median": 0.6128266621132695,
+          "samples": [
+            {
+              "incremental_peak_allocated_bytes": 7943168,
+              "peak_allocated_bytes": 75143168,
+              "seconds": 0.2223710170000004
+            },
+            {
+              "incremental_peak_allocated_bytes": 7943168,
+              "peak_allocated_bytes": 75143168,
+              "seconds": 0.19869684900004358
+            },
+            {
+              "incremental_peak_allocated_bytes": 7943168,
+              "peak_allocated_bytes": 75143168,
+              "seconds": 0.19866779000005863
+            },
+            {
+              "incremental_peak_allocated_bytes": 7943168,
+              "peak_allocated_bytes": 75143168,
+              "seconds": 0.1830106940000178
+            },
+            {
+              "incremental_peak_allocated_bytes": 7943168,
+              "peak_allocated_bytes": 75143168,
+              "seconds": 0.18953861599993616
+            },
+            {
+              "incremental_peak_allocated_bytes": 7943168,
+              "peak_allocated_bytes": 75143168,
+              "seconds": 0.18169287199998507
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "torch_version": "2.14.1+cu130",
+  "uniform_domain_certificate": false
+}

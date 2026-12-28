@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "scope": "Ordinary CI history only; no remote refs or HIA branches modified.",
+  "left": "b8c596fef7e0723522686fb77b678616603186d1",
+  "right": "b8983a075e9ea00c73e5480afe95d6211057758e",
+  "natural_merge_bases": [
+    "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+    "36f37d805e324da3b7fa36519eee01c65cce8238"
+  ],
+  "new_commits": [
+    "b8983a075e9ea00c73e5480afe95d6211057758e"
+  ],
+  "merge_mode": "git merge --no-ff --no-commit; resolved all four content conflicts individually; no strategy override or artificial merge base",
+  "resolutions": [
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+      "decision": "Retain current Result propagation with detailed fixture intent lock error. It implements donor poison handling without discarding diagnostic context. Final bytes equal left; all 40 assertions retained."
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
+      "decision": "Retain current owned_journal_bytes and read_native_private_handle against the retained owner handle. The registered native_control_v2_helpers implementation verifies regular/private file identity, enforces MAX_JOURNAL_BYTES, and restores cursor. Donor read_to_end on the locked owner handles the same Windows sharing case without the current bound. Remove unused donor Read/Seek imports. Final bytes equal left; all 12 tests and 104 assertions retained."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs",
+      "decision": "Retain journal_lock::snapshot_bytes on the held owner handle before/after cold-open. It preserves file ownership and cursor instead of dropping owner before reopening the path. Final bytes equal left; all 5 tests and 32 assertions retained."
+    },
+    {
+      "path": "tools/argument-comment-lint/with_pinned_clippy.py",
+      "decision": "Keep copied child environment, immutable Clippy revision/nightly validation, original argv and child exit propagation. Use donor setdefault for resolver fallback: absent policy defaults to fallback; explicitly supplied policy is preserved. This is an intentional caller-policy behavior change from unconditional fallback, validated by the real subprocess regression. RUSTFLAGS and parent environment remain unchanged; an explicit allow can still fail real compilation."
+    }
+  ],
+  "automatic_merges": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs",
+      "decision": "Use checked object/number/first-array extraction with Result propagation. Original four tests and all 15 assertions retained; final bytes equal donor."
+    },
+    {
+      "path": "tools/argument-comment-lint/test_pinned_clippy.py",
+      "decision": "Keep all six original tests and donor seventh real subprocess regression for absent/explicit resolver policy, RUSTFLAGS and immutable parent environment."
+    }
+  ],
+  "validation": {
+    "python": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tools/argument-comment-lint -p test_pinned_clippy.py -v",
+      "tests": 7,
+      "exit_code": 0,
+      "elapsed_seconds": 1.012,
+      "observed_exec_session": 96386,
+      "raw_log": "Not captured as a standalone file; original tool result and remote offline evidence retain the observed result."
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    "rustfmt": {
+      "host": "pocket4",
+      "job_id": "1a2bb439d8f-49c7-46d9",
+      "method": "rustfmt --edition 2024 --emit stdout --config skip_children=true with existing repository configuration; stdin only",
+      "exit_code": 0,
+      "input_equals_output": true,
+      "sha256": "3874adb9a03d9618eb98c13feeb14666d3711e005714e16897e778e517b252a3"
+    },
+    "rust_compilation": "Not run in this cloud environment; native validation still required.",
+    "requested_native_command": "just test -p codex-hepta-infer-worker-host"
+  },
+  "preserved_diagnostics": "Cloud merge-review-ci-evidence plus pocket4 evidence/merge-review-ci/b898-offline-state.json; historical offline evidence deliberately still says uncommitted at that observation.",
+  "content_evidence": "qa/rust-consolidation/small-ci-b898-content-comparison.json"
+}

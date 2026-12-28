@@ -71,6 +71,13 @@ Non-goals include becoming a general state store, bypassing the Codex execution 
 
 ## 4. Internal architecture and component decomposition
 
+Integration priority is the existing authenticated Objective ingress through
+bounded Memory/Context preparation, the Codex execution spine and original terminal
+observation. Exercise cancellation and restart on that same path. Keep Encoder,
+Memory Cell, inference and learning construction in their named owners; new
+features must not add another durable product store or independent execution loop
+to this lifecycle host. See the [global delivery order](../../DEVELOPMENT.md#19-delivery-roadmap).
+
 The bounded components are:
 
 - `bootstrap and configuration loader`
@@ -84,11 +91,251 @@ Ingress validates identity, version, size, scope and revision before domain logi
 
 Adapters translate one registered contract, verify final payload and grant immediately before the boundary, invoke one downstream capability, and map the observed terminal outcome. Queue acceptance or handler completion is never inferred as external success. Component interfaces support deterministic fixtures and fault injection.
 
+On Unix, the [Agentd control accept path](../../../codex-rs/hepta-agentd/src/control.rs)
+verifies the connected user's kernel credentials before allocating a connection
+permit or reading control frames. Socket path permissions protect rendezvous;
+they do not replace that peer check. This describes the current Unix call path,
+not a qualified Windows control transport.
+
 The default daemon in `codex-rs/hepta-agentd/src/runtime.rs` supervises its tasks through the existing `RuntimeTasks` host. The composition registers required tasks and invokes the automation-owned constructor; adding a normal optional task no longer adds a central completion enum or cleanup branch. Optional failure invokes its owner-local quarantine callback, while a failed quarantine, writer error or generation fence stops the host. Retirement uses cooperative cancellation and acknowledged owner cleanup, not a timeout relabeled as success.
 
-Typed owner attachments in `AgentdState` remain explicit fields. `RuntimeTasks` does not load plugins, issue authority, select topology, migrate a schema or hand off a durable writer. The typed runtime catalog and the standalone Supervisor module-lifecycle source are not evidence that default Agentd implements arbitrary live topology replacement. Canonical intelligence is now routed through the existing authenticated `ObjectiveStart` control ingress only when both the bounded runner and a host-owned seven-owner invocation provider are installed. That all-or-none profile advertises `intelligence.canonical_v1`; a runner by itself advertises nothing, compatibility `RunStart` remains distinct, and unsigned evaluation input remains rejected.
+Typed owner attachments in `AgentdState` remain explicit fields. `RuntimeTasks` does not load plugins, issue authority, select topology, migrate a schema or hand off a durable writer. The typed runtime catalog and the standalone Supervisor module-lifecycle source are not evidence that default Agentd implements arbitrary live topology replacement. Canonical intelligence uses the existing authenticated `ObjectiveStart` control ingress with a bounded runner and a host-owned seven-owner invocation provider. The daemon advertises `intelligence.canonical_v1` only when both are installed and the selected serving profile accepts the attached intuition host. Production requires a product-ready intuition host; explicit Development/Test profiles retain their hostless compatibility. This advertises configuration support, not current request authority or execution qualification. A runner by itself advertises nothing, compatibility `RunStart` remains distinct, and unsigned evaluation input remains rejected.
 
 Configuration is immutable for one process generation. Changes affecting authority, schema, compatibility, model identity, objective semantics or resource policy create a new revision or generation. Hidden mutable singletons, unbounded queues and implicit store fallback are prohibited.
+
+### Native HOS2 observation and original-owner Notes composition
+
+[`AgentdHos2Device::read_usage(request_id)`](../../../codex-rs/hepta-agentd/src/hos2_device.rs)
+reads the bootstrap's existing observe handle once. Its nonzero request ID
+correlates the bounded HOS2 response without consuming the original delivery
+sequence. The adapter validates the response identity, revision and single-CPU
+accounting fields. `observer_space_id` identifies the observer's CapSpace,
+rather than the controlled resource's stable object identity. A read revision
+can become the CAS expectation for a newly prepared `install_request`; it does
+not settle an existing operation. Lowering a cap preserves consumed CPU time.
+Transport failure returns an error without retry or a substitute snapshot.
+
+[`ProductionNotesTarget`](../../../codex-rs/hepta-memory/src/production_notes.rs)
+receives `trill.notes.replace.v1` through the original FinalUse outbox path.
+The target identity selects
+`trill.notes:{session_instance}:{task_id}:{incarnation}`. Before an effect, the
+original owner checks the raw request bytes, operation identity, destination,
+semantic and scope digests, and the revision-bound predecessor. The target
+adds neither an issuer nor a durable writer. The shared request fixture is
+[`notes-target-v1.json`](../../../codex-rs/hepta-memory/tests/fixtures/notes-target-v1.json).
+
+On Linux, the trusted parent supplies an unnamed `UnixDatagram::pair` to the
+existing [Session handoff](../../../codex-rs/hepta-agentd/src/notes_bootstrap.rs).
+The current offer and registration ACK use **schema 2**. The offer carries
+exactly two `SCM_RIGHTS` descriptors: an unnamed stream for effects and an
+unnamed datagram for recovery. The receiver checks socket domain/type,
+anonymous addresses, strict bounded JSON, the initial task ID and the derived
+destination, and receives descriptors with `MSG_CMSG_CLOEXEC`. Rejected frames
+close all received descriptors. The previous single-descriptor offer is not
+the current protocol.
+
+`AgentdProductionOperationRuntimeConfig::with_notes_from_session` validates
+the original unregistered recovered writer before adding Notes alongside the
+existing primary target and grant provider. Owner validation, receipt and acknowledgement share the original two-second
+handoff deadline. Direct embeddings use
+`attach_notes_from_session` for the first target, or
+`attach_additional_notes_from_session` to preserve an existing provider; these
+consume and return the original host and the fixed Notes identity. A second
+offer cannot replace the target. An `attached` ACK establishes this explicit
+composition; subsequent startup, current-cut publication and live-authority
+checks can still refuse installation.
+
+The effect stream and recovery datagram retain distinct roles. Ambiguous
+effect exchange never authorizes replay; recovery observes the original
+operation through its separate channel. Matching visible text, application
+restart or timeout is not a durable source outcome. The original writer owns
+terminal publication and retirement after the corresponding current checks.
+Application pixels and document crash durability require their own evidence.
+
+Host integrations should use the protected factory described in
+[`PRODUCTION_COMPOSITION.md`](../../../codex-rs/hepta-agentd/PRODUCTION_COMPOSITION.md)
+and the existing
+[`FINAL_USE_ISSUER_PORT.md`](../../../codex-rs/hepta-agentd/FINAL_USE_ISSUER_PORT.md).
+The factory requires the independently authenticated current cut, the original
+live writer authority/verifier, protected FinalUse clock and external frontier,
+pinned issuer trust and revocations, and an authenticated issuer descriptor.
+It also requires the explicit checkpoint publisher and a positive ACK deadline
+of at most five seconds. The post-recovery cut is acknowledged through that
+same writer before both configuration handles are installed. Successful
+attachment returns the optional Notes identity and an Objective sender bound
+to the same writer and checkpoint. A local digest, fixture signer, ordinary
+control request or environment selector cannot provide those host inputs.
+
+The current [HOS2 tests](../../../codex-rs/hepta-agentd/src/hos2_device_tests.rs),
+[Notes handoff tests](../../../codex-rs/hepta-agentd/src/notes_bootstrap_tests.rs)
+and [composition tests](../../../codex-rs/hepta-agentd/src/production_composition_tests.rs)
+cover their source contracts. Their presence is not a native-host pass receipt.
+Owning-package execution, real Session/Notes handoff and deployment authority
+remain separately observable qualifications.
+
+#### Original intent and private-channel boundaries
+
+Native HOS2 observation additionally requires the trusted bootstrap bytes and
+its explicitly supplied process-bound `File`. Discovery alone supplies neither
+that capability nor a writer, issuer, CLI role loader or execution qualification.
+The recovered owner's original K-to-D admission, FinalUse entry, source terminal
+publication and retirement still govern an install prepared from an observation.
+
+For Notes, `notes_operation_intent` creates an authority-free intent. The original
+writer prepares it with `prepare_operation(intent, NOTES_REPLACE_TOPIC_V1,
+raw_json)`; the existing host dispatches the named destination with its injected
+grant provider. The scope digest binds UTF-8
+`trill.notes.scope.v1\0{session_instance}\0{task_id_decimal}\0{incarnation}`.
+The predecessor digest binds UTF-8
+`trill.notes.predecessor.v1\0{session_instance}\0{task_id_decimal}\0{incarnation}\0{expected_revision_decimal}`.
+Here `\0` means one zero byte. Neither digest is evidence that an earlier effect
+completed. The application performs its revision comparison and mutation on its
+own GUI thread; an applied ACK establishes that model mutation. The original
+writer subsequently publishes the durable source outcome. Presentation and
+application-document crash durability remain separate qualification obligations.
+The raw fixture must match the companion OS `tests/ui/notes-target-v1.json`.
+
+The direct effect-only embedding remains explicit:
+`AgentdNotesChannel::from_private_channel` accepts only an unnamed inherited
+stream, and `attach_notes_target(...).await` first checks the recovered mutation
+capability and live verifier. `attach_additional_notes_target` and the runtime's
+`with_additional_target` retain the existing provider and writer. A direct stream
+cannot supply independent recovery or metadata retirement. Those require
+`from_private_channels`/`attach_notes_recoverable_target` or the two-descriptor
+Session handoff. An HOS2 target still requires its genuine native file and sealed
+bootstrap page; a Notes socket cannot replace them.
+
+The earlier hand-written `configure_notes` example illustrated recovery,
+explicit channel construction, operation configuration and `run` using the
+embedding's existing `Arg0DispatchPaths`. Those input obligations remain, but it
+must not be copied as a substitute for the protected factory's current checkpoint
+publisher, bounded ACK, exact writer binding and returned Objective sender.
+The current factory contract above is the complete protected composition. The
+ordinary CLI has no arbitrary Notes grant-provider loader. Fixture signers and a
+standalone OS Session do not register a production writer or manufacture those
+inputs. The separate `attach_production_notes_host` entry accepts
+`AgentdProductionNotesHostInputs`, recovers the exact original writer, attaches
+the actual Session Notes target as its sole primary target, validates the
+configuration and installs both host handles together. Its return value is the
+Notes identity; it does not return an Objective sender or itself manufacture an
+independent checkpoint publisher. Its failure path closes the newly opened host.
+Do not conflate that narrower constructor with `attach_production_operation_host`
+or treat successful source construction as complete deployment qualification.
+
+[`AgentdNotesChannel`](../../../codex-rs/hepta-agentd/src/notes_channel.rs)
+retains the synchronous exchange inside the original active FinalUse dispatch
+lifetime. One two-second deadline covers its length prefix, request and response.
+It bounds transport waiting; it does not cancel a scheduler or a synchronous
+verifier. An ambiguous exchange permanently disables the effect stream.
+Concurrent entry is refused and provides no proof of non-application. Recovery
+has its own inherited datagram capability, with no reference to the effect
+stream. It accepts only observation, terminal-ACK and read-only document/previous
+receipt actions, correlates the complete original identity and payload, and
+bounds both waiting and unrelated replies. A timeout on that lane does not reopen
+the effect stream. Reconnection requires explicit trusted bootstrap and the
+original owner's recovery decision.
+
+The injected `AgentdUnixFinalUseGrantProvider` transports the exact binding over
+an independently authenticated descriptor; it holds no signing key. The host's
+blocking-worker permit lasts until the synchronous provider returns even if its
+awaiting task is cancelled. Production FinalUse construction requires the
+original bounded issuer-key set and revocations, protected `AuthorityClock`, and
+independent `AuthorityFrontierStore`. The compatibility test constructor's system
+clock and lack of an external rollback oracle are not evidence of those inputs.
+The existing Notes dispatch still supplies `SignedFinalUseGrant` to `claim`.
+A mandatory three-role control profile therefore still refuses that legacy entry
+with `ControlRequired` before nonce/revocation mutation; these APIs do not invent
+a controlled envelope or silently choose another policy. Managed owners also
+require the concrete compatible target entry and the original bound Current
+checkpoint barrier; they do not delegate effect entry to an overridable adapter.
+
+#### Durable receipt recovery and exact metadata retirement
+
+Recovery observes the original operation and payload without acquiring a new
+grant or redispatching. Unknown or absent receipts remain unresolved. An applied
+receipt is checked against the immutable outbox before the existing writer
+commits its terminal event under current lease and predecessor checks. Its full
+receipt remains in the typed `production_terminal_observation` envelope, binding
+destination, operation, payload and historical observation digest. A recovered
+owner does not relabel that historical observation as its own dispatch.
+
+[`retire_notes_receipt`](../../../codex-rs/hepta-memory/src/production_notes_owner.rs)
+keeps the complete lease, event, outbox and operation-history verification in the
+same transaction that reads the receipt. Removing a redundant earlier full scan
+does not remove that verification. The unmanaged compatibility branch rolls back
+its read transaction and repeats live authority checks after all SQLite awaits,
+immediately before the synchronous metadata-only target call.
+
+The managed branch instead holds the original lock-only `BEGIN IMMEDIATE`
+checkpoint barrier through bound-owner publication and the typed synchronous
+ACK. It verifies the current lease in that transaction, binds the event to the
+exact destination/semantic/payload tuple, checks the committed receipt and any
+retained retirement ACK, acknowledges the original bound owner, then repeats the
+live check immediately before the target call. The returned ACK must match the
+opaque permit. It performs actual rollback before acknowledging SQL settlement
+and recording application retirement. Failure or cancellation cannot convert an
+unsettled transaction into a completed publication; cancellation while awaiting
+settlement fences the owner. This barrier never upgrades itself to another writer.
+
+A lost metadata ACK cannot erase the committed source result. The application
+retains its receipt until it accepts the exact ACK; reconciliation may retry that
+metadata operation. It does not roll back the document or authorize another
+mutation. Fair reconciliation and other destination owners remain independent.
+The existing tests require actual recovered SQLite state, the original FinalUse
+entry and real socketpairs, including refusal before entry, durable publication
+after ACK, and no effect replay after ACK loss.
+
+From `codex-rs`, the retained focused selections are:
+
+```sh
+just test -p codex-hepta-memory production_notes
+just test -p codex-hepta-agentd notes_
+```
+
+The original Linux host fixture lives under
+`runtime::hos2_recovery_tests::notes_tests`; selecting only the Bazel
+`runtime::tests::qualification_` namespace does not execute it. Record actual
+candidate test names and results, including skips, separately. These commands and
+source obligations are not native pass receipts or production issuers.
+
+#### Session ownership and companion qualification
+
+The trusted parent retains its end of `UnixDatagram::pair` and may pass the other
+as stdin to a trusted absolute `trill-session --notes-bootstrap-stdin` executable.
+The initial Notes task is task 1. The parent keeps and reaps that Session through
+its own lifecycle. If destination composition or later runtime startup fails, it
+shuts down/reaps its child while preserving the source owner's uncertainty and
+recovery rules; a local `attached` ACK does not establish an effect, readiness or
+a durable outcome. A second offer cannot replace the target.
+
+The schema-2 offer/ACK fixture is
+`codex-rs/hepta-agentd/tests/fixtures/notes-bootstrap-v2.json`. The retained V1
+fixture provides no fallback. The original two-second deadline covers validation,
+receipt and acknowledgement of the handoff. The companion contract additionally
+requires Session to close both aliases and reap its initial Notes child after a
+lost ACK. Such cleanup does not prove that a possibly entered effect was absent.
+Ordinary Session IPC must not export the private endpoints.
+
+The retained ignored real-UI qualification uses an owned isolated display and
+absolute companion paths tied to the candidate:
+
+```sh
+TRILL_NOTES_PROBE_ISOLATED=1 \
+HEPTA_NOTES_SESSION_BIN=/absolute/pinned-os-build/trill-session \
+HEPTA_NOTES_QUALIFICATION_OUTPUT=/absolute/owned-results/notes-owner-ui.json \
+just test -p codex-hepta-agentd notes_actual_ui_original_owner_roundtrip --run-ignored only
+```
+
+`trill-app-window` must be beside that Session binary. The original qualification
+contract requires a fresh private runtime directory, removal of inherited monitor
+selectors, a ten-second read-only readiness wait for the same Session/task,
+incarnation, parent ACK and first layout, and a two-second/64-KiB bound per snapshot
+exchange. The readiness wait does not extend the effect deadline. Record both
+executable hashes and the observed first-layout time; clean up only that fixture's
+child/process group. Missing isolation or binaries must fail the selected check,
+not select an ambient desktop. The output must keep production authority, pixels
+and native-kernel qualification false. This guide retains those checks as explicit
+companion obligations; source preservation alone does not establish their execution.
 
 ### Multiscale DecisionCell integration target
 
@@ -217,6 +464,205 @@ The run map is intentionally ephemeral and is not a second durable execution led
 
 The daemon coordinator exposes the owner-internal `start_revalidated_run_start` bridge for a `RunStartRecordV1` that has already been revalidated by the product owner against current trust. The bridge fixes the durable-owner → daemon-owner mapping: `admission.admitted_source_digest` is the runtime request identity, and objective/body/artifact/authority/generation/fence/deadline are copied from the durable record. `ExplicitAbstain` is terminal at objective admission and is never inserted as an executable run. A retained journal record is not, by itself, proof that its signer remains current; raw-record authentication is intentionally outside this bridge.
 
+### Protected host observation
+
+The registered host service produces each v1 observation through
+`DeploymentFinalUseIssuer::with_live_lease` in
+`codex-rs/hepta-agentd/src/deployment_issuer_root.rs`. It reads the configured
+original lease, rejects a cloned revision that differs from the pinned revision,
+and enters the same verifier's dispatch boundary. The callback retains that
+fence while reading the revocation head and sampling the final clock projection.
+
+`HostAuthorityService::observe` also checks the registered principal and
+requires the observed head epoch to equal the lease epoch. The post-I/O time
+must be at least the lease's issue time and strictly before its expiry.
+A refused observation emits no response prefix. The code performs no additional
+clock-writing verification after producing the projection. The current
+`serve_until` deadline still limits the original connection lifetime; a new
+observation cannot renew it.
+
+The original v1 wire remains an observation protocol. Consumers still require
+their separately authenticated frontier and writer recovery inputs.
+The unit cases
+`observation_discards_a_lease_expiring_during_io_or_a_different_epoch`,
+`deployment_live_observation_uses_the_original_revision_revocation_and_expiry_checks`
+and
+`deployment_live_observation_cannot_use_an_older_clone_for_a_requested_new_revision`
+cover post-I/O expiry, epoch, revocation and concurrent revision changes.
+The existing explicit root peer fixture selects a two-second lease with
+`HEPTA_SERVICE_EXPECT_EXPIRED_FEED`, waits three seconds, and requires both a
+closed observation stream and an original FinalUse denial. Its execution
+requires the existing privileged fixture environment.
+
+### Canonical retained writer registration
+
+The canonical issuer also has an explicit trusted-root writer registration API.
+It requires a separate original lease whose operation is
+`runtime.agentd.production_writer`; a per-effect FinalUse lease is rejected.
+The exact Agent, spawn, owner epoch, original local lease identity/generation
+and complete registry lease are signed in the shared typed domain. The original
+issuer counter is durably reserved before signing, and the complete proof is
+retained in that same issuer state before return. Expiry during either durable
+write refuses publication without refunding the sequence. Repeated exact
+registration returns the retained proof; different registration cannot overwrite
+it. This stage supplies no peer signing RPC, automatic renewal, genesis or cut.
+The original registry's global revision remains observation metadata: unrelated
+lease changes advance it without invalidating the exact registered writer lease.
+
+The registration type remains the shared
+`HostAuthorityWriterRegistration` in
+[`root_writer_registration.rs`](../../../codex-rs/hepta-agentd/src/root_writer_registration.rs).
+Its serialized fields do not authenticate their own source. The retained-proof
+reader requires its caller's original live lease fence; receiving a signature
+does not activate the current Root session or its independent FinalUse owners.
+
+### Explicit writer registration and V2 observation service
+
+The root0600 service configuration can optionally register `writer`, with the
+exact `HostAuthorityWriterRegistration` fields. The explicit administrator command
+`hepta-authority-host register-writer --config /protected/service.json` installs
+that new original writer lease in the existing protected registry and retains the
+proof using the same canonical issuer. An existing different lease or proof is
+refused. `serve-session` only opens this registration; absent proof/lease or a
+mismatched Agent/spawn refuses startup. It never invokes registration itself.
+
+On the observation stream, `runtime.authority.writer_authorization.v1` returns
+that exact retained proof; it does not sign or spend another sequence.
+`runtime.authority.observation.v2` returns the shared V2 DTO, including the exact
+original writer lease, its digest and original registry global revision. Both
+operations hold the original writer lease dispatch fence through local reads and
+the final post-I/O clock observation. They share the original 16KiB bound; an
+oversized complete head is refused without truncation. V1 remains available.
+
+The retained proof is an observation of the registered writer identity. The
+current shared receiver types, full UID/GID process verification and absolute
+service deadline remain in force. The privileged source controls select this
+path with `HEPTA_SERVICE_WRITER_PROOF`; their presence is not an execution result.
+
+### Original Root observation and retained writer clients
+
+`AgentdRootAuthoritySession` is the Linux client for the original Root's
+closed observation V2 and retained writer authorization V1 protocols. The
+shared `authority_host_wire` types define the signing bytes and complete proof.
+The client creates no issuer, registration, signing key, writer ledger or
+recovery genesis.
+
+The trusted launcher supplies the connected observation stream, a pre-held
+Root pidfd, exact PID/boot ID/process-start identity, and
+`AgentdRootWriterTrust`. Trust includes the canonical issuer public key and
+ID, registered agent and spawn generation, owner epoch, local lease ID and
+generation, and the complete original `AuthorityLease`. Production bootstrap
+accepts these values from the original sealed handoff, verifies actual process
+credentials and fixed private paths, and pins every lane to the same Root.
+These are not caller-selected replacements for the Root registration.
+
+`connect` requires the actual peer to have UID 0, a request timeout no greater
+than 500 ms and a remaining stream lifetime no greater than 300 seconds. It
+reads the retained proof on the original stream, then uses observation V2.
+Strict verification checks the domain-separated Ed25519 signature, complete
+original lease and registration fields. The `ProductionAuthorityLease` carries
+the SHA-256 of the complete canonical signed proof, the verified lowercase
+signature text as its opaque token, and the original expiry rounded down to
+Unix seconds. `from_verified_parts` checks shape only; the retained verifier
+supplies current authority evidence.
+
+The production receive path connects all five original lanes before requesting
+an observation: observation, issuer, checkpoint, Device frontier and Notes
+frontier. This preserves the server's original acceptance barrier. It then
+checks the retained proof and exact captured revocation head, obtains the
+protected checkpoint inputs, and independently opens the original Device and
+Notes `FinalUseAuthority` owners with the session's clock. Each owner retains
+its own state directory and fixed external frontier; sharing the canonical
+issuer key does not merge the two journals.
+
+`activate_final_use_owners` synchronizes and reads back the exact heads of
+clones of those same owners before enabling the writer verifier. The runtime
+must receive those original owners, the original authority and verifier, and
+its independently retained Current checkpoint receipt. Sender verification
+also checks the registered local lease ID, generation and spawn generation.
+The operational session, observation worker and outstanding consumer-sync job
+retain the same registered writer `Arc<File>`; read-only clock and verifier
+clones do not become another owner of that file.
+
+Pure currentness checks use full original authority equality, the retained
+pidfd and the memory/BOOTTIME cache. They do not perform a network request or a
+durable consumer callback. The 500 ms freshness window starts before the
+observation request. Elapsed time is rounded up and cannot exceed the Root's
+durable clock ceiling. Identity or proof mismatch, non-overlapping clock
+rollback, stale evidence, peer death and uncertain exchange fence the session.
+The current cache preserves the maximum observed clock watermark across
+overlapping readers and detects a complete revocation update that crosses a
+read. It does not renew the enclosing absolute stream lifetime.
+
+Unrelated registry changes may increase the global revision; they cannot
+replace the fixed lease or proof. Revocation revisions cannot regress, equal
+revisions require the complete same head, and increasing revisions cannot
+remove revoked IDs. A changed head pauses public currentness while each
+original consumer persists the update through its own frontier and reads the
+exact head back. Only completion of the whole barrier can publish the new
+currentness. An unchanged-head refresh does not write consumer storage.
+
+A timeout or session drop fences public authority and stops the observation
+worker. It does not roll back a blocking persistence call already in progress.
+Such a call may finish after timeout, and its already-started consumer-sync
+loop may still perform later owner operations; the retained writer file and
+consumer owners remain held until that blocking work exits. A late completion
+cannot clear the session's fence. No cancellation result should be interpreted
+as proof that all durable writes were absent.
+
+The shared protected issuer lane separately supports typed Objective signing,
+text signing/lookup and FinalUse issuance under its original process and
+deadline checks. These operations do not turn observation or a historical
+receipt into fresh FinalUse authority. A successful client constructor also
+does not prove that the Root deployment, Current cut, physical attachment or
+Notes storage is ready.
+
+### Original consumer frontier client
+
+`RootFinalUseFrontierClient` implements the original consumer's external
+`AuthorityFrontierStore` over one connected Root channel. It fixes the owner
+at construction, verifies UID 0 and the exact Root process against its
+pre-held pidfd, and accepts bounded timeout and lifetime settings. Device and
+Notes use distinct clients and stores even when their canonical issuer is the
+same.
+
+The closed wire supports only load and compare-and-swap. Frames use a
+four-byte big-endian length and a 16 KiB bound; requests select the closed load
+or compare-and-swap operation and carry checked nonzero increasing IDs. Replies
+must echo the exact request ID and schema. The response DTO has no separate
+operation-echo field: the client checks the result against its retained request
+mode, and compare-and-swap accepts success only for the exact proposed next
+frontier. A conflict response to a load is unavailable, not a successful read.
+A complete authenticated conflict is an explicit conflict and leaves the
+channel usable. A missing acknowledgement, partial or malformed frame,
+unknown reply, timeout, dead peer or exhausted request counter makes the
+channel permanently unavailable. It has no reset, initializer, owner override,
+automatic retry or reconnect operation. Concurrent use is refused before
+interleaving a second frame.
+
+The client is called at the original synchronous store boundary. It is not
+called from the pure clock or retained-verifier callback. The production
+receive path loads each captured frontier before opening that consumer's
+original local journal; a changed frontier is refused, rather than used to
+create a replacement recovery state.
+
+The source controls cover closed decoding, proof identity and signature
+conversion, framing and cancellation, retained process identity, clock and
+revocation rules, consumer-head synchronization and writer-file custody.
+Synthetic keys and same-UID socket fixtures do not qualify an installed Root
+service or a complete Device/Notes deployment. The presence and preservation
+of these controls is not a claim that they were executed during history
+integration.
+
+The original receiver now also retains explicit publication and historical-read
+connection slots after the same final consumer admission. These slots do not
+create a new FinalUse owner, issuer, grant or replacement session. The current
+feed implementation is split into
+[`root_authority_session_feed.rs`](../../../codex-rs/hepta-agentd/src/root_authority_session_feed.rs);
+its consumer synchronization holds the same writer-file custody until the real
+blocking job exits. The source names above retain protocol and qualification
+obligations; they are not a new installed-Root or platform execution receipt.
+
 ## 8. Failure semantics, recovery and rollback
 
 Run deadlines remain live after admission: expiration before dispatch becomes a local terminal cancellation; expiration after dispatch moves the run to `Cancelling` and still requires owner terminal observation. Shutdown closes new admission before teardown, converts pre-dispatch work to local cancellation, moves dispatched work to cancelling, and keeps the control path running for a bounded drain. After the drain deadline, unresolved dispatched/cancelling work becomes `Indeterminate`; a second bounded reconciliation window accepts exact terminal observations. If uncertainty remains, shutdown reports recovery-required rather than fabricating success/failure.
@@ -243,7 +689,24 @@ The [module-specific implementation design](../../../qualification/module-execut
 
 ## 11. Observability and operations
 
-codex-hepta-agentd starts from AgentdConfig::from_process_environment; the optional --authbus-trust-file is protected host configuration. `HEPTA_COGNITIVE_RETRIEVAL_MODE` is a strict product-profile selector: absent/`compatibility` selects the compatibility path, `hnmf-required` selects HNMF-required mode, and any other value is rejected. The ordinary binary does not mint a `CurrentMemoryRetrievalContext`, so HNMF-required startup without an externally composed current context fails closed. The supervisor supplies the owner identity/generation and existing memory store. Stop new admissions before owner drain; an App Server interruption acknowledgement alone is not terminal task completion.
+codex-hepta-agentd starts from AgentdConfig::from_process_environment; the optional --authbus-trust-file is protected host configuration. `HEPTA_COGNITIVE_RETRIEVAL_MODE` selects one startup profile, installed once in the process state before the control server is composed:
+
+| Environment value | Per-request retrieval behavior |
+| --- | --- |
+| Absent, empty, or `compatibility` | Preserve the existing owner-ranked delivery and optional pinned ranker without an HNMF context. |
+| `shadow` | Validate the current HNMF context and evaluate its assignment while retaining the compatibility item ordering and optional pinned ranker. |
+| `canary` | Apply HNMF selection when the request ID is divisible by `COGNITIVE_RETRIEVAL_CANARY_DENOMINATOR = 16`; use the same observation-only path for other request IDs. |
+| `required` or the existing `hnmf-required` alias | Apply the validated HNMF selection for every request. |
+
+Every non-compatibility profile requires an externally composed `CurrentMemoryRetrievalContext`. Unknown values, a missing required context, or a context attached to the compatibility profile are rejected. The ordinary binary does not manufacture a current context. Canary routing is deterministic request-ID partitioning; no randomized allocation or measured efficacy is established by that rule.
+
+Given the same admitted owner snapshot and ranker, a successful observation-only read keeps compatibility's returned items and ordering. Its HNMF learning assignment records an empty `delivered_candidates`, `context_exposed = false`, no `published_context_digest`, no HNMF-attributed downstream policy digest, and `ProbabilityQ32::ONE` for that non-delivery observation. The existing sole `LedgerWriter` remains the append boundary. The apply path continues to record the exact selected candidates actually delivered and the actual response digest. Observation receipts still bind the evaluated context, so equal returned items do not imply byte-identical full response receipts.
+
+The exported [`ProductMemoryRetrievalContextV1`](../../../codex-rs/hepta-agentd/src/cognitive_retrieval_provider.rs) requires an explicit authoritative delegate both at construction and when recovering a [`MemoryRetrievalContextSnapshotV1`](../../../codex-rs/hepta-agentd/src/cognitive_retrieval_provider.rs). It exports typed local state for host-managed persistence and writes no file itself. Snapshot digests provide local integrity and revisions provide local compare-and-swap fencing; neither authenticates an imported snapshot or independently prevents rollback. Each read calls the delegate outside the local state lock, then checks the exact context and generation identity, unchanged local revision and digest, and the original `[issued_at_unix_ms, expires_at_unix_ms)` interval again. Recovery preserves the original lease. Delegate errors, expiry during the delegate call, and concurrent local rotation or revocation remain failures.
+
+The existing authenticated wrapper, complete owner cut, final-use revalidation, bounded context, and current ranker checks remain in place for these profiles. The [provider lease fixtures](../../../codex-rs/hepta-agentd/src/cognitive_retrieval_provider_tests.rs) and [real learning-writer fixtures](../../../codex-rs/hepta-agentd/src/cognitive_context_modes_tests.rs) identify normal source checks; their presence does not establish platform execution, activation, or efficacy.
+
+The supervisor supplies the owner identity/generation and existing memory store. Stop new admissions before owner drain; an App Server interruption acknowledgement alone is not terminal task completion.
 The local control capability endpoint advertises the additive run lifecycle surface. SIGINT, SIGTERM, and supervisor Draining close run admission before teardown; terminal observation remains possible during the bounded drain/reconciliation window. An App Server interruption acknowledgement alone is never terminal task completion.
 
 Current operating and state-format references:
@@ -392,7 +855,7 @@ The following additional work packages are source-planning envelopes introduced 
 
 The default `runtime.rs` path registers long-lived components through the existing `RuntimeTasks` host. Required component exit, generation fencing and rejected quarantine remain host-fatal; an optional scheduler failure removes its owner-local routes while unrelated App Server traffic remains available. Service retirement uses a child cancellation token, owner drain acknowledgement and a monotone service generation. Ordinary host shutdown must not permanently retire the durable timer. The real-process regression is `codex-rs/hepta-agentd/tests/optional_module_restart.rs`; shutdown outcome regressions are in `tests/runtime_shutdown_outcomes.rs`. These tests do not establish general dynamic code loading or authorize writer transfer.
 
-The configured product profile now routes authenticated `ObjectiveStart` through the canonical runner and a host-owned invocation provider, then freezes the exact prepared envelope into the existing Agentd run/context lifecycle. Bare/compatibility profiles do not install that provider, do not advertise `intelligence.canonical_v1`, and compatibility `RunStart` is never counted as canonical execution. Real provider dispatch, durable product Decision/Outcome recovery and target-host qualification remain separate boundaries.
+A configured canonical caller routes authenticated `ObjectiveStart` through the runner and a host-owned invocation provider, then retains the exact prepared envelope in the existing Agentd run/context lifecycle. Capability advertisement checks the same immutable serving-profile host requirement used by admission and recovery. Production without a product-ready intuition host is not advertised; explicit Development/Test compatibility is preserved. Bare compositions without the runner/provider pair do not advertise `intelligence.canonical_v1`, and compatibility `RunStart` is never counted as canonical execution. Every actual request still performs current trust, fence, qualification and deadline checks. Real provider dispatch, durable product Decision/Outcome recovery and target-host qualification remain separate boundaries.
 
 ## 17. Source implementation receipt
 
@@ -409,3 +872,15 @@ This receipt records repository source bindings for the current documentation ca
 - Exact module-local source/test provenance is recorded as `currentSourceEvidence` and is verified by the Agentd process qualification workflow; the legacy repository-wide `sourceBase` remains a separate common baseline until the repository-wide migration.
 - Consumer callsites and durable owner stores remain an explicit follow-up when not listed above.
 - Production implementation, runtime composition, independent acceptance, activation, and release remain false until their separate evidence gates pass.
+
+### Exact Objective publication history
+
+The schema-2 `ObjectiveAdmission` query reads publication metadata from the
+original Objective journal owner using the retained signed request and optional
+caller-retained sequence/chain anchor. A published result describes durable
+publication; current runtime admission and external effects remain separate.
+Unknown reasons are finite and must not trigger blind resubmission, recovery
+or historical run restart. The query performs no journal append or replay
+advance. See the [history reader](../../../codex-rs/hepta-agentd/src/objective_history.rs),
+[client reconciliation](../../../codex-rs/hepta-agentd/src/objective_client.rs)
+and [history tests](../../../codex-rs/hepta-agentd/src/objective_history_tests.rs).

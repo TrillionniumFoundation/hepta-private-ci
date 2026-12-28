@@ -50,7 +50,11 @@ impl MatrixDurableStore {
             let current: i64 = sqlx::query_scalar(
                 "SELECT COUNT(*) FROM outbox_messages
                  WHERE stable_txn_id = ? AND state = 'in_flight'
-                   AND attempts = ? AND lease_until_ms = ? AND updated_at_ms = ?",
+                   AND attempts = ? AND lease_until_ms = ? AND updated_at_ms = ?
+                   AND NOT EXISTS (
+                       SELECT 1 FROM outbox_unresolved AS unresolved
+                       WHERE unresolved.stable_txn_id = outbox_messages.stable_txn_id
+                   )",
             )
             .bind(identity.stable_txn_id.as_str())
             .bind(to_i64(identity.attempt)?)
@@ -61,6 +65,14 @@ impl MatrixDurableStore {
             .map_err(unavailable)?;
             if current != 1 {
                 return Err(MatrixDurableError::Conflict);
+            }
+            if crate::quarantine::is_outbox_scope_quarantined_tx(
+                &mut transaction,
+                identity.stable_txn_id,
+            )
+            .await?
+            {
+                return Err(MatrixDurableError::AccessDenied);
             }
             if let Some(previous) =
                 active_claim_tx(&mut transaction, identity.stable_txn_id).await?
@@ -139,6 +151,14 @@ impl MatrixDurableStore {
             .map_err(unavailable)?;
         let identity = claim.identity();
         require_live_active_claim_tx(&mut transaction, &identity, recorded_at_ms).await?;
+        if crate::quarantine::is_outbox_scope_quarantined_tx(
+            &mut transaction,
+            identity.stable_txn_id,
+        )
+        .await?
+        {
+            return Err(MatrixDurableError::AccessDenied);
+        }
         if attempt_event_exists_tx(
             &mut transaction,
             &identity,
@@ -177,6 +197,14 @@ impl MatrixDurableStore {
         let identity = claim.identity();
         let active =
             require_live_active_claim_tx(&mut transaction, &identity, recorded_at_ms).await?;
+        if crate::quarantine::is_outbox_scope_quarantined_tx(
+            &mut transaction,
+            identity.stable_txn_id,
+        )
+        .await?
+        {
+            return Err(MatrixDurableError::AccessDenied);
+        }
         if active.phase == "dispatching" {
             return Err(MatrixDurableError::Conflict);
         }
@@ -253,6 +281,16 @@ impl MatrixDurableStore {
         let identity = claim.identity();
         let active =
             require_live_active_claim_tx(&mut transaction, &identity, recorded_at_ms).await?;
+        if crate::quarantine::is_scope_quarantined_tx(
+            &mut transaction,
+            &claim.record().room_id,
+            claim.record().binding_revision,
+            claim.record().generation,
+        )
+        .await?
+        {
+            return Err(MatrixDurableError::AccessDenied);
+        }
         if active.phase == "claimed" {
             return Err(MatrixDurableError::Conflict);
         }
@@ -363,6 +401,17 @@ impl MatrixDurableStore {
             return Err(MatrixDurableError::Conflict);
         }
 
+        if crate::quarantine::is_scope_quarantined_tx(
+            &mut transaction,
+            &claim.record().room_id,
+            claim.record().binding_revision,
+            claim.record().generation,
+        )
+        .await?
+        {
+            return Err(MatrixDurableError::AccessDenied);
+        }
+
         let qualified: i64 = sqlx::query_scalar(
             "SELECT COUNT(*)
              FROM matrix_dispatch_ledger AS dispatch
@@ -438,6 +487,32 @@ impl MatrixDurableStore {
         transaction.commit().await.map_err(unavailable)
     }
 
+    /// Park a newly reclaimed, exhausted attempt without authorizing another send.
+    /// The exact active claim must still be unentered. The existing queue keeps
+    /// the parked time and the append-only attempt log records uncertainty;
+    /// only the existing observed-outcome paths may establish terminal truth.
+    pub async fn park_exhausted_outbox_claim(
+        &self,
+        claim: &MatrixFencedOutboxClaim,
+        max_attempts: u64,
+        recorded_at_ms: u64,
+    ) -> Result<(), MatrixDurableError> {
+        if max_attempts == 0 || claim.record.attempts <= max_attempts {
+            return Err(MatrixDurableError::Invalid);
+        }
+        self.retry_fenced_claim(
+            claim,
+            recorded_at_ms,
+            /*next_attempt_at_ms*/ i64::MAX as u64,
+            MatrixDispatchAttemptEventKind::Indeterminate,
+            /*failure_class*/ None,
+            /*retry_after_ms*/ None,
+            /*event_id*/ None,
+            /*required_phase*/ Some("claimed"),
+        )
+        .await
+    }
+
     pub async fn release_outbox_claim_canceled(
         &self,
         claim: &MatrixFencedOutboxClaim,
@@ -451,7 +526,7 @@ impl MatrixDurableStore {
             /*failure_class*/ None,
             /*retry_after_ms*/ None,
             /*event_id*/ None,
-            /*require_dispatching*/ false,
+            /*required_phase*/ None,
         )
         .await
     }
@@ -469,7 +544,7 @@ impl MatrixDurableStore {
             Some(MatrixAttemptFailureClass::AuthorityDenied),
             /*retry_after_ms*/ None,
             /*event_id*/ None,
-            /*require_dispatching*/ false,
+            /*required_phase*/ None,
         )
         .await
     }
@@ -489,7 +564,7 @@ impl MatrixDurableStore {
             /*failure_class*/ None,
             /*retry_after_ms*/ None,
             Some(event_id),
-            /*require_dispatching*/ true,
+            /*required_phase*/ Some("dispatching"),
         )
         .await
     }
@@ -510,7 +585,7 @@ impl MatrixDurableStore {
             Some(failure_class),
             retry_after_ms,
             /*event_id*/ None,
-            /*require_dispatching*/ true,
+            /*required_phase*/ Some("dispatching"),
         )
         .await
     }
@@ -678,7 +753,7 @@ impl MatrixDurableStore {
         failure_class: Option<MatrixAttemptFailureClass>,
         retry_after_ms: Option<u64>,
         event_id: Option<&MatrixEventId>,
-        require_dispatching: bool,
+        required_phase: Option<&str>,
     ) -> Result<(), MatrixDurableError> {
         if next_attempt_at_ms < recorded_at_ms {
             return Err(MatrixDurableError::Invalid);
@@ -695,9 +770,25 @@ impl MatrixDurableStore {
         // attempt and makes this writer fail without touching the new owner.
         let active = require_active_claim_identity_tx(&mut transaction, &identity).await?;
         if recorded_at_ms < active.claimed_at_ms
-            || (require_dispatching && active.phase != "dispatching")
+            || required_phase.is_some_and(|phase| active.phase != phase)
         {
             return Err(MatrixDurableError::Conflict);
+        }
+        if required_phase == Some("claimed") {
+            // A terminal observation racing preparation must not be parked.
+            // Keep this check in the same writer transaction as the retry row.
+            let terminal: i64 = sqlx::query_scalar(
+                "SELECT COUNT(*) FROM matrix_dispatch_ledger
+                 WHERE stable_txn_id = ?
+                   AND state IN ('succeeded', 'observed_unqualified', 'failed', 'redacted')",
+            )
+            .bind(identity.stable_txn_id.as_str())
+            .fetch_one(&mut *transaction)
+            .await
+            .map_err(unavailable)?;
+            if terminal != 0 {
+                return Err(MatrixDurableError::Conflict);
+            }
         }
         let updated = sqlx::query(
             "UPDATE outbox_messages

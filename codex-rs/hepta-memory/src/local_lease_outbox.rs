@@ -10,6 +10,8 @@
 
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
+use std::collections::HashMap;
+use std::collections::HashSet;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
@@ -32,6 +34,45 @@ use thiserror::Error;
 use crate::CognitiveStore;
 use crate::CognitiveStoreError;
 use crate::framing::frame_part;
+
+use crate::production_hos2::Hos2ProtocolConflict;
+use crate::production_hos2::Hos2TerminalReceipt;
+
+#[path = "local_notes_fence.rs"]
+mod notes_fence;
+#[path = "local_retirement_ack.rs"]
+mod retirement_ack;
+#[path = "local_lease_outbox_row_digest.rs"]
+mod row_digest;
+
+#[path = "local_calculator_pre_entry.rs"]
+mod calculator_pre_entry;
+#[path = "local_notes_pre_entry.rs"]
+mod notes_pre_entry;
+
+#[path = "local_effect_entry.rs"]
+mod effect_entry;
+
+#[path = "local_hos2_ordering.rs"]
+mod hos2_ordering;
+pub(crate) use hos2_ordering::validate_hos2_predecessor;
+
+#[cfg(test)]
+tokio::task_local! {
+    pub(crate) static NOTES_RECONCILIATION_SQL_SETTLEMENT_PAUSE:
+        (std::sync::Arc<tokio::sync::Notify>, std::sync::Arc<tokio::sync::Notify>);
+}
+
+#[derive(Clone, Copy)]
+enum DestinationReconciliationEvidence<'a> {
+    Notes(&'a crate::production_notes::NotesTerminalReceipt),
+    Calculator(&'a crate::production_calculator::CalculatorTerminalReceipt),
+    CalculatorPreDispatchRejected(&'a crate::production_writer::CalculatorPreDispatchRejection),
+    NotesPreDispatchRejected(&'a crate::production_writer::NotesPreDispatchRejection),
+    NotesFenceExcluded(&'a crate::production_notes::NotesFenceProof),
+    Hos2Terminal(&'a Hos2TerminalReceipt),
+    Hos2ProtocolConflict(&'a Hos2ProtocolConflict),
+}
 
 #[path = "local_lease_outbox_readback.rs"]
 mod readback;
@@ -284,21 +325,21 @@ pub(crate) struct DurableOperationDispatchBinding {
     pub expected_predecessor_sha256: Option<Sha256Digest>,
 }
 
-struct DurableOperationRow {
-    operation_id: String,
-    semantic_sha256: String,
-    subject_id: String,
-    destination_id: String,
-    payload_sha256: String,
-    scope_sha256: String,
+struct DurableOperationRow<Text = String> {
+    operation_id: Text,
+    semantic_sha256: Text,
+    subject_id: Text,
+    destination_id: Text,
+    payload_sha256: Text,
+    scope_sha256: Text,
     policy_generation: u64,
-    expected_predecessor_sha256: Option<String>,
-    lease_id: String,
-    event_id: String,
-    outbox_id: String,
+    expected_predecessor_sha256: Option<Text>,
+    lease_id: Text,
+    event_id: Text,
+    outbox_id: Text,
     owner_agent_id: AgentId,
     generation: u64,
-    fencing_token: String,
+    fencing_token: Text,
     authority_epoch: u64,
     owner_epoch: u64,
 }
@@ -484,11 +525,7 @@ impl LocalLeaseOutbox {
                 "host-bound lease requires an explicit authority/owner/expiry binding".to_string(),
             ));
         }
-        let mut transaction = store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = store.begin_write_transaction().await?;
         let (latest, _) =
             load_lease_chain(&mut transaction, &lease_id, store.owner_agent_id()).await?;
         let (state, replay) = match latest {
@@ -770,11 +807,7 @@ impl LocalLeaseOutbox {
             ));
         }
 
-        let mut transaction = store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = store.begin_write_transaction().await?;
         let (latest, _) =
             load_lease_chain(&mut transaction, &lease_id, store.owner_agent_id()).await?;
         let Some(previous) = latest else {
@@ -948,13 +981,13 @@ impl LocalLeaseOutbox {
         // recovery seam as proof that the lease is still current.
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         self.verify_current_in_transaction(&mut transaction).await?;
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(())
@@ -969,14 +1002,14 @@ impl LocalLeaseOutbox {
     pub(crate) async fn verify_current_hot_path(&self) -> Result<(), LocalLeaseOutboxError> {
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         let lease = self.current_lease(&mut transaction).await?;
         ensure_current_active(&lease, self)?;
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(())
@@ -992,17 +1025,8 @@ impl LocalLeaseOutbox {
     ) -> Result<LocalLease, LocalLeaseOutboxError> {
         let lease = self.current_lease(transaction).await?;
         ensure_current_active(&lease, self)?;
-        let events = verify_event_chain(transaction, &self.lease_id, &self.owner_agent_id).await?;
-        let outbox = verify_outbox_chain(transaction, &self.lease_id, &self.owner_agent_id).await?;
-        verify_event_outbox_pairing(&events, &outbox)?;
-        verify_operation_ledger(
-            transaction,
-            &self.lease_id,
-            &self.owner_agent_id,
-            &events,
-            &outbox,
-        )
-        .await?;
+        self.verify_notes_history_lease_in_transaction(transaction, &self.lease_id)
+            .await?;
         Ok(lease)
     }
 
@@ -1206,12 +1230,7 @@ impl LocalLeaseOutbox {
         })?;
         validate_lease_binding(&handle_binding)?;
 
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let (latest, _) =
             load_lease_chain(&mut transaction, &self.lease_id, &self.owner_agent_id).await?;
         let Some(previous) = latest else {
@@ -1253,8 +1272,12 @@ impl LocalLeaseOutbox {
 
         let now = match now_override {
             Some(now) => now,
-            None => u64::try_from(now_unix_seconds()?)
-                .map_err(|_| LocalLeaseOutboxError::Clock("clock before Unix epoch".to_string()))?,
+            None => u64::try_from(
+                self.store
+                    .local_lease_outbox_now_unix_i64()
+                    .map_err(LocalLeaseOutboxError::Clock)?,
+            )
+            .map_err(|_| LocalLeaseOutboxError::Clock("clock before Unix epoch".to_string()))?,
         };
         if now < persisted_binding.lease_expires_at_unix_seconds {
             return Err(LocalLeaseOutboxError::StaleFence(format!(
@@ -1298,12 +1321,7 @@ impl LocalLeaseOutbox {
         &self,
         state: LocalLeaseState,
     ) -> Result<LocalLease, LocalLeaseOutboxError> {
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let (latest, _) =
             load_lease_chain(&mut transaction, &self.lease_id, &self.owner_agent_id).await?;
         let Some(previous) = latest else {
@@ -1435,12 +1453,7 @@ impl LocalLeaseOutbox {
         operation: Option<OperationIntentV1>,
         fault: Option<LocalAdmissionFault>,
     ) -> Result<LocalAdmission, LocalLeaseOutboxError> {
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let admission = self
             .admit_in_transaction_inner(
                 &mut transaction,
@@ -1515,6 +1528,15 @@ impl LocalLeaseOutbox {
         }
         let lease = self.current_lease(transaction).await?;
         ensure_current_active(&lease, self)?;
+        if topic == crate::HOS2_INSTALL_TOPIC_V1 {
+            hos2_ordering::validate_hos2_admission(
+                transaction,
+                &self.owner_agent_id,
+                operation.as_ref(),
+                &payload_json,
+            )
+            .await?;
+        }
         // CognitiveStore::open/reopen performs the complete append-only
         // journal audit. Under this BEGIN IMMEDIATE owner transaction the hot
         // path validates only the exact occurrence/operation rows it consumes.
@@ -1736,7 +1758,7 @@ impl LocalLeaseOutbox {
     ) -> Result<DurableOperationDispatchBinding, LocalLeaseOutboxError> {
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
@@ -1802,7 +1824,7 @@ impl LocalLeaseOutbox {
             expected_predecessor_sha256,
         };
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(binding)
@@ -1977,12 +1999,7 @@ impl LocalLeaseOutbox {
                 "inherited queued payload digest mismatch".to_string(),
             ));
         }
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let lease = self.current_lease(&mut transaction).await?;
         ensure_current_active(&lease, self)?;
         let admission = find_admission(
@@ -2083,6 +2100,11 @@ impl LocalLeaseOutbox {
             ));
         }
 
+        if outbox.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+            let request = crate::Hos2InstallBudgetV1::from_json(&outbox.payload_json)
+                .map_err(LocalLeaseOutboxError::Corrupt)?;
+            validate_hos2_predecessor(&mut transaction, &self.owner_agent_id, &request).await?;
+        }
         let kind = "indeterminate";
         let payload = format!("dispatch_started_pending_ack:{}", operation_digest.as_str());
         let payload_digest = Sha256Digest::for_bytes(payload.as_bytes());
@@ -2365,175 +2387,473 @@ impl LocalLeaseOutbox {
         outcome: LocalReconcileOutcome,
         payload: String,
     ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            occurrence_key,
+            outcome,
+            payload,
+            /*evidence*/ None,
+        )
+        .await
+    }
+
+    pub(crate) async fn reconcile_notes_terminal(
+        &self,
+        occurrence_key: &str,
+        receipt: &crate::production_notes::NotesTerminalReceipt,
+        payload: &str,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            occurrence_key.to_string(),
+            receipt.outcome(),
+            payload.to_string(),
+            Some(DestinationReconciliationEvidence::Notes(receipt)),
+        )
+        .await
+    }
+
+    pub(crate) async fn reject_notes_before_dispatch(
+        &self,
+        proof: &crate::production_writer::NotesPreDispatchRejection,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            proof.parts().0.occurrence_key.clone(),
+            LocalReconcileOutcome::Rejected,
+            proof.parts().2.to_string(),
+            Some(DestinationReconciliationEvidence::NotesPreDispatchRejected(
+                proof,
+            )),
+        )
+        .await
+    }
+
+    pub(crate) async fn reconcile_calculator_terminal(
+        &self,
+        occurrence_key: &str,
+        receipt: &crate::production_calculator::CalculatorTerminalReceipt,
+        payload: &str,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            occurrence_key.to_string(),
+            receipt.outcome(),
+            payload.to_string(),
+            Some(DestinationReconciliationEvidence::Calculator(receipt)),
+        )
+        .await
+    }
+
+    pub(crate) async fn reject_calculator_before_dispatch(
+        &self,
+        proof: &crate::production_writer::CalculatorPreDispatchRejection,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            proof.parts().0.occurrence_key.clone(),
+            LocalReconcileOutcome::Rejected,
+            proof.parts().2.to_string(),
+            Some(DestinationReconciliationEvidence::CalculatorPreDispatchRejected(proof)),
+        )
+        .await
+    }
+
+    pub(crate) async fn reconcile_notes_fenced_original(
+        &self,
+        proof: &crate::production_notes::NotesFenceProof,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            proof.original_operation_id().to_string(),
+            LocalReconcileOutcome::Rejected,
+            proof
+                .settlement_json()
+                .map_err(LocalLeaseOutboxError::Invalid)?,
+            Some(DestinationReconciliationEvidence::NotesFenceExcluded(proof)),
+        )
+        .await
+    }
+
+    pub(crate) async fn reconcile_hos2_terminal(
+        &self,
+        occurrence_key: &str,
+        receipt: &Hos2TerminalReceipt,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            occurrence_key.to_string(),
+            receipt.outcome(),
+            receipt.to_json().map_err(LocalLeaseOutboxError::Invalid)?,
+            Some(DestinationReconciliationEvidence::Hos2Terminal(receipt)),
+        )
+        .await
+    }
+
+    pub(crate) async fn record_hos2_protocol_conflict(
+        &self,
+        occurrence_key: &str,
+        evidence: &Hos2ProtocolConflict,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            occurrence_key.to_string(),
+            LocalReconcileOutcome::StillIndeterminate,
+            evidence.to_json().map_err(LocalLeaseOutboxError::Invalid)?,
+            Some(DestinationReconciliationEvidence::Hos2ProtocolConflict(
+                evidence,
+            )),
+        )
+        .await
+    }
+
+    async fn reconcile_with_destination_evidence(
+        &self,
+        occurrence_key: String,
+        outcome: LocalReconcileOutcome,
+        mut payload: String,
+        evidence: Option<DestinationReconciliationEvidence<'_>>,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
         validate_text(&occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
         validate_text(
             &payload,
             "reconciliation payload",
             /*max_bytes*/ 65_536,
         )?;
-        let (kind, resulting_state) = match outcome {
-            LocalReconcileOutcome::Committed => {
-                ("reconcile_committed", LocalOutcomeState::Committed)
+        let (kind, resulting_state) = if matches!(
+            evidence,
+            Some(DestinationReconciliationEvidence::NotesFenceExcluded(_))
+        ) {
+            ("notes_fence_excluded", LocalOutcomeState::Rejected)
+        } else if matches!(
+            evidence,
+            Some(DestinationReconciliationEvidence::Hos2ProtocolConflict(_))
+        ) {
+            // Local rollback disables this intent, without asserting an undo
+            // or a terminal destination observation.
+            ("rolled_back", LocalOutcomeState::RolledBack)
+        } else {
+            match outcome {
+                LocalReconcileOutcome::Committed => {
+                    ("reconcile_committed", LocalOutcomeState::Committed)
+                }
+                LocalReconcileOutcome::Rejected => {
+                    ("reconcile_rejected", LocalOutcomeState::Rejected)
+                }
+                LocalReconcileOutcome::StillIndeterminate => (
+                    "reconcile_still_indeterminate",
+                    LocalOutcomeState::Indeterminate,
+                ),
             }
-            LocalReconcileOutcome::Rejected => ("reconcile_rejected", LocalOutcomeState::Rejected),
-            LocalReconcileOutcome::StillIndeterminate => (
-                "reconcile_still_indeterminate",
-                LocalOutcomeState::Indeterminate,
-            ),
         };
-        let payload_sha256 = Sha256Digest::for_bytes(payload.as_bytes());
 
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        let lease = self.current_lease(&mut transaction).await?;
-        ensure_current_active(&lease, self)?;
-        let admission = find_admission(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?
-        .ok_or_else(|| {
-            LocalLeaseOutboxError::IllegalTransition(format!(
-                "occurrence {occurrence_key} has no admitted event"
-            ))
-        })?;
-        let outbox = find_outbox(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?
-        .ok_or_else(|| corrupt("event admission has no paired outbox row"))?;
-        verify_occurrence_pair_incremental(
-            &self.lease_id,
-            &self.owner_agent_id,
-            &admission,
-            &outbox,
-        )?;
+        let acquisition_guard = self.store.commit_gate.transition_attempt();
+        let mut acquisition = Box::pin(self.store.begin_write_transaction());
+        let acquisition_attempt = acquisition_guard;
+        let mut transaction = acquisition.as_mut().await?;
+        drop(acquisition);
+        let settlement = acquisition_attempt;
+        let result = async {
+            let lease = self.current_lease(&mut transaction).await?;
+            ensure_current_active(&lease, self)?;
+            let admission = find_admission(
+                &mut transaction,
+                &self.lease_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+            )
+            .await?
+            .ok_or_else(|| {
+                LocalLeaseOutboxError::IllegalTransition(format!(
+                    "occurrence {occurrence_key} has no admitted event"
+                ))
+            })?;
+            let outbox = find_outbox(
+                &mut transaction,
+                &self.lease_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+            )
+            .await?
+            .ok_or_else(|| corrupt("event admission has no paired outbox row"))?;
+            verify_occurrence_pair_incremental(
+                &self.lease_id,
+                &self.owner_agent_id,
+                &admission,
+                &outbox,
+            )?;
 
-        let current = current_outcome(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?;
-        if current != LocalOutcomeState::Indeterminate {
-            return Err(LocalLeaseOutboxError::IllegalTransition(format!(
-                "occurrence is already in {} state",
-                current.as_str()
-            )));
-        }
-
-        let latest = latest_occurrence_event(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?
-        .ok_or_else(|| corrupt("occurrence event chain is missing"))?;
-        let current_fence =
-            latest.generation == self.generation && latest.fencing_token == self.fencing_token;
-        let admission_fence = admission.generation == self.generation
-            && admission.fencing_token == self.fencing_token
-            && outbox.generation == self.generation
-            && outbox.fencing_token == self.fencing_token;
-        if !current_fence
-            && !admission_fence
-            && (latest.generation >= self.generation
-                || !lease_fence_is_terminal(
-                    &mut transaction,
-                    &self.lease_id,
-                    latest.generation,
-                    &latest.fencing_token,
-                )
-                .await?)
-        {
-            return Err(LocalLeaseOutboxError::StaleFence(
-                    "indeterminate occurrence source fence is not terminal for successor reconciliation"
-                        .to_string(),
-                ));
-        }
-
-        if let Some(existing) = find_transition(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            kind,
-            &self.owner_agent_id,
-        )
-        .await?
-        {
-            if existing.payload_sha256 != payload_sha256 {
-                return Err(LocalLeaseOutboxError::CasConflict(
-                    "reconciliation replay changed its outcome payload".to_string(),
+            if outbox.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                match evidence {
+                    Some(DestinationReconciliationEvidence::Hos2Terminal(receipt)) => receipt
+                        .matches(&outbox.payload_json)
+                        .map_err(LocalLeaseOutboxError::Invalid)?,
+                    Some(DestinationReconciliationEvidence::Hos2ProtocolConflict(conflict)) => conflict
+                        .matches(&occurrence_key, &outbox.payload_json)
+                        .map_err(LocalLeaseOutboxError::Invalid)?,
+                    Some(
+                        DestinationReconciliationEvidence::Notes(_)
+                        | DestinationReconciliationEvidence::NotesPreDispatchRejected(_)
+                        | DestinationReconciliationEvidence::NotesFenceExcluded(_),
+                    ) => {
+                        return Err(LocalLeaseOutboxError::Invalid(
+                            "Notes evidence targets HOS2".to_string(),
+                        ));
+                    }
+                    Some(
+                        DestinationReconciliationEvidence::Calculator(_)
+                        | DestinationReconciliationEvidence::CalculatorPreDispatchRejected(_),
+                    ) => {
+                        return Err(LocalLeaseOutboxError::Invalid(
+                            "Calculator evidence targets HOS2".to_string(),
+                        ));
+                    }
+                    None if outcome == LocalReconcileOutcome::StillIndeterminate => {}
+                    None => {
+                        return Err(LocalLeaseOutboxError::AccessDenied(
+                            "HOS2 terminal settlement requires the native observation owner".to_string(),
+                        ));
+                    }
+                }
+            } else if crate::production_notes::is_notes_topic(&outbox.topic) {
+                match evidence {
+                    Some(DestinationReconciliationEvidence::Notes(receipt)) => receipt
+                        .matches(&outbox.payload_json)
+                        .map_err(LocalLeaseOutboxError::Invalid)?,
+                    Some(DestinationReconciliationEvidence::NotesPreDispatchRejected(proof)) => {
+                        let (request, _, _) = proof.parts();
+                        if request.lease_id != self.lease_id
+                            || request.occurrence_key != occurrence_key
+                            || request.topic != outbox.topic
+                            || request.payload_json != outbox.payload_json
+                        {
+                            return Err(LocalLeaseOutboxError::AccessDenied(
+                                "Notes pre-entry proof targets a different operation".to_string(),
+                            ));
+                        }
+                    }
+                    Some(DestinationReconciliationEvidence::NotesFenceExcluded(proof)) => {
+                        verify_notes_fence_proof_in_transaction(
+                            &mut transaction, self, &occurrence_key, &outbox, proof,
+                        )
+                        .await?;
+                    }
+                    None if outcome == LocalReconcileOutcome::StillIndeterminate => {}
+                    None => {
+                        return Err(LocalLeaseOutboxError::AccessDenied(
+                            "Notes terminal settlement requires the original observation owner".to_string(),
+                        ));
+                    }
+                    Some(
+                        DestinationReconciliationEvidence::Hos2Terminal(_)
+                        | DestinationReconciliationEvidence::Hos2ProtocolConflict(_)
+                        | DestinationReconciliationEvidence::Calculator(_)
+                        | DestinationReconciliationEvidence::CalculatorPreDispatchRejected(_),
+                    ) => {
+                        return Err(LocalLeaseOutboxError::Invalid(
+                            "another destination's evidence targets Notes".to_string(),
+                        ));
+                    }
+                }
+            } else if outbox.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                match evidence {
+                    Some(DestinationReconciliationEvidence::Calculator(receipt)) => receipt
+                        .matches(&outbox.payload_json)
+                        .map_err(LocalLeaseOutboxError::Invalid)?,
+                    Some(DestinationReconciliationEvidence::CalculatorPreDispatchRejected(proof)) => {
+                        let (request, _, _) = proof.parts();
+                        if request.lease_id != self.lease_id
+                            || request.occurrence_key != occurrence_key
+                            || request.topic != outbox.topic
+                            || request.payload_json != outbox.payload_json
+                        {
+                            return Err(LocalLeaseOutboxError::AccessDenied(
+                                "Calculator pre-entry proof targets a different operation".to_string(),
+                            ));
+                        }
+                    }
+                    None if outcome == LocalReconcileOutcome::StillIndeterminate => {}
+                    None => {
+                        return Err(LocalLeaseOutboxError::AccessDenied(
+                            "Calculator terminal settlement requires the original observation owner".to_string(),
+                        ));
+                    }
+                    Some(
+                        DestinationReconciliationEvidence::Hos2Terminal(_)
+                        | DestinationReconciliationEvidence::Hos2ProtocolConflict(_)
+                        | DestinationReconciliationEvidence::Notes(_)
+                        | DestinationReconciliationEvidence::NotesPreDispatchRejected(_)
+                        | DestinationReconciliationEvidence::NotesFenceExcluded(_),
+                    ) => {
+                        return Err(LocalLeaseOutboxError::Invalid(
+                            "another destination's evidence targets Calculator".to_string(),
+                        ));
+                    }
+                }
+            } else if evidence.is_some() {
+                return Err(LocalLeaseOutboxError::Invalid(
+                    "typed observation targets a different outbox".to_string(),
                 ));
             }
-            transaction
-                .commit()
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
-            return Ok(LocalOutcomeReceipt {
+
+            let current = current_outcome(
+                &mut transaction,
+                &self.lease_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+            )
+            .await?;
+            if current != LocalOutcomeState::Indeterminate {
+                return Err(LocalLeaseOutboxError::IllegalTransition(format!(
+                    "occurrence is already in {} state",
+                    current.as_str()
+                )));
+            }
+
+            let latest = latest_occurrence_event(
+                &mut transaction,
+                &self.lease_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+            )
+            .await?
+            .ok_or_else(|| corrupt("occurrence event chain is missing"))?;
+            if let Some(DestinationReconciliationEvidence::NotesPreDispatchRejected(proof)) = evidence
+                && (latest.event_id != proof.parts().1
+                    || latest.generation != self.generation
+                    || latest.fencing_token != self.fencing_token)
+            {
+                return Err(LocalLeaseOutboxError::AccessDenied(
+                    "Notes pre-entry proof is not the current dispatch claim".to_string(),
+                ));
+            }
+            if let Some(DestinationReconciliationEvidence::NotesPreDispatchRejected(proof)) = evidence {
+                payload = notes_pre_entry::record_payload(proof, &self.owner_agent_id, &latest)?;
+                validate_text(&payload, "reconciliation payload", /*max_bytes*/ 65_536)?;
+            }
+            if let Some(DestinationReconciliationEvidence::CalculatorPreDispatchRejected(proof)) = evidence
+                && (latest.event_id != proof.parts().1
+                    || latest.generation != self.generation
+                    || latest.fencing_token != self.fencing_token)
+            {
+                return Err(LocalLeaseOutboxError::AccessDenied(
+                    "Calculator pre-entry proof is not the current dispatch claim".to_string(),
+                ));
+            }
+            if let Some(DestinationReconciliationEvidence::CalculatorPreDispatchRejected(proof)) = evidence {
+                payload = calculator_pre_entry::record_payload(proof, &self.owner_agent_id, &latest)?;
+                validate_text(&payload, "reconciliation payload", /*max_bytes*/ 65_536)?;
+            }
+            let payload_sha256 = Sha256Digest::for_bytes(payload.as_bytes());
+            let current_fence =
+                latest.generation == self.generation && latest.fencing_token == self.fencing_token;
+            let admission_fence = admission.generation == self.generation
+                && admission.fencing_token == self.fencing_token
+                && outbox.generation == self.generation
+                && outbox.fencing_token == self.fencing_token;
+            if !current_fence
+                && !admission_fence
+                && (latest.generation >= self.generation
+                    || !lease_fence_is_terminal(
+                        &mut transaction,
+                        &self.lease_id,
+                        latest.generation,
+                        &latest.fencing_token,
+                    )
+                    .await?)
+            {
+                return Err(LocalLeaseOutboxError::StaleFence(
+                        "indeterminate occurrence source fence is not terminal for successor reconciliation"
+                            .to_string(),
+                    ));
+            }
+
+            if let Some(existing) = find_transition(
+                &mut transaction,
+                &self.lease_id,
+                &occurrence_key,
+                kind,
+                &self.owner_agent_id,
+            )
+            .await?
+            {
+                if existing.payload_sha256 != payload_sha256 {
+                    return Err(LocalLeaseOutboxError::CasConflict(
+                        "reconciliation replay changed its outcome payload".to_string(),
+                    ));
+                }
+                return Ok(LocalOutcomeReceipt {
+                    lease_id: self.lease_id.clone(),
+                    occurrence_key,
+                    state: resulting_state,
+                    event_id: existing.event_id,
+                    external_effect: false,
+                });
+            }
+
+            let sequence = next_event_sequence(&mut transaction, &self.lease_id).await?;
+            let previous = event_head(&mut transaction, &self.lease_id).await?;
+            let event_id = journal_row_id("event", &self.lease_id, sequence);
+            let digest = event_digest(
+                &self.lease_id,
+                sequence,
+                &event_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+                self.generation,
+                &self.fencing_token,
+                kind,
+                &payload_sha256,
+                &previous,
+            );
+            insert_event(
+                &mut transaction,
+                EventInsert {
+                    lease_id: &self.lease_id,
+                    sequence,
+                    event_id: &event_id,
+                    occurrence_key: &occurrence_key,
+                    owner: &self.owner_agent_id,
+                    generation: self.generation,
+                    fencing_token: &self.fencing_token,
+                    kind,
+                    payload_json: &payload,
+                    payload_sha256: &payload_sha256,
+                    previous_sha256: &previous,
+                    event_sha256: &digest,
+                },
+            )
+            .await?;
+            Ok(LocalOutcomeReceipt {
                 lease_id: self.lease_id.clone(),
                 occurrence_key,
                 state: resulting_state,
-                event_id: existing.event_id.clone(),
+                event_id,
                 external_effect: false,
-            });
+            })
+        }.await;
+        #[cfg(test)]
+        if result.is_ok()
+            && let Ok((arrived, release)) =
+                NOTES_RECONCILIATION_SQL_SETTLEMENT_PAUSE.try_with(Clone::clone)
+        {
+            arrived.notify_one();
+            release.notified().await;
         }
-
-        let sequence = next_event_sequence(&mut transaction, &self.lease_id).await?;
-        let previous = event_head(&mut transaction, &self.lease_id).await?;
-        let event_id = journal_row_id("event", &self.lease_id, sequence);
-        let digest = event_digest(
-            &self.lease_id,
-            sequence,
-            &event_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-            self.generation,
-            &self.fencing_token,
-            kind,
-            &payload_sha256,
-            &previous,
-        );
-        insert_event(
-            &mut transaction,
-            EventInsert {
-                lease_id: &self.lease_id,
-                sequence,
-                event_id: &event_id,
-                occurrence_key: &occurrence_key,
-                owner: &self.owner_agent_id,
-                generation: self.generation,
-                fencing_token: &self.fencing_token,
-                kind,
-                payload_json: &payload,
-                payload_sha256: &payload_sha256,
-                previous_sha256: &previous,
-                event_sha256: &digest,
-            },
-        )
-        .await?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        Ok(LocalOutcomeReceipt {
-            lease_id: self.lease_id.clone(),
-            occurrence_key,
-            state: resulting_state,
-            event_id,
-            external_effect: false,
-        })
+        match result {
+            Ok(receipt) => {
+                let mut pending = Box::pin(transaction.commit());
+                let commit_attempt = settlement;
+                pending
+                    .as_mut()
+                    .await
+                    .map_err(crate::cognitive_store::unavailable)?;
+                commit_attempt.acknowledge();
+                Ok(receipt)
+            }
+            Err(error) => {
+                let mut pending = Box::pin(transaction.rollback());
+                let rollback_attempt = settlement;
+                pending
+                    .as_mut()
+                    .await
+                    .map_err(crate::cognitive_store::unavailable)?;
+                rollback_attempt.acknowledge();
+                Err(error)
+            }
+        }
     }
 
     /// Append an explicit local rollback marker.  This does not delete the
@@ -2586,12 +2906,7 @@ impl LocalLeaseOutbox {
         resulting_state: LocalOutcomeState,
         allow_exact_replay: bool,
     ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let outcome = self
             .append_outcome_in_transaction(
                 &mut transaction,
@@ -2679,6 +2994,33 @@ impl LocalLeaseOutbox {
         .await?
         .ok_or_else(|| corrupt("event admission has no paired outbox row"))?;
         ensure_current_occurrence_fence(self, &admission, &outbox)?;
+        if outbox.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+            if matches!(kind, "reconcile_committed" | "reconcile_rejected") {
+                return Err(LocalLeaseOutboxError::AccessDenied(
+                    "HOS2 terminal settlement requires the native observation owner".to_string(),
+                ));
+            }
+            if kind == "indeterminate" && !allow_exact_replay {
+                let request = crate::Hos2InstallBudgetV1::from_json(&outbox.payload_json)
+                    .map_err(LocalLeaseOutboxError::Corrupt)?;
+                validate_hos2_predecessor(transaction, &self.owner_agent_id, &request).await?;
+            }
+        }
+        if crate::production_notes::is_notes_topic(&outbox.topic)
+            && matches!(kind, "reconcile_committed" | "reconcile_rejected")
+        {
+            return Err(LocalLeaseOutboxError::AccessDenied(
+                "Notes terminal settlement requires the original observation owner".to_string(),
+            ));
+        }
+        if outbox.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1
+            && matches!(kind, "reconcile_committed" | "reconcile_rejected")
+        {
+            return Err(LocalLeaseOutboxError::AccessDenied(
+                "Calculator terminal settlement requires the original observation owner"
+                    .to_string(),
+            ));
+        }
         let current = current_outcome(
             transaction,
             &self.lease_id,
@@ -2686,6 +3028,19 @@ impl LocalLeaseOutbox {
             &self.owner_agent_id,
         )
         .await?;
+        if matches!(
+            outbox.topic.as_str(),
+            crate::NOTES_REPLACE_TOPIC_V1
+                | crate::NOTES_FENCE_TOPIC_V1
+                | crate::CALCULATOR_EVALUATE_TOPIC_V1
+                | crate::HOS2_INSTALL_TOPIC_V1
+        ) && kind == "rolled_back"
+            && current == LocalOutcomeState::Indeterminate
+        {
+            return Err(LocalLeaseOutboxError::AccessDenied(
+                "unknown external effects require observation before cancellation".to_string(),
+            ));
+        }
         if !allowed.contains(&current) {
             match (
                 allow_exact_replay,
@@ -2791,16 +3146,34 @@ impl LocalLeaseOutbox {
         validate_text(&occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
-        let lease = self.current_lease(&mut transaction).await?;
+        let state = self
+            .status_in_transaction(&mut transaction, &occurrence_key)
+            .await?;
+        transaction
+            .rollback()
+            .await
+            .map_err(crate::cognitive_store::unavailable)?;
+        Ok(state)
+    }
+
+    /// Read the original journal state in the same snapshot as a private
+    /// destination effect receipt. This grants no dispatch or mutation right.
+    pub(crate) async fn status_in_transaction(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+        occurrence_key: &str,
+    ) -> Result<LocalOutcomeState, LocalLeaseOutboxError> {
+        validate_text(occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
+        let lease = self.current_lease(transaction).await?;
         ensure_current_active(&lease, self)?;
         let admission = find_admission(
-            &mut transaction,
+            transaction,
             &self.lease_id,
-            &occurrence_key,
+            occurrence_key,
             &self.owner_agent_id,
         )
         .await?
@@ -2808,9 +3181,9 @@ impl LocalLeaseOutbox {
             LocalLeaseOutboxError::IllegalTransition("occurrence not found".to_string())
         })?;
         let outbox = find_outbox(
-            &mut transaction,
+            transaction,
             &self.lease_id,
-            &occurrence_key,
+            occurrence_key,
             &self.owner_agent_id,
         )
         .await?
@@ -2824,19 +3197,14 @@ impl LocalLeaseOutbox {
             &admission,
             &outbox,
         )?;
-        ensure_occurrence_readable(&mut transaction, self, &admission, &outbox).await?;
-        let state = current_outcome(
-            &mut transaction,
+        ensure_occurrence_readable(transaction, self, &admission, &outbox).await?;
+        current_outcome(
+            transaction,
             &self.lease_id,
-            &occurrence_key,
+            occurrence_key,
             &self.owner_agent_id,
         )
-        .await?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        Ok(state)
+        .await
     }
 
     /// Verify that a serialized queue receipt still names the exact immutable
@@ -2872,7 +3240,7 @@ impl LocalLeaseOutbox {
 
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
@@ -2924,7 +3292,7 @@ impl LocalLeaseOutbox {
             ));
         }
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(())
@@ -2948,12 +3316,7 @@ impl LocalLeaseOutbox {
     ) -> Result<LocalReplayFinalization, LocalLeaseOutboxError> {
         let occurrence_key = occurrence_key.into();
         validate_text(&occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let lease = self.current_lease(&mut transaction).await?;
         ensure_current_active(&lease, self)?;
         let events =
@@ -3042,7 +3405,7 @@ impl LocalLeaseOutbox {
     pub async fn snapshot_counts(&self) -> Result<LocalLeaseOutboxCounts, LocalLeaseOutboxError> {
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
@@ -3053,7 +3416,7 @@ impl LocalLeaseOutbox {
         let outbox_rows =
             count_rows(&mut transaction, "cognitive_local_outbox", &self.lease_id).await?;
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(LocalLeaseOutboxCounts {
@@ -3061,6 +3424,22 @@ impl LocalLeaseOutbox {
             event_rows,
             outbox_rows,
         })
+    }
+
+    /// Reuse the original host-bound lease fence in a caller-owned SQLite write
+    /// transaction without appending an effect or opening a second transaction.
+    pub(crate) async fn require_current_transaction(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+    ) -> Result<LocalLease, LocalLeaseOutboxError> {
+        if self.binding().is_none() {
+            return Err(LocalLeaseOutboxError::Invalid(
+                "owner transaction requires a host-bound lease".to_string(),
+            ));
+        }
+        let lease = self.current_lease(transaction).await?;
+        ensure_current_active(&lease, self)?;
+        Ok(lease)
     }
 
     async fn current_lease(
@@ -3156,7 +3535,10 @@ impl CognitiveStore {
                             let expiry = i64::try_from(expiry).map_err(|_| {
                                 LocalLeaseOutboxError::Clock("lease expiry overflow".to_string())
                             })?;
-                            expiry <= now_unix_seconds()?
+                            expiry
+                                <= self
+                                    .local_lease_outbox_now_unix_i64()
+                                    .map_err(LocalLeaseOutboxError::Clock)?
                         }
                         None => false,
                     };
@@ -3360,6 +3742,47 @@ struct EventRow {
     event_sha256: Sha256Digest,
 }
 
+/// Own only rows returned by a complete event-chain verification. The Notes
+/// history caller keeps this private value inside that same transaction.
+struct VerifiedEvents(Vec<EventRow>);
+
+impl VerifiedEvents {
+    async fn read(
+        transaction: &mut Transaction<'_, Sqlite>,
+        lease_id: &str,
+        expected_owner: &AgentId,
+    ) -> Result<Self, LocalLeaseOutboxError> {
+        Ok(Self(
+            verify_event_chain(transaction, lease_id, expected_owner).await?,
+        ))
+    }
+
+    fn payloads(&self) -> VerifiedEventPayloads<'_> {
+        let mut by_id = HashMap::with_capacity(self.0.len());
+        for event in &self.0 {
+            // Keep the original first-ID lookup behavior. Full pairing below
+            // still rejects duplicate admissions and duplicate outbox intents.
+            by_id.entry(event.event_id.as_str()).or_insert(event);
+        }
+        VerifiedEventPayloads { by_id }
+    }
+}
+
+/// Borrow immutable rows from this call's fully checked event collection.
+/// Stored digest strings never populate this index independently of that check.
+struct VerifiedEventPayloads<'a> {
+    by_id: HashMap<&'a str, &'a EventRow>,
+}
+
+impl VerifiedEventPayloads<'_> {
+    fn matching_digest(&self, event_id: &str, payload_json: &str) -> Option<Sha256Digest> {
+        self.by_id
+            .get(event_id)
+            .filter(|event| event.payload_json.as_bytes() == payload_json.as_bytes())
+            .map(|event| event.payload_sha256.clone())
+    }
+}
+
 #[derive(Clone, Debug)]
 #[allow(dead_code)]
 struct OutboxRow {
@@ -3419,7 +3842,24 @@ pub(crate) async fn append_lease(
     previous: Option<&LocalLease>,
     binding: Option<&LocalLeaseBinding>,
 ) -> Result<LocalLease, LocalLeaseOutboxError> {
-    let sequence = previous.map_or(1, |lease| lease.lease_sequence + 1);
+    let previous_sequence = previous.map_or(/*default*/ 0, |lease| lease.lease_sequence);
+    // An Active append also owes one terminal row. Terminal transitions
+    // consume that reserved row without reserving another acquisition.
+    let required_rows = match state {
+        LocalLeaseState::Active => 2,
+        LocalLeaseState::Released | LocalLeaseState::RolledBack => 1,
+    };
+    if usize::try_from(previous_sequence)
+        .ok()
+        .and_then(|rows| rows.checked_add(required_rows))
+        .is_none_or(|rows| rows > MAX_LEASE_ROWS)
+    {
+        return Err(LocalLeaseOutboxError::CapacityExceeded {
+            resource: "local lease journal",
+            maximum: MAX_LEASE_ROWS,
+        });
+    }
+    let sequence = previous_sequence + 1;
     let previous_sha256 = previous
         .map(|lease| lease.lease_sha256.clone())
         .unwrap_or_else(|| Sha256Digest::for_bytes(GENESIS_LEASE_SHA256));
@@ -3533,7 +3973,8 @@ pub(crate) async fn load_lease_chain(
         if sequence != u64::try_from(index + 1).unwrap_or(u64::MAX) {
             return Err(corrupt("lease sequence is not contiguous"));
         }
-        let owner = parse_agent(row, "owner_agent_id")?;
+        let owner =
+            row_digest::agent_from_row_with_expected(row, "owner_agent_id", expected_owner)?;
         if owner != *expected_owner {
             return Err(corrupt("local lease journal contains a foreign owner"));
         }
@@ -3652,12 +4093,12 @@ pub(crate) async fn load_lease_chain(
 /// release, rollback, or timeout expiry while rejecting forged rows that carry
 /// a generation/fence never granted by the lease journal. `load_lease_chain`
 /// validates every row's digest and transition shape before this helper is
-/// called, and the set deduplicates the terminal copy of each tuple.
+/// called, and the per-generation sets deduplicate the terminal copy of each tuple.
 async fn active_lease_fences(
     transaction: &mut Transaction<'_, Sqlite>,
     lease_id: &str,
     expected_owner: &AgentId,
-) -> Result<BTreeSet<(u64, String)>, LocalLeaseOutboxError> {
+) -> Result<BTreeMap<u64, BTreeSet<String>>, LocalLeaseOutboxError> {
     let rows = sqlx::query(
         "SELECT owner_agent_id, generation, fencing_token
          FROM cognitive_local_leases
@@ -3667,9 +4108,10 @@ async fn active_lease_fences(
     .fetch_all(&mut **transaction)
     .await
     .map_err(crate::cognitive_store::unavailable)?;
-    let mut fences = BTreeSet::new();
+    let mut fences = BTreeMap::new();
     for row in rows {
-        let owner = parse_agent(&row, "owner_agent_id")?;
+        let owner =
+            row_digest::agent_from_row_with_expected(&row, "owner_agent_id", expected_owner)?;
         if owner != *expected_owner {
             return Err(corrupt("lease fence history contains a foreign owner"));
         }
@@ -3679,7 +4121,10 @@ async fn active_lease_fences(
             .try_get("fencing_token")
             .map_err(crate::cognitive_store::unavailable)?;
         validate_text(&fencing_token, "fencing token", /*max_bytes*/ 256)?;
-        fences.insert((generation, fencing_token));
+        fences
+            .entry(generation)
+            .or_insert_with(BTreeSet::new)
+            .insert(fencing_token);
     }
     Ok(fences)
 }
@@ -3819,103 +4264,162 @@ async fn verify_operation_ledger(
     events: &[EventRow],
     outbox_rows: &[OutboxRow],
 ) -> Result<(), LocalLeaseOutboxError> {
+    // Count every exact active binding in this same snapshot once. The left
+    // join keeps missing bindings at zero and duplicate bindings above one;
+    // neither can pass the original bound_lease == 1 check below.
     let rows = sqlx::query(
-        "SELECT operation_id, semantic_sha256, subject_id, destination_id,
-                payload_sha256, scope_sha256, policy_generation,
-                expected_predecessor_sha256, lease_id, event_id, outbox_id,
-                owner_agent_id, generation, fencing_token, authority_epoch, owner_epoch
-         FROM cognitive_operation_ledger
-         WHERE lease_id = ?
-         ORDER BY operation_id",
+        "WITH active_lease_bindings AS (
+             SELECT generation, fencing_token, authority_epoch, owner_epoch,
+                    COUNT(*) AS bound_lease
+             FROM cognitive_local_leases
+             WHERE lease_id = ? AND state = 'active'
+             GROUP BY generation, fencing_token, authority_epoch, owner_epoch
+         )
+         SELECT o.operation_id, o.semantic_sha256, o.subject_id, o.destination_id,
+                o.payload_sha256, o.scope_sha256, o.policy_generation,
+                o.expected_predecessor_sha256, o.lease_id, o.event_id, o.outbox_id,
+                o.owner_agent_id, o.generation, o.fencing_token, o.authority_epoch, o.owner_epoch,
+                COALESCE(l.bound_lease, 0) AS bound_lease
+         FROM cognitive_operation_ledger o
+         LEFT JOIN active_lease_bindings l
+           ON l.generation = o.generation AND l.fencing_token = o.fencing_token
+             AND l.authority_epoch = o.authority_epoch AND l.owner_epoch = o.owner_epoch
+         WHERE o.lease_id = ?
+         ORDER BY o.operation_id",
     )
+    .bind(lease_id)
     .bind(lease_id)
     .fetch_all(&mut **transaction)
     .await
     .map_err(crate::cognitive_store::unavailable)?;
 
-    for row in rows {
-        let stored = DurableOperationRow {
-            operation_id: row
-                .try_get("operation_id")
-                .map_err(crate::cognitive_store::unavailable)?,
-            semantic_sha256: row
-                .try_get("semantic_sha256")
-                .map_err(crate::cognitive_store::unavailable)?,
-            subject_id: row
-                .try_get("subject_id")
-                .map_err(crate::cognitive_store::unavailable)?,
-            destination_id: row
-                .try_get("destination_id")
-                .map_err(crate::cognitive_store::unavailable)?,
-            payload_sha256: row
-                .try_get("payload_sha256")
-                .map_err(crate::cognitive_store::unavailable)?,
-            scope_sha256: row
-                .try_get("scope_sha256")
-                .map_err(crate::cognitive_store::unavailable)?,
-            policy_generation: read_u64(&row, "policy_generation")?,
-            expected_predecessor_sha256: row
-                .try_get("expected_predecessor_sha256")
-                .map_err(crate::cognitive_store::unavailable)?,
-            lease_id: row
-                .try_get("lease_id")
-                .map_err(crate::cognitive_store::unavailable)?,
-            event_id: row
-                .try_get("event_id")
-                .map_err(crate::cognitive_store::unavailable)?,
-            outbox_id: row
-                .try_get("outbox_id")
-                .map_err(crate::cognitive_store::unavailable)?,
-            owner_agent_id: parse_agent(&row, "owner_agent_id")?,
-            generation: read_u64(&row, "generation")?,
-            fencing_token: row
-                .try_get("fencing_token")
-                .map_err(crate::cognitive_store::unavailable)?,
-            authority_epoch: read_u64(&row, "authority_epoch")?,
-            owner_epoch: read_u64(&row, "owner_epoch")?,
+    // These indexes borrow only the complete rows verified in this snapshot.
+    // Retain the first matching ID, as the ordered slice lookup did. Neither
+    // index is iterated: the SQL rows remain checked in their original order.
+    let mut events_by_id = HashMap::with_capacity(events.len());
+    for event in events {
+        events_by_id.entry(event.event_id.as_str()).or_insert(event);
+    }
+    let mut outboxes_by_id = HashMap::with_capacity(outbox_rows.len());
+    for outbox in outbox_rows {
+        outboxes_by_id
+            .entry(outbox.outbox_id.as_str())
+            .or_insert(outbox);
+    }
+
+    let [
+        operation_id_column,
+        semantic_sha256_column,
+        subject_id_column,
+        destination_id_column,
+        payload_sha256_column,
+        scope_sha256_column,
+        policy_generation_column,
+        expected_predecessor_sha256_column,
+        lease_id_column,
+        event_id_column,
+        outbox_id_column,
+        owner_agent_id_column,
+        generation_column,
+        fencing_token_column,
+        authority_epoch_column,
+        owner_epoch_column,
+        bound_lease_column,
+    ] = row_digest::resolve_columns(
+        &rows,
+        [
+            "operation_id",
+            "semantic_sha256",
+            "subject_id",
+            "destination_id",
+            "payload_sha256",
+            "scope_sha256",
+            "policy_generation",
+            "expected_predecessor_sha256",
+            "lease_id",
+            "event_id",
+            "outbox_id",
+            "owner_agent_id",
+            "generation",
+            "fencing_token",
+            "authority_epoch",
+            "owner_epoch",
+            "bound_lease",
+        ],
+    );
+    for row in &rows {
+        // Keep the original owned decoder on every borrowed-decode failure,
+        // including SQLx's original named-column error and Rust type label.
+        let text = |column| match row.try_get::<&str, _>(column) {
+            Ok(value) => Ok(std::borrow::Cow::Borrowed(value)),
+            Err(_) => row
+                .try_get::<String, _>(column)
+                .map(std::borrow::Cow::Owned)
+                .map_err(crate::cognitive_store::unavailable),
         };
-        if stored.owner_agent_id != *expected_owner || stored.subject_id != expected_owner.as_str()
+        let stored = DurableOperationRow::<std::borrow::Cow<'_, str>> {
+            operation_id: text(operation_id_column)?,
+            semantic_sha256: text(semantic_sha256_column)?,
+            subject_id: text(subject_id_column)?,
+            destination_id: text(destination_id_column)?,
+            payload_sha256: text(payload_sha256_column)?,
+            scope_sha256: text(scope_sha256_column)?,
+            policy_generation: read_u64(row, policy_generation_column)?,
+            expected_predecessor_sha256: match row
+                .try_get::<Option<&str>, _>(expected_predecessor_sha256_column)
+            {
+                Ok(value) => value.map(std::borrow::Cow::Borrowed),
+                Err(_) => row
+                    .try_get::<Option<String>, _>(expected_predecessor_sha256_column)
+                    .map_err(crate::cognitive_store::unavailable)?
+                    .map(std::borrow::Cow::Owned),
+            },
+            lease_id: text(lease_id_column)?,
+            event_id: text(event_id_column)?,
+            outbox_id: text(outbox_id_column)?,
+            owner_agent_id: row_digest::agent_from_row_with_expected(
+                row,
+                owner_agent_id_column,
+                expected_owner,
+            )?,
+            generation: read_u64(row, generation_column)?,
+            fencing_token: text(fencing_token_column)?,
+            authority_epoch: read_u64(row, authority_epoch_column)?,
+            owner_epoch: read_u64(row, owner_epoch_column)?,
+        };
+        if stored.owner_agent_id != *expected_owner
+            || stored.subject_id.as_ref() != expected_owner.as_str()
         {
             return Err(corrupt("operation ledger contains a foreign owner"));
         }
         checked_operation_intent(&stored)?;
-        let event = events
-            .iter()
-            .find(|event| event.event_id == stored.event_id)
+        let event = events_by_id
+            .get(stored.event_id.as_ref())
+            .copied()
             .ok_or_else(|| corrupt("operation ledger event reference is missing"))?;
-        let outbox = outbox_rows
-            .iter()
-            .find(|outbox| outbox.outbox_id == stored.outbox_id)
+        let outbox = outboxes_by_id
+            .get(stored.outbox_id.as_ref())
+            .copied()
             .ok_or_else(|| corrupt("operation ledger outbox reference is missing"))?;
         if event.event_id != outbox.event_id
-            || event.occurrence_key != stored.operation_id
-            || outbox.occurrence_key != stored.operation_id
+            || event.occurrence_key != stored.operation_id.as_ref()
+            || outbox.occurrence_key != stored.operation_id.as_ref()
             || event.owner_agent_id != stored.owner_agent_id
             || outbox.owner_agent_id != stored.owner_agent_id
             || event.generation != stored.generation
             || outbox.generation != stored.generation
-            || event.fencing_token != stored.fencing_token
-            || outbox.fencing_token != stored.fencing_token
-            || event.payload_sha256.as_str() != stored.payload_sha256
-            || outbox.payload_sha256.as_str() != stored.payload_sha256
+            || event.fencing_token != stored.fencing_token.as_ref()
+            || outbox.fencing_token != stored.fencing_token.as_ref()
+            || event.payload_sha256.as_str() != stored.payload_sha256.as_ref()
+            || outbox.payload_sha256.as_str() != stored.payload_sha256.as_ref()
         {
             return Err(corrupt(
                 "operation ledger is not bound to its immutable event/outbox pair",
             ));
         }
-        let bound_lease: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM cognitive_local_leases
-             WHERE lease_id = ? AND generation = ? AND fencing_token = ?
-               AND state = 'active' AND authority_epoch = ? AND owner_epoch = ?",
-        )
-        .bind(&stored.lease_id)
-        .bind(to_i64(stored.generation, "operation generation")?)
-        .bind(&stored.fencing_token)
-        .bind(to_i64(stored.authority_epoch, "operation authority epoch")?)
-        .bind(to_i64(stored.owner_epoch, "operation owner epoch")?)
-        .fetch_one(&mut **transaction)
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
+        let bound_lease: i64 = row
+            .try_get(bound_lease_column)
+            .map_err(crate::cognitive_store::unavailable)?;
         if bound_lease != 1 {
             return Err(corrupt(
                 "operation ledger initial authority/fence is absent from lease history",
@@ -3987,28 +4491,30 @@ async fn find_operation(
 }
 
 fn checked_operation_intent(
-    stored: &DurableOperationRow,
+    stored: &DurableOperationRow<impl AsRef<str>>,
 ) -> Result<OperationIntentV1, LocalLeaseOutboxError> {
     let payload_digest = stored
         .payload_sha256
+        .as_ref()
         .parse::<Digest32>()
         .map_err(|_| corrupt("durable operation payload digest is invalid"))?;
     let scope_digest = stored
         .scope_sha256
+        .as_ref()
         .parse::<Digest32>()
         .map_err(|_| corrupt("durable operation scope digest is invalid"))?;
     let expected_predecessor = stored
         .expected_predecessor_sha256
-        .as_deref()
-        .map(str::parse::<Digest32>)
+        .as_ref()
+        .map(|digest| digest.as_ref().parse::<Digest32>())
         .transpose()
         .map_err(|_| corrupt("durable operation predecessor digest is invalid"))?;
     let intent = OperationIntentV1::new(
-        StableId::new(stored.operation_id.clone())
+        StableId::new(stored.operation_id.as_ref())
             .map_err(|_| corrupt("durable operation id is invalid"))?,
-        StableId::new(stored.subject_id.clone())
+        StableId::new(stored.subject_id.as_ref())
             .map_err(|_| corrupt("durable operation subject is invalid"))?,
-        StableId::new(stored.destination_id.clone())
+        StableId::new(stored.destination_id.as_ref())
             .map_err(|_| corrupt("durable operation destination is invalid"))?,
         payload_digest,
         scope_digest,
@@ -4017,7 +4523,7 @@ fn checked_operation_intent(
         expected_predecessor,
     )
     .map_err(|_| corrupt("durable operation semantic fields are invalid"))?;
-    if intent.semantic_digest().to_string() != stored.semantic_sha256 {
+    if intent.semantic_digest().to_string() != stored.semantic_sha256.as_ref() {
         return Err(corrupt("durable operation semantic digest mismatch"));
     }
     Ok(intent)
@@ -4121,54 +4627,90 @@ async fn verify_event_chain(
     // after a terminal outcome and `current_outcome` would silently downgrade
     // the occurrence back to a non-terminal/quarantined state.
     let mut outcome_states = BTreeMap::new();
-    let mut seen_kinds = BTreeSet::new();
     let mut events = Vec::with_capacity(rows.len());
+    let [
+        event_sequence_column,
+        event_id_column,
+        occurrence_key_column,
+        owner_agent_id_column,
+        generation_column,
+        fencing_token_column,
+        event_kind_column,
+        payload_json_column,
+        payload_sha256_column,
+        previous_sha256_column,
+        event_sha256_column,
+    ] = row_digest::resolve_columns(
+        &rows,
+        [
+            "event_sequence",
+            "event_id",
+            "occurrence_key",
+            "owner_agent_id",
+            "generation",
+            "fencing_token",
+            "event_kind",
+            "payload_json",
+            "payload_sha256",
+            "previous_sha256",
+            "event_sha256",
+        ],
+    );
     for (index, row) in rows.iter().enumerate() {
-        let sequence = read_u64(row, "event_sequence")?;
+        let sequence = read_u64(row, event_sequence_column)?;
         if sequence != u64::try_from(index + 1).unwrap_or(u64::MAX) {
             return Err(corrupt("event sequence is not contiguous"));
         }
         let event_id: String = row
-            .try_get("event_id")
+            .try_get(event_id_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let occurrence_key: String = row
-            .try_get("occurrence_key")
+            .try_get(occurrence_key_column)
             .map_err(crate::cognitive_store::unavailable)?;
-        let owner = parse_agent(row, "owner_agent_id")?;
+        let owner =
+            row_digest::agent_from_row_with_expected(row, owner_agent_id_column, expected_owner)?;
         if owner != *expected_owner {
             return Err(corrupt("event journal contains a foreign owner"));
         }
-        let generation = read_u64(row, "generation")?;
+        let generation = read_u64(row, generation_column)?;
         let fencing_token: String = row
-            .try_get("fencing_token")
+            .try_get(fencing_token_column)
             .map_err(crate::cognitive_store::unavailable)?;
         validate_text(
             &fencing_token,
             "event fencing token",
             /*max_bytes*/ 256,
         )?;
-        if !lease_fences.contains(&(generation, fencing_token.clone())) {
+        if !lease_fences
+            .get(&generation)
+            .is_some_and(|tokens| tokens.contains(fencing_token.as_str()))
+        {
             return Err(corrupt(
                 "event row references a generation/fencing token never active in the lease history",
             ));
         }
         let kind: String = row
-            .try_get("event_kind")
+            .try_get(event_kind_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let payload_json: String = row
-            .try_get("payload_json")
+            .try_get(payload_json_column)
             .map_err(crate::cognitive_store::unavailable)?;
-        let payload_sha256 = digest_from_row(row, "payload_sha256")?;
-        if Sha256Digest::for_bytes(payload_json.as_bytes()) != payload_sha256 {
-            return Err(corrupt("event payload digest mismatch"));
-        }
-        let previous_sha256 = digest_from_row(row, "previous_sha256")?;
-        if previous_sha256 != previous {
-            return Err(corrupt("event previous digest mismatch"));
-        }
-        let event_sha256 = digest_from_row(row, "event_sha256")?;
-        if event_sha256
-            != event_digest(
+        let payload_sha256 = row_digest::checked_digest_from_row(
+            row,
+            payload_sha256_column,
+            Sha256Digest::for_bytes(payload_json.as_bytes()),
+            "event payload digest mismatch",
+        )?;
+        let previous_sha256 = row_digest::checked_digest_from_row(
+            row,
+            previous_sha256_column,
+            previous,
+            "event previous digest mismatch",
+        )?;
+        let event_sha256 = row_digest::checked_digest_from_row(
+            row,
+            event_sha256_column,
+            event_digest(
                 lease_id,
                 sequence,
                 &event_id,
@@ -4178,12 +4720,11 @@ async fn verify_event_chain(
                 &fencing_token,
                 &kind,
                 &payload_sha256,
-                &previous,
-            )
-        {
-            return Err(corrupt("event digest mismatch"));
-        }
-        advance_outcome_state(&mut outcome_states, &mut seen_kinds, &occurrence_key, &kind)?;
+                &previous_sha256,
+            ),
+            "event digest mismatch",
+        )?;
+        advance_outcome_state(&mut outcome_states, &occurrence_key, &kind)?;
         previous = event_sha256.clone();
         events.push(EventRow {
             sequence,
@@ -4199,6 +4740,30 @@ async fn verify_event_chain(
             event_sha256,
         });
     }
+    retirement_ack::verify_retirement_lease(lease_id, &events)?;
+    notes_pre_entry::verify_event_lease(lease_id, &events)?;
+    calculator_pre_entry::verify_event_lease(lease_id, &events)?;
+    if events.iter().any(|event| {
+        event.kind == retirement_ack::RETIREMENT_ACK_KIND || event.kind == "notes_fence_excluded"
+    }) {
+        let outboxes = verify_outbox_chain(transaction, lease_id, expected_owner).await?;
+        retirement_ack::verify_retirement_pairing(
+            transaction,
+            lease_id,
+            expected_owner,
+            &events,
+            &outboxes,
+        )
+        .await?;
+        verify_notes_fence_settlement_pairing(
+            transaction,
+            lease_id,
+            expected_owner,
+            &events,
+            &outboxes,
+        )
+        .await?;
+    }
     Ok(events)
 }
 
@@ -4207,9 +4772,17 @@ pub(crate) async fn verify_event_chain_integrity(
     lease_id: &str,
     expected_owner: &AgentId,
 ) -> Result<(), LocalLeaseOutboxError> {
-    verify_event_chain(transaction, lease_id, expected_owner)
-        .await
-        .map(|_| ())
+    let events = verify_event_chain(transaction, lease_id, expected_owner).await?;
+    let outboxes = verify_outbox_chain(transaction, lease_id, expected_owner).await?;
+    verify_event_outbox_pairing(&events, &outboxes)
+}
+
+/// Temporary state for one fresh event-chain replay, never retained across
+/// rows fetched by another query or across transactions.
+#[derive(Clone, Copy)]
+struct OccurrenceReplayState {
+    state: LocalOutcomeState,
+    seen_kinds: u8,
 }
 
 /// Apply one event kind to the per-occurrence outcome state while replaying
@@ -4217,18 +4790,37 @@ pub(crate) async fn verify_event_chain_integrity(
 /// writer path, but a verifier must also reject a damaged/imported chain that
 /// contains a duplicate kind or a transition after a terminal outcome.
 fn advance_outcome_state(
-    states: &mut BTreeMap<String, LocalOutcomeState>,
-    seen_kinds: &mut BTreeSet<(String, String)>,
+    states: &mut BTreeMap<String, OccurrenceReplayState>,
     occurrence_key: &str,
     kind: &str,
 ) -> Result<(), LocalLeaseOutboxError> {
-    if !seen_kinds.insert((occurrence_key.to_string(), kind.to_string())) {
+    // All accepted transition kinds below have a distinct bit. An unknown
+    // kind still reaches the original state-specific rejection. Callers stop
+    // at the first error, so an invalid kind cannot enter a later valid prefix.
+    let kind_bit: u8 = match kind {
+        "admitted" => 1,
+        "indeterminate" => 1 << 1,
+        "reconcile_committed" => 1 << 2,
+        "reconcile_rejected" => 1 << 3,
+        "notes_fence_excluded" => 1 << 4,
+        "reconcile_still_indeterminate" => 1 << 5,
+        "rolled_back" => 1 << 6,
+        retirement_ack::RETIREMENT_ACK_KIND => 1 << 7,
+        _ => 0,
+    };
+    let existing = states.get_mut(occurrence_key);
+    let current = existing.as_ref().map(|replay| replay.state);
+    let mut first = OccurrenceReplayState {
+        state: LocalOutcomeState::Queued,
+        seen_kinds: 0,
+    };
+    let replay = existing.unwrap_or(&mut first);
+    if replay.seen_kinds & kind_bit != 0 {
         return Err(corrupt(format!(
             "occurrence {occurrence_key} contains duplicate {kind} transition"
         )));
     }
 
-    let current = states.get(occurrence_key).copied();
     let next = match (current, kind) {
         (None, "admitted") => LocalOutcomeState::Queued,
         (None, _) => {
@@ -4263,6 +4855,9 @@ fn advance_outcome_state(
             Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
             "reconcile_rejected",
         ) => LocalOutcomeState::Rejected,
+        (Some(LocalOutcomeState::Indeterminate), "notes_fence_excluded") => {
+            LocalOutcomeState::Rejected
+        }
         (Some(LocalOutcomeState::Indeterminate), "reconcile_still_indeterminate") => {
             LocalOutcomeState::Indeterminate
         }
@@ -4274,6 +4869,9 @@ fn advance_outcome_state(
             ),
             "rolled_back",
         ) => LocalOutcomeState::RolledBack,
+        (Some(LocalOutcomeState::Committed), retirement_ack::RETIREMENT_ACK_KIND) => {
+            LocalOutcomeState::Committed
+        }
         (Some(state), _) => {
             return Err(corrupt(format!(
                 "occurrence {occurrence_key} has invalid {kind} transition from {}",
@@ -4281,7 +4879,11 @@ fn advance_outcome_state(
             )));
         }
     };
-    states.insert(occurrence_key.to_string(), next);
+    replay.state = next;
+    replay.seen_kinds |= kind_bit;
+    if current.is_none() {
+        states.insert(occurrence_key.to_string(), first);
+    }
     Ok(())
 }
 
@@ -4314,32 +4916,30 @@ fn ensure_no_unresolved_outcomes_except(
     excluded_occurrence: Option<&str>,
 ) -> Result<(), LocalLeaseOutboxError> {
     let mut states = BTreeMap::new();
-    let mut seen_kinds = BTreeSet::new();
+    let mut current_occurrences = BTreeSet::new();
     for event in events {
-        // Historical generations remain part of the verified append-only
-        // chain, but their unresolved outcomes are no longer writable by a
-        // successor (the exact generation/fence is required for every
-        // outcome append).  Only the handle's current generation may block a
-        // normal release/rollback; expiry is the explicit quarantine path
-        // for an older generation.
-        if event.generation != generation || event.fencing_token != fencing_token {
-            continue;
+        // A successor outcome still depends on its predecessor admission.
+        // Replay the complete verified history before selecting the current
+        // generation's responsibilities; filtering first loses that admission.
+        advance_outcome_state(&mut states, &event.occurrence_key, &event.kind)?;
+        if event.generation == generation && event.fencing_token == fencing_token {
+            current_occurrences.insert(event.occurrence_key.as_str());
         }
-        advance_outcome_state(
-            &mut states,
-            &mut seen_kinds,
-            &event.occurrence_key,
-            &event.kind,
-        )?;
     }
     let unresolved = states
         .iter()
-        .filter_map(|(occurrence_key, state)| {
+        .filter_map(|(occurrence_key, replay)| {
+            // Untouched predecessor outcomes retain the existing quarantine
+            // boundary. An inherited occurrence touched by this fence must
+            // still be terminal before ordinary release or rollback.
+            if !current_occurrences.contains(occurrence_key.as_str()) {
+                return None;
+            }
             if excluded_occurrence.is_some_and(|excluded| excluded == occurrence_key) {
                 return None;
             }
             matches!(
-                state,
+                replay.state,
                 LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate
             )
             .then_some(occurrence_key.as_str())
@@ -4359,6 +4959,15 @@ async fn verify_outbox_chain(
     lease_id: &str,
     expected_owner: &AgentId,
 ) -> Result<Vec<OutboxRow>, LocalLeaseOutboxError> {
+    verify_outbox_chain_with_payloads(transaction, lease_id, expected_owner, None).await
+}
+
+async fn verify_outbox_chain_with_payloads(
+    transaction: &mut Transaction<'_, Sqlite>,
+    lease_id: &str,
+    expected_owner: &AgentId,
+    verified_payloads: Option<&VerifiedEventPayloads<'_>>,
+) -> Result<Vec<OutboxRow>, LocalLeaseOutboxError> {
     let lease_fences = active_lease_fences(transaction, lease_id, expected_owner).await?;
     let rows = sqlx::query(
         "SELECT outbox_sequence, outbox_id, event_id, occurrence_key,
@@ -4377,55 +4986,101 @@ async fn verify_outbox_chain(
     }
     let mut previous = Sha256Digest::for_bytes(GENESIS_OUTBOX_SHA256);
     let mut outbox_rows = Vec::with_capacity(rows.len());
+    let [
+        outbox_sequence_column,
+        outbox_id_column,
+        event_id_column,
+        occurrence_key_column,
+        owner_agent_id_column,
+        generation_column,
+        fencing_token_column,
+        topic_column,
+        payload_json_column,
+        payload_sha256_column,
+        previous_sha256_column,
+        outbox_sha256_column,
+    ] = row_digest::resolve_columns(
+        &rows,
+        [
+            "outbox_sequence",
+            "outbox_id",
+            "event_id",
+            "occurrence_key",
+            "owner_agent_id",
+            "generation",
+            "fencing_token",
+            "topic",
+            "payload_json",
+            "payload_sha256",
+            "previous_sha256",
+            "outbox_sha256",
+        ],
+    );
     for (index, row) in rows.iter().enumerate() {
-        let sequence = read_u64(row, "outbox_sequence")?;
+        let sequence = read_u64(row, outbox_sequence_column)?;
         if sequence != u64::try_from(index + 1).unwrap_or(u64::MAX) {
             return Err(corrupt("outbox sequence is not contiguous"));
         }
         let outbox_id: String = row
-            .try_get("outbox_id")
+            .try_get(outbox_id_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let event_id: String = row
-            .try_get("event_id")
+            .try_get(event_id_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let occurrence_key: String = row
-            .try_get("occurrence_key")
+            .try_get(occurrence_key_column)
             .map_err(crate::cognitive_store::unavailable)?;
-        let owner = parse_agent(row, "owner_agent_id")?;
+        let owner =
+            row_digest::agent_from_row_with_expected(row, owner_agent_id_column, expected_owner)?;
         if owner != *expected_owner {
             return Err(corrupt("outbox contains a foreign owner"));
         }
-        let generation = read_u64(row, "generation")?;
+        let generation = read_u64(row, generation_column)?;
         let fencing_token: String = row
-            .try_get("fencing_token")
+            .try_get(fencing_token_column)
             .map_err(crate::cognitive_store::unavailable)?;
         validate_text(
             &fencing_token,
             "outbox fencing token",
             /*max_bytes*/ 256,
         )?;
-        if !lease_fences.contains(&(generation, fencing_token.clone())) {
+        if !lease_fences
+            .get(&generation)
+            .is_some_and(|tokens| tokens.contains(fencing_token.as_str()))
+        {
             return Err(corrupt(
                 "outbox row references a generation/fencing token never active in the lease history",
             ));
         }
         let topic: String = row
-            .try_get("topic")
+            .try_get(topic_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let payload_json: String = row
-            .try_get("payload_json")
+            .try_get(payload_json_column)
             .map_err(crate::cognitive_store::unavailable)?;
-        let payload_sha256 = digest_from_row(row, "payload_sha256")?;
-        if Sha256Digest::for_bytes(payload_json.as_bytes()) != payload_sha256 {
-            return Err(corrupt("outbox payload digest mismatch"));
-        }
-        let previous_sha256 = digest_from_row(row, "previous_sha256")?;
-        if previous_sha256 != previous {
-            return Err(corrupt("outbox previous digest mismatch"));
-        }
-        let outbox_sha256 = digest_from_row(row, "outbox_sha256")?;
-        if outbox_sha256
-            != outbox_digest(
+        // Reuse a freshly computed digest only after comparing the complete
+        // payload bytes with the exact event in this immutable snapshot. Every
+        // miss retains the original hash, followed by the original stored-value
+        // decoder, parser, mismatch check, and complete row-chain validation.
+        let recomputed_payload = verified_payloads
+            .and_then(|verified| verified.matching_digest(&event_id, &payload_json))
+            .unwrap_or_else(|| Sha256Digest::for_bytes(payload_json.as_bytes()));
+        let payload_sha256 = row_digest::checked_digest_from_row(
+            row,
+            payload_sha256_column,
+            recomputed_payload,
+            "outbox payload digest mismatch",
+        )?;
+        let previous_sha256 = row_digest::checked_digest_from_row(
+            row,
+            previous_sha256_column,
+            previous,
+            "outbox previous digest mismatch",
+        )?;
+        let outbox_sha256 = row_digest::checked_digest_from_row(
+            row,
+            outbox_sha256_column,
+            outbox_digest(
                 lease_id,
                 sequence,
                 &outbox_id,
@@ -4436,11 +5091,10 @@ async fn verify_outbox_chain(
                 &fencing_token,
                 &topic,
                 &payload_sha256,
-                &previous,
-            )
-        {
-            return Err(corrupt("outbox digest mismatch"));
-        }
+                &previous_sha256,
+            ),
+            "outbox digest mismatch",
+        )?;
         previous = outbox_sha256.clone();
         outbox_rows.push(OutboxRow {
             sequence,
@@ -4473,7 +5127,9 @@ fn verify_event_outbox_pairing(
     events: &[EventRow],
     outbox_rows: &[OutboxRow],
 ) -> Result<(), LocalLeaseOutboxError> {
-    let mut admissions = BTreeMap::new();
+    // Only keyed lookup and cardinality use these snapshot-local collections.
+    // The original event/outbox slices still determine every check's order.
+    let mut admissions = HashMap::with_capacity(outbox_rows.len());
     for event in events.iter().filter(|event| event.kind == "admitted") {
         if admissions
             .insert(event.occurrence_key.as_str(), event)
@@ -4486,7 +5142,7 @@ fn verify_event_outbox_pairing(
         }
     }
 
-    let mut paired_occurrences = BTreeSet::new();
+    let mut paired_occurrences = HashSet::with_capacity(outbox_rows.len());
     for outbox in outbox_rows {
         let Some(event) = admissions.get(outbox.occurrence_key.as_str()) else {
             return Err(corrupt(format!(
@@ -4521,6 +5177,94 @@ fn verify_event_outbox_pairing(
             admissions.len(),
             outbox_rows.len()
         )));
+    }
+    notes_pre_entry::verify_pairing(events, outbox_rows)?;
+    calculator_pre_entry::verify_pairing(events, outbox_rows)?;
+    Ok(())
+}
+
+async fn verify_notes_fence_settlement_pairing(
+    transaction: &mut Transaction<'_, Sqlite>,
+    lease_id: &str,
+    expected_owner: &AgentId,
+    events: &[EventRow],
+    outbox_rows: &[OutboxRow],
+) -> Result<(), LocalLeaseOutboxError> {
+    if !events
+        .iter()
+        .any(|event| event.kind == "notes_fence_excluded")
+    {
+        return Ok(());
+    }
+    verify_operation_ledger(transaction, lease_id, expected_owner, events, outbox_rows).await?;
+    for settlement_event in events
+        .iter()
+        .filter(|event| event.kind == "notes_fence_excluded")
+    {
+        let (original_id, cancellation_id, terminal_event_id, terminal_event_sha256) =
+            crate::production_notes::fence_settlement_reference(&settlement_event.payload_json)
+                .map_err(corrupt)?;
+        if original_id != settlement_event.occurrence_key || cancellation_id == original_id {
+            return Err(corrupt(
+                "Notes fence settlement occurrence identity mismatch",
+            ));
+        }
+        let original_outbox = outbox_rows
+            .iter()
+            .find(|outbox| outbox.occurrence_key == original_id)
+            .ok_or_else(|| corrupt("Notes fence settlement original outbox is absent"))?;
+        let cancellation_outbox = outbox_rows
+            .iter()
+            .find(|outbox| outbox.occurrence_key == cancellation_id)
+            .ok_or_else(|| corrupt("Notes fence settlement cancellation outbox is absent"))?;
+        if original_outbox.topic != crate::NOTES_REPLACE_TOPIC_V1
+            || cancellation_outbox.topic != crate::NOTES_FENCE_TOPIC_V1
+        {
+            return Err(corrupt("Notes fence settlement outbox topics mismatch"));
+        }
+        let original_operation =
+            notes_fence::selected_operation(transaction, lease_id, expected_owner, original_outbox)
+                .await?;
+        let cancellation_operation = notes_fence::selected_operation(
+            transaction,
+            lease_id,
+            expected_owner,
+            cancellation_outbox,
+        )
+        .await?;
+        if original_operation.destination_id != cancellation_operation.destination_id {
+            return Err(corrupt("Notes fence settlement destinations differ"));
+        }
+        let terminal_event = events
+            .iter()
+            .find(|event| {
+                event.event_id == terminal_event_id
+                    && event.occurrence_key == cancellation_id
+                    && event.kind == "reconcile_committed"
+            })
+            .ok_or_else(|| corrupt("Notes fence settlement terminal event is absent"))?;
+        if terminal_event.sequence >= settlement_event.sequence
+            || terminal_event.event_sha256.as_str() != terminal_event_sha256
+        {
+            return Err(corrupt(
+                "Notes fence settlement does not follow its exact terminal event",
+            ));
+        }
+        let receipt =
+            notes_fence::committed_receipt(lease_id, &cancellation_operation, terminal_event)?;
+        crate::production_notes::verify_fence_settlement(
+            &settlement_event.payload_json,
+            crate::production_notes::NotesFenceSettlementInput {
+                original_operation_id: &original_id,
+                original_payload: &original_outbox.payload_json,
+                cancellation_operation_id: &cancellation_id,
+                cancellation_payload: &cancellation_outbox.payload_json,
+                cancellation_terminal_event_id: &terminal_event.event_id,
+                cancellation_terminal_event_sha256: &terminal_event.event_sha256,
+                cancellation_receipt: &receipt,
+            },
+        )
+        .map_err(corrupt)?;
     }
     Ok(())
 }
@@ -4695,6 +5439,106 @@ async fn find_transition(
     .transpose()
 }
 
+async fn verify_notes_fence_proof_in_transaction(
+    transaction: &mut Transaction<'_, Sqlite>,
+    handle: &LocalLeaseOutbox,
+    original_operation_id: &str,
+    original_outbox: &OutboxRow,
+    proof: &crate::production_notes::NotesFenceProof,
+) -> Result<(), LocalLeaseOutboxError> {
+    // Verify the complete source journal and operation ledger under the same
+    // SQLite write transaction that will append the settlement.  The proof is
+    // only a non-serializable carrier; these durable rows remain authoritative.
+    handle.verify_current_in_transaction(transaction).await?;
+    if proof.original_operation_id() != original_operation_id
+        || original_outbox.topic != crate::NOTES_REPLACE_TOPIC_V1
+        || proof.cancellation_operation_id() == original_operation_id
+    {
+        return Err(LocalLeaseOutboxError::AccessDenied(
+            "Notes fence proof targets a different original operation".to_string(),
+        ));
+    }
+    let cancellation_outbox = find_outbox(
+        transaction,
+        &handle.lease_id,
+        proof.cancellation_operation_id(),
+        &handle.owner_agent_id,
+    )
+    .await?
+    .ok_or_else(|| {
+        LocalLeaseOutboxError::Invalid("Notes fence proof has no cancellation outbox".to_string())
+    })?;
+    if cancellation_outbox.topic != crate::NOTES_FENCE_TOPIC_V1 {
+        return Err(LocalLeaseOutboxError::Invalid(
+            "Notes fence proof references a non-fence operation".to_string(),
+        ));
+    }
+    let original_operation = notes_fence::selected_operation(
+        transaction,
+        &handle.lease_id,
+        &handle.owner_agent_id,
+        original_outbox,
+    )
+    .await?;
+    let cancellation_operation = notes_fence::selected_operation(
+        transaction,
+        &handle.lease_id,
+        &handle.owner_agent_id,
+        &cancellation_outbox,
+    )
+    .await?;
+    if original_operation.destination_id != cancellation_operation.destination_id {
+        return Err(corrupt("Notes fence destinations differ"));
+    }
+    let cancellation_state = current_outcome(
+        transaction,
+        &handle.lease_id,
+        proof.cancellation_operation_id(),
+        &handle.owner_agent_id,
+    )
+    .await?;
+    if cancellation_state != LocalOutcomeState::Committed {
+        return Err(LocalLeaseOutboxError::IllegalTransition(
+            "Notes cancellation is not durably committed".to_string(),
+        ));
+    }
+    let terminal = find_transition(
+        transaction,
+        &handle.lease_id,
+        proof.cancellation_operation_id(),
+        "reconcile_committed",
+        &handle.owner_agent_id,
+    )
+    .await?
+    .ok_or_else(|| corrupt("committed Notes cancellation has no terminal event"))?;
+    let receipt =
+        notes_fence::committed_receipt(&handle.lease_id, &cancellation_operation, &terminal)?;
+    if terminal.event_id != proof.cancellation_terminal_event_id()
+        || terminal.event_sha256.as_str() != proof.cancellation_terminal_event_sha256()
+        || receipt != proof.cancellation_receipt()
+    {
+        return Err(LocalLeaseOutboxError::AccessDenied(
+            "Notes fence proof differs from the committed source event".to_string(),
+        ));
+    }
+    let settlement = proof
+        .settlement_json()
+        .map_err(LocalLeaseOutboxError::Invalid)?;
+    crate::production_notes::verify_fence_settlement(
+        &settlement,
+        crate::production_notes::NotesFenceSettlementInput {
+            original_operation_id,
+            original_payload: &original_outbox.payload_json,
+            cancellation_operation_id: proof.cancellation_operation_id(),
+            cancellation_payload: &cancellation_outbox.payload_json,
+            cancellation_terminal_event_id: &terminal.event_id,
+            cancellation_terminal_event_sha256: &terminal.event_sha256,
+            cancellation_receipt: &receipt,
+        },
+    )
+    .map_err(LocalLeaseOutboxError::Invalid)
+}
+
 async fn latest_occurrence_event(
     transaction: &mut Transaction<'_, Sqlite>,
     lease_id: &str,
@@ -4796,17 +5640,16 @@ async fn current_outcome(
     .await
     .map_err(crate::cognitive_store::unavailable)?;
     let mut states = BTreeMap::new();
-    let mut seen_kinds = BTreeSet::new();
     for row in rows {
         let event = checked_event_row(lease_id, &row)?;
         if event.owner_agent_id != *owner {
             return Err(corrupt("occurrence event belongs to a foreign owner"));
         }
-        advance_outcome_state(&mut states, &mut seen_kinds, occurrence_key, &event.kind)?;
+        advance_outcome_state(&mut states, occurrence_key, &event.kind)?;
     }
     Ok(states
         .get(occurrence_key)
-        .copied()
+        .map(|replay| replay.state)
         .unwrap_or(LocalOutcomeState::Queued))
 }
 
@@ -5061,8 +5904,13 @@ fn ensure_current_active(
 ) -> Result<(), LocalLeaseOutboxError> {
     ensure_current_identity(lease, handle)?;
     if let Some(expires_at) = lease.lease_expires_at_unix_seconds {
-        let now = u64::try_from(now_unix_seconds()?)
-            .map_err(|_| LocalLeaseOutboxError::Clock("clock before Unix epoch".to_string()))?;
+        let now = u64::try_from(
+            handle
+                .store
+                .local_lease_outbox_now_unix_i64()
+                .map_err(LocalLeaseOutboxError::Clock)?,
+        )
+        .map_err(|_| LocalLeaseOutboxError::Clock("clock before Unix epoch".to_string()))?;
         if now >= expires_at {
             return Err(LocalLeaseOutboxError::StaleFence(
                 "local lease has expired".to_string(),
@@ -5302,6 +6150,27 @@ fn journal_row_id(kind: &str, lease_id: &str, sequence: u64) -> String {
 }
 
 fn digest_parts(domain: &[u8], parts: &[&[u8]]) -> Sha256Digest {
+    const STACK_FRAME_CAPACITY: usize = 1024;
+    let framed_len = domain.len().checked_add(8).and_then(|initial| {
+        parts.iter().try_fold(initial, |total, part| {
+            total.checked_add(8)?.checked_add(part.len())
+        })
+    });
+
+    // Batch the original length-prefixed bytes into one standard SHA-256 update.
+    // Larger records retain the original streaming path without a heap buffer.
+    if framed_len.is_some_and(|len| len <= STACK_FRAME_CAPACITY) {
+        let mut bytes = [0_u8; STACK_FRAME_CAPACITY];
+        let mut cursor = 0;
+        for part in std::iter::once(domain).chain(parts.iter().copied()) {
+            bytes[cursor..cursor + 8].copy_from_slice(&(part.len() as u64).to_be_bytes());
+            cursor += 8;
+            bytes[cursor..cursor + part.len()].copy_from_slice(part);
+            cursor += part.len();
+        }
+        return Sha256Digest::for_bytes(&bytes[..cursor]);
+    }
+
     let mut hasher = Sha256::new();
     frame_part(&mut hasher, domain);
     for part in parts {
@@ -5347,9 +6216,12 @@ fn to_i64(value: u64, label: &str) -> Result<i64, LocalLeaseOutboxError> {
         .map_err(|_| LocalLeaseOutboxError::Invalid(format!("{label} overflows SQLite INTEGER")))
 }
 
-fn read_u64(row: &sqlx::sqlite::SqliteRow, column: &str) -> Result<u64, LocalLeaseOutboxError> {
+fn read_u64(
+    row: &sqlx::sqlite::SqliteRow,
+    column: impl sqlx::ColumnIndex<sqlx::sqlite::SqliteRow> + std::fmt::Display,
+) -> Result<u64, LocalLeaseOutboxError> {
     let value: i64 = row
-        .try_get(column)
+        .try_get(&column)
         .map_err(crate::cognitive_store::unavailable)?;
     u64::try_from(value).map_err(|_| corrupt(format!("{column} is negative")))
 }
@@ -5395,7 +6267,7 @@ fn digest_from_row(
 
 fn parse_agent(
     row: &sqlx::sqlite::SqliteRow,
-    column: &str,
+    column: impl sqlx::ColumnIndex<sqlx::sqlite::SqliteRow>,
 ) -> Result<AgentId, LocalLeaseOutboxError> {
     let value: String = row
         .try_get(column)
@@ -5503,3 +6375,22 @@ pub(crate) async fn verify_local_lease_outbox(
         .map_err(crate::cognitive_store::unavailable)?;
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "local_lease_outbox_digest_tests.rs"]
+mod digest_tests;
+
+#[cfg(test)]
+#[path = "local_lease_verified_payload_tests.rs"]
+mod verified_payload_tests;
+
+#[cfg(test)]
+#[path = "local_lease_capacity_tests.rs"]
+mod capacity_tests;
+
+#[path = "local_retained_operation.rs"]
+mod retained_operation;
+
+#[cfg(test)]
+#[path = "local_outcome_replay_tests.rs"]
+mod outcome_replay_tests;

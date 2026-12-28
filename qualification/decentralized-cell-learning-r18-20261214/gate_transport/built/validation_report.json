@@ -1,0 +1,72 @@
+{
+  "actual_cross_version_environment_tested": false,
+  "checked_pack_members": 32,
+  "checked_zip_members": 12,
+  "corruption_checks": [
+    {
+      "error": "packed model sha256",
+      "name": "packed_model_byte_flip",
+      "rejected": true
+    },
+    {
+      "error": "fast/expected/predictions-256-q24_exact.npz/predictions.npy: plain: sha256",
+      "name": "npz_plain_byte_flip",
+      "rejected": true
+    },
+    {
+      "error": "fast/expected/predictions-256-q24_exact.npz/predictions.npy: stored: sha256",
+      "name": "incompatible_zlib_stream",
+      "rejected": true
+    },
+    {
+      "error": "fast/expected/predictions-256-q24_exact.npz: complete zip: sha256",
+      "name": "zip_directory_literal_flip",
+      "rejected": true
+    },
+    {
+      "error": "pinned header sha256",
+      "name": "pack_header_literal_flip",
+      "rejected": true
+    },
+    {
+      "error": "direct/FROZEN_DIRECT.json: plain: sha256",
+      "name": "non_npz_member_literal_flip",
+      "rejected": true
+    },
+    {
+      "error": "pinned original compressed sha256",
+      "name": "incompatible_original_lzma_stream",
+      "rejected": true
+    },
+    {
+      "error": "pinned original entry: sha256",
+      "name": "original_entry_suffix_flip",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "name": "actual_corrupt_source_refusal_receipt",
+      "original_executed": false,
+      "receipt_sha256": "fbbbd97448c95f5a1c5fd1f6eaeaaa8e3d19449693650d83dfc21c203c919dd6",
+      "rejected": true,
+      "source_sha256": "61b2ebb5a5d8b30105914241cf117e6ea4421c149aa22548c199af6b46278385"
+    }
+  ],
+  "corruption_scope": "Inner-layer tests recompute outer model hashes to exercise independently pinned inner checks; simulated stream mismatches are not actual cross-version runs.",
+  "experiment_executed": false,
+  "full_original_entry_byte_equality": true,
+  "full_original_pack_byte_equality": true,
+  "generated_source_bytes": 258986,
+  "generated_source_sha256": "600ff85faa811e4cfa874870ce632a4c1cc6aabc6a6235c245597dca2c560134",
+  "npz_members": 3,
+  "original_entry_executed": false,
+  "original_experiment_outputs_present": false,
+  "passed": true,
+  "remote_task_started": false,
+  "schema": "hepta.r18.gate-compact-transport-validation.v1",
+  "standalone_exit_code": 0,
+  "standalone_outer_wall_seconds": 0.30524445800256217,
+  "standalone_receipt_sha256": "d9a062e2c40d43131d1f907f796a2f32cc5d8ddbb67915863cf993a359fe7735",
+  "standalone_reconstruction_cpu_seconds": 0.302497488,
+  "standalone_reconstruction_wall_seconds": 0.30524142700232915
+}

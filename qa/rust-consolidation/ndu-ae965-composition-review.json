@@ -1,0 +1,512 @@
+{
+  "existing_historical_profile_rc_bytes": 695,
+  "frozen_originals": {
+    ".codespellignore": {
+      "bytes": 69,
+      "git_blob": "0da447f000de188776a33e770c2d2d77b37f97ee",
+      "sha256": "9c6cd9dd86c6300ff67edbe64b2e18ed089714151e5c166382c8ea99931bc275"
+    },
+    ".codespellrc": {
+      "bytes": 461,
+      "git_blob": "a5ead6554ef995d6561ec33f8c064f4473b72462",
+      "sha256": "6c5e93770fa046b2977e87ea9b458dc5a71ba2c53ef4c68fd935953ebc54bce9"
+    },
+    "tools/hcsn/feasible_target_control_20261227/RESULT.md": {
+      "bytes": 5738,
+      "git_blob": "e2dcb0bcefbb162ecfcbc78fb682ea9adf1a7a3e",
+      "sha256": "b6fefa88d2b689a9d1da1eaabc3bac087681367b2725665f8203973c6b5e50f1"
+    }
+  },
+  "lineage": [
+    "7d0402152d2e58b8024116e1c6368c19442bbdb0 80c6fd8e5464e23587d62ad3c16ba2122ab88f7f",
+    "c200ebdd90ed037823acd18fe4f9ade25fd020d0 7d0402152d2e58b8024116e1c6368c19442bbdb0",
+    "57da17f98430e2827a5f2d2ef408bb99d574cf72 c200ebdd90ed037823acd18fe4f9ade25fd020d0",
+    "47eb21856141407325ff2097c3b71cb140cfe87e 57da17f98430e2827a5f2d2ef408bb99d574cf72",
+    "5f75ae561c20d87d093106c4bb97f4d42cdaaa8d 47eb21856141407325ff2097c3b71cb140cfe87e",
+    "fd67db5b129539372b5b91a14785fd9dace97516 5f75ae561c20d87d093106c4bb97f4d42cdaaa8d",
+    "8aad9450154e1f74e5cb1aa196755575fa474d84 fd67db5b129539372b5b91a14785fd9dace97516",
+    "21b6343be7136ac76556500a9f2a964f0c8793a3 8aad9450154e1f74e5cb1aa196755575fa474d84",
+    "cd5844105e64cf17b1c40cce29aadeff06840ea0 21b6343be7136ac76556500a9f2a964f0c8793a3",
+    "c3c18dcbcce9d2dcae9599405a3de3a90842ed27 cd5844105e64cf17b1c40cce29aadeff06840ea0",
+    "ae965579f5998c2a8ca4fdea5cfbffa393da6b1b c3c18dcbcce9d2dcae9599405a3de3a90842ed27"
+  ],
+  "pending": [
+    "The new Rust code has only passed stable rustfmt syntax/format checks; actual compilation, strict Clippy, and the complete codex-hepta-ndu just test run remain required in the parent's complete native checkout.",
+    "Stable rustfmt reports the nightly-only imports_granularity option; the actual workspace nightly formatting gate remains pending.",
+    "The modified source subset passed Codespell 2.4.3 with exact current configuration. This is not a full current repository scan and does not replace its required 2.4.1 CI job.",
+    "The frozen original 182-finding scan is not evidence of current product runtime qualification.",
+    "The later f607f1d8464fac190aa1aae909edffc96a949dfd tail is separately pending review and merge."
+  ],
+  "reviewed_model_caps_source": {
+    "git_blob": "3087aa9ed838b1b7efdbb226665c5ab6b2b745b8",
+    "max_atoms_per_pair": 1024,
+    "max_samples": 16384,
+    "path": "codex-rs/hepta-bellman-core/src/joint_world_model.rs"
+  },
+  "schema": "hepta.rust-consolidation.ndu-ae965-review.v1",
+  "scope": {
+    "conflict_paths": [
+      ".github/workflows/codespell.yml"
+    ],
+    "declared_path_count": 17,
+    "left": "38664c229180a30782fea735acddbe59d702d02d",
+    "method": "Standard git merge --no-ff --no-commit, followed by content review and a normal two-parent merge commit.",
+    "natural_base": "80c6fd8e5464e23587d62ad3c16ba2122ab88f7f",
+    "ordinary_lineage": "Eleven verified single-parent commits descend from the already reviewed base. No new side parent, remote ref, or protected HIA ref was changed.",
+    "right": "ae965579f5998c2a8ca4fdea5cfbffa393da6b1b"
+  },
+  "source_decisions": [
+    "Preserve the current encoder-core and Bellman-core dependency split. Three incoming source/test files now import the existing identical Bellman-core public reexports. No package manifest or dependency lock changed.",
+    "Keep all nine new Rust files byte-identical to the donor except those exact namespace adaptations. The remaining three Rust files retain current content and only register the new APIs and test module.",
+    "Register the common-clock, counted-law, immutable joint-model, portfolio choice, and real F32 refinement test paths. Keep the existing five F32 tests and add all thirty-three donor tests.",
+    "Retain DENY_ALL authority posture, exact snapshot and original ledger checks, complete eligible action tables, strict interval separation, pending acknowledgement state, fresh-work/cancellation accounting, and owner atomicity.",
+    "The joint prediction copy reservation matches the immutable model's enforced 16384 total samples and 1024 joint atoms per pair. No bound or counter was enlarged.",
+    "Retain the current five-minute blocking scope timeout. The donor fifteen-minute transport proposal has no qualification evidence for this composition and is not adopted."
+  ],
+  "spelling_decisions": [
+    "Preserve every original Codespell workflow step with identical parsed contents and original order, together with permissions, job timeout, hash-pinned 2.4.1 current scan, hash-pinned 2.4.3 original historical scan, custody pre/post checks, and clean-worktree gate.",
+    "Preserve the incoming 182-finding manifest unchanged. It is executed only against its original 58 pinned inputs in an isolated temporary snapshot and is not a replacement or exception for the current full repository scan.",
+    "Fifty-five pinned inputs match the current source exactly. Retain the other three original inputs in a dedicated encoded packet: the old 461-byte rc, 69-byte ignore file, and 5738-byte original report. The existing historical profile has a different 695-byte rc and cannot be reused as this evidence.",
+    "Verify the fixed manifest hash, every decoded original input, every current input, and all retained source bytes before and after the real tool execution. Refuse changed input, changed source, unexpected diagnostics, count mismatch, version mismatch, unknown warning, timeout, and tool failure.",
+    "Encoding fallback acceptance now requires an explicit exact path, byte digest, and count. The original eighteen test names and all original assertion ASTs remain present; the original positive warning fixture now records that exact warning pin.",
+    "Keep raw version/scan stdout, stderr, tool exit and output hashes as CI artifacts. Native exit 65 is accepted only when the exact original diagnostic multiset and count agree.",
+    "Additional encoded historical bytes are evidence only. Current source files and spelling configuration are never overwritten."
+  ],
+  "validation": {
+    "dependency_locks_unchanged": true,
+    "frozen_native_scan": {
+      "audit": "/home/alex/hepta-rust-consolidation-9d500bb94167/merge-review-ci-08ce/ndu-frozen-scan-audit",
+      "current_matching_count": 55,
+      "exit_code": 0,
+      "input_count": 58,
+      "outcome": {
+        "complete": true,
+        "current_repository_scan_replaced": false,
+        "input_checks": [
+          "before",
+          "after"
+        ],
+        "manifest_sha256": "b46cc361ba2e0ae76eb27b648f4d18deb0a8cf89fdd2df3fbce06a7addb08c01",
+        "native": {
+          "complete": true,
+          "findings": {
+            "diagnostic_count": 182,
+            "encoding_fallbacks": [],
+            "missing_count": 0,
+            "reviewed_key_count": 161,
+            "unknown_count": 0
+          },
+          "input_checks": [
+            "before",
+            "after"
+          ],
+          "manifest_sha256": "b46cc361ba2e0ae76eb27b648f4d18deb0a8cf89fdd2df3fbce06a7addb08c01",
+          "native_scan": {
+            "argv": [
+              "/home/alex/hepta-rust-consolidation-9d500bb94167/merge-review-ci-ae965/codespell-venv/bin/codespell",
+              "--disable-colors",
+              "--quiet-level=34",
+              "--count",
+              "--ignore-words",
+              ".codespellignore",
+              "--skip",
+              "./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704",
+              "."
+            ],
+            "completed": true,
+            "returncode": 65,
+            "timeout_seconds": 900
+          },
+          "native_version": {
+            "argv": [
+              "/home/alex/hepta-rust-consolidation-9d500bb94167/merge-review-ci-ae965/codespell-venv/bin/codespell",
+              "--version"
+            ],
+            "completed": true,
+            "returncode": 0,
+            "timeout_seconds": 30
+          },
+          "output_pins": {
+            "scan.stderr": {
+              "bytes": 4,
+              "sha256": "e2473ce4ddc93224bacb87788ed4b357338ba09b1ce89766e37668f4d6c314c2"
+            },
+            "scan.stdout": {
+              "bytes": 20387,
+              "sha256": "9d68dc58de1fddc65ea8f445a898c68e5c154ba781def094229cefc6859049d9"
+            },
+            "version.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "version.stdout": {
+              "bytes": 6,
+              "sha256": "e4cf0f13257be2accc4bcb9613548624c13b7f1857229ed43e967fce34171b9a"
+            }
+          },
+          "schema": "hepta.codespell-guard-result.v1",
+          "status": "accepted_reviewed_findings"
+        },
+        "schema": "hepta.codespell-frozen-review-result.v1",
+        "source_pins": {
+          ".github/codespell-reviewed.json": "b46cc361ba2e0ae76eb27b648f4d18deb0a8cf89fdd2df3fbce06a7addb08c01",
+          "research/hcsn_audit_20261221/evidence/source_scripts/audit_branch_trees.py": "f937ab0b55e9002e7ddc50f4978f229577ef2b8591c368d0f614d4321b1a1112",
+          "research/hcsn_audit_20261227/runtime/cloud_v1/qualification_source.py": "be72280931a75318329ade8e2ace4c997a0adb126f05d4a968f6c2b6c4d4a4e5",
+          "research/hcsn_audit_20261227/runtime/cloud_v3/qualification_source.py": "e1fa14a8a22dbb12fe414d6104b3ad377e9d4969db2849195794b45f8bc68dd8",
+          "research/hcsn_foundation_20261227/WEIGHT_PROGRAMMING_RESEARCH.md": "dc43f9184ab5dfa45818bf3798615a4fe8623d499258123014abd71d4b39d1b9",
+          "research/hepta-wsp-coretab-churn-fixture-compatible-20261221-0b80-r1/replay/cloud_entry.py": "493e9d9098b207bac6eb13bb52db49d5453b7b3f44305f4814cc6ba6a5bdafa4",
+          "research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py": "1a3d2ec0f5f1cdc362a323ee5a6f1b1e7c0b8072c2a7e0f3fdb5dbbb63059b00",
+          "research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json": "6f3b68ee0ebecf38a3f1e7514274582636f01071f1f7520de30f8885bf5c3a12",
+          "research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/run.py": "595a60c202e3c948627e3b9bb93992ebb311560618b04e8ee214a8fab4e6be5b",
+          "research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/PROTOCOL_DRAFT.json": "09e85b953d09b795e8aa3f542cafbadf2b9e6ac213a1cbdfaf2ada5d6f834872",
+          "research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/PROTOCOL_FROZEN.json": "77d25f501245727036b208cebafa5ab864ebdee3da2a1d98c219d892fce19bd4",
+          "research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/replay_tail.py": "c9fb10f9a342a180db7eec44ed33903fcda10dc9fbc47aec2cfa1b1c4727c395",
+          "research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py": "4606bd35cb9b8a8cf6fc86332f31b0758c2a00fd6e93a94ac4864be3e8e16558",
+          "research/wsp_alter_replication_20261221_0b80/upstream/wsp_eval/evalrun.py": "bf9e4a718085ec09d37aacc912b22f1ec4fb66188743d3c56f30929a6940aa06",
+          "research/wsp_continuation_20261225_3b67/act_full256_unprotected_bound/SOURCE.py": "958d03207c833dec6475f9732f31f8e5b5c0962b3fd08cc90b4860918dbd1d3c",
+          "research/wsp_continuation_20261225_3b67/e6_core_gauge_bridge_v2/THEORY.zh.md": "3c085f23671215420db6949cfeac56f4b8c84fd39e4476f3ca1a67ee7fe5927d",
+          "research/wsp_continuation_20261225_3b67/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b",
+          "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_equivalence_v1/reference/threadpoolctl.py": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b",
+          "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_local_event_v2/reference/threadpoolctl.py": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b",
+          "research/wsp_continuation_20261225_3b67/new_lsq159_matched_study/candidate/threadpoolctl.py": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b",
+          "research/wsp_continuation_20261225_3b67/official_wsp_reproductions_v1/weightloop_r0/OFFICIAL.stdout": "5b6c2940287d45c3da4b78f18a57e2a13c0a3ef2c2f0c05268b2b7979f9cc6f0",
+          "research/wsp_continuation_20261225_3b67/official_wsp_reproductions_v1/weightloop_r0/RESULT.json": "925bee63074681f0b4a1f76a77bf5ca9830d4164ef5838c6b77dcadfd4c12c1f",
+          "research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py": "efc7e9be72639e6fd527773f8b74e61db6d4b87bce653f4b87b2a2c1f21254f6",
+          "research/wsp_continuation_20261225_3b67/var_tail_farkas/ROOT_INDEPENDENT_VERIFY.py": "1bacf12b495f1a681870738ce4a53adef94b08ef856663e4e8bd01976a517caa",
+          "research/wsp_continuation_20261225_e044/literature/alter_corroboration/wsp_cl/lora.py": "4606bd35cb9b8a8cf6fc86332f31b0758c2a00fd6e93a94ac4864be3e8e16558",
+          "research/wsp_continuation_20261226_e044/root_theory/paired_ndu_bounds.py": "82003bf018ff7f642ade536f0bf6cc1991bf528842dfcb244b96f3a1aa85bae4",
+          "research/wsp_continuation_20261226_e044/root_theory/qualify_eta_upper_envelope.py": "0a687edf3d5152e1f24d73539b06ca93a48d892e367ffb0e72890e48987bdae6",
+          "research/wsp_continuation_20261226_e044/safe_action_margin_v6/execution_dependency/threadpoolctl.py": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b",
+          "research/wsp_full_mlp_bp_20261221_a467/network.py": "1d51b180c93c6f47054d393a2136fa4ef747161cdb3eb3ceab5119327e4c90ee",
+          "research/wsp_global_hinge_action_gate_20261221_0b80/MATHEMATICS_ZH.md": "72abd50079b5e0f3ae8a49fb66a5effd3ad72aacd224870850e1ba3dfb060409",
+          "research/wsp_head196_producer_identity_20261221_0b80/provenance/epoch241_run.py": "595a60c202e3c948627e3b9bb93992ebb311560618b04e8ee214a8fab4e6be5b",
+          "research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py": "0561ca35374363b36be7ebea781bfca465528522d0522e7d943a4ea42b835d7c",
+          "research/wsp_pocket72_kaggle_private_gpu_20261221_0b80/transport/STAGING_ORIGINAL_H_REQUEST.json": "5bade4f62b92ce0159fa2cf34fcd2054e57b7412eb7513e026e1d6d3ce945949",
+          "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py": "0850ee825ba511547a18b5fc847b619f676bbbe9dc92f65fd082176b03d8ac75",
+          "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py": "9a19b93dda8e784dfc8e326a1d29b67b14e170280ac0327171fc68fd2b76d1c9",
+          "research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/router.py": "3c7295150eafd15719410977e02310c6bdfc8bf726eee27eb373fe581458a9f2",
+          "research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py": "4606bd35cb9b8a8cf6fc86332f31b0758c2a00fd6e93a94ac4864be3e8e16558",
+          "research/wsp_q147_filtered_teacher_coordinate_box_20261222_0b80/results/QUALIFIED_SOLVER_PROFILE.json": "90a96fff0488167e8baddb538d9badcd798c38d86d0202adaf01896cbca3e11d",
+          "research/wsp_real147_safe_projection_20261221_0b80/launcher_v2_retired_unobserved/PYTHON314_UNPARSE_READ_RAW.json": "5b41e01981553465e48cc9ae1ea80fd08b81e3f6337fda74c4f5606df8c871f1",
+          "research/wsp_real147_safe_projection_20261221_0b80/launcher_v2_retired_unobserved/python314_ast_unparse.py.txt": "2c477f40fe644f8e8454e8af97aaf3de90579bdce5ddfe597f29d3012d10443f",
+          "research/wsp_theta_primary_source_audit_20261222_0b80/evidence/theta_hf_tree.json": "226a67807ceb8d5ff40716408552db2be9cd8592ddae089b9d98c84c620c15e5",
+          "scripts/fixtures/codespell_80c6/frozen_inputs.json": "d3ca0007c571e08853a02549ceaf632b68290d7a1235f70375a8fb30dacea6da",
+          "tools/hcsn/fixed_upper_capacity_20261222/CONSTRUCTIVE.md": "210bde09d50d554899b4288f479cba9f4f65c0cb19ba7015f5dfe9f33ae67781",
+          "tools/hcsn/fixed_upper_capacity_20261222/INDEPENDENT_REVIEW.md": "cd0b79135ad1208cfa96c9dd493248ad6f95e19bc9db71453a67e302a543eed1",
+          "tools/hcsn/fixed_upper_capacity_20261222/QUALIFICATION_CORRECTION.md": "8887b16c9649ca19ab38c3f1631baf9a8869c1f2bebae8c814244a508fe2739c",
+          "tools/hcsn/fixed_upper_capacity_20261222/original_qualification_v1/CONSTRUCTIVE_QUALIFICATION.json": "50b322d0f6eca6a0482b8cb89784300bafbb6f384ddb29d4e7db41ea96dbf606",
+          "tools/hcsn/fixed_upper_capacity_20261222/original_qualification_v1/constructive.py.txt": "1c071f60777ced9d9216d538186bddb14d33f3f8159b43da72881a30c8d0c884",
+          "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_101.py": "68f46de06c0a7434dda722855ebebab31bf76fc63c5e1de09ce9dfaa4e5ed687",
+          "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_29.py": "c94ea8e3456d37bbc37699981c07de1dcbad072215d0ab833d5605302cdc323c",
+          "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_47.py": "bbb3e90613de247e931da0ba6443bcc765a8c7f144f60694dd1d4fdf1e8aa3cc",
+          "tools/hcsn/fixed_upper_history_probe_20261222/cloud_package_v3/seed_71.py": "328f8438dc27c93374c608327d670f1d06ee572b4451e8993ab45f9fd048fc59",
+          "tools/hcsn/fixed_upper_stability_20261222/INDEPENDENT_REVIEW.md": "1bd0727da94e9458d2cc33e43fd950ecff2618d36ab1014d83d59431c17984fa",
+          "tools/hcsn/fixed_upper_stability_20261222/README.md": "56cf820771a08ccfec2218cace02a426bbafa9e0bff9e74ae3d168d530268d17",
+          "tools/hcsn/fixed_upper_stack_20261222/THEORY.md": "48030efa15fa90872f9206e36b034883dc05280e30ad3167cd97cc334762dc93",
+          "tools/hcsn/foundation_20261227/hia_phase/build_source.py": "0a2e7f70e75558fe5f936c2bb9d59d44067858ddfe7fcf2f76a4e0b9a733b9bf",
+          "tools/hcsn/qvi_sensitivity_20261221/tangent.rs": "daa342cf10e57e2763bef366355a8ea4dacefc046cdef2967c624c5e4a798896",
+          "tools/hcsn/reflected_network_20261221/STATIONARY_VERIFICATION.md": "a6016bccee6b381b70c5ad3b49513fe5ad44c01563932c6606f5c50c5a54ed18"
+        },
+        "status": "accepted_frozen_review"
+      },
+      "stderr": ""
+    },
+    "modified_source_spelling": {
+      "exit_code": 0,
+      "full_repository_scan": false,
+      "original_job_policy_unchanged": true,
+      "original_workflow_steps_retained_exactly_and_in_order": true,
+      "paths": [
+        ".github/codespell-reviewed.json",
+        ".github/workflows/codespell.yml",
+        "codex-rs/hepta-ndu/src/lib.rs",
+        "codex-rs/hepta-ndu/src/modality_portfolio_f32.rs",
+        "codex-rs/hepta-ndu/src/modality_portfolio_f32_riccati_tests.rs",
+        "codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs",
+        "codex-rs/hepta-ndu/src/modality_portfolio_riccati.rs",
+        "codex-rs/hepta-ndu/src/modality_portfolio_riccati_tests.rs",
+        "codex-rs/hepta-ndu/src/riccati_common_clock.rs",
+        "codex-rs/hepta-ndu/src/riccati_common_clock_tests.rs",
+        "codex-rs/hepta-ndu/src/riccati_counted_law.rs",
+        "codex-rs/hepta-ndu/src/riccati_counted_law_tests.rs",
+        "codex-rs/hepta-ndu/src/riccati_joint_model.rs",
+        "codex-rs/hepta-ndu/src/riccati_joint_model_tests.rs",
+        "scripts/check_riccati_codespell_snapshot.py",
+        "scripts/fixtures/codespell_80c6/frozen_inputs.json",
+        "scripts/hepta_codespell_guard.py",
+        "scripts/tests/test_hepta_codespell_guard.py",
+        "scripts/tests/test_riccati_codespell_snapshot.py"
+      ],
+      "stderr": "0\n",
+      "stdout": "",
+      "tool": "2.4.3",
+      "uses_exact_head_configuration": true
+    },
+    "new_rust_body_identity": {
+      "codex-rs/hepta-ndu/src/modality_portfolio_f32_riccati_tests.rs": {
+        "identical_after_core_reexport_import": true,
+        "identical_to_donor": true
+      },
+      "codex-rs/hepta-ndu/src/modality_portfolio_riccati.rs": {
+        "identical_after_core_reexport_import": true,
+        "identical_to_donor": false
+      },
+      "codex-rs/hepta-ndu/src/modality_portfolio_riccati_tests.rs": {
+        "identical_after_core_reexport_import": true,
+        "identical_to_donor": true
+      },
+      "codex-rs/hepta-ndu/src/riccati_common_clock.rs": {
+        "identical_after_core_reexport_import": true,
+        "identical_to_donor": true
+      },
+      "codex-rs/hepta-ndu/src/riccati_common_clock_tests.rs": {
+        "identical_after_core_reexport_import": true,
+        "identical_to_donor": true
+      },
+      "codex-rs/hepta-ndu/src/riccati_counted_law.rs": {
+        "identical_after_core_reexport_import": true,
+        "identical_to_donor": true
+      },
+      "codex-rs/hepta-ndu/src/riccati_counted_law_tests.rs": {
+        "identical_after_core_reexport_import": true,
+        "identical_to_donor": true
+      },
+      "codex-rs/hepta-ndu/src/riccati_joint_model.rs": {
+        "identical_after_core_reexport_import": true,
+        "identical_to_donor": false
+      },
+      "codex-rs/hepta-ndu/src/riccati_joint_model_tests.rs": {
+        "identical_after_core_reexport_import": true,
+        "identical_to_donor": false
+      }
+    },
+    "new_rust_test_count": 33,
+    "original_guard_tests": {
+      "added": [
+        "test_duplicate_encoding_warning_pin_is_rejected",
+        "test_encoding_warning_bytes_are_checked_before_native_command",
+        "test_encoding_warning_multiplicity_cannot_change",
+        "test_unlisted_encoding_fallback_is_rejected"
+      ],
+      "all_original_assertions_preserved": {
+        "test_changed_bytes_after_native_return_reject": true,
+        "test_changed_bytes_reject_before_any_command": true,
+        "test_count_and_exit_must_agree": true,
+        "test_encoding_fallback_is_exactly_recognized_and_retained": true,
+        "test_extra_duplicate_count_rejects": true,
+        "test_invalid_manifest_multiplicity_rejects": true,
+        "test_manifest_changed_during_scan_reject": true,
+        "test_missing_duplicate_count_rejects": true,
+        "test_new_automatic_configuration_requires_review": true,
+        "test_official_cli_new_word_is_rejected": true,
+        "test_official_cli_retains_two_reviewed_occurrences": true,
+        "test_official_cli_same_line_in_another_path_is_rejected": true,
+        "test_symlink_and_output_limit_reject": true,
+        "test_timeout_keeps_raw_partial_and_no_complete_result": true,
+        "test_tool_failure_cannot_be_converted_to_success": true,
+        "test_unknown_format_rejects": true,
+        "test_unknown_warning_or_partial_encoding_pair_reject": true,
+        "test_version_mismatch_stops_before_scan": true
+      },
+      "current_count": 22,
+      "original_count": 18
+    },
+    "package_manifests_unchanged": true,
+    "retained_f32_test_count": 5,
+    "rust_static": {
+      "f32_diff": "diff --git a/codex-rs/hepta-ndu/src/modality_portfolio_f32.rs b/codex-rs/hepta-ndu/src/modality_portfolio_f32.rs\nindex 3ea1d8f3256..0700f38a101 100644\n--- a/codex-rs/hepta-ndu/src/modality_portfolio_f32.rs\n+++ b/codex-rs/hepta-ndu/src/modality_portfolio_f32.rs\n@@ -279,6 +279,21 @@ impl F32PortfolioSessionV1 {\n             .map_err(F32PortfolioError::Joint)\n     }\n \n+    /// Explicit Riccati profile, separate from the fixed-eta joint-law wire.\n+    /// Caller-owned clock/terminal-cost records must describe this exact snapshot.\n+    /// A projected completion ledger does not acknowledge physical completion.\n+    pub fn choose_riccati_common_clock(\n+        &mut self,\n+        expected: SnapshotV1,\n+        table: &crate::RiccatiActionTableV1,\n+    ) -> Result<crate::RiccatiChoiceReceiptV1, crate::RiccatiChoiceErrorV1> {\n+        crate::modality_portfolio_riccati::choose_riccati_common_clock_v1(\n+            &mut self.owner,\n+            expected,\n+            table,\n+        )\n+    }\n+\n     /// Run one admitted forward only while the original owner awaits refinement.\n     /// Commit just the selected block; keep the other three values/provenance.\n     /// A failed call keeps the paid pending state and requires explicit recovery.\n",
+      "f32_tests_diff": "diff --git a/codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs b/codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs\nindex 865491177f1..e9757d65bf9 100644\n--- a/codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs\n+++ b/codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs\n@@ -468,3 +468,6 @@ fn admitted_layout_macs_and_pending_phase_are_not_bypassed() {\n     assert_eq!(session, before);\n     assert_eq!(calls.load(Ordering::SeqCst), 1);\n }\n+\n+#[path = \"modality_portfolio_f32_riccati_tests.rs\"]\n+mod riccati_tests;\n",
+      "files": [
+        {
+          "before_sha256": "6540b8931305c864bceb3c8bad3b71148fbddcb2dd737011dbb74811bd9ea4f7",
+          "exit_code": 0,
+          "forbidden_operator_imports": false,
+          "formatted_sha256": "6540b8931305c864bceb3c8bad3b71148fbddcb2dd737011dbb74811bd9ea4f7",
+          "path": "codex-rs/hepta-ndu/src/lib.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [],
+          "unchanged": true
+        },
+        {
+          "before_sha256": "92eccacfd622b23bcc41c3c2523f555c0e4b199a8e268e837bca059b18c166ff",
+          "exit_code": 0,
+          "forbidden_operator_imports": false,
+          "formatted_sha256": "92eccacfd622b23bcc41c3c2523f555c0e4b199a8e268e837bca059b18c166ff",
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [],
+          "unchanged": true
+        },
+        {
+          "before_sha256": "35122018d7b5b189347b1cd49f9cbbb8b833125f9307f3b0dd0470ba10657aad",
+          "exit_code": 0,
+          "forbidden_operator_imports": false,
+          "formatted_sha256": "35122018d7b5b189347b1cd49f9cbbb8b833125f9307f3b0dd0470ba10657aad",
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32_riccati_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "riccati_choice_uses_real_forward_and_keeps_cost_clock_and_acks_distinct"
+          ],
+          "unchanged": true
+        },
+        {
+          "before_sha256": "5334a26ae24ca324065d7bef1da13edf2062878051f6801ab86eec91aaa6ab4e",
+          "exit_code": 0,
+          "forbidden_operator_imports": false,
+          "formatted_sha256": "5334a26ae24ca324065d7bef1da13edf2062878051f6801ab86eec91aaa6ab4e",
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "actual_encoder_initializes_canonical_latents_and_owner_permutation",
+            "joint_choice_real_forward_ack_and_computed_output_ack_are_distinct",
+            "stale_and_incomplete_joint_law_leave_owner_and_latents_unchanged",
+            "invalid_input_never_calls_driver_and_wrong_return_width_counts_one_call",
+            "admitted_layout_macs_and_pending_phase_are_not_bypassed"
+          ],
+          "unchanged": true
+        },
+        {
+          "before_sha256": "57f953a0cf58a982a3fdc7ccca61d6d0aa0384e489d8a9eeb5560042d9f68ebd",
+          "exit_code": 0,
+          "forbidden_operator_imports": false,
+          "formatted_sha256": "57f953a0cf58a982a3fdc7ccca61d6d0aa0384e489d8a9eeb5560042d9f68ebd",
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_riccati.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [],
+          "unchanged": true
+        },
+        {
+          "before_sha256": "02a9df7c1b3135056d6609d1b8e3a53fdcc06505e47060c6749671e6143d33e5",
+          "exit_code": 0,
+          "forbidden_operator_imports": false,
+          "formatted_sha256": "02a9df7c1b3135056d6609d1b8e3a53fdcc06505e47060c6749671e6143d33e5",
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_riccati_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "strict_intervals_select_image_with_original_cost_and_pending_ack",
+            "overlap_and_partial_menu_preserve_the_original_owner",
+            "stale_law_snapshot_and_late_cost_mismatch_are_atomic",
+            "clean_policy_requires_only_its_real_eligible_emit_row",
+            "actions_cannot_replace_the_common_conditional_support",
+            "touching_best_bounds_are_ambiguous_and_all_five_maximum_rows_are_bounded"
+          ],
+          "unchanged": true
+        },
+        {
+          "before_sha256": "c229f36c816e53e34528c74b002a9d7ea4a90c63c37d667d99989c46c43eee02",
+          "exit_code": 0,
+          "forbidden_operator_imports": false,
+          "formatted_sha256": "c229f36c816e53e34528c74b002a9d7ea4a90c63c37d667d99989c46c43eee02",
+          "path": "codex-rs/hepta-ndu/src/riccati_common_clock.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [],
+          "unchanged": true
+        },
+        {
+          "before_sha256": "d66346dd3865439e06536c8b200ecc31938f922afc47c24daec627fd60e33376",
+          "exit_code": 0,
+          "forbidden_operator_imports": false,
+          "formatted_sha256": "d66346dd3865439e06536c8b200ecc31938f922afc47c24daec627fd60e33376",
+          "path": "codex-rs/hepta-ndu/src/riccati_common_clock_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "coefficient_preserves_original_preference_bits_without_rate_rounding",
+            "zero_duration_uses_exact_unrounded_conditional_mean",
+            "conditional_mean_precedes_flow_and_is_not_mean_of_flows",
+            "full_terminal_fee_is_not_a_cash_translation_after_flow",
+            "endpoint_box_is_exact_at_the_maximum_original_exponent",
+            "rational_mobius_uses_signed_outward_endpoints_without_float_rounding",
+            "child_intervals_transport_both_endpoints_and_remain_uncertain",
+            "invalid_partitions_evidence_and_domains_reject",
+            "each_context_and_fee_location_is_bound_in_the_receipt_digest",
+            "independent_retained_eight_exponentials_and_forty_eight_laws_match_exactly"
+          ],
+          "unchanged": true
+        },
+        {
+          "before_sha256": "d9537141ecffabbb867b8e334290ca4c919f9f978b1a878f31c1a4b0a3d515e5",
+          "exit_code": 0,
+          "forbidden_operator_imports": false,
+          "formatted_sha256": "d9537141ecffabbb867b8e334290ca4c919f9f978b1a878f31c1a4b0a3d515e5",
+          "path": "codex-rs/hepta-ndu/src/riccati_counted_law.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [],
+          "unchanged": true
+        },
+        {
+          "before_sha256": "57f8d8624df2f1a606267491912c95678f69a0a8d45b6b6e541a4cf66fdb91e6",
+          "exit_code": 0,
+          "forbidden_operator_imports": false,
+          "formatted_sha256": "57f8d8624df2f1a606267491912c95678f69a0a8d45b6b6e541a4cf66fdb91e6",
+          "path": "codex-rs/hepta-ndu/src/riccati_counted_law_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "retains_sixty_five_original_atoms_without_probability_compression",
+            "accepts_full_empirical_support_and_sample_caps_with_small_numeric_interval",
+            "fractional_raw_mean_near_zero_is_enclosed_instead_of_truncated",
+            "preserves_zero_duration_rounding_and_true_fixed_points",
+            "preserves_nonpoint_uncertainty_and_the_exact_mean_rounding_remainder",
+            "rejects_incomplete_count_mass_duplicate_identities_and_inconsistent_children",
+            "refuses_atom_and_mass_caps_and_zero_counts",
+            "binds_counts_source_law_and_preference_identity_without_changing_the_value"
+          ],
+          "unchanged": true
+        },
+        {
+          "before_sha256": "07a8677f40e6b87416c8173910a3248a9886fb6434022da4c0dd6b5d40c78e46",
+          "exit_code": 0,
+          "forbidden_operator_imports": false,
+          "formatted_sha256": "07a8677f40e6b87416c8173910a3248a9886fb6434022da4c0dd6b5d40c78e46",
+          "path": "codex-rs/hepta-ndu/src/riccati_joint_model.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [],
+          "unchanged": true
+        },
+        {
+          "before_sha256": "f0c3ef4a0b2c47ddca57d872c8f9f6fa9ebba60b1cd9e8262d26cd6ae9f73d48",
+          "exit_code": 0,
+          "forbidden_operator_imports": false,
+          "formatted_sha256": "f0c3ef4a0b2c47ddca57d872c8f9f6fa9ebba60b1cd9e8262d26cd6ae9f73d48",
+          "path": "codex-rs/hepta-ndu/src/riccati_joint_model_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "immutable_model_retains_joint_counts_and_does_not_add_outcome_to_value",
+            "requires_exactly_one_canonical_continuation_per_observed_joint_atom",
+            "binds_model_dataset_estimate_and_every_continuation_evidence",
+            "retains_clock_cost_checks_and_never_subtracts_terminal_fee_again",
+            "cancellation_and_clone_reservation_fail_before_even_unsupported_prediction",
+            "repeated_calls_keep_prior_charges_and_failure_does_not_reset_counter",
+            "different_original_sources_change_evidence_without_changing_numeric_value",
+            "accepts_all_original_sample_and_atom_caps_without_reweighting"
+          ],
+          "unchanged": true
+        }
+      ],
+      "lib_registration_diff": "diff --git a/codex-rs/hepta-ndu/src/lib.rs b/codex-rs/hepta-ndu/src/lib.rs\nindex 909f31f10fe..aa24d30335c 100644\n--- a/codex-rs/hepta-ndu/src/lib.rs\n+++ b/codex-rs/hepta-ndu/src/lib.rs\n@@ -37,6 +37,7 @@ mod information_action;\n mod modality_portfolio;\n mod modality_portfolio_f32;\n mod modality_portfolio_protocol;\n+mod modality_portfolio_riccati;\n mod model;\n mod output_bellman;\n mod output_portfolio;\n@@ -49,6 +50,7 @@ mod projection_journal;\n mod projection_store;\n mod protocol;\n mod recursive;\n+mod riccati_common_clock;\n mod scoring;\n mod shadow_system2;\n mod snapshot_ref;\n@@ -72,6 +74,35 @@ pub use modality_portfolio_f32::F32PortfolioSessionV1;\n pub use modality_portfolio_f32::PORTFOLIO_F32_MODALITIES_V1;\n pub use modality_portfolio_protocol::run as run_modality_portfolio_protocol;\n \n+pub use modality_portfolio_riccati::RiccatiActionTableV1;\n+pub use modality_portfolio_riccati::RiccatiChoiceErrorV1;\n+pub use modality_portfolio_riccati::RiccatiChoiceReceiptV1;\n+pub use riccati_common_clock::CountedRiccatiAtomV1;\n+pub use riccati_common_clock::CountedRiccatiContextV1;\n+pub use riccati_common_clock::CountedRiccatiReceiptV1;\n+pub use riccati_common_clock::CountedRiccatiServiceV1;\n+pub use riccati_common_clock::JOINT_COUNTED_PREDICTION_COPY_WORK_V1;\n+pub use riccati_common_clock::JointCountedContinuationV1;\n+pub use riccati_common_clock::JointCountedErrorV1;\n+pub use riccati_common_clock::JointCountedReceiptV1;\n+pub use riccati_common_clock::JointCountedRequestV1;\n+pub use riccati_common_clock::RICCATI_COUNTED_MAX_ATOMS_V1;\n+pub use riccati_common_clock::RICCATI_COUNTED_MAX_SAMPLES_V1;\n+pub use riccati_common_clock::RICCATI_MAX_ATOMS_V1;\n+pub use riccati_common_clock::RICCATI_MAX_CLOCK_V1;\n+pub use riccati_common_clock::RiccatiContextV1;\n+pub use riccati_common_clock::RiccatiContinuationV1;\n+pub use riccati_common_clock::RiccatiErrorV1;\n+pub use riccati_common_clock::RiccatiIntervalV1;\n+pub use riccati_common_clock::RiccatiServiceReceiptV1;\n+pub use riccati_common_clock::RiccatiServiceV1;\n+pub use riccati_common_clock::counted_riccati_profile_digest_v1;\n+pub use riccati_common_clock::evaluate_counted_riccati_v1;\n+pub use riccati_common_clock::evaluate_joint_counted_riccati_v1;\n+pub use riccati_common_clock::evaluate_riccati_common_clock_v1;\n+pub use riccati_common_clock::riccati_common_clock_profile_digest_v1;\n+pub use riccati_common_clock::riccati_terminal_assessment_v1;\n+\n pub use coefficient_profile::AdmittedNduCoefficientProfileV1;\n pub use coefficient_profile::NduCoefficientProfileError;\n pub use coefficient_profile::NduCoefficientProfileV1;\n",
+      "nightly_import_granularity_gate_run": false,
+      "rustfmt_version": "rustfmt 1.9.0-stable (59807616e1 2026-04-14)",
+      "syntax_checks_passed": true
+    },
+    "snapshot_wrapper_tests": {
+      "exit_code": 0,
+      "name": "snapshot-wrapper",
+      "stderr_sha256": "dac98bd4c8ec485850663f5199861834e04af5770966fce8ddfd903c927877e5",
+      "stderr_tail": "test_changed_original_bytes_reject_before_any_native_command (test_riccati_codespell_snapshot.FrozenReviewTests.test_changed_original_bytes_reject_before_any_native_command) ... ok\ntest_original_input_is_executed_without_replacing_current_report (test_riccati_codespell_snapshot.FrozenReviewTests.test_original_input_is_executed_without_replacing_current_report) ... ok\ntest_source_mutation_after_real_scan_does_not_report_completion (test_riccati_codespell_snapshot.FrozenReviewTests.test_source_mutation_after_real_scan_does_not_report_completion) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.363s\n\nOK\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict_guard_tests": {
+      "exit_code": 0,
+      "name": "strict-guard",
+      "stderr_sha256": "c4fb6a6807391f5118f2bb25bc5154b427ae5b316ce265ad258398d82928aec0",
+      "stderr_tail": "test_changed_bytes_after_native_return_reject (test_hepta_codespell_guard.ReviewedSpellingTests.test_changed_bytes_after_native_return_reject) ... ok\ntest_changed_bytes_reject_before_any_command (test_hepta_codespell_guard.ReviewedSpellingTests.test_changed_bytes_reject_before_any_command) ... ok\ntest_count_and_exit_must_agree (test_hepta_codespell_guard.ReviewedSpellingTests.test_count_and_exit_must_agree) ... ok\ntest_duplicate_encoding_warning_pin_is_rejected (test_hepta_codespell_guard.ReviewedSpellingTests.test_duplicate_encoding_warning_pin_is_rejected) ... ok\ntest_encoding_fallback_is_exactly_recognized_and_retained (test_hepta_codespell_guard.ReviewedSpellingTests.test_encoding_fallback_is_exactly_recognized_and_retained) ... ok\ntest_encoding_warning_bytes_are_checked_before_native_command (test_hepta_codespell_guard.ReviewedSpellingTests.test_encoding_warning_bytes_are_checked_before_native_command) ... ok\ntest_encoding_warning_multiplicity_cannot_change (test_hepta_codespell_guard.ReviewedSpellingTests.test_encoding_warning_multiplicity_cannot_change) ... ok\ntest_extra_duplicate_count_rejects (test_hepta_codespell_guard.ReviewedSpellingTests.test_extra_duplicate_count_rejects) ... ok\ntest_invalid_manifest_multiplicity_rejects (test_hepta_codespell_guard.ReviewedSpellingTests.test_invalid_manifest_multiplicity_rejects) ... ok\ntest_manifest_changed_during_scan_reject (test_hepta_codespell_guard.ReviewedSpellingTests.test_manifest_changed_during_scan_reject) ... ok\ntest_missing_duplicate_count_rejects (test_hepta_codespell_guard.ReviewedSpellingTests.test_missing_duplicate_count_rejects) ... ok\ntest_new_automatic_configuration_requires_review (test_hepta_codespell_guard.ReviewedSpellingTests.test_new_automatic_configuration_requires_review) ... ok\ntest_official_cli_new_word_is_rejected (test_hepta_codespell_guard.ReviewedSpellingTests.test_official_cli_new_word_is_rejected) ... ok\ntest_official_cli_retains_two_reviewed_occurrences (test_hepta_codespell_guard.ReviewedSpellingTests.test_official_cli_retains_two_reviewed_occurrences) ... ok\ntest_official_cli_same_line_in_another_path_is_rejected (test_hepta_codespell_guard.ReviewedSpellingTests.test_official_cli_same_line_in_another_path_is_rejected) ... ok\ntest_symlink_and_output_limit_reject (test_hepta_codespell_guard.ReviewedSpellingTests.test_symlink_and_output_limit_reject) ... ok\ntest_timeout_keeps_raw_partial_and_no_complete_result (test_hepta_codespell_guard.ReviewedSpellingTests.test_timeout_keeps_raw_partial_and_no_complete_result) ... ok\ntest_tool_failure_cannot_be_converted_to_success (test_hepta_codespell_guard.ReviewedSpellingTests.test_tool_failure_cannot_be_converted_to_success) ... ok\ntest_unknown_format_rejects (test_hepta_codespell_guard.ReviewedSpellingTests.test_unknown_format_rejects) ... ok\ntest_unknown_warning_or_partial_encoding_pair_reject (test_hepta_codespell_guard.ReviewedSpellingTests.test_unknown_warning_or_partial_encoding_pair_reject) ... ok\ntest_unlisted_encoding_fallback_is_rejected (test_hepta_codespell_guard.ReviewedSpellingTests.test_unlisted_encoding_fallback_is_rejected) ... ok\ntest_version_mismatch_stops_before_scan (test_hepta_codespell_guard.ReviewedSpellingTests.test_version_mismatch_stops_before_scan) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 0.662s\n\nOK\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "yaml_parse": {
+      "available": true,
+      "job_keys": [
+        "codespell"
+      ],
+      "step_count": 16
+    }
+  }
+}

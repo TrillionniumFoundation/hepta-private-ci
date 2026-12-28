@@ -1,0 +1,10 @@
+{
+  "schema": "hepta.observed-role-edge-freeze.v1",
+  "source_sha256": "b4fecd4dd1ace0bf6278c53f03d5d4cc2b78a377f9ddf2865254c584f34a8cbd",
+  "start_utc": "2026-12-10T08:55:49.595338+00:00",
+  "historical": "Posthoc after seeing old 8 fit + 8 select and sampled public labels. No new labels, users or grading. No hidden metric.",
+  "representation": "Fixed original fit vocabulary: shared CONTENT grammar, 20 coordinates and grouped by (kind,role,symbol). Unprobed code may define vocabulary but is excluded from loss; no assigned zero outcomes.",
+  "objective": "Per task center only observed candidate rows and observed all-public-pass y (singleton contributes zero). SUM half squared loss + lambda=2 half squared norm. Exact all pair differences divided by observed count.",
+  "predictions": "From known grammar and observed subsets expect one nonzero offdiagonal block coupling unique00 roles. Refuse silently different topology. Compare one exact eliminate/backsubstitute with one cut retaining local Gram and RHS; share isolated solves. Check full exact residual, objective excess, residual bound. Score both heads on historical previously exposed select candidate sets once without re-grading, strict unique argmax or abstain. No action quality inference.",
+  "runs": 1
+}

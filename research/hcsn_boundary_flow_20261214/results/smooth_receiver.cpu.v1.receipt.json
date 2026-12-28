@@ -1,0 +1,203 @@
+{
+  "schema": "hcsn.smooth-receiver.cpu.execution.v1",
+  "request_id": "hcsn-smooth-receiver-cpu-execute-20261214-v1",
+  "source_sha256": "215552f4a090dd45b66e719f49a9cf8b080f01bb80e713b7caea8187014e3436",
+  "source_bytes": 83057,
+  "protocol_sha256": "8c666cb8928126b99cf696866bf5c34440c6f17b6a3abeedfa9abe39d15b78d4",
+  "embedded_files_verified": 11,
+  "host": "rog",
+  "device": "cpu",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "external_timeout_seconds": 600,
+  "numerical_threads": 1,
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport hashlib,os,json,ast,base64,zlib\nroot=Path.home()/\"HeptaRuntimeTasks\"\nsource=root/\"hcsn-smooth-receiver-20261214-v1.py\"\nraw=source.read_bytes()\nif source.is_symlink() or hashlib.sha256(raw).hexdigest()!=\"215552f4a090dd45b66e719f49a9cf8b080f01bb80e713b7caea8187014e3436\":raise RuntimeError(\"SOURCE_CHANGED\")\ntree=ast.parse(raw.decode())\npacked=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==\"DATA\" for t in n.targets))\narchive=json.loads(zlib.decompress(base64.b64decode(packed)))\nprotocol=archive[\"files\"][\"theory/smooth_receiver_protocol_v1.json\"]\nif hashlib.sha256(base64.b64decode(protocol[\"base64\"])).hexdigest()!=\"8c666cb8928126b99cf696866bf5c34440c6f17b6a3abeedfa9abe39d15b78d4\":raise RuntimeError(\"EMBEDDED_PROTOCOL_CHANGED\")\nfor name,item in archive[\"files\"].items():\n if hashlib.sha256(base64.b64decode(item[\"base64\"])).hexdigest()!=item[\"sha256\"]:raise RuntimeError(\"EMBEDDED_SOURCE_CHANGED\")\noutput=root/\"hcsn_smooth_receiver_v1\"\nif output.exists() or output.is_symlink():raise RuntimeError(\"RETAIN_EXISTING_RECEIVER_OUTPUT\")\nos.chdir(root)\nprint(json.dumps({\"source_sha256\":\"215552f4a090dd45b66e719f49a9cf8b080f01bb80e713b7caea8187014e3436\",\"source_bytes\":83057,\"protocol_sha256\":\"8c666cb8928126b99cf696866bf5c34440c6f17b6a3abeedfa9abe39d15b78d4\",\"embedded_files_verified\":len(archive[\"files\"]),\"device\":\"cpu\",\"fresh_output_check\":True,\"external_timeout_seconds\":600}),flush=True)\npython=Path.home()/\".venvs/rocm10/bin/python\"\nos.execv(str(python),[str(python),\"-I\",\"-B\",str(source)])\n"
+      ],
+      "created_unix_ms": 1797253423973,
+      "cwd": null,
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "NUMEXPR_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a274a6e365-10ced-19152",
+      "idempotency_key": "hcsn-smooth-receiver-cpu-execute-20261214-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a274a6e365-10ced-19152",
+      "request_digest": "2888c989284aed04676a2535377cec9a38a3571d1c7776d135e30445feb29730",
+      "request_fingerprint": 2920805949273468400,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a274a6e365-10ced-19152"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a274a6e365-10ced-19152"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "source_stage_result": {
+    "mode": 384,
+    "sha256": "215552f4a090dd45b66e719f49a9cf8b080f01bb80e713b7caea8187014e3436",
+    "size": 83057,
+    "version": "66306:45421256:83057:1797253379605143105:1797253379605789961",
+    "written": 83057
+  },
+  "source_readback": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-smooth-receiver-20261214-v1.py",
+    "sha256": "215552f4a090dd45b66e719f49a9cf8b080f01bb80e713b7caea8187014e3436",
+    "size": 83057,
+    "version": "66306:45421256:83057:1797253379605143105:1797253379605789961"
+  },
+  "terminal_status": {
+    "at_unix_ms": 1797253456019,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a274a6e365-10ced-19152",
+    "launch_nonce": "266f6c192aacd681e1eb7a436ac8c4b1",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 4526,
+        "stored": 4526
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "collection_status": "complete_single_chunk_version_identified_binary_read",
+  "scientific_status": {
+    "rational_bounds": "pass",
+    "numerical_probe": "pass",
+    "rational_checks": 24,
+    "numerical_checks": 11
+  },
+  "other_own_scientific_work_parallel": false,
+  "artifacts": [
+    {
+      "name": "bounds",
+      "chunk_sha256": "638b035bf05f72a9aebdd7ff68bcb0a54f12f2dda7457d4d1e07df67c604dbdf",
+      "eof": true,
+      "next_offset": 13166,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_receiver_v1/smooth_receiver_bounds_v1.json",
+      "size": 13166,
+      "version": "66306:45549481:13166:1797253429776475781:1797253429776475781"
+    },
+    {
+      "name": "probe",
+      "chunk_sha256": "c244424e9bbf5ae0028b06804d41b1f40a92098872ba2c635491c652d7560a35",
+      "eof": true,
+      "next_offset": 28561,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_receiver_v1/smooth_receiver_probe_v1.json",
+      "size": 28561,
+      "version": "66306:45549483:28561:1797253455970538696:1797253455970538696"
+    },
+    {
+      "name": "progress",
+      "chunk_sha256": "56b79622927c2003811ed8aed97fa7a68860a25e450b1bb260a12de19a385273",
+      "eof": true,
+      "next_offset": 19515,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_receiver_v1/smooth_receiver_probe_v1.progress.jsonl",
+      "size": 19515,
+      "version": "66306:45549482:19515:1797253455964959546:1797253455964959546"
+    },
+    {
+      "name": "manifest",
+      "chunk_sha256": "3c2dcf48fba7d8a37878f9fdbdc66a691db472458887742f4bfa3406db639432",
+      "eof": true,
+      "next_offset": 1400,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_receiver_v1/payload_manifest.json",
+      "size": 1400,
+      "version": "66306:45549480:1400:1797253429702148905:1797253429702148905"
+    },
+    {
+      "name": "completed",
+      "chunk_sha256": "621a4045b351af1ee3d67815d1abab311e801283b0d80880b88467470a4c7c7d",
+      "eof": true,
+      "next_offset": 670,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_receiver_v1/payload_completed.json",
+      "size": 670,
+      "version": "66306:45549484:670:1797253455980703474:1797253455980703474"
+    }
+  ],
+  "collection_errors": [
+    {
+      "operation": "file_info",
+      "file": "smooth_receiver_probe_v1.json",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 192.168.0.10 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      "recovery": "Read-only binary_read of same completed fixed task file; no computation repeated"
+    }
+  ],
+  "all_payload_manifest_output_sha256_verified_locally": true,
+  "execution_count": 1,
+  "notes": [
+    "Qualification of actual six-step inverse and SSPRK3 derivative graph; no task training or speed comparison",
+    "Exact-real Newton truncation error is separate from observed floating-point roundoff",
+    "Unique static equilibrium and displacement concern zero message noise only",
+    "All-noise scope is receiver/domain/C1 properties under fixed exogenous-noise derivatives"
+  ]
+}
+

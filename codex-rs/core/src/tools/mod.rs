@@ -77,6 +77,13 @@ pub(crate) fn requested_tool_mode(turn_context: &TurnContext) -> ToolMode {
 }
 
 pub(crate) fn effective_tool_mode(turn_context: &TurnContext) -> ToolMode {
+    if turn_context
+        .config
+        .features
+        .enabled(Feature::HeptaFiniteApplicationTools)
+    {
+        return ToolMode::Direct;
+    }
     let requested_tool_mode = requested_tool_mode(turn_context);
     if !turn_context.code_mode_available
         && requested_tool_mode == ToolMode::CodeMode

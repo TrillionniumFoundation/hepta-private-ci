@@ -1,0 +1,395 @@
+{
+  "bounded_abort": {
+    "abort_json_bytes": 19521,
+    "all_refs_match_original_intents": true,
+    "original_receipt_bytes": 397596,
+    "receipt_refs": 64,
+    "schema": "hepta.joint-consumer-abort.v2"
+  },
+  "databases": [
+    {
+      "bytes": 217088,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_abort_fences_a_live_consumer_before_its_next_step_reservation/case/owner.sqlite",
+      "sha256": "faa4831ee9a5ce7471f4f34d91be96d32f40f083df4ea1d41c1380d60344bb22"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_abort_fences_a_live_consumer_before_its_next_step_reservation/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 204800,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_atomic_adoption_replay_and_frozen_dependency_binding/case/owner.sqlite",
+      "sha256": "0636dbd52b82ed3018d954c891a80ab0606c810eafbf3e77a59ba077831424cb"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_atomic_adoption_replay_and_frozen_dependency_binding/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 204800,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_concurrent_adoptions_share_one_cas_predecessor/case/owner.sqlite",
+      "sha256": "26f26e4f15c9c0b391b39e761bd591f776ca010068cf4e3c8f4abd7e934df56c"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_concurrent_adoptions_share_one_cas_predecessor/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 208896,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_consumer_cannot_acquire_over_an_existing_dependency_operation/case/owner.sqlite",
+      "sha256": "1fb5586d6d55a60685267510f96bf912aa8cf5746970e530bb1e1c2bd9b16085"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_consumer_cannot_acquire_over_an_existing_dependency_operation/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 225280,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_explicit_known_abort_fences_resumption_but_retains_completed_work/case/owner.sqlite",
+      "sha256": "a27246257d97d11618078fe213a60e67746a332674f3c8722747e11a75261fb6"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_explicit_known_abort_fences_resumption_but_retains_completed_work/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 233472,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_finalizer_state_and_consumer_ack_share_one_transaction/case/owner.sqlite",
+      "sha256": "488dd713800de329adab760bb1ce625aff5edb960cda854aa7a6bb7ac8ac5937"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_finalizer_state_and_consumer_ack_share_one_transaction/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 192512,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_invalid_second_member_rolls_back_all_existing_owner_tables/case/owner.sqlite",
+      "sha256": "382bd70ed47f6f460ac22f632b4ac5b87e7c0fdf43d0b99de0250170413eba32"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_invalid_second_member_rolls_back_all_existing_owner_tables/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 217088,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_joint_rollback_has_new_epoch_and_does_not_resurrect_observations/case/owner.sqlite",
+      "sha256": "1ea374c1e3e4df493e646af8f70310b15eebf254ab2025d490a2a0ee9a826669"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_joint_rollback_has_new_epoch_and_does_not_resurrect_observations/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 983040,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_known_large_outputs_can_be_aborted_without_duplicating_payloads/case/owner.sqlite",
+      "sha256": "d1e4019d50c32650a3e60dc4eb5818aefbf3e043a91acfaa668a86375d2ea3b1"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_known_large_outputs_can_be_aborted_without_duplicating_payloads/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 229376,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_partial_consumer_resumes_without_reinvoking_committed_steps/case/owner.sqlite",
+      "sha256": "c6f262d46e3289269fa2a2a48dec538d7e78321df71b89d6a051bbbed21b24e0"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_partial_consumer_resumes_without_reinvoking_committed_steps/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 196608,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_pending_operation_in_a_non_anchor_run_blocks_joint_cutover/case/owner.sqlite",
+      "sha256": "d29d885a6f4b5357bfce6033a1195d93758a46d35950f8aaf68b7562fe0cbae6"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_pending_operation_in_a_non_anchor_run_blocks_joint_cutover/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 204800,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_process_exit_after_commit_replays_the_exact_acknowledgment/case/owner.sqlite",
+      "sha256": "f2976047212df3723d984a287e70c4083b7bd4ccc6f10d43d6b03b1d0a1d4d18"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_process_exit_after_commit_replays_the_exact_acknowledgment/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 192512,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_process_exit_before_commit_preserves_the_complete_predecessor/adopt_after_member/owner.sqlite",
+      "sha256": "0f22eefdc97fe6e64ac873c2d41562937ffae44742a1cd7cafa7f5aab0f24753"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_process_exit_before_commit_preserves_the_complete_predecessor/adopt_after_member/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 192512,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_process_exit_before_commit_preserves_the_complete_predecessor/adopt_before_commit/owner.sqlite",
+      "sha256": "8e7f68e73c7f38d373f53679dc528630935bcce19fbe25d16cc50a2a1a2ddc29"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_process_exit_before_commit_preserves_the_complete_predecessor/adopt_before_commit/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 225280,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_real_hia_reset_failure_rolls_back_model_and_auxiliary_state/case/owner.sqlite",
+      "sha256": "d1986bff16888c9a19d56384827c4d2e095d60d9c3f082789a30de2b78c399ab"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_real_hia_reset_failure_rolls_back_model_and_auxiliary_state/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 237568,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_real_hia_reset_is_bound_to_cutover_and_ack_replay/case/owner.sqlite",
+      "sha256": "b9eb8d36929b34149be1d05e7cb2c6a2cb874ece61b2437bf3f043ce76383b1e"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_real_hia_reset_is_bound_to_cutover_and_ack_replay/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 208896,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_same_logical_cell_cannot_transition_through_another_run/case/owner.sqlite",
+      "sha256": "eb3fc38b6c8f5972567e81ed377984e02d4e573afacc5e6a5e44a82e875e1e36"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_same_logical_cell_cannot_transition_through_another_run/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 225280,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_stale_hia_reset_plan_refuses_the_whole_cutover/case/owner.sqlite",
+      "sha256": "772ef73d71586bf1b70dced90a80a2d7ee31a738d07e03a57b121f66bcbaeee6"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_stale_hia_reset_plan_refuses_the_whole_cutover/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 229376,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_successor_models_are_loaded_and_used_in_a_new_process/case/owner.sqlite",
+      "sha256": "2db1ecf7d3129bac5f1d25a269e8c96e0aa33f6bf58b5d0036903c503be353e0"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_successor_models_are_loaded_and_used_in_a_new_process/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    },
+    {
+      "bytes": 229376,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_unknown_step_stays_pending_until_exact_host_readback/case/owner.sqlite",
+      "sha256": "d28812e8fdeb37f42dd7beb1387da314c9266b939feded085055f409aaa22092"
+    },
+    {
+      "bytes": 12288,
+      "integrity_check": [
+        "ok"
+      ],
+      "path": "cases/test_unknown_step_stays_pending_until_exact_host_readback/case/tools.sqlite",
+      "sha256": "7bb63a2b1a9afbff6c83c6b16460951ab8ec6e797a4116e1e1b0bfb12e50bfa1"
+    }
+  ],
+  "manifest_files_verified": 270,
+  "native_hia_calls": 4,
+  "original_manifest_sha256": "d4836d917c29f248dd6fc0a587fa17f126ba6da2f5939f84c44d0677e2cbb9a1",
+  "processes": [
+    {
+      "path": "cases/test_explicit_known_abort_fences_resumption_but_retains_completed_work/case/process-consume_after_first.json",
+      "record": {
+        "returncode": 74,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "path": "cases/test_partial_consumer_resumes_without_reinvoking_committed_steps/case/process-consume_after_first.json",
+      "record": {
+        "returncode": 74,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "path": "cases/test_process_exit_after_commit_replays_the_exact_acknowledgment/case/process-adopt_after_commit.json",
+      "record": {
+        "returncode": 73,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "path": "cases/test_process_exit_before_commit_preserves_the_complete_predecessor/adopt_after_member/process-adopt_after_member.json",
+      "record": {
+        "returncode": 71,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "path": "cases/test_process_exit_before_commit_preserves_the_complete_predecessor/adopt_before_commit/process-adopt_before_commit.json",
+      "record": {
+        "returncode": 72,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "path": "cases/test_successor_models_are_loaded_and_used_in_a_new_process/case/process-consume_complete.json",
+      "record": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "path": "cases/test_unknown_step_stays_pending_until_exact_host_readback/case/process-consume_before_settle.json",
+      "record": {
+        "returncode": 75,
+        "stderr": "",
+        "stdout": ""
+      }
+    }
+  ],
+  "schema": "hepta.joint-owner-evidence-verification.v1",
+  "scope": "read-only immutable SQLite integrity and hash retention checks; no new learning experiment",
+  "source_commit": "43d53cc6679603a6d08314360980558e0fe9e9df"
+}

@@ -503,6 +503,7 @@ async fn bedrock_endpoints_require_explicit_experimental_api() -> Result<()> {
     for capabilities in [
         None,
         Some(InitializeCapabilities {
+            process_indeterminate: false,
             experimental_api: false,
             ..Default::default()
         }),

@@ -1,0 +1,30 @@
+{
+  "schema": "hcsn.coupled.singlethread-static-environment.v1",
+  "observed_at_utc": "2026-12-19T06:47:06.784643+00:00",
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "machine": "x86_64",
+  "python_executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "openblas_libraries": [
+    {
+      "name": "libopenblasp-r0.3.32.so",
+      "sha256": "be2e7d119279836105e0361be92c78dbcd8a6e7357e74339bdbb32a5195ee35e",
+      "getter": "openblas_get_num_threads",
+      "num_threads": 1
+    }
+  ],
+  "process_threads_after_full_import": 1,
+  "scope": "Full frozen numerical imports; native read-only get_num_threads observations.",
+  "native_thread_admission_passed": true,
+  "staging_filesystem_free_bytes": 40613449728,
+  "scientific_grid_executions": 0
+}

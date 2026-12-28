@@ -1,0 +1,97 @@
+{
+  "schema": "pft.science_execution.v1",
+  "start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/direct_boundary_entry_f6cf899b.py"
+      ],
+      "created_unix_ms": 1797995880052,
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1",
+      "env_keys": [
+        "PFT_FROZEN_COMMIT",
+        "PFT_READONLY_DATASET_CACHE",
+        "PFT_READONLY_MODEL_CACHE",
+        "PYTHONHASHSEED"
+      ],
+      "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/venv/bin/python",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2a0e7de74-d253-ee0b",
+      "idempotency_key": "pft-0bf8-direct-boundary-science-v1-32877576",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a0e7de74-d253-ee0b",
+      "request_digest": "d430fb4ed759925e5ef52a4cff0b7613cfcef3ae76ad64da547dd7b9906fde98",
+      "request_fingerprint": 15289997050961826000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a0e7de74-d253-ee0b"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a0e7de74-d253-ee0b"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1797995891110,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a0e7de74-d253-ee0b",
+    "launch_nonce": "2235016bb763d3324b57be056af41a32",
+    "log_bytes": {
+      "stderr": {
+        "seen": 145,
+        "stored": 145
+      },
+      "stdout": {
+        "seen": 154,
+        "stored": 154
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": {
+    "audit_recorded": true,
+    "job_id": "1a2a0e7de74-d253-ee0b",
+    "stderr": {
+      "bytes_hex": "0d4c6f6164696e6720776569676874733a20202030257c202020202020202020207c20302f3736205b30303a30303c3f2c203f69742f735d0d4c6f6164696e6720776569676874733a20313030257ce29688e29688e29688e29688e29688e29688e29688e29688e29688e296887c2037362f3736205b30303a30303c30303a30302c2032343139342e383569742f735d0a",
+      "eof": true,
+      "next_offset": 145,
+      "offset": 0,
+      "size": 145,
+      "text": "\rLoading weights:   0%|          | 0/76 [00:00<?, ?it/s]\rLoading weights: 100%|██████████| 76/76 [00:00<00:00, 24194.85it/s]\n"
+    },
+    "stdout": {
+      "bytes_hex": "7b22636f6d707574655f737563636565646564223a20747275652c202264656c69766572795f636f6d706c657465223a20747275652c2022656e64706f696e745f616e645f70726f74656374696f6e5f70617373223a20747275652c202268656c646f75745f616c6c5f67617465735f70617373223a2066616c73652c202261727469666163745f6279746573223a2031353432303939397d0a",
+      "eof": true,
+      "next_offset": 154,
+      "offset": 0,
+      "size": 154,
+      "text": "{\"compute_succeeded\": true, \"delivery_complete\": true, \"endpoint_and_protection_pass\": true, \"heldout_all_gates_pass\": false, \"artifact_bytes\": 15420999}\n"
+    }
+  }
+}

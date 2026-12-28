@@ -17,8 +17,14 @@ use crate::GenerateAttestationFuture;
 use crate::config::Config;
 use crate::model_provider_policy::ModelProviderPolicyContext;
 use crate::responses_metadata::CodexResponsesMetadata;
+use crate::responses_metadata::CodexResponsesRequestKind;
+use crate::responses_metadata::CompactionTurnMetadata;
 use crate::test_support::TestCodexResponsesRequestKind;
 use crate::test_support::responses_metadata as test_responses_metadata;
+use codex_analytics::CompactionImplementation;
+use codex_analytics::CompactionPhase;
+use codex_analytics::CompactionReason;
+use codex_analytics::CompactionTrigger;
 use codex_api::AgentIdentityTelemetry;
 use codex_api::ApiError;
 use codex_api::ResponseEvent;
@@ -89,6 +95,9 @@ use std::task::Poll;
 use std::time::Duration;
 use tempfile::TempDir;
 use tokio::sync::Notify;
+use tokio_tungstenite::tungstenite::extensions::ExtensionsConfig;
+use tokio_tungstenite::tungstenite::extensions::compression::deflate::DeflateConfig;
+use tokio_tungstenite::tungstenite::protocol::WebSocketConfig;
 use tracing::Event;
 use tracing::Subscriber;
 use tracing::field::Visit;
@@ -102,6 +111,9 @@ use wiremock::MockServer;
 use wiremock::ResponseTemplate;
 use wiremock::matchers::method;
 use wiremock::matchers::path;
+
+#[path = "client_websocket_auth_snapshot_tests.rs"]
+mod websocket_auth_snapshot;
 
 const TEST_CHATGPT_ID_TOKEN: &str = "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiaHR0cHM6Ly9hcGkub3BlbmFpLmNvbS9hdXRoIjp7ImNoYXRncHRfdXNlcl9pZCI6InVzZXItMTIzNDUiLCJ1c2VyX2lkIjoidXNlci0xMjM0NSIsImNoYXRncHRfcGxhbl90eXBlIjoicHJvIiwiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjb3VudC0xMjMifX0.c2ln";
 const TEST_INSTALLATION_ID: &str = "11111111-1111-4111-8111-111111111111";
@@ -135,7 +147,7 @@ fn test_model_client_with_thread_id(
 
 #[test]
 fn chatgpt_codex_wire_strips_local_content_metadata_but_openai_wire_keeps_it() {
-    let client = test_model_client(SessionSource::Exec);
+    let mut client = test_model_client(SessionSource::Exec);
     let chatgpt_provider =
         ModelProviderInfo::create_openai_provider(Some(CHATGPT_CODEX_BASE_URL.to_string()))
             .to_api_provider(Some(AuthMode::Chatgpt))
@@ -153,6 +165,8 @@ fn chatgpt_codex_wire_strips_local_content_metadata_but_openai_wire_keeps_it() {
         }],
         phase: None,
         internal_chat_message_metadata_passthrough: Some(InternalChatMessageMetadataPassthrough {
+            turn_id: Some("metadata-turn".to_string()),
+            create_time: serde_json::Number::from_f64(1.0),
             content_item_kinds: Some(vec![ContentItemKind("user.text".to_string())]),
             ..Default::default()
         }),
@@ -224,6 +238,89 @@ fn chatgpt_codex_wire_strips_local_content_metadata_but_openai_wire_keeps_it() {
             .get("internal_chat_message_metadata_passthrough")
             .is_none()
     );
+
+    // Exercise complete request serialization for both formats and feature states.
+    // No first-party network request is made.
+    let prompt = Prompt {
+        input: vec![item_with_metadata()],
+        base_instructions: codex_protocol::models::BaseInstructions {
+            text: "test instructions".to_string(),
+            ..Default::default()
+        },
+        ..Default::default()
+    };
+    let original_input = serde_json::to_value(&prompt.input).expect("serialize original prompt");
+    let metadata = test_responses_metadata_for_client(
+        &client,
+        Some("metadata-turn"),
+        format!("{}:0", client.state.thread_id),
+        None,
+        TestCodexResponsesRequestKind::Turn,
+    );
+    for content_item_kinds_enabled in [true, false] {
+        Arc::get_mut(&mut client.state)
+            .expect("test owns the model client")
+            .content_item_kinds_enabled = content_item_kinds_enabled;
+        for use_responses_lite in [true, false] {
+            let mut model_info = test_model_info();
+            model_info.use_responses_lite = use_responses_lite;
+            for (provider, keeps_metadata) in [
+                (&chatgpt_provider, false),
+                (&openai_provider, true),
+                (&custom_name_provider, true),
+                (&nonstandard_provider, false),
+            ] {
+                let mut request = client
+                    .build_responses_request(
+                        &prompt,
+                        &model_info,
+                        None,
+                        codex_protocol::config_types::ReasoningSummary::None,
+                        None,
+                        &metadata,
+                        provider,
+                    )
+                    .expect("build actual provider request");
+                client.prepare_response_items_for_request(&mut request.input, provider);
+                let wire = serde_json::to_value(request).expect("serialize actual request");
+                let input = wire["input"].as_array().expect("actual request input");
+                let user_item = input.last().expect("user message remains in request");
+                assert_eq!(
+                    user_item
+                        .get("internal_chat_message_metadata_passthrough")
+                        .is_some(),
+                    keeps_metadata,
+                    "resolved endpoint {}",
+                    provider.base_url
+                );
+                let item_metadata = &user_item["internal_chat_message_metadata_passthrough"];
+                assert_eq!(
+                    item_metadata.get("content_item_kinds").is_some(),
+                    keeps_metadata && content_item_kinds_enabled
+                );
+                if keeps_metadata {
+                    assert_eq!(item_metadata["turn_id"], "metadata-turn");
+                    assert_eq!(item_metadata["create_time"], 1.0);
+                }
+                if use_responses_lite {
+                    assert_eq!(input[0]["type"], "additional_tools");
+                    assert_eq!(input[1]["content"][0]["text"], "test instructions");
+                    let kinds = input[1]
+                        .pointer("/internal_chat_message_metadata_passthrough/content_item_kinds");
+                    if keeps_metadata && content_item_kinds_enabled {
+                        assert_eq!(kinds, Some(&serde_json::json!(["model.base_instructions"])));
+                    } else {
+                        assert!(kinds.is_none());
+                    }
+                }
+                assert_eq!(
+                    serde_json::to_value(&prompt.input).expect("serialize retained prompt"),
+                    original_input,
+                    "provider serialization must not alter local annotations"
+                );
+            }
+        }
+    }
 }
 
 struct TransportSelectionEphemeralContributor {
@@ -272,7 +369,7 @@ fn websocket_transport_gate_uses_exact_active_turn_contributors() {
     );
     let active = transport_selection_registry(Some(true));
     let inactive = transport_selection_registry(Some(false));
-    let empty = transport_selection_registry(None);
+    let empty = transport_selection_registry(/*active*/ None);
 
     assert!(has_active_ephemeral_model_input_contributor(
         &transport_selection_context(
@@ -329,25 +426,121 @@ fn websocket_connection_identity_binds_provider_and_stable_handshake_semantics()
         "thread-a".to_string(),
         "window-a".to_string(),
     );
+    metadata_a.request_kind = Some(CodexResponsesRequestKind::Turn);
     metadata_a.sandbox_mode = Some("workspace-write".to_string());
     metadata_a.turn_started_at_unix_ms = Some(1);
-    let identity_a =
-        WebsocketConnectionIdentity::from_provider(&provider, Some("feature-a"), &metadata_a)
-            .expect("identity a");
+    let identity_a = WebsocketConnectionIdentity::from_provider(
+        &provider,
+        Some("feature-a"),
+        &metadata_a,
+        &http::HeaderMap::new(),
+    )
+    .expect("identity a");
+
+    let mut changed_lineage = metadata_a.clone();
+    changed_lineage.parent_turn_id = Some("parent-next".to_string());
+    changed_lineage.root_turn_id = Some("root-next".to_string());
+    assert_ne!(
+        identity_a,
+        WebsocketConnectionIdentity::from_provider(
+            &provider,
+            Some("feature-a"),
+            &changed_lineage,
+            &http::HeaderMap::new(),
+        )
+        .expect("per-request lineage identity")
+    );
+    assert_ne!(
+        serde_json::to_value(metadata_a.turn_recovery_compatibility_projection()).unwrap(),
+        serde_json::to_value(changed_lineage.turn_recovery_compatibility_projection()).unwrap(),
+    );
+    for field in ["parent_thread", "forked_thread", "agent", "subagent"] {
+        let mut changed = metadata_a.clone();
+        match field {
+            "parent_thread" => changed.parent_thread_id = Some(ThreadId::new()),
+            "forked_thread" => changed.forked_from_thread_id = Some(ThreadId::new()),
+            "agent" => changed.agent_name = Some("/other".to_string()),
+            "subagent" => changed.subagent_kind = Some("thread_spawn".to_string()),
+            _ => unreachable!(),
+        }
+        assert_ne!(
+            identity_a,
+            WebsocketConnectionIdentity::from_provider(
+                &provider,
+                Some("feature-a"),
+                &changed,
+                &http::HeaderMap::new(),
+            )
+            .expect("changed thread or agent identity"),
+            "{field} remains bound to the connection",
+        );
+    }
 
     let mut volatile_metadata = metadata_a.clone();
     volatile_metadata.session_id = "session-after-restart".to_string();
     volatile_metadata.window_id = "window-after-restart".to_string();
     volatile_metadata.turn_started_at_unix_ms = Some(2);
+    volatile_metadata.context_window_id = Some(uuid::Uuid::new_v4());
     assert_eq!(
         identity_a,
         WebsocketConnectionIdentity::from_provider(
             &provider,
             Some("feature-a"),
             &volatile_metadata,
+            &http::HeaderMap::new()
         )
         .expect("volatile identity")
     );
+
+    let mut prewarm_metadata = metadata_a.clone();
+    prewarm_metadata.request_kind = Some(CodexResponsesRequestKind::Prewarm);
+    assert_ne!(
+        identity_a,
+        WebsocketConnectionIdentity::from_provider(
+            &provider,
+            Some("feature-a"),
+            &prewarm_metadata,
+            &http::HeaderMap::new(),
+        )
+        .expect("prewarm identity")
+    );
+    assert_ne!(
+        serde_json::to_value(metadata_a.turn_recovery_compatibility_projection()).unwrap(),
+        serde_json::to_value(prewarm_metadata.turn_recovery_compatibility_projection()).unwrap(),
+        "connection identity retains the full request-specific recovery projection"
+    );
+
+    let prewarm_recovery =
+        serde_json::to_value(prewarm_metadata.turn_recovery_compatibility_projection())
+            .expect("prewarm recovery projection");
+    assert_eq!(prewarm_recovery["request_kind"], "prewarm");
+    assert_ne!(
+        prewarm_recovery,
+        serde_json::to_value(metadata_a.turn_recovery_compatibility_projection())
+            .expect("turn recovery projection")
+    );
+    for request_kind in [
+        CodexResponsesRequestKind::Memory,
+        CodexResponsesRequestKind::Compaction(CompactionTurnMetadata::new(
+            CompactionTrigger::Auto,
+            CompactionReason::ContextLimit,
+            CompactionImplementation::ResponsesCompact,
+            CompactionPhase::PreTurn,
+        )),
+    ] {
+        let mut changed_kind = metadata_a.clone();
+        changed_kind.request_kind = Some(request_kind);
+        assert_ne!(
+            identity_a,
+            WebsocketConnectionIdentity::from_provider(
+                &provider,
+                Some("feature-a"),
+                &changed_kind,
+                &http::HeaderMap::new(),
+            )
+            .expect("different request kind identity")
+        );
+    }
 
     let mut changed_metadata = metadata_a.clone();
     changed_metadata.sandbox_mode = Some("danger-full-access".to_string());
@@ -357,13 +550,64 @@ fn websocket_connection_identity_binds_provider_and_stable_handshake_semantics()
             &provider,
             Some("feature-a"),
             &changed_metadata,
+            &http::HeaderMap::new()
         )
         .expect("changed compatibility identity")
     );
     assert_ne!(
         identity_a,
-        WebsocketConnectionIdentity::from_provider(&provider, Some("feature-b"), &metadata_a,)
-            .expect("changed beta identity")
+        WebsocketConnectionIdentity::from_provider(
+            &provider,
+            Some("feature-b"),
+            &metadata_a,
+            &http::HeaderMap::new()
+        )
+        .expect("changed beta identity")
+    );
+
+    let mut changed_query = provider.clone();
+    changed_query.query_params = Some(HashMap::from([(
+        "api-version".to_string(),
+        "different-version".to_string(),
+    )]));
+    assert_ne!(
+        identity_a,
+        WebsocketConnectionIdentity::from_provider(
+            &changed_query,
+            Some("feature-a"),
+            &metadata_a,
+            &http::HeaderMap::new(),
+        )
+        .expect("changed query identity")
+    );
+    let mut changed_headers = provider.clone();
+    changed_headers.headers.insert(
+        "x-provider-scope",
+        http::HeaderValue::from_static("different"),
+    );
+    assert_ne!(
+        identity_a,
+        WebsocketConnectionIdentity::from_provider(
+            &changed_headers,
+            Some("feature-a"),
+            &metadata_a,
+            &http::HeaderMap::new(),
+        )
+        .expect("changed provider header identity")
+    );
+    let mut changed_extra = metadata_a.clone();
+    changed_extra
+        .extra
+        .insert("codex_security_surface".to_string(), "sdk".to_string());
+    assert_ne!(
+        identity_a,
+        WebsocketConnectionIdentity::from_provider(
+            &provider,
+            Some("feature-a"),
+            &changed_extra,
+            &http::HeaderMap::new(),
+        )
+        .expect("changed extra identity")
     );
 
     let mut changed_provider = provider;
@@ -374,6 +618,7 @@ fn websocket_connection_identity_binds_provider_and_stable_handshake_semantics()
             &changed_provider,
             Some("feature-a"),
             &metadata_a,
+            &http::HeaderMap::new()
         )
         .expect("changed provider identity")
     );
@@ -1012,18 +1257,23 @@ fn ephemeral_provider_errors_remove_untrusted_diagnostics() {
     ];
 
     for error in errors {
-        let redacted = super::redact_ephemeral_provider_error(error, true);
+        let redacted = super::redact_ephemeral_provider_error(error, /*redact*/ true);
         assert!(!redacted.to_string().contains(SENTINEL));
         assert!(!format!("{redacted:?}").contains(SENTINEL));
         assert!(!format!("{redacted:?}").contains("safe-request"));
         assert!(!format!("{redacted:?}").contains("safe-ray"));
-        assert!(!redacted.to_error_event(None).message.contains(SENTINEL));
+        assert!(
+            !redacted
+                .to_error_event(/*message_prefix*/ None)
+                .message
+                .contains(SENTINEL)
+        );
     }
 
     let redacted = super::redact_ephemeral_provider_error(
         codex_protocol::error::CodexErr::Stream(SENTINEL.to_string())
             .with_retry_delay(Duration::from_secs(3)),
-        true,
+        /*redact*/ true,
     );
     assert_eq!(redacted.retry_delay(), Some(Duration::from_secs(3)));
 }
@@ -1456,3 +1706,142 @@ async fn non_chatgpt_codex_endpoints_omit_attestation_generation() {
     );
     assert_eq!(attestation_calls.load(Ordering::Relaxed), 0);
 }
+
+#[tokio::test]
+async fn websocket_connection_reuses_volatile_metadata_but_rebinds_all_extra() {
+    core_test_support::skip_if_no_network!();
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
+        .await
+        .expect("bind websocket server");
+    let base_url = format!("http://{}/v1", listener.local_addr().unwrap());
+    let handshakes = Arc::new(AtomicUsize::new(0));
+    let server_handshakes = handshakes.clone();
+    let server = tokio::spawn(async move {
+        let mut connections = tokio::task::JoinSet::new();
+        loop {
+            let (tcp, _) = listener
+                .accept()
+                .await
+                .expect("accept websocket connection");
+            let handshakes = server_handshakes.clone();
+            connections.spawn(async move {
+                // Match the client's compression offer without bypassing handshake validation.
+                let mut extensions = ExtensionsConfig::default();
+                extensions.permessage_deflate = Some(DeflateConfig::default());
+
+                let mut config = WebSocketConfig::default();
+                config.extensions = extensions;
+                let mut socket = tokio_tungstenite::accept_hdr_async_with_config(
+                    tcp,
+                    move |_request: &tokio_tungstenite::tungstenite::handshake::server::Request,
+                          response: tokio_tungstenite::tungstenite::handshake::server::Response| {
+                        handshakes.fetch_add(1, Ordering::SeqCst);
+                        Ok(response)
+                    },
+                    Some(config),
+                )
+                .await
+                .expect("websocket handshake");
+                while socket.next().await.is_some() {}
+            });
+        }
+    });
+    let mut provider = create_oss_provider_with_base_url(&base_url, WireApi::Responses);
+    provider.supports_websockets = true;
+    provider.websocket_connect_timeout_ms = Some(5_000);
+    let mut client = test_model_client(SessionSource::Exec);
+    Arc::get_mut(&mut client.state)
+        .expect("client state is unique before creating a session")
+        .provider = create_model_provider(provider, /*auth_manager*/ None);
+    let session_telemetry = test_session_telemetry();
+    let mut session = client.new_session();
+    let mut metadata = test_responses_metadata_for_client(
+        &client,
+        Some("turn-a"),
+        "window-a".to_string(),
+        /*parent_thread_id*/ None,
+        TestCodexResponsesRequestKind::Turn,
+    );
+    let configured = BTreeMap::from([
+        ("codex_security_surface".to_string(), "sdk".to_string()),
+        (
+            "future_product_boundary".to_string(),
+            "account-a".to_string(),
+        ),
+    ]);
+    metadata.extra = configured.clone();
+    metadata
+        .extra
+        .insert("fiber_run_id".to_string(), "first".to_string());
+
+    // The current connection contract binds the full recovery projection.
+    // Only the explicitly volatile session/window/time fields permit reuse.
+    for (change, expected_handshakes, expected_reused) in [
+        ("initial", 1, false),
+        ("volatile", 1, true),
+        ("caller-attribution", 2, false),
+        ("configured-key", 3, false),
+        ("unclassified-key", 4, false),
+        ("unchanged", 4, true),
+    ] {
+        match change {
+            "volatile" => {
+                metadata.session_id = "session-after-restart".to_string();
+                metadata.window_id = "window-after-restart".to_string();
+                metadata.turn_started_at_unix_ms = Some(2);
+            }
+            "caller-attribution" => {
+                metadata
+                    .extra
+                    .insert("fiber_run_id".to_string(), "second".to_string());
+            }
+            "configured-key" => {
+                metadata.extra.insert(
+                    "future_product_boundary".to_string(),
+                    "account-b".to_string(),
+                );
+            }
+            "unclassified-key" => {
+                metadata.extra.insert(
+                    "future_unclassified_boundary".to_string(),
+                    "new".to_string(),
+                );
+            }
+            _ => {}
+        }
+        let setup = client.current_client_setup().await.expect("client setup");
+        let auth_context = AuthRequestTelemetryContext::new(
+            setup.auth.as_ref().map(CodexAuth::auth_mode),
+            setup.api_auth.as_ref(),
+            setup.agent_identity_telemetry,
+            PendingUnauthorizedRetry::default(),
+        );
+        session
+            .websocket_connection(super::WebsocketConnectParams {
+                session_telemetry: &session_telemetry,
+                api_provider: setup.api_provider,
+                api_auth: setup.api_auth,
+                responses_metadata: &metadata,
+                auth_context,
+                request_route_telemetry: super::RequestRouteTelemetry::for_endpoint(
+                    super::RESPONSES_ENDPOINT,
+                ),
+            })
+            .await
+            .expect("websocket connection");
+        assert_eq!(
+            handshakes.load(Ordering::SeqCst),
+            expected_handshakes,
+            "{change}"
+        );
+        assert_eq!(
+            session.websocket_session.connection_reused(),
+            expected_reused
+        );
+    }
+    server.abort();
+    assert!(server.await.unwrap_err().is_cancelled());
+}
+
+#[path = "client_websocket_request_metadata_tests.rs"]
+mod websocket_request_metadata;

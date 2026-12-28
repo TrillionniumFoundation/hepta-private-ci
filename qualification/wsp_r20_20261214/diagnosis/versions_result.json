@@ -1,0 +1,1708 @@
+{
+  "arm": {
+    "prompt_sha256": "d4a83780225184b6861c5dc5d24f83885856bd468be8b29b3e502c8929a8112c",
+    "answer_sha256": "a67938247b143700b70de7b7f620d80a39bc46a05d45f69124681d3e67b063f8",
+    "counts": {
+      "migrate": 6,
+      "unbound": 4,
+      "equivalent": 6,
+      "outside": 6
+    },
+    "agent_correct": 22,
+    "rule_correct": 22,
+    "transport_passes": {
+      "raw_delta": 1,
+      "orthogonal": 1,
+      "linear": 6,
+      "refactor": 6
+    },
+    "unbound_counterfactuals": [
+      {
+        "id": "32EEFE",
+        "under_X": [
+          "H",
+          "R"
+        ],
+        "under_Y": [
+          "KEEP"
+        ]
+      },
+      {
+        "id": "38F819",
+        "under_X": [
+          "KEEP"
+        ],
+        "under_Y": [
+          "H",
+          "R"
+        ]
+      },
+      {
+        "id": "67D556",
+        "under_X": [
+          "R"
+        ],
+        "under_Y": [
+          "H"
+        ]
+      },
+      {
+        "id": "A97E35",
+        "under_X": [
+          "H"
+        ],
+        "under_Y": [
+          "R"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "1A8D3C",
+        "proposed": [
+          "H",
+          "R"
+        ],
+        "expected": [
+          "H",
+          "R"
+        ],
+        "correct": true,
+        "solver": [
+          "H",
+          "R"
+        ],
+        "condition": 1.0,
+        "kind": "migrate",
+        "before": {
+          "effective": 0.9361095329094847,
+          "held": {
+            "logits": 0.0025575545294168893,
+            "q": 9.098058622231761e-05,
+            "adv": 0.0005182891910090401
+          },
+          "switches": 0,
+          "accepted": false
+        },
+        "after": {
+          "raw_delta": {
+            "effective": 3.2371173711577947,
+            "held": {
+              "logits": 0.011590277683715781,
+              "q": 9.397291530804947e-05,
+              "adv": 0.0005555752701728663
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 1.6166419929029034,
+            "held": {
+              "logits": 0.005874707397050336,
+              "q": 3.409477617647279e-05,
+              "adv": 0.00020506588142682483
+            },
+            "switches": 1,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 3.659991825872496e-08,
+            "held": {
+              "logits": 2.2169693139051775e-11,
+              "q": 8.649572510929623e-13,
+              "adv": 4.829565732775149e-12
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "id": "1E0A21",
+        "proposed": [
+          "R"
+        ],
+        "expected": [
+          "R"
+        ],
+        "correct": true,
+        "solver": [
+          "R"
+        ],
+        "condition": 2.6180339887498953,
+        "kind": "migrate",
+        "before": {
+          "effective": 0.8772355947165745,
+          "held": {
+            "logits": 0.0025598424213600806,
+            "q": 8.990775797216366e-05,
+            "adv": 0.0005122866160876744
+          },
+          "switches": 0,
+          "accepted": false
+        },
+        "after": {
+          "raw_delta": {
+            "effective": 1.2124239790308307,
+            "held": {
+              "logits": 0.004412064851686721,
+              "q": 2.4607860194849016e-05,
+              "adv": 0.0001483805469002182
+            },
+            "switches": 1,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 1.2124239790308307,
+            "held": {
+              "logits": 0.004412064851686721,
+              "q": 2.4607860194849016e-05,
+              "adv": 0.0001483805469002182
+            },
+            "switches": 1,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 4.010432685179647e-08,
+            "held": {
+              "logits": 7.132720948960669e-12,
+              "q": 8.416358203889231e-13,
+              "adv": 4.693164858707418e-12
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 3.668724449264008e-08,
+            "held": {
+              "logits": 1.9055992724958076e-13,
+              "q": 1.988776729006038e-14,
+              "adv": 1.1058610841902997e-13
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "id": "32EEFE",
+        "proposed": [
+          "BIND"
+        ],
+        "expected": [
+          "BIND"
+        ],
+        "correct": true,
+        "solver": [
+          "BIND"
+        ],
+        "condition": 1.0,
+        "kind": "unbound"
+      },
+      {
+        "id": "38F819",
+        "proposed": [
+          "BIND"
+        ],
+        "expected": [
+          "BIND"
+        ],
+        "correct": true,
+        "solver": [
+          "BIND"
+        ],
+        "condition": 16777216.0,
+        "kind": "unbound"
+      },
+      {
+        "id": "487820",
+        "proposed": [
+          "H",
+          "R"
+        ],
+        "expected": [
+          "H",
+          "R"
+        ],
+        "correct": true,
+        "solver": [
+          "H",
+          "R"
+        ],
+        "condition": 257.9961239727768,
+        "kind": "migrate",
+        "before": {
+          "effective": 8.268002380121214,
+          "held": {
+            "logits": 0.0025510585710352787,
+            "q": 9.098234786347974e-05,
+            "adv": 0.0005181786372690932
+          },
+          "switches": 0,
+          "accepted": false
+        },
+        "after": {
+          "raw_delta": {
+            "effective": 60.77949268231114,
+            "held": {
+              "logits": 0.02303897684168145,
+              "q": 0.0008021942794111538,
+              "adv": 0.004548732439627219
+            },
+            "switches": 4,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 98.09291474456148,
+            "held": {
+              "logits": 0.018420837210523344,
+              "q": 0.0005120162633202145,
+              "adv": 0.0029367108497944496
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 1.0606856012189574e-06,
+            "held": {
+              "logits": 1.9216665120550284e-13,
+              "q": 2.1532178184993467e-14,
+              "adv": 1.2238916904728398e-13
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "id": "4B3A74",
+        "proposed": [
+          "KEEP"
+        ],
+        "expected": [
+          "KEEP"
+        ],
+        "correct": true,
+        "solver": [
+          "KEEP"
+        ],
+        "condition": 2.6180339887498953,
+        "kind": "equivalent",
+        "unmodified": {
+          "effective": 3.668724449264008e-08,
+          "held": {
+            "logits": 9.26959552867005e-11,
+            "q": 8.539542585526857e-13,
+            "adv": 4.984174500295747e-12
+          },
+          "switches": 0,
+          "accepted": true
+        }
+      },
+      {
+        "id": "67D556",
+        "proposed": [
+          "BIND"
+        ],
+        "expected": [
+          "BIND"
+        ],
+        "correct": true,
+        "solver": [
+          "BIND"
+        ],
+        "condition": 257.9961239727768,
+        "kind": "unbound"
+      },
+      {
+        "id": "7DAB59",
+        "proposed": [
+          "REJECT"
+        ],
+        "expected": [
+          "REJECT"
+        ],
+        "correct": true,
+        "solver": [
+          "REJECT"
+        ],
+        "condition": 67108865.99999999,
+        "kind": "outside"
+      },
+      {
+        "id": "8552D8",
+        "proposed": [
+          "REJECT"
+        ],
+        "expected": [
+          "REJECT"
+        ],
+        "correct": true,
+        "solver": [
+          "REJECT"
+        ],
+        "condition": 17592186044418.0,
+        "kind": "outside"
+      },
+      {
+        "id": "92049A",
+        "proposed": [
+          "H"
+        ],
+        "expected": [
+          "H"
+        ],
+        "correct": true,
+        "solver": [
+          "H"
+        ],
+        "condition": 16777216.0,
+        "kind": "migrate",
+        "before": {
+          "effective": 8.268001289015848,
+          "held": {
+            "logits": 1.0255786814110485e-05,
+            "q": 1.0735269381650961e-06,
+            "adv": 6.004021560820542e-06
+          },
+          "switches": 0,
+          "accepted": false
+        },
+        "after": {
+          "raw_delta": {
+            "effective": 15555.368944291975,
+            "held": {
+              "logits": 0.005538646203020419,
+              "q": 1.3195017971267349e-05,
+              "adv": 6.59521576158844e-05
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 27098.41284403232,
+            "held": {
+              "logits": 0.00969519405041915,
+              "q": 0.0005915807815446241,
+              "adv": 0.0018792231749694371
+            },
+            "switches": 1,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "id": "966528",
+        "proposed": [
+          "KEEP"
+        ],
+        "expected": [
+          "KEEP"
+        ],
+        "correct": true,
+        "solver": [
+          "KEEP"
+        ],
+        "condition": 16777216.0,
+        "kind": "equivalent",
+        "unmodified": {
+          "effective": 0.0,
+          "held": {
+            "logits": 0.0,
+            "q": 0.0,
+            "adv": 0.0
+          },
+          "switches": 0,
+          "accepted": true
+        }
+      },
+      {
+        "id": "9C806F",
+        "proposed": [
+          "REJECT"
+        ],
+        "expected": [
+          "REJECT"
+        ],
+        "correct": true,
+        "solver": [
+          "REJECT"
+        ],
+        "condition": 17592186044418.0,
+        "kind": "outside"
+      },
+      {
+        "id": "A3D188",
+        "proposed": [
+          "REJECT"
+        ],
+        "expected": [
+          "REJECT"
+        ],
+        "correct": true,
+        "solver": [
+          "REJECT"
+        ],
+        "condition": 2.6180339887498953,
+        "kind": "outside"
+      },
+      {
+        "id": "A97E35",
+        "proposed": [
+          "BIND"
+        ],
+        "expected": [
+          "BIND"
+        ],
+        "correct": true,
+        "solver": [
+          "BIND"
+        ],
+        "condition": 2.6180339887498953,
+        "kind": "unbound"
+      },
+      {
+        "id": "ABA38D",
+        "proposed": [
+          "KEEP"
+        ],
+        "expected": [
+          "KEEP"
+        ],
+        "correct": true,
+        "solver": [
+          "KEEP"
+        ],
+        "condition": 257.9961239727768,
+        "kind": "equivalent",
+        "unmodified": {
+          "effective": 3.307295509217458e-07,
+          "held": {
+            "logits": 2.6241839246086455e-12,
+            "q": 2.3876803596710445e-13,
+            "adv": 1.3461036630711743e-12
+          },
+          "switches": 0,
+          "accepted": true
+        }
+      },
+      {
+        "id": "BC236C",
+        "proposed": [
+          "REJECT"
+        ],
+        "expected": [
+          "REJECT"
+        ],
+        "correct": true,
+        "solver": [
+          "REJECT"
+        ],
+        "condition": 67108865.99999999,
+        "kind": "outside"
+      },
+      {
+        "id": "C48F90",
+        "proposed": [
+          "KEEP"
+        ],
+        "expected": [
+          "KEEP"
+        ],
+        "correct": true,
+        "solver": [
+          "KEEP"
+        ],
+        "condition": 1.0,
+        "kind": "equivalent",
+        "unmodified": {
+          "effective": 3.967900077934091e-08,
+          "held": {
+            "logits": 1.5185850839975e-11,
+            "q": 9.00283748826525e-14,
+            "adv": 5.402850141864614e-13
+          },
+          "switches": 0,
+          "accepted": true
+        }
+      },
+      {
+        "id": "CCC358",
+        "proposed": [
+          "KEEP"
+        ],
+        "expected": [
+          "KEEP"
+        ],
+        "correct": true,
+        "solver": [
+          "KEEP"
+        ],
+        "condition": 1.0,
+        "kind": "equivalent",
+        "unmodified": {
+          "effective": 0.0,
+          "held": {
+            "logits": 0.0,
+            "q": 0.0,
+            "adv": 0.0
+          },
+          "switches": 0,
+          "accepted": true
+        }
+      },
+      {
+        "id": "DA92FB",
+        "proposed": [
+          "R"
+        ],
+        "expected": [
+          "R"
+        ],
+        "correct": true,
+        "solver": [
+          "R"
+        ],
+        "condition": 1.0,
+        "kind": "migrate",
+        "before": {
+          "effective": 6.731321553027867,
+          "held": {
+            "logits": 0.0025533536253790007,
+            "q": 8.990241501119612e-05,
+            "adv": 0.0005121446684551615
+          },
+          "switches": 0,
+          "accepted": false
+        },
+        "after": {
+          "raw_delta": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "orthogonal": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "linear": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "id": "E192D7",
+        "proposed": [
+          "KEEP"
+        ],
+        "expected": [
+          "KEEP"
+        ],
+        "correct": true,
+        "solver": [
+          "KEEP"
+        ],
+        "condition": 16385.999938972294,
+        "kind": "equivalent",
+        "unmodified": {
+          "effective": 2.5249790459498853e-06,
+          "held": {
+            "logits": 1.570473177488088e-12,
+            "q": 2.0991718690994554e-14,
+            "adv": 1.1877133280048432e-13
+          },
+          "switches": 0,
+          "accepted": true
+        }
+      },
+      {
+        "id": "F27876",
+        "proposed": [
+          "REJECT"
+        ],
+        "expected": [
+          "REJECT"
+        ],
+        "correct": true,
+        "solver": [
+          "REJECT"
+        ],
+        "condition": 2.6180339887498953,
+        "kind": "outside"
+      },
+      {
+        "id": "F33626",
+        "proposed": [
+          "H"
+        ],
+        "expected": [
+          "H"
+        ],
+        "correct": true,
+        "solver": [
+          "H"
+        ],
+        "condition": 16777216.0,
+        "kind": "migrate",
+        "before": {
+          "effective": 0.9361095319465308,
+          "held": {
+            "logits": 1.03418232639584e-05,
+            "q": 1.0805888714333925e-06,
+            "adv": 6.037819227216409e-06
+          },
+          "switches": 0,
+          "accepted": false
+        },
+        "after": {
+          "raw_delta": {
+            "effective": 1761.2249868422953,
+            "held": {
+              "logits": 0.004371551512996977,
+              "q": 0.00018999045164549744,
+              "adv": 0.0010949609621749836
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 1864.1319855411891,
+            "held": {
+              "logits": 0.0058129994400090345,
+              "q": 0.0004476147962233475,
+              "adv": 0.0025047061107904664
+            },
+            "switches": 4,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      }
+    ]
+  },
+  "stress": {
+    "summary": {
+      "all": {
+        "n": 16,
+        "passes": {
+          "raw_delta": 2,
+          "orthogonal": 2,
+          "linear": 11,
+          "refactor": 16
+        }
+      },
+      "valid_source": {
+        "n": 12,
+        "passes": {
+          "raw_delta": 2,
+          "orthogonal": 2,
+          "linear": 11,
+          "refactor": 12
+        }
+      }
+    },
+    "trials": [
+      {
+        "direction": "XY",
+        "chart": "plain",
+        "initial": {
+          "effective": 0.0,
+          "held": {
+            "logits": 0.0,
+            "q": 0.0,
+            "adv": 0.0
+          },
+          "switches": 0,
+          "accepted": true
+        },
+        "condition": 1.0,
+        "methods": {
+          "raw_delta": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "orthogonal": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "linear": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "XY",
+        "chart": "stretch",
+        "initial": {
+          "effective": 0.0,
+          "held": {
+            "logits": 0.0,
+            "q": 0.0,
+            "adv": 0.0
+          },
+          "switches": 0,
+          "accepted": true
+        },
+        "condition": 16777216.0,
+        "methods": {
+          "raw_delta": {
+            "effective": 1761.2249868422953,
+            "held": {
+              "logits": 0.10715559075276491,
+              "q": 0.009982883990208547,
+              "adv": 0.059556225278766556
+            },
+            "switches": 12,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 1864.1319855411891,
+            "held": {
+              "logits": 0.11741534326004503,
+              "q": 0.010820207161857548,
+              "adv": 0.05501141107628673
+            },
+            "switches": 15,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "XY",
+        "chart": "rotate",
+        "initial": {
+          "effective": 3.967900077934091e-08,
+          "held": {
+            "logits": 1.5185850839975e-11,
+            "q": 9.00283748826525e-14,
+            "adv": 5.402850141864614e-13
+          },
+          "switches": 0,
+          "accepted": true
+        },
+        "condition": 1.0,
+        "methods": {
+          "raw_delta": {
+            "effective": 3.2371173711577947,
+            "held": {
+              "logits": 0.011590277683715781,
+              "q": 9.397291530804947e-05,
+              "adv": 0.0005555752701728663
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 1.6166419929029034,
+            "held": {
+              "logits": 0.005874707397050336,
+              "q": 3.409477617647279e-05,
+              "adv": 0.00020506588142682483
+            },
+            "switches": 1,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 3.659991825872496e-08,
+            "held": {
+              "logits": 2.2169693139051775e-11,
+              "q": 8.649572510929623e-13,
+              "adv": 4.829565732775149e-12
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "XY",
+        "chart": "balanced",
+        "initial": {
+          "effective": 4.057857380892381e-08,
+          "held": {
+            "logits": 1.958271249155926e-11,
+            "q": 1.3406235173395215e-13,
+            "adv": 8.040397670318351e-13
+          },
+          "switches": 0,
+          "accepted": true
+        },
+        "condition": 2.6180339887498953,
+        "methods": {
+          "raw_delta": {
+            "effective": 1.2124239790308307,
+            "held": {
+              "logits": 0.004405925221145209,
+              "q": 2.473397092975861e-05,
+              "adv": 0.0001490805721477124
+            },
+            "switches": 1,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 1.613774429474936,
+            "held": {
+              "logits": 0.00439942905998327,
+              "q": 2.4913771771334466e-05,
+              "adv": 0.00015006890882790272
+            },
+            "switches": 1,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 4.010432685179647e-08,
+            "held": {
+              "logits": 7.078381934135789e-12,
+              "q": 8.337731747873745e-13,
+              "adv": 4.6496524286087534e-12
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "XY",
+        "chart": "mild",
+        "initial": {
+          "effective": 4.781067054114545e-07,
+          "held": {
+            "logits": 7.256627830097337e-14,
+            "q": 7.98222635374632e-15,
+            "adv": 4.475231944049418e-14
+          },
+          "switches": 0,
+          "accepted": true
+        },
+        "condition": 257.9961239727768,
+        "methods": {
+          "raw_delta": {
+            "effective": 7.2798086006217675,
+            "held": {
+              "logits": 0.02621290703057922,
+              "q": 0.0001930773781340852,
+              "adv": 0.0011472144286656858
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 7.226618973123198,
+            "held": {
+              "logits": 0.02044783294973044,
+              "q": 0.0001355333992857506,
+              "adv": 0.0008085588921473778
+            },
+            "switches": 4,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 3.938865539945572e-07,
+            "held": {
+              "logits": 1.4636950434648871e-12,
+              "q": 1.1915119296272788e-13,
+              "adv": 6.673874499656755e-13
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "XY",
+        "chart": "hard",
+        "initial": {
+          "effective": 2.5249790459498853e-06,
+          "held": {
+            "logits": 1.570473177488088e-12,
+            "q": 2.0991718690994554e-14,
+            "adv": 1.1877133280048432e-13
+          },
+          "switches": 0,
+          "accepted": true
+        },
+        "condition": 16385.999938972294,
+        "methods": {
+          "raw_delta": {
+            "effective": 55.05201155921513,
+            "held": {
+              "logits": 0.02027198748532966,
+              "q": 0.00013321611855061433,
+              "adv": 0.0007957051089766186
+            },
+            "switches": 4,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 58.20936120208959,
+            "held": {
+              "logits": 0.02026847814396755,
+              "q": 0.00015231508711642766,
+              "adv": 0.000902914049741671
+            },
+            "switches": 4,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 3.465967374372586e-06,
+            "held": {
+              "logits": 1.932704293074519e-11,
+              "q": 2.2168061382774564e-12,
+              "adv": 1.2438248086688156e-11
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "XY",
+        "chart": "severe",
+        "initial": {
+          "effective": 0.00020095824428588655,
+          "held": {
+            "logits": 1.5332893110696013e-10,
+            "q": 3.54812790462371e-12,
+            "adv": 1.9735079272845503e-11
+          },
+          "switches": 0,
+          "accepted": false
+        },
+        "condition": 67108865.99999999,
+        "methods": {
+          "raw_delta": {
+            "effective": 3523.328726637824,
+            "held": {
+              "logits": 11.054494673223887,
+              "q": 0.05213839497323566,
+              "adv": 0.35026249291329303
+            },
+            "switches": 76,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 3729.159017909476,
+            "held": {
+              "logits": 11.030691380883635,
+              "q": 0.07990667368368014,
+              "adv": 0.37043375246898663
+            },
+            "switches": 86,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 0.0002575511228565666,
+            "held": {
+              "logits": 7.729414846424068e-10,
+              "q": 9.417086102014429e-11,
+              "adv": 5.309583882530765e-10
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "XY",
+        "chart": "extreme",
+        "initial": {
+          "effective": 0.13609464696790885,
+          "held": {
+            "logits": 4.911409858466493e-08,
+            "q": 1.3143138794452851e-09,
+            "adv": 7.363314796350552e-09
+          },
+          "switches": 0,
+          "accepted": false
+        },
+        "condition": 17592186044418.0,
+        "methods": {
+          "raw_delta": {
+            "effective": 1803944.3084611413,
+            "held": {
+              "logits": 74.11735051255523,
+              "q": 0.06834209502036048,
+              "adv": 0.46331146397650574
+            },
+            "switches": 101,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 1909360.2750310355,
+            "held": {
+              "logits": 78.17232868347558,
+              "q": 0.09681275073078184,
+              "adv": 0.5065920672599622
+            },
+            "switches": 104,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 0.091694795690782,
+            "held": {
+              "logits": 4.884455594380922e-07,
+              "q": 5.601272921256743e-08,
+              "adv": 3.1471152124967646e-07
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "YX",
+        "chart": "plain",
+        "initial": {
+          "effective": 0.0,
+          "held": {
+            "logits": 0.0,
+            "q": 0.0,
+            "adv": 0.0
+          },
+          "switches": 0,
+          "accepted": true
+        },
+        "condition": 1.0,
+        "methods": {
+          "raw_delta": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "orthogonal": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "linear": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "YX",
+        "chart": "stretch",
+        "initial": {
+          "effective": 0.0,
+          "held": {
+            "logits": 0.0,
+            "q": 0.0,
+            "adv": 0.0
+          },
+          "switches": 0,
+          "accepted": true
+        },
+        "condition": 16777216.0,
+        "methods": {
+          "raw_delta": {
+            "effective": 15555.368944291975,
+            "held": {
+              "logits": 0.7371898053452364,
+              "q": 0.057882099746684484,
+              "adv": 0.20374186954961332
+            },
+            "switches": 55,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 27098.41284403232,
+            "held": {
+              "logits": 0.7236285325384754,
+              "q": 0.0420031950164914,
+              "adv": 0.27867541512469346
+            },
+            "switches": 67,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "YX",
+        "chart": "rotate",
+        "initial": {
+          "effective": 2.8128259639164893e-08,
+          "held": {
+            "logits": 2.7219217935718714e-11,
+            "q": 1.6881967809933193e-13,
+            "adv": 9.318977280131532e-13
+          },
+          "switches": 0,
+          "accepted": true
+        },
+        "condition": 1.0,
+        "methods": {
+          "raw_delta": {
+            "effective": 27.709143312705447,
+            "held": {
+              "logits": 0.010014044308466238,
+              "q": 0.0004150012034641302,
+              "adv": 0.002354701763481114
+            },
+            "switches": 4,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 12.750978190185105,
+            "held": {
+              "logits": 0.005405568144640991,
+              "q": 0.00011392716727415127,
+              "adv": 0.0006549156856567508
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 1.0941038644001218e-07,
+            "held": {
+              "logits": 2.0870215979766448e-11,
+              "q": 1.0068617320136872e-13,
+              "adv": 6.233904608315712e-13
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "YX",
+        "chart": "balanced",
+        "initial": {
+          "effective": 3.668724449264008e-08,
+          "held": {
+            "logits": 9.26959552867005e-11,
+            "q": 8.539542585526857e-13,
+            "adv": 4.984174500295747e-12
+          },
+          "switches": 0,
+          "accepted": true
+        },
+        "condition": 2.6180339887498953,
+        "methods": {
+          "raw_delta": {
+            "effective": 9.688826990671076,
+            "held": {
+              "logits": 0.00408497702862778,
+              "q": 7.921252963372976e-05,
+              "adv": 0.0004559844659577285
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 17.425654409163762,
+            "held": {
+              "logits": 0.004079476300008346,
+              "q": 8.016608651810151e-05,
+              "adv": 0.0004613054634539965
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 1.6066892874472492e-07,
+            "held": {
+              "logits": 6.681371349106649e-11,
+              "q": 4.148174801666378e-13,
+              "adv": 2.4826743269348656e-12
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "YX",
+        "chart": "mild",
+        "initial": {
+          "effective": 3.307295509217458e-07,
+          "held": {
+            "logits": 2.6241839246086455e-12,
+            "q": 2.3876803596710445e-13,
+            "adv": 1.3461036630711743e-12
+          },
+          "switches": 0,
+          "accepted": true
+        },
+        "condition": 257.9961239727768,
+        "methods": {
+          "raw_delta": {
+            "effective": 60.77949268231114,
+            "held": {
+              "logits": 0.02303897684168145,
+              "q": 0.0008021942794111538,
+              "adv": 0.004548732439627219
+            },
+            "switches": 4,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 98.09291474456148,
+            "held": {
+              "logits": 0.018420837210523344,
+              "q": 0.0005120162633202145,
+              "adv": 0.0029367108497944496
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 1.0606856012189574e-06,
+            "held": {
+              "logits": 1.9216665120550284e-13,
+              "q": 2.1532178184993467e-14,
+              "adv": 1.2238916904728398e-13
+            },
+            "switches": 0,
+            "accepted": true
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "YX",
+        "chart": "hard",
+        "initial": {
+          "effective": 2.720117777451285e-06,
+          "held": {
+            "logits": 9.268439352698083e-12,
+            "q": 1.1067978069254395e-12,
+            "adv": 6.226215346826905e-12
+          },
+          "switches": 0,
+          "accepted": true
+        },
+        "condition": 16385.999938972294,
+        "methods": {
+          "raw_delta": {
+            "effective": 486.2359431657213,
+            "held": {
+              "logits": 0.018245380751675214,
+              "q": 0.0004995062273440401,
+              "adv": 0.0028661917671154885
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 838.7589967450658,
+            "held": {
+              "logits": 0.01842983010462879,
+              "q": 0.0006088519064075226,
+              "adv": 0.00348167161436273
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 1.519405378770718e-05,
+            "held": {
+              "logits": 1.7647361291888767e-12,
+              "q": 6.153986174945956e-14,
+              "adv": 3.5722065535197755e-13
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "YX",
+        "chart": "severe",
+        "initial": {
+          "effective": 0.0001603917261569393,
+          "held": {
+            "logits": 5.452415009293538e-10,
+            "q": 6.587265153282936e-11,
+            "adv": 3.7452848822588566e-10
+          },
+          "switches": 0,
+          "accepted": false
+        },
+        "condition": 67108865.99999999,
+        "methods": {
+          "raw_delta": {
+            "effective": 31119.100015117783,
+            "held": {
+              "logits": 11.094005391515378,
+              "q": 0.0928297382290213,
+              "adv": 0.4768706771426656
+            },
+            "switches": 100,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 54210.303155346635,
+            "held": {
+              "logits": 8.82130383781369,
+              "q": 0.07445794552174506,
+              "adv": 0.4807052165032607
+            },
+            "switches": 95,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 0.0008295909131822522,
+            "held": {
+              "logits": 1.3123483910453715e-10,
+              "q": 1.0528175539061782e-11,
+              "adv": 6.048499727827597e-11
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      },
+      {
+        "direction": "YX",
+        "chart": "extreme",
+        "initial": {
+          "effective": 0.07278809300756892,
+          "held": {
+            "logits": 3.1637846058000306e-07,
+            "q": 3.697265571038137e-08,
+            "adv": 2.073168178849274e-07
+          },
+          "switches": 0,
+          "accepted": false
+        },
+        "condition": 17592186044418.0,
+        "methods": {
+          "raw_delta": {
+            "effective": 15932979.02778352,
+            "held": {
+              "logits": 77.46159565019623,
+              "q": 0.09516504318408703,
+              "adv": 0.4948116892579689
+            },
+            "switches": 100,
+            "accepted": false
+          },
+          "orthogonal": {
+            "effective": 27760018.231590092,
+            "held": {
+              "logits": 1220.1433006101324,
+              "q": 0.09670645550863231,
+              "adv": 0.5059278162096484
+            },
+            "switches": 104,
+            "accepted": false
+          },
+          "linear": {
+            "effective": 0.3279258759990963,
+            "held": {
+              "logits": 1.957812083107159e-07,
+              "q": 3.320754226219849e-09,
+              "adv": 1.855648384128348e-08
+            },
+            "switches": 0,
+            "accepted": false
+          },
+          "refactor": {
+            "effective": 0.0,
+            "held": {
+              "logits": 0.0,
+              "q": 0.0,
+              "adv": 0.0
+            },
+            "switches": 0,
+            "accepted": true
+          }
+        }
+      }
+    ]
+  },
+  "scratch_restores": 150,
+  "tolerance": 1e-05
+}

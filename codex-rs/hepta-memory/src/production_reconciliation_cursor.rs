@@ -26,7 +26,7 @@ struct Scope {
 }
 
 #[derive(Default)]
-pub(super) struct ReconciliationCursor {
+pub(crate) struct ReconciliationCursor {
     scope: Mutex<Arc<Option<Scope>>>,
 }
 
@@ -104,7 +104,7 @@ impl ReconciliationCursor {
                 )
                 .bind(writer.lease_id())
                 .bind(destination)
-                .fetch_optional(&writer.store.pool)
+                .fetch_optional(writer.store.observation_pool())
                 .await
                 .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
                 let Some(upper) = upper else {
@@ -129,7 +129,7 @@ impl ReconciliationCursor {
                    AND (o.prepared_at_unix_seconds, o.operation_id) <= (?, ?)
                    AND (
                        SELECT e.event_kind
-                       FROM cognitive_local_events e
+                       FROM cognitive_local_events e INDEXED BY cognitive_local_events_transition_kind
                        WHERE e.lease_id = o.lease_id
                          AND e.occurrence_key = o.operation_id
                        ORDER BY e.event_sequence DESC
@@ -145,7 +145,7 @@ impl ReconciliationCursor {
             .bind(after_id)
             .bind(cycle.upper.0)
             .bind(&cycle.upper.1)
-            .fetch_optional(&writer.store.pool)
+            .fetch_optional(writer.store.observation_pool())
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
             let Some(first) = row else {
@@ -189,6 +189,7 @@ mod tests {
         Ok(Arc::new(DurableWriterLock {
             _file: tempfile::tempfile()?,
             _path: PathBuf::from("cursor-identity-fixture"),
+            hos2_uses: super::super::Hos2OwnerGate::default(),
         }))
     }
 

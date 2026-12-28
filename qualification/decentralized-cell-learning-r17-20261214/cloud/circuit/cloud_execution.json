@@ -1,0 +1,38 @@
+{
+  "child_cpu_seconds": 11.505251000000001,
+  "cpu_count": 4,
+  "manifest_sha256": "843fba0e1855b98302aefac6773a282d548a5dd2511a5843bbd935a41f6b6d3a",
+  "new_training_samples": 0,
+  "observed_execution_file_sha256": "4bce8395b3fff7d77ae70203e388cb9816481204b61918fe3ee5e06183b40062",
+  "passed": true,
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "requested_device": "cpu",
+  "schema": "hepta.r17.cloud-circuit-validation.v1",
+  "self_cpu_seconds": 0.06536677499999999,
+  "stages": [
+    {
+      "artifact": "cloud_verified.json",
+      "byte_identical": true,
+      "exit_code": 0,
+      "expected_sha256": "09b3dcefc1b75398ef1fe33e3205b20690d046b772ba5f01173cf9709b0c079b",
+      "script": "verify.py",
+      "sha256": "09b3dcefc1b75398ef1fe33e3205b20690d046b772ba5f01173cf9709b0c079b",
+      "stderr": "",
+      "stdout": "{\"output\": \"/kaggle/working/cloud_verified.json\", \"checks_passed\": true}\n",
+      "wall_seconds": 10.196166507000044
+    },
+    {
+      "artifact": "cloud_audited.json",
+      "byte_identical": true,
+      "exit_code": 0,
+      "expected_sha256": "8957bc89bf0c360e77075533e24c5d5491cc0a55ddf0d79d38f5055333c3814c",
+      "script": "audit.py",
+      "sha256": "8957bc89bf0c360e77075533e24c5d5491cc0a55ddf0d79d38f5055333c3814c",
+      "stderr": "",
+      "stdout": "{\"passed\": true, \"all_saved_accounts_checked\": 360, \"independently_recomputed_aggregates\": 12, \"input_sha256\": \"ea9b1a0a899c99fe90b2fc356685d443634158889e5d6f8d8882d0a76a721102\", \"protocol_sha256\": \"f3b4ad4c40a78c4187efd90e3705dcd4421404b67a77fb3bd7dc38d197230b30\", \"results_sha256\": \"33bf600932b18c24f3ed826489056263d7699aadee4787d4553fe25a4a2cd8b7\"}\n",
+      "wall_seconds": 1.3532499099999313
+    }
+  ],
+  "wall_seconds": 11.622897547999969
+}

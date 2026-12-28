@@ -1,0 +1,149 @@
+{
+  "all_expected_outcomes": false,
+  "automatic_retry": false,
+  "case_count": 4,
+  "cases": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "print('success-out',flush=True); import sys; print('success-err',file=sys.stderr,flush=True)"
+      ],
+      "automatic_retry": false,
+      "case_id": "success",
+      "control_error": null,
+      "elapsed_seconds": 0.11274296400006278,
+      "expected_returncodes": [
+        0
+      ],
+      "partial_output": false,
+      "passed": true,
+      "returncode": 0,
+      "started_unix_ns": 1797238581646788262,
+      "stderr": {
+        "bytes": 12,
+        "path": "stderr.bin",
+        "sha256": "acdd824394f40df9b5f58b8e617c95883e2391bd39b2c3a6d49faebacf086d72"
+      },
+      "stdout": {
+        "bytes": 12,
+        "path": "stdout.bin",
+        "sha256": "fd870ba2ff68d68efc2dd47cd2fb5c42a3f8e658b90007929bd02524b154ccd5"
+      },
+      "terminal_observed": true,
+      "termination": null,
+      "timed_out": false,
+      "timeout_seconds": 10.0,
+      "validation": null
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "import os,sys; print('abort-before',file=sys.stderr,flush=True); os.abort()"
+      ],
+      "automatic_retry": false,
+      "case_id": "expected_abort",
+      "control_error": null,
+      "elapsed_seconds": 0.08951806500044768,
+      "expected_returncodes": [
+        -6
+      ],
+      "partial_output": false,
+      "passed": true,
+      "returncode": -6,
+      "started_unix_ns": 1797238581803842414,
+      "stderr": {
+        "bytes": 13,
+        "path": "stderr.bin",
+        "sha256": "f6c49f84c0f3701de841411ae7e6e66e712280054f6aac6f948cdf73ae8d684d"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "stdout.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "terminal_observed": true,
+      "termination": null,
+      "timed_out": false,
+      "timeout_seconds": 10.0,
+      "validation": null
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "import sys,time; print('timeout-out',flush=True); print('timeout-err',file=sys.stderr,flush=True); time.sleep(5)"
+      ],
+      "automatic_retry": false,
+      "case_id": "timeout",
+      "control_error": null,
+      "elapsed_seconds": 0.5554597330010438,
+      "expected_returncodes": [
+        0
+      ],
+      "partial_output": true,
+      "passed": false,
+      "returncode": -9,
+      "started_unix_ns": 1797238581913946829,
+      "stderr": {
+        "bytes": 12,
+        "path": "stderr.bin",
+        "sha256": "62ca9afb9c8e3d4cb49543d6ebbd33a2fcca4c6ec9b092f9d2e40d8957ecefdb"
+      },
+      "stdout": {
+        "bytes": 12,
+        "path": "stdout.bin",
+        "sha256": "a3f3ece7acb0a1b48f548eae61b04b0a8fd8eb3956b81f421547b337d45be9c3"
+      },
+      "terminal_observed": true,
+      "termination": {
+        "attempted": true,
+        "terminal_observed": true
+      },
+      "timed_out": true,
+      "timeout_seconds": 0.5,
+      "validation": null
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "import sys; print('exception-out',flush=True); print('exception-before',file=sys.stderr,flush=True); raise RuntimeError('synthetic-exception-marker')"
+      ],
+      "automatic_retry": false,
+      "case_id": "exception_return",
+      "control_error": null,
+      "elapsed_seconds": 0.08575913100139587,
+      "expected_returncodes": [
+        0
+      ],
+      "partial_output": false,
+      "passed": false,
+      "returncode": 1,
+      "started_unix_ns": 1797238582484000681,
+      "stderr": {
+        "bytes": 132,
+        "path": "stderr.bin",
+        "sha256": "33c7058a57ad4efff7664ab3008c5a2df49a33ca6c06cf6edd31faa9233647b3"
+      },
+      "stdout": {
+        "bytes": 14,
+        "path": "stdout.bin",
+        "sha256": "2a7216357a0e9834f9c827f8062369aa57ba2f94e6a16e3a4c91c41a6890142e"
+      },
+      "terminal_observed": true,
+      "termination": null,
+      "timed_out": false,
+      "timeout_seconds": 10.0,
+      "validation": null
+    }
+  ],
+  "journal": {
+    "bytes": 1002,
+    "path": "journal.jsonl",
+    "sha256": "c59d198cc356d29afc67b3d8c4fcd6ac4dec393a16cdc7d9ed738c2deaaa0028"
+  },
+  "schema": "pft-subprocess-collector-v2",
+  "scope": "Four synthetic child cases including expected failures; no HIA execution"
+}

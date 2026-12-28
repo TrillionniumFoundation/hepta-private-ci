@@ -1,0 +1,254 @@
+{
+  "all_84_pairs": true,
+  "all_samples_were_training": true,
+  "analytic_gelu_coordinates": 112,
+  "candidate_created": false,
+  "certified_actual_fp32_stability_count": null,
+  "certified_exact_family_numeric_stability_count": null,
+  "code_sha256": "1aff251677702fe6cfdc44f1fdef8fb31651647d3dd9cb0925ec3780143f674c",
+  "encoder_or_layernorm_replayed": false,
+  "exact_theorem_separate_from_floating_result": true,
+  "feasible_fixed_act": true,
+  "global_remaining_scaled": {
+    "denominator": "625",
+    "numerator": "763639882490552473346300405823305222051877672012720206637301273857986065039772240758964224"
+  },
+  "interpretation": "Nonpositive outer-bound slacks do not establish a feasible shared rank-2 edit or improved behavior.",
+  "label_or_accuracy_or_ndu_evaluated": false,
+  "model_module_called": false,
+  "network_calls": 0,
+  "numerical_outward_rounding": false,
+  "numpy": "2.3.5",
+  "optimization_run": false,
+  "output_only_control_is_same_reference_not_prior_source_H_certificate": true,
+  "parent_exact_squared_norms": {
+    "act_head.2": {
+      "denominator_scaled_2p298": "349006070772024218254546742880774116008335213685889547355442485683384880189187752057634816",
+      "numerator_scaled_2p298": "964957503682670879763914537884049636935872660494627099604782118701399731094803185664"
+    },
+    "scorer.1": {
+      "denominator_scaled_2p298": "195208881223116829900910399878148393201539814768734917636399139422260972324604507722673553408",
+      "numerator_scaled_2p298": "18572385657289162439228291243406785473193839182143649974057414279900992240380140322816"
+    },
+    "scorer.3": {
+      "denominator_scaled_2p298": "88315824281806398250183595798417469642273678514706051331309338692299402363166669269893120",
+      "numerator_scaled_2p298": "1941265341363428016527604827851063305315561664275438386619298630889494842676860682240"
+    }
+  },
+  "pins": {
+    "budget": "dad27765159a3cf52d84ccb9f84bd5058302124bd1dd24bfa891d4db3ca93d55",
+    "parent": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "snapshot": "5488195934446041204128ac980b75dbe1a17e8a3133065b531cfc71674c9331",
+    "source": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+  },
+  "protocol_sha256": "59c9e5295c2f9d22c74cba16ea2b8930445025fac9050d524952be314a944f64",
+  "radii": {
+    "effective_outer_r1": 0.04898190754546884,
+    "global_marginal": 0.04898182230648489,
+    "hidden_layer_only": 0.09789272920807157,
+    "output_layer_only": 0.0020821878778443555,
+    "parent_w1_center_padding": 8.523898395540928e-08,
+    "r1": 0.04898182230648489,
+    "r1_squared_exact": {
+      "denominator": "3094850098213450687247810560000",
+      "numerator": "7425222899254367190399014941"
+    },
+    "r3": 0.0020821878778443555,
+    "r3_squared_exact": {
+      "denominator": "154742504910672534362390528000",
+      "numerator": "670887113992408702584361"
+    }
+  },
+  "reference": {
+    "observed_residual_used_as_uniform_error_bound": false,
+    "other_764_channels": "fixed cached F32 constants",
+    "output_first4_norm": 0.0059902707584451485,
+    "output_parent_actual_capture_hash_match": true,
+    "output_parent_sha256": "e24759b2dfe6a7ebe00455aee6d4a81f533ebf517aa8aec2010ad312c343e929",
+    "parent_first4_analytic_vs_cached_max_abs": 1.8696648176330655e-06,
+    "parent_first4_bit_identity_claimed": false,
+    "parent_first4_merged_words_available": false,
+    "parent_first4_reference": "real algebraic base+Bparent*Aparent evaluated in binary64",
+    "parent_w1_padding_requires": "RN-even finite 2-term FP32 matmul and add, no overflow, gradual underflow, FTZ/DAZ off; numerical evaluation not outward rounded"
+  },
+  "rows": [
+    {
+      "floating_diagnostics": {
+        "hidden_only_reference": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.006898454252489393,
+          "minimum_winner_margin_slack": 0.009911792740173165,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        },
+        "joint_shared": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.04569858915886857,
+          "minimum_winner_margin_slack": 0.009677555421444653,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        },
+        "joint_triangle": {
+          "all_six_winner_slacks_positive_numeric_only": false,
+          "max_pair_halfwidth": 0.062458928555703105,
+          "minimum_winner_margin_slack": -0.016323509260917468,
+          "nonpositive_challenger_slacks": 1,
+          "positive_pair_slacks": 20
+        },
+        "output_only_reference": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.03640226703034921,
+          "minimum_winner_margin_slack": 0.009751061545258831,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        }
+      },
+      "max_retained_cross_term": 0.0023978678760299623,
+      "max_shared_hidden_bound": 1.151609756998693,
+      "max_triangle_hidden_bound": 3.2300655823690216,
+      "minimum_center_margin_for_saved_winner": 0.009966338895674201,
+      "saved_winner_index": 0,
+      "training_snapshot_ordinal": 1
+    },
+    {
+      "floating_diagnostics": {
+        "hidden_only_reference": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.006127908976604998,
+          "minimum_winner_margin_slack": 0.41061113580255615,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        },
+        "joint_shared": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.04241387890650019,
+          "minimum_winner_margin_slack": 0.401074847610542,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        },
+        "joint_triangle": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.06022215067561543,
+          "minimum_winner_margin_slack": 0.3769609026481966,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        },
+        "output_only_reference": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.034155939702191024,
+          "minimum_winner_margin_slack": 0.4030387035626408,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        }
+      },
+      "max_retained_cross_term": 0.002130030227704168,
+      "max_shared_hidden_bound": 1.0229769610940884,
+      "max_triangle_hidden_bound": 3.2304657217086543,
+      "minimum_center_margin_for_saved_winner": 0.41206844012750754,
+      "saved_winner_index": 5,
+      "training_snapshot_ordinal": 2
+    },
+    {
+      "floating_diagnostics": {
+        "hidden_only_reference": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.006949519251580173,
+          "minimum_winner_margin_slack": 0.2728680044176714,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        },
+        "joint_shared": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.04977549122503947,
+          "minimum_winner_margin_slack": 0.26663826992901746,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        },
+        "joint_triangle": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.06648298250763829,
+          "minimum_winner_margin_slack": 0.24172665827657505,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        },
+        "output_only_reference": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.04041035416151215,
+          "minimum_winner_margin_slack": 0.2678184372706154,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        }
+      },
+      "max_retained_cross_term": 0.0024156178119471416,
+      "max_shared_hidden_bound": 1.1601344132538025,
+      "max_triangle_hidden_bound": 3.2321972981992766,
+      "minimum_center_margin_for_saved_winner": 0.27374376262653544,
+      "saved_winner_index": 5,
+      "training_snapshot_ordinal": 3
+    },
+    {
+      "floating_diagnostics": {
+        "hidden_only_reference": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.008137284778937597,
+          "minimum_winner_margin_slack": 0.5832782993604054,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        },
+        "joint_shared": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.05745153147848847,
+          "minimum_winner_margin_slack": 0.5700405992536782,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        },
+        "joint_triangle": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.07255913164852348,
+          "minimum_winner_margin_slack": 0.5465555528455055,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 20
+        },
+        "output_only_reference": {
+          "all_six_winner_slacks_positive_numeric_only": true,
+          "max_pair_halfwidth": 0.04648576758591744,
+          "minimum_winner_margin_slack": 0.5726461655854116,
+          "nonpositive_challenger_slacks": 0,
+          "positive_pair_slacks": 21
+        }
+      },
+      "max_retained_cross_term": 0.0028284791136334404,
+      "max_shared_hidden_bound": 1.3584168574459785,
+      "max_triangle_hidden_bound": 3.232052824974103,
+      "minimum_center_margin_for_saved_winner": 0.585211793046704,
+      "saved_winner_index": 0,
+      "training_snapshot_ordinal": 4
+    }
+  ],
+  "schema": "hepta.wsp.profile-reachability.result.v1",
+  "scope": "Four already-used training snapshots, no labels; floating real-operator outer-bound diagnostic, not a physical FP32 certificate.",
+  "seconds": 0.014394230998732382,
+  "shared_over_triangle_ratio": {
+    "maximum": 0.4205734199177596,
+    "minimum": 0.0027449371467093715
+  },
+  "source_winner_from_saved_cache": true,
+  "totals": {
+    "hidden_only_reference": {
+      "positive_all_winner_slacks": 4,
+      "positive_pair_slacks": 84
+    },
+    "joint_shared": {
+      "positive_all_winner_slacks": 4,
+      "positive_pair_slacks": 84
+    },
+    "joint_triangle": {
+      "positive_all_winner_slacks": 3,
+      "positive_pair_slacks": 82
+    },
+    "output_only_reference": {
+      "positive_all_winner_slacks": 4,
+      "positive_pair_slacks": 84
+    }
+  }
+}

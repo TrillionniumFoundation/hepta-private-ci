@@ -342,11 +342,12 @@ test("driver timeout aborts dispatch and preserves an indeterminate operation", 
   let aborted = false;
   const fakeDriver = driver({
     dispatchImpl: async (_semantics, { signal }) =>
-      new Promise(() => {
+      new Promise((_resolve, reject) => {
         signal.addEventListener(
           "abort",
           () => {
             aborted = true;
+            reject(signal.reason);
           },
           { once: true },
         );

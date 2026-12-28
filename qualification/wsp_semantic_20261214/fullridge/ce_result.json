@@ -1,0 +1,282 @@
+{
+  "schema": "hepta.wsp.actual-row-convex-ce.v1",
+  "complete": true,
+  "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "settlement_sha256": "0f24be9610e2a9d1874c5edccb56dfae4341274d631a7d6566885c47d9773f25",
+  "reader_sha256": "d6bcc8b7b3ac30553b6487899aac2131d03b3a3f9302fc6ac1e024800d35c928",
+  "block_sha256": [
+    "639272ed3933a6ffcb8b470e4c2de2796622385398969fc56fead73fbfdad834",
+    "822ad9c165b0906ba2d8d35c404932c4b47afac7e18a10b7d3dbcb9923c3577f",
+    "8f556b08edb3046c13ca10ea48a37c3369cd238bfa819b15e0ca81c84c076219",
+    "d49be5f24316bbce248da9a4c340406924f7b14032b80676a13b8e6b2f4a6e58",
+    "3a444b0d087954f4dd348c211c455e51100af63ce3c492eaee42f69a558cfb3c",
+    "3ce06bdc078150c405061e32be00996d5bbb6c7735aeaa59e4228824243e033a",
+    "f9268ab752d851c4a1341d672221c177d1ca35670f1f94005b15a218106967f2",
+    "97a015a00cb76599756ff5ea9c9035a887669883f61cb045e3ccfe0add6d8848",
+    "fa2bfa93f72418dfa2ce014d4bd2aeffa2f56b347812986cc61147c3161b784b",
+    "3f7936f325ae1dccf3b3aac6ab3c8a3bc078879351747936d656c3f5f39695fc",
+    "99ce755b3ddd7bb4e46e6f127835ccf06d7ac9882e6fad99fb4561cbf69fbefc",
+    "68571d394287570f4c89e2de1d322e84a3218d1d319ce7277bc081dcd4d3dd9c",
+    "2f489ddcd5689f42ea9a93c142b0b55f0db1822eb1debab808d7a087e9f229f9",
+    "f2e7da2cfe2192183b3b631b3d81a103a4de82602e63c459ac5c52106673be52",
+    "8e0056e6fd7652b7f4b2d78298807294ccee819e51ab7912ba795ec518a17aea",
+    "2b3c406eb381cd2b93759a8c91de882ec3a7d3245f5e4707c8346b13ba7bfac6",
+    "b23ee73438fcfe44f897e145a40404ec90e576c7cc13edd71737adc933bd899d",
+    "b17af2e4bc2e0f64d09e0f053b4a18631dcc7bea5fad2d3d8e158b17c08892b8",
+    "0771aa3dbaf49739eee7d08a650ed939f9e44417fd48e97fb336ba485d752719",
+    "f6f45bc889ab4743009ee8d913c1d3449daa2775d9eaa17ef0140b489f03680f",
+    "8bae8611044db029c60940a06ffd1624a0e8c9ac4fb4f38550520bb27cb12b8c",
+    "db6c0e97ce0b1ba26c09203ed8c3ed5e8bb3f8b7187b9a760fa11b004cb4f6e5",
+    "14f4db7949efd436c6da33c6bfb964ca8a4848e41f6d727236a3ad54c395b616",
+    "a279bde293094fd64657de68e059bd4899c8e145a1953ddd3de9613cdf3a51f4",
+    "80f8093b6e035d6c8c51abeb9576665f5dc80021bb045bf4866d6f3186451207",
+    "5aae09db1cead77b2f029dcf4d6a28be7739af36ac835dad5b626f7b24943240",
+    "0f1e866d532635b969e3ee79936e319ff71f16510f993f1574ebca46d4bc05df",
+    "f4eadb375886d24a28896ecdfce8120aa7c8e9ace5e55b5293f4819e32e62102",
+    "e1987817da1285a77e142a26a0f1455066d0b97f4ab2f5b1c1d70359975605c1"
+  ],
+  "rank": 669,
+  "design_shape": [
+    1400,
+    768
+  ],
+  "svd_seconds": 0.155620947945863,
+  "finite_difference_error": 4.608915245979395e-13,
+  "optimizer": "monotone accelerated gradient in B-whitened logit coordinates, exact ellipsoid projection",
+  "objective": "B row-mean multiclass cross entropy under the same effective-row L2 radius",
+  "max_steps": 10000,
+  "gap_tolerance": 1e-7,
+  "gap_meaning": "Convex Frank-Wolfe upper bound on continuous CE suboptimality; not a machine-rounding or generalization bound.",
+  "production_eligible": false,
+  "F_is_reused_history": true,
+  "baseline": {
+    "B": {
+      "n": 200,
+      "hits": 8,
+      "nll_row": 2.3362717842547256,
+      "nll_day": 2.331189504850744,
+      "brier": 0.9943173152719323
+    },
+    "C": {
+      "n": 208,
+      "hits": 5,
+      "nll_row": 2.304437206843647,
+      "nll_day": 2.305589863752078,
+      "brier": 0.9816515044398907
+    }
+  },
+  "candidates": [
+    {
+      "id": "r0.129_s11",
+      "radius": 0.129,
+      "steps": 11,
+      "reason": "converged_or_cap",
+      "converged": true,
+      "continuous_CE": 1.9132453554599849,
+      "convex_gap": 5.1044907384278915e-8,
+      "effective_norm": 0.12899871149928197,
+      "changed": 675,
+      "candidate_sha256": "5524921a16dda780880c05fa2707895d201787fccd2dbf964894f99f30463219",
+      "restored_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "optimizer_seconds": 0.011956291040405631,
+      "B": {
+        "n": 200,
+        "hits": 17,
+        "nll_row": 1.9132453788206223,
+        "nll_day": 1.914642324796505,
+        "brier": 0.8503018486815687
+      },
+      "C": {
+        "n": 208,
+        "hits": 19,
+        "nll_row": 1.919474257687307,
+        "nll_day": 1.9187190101423794,
+        "brier": 0.8520958469223826
+      },
+      "restarts": 1
+    },
+    {
+      "id": "r0.4128_s18",
+      "radius": 0.4128,
+      "steps": 18,
+      "reason": "converged_or_cap",
+      "converged": true,
+      "continuous_CE": 1.8747519411278761,
+      "convex_gap": 7.524676457620894e-8,
+      "effective_norm": 0.4127958702691709,
+      "changed": 675,
+      "candidate_sha256": "bc29f442c3e93b873f7290fd1bfc272f3a7e3e03376245af48883e5a6f7ff2fc",
+      "restored_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "optimizer_seconds": 0.04654132109135389,
+      "B": {
+        "n": 200,
+        "hits": 34,
+        "nll_row": 1.8747519268904096,
+        "nll_day": 1.8768108623169069,
+        "brier": 0.8405518633592535
+      },
+      "C": {
+        "n": 208,
+        "hits": 42,
+        "nll_row": 1.8769629692691898,
+        "nll_day": 1.8749437639154145,
+        "brier": 0.8407994280883876
+      },
+      "restarts": 2
+    },
+    {
+      "id": "r2_s25",
+      "radius": 2,
+      "steps": 25,
+      "reason": "converged_or_cap",
+      "converged": true,
+      "continuous_CE": 1.802158490719965,
+      "convex_gap": 7.626491815848624e-8,
+      "effective_norm": 1.9999800144534576,
+      "changed": 675,
+      "candidate_sha256": "adf20c65d669371cf9e615983df67d51b0ec332d0edaca5d8d38fb203ba9bc68",
+      "restored_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "optimizer_seconds": 0.01877502491697669,
+      "B": {
+        "n": 200,
+        "hits": 58,
+        "nll_row": 1.802157322429116,
+        "nll_day": 1.8044684078008386,
+        "brier": 0.8212902921540549
+      },
+      "C": {
+        "n": 208,
+        "hits": 65,
+        "nll_row": 1.7898669205525677,
+        "nll_day": 1.7828484499402726,
+        "brier": 0.817564128502739
+      },
+      "restarts": 1
+    },
+    {
+      "id": "r8_s27",
+      "radius": 8,
+      "steps": 27,
+      "reason": "converged_or_cap",
+      "converged": true,
+      "continuous_CE": 1.7571725755554473,
+      "convex_gap": 7.140102608466092e-8,
+      "effective_norm": 7.999920015681212,
+      "changed": 675,
+      "candidate_sha256": "12ea93b5b72289ae8a5e4f725ded1f5f36778769a635a62a9eaea862217c9721",
+      "restored_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "optimizer_seconds": 0.01796585088595748,
+      "B": {
+        "n": 200,
+        "hits": 58,
+        "nll_row": 1.7571720700296933,
+        "nll_day": 1.757289070650511,
+        "brier": 0.8083834643642435
+      },
+      "C": {
+        "n": 208,
+        "hits": 69,
+        "nll_row": 1.7516525506574694,
+        "nll_day": 1.7411823618620352,
+        "brier": 0.8056013881043214
+      },
+      "restarts": 2
+    },
+    {
+      "id": "r32_s36",
+      "radius": 32,
+      "steps": 36,
+      "reason": "converged_or_cap",
+      "converged": true,
+      "continuous_CE": 1.6743623341564842,
+      "convex_gap": 4.247183518768516e-8,
+      "effective_norm": 31.99967995579631,
+      "changed": 675,
+      "candidate_sha256": "baadb734cb95519533f6d9ae661f0321faaeb7f9869f35aec19c99b7a2f0e633",
+      "restored_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "optimizer_seconds": 0.023598260944709182,
+      "B": {
+        "n": 200,
+        "hits": 77,
+        "nll_row": 1.674360844427514,
+        "nll_day": 1.6736022469674403,
+        "brier": 0.7797857119277574
+      },
+      "C": {
+        "n": 208,
+        "hits": 81,
+        "nll_row": 1.677860235612115,
+        "nll_day": 1.6659855434872515,
+        "brier": 0.7798946031423346
+      },
+      "restarts": 2
+    },
+    {
+      "id": "r128_s67",
+      "radius": 128,
+      "steps": 67,
+      "reason": "converged_or_cap",
+      "converged": true,
+      "continuous_CE": 1.5025982416895325,
+      "convex_gap": 2.2504636987275006e-8,
+      "effective_norm": 127.99871998978354,
+      "changed": 676,
+      "candidate_sha256": "37e42e43330040a590598fff9ce530e1404496fdce584e559561b9ee7a8ce273",
+      "restored_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "optimizer_seconds": 0.0607591790612787,
+      "B": {
+        "n": 200,
+        "hits": 85,
+        "nll_row": 1.5025998084027583,
+        "nll_day": 1.5014635655466666,
+        "brier": 0.730230436574329
+      },
+      "C": {
+        "n": 208,
+        "hits": 85,
+        "nll_row": 1.538940997383438,
+        "nll_day": 1.5236768604268882,
+        "brier": 0.7437033115281805
+      },
+      "restarts": 2
+    }
+  ],
+  "C_selected": "r128_s67",
+  "selection_frozen_before_F": true,
+  "selection": "C day-mean NLL, original included, then lower radius and fewer steps",
+  "final_ids": {
+    "2": "r2_s25",
+    "8": "r8_s27",
+    "32": "r32_s36",
+    "128": "r128_s67",
+    "0.129": "r0.129_s11",
+    "0.4128": "r0.4128_s18"
+  },
+  "test": {
+    "original": {
+      "n": 426,
+      "hits": 17,
+      "nll_row": 2.2894400072037073,
+      "nll_day": 2.284818054304873,
+      "brier": 0.9783610553145828
+    },
+    "r128_s67": {
+      "n": 426,
+      "hits": 207,
+      "nll_row": 1.4535161834430432,
+      "nll_day": 1.5151471928195992,
+      "brier": 0.7016708576676125
+    },
+    "r2_s25": {
+      "n": 426,
+      "hits": 151,
+      "nll_row": 1.7979167738328232,
+      "nll_day": 1.825246883007011,
+      "brier": 0.8136293704787526
+    }
+  },
+  "seconds": 3.756366942077875,
+  "source_unchanged": true,
+  "limitations": "Same frozen 768-dimensional representation and only final-row edits. Shared SVD is disclosed. Original 4096-step least-squares gradient comparison remains separate."
+}

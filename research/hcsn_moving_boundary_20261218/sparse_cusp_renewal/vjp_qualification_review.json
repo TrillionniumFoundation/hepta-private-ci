@@ -1,0 +1,503 @@
+{
+  "schema": "hepta.hcsn.sparse-cusp-vjp-result-review.v1",
+  "review_method": "Standard-library JSON aggregation and actual byte-hash checks only; no scientific rerun.",
+  "source_commit": "1130d276cc1ef48f0f2415dda4fb3464b9fd43cc",
+  "passed": true,
+  "source_unchanged": true,
+  "all_current_source_hashes_match": true,
+  "bound_sources": 17,
+  "stages": 65,
+  "stage_counts": {
+    "output_reserved": 1,
+    "base_point": 3,
+    "finite_difference": 54,
+    "case_complete": 3,
+    "mixed_direction": 2,
+    "contracts_complete": 1,
+    "one_step_complete": 1
+  },
+  "fd_coordinate_comparisons": 108,
+  "cases": [
+    {
+      "name": "hump_with_reset",
+      "passed": true,
+      "values": [
+        0.4953477131508306,
+        0.6853839508394015
+      ],
+      "old_forward_maximum_error": 4.440892098500626e-16,
+      "old_gradient_maximum_error": 1.887379141862766e-15,
+      "torch_maximum_error": 0,
+      "invariant_value_errors": [
+        2.220446049250313e-16,
+        3.3306690738754696e-16
+      ],
+      "gradient_identities": [
+        [
+          2.220446049250313e-16,
+          0
+        ],
+        [
+          2.220446049250313e-16,
+          0
+        ]
+      ],
+      "special": {
+        "mode": "signed_beta",
+        "beta": [
+          0,
+          0,
+          -1.1968268412042977,
+          0,
+          -0.5319230405352441,
+          0,
+          1.4627883614719197,
+          0,
+          0
+        ],
+        "active_macro_indices": [
+          2,
+          4
+        ],
+        "late_macro_indices": [
+          6
+        ],
+        "count_beta_direct": [
+          0,
+          0,
+          0.00835943994668249,
+          0,
+          0.004853312373341844,
+          0,
+          0.0031334056824910733,
+          0,
+          0
+        ],
+        "count_beta_recursive": [
+          0,
+          0,
+          0.0030780517325319375,
+          0,
+          0.001392852513666843,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count_amplitude_adjoint": [
+          0.0022226093944915275,
+          0.0016977300168723479
+        ],
+        "count_theta_beta_chain": [
+          0.30419326750521436,
+          -0.4422625840913219,
+          0.05528189956005376,
+          -0.0005491168669993357,
+          0.0833365338930531
+        ],
+        "count_sigma_beta_chain": 0.04142555563999622,
+        "rho_shape": [
+          2,
+          9,
+          128
+        ],
+        "rho_maximum": 4.109498739950238,
+        "late_recursive_exactly_zero": true,
+        "late_direct_nonzero": true,
+        "passed": true
+      },
+      "release_index_check": {
+        "applicable": true,
+        "indices": [
+          3,
+          4
+        ],
+        "reset_gradients": [
+          0,
+          -1.9349537876151686
+        ],
+        "passed": true
+      },
+      "fixed_zero_check": true,
+      "saved_density_bytes": 27648,
+      "old_saved_mass_bytes": 35840,
+      "new_array_estimate_bytes": 2225472,
+      "old_array_estimate_bytes": 2215520,
+      "kernel_reverse_steps": [
+        6,
+        6
+      ],
+      "maximum_fd_error": 3.8118752598848005e-10,
+      "count_reset_and_sigma_gradient": [
+        -0.5089657284396196,
+        2.151095674329893
+      ]
+    },
+    {
+      "name": "flat_with_reset",
+      "passed": true,
+      "values": [
+        0.5391979826304673,
+        0.6486444815551684
+      ],
+      "old_forward_maximum_error": 1.1102230246251565e-16,
+      "old_gradient_maximum_error": 1.3322676295501878e-15,
+      "torch_maximum_error": 0,
+      "invariant_value_errors": [
+        0,
+        0
+      ],
+      "gradient_identities": [
+        [
+          0,
+          0
+        ],
+        [
+          -2.220446049250313e-16,
+          4.440892098500626e-16
+        ]
+      ],
+      "special": {
+        "mode": "zero_beta_active",
+        "beta": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "active_macro_indices": [
+          2,
+          4
+        ],
+        "late_macro_indices": [
+          6
+        ],
+        "count_beta_direct": [
+          0,
+          0,
+          0.006307407688074042,
+          0,
+          0.004995319521818494,
+          0,
+          0.004200705690499698,
+          0,
+          0
+        ],
+        "count_beta_recursive": [
+          0,
+          0,
+          0.0026313414055156364,
+          0,
+          0.0012597670720984415,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count_amplitude_adjoint": [
+          0.002518202841694448,
+          0.0014918622318863867
+        ],
+        "count_theta_beta_chain": [
+          0.23773632982219373,
+          -0.30911142565201066,
+          0.01673646900165504,
+          -0.057083980336053095,
+          0.11172260716421496
+        ],
+        "count_sigma_beta_chain": 0,
+        "rho_shape": [
+          2,
+          9,
+          128
+        ],
+        "rho_maximum": 4.059133396461925,
+        "late_recursive_exactly_zero": true,
+        "late_direct_nonzero": true,
+        "passed": true
+      },
+      "release_index_check": {
+        "applicable": true,
+        "indices": [
+          3,
+          4
+        ],
+        "reset_gradients": [
+          0,
+          -1.3853996821822951
+        ],
+        "passed": true
+      },
+      "fixed_zero_check": true,
+      "saved_density_bytes": 27648,
+      "old_saved_mass_bytes": 35840,
+      "new_array_estimate_bytes": 2225472,
+      "old_array_estimate_bytes": 2215520,
+      "kernel_reverse_steps": [
+        6,
+        6
+      ],
+      "maximum_fd_error": 3.1323210691880377e-10,
+      "count_reset_and_sigma_gradient": [
+        -0.3607717946233869,
+        2.237406001864925
+      ]
+    },
+    {
+      "name": "flat_no_reset",
+      "passed": true,
+      "values": [
+        0.3053805664312986,
+        0.484424845202188
+      ],
+      "old_forward_maximum_error": 5.551115123125783e-17,
+      "old_gradient_maximum_error": 8.881784197001252e-16,
+      "torch_maximum_error": 0,
+      "invariant_value_errors": [
+        0,
+        0
+      ],
+      "gradient_identities": [
+        [
+          2.220446049250313e-16,
+          0
+        ],
+        [
+          1.1102230246251565e-16,
+          0
+        ]
+      ],
+      "special": {
+        "mode": "zero_beta_count_only",
+        "beta": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "active_macro_indices": [],
+        "late_macro_indices": [
+          2,
+          4,
+          6
+        ],
+        "count_beta_direct": [
+          0,
+          0,
+          0.006307407688074042,
+          0,
+          0.003425963511981119,
+          0,
+          0.0020666216512039166,
+          0,
+          0
+        ],
+        "count_beta_recursive": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count_amplitude_adjoint": [],
+        "count_theta_beta_chain": [
+          0.16775277376678582,
+          -0.24438810113078174,
+          0.040482064578423654,
+          -0.0188109208316454,
+          0.05496418361721765
+        ],
+        "count_sigma_beta_chain": 0,
+        "rho_shape": [
+          0,
+          9,
+          128
+        ],
+        "rho_maximum": 0,
+        "late_recursive_exactly_zero": true,
+        "late_direct_nonzero": true,
+        "passed": true
+      },
+      "release_index_check": {
+        "applicable": false,
+        "passed": true
+      },
+      "fixed_zero_check": true,
+      "saved_density_bytes": 9216,
+      "old_saved_mass_bytes": 35840,
+      "new_array_estimate_bytes": 2141504,
+      "old_array_estimate_bytes": 2215520,
+      "kernel_reverse_steps": [
+        6,
+        6
+      ],
+      "maximum_fd_error": 3.0174174270314325e-10,
+      "count_reset_and_sigma_gradient": [
+        0,
+        1.3199379387576373
+      ]
+    }
+  ],
+  "direction": {
+    "direction": [
+      -0.4794211304750131,
+      -0.3510047562406346,
+      -0.22258838200625608,
+      -0.09417200777187755,
+      0.03424436646250097,
+      0.1626607406968795,
+      0.29107711493125804,
+      0.41949348916563656,
+      0.547909863400015
+    ],
+    "analytic": 1.4437794531286272,
+    "rows": [
+      {
+        "step": 0.000001,
+        "plus": 0.7489412187383689,
+        "minus": 0.7489383311794627,
+        "finite_difference": 1.4437794531030335,
+        "absolute_error": 2.559374934207881e-11,
+        "passed": true
+      },
+      {
+        "step": 5e-7,
+        "plus": 0.7489404968505123,
+        "minus": 0.7489390530710592,
+        "finite_difference": 1.4437794531030335,
+        "absolute_error": 2.559374934207881e-11,
+        "passed": true
+      }
+    ],
+    "linearity_maximum_error": 1.7763568394002505e-15,
+    "passed": true
+  },
+  "contracts": {
+    "checks": [
+      {
+        "name": "upstream_shape",
+        "exception_type": "ValueError",
+        "message": "one finite intensity adjoint per fixed time is required",
+        "passed": true
+      },
+      {
+        "name": "nonfinite_count",
+        "exception_type": "ValueError",
+        "message": "a finite scalar count adjoint is required",
+        "passed": true
+      },
+      {
+        "name": "non_fp64_theta",
+        "exception_type": "ValueError",
+        "message": "a CPU/FP64 theta vector matching fixed macro indices is required",
+        "passed": true
+      },
+      {
+        "name": "trainable_macro_indices",
+        "exception_type": "ValueError",
+        "message": "times and macro indices are fixed configuration",
+        "passed": true
+      },
+      {
+        "name": "budget_below_estimate",
+        "exception_type": "MemoryError",
+        "message": "sparse cusp array estimate 2225472 exceeds budget 2225471",
+        "passed": true
+      },
+      {
+        "name": "input_version",
+        "exception_type": "RuntimeError",
+        "message": "one of the variables needed for gradient computation has been modified by an inplace operation: [torch.DoubleTensor [5]] is at version 1; expected version 0 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True, check_nan=False).",
+        "passed": true
+      },
+      {
+        "name": "second_derivative",
+        "exception_type": "RuntimeError",
+        "message": "element 0 of tensors does not require grad and does not have a grad_fn",
+        "passed": true
+      },
+      {
+        "name": "late_negative_count_weight",
+        "exception_type": "ArithmeticError",
+        "message": "sparse cusp count weights must be strictly positive",
+        "passed": true
+      }
+    ],
+    "late_count_stencil": {
+      "macro_index": 6,
+      "target_beta": -35.42943920229271,
+      "theta": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        -1.2821265108818036
+      ],
+      "implied_count_weight": -0.1,
+      "active_macro_indices": [
+        2,
+        4
+      ],
+      "reachable_convolution_beta": "all zero at this frozen flat stencil"
+    },
+    "passed": true
+  },
+  "one_step": {
+    "target": 0.6617721361492832,
+    "before_count": 0.6853839508394015,
+    "after_count": 0.6853778325504764,
+    "before_loss": 0.0002787588964802433,
+    "after_loss": 0.00027861445129265147,
+    "loss_reset_gradient": -0.012017604463537373,
+    "before_reset": 0.12,
+    "after_reset": 0.12001201760446353,
+    "passed": true
+  },
+  "runtime": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "torch": "2.16.0+cpu",
+    "scipy": "1.17.0",
+    "bytecode_disabled": true,
+    "requested_threads": 1,
+    "actual_torch_threads": 1
+  },
+  "started_utc": "2026-12-18T11:19:51.258592+00:00",
+  "finished_utc": "2026-12-18T11:19:56.474023+00:00",
+  "artifacts": {
+    "sparse_cusp_renewal/results/vjp_v1/summary.json": {
+      "sha256": "d03c7aec72c1c0bfb239aae9210d33854788611e13b3103252d93fe635ab804e",
+      "bytes": 93419
+    },
+    "sparse_cusp_renewal/results/vjp_v1/partial.json": {
+      "sha256": "f10ae898fcd21cd2723945f07baf7c57109fb9edbc8694601db97630092ca2df",
+      "bytes": 91557
+    },
+    "sparse_cusp_renewal/results/vjp_v1_console.log": {
+      "sha256": "06878119d2531473085b5d20d01ab7e88450b4244dda54af042c1b1f961a6e29",
+      "bytes": 2905
+    },
+    "sparse_cusp_renewal/results/vjp_v1_started.json": {
+      "sha256": "7648f9806147e5ee4101004c5fe74b2b7ca4301f77ee4cb7b13fbd4bd68c6011",
+      "bytes": 1092
+    },
+    "sparse_cusp_renewal/results/vjp_v1_execution_receipt.json": {
+      "sha256": "ecc0aecc0a4cfa9b38a3ac0ecfad14101b7a6b8b737a6c75a74ee244f9495b9b",
+      "bytes": 1536
+    }
+  }
+}

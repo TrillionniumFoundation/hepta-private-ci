@@ -36,6 +36,14 @@ use super::fixed;
 use super::round_ratio;
 use crate::push_id;
 
+#[path = "ope_paired_confidence.rs"]
+mod paired;
+
+pub use paired::PairedClusterIpsErrorV1;
+pub use paired::PairedClusterIpsEstimateV1;
+pub use paired::PairedClusterIpsPlanV1;
+pub use paired::estimate_paired_cluster_ips_v1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ClusterAssignment {
     pub decision_id: StableId,
@@ -68,7 +76,7 @@ pub struct ClusterOpeEstimate {
     pub weight_mean: OpeInterval,
     pub evidence_digest: Digest32,
     pub authority: AuthorityPosture,
-    receipt_seal: Digest32,
+    pub(crate) receipt_seal: Digest32,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -147,7 +155,7 @@ pub fn estimate_cluster_intervals(
                 return Err(ClusterConfidenceError::WeightEnvelope);
             }
         }
-        let (weight, _, _, _) = estimate_row(ope_plan, row)?;
+        let weight = estimate_row(ope_plan, row)?.weight;
         weight_sum = weight_sum
             .checked_add(weight)
             .ok_or(ClusterConfidenceError::Arithmetic)?;
@@ -319,3 +327,12 @@ fn interval(center: FixedQ32, radius: i128) -> Result<OpeInterval, ClusterConfid
 #[cfg(test)]
 #[path = "ope_confidence_tests.rs"]
 mod tests;
+
+#[path = "ope_confidence_strict_support.rs"]
+mod strict_support;
+pub use strict_support::estimate_cluster_intervals_strict_support_v3;
+
+#[path = "ope_confidence_result_codec.rs"]
+mod result_codec;
+pub(crate) use result_codec::read_cluster_estimate;
+pub(crate) use result_codec::write_cluster_estimate;

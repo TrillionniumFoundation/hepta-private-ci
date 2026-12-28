@@ -1,0 +1,103 @@
+{
+  "schema": "pft_dense_actual_original_process_receipt_v1",
+  "evidence_kind": "recovery_of_preexisting_execution",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "frozen_code_commit": "5a2bee2f68a8856541198d034a680ea313cf9aad",
+  "family_relative_root": "research/pft_boundary_solver_20261214/continuation_20261221/dual_risk/local_parameter_field_v1",
+  "original_job_id": "1a29a123444-d253-55b9",
+  "original_request_sha256": "1cefe9dd3220af764f2ceed881235bfffbc33023a478c837803744819bf1dec5",
+  "original_request_bytes": 1856,
+  "runtime_request_digest": "3e51c6ac4ec0f25b308dd8cfd82efb3a0a477fb300375a58b08ec9b18b2d0192",
+  "runtime_execution_mode": "operator",
+  "runtime_platform": "linux",
+  "frozen_manifest_sha256": "2e871024b4d64e62014826e27a2dd9b3f2d08c5ffb255006d5395d32a47f6eb7",
+  "runner_sha256": "a09d881673e318227441379f990375317d7398f3bf7035b5a80274d43d8e9c73",
+  "normalized_command": {
+    "interpreter": "existing_pythia_environment_python",
+    "argv": [
+      "-B",
+      "theory/dense_actual_v1/run.py",
+      "--manifest-sha256",
+      "2e871024b4d64e62014826e27a2dd9b3f2d08c5ffb255006d5395d32a47f6eb7",
+      "--candidate-dir",
+      "theory/real_dense_v1/run_v1",
+      "--model-path",
+      "private_existing_pythia_14m_snapshot",
+      "--corpus",
+      "rog_actual_v1/run_v1/corpus.private.txt",
+      "--output",
+      "theory/dense_actual_v1/run_v1",
+      "--max-seconds",
+      "540"
+    ],
+    "cwd": "theory/dense_actual_v1"
+  },
+  "requested_outer_resource_limits": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 600
+  },
+  "thread_environment": {
+    "MKL_NUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "authority_note": "Resource values are recovered from the original durable process request. They are not a new kernel-level measurement; the runner explicitly did not itself evaluate provider postconditions.",
+  "authoritative_terminal_state": {
+    "at_unix_ms": 1797881227020,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a29a123444-d253-55b9",
+    "launch_nonce": "edfdb6c70bbc4c63fd75206666084606",
+    "log_bytes": {
+      "stderr": {
+        "seen": 50,
+        "stored": 50
+      },
+      "stdout": {
+        "seen": 138,
+        "stored": 138
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "original_stdout": "{\"completed\": true, \"all_scientific_checks\": true, \"manifest_sha256\": \"2e871024b4d64e62014826e27a2dd9b3f2d08c5ffb255006d5395d32a47f6eb7\"}\n",
+  "original_stderr": "`torch_dtype` is deprecated! Use `dtype` instead!\n",
+  "original_stdout_bytes": 138,
+  "original_stderr_bytes": 50,
+  "original_results_sha256": "008b1ff2a22e5e0258771057c9e234bbe4f6bd2fffbf59766a95a47180732835",
+  "original_results_bytes": 135785,
+  "recovery_did_not_execute_model": true,
+  "recovery_did_not_execute_optimizer": true,
+  "recovery_did_not_draw_new_samples": true,
+  "private_fields_removed": [
+    "absolute_home_paths",
+    "absolute_model_and_corpus_paths",
+    "job_directory",
+    "default_working_directory"
+  ],
+  "original_private_request_retained_outside_repository": true,
+  "attribution": "This receipt was assembled during the 0bf8 audit from already completed host records, not produced during the original experiment."
+}

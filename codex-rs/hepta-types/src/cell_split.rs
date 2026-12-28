@@ -138,6 +138,11 @@ impl CellStateTransformV1 {
     fn validate(&self, label: &'static str) -> Result<(), CellSplitContractErrorV1> {
         require_digest(self.source_schema_digest, label)?;
         require_digest(self.target_schema_digest, label)?;
+        if self.kind == CellStateTransformKindV1::Copy
+            && self.source_schema_digest != self.target_schema_digest
+        {
+            return Err(CellSplitContractErrorV1::StateSchemaMismatch(label));
+        }
         match self.kind {
             CellStateTransformKindV1::Partition | CellStateTransformKindV1::Custom => {
                 require_digest(self.mapping_digest, label)?;
@@ -326,6 +331,7 @@ pub enum CellSplitContractErrorV1 {
     EvaluatorEqualsProposer,
     EvaluatorBindingMismatch,
     UnexpectedTransformDigest(&'static str),
+    StateSchemaMismatch(&'static str),
     InvalidRoutePartition,
     InheritanceModeMismatch(&'static str),
     InvalidRetirementPlan,

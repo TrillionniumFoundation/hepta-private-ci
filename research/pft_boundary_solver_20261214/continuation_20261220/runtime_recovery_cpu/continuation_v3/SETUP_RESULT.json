@@ -1,0 +1,456 @@
+{
+  "schema": "pft.cpu-environment-continuation.v3",
+  "complete": true,
+  "original_result_sha256": "3b3647dc185a4d3c72930cdddc8e744e6dfde5ea561d39d63ca29d56b9d9f9eb",
+  "original_setup_job": "1a2967504ee-d253-1cd1",
+  "reason": "Original Torch install exceeded 360 seconds; subsequent single-stream continuation was cancelled after official-range probes showed 67\u2013134 KiB/s. Preserve both attempts. Fetch eight disjoint ranges from official CDN, validate each Content-Range and complete official index SHA256, then install pinned local wheel. Scientific protocol unchanged.",
+  "started_utc": "2026-12-21T02:51:39.716528+00:00",
+  "stages": [
+    {
+      "name": "verify_existing_versions",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+        "-c",
+        "import importlib.metadata as m,json;v={n:m.version(n) for n in ['numpy','scipy','transformers','threadpoolctl']};e={'numpy': '2.3.5', 'scipy': '1.17.0', 'transformers': '4.57.3', 'threadpoolctl': '3.6.0'};assert v==e,(v,e);print(json.dumps(v))"
+      ],
+      "timeout_seconds": 30,
+      "complete": true,
+      "exit_code": 0,
+      "wall_seconds": 0.06538144312798977
+    },
+    {
+      "name": "install_torch_cpu",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--no-input",
+        "--no-cache-dir",
+        "--disable-pip-version-check",
+        "--only-binary=:all:",
+        "--progress-bar",
+        "off",
+        "--timeout",
+        "45",
+        "--retries",
+        "1",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--report",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/continuation_v3/TORCH_INSTALL_REPORT.json",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/continuation_v3/torch-2.10.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "setuptools==78.1.0",
+        "sympy==1.14.0",
+        "networkx==3.7",
+        "jinja2==3.1.6",
+        "mpmath==1.3.0",
+        "MarkupSafe==3.0.3"
+      ],
+      "timeout_seconds": 240,
+      "complete": true,
+      "exit_code": 0,
+      "wall_seconds": 35.72733425209299
+    },
+    {
+      "name": "verify_cpu_imports",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+        "-c",
+        "import sys,json,importlib.metadata as m;import numpy,scipy,torch,transformers,threadpoolctl;torch.set_num_threads(2);torch.set_num_interop_threads(1);v={n:m.version(n) for n in ['numpy','scipy','torch','transformers','threadpoolctl']};e={'numpy': '2.3.5', 'scipy': '1.17.0', 'torch': '2.10.0+cpu', 'transformers': '4.57.3', 'threadpoolctl': '3.6.0'};assert v==e,(v,e);assert torch.version.cuda is None;assert not torch.cuda.is_initialized();print(json.dumps({'python':sys.version,'versions':v,'torch_cuda':torch.version.cuda,'cuda_initialized':torch.cuda.is_initialized(),'torch_threads':torch.get_num_threads(),'interop_threads':torch.get_num_interop_threads(),'model_loads':0}))"
+      ],
+      "timeout_seconds": 60,
+      "complete": true,
+      "exit_code": 0,
+      "wall_seconds": 2.1016316758468747
+    }
+  ],
+  "model_files": {
+    "config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+      "expected_sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+      "canonical_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac/config.json",
+      "reused_existing_exact_bytes": false,
+      "wall_seconds": 2.4411097480915487
+    },
+    "generation_config.json": {
+      "bytes": 111,
+      "sha256": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090",
+      "expected_sha256": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090",
+      "canonical_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac/generation_config.json",
+      "reused_existing_exact_bytes": false,
+      "wall_seconds": 2.094596569892019
+    },
+    "model.safetensors": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "expected_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "canonical_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac/model.safetensors",
+      "reused_existing_exact_bytes": true,
+      "wall_seconds": 0.06656090612523258
+    },
+    "special_tokens_map.json": {
+      "bytes": 441,
+      "sha256": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c",
+      "expected_sha256": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c",
+      "canonical_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac/special_tokens_map.json",
+      "reused_existing_exact_bytes": false,
+      "wall_seconds": 2.085428054910153
+    },
+    "tokenizer.json": {
+      "bytes": 2114042,
+      "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+      "expected_sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+      "canonical_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac/tokenizer.json",
+      "reused_existing_exact_bytes": false,
+      "wall_seconds": 5.314135929103941
+    },
+    "tokenizer_config.json": {
+      "bytes": 4834,
+      "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809",
+      "expected_sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809",
+      "canonical_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac/tokenizer_config.json",
+      "reused_existing_exact_bytes": false,
+      "wall_seconds": 2.1235954200383276
+    }
+  },
+  "model_loads": 0,
+  "model_forwards": 0,
+  "scientific_runs": 0,
+  "GPU_requested": false,
+  "system_modified": false,
+  "other_envs_modified": false,
+  "official_wheel": {
+    "index": "https://download.pytorch.org/whl/cpu/torch/",
+    "index_url": "https://download-r2.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=ee40b8a4b4b2cf0670c6fd4f35a7ef23871af956fecb238fbf5da15a72650b1d",
+    "download_url": "https://download.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "expected_sha256": "ee40b8a4b4b2cf0670c6fd4f35a7ef23871af956fecb238fbf5da15a72650b1d",
+    "bytes": 188943803,
+    "range_count": 8,
+    "index_read_job": "1a29681de0d-d253-1dac",
+    "superseded_cancelled_setup_job": "1a2967f2146-d253-1d6b",
+    "parts": [
+      {
+        "part": 0,
+        "start": 0,
+        "end": 23617975,
+        "bytes": 23617976,
+        "sha256": "9f4bc82c27a3867b8107f94a4a255089cca39520b21dd562547ef9c95853466b",
+        "wall_seconds": 190.7017578810919
+      },
+      {
+        "part": 1,
+        "start": 23617976,
+        "end": 47235951,
+        "bytes": 23617976,
+        "sha256": "891b520316964b76b25382d0b8293f6576f5d126f71459a43430ce9513fb9343",
+        "wall_seconds": 215.04290765314363
+      },
+      {
+        "part": 2,
+        "start": 47235952,
+        "end": 70853927,
+        "bytes": 23617976,
+        "sha256": "17acc6bc3ce53189e773a94afdab886d55426b4c3ec825ec6acf243332544ff3",
+        "wall_seconds": 170.2087695740629
+      },
+      {
+        "part": 3,
+        "start": 70853928,
+        "end": 94471903,
+        "bytes": 23617976,
+        "sha256": "e8ab9ebf6cb9b9bb8075f951dda916bbd6a0e3b00bdeeab118b4c48c33302ffe",
+        "wall_seconds": 210.16950902692042
+      },
+      {
+        "part": 4,
+        "start": 94471904,
+        "end": 118089879,
+        "bytes": 23617976,
+        "sha256": "5c58f2cd56e503cb5e3a155bef2e376995cfd2a9f5781f92145d77d8c8896a4e",
+        "wall_seconds": 185.85038960492238
+      },
+      {
+        "part": 5,
+        "start": 118089880,
+        "end": 141707855,
+        "bytes": 23617976,
+        "sha256": "c0d9b60123373ee1091fa68114b24b8fea184055d23064650dcf8eb4edd75198",
+        "wall_seconds": 210.12102774297819
+      },
+      {
+        "part": 6,
+        "start": 141707856,
+        "end": 165325831,
+        "bytes": 23617976,
+        "sha256": "664aad2d1d5521df5fa8c421d911e9ada79a0463957507b8984d0ecd1e9841ea",
+        "wall_seconds": 217.55132636404596
+      },
+      {
+        "part": 7,
+        "start": 165325832,
+        "end": 188943802,
+        "bytes": 23617971,
+        "sha256": "f6b555eb58c61408a47a9c5997184b274b4d57e934f82af83150c347c970faea",
+        "wall_seconds": 244.33774088695645
+      }
+    ],
+    "verified_sha256": "ee40b8a4b4b2cf0670c6fd4f35a7ef23871af956fecb238fbf5da15a72650b1d",
+    "wall_seconds": 244.5268725149799
+  },
+  "verified_environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "torch": "2.10.0+cpu",
+      "transformers": "4.57.3",
+      "threadpoolctl": "3.6.0"
+    },
+    "torch_cuda": null,
+    "cuda_initialized": false,
+    "torch_threads": 2,
+    "interop_threads": 1,
+    "model_loads": 0
+  },
+  "model_total_bytes": 30264046,
+  "model_relative_directory": "model/pythia-14m",
+  "python_relative_executable": "venv/bin/python",
+  "pypi_package_report": {
+    "sha256": "e4169e7da91f18840ca8459f6dad7c564fe35417eaa58c95fac2c4b0109fea32",
+    "installed_packages": [
+      {
+        "name": "numpy",
+        "version": "2.3.5",
+        "download_url": "https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "archive_hashes": {
+          "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28"
+        }
+      },
+      {
+        "name": "scipy",
+        "version": "1.17.0",
+        "download_url": "https://files.pythonhosted.org/packages/d1/fe/66d73b76d378ba8cc2fe605920c0c75092e3a65ae746e1e767d9d020a75a/scipy-1.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "archive_hashes": {
+          "sha256": "9eeb9b5f5997f75507814ed9d298ab23f62cf79f5a3ef90031b1ee2506abdb5b"
+        }
+      },
+      {
+        "name": "transformers",
+        "version": "4.57.3",
+        "download_url": "https://files.pythonhosted.org/packages/6a/6b/2f416568b3c4c91c96e5a365d164f8a4a4a88030aa8ab4644181fdadce97/transformers-4.57.3-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "c77d353a4851b1880191603d36acb313411d3577f6e2897814f333841f7003f4"
+        }
+      },
+      {
+        "name": "threadpoolctl",
+        "version": "3.6.0",
+        "download_url": "https://files.pythonhosted.org/packages/32/d5/f9a850d79b0851d1d4ef6456097579a9005b31fea68726a4ae5f2d82ddd9/threadpoolctl-3.6.0-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb"
+        }
+      },
+      {
+        "name": "huggingface_hub",
+        "version": "0.36.2",
+        "download_url": "https://files.pythonhosted.org/packages/a8/af/48ac8483240de756d2438c380746e7130d1c6f75802ef22f3c6d49982787/huggingface_hub-0.36.2-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "48f0c8eac16145dfce371e9d2d7772854a4f591bcb56c9cf548accf531d54270"
+        }
+      },
+      {
+        "name": "hf-xet",
+        "version": "1.8.2",
+        "download_url": "https://files.pythonhosted.org/packages/5c/10/512cf2d89ed1c9bd559ad6d7c44ef79f956d0ef44cb3817977244c201332/hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "archive_hashes": {
+          "sha256": "37ca99065226ae1795d51108603d3b7822e2f95b6e643aa10a10ab59d0704802"
+        }
+      },
+      {
+        "name": "tokenizers",
+        "version": "0.22.2",
+        "download_url": "https://files.pythonhosted.org/packages/2e/76/932be4b50ef6ccedf9d3c6639b056a967a86258c6d9200643f01269211ca/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "archive_hashes": {
+          "sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67"
+        }
+      },
+      {
+        "name": "fsspec",
+        "version": "2026.9.0",
+        "download_url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+        }
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "download_url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+        }
+      },
+      {
+        "name": "PyYAML",
+        "version": "6.0.5",
+        "download_url": "https://files.pythonhosted.org/packages/04/ab/fceba584a2f90d2a598200c932c94f1c2ce6f01290a0b0a4971097e46004/pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "archive_hashes": {
+          "sha256": "16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426"
+        }
+      },
+      {
+        "name": "regex",
+        "version": "2026.12.19",
+        "download_url": "https://files.pythonhosted.org/packages/a9/46/ebf3ddced122a9b687e50e95840e124b164b6481de0c65ca197ae4dc8e69/regex-2026.12.19-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "archive_hashes": {
+          "sha256": "9b2c14356473e044153e9ace989b9c10f64e0dce26bd6b919f2e799727e51ba7"
+        }
+      },
+      {
+        "name": "safetensors",
+        "version": "0.8.0",
+        "download_url": "https://files.pythonhosted.org/packages/28/50/f203ff3a3ddfe19308efc83c5a3a29ed02bf786732ec35e68bf9162f3365/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "archive_hashes": {
+          "sha256": "fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774"
+        }
+      },
+      {
+        "name": "tqdm",
+        "version": "4.70.2",
+        "download_url": "https://files.pythonhosted.org/packages/62/3b/1be88874b4a3ba59026e1eb28bf3a1e9b56641162e86cbfd38baeb3282d9/tqdm-4.70.2-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e"
+        }
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0",
+        "download_url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+        }
+      },
+      {
+        "name": "filelock",
+        "version": "4.7.0",
+        "download_url": "https://files.pythonhosted.org/packages/98/67/9a25620cfe8714d1cbc824dfa137726f51c3f96907d03481d59dc4b9a826/filelock-4.7.0-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b"
+        }
+      },
+      {
+        "name": "requests",
+        "version": "2.34.2",
+        "download_url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+        }
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.3",
+        "download_url": "https://files.pythonhosted.org/packages/67/92/6db11254f4009dd980e17473a0ee4a4b54945df4d8346af4bef8999ab85a/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+        "archive_hashes": {
+          "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6"
+        }
+      },
+      {
+        "name": "idna",
+        "version": "3.22",
+        "download_url": "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
+        }
+      },
+      {
+        "name": "urllib3",
+        "version": "2.8.1",
+        "download_url": "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"
+        }
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20",
+        "download_url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+        }
+      }
+    ]
+  },
+  "torch_package_report": {
+    "sha256": "e23ec866062b9cd4f138d6d9e1621880b3ebd81b71cae3ed93a7738ed3f9b031",
+    "installed_packages": [
+      {
+        "name": "torch",
+        "version": "2.10.0+cpu",
+        "download_url": "file:///home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/continuation_v3/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "archive_hashes": {
+          "sha256": "ee40b8a4b4b2cf0670c6fd4f35a7ef23871af956fecb238fbf5da15a72650b1d"
+        }
+      },
+      {
+        "name": "setuptools",
+        "version": "78.1.0",
+        "download_url": "https://files.pythonhosted.org/packages/54/21/f43f0a1fa8b06b32812e0975981f4677d28e0f3271601dc88ac5a5b83220/setuptools-78.1.0-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "3e386e96793c8702ae83d17b853fb93d3e09ef82ec62722e61da5cd22376dcd8"
+        }
+      },
+      {
+        "name": "sympy",
+        "version": "1.14.0",
+        "download_url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+        }
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0",
+        "download_url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+        }
+      },
+      {
+        "name": "networkx",
+        "version": "3.7",
+        "download_url": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0"
+        }
+      },
+      {
+        "name": "Jinja2",
+        "version": "3.1.6",
+        "download_url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+        "archive_hashes": {
+          "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+        }
+      },
+      {
+        "name": "MarkupSafe",
+        "version": "3.0.3",
+        "download_url": "https://files.pythonhosted.org/packages/3c/2e/8d0c2ab90a8c1d9a24f0399058ab8519a3279d1bd4289511d74e909f060e/markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "archive_hashes": {
+          "sha256": "d6dd0be5b5b189d31db7cda48b91d7e0a9795f31430b7f271219ab30f1d3ac9d"
+        }
+      }
+    ]
+  },
+  "wall_seconds": 296.60686432686634,
+  "process_cpu_seconds": 3.179007399,
+  "child_cpu_seconds": 14.874666999999999,
+  "peak_child_rss_KiB": 288548,
+  "finished_utc": "2026-12-21T02:56:36.323011+00:00",
+  "affinity": [
+    31
+  ],
+  "nice": 15
+}

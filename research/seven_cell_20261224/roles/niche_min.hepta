@@ -1,0 +1,24 @@
+hia-asm.v1 hepta.hia.program.v8 niche_min
+exports(niche_min)
+fn niche_min(prefix:u64,local:u64,incumbent:u64) -> (u64) effects(trap) entry(entry)
+block entry(prefix:u64,local:u64,incumbent:u64)
+  max:u64 = const() {"value":18014398509481984}
+  infinity:u64 = const() {"value":18014398509481985}
+  a:bool = compare.le(prefix,max)
+  b:bool = compare.le(local,max)
+  c:bool = compare.le(incumbent,infinity)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid compute(prefix,local,incumbent,max) reject()
+block compute(a0:u64,b0:u64,best:u64,bound:u64)
+  cost:u64 = int.add.checked(a0,b0)
+  fits:bool = compare.le(cost,bound)
+  branch fits pick(cost,best) reject()
+block pick(value:u64,previous:u64)
+  better:bool = compare.lt(value,previous)
+  minimum:u64 = select(better,value,previous)
+  ret(minimum)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

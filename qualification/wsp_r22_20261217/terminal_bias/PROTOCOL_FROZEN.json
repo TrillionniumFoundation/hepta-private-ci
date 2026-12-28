@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.wsp.r22.t6-common-bias-science.v1",
+  "status": "FROZEN_BEFORE_FINE_GRAINED_INPUT_DECODE_OR_NEW_MODEL_CALL",
+  "source_commit": "c6e41dde28bf828823ee10dca7d09a13af836209",
+  "identity_job": "1a282e6e6f3-774e-d7d",
+  "identity_result": {
+    "bytes": 60865,
+    "sha256": "4a3354f4800684633ef6a2b6746561f463878313faa3c0f6ee04f5107d8bcc78"
+  },
+  "dataset": {
+    "worlds": 32,
+    "laws_per_world": 2,
+    "original_rows": 15066,
+    "CB_classes": 4986,
+    "known_development_exposure": true,
+    "new_holdout": false,
+    "fixed_prefix": "Original A; only T6 terminal routing can differ",
+    "baseline": "Original A, never lowered to projected branch"
+  },
+  "parameter_family": {
+    "network": "Separately serialized PROJECTED_BELIEF 85x48x4 F64 branch",
+    "words": 4324,
+    "bytes": 34592,
+    "only_mutable_flat_index": 4323,
+    "only_mutable_field": "b2[3]",
+    "immutable_bytes": 34584,
+    "radius_exact": "4",
+    "reference_head_sha256": "5488f06d833e77d27792396e221fd374be38e2b990cbdf626e9b28fd2ccd2769",
+    "shared_original_network_edited": false
+  },
+  "numeric": "Exact original ROG Python 3.12.16 / NumPy 2.3.5 / OpenBLAS 0.3.30 SkylakeX, affinity0, six thread variables1; retain full 4x48 MatMult and original out4 bias/sigmoid/STOP rule. Reconstruct pre-bias from retained actual projected hidden, never stored_logit-old_bias.",
+  "primary_family": {
+    "grid_offsets": "Union {k/16:k=-64..64} and {k/256:k=-16..16};159 exact dyadic offsets before F64 addition/dedup.",
+    "feature_only_threshold_pool": "Sort distinct CB class T6 prebias[3] values. For j=0..64 use index floor(j*(N-1)/64), add float64(-t), nextafter toward -inf/+inf, only if finite and exact |bias-base_bias|<=4. No labels, law, occupancy, risk or outcome used to generate.",
+    "maximum_unique_candidates": 354,
+    "order": "Increasing numeric bias; unsigned F64 little-endian word tie; deduplicate exact words, then preserve/report all candidate identities even if action vectors duplicate.",
+    "completeness": "Every member of this predeclared finite generated pool; no all-F64/all-weight/global policy optimality.",
+    "selection": "Only candidates passing original four group mean-delta>=0 with at least one>0 AND all64 lower-CVaR5 delta>=0 AND all64 P(R<0) delta<=0. Among passing choose maximal equal-weight64 exact mean delta, then minimal exact |bias-base|, then minimal unsigned F64 word. If none, retain original A.",
+    "risk": "Full original terminal law, including all pre-T6 terminations; two complete laws remain separate; ES0 report-only; exact Fraction arithmetic."
+  },
+  "controls": {
+    "original_A": "No new forward; original full-law reconstruction64",
+    "projected_bias_unchanged": "Exact cached-word/control reconstruction on all15066, plus same original64 root summary",
+    "BCE_closed": "Same scalar interval and fixed hidden. Exact occupancy-weighted average of both fixed-law posteriors supplies offline target; source-prescribed scalar sigmoid. Bracket monotone surrogate derivative at endpoints then64 bisection steps (break only when no distinct representable midpoint); choose endpoint/midpoint with least stable float64 logistic loss. This is directly solving calibration, not the primary NDU objective.",
+    "BCE_Adam": "Same target, weighting, interval and stable logistic objective. Start old projected bias;256 deterministic scalar Adam steps, lr=1/32,beta1=.9,beta2=.999,epsilon=1e-8, project exact-domain bias into interval. Analytic one-parameter backpropagation; not full-network/PyTorch fine-tuning.",
+    "baseline_selection": "Both BCE outputs evaluated as predeclared diagnostic arms; neither added to the primary finite family nor used to alter its candidate pool. No repeated fitting after results."
+  },
+  "exact_engine": "Precompute terminal weighted atom components for each root/state/action. Sweep actual shared-class action vectors and update only changed components and root primary values. Verify nonnegative complete root distributions; same exact original CVaR. Independently replay original evaluate_T6_root for unchanged projected, selected finite candidate if any, BCE_closed, BCE_Adam. Cached duplicate policy evaluation permitted, counters separate.",
+  "calibration_scope": "Only T6 states with original incoming occupancy; both laws/worlds equal weight, then divide total T6 incoming mass. Teacher posterior is evaluation/training target, never deployed input.",
+  "validation": "Full chosen branch serialization/readback, only last F64 word differs, actual second-layer recomputation on each stored hidden and original route, all prefix scores/STOP/Q unchanged. No new encoder/first-layer/DP/occupancy/data generation.",
+  "resources": {
+    "host": "rog",
+    "cpu_affinity": [
+      0
+    ],
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "address_space_bytes": 1610612736,
+    "science_seconds": 650,
+    "alarm_seconds": 700,
+    "H_timeout_seconds": 750,
+    "cpu_soft_seconds": 660,
+    "cpu_hard_seconds": 680,
+    "nice": 15,
+    "minimum_free_bytes": 536870912,
+    "output_total_bytes": 134217728,
+    "output_file_bytes": 16777216
+  },
+  "failure": "Create-only unique output and durable H identity; preserve partial failures, no automatic scientific retry. A completed negative result is retained. No production parameter writes or automatic adoption.",
+  "source_review": "Independent T6_BIAS_FAMILY_REVIEW.md SHA c4a16fce629577666af5380c9a93089d0bcd813200c381fd050f8e6eff82eb46",
+  "counts_expected": {
+    "new_encoder": 0,
+    "new_first_layer": 0,
+    "new_value_DP": 0,
+    "new_risk_DP": 0,
+    "new_occupancy": 0,
+    "new_worlds": 0,
+    "new_seeds": 0,
+    "original_weight_writes": 0,
+    "prebias_matmult_4x48": 15066,
+    "Adam_steps": 256
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "accepted_snapshot": {
+    "definition_digest": "6afa42ecb8a9d0aae60cf7b78d4c38c8cb10778c1ccf34fd6f081f17fea2c666",
+    "group_epoch": 1,
+    "group_id": "integrated:seven",
+    "members": [
+      {
+        "identity": {
+          "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+          "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+          "effectful": false,
+          "implementation": "numeric_dot"
+        },
+        "logical_epoch": 0,
+        "owner_generation": 0,
+        "partition": {
+          "agent_id": "agent:integration",
+          "cell_id": "act",
+          "principal_id": "principal:integration",
+          "run_id": "train:0"
+        }
+      },
+      {
+        "identity": {
+          "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+          "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+          "effectful": false,
+          "implementation": "numeric_dot"
+        },
+        "logical_epoch": 0,
+        "owner_generation": 0,
+        "partition": {
+          "agent_id": "agent:integration",
+          "cell_id": "ctrl",
+          "principal_id": "principal:integration",
+          "run_id": "train:0"
+        }
+      },
+      {
+        "identity": {
+          "bundle_digest": "ee637a5dd03a848a01800bf11ddd3037c736e26741c1d463f056ee531c73e9eb",
+          "configuration_digest": "b69741ca076cad7aa7be91bfc87017acd631f5e91f69101b713a32451e1c3dc0",
+          "effectful": true,
+          "implementation": "host_tool"
+        },
+        "logical_epoch": 0,
+        "owner_generation": 0,
+        "partition": {
+          "agent_id": "agent:integration",
+          "cell_id": "learn",
+          "principal_id": "principal:integration",
+          "run_id": "train:0"
+        }
+      },
+      {
+        "identity": {
+          "bundle_digest": "43115a04960d9f1c27bd892ba61cd115610c08bd10a6594b858ab6e4b5054fdb",
+          "configuration_digest": null,
+          "effectful": false,
+          "implementation": "shared-semantic-v1"
+        },
+        "logical_epoch": 1,
+        "owner_generation": 1,
+        "partition": {
+          "agent_id": "agent:integration",
+          "cell_id": "mem",
+          "principal_id": "principal:integration",
+          "run_id": "train:0"
+        }
+      },
+      {
+        "identity": {
+          "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+          "configuration_digest": null,
+          "effectful": false,
+          "implementation": "shared-semantic-v1"
+        },
+        "logical_epoch": 0,
+        "owner_generation": 0,
+        "partition": {
+          "agent_id": "agent:integration",
+          "cell_id": "perc",
+          "principal_id": "principal:integration",
+          "run_id": "train:0"
+        }
+      },
+      {
+        "identity": {
+          "bundle_digest": "4c003cb2d9b62b72ba77aa45fe5dcf585a81e8707559f37f234e4574ee80c1b6",
+          "configuration_digest": null,
+          "effectful": false,
+          "implementation": "hepta.temporal.v1"
+        },
+        "logical_epoch": 1,
+        "owner_generation": 8,
+        "partition": {
+          "agent_id": "agent:integration",
+          "cell_id": "pred",
+          "principal_id": "principal:integration",
+          "run_id": "train:0"
+        }
+      },
+      {
+        "identity": {
+          "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+          "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+          "effectful": false,
+          "implementation": "rule_verifier"
+        },
+        "logical_epoch": 0,
+        "owner_generation": 0,
+        "partition": {
+          "agent_id": "agent:integration",
+          "cell_id": "verify",
+          "principal_id": "principal:integration",
+          "run_id": "train:0"
+        }
+      }
+    ],
+    "population_plan_digest": "c16471e0310830297bcf054aa46e4358b7a1b51ca6a2c70137768267a4859023",
+    "schema": "hepta.joint-owner-snapshot.v1"
+  },
+  "claims": {
+    "RSI": false,
+    "actual_committed_data_reconstruction": true,
+    "actual_original_candidate_producers": true,
+    "architecture_advantage": false,
+    "atomic_mem_pred_and_trace_reset": true,
+    "fresh_process_accepted_model_consumption": true,
+    "global_credit": false,
+    "hia_native_parameter_training": false,
+    "native_supervised_feedback": true,
+    "seven_responsibilities_invoked": true
+  },
+  "correct": 16,
+  "counts": {
+    "cells": 70,
+    "hia_cell_receipts_v1": 17,
+    "hia_cell_resets_v1": 1,
+    "history": 296,
+    "intents": 2818,
+    "joint_consumers": 80,
+    "joint_transitions": 1,
+    "population_consumed": 2304
+  },
+  "development_only": false,
+  "exact_replay": true,
+  "native_feedback_cursor": 17,
+  "native_score_report_sha256": "35e6f5104238e7394e47798e83b3075ff107e62e16094b378c7c0b00ad0149c3",
+  "parent_cpu_seconds": 10.375013655,
+  "process_runs": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/dbbcea0714cb/hepta-private-ci/qualification/cell-system-integration/serve.py",
+        "--config",
+        "/tmp/hepta-cell-dbbcea/integration-run-01/CONFIG.json",
+        "--start",
+        "0",
+        "--stop",
+        "8",
+        "--receipt",
+        "/tmp/hepta-cell-dbbcea/integration-run-01/SERVE_FIRST.json"
+      ],
+      "receipt_sha256": "49bf2d32325fc7cfbaad12077e523a2dd7a96a82884b3197905996ab6cc4d0cd",
+      "returncode": 0,
+      "wall_seconds": 1.2270338920006907
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/dbbcea0714cb/hepta-private-ci/qualification/cell-system-integration/serve.py",
+        "--config",
+        "/tmp/hepta-cell-dbbcea/integration-run-01/CONFIG.json",
+        "--start",
+        "8",
+        "--stop",
+        "16",
+        "--receipt",
+        "/tmp/hepta-cell-dbbcea/integration-run-01/SERVE_SECOND.json",
+        "--replay-prefix"
+      ],
+      "receipt_sha256": "77ad442891e899ba793ffae7457c43c6f909f49757dedf0c4147b544f2cc890f",
+      "returncode": 0,
+      "wall_seconds": 1.3264949940003135
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/dbbcea0714cb/hepta-private-ci/qualification/cell-system-integration/serve.py",
+        "--config",
+        "/tmp/hepta-cell-dbbcea/integration-run-01/CONFIG.json",
+        "--start",
+        "0",
+        "--stop",
+        "16",
+        "--receipt",
+        "/tmp/hepta-cell-dbbcea/integration-run-01/SERVE_REPLAY.json"
+      ],
+      "receipt_sha256": "19d1c79fe70ba3ab5f724c7616f179a02439b05b9873a6af6bdd5dbea827a9fd",
+      "returncode": 0,
+      "wall_seconds": 1.055537498999911
+    }
+  ],
+  "reproduced_candidate_identities": {
+    "mem": "d21228ec3aab368046f384c5ebb8ffb34c5d40c766a0238447cfa0b42bd98c61",
+    "pred": "cf2f0864459f6a585f5fc850e74843281cac186265624cb9680826ac9c304586"
+  },
+  "schema": "hepta.cell.original-owner-integration.v1",
+  "scope": {
+    "RSI": false,
+    "existing_python_owner": true,
+    "external_business_effects": false,
+    "full_hia_owner": false,
+    "native_agentd": false,
+    "new_scientific_confirmation": false
+  },
+  "score_native_calls": 17,
+  "serving_phase": 3,
+  "serving_rows": 16,
+  "source": {
+    "commit": "37dde668244fd43f5a34ca6395eaef9f371e2547",
+    "committed_inputs_required": true,
+    "files": {
+      "qualification/cell-complementarity/PROTOCOL_MANIFEST.json": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+      "qualification/cell-complementarity/models.py": "58542a49fd9f5e4a777f7e1b326377f84e1f351498cb211d3107eccf954e6aba",
+      "qualification/cell-complementarity/task.py": "aca58747e56616aec4a6642fa3b435c5868efadc4af0ceac5c8e446a311d142b",
+      "qualification/cell-hia-local-credit/native_score.py": "5dc5287305b698420673f96b9263de22cb8a85152c5a5c1634120351d6a1c1eb",
+      "qualification/cell-hia-state-integration/hia_state.py": "68c0f172ddeed079e85003b188e94e484b65ce36ee5b22b43f43b520739e5123",
+      "qualification/cell-joint-adoption/joint_consumer.py": "212ad52494c9990c13ec86109b64fe66b1f3d734d04dfb26021ed66f29207a69",
+      "qualification/cell-joint-adoption/joint_owner.py": "6f8769402833cc5fc4408428ca01b148949715d6525e1150742dade5b627ae3b",
+      "qualification/cell-joint-adoption/source_pin.py": "f6468e6533672e2054abc81e7086d63e83959beaf6474306782175ed8ddf4d03",
+      "qualification/cell-system-integration/README.md": "e1a1fdc89aea4a87d24ddf54a427507f2eb5c1f97b5d41ce4f105d99b6c74ab5",
+      "qualification/cell-system-integration/cutover.py": "da6935bc0c7bac4ad9f953bc092ac7361d7407be82a46500802f27e7055f186b",
+      "qualification/cell-system-integration/owner_data.py": "af359323635974a057b6a74e5519f70273019dedb34694d01f0ab9183e7bb56c",
+      "qualification/cell-system-integration/run.py": "8977a42dad3cb1dc1e903cb2f59e202b35373248d2f354faf208f21097af9ff9",
+      "qualification/cell-system-integration/serve.py": "bcef4307bce279233cfd10669115b29ff058dffbaa9005cef677e8accc5277f1"
+    }
+  },
+  "status": "PASS_ORIGINAL_OWNER_TRAIN_ADOPT_RESTART_NATIVE_FEEDBACK",
+  "trace_native_calls": 17,
+  "training_observations": {
+    "memory": 256,
+    "perception": 256,
+    "temporal": 2048
+  },
+  "upstream": {
+    "commit": "b98332e42a15986c576b7adbdaf6bd53a10c4d65",
+    "files": 51,
+    "root": "/workspace/scratch/dbbcea0714cb/cell-joint-source-b983"
+  },
+  "wall_seconds": 14.222099618000357
+}

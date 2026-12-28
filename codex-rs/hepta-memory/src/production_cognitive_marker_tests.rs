@@ -4,6 +4,86 @@
 use super::*;
 use std::assert_eq;
 
+async fn historical_prefix15_copy(source: &std::path::Path) -> TempDir {
+    let temp = TempDir::new().unwrap();
+    let fleet_path = temp.path().join("fleet");
+    #[cfg(not(windows))]
+    std::fs::create_dir_all(&fleet_path).unwrap();
+    #[cfg(windows)]
+    crate::cognitive_test_support::prepare_private_fleet_root(&fleet_path).unwrap();
+    let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize().unwrap()).unwrap();
+    let pool = crate::cognitive_store::open_v2_test_pool(&fleet.layout().agent(&owner()))
+        .await
+        .unwrap();
+    sqlx::migrate!("./migrations")
+        .run_to(15, &pool)
+        .await
+        .unwrap();
+    let mut transaction = pool.begin().await.unwrap();
+    sqlx::query("ATTACH DATABASE ? AS original_fixture")
+        .bind(source.to_str().unwrap())
+        .execute(&mut *transaction)
+        .await
+        .unwrap();
+    sqlx::query("PRAGMA defer_foreign_keys = ON")
+        .execute(&mut *transaction)
+        .await
+        .unwrap();
+    // Execute the actual old DDL, then copy authored domain/journal rows. The
+    // authentic 1..15 SQLx ledger and its checksums are never copied or edited.
+    // FTS virtual tables are copied through their public columns, not shadows.
+    // The projection pointer is installed after its guarded generation rows.
+    let tables: Vec<String> = sqlx::query_scalar(
+        "SELECT name FROM main.sqlite_schema
+         WHERE type = 'table' AND name NOT LIKE 'sqlite_%'
+           AND name NOT IN ('_sqlx_migrations', 'cognitive_meta')
+           AND name IN (SELECT name FROM pragma_table_list
+                        WHERE schema = 'main' AND type IN ('table', 'virtual'))
+         ORDER BY name = 'kg_projection', rowid",
+    )
+    .fetch_all(&mut *transaction)
+    .await
+    .unwrap();
+    for table in tables {
+        let columns: Vec<String> = sqlx::query_scalar(
+            "SELECT name FROM pragma_table_xinfo(?) WHERE hidden = 0 ORDER BY cid",
+        )
+        .bind(&table)
+        .fetch_all(&mut *transaction)
+        .await
+        .unwrap();
+        let quoted = |name: &str| format!("\"{}\"", name.replace('"', "\"\""));
+        let names = columns
+            .iter()
+            .map(|name| quoted(name))
+            .collect::<Vec<_>>()
+            .join(", ");
+        let table = quoted(&table);
+        let copy = format!(
+            "INSERT INTO main.{table} ({names}) SELECT {names} FROM original_fixture.{table}"
+        );
+        // Both identifiers come only from the original compiled fixture schema.
+        sqlx::query(sqlx::AssertSqlSafe(copy.as_str()))
+            .execute(&mut *transaction)
+            .await
+            .unwrap();
+    }
+    let foreign_key_errors = sqlx::query("PRAGMA main.foreign_key_check")
+        .fetch_all(&mut *transaction)
+        .await
+        .unwrap();
+    assert!(foreign_key_errors.is_empty());
+    let ledger_shape: (i64, i64, i64) =
+        sqlx::query_as("SELECT COUNT(*), MIN(version), MAX(version) FROM main._sqlx_migrations")
+            .fetch_one(&mut *transaction)
+            .await
+            .unwrap();
+    assert_eq!(ledger_shape, (15, 1, 15));
+    transaction.commit().await.unwrap();
+    pool.close().await;
+    temp
+}
+
 async fn domain_counts(writer: &ProductionDurableWriter) -> Vec<i64> {
     let mut counts = Vec::new();
     for query in [
@@ -34,7 +114,10 @@ async fn matching_domain_generic_terminal_and_legacy_upgrade_remain_unproven() {
     let auth = authority(1);
     let (access, source, draft, facts) = drafts();
     let fleet_path = temp.path().join("fleet");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&fleet_path).unwrap();
+    #[cfg(windows)]
+    crate::cognitive_test_support::prepare_private_fleet_root(&fleet_path).unwrap();
     let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize().unwrap()).unwrap();
     let store = CognitiveStore::open(&fleet.layout().agent(&owner()))
         .await
@@ -107,8 +190,8 @@ async fn matching_domain_generic_terminal_and_legacy_upgrade_remain_unproven() {
     let counts = domain_counts(&writer).await;
     assert_eq!(counts.last(), Some(&0));
 
-    // Construct the exact old schema/ledger cut from unchanged migrations 1..15.
-    // The rows are authored historical fixtures, not a claim to run an old binary.
+    // Removing one migration from a current ledger is corruption, not an old
+    // prefix. Preserve this fault fixture and require its cold-open rejection.
     sqlx::query("DROP TABLE cognitive_atomic_semantic_commits")
         .execute(&writer.store().pool)
         .await
@@ -121,9 +204,23 @@ async fn matching_domain_generic_terminal_and_legacy_upgrade_remain_unproven() {
             .rows_affected(),
         1
     );
+    let source_path = fleet
+        .layout()
+        .agent(&owner())
+        .cognitive_root()
+        .join("cognitive_1.sqlite3");
     drop(capability);
+    writer.store().pool.close().await;
     drop(writer);
-    let writer = open(&temp, auth, verifier, "marker-generic", 1).await;
+    assert!(
+        CognitiveStore::open(&fleet.layout().agent(&owner()))
+            .await
+            .is_err()
+    );
+    // This is authored historical data under the real unchanged 1..15 DDL;
+    // it does not claim execution by an old binary or invent an atomic marker.
+    let legacy_temp = historical_prefix15_copy(&source_path).await;
+    let writer = open(&legacy_temp, auth, verifier, "marker-generic", 1).await;
     let capability = writer.cognitive_mutation_capability().unwrap();
     assert_eq!(domain_counts(&writer).await, counts);
     assert_eq!(

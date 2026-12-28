@@ -1,0 +1,144 @@
+{
+  "scope": "Optimize the existing sha2 0.10.9 dependency while retaining the complete verification workload.",
+  "payload_candidate_commit": "ae85c67ab1ee2d42ec97b68b2203430d482b5a4a",
+  "base_sql_candidate_commit": "94c6010d2a18ee59ce27ad8c2d0d6c72e9f8f132",
+  "change": {
+    "package": "sha2@0.10.9",
+    "opt-level": {
+      "before": 0,
+      "after": 3
+    },
+    "debug-assertions": true,
+    "overflow-checks": true
+  },
+  "unchanged": [
+    "sha2 source and version",
+    "Cargo.lock",
+    "hash algorithm and digest bytes",
+    "all original 1025 operations",
+    "all test assertions and guards",
+    "original 60-second timeout",
+    "existing sha2@0.11.3 override",
+    "SQLx package profiles"
+  ],
+  "source_manifest_context": {
+    "patch_base_sha256": "baa0e63ac56ba07634897b2ae0090b2a0419988fb893f94edc76679a8adca3f2",
+    "patch_result_sha256": "b73ad5277a99182ce127f52a07fc7cb97bdfc9b2bfbf109c6e546a1346645c4f",
+    "native_original_sha256": "9dfce88d13a8a5e4100106ce24b41d43f1557576d92479e85bf3915a10cfc012",
+    "native_profile_candidate_sha256": "19484ad55a494f5419b032f00774f210286de26eb67034e63ae6deec563e5458",
+    "profiles_before_and_after_match_native_exactly": true,
+    "only_baseline_difference": "Native head 7cf643b additionally registers hepta-encoder-core and hepta-bellman-core workspace members. This commit does not change workspace members."
+  },
+  "diagnostic_common_work_evidence": {
+    "qualification": false,
+    "history_exits": 672,
+    "raw_hash_calls": 1856743,
+    "baseline_raw_hash_seconds": 25.4361,
+    "optimized_raw_hash_seconds": 4.12252,
+    "baseline_total_elapsed_seconds": 57.562855696,
+    "optimized_total_elapsed_seconds": 33.94101058,
+    "caveat": "Instrumented wall-clock stages overlap and include overhead. Neither partial-work diagnostic was a capacity pass.",
+    "baseline_job": "1a2ba9604f0-49c7-3093",
+    "optimized_job": "1a2baa87368-49c7-338a"
+  },
+  "before_payload_reuse": {
+    "native_job": "1a2babdef35-49c7-3691",
+    "profile": "sha2@0.10.9 optimized only",
+    "capacity": "TIMEOUT at 60.007s"
+  },
+  "minimal_profile_validation": {
+    "native_job": "1a2baee90bf-49c7-3cb8",
+    "source_head": "7cf643bd6f1a636e4773b48a3439d5b8c4df874a",
+    "result_sha256": "50a57ed2d6f9a1c20711b883ef3cd7fefd8dace12b99280c3686bbafbbc5bc13",
+    "controls": {
+      "cpu.max": "100000 100000",
+      "memory.max": "3221225472"
+    },
+    "original_operation_count": 1025,
+    "original_timeout_seconds": 60,
+    "jobs": 1,
+    "test_threads": 1,
+    "retries": 0,
+    "instrumentation": false,
+    "candidate_sources": [
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+        "sha256": "1871b72ad9db0e8bf9f5fdf4877c945da190773304139379effc928124330b95"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_notes_fence.rs",
+        "sha256": "7f4f57f8e9e982c2a00b118fb19bc4e1975480ad911c68ca7055d1666d90bbdb"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_verified_payload_tests.rs",
+        "sha256": "5c8589360f82cf0ecd8e90310b1f4b63a9d74021989cfb9e3659b5ce9a47c54c"
+      }
+    ],
+    "runs": [
+      {
+        "label": "capacity",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "--run-ignored",
+          "only",
+          "-E",
+          "test(notes_document_floor_history_cap_refuses_without_ignoring_later_commits)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 137.829,
+        "log_sha256": "2e383ff42fda8f3414ac83e318adf6a8cf1ce3d304fcdd97a645dfb40a34f94a",
+        "summaries": [
+          "    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 21s",
+          "     Summary [  55.152s] 1 test run: 1 passed (1 slow), 737 skipped"
+        ]
+      },
+      {
+        "label": "regressions",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "-E",
+          "test(operation) | test(notes_) | test(row_digest) | test(verified_payload)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 34.041,
+        "log_sha256": "997f0956797f2f3effd9f0205bac556b0e2a13c86473cfebbd8992d05ad92995",
+        "summaries": [
+          "    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.18s",
+          "     Summary [  32.458s] 70 tests run: 70 passed, 668 skipped"
+        ]
+      }
+    ],
+    "original_guards_verified": true
+  },
+  "excluded_additional_profile": {
+    "package": "sqlx-sqlite@0.9.0",
+    "included": false,
+    "with_override_capacity_seconds": 55.138,
+    "without_override_capacity_seconds": 55.152,
+    "reason": "The complete original test passed without the SQLx override. No independent speedup is claimed for that override."
+  },
+  "qualification_of_current_merged_main": false,
+  "separate_lint_item": "The pre-existing receipt.rs expect-used violation is corrected in a separate change."
+}

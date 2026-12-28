@@ -1,0 +1,258 @@
+{
+  "schema": "hcsn.multilayer-finite-edit.concise-results.v1",
+  "source_commit": "9f6b39f23341ff44ccf19bbea621586f0fdecd11",
+  "manifest_sha256": "6a34125b665ce814428ce9a17484d619a1cffe28ec0f69074ec5126ece6f0e45",
+  "execution": {
+    "exit_code": 0,
+    "passed": true,
+    "checks_total": 1706,
+    "checks_failed": 0,
+    "retries": 0,
+    "source_manifest_unchanged_reported": true
+  },
+  "counts": {
+    "guard_constructions": 4,
+    "ridge_solves": 4,
+    "baseline_forward_calls": 12,
+    "path_forward_calls": 60,
+    "prediction_calls": 60,
+    "completed_cases": 4
+  },
+  "cost": {
+    "phase_seconds_after_final_summary": {
+      "artifact_io": 0.3129955569784215,
+      "guard_construction": 0.000989286996627925,
+      "ridge_solve": 0.004111881004064344,
+      "network_forward": 0.05053091100489837,
+      "prediction_compute": 0.0044336750033835415,
+      "algebra_checks": 0.028915991009853315
+    },
+    "in_process_wall_seconds": 0.4289247130000149,
+    "controller_wall_seconds": 0.6168569520013989,
+    "child_peak_rss_bytes": 29097984,
+    "unclassified_in_process_seconds": 0.026947411002765875,
+    "nested_cost_rule": "Phase times are inside in-process wall; in-process wall is inside controller wall. Do not add these totals."
+  },
+  "metric_scope": "Maxima over all preset input sets and path scales unless specified. Layer arrays use 0,1,2. Call means log Call; risk means risk logit. Applied target residual uses the saved t=1 train first-layer Call increment minus the saved target.",
+  "cases": [
+    {
+      "case_id": "guarded_nontrivial",
+      "passed": true,
+      "checks_total": 453,
+      "guard_rank": 3,
+      "left_nullity": 1,
+      "fitted_R_norm_fro": 0.8314794192830981,
+      "applied_R_norm_fro": 0.8314794192830981,
+      "applied_guard_residual_max_abs": 0,
+      "applied_Q_residual_max_abs": 0,
+      "risk_logit_drift_max_by_layer": [
+        0,
+        0,
+        0
+      ],
+      "q_drift_max_by_layer": [
+        0,
+        0,
+        0
+      ],
+      "log_call_change_max_by_layer": [
+        0.6666666666666666,
+        1.0000000000000002,
+        1
+      ],
+      "call_prediction_error_max_by_layer": [
+        1.1102230246251565e-16,
+        7.216449660063518e-16,
+        1.186550857568136e-15
+      ],
+      "old_logits_change_max_abs": 0,
+      "protected_q_risk_call_head_max_abs": 0,
+      "nonzero_path_call_change_min_by_layer": [
+        0.13888888888888884,
+        0.2083333333333326,
+        0.20833333333333215
+      ],
+      "nonzero_path_old_logits_change_min_abs": 0,
+      "fitted_target_residual_max_abs": 0.5,
+      "fitted_target_residual_fro": 1.08529025531035,
+      "applied_endpoint_train_target_residual_max_abs": 0.5,
+      "applied_endpoint_train_target_residual_fro": 1.08529025531035,
+      "fitted_objective": 1.3506944444444446,
+      "left_target_constant": 0.65625,
+      "interpretation": "nontrivial_risk_head_Q_protection",
+      "risk_invariance_observed": true,
+      "target_exactly_fitted": false,
+      "case_wall_before_summary_seconds": 0.11429571800181293
+    },
+    {
+      "case_id": "risk_only_old_head_changes",
+      "passed": true,
+      "checks_total": 453,
+      "guard_rank": 2,
+      "left_nullity": 2,
+      "fitted_R_norm_fro": 0.9749960430435691,
+      "applied_R_norm_fro": 0.9749960430435691,
+      "applied_guard_residual_max_abs": 0,
+      "applied_Q_residual_max_abs": 0,
+      "risk_logit_drift_max_by_layer": [
+        0,
+        0,
+        0
+      ],
+      "q_drift_max_by_layer": [
+        0,
+        0,
+        0
+      ],
+      "log_call_change_max_by_layer": [
+        0.7500000000000001,
+        1.0000000000000002,
+        1
+      ],
+      "call_prediction_error_max_by_layer": [
+        1.1102230246251565e-16,
+        7.216449660063518e-16,
+        1.186550857568136e-15
+      ],
+      "old_logits_change_max_abs": 0.3750000000000002,
+      "protected_q_risk_call_head_max_abs": 0,
+      "nonzero_path_call_change_min_by_layer": [
+        0.16666666666666674,
+        0.2083333333333326,
+        0.20833333333333215
+      ],
+      "nonzero_path_old_logits_change_min_abs": 0.05555555555555558,
+      "fitted_target_residual_max_abs": 0.5,
+      "fitted_target_residual_fro": 0.7278095836985501,
+      "applied_endpoint_train_target_residual_max_abs": 0.5,
+      "applied_endpoint_train_target_residual_fro": 0.7278095836985501,
+      "fitted_objective": 0.7673611111111112,
+      "left_target_constant": 0,
+      "interpretation": "risk_only_edit_changes_old_head",
+      "risk_invariance_observed": true,
+      "target_exactly_fitted": false,
+      "case_wall_before_summary_seconds": 0.09780918099932023
+    },
+    {
+      "case_id": "full_rank_guard_forces_zero",
+      "passed": true,
+      "checks_total": 477,
+      "guard_rank": 4,
+      "left_nullity": 0,
+      "fitted_R_norm_fro": 0,
+      "applied_R_norm_fro": 0,
+      "applied_guard_residual_max_abs": 0,
+      "applied_Q_residual_max_abs": 0,
+      "risk_logit_drift_max_by_layer": [
+        0,
+        0,
+        0
+      ],
+      "q_drift_max_by_layer": [
+        0,
+        0,
+        0
+      ],
+      "log_call_change_max_by_layer": [
+        0,
+        0,
+        0
+      ],
+      "call_prediction_error_max_by_layer": [
+        0,
+        0,
+        0
+      ],
+      "old_logits_change_max_abs": 0,
+      "protected_q_risk_call_head_max_abs": 0,
+      "nonzero_path_call_change_min_by_layer": [
+        0,
+        0,
+        0
+      ],
+      "nonzero_path_old_logits_change_min_abs": 0,
+      "fitted_target_residual_max_abs": 0.75,
+      "fitted_target_residual_fro": 1.704772712123232,
+      "applied_endpoint_train_target_residual_max_abs": 0.75,
+      "applied_endpoint_train_target_residual_fro": 1.704772712123232,
+      "fitted_objective": 2.90625,
+      "left_target_constant": 2.90625,
+      "interpretation": "full_rank_guard_forces_zero",
+      "risk_invariance_observed": true,
+      "target_exactly_fitted": false,
+      "case_wall_before_summary_seconds": 0.09436270900187083
+    },
+    {
+      "case_id": "out_of_guard_risk_drift",
+      "passed": true,
+      "checks_total": 316,
+      "guard_rank": 3,
+      "left_nullity": 1,
+      "fitted_R_norm_fro": 0.8314794192830981,
+      "applied_R_norm_fro": 0.9702360664762767,
+      "applied_guard_residual_max_abs": 0.125,
+      "applied_Q_residual_max_abs": 0,
+      "risk_logit_drift_max_by_layer": [
+        0,
+        0.2957563281299438,
+        0.06602639981651715
+      ],
+      "q_drift_max_by_layer": [
+        0,
+        0.15625,
+        0.03524661504627205
+      ],
+      "log_call_change_max_by_layer": [
+        0.6666666666666666,
+        1.1090337682342826,
+        1.2491830437851448
+      ],
+      "call_prediction_error_max_by_layer": [
+        1.1102230246251565e-16,
+        0.2684515368027681,
+        0.2908497104518115
+      ],
+      "old_logits_change_max_abs": 0.04395765659437756,
+      "protected_q_risk_call_head_max_abs": 0,
+      "nonzero_path_call_change_min_by_layer": [
+        0.15625000000000006,
+        0.22389461315291093,
+        0.3097460063468267
+      ],
+      "nonzero_path_old_logits_change_min_abs": 0.00899137693614449,
+      "fitted_target_residual_max_abs": 0.5,
+      "fitted_target_residual_fro": 1.08529025531035,
+      "applied_endpoint_train_target_residual_max_abs": 0.5,
+      "applied_endpoint_train_target_residual_fro": 1.29532039985156,
+      "fitted_objective": 1.3506944444444446,
+      "left_target_constant": 0.65625,
+      "interpretation": "out_of_guard_edit_drifts_risk",
+      "risk_invariance_observed": false,
+      "target_exactly_fitted": false,
+      "case_wall_before_summary_seconds": 0.08908536200033268
+    }
+  ],
+  "provenance": {
+    "original_results": "results_original_v1/",
+    "controller": "execution_controller_original_v1/",
+    "method": "Read existing JSON metrics and NPZ residuals only; max/sum aggregation, no scientific core import, network evaluation, SVD, ridge solve, or qualification replay.",
+    "independent_raw_audit": "Separately assigned to hx_math; this human summary is not that audit."
+  },
+  "limitations": [
+    "Fixed three-layer network; only D0 edited.",
+    "Four deterministic mathematical cases, not a training or generalization benchmark.",
+    "Positive primal ridge at gamma=0.25 only; no dual, gamma=0 or near-cutoff qualification.",
+    "Fixed log-linear head only; no all-spike/renewal-statistics guarantee.",
+    "Frozen risks leave the original nonlinear risk features unchanged; the terminal edit is an input-linear residual.",
+    "No relative training-speed claim."
+  ],
+  "report_generation": {
+    "scientific_core_imports": 0,
+    "scientific_calls": 0,
+    "original_result_files_modified": 0,
+    "ref_updates": 0
+  },
+  "document_provenance": "Regenerated after the original /tmp draft was lost during executor replacement. Uses previously read original JSON and NPZ summary metrics. Not byte-for-byte recovery of the lost draft or raw arrays; no scientific rerun.",
+  "evidence_status": "Independent raw-array audit belongs to hx_math. Root owns raw archival."
+}
+

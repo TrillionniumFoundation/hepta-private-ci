@@ -15,6 +15,9 @@ use codex_protocol::config_types::ModeKind;
 use codex_protocol::config_types::Settings;
 use codex_protocol::config_types::ShellEnvironmentPolicy;
 use codex_protocol::config_types::ShellEnvironmentPolicyInherit;
+use codex_protocol::items::CommandExecutionItem;
+use codex_protocol::items::CommandExecutionStatus;
+use codex_protocol::items::TurnItem;
 use codex_protocol::models::PermissionProfile;
 use codex_protocol::models::PermissionProfileSnapshot;
 use codex_protocol::models::ResponseItem;
@@ -382,6 +385,34 @@ async fn exec_command_uses_installed_environment_shell_policy_with_explicit_over
         .into_iter()
         .next()
         .context("thread should select its executor environment")?;
+    let shell_environment_policy = ShellEnvironmentPolicy {
+        inherit: ShellEnvironmentPolicyInherit::None,
+        include_only: vec![EnvironmentVariablePattern::new_case_insensitive("KEEP")],
+        r#set: harness
+            .test()
+            .config
+            .permissions
+            .shell_environment_policy
+            .r#set
+            .clone(),
+        ..Default::default()
+    };
+    #[cfg(windows)]
+    let shell_environment_policy = {
+        let mut policy = shell_environment_policy;
+        // Explicitly supply the Windows loader inputs without inheriting the owner's policy.
+        for name in ["SystemRoot", "WINDIR"] {
+            policy
+                .include_only
+                .push(EnvironmentVariablePattern::new_case_insensitive(name));
+            policy.r#set.insert(
+                name.to_string(),
+                std::env::var(name)
+                    .with_context(|| format!("Windows test host is missing {name}"))?,
+            );
+        }
+        policy
+    };
     harness
         .test()
         .codex
@@ -390,18 +421,7 @@ async fn exec_command_uses_installed_environment_shell_policy_with_explicit_over
             EnvironmentConfig {
                 allow_login_shell: true,
                 permission_profile: PermissionProfileSnapshot::legacy(PermissionProfile::Disabled),
-                shell_environment_policy: ShellEnvironmentPolicy {
-                    inherit: ShellEnvironmentPolicyInherit::None,
-                    include_only: vec![EnvironmentVariablePattern::new_case_insensitive("KEEP")],
-                    r#set: harness
-                        .test()
-                        .config
-                        .permissions
-                        .shell_environment_policy
-                        .r#set
-                        .clone(),
-                    ..Default::default()
-                },
+                shell_environment_policy,
                 exec_policy: None,
                 mcp_policy: None,
                 network_policy: None,
@@ -1125,11 +1145,13 @@ async fn unified_exec_network_denial_emits_failed_background_end_event() -> Resu
 
     submit_unified_exec_turn(&test, "exercise network denial", sandbox_policy).await?;
 
-    let (end_event, turn_completed) =
+    let (end_event, completed_item, turn_completed) =
         wait_for_unified_exec_end(&test, call_id, &response_mock).await;
 
     assert_eq!(end_event.status, ExecCommandStatus::Failed);
-    assert_eq!(end_event.exit_code, -1);
+    assert_eq!(completed_item.exit_code, Some(end_event.exit_code));
+    assert_eq!(completed_item.status, CommandExecutionStatus::Failed);
+    assert_eq!(completed_item.process_id, end_event.process_id);
     assert!(
         end_event.aggregated_output.contains("Network access"),
         "expected network denial message in aggregated output: {:?}",
@@ -1169,11 +1191,13 @@ async fn unified_exec_short_lived_network_denial_emits_failed_end_event() -> Res
 
     submit_unified_exec_turn(&test, "exercise short network denial", sandbox_policy).await?;
 
-    let (end_event, turn_completed) =
+    let (end_event, completed_item, turn_completed) =
         wait_for_unified_exec_end(&test, call_id, &response_mock).await;
 
     assert_eq!(end_event.status, ExecCommandStatus::Failed);
-    assert_eq!(end_event.exit_code, -1);
+    assert_eq!(completed_item.exit_code, Some(end_event.exit_code));
+    assert_eq!(completed_item.status, CommandExecutionStatus::Failed);
+    assert_eq!(completed_item.process_id, end_event.process_id);
     assert!(
         end_event.aggregated_output.contains("Network access"),
         "expected network denial message in aggregated output: {:?}",
@@ -1234,6 +1258,10 @@ async fn unified_exec_network_denial_test(
     server: &wiremock::MockServer,
 ) -> Result<(TestCodex, PermissionProfile)> {
     use codex_config::Constrained;
+    use codex_core::config::NetworkProxySpec;
+    use codex_network_proxy::NetworkMode;
+    use codex_network_proxy::NetworkProxyConfig;
+    use codex_network_proxy::RemoteNetworkProxyConfig;
     use std::sync::Arc;
     use tempfile::TempDir;
 
@@ -1267,6 +1295,38 @@ allow_local_binding = true
                 .permissions
                 .set_permission_profile(permission_profile_for_config)
                 .expect("set permission profile");
+            if core_test_support::is_remote_test_environment() {
+                // These cases send plain HTTP. Preserve the managed policy while using the
+                // remote protocol's supported proxy settings, as in network_approval.rs.
+                let original_policy = config
+                    .permissions
+                    .network
+                    .as_ref()
+                    .expect("managed proxy fixture")
+                    .environment_policy();
+                let requirements = config
+                    .config_layer_stack
+                    .requirements()
+                    .network
+                    .as_ref()
+                    .map(|network| network.value.clone());
+                let proxy_config = NetworkProxyConfig {
+                    enabled: true,
+                    mode: NetworkMode::Limited,
+                    allow_local_binding: true,
+                    ..NetworkProxyConfig::default()
+                };
+                RemoteNetworkProxyConfig::from_effective_config(&proxy_config)
+                    .expect("plain HTTP fixture proxy must support remote execution");
+                let proxy = NetworkProxySpec::from_config_and_constraints(
+                    proxy_config,
+                    requirements,
+                    config.permissions.permission_profile(),
+                )
+                .expect("preserve managed proxy constraints");
+                assert_eq!(proxy.environment_policy(), original_policy);
+                config.permissions.network = Some(proxy);
+            }
             #[cfg(windows)]
             config.set_windows_sandbox_enabled(/*value*/ true);
         });
@@ -1303,11 +1363,17 @@ async fn wait_for_unified_exec_end(
     test: &TestCodex,
     call_id: &str,
     response_mock: &core_test_support::responses::ResponseMock,
-) -> (codex_protocol::protocol::ExecCommandEndEvent, bool) {
+) -> (
+    codex_protocol::protocol::ExecCommandEndEvent,
+    CommandExecutionItem,
+    bool,
+) {
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(15);
     let mut observed_events = Vec::new();
     let mut turn_completed = false;
-    let end_event = loop {
+    let mut end_event = None;
+    let mut completed_item = None;
+    let (end_event, completed_item) = loop {
         let remaining = deadline
             .checked_duration_since(std::time::Instant::now())
             .unwrap_or_default();
@@ -1328,13 +1394,32 @@ async fn wait_for_unified_exec_end(
             .msg;
         turn_completed |= matches!(event, EventMsg::TurnComplete(_));
         observed_events.push(format!("{event:?}"));
-        if let EventMsg::ExecCommandEnd(ev) = event
-            && ev.call_id == call_id
-        {
-            break ev;
+        match event {
+            EventMsg::ExecCommandEnd(event) if event.call_id == call_id => {
+                assert!(end_event.replace(event).is_none(), "duplicate command end");
+            }
+            EventMsg::ItemCompleted(completed) => {
+                if let TurnItem::CommandExecution(item) = completed.item
+                    && item.id == call_id
+                {
+                    assert!(
+                        completed_item.replace(item).is_none(),
+                        "duplicate command completion"
+                    );
+                }
+            }
+            _ => {}
+        }
+        // Either event may be observed first. A legacy end requires an observed
+        // native exit; the canonical item's Option keeps that distinction.
+        if let Some(item) = completed_item.take() {
+            if let Some(end) = end_event.take() {
+                break (end, item);
+            }
+            completed_item = Some(item);
         }
     };
-    (end_event, turn_completed)
+    (end_event, completed_item, turn_completed)
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

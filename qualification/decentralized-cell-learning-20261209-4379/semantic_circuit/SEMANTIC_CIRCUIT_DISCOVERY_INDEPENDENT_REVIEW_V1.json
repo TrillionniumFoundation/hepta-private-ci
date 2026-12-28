@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.semantic_discovery.independent_static_review.v1",
+  "scope": "Static source inspection, hash, order and retained row arithmetic only; no discovery/evaluation import, no new RNG, grading, worlds, model or native calls. Execution hashes attest to retained bytes, not an external timestamp.",
+  "reviewed_bases": {
+    "DISCOVERY_PROTOCOL.json": "a89ac10921c1c309c91b0937d62b0c30ae57780a5c0eb94f655141d294af7045",
+    "DISCOVERY_EXECUTION.json": "4c26e97bac9dd04336972fcbf6225271f554d8a8ca5867f7fe5f60deb2ebb3b2",
+    "DISCOVERY_RESULT.json": "f168c41b8821558916fb705a6d2047d4897d5ae5258edcd1f27125c81ed7209d",
+    "DISCOVERY_STDERR.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "discover.py": "75b676dc312d3fb95d53ec19cb0e18dbfd42ccc9410ee00f234ca865f8ac8783",
+    "slots.py": "53295b1c5c9d7b64e35b02f43106a77f603bb5d34372cea674369acdd6dd3591",
+    "RESULT.json": "35a2826ffb17687bdbefb5521ce3afd3734bb08eccf2b6dfe043ff94fbdc293e"
+  },
+  "frozen_dataset_sha256": "f2747bda8f716d4ad374aa83b16dbbefb97dfc6efb93cfc391a3faa6399b77c1",
+  "prior_review_sha256": "17fc36430e1a0538395f0ff6a4b7f797eaf20e745840dee30fa099ab3a293866",
+  "findings": [
+    "The partition recursion is complete and unique: deleting the first labelled role determines one tail partition and a unique insertion, either singleton or into one existing block. Bell(6)=203, perfect matchings 5*3*1=15, singleton-only=1. All partitions does not put neutral odds on each edge: P(same)=Bell(5)/Bell(6)=52/203, versus 1/5 under pairs.",
+    "Within a topology, deterministic tables conflict at a common key with different observed values or impose one uniform draw per distinct (block,key). Removing the singleton likelihood multiplies by product over blocks K^(sum individual key counts minus union key count). Assumes ignorable sampling, iid uniform primitives and declared type equality; a repeated key is not a fresh supervised observation. Unsupported pair-only models abstain, with no normalizable posterior.",
+    "For a queried primitive v, posterior probability is (K*known_mass[v]+unseen_mass)/(K*total). Strict >1/2 is the positive expected utility test for +1/-1/0 with zero routing cost and a specified prior. It is per primitive, not a joint multi-field patch utility guarantee. For an unvoted primitive among K>=2 a strict majority is impossible. The edge diagnostic thresholds posterior co-membership separately; it is not the prediction path or a MAP partition, and no transitive link closure is guaranteed.",
+    "Historical fitting takes only eight previously exposed public-probe winners as supervision. The target selector sees contract plus A-D replacements; prior shared choices are compared after choices. All eight match; no additional evidence of hidden grading or generalization. Oracle task family, hand-designed parser/role types, same previously exposed select set, in-process access to full result, old 32 offline probes / 64 public fit checks remain. No original six-action submission test.",
+    "Typed history reduces to four partitions with weights 1,2,1,2. Endpoint co-membership mass=4/6=2/3; for the unseen upper-include field with observed lower-include, predictive mass is 2/3+(1/3)*(1/2)=5/6. Whitespace and case symbols have disjoint key sets, so their pooling posterior remains 1/2. Counts and missing are singletons by declaration.",
+    "Synthetic generators pass only observed key-value tables, topology restriction and shared alphabet/cardinality to infer. Hidden values and planted pairs are for scoring. Random masks are sampled without using hidden values; different densities are different worlds. Under independent iid uniform hidden tables, any action based on observed history for an unobserved entry has mean net 1/4 - 3/4 = -1/2 conditional on acting. Negative results are expected. A paired-only topology can have zero support on independent worlds. Singleton abstention is a zero-utility benchmark.",
+    "640 distinct scheduled seeds, 64 worlds per condition and 11520 held keys per rule, not 11520 independent user tasks. Queries share worlds and all three rules share each world. Exact enumeration is Bell-number growth; these scores omit routing latency and message cost. No real learned parser, native topology admission, privacy, decentralization or foundation-model claim."
+  ],
+  "columns": [
+    "correct",
+    "wrong",
+    "abstain",
+    "net",
+    "inconsistent_worlds",
+    "true_links",
+    "false_links",
+    "missed_links"
+  ],
+  "retained_aggregation": {
+    "paired": {
+      "independent": [
+        0,
+        0,
+        5760,
+        0,
+        0,
+        0,
+        0,
+        960
+      ],
+      "all": [
+        1722,
+        349,
+        3689,
+        1373,
+        0,
+        653,
+        160,
+        307
+      ],
+      "pairs": [
+        1810,
+        113,
+        3837,
+        1697,
+        0,
+        709,
+        39,
+        251
+      ]
+    },
+    "independent": {
+      "independent": [
+        0,
+        0,
+        5760,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "all": [
+        258,
+        848,
+        4654,
+        -590,
+        0,
+        0,
+        262,
+        0
+      ],
+      "pairs": [
+        142,
+        448,
+        5170,
+        -306,
+        195,
+        0,
+        147,
+        0
+      ]
+    }
+  },
+  "retained_by_density": [
+    {
+      "world": "paired",
+      "m": 1,
+      "net": {
+        "independent": 0,
+        "all": -10,
+        "pairs": 2
+      },
+      "inconsistent_pairs_worlds": 0
+    },
+    {
+      "world": "paired",
+      "m": 2,
+      "net": {
+        "independent": 0,
+        "all": 151,
+        "pairs": 332
+      },
+      "inconsistent_pairs_worlds": 0
+    },
+    {
+      "world": "paired",
+      "m": 3,
+      "net": {
+        "independent": 0,
+        "all": 428,
+        "pairs": 534
+      },
+      "inconsistent_pairs_worlds": 0
+    },
+    {
+      "world": "paired",
+      "m": 4,
+      "net": {
+        "independent": 0,
+        "all": 474,
+        "pairs": 499
+      },
+      "inconsistent_pairs_worlds": 0
+    },
+    {
+      "world": "paired",
+      "m": 5,
+      "net": {
+        "independent": 0,
+        "all": 330,
+        "pairs": 330
+      },
+      "inconsistent_pairs_worlds": 0
+    },
+    {
+      "world": "independent",
+      "m": 1,
+      "net": {
+        "independent": 0,
+        "all": -41,
+        "pairs": -8
+      },
+      "inconsistent_pairs_worlds": 0
+    },
+    {
+      "world": "independent",
+      "m": 2,
+      "net": {
+        "independent": 0,
+        "all": -276,
+        "pairs": -275
+      },
+      "inconsistent_pairs_worlds": 8
+    },
+    {
+      "world": "independent",
+      "m": 3,
+      "net": {
+        "independent": 0,
+        "all": -198,
+        "pairs": -23
+      },
+      "inconsistent_pairs_worlds": 59
+    },
+    {
+      "world": "independent",
+      "m": 4,
+      "net": {
+        "independent": 0,
+        "all": -69,
+        "pairs": 0
+      },
+      "inconsistent_pairs_worlds": 64
+    },
+    {
+      "world": "independent",
+      "m": 5,
+      "net": {
+        "independent": 0,
+        "all": -6,
+        "pairs": 0
+      },
+      "inconsistent_pairs_worlds": 64
+    }
+  ],
+  "counts": {
+    "worlds": 640,
+    "queries_per_arm": 11520,
+    "retained_world_arm_vectors": 1920,
+    "new_experiments": 0
+  },
+  "verdict": "Consistent within declared discrete simulation and exposed historical alignment; conditional, not evidence of autonomous field discovery."
+}

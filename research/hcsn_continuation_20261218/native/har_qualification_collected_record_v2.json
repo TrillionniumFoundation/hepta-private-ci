@@ -1,0 +1,162 @@
+{
+  "schema": "hepta-compute-job-v1",
+  "request_id": "hcsn-har-qualification-t4-20261218-v2",
+  "provider": "colab",
+  "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+  "state": "COLLECTED",
+  "created_at": "2026-12-19T02:39:49.740555+00:00",
+  "updated_at": "2026-12-19T02:43:39.687339+00:00",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "T4",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "effects": {
+    "allocate": {
+      "at": "2026-12-19T02:40:11.223079+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-19T02:40:23.243550+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-19T02:43:31.457158+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-19T02:40:41.656878+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-19T02:40:40.653845+00:00",
+      "status": "confirmed"
+    }
+  },
+  "artifact_manifest": {
+    "har_qualification_v1.tar.gz": {
+      "sha256": "21baad840b95174e50c4c0b6ab53cae69af4e513e7ad574c236a9da30b937101",
+      "size": 87149
+    },
+    "har_wrapper_receipt.json": {
+      "sha256": "3824093d320b4aaf74049e265bf58e7989837658be6e8e306224571f476c8f56",
+      "size": 2986
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "9bec30a2ef4cab4abe046bc0548674b8f56a628cbd8b65e02703cded8c6b0381",
+      "size": 4436
+    }
+  },
+  "intent": {
+    "accelerator": "T4",
+    "artifacts": [
+      "har_qualification_v1.tar.gz",
+      "har_wrapper_receipt.json"
+    ],
+    "requested_provider": "colab",
+    "source_sha256": "02997ac87c0f14274eaff23fd38d9c758cb2c5a9905e4e7826a24f8908096b20",
+    "timeout": 600
+  },
+  "receipts": {
+    "allocate": {
+      "phase": "runtime_ready",
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "owned_runtime": true,
+      "owned_kernel": false,
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 0,
+      "updated_at": "2026-12-19T02:40:23.158745+00:00"
+    },
+    "bind": {
+      "phase": "bound",
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "owned_runtime": true,
+      "owned_kernel": true,
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 1,
+      "updated_at": "2026-12-19T02:40:40.573166+00:00"
+    },
+    "observation": {
+      "state": "succeeded",
+      "cloud_execution_stopped": true,
+      "code_sha256": "02997ac87c0f14274eaff23fd38d9c758cb2c5a9905e4e7826a24f8908096b20",
+      "payload_sha256": "e22d41191ae7644cdc31982576d7c93646a7f2a5f1a4ced4fb6a8d0cde129846",
+      "submit_attempts": 1,
+      "error_code": null,
+      "updated_at": 1797648064.6806216
+    },
+    "release": {
+      "phase": "released",
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "owned_runtime": true,
+      "owned_kernel": true,
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 1,
+      "release_submit_attempts": 1,
+      "updated_at": "2026-12-19T02:43:39.604889+00:00"
+    },
+    "run": {
+      "state": "succeeded",
+      "cloud_execution_stopped": true,
+      "code_sha256": "02997ac87c0f14274eaff23fd38d9c758cb2c5a9905e4e7826a24f8908096b20",
+      "payload_sha256": "e22d41191ae7644cdc31982576d7c93646a7f2a5f1a4ced4fb6a8d0cde129846",
+      "submit_attempts": 1,
+      "error_code": null,
+      "updated_at": 1797648064.6806216
+    },
+    "submit_local": {
+      "state": "queued",
+      "cloud_execution_stopped": false,
+      "code_sha256": "02997ac87c0f14274eaff23fd38d9c758cb2c5a9905e4e7826a24f8908096b20",
+      "payload_sha256": "e22d41191ae7644cdc31982576d7c93646a7f2a5f1a4ced4fb6a8d0cde129846",
+      "submit_attempts": 0,
+      "error_code": null,
+      "updated_at": 1797648041.6068037
+    }
+  },
+  "outputs": {
+    "files": [
+      {
+        "name": "har_qualification_v1.tar.gz",
+        "bytes": 87149,
+        "sha256": "21baad840b95174e50c4c0b6ab53cae69af4e513e7ad574c236a9da30b937101"
+      },
+      {
+        "name": "har_wrapper_receipt.json",
+        "bytes": 2986,
+        "sha256": "3824093d320b4aaf74049e265bf58e7989837658be6e8e306224571f476c8f56"
+      }
+    ],
+    "logs": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "complete": true
+      },
+      "stdout": {
+        "bytes": 4436,
+        "sha256": "9bec30a2ef4cab4abe046bc0548674b8f56a628cbd8b65e02703cded8c6b0381",
+        "complete": true
+      }
+    },
+    "missing_expected_artifacts": []
+  },
+  "private_account_and_runtime_identifiers_omitted": true
+}

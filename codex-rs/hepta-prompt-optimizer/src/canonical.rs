@@ -14,7 +14,7 @@ use std::fmt;
 use codex_hepta_kg::KnowledgeGenerationV2;
 use codex_hepta_kg::KnowledgeRelationKindV2;
 use codex_hepta_kg::KnowledgeRelationQueryV2;
-use codex_hepta_kg::query_relations;
+use codex_hepta_kg::query_relations_external;
 use codex_hepta_learning_ledger::CandidateSetCompletenessReceiptV1;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
@@ -581,7 +581,7 @@ pub fn select_portfolio_v1(
         .iter()
         .map(|row| row.binding.factor_id.clone())
         .collect::<Vec<_>>();
-    let relation_result = query_relations(
+    let (relation_result, _) = query_relations_external(
         graph,
         KnowledgeRelationQueryV2 {
             query_id: request.graph_query_id,
@@ -601,6 +601,7 @@ pub fn select_portfolio_v1(
             ],
             maximum_edges: MAX_CANONICAL_INTERACTION_EDGES,
         },
+        /*maximum_support_work*/ None,
     )
     .map_err(|e| CanonicalPromptError::KnowledgeGraph(format!("{e:?}")))?;
     if relation_result.omitted_count != 0 {
@@ -860,6 +861,27 @@ pub struct PromptExerciseDecisionV1 {
     pub policy_digest: Digest32,
     pub receipt_digest: Digest32,
     pub authority: AuthorityPosture,
+}
+
+impl PromptExerciseDecisionV1 {
+    /// Check the deterministic receipt against its retained portfolio digest.
+    /// This does not refresh a registry or confer execution authority.
+    pub fn is_bound_to_portfolio_receipt(&self, portfolio_digest: Digest32) -> bool {
+        !portfolio_digest.is_zero()
+            && !self.policy_digest.is_zero()
+            && !self.receipt_digest.is_zero()
+            && !self.authority.grants_any()
+            && self.receipt_digest
+                == digest_exercise_receipt(
+                    &self.factor_or_portfolio_id,
+                    self.decision_boundary,
+                    self.exercise_now_value_q32,
+                    self.wait_value_q32,
+                    self.decision,
+                    self.policy_digest,
+                    portfolio_digest,
+                )
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

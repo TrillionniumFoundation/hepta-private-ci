@@ -46,6 +46,7 @@ mod marketplace_add;
 mod marketplace_remove;
 mod marketplace_upgrade;
 mod mcp_event_stream;
+mod mcp_oauth_discovery_errors;
 mod mcp_resource;
 mod mcp_resource_origin;
 mod mcp_server_elicitation;
@@ -102,6 +103,8 @@ mod thread_metadata_update;
 mod thread_name_websocket;
 mod thread_queue;
 mod thread_read;
+#[path = "thread_read_live.rs"]
+mod thread_read_live;
 mod thread_resume;
 mod thread_revert;
 mod thread_rollback;

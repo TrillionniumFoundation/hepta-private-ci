@@ -1,0 +1,53 @@
+{
+  "actual_root_curator_go_path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v4/ROOT_CURATOR_GO_B2_V4.json",
+  "automatic_retries": 0,
+  "command": {
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v4/bind_root_curator_v4.py",
+      "--curator-go-sha256",
+      "ROOT_ACTUAL_CURATOR_GO_SHA256"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v4",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "cell-fcf2-b2-v4-single-curator-go-binding-20261223",
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "timeout_seconds": 90
+  },
+  "formal_study_authorized": false,
+  "new_model_or_payload_calls": 0,
+  "only_command_substitution": "ROOT_ACTUAL_CURATOR_GO_SHA256",
+  "original_scientific_budgets_and_lease_unchanged": true,
+  "output_files": [
+    "EXECUTION_INPUTS_B2_V4.json",
+    "FORMAL_PLAN_BOUND_B2_V4.json",
+    "ROOT_STUDY_GO_READY_TEMPLATE_B2_V4.json",
+    "CURATOR_BINDING_RESULT_V4.json"
+  ],
+  "purpose": "One metadata-only field binding; no curator or scientific execution",
+  "recipe": {
+    "bytes": 10619,
+    "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v4/FORMAL_INPUT_RECIPE_B2_V4.json",
+    "sha256": "ff0f54251f8a4237bf1658e024826238f284c2af01babcfd636d513c1b5b856b"
+  },
+  "schema": "hepta.research.b2-v4-curator-binding-plan.v1",
+  "script": {
+    "bytes": 6219,
+    "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v4/bind_root_curator_v4.py",
+    "sha256": "3208620c2a4f8a5a8596981d63df6960e0251af31cbc013c754cd00764273d99"
+  },
+  "separate_actual_root_study_GO_after_binding_required": true,
+  "source_manifest": {
+    "bytes": 23834,
+    "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v4/SOURCE_MANIFEST_B2_V4.json",
+    "sha256": "bd02fc7f6d35c0682084cd510229203647a80009599542f649aa245be4db08e7"
+  },
+  "status": "WAITING_FOR_ACTUAL_ROOT_CURATOR_GO"
+}

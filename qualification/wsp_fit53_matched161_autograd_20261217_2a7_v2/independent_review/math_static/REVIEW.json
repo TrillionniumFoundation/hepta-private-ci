@@ -1,0 +1,70 @@
+{
+  "actual_calls": {
+    "Actor": 0,
+    "entropy": 0,
+    "newest_challenge_reads": 0,
+    "represent": 0,
+    "scientific_module_import": 0,
+    "solver": 0,
+    "training": 0,
+    "value_DP": 0,
+    "world": 0
+  },
+  "additional_semantic_reads": [
+    "evidence_io.py",
+    "reach_constraints.py",
+    "train_io.py",
+    "environment_profile.py",
+    "limits.py",
+    "common.py",
+    "fixed_value_core.py",
+    "original.py",
+    "prepare_inputs.py"
+  ],
+  "core_files_semantically_reviewed": [
+    "train_autograd.py",
+    "replay.py",
+    "verify_endpoint.py",
+    "run_once.py",
+    "evaluate_a3_after_bp.py",
+    "supervise_once.py",
+    "freeze_protocol.py",
+    "qualify_datafree.py"
+  ],
+  "findings": {
+    "A3_semantic_evaluation_after_full_BP_finalization": true,
+    "A3_tail_cannot_continue_training_or_CE": true,
+    "all_existing_BP_files_rechecked_after_A3": true,
+    "fixed_step2048_only_no_checkpoint_selection": true,
+    "full_whole_policy_rootmax_teacher": true,
+    "raw_finite_endpoints_quality_even_if_region_fails": true,
+    "reset_R_every_round_max4": true,
+    "rounded_actual_margin_root_gates_separate_from_inner_diagnostic": true,
+    "same_platform_A3_71433_Actor_322_DP_tail_budgeted": true,
+    "source_H49_training_target_platform_migration_explicit": true,
+    "source_roles_not_OS_sandbox": true,
+    "supervisor_before_import_hashes_all_inputs_sources": true
+  },
+  "legacy_limits_note": "limits.py ALPHA and old arm constants are not used by this protocol; only common.py imported byte caps are active. Scientific alpha and current execution limits come from frozen protocol.",
+  "limits_checked": {
+    "direct_representation": 71433,
+    "minimum_free_bytes": 536870912,
+    "process_group_cpu_seconds": 500,
+    "rss_bytes": 1610612736,
+    "separate_probe_backward": 4,
+    "total_actor": 500031,
+    "training_backward": 8192,
+    "value_passes": 1610,
+    "value_updates": 714330,
+    "wall_seconds": 600
+  },
+  "remaining_preexecution_conditions": [
+    "Final protocol must bind these exact source identities and current full input/declaration manifests.",
+    "Both current-source synthetic qualifications must pass and be pinned; historical launch_unknown remains separately recorded.",
+    "Git freeze and all remote content checks must complete before the sole scientific launch.",
+    "This is static review, not evidence of candidate feasibility or successful target-platform migration."
+  ],
+  "schema": "matched161-v2-independent-static-review",
+  "source_files_hashed_AST": 20,
+  "status": "PASS_CONDITIONAL_STATIC_REVIEW"
+}

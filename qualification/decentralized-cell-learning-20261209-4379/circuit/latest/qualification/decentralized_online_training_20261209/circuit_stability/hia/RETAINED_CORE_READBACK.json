@@ -1,0 +1,15 @@
+{
+  "contract_version": "hepta.hia.agent-native.v1",
+  "request_id": "r-7eb71e6182f69cf31a1cbccfeb2038c88eee76198c5e1f3f20942ed298f752e3",
+  "result": {
+    "artifact": {
+      "id": "a-1d6fa7d688d44b4b8a1abfcd23945c18",
+      "sha256": "a0c49d8495534e9debb710fee188b7d4909de543aa35a7ac9b4c5d29f3cfceca",
+      "uri": "hia://artifacts/a213bf08c6ed47cc871153d4a873e1e1"
+    },
+    "content": "{\"exports\":[\"row_gain\"],\"functions\":[{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[\"a\"],\"attrs\":{\"mode\":\"wrap\"},\"op\":\"int.cast\",\"out\":[{\"name\":\"a64\",\"type\":\"u64\"}]},{\"args\":[\"b\"],\"attrs\":{\"mode\":\"wrap\"},\"op\":\"int.cast\",\"out\":[{\"name\":\"b64\",\"type\":\"u64\"}]},{\"args\":[\"a64\",\"a64\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"twice_a\",\"type\":\"u64\"}]},{\"args\":[\"twice_a\",\"b64\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"total\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"u8\"}]},{\"args\":[],\"attrs\":{\"value\":1},\"op\":\"const\",\"out\":[{\"name\":\"one\",\"type\":\"u8\"}]},{\"args\":[],\"attrs\":{\"value\":12},\"op\":\"const\",\"out\":[{\"name\":\"bound0\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":6},\"op\":\"const\",\"out\":[{\"name\":\"bound1\",\"type\":\"u64\"}]},{\"args\":[\"row\",\"zero\"],\"attrs\":{},\"op\":\"compare.eq\",\"out\":[{\"name\":\"first\",\"type\":\"bool\"}]},{\"args\":[\"row\",\"one\"],\"attrs\":{},\"op\":\"compare.le\",\"out\":[{\"name\":\"valid_row\",\"type\":\"bool\"}]},{\"args\":[\"first\",\"bound0\",\"bound1\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"bound\",\"type\":\"u64\"}]},{\"args\":[\"total\",\"bound\"],\"attrs\":{},\"op\":\"compare.le\",\"out\":[{\"name\":\"within\",\"type\":\"bool\"}]},{\"args\":[\"valid_row\",\"within\"],\"attrs\":{},\"op\":\"bool.and\",\"out\":[{\"name\":\"accepted\",\"type\":\"bool\"}]},{\"args\":[\"accepted\",\"one\",\"zero\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"result\",\"type\":\"u8\"}]}],\"params\":[{\"name\":\"a\",\"type\":\"u32\"},{\"name\":\"b\",\"type\":\"u32\"},{\"name\":\"row\",\"type\":\"u8\"}],\"term\":{\"op\":\"ret\",\"values\":[\"result\"]}}],\"effects\":[],\"entry\":\"entry\",\"name\":\"row_gain\",\"params\":[{\"name\":\"a\",\"type\":\"u32\"},{\"name\":\"b\",\"type\":\"u32\"},{\"name\":\"row\",\"type\":\"u8\"}],\"returns\":[\"u8\"]}],\"module\":\"cell_common_gain_row\",\"schema\":\"hepta.hia.program.v6\"}",
+    "encoding": "utf8",
+    "next_cursor": null
+  },
+  "status": "completed"
+}

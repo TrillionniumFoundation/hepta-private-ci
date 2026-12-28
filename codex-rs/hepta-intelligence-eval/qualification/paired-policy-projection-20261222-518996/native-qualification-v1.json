@@ -1,0 +1,115 @@
+{
+  "schema": "paired-policy-projection-native-qualification-v1",
+  "source_base": "c4fe09f91c3d4082885ac3dabacdd0e80c0ea59b",
+  "functional_gate": {
+    "job": "1a29cc75b0f-d253-8cb1",
+    "status": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "native_test_invocations": 1,
+    "tests_passed": 35,
+    "new_projection_tests": 7,
+    "existing_ope_tests": 28,
+    "other_tests_not_selected": 130,
+    "source_files": [
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+        "bytes": 16406,
+        "sha256": "55330a828647490d667921d1b98b8f3aa1da4dc5bf34abbd55b628dfec64165f",
+        "git_blob": "25f90abce98f88fdb21955908c2a7b72686799be"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/paired_policy_projection.rs",
+        "bytes": 4986,
+        "sha256": "378363b1b8fee0b370cf140d727791b434cc1708b4c03afb8c7c41633b82c4f7",
+        "git_blob": "186478351dbc1e054f1e742be31ab7a2dc65bd2f"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/paired_policy_projection_tests.rs",
+        "bytes": 10434,
+        "sha256": "cd5858ea1302e9c4e687b9e08dd8f7416b78a682735108ed21af5c2f51b039e8",
+        "git_blob": "616df9175749566cf108958a00bcf42929879b4d"
+      }
+    ],
+    "raw_archive_bytes": 24779,
+    "raw_archive_sha256": "5d801c88423cea44ee2ab9f910ce7786f8f1daec210fcd191702f7c60f83f3f3",
+    "test_command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-intelligence-eval",
+      "--lib",
+      "--locked",
+      "-E",
+      "test(paired_policy_projection::tests::) | test(ope::)",
+      "--test-threads",
+      "1"
+    ],
+    "test_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_stderr_sha256": "b18e261341cca77e8fa404ce050c4662b2e0fb788d7bcbaec894b03d4b84c974"
+  },
+  "final_source_files": [
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+      "bytes": 16406,
+      "sha256": "55330a828647490d667921d1b98b8f3aa1da4dc5bf34abbd55b628dfec64165f",
+      "git_blob": "25f90abce98f88fdb21955908c2a7b72686799be"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/paired_policy_projection.rs",
+      "bytes": 4986,
+      "sha256": "378363b1b8fee0b370cf140d727791b434cc1708b4c03afb8c7c41633b82c4f7",
+      "git_blob": "186478351dbc1e054f1e742be31ab7a2dc65bd2f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/paired_policy_projection_tests.rs",
+      "bytes": 10496,
+      "sha256": "7da6d8c9994c7de0ad1a2a28c1d7a8c003337246cef3bdd72ad30b9cb0c42f0f",
+      "git_blob": "3225de8565e8c81e15f48d54c27455dd9b344716"
+    }
+  ],
+  "post_functional_gate_change": {
+    "only": "one test-local tuple type alias",
+    "production_source_unchanged": true,
+    "exact_text_substitution_independently_verified": true,
+    "test_executions": 0,
+    "check_job": "1a29ccae25b-d253-8cfc",
+    "check_exit_code": 0,
+    "selected_crate_strict_clippy": true,
+    "whole_dependency_zero_warning_claim": false,
+    "existing_cargo_unused_imbl_patch_warning_retained": true,
+    "final_test_sha256": "7da6d8c9994c7de0ad1a2a28c1d7a8c003337246cef3bdd72ad30b9cb0c42f0f"
+  },
+  "preparation_failures_retained": [
+    {
+      "job": "1a29cbd4a54-d253-8bd2",
+      "reason": "fixed tracked Cargo config blob not locally materialized",
+      "tests_started": false
+    },
+    {
+      "job": "1a29cc637c5-d253-8c8e",
+      "reason": "source sparse cone mode differs from preparation assertion",
+      "tests_started": false
+    }
+  ],
+  "colab": {
+    "actual_provider": "colab",
+    "actual_successful_submissions": 1,
+    "fully_collected": true,
+    "owned_runtime_normally_released": true,
+    "outcome_sha256": "373a5597a37a1881675a3a962e56a50452ca51905b050442b105ff8bc39bb359",
+    "exhaustive_cases": 528163,
+    "oracle_distance_comparisons": 1706259,
+    "q32_cases": 1350,
+    "invalid_input_categories": 13,
+    "scientific_duration_ns": 11076492345,
+    "aggregate_cgroup_enforcement_claim": false
+  },
+  "production_sampling_integrated": false,
+  "real_model_reward_measured": false,
+  "paired_confidence_product_integrated": false,
+  "adoption_authority_created": false,
+  "default_behavior_changed": false,
+  "full_workspace_tested": false
+}

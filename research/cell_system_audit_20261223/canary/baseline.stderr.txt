@@ -1,0 +1,283 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/alex/work/cell-fcf2-canary-20261223/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.0
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.4
+   Compiling generic-array v0.14.7
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling codex-hepta-types v0.0.0 (/home/alex/work/cell-fcf2-canary-20261223/codex-rs/hepta-types)
+   Compiling codex-hepta-plasticity v0.0.0 (/home/alex/work/cell-fcf2-canary-20261223/codex-rs/hepta-plasticity)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.54s
+────────────
+ Nextest run ID 7b96b4f6-9893-4a25-9f89-42882394b8a4 with nextest profile: local
+    Starting 6 tests across 1 binary (80 tests skipped)
+  TRY 1 FAIL [   0.005s] (───) codex-hepta-plasticity topology_canary::regression_tests::delayed_regression_count_is_accepted_and_revises_successful_steps
+  stdout ───
+
+    running 1 test
+    test topology_canary::regression_tests::delayed_regression_count_is_accepted_and_revises_successful_steps ... FAILED
+
+    failures:
+
+    failures:
+        topology_canary::regression_tests::delayed_regression_count_is_accepted_and_revises_successful_steps
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'topology_canary::regression_tests::delayed_regression_count_is_accepted_and_revises_successful_steps' (339896) panicked at hepta-plasticity/src/topology_canary_regression_tests.rs:66:5:
+    assertion `left == right` failed
+      left: 2
+     right: 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  TRY 1 FAIL [   0.005s] (───) codex-hepta-plasticity topology_canary::regression_tests::allowed_regression_then_enough_healthy_steps_can_finish
+  stdout ───
+
+    running 1 test
+    test topology_canary::regression_tests::allowed_regression_then_enough_healthy_steps_can_finish ... FAILED
+
+    failures:
+
+    failures:
+        topology_canary::regression_tests::allowed_regression_then_enough_healthy_steps_can_finish
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'topology_canary::regression_tests::allowed_regression_then_enough_healthy_steps_can_finish' (339897) panicked at hepta-plasticity/src/topology_canary_regression_tests.rs:106:5:
+    assertion `left == right` failed
+      left: 3
+     right: 2
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  TRY 1 FAIL [   0.005s] (───) codex-hepta-plasticity topology_canary::regression_tests::terminal_fault_does_not_earn_success_or_keep_reclassified_successes
+  stdout ───
+
+    running 1 test
+    test topology_canary::regression_tests::terminal_fault_does_not_earn_success_or_keep_reclassified_successes ... FAILED
+
+    failures:
+
+    failures:
+        topology_canary::regression_tests::terminal_fault_does_not_earn_success_or_keep_reclassified_successes
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'topology_canary::regression_tests::terminal_fault_does_not_earn_success_or_keep_reclassified_successes' (339894) panicked at hepta-plasticity/src/topology_canary_regression_tests.rs:147:5:
+    assertion `left == right` failed
+      left: 1
+     right: 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  TRY 1 FAIL [   0.005s] (───) codex-hepta-plasticity topology_canary::regression_tests::regression_counter_cannot_rewind_or_change_committed_history
+  stdout ───
+
+    running 1 test
+    test topology_canary::regression_tests::regression_counter_cannot_rewind_or_change_committed_history ... FAILED
+
+    failures:
+
+    failures:
+        topology_canary::regression_tests::regression_counter_cannot_rewind_or_change_committed_history
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'topology_canary::regression_tests::regression_counter_cannot_rewind_or_change_committed_history' (339893) panicked at hepta-plasticity/src/topology_canary_regression_tests.rs:41:5:
+    assertion `left == right` failed
+      left: Ok(StructuralCanaryReceiptV1 { state: Running, plan_digest: Digest32("e191d4fad1df5917e8bd49fbab08be817ef5c777a24e203fb1dd1c46e5e603ca"), observed_steps: 2, successful_steps: 2, last_observation_digest: Digest32("27c3b521c6a07bc56e8cc4ddb3c0739fd8ee7b1e4840eb853057ab85b31f3bd1"), observation_chain_digest: Digest32("04fb524bdc19f36df386c8d3073cd01c65ca717eb708ade9ea865d61189f18a4"), receipt_digest: Digest32("d63af51eec54d7408c819f54f13377bd9667c72ca64e1b6b5a9e090011ae3350") })
+     right: Err(Sequence)
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  TRY 1 FAIL [   0.005s] (───) codex-hepta-plasticity topology_canary::regression_tests::tolerated_regression_does_not_satisfy_the_success_requirement
+  stdout ───
+
+    running 1 test
+    test topology_canary::regression_tests::tolerated_regression_does_not_satisfy_the_success_requirement ... FAILED
+
+    failures:
+
+    failures:
+        topology_canary::regression_tests::tolerated_regression_does_not_satisfy_the_success_requirement
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'topology_canary::regression_tests::tolerated_regression_does_not_satisfy_the_success_requirement' (339895) panicked at hepta-plasticity/src/topology_canary_regression_tests.rs:81:5:
+    assertion `left == right` failed
+      left: 1
+     right: 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  TRY 1 FAIL [   0.006s] (───) codex-hepta-plasticity topology_canary::regression_tests::delayed_regressions_exhaust_the_budget_and_reconcile_abort_counts
+  stdout ───
+
+    running 1 test
+    test topology_canary::regression_tests::delayed_regressions_exhaust_the_budget_and_reconcile_abort_counts ... FAILED
+
+    failures:
+
+    failures:
+        topology_canary::regression_tests::delayed_regressions_exhaust_the_budget_and_reconcile_abort_counts
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'topology_canary::regression_tests::delayed_regressions_exhaust_the_budget_and_reconcile_abort_counts' (339898) panicked at hepta-plasticity/src/topology_canary_regression_tests.rs:126:5:
+    assertion `left == right` failed
+      left: 1
+     right: 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  TRY 2 FAIL [   0.005s] (1/6) codex-hepta-plasticity topology_canary::regression_tests::delayed_regressions_exhaust_the_budget_and_reconcile_abort_counts
+  stdout ───
+
+    running 1 test
+    test topology_canary::regression_tests::delayed_regressions_exhaust_the_budget_and_reconcile_abort_counts ... FAILED
+
+    failures:
+
+    failures:
+        topology_canary::regression_tests::delayed_regressions_exhaust_the_budget_and_reconcile_abort_counts
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'topology_canary::regression_tests::delayed_regressions_exhaust_the_budget_and_reconcile_abort_counts' (339905) panicked at hepta-plasticity/src/topology_canary_regression_tests.rs:126:5:
+    assertion `left == right` failed
+      left: 1
+     right: 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  TRY 2 FAIL [   0.005s] (2/6) codex-hepta-plasticity topology_canary::regression_tests::delayed_regression_count_is_accepted_and_revises_successful_steps
+  stdout ───
+
+    running 1 test
+    test topology_canary::regression_tests::delayed_regression_count_is_accepted_and_revises_successful_steps ... FAILED
+
+    failures:
+
+    failures:
+        topology_canary::regression_tests::delayed_regression_count_is_accepted_and_revises_successful_steps
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'topology_canary::regression_tests::delayed_regression_count_is_accepted_and_revises_successful_steps' (339908) panicked at hepta-plasticity/src/topology_canary_regression_tests.rs:66:5:
+    assertion `left == right` failed
+      left: 2
+     right: 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  TRY 2 FAIL [   0.005s] (3/6) codex-hepta-plasticity topology_canary::regression_tests::allowed_regression_then_enough_healthy_steps_can_finish
+  stdout ───
+
+    running 1 test
+    test topology_canary::regression_tests::allowed_regression_then_enough_healthy_steps_can_finish ... FAILED
+
+    failures:
+
+    failures:
+        topology_canary::regression_tests::allowed_regression_then_enough_healthy_steps_can_finish
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'topology_canary::regression_tests::allowed_regression_then_enough_healthy_steps_can_finish' (339906) panicked at hepta-plasticity/src/topology_canary_regression_tests.rs:106:5:
+    assertion `left == right` failed
+      left: 3
+     right: 2
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  TRY 2 FAIL [   0.005s] (4/6) codex-hepta-plasticity topology_canary::regression_tests::tolerated_regression_does_not_satisfy_the_success_requirement
+  stdout ───
+
+    running 1 test
+    test topology_canary::regression_tests::tolerated_regression_does_not_satisfy_the_success_requirement ... FAILED
+
+    failures:
+
+    failures:
+        topology_canary::regression_tests::tolerated_regression_does_not_satisfy_the_success_requirement
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'topology_canary::regression_tests::tolerated_regression_does_not_satisfy_the_success_requirement' (339909) panicked at hepta-plasticity/src/topology_canary_regression_tests.rs:81:5:
+    assertion `left == right` failed
+      left: 1
+     right: 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  TRY 2 FAIL [   0.005s] (5/6) codex-hepta-plasticity topology_canary::regression_tests::terminal_fault_does_not_earn_success_or_keep_reclassified_successes
+  stdout ───
+
+    running 1 test
+    test topology_canary::regression_tests::terminal_fault_does_not_earn_success_or_keep_reclassified_successes ... FAILED
+
+    failures:
+
+    failures:
+        topology_canary::regression_tests::terminal_fault_does_not_earn_success_or_keep_reclassified_successes
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'topology_canary::regression_tests::terminal_fault_does_not_earn_success_or_keep_reclassified_successes' (339907) panicked at hepta-plasticity/src/topology_canary_regression_tests.rs:147:5:
+    assertion `left == right` failed
+      left: 1
+     right: 0
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+  TRY 2 FAIL [   0.005s] (6/6) codex-hepta-plasticity topology_canary::regression_tests::regression_counter_cannot_rewind_or_change_committed_history
+  stdout ───
+
+    running 1 test
+    test topology_canary::regression_tests::regression_counter_cannot_rewind_or_change_committed_history ... FAILED
+
+    failures:
+
+    failures:
+        topology_canary::regression_tests::regression_counter_cannot_rewind_or_change_committed_history
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'topology_canary::regression_tests::regression_counter_cannot_rewind_or_change_committed_history' (339910) panicked at hepta-plasticity/src/topology_canary_regression_tests.rs:41:5:
+    assertion `left == right` failed
+      left: Ok(StructuralCanaryReceiptV1 { state: Running, plan_digest: Digest32("e191d4fad1df5917e8bd49fbab08be817ef5c777a24e203fb1dd1c46e5e603ca"), observed_steps: 2, successful_steps: 2, last_observation_digest: Digest32("27c3b521c6a07bc56e8cc4ddb3c0739fd8ee7b1e4840eb853057ab85b31f3bd1"), observation_chain_digest: Digest32("04fb524bdc19f36df386c8d3073cd01c65ca717eb708ade9ea865d61189f18a4"), receipt_digest: Digest32("d63af51eec54d7408c819f54f13377bd9667c72ca64e1b6b5a9e090011ae3350") })
+     right: Err(Sequence)
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+────────────
+     Summary [   0.015s] 6 tests run: 0 passed, 6 failed, 80 skipped
+  TRY 2 FAIL [   0.005s] (1/6) codex-hepta-plasticity topology_canary::regression_tests::delayed_regressions_exhaust_the_budget_and_reconcile_abort_counts
+  TRY 2 FAIL [   0.005s] (2/6) codex-hepta-plasticity topology_canary::regression_tests::delayed_regression_count_is_accepted_and_revises_successful_steps
+  TRY 2 FAIL [   0.005s] (3/6) codex-hepta-plasticity topology_canary::regression_tests::allowed_regression_then_enough_healthy_steps_can_finish
+  TRY 2 FAIL [   0.005s] (4/6) codex-hepta-plasticity topology_canary::regression_tests::tolerated_regression_does_not_satisfy_the_success_requirement
+  TRY 2 FAIL [   0.005s] (5/6) codex-hepta-plasticity topology_canary::regression_tests::terminal_fault_does_not_earn_success_or_keep_reclassified_successes
+  TRY 2 FAIL [   0.005s] (6/6) codex-hepta-plasticity topology_canary::regression_tests::regression_counter_cannot_rewind_or_change_committed_history
+error: test run failed
+error: recipe `test` failed on line 89 with exit code 100

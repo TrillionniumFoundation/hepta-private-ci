@@ -1,0 +1,27 @@
+{
+  "scope": "Read-only AST/plain payload verification; no worker/native/prepare/cloud execution by reviewer. Old private-input route remains blocked; compact ELF is a separately authorized new identity.",
+  "passed": true,
+  "checks": {
+    "same_scientific_input:stats_conformance.py": true,
+    "same_scientific_input:STATS_PROTOCOL.zh-CN.md": true,
+    "same_scientific_input:native_input.json": true,
+    "same_scientific_input:bad_asymmetric_input.json": true,
+    "same_scientific_input:bad_sdd_input.json": true,
+    "same_scientific_input:expected.json": true,
+    "same_scientific_input:preparation.json": true,
+    "payload_identity": true,
+    "exact_flat_member_set": true,
+    "all_member_bytes_sha": true,
+    "compact_binary_identity": true,
+    "new_binary_distinct_from_blocked_original": true,
+    "shared_deadline_constants": true
+  },
+  "worker_bytes": 846717,
+  "worker_sha256": "e8935be7a1cd146b1113178f670b37f22d6ad701749fd891bd8f8894aecd4a16",
+  "payload_bytes": 625341,
+  "members": 11,
+  "compact_binary_bytes": 2081896,
+  "compact_binary_sha256": "20f59dfcb902c08fb38bf7e319f4a14cc62103225dc932cd547f0fa223329cb1",
+  "native_executed_by_reviewer": false,
+  "source_review": "Null-safe qualification_summary and positive shared-deadline check before started flag are preserved from flagfix template; scientific driver/protocol/three requests/expected/preparation are unchanged."
+}

@@ -1,0 +1,76 @@
+--- V3/bind_root_curator_v3.py
++++ V4/bind_root_curator_v4.py
+@@ -1,8 +1,8 @@
+ """Bind one actual root curator GO; never execute curator or the study."""
+ import copy,hashlib,json,os,pathlib,stat,sys,time
+-ROOT=pathlib.Path("/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3")
+-CORE=pathlib.Path("/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v3")
+-SOURCE={"path":str(CORE/"SOURCE_MANIFEST_B2_V3.json"),"bytes":23290,"sha256":"c9f9a9203ca03f52167c224987823992b84d4d281ab29a4bc1ff22332433a5c6"}
++ROOT=pathlib.Path("/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v4")
++CORE=pathlib.Path("/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v4")
++SOURCE={"path":str(CORE/"SOURCE_MANIFEST_B2_V4.json"),"bytes":23834,"sha256":"bd02fc7f6d35c0682084cd510229203647a80009599542f649aa245be4db08e7"}
+ def need(ok,why):
+     if not ok: raise ValueError(why)
+ def raw(path,limit=4*1048576):
+@@ -35,11 +35,11 @@
+     actual_sha=sys.argv[2]
+     need(len(actual_sha)==64 and all(c in "0123456789abcdef" for c in actual_sha),"actual GO SHA256")
+     source_guard()
+-    recipe=fixed("FORMAL_INPUT_RECIPE_B2_V3.json",9815,"dc66c2bd514b743bea0ac02bb99f0c1c6bca67b7562d3da844c17b049ab68924")
+-    plan=fixed("FORMAL_PLAN_B2_V3.json",5342,"850593ed68be49ea391bde03277d8ec79514ee087389cf8fe9ca89207d60468d")
+-    study_template=fixed("ROOT_STUDY_GO_TEMPLATE_B2_V3.json",5590,"c26ff2e394c0223d42516f047682c20ecb74ab2342ddd43daa6936b2028137be")
+-    fixed("FROZEN_ASSETS_B2_V3.json",21366,"5c9c3c1479cb61c982c070f1bee20e255b2bf269e7312821ebad80cc610f57e6")
+-    fixed("HISTORICAL_COST_INVENTORY_B2_V3.json",6809,"c7410ade876d81d6c61d5354e37395fc036a1f87cd1953a096cb1a1b3d9e955b")
++    recipe=fixed("FORMAL_INPUT_RECIPE_B2_V4.json",10619,"ff0f54251f8a4237bf1658e024826238f284c2af01babcfd636d513c1b5b856b")
++    plan=fixed("FORMAL_PLAN_B2_V4.json",5833,"ee684b3855a22f4c0c1b86010e73adc9b9a291f5c8b6256ef5513b8b18994d9b")
++    study_template=fixed("ROOT_STUDY_GO_TEMPLATE_B2_V4.json",6158,"358f5862030eefb401f54b8f4512ae506cd9b4ac04869c154ecdf7b96b1c515e")
++    fixed("FROZEN_ASSETS_B2_V4.json",22289,"7bfd4efa1e1165356f62fa5c4192d18dde414213ec33748590af89719a1a29d5")
++    fixed("HISTORICAL_COST_INVENTORY_B2_V4.json",10180,"dc70cc35db21849f16f96f119b077c58ed89de5186062166ca268140baa9a4ec")
+     original=recipe["config"]
+     need(recipe["status"]=="EXACT_METADATA_AWAITING_ROOT_CURATOR_GO"
+          and original["curator_catalog_request"]["go"] is None
+@@ -49,7 +49,7 @@
+          "same unrenewed original lease remains live")
+     for directory in (original["output_directory"],original["transport_root"]):
+         need(not pathlib.Path(directory).exists(),"fresh independent output, never old resume")
+-    go_path=ROOT/"ROOT_CURATOR_GO_B2_V3.json";b=raw(go_path,65536);go=json.loads(b);go_pin=pin(go_path,b)
++    go_path=ROOT/"ROOT_CURATOR_GO_B2_V4.json";b=raw(go_path,65536);go=json.loads(b);go_pin=pin(go_path,b)
+     need(go_pin["sha256"]==actual_sha and go["schema"]=="hepta.learn.har.a4-curator-catalog.go.v1"
+          and go["status"]=="GO" and go["source_manifest_sha256"]==SOURCE["sha256"]
+          and go["curator_result_sha256"]==original["curator_result"]["sha256"]
+@@ -60,22 +60,22 @@
+     config=copy.deepcopy(original);config["curator_catalog_request"]["go"]=go_pin
+     back=copy.deepcopy(config);back["curator_catalog_request"]["go"]=None
+     need(back==original,"the entire config differs only at the single curator GO field")
+-    inputs=put("EXECUTION_INPUTS_B2_V3.json",config)
++    inputs=put("EXECUTION_INPUTS_B2_V4.json",config)
+     bound=copy.deepcopy(plan)
+     args=bound["command"]["args"]
+     need(args.count("ROOT_FINAL_EXECUTION_INPUTS_SHA256")==1,"one original input-hash placeholder")
+     args[args.index("ROOT_FINAL_EXECUTION_INPUTS_SHA256")]=inputs["sha256"]
+     bound.update(actual_execution_inputs=inputs,actual_curator_go=go_pin,state="ROOT_STUDY_GO_STILL_REQUIRED")
+-    bound_pin=put("FORMAL_PLAN_BOUND_B2_V3.json",bound)
++    bound_pin=put("FORMAL_PLAN_BOUND_B2_V4.json",bound)
+     ready=copy.deepcopy(study_template)
+     need(ready["status"]=="TEMPLATE_REQUIRES_ROOT_WRITE","template cannot confer execution GO")
+     ready["execution_inputs_sha256"]=inputs["sha256"];ready["curator_catalog_go"]=go_pin
+     ready["bound_execution_plan"]=bound_pin
+-    ready_pin=put("ROOT_STUDY_GO_READY_TEMPLATE_B2_V3.json",ready)
++    ready_pin=put("ROOT_STUDY_GO_READY_TEMPLATE_B2_V4.json",ready)
+     source_guard()
+-    receipt=put("CURATOR_BINDING_RESULT_V3.json",{"schema":"hepta.research.b2-v3-curator-go-binding.v1",
++    receipt=put("CURATOR_BINDING_RESULT_V4.json",{"schema":"hepta.research.b2-v4-curator-go-binding.v1",
+       "status":"ONE_FIELD_ONLY_ROOT_STUDY_GO_REQUIRED","inputs":inputs,"bound_plan":bound_pin,
+-      "ready_template":ready_pin,"actual_curator_go":go_pin,"original_recipe":pin(ROOT/"FORMAL_INPUT_RECIPE_B2_V3.json"),
++      "ready_template":ready_pin,"actual_curator_go":go_pin,"original_recipe":pin(ROOT/"FORMAL_INPUT_RECIPE_B2_V4.json"),
+       "source_manifest":SOURCE,"config_other_fields_and_array_order_unchanged":True,
+       "source88_unchanged":True,"new_curator_model_Reader_native_or_formal_payload_reads":0,
+       "engineering_observed_ns_before_receipt_write":time.monotonic_ns()-started,
+@@ -85,6 +85,6 @@
+     try:main()
+     except BaseException:
+         import traceback
+-        put("CURATOR_BINDING_FAILURE_V3.json",{"status":"FAILED_METADATA_ONLY","traceback":traceback.format_exc(),
++        put("CURATOR_BINDING_FAILURE_V4.json",{"status":"FAILED_METADATA_ONLY","traceback":traceback.format_exc(),
+           "formal_study_started":False,"new_model_or_payload_calls":0})
+         raise

@@ -1,3 +1,4 @@
+use crate::connection::worker::Command;
 use crate::Sqlite;
 use crate::SqliteConnection;
 use crate::SqliteQueryResult;
@@ -45,6 +46,32 @@ impl<'c> Executor<'c> for &'c mut SqliteConnection {
                 .map_ok(flume::Receiver::into_stream)
                 .try_flatten_stream(),
         )
+    }
+
+    fn fetch_all<'e, 'q, E>(self, mut query: E) -> BoxFuture<'e, Result<Vec<SqliteRow>, Error>>
+    where
+        'c: 'e,
+        E: Execute<'q, Self::Database>,
+        'q: 'e,
+        E: 'q,
+    {
+        let arguments = match query.take_arguments().map_err(Error::Encode) {
+            Ok(arguments) => arguments,
+            Err(error) => return future::ready(Err(error)).boxed(),
+        };
+        let persistent = query.persistent() && arguments.is_some();
+        let sql = query.sql();
+
+        Box::pin(async move {
+            self.worker
+                .oneshot_cmd(|tx| Command::FetchAll {
+                    query: sql,
+                    arguments,
+                    persistent,
+                    tx,
+                })
+                .await?
+        })
     }
 
     fn fetch_optional<'e, 'q, E>(

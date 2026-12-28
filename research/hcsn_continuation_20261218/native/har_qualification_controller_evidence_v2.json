@@ -1,0 +1,255 @@
+{
+  "schema": "hcsn.har.qualification-controller-evidence.v2",
+  "request_id": "hcsn-har-qualification-t4-20261218-v2",
+  "source_sha256": "02997ac87c0f14274eaff23fd38d9c758cb2c5a9905e4e7826a24f8908096b20",
+  "provider_scientific_submission_count": 1,
+  "scientific_replay": false,
+  "controller_jobs": [
+    {
+      "phase": "stage",
+      "host": "rog",
+      "id": "1a28c2b1008-774e-705d",
+      "idempotency_key": "hcsn-r18-har-qualification-stage-20261218-v2",
+      "request_digest": "6d7d226ec4fb602c18efb61d80a4e44a9bcb21530073d94918e18fb88ef6f453",
+      "created_unix_ms": 1797647962120,
+      "launch_state": "launched",
+      "start_reused": false,
+      "terminal": {
+        "job_id": "1a28c2b1008-774e-705d",
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1797647963145,
+        "automatic_retry": false,
+        "timed_out": false,
+        "cancelled": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 327,
+            "stored": 327
+          }
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      }
+    },
+    {
+      "phase": "plan",
+      "host": "rog",
+      "id": "1a28c2b426c-774e-7064",
+      "idempotency_key": "hcsn-r18-har-qualification-plan-20261218-v2",
+      "request_digest": "69227efd8b67206e0b34a5c11e60c1da0e74d4cd9daec169767d60aad2e2ffc0",
+      "created_unix_ms": 1797647975020,
+      "launch_state": "launched",
+      "start_reused": false,
+      "terminal": {
+        "job_id": "1a28c2b426c-774e-7064",
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1797647989786,
+        "automatic_retry": false,
+        "timed_out": false,
+        "cancelled": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 2935,
+            "stored": 2935
+          }
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      }
+    },
+    {
+      "phase": "execute",
+      "host": "rog",
+      "id": "1a28c2bbb7f-774e-7072",
+      "idempotency_key": "hcsn-r18-har-qualification-execute-20261218-v2",
+      "request_digest": "edab147e92f35782cd66f45a27f9b41ad0a3f0e0b1eeeed1cd61f0c24f3e7a5e",
+      "created_unix_ms": 1797648006015,
+      "launch_state": "launched",
+      "start_reused": false,
+      "terminal": {
+        "job_id": "1a28c2bbb7f-774e-7072",
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1797648075381,
+        "automatic_retry": false,
+        "timed_out": false,
+        "cancelled": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 7254,
+            "stored": 7254
+          }
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      }
+    },
+    {
+      "phase": "collect",
+      "host": "rog",
+      "id": "1a28c2e982f-774e-70a2",
+      "idempotency_key": "hcsn-r18-har-qualification-collect-20261218-v2",
+      "request_digest": "adc760bbe94e19b7a816bca26c6f2e64748594dbb360a02ce4f36889e3242e0a",
+      "created_unix_ms": 1797648193583,
+      "launch_state": "launched",
+      "start_reused": false,
+      "terminal": {
+        "job_id": "1a28c2e982f-774e-70a2",
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1797648219720,
+        "automatic_retry": false,
+        "timed_out": false,
+        "cancelled": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 9557,
+            "stored": 9557
+          }
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      }
+    }
+  ],
+  "read_transport_errors_observed": true,
+  "read_transport_error_class": "Configured host SSH connection closed; retried only reads under original identities",
+  "collection_started_after_original_execute_terminal": true,
+  "archive_and_stderr_transport": "Version-pinned binary reads with per-chunk SHA256 and complete-file SHA256",
+  "receipt_and_stdout_transport": "Complete small UTF-8 read batch with per-file SHA256, size, version and no truncation",
+  "events": [
+    {
+      "at": "2026-12-19T02:39:49.740562+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-19T02:40:07.374474+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-19T02:40:11.223102+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-19T02:40:23.239076+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-19T02:40:23.243558+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-19T02:40:40.648797+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-19T02:40:40.653853+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-19T02:40:41.649119+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-19T02:40:41.653669+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-19T02:40:41.656908+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-19T02:41:11.270120+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-19T02:41:15.314085+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-19T02:43:28.320789+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-19T02:43:31.452596+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-19T02:43:31.457171+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-19T02:43:39.683640+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-19T02:43:39.687344+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "private_account_and_runtime_identifiers_omitted": true
+}

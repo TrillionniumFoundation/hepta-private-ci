@@ -1,0 +1,167 @@
+{
+  "schema": "pft.fresh-v3-independent-root-source-review.v1",
+  "source_freeze_sha256": "9ce711d8cd7f2f2a43486d9767d23c9cb8709c5112846bd753e276cfcc3b2ccb",
+  "checks": [
+    {
+      "check": "bound_source:registration.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:runner_helpers.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:run_model_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:execute_registered.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../probability_resume_v2/run_model_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../probability_resume_v2/bounded_metrics.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../probability_resume_v2/probability_boundary.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../probability_resume_v2/INPUT_SELECTION.json",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../probability_resume_v2/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../probability_boundary/run_model_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../output_margin/run_model_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../output_margin/INPUTS.json",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../probability_resume_v2/SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../path_probability_floor/v2/path_probability_floor.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../path_probability_floor/v2/newton_cg_refinement.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../path_probability_floor/v2/PROTOCOL_V2.json",
+      "passed": true
+    },
+    {
+      "check": "bound_source:test_actual_runner.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:test_fresh_design_integration.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../path_probability_actual_v2/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../path_probability_actual_v2/run_model_experiment.py",
+      "passed": true
+    },
+    {
+      "check": "bound_source:../path_probability_actual_v2/SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged:registration.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged:runner_helpers.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged:execute_registered.py",
+      "passed": true
+    },
+    {
+      "check": "original_gate:rho",
+      "passed": true
+    },
+    {
+      "check": "original_gate:solver_options",
+      "passed": true
+    },
+    {
+      "check": "original_gate:strict_probability",
+      "passed": true
+    },
+    {
+      "check": "original_gate:greedy",
+      "passed": true
+    },
+    {
+      "check": "original_gate:protection",
+      "passed": true
+    },
+    {
+      "check": "original_gate:observation",
+      "passed": true
+    },
+    {
+      "check": "original_gate:installation",
+      "passed": true
+    },
+    {
+      "check": "original_gate:restoration",
+      "passed": true
+    },
+    {
+      "check": "original_gate:runtime",
+      "passed": true
+    },
+    {
+      "check": "original_gate:resource_limit",
+      "passed": true
+    },
+    {
+      "check": "original_gate:environment_overrides",
+      "passed": true
+    },
+    {
+      "check": "only_declared_functions_changed",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "manual_review": [
+    "Fresh design reads fixed target/protection only before proposal; prior cached H/P retained only for comparison and archived-reference checks.",
+    "Parent load, state identity and complete snapshot precede fresh feature extraction and solver.",
+    "Current design features are compared exactly to an independent parent forward before installation, then candidate to parent.",
+    "Rejection and fresh-feature exceptions restore the complete sealed state without installing a candidate.",
+    "All original solver settings, rho, model gates, exposure labels, and output/process budgets remain unchanged.",
+    "Read-only precision diagnostics are recorded without changing original runtime settings.",
+    "FRESH_DESIGN_FEATURES stores H/P and identities for numerical reconstruction; actual forward validation remains separate."
+  ],
+  "actual_model_runs_by_review": 0,
+  "selected_runtime_tests_pending": true,
+  "disposition": "publish source, then run registered ROG synthetic gates and preflight; actual cases only after those gates"
+}

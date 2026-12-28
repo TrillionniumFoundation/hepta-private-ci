@@ -1,0 +1,213 @@
+{
+  "schema": "hepta.pft.independent-probability-energy-review.v1",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "tests_run": 5,
+  "failures": 0,
+  "errors": 0,
+  "successful": true,
+  "source_and_retained_artifacts_unchanged": true,
+  "source_and_input_sha256": {
+    "test_probability_energy_independent.py": "0db64a7369e4b95ce4cffea0849cd1cb2476ae3fea20544e28e5ceef5dae6263",
+    "probability_dual_risk.py": "910242091545ac1ee116b7735bbdc5b6da30c24762c81c24cb437ac4429a53f5",
+    "zero_risk_minimum_energy.py": "65a1c56d3219e00e9c610ac475db764b52cbad84bfee77a74d2f29b7135b1cde",
+    "zero_risk_minimum_energy_v2.py": "f488c44a4cfd49d4fb52623a9c5a510967b93ed0a4170e5e1542c8f52532fd7d",
+    "zero_risk_minimum_energy_v3.py": "1cf78a41b7b9291b008e1c6df4f7ebe469f216f00b5d4a4a1ba9ac1af3498bf0",
+    "run_zero_risk_study.py": "c4ff240af11ecc374c5d392463de068de1468f8f1a030e7f1dd91b393acb3bd3",
+    "run_zero_risk_minimum_energy_v3.py": "8ecf9aa7db553e8ce13b516f2abf4d98f92ee18ce8fc0364a9095db23d0d6c49",
+    "run_zero_risk_design_energy.py": "038bae438e0bdeb1960fa619772888012f8bb7c8ece7b720a9ff865c9c0e797f",
+    "inputs/INPUTS.npz": "a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01",
+    "/workspace/scratch/95e8bf235579/pft-work/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/v2/path_probability_floor.py": "72c4bb488b8c97ad37066ebcac65f7a9de2331fcd8f9712cca54f7663fc02ab5",
+    "/workspace/scratch/95e8bf235579/pft-work/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/v2/newton_cg_refinement.py": "4c87485836b7639d0b24a218e398afd980c055f6228021e2955931e4ae6fde5e",
+    "zero_risk_local_v1/RESULTS.json": "15852056a1e8684df542d99b69a067cc25dc69c14c9f812c78c490faabd9b384",
+    "zero_risk_local_v1/CANDIDATE.npz": "ada00e37988d5632ee921e7aac815baf63afe3e871ea83af46d060a815243389",
+    "zero_risk_local_v1/PROTOCOL.json": "4eda3a943a40f1c73dbf89ed5dd953444e084b4c72fed5cb3991cb4ded11e76f",
+    "zero_risk_minimum_energy_local_v1/RESULTS.json": "ac216badc1b28c7ca9034e8694760810a137038319096d475aef6c6af3d21c9b",
+    "zero_risk_minimum_energy_local_v1/CANDIDATE.npz": "5f8b1c7af135a72340dd2a46716b0ef857ea4258f55c9728b0d66868ed1b0086",
+    "zero_risk_minimum_energy_local_v1/PROTOCOL.json": "73018d292296c9efa7ddaa53df23028dfe1e0d0d6d1404b8c9e8dd7f6cbd168d",
+    "zero_risk_minimum_energy_local_v2/RESULTS.json": "45364cde80121cfd85ab8d9f52119f8585d956dbab860f74a9800ce5e7f84e65",
+    "zero_risk_minimum_energy_local_v2/CANDIDATE.npz": "0596c74c2178c4994d13c7db005d5c2cd4066faedbcad6c7132a76d91dc045cf",
+    "zero_risk_minimum_energy_local_v2/PROTOCOL.json": "ff6561e24a36ed8464d077e02a7ae917fc2b6fffd18a0bd527923a9d35bcc331",
+    "zero_risk_minimum_energy_local_v3/RESULTS.json": "8d8dc1846d57e2a37eed72dc90e98ae63301d16617a718bff65dc253613f9728",
+    "zero_risk_minimum_energy_local_v3/CANDIDATE.npz": "a0ee3c6b430c6f4e9c42b0d662273b911dd1d828160107d676c1774c7b13bcc8",
+    "zero_risk_minimum_energy_local_v3/PROTOCOL.json": "237fb281f7e1d8a864634ed820ecb362db69503ee2f977fe14d654e4fef87a70",
+    "zero_risk_design_energy_local_v1/RESULTS.json": "e0b5ddcf7474aaaead9a120b9ffc2c2dfda506a9be0850919be6fc50b79b824c",
+    "zero_risk_design_energy_local_v1/CANDIDATE.npz": "27bf18b5823073fd4baddcc44722054980b7cb83729ef65eb1f52acb995c2c02",
+    "zero_risk_design_energy_local_v1/PROTOCOL.json": "7c9fc55c4f5b9ca388bd59c0734b3d703fd5af6f37903b7912858f2fc99dbe1b",
+    "zero_risk_design_energy_local_v1/ORIGINAL_RHO95_BOUND.json": "9aee7994279ff5aefea19e2e15f544717a5bcc469d1fe8a2d14b522b6f41dab3"
+  },
+  "no_fresh64_access": true,
+  "new_model_forward_calls": 0,
+  "new_network_backprop_calls": 0,
+  "existing_solver_or_study_reruns": 0,
+  "independent_small_synthetic_solves": true,
+  "observations": {
+    "analytic_whole_path": [
+      {
+        "rows": 1,
+        "exact_energy": 4.334860451017351,
+        "measured_energy": 4.334860451017353,
+        "multiplier": 58.88877958332875,
+        "independent": {
+          "loss": 0.051293294387550564,
+          "energy": 4.334860451017353,
+          "lower": 4.334860451017352,
+          "gap": 8.881784197001252e-16,
+          "stationarity": 6.217248937900877e-15,
+          "equality_term": 0.0
+        }
+      },
+      {
+        "rows": 7,
+        "exact_energy": 12.066030203903695,
+        "measured_energy": 12.0660302039037,
+        "multiplier": 96.12288744684118,
+        "independent": {
+          "loss": 0.05129329438755055,
+          "energy": 12.0660302039037,
+          "lower": 12.066030203903697,
+          "gap": 3.552713678800501e-15,
+          "stationarity": 0.0,
+          "equality_term": 0.0
+        }
+      },
+      {
+        "rows": 33,
+        "exact_energy": 20.90409653610818,
+        "measured_energy": 20.904096536108188,
+        "multiplier": 126.1559049465242,
+        "independent": {
+          "loss": 0.05129329438755056,
+          "energy": 20.904096536108188,
+          "lower": 20.904096536108185,
+          "gap": 3.552713678800501e-15,
+          "stationarity": 4.618527782440651e-13,
+          "equality_term": 0.0
+        }
+      }
+    ],
+    "margin_count": {
+      "writable": 28,
+      "target_in_writable": true,
+      "frozen_original_classes": 17,
+      "augmented_groups": 29,
+      "competitors": 28,
+      "rows": 33,
+      "constraints": 924,
+      "margin": 9.818870289111402,
+      "direct_45_class_path_probability": 0.9982059590447535,
+      "minimum_conditional_probability": 0.999945587778154
+    },
+    "full_space_oracle": {
+      "oracle_success": true,
+      "oracle_message": "Optimization terminated successfully",
+      "oracle_energy": 20.024192384398066,
+      "solver_energy": 20.024192384401317,
+      "update_difference": 1.113200643007771e-07,
+      "independent": {
+        "loss": 0.10536051565782627,
+        "energy": 20.024192384401317,
+        "lower": 20.024192384401317,
+        "gap": 0.0,
+        "stationarity": 9.982751075849439e-15,
+        "equality_term": 0.0
+      },
+      "newton_linear_checks": [
+        {
+          "size": 4,
+          "dense_schur_discrepancy": 1.4792172944602922e-21,
+          "minimum_hessian_eigenvalue": 1.6682995371203428
+        }
+      ]
+    },
+    "retained_candidates": {
+      "zero_risk_local_v1": {
+        "optimizer_accepted": true,
+        "ideal_path_probability": 0.9863461476760703,
+        "fp32_probability": 0.9863461482547164,
+        "fp32_risk96": 3.805673177330477e-12,
+        "fp32_protection_max": 1.4449307026431768e-06,
+        "joint_gate": true,
+        "ideal_energy": 56.03822541421397
+      },
+      "zero_risk_minimum_energy_local_v1": {
+        "optimizer_accepted": false,
+        "ideal_path_probability": 0.9617656337659072,
+        "fp32_probability": 0.9617656347076681,
+        "fp32_risk96": 2.0985418429366586e-12,
+        "fp32_protection_max": 1.1130248926960462e-06,
+        "joint_gate": false,
+        "ideal_energy": 32.13927171487518,
+        "independent_original_space": {
+          "loss": 0.03898448194152783,
+          "energy": 32.13927171487518,
+          "lower": 3.3402387633091664,
+          "gap": 28.799032951566012,
+          "stationarity": 7.5483910006741874,
+          "equality_term": -2.329847729259053e-15
+        }
+      },
+      "zero_risk_minimum_energy_local_v2": {
+        "optimizer_accepted": false,
+        "ideal_path_probability": 0.95,
+        "fp32_probability": 0.9500000030246434,
+        "fp32_risk96": 8.004785016861595e-13,
+        "fp32_protection_max": 1.0708517823587727e-06,
+        "joint_gate": false,
+        "ideal_energy": 12.139087743080866,
+        "independent_original_space": {
+          "loss": 0.05129329438755058,
+          "energy": 12.139087743080866,
+          "lower": 12.139087743079658,
+          "gap": 1.2079226507921703e-12,
+          "stationarity": 1.5582222587345311e-06,
+          "equality_term": 5.3013063444147804e-15
+        }
+      },
+      "zero_risk_minimum_energy_local_v3": {
+        "optimizer_accepted": true,
+        "ideal_path_probability": 0.95,
+        "fp32_probability": 0.9500000003762671,
+        "fp32_risk96": 9.061405105865373e-13,
+        "fp32_protection_max": 7.687541021539346e-07,
+        "joint_gate": true,
+        "ideal_energy": 12.1390877430807,
+        "independent_original_space": {
+          "loss": 0.051293294387550564,
+          "energy": 12.1390877430807,
+          "lower": 12.139087743080694,
+          "gap": 5.329070518200751e-15,
+          "stationarity": 5.986726983490205e-13,
+          "equality_term": -5.428308716313029e-15
+        }
+      },
+      "zero_risk_design_energy_local_v1": {
+        "optimizer_accepted": true,
+        "ideal_path_probability": 0.951,
+        "fp32_probability": 0.950999997003714,
+        "fp32_risk96": 7.519219234933999e-13,
+        "fp32_protection_max": 1.0571549875493247e-06,
+        "joint_gate": true,
+        "ideal_energy": 12.19624941373063,
+        "independent_original_space": {
+          "loss": 0.05024121643674679,
+          "energy": 12.19624941373063,
+          "lower": 12.196249413730634,
+          "gap": -3.552713678800501e-15,
+          "stationarity": 4.878695629858057e-13,
+          "equality_term": 3.3303649785817147e-15
+        }
+      }
+    },
+    "design_vs_original_target": {
+      "design_energy": 12.19624941373063,
+      "translated_original_lower_bound": 12.138398860631519,
+      "retained_original_lower_bound": 12.139087743080694,
+      "design_candidate_gap": 0.05716167064993627,
+      "relative_gap": 0.004708893440738045
+    }
+  },
+  "wall_seconds": 0.27580302100068366
+}

@@ -1,7 +1,19 @@
 use std::error::Error;
+use std::fs;
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::io::Seek;
+use std::io::SeekFrom;
+use std::path::PathBuf;
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
+use std::time::SystemTime;
+use std::time::UNIX_EPOCH;
 
 use codex_hepta_neuron::HcsnPenPhaseErrorV1;
+use codex_hepta_neuron::HcsnPenPhaseFileErrorV1;
 use codex_hepta_neuron::HcsnPenPhaseV1;
+use codex_hepta_neuron::JournalError;
 use codex_hepta_types::Digest32;
 use pretty_assertions::assert_eq;
 
@@ -148,6 +160,154 @@ fn rejects_bad_raw_coordinates_and_finite_arithmetic_overflow() -> Result<(), Bo
     assert_eq!(
         overflowing.predict(&[0; 16]).err(),
         Some(HcsnPenPhaseErrorV1::Arithmetic)
+    );
+    Ok(())
+}
+
+// Ordinary temporary files contain the unchanged, separately pinned trained
+// regression artifact. No new model or owner is manufactured by these cases.
+struct ModelFile {
+    directory: PathBuf,
+    path: PathBuf,
+}
+
+impl ModelFile {
+    fn new(bytes: &[u8]) -> Result<Self, Box<dyn Error>> {
+        static NEXT: AtomicU64 = AtomicU64::new(0);
+        let sequence = NEXT.fetch_add(1, Ordering::Relaxed);
+        let process = std::process::id();
+        let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
+        let directory =
+            std::env::temp_dir().join(format!("hepta-hcsn-pen-file-{process}-{stamp}-{sequence}"));
+        fs::create_dir(&directory)?;
+        let result = Self {
+            path: directory.join("model.bin"),
+            directory,
+        };
+        fs::write(&result.path, bytes)?;
+        Ok(result)
+    }
+}
+
+impl Drop for ModelFile {
+    fn drop(&mut self) {
+        let _ = fs::remove_file(&self.path);
+        let _ = fs::remove_dir(&self.directory);
+    }
+}
+
+#[test]
+fn file_loader_owns_complete_trained_model_and_rewinds_input() -> Result<(), Box<dyn Error>> {
+    let fixture = ModelFile::new(MODEL)?;
+    let mut file = File::open(&fixture.path)?;
+    file.seek(SeekFrom::Start(17))?;
+    let loaded = HcsnPenPhaseV1::load_file(file, MODEL_PIN.parse()?)?;
+    let reference = model()?;
+    let path = fixture.path.clone();
+    drop(fixture);
+    assert!(!path.exists());
+    for row in ROWS[12..].chunks_exact(61) {
+        assert_eq!(
+            loaded.predict(&row[2..18])?,
+            reference.predict(&row[2..18])?
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn file_loader_keeps_original_identity_rejection_and_releases_lock() -> Result<(), Box<dyn Error>> {
+    let fixture = ModelFile::new(MODEL)?;
+    for pin in [
+        Digest32::ZERO,
+        Digest32::of_bytes(b"different pinned version"),
+    ] {
+        assert_eq!(
+            HcsnPenPhaseV1::load_file(File::open(&fixture.path)?, pin).err(),
+            Some(HcsnPenPhaseFileErrorV1::Model(
+                HcsnPenPhaseErrorV1::Identity
+            ))
+        );
+        let writer = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(&fixture.path)?;
+        writer.try_lock()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn file_loader_rejects_short_or_trailing_payload() -> Result<(), Box<dyn Error>> {
+    for bytes in [&MODEL[..MODEL.len() - 1], &[MODEL, b"!"].concat()] {
+        let fixture = ModelFile::new(bytes)?;
+        assert_eq!(
+            HcsnPenPhaseV1::load_file(File::open(&fixture.path)?, MODEL_PIN.parse()?).err(),
+            Some(HcsnPenPhaseFileErrorV1::Model(
+                HcsnPenPhaseErrorV1::ModelSize
+            ))
+        );
+    }
+    Ok(())
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn file_loader_checks_size_before_attempting_payload_read() -> Result<(), Box<dyn Error>> {
+    let fixture = ModelFile::new(&MODEL[..MODEL.len() - 1])?;
+    // The shared lock is available on this write-only Linux handle, but any
+    // payload read would fail. ModelSize must precede such a read attempt.
+    let file = OpenOptions::new().write(true).open(&fixture.path)?;
+    assert_eq!(
+        HcsnPenPhaseV1::load_file(file, MODEL_PIN.parse()?).err(),
+        Some(HcsnPenPhaseFileErrorV1::Model(
+            HcsnPenPhaseErrorV1::ModelSize
+        ))
+    );
+    Ok(())
+}
+
+#[test]
+fn file_loader_rejects_independent_writer_without_waiting() -> Result<(), Box<dyn Error>> {
+    let fixture = ModelFile::new(MODEL)?;
+    let writer = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .open(&fixture.path)?;
+    writer.try_lock()?;
+    assert_eq!(
+        HcsnPenPhaseV1::load_file(File::open(&fixture.path)?, MODEL_PIN.parse()?).err(),
+        Some(HcsnPenPhaseFileErrorV1::Storage(JournalError::Busy))
+    );
+    Ok(())
+}
+
+#[test]
+fn file_loader_checks_actual_same_length_bytes_and_preserves_decoder_error()
+-> Result<(), Box<dyn Error>> {
+    let mut bytes = MODEL.to_vec();
+    bytes[0] ^= 1;
+    let fixture = ModelFile::new(&bytes)?;
+    assert_eq!(
+        HcsnPenPhaseV1::load_file(File::open(&fixture.path)?, MODEL_PIN.parse()?).err(),
+        Some(HcsnPenPhaseFileErrorV1::Model(
+            HcsnPenPhaseErrorV1::Identity
+        ))
+    );
+    assert_eq!(
+        HcsnPenPhaseV1::load_file(File::open(&fixture.path)?, Digest32::of_bytes(&bytes)).err(),
+        Some(HcsnPenPhaseFileErrorV1::Model(HcsnPenPhaseErrorV1::Format))
+    );
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn file_loader_rejects_nonregular_handle() -> Result<(), Box<dyn Error>> {
+    let fixture = ModelFile::new(MODEL)?;
+    assert_eq!(
+        HcsnPenPhaseV1::load_file(File::open(&fixture.directory)?, MODEL_PIN.parse()?).err(),
+        Some(HcsnPenPhaseFileErrorV1::Storage(JournalError::NotRegular))
     );
     Ok(())
 }

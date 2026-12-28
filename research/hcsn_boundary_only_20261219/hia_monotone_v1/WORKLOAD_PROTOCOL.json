@@ -1,0 +1,67 @@
+{
+  "schema": "hcsn.hia.monotone-q28.functional-protocol.v1",
+  "version": 1,
+  "publication_freeze_required_before_hia_evaluation": true,
+  "purpose": "Unsigned bounded inference primitives with proved discrete monotonicity and absolute arithmetic error",
+  "algorithm": {
+    "q": 268435456,
+    "encoded_domain": [0, 1073741824],
+    "call_polynomial": "s + Taylor20(exp(-s)) - 1",
+    "risk_polynomial": "(1+s) Taylor20(exp(-s))",
+    "representation": "Bernstein basis on [0,4], degrees 20 and 21",
+    "coefficient_encoding": "nearest Q28, ties up, exact rational source",
+    "recurrence": "floor(((4Q-S)*left + S*right)/(4Q))",
+    "call_projection": "min(S, raw_call)",
+    "risk_projection": "none"
+  },
+  "abi": {
+    "module_count": 2,
+    "functions_per_module": 1,
+    "exports": ["call_q28", "risk_q28"],
+    "argument_type": "u64",
+    "return_type": "u64",
+    "effects": ["trap"],
+    "acyclic": true,
+    "calls_or_helpers": false,
+    "guard": "S > 4Q traps before arithmetic",
+    "negative_input": "ABI type error, not a VM trap case"
+  },
+  "workload": {
+    "valid_inputs": "k*Q/4+d for k=0..16, d in {-15,-1,0,1,15}, exclude values outside [0,4Q]; union {8,16,17,31,32,33,63,64,65}",
+    "invalid_unsigned_inputs": [1073741825, 18446744073709551615],
+    "expected_valid": "Exact integer reference output retained before actual HIA evaluation",
+    "expected_invalid": {"status": "trapped"},
+    "repetitions": 1,
+    "warmup_iterations": 0,
+    "maximum_cases_per_module": 512
+  },
+  "gates": {
+    "all_core_workload_outputs_equal_integer_reference": true,
+    "guard_before_integer_arithmetic": true,
+    "call_discrete_monotonicity": "nondecreasing for all allowed integer S",
+    "risk_discrete_monotonicity": "nonincreasing for all allowed integer S",
+    "call_range": "0 <= output <= S",
+    "risk_range": "0 <= output <= Q",
+    "real_input_call_error_strictly_below": "4e-7",
+    "real_input_risk_error_strictly_below": "2e-6",
+    "input_quantization_assumption": "nearest Q28 grid, error <= 1/(2Q)",
+    "native_all_input_refinement": "Out of the observed fixed profile: operation limit 64, candidate checked arithmetic counts 841 and 925. Not claimed from local or finite native results."
+  },
+  "development": {
+    "seed": 2026121902,
+    "random_centers": 64,
+    "uniform_grid_intervals": 32,
+    "include_all_valid_workload_inputs": true,
+    "include_successor_of_each_center_if_in_domain": true,
+    "decimal_precision": 80,
+    "retain_all_originals_failures_sources_and_timings": true,
+    "fresh_blinded_qualification_claimed": false
+  },
+  "scope_exclusions": [
+    "HIA admission or native execution without actual receipts",
+    "all-input backend refinement from finite workload agreement",
+    "native speed or memory advantage",
+    "continuous derivatives, BP, complete QVI or mean-field network execution",
+    "arbitrary lambda/gain or unbounded-margin tail handling"
+  ]
+}

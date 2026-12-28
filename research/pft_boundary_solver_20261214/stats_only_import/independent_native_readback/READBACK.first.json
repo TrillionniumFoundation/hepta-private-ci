@@ -1,0 +1,375 @@
+{
+  "schema": "hepta.stats-only.independent-actual-readback.v1",
+  "passed": true,
+  "check_count": 36,
+  "checks": {
+    "original_archive_hash_bytes": true,
+    "archive_member_names_exact": true,
+    "all_51_members_verified": true,
+    "commit_identity": true,
+    "compiled_core_equals_independently_reviewed_source": true,
+    "frozen_qualifier_protocol": true,
+    "all_fixed_local_source_fixture_bytes_match_run": true,
+    "reported_binary_identity_consistent": true,
+    "all_actual_stages_success": true,
+    "334_pass_zero_skipped_raw_log": true,
+    "original_27_criteria_true": true,
+    "no_threshold_change_or_postformat_retest": true,
+    "pre_post_format_stages_separate": true,
+    "baseline_input_stdout_stderr_hashes": true,
+    "bad_asymmetric_input_stdout_stderr_hashes": true,
+    "bad_sdd_input_stdout_stderr_hashes": true,
+    "baseline_zero_and_two_gate_rejections": true,
+    "controls_change_only_fixed_single_fields": true,
+    "strict_stats_only_request_shape": true,
+    "request_sha_and_provenance": true,
+    "independent_contract_prior_objective_head_hashes": true,
+    "rog_actual_canonical_entries_and_gate": true,
+    "colab_actual_canonical_entries_and_gate": true,
+    "all_ids_distinct_and_exact_n": true,
+    "two_shard_new_domain_and_margin": true,
+    "merged_new_domain_exact_and_distinct": true,
+    "merged_integer_moments_margin_gate": true,
+    "complete_candidate_equals_actual_old_native": true,
+    "candidate_word_shape_range": true,
+    "identity_and_nonaction_preserved": true,
+    "exact_optimum_normal_equations": true,
+    "exact_fraction_parameter_error_bound": true,
+    "exact_integer_residual_bound_and_fixed_budget": true,
+    "exact_delta_and_fixed_budget": true,
+    "no_consumer_reexecution_installation_or_action": true,
+    "result_profile": true
+  },
+  "source_commit": "25cd3427e015c2a751617d6f6501c55cc375f951",
+  "archive_sha256": "bf5f48249a4d51d9ab9ce141c0c338b7cbb54dcda8e7f28e50946db357754063",
+  "results_sha256": "134698de2c9c116007583d4d82446e15d892c209cc459e10f4792cc8bebc9faa",
+  "baseline_sha256": "d813e8164351d9e4314765f17fc35e1e65d37dab7beeb6f4acb1630fb43fc95e",
+  "reported_binary_sha256": "3a5d9d1f3d4b036ab7cfe0e0dc7874fbd589475a134ba7115f7e7799e6032399",
+  "binary_bytes_returned": false,
+  "member_checks": [
+    {
+      "path": "BINARY_COMPATIBILITY.json",
+      "verified": true
+    },
+    {
+      "path": "RUN_MANIFEST.json",
+      "verified": true
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "verified": true
+    },
+    {
+      "path": "SOURCE_STAGE_ATTESTATION.json",
+      "verified": true
+    },
+    {
+      "path": "TOOLCHAIN.json",
+      "verified": true
+    },
+    {
+      "path": "binary-file.observation.json",
+      "verified": true
+    },
+    {
+      "path": "binary-file.stderr.txt",
+      "verified": true
+    },
+    {
+      "path": "binary-file.stdout.txt",
+      "verified": true
+    },
+    {
+      "path": "binary-ldd.observation.json",
+      "verified": true
+    },
+    {
+      "path": "binary-ldd.stderr.txt",
+      "verified": true
+    },
+    {
+      "path": "binary-ldd.stdout.txt",
+      "verified": true
+    },
+    {
+      "path": "binary-readelf.observation.json",
+      "verified": true
+    },
+    {
+      "path": "binary-readelf.stderr.txt",
+      "verified": true
+    },
+    {
+      "path": "binary-readelf.stdout.txt",
+      "verified": true
+    },
+    {
+      "path": "build.observation.json",
+      "verified": true
+    },
+    {
+      "path": "build.stderr.txt",
+      "verified": true
+    },
+    {
+      "path": "build.stdout.txt",
+      "verified": true
+    },
+    {
+      "path": "conformance-results/bad_asymmetric.stderr.txt",
+      "verified": true
+    },
+    {
+      "path": "conformance-results/bad_asymmetric.stdout.json",
+      "verified": true
+    },
+    {
+      "path": "conformance-results/bad_sdd.stderr.txt",
+      "verified": true
+    },
+    {
+      "path": "conformance-results/bad_sdd.stdout.json",
+      "verified": true
+    },
+    {
+      "path": "conformance-results/baseline.stderr.txt",
+      "verified": true
+    },
+    {
+      "path": "conformance-results/baseline.stdout.json",
+      "verified": true
+    },
+    {
+      "path": "conformance-results/results.json",
+      "verified": true
+    },
+    {
+      "path": "conformance.observation.json",
+      "verified": true
+    },
+    {
+      "path": "conformance.stderr.txt",
+      "verified": true
+    },
+    {
+      "path": "conformance.stdout.txt",
+      "verified": true
+    },
+    {
+      "path": "fix-fmt.patch",
+      "verified": true
+    },
+    {
+      "path": "fix.observation.json",
+      "verified": true
+    },
+    {
+      "path": "fix.stderr.txt",
+      "verified": true
+    },
+    {
+      "path": "fix.stdout.txt",
+      "verified": true
+    },
+    {
+      "path": "fmt.observation.json",
+      "verified": true
+    },
+    {
+      "path": "fmt.stderr.txt",
+      "verified": true
+    },
+    {
+      "path": "fmt.stdout.txt",
+      "verified": true
+    },
+    {
+      "path": "frozen-sources/FIXTURE_MANIFEST.json",
+      "verified": true
+    },
+    {
+      "path": "frozen-sources/NATIVE_SOURCE_MANIFEST.json",
+      "verified": true
+    },
+    {
+      "path": "frozen-sources/STATS_PROTOCOL.zh-CN.md",
+      "verified": true
+    },
+    {
+      "path": "frozen-sources/codex-rs__hepta-neuron__examples__head_sdd_compile.rs.txt",
+      "verified": true
+    },
+    {
+      "path": "frozen-sources/codex-rs__hepta-neuron__src__head_ridge.rs.txt",
+      "verified": true
+    },
+    {
+      "path": "frozen-sources/codex-rs__hepta-neuron__src__head_sdd_moments.rs.txt",
+      "verified": true
+    },
+    {
+      "path": "frozen-sources/codex-rs__hepta-neuron__src__head_sdd_moments_tests.rs.txt",
+      "verified": true
+    },
+    {
+      "path": "frozen-sources/codex-rs__hepta-neuron__src__lib.rs.txt",
+      "verified": true
+    },
+    {
+      "path": "frozen-sources/stats_conformance.py",
+      "verified": true
+    },
+    {
+      "path": "post-format-sources/codex-rs__hepta-neuron__examples__head_sdd_compile.rs.txt",
+      "verified": true
+    },
+    {
+      "path": "post-format-sources/codex-rs__hepta-neuron__src__head_ridge.rs.txt",
+      "verified": true
+    },
+    {
+      "path": "post-format-sources/codex-rs__hepta-neuron__src__head_sdd_moments.rs.txt",
+      "verified": true
+    },
+    {
+      "path": "post-format-sources/codex-rs__hepta-neuron__src__head_sdd_moments_tests.rs.txt",
+      "verified": true
+    },
+    {
+      "path": "post-format-sources/codex-rs__hepta-neuron__src__lib.rs.txt",
+      "verified": true
+    },
+    {
+      "path": "test.observation.json",
+      "verified": true
+    },
+    {
+      "path": "test.stderr.txt",
+      "verified": true
+    },
+    {
+      "path": "test.stdout.txt",
+      "verified": true
+    }
+  ],
+  "compiled_source_checks": {
+    "codex-rs/hepta-neuron/src/head_sdd_moments.rs": true,
+    "codex-rs/hepta-neuron/src/head_sdd_moments_tests.rs": true,
+    "codex-rs/hepta-neuron/src/head_ridge.rs": true,
+    "codex-rs/hepta-neuron/src/lib.rs": true,
+    "codex-rs/hepta-neuron/examples/head_sdd_compile.rs": true
+  },
+  "source_stage_records": [
+    {
+      "path": "codex-rs/hepta-neuron/src/head_sdd_moments.rs",
+      "verified": true,
+      "pre_sha256": "0824475ebe0e532c40fecbfdf76d8fbe9cafa0486e3d1674424b60793e2a92df",
+      "post_sha256": "5ba02fffc36522cfd9d5e249742fa8e02fde4298da065b0c03a38764a3fd5d49"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_sdd_moments_tests.rs",
+      "verified": true,
+      "pre_sha256": "e8401c7bd68426b7d3a58d85793eabfc396a991ef210678981c32c303ebad98c",
+      "post_sha256": "5bec4b0e703628b6b03dc6be6952bb78cabd179cd46dc262b4c55b42566bda89"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_ridge.rs",
+      "verified": true,
+      "pre_sha256": "eddbfb679d6df13dd60571922d83d8b665cb2f9953d05656d2fdde293bbe53ea",
+      "post_sha256": "97945afb3e623dd1e11472bc39ec56b2d643e61618bf4737720b5126e920cccb"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "verified": true,
+      "pre_sha256": "84f3f57003bfbbde52b885b8b47b6651244a8f8dc21e2238b6106fd7b407a9c7",
+      "post_sha256": "84f3f57003bfbbde52b885b8b47b6651244a8f8dc21e2238b6106fd7b407a9c7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_sdd_compile.rs",
+      "verified": true,
+      "pre_sha256": "7c0af1981c424fafee990400b2fcdb9192e68b2cc8315bbf8526a30d402121c8",
+      "post_sha256": "19bf05466b0e23bf237932d1d381ed14be0144a9ae39ac17e7cceb11d99cff50"
+    }
+  ],
+  "shard_outputs": [
+    {
+      "sample_count": 384,
+      "moments_digest": "6af9a0e3c67494f90f159e105a9765f9aa05d714122402cc3657cacfa6fb9a1b",
+      "minimum_diagonal_margin_q48_decimal": "26951229020045312"
+    },
+    {
+      "sample_count": 384,
+      "moments_digest": "02c103c88287e20e6b98df9fa7adc818e565eb2fd556791fc486e78f2a7fc8e2",
+      "minimum_diagonal_margin_q48_decimal": "24048518322716672"
+    }
+  ],
+  "merged_statistics_digest": "3fc073d98e3e2553dd3dfbfb882679b097991407987eafb63ecc0cd1ae7308cc",
+  "old_row_witness_statistics_digest": "41b2eddbfc67f245d93423da2fa3857503c0d4bb54af5aaa897831b831e2d0d1",
+  "action_errors": [
+    {
+      "action": "call",
+      "normal_equations_zero": true,
+      "residual_vector_q72": [
+        "-6966505673588736",
+        "2691604464795648",
+        "28745631996575744",
+        "-37488948460650496",
+        "-47129466412990464",
+        "-37471356274606080",
+        "-15903336184152064",
+        "47516494505967616",
+        "13018217672867840"
+      ],
+      "max_residual_q72": "47516494505967616",
+      "integer_error_upper_q24": 32,
+      "exact_word_error_squared": "307843319111901814483849315367566986242146981598573621567051913101/355809840192801496918529405529924174562916698979187125925518288209",
+      "within_bound": true,
+      "strictly_below_one_word_squared": true
+    },
+    {
+      "action": "put",
+      "normal_equations_zero": true,
+      "residual_vector_q72": [
+        "-27901207066443776",
+        "-13352469207711744",
+        "12349714603180032",
+        "-46777622692102144",
+        "-41570335622955008",
+        "7934075906031616",
+        "-17891253207171072",
+        "44226755715661824",
+        "41869402785710080"
+      ],
+      "max_residual_q72": "46777622692102144",
+      "integer_error_upper_q24": 32,
+      "exact_word_error_squared": "280007816505957967806050559459237465434850412460285716752988532657/355809840192801496918529405529924174562916698979187125925518288209",
+      "within_bound": true,
+      "strictly_below_one_word_squared": true
+    },
+    {
+      "action": "continue",
+      "normal_equations_zero": true,
+      "residual_vector_q72": [
+        "-20055092090634240",
+        "37999121855938560",
+        "2691604464795648",
+        "17803292276948992",
+        "31419644275326976",
+        "52565451900715008",
+        "-38016714041982976",
+        "-26476239996846080",
+        "40743502878867456"
+      ],
+      "max_residual_q72": "52565451900715008",
+      "integer_error_upper_q24": 36,
+      "exact_word_error_squared": "282605509513765335310715201154801619694456845104873697368925056615/355809840192801496918529405529924174562916698979187125925518288209",
+      "within_bound": true,
+      "strictly_below_one_word_squared": true
+    }
+  ],
+  "error_upper_q24": 36,
+  "maximum_residual_q72": "52565451900715008",
+  "delta_squared_q48": "312585986475541",
+  "source_sha256": "87a214a1ad2eaea72778a92ca821bfa1f806050baa5913eb3c8c205b29c527ab",
+  "scope": "Read recorded native output and recompute exact integer/Fraction/hash relations. No binary, qualifier, fixture, row generator, solver, or consumer executed. Statistics-only numeric declaration; no source truth, owner, privacy, full-LLM or deployment claim."
+}

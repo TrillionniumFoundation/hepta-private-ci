@@ -1,0 +1,1246 @@
+{
+  "schema": "pft.local-field.population-risk-bound.v2",
+  "completed": true,
+  "all_exact_checks_passed": true,
+  "field_and_source_hashes": {
+    "field": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+    "head_bound": "9e5ec640c6ecf5c6f67d639b3661b25c2f93ed260a102315454875af49a7f9a4",
+    "field_source": "38b235a5dff9c8620a5af6628eefca4f4d75f0804d9739264a3be58a6c6efa91",
+    "checker": "7fb59956a6a3bf609b843a1ba9c0ebcd85aaf5eab921cdc6723b03ee87782971",
+    "proof": "73c6b7b2c28e0ba7561d26e61040b4ac7c8c70278a9cd7b224a6432d071ce749",
+    "protocol": "ce3d9dd92b264b00b59e21defb7549206fc9600918297938fb785818cfb51aef"
+  },
+  "source_inputs_unchanged": true,
+  "head_checks": {
+    "bound_completed": true,
+    "head_shape": true,
+    "head_dtype": true,
+    "parent_rows_match": true,
+    "field_binding": true,
+    "all_head_rows_norm_below_two": true
+  },
+  "head_bound_read_is_not_a_new_model_scan": true,
+  "arithmetic_checks": {
+    "gamma_distance_below_one": true,
+    "gamma_dot_below_one_third": true,
+    "native_head_bound_below_513": true,
+    "unit_roundoff_below_one": true
+  },
+  "implementation_scope": "conditional standard F64 geometry/dot/normalizer and F32 bias-free head/output arithmetic as specified in PROOF_ZH.md",
+  "runtime_normalizer_equals_saved_qbar_required": false,
+  "runtime_normalizer_lower_formula": "rho*(1-gamma_128_f64)",
+  "f32_center_squares_exact_in_f64": true,
+  "conditional_positive_normalizer_additions_max": 127,
+  "prior_v1_result_sha256": "1fad03c711af10d6bee2dc0bbe0cd1242766c8fa830848c1e75dabe60ad662db",
+  "native_head_logit_bound": {
+    "numerator": "237874615450993313509714328241582522730457771",
+    "denominator": "464591769086743795897338643709186036203520",
+    "approximate_f64": 512.0078126192111
+  },
+  "rows": [
+    {
+      "cell": 0,
+      "rho": 13284.768509673211,
+      "saved_qbar": 13284.768509673211,
+      "saved_radius2": 640.5074559228134,
+      "runtime_normalizer_lower": {
+        "numerator": "16840444775179848500364367235305177",
+        "denominator": "1267650600228211387098193723392",
+        "approximate_f64": 13284.768509673022
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "478634228078940598567",
+        "denominator": "36028797018963456",
+        "approximate_f64": 13284.7685096734
+      },
+      "expanded_radius2_upper": 640.5074559228226,
+      "amplitude": 8.826750755310059,
+      "real_increment_upper": 8.933143269154613,
+      "f64_correction_upper": 8.933143269154879,
+      "effective_f32_increment_upper": 8.933174919221313,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 1,
+      "rho": 13494.477089609898,
+      "saved_qbar": 13494.477089609898,
+      "saved_radius2": 714.922513363481,
+      "runtime_normalizer_lower": {
+        "numerator": "1069142623900599424976274642293525",
+        "denominator": "79228162514263211693637107712",
+        "approximate_f64": 13494.477089609705
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "30386860996163415275",
+        "denominator": "2251799813685216",
+        "approximate_f64": 13494.477089610089
+      },
+      "expanded_radius2_upper": 714.9225133634914,
+      "amplitude": 11.462945938110352,
+      "real_increment_upper": 11.614769496485454,
+      "f64_correction_upper": 11.6147694964858,
+      "effective_f32_increment_upper": 11.614801146552235,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 2,
+      "rho": 13389.731753714053,
+      "saved_qbar": 13389.731753714052,
+      "saved_radius2": 410.8582320687559,
+      "runtime_normalizer_lower": {
+        "numerator": "2121687686811264992354991712150019",
+        "denominator": "158456325028526423387274215424",
+        "approximate_f64": 13389.731753713862
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "60301990936617508349",
+        "denominator": "4503599627370432",
+        "approximate_f64": 13389.731753714244
+      },
+      "expanded_radius2_upper": 410.8582320687618,
+      "amplitude": 9.638197898864746,
+      "real_increment_upper": 9.712133901129281,
+      "f64_correction_upper": 9.712133901129567,
+      "effective_f32_increment_upper": 9.712165551196001,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 3,
+      "rho": 13389.143086970871,
+      "saved_qbar": 13389.143086970871,
+      "saved_radius2": 410.8582320687559,
+      "runtime_normalizer_lower": {
+        "numerator": "135782042165918328447824372147585939",
+        "denominator": "10141204801825691096785549787136",
+        "approximate_f64": 13389.143086970682
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "3859157748306705218669",
+        "denominator": "288230376151707648",
+        "approximate_f64": 13389.143086971062
+      },
+      "expanded_radius2_upper": 410.8582320687618,
+      "amplitude": 10.125289916992188,
+      "real_increment_upper": 10.20296588713189,
+      "f64_correction_upper": 10.202965887132192,
+      "effective_f32_increment_upper": 10.202997537198627,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 4,
+      "rho": 13129.200380566355,
+      "saved_qbar": 13129.200380566355,
+      "saved_radius2": 582.6665455323573,
+      "runtime_normalizer_lower": {
+        "numerator": "1040202421433822874044231540144711",
+        "denominator": "79228162514263211693637107712",
+        "approximate_f64": 13129.20038056617
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "29564330970795607481",
+        "denominator": "2251799813685216",
+        "approximate_f64": 13129.200380566543
+      },
+      "expanded_radius2_upper": 582.6665455323657,
+      "amplitude": 10.159585952758789,
+      "real_increment_upper": 10.272305133659845,
+      "f64_correction_upper": 10.272305133660149,
+      "effective_f32_increment_upper": 10.272336783726583,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 5,
+      "rho": 11175.50021838619,
+      "saved_qbar": 11175.50021838619,
+      "saved_radius2": 188.9721545208136,
+      "runtime_normalizer_lower": {
+        "numerator": "442707173740236302997864826129579",
+        "denominator": "39614081257131605846818553856",
+        "approximate_f64": 11175.500218386032
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "12582494654800737109",
+        "denominator": "1125899906842608",
+        "approximate_f64": 11175.50021838635
+      },
+      "expanded_radius2_upper": 188.97215452081633,
+      "amplitude": 11.091686248779297,
+      "real_increment_upper": 11.138574974266778,
+      "f64_correction_upper": 11.138574974267106,
+      "effective_f32_increment_upper": 11.13860662433354,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 6,
+      "rho": 13660.430483171895,
+      "saved_qbar": 13660.430483171895,
+      "saved_radius2": 477.29606853179587,
+      "runtime_normalizer_lower": {
+        "numerator": "34633305802736725397090422671226375",
+        "denominator": "2535301200456422774196387446784",
+        "approximate_f64": 13660.430483171702
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "984337754139736197625",
+        "denominator": "72057594037926912",
+        "approximate_f64": 13660.43048317209
+      },
+      "expanded_radius2_upper": 477.29606853180275,
+      "amplitude": 9.391762733459473,
+      "real_increment_upper": 9.47379988878166,
+      "f64_correction_upper": 9.473799888781942,
+      "effective_f32_increment_upper": 9.473831538848376,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 7,
+      "rho": 12980.860965669539,
+      "saved_qbar": 12980.860965669537,
+      "saved_radius2": 575.9063204956409,
+      "runtime_normalizer_lower": {
+        "numerator": "43880523185625910232760282832390061",
+        "denominator": "3380401600608563698928516595712",
+        "approximate_f64": 12980.860965669353
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "1247159479636001077331",
+        "denominator": "96076792050569216",
+        "approximate_f64": 12980.860965669723
+      },
+      "expanded_radius2_upper": 575.9063204956492,
+      "amplitude": 8.553755760192871,
+      "real_increment_upper": 8.648629320954736,
+      "f64_correction_upper": 8.648629320954994,
+      "effective_f32_increment_upper": 8.648660971021428,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 8,
+      "rho": 11358.199276060132,
+      "saved_qbar": 11358.199276060132,
+      "saved_radius2": 188.9721545208136,
+      "runtime_normalizer_lower": {
+        "numerator": "599926172075377421681740803073597",
+        "denominator": "52818775009508807795758071808",
+        "approximate_f64": 11358.199276059971
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "17050927342421416387",
+        "denominator": "1501199875790144",
+        "approximate_f64": 11358.199276060293
+      },
+      "expanded_radius2_upper": 188.97215452081633,
+      "amplitude": 5.932666778564453,
+      "real_increment_upper": 5.957342979341331,
+      "f64_correction_upper": 5.957342979341507,
+      "effective_f32_increment_upper": 5.9573746294079415,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 9,
+      "rho": 12608.412358219462,
+      "saved_qbar": 12608.412358219462,
+      "saved_radius2": 778.5245266269856,
+      "runtime_normalizer_lower": {
+        "numerator": "127864491950571786154463389513806943",
+        "denominator": "10141204801825691096785549787136",
+        "approximate_f64": 12608.412358219284
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "3634127436685486721953",
+        "denominator": "288230376151707648",
+        "approximate_f64": 12608.412358219643
+      },
+      "expanded_radius2_upper": 778.5245266269968,
+      "amplitude": 11.998671531677246,
+      "real_increment_upper": 12.18389033260467,
+      "f64_correction_upper": 12.183890332605033,
+      "effective_f32_increment_upper": 12.183921982671468,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 10,
+      "rho": 13069.702073347178,
+      "saved_qbar": 13069.702073347176,
+      "saved_radius2": 477.29606853179587,
+      "runtime_normalizer_lower": {
+        "numerator": "8283907839041106888305673041248519",
+        "denominator": "633825300114105693549096861696",
+        "approximate_f64": 13069.702073346993
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "235442821549479001849",
+        "denominator": "18014398509481728",
+        "approximate_f64": 13069.702073347364
+      },
+      "expanded_radius2_upper": 477.29606853180275,
+      "amplitude": 7.355876922607422,
+      "real_increment_upper": 7.4230347490838975,
+      "f64_correction_upper": 7.423034749084117,
+      "effective_f32_increment_upper": 7.423066399150552,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 11,
+      "rho": 12919.074668831347,
+      "saved_qbar": 12919.074668831345,
+      "saved_radius2": 437.7348703741399,
+      "runtime_normalizer_lower": {
+        "numerator": "2047109094792113055291608405469119",
+        "denominator": "158456325028526423387274215424",
+        "approximate_f64": 12919.074668831163
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "58182339864520464449",
+        "denominator": "4503599627370432",
+        "approximate_f64": 12919.07466883153
+      },
+      "expanded_radius2_upper": 437.7348703741462,
+      "amplitude": 8.810579299926758,
+      "real_increment_upper": 8.885211150245715,
+      "f64_correction_upper": 8.885211150245977,
+      "effective_f32_increment_upper": 8.885242800312412,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 12,
+      "rho": 13257.47684328568,
+      "saved_qbar": 13257.476843285678,
+      "saved_radius2": 288.00758379141445,
+      "runtime_normalizer_lower": {
+        "numerator": "33611696955804931960298479828365827",
+        "denominator": "2535301200456422774196387446784",
+        "approximate_f64": 13257.47684328549
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "955301884340709854717",
+        "denominator": "72057594037926912",
+        "approximate_f64": 13257.476843285867
+      },
+      "expanded_radius2_upper": 288.0075837914186,
+      "amplitude": 11.045888900756836,
+      "real_increment_upper": 11.105879572638466,
+      "f64_correction_upper": 11.105879572638795,
+      "effective_f32_increment_upper": 11.10591122270523,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 13,
+      "rho": 13199.712246577652,
+      "saved_qbar": 13199.712246577654,
+      "saved_radius2": 770.7580092333566,
+      "runtime_normalizer_lower": {
+        "numerator": "8366311576106798235371061592113175",
+        "denominator": "633825300114105693549096861696",
+        "approximate_f64": 13199.712246577465
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "237784876620339560425",
+        "denominator": "18014398509481728",
+        "approximate_f64": 13199.712246577841
+      },
+      "expanded_radius2_upper": 770.7580092333677,
+      "amplitude": 7.781003952026367,
+      "real_increment_upper": 7.894591108395167,
+      "f64_correction_upper": 7.894591108395402,
+      "effective_f32_increment_upper": 7.894622758461837,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 14,
+      "rho": 13060.650550854076,
+      "saved_qbar": 13060.650550854076,
+      "saved_radius2": 456.9756065664228,
+      "runtime_normalizer_lower": {
+        "numerator": "129346418048131672255773331512233",
+        "denominator": "9903520314282901461704638464",
+        "approximate_f64": 13060.65055085389
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "3676246309627667543",
+        "denominator": "281474976710652",
+        "approximate_f64": 13060.650550854261
+      },
+      "expanded_radius2_upper": 456.9756065664294,
+      "amplitude": 9.270500183105469,
+      "real_increment_upper": 9.351590945542101,
+      "f64_correction_upper": 9.35159094554238,
+      "effective_f32_increment_upper": 9.351622595608815,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 15,
+      "rho": 13702.591821934606,
+      "saved_qbar": 13702.591821934606,
+      "saved_radius2": 446.1071362071271,
+      "runtime_normalizer_lower": {
+        "numerator": "8685049373878667891896202879581495",
+        "denominator": "633825300114105693549096861696",
+        "approximate_f64": 13702.59182193441
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "246843949693098771145",
+        "denominator": "18014398509481728",
+        "approximate_f64": 13702.5918219348
+      },
+      "expanded_radius2_upper": 446.1071362071335,
+      "amplitude": 13.58172607421875,
+      "real_increment_upper": 13.692269119696112,
+      "f64_correction_upper": 13.692269119696519,
+      "effective_f32_increment_upper": 13.692300769762953,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 16,
+      "rho": 13699.97178235971,
+      "saved_qbar": 13699.97178235971,
+      "saved_radius2": 700.2395369364106,
+      "runtime_normalizer_lower": {
+        "numerator": "2170847181627199690758439324320383",
+        "denominator": "158456325028526423387274215424",
+        "approximate_f64": 13699.971782359515
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "61699187814021496193",
+        "denominator": "4503599627370432",
+        "approximate_f64": 13699.971782359904
+      },
+      "expanded_radius2_upper": 700.2395369364207,
+      "amplitude": 8.732911109924316,
+      "real_increment_upper": 8.844501296547806,
+      "f64_correction_upper": 8.844501296548069,
+      "effective_f32_increment_upper": 8.844532946614503,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 17,
+      "rho": 13561.664077992737,
+      "saved_qbar": 13561.664077992735,
+      "saved_radius2": 163.9754171977546,
+      "runtime_normalizer_lower": {
+        "numerator": "8595725804280310141506293519429927",
+        "denominator": "633825300114105693549096861696",
+        "approximate_f64": 13561.664077992544
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "244305221152687705817",
+        "denominator": "18014398509481728",
+        "approximate_f64": 13561.66407799293
+      },
+      "expanded_radius2_upper": 163.97541719775697,
+      "amplitude": 15.20503282546997,
+      "real_increment_upper": 15.250994213149305,
+      "f64_correction_upper": 15.250994213149754,
+      "effective_f32_increment_upper": 15.251025863216189,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 18,
+      "rho": 14008.033976030118,
+      "saved_qbar": 14008.033976030118,
+      "saved_radius2": 867.3183550665615,
+      "runtime_normalizer_lower": {
+        "numerator": "2219661584716438112061363698056687",
+        "denominator": "158456325028526423387274215424",
+        "approximate_f64": 14008.03397602992
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "63086576594642485777",
+        "denominator": "4503599627370432",
+        "approximate_f64": 14008.033976030318
+      },
+      "expanded_radius2_upper": 867.318355066574,
+      "amplitude": 9.33554458618164,
+      "real_increment_upper": 9.480048968238263,
+      "f64_correction_upper": 9.480048968238545,
+      "effective_f32_increment_upper": 9.48008061830498,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 19,
+      "rho": 13870.820355707325,
+      "saved_qbar": 13870.820355707323,
+      "saved_radius2": 1035.7542917759076,
+      "runtime_normalizer_lower": {
+        "numerator": "4395838437392458100853404143095667",
+        "denominator": "316912650057052846774548430848",
+        "approximate_f64": 13870.820355707127
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "124937242770573193357",
+        "denominator": "9007199254740864",
+        "approximate_f64": 13870.820355707521
+      },
+      "expanded_radius2_upper": 1035.7542917759226,
+      "amplitude": 10.697061538696289,
+      "real_increment_upper": 10.896752817113303,
+      "f64_correction_upper": 10.896752817113628,
+      "effective_f32_increment_upper": 10.896784467180062,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 20,
+      "rho": 13375.108337726067,
+      "saved_qbar": 13375.108337726066,
+      "saved_radius2": 662.6777002801527,
+      "runtime_normalizer_lower": {
+        "numerator": "8477482056217781914817580008692327",
+        "denominator": "633825300114105693549096861696",
+        "approximate_f64": 13375.108337725878
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "240944531703292536217",
+        "denominator": "18014398509481728",
+        "approximate_f64": 13375.108337726258
+      },
+      "expanded_radius2_upper": 662.6777002801623,
+      "amplitude": 7.719318389892578,
+      "real_increment_upper": 7.814932945475573,
+      "f64_correction_upper": 7.814932945475805,
+      "effective_f32_increment_upper": 7.814964595542239,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 21,
+      "rho": 13489.585676920558,
+      "saved_qbar": 13489.58567692056,
+      "saved_radius2": 163.9754171977546,
+      "runtime_normalizer_lower": {
+        "numerator": "356251695420374723729144405151341",
+        "denominator": "26409387504754403897879035904",
+        "approximate_f64": 13489.585676920367
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "10125282171326968211",
+        "denominator": "750599937895072",
+        "approximate_f64": 13489.585676920751
+      },
+      "expanded_radius2_upper": 163.97541719775697,
+      "amplitude": 12.357535362243652,
+      "real_increment_upper": 12.395088999269486,
+      "f64_correction_upper": 12.395088999269854,
+      "effective_f32_increment_upper": 12.39512064933629,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 22,
+      "rho": 13424.358682428428,
+      "saved_qbar": 13424.358682428428,
+      "saved_radius2": 437.7348703741399,
+      "runtime_normalizer_lower": {
+        "numerator": "34034792682917914024396256794608427",
+        "denominator": "2535301200456422774196387446784",
+        "approximate_f64": 13424.358682428237
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "967326988157960879317",
+        "denominator": "72057594037926912",
+        "approximate_f64": 13424.35868242862
+      },
+      "expanded_radius2_upper": 437.7348703741462,
+      "amplitude": 10.095510482788086,
+      "real_increment_upper": 10.177807840097385,
+      "f64_correction_upper": 10.177807840097687,
+      "effective_f32_increment_upper": 10.177839490164121,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 23,
+      "rho": 12551.998710734044,
+      "saved_qbar": 12551.998710734042,
+      "saved_radius2": 352.4915070775453,
+      "runtime_normalizer_lower": {
+        "numerator": "31823097399451039609564629349321447",
+        "denominator": "2535301200456422774196387446784",
+        "approximate_f64": 12551.998710733866
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "904466827462668563737",
+        "denominator": "72057594037926912",
+        "approximate_f64": 12551.998710734222
+      },
+      "expanded_radius2_upper": 352.49150707755035,
+      "amplitude": 14.189500331878662,
+      "real_increment_upper": 14.289119493574082,
+      "f64_correction_upper": 14.289119493574505,
+      "effective_f32_increment_upper": 14.28915114364094,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 24,
+      "rho": 13234.827859559173,
+      "saved_qbar": 13234.827859559173,
+      "saved_radius2": 773.508217904917,
+      "runtime_normalizer_lower": {
+        "numerator": "262142773126359386766143554803881",
+        "denominator": "19807040628565802923409276928",
+        "approximate_f64": 13234.827859558984
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "7450545727077918551",
+        "denominator": "562949953421304",
+        "approximate_f64": 13234.82785955936
+      },
+      "expanded_radius2_upper": 773.5082179049282,
+      "amplitude": 10.11711311340332,
+      "real_increment_upper": 10.264936534639562,
+      "f64_correction_upper": 10.264936534639869,
+      "effective_f32_increment_upper": 10.264968184706303,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 25,
+      "rho": 12277.341966311385,
+      "saved_qbar": 12277.341966311384,
+      "saved_radius2": 236.95778866171196,
+      "runtime_normalizer_lower": {
+        "numerator": "7781689956400707840600456335261359",
+        "denominator": "633825300114105693549096861696",
+        "approximate_f64": 12277.34196631121
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "221168930818320433489",
+        "denominator": "18014398509481728",
+        "approximate_f64": 12277.34196631156
+      },
+      "expanded_radius2_upper": 236.95778866171537,
+      "amplitude": 10.940145492553711,
+      "real_increment_upper": 10.992932828172982,
+      "f64_correction_upper": 10.992932828173307,
+      "effective_f32_increment_upper": 10.992964478239742,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 26,
+      "rho": 13239.509337386771,
+      "saved_qbar": 13239.509337386771,
+      "saved_radius2": 631.4233830616417,
+      "runtime_normalizer_lower": {
+        "numerator": "8391535979132555569965259285071527",
+        "denominator": "633825300114105693549096861696",
+        "approximate_f64": 13239.509337386584
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "238501797273693059417",
+        "denominator": "18014398509481728",
+        "approximate_f64": 13239.509337386959
+      },
+      "expanded_radius2_upper": 631.4233830616508,
+      "amplitude": 11.676700592041016,
+      "real_increment_upper": 11.815922930326698,
+      "f64_correction_upper": 11.81592293032705,
+      "effective_f32_increment_upper": 11.815954580393484,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 27,
+      "rho": 12896.228969952503,
+      "saved_qbar": 12896.228969952503,
+      "saved_radius2": 236.95778866171196,
+      "runtime_normalizer_lower": {
+        "numerator": "10898608262960338063158423624505009",
+        "denominator": "845100400152140924732129148928",
+        "approximate_f64": 12896.22896995232
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "309757077245667682639",
+        "denominator": "24019198012642304",
+        "approximate_f64": 12896.228969952686
+      },
+      "expanded_radius2_upper": 236.95778866171537,
+      "amplitude": 9.218768119812012,
+      "real_increment_upper": 9.261114973937847,
+      "f64_correction_upper": 9.26111497393812,
+      "effective_f32_increment_upper": 9.261146624004555,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 28,
+      "rho": 13481.912172036162,
+      "saved_qbar": 13481.91217203616,
+      "saved_radius2": 446.1071362071271,
+      "runtime_normalizer_lower": {
+        "numerator": "34180708114210853341289143816948811",
+        "denominator": "2535301200456422774196387446784",
+        "approximate_f64": 13481.91217203597
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "971474154147580998581",
+        "denominator": "72057594037926912",
+        "approximate_f64": 13481.912172036353
+      },
+      "expanded_radius2_upper": 446.1071362071335,
+      "amplitude": 7.668456077575684,
+      "real_increment_upper": 7.73189205268523,
+      "f64_correction_upper": 7.731892052685458,
+      "effective_f32_increment_upper": 7.731923702751893,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 29,
+      "rho": 13795.889435228077,
+      "saved_qbar": 13795.889435228075,
+      "saved_radius2": 562.7863738737577,
+      "runtime_normalizer_lower": {
+        "numerator": "728681980135360992914487615421701",
+        "denominator": "52818775009508807795758071808",
+        "approximate_f64": 13795.88943522788
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "20710387506579243771",
+        "denominator": "1501199875790144",
+        "approximate_f64": 13795.889435228273
+      },
+      "expanded_radius2_upper": 562.7863738737658,
+      "amplitude": 10.299346923828125,
+      "real_increment_upper": 10.404384227434809,
+      "f64_correction_upper": 10.404384227435116,
+      "effective_f32_increment_upper": 10.40441587750155,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 30,
+      "rho": 13946.982128050977,
+      "saved_qbar": 13946.982128050975,
+      "saved_radius2": 562.7863738737577,
+      "runtime_normalizer_lower": {
+        "numerator": "1473325022166308867426442932874101",
+        "denominator": "105637550019017615591516143616",
+        "approximate_f64": 13946.982128050779
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "41874415676555564171",
+        "denominator": "3002399751580288",
+        "approximate_f64": 13946.982128051175
+      },
+      "expanded_radius2_upper": 562.7863738737658,
+      "amplitude": 12.879730224609375,
+      "real_increment_upper": 13.009660423899614,
+      "f64_correction_upper": 13.009660423899998,
+      "effective_f32_increment_upper": 13.009692073966434,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 31,
+      "rho": 12946.505847993993,
+      "saved_qbar": 12946.50584799399,
+      "saved_radius2": 510.88876868465195,
+      "runtime_normalizer_lower": {
+        "numerator": "10941097272711599676341855106076873",
+        "denominator": "845100400152140924732129148928",
+        "approximate_f64": 12946.505847993809
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "310964687534803676983",
+        "denominator": "24019198012642304",
+        "approximate_f64": 12946.505847994176
+      },
+      "expanded_radius2_upper": 510.88876868465934,
+      "amplitude": 10.183977127075195,
+      "real_increment_upper": 10.2844459252948,
+      "f64_correction_upper": 10.284445925295104,
+      "effective_f32_increment_upper": 10.284477575361539,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    },
+    {
+      "cell": 32,
+      "rho": 13390.93665578914,
+      "saved_qbar": 13390.93665578914,
+      "saved_radius2": 638.8102799731184,
+      "runtime_normalizer_lower": {
+        "numerator": "22633371852438428304304259566212237",
+        "denominator": "1690200800304281849464258297856",
+        "approximate_f64": 13390.936655788952
+      },
+      "runtime_normalizer_upper": {
+        "numerator": "643279118220308179827",
+        "denominator": "48038396025284608",
+        "approximate_f64": 13390.936655789332
+      },
+      "expanded_radius2_upper": 638.8102799731276,
+      "amplitude": 16.371334075927734,
+      "real_increment_upper": 16.56658136843239,
+      "f64_correction_upper": 16.566581368432885,
+      "effective_f32_increment_upper": 16.56661301849932,
+      "checks": {
+        "positive_inputs": true,
+        "runtime_normalizer_lower_positive": true,
+        "saved_qbar_within_conditional_runtime_interval": true,
+        "input_magnitudes_in_verified_range": true,
+        "real_radius_inside_positive_dot_region": true,
+        "expanded_radius_less_than_half_center_norm": true,
+        "expanded_hidden_norm_below_256": true,
+        "real_amplitude_upper_below_17": true,
+        "f64_correction_upper_below_17": true,
+        "effective_f32_logit_increment_upper_below_17": true,
+        "valid_vocab_label": true
+      },
+      "passed": true
+    }
+  ],
+  "expanded_ball_pairs_checked": 528,
+  "expanded_ball_pair_failures": [],
+  "maximum_cell": 32,
+  "maximum_real_increment_upper": {
+    "numerator": "8380955378012789897934475239",
+    "denominator": "505895283500233389435256832",
+    "approximate_f64": 16.56658136843239
+  },
+  "maximum_f64_correction_upper": {
+    "numerator": "45740467105210460672282474351726885937873519768887856209286401194316317958299724438758890311226196566386713588978614430001646441864309375694673195354529",
+    "denominator": "2761008206096613419119742729704848979236447308235546219270318473001592185146883275145118637197876104640078429121770331759404570428831678216958916952064",
+    "approximate_f64": 16.566581368432885
+  },
+  "maximum_effective_f32_increment_upper": {
+    "numerator": "45740554491303610034748383542311786153842766844611287349575800364524591875020030674754255601709059194422878725657599334629617688029261052844247009773985",
+    "denominator": "2761008206096613419119742729704848979236447308235546219270318473001592185146883275145118637197876104640078429121770331759404570428831678216958916952064",
+    "approximate_f64": 16.56661301849932
+  },
+  "global_increment_upper": 17,
+  "iid_zero_hit_design": {
+    "epsilon": {
+      "numerator": 1,
+      "denominator": 100
+    },
+    "eta": {
+      "numerator": 1,
+      "denominator": 20
+    },
+    "support_probability_threshold": {
+      "numerator": 1,
+      "denominator": 1700
+    },
+    "minimum_n": 5092,
+    "exact_integer_checks": {
+      "selected_sample_size_satisfies_exact_tail": true,
+      "one_fewer_sample_does_not_satisfy_exact_tail": true,
+      "risk_budget_identity": true
+    },
+    "actual_new_population_samples_observed": 0,
+    "current_304_rows_establish_this_iid_claim": false,
+    "required": "freeze model, field, arithmetic and target distribution before an independent sample; use all results with no replacements"
+  },
+  "model_forward_calls": 0,
+  "head_forward_calls": 0,
+  "candidate_fits": 0,
+  "third_panel_reads": 0,
+  "parameter_writes": 0,
+  "wall_seconds": 0.14026640285737813,
+  "cpu_seconds": 0.089624906
+}

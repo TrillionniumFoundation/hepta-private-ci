@@ -1,8 +1,10 @@
 //! Strict admission wrapper for the simplest-sufficient tabular operator.
 //!
 //! The original V1 functions remain available. This additive surface rejects
-//! duplicate underlying evidence even when callers relabel samples, and uses
-//! the artifact's canonical cell ordering for binary lookup after bounded
+//! duplicate underlying evidence even when callers relabel samples. Fitting uses
+//! the original learner's admission and cancellation checks before sample work.
+//! Prediction uses the artifact's canonical cell ordering for binary lookup after
+//! bounded
 //! structural validation on every call. Use LoadedTabularOperatorV1 for once-validated
 //! persisted candidates and O(log n) repeated lookups.
 
@@ -23,34 +25,23 @@ use crate::learned::validate_tabular_artifact;
 pub fn fit_tabular_operator_strict_v2(
     plan: TabularOperatorPlanV1,
 ) -> Result<TabularOperatorArtifactV1, StrictLearnedOperatorError> {
-    reject_duplicate_evidence(&plan)?;
-    Ok(fit_tabular_operator(plan)?)
+    fit_tabular_operator(plan).map_err(strict_fit_error)
 }
 
 pub fn fit_tabular_operator_strict_controlled_v3(
     plan: TabularOperatorPlanV1,
     control: &WorkControlV1,
 ) -> Result<TabularOperatorArtifactV1, StrictLearnedOperatorError> {
-    reject_duplicate_evidence(&plan)?;
-    Ok(fit_tabular_operator_controlled_v3(plan, control)?)
+    fit_tabular_operator_controlled_v3(plan, control).map_err(strict_fit_error)
 }
 
-fn reject_duplicate_evidence(
-    plan: &TabularOperatorPlanV1,
-) -> Result<(), StrictLearnedOperatorError> {
-    let mut evidence = plan
-        .samples
-        .iter()
-        .map(|sample| sample.evidence_digest)
-        .collect::<Vec<_>>();
-    evidence.sort_unstable();
-    if evidence
-        .windows(2)
-        .any(|adjacent| adjacent[0] == adjacent[1])
-    {
-        return Err(StrictLearnedOperatorError::DuplicateEvidence);
+// The bounded fitter already checks evidence uniqueness. Preserve the strict
+// error without allocating or sorting an unbounded duplicate prepass.
+fn strict_fit_error(error: LearnedOperatorError) -> StrictLearnedOperatorError {
+    match error {
+        LearnedOperatorError::DuplicateEvidence => StrictLearnedOperatorError::DuplicateEvidence,
+        other => StrictLearnedOperatorError::Learned(other),
     }
-    Ok(())
 }
 
 pub fn predict_tabular_operator_indexed_v2(
@@ -102,7 +93,10 @@ impl StdError for StrictLearnedOperatorError {
 
 impl From<LearnedOperatorError> for StrictLearnedOperatorError {
     fn from(value: LearnedOperatorError) -> Self {
-        Self::Learned(value)
+        match value {
+            LearnedOperatorError::DuplicateEvidence => Self::DuplicateEvidence,
+            other => Self::Learned(other),
+        }
     }
 }
 
@@ -136,10 +130,10 @@ mod tests {
             sensor_ids: vec![id("sensor-b"), id("sensor-a")],
             action_ids: vec![id("action-b"), id("action-a")],
             samples: vec![
-                sample("s-aa", "sensor-a", "action-a", 10, "e-aa"),
-                sample("s-ab", "sensor-a", "action-b", 20, "e-ab"),
-                sample("s-ba", "sensor-b", "action-a", 30, "e-ba"),
-                sample("s-bb", "sensor-b", "action-b", 40, "e-bb"),
+                sample("s-aa", "sensor-a", "action-a", /*value*/ 10, "e-aa"),
+                sample("s-ab", "sensor-a", "action-b", /*value*/ 20, "e-ab"),
+                sample("s-ba", "sensor-b", "action-a", /*value*/ 30, "e-ba"),
+                sample("s-bb", "sensor-b", "action-b", /*value*/ 40, "e-bb"),
             ],
         }
     }
@@ -172,7 +166,10 @@ mod tests {
 
     #[test]
     fn op_05_controlled_fit_honors_cancellation() {
-        let (control, cancellation) = crate::WorkControlV1::new(1_000, 100).unwrap();
+        let (control, cancellation) = crate::WorkControlV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 100,
+        )
+        .unwrap();
         cancellation.cancel();
         assert!(matches!(
             fit_tabular_operator_strict_controlled_v3(plan(), &control),
@@ -183,12 +180,39 @@ mod tests {
     }
 
     #[test]
+    fn op_05_cancelled_duplicate_plan_stops_at_the_original_control_boundary() {
+        let mut duplicate = plan();
+        duplicate.samples[1].evidence_digest = duplicate.samples[0].evidence_digest;
+        let (control, cancellation) = crate::WorkControlV1::new(1_000, 100).unwrap();
+        cancellation.cancel();
+        assert_eq!(
+            fit_tabular_operator_strict_controlled_v3(duplicate, &control),
+            Err(StrictLearnedOperatorError::Learned(
+                LearnedOperatorError::WorkControl(crate::WorkControlError::Cancelled)
+            ))
+        );
+    }
+
+    #[test]
+    fn op_05_oversized_duplicate_plan_stops_at_the_original_sample_limit() {
+        let mut oversized = plan();
+        oversized.samples =
+            vec![oversized.samples[0].clone(); crate::learned::MAX_COMPATIBILITY_SAMPLES + 1];
+        assert_eq!(
+            fit_tabular_operator_strict_v2(oversized),
+            Err(StrictLearnedOperatorError::Learned(
+                LearnedOperatorError::SampleLimit
+            ))
+        );
+    }
+
+    #[test]
     fn op_05_indexed_prediction_uses_canonical_grid() {
         let artifact = fit_tabular_operator_strict_v2(plan()).expect("strict fit succeeds");
         let prediction =
             predict_tabular_operator_indexed_v2(&artifact, &id("sensor-b"), &id("action-a"))
                 .expect("supported cell");
-        assert_eq!(prediction.value, FixedQ32::from_raw(30));
+        assert_eq!(prediction.value, FixedQ32::from_raw(/*raw*/ 30));
         assert!(prediction.synthetic);
         assert!(!prediction.authority.grants_any());
     }

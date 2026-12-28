@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.hcsn.sparse-cusp-renewal-forward.v1",
+  "status": "static_frozen_waiting_publication_no_scientific_run",
+  "scope": "CPU FP64 forward identity of normalized structural cohorts on a fixed macro boundary family, with independent indexing and explicit domain/budget checks. No continuum-order or performance claim.",
+  "times": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+  "macro_indices": [0, 2, 4, 6, 8],
+  "nodes": 128,
+  "cutoff": 4.0,
+  "mass_tolerance": 1e-8,
+  "array_budget_bytes": 67108864,
+  "initial_margin": 0.18,
+  "reset_margin": 0.12,
+  "drift": 0.02,
+  "sigma": 0.3,
+  "cases": [
+    {
+      "name": "flat_zero_beta",
+      "theta": [0.05, 0.05, 0.05, 0.05, 0.05],
+      "refractory": 0.2,
+      "required_structure": "Two reachable unit cohorts at j=2,4 are nonzero even though every beta is exactly zero; j=6 has no rho row but remains a count node."
+    },
+    {
+      "name": "hump_signed_beta",
+      "theta": [0.12, 0.15, 0.135, 0.10, 0.12],
+      "refractory": 0.2,
+      "required_structure": "Retain both signs of beta and the late j=6 count correction."
+    },
+    {
+      "name": "alternating_delay_one",
+      "theta": [0.04, 0.06, 0.03, 0.05, 0.04],
+      "refractory": 0.1,
+      "required_structure": "All three internal macro nodes are reachable; unit births occur at j+d then first contribute at j+d+1."
+    }
+  ],
+  "comparison": {
+    "old_cusp_j_and_count_atol": 2e-11,
+    "old_cusp_j_and_count_rtol": 2e-11,
+    "unit_density_atol": 2e-12,
+    "unit_density_rtol": 2e-12,
+    "unit_flux_atol": 2e-12,
+    "unit_flux_rtol": 2e-12,
+    "macro_arithmetic_atol": 2e-13,
+    "references": [
+      "Existing frozen renewal_cusp using the same interpolated fine boundary, with unchanged original guard set.",
+      "Existing frozen renewal_transport reset first-hit tables for unit-cohort flux indexing.",
+      "Separate scalar-cohort recurrence initialized with one bare reset atom, using shared killed kernels, for every stored rho row. This is an independent recurrence/index check, not an independent kernel or continuum reference."
+    ],
+    "floating_point_scope": "Repeated macro slopes and fine-boundary differences are distinct floating-point graphs. Retain both actual J/count and beta/rate differences; no bitwise equality or beta truncation."
+  },
+  "invariances": {
+    "case": "hump_signed_beta",
+    "boundary_translation": 0.7,
+    "boundary_velocity_and_drift_shift": 0.04,
+    "atol": 2e-11,
+    "rtol": 2e-11
+  },
+  "domain_checks": [
+    "macro indices must include zero and the last fine-time index",
+    "macro indices must be strictly increasing integers",
+    "trainable macro indices and time configuration rejected",
+    "nonuniform fixed clock rejected",
+    "nonaligned positive refractory rejected",
+    "theta shape mismatch and nonfinite theta rejected",
+    "nonpositive initial margin, reset margin and sigma rejected",
+    "early negative reinjection weight rejected",
+    "late negative count weight rejected even with no reachable correction cohort at that node"
+  ],
+  "negative_weight_cases": {
+    "base": "flat_zero_beta",
+    "gamma": "2*sqrt(2/pi)",
+    "early": {
+      "j": 2,
+      "target_beta": "-2*dt/E[N-delay-j]",
+      "edit": "increase theta[1] by -target_beta*sigma*macro_duration/(2*gamma)",
+      "expected_exception": "ArithmeticError",
+      "expectation": "The final actually used reinjection weight at j=2 is -dt. Count may also be negative, so either explicitly identified negative weight gate may reject."
+    },
+    "late_count_only": {
+      "j": 6,
+      "target_beta": "-2*dt/E[N-j]",
+      "edit": "change final theta by target_beta*sigma*last_macro_duration/gamma",
+      "expected_exception": "ArithmeticError",
+      "required_message_fragment": "count",
+      "expectation": "All reachable convolution beta remain zero; the inactive-late count weight is -dt."
+    }
+  },
+  "budget": {
+    "purpose": "Verify declared normalized-rho full-window storage is budgeted before any grid allocation, not inherited from a different cohort implementation.",
+    "reference_profile": "same fixed N=8,M=128 flat macro configuration",
+    "formula": "8*((A+1)*(N+1)*M+16*M*M+32*(A+1)*M+24*(N+1)+16*len(macro_indices)), where A counts all structurally reachable internal macro nodes, including beta=0",
+    "reference_estimate_bytes": 2225472,
+    "below_estimate": "one byte below the published profile estimate must raise MemoryError with quadrature_grid call count zero",
+    "exact_estimate": "the same declared estimate must accept profile construction",
+    "accounting": "Retained named arrays must fit the profile estimate; per-cohort rows must include every reachable structural node, including beta=0. Named arrays are not process RSS."
+  },
+  "immutability": [
+    "Profile copies fixed input times and macro indices, then exposes read-only arrays.",
+    "Tape copies theta and exposes read-only path, beta, E, count weights, base density, rho and intensity arrays."
+  ],
+  "execution": {
+    "threads": 1,
+    "bytecode_disabled": true,
+    "publish_source_and_protocol_before_run": true,
+    "fresh_atomic_output_directory": true,
+    "retain_every_case_and_failure": true,
+    "post_run_hash_read_failure_must_still_write_summary": true,
+    "scientific_runs_before_publication": 0,
+    "performance_claim": false,
+    "no_monte_carlo": true
+  },
+  "limits": [
+    "Both used reinjection weights and count weights must be strictly positive. The new interior-domain gate may reject a zero-weight endpoint accepted by the old wrapper.",
+    "Positive weights and local mass guards are not a condition-number or global relative-error certificate for signed correction summation.",
+    "Fixed macro locations, clock, refractory and spatial profile; macro heights and physical inputs only.",
+    "Common accepted numerical domain; old per-cohort rejection/mass semantics are not inherited by aggregate and unit-cohort local guards.",
+    "Normalized rho is a unit transport state and must remain present at beta=0; base_density plus signed weighted corrections is not a new conservation certificate.",
+    "No global second-order claim, automatic continuum convergence, full network, streaming or speed claim.",
+    "No scientific reuse of failed or partially executed attempts as successful results."
+  ]
+}

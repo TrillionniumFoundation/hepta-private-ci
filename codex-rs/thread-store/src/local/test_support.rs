@@ -10,12 +10,13 @@ use uuid::Uuid;
 
 use super::LocalThreadStoreConfig;
 
-pub(super) fn test_config(codex_home: &Path) -> LocalThreadStoreConfig {
-    LocalThreadStoreConfig {
+pub(super) fn test_config(codex_home: &Path) -> std::io::Result<LocalThreadStoreConfig> {
+    let sqlite_home = codex_home.canonicalize()?;
+    Ok(LocalThreadStoreConfig {
         codex_home: codex_home.to_path_buf(),
-        sqlite: codex_state::SqliteConfig::new_for_testing(codex_home.abs()),
+        sqlite: codex_state::SqliteConfig::new_for_testing(sqlite_home.as_path().abs()),
         default_model_provider_id: "test-provider".to_string(),
-    }
+    })
 }
 
 pub(super) fn write_session_file(root: &Path, ts: &str, uuid: Uuid) -> std::io::Result<PathBuf> {

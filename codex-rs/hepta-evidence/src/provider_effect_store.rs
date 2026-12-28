@@ -622,47 +622,9 @@ impl HeptaEvidenceStore {
         key: &ProviderEffectKey,
     ) -> Result<Option<StoredProviderEffect>, EvidenceError> {
         let mut transaction = self.pool.begin().await.map_err(classify_sqlx_error)?;
-        let intent = load_effect_intent_in_transaction(&mut transaction, key).await?;
-        let Some(intent) = intent else {
-            transaction.commit().await.map_err(classify_sqlx_error)?;
-            return Ok(None);
-        };
-        let rows = sqlx::query(
-            "SELECT seq, effect_key, payload_sha256,
-                    provider_operation_id_sha256, status, source, schema_version,
-                    payload_json, record_sha256, recorded_at_ms
-             FROM provider_effect_acknowledgements
-             WHERE effect_key = ? ORDER BY seq ASC",
-        )
-        .bind(key.as_str())
-        .fetch_all(&mut *transaction)
-        .await
-        .map_err(classify_sqlx_error)?;
-        let mut acknowledgements = Vec::with_capacity(rows.len());
-        for row in rows {
-            acknowledgements.push(decode_effect_ack_row(&row, &intent.intent)?);
-        }
-        let uncertainty_rows = sqlx::query(
-            "SELECT seq, effect_key, payload_sha256, reason_code,
-                    schema_version, payload_json, record_sha256, recorded_at_ms
-             FROM provider_effect_uncertainties
-             WHERE effect_key = ? ORDER BY recorded_at_ms ASC, seq ASC",
-        )
-        .bind(key.as_str())
-        .fetch_all(&mut *transaction)
-        .await
-        .map_err(classify_sqlx_error)?;
-        let mut uncertainties = Vec::with_capacity(uncertainty_rows.len());
-        for row in uncertainty_rows {
-            uncertainties.push(decode_effect_uncertainty_row(&row, &intent.intent)?);
-        }
-        acknowledgements.sort_by_key(|ack| (ack.recorded_at_ms, ack.seq));
+        let effect = load_provider_effect_in_transaction(&mut transaction, key).await?;
         transaction.commit().await.map_err(classify_sqlx_error)?;
-        Ok(Some(StoredProviderEffect {
-            intent,
-            acknowledgements,
-            uncertainties,
-        }))
+        Ok(effect)
     }
 
     /// Reconciles a lookup and appends a matching ACK. Unknown, not-found,
@@ -840,13 +802,12 @@ pub(crate) async fn verify_provider_effect_rows(pool: &SqlitePool) -> Result<(),
                 );
                 let operation_rebound = previous.ack.provider_operation_id_sha256
                     != ack.ack.provider_operation_id_sha256;
-                let legal = if uncertainty_between {
-                    // An uncertainty can justify rebinding the provider
-                    // operation id, but never permits Accepted -> Rejected.
-                    ack.source == ProviderEffectAckSource::StatusLookup && legal_status_transition
-                } else {
-                    legal_status_transition && !operation_rebound
-                };
+                // A later observation may resolve uncertainty only for the
+                // original provider operation; uncertainty cannot rebind it.
+                let legal = legal_status_transition
+                    && !operation_rebound
+                    && (!uncertainty_between
+                        || ack.source == ProviderEffectAckSource::StatusLookup);
                 if !legal {
                     return Err(EvidenceError::Corrupt(
                         "provider effect ACK transition is not monotonic".to_string(),
@@ -898,36 +859,42 @@ async fn load_effect_intent_in_transaction(
     row.map(|row| decode_effect_intent_row(&row)).transpose()
 }
 
-fn decode_effect_intent_row(
+pub(super) fn decode_effect_intent_row(
     row: &sqlx::sqlite::SqliteRow,
 ) -> Result<StoredProviderEffectIntent, EvidenceError> {
-    let payload_json: String = row.get("payload_json");
-    let record_sha256: String = row.get("record_sha256");
+    let payload_json: String = row.try_get("payload_json").map_err(classify_sqlx_error)?;
+    let record_sha256: String = row.try_get("record_sha256").map_err(classify_sqlx_error)?;
     verify_record_digest(&payload_json, &record_sha256, "provider effect intent")?;
     let intent: ProviderEffectIntent = serde_json::from_str(&payload_json)
         .map_err(|error| EvidenceError::Corrupt(error.to_string()))?;
     intent.validate().map_err(binding_corrupt)?;
-    let payload_sha256: String = row.get("payload_sha256");
-    if row.get::<String, _>("effect_key") != intent.key.as_str()
+    let payload_sha256: String = row.try_get("payload_sha256").map_err(classify_sqlx_error)?;
+    if row
+        .try_get::<String, _>("effect_key")
+        .map_err(classify_sqlx_error)?
+        != intent.key.as_str()
         || payload_sha256 != intent.payload_sha256.as_str()
-        || row.get::<i64, _>("schema_version") != i64::from(intent.schema_version)
+        || row
+            .try_get::<i64, _>("schema_version")
+            .map_err(classify_sqlx_error)?
+            != i64::from(intent.schema_version)
     {
         return Err(EvidenceError::Corrupt(
             "provider effect intent columns do not match canonical payload".to_string(),
         ));
     }
     Ok(StoredProviderEffectIntent {
-        seq: row.get("seq"),
+        seq: row.try_get("seq").map_err(classify_sqlx_error)?,
         intent,
     })
 }
 
-fn decode_effect_ack_row(
+pub(super) fn decode_effect_ack_row(
     row: &sqlx::sqlite::SqliteRow,
     intent: &ProviderEffectIntent,
 ) -> Result<StoredProviderEffectAck, EvidenceError> {
-    let payload_json: String = row.get("payload_json");
-    let record_sha256: String = row.get("record_sha256");
+    let payload_json: String = row.try_get("payload_json").map_err(classify_sqlx_error)?;
+    let record_sha256: String = row.try_get("record_sha256").map_err(classify_sqlx_error)?;
     verify_record_digest(
         &payload_json,
         &record_sha256,
@@ -936,7 +903,7 @@ fn decode_effect_ack_row(
     let ack: ProviderEffectAck = serde_json::from_str(&payload_json)
         .map_err(|error| EvidenceError::Corrupt(error.to_string()))?;
     ack.validate_for(intent).map_err(binding_corrupt)?;
-    let status: String = row.get("status");
+    let status: String = row.try_get("status").map_err(classify_sqlx_error)?;
     let source: Option<String> = row.try_get("source").map_err(classify_sqlx_error)?;
     let source = source
         .ok_or_else(|| {
@@ -945,52 +912,75 @@ fn decode_effect_ack_row(
             )
         })
         .and_then(|source| ProviderEffectAckSource::parse(&source).map_err(binding_corrupt))?;
-    if row.get::<String, _>("effect_key") != ack.key.as_str()
-        || row.get::<String, _>("payload_sha256") != ack.payload_sha256.as_str()
-        || row.get::<String, _>("provider_operation_id_sha256")
+    if row
+        .try_get::<String, _>("effect_key")
+        .map_err(classify_sqlx_error)?
+        != ack.key.as_str()
+        || row
+            .try_get::<String, _>("payload_sha256")
+            .map_err(classify_sqlx_error)?
+            != ack.payload_sha256.as_str()
+        || row
+            .try_get::<String, _>("provider_operation_id_sha256")
+            .map_err(classify_sqlx_error)?
             != ack.provider_operation_id_sha256.as_str()
         || status != ack_status_as_str(ack.status)
-        || row.get::<i64, _>("schema_version") != i64::from(ack.schema_version)
+        || row
+            .try_get::<i64, _>("schema_version")
+            .map_err(classify_sqlx_error)?
+            != i64::from(ack.schema_version)
     {
         return Err(EvidenceError::Corrupt(
             "provider effect acknowledgement columns do not match canonical payload".to_string(),
         ));
     }
     Ok(StoredProviderEffectAck {
-        seq: row.get("seq"),
+        seq: row.try_get("seq").map_err(classify_sqlx_error)?,
         ack,
         source,
-        recorded_at_ms: row.get("recorded_at_ms"),
+        recorded_at_ms: row.try_get("recorded_at_ms").map_err(classify_sqlx_error)?,
     })
 }
 
-fn decode_effect_uncertainty_row(
+pub(super) fn decode_effect_uncertainty_row(
     row: &sqlx::sqlite::SqliteRow,
     intent: &ProviderEffectIntent,
 ) -> Result<StoredProviderEffectUncertainty, EvidenceError> {
-    let payload_json: String = row.get("payload_json");
-    let record_sha256: String = row.get("record_sha256");
+    let payload_json: String = row.try_get("payload_json").map_err(classify_sqlx_error)?;
+    let record_sha256: String = row.try_get("record_sha256").map_err(classify_sqlx_error)?;
     verify_record_digest(&payload_json, &record_sha256, "provider effect uncertainty")?;
     let uncertainty: ProviderEffectUncertainty = serde_json::from_str(&payload_json)
         .map_err(|error| EvidenceError::Corrupt(error.to_string()))?;
     uncertainty.validate_for(intent).map_err(binding_corrupt)?;
-    if row.get::<String, _>("effect_key") != uncertainty.key.as_str()
-        || row.get::<String, _>("payload_sha256") != uncertainty.payload_sha256.as_str()
-        || row.get::<String, _>("reason_code") != uncertainty.reason_code
-        || row.get::<i64, _>("schema_version") != i64::from(uncertainty.schema_version)
+    if row
+        .try_get::<String, _>("effect_key")
+        .map_err(classify_sqlx_error)?
+        != uncertainty.key.as_str()
+        || row
+            .try_get::<String, _>("payload_sha256")
+            .map_err(classify_sqlx_error)?
+            != uncertainty.payload_sha256.as_str()
+        || row
+            .try_get::<String, _>("reason_code")
+            .map_err(classify_sqlx_error)?
+            != uncertainty.reason_code
+        || row
+            .try_get::<i64, _>("schema_version")
+            .map_err(classify_sqlx_error)?
+            != i64::from(uncertainty.schema_version)
     {
         return Err(EvidenceError::Corrupt(
             "provider effect uncertainty columns do not match canonical payload".to_string(),
         ));
     }
     Ok(StoredProviderEffectUncertainty {
-        seq: row.get("seq"),
+        seq: row.try_get("seq").map_err(classify_sqlx_error)?,
         uncertainty,
-        recorded_at_ms: row.get("recorded_at_ms"),
+        recorded_at_ms: row.try_get("recorded_at_ms").map_err(classify_sqlx_error)?,
     })
 }
 
-async fn verify_effect_intent(
+pub(crate) async fn verify_effect_intent(
     transaction: &mut Transaction<'_, Sqlite>,
     intent: &ProviderEffectIntent,
     payload_json: &str,
@@ -1225,6 +1215,11 @@ async fn validate_ack_transition_in_transaction(
     let Some(previous) = previous else {
         return Ok(());
     };
+    if previous.ack.provider_operation_id_sha256 != next.provider_operation_id_sha256 {
+        return Err(EvidenceError::IdempotencyConflict {
+            record_id: next.key.as_str().to_string(),
+        });
+    }
     if uncertainties
         .iter()
         .any(|uncertainty| uncertainty.recorded_at_ms > previous.recorded_at_ms)
@@ -1234,13 +1229,13 @@ async fn validate_ack_transition_in_transaction(
                 record_id: next.key.as_str().to_string(),
             });
         }
-        // An uncertainty marker permits a later status lookup to bind the
-        // provider's authoritative operation id, but it must not weaken the
-        // local monotonic state machine.  Once an operation was accepted,
-        // only another Accepted observation or a Completed receipt can close
-        // it.  Accepted -> Rejected remains fail-closed because the earlier
-        // admission leaves open the possibility that the provider applied the
-        // effect before the response was lost.
+        // An uncertainty marker permits a later status lookup to resolve
+        // the original provider operation, but it must not weaken the local
+        // monotonic state machine.  Once an operation was accepted, only
+        // another Accepted observation or a Completed receipt for that same
+        // operation can close it.  Accepted -> Rejected remains fail-closed
+        // because the earlier admission leaves open the possibility that the
+        // provider applied the effect before the response was lost.
         let legal_after_uncertainty = matches!(
             (previous.ack.status, next.status),
             (
@@ -1254,11 +1249,6 @@ async fn validate_ack_transition_in_transaction(
         if source == ProviderEffectAckSource::StatusLookup && legal_after_uncertainty {
             return Ok(());
         }
-        return Err(EvidenceError::IdempotencyConflict {
-            record_id: next.key.as_str().to_string(),
-        });
-    }
-    if previous.ack.provider_operation_id_sha256 != next.provider_operation_id_sha256 {
         return Err(EvidenceError::IdempotencyConflict {
             record_id: next.key.as_str().to_string(),
         });
@@ -1370,4 +1360,50 @@ fn binding_invalid(error: ProviderEffectBindingError) -> EvidenceError {
 
 fn binding_corrupt(error: ProviderEffectBindingError) -> EvidenceError {
     EvidenceError::Corrupt(format!("provider effect binding is corrupt: {error:?}"))
+}
+
+/// Read the original intent and its observations from the caller's snapshot.
+pub(crate) async fn load_provider_effect_in_transaction(
+    transaction: &mut Transaction<'_, Sqlite>,
+    key: &ProviderEffectKey,
+) -> Result<Option<StoredProviderEffect>, EvidenceError> {
+    let intent = load_effect_intent_in_transaction(transaction, key).await?;
+    let Some(intent) = intent else {
+        return Ok(None);
+    };
+    let rows = sqlx::query(
+        "SELECT seq, effect_key, payload_sha256,
+                provider_operation_id_sha256, status, source, schema_version,
+                payload_json, record_sha256, recorded_at_ms
+         FROM provider_effect_acknowledgements
+         WHERE effect_key = ? ORDER BY seq ASC",
+    )
+    .bind(key.as_str())
+    .fetch_all(&mut **transaction)
+    .await
+    .map_err(classify_sqlx_error)?;
+    let mut acknowledgements = Vec::with_capacity(rows.len());
+    for row in rows {
+        acknowledgements.push(decode_effect_ack_row(&row, &intent.intent)?);
+    }
+    let uncertainty_rows = sqlx::query(
+        "SELECT seq, effect_key, payload_sha256, reason_code,
+                schema_version, payload_json, record_sha256, recorded_at_ms
+         FROM provider_effect_uncertainties
+         WHERE effect_key = ? ORDER BY recorded_at_ms ASC, seq ASC",
+    )
+    .bind(key.as_str())
+    .fetch_all(&mut **transaction)
+    .await
+    .map_err(classify_sqlx_error)?;
+    let mut uncertainties = Vec::with_capacity(uncertainty_rows.len());
+    for row in uncertainty_rows {
+        uncertainties.push(decode_effect_uncertainty_row(&row, &intent.intent)?);
+    }
+    acknowledgements.sort_by_key(|ack| (ack.recorded_at_ms, ack.seq));
+    Ok(Some(StoredProviderEffect {
+        intent,
+        acknowledgements,
+        uncertainties,
+    }))
 }

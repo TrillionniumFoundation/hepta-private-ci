@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.research.b2-v3-curator-binding-plan.v1",
+  "status": "WAITING_FOR_ACTUAL_ROOT_CURATOR_GO",
+  "purpose": "One metadata-only field binding; no curator or scientific execution",
+  "source_manifest": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v3/SOURCE_MANIFEST_B2_V3.json",
+    "bytes": 23290,
+    "sha256": "c9f9a9203ca03f52167c224987823992b84d4d281ab29a4bc1ff22332433a5c6"
+  },
+  "script": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/bind_root_curator_v3.py",
+    "bytes": 6217,
+    "sha256": "0b68c4cd7a2448f930e771f2d30eb800b5480c30e468eb353d18f3cb93a8e9eb"
+  },
+  "recipe": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/FORMAL_INPUT_RECIPE_B2_V3.json",
+    "bytes": 9815,
+    "sha256": "dc66c2bd514b743bea0ac02bb99f0c1c6bca67b7562d3da844c17b049ab68924"
+  },
+  "actual_root_curator_go_path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/ROOT_CURATOR_GO_B2_V3.json",
+  "only_command_substitution": "ROOT_ACTUAL_CURATOR_GO_SHA256",
+  "command": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/bind_root_curator_v3.py",
+      "--curator-go-sha256",
+      "ROOT_ACTUAL_CURATOR_GO_SHA256"
+    ],
+    "cwd": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "cell-fcf2-b2-v3-single-curator-go-binding-20261223",
+    "timeout_seconds": 90,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "formal_study_authorized": false,
+  "automatic_retries": 0,
+  "new_model_or_payload_calls": 0,
+  "original_scientific_budgets_and_lease_unchanged": true,
+  "output_files": [
+    "EXECUTION_INPUTS_B2_V3.json",
+    "FORMAL_PLAN_BOUND_B2_V3.json",
+    "ROOT_STUDY_GO_READY_TEMPLATE_B2_V3.json",
+    "CURATOR_BINDING_RESULT_V3.json"
+  ],
+  "separate_actual_root_study_GO_after_binding_required": true
+}

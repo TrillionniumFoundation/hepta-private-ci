@@ -170,9 +170,9 @@ pub fn propose_topology_v2(
 pub fn verify_topology_proposal_v2(
     proposal: &TopologyProposalV2,
 ) -> Result<(), TopologyProposalErrorV2> {
-    // Bound the public shape before copying any caller-controlled change payload
-    // into the header request. These checks inspect lengths only and visit at
-    // most MAX_TOPOLOGY_CANDIDATES_V2 candidates.
+    // Bound the public shape before copying header fields or validating changes.
+    // These checks inspect lengths only and visit at most
+    // MAX_TOPOLOGY_CANDIDATES_V2 candidates.
     if proposal.candidates.is_empty() || proposal.candidates.len() > MAX_TOPOLOGY_CANDIDATES_V2 {
         return Err(TopologyProposalErrorV2::ChangeLimitExceeded);
     }
@@ -193,11 +193,8 @@ pub fn verify_topology_proposal_v2(
         candidate_generation: proposal.candidate_generation,
         evaluation_digest: proposal.evaluation_digest,
         rollback_predecessor_digest: proposal.rollback_predecessor_digest,
-        changes: proposal
-            .candidates
-            .iter()
-            .flat_map(|candidate| candidate.changes.clone())
-            .collect(),
+        // Changes are verified directly below; no flattened copy is needed.
+        changes: Vec::new(),
     };
     validate_header(&request)?;
     if proposal.authority.grants_any() {
@@ -504,8 +501,8 @@ mod tests {
                 window_id: id("window:1"),
                 window_digest: digest(b"window"),
             },
-            baseline_generation: generation(10),
-            candidate_generation: generation(11),
+            baseline_generation: generation(/*value*/ 10),
+            candidate_generation: generation(/*value*/ 11),
             evaluation_digest: digest(b"evaluation"),
             rollback_predecessor_digest: artifact,
             changes: vec![TopologyChangeV2 {
@@ -551,6 +548,35 @@ mod tests {
         let second = propose_topology_v2(reversed).expect("reversed");
         assert_eq!(first, second);
         assert!(!first.authority.grants_any());
+    }
+
+    #[test]
+    fn topology_verifier_rejects_candidate_capacity_before_header_or_payload_validation() {
+        let mut proposal = propose_topology_v2(request()).expect("proposal");
+        proposal.candidates = vec![proposal.candidates[0].clone(); MAX_TOPOLOGY_CANDIDATES_V2 + 1];
+        proposal.evaluation_digest = Digest32::ZERO;
+        assert_eq!(
+            verify_topology_proposal_v2(&proposal),
+            Err(TopologyProposalErrorV2::ChangeLimitExceeded),
+        );
+    }
+
+    #[test]
+    fn topology_verifier_rejects_aggregate_change_capacity_before_shape_validation() {
+        let mut proposal = propose_topology_v2(request()).expect("proposal");
+        let change = proposal
+            .candidates
+            .iter()
+            .find(|candidate| candidate.kind == TopologyCandidateKindV2::Update)
+            .expect("update")
+            .changes[0]
+            .clone();
+        proposal.candidates[0].changes = vec![change.clone(); MAX_TOPOLOGY_CHANGES_V2];
+        proposal.candidates[1].changes = vec![change];
+        assert_eq!(
+            verify_topology_proposal_v2(&proposal),
+            Err(TopologyProposalErrorV2::ChangeLimitExceeded),
+        );
     }
 
     #[test]

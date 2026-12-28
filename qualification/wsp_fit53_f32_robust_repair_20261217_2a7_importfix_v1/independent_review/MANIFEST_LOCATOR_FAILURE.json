@@ -1,0 +1,14 @@
+{
+  "status": "review_manifest_path_error",
+  "new_solver_calls": 0,
+  "new_Actor_calls": 0,
+  "new_worlds": 0,
+  "detail": {
+    "chunk_id": "56cb87",
+    "wall_time_seconds": 0.106424434,
+    "exit_code": 1,
+    "original_token_count": 318,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/hepta-literature-postcutoff-20261217/independent_f32_storage_review.py\", line 155, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/tmp/hepta-literature-postcutoff-20261217/independent_f32_storage_review.py\", line 36, in main\n    b=raw(prefix+r['path']);assert len(b)==r['bytes'] and hashlib.sha256(b).hexdigest()==r['sha256']\n      ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/hepta-literature-postcutoff-20261217/independent_f32_storage_review.py\", line 13, in raw\n    b=(ROOT/rel).read_bytes();READS[rel]={'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b)};return b\n      ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/hepta-fit53-f32-robust-repair-2a7-importfix-v1/inputs/inputs/DESIGN_ORDER.json'\n"
+  },
+  "error_correction": "This experiment INPUT_MANIFEST paths already include inputs/; use declared paths relative to root."
+}

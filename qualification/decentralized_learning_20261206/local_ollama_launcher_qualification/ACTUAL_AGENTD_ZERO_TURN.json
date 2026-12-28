@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.local-launcher-actual-agentd-evidence.v1",
+  "original_job": "1a24ca93077-e37d-14ad0",
+  "job_status": {
+    "at_unix_ms": 1796582509598,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a24ca93077-e37d-14ad0",
+    "launch_nonce": "754aa6e26de4ae9b7cdb86e12e607190",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1318,
+        "stored": 1318
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "runner": "import pathlib,json,os,stat,subprocess,hashlib,time,signal,sys,traceback\nroot=pathlib.Path(\"/Users/qianqi/hepta-live-dcd208/native-local-launcher-780177fc-01\");out=root/\"actual_agentd_01\";task=pathlib.Path(\"/Users/qianqi/hepta-live-dcd208/l1\")\nos.umask(0o077);out.mkdir(mode=0o700);assert not task.exists()\nlauncher=root/\"target/debug/hepta-agent-launch\";agentd=pathlib.Path(\"/Users/qianqi/hepta-live-dcd208/native-capture-22e1/common-qualification-780177fc-01/bin/codex-hepta-agentd\")\ndef digest(p):\n h=hashlib.sha256()\n with p.open(\"rb\") as f:\n  for b in iter(lambda:f.read(1048576),b\"\"):h.update(b)\n return h.hexdigest()\ndef save(n,x):\n p=out/n\n with p.open(\"x\") as f:json.dump(x,f,indent=2);f.write(\"\\n\");f.flush();os.fsync(f.fileno())\nassert digest(launcher)==\"0a1e5edecf5c16edcafe951e059e833072f6d3bed7df66bc1d322358af23c727\"\nassert digest(agentd)==\"1b574faef6bb5f1c6bee29225b20028ae9d3bba956a1d23e16d41cde6e5dc8ae\"\nargs=[str(launcher),\"--task-root\",str(task),\"--agent-id\",\"be411a4e-6bd2-4217-a0b2-41c058b7e5b6\",\"--agentd-bin\",str(agentd),\"--local-ollama-model\",\"qwen3:14b\",\"--local-context-tokens\",\"4096\",\"--local-idle-timeout-ms\",\"120000\",\"--lifetime-seconds\",\"1\"]\nfreeze={\"schema\":\"hepta.local-launcher-actual-agentd-predeclared.v1\",\"source_components\":{\"base\":\"780177fcc42ea65f4410d14116d9c342ab3dc871\",\"launcher_handoff\":\"11e974ff6c88f3f1e192774ecbbf50751f1add95\",\"agentd_source\":\"780177fcc42ea65f4410d14116d9c342ab3dc871\"},\"launcher_sha256\":digest(launcher),\"agentd_sha256\":digest(agentd),\"argv\":args,\"real_provider_generations_requested\":0,\"user_turns_requested\":0,\"models_pulled_requested\":0,\"expected_lifetime_seconds_after_health\":1,\"expected_generated_provider\":\"hepta_local_ollama\",\"expected_base_url\":\"http://127.0.0.1:11434/v1\",\"borrowed_auth_store\":False,\"config_is_new_private_home\":True}\nsave(\"PREDECLARED.json\",freeze);(out/\"RUNNER.py\").write_text(sys.argv[1])\nresult={\"schema\":\"hepta.local-launcher-actual-agentd-result.v1\",\"predeclared_sha256\":digest(out/\"PREDECLARED.json\"),\"source_components\":freeze[\"source_components\"],\"provider_generations_requested\":0,\"user_turns_requested\":0}\nstart=time.monotonic();child=None;rc=1\ntry:\n with (out/\"launcher.stdout.log\").open(\"wb\") as so,(out/\"launcher.stderr.log\").open(\"wb\") as se:\n  child=subprocess.Popen(args,stdout=so,stderr=se,start_new_session=True)\n  result[\"owned_launcher_pid\"]=child.pid\n  try:code=child.wait(timeout=165)\n  except subprocess.TimeoutExpired:\n   child.send_signal(signal.SIGTERM);result[\"wrapper_sent_owned_launcher_sigterm\"]=True\n   try:code=child.wait(timeout=20)\n   except subprocess.TimeoutExpired:\n    result[\"owned_launcher_terminal_unknown\"]=True;raise\n result[\"child_exit_code\"]=code;result[\"wall_seconds\"]=time.monotonic()-start\n result[\"launcher_sha256_after\"]=digest(launcher);result[\"agentd_sha256_after\"]=digest(agentd)\n for name in [\"launch-prepared.json\",\"launch-ready.json\",\"launch-exit.json\"]:\n  p=task/name\n  if p.is_file():\n   b=p.read_bytes();x=json.loads(b);save(name,x);result[name]={\"sha256\":hashlib.sha256(b).hexdigest(),\"bytes\":len(b)}\n if code!=0:raise RuntimeError(\"actual launcher exited nonzero\")\n ready=json.loads((task/\"launch-ready.json\").read_text());ended=json.loads((task/\"launch-exit.json\").read_text())\n assert ready[\"ready\"] is True and ready[\"spawn_generation\"]==1\n assert ended[\"owned_child_stopped\"] is True and ended[\"run_succeeded\"] is True\n assert ready[\"borrowed_provider_home\"] is None and ready[\"provider_profile\"][\"requires_openai_auth\"] is False\n home=pathlib.Path(ready[\"home_root\"]);config=home/\"config.toml\";b=config.read_bytes();assert hashlib.sha256(b).hexdigest()==ready[\"agent_config_sha256\"]\n assert b'base_url = \"http://127.0.0.1:11434/v1\"' in b\n result[\"generated_config\"]={\"sha256\":hashlib.sha256(b).hexdigest(),\"bytes\":len(b),\"mode\":oct(stat.S_IMODE(config.stat().st_mode))};(out/\"GENERATED_CONFIG.toml\").write_bytes(b)\n result[\"auth_json_exists_in_new_home\"]=(home/\"auth.json\").exists();assert not result[\"auth_json_exists_in_new_home\"]\n result[\"sockets_after_stop\"]={k:pathlib.Path(ready[k]).exists() for k in [\"control_socket\",\"app_server_socket\"]};assert not any(result[\"sockets_after_stop\"].values())\n assert result[\"launcher_sha256_after\"]==freeze[\"launcher_sha256\"] and result[\"agentd_sha256_after\"]==freeze[\"agentd_sha256\"]\n result[\"status\"]=\"succeeded\";rc=0\nexcept Exception as e:\n result[\"status\"]=\"failed\";result[\"error_type\"]=type(e).__name__;result[\"error\"]=str(e);(out/\"TRACEBACK.log\").write_text(traceback.format_exc())\nfinally:\n result[\"wall_seconds\"]=time.monotonic()-start;result[\"exit_code\"]=rc;save(\"RESULT.json\",result);print(json.dumps(result),flush=True)\nsys.exit(rc)\n",
+  "result": {
+    "schema": "hepta.local-launcher-actual-agentd-result.v1",
+    "predeclared_sha256": "412ec60ddf34fefdf55a0575a289c5f98438b8c1835b60d3f00e93cb3c5f82ad",
+    "source_components": {
+      "base": "780177fcc42ea65f4410d14116d9c342ab3dc871",
+      "launcher_handoff": "11e974ff6c88f3f1e192774ecbbf50751f1add95",
+      "agentd_source": "780177fcc42ea65f4410d14116d9c342ab3dc871"
+    },
+    "provider_generations_requested": 0,
+    "user_turns_requested": 0,
+    "owned_launcher_pid": 45535,
+    "child_exit_code": 0,
+    "wall_seconds": 22.89993829210289,
+    "launcher_sha256_after": "0a1e5edecf5c16edcafe951e059e833072f6d3bed7df66bc1d322358af23c727",
+    "agentd_sha256_after": "1b574faef6bb5f1c6bee29225b20028ae9d3bba956a1d23e16d41cde6e5dc8ae",
+    "launch-prepared.json": {
+      "sha256": "ed59d8f12f76e07032d7fc83e6c898d0be5f1bd0b347cd55e853262e8448de31",
+      "bytes": 1754
+    },
+    "launch-ready.json": {
+      "sha256": "101f78acfde0fbe615d77ad929fe120e1e2f6832ba20347dc2a490a498e08f9b",
+      "bytes": 1854
+    },
+    "launch-exit.json": {
+      "sha256": "cafedd663db9e62fd7515236b2981387ce94dc91323b619cb4a0cac0b9ea7f45",
+      "bytes": 196
+    },
+    "generated_config": {
+      "sha256": "964a86ec35dd78aea436079ee9f7ab89419d98716c0aedf8ba4af58c55dad4ae",
+      "bytes": 480,
+      "mode": "0o600"
+    },
+    "auth_json_exists_in_new_home": false,
+    "sockets_after_stop": {
+      "control_socket": false,
+      "app_server_socket": false
+    },
+    "status": "succeeded",
+    "exit_code": 0
+  },
+  "original_launcher_files": [
+    {
+      "path": "/Users/qianqi/hepta-live-dcd208/l1/launch-prepared.json",
+      "bytes": 1754,
+      "sha256": "ed59d8f12f76e07032d7fc83e6c898d0be5f1bd0b347cd55e853262e8448de31",
+      "content": "{\n  \"agent_config_sha256\": \"964a86ec35dd78aea436079ee9f7ab89419d98716c0aedf8ba4af58c55dad4ae\",\n  \"agent_id\": \"be411a4e-6bd2-4217-a0b2-41c058b7e5b6\",\n  \"agentd_binary\": \"/Users/qianqi/hepta-live-dcd208/native-capture-22e1/common-qualification-780177fc-01/bin/codex-hepta-agentd\",\n  \"agentd_binary_sha256\": \"1b574faef6bb5f1c6bee29225b20028ae9d3bba956a1d23e16d41cde6e5dc8ae\",\n  \"app_server_socket\": \"/Users/qianqi/hepta-live-dcd208/l1/fleet/run/axzaruttl2jbbpifsihafrn7fwy.app\",\n  \"borrowed_provider_home\": null,\n  \"control_socket\": \"/Users/qianqi/hepta-live-dcd208/l1/fleet/run/axzaruttl2jbbpifsihafrn7fwy.ctl\",\n  \"credentials_copied\": false,\n  \"fleet_root\": \"/Users/qianqi/hepta-live-dcd208/l1/fleet\",\n  \"home_root\": \"/Users/qianqi/hepta-live-dcd208/l1/fleet/agents/be411a4e-6bd2-4217-a0b2-41c058b7e5b6/home\",\n  \"inference_authority_created\": false,\n  \"learning_authority_created\": false,\n  \"lifetime_seconds\": 1,\n  \"provider_profile\": {\n    \"base_url\": \"http://127.0.0.1:11434/v1\",\n    \"borrowed_auth_store\": false,\n    \"client_context_tokens\": 4096,\n    \"final_answer_phase_verified\": false,\n    \"mode\": \"isolated-local-ollama-responses-v1\",\n    \"model\": \"qwen3:14b\",\n    \"model_identity_verified\": false,\n    \"model_provider\": \"hepta_local_ollama\",\n    \"model_pull_performed\": false,\n    \"request_max_retries\": 0,\n    \"requires_openai_auth\": false,\n    \"server_context_or_output_limit_enforced\": false,\n    \"stream_idle_timeout_ms\": 120000,\n    \"stream_max_retries\": 0,\n    \"wire_api\": \"responses\"\n  },\n  \"schema\": \"hepta.isolated-agent-launch.v1\",\n  \"socket_address_bytes_including_nul\": {\n    \"app_server\": 77,\n    \"control\": 77\n  },\n  \"task_root\": \"/Users/qianqi/hepta-live-dcd208/l1\",\n  \"workspace\": \"/Users/qianqi/hepta-live-dcd208/l1/workspace\"\n}"
+    },
+    {
+      "path": "/Users/qianqi/hepta-live-dcd208/l1/launch-ready.json",
+      "bytes": 1854,
+      "sha256": "101f78acfde0fbe615d77ad929fe120e1e2f6832ba20347dc2a490a498e08f9b",
+      "content": "{\n  \"agent_config_sha256\": \"964a86ec35dd78aea436079ee9f7ab89419d98716c0aedf8ba4af58c55dad4ae\",\n  \"agent_id\": \"be411a4e-6bd2-4217-a0b2-41c058b7e5b6\",\n  \"agentd_binary\": \"/Users/qianqi/hepta-live-dcd208/native-capture-22e1/common-qualification-780177fc-01/bin/codex-hepta-agentd\",\n  \"agentd_binary_sha256\": \"1b574faef6bb5f1c6bee29225b20028ae9d3bba956a1d23e16d41cde6e5dc8ae\",\n  \"app_server_socket\": \"/Users/qianqi/hepta-live-dcd208/l1/fleet/run/axzaruttl2jbbpifsihafrn7fwy.app\",\n  \"borrowed_provider_home\": null,\n  \"control_socket\": \"/Users/qianqi/hepta-live-dcd208/l1/fleet/run/axzaruttl2jbbpifsihafrn7fwy.ctl\",\n  \"credentials_copied\": false,\n  \"fleet_root\": \"/Users/qianqi/hepta-live-dcd208/l1/fleet\",\n  \"home_root\": \"/Users/qianqi/hepta-live-dcd208/l1/fleet/agents/be411a4e-6bd2-4217-a0b2-41c058b7e5b6/home\",\n  \"inference_authority_created\": false,\n  \"learning_authority_created\": false,\n  \"lifetime_seconds\": 1,\n  \"process_system_id\": 45773,\n  \"provider_profile\": {\n    \"base_url\": \"http://127.0.0.1:11434/v1\",\n    \"borrowed_auth_store\": false,\n    \"client_context_tokens\": 4096,\n    \"final_answer_phase_verified\": false,\n    \"mode\": \"isolated-local-ollama-responses-v1\",\n    \"model\": \"qwen3:14b\",\n    \"model_identity_verified\": false,\n    \"model_provider\": \"hepta_local_ollama\",\n    \"model_pull_performed\": false,\n    \"request_max_retries\": 0,\n    \"requires_openai_auth\": false,\n    \"server_context_or_output_limit_enforced\": false,\n    \"stream_idle_timeout_ms\": 120000,\n    \"stream_max_retries\": 0,\n    \"wire_api\": \"responses\"\n  },\n  \"ready\": true,\n  \"registry_generation\": 2,\n  \"schema\": \"hepta.isolated-agent-launch.v1\",\n  \"socket_address_bytes_including_nul\": {\n    \"app_server\": 77,\n    \"control\": 77\n  },\n  \"spawn_generation\": 1,\n  \"task_root\": \"/Users/qianqi/hepta-live-dcd208/l1\",\n  \"workspace\": \"/Users/qianqi/hepta-live-dcd208/l1/workspace\"\n}"
+    },
+    {
+      "path": "/Users/qianqi/hepta-live-dcd208/l1/launch-exit.json",
+      "bytes": 196,
+      "sha256": "cafedd663db9e62fd7515236b2981387ce94dc91323b619cb4a0cac0b9ea7f45",
+      "content": "{\n  \"agent_id\": \"be411a4e-6bd2-4217-a0b2-41c058b7e5b6\",\n  \"automatic_turn_retry\": false,\n  \"owned_child_stopped\": true,\n  \"run_succeeded\": true,\n  \"schema\": \"hepta.isolated-agent-launch-exit.v1\"\n}"
+    }
+  ],
+  "other_files": [
+    {
+      "path": "/Users/qianqi/hepta-live-dcd208/native-local-launcher-780177fc-01/actual_agentd_01/PREDECLARED.json",
+      "bytes": 1337,
+      "sha256": "412ec60ddf34fefdf55a0575a289c5f98438b8c1835b60d3f00e93cb3c5f82ad",
+      "content": "{\n  \"schema\": \"hepta.local-launcher-actual-agentd-predeclared.v1\",\n  \"source_components\": {\n    \"base\": \"780177fcc42ea65f4410d14116d9c342ab3dc871\",\n    \"launcher_handoff\": \"11e974ff6c88f3f1e192774ecbbf50751f1add95\",\n    \"agentd_source\": \"780177fcc42ea65f4410d14116d9c342ab3dc871\"\n  },\n  \"launcher_sha256\": \"0a1e5edecf5c16edcafe951e059e833072f6d3bed7df66bc1d322358af23c727\",\n  \"agentd_sha256\": \"1b574faef6bb5f1c6bee29225b20028ae9d3bba956a1d23e16d41cde6e5dc8ae\",\n  \"argv\": [\n    \"/Users/qianqi/hepta-live-dcd208/native-local-launcher-780177fc-01/target/debug/hepta-agent-launch\",\n    \"--task-root\",\n    \"/Users/qianqi/hepta-live-dcd208/l1\",\n    \"--agent-id\",\n    \"be411a4e-6bd2-4217-a0b2-41c058b7e5b6\",\n    \"--agentd-bin\",\n    \"/Users/qianqi/hepta-live-dcd208/native-capture-22e1/common-qualification-780177fc-01/bin/codex-hepta-agentd\",\n    \"--local-ollama-model\",\n    \"qwen3:14b\",\n    \"--local-context-tokens\",\n    \"4096\",\n    \"--local-idle-timeout-ms\",\n    \"120000\",\n    \"--lifetime-seconds\",\n    \"1\"\n  ],\n  \"real_provider_generations_requested\": 0,\n  \"user_turns_requested\": 0,\n  \"models_pulled_requested\": 0,\n  \"expected_lifetime_seconds_after_health\": 1,\n  \"expected_generated_provider\": \"hepta_local_ollama\",\n  \"expected_base_url\": \"http://127.0.0.1:11434/v1\",\n  \"borrowed_auth_store\": false,\n  \"config_is_new_private_home\": true\n}\n"
+    },
+    {
+      "path": "/Users/qianqi/hepta-live-dcd208/native-local-launcher-780177fc-01/actual_agentd_01/RESULT.json",
+      "bytes": 1436,
+      "sha256": "6034db18c986c5a48e85943ccf05260e71d6c578e9a4fd7a6b240dad7aae3dd6",
+      "content": "{\n  \"schema\": \"hepta.local-launcher-actual-agentd-result.v1\",\n  \"predeclared_sha256\": \"412ec60ddf34fefdf55a0575a289c5f98438b8c1835b60d3f00e93cb3c5f82ad\",\n  \"source_components\": {\n    \"base\": \"780177fcc42ea65f4410d14116d9c342ab3dc871\",\n    \"launcher_handoff\": \"11e974ff6c88f3f1e192774ecbbf50751f1add95\",\n    \"agentd_source\": \"780177fcc42ea65f4410d14116d9c342ab3dc871\"\n  },\n  \"provider_generations_requested\": 0,\n  \"user_turns_requested\": 0,\n  \"owned_launcher_pid\": 45535,\n  \"child_exit_code\": 0,\n  \"wall_seconds\": 22.89993829210289,\n  \"launcher_sha256_after\": \"0a1e5edecf5c16edcafe951e059e833072f6d3bed7df66bc1d322358af23c727\",\n  \"agentd_sha256_after\": \"1b574faef6bb5f1c6bee29225b20028ae9d3bba956a1d23e16d41cde6e5dc8ae\",\n  \"launch-prepared.json\": {\n    \"sha256\": \"ed59d8f12f76e07032d7fc83e6c898d0be5f1bd0b347cd55e853262e8448de31\",\n    \"bytes\": 1754\n  },\n  \"launch-ready.json\": {\n    \"sha256\": \"101f78acfde0fbe615d77ad929fe120e1e2f6832ba20347dc2a490a498e08f9b\",\n    \"bytes\": 1854\n  },\n  \"launch-exit.json\": {\n    \"sha256\": \"cafedd663db9e62fd7515236b2981387ce94dc91323b619cb4a0cac0b9ea7f45\",\n    \"bytes\": 196\n  },\n  \"generated_config\": {\n    \"sha256\": \"964a86ec35dd78aea436079ee9f7ab89419d98716c0aedf8ba4af58c55dad4ae\",\n    \"bytes\": 480,\n    \"mode\": \"0o600\"\n  },\n  \"auth_json_exists_in_new_home\": false,\n  \"sockets_after_stop\": {\n    \"control_socket\": false,\n    \"app_server_socket\": false\n  },\n  \"status\": \"succeeded\",\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "/Users/qianqi/hepta-live-dcd208/native-local-launcher-780177fc-01/actual_agentd_01/GENERATED_CONFIG.toml",
+      "bytes": 480,
+      "sha256": "964a86ec35dd78aea436079ee9f7ab89419d98716c0aedf8ba4af58c55dad4ae",
+      "content": "model = \"qwen3:14b\"\nmodel_provider = \"hepta_local_ollama\"\nmodel_context_window = 4096\nmodel_auto_compact_token_limit = 3072\napproval_policy = \"never\"\nsandbox_mode = \"read-only\"\ncli_auth_credentials_store = \"file\"\n\n[model_providers.hepta_local_ollama]\nname = \"Isolated local Ollama\"\nbase_url = \"http://127.0.0.1:11434/v1\"\nwire_api = \"responses\"\nrequires_openai_auth = false\nsupports_websockets = false\nrequest_max_retries = 0\nstream_max_retries = 0\nstream_idle_timeout_ms = 120000\n"
+    },
+    {
+      "path": "/Users/qianqi/hepta-live-dcd208/native-local-launcher-780177fc-01/actual_agentd_01/launcher.stdout.log",
+      "bytes": 144,
+      "sha256": "50f247baf28dc2dfd31a80ec4e227ca1567bcb619a9052eb9a362a13cdc6e8ec",
+      "content": "{\"agent_id\":\"be411a4e-6bd2-4217-a0b2-41c058b7e5b6\",\"ready_receipt\":\"/Users/qianqi/hepta-live-dcd208/l1/launch-ready.json\",\"spawn_generation\":1}\n"
+    },
+    {
+      "path": "/Users/qianqi/hepta-live-dcd208/native-local-launcher-780177fc-01/actual_agentd_01/launcher.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content": ""
+    }
+  ],
+  "scope": "Actual isolated Agentd startup/config acceptance, health and original supervisor stop; zero turns/generation requested. No local model compatibility claim.",
+  "copy_note": "The source task-root launcher JSON bytes are preserved above. Some task-root files were also JSON-pretty-copied into actual_agentd_01; those normalized copies have distinct hashes and are not substituted for the originals."
+}

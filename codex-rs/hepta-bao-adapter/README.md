@@ -31,9 +31,10 @@ signing key. The host pins the public key, epoch and revocation head; request
 JSON must never supply or replace these trust inputs.
 
 After the network response and digest/version validation, the kernel checks
-current time, epoch and revocation again. The synchronous consumer executes
-under that revocation lock. It must be bounded, must not reenter the authority,
-and must not copy secret bytes into model context, logs or receipts. Response
+current time, epoch and revocation again. That final check is the synchronous
+consumer-entry linearization point; the mutex is released before the bounded
+consumer callback runs. A later revocation cannot undo an entered effect. The
+callback must not copy secret bytes into model context, logs or receipts. Response
 buffers and decoded secret strings are zeroized on drop; TLS/HTTP libraries
 may retain internal copies, so this is not a locked-memory guarantee.
 
@@ -90,16 +91,18 @@ a boolean. The proposal supplies `schema_version: 1`, `signer_id`,
 five minutes. Signing material remains outside the adapter and normal runtime.
 
 `FinalUseAuthority::update_revocations` accepts only monotonic trusted host
-updates. Within one epoch, revoked IDs cannot be removed. `open_state_dir`
-requires a Unix owner-only state directory (0700), creates private regular
-files (0600), and holds an operating-system process lock until exit. Claims are appended to a fixed-width fsynced replay journal; revocation updates use an atomic snapshot replacement before success.
+updates. Within one epoch, revoked IDs cannot be removed. On Unix,
+`open_state_dir` requires an owner-only state directory (0700) and private regular
+files (0600). The Windows backend uses retained private-state handles and
+owner/ACL, reparse and file-identity checks on supported local fixed NTFS volumes.
+Both retain an operating-system process lock for the authority owner's lifetime. Claims are appended to a fixed-width fsynced replay journal; revocation updates use an atomic snapshot replacement before success.
 The example automatically reopens this state: used nonces remain rejected
 after restart without a manual epoch change. Corrupt, missing previously
 initialized state, unsafe permissions, or a concurrent owner cause denial.
 Storage errors fence that authority instance until recovery. Preserve this
 state across deployments; deleting or restoring it from an old backup is an
 authority reset and requires an independently changed issuer trust/epoch.
-Other platforms fail closed until an equivalent owner ACL store exists.
+Platforms other than Unix and Windows fail closed; existing backend source is not a selected-host durability receipt.
 The replay journal never evicts claims silently. Claims are bounded independently at 1,048,576 per authority epoch; revoked grant IDs retain the separate 16,384-entry bound. Exhaustion rejects new dispatch until a trusted epoch transition. A failed/timeout request does not
 refund its nonce or retry automatically. A new grant requires owner action.
 

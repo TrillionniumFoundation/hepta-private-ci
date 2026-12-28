@@ -303,6 +303,14 @@ impl NeuronFeatureBackendV2 for SequenceReaderBackend<'_> {
 mod cell_reader;
 pub use cell_reader::CellSequenceReaderV1;
 pub use cell_reader::CellSequenceReadoutV1;
+pub use cell_reader::GenerationCellErrorV1;
+pub use cell_reader::GenerationCellObservationV1;
+
+#[path = "sequence_parameter_reader_v1.rs"]
+mod parameter_reader;
+pub use parameter_reader::AgentdSequenceParameterStageOwnersV1;
+pub use parameter_reader::PreparedSequenceParameterCellV1;
+pub use parameter_reader::SequenceParameterErrorV1;
 
 #[cfg(test)]
 #[path = "sequence_reader_provider_v1_tests.rs"]

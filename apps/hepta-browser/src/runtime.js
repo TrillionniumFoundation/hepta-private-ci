@@ -4,6 +4,10 @@ import { BrowserProfileHost as HardenedBrowserProfileHost } from "./runtime-host
 // repository implementation map remains an exact source anchor while the
 // hardened state machine is decomposed into smaller internal modules.
 export class BrowserProfileHost extends HardenedBrowserProfileHost {
+  fenceExecution() {
+    super.fenceExecution();
+  }
+
   async openProfile(input) {
     return super.openProfile(input);
   }
@@ -16,8 +20,8 @@ export class BrowserProfileHost extends HardenedBrowserProfileHost {
     return super.observePage(input);
   }
 
-  async navigateOrAct(input) {
-    return super.navigateOrAct(input);
+  async navigateOrAct(input, observationOptions) {
+    return super.navigateOrAct(input, observationOptions);
   }
 
   async reconcileOperation(input) {

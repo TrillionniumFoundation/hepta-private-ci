@@ -1,0 +1,116 @@
+{
+  "source_base": "18ea0b5a72293dd3614c15cf51e92516dec8a956",
+  "native_source_base": "7cf643bd6f1a636e4773b48a3439d5b8c4df874a",
+  "source_path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+  "source_sha256": "c3562fd6cf7e282801155bda1b84bd0ffccd0b5892a794d116a9f3e4e5068d59",
+  "change": "Group exact active historical lease bindings once in the existing SQLite snapshot, then left join their counts to all original operation ledger rows.",
+  "preserved": [
+    "Every original operation field, row order and complete validator remains.",
+    "Missing bindings still produce COUNT 0; duplicates still produce COUNT greater than 1; the existing bound_lease == 1 check remains.",
+    "All generations and epochs remain part of the exact binding; NULL epochs do not acquire equality.",
+    "No production schema, durable state, digest algorithm, dependency, timeout, original test or cross-transaction cache changes."
+  ],
+  "sqlite_projection_validation": {
+    "version": "3.55.0",
+    "seed": 8809,
+    "snapshots": 160,
+    "complete_projections": 802,
+    "rows": 14850,
+    "all_columns_values_and_count_types_equal": true,
+    "test_scope": "SQL selection equivalence, not native qualification"
+  },
+  "native": {
+    "host": "pocket4",
+    "job": "1a2babdef35-49c7-3691",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 3221225472,
+    "cargo_build_jobs": 1,
+    "test_threads": 1,
+    "formatter_exit_code": 0,
+    "original_guards_verified": true,
+    "source_instrumentation": false,
+    "cargo_profile_exception": "The pre-existing diagnostic sha2@0.10.9 opt-level=3 override was retained for this controlled run. It preserves debug and overflow checks and is not included in this commit.",
+    "cargo_toml_sha256": "19484ad55a494f5419b032f00774f210286de26eb67034e63ae6deec563e5458",
+    "runs": [
+      {
+        "label": "capacity",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "--run-ignored",
+          "only",
+          "-E",
+          "test(notes_document_floor_history_cap_refuses_without_ignoring_later_commits)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 100,
+        "elapsed_seconds": 724.048,
+        "controls": {
+          "cpu.max": "100000 100000",
+          "memory.max": "3221225472"
+        },
+        "summaries": [
+          "    Finished `test` profile [unoptimized + debuginfo] target(s) in 11m 01s",
+          "     TIMEOUT [  60.007s] (1/1) codex-hepta-memory production_writer::notes_owner::tests::read_floor::notes_document_floor_history_cap_refuses_without_ignoring_later_commits",
+          "     Summary [  60.025s] 1 test run: 0 passed, 1 timed out, 735 skipped",
+          "     TIMEOUT [  60.007s] (1/1) codex-hepta-memory production_writer::notes_owner::tests::read_floor::notes_document_floor_history_cap_refuses_without_ignoring_later_commits",
+          "error: test run failed",
+          "error: recipe `test` failed on line 89 with exit code 100"
+        ],
+        "log_sha256": "34da5511a965db936262f63ffb3fbaadcf531778aa2342f76ee1e5beadbd41b9"
+      },
+      {
+        "label": "operation-notes-row-regressions",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "-E",
+          "test(operation) | test(notes_) | test(row_digest)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 35.486,
+        "controls": {
+          "cpu.max": "100000 100000",
+          "memory.max": "3221225472"
+        },
+        "summaries": [
+          "    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.61s",
+          "     Summary [  33.360s] 68 tests run: 68 passed, 668 skipped"
+        ],
+        "log_sha256": "f5f584a78e4f128ade2359297b2d9a70c45dc77d70a2e99a525ea3f47213acb1"
+      }
+    ],
+    "result_sha256": "4cdd4d34e005dfb83ef84242b0d5e02cb33565a8b81e0a13148dd375d12a9ad4"
+  },
+  "capacity_gate_closed": false,
+  "scoped_just_fix": "Pending in the combined parent candidate; no lint pass is claimed.",
+  "rejected_optimization": {
+    "scope": "Notes paginated-read predicate rewritten as a row-value comparison",
+    "reason": "A real SQLite counterexample changed malformed JSON evaluation. No production source was changed by that proposal.",
+    "evidence_sha256": "a49727fad7789ae57d16c0a6881b10b2faf40bc59413d70dd13bda9c14a50163"
+  },
+  "evidence_hashes": {
+    "check_sql_binding_projection.py": "440944d55ad8d80fccf4db510363f1c8a4e306cbba2c3a9b6bdbaea392fc953c",
+    "sql-binding-projection-review.json": "d01033e0ee8034b8eb231a21adfe49ebab62e462cc97eb9eda09e256fb4fdd77",
+    "sql-binding-native-formatted.patch": "a4bbd8dd31b1b53d915055f3a78f55f507fcb3159689a2967dd3a88b4437648a"
+  }
+}

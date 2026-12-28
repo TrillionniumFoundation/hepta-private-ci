@@ -1,0 +1,281 @@
+{
+  "D": 0,
+  "E": 0,
+  "automatic_retry": false,
+  "compiler_ref": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "compiler_repository": "TrillionniumFoundation/Hepta",
+  "core_sha256": "e4b9fbbba58b89fceced37c6e5f7cf77b3e6699d8af2ce828399d0aeef66226d",
+  "default_installation_changed": false,
+  "explicit_emit_calls": 1,
+  "library": {
+    "bytes": 83672,
+    "path": "/home/qian-qi/hepta-cell-fcf2-moment-horizon-dyadic-20261223-v1/build-v1/libcell_moment_horizon_dyadic.so",
+    "sha256": "4f87c0ba512389bb47a27e964fe6aa74e3e4227a854d6dfa78a81da2dcc4ff09"
+  },
+  "link_result": {
+    "artifact_bytes": 83672,
+    "artifact_sha256": "4f87c0ba512389bb47a27e964fe6aa74e3e4227a854d6dfa78a81da2dcc4ff09",
+    "binary_inventory": {
+      "claims": {
+        "backend_refinement_proven": false,
+        "binary_abi_observed": true,
+        "native_execution_proven": false,
+        "whole_language_memory_safety_proven": false
+      },
+      "dynamic_exports": [
+        "f0",
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "format": "ELF64",
+      "kind": "ET_DYN",
+      "machine": 62,
+      "schema": "hepta.elf-shared-abi.v1",
+      "source_exports_rechecked": true,
+      "unresolved_imports": [
+        "abort"
+      ]
+    },
+    "build_host": {
+      "byteorder": "little",
+      "long_bits": 64,
+      "machine": "x86_64",
+      "pointer_bits": 64,
+      "size_t_bits": 64,
+      "system": "Linux"
+    },
+    "claims": {
+      "assembler_used": false,
+      "backend_refinement_proved": false,
+      "c_codegen_used": false,
+      "direct_machine_code": true,
+      "external_linker_used": true,
+      "fallback_used": false,
+      "foreign_buffer_entrypoints_exposed": true,
+      "llvm_codegen_used": false,
+      "llvm_ir_used": false,
+      "native_execution_qualified": false,
+      "rust_codegen_used": false,
+      "rust_reference_required": false,
+      "self_hosted": false,
+      "source_ast_required": false,
+      "standalone_core_reverified": true,
+      "whole_language_soundness_proved": false
+    },
+    "core_sha256": "e4b9fbbba58b89fceced37c6e5f7cf77b3e6699d8af2ce828399d0aeef66226d",
+    "exports": [
+      "f0",
+      "f1",
+      "f2",
+      "f3"
+    ],
+    "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+    "flags": [
+      "-m",
+      "elf_x86_64",
+      "-shared",
+      "-z",
+      "defs",
+      "-z",
+      "noexecstack",
+      "-z",
+      "relro",
+      "-z",
+      "now",
+      "--build-id=none",
+      "--hash-style=both"
+    ],
+    "foreign_buffer_exports": [
+      [
+        "f0",
+        512
+      ]
+    ],
+    "function_frames": {
+      "f0": 11728,
+      "f1": 128,
+      "f2": 1056,
+      "f3": 304,
+      "f4": 2624,
+      "f5": 1248,
+      "f6": 1632
+    },
+    "implementation_sha256": "b17763e9fa55ddf68986f8dd8e386eb27891a7845d7d2060001cd7f92142337f",
+    "implicit_profitability_optimizer_used": false,
+    "input_sha256": "e4b9fbbba58b89fceced37c6e5f7cf77b3e6699d8af2ce828399d0aeef66226d",
+    "kind": "shared",
+    "machine_plan_sha256": null,
+    "machine_text_bytes": 72724,
+    "machine_text_sha256": "cd2afc477b2c26c6ab0677f65cbaae2a68fbb67b26dd16cd9123a41bd87636ba",
+    "object_sha256": "0d875ee884dc93eb86294c812172cb7e42067b9df2785a10066da971da46721a",
+    "ok": true,
+    "output": "/home/qian-qi/hepta-cell-fcf2-moment-horizon-dyadic-20261223-v1/build-v1/libcell_moment_horizon_dyadic.so",
+    "parent_death_guarded_linker": true,
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "runtime_assumptions": [
+      "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+      "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+      "free releases a live allocation; libc memory functions implement their standard byte semantics",
+      "abort terminates execution; traps do not promise cleanup",
+      "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+      "foreign caller supplies live, correctly sized allocations for the synchronous call",
+      "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+      "numeric guards do not prove allocation provenance or pointer liveness"
+    ],
+    "schema": "hepta.hia.program.direct-native.v1",
+    "status": "native_emitted_not_executed",
+    "supported_core_schemas": [
+      "hepta.hia.program.v1",
+      "hepta.hia.program.v2",
+      "hepta.hia.program.v3",
+      "hepta.hia.program.v4",
+      "hepta.hia.program.v5",
+      "hepta.hia.program.v6",
+      "hepta.hia.program.v7",
+      "hepta.hia.program.v8",
+      "hepta.hia.program.v9"
+    ],
+    "supported_opcodes": [
+      "bit.and",
+      "bit.not",
+      "bit.or",
+      "bit.xor",
+      "bool.and",
+      "bool.not",
+      "bool.or",
+      "borrow.mut",
+      "borrow.read",
+      "buffer.copy",
+      "buffer.copy_range",
+      "buffer.fill",
+      "buffer.fill_range",
+      "buffer.len",
+      "buffer.load",
+      "buffer.load.u64.be",
+      "buffer.load.u64.le",
+      "buffer.move_within",
+      "buffer.new",
+      "buffer.store",
+      "buffer.store.u64.be",
+      "buffer.store.u64.le",
+      "buffer.swap",
+      "buffer.try_new",
+      "call",
+      "chain.empty",
+      "chain.head_mut",
+      "chain.head_read",
+      "chain.is_empty",
+      "chain.pop",
+      "chain.try_push",
+      "compare.eq",
+      "compare.ge",
+      "compare.gt",
+      "compare.le",
+      "compare.lt",
+      "compare.ne",
+      "const",
+      "int.add.checked",
+      "int.add.wrap",
+      "int.cast",
+      "int.div.checked",
+      "int.mul.checked",
+      "int.mul.wrap",
+      "int.neg.checked",
+      "int.rem.checked",
+      "int.shl.checked",
+      "int.shr.checked",
+      "int.sub.checked",
+      "int.sub.wrap",
+      "loan.end",
+      "owner.drop",
+      "owner.move",
+      "select"
+    ],
+    "target": "x86_64-unknown-linux-gnu",
+    "toolchain": {
+      "default_target": "elf_x86_64 (explicit emulation)",
+      "mode": "gnu-ld",
+      "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "role": "link_generated_object_only",
+      "sha256": "0dcc0b9181fe2263dc83173d516728c3894eab796e32c498539dcb778ecfe6ad",
+      "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+    }
+  },
+  "linkage_reverification_emit_calls": 1,
+  "native_calls": 0,
+  "object": {
+    "bytes": 76736,
+    "path": "/home/qian-qi/hepta-cell-fcf2-moment-horizon-dyadic-20261223-v1/build-v1/cell_moment_horizon_dyadic.o",
+    "sha256": "0d875ee884dc93eb86294c812172cb7e42067b9df2785a10066da971da46721a"
+  },
+  "parent_cpu_ns": 277350252,
+  "resource_gate": {
+    "call_graph": {
+      "f0": [
+        "f1",
+        "f2",
+        "f4",
+        "f5",
+        "f6"
+      ],
+      "f1": [],
+      "f2": [
+        "f1"
+      ],
+      "f3": [],
+      "f4": [
+        "f1"
+      ],
+      "f5": [
+        "f1",
+        "f3"
+      ],
+      "f6": [
+        "f1",
+        "f5"
+      ]
+    },
+    "core_operation_definitions": {
+      "f0": 771,
+      "f1": 0,
+      "f2": 104,
+      "f3": 22,
+      "f4": 264,
+      "f5": 104,
+      "f6": 53
+    },
+    "excludes": [
+      "dynamic loader and ctypes",
+      "trap abort implementation",
+      "host Python stack"
+    ],
+    "function_frames": {
+      "f0": 11728,
+      "f1": 128,
+      "f2": 1056,
+      "f3": 304,
+      "f4": 2624,
+      "f5": 1248,
+      "f6": 1632
+    },
+    "logical_bytes_are_native_frame": false,
+    "logical_history_moment_bytes": 784,
+    "maximum_stack_path": [
+      "f0",
+      "f6",
+      "f5",
+      "f3"
+    ],
+    "per_frame_limit": 65536,
+    "status": "PASS",
+    "successful_core_and_wrapper_stack_bytes_upper_bound": 15056,
+    "whole_success_path_limit": 65536
+  },
+  "scientific_native_calls": 0,
+  "source_manifest_sha256": "559e98a2cc64de0e198f71dc8bb68a8e35aaa648863489d56ce7085afd31bf6e",
+  "status": "BUILD_PASS_NOT_EXECUTED",
+  "training": 0,
+  "vm_calls": 0,
+  "wall_ns": 390234046
+}

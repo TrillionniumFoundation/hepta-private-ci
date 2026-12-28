@@ -1,0 +1,6 @@
+diff --git a/codex-rs/state/src/sqlite_recovery_windows.rs b/codex-rs/state/src/sqlite_recovery_windows.rs
+--- a/codex-rs/state/src/sqlite_recovery_windows.rs
++++ b/codex-rs/state/src/sqlite_recovery_windows.rs
+@@ -268 +268 @@
+-        SourceSharing::Frozen => FILE_SHARE_READ,
++        SourceSharing::Frozen => FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,

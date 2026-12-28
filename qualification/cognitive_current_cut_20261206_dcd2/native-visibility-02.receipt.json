@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.current-cut-final-visibility-qualification.v1",
+  "previous_runtime_tests": "native-attempt-01: 8/8 passed before visibility-only restriction",
+  "change": "pub fn production_authority -> pub(super) fn production_authority; runtime bodies identical",
+  "command": [
+    "just",
+    "test",
+    "--locked",
+    "--offline",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "-E",
+    "test(current_cut_registry_scope_and_private_production_token_are_not_descriptive_metadata)",
+    "--test-threads",
+    "1",
+    "--retries",
+    "0"
+  ],
+  "source": "/home/qian-qi/hepta-memory-current-cut-dcd208d0bfcd/source",
+  "expected_source": {
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs": {
+      "bytes": 8892,
+      "sha256": "e9564dfd222d01ef54c5c1c9e4cc2b97705b5c67e4b1df62b3183dbb777ddc68",
+      "git_blob": "e4003bd19e157870729e210ad38c2e69cb2eb85d"
+    },
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_host.rs": {
+      "bytes": 20277,
+      "sha256": "84babc7dadfc549c3a3a0d6d029b7bf547a27c83dbafdcd25274238155327915",
+      "git_blob": "911a48f346e3b97a96e95f5d16d8c8a950208174"
+    },
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_host_tests.rs": {
+      "bytes": 15102,
+      "sha256": "43e2a5b34637c567863c090793da195f2ba685920c9cd528b8ac34ad4e6429ff",
+      "git_blob": "65b7598f60d213cc8c47b98e3fac4b29b2677124"
+    },
+    "codex-rs/hepta-agentd/src/lib.rs": {
+      "bytes": 19294,
+      "sha256": "a23996e24b1d5153a4cd6ab5172eee69d5802e5890f456f51ca38a61582239dc",
+      "git_blob": "f10eba66c9dbc77885be403849451ff070d47a16"
+    }
+  },
+  "no_repeat_fix": true,
+  "declared_tests": 1,
+  "lock": "/home/qian-qi/hepta-reserved-decision-core-native-5362-v1/runner.lock",
+  "lock_identity": [
+    2050,
+    55876396
+  ],
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "started_utc": "2026-12-06T13:53:57Z",
+  "child_exit": 0,
+  "complete": true,
+  "tests_passed": 1,
+  "exit_code": 0,
+  "wall_seconds": 409.40805828385055,
+  "child_user_seconds": 695.029082,
+  "child_system_seconds": 58.812059,
+  "final_changed_paths": [
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_host.rs",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_host_tests.rs",
+    "codex-rs/hepta-agentd/src/lib.rs"
+  ],
+  "source_after": {
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs": "e9564dfd222d01ef54c5c1c9e4cc2b97705b5c67e4b1df62b3183dbb777ddc68",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_host.rs": "84babc7dadfc549c3a3a0d6d029b7bf547a27c83dbafdcd25274238155327915",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_host_tests.rs": "43e2a5b34637c567863c090793da195f2ba685920c9cd528b8ac34ad4e6429ff",
+    "codex-rs/hepta-agentd/src/lib.rs": "a23996e24b1d5153a4cd6ab5172eee69d5802e5890f456f51ca38a61582239dc"
+  },
+  "logs": {
+    "stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr.log": {
+      "bytes": 72379,
+      "sha256": "a589f79674fd0d882e12e6ecb535e87bae2495a5f54970e092922087ead182bc"
+    }
+  }
+}

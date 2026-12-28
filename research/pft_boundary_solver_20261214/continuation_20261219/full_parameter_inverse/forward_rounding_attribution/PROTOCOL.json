@@ -1,0 +1,119 @@
+{
+  "all_F64_forward_claim": false,
+  "automatic_retry": false,
+  "batch": 16,
+  "calibration_splits": {
+    "adaptation_calibration": {
+      "rows": 512,
+      "sha256": "7f97e09c155f0c45370581bb16e01e316a4cd54b9f8dcc58f57013b728d58497"
+    },
+    "protection_calibration": {
+      "rows": 128,
+      "sha256": "5a63f2e4032bd771eb004d140c98b277a4d9ea9342bb0e0ddea9502e2964fa25"
+    }
+  },
+  "claims_not_made": [
+    "all-F64 arithmetic",
+    "pure Taylor curvature",
+    "uniform derivative or Hessian bound",
+    "RN32 map contraction",
+    "global optimum",
+    "historical weight identification",
+    "training acceleration",
+    "decentralized execution"
+  ],
+  "clone_branches": [
+    "rounded_F32_lifted",
+    "ideal_F64"
+  ],
+  "coefficient_policy": "Reuse recorded dual coefficients from admitted correction artifacts; verify K@nu versus recorded z without solving a section system.",
+  "completion": "Complete means fixed protocol/counters and original+clone restoration; historical control agreement is separate path_control_qualified, without retry.",
+  "config_sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+  "core_output_bytes": 50331648,
+  "correction_core_result_bytes": 145040,
+  "correction_core_result_sha256": "84a092c6a7609193b70073b963fed49dedddeacee5a6c98c74b74504948d922e",
+  "correction_result_filename": "FROZEN_J_CORRECTION_RESULT.json",
+  "correction_result_sha256": "fcb775933a6baaa2a8aa6201c189c5a874f2d4828b541b0d448ccc8169984eb5",
+  "correction_run_directory": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/frozen_j_correction_run_v1",
+  "correction_source_freeze_sha256": "603920f7dc873ca6acf6b6c09d85ed175ce79268755553f51577e2ae6ecd8d4e",
+  "data_scope": "Original two exposed adaptation contexts and six preselected historical correction points; no new prompts, protection/final/test/holdout forwards",
+  "disk_budget": "Core pre-serialization budget 48 MiB; total new scientific output plus supervision at most 64 MiB; inherited 4 MiB RLIMIT_FSIZE; minimum 512 MiB free before launch. Bundle/preexisting inputs excluded.",
+  "epsilon_order": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "expected_buffer_tensors": 1,
+  "expected_parameter_elements": 14067712,
+  "expected_parameter_tensors": 76,
+  "forward_source_manifest_sha256": "65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d",
+  "id": "pft-forward-rounding-attribution-20261219-v1",
+  "input_manifest_sha256": "793add3cdab303f79082c033ebb512a5d89e3cd78492c9f42db59b79f14e8e74",
+  "input_sequence_length": 128,
+  "installed_transformers_sources": [
+    {
+      "bytes": 34516,
+      "module": "transformers.models.gpt_neox.modeling_gpt_neox",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/forward_venv/lib/python3.12/site-packages/transformers/models/gpt_neox/modeling_gpt_neox.py",
+      "sha256": "340a7b5beabde6b5531c3557a3340289f584966d99c6bf6df1a06409b66b0d98"
+    },
+    {
+      "bytes": 43192,
+      "module": "transformers.modeling_rope_utils",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/forward_venv/lib/python3.12/site-packages/transformers/modeling_rope_utils.py",
+      "sha256": "55cc0c8cb76f592ab178b4662adcbdf4ad5012bb0b4249c0a96603141f18e9ac"
+    }
+  ],
+  "internal_precision": "GPTNeoX attention softmax and RoPE include explicit F32 computations. This is not a homogeneous F64 forward.",
+  "interop_threads": 1,
+  "maximum_clone_forward_calls": 14,
+  "maximum_file_bytes": 4194304,
+  "maximum_ordinary_forward_calls": 16,
+  "maximum_ordinary_input_token_visits": 4096,
+  "maximum_ordinary_prompts": 32,
+  "maximum_original_forward_calls": 2,
+  "maximum_output_bytes": 67108864,
+  "minimum_free_bytes": 536870912,
+  "mode": "inference",
+  "model_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+  "new_jvp_calls": 0,
+  "new_optimization": false,
+  "new_quality_set": false,
+  "new_reverse_autograd_calls": 0,
+  "new_section_linear_solves": 0,
+  "observation_labels": [
+    285,
+    190
+  ],
+  "observation_rows": [
+    0,
+    1
+  ],
+  "old_inverse_arm_names": [
+    "epsilon_1e-3__inverse",
+    "epsilon_1e-2__inverse",
+    "epsilon_5e-2__inverse"
+  ],
+  "original_protocol_sha256": "be4b483efe384abbb07a9c3698aa38b7816aa5ec4e06777fad7682423d29265f",
+  "original_worker_sha256": {
+    "natural_protocol.py": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad",
+    "natural_runtime.py": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450"
+  },
+  "parent_result_filename": "FULL_PARAMETER_INVERSE_RESULT.json",
+  "paths": "One independent promoted parameter/logits clone: A=exact F64 lift of original RN64-add/RN32 words; B=original parent_F64+the identical stored-J direction. Clone parent before/after plus original F32 parent before/after.",
+  "point_indices": [
+    0,
+    11
+  ],
+  "raw_parameter_arrays_saved": false,
+  "reference_result_sha256": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d",
+  "reference_run_directory": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/full_parameter_inverse_run_v1",
+  "reference_source_freeze_sha256": "73b9b18072c755c39c5ec501aaadbccf1f1c88953821c4dbc9e567dbcaa33f9f",
+  "required_torch": "2.13.0+cpu",
+  "required_transformers": "4.57.3",
+  "restoration": "Original parent state remains exact. Clone word/dtype/shape/alias/flags/buffers checked and restored in finally. No parameter or buffer array written to disk.",
+  "status": "registered-before-first-attribution-execution",
+  "stored_coefficient_residual_relative_tolerance": 1e-12,
+  "threads": 4,
+  "vocabulary": 50304
+}

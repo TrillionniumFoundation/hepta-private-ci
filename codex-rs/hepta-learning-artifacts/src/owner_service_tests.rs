@@ -17,6 +17,9 @@ use crate::admit_manifest_at_withdrawal_head_v3;
 use crate::test_support::FixtureValue;
 use crate::test_support::artifact_test_dir;
 
+#[path = "cell_parameter_closure_tests.rs"]
+mod parameter_closure;
+
 fn id(value: &str) -> StableId {
     StableId::new(value.to_owned()).fixture("stable id")
 }
@@ -96,7 +99,7 @@ fn manifest() -> LearningArtifactManifestV2 {
         expires_at: 1_000,
     }
 }
-fn configuration(directory: &TempDir) -> LearningArtifactOwnerServiceConfigV1 {
+pub(super) fn configuration(directory: &TempDir) -> LearningArtifactOwnerServiceConfigV1 {
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope());
     let scope_digest = withdrawals.scope_digest().fixture("scope digest");
     LearningArtifactOwnerServiceConfigV1 {
@@ -200,10 +203,10 @@ fn named_owner_service_publishes_retries_and_reopens_from_current_head() {
     assert!(!current_view.witness_digest().is_zero());
     assert!(!current_view.trust_digest().is_zero());
     assert_eq!(service.status(20).terminal_replays, 1);
-    config.required_current_head = Some(request.signed_current_head);
+    config.required_current_head = Some(request.signed_current_head.clone());
     config.now = 21;
     drop(service);
-    let reopened = LearningArtifactOwnerService::open(config).fixture("reopen service");
+    let mut reopened = LearningArtifactOwnerService::open(config).fixture("reopen service");
     assert_eq!(
         reopened.registry().snapshot().head_digest,
         receipt.registry_head_digest
@@ -217,6 +220,31 @@ fn named_owner_service_publishes_retries_and_reopens_from_current_head() {
             .head_digest,
         receipt.registry_head_digest
     );
+    // The reopened service starts at 21; retain its monotonic-time contract
+    // while exercising the historical payload and durable-file checks.
+    let mut request = request;
+    request.now = 21;
+    let mut changed_retry = request.clone();
+    changed_retry.payload = b"different-payload".to_vec();
+    assert!(matches!(
+        reopened.publish(changed_retry),
+        Err(LearningArtifactOwnerServiceError::RequestMismatch)
+    ));
+
+    // A durable ACK alone is not sufficient evidence for a successful
+    // idempotent retry. Reject it when the committed payload has been
+    // removed after the first successful publication.
+    let payload = directory.path().join("payloads").join(format!(
+        "{}-{}.bin",
+        id("candidate"),
+        digest("payload")
+    ));
+    fs::remove_file(payload).fixture("remove committed payload");
+    assert!(
+        reopened.publish(request).is_err(),
+        "terminal retry must revalidate the committed bytes"
+    );
+    assert!(reopened.recovery_required().is_none());
 }
 
 #[test]
@@ -309,11 +337,13 @@ fn owner_service_durable_drain_survives_reopen_and_exact_retry() {
     let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
     service.begin_drain_durable().fixture("persist stop");
     service.begin_drain_durable().fixture("exact stop retry");
+    assert!(service.durable_drain_requested());
     assert!(service.status(20).draining);
     assert!(!service.status(20).ready);
     drop(service);
 
     let mut reopened = LearningArtifactOwnerService::open(config).fixture("recover durable stop");
+    assert!(reopened.durable_drain_requested());
     assert!(reopened.status(20).draining);
     assert!(!reopened.status(20).ready);
     let request = publish_request(&reopened);
@@ -334,19 +364,19 @@ fn owner_service_invalid_durable_drain_does_not_acknowledge_or_reopen() {
 
     assert!(matches!(
         service.begin_drain_durable(),
-        Err(LearningArtifactOwnerServiceError::Host(
-            ArtifactOwnerHostError::IdentityConflict
-        ))
+        Err(LearningArtifactOwnerServiceError::ControlIo(error))
+            if error.kind() == std::io::ErrorKind::InvalidData
     ));
+    assert!(!service.durable_drain_requested());
+    assert!(!service.is_drained());
     assert!(service.status(20).draining);
     assert!(!service.status(20).ready);
     drop(service);
 
     assert!(matches!(
         LearningArtifactOwnerService::open(config),
-        Err(LearningArtifactOwnerServiceError::Host(
-            ArtifactOwnerHostError::IdentityConflict
-        ))
+        Err(LearningArtifactOwnerServiceError::ControlIo(error))
+            if error.kind() == std::io::ErrorKind::InvalidData
     ));
 }
 
@@ -704,3 +734,40 @@ fn owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation() {
 
 #[path = "owner_service_current_view_tests.rs"]
 mod current_view;
+
+#[path = "owner_service_drain_tests.rs"]
+mod drain;
+
+#[cfg(target_os = "linux")]
+#[path = "owner_read_view_tests.rs"]
+mod original_read_view;
+
+#[cfg(unix)]
+#[path = "owner_service_crash_tests.rs"]
+mod process;
+
+#[path = "owner_observed_service_tests.rs"]
+mod observed;
+
+#[path = "owner_service_clock_positive_tests.rs"]
+mod clock_positive_tests;
+
+#[path = "owner_service_clock_tests.rs"]
+mod clock_recovery_tests;
+
+#[path = "typed_candidate_owner_positive_tests.rs"]
+mod typed_candidate_owner_positive_tests;
+
+#[path = "owner_service_complete_withdrawal_original_tests.rs"]
+mod complete_withdrawal_original;
+#[cfg(unix)]
+#[path = "owner_current_closure_tests.rs"]
+mod current_closure_tests;
+#[cfg(unix)]
+#[path = "owner_drain_staging_original_tests.rs"]
+mod original_drain_staging;
+#[path = "owner_service_original_frontier_tests.rs"]
+mod original_frontier;
+#[cfg(unix)]
+#[path = "owner_pending_retirement_tests.rs"]
+mod retirement_tests;

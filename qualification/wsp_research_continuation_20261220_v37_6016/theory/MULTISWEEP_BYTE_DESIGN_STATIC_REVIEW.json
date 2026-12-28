@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.q147.multisweep-lossless-byte-design.static-review.v1",
+  "reviewer": "hia_resume20",
+  "method_sha256": "819bb7d8a8cec37d56e057d1948767217f0e8402bfdaa2dd6b5d92ef72c0a368",
+  "actual_ABI_output": "header+x[d]+lambda[M]+scratch[d]+trace[n]",
+  "finding_corrected": "Every compact output now explicitly retains all147 actual scratch words; no scratch==x assumption.",
+  "required": [
+    "Original fixed v, matrix and complete preceding state retained.",
+    "Every compact record reconstructs actual whole bytes before admission.",
+    "Outside-block lambda referenced only after actual byte equality.",
+    "Signed zero/scratch/full trace/refusal bytes preserved.",
+    "At most216 scheduled calls and one complete failure pair; no later call after failure.",
+    "Envelope slots and fallback representation frozen before execution.",
+    "Partial write remains an incomplete prefix; no replay."
+  ],
+  "conditional_budget": {
+    "compact_output_per_sweep": 1904296,
+    "input_headers_per_sweep": 10368,
+    "envelopes_per_sweep": 3456,
+    "sweeps": 8,
+    "full_slacks": 5383600,
+    "raw": 20728560,
+    "full_failure_reserve": 892560,
+    "metadata": 6684672,
+    "outer_receipts": 131072,
+    "total": 28436864,
+    "cap": 33554432
+  },
+  "conclusion": "Byte induction and size arithmetic consistent after scratch correction, conditional on exact record/fallback contract; no implementation, convergence or execution admission.",
+  "new_codec_native_scientific_calls": 0,
+  "current_one_sweep_changed": false
+}
+

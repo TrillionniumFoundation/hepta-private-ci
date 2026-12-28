@@ -6,6 +6,12 @@
 //! cooperating local owners, not hostile writers, unmanaged handles or remote
 //! nodes. Contended production ownership must use `FencedFinalHoldoutOwnerV1`
 //! over a host-provided linearizable `FinalHoldoutCasStoreV1`.
+//! On Unix, constructors take sole cooperative lock-management authority.
+//! Externally prelocked or active aliases are unsupported; passive references
+//! are supported. Acquired locks are explicitly released on constructor error
+//! and owner drop. Fork-inherited stores cannot perform operations.
+//! Non-Unix owners also explicitly unlock on drop, without the Unix registry.
+
 use std::error::Error;
 use std::fmt;
 use std::fs::File;
@@ -94,6 +100,14 @@ pub struct DurableFinalHoldoutJournalV1 {
 }
 impl DurableFinalHoldoutJournalV1 {
     /// Explicit initialization only; never use creation as a recovery fallback.
+    /// Takes sole cooperative lock-management authority over this file.
+    ///
+    /// On Unix, passive aliases are supported; externally prelocked files or
+    /// active aliases that lock, unlock, write, or act as owners are unsupported.
+    /// Successful acquisition is explicitly released on constructor error and
+    /// final owner drop. Unlock failure quarantines the local reservation.
+    /// Fork-inherited stores cannot perform operations. A child must exec before
+    /// creating stores if the process registry was initialized before fork.
     pub fn create(file: File, binding: Digest32) -> Result<Self, DurableHoldoutError> {
         let mut file = acquire(file, binding)?;
         if file.metadata()?.len() != 0 {
@@ -118,6 +132,14 @@ impl DurableFinalHoldoutJournalV1 {
 
     /// Replay without trimming, recreating or inferring an anchor from this file.
     /// The minimum anchor must survive independently of backups of this store.
+    /// Takes sole cooperative lock-management authority over this file.
+    ///
+    /// On Unix, passive aliases are supported; externally prelocked files or
+    /// active aliases that lock, unlock, write, or act as owners are unsupported.
+    /// Successful acquisition is explicitly released on constructor error and
+    /// final owner drop. Unlock failure quarantines the local reservation.
+    /// Fork-inherited stores cannot perform operations. A child must exec before
+    /// creating stores if the process registry was initialized before fork.
     pub fn recover(
         file: File,
         binding: Digest32,
@@ -316,6 +338,7 @@ impl DurableFinalHoldoutJournalV1 {
             }
         }
     }
+    /// Cached metadata only; not proof of current ownership after fork.
     pub fn anchor(&self) -> HoldoutAnchorV1 {
         HoldoutAnchorV1 {
             sequence: self.journal.records().len() as u64,

@@ -32,5 +32,10 @@ A consumer failure after entry is indeterminate. No automatic retry occurs.
 
 ## Missing production composition
 
-This slice does not itself persist an operation intent, append evidence or
-settle quota. The host must supply those steps before production activation.
+The raw `consume_kv_v2` slice does not itself persist an operation intent, append
+evidence or settle quota. The separate `consume_kv_v2_with_authbus` API reserves
+and settles through the AuthBus owner using the same effect binding and signed
+terminal evidence; ambiguous outcomes hold quota. A host still supplies the
+durable operation owner and evidence sink before production activation. This
+does not implicitly combine that API with `BaoFinalUseHost`'s independent
+approval and registered-callback boundary.

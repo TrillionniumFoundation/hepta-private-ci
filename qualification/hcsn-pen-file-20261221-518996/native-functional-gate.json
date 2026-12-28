@@ -1,0 +1,392 @@
+{
+  "schema": "hepta.hcsn-pen-file.native-functional-gate.v1",
+  "base": "c4fe09f91c3d4082885ac3dabacdd0e80c0ea59b",
+  "native_runtime_job": "1a29cdc6121-d253-8e4c",
+  "authoritative_status_projection": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "cancelled": false,
+    "timed_out": false,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "projection_notice": "Fixed public terminal fields only; internal launch nonce omitted. Original unmodified runtime records are retained separately.",
+  "requested_envelope": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 17179869184,
+    "timeout_seconds": 1800
+  },
+  "toolchain": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "observation_cwd": "codex-rs"
+  },
+  "scope": {
+    "backend": "HCSNPD01",
+    "cells": 24,
+    "classes": 10,
+    "points_per_prediction": 8,
+    "complete_parameter_image_bytes": 10664,
+    "declared_float32_values": 2664,
+    "complete_hepta_or_llm": false,
+    "three_role_bundle": false,
+    "new_training": false,
+    "current_model_owner_opened": false,
+    "new_model_selection": false,
+    "network_probe": false,
+    "performance_benchmark": false
+  },
+  "sources": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "bytes": 10679,
+      "sha256": "243934ba53226abc53e81dbf0414c837ea3030916789d1b841ee78f494bd041c",
+      "git_blob": "de7b4aa9b95eb1459f639c6fa7a5b2618f461279"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 17445,
+      "sha256": "d41adfe25e6a1beea1807b58d6f18606e6ed03756d3d69719eceabac965623b5",
+      "git_blob": "742d30751aaebdb15dafcebc4cadb86f62f1b393"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs",
+      "bytes": 10889,
+      "sha256": "8fba0e0323099406dade4c9e5c9f4e4f28334ccf92b976f83ab6198fe1254ed9",
+      "git_blob": "d1868e4b72b015c9e91a3d14675081cfb121ce97"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": ".cargo/config.toml",
+      "bytes": 347,
+      "sha256": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+      "git_blob": "997a73ad9294548674ff7c9dd8f2b0fb8e38c00f"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "bytes": 495,
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+      "git_blob": "dbd650a75e7ebe47d2642bc653468355d42cd2e3"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/BUILD.bazel",
+      "bytes": 662,
+      "sha256": "72535de3943fd1cf8b9595c7a005afb03158251a67bf7a8a3301ad87c7206b25",
+      "git_blob": "e5b7ff6d815513163cfddf0b7b5df86e68260f0e"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "bytes": 7863,
+      "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69",
+      "git_blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_lock.rs",
+      "bytes": 2047,
+      "sha256": "0cd0d1c1ad1daba27f6cdab16035c2167309e1aed693fd87a8c864537bcf8b71",
+      "git_blob": "9907afef716cfb3379efdc7a1c7608463d8fd7c4"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 17396,
+      "sha256": "fce4a706e41ad49431928731a2cb28f6c3d50df0075f1dc308f13e229a1a3ace",
+      "git_blob": "6ddef6e16402d4af1e0684c51d0aec1ffd3b93d2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs",
+      "bytes": 5770,
+      "sha256": "6fba223f69e7d575c8b82a0b192f66752ae6e0f79389b9c0cc28d155e9659708",
+      "git_blob": "783fb4da180b4edf500898da86efbf7a3264af6d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.md",
+      "bytes": 2047,
+      "sha256": "98b0399fc2f574d719d6fdda785c41552f00483723f3f4baeb207a8a32bbf95b",
+      "git_blob": "551cd1754dcbce828b25ab9bd63034eebcd494a1"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+      "git_blob": "e75366b67a654351bd60cf94fa97cd354c2aaf4c"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10",
+      "git_blob": "361bf740aecac3d2cac2cb0a875ad314fe7c86ed"
+    }
+  ],
+  "commands": [
+    {
+      "label": "base-object",
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "c4fe09f91c3d4082885ac3dabacdd0e80c0ea59b^{commit}"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "source-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "79c5e8e9369665b1add80e329ef5199417a9793ca1e76d2616669c82bf59e934",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "source-sparse-enabled",
+      "argv": [
+        "git",
+        "config",
+        "--bool",
+        "--get",
+        "core.sparseCheckout"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "source-sparse-cone",
+      "argv": [
+        "git",
+        "config",
+        "--bool",
+        "--get",
+        "core.sparseCheckoutCone"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "source-sparse-path",
+      "argv": [
+        "git",
+        "rev-parse",
+        "--git-path",
+        "info/sparse-checkout"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "ef7285414fe3279ba6a60e52f24d6b8b7c6bb933212ada4ee4e2a43a6d001700",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "isolated-shared-clone",
+      "argv": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "/home/qian-qi/hepta-cell-parameter-bytes-20261221-518996/repo",
+        "/home/qian-qi/hepta-hcsn-file-20261221-518996/repo"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c5876a433bd44dfa387a93cecc24783fb6089e641b9002d02091b5d59f1963ec"
+    },
+    {
+      "label": "materialize-fixed-config-object",
+      "argv": [
+        "git",
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "37f63fa941f4bc436f7c59f77d0c5b8807e1339596cbf7200edf3182dee86fe8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "apply-fixed-sparse-pattern",
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "checkout-fixed-base",
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "c4fe09f91c3d4082885ac3dabacdd0e80c0ea59b"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c5e2197f62e772f11513e24842e0773b45ce744af84aa192f849b21d0f7e7b95"
+    },
+    {
+      "label": "fixed-model-callers",
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "HcsnPenPhaseV1::load",
+        "c4fe09f91c3d4082885ac3dabacdd0e80c0ea59b",
+        "--",
+        "codex-rs/hepta-neuron",
+        "codex-rs/hepta-agentd"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "22bdb90a0e01348c5e540b03f2d260ba1c7392cf2101a95279a904b08b4cfa7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "additional-guidance",
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--name-only",
+        "c4fe09f91c3d4082885ac3dabacdd0e80c0ea59b",
+        "--",
+        "codex-rs/AGENTS.md",
+        "codex-rs/hepta-neuron/AGENTS.md",
+        "codex-rs/hepta-neuron/src/AGENTS.md",
+        "codex-rs/hepta-neuron/tests/AGENTS.md"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "rust-version",
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "7aaf71af0cccdebda4e70ae5216dcf348bccfeb5cc30d148247005558cec03ad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cargo-version",
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "b6ef6807dd96d18b833474ad68e7a23a29e562a29c67afa71a59fb9a73df0068",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "format",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "scoped-fix",
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--no-deps",
+        "--locked"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b109a89101f1c5fc7ccefcf7904c1831a8ed931dde7ef53306544858805f7e3a"
+    },
+    {
+      "label": "exact-change-surface",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "5764206a12c65a5e78e11f4e88f58fe784ed1042660dafaa5e3351e485fa60e0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "hcsn-pen-file-and-original-tests",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--test",
+        "hcsn_pen_phase",
+        "--locked",
+        "--test-threads",
+        "1"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "974cb86f2ec7cdd0f7e6172bce044695afc87b67ea2fa3ab9458d0b8e489f742"
+    }
+  ],
+  "native_tests": {
+    "invocations": 1,
+    "total": 11,
+    "passed": 11,
+    "skipped": 0,
+    "new_file_cases": 7,
+    "unchanged_scalar_and_codec_cases": 4,
+    "nextest_run_id": "1a25b9f9-1a88-4372-b12e-527423011530",
+    "post_test_formatter_fixer_or_rerun": false,
+    "stdout": "",
+    "stderr": "RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py \"$@\"\nwarning: patch `imbl v6.1.0 (/home/qian-qi/hepta-hcsn-file-20261221-518996/repo/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph\nhelp: Check that the patched package version and available features are compatible\n      with the dependency requirements. If the patch has a different version from\n      what is locked in the Cargo.lock file, run `cargo update` to use the new\n      version. This may also occur with an optional dependency that is not enabled.\n   Compiling typenum v1.20.0\n   Compiling serde_core v1.0.229\n   Compiling generic-array v0.14.7\n   Compiling crypto-common v0.1.7\n   Compiling block-buffer v0.10.4\n   Compiling digest v0.10.7\n   Compiling cpufeatures v0.2.17\n   Compiling cfg-if v1.0.4\n   Compiling sha2 v0.10.9\n   Compiling zmij v1.0.19\n   Compiling memchr v2.8.1\n   Compiling itoa v1.0.17\n   Compiling serde v1.0.229\n   Compiling serde_json v1.0.157\n   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/hepta-hcsn-file-20261221-518996/repo/codex-rs/hepta-types)\n   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-hcsn-file-20261221-518996/repo/codex-rs/hepta-infer-core)\n   Compiling yansi v1.0.1\n   Compiling diff v0.1.13\n   Compiling pretty_assertions v1.4.1\n   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-hcsn-file-20261221-518996/repo/codex-rs/hepta-neuron)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.92s\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n Nextest run ID 1a25b9f9-1a88-4372-b12e-527423011530 with nextest profile: local\n    Starting 11 tests across 1 binary\n        PASS [   0.003s] ( 1/11) codex-hepta-neuron::hcsn_pen_phase constant_drive_matches_independent_analytic_hit_and_reset_solution\n        PASS [   0.002s] ( 2/11) codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs\n        PASS [   0.003s] ( 3/11) codex-hepta-neuron::hcsn_pen_phase file_loader_checks_actual_same_length_bytes_and_preserves_decoder_error\n        PASS [   0.002s] ( 4/11) codex-hepta-neuron::hcsn_pen_phase file_loader_checks_size_before_attempting_payload_read\n        PASS [   0.002s] ( 5/11) codex-hepta-neuron::hcsn_pen_phase file_loader_keeps_original_identity_rejection_and_releases_lock\n        PASS [   0.003s] ( 6/11) codex-hepta-neuron::hcsn_pen_phase file_loader_owns_complete_trained_model_and_rewinds_input\n        PASS [   0.002s] ( 7/11) codex-hepta-neuron::hcsn_pen_phase file_loader_rejects_independent_writer_without_waiting\n        PASS [   0.002s] ( 8/11) codex-hepta-neuron::hcsn_pen_phase file_loader_rejects_nonregular_handle\n        PASS [   0.002s] ( 9/11) codex-hepta-neuron::hcsn_pen_phase file_loader_rejects_short_or_trailing_payload\n        PASS [   0.003s] (10/11) codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow\n        PASS [   0.005s] (11/11) codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n     Summary [   0.031s] 11 tests run: 11 passed, 0 skipped\n"
+  },
+  "scoped_fix": {
+    "dependencies_linted": false,
+    "strict_deny_warnings_claimed": false,
+    "stdout": "",
+    "stderr": "cargo clippy --fix --tests --allow-dirty {args}\nwarning: patch `imbl v6.1.0 (/home/qian-qi/hepta-hcsn-file-20261221-518996/repo/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph\nhelp: Check that the patched package version and available features are compatible\n      with the dependency requirements. If the patch has a different version from\n      what is locked in the Cargo.lock file, run `cargo update` to use the new\n      version. This may also occur with an optional dependency that is not enabled.\n   Compiling version_check v0.9.5\n    Checking typenum v1.20.0\n   Compiling generic-array v0.14.7\n   Compiling proc-macro2 v1.0.106\n   Compiling unicode-ident v1.0.22\n   Compiling quote v1.0.45\n   Compiling serde_core v1.0.229\n    Checking block-buffer v0.10.4\n    Checking crypto-common v0.1.7\n   Compiling zmij v1.0.19\n    Checking digest v0.10.7\n   Compiling syn v3.0.3\n   Compiling serde v1.0.229\n    Checking cfg-if v1.0.4\n    Checking cpufeatures v0.2.17\n   Compiling serde_json v1.0.157\n   Compiling serde_derive v1.0.229\n    Checking sha2 v0.10.9\n    Checking itoa v1.0.17\n    Checking memchr v2.8.1\n    Checking codex-hepta-types v0.0.0 (/home/qian-qi/hepta-hcsn-file-20261221-518996/repo/codex-rs/hepta-types)\n    Checking diff v0.1.13\n    Checking yansi v1.0.1\n    Checking pretty_assertions v1.4.1\n    Checking codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-hcsn-file-20261221-518996/repo/codex-rs/hepta-infer-core)\n    Checking codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-hcsn-file-20261221-518996/repo/codex-rs/hepta-neuron)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.01s\n"
+  },
+  "original_evidence": {
+    "archive_bytes": 43665,
+    "archive_sha256": "80edbf254282555005d54f65d223715a4f0b2ba8c1af467f665ebe3ed07dcb5d",
+    "indexed_files": 50,
+    "driver_stdout_bytes": 17335,
+    "driver_stdout_sha256": "de621a79372973fc06fa4cb300f88641005f7a15f6fd1903944b576016204e2d",
+    "all_indexed_bytes_locally_reverified": true
+  },
+  "limits": [
+    "one retained fixed-profile model; no general model or three-role production inventory",
+    "normal local storage with the existing cooperative lock assumptions",
+    "original scalar oracle comparisons retained; no new quality trial",
+    "earlier failed network gate not retried or replaced"
+  ]
+}

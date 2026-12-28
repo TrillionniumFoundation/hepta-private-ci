@@ -1,0 +1,2843 @@
+[
+  {
+    "admission": {
+      "canonical_program_sha256": "5b25ca0643f2e80a42d432d218ed732e7230074a152d08312862f3cf59e59954",
+      "capsule_manifest_sha256": "98af5e9fe851dfcf1030e26426c25b8e7915a92c0181d976bed1b13de9b35e30",
+      "dependencies": {
+        "do": [
+          "W_down"
+        ],
+        "go": [
+          "W_gate"
+        ],
+        "uo": [
+          "W_up"
+        ]
+      },
+      "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+      "elementwise_output_elements_proxy": 5376,
+      "logical_array_bytes_bound": 144896,
+      "matmul_scalar_product_terms": 0,
+      "nodes": 6,
+      "outputs": {
+        "down": {
+          "node": "do",
+          "shape": [
+            896
+          ]
+        },
+        "gate": {
+          "node": "go",
+          "shape": [
+            896
+          ]
+        },
+        "up": {
+          "node": "uo",
+          "shape": [
+            896
+          ]
+        }
+      },
+      "peak_numpy_array_workspace_bytes": 25600,
+      "program_sha256": "5b25ca0643f2e80a42d432d218ed732e7230074a152d08312862f3cf59e59954",
+      "raw_input_bytes": 10752,
+      "retained_f64_bytes": 43008,
+      "scalar_literals": 0,
+      "schema": "wsp-dag-admission-v1",
+      "solve_work_units_proxy": 0,
+      "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+    },
+    "execution": {
+      "admission": {
+        "canonical_program_sha256": "5b25ca0643f2e80a42d432d218ed732e7230074a152d08312862f3cf59e59954",
+        "capsule_manifest_sha256": "98af5e9fe851dfcf1030e26426c25b8e7915a92c0181d976bed1b13de9b35e30",
+        "dependencies": {
+          "do": [
+            "W_down"
+          ],
+          "go": [
+            "W_gate"
+          ],
+          "uo": [
+            "W_up"
+          ]
+        },
+        "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+        "elementwise_output_elements_proxy": 5376,
+        "logical_array_bytes_bound": 144896,
+        "matmul_scalar_product_terms": 0,
+        "nodes": 6,
+        "outputs": {
+          "down": {
+            "node": "do",
+            "shape": [
+              896
+            ]
+          },
+          "gate": {
+            "node": "go",
+            "shape": [
+              896
+            ]
+          },
+          "up": {
+            "node": "uo",
+            "shape": [
+              896
+            ]
+          }
+        },
+        "peak_numpy_array_workspace_bytes": 25600,
+        "program_sha256": "5b25ca0643f2e80a42d432d218ed732e7230074a152d08312862f3cf59e59954",
+        "raw_input_bytes": 10752,
+        "retained_f64_bytes": 43008,
+        "scalar_literals": 0,
+        "schema": "wsp-dag-admission-v1",
+        "solve_work_units_proxy": 0,
+        "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+      },
+      "completed": true,
+      "costs": {
+        "backwards": 0,
+        "cpu_seconds": 0.004202736999999956,
+        "network_calls": 0,
+        "optimizer_steps": 0,
+        "process_peak_rss_bytes_linux": 29700096,
+        "target_forwards": 0,
+        "wall_seconds": 0.004207480000331998
+      },
+      "numpy_version": "2.3.5",
+      "output_bytes": 10752,
+      "output_dtype": "f32le",
+      "output_order": [
+        "gate",
+        "up",
+        "down"
+      ],
+      "output_sha256": "28ee975e5e73e078b21a9737d9ecb1951b54c0c2b2f922ca574b775a0392fb28",
+      "schema": "wsp-dag-execution-v1",
+      "semantics": "F64 NumPy operations; terminal explicit IEEE F32 rounding. No claim of cross-BLAS bit-identical intermediate arithmetic."
+    },
+    "kind": "finite_numeric_fixture",
+    "trace": [
+      {
+        "cpu_seconds": 0.0001191329999999935,
+        "f64le_sha256": "dcba131d44372433a65d37f062f17bb0ca10f2c4948e2b659e417ee857835d47",
+        "first_values": [
+          0.0255126953125,
+          0.004302978515625,
+          -0.003936767578125,
+          0.01544189453125,
+          -0.0159912109375,
+          0.01361083984375,
+          -0.016845703125,
+          -0.005279541015625
+        ],
+        "matmul_terms": 0,
+        "node": "g",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 0.00011884000014106277
+      },
+      {
+        "cpu_seconds": 2.5609999999898214e-05,
+        "f64le_sha256": "4ed859ac0abdc0e5f2ac4165f36e711e090e0067d98068e779bdd33a21c71407",
+        "first_values": [
+          0.01611328125,
+          0.0120849609375,
+          -0.01220703125,
+          0.0211181640625,
+          -0.0107421875,
+          0.0101318359375,
+          0.00384521484375,
+          0.022705078125
+        ],
+        "matmul_terms": 0,
+        "node": "u",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.554099955887068e-05
+      },
+      {
+        "cpu_seconds": 2.5743000000022498e-05,
+        "f64le_sha256": "75b8e3ae469739b615578a4161298a509cf4ae92584dd3741406d8d91ae385c1",
+        "first_values": [
+          -0.00127410888671875,
+          0.003265380859375,
+          -0.006622314453125,
+          0.0361328125,
+          -0.023193359375,
+          0.00897216796875,
+          -0.0042724609375,
+          0.00579833984375
+        ],
+        "matmul_terms": 0,
+        "node": "d",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.581999979156535e-05
+      },
+      {
+        "cpu_seconds": 0.0019976019999999872,
+        "f64le_sha256": "dcba131d44372433a65d37f062f17bb0ca10f2c4948e2b659e417ee857835d47",
+        "first_values": [
+          0.0255126953125,
+          0.004302978515625,
+          -0.003936767578125,
+          0.01544189453125,
+          -0.0159912109375,
+          0.01361083984375,
+          -0.016845703125,
+          -0.005279541015625
+        ],
+        "matmul_terms": 0,
+        "node": "go",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 0.0019948489989474183
+      },
+      {
+        "cpu_seconds": 3.682699999996153e-05,
+        "f64le_sha256": "4ed859ac0abdc0e5f2ac4165f36e711e090e0067d98068e779bdd33a21c71407",
+        "first_values": [
+          0.01611328125,
+          0.0120849609375,
+          -0.01220703125,
+          0.0211181640625,
+          -0.0107421875,
+          0.0101318359375,
+          0.00384521484375,
+          0.022705078125
+        ],
+        "matmul_terms": 0,
+        "node": "uo",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 3.680400004668627e-05
+      },
+      {
+        "cpu_seconds": 2.1119999999985595e-05,
+        "f64le_sha256": "75b8e3ae469739b615578a4161298a509cf4ae92584dd3741406d8d91ae385c1",
+        "first_values": [
+          -0.00127410888671875,
+          0.003265380859375,
+          -0.006622314453125,
+          0.0361328125,
+          -0.023193359375,
+          0.00897216796875,
+          -0.0042724609375,
+          0.00579833984375
+        ],
+        "matmul_terms": 0,
+        "node": "do",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.110599962179549e-05
+      }
+    ]
+  },
+  {
+    "admission": {
+      "canonical_program_sha256": "3856ce43658592309b5d4508780b0320b5831135cf6e520483fd7eba4e345faf",
+      "capsule_manifest_sha256": "5a980d0ad087645e1bd2b7ad5e29dd0b6df3a96b2b26b91331b1269629429e7f",
+      "dependencies": {
+        "do": [
+          "W_down"
+        ],
+        "go": [
+          "M",
+          "V",
+          "W_gate"
+        ],
+        "uo": [
+          "W_up"
+        ]
+      },
+      "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+      "elementwise_output_elements_proxy": 6299,
+      "logical_array_bytes_bound": 152304,
+      "matmul_scalar_product_terms": 4,
+      "nodes": 22,
+      "outputs": {
+        "down": {
+          "node": "do",
+          "shape": [
+            896
+          ]
+        },
+        "gate": {
+          "node": "go",
+          "shape": [
+            896
+          ]
+        },
+        "up": {
+          "node": "uo",
+          "shape": [
+            896
+          ]
+        }
+      },
+      "peak_numpy_array_workspace_bytes": 25600,
+      "program_sha256": "3856ce43658592309b5d4508780b0320b5831135cf6e520483fd7eba4e345faf",
+      "raw_input_bytes": 10776,
+      "retained_f64_bytes": 50392,
+      "scalar_literals": 2,
+      "schema": "wsp-dag-admission-v1",
+      "solve_work_units_proxy": 0,
+      "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+    },
+    "execution": {
+      "admission": {
+        "canonical_program_sha256": "3856ce43658592309b5d4508780b0320b5831135cf6e520483fd7eba4e345faf",
+        "capsule_manifest_sha256": "5a980d0ad087645e1bd2b7ad5e29dd0b6df3a96b2b26b91331b1269629429e7f",
+        "dependencies": {
+          "do": [
+            "W_down"
+          ],
+          "go": [
+            "M",
+            "V",
+            "W_gate"
+          ],
+          "uo": [
+            "W_up"
+          ]
+        },
+        "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+        "elementwise_output_elements_proxy": 6299,
+        "logical_array_bytes_bound": 152304,
+        "matmul_scalar_product_terms": 4,
+        "nodes": 22,
+        "outputs": {
+          "down": {
+            "node": "do",
+            "shape": [
+              896
+            ]
+          },
+          "gate": {
+            "node": "go",
+            "shape": [
+              896
+            ]
+          },
+          "up": {
+            "node": "uo",
+            "shape": [
+              896
+            ]
+          }
+        },
+        "peak_numpy_array_workspace_bytes": 25600,
+        "program_sha256": "3856ce43658592309b5d4508780b0320b5831135cf6e520483fd7eba4e345faf",
+        "raw_input_bytes": 10776,
+        "retained_f64_bytes": 50392,
+        "scalar_literals": 2,
+        "schema": "wsp-dag-admission-v1",
+        "solve_work_units_proxy": 0,
+        "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+      },
+      "completed": true,
+      "costs": {
+        "backwards": 0,
+        "cpu_seconds": 0.0020013730000000285,
+        "network_calls": 0,
+        "optimizer_steps": 0,
+        "process_peak_rss_bytes_linux": 29831168,
+        "target_forwards": 0,
+        "wall_seconds": 0.0020038969996676315
+      },
+      "numpy_version": "2.3.5",
+      "output_bytes": 10752,
+      "output_dtype": "f32le",
+      "output_order": [
+        "gate",
+        "up",
+        "down"
+      ],
+      "output_sha256": "a07571ec4e403ee109bd8529e00287041511667aff9932494ee717a21468e2c8",
+      "schema": "wsp-dag-execution-v1",
+      "semantics": "F64 NumPy operations; terminal explicit IEEE F32 rounding. No claim of cross-BLAS bit-identical intermediate arithmetic."
+    },
+    "kind": "finite_numeric_fixture",
+    "trace": [
+      {
+        "cpu_seconds": 2.7792000000026462e-05,
+        "f64le_sha256": "b1aec7af90c3d8d0d36edcd278d9ead2562946422df15f7d674040fea5d1a273",
+        "first_values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "matmul_terms": 0,
+        "node": "g",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.7725000109057873e-05
+      },
+      {
+        "cpu_seconds": 1.7953000000070496e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "u",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.7921000107889995e-05
+      },
+      {
+        "cpu_seconds": 1.2307999999960906e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "d",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.2190001143608242e-05
+      },
+      {
+        "cpu_seconds": 9.586999999977586e-06,
+        "f64le_sha256": "6bab56d2f81d4b5a2dbf102bf6a6ff7d5211a475fc5f97813f977e8ba714b07d",
+        "first_values": [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "matmul_terms": 0,
+        "node": "m",
+        "op": "input",
+        "shape": [
+          2,
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 9.548000889481045e-06
+      },
+      {
+        "cpu_seconds": 5.512000000096329e-06,
+        "f64le_sha256": "9bb4833ece80484c0fb4bcbd256d3ad2a68476fdbce3a92298484932837041c7",
+        "first_values": [
+          5.0,
+          6.0
+        ],
+        "matmul_terms": 0,
+        "node": "v",
+        "op": "input",
+        "shape": [
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 5.47600029676687e-06
+      },
+      {
+        "cpu_seconds": 4.971799999997639e-05,
+        "f64le_sha256": "871c41e21287349d98c4e818d7f7f8edd749ea298f6751dc58e2b6f70ae61e17",
+        "first_values": [
+          1.0,
+          3.0,
+          2.0,
+          4.0
+        ],
+        "matmul_terms": 0,
+        "node": "t",
+        "op": "transpose",
+        "shape": [
+          2,
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 4.95570002385648e-05
+      },
+      {
+        "cpu_seconds": 0.00011326400000000181,
+        "f64le_sha256": "c0b989fcc2aa01d80234c96ff4557a61ad9d86160677fea2d6d469dcda3d683e",
+        "first_values": [
+          17.0,
+          39.0
+        ],
+        "matmul_terms": 4,
+        "node": "mv",
+        "op": "matmul",
+        "shape": [
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 0.00011309000001347158
+      },
+      {
+        "cpu_seconds": 1.4907999999924648e-05,
+        "f64le_sha256": "edf70214d121bd8d6093c4e07f821f6b0d978c44e51d95d30d514eb27d3ee1e0",
+        "first_values": [
+          17.0
+        ],
+        "matmul_terms": 0,
+        "node": "s0",
+        "op": "slice",
+        "shape": [
+          1
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.4897999790264294e-05
+      },
+      {
+        "cpu_seconds": 7.039999999958191e-06,
+        "f64le_sha256": "939f97a2cb00f60ea07ac26cc82e55d6b41b8f7b0f44856d869580e9dbadc6e1",
+        "first_values": [
+          39.0
+        ],
+        "matmul_terms": 0,
+        "node": "s1",
+        "op": "slice",
+        "shape": [
+          1
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 7.022999852779321e-06
+      },
+      {
+        "cpu_seconds": 1.8622999999995393e-05,
+        "f64le_sha256": "c0b989fcc2aa01d80234c96ff4557a61ad9d86160677fea2d6d469dcda3d683e",
+        "first_values": [
+          17.0,
+          39.0
+        ],
+        "matmul_terms": 0,
+        "node": "cat",
+        "op": "concat",
+        "shape": [
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.8591001207823865e-05
+      },
+      {
+        "cpu_seconds": 3.1663999999986814e-05,
+        "f64le_sha256": "c0ed4760e389c93b2f4313e897ca15c262587de14933581f75e31157976af0d7",
+        "first_values": [
+          5.0,
+          6.0,
+          17.0,
+          39.0
+        ],
+        "matmul_terms": 0,
+        "node": "st",
+        "op": "stack",
+        "shape": [
+          2,
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 3.155000013066456e-05
+      },
+      {
+        "cpu_seconds": 0.0002598529999999766,
+        "f64le_sha256": "5c6a889f90007244bf1b0c938c8696ad3d2313a703b0a16e81971aea150ebb2c",
+        "first_values": [
+          16.75
+        ],
+        "matmul_terms": 0,
+        "node": "stmean",
+        "op": "mean",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 0.0002593770004750695
+      },
+      {
+        "cpu_seconds": 2.296599999995763e-05,
+        "f64le_sha256": "24b1f4ef66b650ff816e519b01742ff1753733d36e1b4c3e3b52743168915b1f",
+        "first_values": [
+          10.0
+        ],
+        "matmul_terms": 0,
+        "node": "tsum",
+        "op": "sum",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.2894999347045086e-05
+      },
+      {
+        "cpu_seconds": 0.0002459470000000241,
+        "f64le_sha256": "45331b460fb27e11e830efb4088462d52cf61a2dc51fe3b8eca612c3821a9b26",
+        "first_values": [
+          7.810249675906656
+        ],
+        "matmul_terms": 0,
+        "node": "nv",
+        "op": "norm",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 0.0002454370005580131
+      },
+      {
+        "cpu_seconds": 8.815000000050865e-06,
+        "f64le_sha256": "a0d1d68b6276bd753b7472779872573dc3dac98ba9582d017dfe756fc1d709d3",
+        "first_values": [
+          26.75
+        ],
+        "matmul_terms": 0,
+        "node": "a",
+        "op": "add",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 8.779001291259192e-06
+      },
+      {
+        "cpu_seconds": 1.1740000000037831e-05,
+        "f64le_sha256": "459410d553c013ba330716a15dbc492322ea6363592ed5c22c1a78be1379011b",
+        "first_values": [
+          25.75
+        ],
+        "matmul_terms": 0,
+        "node": "b",
+        "op": "subtract",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.1807000191765837e-05
+      },
+      {
+        "cpu_seconds": 4.963599999996404e-05,
+        "f64le_sha256": "77756ed061a3fcf0ac4b19f66d9f5f103d4b22b18161bf72a34096287e1d6ff7",
+        "first_values": [
+          12.875
+        ],
+        "matmul_terms": 0,
+        "node": "c",
+        "op": "divide",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 4.932099909638055e-05
+      },
+      {
+        "cpu_seconds": 1.0018000000000526e-05,
+        "f64le_sha256": "b14daae46ba0908917fed27e4a7bbec3dcdc8a8910bee9310810989e461a54f3",
+        "first_values": [
+          20.685249675906654
+        ],
+        "matmul_terms": 0,
+        "node": "e",
+        "op": "add",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 9.960000170394778e-06
+      },
+      {
+        "cpu_seconds": 0.00010504599999994202,
+        "f64le_sha256": "dd5716e7be05f0c04d7e73ab9648d3c04b3d8e37230e0f205a12d824726b1fb9",
+        "first_values": [
+          20.685249675906654,
+          20.685249675906654,
+          20.685249675906654,
+          20.685249675906654,
+          20.685249675906654,
+          20.685249675906654,
+          20.685249675906654,
+          20.685249675906654
+        ],
+        "matmul_terms": 0,
+        "node": "lift",
+        "op": "multiply",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 0.00010667899914551526
+      },
+      {
+        "cpu_seconds": 0.00012173900000000959,
+        "f64le_sha256": "1487eeaeb58d5fb53f6922b8af04150ff2afe2e985328d8131f28d031ed36a71",
+        "first_values": [
+          20.68524932861328,
+          20.68524932861328,
+          20.68524932861328,
+          20.68524932861328,
+          20.68524932861328,
+          20.68524932861328,
+          20.68524932861328,
+          20.68524932861328
+        ],
+        "matmul_terms": 0,
+        "node": "go",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 0.00012137699923187029
+      },
+      {
+        "cpu_seconds": 2.247700000002073e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "uo",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.2289999833446927e-05
+      },
+      {
+        "cpu_seconds": 1.9156999999991875e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "do",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.913800042530056e-05
+      }
+    ]
+  },
+  {
+    "admission": {
+      "canonical_program_sha256": "0bb16f274e222de082c5d2d7ecd7b1135b4c94f33cc8691a9e5ab1f2e242a53c",
+      "capsule_manifest_sha256": "8bd0a7ea78de2683927a46d21f1dafb5539aa417c03f2a478c1a63737f25032a",
+      "dependencies": {
+        "do": [
+          "W_down"
+        ],
+        "go": [
+          "M",
+          "V",
+          "W_gate"
+        ],
+        "uo": [
+          "W_up"
+        ]
+      },
+      "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+      "elementwise_output_elements_proxy": 6286,
+      "logical_array_bytes_bound": 152200,
+      "matmul_scalar_product_terms": 0,
+      "nodes": 13,
+      "outputs": {
+        "down": {
+          "node": "do",
+          "shape": [
+            896
+          ]
+        },
+        "gate": {
+          "node": "go",
+          "shape": [
+            896
+          ]
+        },
+        "up": {
+          "node": "uo",
+          "shape": [
+            896
+          ]
+        }
+      },
+      "peak_numpy_array_workspace_bytes": 25600,
+      "program_sha256": "0bb16f274e222de082c5d2d7ecd7b1135b4c94f33cc8691a9e5ab1f2e242a53c",
+      "raw_input_bytes": 10776,
+      "retained_f64_bytes": 50288,
+      "scalar_literals": 0,
+      "schema": "wsp-dag-admission-v1",
+      "solve_work_units_proxy": 0,
+      "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+    },
+    "execution": {
+      "admission": {
+        "canonical_program_sha256": "0bb16f274e222de082c5d2d7ecd7b1135b4c94f33cc8691a9e5ab1f2e242a53c",
+        "capsule_manifest_sha256": "8bd0a7ea78de2683927a46d21f1dafb5539aa417c03f2a478c1a63737f25032a",
+        "dependencies": {
+          "do": [
+            "W_down"
+          ],
+          "go": [
+            "M",
+            "V",
+            "W_gate"
+          ],
+          "uo": [
+            "W_up"
+          ]
+        },
+        "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+        "elementwise_output_elements_proxy": 6286,
+        "logical_array_bytes_bound": 152200,
+        "matmul_scalar_product_terms": 0,
+        "nodes": 13,
+        "outputs": {
+          "down": {
+            "node": "do",
+            "shape": [
+              896
+            ]
+          },
+          "gate": {
+            "node": "go",
+            "shape": [
+              896
+            ]
+          },
+          "up": {
+            "node": "uo",
+            "shape": [
+              896
+            ]
+          }
+        },
+        "peak_numpy_array_workspace_bytes": 25600,
+        "program_sha256": "0bb16f274e222de082c5d2d7ecd7b1135b4c94f33cc8691a9e5ab1f2e242a53c",
+        "raw_input_bytes": 10776,
+        "retained_f64_bytes": 50288,
+        "scalar_literals": 0,
+        "schema": "wsp-dag-admission-v1",
+        "solve_work_units_proxy": 0,
+        "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+      },
+      "completed": true,
+      "costs": {
+        "backwards": 0,
+        "cpu_seconds": 0.0004000680000000312,
+        "network_calls": 0,
+        "optimizer_steps": 0,
+        "process_peak_rss_bytes_linux": 29831168,
+        "target_forwards": 0,
+        "wall_seconds": 0.0007203810000646627
+      },
+      "numpy_version": "2.3.5",
+      "output_bytes": 10752,
+      "output_dtype": "f32le",
+      "output_order": [
+        "gate",
+        "up",
+        "down"
+      ],
+      "output_sha256": "111cc74bdcaf74dee0426618891fe9240cf03a879491e4f6fccaab21ff24dd92",
+      "schema": "wsp-dag-execution-v1",
+      "semantics": "F64 NumPy operations; terminal explicit IEEE F32 rounding. No claim of cross-BLAS bit-identical intermediate arithmetic."
+    },
+    "kind": "finite_numeric_fixture",
+    "trace": [
+      {
+        "cpu_seconds": 2.241699999994129e-05,
+        "f64le_sha256": "b1aec7af90c3d8d0d36edcd278d9ead2562946422df15f7d674040fea5d1a273",
+        "first_values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "matmul_terms": 0,
+        "node": "g",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.228800076409243e-05
+      },
+      {
+        "cpu_seconds": 1.2786999999958581e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "u",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.2788999811164103e-05
+      },
+      {
+        "cpu_seconds": 1.1459999999963166e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "d",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.1428001016611233e-05
+      },
+      {
+        "cpu_seconds": 8.118000000001402e-06,
+        "f64le_sha256": "6bab56d2f81d4b5a2dbf102bf6a6ff7d5211a475fc5f97813f977e8ba714b07d",
+        "first_values": [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "matmul_terms": 0,
+        "node": "m",
+        "op": "input",
+        "shape": [
+          2,
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 8.09499942988623e-06
+      },
+      {
+        "cpu_seconds": 5.118000000026157e-06,
+        "f64le_sha256": "7abd6a25639b28efafaf8b9dbe0b46afa0267dba9e15784b95691f035af23d4b",
+        "first_values": [
+          10.0,
+          20.0
+        ],
+        "matmul_terms": 0,
+        "node": "v",
+        "op": "input",
+        "shape": [
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 5.050000254414044e-06
+      },
+      {
+        "cpu_seconds": 1.3774999999993653e-05,
+        "f64le_sha256": "6772e4899f61babc00216951bcc8508e4e857de91d1a689fa0eb963d23a73401",
+        "first_values": [
+          11.0,
+          22.0,
+          13.0,
+          24.0
+        ],
+        "matmul_terms": 0,
+        "node": "b",
+        "op": "add",
+        "shape": [
+          2,
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.3750999642070383e-05
+      },
+      {
+        "cpu_seconds": 1.906399999995756e-05,
+        "f64le_sha256": "1749678e3ba6537899a9a25483f63b5f46fc5ed0a2699660e3b833d77b80270b",
+        "first_values": [
+          24.0,
+          46.0
+        ],
+        "matmul_terms": 0,
+        "node": "s",
+        "op": "sum",
+        "shape": [
+          1,
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.9030001567443833e-05
+      },
+      {
+        "cpu_seconds": 4.89689999999543e-05,
+        "f64le_sha256": "cdf1ccc976749d8fd948ea03e79f00dffad023cccf32ab63bed4f0ceb9f5c30c",
+        "first_values": [
+          51.88448708429139
+        ],
+        "matmul_terms": 0,
+        "node": "n",
+        "op": "norm",
+        "shape": [
+          1
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 4.8890999096329324e-05
+      },
+      {
+        "cpu_seconds": 1.421599999995582e-05,
+        "f64le_sha256": "cdf1ccc976749d8fd948ea03e79f00dffad023cccf32ab63bed4f0ceb9f5c30c",
+        "first_values": [
+          51.88448708429139
+        ],
+        "matmul_terms": 0,
+        "node": "x",
+        "op": "sum",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.4168999769026414e-05
+      },
+      {
+        "cpu_seconds": 1.530900000001889e-05,
+        "f64le_sha256": "305f31b6ae69ef19543ad25c533dd9d9fe2caad22c104e58205559795890c7de",
+        "first_values": [
+          51.88448708429139,
+          51.88448708429139,
+          51.88448708429139,
+          51.88448708429139,
+          51.88448708429139,
+          51.88448708429139,
+          51.88448708429139,
+          51.88448708429139
+        ],
+        "matmul_terms": 0,
+        "node": "lift",
+        "op": "multiply",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.5262001397786662e-05
+      },
+      {
+        "cpu_seconds": 1.5399999999998748e-05,
+        "f64le_sha256": "8b5d1271de28a5ed3be7e8b330e950ffbaeab7920a46b566aef71094cff5b74c",
+        "first_values": [
+          51.88448715209961,
+          51.88448715209961,
+          51.88448715209961,
+          51.88448715209961,
+          51.88448715209961,
+          51.88448715209961,
+          51.88448715209961,
+          51.88448715209961
+        ],
+        "matmul_terms": 0,
+        "node": "go",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.5301000530598685e-05
+      },
+      {
+        "cpu_seconds": 1.2255999999988276e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "uo",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.223599974764511e-05
+      },
+      {
+        "cpu_seconds": 1.199400000007067e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "do",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.1967000318691134e-05
+      }
+    ]
+  },
+  {
+    "admission": {
+      "canonical_program_sha256": "8bd57b493ad4a82a2665b645529ae64466f0861bcba720c4617707c5acf3af91",
+      "capsule_manifest_sha256": "afecb4601ec0428ff5f8d7ea6fb4bac8448bec0bdb474f82ce57ab7667d5f63a",
+      "dependencies": {
+        "do": [
+          "W_down"
+        ],
+        "go": [
+          "W_gate",
+          "X"
+        ],
+        "uo": [
+          "W_up"
+        ]
+      },
+      "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+      "elementwise_output_elements_proxy": 6288,
+      "logical_array_bytes_bound": 152204,
+      "matmul_scalar_product_terms": 0,
+      "nodes": 13,
+      "outputs": {
+        "down": {
+          "node": "do",
+          "shape": [
+            896
+          ]
+        },
+        "gate": {
+          "node": "go",
+          "shape": [
+            896
+          ]
+        },
+        "up": {
+          "node": "uo",
+          "shape": [
+            896
+          ]
+        }
+      },
+      "peak_numpy_array_workspace_bytes": 25600,
+      "program_sha256": "8bd57b493ad4a82a2665b645529ae64466f0861bcba720c4617707c5acf3af91",
+      "raw_input_bytes": 10764,
+      "retained_f64_bytes": 50304,
+      "scalar_literals": 2,
+      "schema": "wsp-dag-admission-v1",
+      "solve_work_units_proxy": 0,
+      "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+    },
+    "execution": {
+      "admission": {
+        "canonical_program_sha256": "8bd57b493ad4a82a2665b645529ae64466f0861bcba720c4617707c5acf3af91",
+        "capsule_manifest_sha256": "afecb4601ec0428ff5f8d7ea6fb4bac8448bec0bdb474f82ce57ab7667d5f63a",
+        "dependencies": {
+          "do": [
+            "W_down"
+          ],
+          "go": [
+            "W_gate",
+            "X"
+          ],
+          "uo": [
+            "W_up"
+          ]
+        },
+        "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+        "elementwise_output_elements_proxy": 6288,
+        "logical_array_bytes_bound": 152204,
+        "matmul_scalar_product_terms": 0,
+        "nodes": 13,
+        "outputs": {
+          "down": {
+            "node": "do",
+            "shape": [
+              896
+            ]
+          },
+          "gate": {
+            "node": "go",
+            "shape": [
+              896
+            ]
+          },
+          "up": {
+            "node": "uo",
+            "shape": [
+              896
+            ]
+          }
+        },
+        "peak_numpy_array_workspace_bytes": 25600,
+        "program_sha256": "8bd57b493ad4a82a2665b645529ae64466f0861bcba720c4617707c5acf3af91",
+        "raw_input_bytes": 10764,
+        "retained_f64_bytes": 50304,
+        "scalar_literals": 2,
+        "schema": "wsp-dag-admission-v1",
+        "solve_work_units_proxy": 0,
+        "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+      },
+      "completed": true,
+      "costs": {
+        "backwards": 0,
+        "cpu_seconds": 0.0007824220000000048,
+        "network_calls": 0,
+        "optimizer_steps": 0,
+        "process_peak_rss_bytes_linux": 29831168,
+        "target_forwards": 0,
+        "wall_seconds": 0.0007833960007701535
+      },
+      "numpy_version": "2.3.5",
+      "output_bytes": 10752,
+      "output_dtype": "f32le",
+      "output_order": [
+        "gate",
+        "up",
+        "down"
+      ],
+      "output_sha256": "12334f21461ed4e24534ecea28f4914569a30db72a2248e02230054c4ed25ad3",
+      "schema": "wsp-dag-execution-v1",
+      "semantics": "F64 NumPy operations; terminal explicit IEEE F32 rounding. No claim of cross-BLAS bit-identical intermediate arithmetic."
+    },
+    "kind": "finite_numeric_fixture",
+    "trace": [
+      {
+        "cpu_seconds": 2.034200000000652e-05,
+        "f64le_sha256": "b1aec7af90c3d8d0d36edcd278d9ead2562946422df15f7d674040fea5d1a273",
+        "first_values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "matmul_terms": 0,
+        "node": "g",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.021200089075137e-05
+      },
+      {
+        "cpu_seconds": 1.2818999999941738e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "u",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.2840999261243269e-05
+      },
+      {
+        "cpu_seconds": 1.0837000000041286e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "d",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.0801999451359734e-05
+      },
+      {
+        "cpu_seconds": 6.257999999981223e-06,
+        "f64le_sha256": "f464324f9452f6bc43d5feee1c83f7768609f2f46163d796aaac34e0d61a6804",
+        "first_values": [
+          -1000.0,
+          0.0,
+          1000.0
+        ],
+        "matmul_terms": 0,
+        "node": "x",
+        "op": "input",
+        "shape": [
+          3
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 6.186000973684713e-06
+      },
+      {
+        "cpu_seconds": 0.00040073299999998646,
+        "f64le_sha256": "9536689a4941c84ded438e9002674c39b2d5d1024a7b34232ee82e4cd4664931",
+        "first_values": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "matmul_terms": 0,
+        "node": "sg",
+        "op": "sigmoid",
+        "shape": [
+          3
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 0.0004000590015493799
+      },
+      {
+        "cpu_seconds": 2.148099999998987e-05,
+        "f64le_sha256": "dfe808f3f6f12ec9c0f0792808d18b5970f61202a19e4a28e3499d525f9a6a0e",
+        "first_values": [
+          -0.0,
+          0.0,
+          1000.0
+        ],
+        "matmul_terms": 0,
+        "node": "si",
+        "op": "silu",
+        "shape": [
+          3
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.1456999093061313e-05
+      },
+      {
+        "cpu_seconds": 5.6229999999990454e-05,
+        "f64le_sha256": "2bff4b0939c3eefce87a2cefeb656d5c48c1ae197345ea51c714ed70e722df0c",
+        "first_values": [
+          -0.0,
+          0.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "cl",
+        "op": "clamp",
+        "shape": [
+          3
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 5.603499994322192e-05
+      },
+      {
+        "cpu_seconds": 7.588000000002815e-06,
+        "f64le_sha256": "de215a231e69adaec132d1fba0a03e23e9f59df0b625ee57994faa4cbc21a9ad",
+        "first_values": [
+          0.0,
+          0.5,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "a",
+        "op": "add",
+        "shape": [
+          3
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 7.4929994298145175e-06
+      },
+      {
+        "cpu_seconds": 2.013299999992224e-05,
+        "f64le_sha256": "42b215bc5c10e8a6453db424667de747070305824b7e67e63df3aca31215898f",
+        "first_values": [
+          3.5
+        ],
+        "matmul_terms": 0,
+        "node": "s",
+        "op": "sum",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.002400105993729e-05
+      },
+      {
+        "cpu_seconds": 1.5915000000088497e-05,
+        "f64le_sha256": "4f8d2b6ef0f8f07346389e89641c99600fe680dc8038b4ae7fefc3e9d5ba87b3",
+        "first_values": [
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5
+        ],
+        "matmul_terms": 0,
+        "node": "lift",
+        "op": "multiply",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.5854999219300225e-05
+      },
+      {
+        "cpu_seconds": 1.5053000000042616e-05,
+        "f64le_sha256": "4f8d2b6ef0f8f07346389e89641c99600fe680dc8038b4ae7fefc3e9d5ba87b3",
+        "first_values": [
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5
+        ],
+        "matmul_terms": 0,
+        "node": "go",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.5022998923086561e-05
+      },
+      {
+        "cpu_seconds": 1.231999999995459e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "uo",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.2286000128369778e-05
+      },
+      {
+        "cpu_seconds": 1.1888000000070953e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "do",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.18629995995434e-05
+      }
+    ]
+  },
+  {
+    "admission": {
+      "canonical_program_sha256": "588c4e6e415ae861d94cbab6199dd7ed9018694ff1966fa8a6d7e60b46f36b88",
+      "capsule_manifest_sha256": "252eaa81036251c1df4c6ef63a77e0e9298e37598fc8d190f5f8c827927e90d2",
+      "dependencies": {
+        "do": [
+          "W_down"
+        ],
+        "go": [
+          "A",
+          "B",
+          "C",
+          "W_gate"
+        ],
+        "uo": [
+          "W_up"
+        ]
+      },
+      "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+      "elementwise_output_elements_proxy": 6291,
+      "logical_array_bytes_bound": 152256,
+      "matmul_scalar_product_terms": 0,
+      "nodes": 15,
+      "outputs": {
+        "down": {
+          "node": "do",
+          "shape": [
+            896
+          ]
+        },
+        "gate": {
+          "node": "go",
+          "shape": [
+            896
+          ]
+        },
+        "up": {
+          "node": "uo",
+          "shape": [
+            896
+          ]
+        }
+      },
+      "peak_numpy_array_workspace_bytes": 25600,
+      "program_sha256": "588c4e6e415ae861d94cbab6199dd7ed9018694ff1966fa8a6d7e60b46f36b88",
+      "raw_input_bytes": 10792,
+      "retained_f64_bytes": 50328,
+      "scalar_literals": 2,
+      "schema": "wsp-dag-admission-v1",
+      "solve_work_units_proxy": 28,
+      "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+    },
+    "execution": {
+      "admission": {
+        "canonical_program_sha256": "588c4e6e415ae861d94cbab6199dd7ed9018694ff1966fa8a6d7e60b46f36b88",
+        "capsule_manifest_sha256": "252eaa81036251c1df4c6ef63a77e0e9298e37598fc8d190f5f8c827927e90d2",
+        "dependencies": {
+          "do": [
+            "W_down"
+          ],
+          "go": [
+            "A",
+            "B",
+            "C",
+            "W_gate"
+          ],
+          "uo": [
+            "W_up"
+          ]
+        },
+        "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+        "elementwise_output_elements_proxy": 6291,
+        "logical_array_bytes_bound": 152256,
+        "matmul_scalar_product_terms": 0,
+        "nodes": 15,
+        "outputs": {
+          "down": {
+            "node": "do",
+            "shape": [
+              896
+            ]
+          },
+          "gate": {
+            "node": "go",
+            "shape": [
+              896
+            ]
+          },
+          "up": {
+            "node": "uo",
+            "shape": [
+              896
+            ]
+          }
+        },
+        "peak_numpy_array_workspace_bytes": 25600,
+        "program_sha256": "588c4e6e415ae861d94cbab6199dd7ed9018694ff1966fa8a6d7e60b46f36b88",
+        "raw_input_bytes": 10792,
+        "retained_f64_bytes": 50328,
+        "scalar_literals": 2,
+        "schema": "wsp-dag-admission-v1",
+        "solve_work_units_proxy": 28,
+        "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+      },
+      "completed": true,
+      "costs": {
+        "backwards": 0,
+        "cpu_seconds": 0.0017704179999999958,
+        "network_calls": 0,
+        "optimizer_steps": 0,
+        "process_peak_rss_bytes_linux": 29962240,
+        "target_forwards": 0,
+        "wall_seconds": 0.0017721929998515407
+      },
+      "numpy_version": "2.3.5",
+      "output_bytes": 10752,
+      "output_dtype": "f32le",
+      "output_order": [
+        "gate",
+        "up",
+        "down"
+      ],
+      "output_sha256": "12334f21461ed4e24534ecea28f4914569a30db72a2248e02230054c4ed25ad3",
+      "schema": "wsp-dag-execution-v1",
+      "semantics": "F64 NumPy operations; terminal explicit IEEE F32 rounding. No claim of cross-BLAS bit-identical intermediate arithmetic."
+    },
+    "kind": "finite_numeric_fixture",
+    "trace": [
+      {
+        "cpu_seconds": 2.9810999999990706e-05,
+        "f64le_sha256": "b1aec7af90c3d8d0d36edcd278d9ead2562946422df15f7d674040fea5d1a273",
+        "first_values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "matmul_terms": 0,
+        "node": "g",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.9584000003524125e-05
+      },
+      {
+        "cpu_seconds": 1.7403000000082436e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "u",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.7366000975016505e-05
+      },
+      {
+        "cpu_seconds": 1.4040000000048458e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "d",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.4036000720807351e-05
+      },
+      {
+        "cpu_seconds": 2.208300000006158e-05,
+        "f64le_sha256": "8ed3ee6a694c8e4a47536b3a8c2b426e6a0513f10ac5edcbfedf110e0c79bb7e",
+        "first_values": [
+          2.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "a",
+        "op": "input",
+        "shape": [
+          2,
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.2012998670106754e-05
+      },
+      {
+        "cpu_seconds": 9.239999999910431e-06,
+        "f64le_sha256": "9626f65a9a00b9adaf1d07d92901b61b2aa921132d680550f5d06ae553a749aa",
+        "first_values": [
+          6.0,
+          8.0
+        ],
+        "matmul_terms": 0,
+        "node": "b",
+        "op": "input",
+        "shape": [
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 9.186000170302577e-06
+      },
+      {
+        "cpu_seconds": 8.40300000004568e-06,
+        "f64le_sha256": "dfdbe6e1ff5b999ac83c692e8e3e0cccf1d65df334e75a745192f077c51eb0c6",
+        "first_values": [
+          6.0,
+          3.0,
+          8.0,
+          4.0
+        ],
+        "matmul_terms": 0,
+        "node": "c",
+        "op": "input",
+        "shape": [
+          2,
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 8.287999662570655e-06
+      },
+      {
+        "cpu_seconds": 0.000699540000000054,
+        "f64le_sha256": "f266388db081c55439a481be47a06e8dd6cc35de2b587c43429cfeed43c2770e",
+        "first_values": [
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "sv",
+        "op": "solve_ridge_small",
+        "shape": [
+          2
+        ],
+        "solve_work_units_proxy": 12,
+        "wall_seconds": 0.0006986550015426474
+      },
+      {
+        "cpu_seconds": 0.00041177700000005757,
+        "f64le_sha256": "e5733cf723754368615252d0337c70a81497003255ebed40c6b6220a02a97ce8",
+        "first_values": [
+          2.0,
+          1.0,
+          2.0,
+          1.0
+        ],
+        "matmul_terms": 0,
+        "node": "sm",
+        "op": "solve_ridge_small",
+        "shape": [
+          2,
+          2
+        ],
+        "solve_work_units_proxy": 16,
+        "wall_seconds": 0.0004108540015295148
+      },
+      {
+        "cpu_seconds": 5.939199999993594e-05,
+        "f64le_sha256": "3f710ac088db33363087de2b9a657541fe5447821debaa9fe5cbd538eb1a5f29",
+        "first_values": [
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "mv",
+        "op": "mean",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 5.9175999922445044e-05
+      },
+      {
+        "cpu_seconds": 2.2732000000025288e-05,
+        "f64le_sha256": "e163f8cb0f7067a7fc78ca859a77f849aea3214f38fb75b884e4a16be725c905",
+        "first_values": [
+          1.5
+        ],
+        "matmul_terms": 0,
+        "node": "mm",
+        "op": "mean",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.274799953738693e-05
+      },
+      {
+        "cpu_seconds": 1.2911000000004336e-05,
+        "f64le_sha256": "42b215bc5c10e8a6453db424667de747070305824b7e67e63df3aca31215898f",
+        "first_values": [
+          3.5
+        ],
+        "matmul_terms": 0,
+        "node": "x",
+        "op": "add",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.2905999028589576e-05
+      },
+      {
+        "cpu_seconds": 2.2807000000013566e-05,
+        "f64le_sha256": "4f8d2b6ef0f8f07346389e89641c99600fe680dc8038b4ae7fefc3e9d5ba87b3",
+        "first_values": [
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5
+        ],
+        "matmul_terms": 0,
+        "node": "lift",
+        "op": "multiply",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.267399941047188e-05
+      },
+      {
+        "cpu_seconds": 2.1582000000019974e-05,
+        "f64le_sha256": "4f8d2b6ef0f8f07346389e89641c99600fe680dc8038b4ae7fefc3e9d5ba87b3",
+        "first_values": [
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5
+        ],
+        "matmul_terms": 0,
+        "node": "go",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.1510000806301832e-05
+      },
+      {
+        "cpu_seconds": 1.7062000000067634e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "uo",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.7051001123036258e-05
+      },
+      {
+        "cpu_seconds": 1.6019000000033756e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "do",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.5968000298016705e-05
+      }
+    ]
+  },
+  {
+    "admission": {
+      "canonical_program_sha256": "6f752ded4fcad8fc63d634cea781afb76148e09787f2f02719e1c75c4d8120cb",
+      "capsule_manifest_sha256": "2436241217cc7980e3b049cdacf38540a54b0145465d11ce9ee0825d81675048",
+      "dependencies": {
+        "do": [
+          "W_down"
+        ],
+        "go": [
+          "W_gate",
+          "X"
+        ],
+        "uo": [
+          "W_up"
+        ]
+      },
+      "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+      "elementwise_output_elements_proxy": 6276,
+      "logical_array_bytes_bound": 152112,
+      "matmul_scalar_product_terms": 0,
+      "nodes": 10,
+      "outputs": {
+        "down": {
+          "node": "do",
+          "shape": [
+            896
+          ]
+        },
+        "gate": {
+          "node": "go",
+          "shape": [
+            896
+          ]
+        },
+        "up": {
+          "node": "uo",
+          "shape": [
+            896
+          ]
+        }
+      },
+      "peak_numpy_array_workspace_bytes": 25600,
+      "program_sha256": "6f752ded4fcad8fc63d634cea781afb76148e09787f2f02719e1c75c4d8120cb",
+      "raw_input_bytes": 10768,
+      "retained_f64_bytes": 50208,
+      "scalar_literals": 1,
+      "schema": "wsp-dag-admission-v1",
+      "solve_work_units_proxy": 0,
+      "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+    },
+    "execution": {
+      "admission": {
+        "canonical_program_sha256": "6f752ded4fcad8fc63d634cea781afb76148e09787f2f02719e1c75c4d8120cb",
+        "capsule_manifest_sha256": "2436241217cc7980e3b049cdacf38540a54b0145465d11ce9ee0825d81675048",
+        "dependencies": {
+          "do": [
+            "W_down"
+          ],
+          "go": [
+            "W_gate",
+            "X"
+          ],
+          "uo": [
+            "W_up"
+          ]
+        },
+        "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+        "elementwise_output_elements_proxy": 6276,
+        "logical_array_bytes_bound": 152112,
+        "matmul_scalar_product_terms": 0,
+        "nodes": 10,
+        "outputs": {
+          "down": {
+            "node": "do",
+            "shape": [
+              896
+            ]
+          },
+          "gate": {
+            "node": "go",
+            "shape": [
+              896
+            ]
+          },
+          "up": {
+            "node": "uo",
+            "shape": [
+              896
+            ]
+          }
+        },
+        "peak_numpy_array_workspace_bytes": 25600,
+        "program_sha256": "6f752ded4fcad8fc63d634cea781afb76148e09787f2f02719e1c75c4d8120cb",
+        "raw_input_bytes": 10768,
+        "retained_f64_bytes": 50208,
+        "scalar_literals": 1,
+        "schema": "wsp-dag-admission-v1",
+        "solve_work_units_proxy": 0,
+        "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+      },
+      "completed": true,
+      "costs": {
+        "backwards": 0,
+        "cpu_seconds": 0.0003292049999999991,
+        "network_calls": 0,
+        "optimizer_steps": 0,
+        "process_peak_rss_bytes_linux": 29962240,
+        "target_forwards": 0,
+        "wall_seconds": 0.0003312780008855043
+      },
+      "numpy_version": "2.3.5",
+      "output_bytes": 10752,
+      "output_dtype": "f32le",
+      "output_order": [
+        "gate",
+        "up",
+        "down"
+      ],
+      "output_sha256": "c5a372f5a1ffff74aa1966760423cf91b2bb4e4b263886b7a8c0191bca4f3f73",
+      "schema": "wsp-dag-execution-v1",
+      "semantics": "F64 NumPy operations; terminal explicit IEEE F32 rounding. No claim of cross-BLAS bit-identical intermediate arithmetic."
+    },
+    "kind": "finite_numeric_fixture",
+    "trace": [
+      {
+        "cpu_seconds": 2.235900000002733e-05,
+        "f64le_sha256": "b1aec7af90c3d8d0d36edcd278d9ead2562946422df15f7d674040fea5d1a273",
+        "first_values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "matmul_terms": 0,
+        "node": "g",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.2211999748833477e-05
+      },
+      {
+        "cpu_seconds": 1.3120999999949312e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "u",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.31029992189724e-05
+      },
+      {
+        "cpu_seconds": 1.1358999999933062e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "d",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.128799885918852e-05
+      },
+      {
+        "cpu_seconds": 6.182000000021226e-06,
+        "f64le_sha256": "77cd49bcb509687e4b43474b022835e02972ca80afab08b44ecc544bfad6f0f8",
+        "first_values": [
+          3e+200,
+          4e+200
+        ],
+        "matmul_terms": 0,
+        "node": "x",
+        "op": "input",
+        "shape": [
+          2
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 6.129999746917747e-06
+      },
+      {
+        "cpu_seconds": 5.506499999996528e-05,
+        "f64le_sha256": "86fe5945c7bacbbd880ad5465f1e133670f011690b663c53083537d67237a187",
+        "first_values": [
+          4.9999999999999995e+200
+        ],
+        "matmul_terms": 0,
+        "node": "n",
+        "op": "norm",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 5.4954000006546266e-05
+      },
+      {
+        "cpu_seconds": 9.924999999966211e-06,
+        "f64le_sha256": "115829fef8d1a44b5e194bc1a769d6261a3f4ae52117a9f9be4ed39065df1a2f",
+        "first_values": [
+          0.9999999999999999
+        ],
+        "matmul_terms": 0,
+        "node": "d0",
+        "op": "divide",
+        "shape": [],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 9.920000593410805e-06
+      },
+      {
+        "cpu_seconds": 1.46909999999556e-05,
+        "f64le_sha256": "ae4d4936caf39520a9b5526843ebb7e4c224c124a24bc6d714727830609b804e",
+        "first_values": [
+          0.9999999999999999,
+          0.9999999999999999,
+          0.9999999999999999,
+          0.9999999999999999,
+          0.9999999999999999,
+          0.9999999999999999,
+          0.9999999999999999,
+          0.9999999999999999
+        ],
+        "matmul_terms": 0,
+        "node": "lift",
+        "op": "multiply",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.462399995943997e-05
+      },
+      {
+        "cpu_seconds": 1.4705000000003743e-05,
+        "f64le_sha256": "b1aec7af90c3d8d0d36edcd278d9ead2562946422df15f7d674040fea5d1a273",
+        "first_values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "matmul_terms": 0,
+        "node": "go",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.467600122850854e-05
+      },
+      {
+        "cpu_seconds": 1.2037000000075793e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "uo",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.202000021294225e-05
+      },
+      {
+        "cpu_seconds": 1.2134999999968699e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "do",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.2100999811082147e-05
+      }
+    ]
+  },
+  {
+    "actual": "DUPLICATE_KEY",
+    "expected": "DUPLICATE_KEY",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "DUPLICATE_NODE",
+    "expected": "DUPLICATE_NODE",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "FORWARD_OR_UNKNOWN_REFERENCE",
+    "expected": "FORWARD_OR_UNKNOWN_REFERENCE",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "UNKNOWN_OP",
+    "expected": "UNKNOWN_OP",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "SCALAR_TYPE",
+    "expected": "SCALAR_TYPE",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "SCALAR_TYPE",
+    "expected": "SCALAR_TYPE",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "INTEGER_RANGE",
+    "expected": "INTEGER_RANGE",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "OUTPUT_SHAPE_OR_ROUNDING",
+    "expected": "OUTPUT_SHAPE_OR_ROUNDING",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "DEAD_NODE",
+    "expected": "DEAD_NODE",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "LITERAL_COUNT",
+    "expected": "LITERAL_COUNT",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "NODE_COUNT",
+    "expected": "NODE_COUNT",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "MATMUL_WORK",
+    "expected": "MATMUL_WORK",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "ARRAY_STORAGE",
+    "expected": "ARRAY_STORAGE",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "CAPSULE_IDENTITY",
+    "expected": "CAPSULE_IDENTITY",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "ADMISSION_CHANGED",
+    "expected": "ADMISSION_CHANGED",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "code": "FloatingPointError",
+    "costs": {
+      "backwards": 0,
+      "cpu_seconds": 0.0001858160000000053,
+      "network_calls": 0,
+      "optimizer_steps": 0,
+      "process_peak_rss_bytes_linux": 30093312,
+      "target_forwards": 0,
+      "wall_seconds": 0.00018663100127014332
+    },
+    "kind": "numeric_failure",
+    "trace": [
+      {
+        "cpu_seconds": 2.2545999999956656e-05,
+        "f64le_sha256": "b1aec7af90c3d8d0d36edcd278d9ead2562946422df15f7d674040fea5d1a273",
+        "first_values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "matmul_terms": 0,
+        "node": "g",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.2448000891017728e-05
+      },
+      {
+        "cpu_seconds": 1.3106000000040474e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "u",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.3066000974504277e-05
+      },
+      {
+        "cpu_seconds": 1.1007000000007316e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "d",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.0986001143464819e-05
+      }
+    ]
+  },
+  {
+    "actual": "CAPSULE_NONFINITE",
+    "expected": "CAPSULE_NONFINITE",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "COORDINATE_BUDGET",
+    "expected": "COORDINATE_BUDGET",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "GLOBAL_L2_BUDGET",
+    "expected": "GLOBAL_L2_BUDGET",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "kind": "exact_l2_boundary",
+    "proof": {
+      "admitted": true,
+      "bytes": 10752,
+      "candidate_sha256": "e5740125390aa194c7bce638f4a18ec3dee9654dad0e2e0382651a3a699c2f62",
+      "coordinate_limit": "1/4",
+      "global_l2_squared_limit": "4",
+      "l2_approx_for_display_only": 2.0,
+      "l2_squared_exact": {
+        "denominator": "1",
+        "numerator": "4"
+      },
+      "max_abs_delta_exact": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "numerical_changes": 64,
+      "original_sha256": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+      "per_slice": [
+        {
+          "label": "gate",
+          "numerical_changes": 64,
+          "sum_squared_units": "2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376",
+          "word_changes": 64
+        },
+        {
+          "label": "up",
+          "numerical_changes": 0,
+          "sum_squared_units": "0",
+          "word_changes": 0
+        },
+        {
+          "label": "down",
+          "numerical_changes": 0,
+          "sum_squared_units": "0",
+          "word_changes": 0
+        }
+      ],
+      "projection_or_repair": false,
+      "schema": "wsp-f32-candidate-budget-proof-v1",
+      "signed_zero_only_changes_counted_as_words": 0,
+      "squared_units_denominator": "509258994083621521567111422102344540262867098416484062659035112338595324940834176545849344",
+      "squared_units_limit": "2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376",
+      "sum_squared_units": "2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376",
+      "word_changes": 64,
+      "words": 2688
+    },
+    "rejected_excess_squared_exact": "4 + 2^-298"
+  },
+  {
+    "actual": "NONFINITE_F32",
+    "expected": "NONFINITE_F32",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "NONFINITE_F32",
+    "expected": "NONFINITE_F32",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "NONFINITE_F32",
+    "expected": "NONFINITE_F32",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "ORIGINAL_IDENTITY",
+    "expected": "ORIGINAL_IDENTITY",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "all_synthetic_full_tensor_bytes_restored": true,
+    "events": [
+      {
+        "candidate_words_sha256": "e3a7d433b9527e905ded18dac6535697b931317c23ffcb6fa23beabefc40c719",
+        "complete_fingerprint": "2e76dc573678edf464e536d5a800a34693abdd0654c7c03cb7478930cd948d30",
+        "event": "APPLIED",
+        "generation": 1,
+        "outside_support_sha256": "e0cc684b5a09d119d07e3ce9fd77e5cc5b1fdf92e4b921e773c9b17d6a21933c"
+      },
+      {
+        "complete_fingerprint": "4916b863dfb39ed8f08bdfd650f9bc679fdc292c83a88866bf685085556b6b3d",
+        "event": "RESTORED",
+        "generation": 2,
+        "original_words_sha256": "28ee975e5e73e078b21a9737d9ecb1951b54c0c2b2f922ca574b775a0392fb28",
+        "outside_support_sha256": "e0cc684b5a09d119d07e3ce9fd77e5cc5b1fdf92e4b921e773c9b17d6a21933c"
+      }
+    ],
+    "kind": "local_2688_normal_transaction",
+    "real_model_loaded": false
+  },
+  {
+    "actual": "PARENT_CHANGED",
+    "expected": "PARENT_CHANGED",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "STALE_STATE",
+    "expected": "STALE_STATE",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "events": [
+      {
+        "candidate_words_sha256": "e3a7d433b9527e905ded18dac6535697b931317c23ffcb6fa23beabefc40c719",
+        "complete_fingerprint": "2e76dc573678edf464e536d5a800a34693abdd0654c7c03cb7478930cd948d30",
+        "event": "APPLIED",
+        "generation": 1,
+        "outside_support_sha256": "e0cc684b5a09d119d07e3ce9fd77e5cc5b1fdf92e4b921e773c9b17d6a21933c"
+      },
+      {
+        "code": "STALE_STATE",
+        "current_state_overwritten": false,
+        "event": "RESTORE_REFUSED",
+        "restored": false
+      }
+    ],
+    "kind": "normal_generation_conflict"
+  },
+  {
+    "actual": "PLAN_CHANGED",
+    "expected": "PLAN_CHANGED",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "OVERLAPPING_SUPPORT",
+    "expected": "OVERLAPPING_SUPPORT",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "driver_result": {
+      "candidate_admitted": true,
+      "completed": true,
+      "editor_calls": 0,
+      "execution_key": "wsp-v4-finite-noop-driver-once",
+      "exit_code": 0,
+      "parent_wall_seconds": 0.974463974000173,
+      "resource_scope": "Linux child CPU/address-space/file-size limits and parent wall deadline; not a benchmark of model editing or a hostile-code sandbox",
+      "retry_allowed": false,
+      "schema": "wsp-local-dag-once-status-v1",
+      "target_calls": 0,
+      "wall_timeout": false
+    },
+    "kind": "one_normal_bounded_child",
+    "new_model_calls": 0,
+    "second_child_started": false
+  },
+  {
+    "admission": {
+      "canonical_program_sha256": "5b25ca0643f2e80a42d432d218ed732e7230074a152d08312862f3cf59e59954",
+      "capsule_manifest_sha256": "e763f8d7adc8ed61b33723f3479cb1f3ed29098e4e069b8e3bbb07deb46ce5bc",
+      "dependencies": {
+        "do": [
+          "W_down"
+        ],
+        "go": [
+          "W_gate"
+        ],
+        "uo": [
+          "W_up"
+        ]
+      },
+      "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+      "elementwise_output_elements_proxy": 5376,
+      "logical_array_bytes_bound": 148480,
+      "matmul_scalar_product_terms": 0,
+      "nodes": 6,
+      "outputs": {
+        "down": {
+          "node": "do",
+          "shape": [
+            896
+          ]
+        },
+        "gate": {
+          "node": "go",
+          "shape": [
+            896
+          ]
+        },
+        "up": {
+          "node": "uo",
+          "shape": [
+            896
+          ]
+        }
+      },
+      "peak_numpy_array_workspace_bytes": 25600,
+      "program_sha256": "5b25ca0643f2e80a42d432d218ed732e7230074a152d08312862f3cf59e59954",
+      "raw_input_bytes": 14336,
+      "retained_f64_bytes": 43008,
+      "scalar_literals": 0,
+      "schema": "wsp-dag-admission-v1",
+      "solve_work_units_proxy": 0,
+      "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+    },
+    "execution": {
+      "admission": {
+        "canonical_program_sha256": "5b25ca0643f2e80a42d432d218ed732e7230074a152d08312862f3cf59e59954",
+        "capsule_manifest_sha256": "e763f8d7adc8ed61b33723f3479cb1f3ed29098e4e069b8e3bbb07deb46ce5bc",
+        "dependencies": {
+          "do": [
+            "W_down"
+          ],
+          "go": [
+            "W_gate"
+          ],
+          "uo": [
+            "W_up"
+          ]
+        },
+        "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+        "elementwise_output_elements_proxy": 5376,
+        "logical_array_bytes_bound": 148480,
+        "matmul_scalar_product_terms": 0,
+        "nodes": 6,
+        "outputs": {
+          "down": {
+            "node": "do",
+            "shape": [
+              896
+            ]
+          },
+          "gate": {
+            "node": "go",
+            "shape": [
+              896
+            ]
+          },
+          "up": {
+            "node": "uo",
+            "shape": [
+              896
+            ]
+          }
+        },
+        "peak_numpy_array_workspace_bytes": 25600,
+        "program_sha256": "5b25ca0643f2e80a42d432d218ed732e7230074a152d08312862f3cf59e59954",
+        "raw_input_bytes": 14336,
+        "retained_f64_bytes": 43008,
+        "scalar_literals": 0,
+        "schema": "wsp-dag-admission-v1",
+        "solve_work_units_proxy": 0,
+        "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+      },
+      "completed": true,
+      "costs": {
+        "backwards": 0,
+        "cpu_seconds": 0.00045100300000000537,
+        "network_calls": 0,
+        "optimizer_steps": 0,
+        "process_peak_rss_bytes_linux": 30355456,
+        "target_forwards": 0,
+        "wall_seconds": 0.0004553500002657529
+      },
+      "numpy_version": "2.3.5",
+      "output_bytes": 10752,
+      "output_dtype": "f32le",
+      "output_order": [
+        "gate",
+        "up",
+        "down"
+      ],
+      "output_sha256": "39d2805abf9c45a7399b3a3bdf48f77411ee26d9dee78feae24599d7d1028f32",
+      "schema": "wsp-dag-execution-v1",
+      "semantics": "F64 NumPy operations; terminal explicit IEEE F32 rounding. No claim of cross-BLAS bit-identical intermediate arithmetic."
+    },
+    "kind": "finite_numeric_fixture",
+    "trace": [
+      {
+        "cpu_seconds": 3.837200000000873e-05,
+        "f64le_sha256": "dd9474c4a43f859fdad7f0e29c3fc51247f90c41400825f14bb4d6a933cc6cc1",
+        "first_values": [
+          1.0000000596046448,
+          1.0000001788139343,
+          7.006492321624085e-46,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "matmul_terms": 0,
+        "node": "g",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 3.840000135824084e-05
+      },
+      {
+        "cpu_seconds": 2.0313999999910237e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "u",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.024000059464015e-05
+      },
+      {
+        "cpu_seconds": 1.4705999999975461e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "d",
+        "op": "input",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.4682000255561434e-05
+      },
+      {
+        "cpu_seconds": 2.345900000000345e-05,
+        "f64le_sha256": "1ec8184d83b80b04007228f8b1c442c7fa05f369da98cb766928029afdb7cb4b",
+        "first_values": [
+          1.0,
+          1.000000238418579,
+          0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "matmul_terms": 0,
+        "node": "go",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.343199957977049e-05
+      },
+      {
+        "cpu_seconds": 1.7060999999984894e-05,
+        "f64le_sha256": "96bc6b1a26139ad1451bb542ca8338290a6305dad3fc3e956deb89d95a820a91",
+        "first_values": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "matmul_terms": 0,
+        "node": "uo",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 1.7049000234692357e-05
+      },
+      {
+        "cpu_seconds": 2.1641999999988393e-05,
+        "f64le_sha256": "2e44a0200780b7cbf380afd0791d0413a457c7aab94801719e2c23bd2f8b3f92",
+        "first_values": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "matmul_terms": 0,
+        "node": "do",
+        "op": "f32_round",
+        "shape": [
+          896
+        ],
+        "solve_work_units_proxy": 0,
+        "wall_seconds": 2.151199987565633e-05
+      }
+    ]
+  },
+  {
+    "actual": "FloatingPointError",
+    "expected": "FloatingPointError",
+    "kind": "declared_invalid_input"
+  },
+  {
+    "actual": "LinAlgError",
+    "expected": "LinAlgError",
+    "kind": "declared_invalid_input"
+  }
+]

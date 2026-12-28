@@ -1,5 +1,6 @@
 mod outgoing_message;
 mod transport;
+mod write_completion;
 
 pub use outgoing_message::ConnectionId;
 pub use outgoing_message::OutgoingError;
@@ -30,3 +31,10 @@ pub use transport::start_remote_control;
 pub use transport::start_stdio_connection;
 pub use transport::start_websocket_acceptor;
 pub use transport::take_remote_control_disabled_env;
+pub use write_completion::OutgoingWriteCompletion;
+pub use write_completion::OutgoingWriteTracker;
+pub use write_completion::WriteAcknowledgementClosed;
+
+pub use transport::InheritedControlSocket;
+
+pub use transport::start_inherited_control_socket_acceptor;

@@ -1,0 +1,305 @@
+{
+  "binary": {
+    "bytes": 123507216,
+    "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/qualified-build/hepta-runtime",
+    "sha256": "a93e3bdea5bc0fd94709074ba5c8384449dc75894c135933886cf36efee65e98"
+  },
+  "build_profile": "legacy61325-owned-v1; dev opt0 debug0 incremental0 default features; locked offline; two jobs",
+  "candidate_source_unchanged": true,
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "--version"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6",
+      "exit_code": 0,
+      "name": "cargo_version",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 36,
+      "stdout_sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5",
+      "wall_seconds": 0.048185115214437246
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--version"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6",
+      "exit_code": 0,
+      "name": "rustc_version",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 36,
+      "stdout_sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148",
+      "wall_seconds": 0.08195495512336493
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "init",
+        "--quiet",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6",
+      "exit_code": 0,
+      "name": "git_init",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.01501532830297947
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source",
+        "-c",
+        "credential.interactive=never",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "--filter=blob:none",
+        "https://github.com/TrillionniumFoundation/hepta-runtime.git",
+        "588f31d4501e3f6b0a4aaa7e32ff57cd0beee0f1"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6",
+      "exit_code": 0,
+      "name": "git_fetch",
+      "stderr_bytes": 139,
+      "stderr_sha256": "75c5a3c98e632d399c68c53746082474b66bba01c3fa069744663a7d7adccb9c",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 4.263540070038289
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source",
+        "sparse-checkout",
+        "init",
+        "--cone"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6",
+      "exit_code": 0,
+      "name": "git_sparse_init",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.004848488140851259
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source",
+        "sparse-checkout",
+        "set",
+        "src",
+        "vendor",
+        "tests",
+        ".cargo",
+        "scripts",
+        "hia/authoring/worker_terminal_failure_v1"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6",
+      "exit_code": 0,
+      "name": "git_sparse_set",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.002597781829535961
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6",
+      "exit_code": 0,
+      "name": "git_checkout",
+      "stderr_bytes": 102,
+      "stderr_sha256": "2a4ef86f58011bebd408d75e0a1a3d640a906e4ed73e035c248c32623f026c9d",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 8.53162798564881
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6",
+      "exit_code": 0,
+      "name": "git_head",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "1b10225e52a7f74326a5b9fe6a933bc01e51b744bdc659f80c6ee99a74d6b98f",
+      "wall_seconds": 0.0032776850275695324
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6",
+      "exit_code": 0,
+      "name": "git_tree",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "bbb02be3157170745f74c0ef814dce79f10f73d94ba7bfbddd2a710bfb6078b7",
+      "wall_seconds": 0.004073066171258688
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6",
+      "exit_code": 0,
+      "name": "git_clean",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.20252944203093648
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "--lib",
+        "mcp::hia_provider::legacy_proof_selection_v6::tests::",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source",
+      "exit_code": 0,
+      "name": "finite_group_0",
+      "stderr_bytes": 10288,
+      "stderr_sha256": "94fdd816a70004fd3ff990e4b27f0f3b983fd8ee87437445f58e50a1892d8397",
+      "stdout_bytes": 1417,
+      "stdout_sha256": "e4181b230c92962a861dd0ced4de9f6bb079bf86eb8a7a3611c87c0febfe2ec0",
+      "wall_seconds": 326.98206586996093
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "--lib",
+        "mcp::hia_provider::legacy_61325_contract_v1_tests::",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source",
+      "exit_code": 0,
+      "name": "finite_group_1",
+      "stderr_bytes": 242,
+      "stderr_sha256": "8067dca589a127df92e0559b90fb2db3f9b069aac30d7539b6f0a08020c22f84",
+      "stdout_bytes": 487,
+      "stdout_sha256": "f03962eb3e4c560a59726250fcb000f2e19d93d4d0b20dd4066439ada14c1767",
+      "wall_seconds": 1.0794196901842952
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "--bin",
+        "hepta-runtime"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source",
+      "exit_code": 0,
+      "name": "native_binary",
+      "stderr_bytes": 630,
+      "stderr_sha256": "9ee1eced48f0ea9caaadf0efac2cda397043cf4e2d4c6c4bd944dfb87f9b23da",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 113.35912981117144
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source",
+        "diff",
+        "--name-only",
+        "-z"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6",
+      "exit_code": 0,
+      "name": "final_tracked_changes",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 282,
+      "stdout_sha256": "0d2762dfcfcda9720ed7aa239fb6a2ebca1d7a9cc14f0de1488fec76a3da5ff6",
+      "wall_seconds": 0.35107967304065824
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/build-source",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6",
+      "exit_code": 0,
+      "name": "final_untracked",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1308,
+      "stdout_sha256": "1f1345e8e6a56781bf30dcb05ebc79b187da6f5ac66f27e4941032f95b876a62",
+      "wall_seconds": 0.010885126888751984
+    }
+  ],
+  "hia_calls": 0,
+  "installed": false,
+  "live_hia_owner_qualified": false,
+  "model_operations": 0,
+  "native_parameter_calls": 0,
+  "new_join_runtime_executed": false,
+  "old_source_binary_config_writes": 0,
+  "protocol_sha256": "dc5de808ab889d36e6640885fceeb607b13f83fcb657d7ffecf2e7768a9dac75",
+  "schema": "hepta-cohort3072-build-qualification-result-v1",
+  "status": "BUILD_AND_FINITE_TESTS_COMPLETED",
+  "tests_failed": 0,
+  "tests_passed": 13,
+  "wall_seconds": 456.59338494809344
+}

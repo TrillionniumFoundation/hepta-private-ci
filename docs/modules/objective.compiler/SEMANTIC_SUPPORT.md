@@ -71,3 +71,46 @@ oracle-call budget. The explicit availability API additionally accepts a wall-cl
 records elapsed host time; exhaustion near that deadline is host-sensitive and is not semantic
 identity. The owner-internal compiler compatibility adapter uses `Duration::MAX` so host
 scheduling does not alter objective semantics.
+
+## Explicit checkpointed proof-bearing composition
+
+The existing public/default API above remains available with its original
+compatibility behavior. The additive explicit path freezes a
+`ValidatedAdmissionProfileV1` for one owner generation, calls
+`compile_authoritative_objective_v1`, borrows its opaque
+`ProofBearingObjectiveCompileV1` through
+`encode_proof_bearing_objective_function_v1` for projection, then publishes
+through `checkpointed_objective_run::compile_and_publish_validated_objective_run_v1`
+to `checkpointed_run_start`. The publication façade consumes the opaque result
+via `into_parts`. It does not redirect the default journal or
+its retained historical readers.
+
+The complete supported/rejected Source V1 table is unchanged. Conservative
+confidence lowering uses `ceil(ppm * 2^32 / 1_000_000)` while the wire retains
+ppm. Static profile/index reuse is not reuse of authentication, freshness,
+deadline, trust/revocation, generation, fence or final-use permission.
+
+The frozen proof binds the complete source envelope, profile, authentication
+context, compiler contract and admitted source. Exact proof bytes/digest are
+persisted in explicit RunStart V3 or conflict V2. Decoding integrity evidence
+does not reconstruct an opaque compiler capability. Live admission and current
+contract/profile binding remain required.
+
+Default raw and authenticated protocol encoders still reject sub-millisecond
+precision. The explicit proof-bearing projection and checkpointed coordinator
+share the conservative millisecond floor. The default scalar adapter also
+retains its original conflict-core order and genuine receipt replay. The
+separate deterministic API does not replace those default semantics.
+
+The real checkpointed host calls the shared typed publication validator after
+durable publication, comparing stored native/protocol/proof identities and
+fresh admission without a second hard-feasibility solve. Connecting a
+canonical preparation owner requires its dedicated typed path and actual
+authenticated provider inputs; a transient default record is not a durable
+physical-frame or Initial Root binding.
+
+The named regression sources cover signed-Q32 boundaries, unsupported-operator
+rejection without partial publication, exact proof/source/profile substitution,
+recovery and original default compatibility. Source presence is not an
+execution pass. See the [explicit execution contract](../../readiness/OBJECTIVE_COMPILER_EXECUTION.md#12-explicit-checkpointed-product-path)
+for owned-root/checkpoint separation, full-history limits and receipt evidence.

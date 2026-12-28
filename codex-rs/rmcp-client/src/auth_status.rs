@@ -316,6 +316,7 @@ fn normalize_scopes(scopes_supported: Option<Vec<String>>) -> Option<Vec<String>
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::oauth_fixture_capability::fixture_http_client;
     use axum::Json;
     use axum::Router;
     use axum::http::StatusCode;
@@ -368,6 +369,15 @@ mod tests {
     }
 
     impl HttpClient for RecordingHttpClient {
+        fn http_request_stream_restricted(
+            &self,
+            params: codex_exec_server::HttpRequestRestrictedParams,
+        ) -> BoxFuture<'_, Result<(HttpRequestResponse, HttpResponseBodyStream), ExecServerError>>
+        {
+            assert!(!params.configured_resource_origin.is_empty());
+            self.http_request_stream(params.request)
+        }
+
         fn http_request(
             &self,
             _params: HttpRequestParams,
@@ -419,6 +429,19 @@ mod tests {
                 Some(AuthError::MetadataError(reason))
                     if reason.contains("expected discovery request failure")
             ),
+            "OAuth discovery must preserve the executor transport failure: {error:#}"
+        );
+        assert!(
+            error.chain().any(|cause| matches!(
+                cause.downcast_ref::<AuthError>(),
+                Some(AuthError::DiscoveryRequestFailed { url, source })
+                    if url.as_str() == "http://example.com/mcp"
+                        && matches!(
+                            source.downcast_ref::<ExecServerError>(),
+                            Some(ExecServerError::HttpRequest(reason))
+                                if reason == "expected discovery request failure"
+                        )
+            )),
             "OAuth discovery must preserve the executor transport failure: {error:#}"
         );
     }
@@ -638,6 +661,16 @@ mod tests {
             ),
             "OAuth discovery must preserve the cross-origin redirect rejection: {error:#}"
         );
+        assert!(
+            error.chain().any(|cause| matches!(
+                cause.downcast_ref::<AuthError>(),
+                Some(AuthError::DiscoveryRequestFailed { url, source })
+                    if url.as_str() == format!("{}/mcp", resource_server.uri())
+                        && source.to_string().contains("OAuth discovery redirect to non-same-origin URL rejected")
+                        && source.to_string().contains(&redirect_url)
+            )),
+            "OAuth discovery must preserve the cross-origin redirect rejection: {error:#}"
+        );
         redirect_target.verify().await;
         resource_server.verify().await;
     }
@@ -677,6 +710,15 @@ mod tests {
                     error.downcast_ref::<AuthError>(),
                     Some(AuthError::MetadataError(reason)) if reason.contains(status.as_str())
                 ),
+                "auth-status discovery must preserve HTTP {status}: {error:#}"
+            );
+            assert!(
+                error.chain().any(|cause| matches!(
+                    cause.downcast_ref::<AuthError>(),
+                    Some(AuthError::DiscoveryRequestFailed { url, source })
+                        if url.as_str() == format!("{}/mcp", server.uri())
+                            && source.to_string().contains(status.as_str())
+                )),
                 "auth-status discovery must preserve HTTP {status}: {error:#}"
             );
             server.verify().await;
@@ -844,12 +886,23 @@ mod tests {
             url: format!("http://{address}/mcp"),
             handle,
         };
+        let mut authorization_metadata_url = url::Url::parse(&authorization_server.url)
+            .expect("authorization fixture URL should parse");
+        authorization_metadata_url.set_path("/.well-known/oauth-authorization-server/mcp");
+        let http_client = fixture_http_client(
+            &resource_server.url,
+            &[
+                ("GET", resource_server.url.clone()),
+                ("GET", resource_metadata_url),
+                ("GET", authorization_metadata_url.to_string()),
+            ],
+        );
 
         let discovery = discover_streamable_http_oauth(
             &resource_server.url,
             /*http_headers*/ None,
             /*env_http_headers*/ None,
-            test_http_client(),
+            http_client,
             OAuthDiscoveryTimeout::LOCAL,
             StreamableHttpRedirectMode::Legacy,
         )

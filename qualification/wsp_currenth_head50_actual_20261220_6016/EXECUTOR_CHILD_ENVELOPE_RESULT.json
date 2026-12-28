@@ -1,0 +1,155 @@
+{
+  "actual_thread_count_after_worker": 1,
+  "denied_python_operation_attempts": [],
+  "elapsed_wall_seconds": 2.243644141999539,
+  "library_inventory_initialization": {
+    "module_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/threadpoolctl.py",
+    "module_sha256": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b",
+    "native_num_threads_functions_unchanged": true,
+    "no_ldconfig_or_other_child": true,
+    "strategy": "seed existing libc handle in frozen threadpoolctl inventory cache",
+    "threadpool_info_not_replaced": true
+  },
+  "maxrss_KiB": 62864,
+  "native_denials": {
+    "additional_processes_and_native_threads_denied": true,
+    "denied_syscalls": [
+      {
+        "name": "fork",
+        "number": 57
+      },
+      {
+        "name": "vfork",
+        "number": 58
+      },
+      {
+        "name": "clone",
+        "number": 56
+      },
+      {
+        "name": "clone3",
+        "number": 435
+      },
+      {
+        "name": "execve",
+        "number": 59
+      },
+      {
+        "name": "execveat",
+        "number": 322
+      },
+      {
+        "name": "socket",
+        "number": 41
+      },
+      {
+        "name": "socketpair",
+        "number": 53
+      },
+      {
+        "name": "connect",
+        "number": 42
+      },
+      {
+        "name": "bind",
+        "number": 49
+      },
+      {
+        "name": "listen",
+        "number": 50
+      },
+      {
+        "name": "accept",
+        "number": 43
+      },
+      {
+        "name": "accept4",
+        "number": 288
+      },
+      {
+        "name": "sendto",
+        "number": 44
+      },
+      {
+        "name": "sendmsg",
+        "number": 46
+      },
+      {
+        "name": "sendmmsg",
+        "number": 307
+      },
+      {
+        "name": "recvfrom",
+        "number": 45
+      },
+      {
+        "name": "recvmsg",
+        "number": 47
+      },
+      {
+        "name": "recvmmsg",
+        "number": 299
+      },
+      {
+        "name": "shutdown",
+        "number": 48
+      },
+      {
+        "name": "io_uring_setup",
+        "number": 425
+      },
+      {
+        "name": "io_uring_enter",
+        "number": 426
+      },
+      {
+        "name": "io_uring_register",
+        "number": 427
+      }
+    ],
+    "deny_errno": 1,
+    "network_syscalls_denied": true,
+    "no_new_privs": 1,
+    "seccomp_mode": 2
+  },
+  "original_scientific_key": "wsp601614-currenth-head50-colab-20261220-v1",
+  "physical_venue": "current_executor_local_not_ROG_not_Colab",
+  "process_CPU_seconds": 2.452113986,
+  "resource_gate": {
+    "limits": {
+      "AS": [
+        1073741824,
+        1073741824
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        45,
+        46
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        64,
+        64
+      ],
+      "affinity": [
+        0
+      ],
+      "nice": 15,
+      "wall_seconds": 60
+    },
+    "observed_affinity": [
+      0
+    ],
+    "observed_nice": 15
+  },
+  "schema": "hepta.head50.executor-child-envelope.v1",
+  "scientific_worker_invoked": true,
+  "venue_protocol_sha256": "8e834a2a3ad996440fd652fc4eaff15db64031552bfefe46ff29cec468ffe475",
+  "worker_exit_code": 0
+}

@@ -1,8 +1,8 @@
 //! Bounded structural-canary state machine for independently admitted topology.
 //!
-//! This controller observes a canary run; it never applies topology. Any safety,
-//! regression, lineage or rollback failure aborts and the controller cannot return
-//! to an accepting state.
+//! This controller observes a canary run; it never applies topology. A safety,
+//! lineage or rollback failure, or an exceeded regression budget, aborts and the
+//! controller cannot return to an accepting state.
 
 use std::error::Error as StdError;
 use std::fmt;
@@ -24,6 +24,10 @@ pub enum StructuralCanaryStateV1 {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct StructuralCanaryPlanV1 {
     topology_admission_digest: Digest32,
+    /// Enrollment context prevents reusing observations across registry domains
+    /// or a later writer generation with otherwise identical proposal bytes.
+    durable_registry_scope_digest: Digest32,
+    durable_registry_writer_fence: u64,
     /// Exact durable frame that admitted the governed proposal being canaried.
     durable_registry_sequence: u64,
     durable_registry_frame_digest: Digest32,
@@ -42,6 +46,9 @@ pub struct StructuralCanaryObservationV1 {
     pub sequence: u32,
     pub health_digest: Digest32,
     pub evidence_digest: Digest32,
+    /// Cumulative number of distinct observed steps confirmed as regressions.
+    /// Reports may arrive late and increase this count by several steps, but a
+    /// later report cannot remove a regression from the committed history.
     pub regression_count: u32,
     pub safety_violation: bool,
     pub lineage_mismatch: bool,
@@ -53,6 +60,9 @@ pub struct StructuralCanaryReceiptV1 {
     pub state: StructuralCanaryStateV1,
     pub plan_digest: Digest32,
     pub observed_steps: u32,
+    /// Observed steps minus confirmed regressions while running. After a
+    /// terminal fault, a conservative lower bound also excludes the current
+    /// step; the observation does not identify overlaps with regression steps.
     pub successful_steps: u32,
     pub last_observation_digest: Digest32,
     pub observation_chain_digest: Digest32,
@@ -81,6 +91,7 @@ pub struct StructuralCanaryControllerV1 {
     plan_digest: Digest32,
     state: StructuralCanaryStateV1,
     observed_steps: u32,
+    regression_count: u32,
     successful_steps: u32,
     last_observation_digest: Digest32,
     observation_chain_digest: Digest32,
@@ -128,7 +139,10 @@ pub fn build_structural_canary_plan_v1(
     let handoff = governed
         .handoffs
         .iter()
-        .find(|handoff| handoff.module_id == change.module_id)
+        .find(|handoff| {
+            handoff.module_id == change.module_id
+                && handoff.plan_digest == change.writer_handoff_digest
+        })
         .ok_or(StructuralCanaryErrorV1::Binding)?;
     if handoff.plan_digest != change.writer_handoff_digest
         || handoff.rollback_digest != change.rollback_digest
@@ -138,6 +152,8 @@ pub fn build_structural_canary_plan_v1(
 
     let plan = StructuralCanaryPlanV1 {
         topology_admission_digest: governed.admission_digest,
+        durable_registry_scope_digest: registry.scope_digest(),
+        durable_registry_writer_fence: registry.writer_fence(),
         durable_registry_sequence: durable.sequence,
         durable_registry_frame_digest: durable.frame_digest,
         candidate_id,
@@ -154,6 +170,8 @@ pub fn build_structural_canary_plan_v1(
 
 fn validate_plan(plan: &StructuralCanaryPlanV1) -> Result<(), StructuralCanaryErrorV1> {
     if plan.topology_admission_digest.is_zero()
+        || plan.durable_registry_scope_digest.is_zero()
+        || plan.durable_registry_writer_fence == 0
         || plan.durable_registry_sequence == 0
         || plan.durable_registry_frame_digest.is_zero()
         || plan.rollback_plan_digest.is_zero()
@@ -179,6 +197,7 @@ impl StructuralCanaryControllerV1 {
             plan_digest,
             state: StructuralCanaryStateV1::Prepared,
             observed_steps: 0,
+            regression_count: 0,
             successful_steps: 0,
             last_observation_digest: Digest32::ZERO,
             observation_chain_digest: Digest32::ZERO,
@@ -211,6 +230,7 @@ impl StructuralCanaryControllerV1 {
         if observation.sequence != expected
             || observation.sequence > self.plan.maximum_steps
             || observation.regression_count > observation.sequence
+            || observation.regression_count < self.regression_count
         {
             return Err(StructuralCanaryErrorV1::Sequence);
         }
@@ -237,20 +257,24 @@ impl StructuralCanaryControllerV1 {
         chain.extend_from_slice(self.last_observation_digest.as_array());
         self.observation_chain_digest = Digest32::of_bytes(&chain);
         self.observed_steps = observation.sequence;
+        self.regression_count = observation.regression_count;
 
-        if observation.safety_violation
+        let terminal_fault = observation.safety_violation
             || observation.lineage_mismatch
-            || observation.regression_count > self.plan.maximum_regressions
-            || !observation.rollback_verified
-        {
+            || !observation.rollback_verified;
+        // Reconcile delayed regressions before producing even an abort receipt.
+        // A terminal fault earns no successful current step. Without individual
+        // regression identities, subtract the full count from prior safe steps.
+        self.successful_steps = if terminal_fault {
+            (self.observed_steps - 1).saturating_sub(self.regression_count)
+        } else {
+            self.observed_steps - self.regression_count
+        };
+        if terminal_fault || observation.regression_count > self.plan.maximum_regressions {
             self.state = StructuralCanaryStateV1::Aborted;
             return Ok(self.receipt());
         }
 
-        self.successful_steps = self
-            .successful_steps
-            .checked_add(1)
-            .ok_or(StructuralCanaryErrorV1::Sequence)?;
         self.state = StructuralCanaryStateV1::Running;
         Ok(self.receipt())
     }
@@ -297,9 +321,15 @@ impl StructuralCanaryControllerV1 {
     }
 }
 
+#[cfg(test)]
+#[path = "topology_alternative_tests.rs"]
+mod alternative_tests;
+
 fn digest_plan(plan: &StructuralCanaryPlanV1) -> Digest32 {
-    let mut bytes = b"hepta.plasticity.structural-canary-plan.v2\0".to_vec();
+    let mut bytes = b"hepta.plasticity.structural-canary-plan.v3\0".to_vec();
     bytes.extend_from_slice(plan.topology_admission_digest.as_array());
+    bytes.extend_from_slice(plan.durable_registry_scope_digest.as_array());
+    bytes.extend_from_slice(&plan.durable_registry_writer_fence.to_be_bytes());
     bytes.extend_from_slice(&plan.durable_registry_sequence.to_be_bytes());
     bytes.extend_from_slice(plan.durable_registry_frame_digest.as_array());
     let candidate = plan.candidate_id.as_str().as_bytes();
@@ -315,6 +345,10 @@ fn digest_plan(plan: &StructuralCanaryPlanV1) -> Digest32 {
 }
 
 #[cfg(test)]
+#[path = "topology_canary_regression_tests.rs"]
+mod regression_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -327,6 +361,8 @@ mod tests {
     fn plan() -> StructuralCanaryPlanV1 {
         StructuralCanaryPlanV1 {
             topology_admission_digest: digest(b"admission"),
+            durable_registry_scope_digest: digest(b"registry-scope"),
+            durable_registry_writer_fence: 1,
             durable_registry_sequence: 1,
             durable_registry_frame_digest: digest(b"durable-frame"),
             candidate_id: id("topology:candidate:1"),

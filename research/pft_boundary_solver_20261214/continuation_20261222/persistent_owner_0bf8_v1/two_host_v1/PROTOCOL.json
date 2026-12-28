@@ -1,0 +1,56 @@
+{
+  "schema": "pft.two-host-persistent.registered-design.0bf8.v1",
+  "date": "2026-12-22",
+  "status_at_registration": "prepared_not_scientifically_executed",
+  "question": "Does a 24-step global shared-parameter trajectory remain numerically identical when two persistent owners execute on distinct configured hosts, and what complete observable H transport/orchestration costs accompany it?",
+  "scope": "Two configured Linux hosts, authenticated Hepta Runtime H PTY transport, a centralized coordinator and a synthetic full-softmax parameter field. This is neither decentralized consensus nor evidence of independently controlled network fault domains, full LLM training, HIA efficacy or input/output inversion.",
+  "prior_owner_work": "Extends the existing owner/transaction and persistent single-host line; no claim of a first persistent owner mechanism.",
+  "fixture": {
+    "source": "Exact collected Colab persistent-owner DATA.npz and central_0 trajectory; no seed regeneration on remote hosts.",
+    "data_sha256": "d40a3f8a856940d6d69582800a20fce8a0c96105429dc7995bade54397cd006b",
+    "trajectories_sha256": "7a3b2b98e83234347073ad55a071e9d262b5083880f1e4e3b9e1956b922b48b3",
+    "training_rows": 256,
+    "anchor_rows": 128,
+    "shape": [8, 12],
+    "training_weight_sum": 1,
+    "anchor_weight_sum": 0.25,
+    "mu": 1,
+    "objective": "Globally weighted full-softmax target CE + globally weighted KL(frozen parent anchor || edited anchor) + mu/2 ||B||_F^2",
+    "partition": "Owner 0 receives even rows and owner 1 odd rows, separately for train and anchor arrays. Global weights are retained without local renormalization.",
+    "step": "Exactly the collected BOUND_PROTOCOL.json step = 1/[mu + 0.5 sum train_weight*||phi||^2 + 0.5 sum anchor_weight*||anchor_phi||^2]."
+  },
+  "execution": {
+    "scientific_repeats": 1,
+    "steps": 24,
+    "initial_parameters": "B=0",
+    "owner_hosts": {"0": "rog", "1": "ai395"},
+    "central_reference_host": "rog",
+    "kernel": "Identical math_core.py pure-Python stdlib scalar-row F64 full-softmax kernel on both hosts and central reference; no NumPy installation on ai395.",
+    "processes": "Two persistent scientific owner processes, one per configured host, plus one separate centralized reference process on rog. Existing Runtime supervisor processes and staging processes are documented separately.",
+    "reference_order": "Run and collect the centralized reference once before launching owners; launch the two owners once, then 24 synchronous global updates, stop, collect successful terminal evidence and close attempts.",
+    "h_concurrency_limit": 2,
+    "iteration_aggregation": "Require one compatible contribution from each owner; sum in owner order, add mu*B once centrally, and apply exactly one update. Never average separate owner optima."
+  },
+  "transport": {
+    "frame": "ASCII PFT2 <decoded-json-byte-count> <decoded-json-sha256> <base64(canonical-json)> followed by LF; matrices are finite F64 little-endian bytes inside base64 JSON fields with shape and payload digest.",
+    "authentication": "Uses the configured authenticated H transport; content digests are functional integrity checks, not an additional application authentication mechanism.",
+    "tty": "Owner sets raw TTY before READY, disabling echo and CR/LF translation; controller sends only after READY. Controller reads exact bytes_hex with cursor continuity and verifies chunk identity. Unexpected banner, echo, non-ASCII, CR, oversized frame or incomplete archive fails collection.",
+    "identity": ["full input SHA", "frozen source SHAs", "objective and shape", "model ID", "logical session", "owner", "runtime session ID", "PID", "boot fingerprint", "round", "parameter payload SHA", "response sequence"],
+    "deduplication": "The owner caches only its immediately preceding successful (round, parameter SHA); exact replay returns the byte-identical response and does not recompute. Collector ignores byte-identical previously seen sequence frames and refuses conflicts. Immutable next-state records prevent a contribution from applying twice.",
+    "timeouts_seconds": {"owner_idle_absolute_per_request": 600, "owner_total_lifetime": 3600, "owner_write_absolute": 30},
+    "maximum_ascii_line_bytes": 2097152,
+    "h_idempotency": "Use one stable launch key per registered process and one stable write request_id per owner/round. An uncertain acknowledgement may only be reconciled against the same session/key; it is not permission to launch a replacement trial."
+  },
+  "failure": "A failed source/data/context binding, partial write, cursor gap, timeout, missing result, contradictory duplicate, nonfinite value, unexpected rejection, nonzero exit or incomplete terminal archive makes the trial incomplete. Persist all observations, send abort to reachable owners or close only sessions created by this run. Do not apply missing-owner updates, fabricate a terminal result, silently install dependencies, restart workers, regenerate data or rerun the experiment under a new key.",
+  "primary_gates": {"maximum_all_iterate_error": 1e-11, "per_update_numpy_residual": 1e-11, "final_gradient_norm": 1e-6, "maximum_output_probability_error": 1e-11, "steps_per_owner": 24, "owner_processes": 2},
+  "verification": "Replay every saved distributed update against the frozen NumPy objective, compare all 25 states with both the same-kernel central trajectory and collected NumPy central_0, validate process/source/data bindings, terminal counts and application byte totals. Central must report owner 0's hostname/boot fingerprints; owners must have distinct fingerprints. These checks do not independently prove hardware ownership or reconstruct historical timing.",
+  "timing": {
+    "full_observed_windows": "Record actual H start/write/read/close request wall elapsed values, each round from request preparation through committed aggregation, first start through last observed exit, first start through final lifecycle tool return, and full prepare-to-result wall. These include tool and coordinator overhead/gaps and must not be labeled raw network RTT.",
+    "host_cpu": "Use kernel compute process_time deltas and absolute process_time before constructing each terminal frame (including interpreter startup CPU). Final terminal serialization and process exit are excluded; complete reaped process CPU is unavailable from this PTY interface.",
+    "host_wall": "Worker startup/main-to-terminal and local kernel wall are measured on each host. Full externally observed lifecycle windows include startup and shutdown; cross-host monotonic clocks are never subtracted.",
+    "bytes": "Count complete ASCII application requests/responses, source/data staging bundle bytes and cursor archives. H JSON/control envelopes and underlying SSH/network bytes are not observed.",
+    "comparability": "Same-kernel central reference runs on rog with full data; owner computation is split between rog and ai395. Report the observed totals and cost breakdown without a homogeneous-fleet speedup or universal efficiency inference."
+  },
+  "numerical_limit": "Ordinary binary64 residuals and consistency diagnostics; rigorous interval bounds are not computed.",
+  "freeze_rule": "Publish source/protocol hashes before GO; no scientific computation before GO. Probe evidence is a separate prior read-only PTY capability check."
+}

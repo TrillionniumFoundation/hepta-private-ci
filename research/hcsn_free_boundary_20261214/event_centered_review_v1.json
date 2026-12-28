@@ -1,0 +1,161 @@
+{
+  "schema": "hcsn-event-centered-static-review-v1",
+  "status": "accepted_with_stated_scope_limits",
+  "reviewed_utc": "2026-12-14T06:38:06.698912+00:00",
+  "method": {
+    "source_and_receipt_read_only": true,
+    "new_model_execution": false,
+    "training_rerun": false,
+    "receipt_rows_reaggregated": true,
+    "source_files_modified": false
+  },
+  "source_identities": {
+    "research/hcsn_free_boundary_20261214/event_mass_memory.py": {
+      "bytes": 5205,
+      "sha256": "9daf2cd6c4997a02c366c374a5a582f444f32aa7648fd19a15ac5c086154b718"
+    },
+    "research/hcsn_free_boundary_20261214/event_mass_protocol.json": {
+      "bytes": 1191,
+      "sha256": "22068c4440ca80849aba34fcf40e19dc490551d74fb6c643555b048e79a04519"
+    },
+    "research/hcsn_free_boundary_20261214/event_mass_memory_v1.json": {
+      "bytes": 11366,
+      "sha256": "3a8dd17f29a62bc89b08942d4ae153fdb7749861b3bbae8ebdc31873d94f5f98"
+    },
+    "research/hcsn_free_boundary_20261214/EVENT_MASS_ZH.md": {
+      "bytes": 3391,
+      "sha256": "8a4a03c5d27be12fdeead78dc2a45a4851ec5a8b85f82263979deca568991393"
+    },
+    "research/hcsn_free_boundary_20261214/centered_memory.py": {
+      "bytes": 6104,
+      "sha256": "e120d58fc3089f7d2dfd15500be6dedb9d2d2a5a6d1944de8615506965a12f96"
+    },
+    "research/hcsn_free_boundary_20261214/centered_memory_protocol.json": {
+      "bytes": 990,
+      "sha256": "d9d3b396d2706576b55cf1494e352970d3678ced6d049d6a154e52a704f08b93"
+    },
+    "research/hcsn_free_boundary_20261214/centered_memory_v1.json": {
+      "bytes": 16290,
+      "sha256": "67f1be7bb2a869cf60d6a3205bd5aa03b08354a155d0c23b7a012054706f9555"
+    },
+    "research/hcsn_free_boundary_20261214/programmed_memory.py": {
+      "bytes": 7946,
+      "sha256": "2a9e93e13aa36a68a2505895e8e9911cbe6412fa19020dc4ef14ab988507e52d"
+    },
+    "research/hcsn_free_boundary_20261214/programmed_memory_v1.json": {
+      "bytes": 49167,
+      "sha256": "cd93c428f44e2aa2f2afead8b09cd5ed1fe80a442af714eabf407143db51964a"
+    },
+    "research/hcsn_free_boundary_20261214/polynomial_contact.py": {
+      "bytes": 5945,
+      "sha256": "954db98baf29a9ff55e0297561a6c0c0f5ec5f875e5f1e224f4fa9f305cc9693"
+    },
+    "research/hcsn_free_boundary_20261214/recall_benchmark.py": {
+      "bytes": 12966,
+      "sha256": "68d92961b63e277afa47e4253e247b6a9ae8ccb4d178eea0f6d0d2a90c49a74c"
+    },
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": {
+      "bytes": 6472,
+      "sha256": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3"
+    }
+  },
+  "recorded_source_sha256_checks": {
+    "event_mass_memory_v1.json": {
+      "research/hcsn_free_boundary_20261214/event_mass_memory.py": true,
+      "research/hcsn_free_boundary_20261214/event_mass_protocol.json": true,
+      "research/hcsn_free_boundary_20261214/programmed_memory_v1.json": true,
+      "research/hcsn_free_boundary_20261214/programmed_memory.py": true,
+      "research/hcsn_free_boundary_20261214/polynomial_contact.py": true
+    },
+    "centered_memory_v1.json": {
+      "research/hcsn_free_boundary_20261214/centered_memory.py": true,
+      "research/hcsn_free_boundary_20261214/centered_memory_protocol.json": true,
+      "research/hcsn_free_boundary_20261214/programmed_memory_v1.json": true,
+      "research/hcsn_free_boundary_20261214/programmed_memory.py": true,
+      "research/hcsn_free_boundary_20261214/polynomial_contact.py": true,
+      "tools/hcsn/native_contact_20261213/tensor_kernel.py": true
+    },
+    "programmed_memory_v1.json": {
+      "research/hcsn_free_boundary_20261214/programmed_memory.py": true,
+      "research/hcsn_free_boundary_20261214/programmed_memory_protocol.json": true,
+      "research/hcsn_free_boundary_20261214/recall_results_v1.json": true,
+      "research/hcsn_free_boundary_20261214/polynomial_contact.py": true,
+      "research/hcsn_free_boundary_20261214/recall_benchmark.py": true
+    }
+  },
+  "embedded_protocols_equal_frozen_files": true,
+  "canonical_checkpoint_sha256_verified": "435bc6dc22d45fa2b5203b2b0cc3fb195b9aabff71a961db8e2cf869a293b0d0",
+  "event_mass": {
+    "receipt_status": "pass",
+    "receipt_rows": 36,
+    "parameters": 218,
+    "gradient_updates": 0,
+    "derivative_diagnostics": 1,
+    "max_error_vs_marked_observation": 5.198677843987198e-06,
+    "frozen_max_prediction_error": 2e-05,
+    "table_means_reaggregated": [
+      {
+        "condition": "normal",
+        "original_dt_mse_mean": 0.00041297135488938403,
+        "event_mass_mse_mean": 0.0004129713550307056,
+        "observation_copy_mse_mean": 0.00041297360250138376
+      },
+      {
+        "condition": "long",
+        "original_dt_mse_mean": 0.00040237477787850444,
+        "event_mass_mse_mean": 0.0004023747778799049,
+        "observation_copy_mse_mean": 0.0004023760257002875
+      },
+      {
+        "condition": "noise",
+        "original_dt_mse_mean": 0.00969576677204879,
+        "event_mass_mse_mean": 0.009695766772001528,
+        "observation_copy_mse_mean": 0.009695805923567115
+      },
+      {
+        "condition": "small_dt",
+        "original_dt_mse_mean": 0.3215682081031636,
+        "event_mass_mse_mean": 0.00041921238404020797,
+        "observation_copy_mse_mean": 0.00041921451669966054
+      },
+      {
+        "condition": "mixed_small_dt",
+        "original_dt_mse_mean": 0.001577369112160907,
+        "event_mass_mse_mean": 0.0003920889413405188,
+        "observation_copy_mse_mean": 0.00039209043938247804
+      },
+      {
+        "condition": "zero_dt_events",
+        "original_dt_mse_mean": 0.335635239640788,
+        "event_mass_mse_mean": 0.00040520470537594574,
+        "observation_copy_mse_mean": 0.0004052075330150916
+      }
+    ],
+    "mathematical_scope": [
+      "For fixed finite T, finite parameters and compact inputs, bounded rate and h0=0 give ||hT||inf <= 1-exp(-Lambda sum(dt)) <= Lambda sum(dt).",
+      "This is a shrinking total physical duration limit, not a fixed-duration resampling theorem.",
+      "q=(1-mark)dt+mark is the declared normalized hybrid clock; mark=1 replaces dt by unit write mass. It is not a general independently composed physical flow plus event measure.",
+      "Marks are supplied; an endogenous hard threshold or event-time derivative has not been qualified.",
+      "One finite-gradient diagnostic does not establish conditioning, nonzero useful gradients, or all training trajectories."
+    ]
+  },
+  "centered": {
+    "receipt_status": "pass",
+    "receipt_rows": 36,
+    "gradient_updates": 0,
+    "fp64_uncentered_vs_centered_max_abs": 2.1819751561125145e-10,
+    "fp32_centered_vs_fp64_max_abs": 2.945407421295343e-07,
+    "fp32_uncentered_vs_fp64_max_abs": 0.09704386993910519,
+    "frozen_fp64_equivalence_tolerance": 1e-08,
+    "frozen_fp32_tolerance": 3e-06,
+    "mathematical_scope": [
+      "Risk(x)-Risk(0) is evaluated as -(s/Minf)expm1(x) for x<=0 and -x*(m1+m2*x+...)/Minf for x>0; the exact formulas share derivative -s/Minf at zero.",
+      "FP64 prepares physical coefficients; FP32 inference casts these coefficients and the restored checkpoint. The FP32 weights are deterministic rounded copies, not bitwise identical FP64 weights.",
+      "The experiment uses fixed midpoint physics and zero physical_q, direct margin, and no learned boundary offset.",
+      "The equivalence check compares centered and subtraction Risk inside centered_memory.evaluate. It does not directly compare the old event_mass.features graph, whose log(B/base_boundary) term is omitted in this fixed-physics direct-margin diagnostic.",
+      "Error versus the original FP64 input/reference includes input, weight and coefficient conversion plus recurrence arithmetic; it is not an isolated same-quantized-input arithmetic error test.",
+      "No FP32 boundary/coefficient solving, FP32 physical-parameter training, absolute-asset V/B encoding, moving-boundary, CUDA, or general performance qualification follows."
+    ]
+  },
+  "overall_limit": "These fixed-task receipt checks and source review do not prove full-domain floating-point accuracy, generalization, production training qualification, or elimination of upstream learning."
+}

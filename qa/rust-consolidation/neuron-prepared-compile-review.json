@@ -1,0 +1,17 @@
+{
+  "failed_native_head": "4b33047c1b8d6db1712a9d9ae9129a6c43b1cfac",
+  "native_job": "1a2ba8cd773-49c7-2f0b",
+  "learning_compile_exit": 101,
+  "compiler_errors": [
+    "E0252 duplicate PreparedNeuronTickV1 export",
+    "E0592 and E0034 duplicate prepare_with_inference_control implementation",
+    "E0308 bool read of AtomicBool in witness check_append_capacity"
+  ],
+  "changes": [
+    "retain one original type reexport",
+    "retain identical self.prepare_model adapter in runtime_prepared with combined original safety documentation",
+    "use the same Acquire load as all other poisoned witness admission checks"
+  ],
+  "production_algorithms_and_tests_unchanged": true,
+  "native_retest": "pending"
+}

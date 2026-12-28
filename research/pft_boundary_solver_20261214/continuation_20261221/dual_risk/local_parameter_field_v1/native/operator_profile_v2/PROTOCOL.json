@@ -1,0 +1,101 @@
+{
+  "schema": "pft.operator-profile.frozen-old-track-protocol.v2",
+  "scientific_commit": "fb041a61b1796128090b1babcad745d95bdfdc00",
+  "science_manifest_sha256": "a1568e825cadb79e7324d4094e5864a430d26d24a6a25b55266cab365ca70dba",
+  "reference_manifest_sha256": "1a76e07171fee989c8c263f0fb084aafec46121675532c3ee5b166e449ec591d",
+  "reference_result_sha256": "befaee1f04a55dd4c882183ff8bc1dbab9068d0eb3b5ec9fc0c8c80f07540beb",
+  "scientific_driver": "local_parameter_field_v1/actual_v1/run.py",
+  "candidate_directory": "local_parameter_field_v1/cloud_fit_v1/run_v1",
+  "unchanged_candidate_sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+  "allowed_scientific_launches": 1,
+  "automatic_retries": 0,
+  "new_unseen_samples": 0,
+  "scientific_max_seconds": 120,
+  "child_wall_timeout_seconds": 150,
+  "external_h_timeout_seconds": 600,
+  "max_profile_events": 5000000,
+  "python": "3.12.3",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.3",
+    "tokenizers": "0.22.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "thread_environment": {
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "MALLOC_ARENA_MAX": "2",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "expected_observed_calls": {
+    "observation": 118,
+    "backbone_forward": 118,
+    "head_forward": 118,
+    "field_apply": 40,
+    "field_coordinates": 40,
+    "field_timer_envelope": 40,
+    "f32_tensor_numpy_view": 236,
+    "f32_numpy_output_copy": 236,
+    "save_observation": 8,
+    "parent_statistics": 9,
+    "panel_metrics": 8,
+    "path_metrics": 2,
+    "compact_actual": 8,
+    "save_npz": 9,
+    "write_result_json": 2
+  },
+  "mutation_contract": {
+    "scientific_sources": false,
+    "functions": false,
+    "model_hooks": false,
+    "model_forward_routes": false,
+    "candidate": false,
+    "scientific_thresholds": false,
+    "installed_runtime": false,
+    "library_installs": false,
+    "network_downloads": false
+  },
+  "observation_contract": {
+    "mechanism": "local loader-boundary timer; sys.setprofile on existing Python thread only after loader normal return, with exact code and module-self identities",
+    "python_returns": "A profile return event may also be exception unwinding; scientific success comes only from the original receipts and exact output comparison.",
+    "inclusive_times_overlap": true,
+    "self_times_exclude_only_other_measured_children": true,
+    "callback_time_not_all_overhead": true,
+    "no_uninstrumented_speed_estimate_by_subtraction": true,
+    "tensor_copy_scope": "F32 Tensor.numpy and ndarray.copy directly inside frozen ActualModel.observation, excluding the I64 input copy.",
+    "unsplit_observation_residual": "Includes shape/finiteness validation, Python/Torch routing, input setup and unmeasured work; not called pure compute or training time.",
+    "scope_start": "Immediately before original load_model returns to the original driver, after its body has completed.",
+    "scope_end": "Original scientific driver returns or raises; before independent output comparison.",
+    "loader_wall_scope": "Two monotonic boundary samples; includes boundary overhead, no import internal breakdown."
+  },
+  "equivalence_contract": "All eleven saved NPZ array sets/dtypes/shapes/raw bytes plus frozen full-vocabulary hashes, panel metrics, path/free generation, model counters, parent state and routes must agree; ZIP archive headers may differ, scientific array hashes may not.",
+  "data_scope": "Replays the already exposed original six panels, teacher and both old greedy trajectories; not a new held-out validation, fitting run, or HIA deployment.",
+  "failure_contract": "Keep every stdout/stderr, actual partial file, profile error, timeout, parse error and private original traceback. No alternate start, provider or retry.",
+  "supersedes_failed_profile": {
+    "frozen_commit": "6f2d4f50121334659dd5a2ebfbc78f61d3e0fe7c",
+    "result_sha256": "cd2fac10e00ac4573e42e5acb1a8d75b6154a3335567ef0232ff4719db311f53",
+    "failure": "global event limit reached during model-load imports",
+    "previous_run_preserved": true,
+    "same_request_replayed": false
+  },
+  "load_boundary_contract": {
+    "mechanism": "CPython 3.12 sys.monitoring local PY_START/PY_RETURN only on unchanged runtime.load_model.__code__",
+    "global_monitoring_events": 0,
+    "expected_load_starts": 1,
+    "expected_normal_returns": 1,
+    "expected_boundary_callbacks": 2,
+    "activation": "start sys.setprofile only after normal load return and target discovery; no driver/function/hook replacement",
+    "local_slot_preference": [
+      3,
+      4
+    ],
+    "existing_slots_or_profiles_may_not_be_replaced": true,
+    "cleanup": "remove only owned local events and callbacks before releasing own tool id",
+    "failed_load": "no normal return; no profiling activation; preserve original failure",
+    "unobserved_preload_save_npz_calls": 2
+  }
+}

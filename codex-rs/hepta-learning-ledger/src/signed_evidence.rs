@@ -19,6 +19,14 @@ use crate::verify_independent_roles;
 const MAX_SIGNERS: usize = 64;
 const MAX_PAYLOAD_BYTES: usize = 1_048_576;
 
+#[path = "current_actor.rs"]
+mod current_actor;
+pub(crate) use current_actor::CurrentLearningActorV1;
+
+#[path = "activated_trust_window.rs"]
+mod activated_trust_window;
+use activated_trust_window::ActivatedTrustWindow;
+
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub enum LearningEvidenceRoleV1 {
     Generator,
@@ -110,6 +118,7 @@ pub struct VerifiedLearningEvidenceV1 {
     issued_at: u64,
     expires_at: u64,
     revoked_at: Option<u64>,
+    activation_window: Option<ActivatedTrustWindow>,
 }
 
 impl VerifiedLearningEvidenceV1 {
@@ -175,6 +184,8 @@ impl VerifiedLearningEvidenceV1 {
         {
             return Err(SignedEvidenceError::ValidityWindow);
         }
+        self.require_original_activation(now)?;
+        verifier.require_current(now)?;
         Ok(())
     }
 }
@@ -186,6 +197,7 @@ pub struct LearningEvidenceVerifierV1 {
     authority_epoch: u64,
     trust_digest: Digest32,
     signers: BTreeMap<StableId, TrustedLearningSignerV1>,
+    activation_window: Option<ActivatedTrustWindow>,
 }
 
 impl LearningEvidenceVerifierV1 {
@@ -259,6 +271,7 @@ impl LearningEvidenceVerifierV1 {
             authority_epoch: trust.authority_epoch,
             trust_digest: Digest32::of_bytes(&bytes),
             signers,
+            activation_window: None,
         })
     }
 
@@ -282,6 +295,34 @@ impl LearningEvidenceVerifierV1 {
         self.authority_epoch
     }
 
+    /// Check an owner's supplied key metadata against this immutable host trust.
+    /// This read-only enrollment check neither signs nor authenticates a payload;
+    /// callers must still verify every returned evidence object with `verify`.
+    pub fn require_signer_binding(
+        &self,
+        expected_role: LearningEvidenceRoleV1,
+        supplied: &TrustedLearningSignerV1,
+        now: u64,
+    ) -> Result<(), SignedEvidenceError> {
+        let enrolled = self
+            .signers
+            .get(&supplied.principal.principal_id)
+            .ok_or(SignedEvidenceError::UnknownSigner)?;
+        let mut canonical = supplied.clone();
+        canonical.roles.sort();
+        if enrolled != &canonical {
+            return Err(SignedEvidenceError::InvalidTrust);
+        }
+        enrolled.principal.validate(now)?;
+        if enrolled.revoked_at.is_some_and(|at| now >= at) {
+            return Err(SignedEvidenceError::Revoked);
+        }
+        if !enrolled.roles.contains(&expected_role) {
+            return Err(SignedEvidenceError::RoleMismatch);
+        }
+        Ok(())
+    }
+
     pub fn verify(
         &self,
         expected_role: LearningEvidenceRoleV1,
@@ -289,9 +330,69 @@ impl LearningEvidenceVerifierV1 {
         payload: &[u8],
         now: u64,
     ) -> Result<VerifiedLearningEvidenceV1, SignedEvidenceError> {
+        let signer =
+            self.authenticate_signature_and_context(expected_role, evidence, payload, now)?;
+        self.require_current(now)?;
+        Ok(VerifiedLearningEvidenceV1 {
+            principal: signer.principal.clone(),
+            controller_id: signer.controller_id.clone(),
+            role: expected_role,
+            trust_digest: self.trust_digest,
+            objective_digest: self.objective_digest,
+            payload_digest: evidence.payload_digest,
+            issued_at: evidence.issued_at,
+            expires_at: evidence.expires_at,
+            revoked_at: signer.revoked_at,
+            activation_window: self.activation_window,
+        })
+    }
+
+    /// Authenticate the signed payload and signer metadata under this immutable
+    /// trust snapshot. This returns no verified evidence or current-use token.
+    /// Retained-history callers must first bind the exact stored authentication
+    /// digest; ordinary admission also requires the current activation window.
+    pub(crate) fn authenticate_signature_and_context(
+        &self,
+        expected_role: LearningEvidenceRoleV1,
+        evidence: &SignedLearningEvidenceV1,
+        payload: &[u8],
+        now: u64,
+    ) -> Result<&TrustedLearningSignerV1, SignedEvidenceError> {
         if payload.len() > MAX_PAYLOAD_BYTES {
             return Err(SignedEvidenceError::PayloadLimit);
         }
+        let signer = self.validate_context_and_time(expected_role, evidence, now)?;
+        if Digest32::of_bytes(payload) != evidence.payload_digest {
+            return Err(SignedEvidenceError::PayloadMismatch);
+        }
+        VerifyingKey::from_bytes(&signer.verifying_key)
+            .map_err(|_| SignedEvidenceError::InvalidKey)?
+            .verify_strict(
+                &evidence.signing_bytes(),
+                &Signature::from_bytes(&evidence.signature),
+            )
+            .map_err(|_| SignedEvidenceError::InvalidSignature)?;
+        Ok(signer)
+    }
+    /// Recheck time, principal validity and scheduled revocation after this
+    /// exact evidence has been authenticated under this immutable trust snapshot.
+    /// This does not authenticate its signature, payload or provenance, and
+    /// deliberately produces no verified evidence token or authority.
+    pub fn revalidate_authenticated_evidence_time(
+        &self,
+        evidence: &SignedLearningEvidenceV1,
+        now: u64,
+    ) -> Result<(), SignedEvidenceError> {
+        self.validate_context_and_time(evidence.role, evidence, now)?;
+        self.require_current(now)
+    }
+
+    fn validate_context_and_time(
+        &self,
+        expected_role: LearningEvidenceRoleV1,
+        evidence: &SignedLearningEvidenceV1,
+        now: u64,
+    ) -> Result<&TrustedLearningSignerV1, SignedEvidenceError> {
         if evidence.role != expected_role {
             return Err(SignedEvidenceError::RoleMismatch);
         }
@@ -321,27 +422,7 @@ impl LearningEvidenceVerifierV1 {
         {
             return Err(SignedEvidenceError::ValidityWindow);
         }
-        if Digest32::of_bytes(payload) != evidence.payload_digest {
-            return Err(SignedEvidenceError::PayloadMismatch);
-        }
-        VerifyingKey::from_bytes(&signer.verifying_key)
-            .map_err(|_| SignedEvidenceError::InvalidKey)?
-            .verify_strict(
-                &evidence.signing_bytes(),
-                &Signature::from_bytes(&evidence.signature),
-            )
-            .map_err(|_| SignedEvidenceError::InvalidSignature)?;
-        Ok(VerifiedLearningEvidenceV1 {
-            principal: signer.principal.clone(),
-            controller_id: signer.controller_id.clone(),
-            role: expected_role,
-            trust_digest: self.trust_digest,
-            objective_digest: self.objective_digest,
-            payload_digest: evidence.payload_digest,
-            issued_at: evidence.issued_at,
-            expires_at: evidence.expires_at,
-            revoked_at: signer.revoked_at,
-        })
+        Ok(signer)
     }
 }
 
@@ -375,6 +456,7 @@ pub fn verify_signed_actor_separation(
         if evidence.revoked_at.is_some_and(|at| now >= at) {
             return Err(SignedEvidenceError::Revoked);
         }
+        evidence.require_original_activation(now)?;
     }
     verify_independent_roles(&left.principal, &right.principal, now)?;
     if left.controller_id == right.controller_id {
@@ -401,6 +483,7 @@ pub fn verify_verified_role_separation(
         {
             return Err(SignedEvidenceError::Revoked);
         }
+        evidence.require_original_activation(now)?;
     }
     verify_independent_roles(&left.principal, &right.principal, now)?;
     if left.controller_id == right.controller_id {

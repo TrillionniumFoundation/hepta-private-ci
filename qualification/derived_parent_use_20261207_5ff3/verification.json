@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.derived-parent-use.qualification.v1",
+  "status": "bounded_actual_owner_slice_passed_not_full_long_lived_continuation",
+  "base_remote": "3f73b00ef23480930919292ae223028688d57ff5",
+  "source": {
+    "tested_codex_rs_tree": "2cb36171ec830eeee1598d80aec898a701227859",
+    "tested_projection_tree": "1c49c2738ff0aca0a1cd64286620514ec8f98d8b",
+    "formatted_codex_rs_tree": "8b7a0cfc5e12484a838203da768b245d418c8a3d",
+    "formatted_projection_tree": "b73a1bdc5c74be8b583bdf992e3553386fb8563c",
+    "tests_after_style": false,
+    "full_upstream_repository_test": false
+  },
+  "runs": [
+    {
+      "directory": "parent-use-attempt-01",
+      "phase": "compile_failed",
+      "reason": "native Digest32/Artifact types intentionally do not implement serde; use explicit bounded canonical projections",
+      "tests_run": 0,
+      "authorized_fits": 0,
+      "publications": 0,
+      "provider_calls": 0
+    },
+    {
+      "directory": "parent-use-attempt-02",
+      "phase": "compile_failed",
+      "reason": "negative Replay closure needed explicit generic result type",
+      "tests_run": 0,
+      "authorized_fits": 0,
+      "publications": 0,
+      "provider_calls": 0
+    },
+    {
+      "directory": "parent-use-attempt-03",
+      "phase": "passed",
+      "nextest_run_id": "5f925db9-675e-4300-a47c-1fc2243f986f",
+      "tests_run": 2,
+      "tests_passed": 2,
+      "skipped": 0,
+      "test_elapsed_seconds": 33.738,
+      "whole_command_ns": 67273064625,
+      "authorized_fits": 2,
+      "publications": 4,
+      "provider_calls": 0
+    },
+    {
+      "directory": "parent-use-metadata-attempt-01",
+      "phase": "passed",
+      "nextest_run_id": "bf82916b-5df2-4617-8c76-feb2afe31638",
+      "tests_run": 3,
+      "tests_passed": 3,
+      "skipped": 308,
+      "test_elapsed_seconds": 0.335,
+      "whole_command_ns": 12326724041,
+      "authorized_fits": 0,
+      "publications": 0,
+      "provider_calls": 0
+    }
+  ],
+  "totals": {
+    "authorized_synthetic_fits": 2,
+    "publications": 4,
+    "provider_calls": 0,
+    "real_user_traces": 0,
+    "artifact_parent_callbacks": 3,
+    "entered_source_parent_use_callbacks_including_refused_artifact_and_postcheck_probe": 5
+  },
+  "observed": {
+    "origin_preview_from_actual_live_replay_strict_journal_and_ack": true,
+    "original_replay_window_seconds": 15,
+    "original_memory_window_also_expired": true,
+    "new_parent_use_issued_after_original_expiry": true,
+    "ordinary_replay_refuses_after_expiry": true,
+    "original_registry_handle_selected_inside_host": true,
+    "foreign_registry_with_same_owner_name_refused": true,
+    "missing_new_grant_refused": true,
+    "wrong_purpose_refused": true,
+    "wrong_work_refused": true,
+    "wrong_consumer_refused": true,
+    "forged_origin_refused": true,
+    "fresh_parent_use_expiry_refused": true,
+    "fresh_parent_use_revocation_refused": true,
+    "entered_outcome_preserved_on_actual_new_lease_revocation": true,
+    "post_entry_actual_authority_error": "RevisionMismatch",
+    "original_source_revoke_refused": true,
+    "original_source_revoke_independent_clean_lineage": true,
+    "ancestor_withdrawal_refused": true,
+    "ancestor_withdrawal_independent_clean_lineage": true,
+    "ancestor_actual_error": "Manifest(WithdrawnDataset)",
+    "actual_successor_policy_revision_refused": true,
+    "actual_memory_revision_refused": true,
+    "actual_tombstone_refused": true,
+    "duplicate_source_refused": true,
+    "content_budget_refused": true,
+    "entered_metadata_outcome_preserved_on_elapsed_failure": true,
+    "original_journal_and_witness_unchanged": true,
+    "metadata_reads_preserve_original_memory_current_anchor": true
+  },
+  "limits": {
+    "same_authenticated_agent_only": true,
+    "published_private_value_retained": true,
+    "full_process_cold_after_original_expiry": false,
+    "source_metadata_descriptor_is_authority": false,
+    "old_shared_experience_use_reconstructed": false,
+    "old_grants_or_journals_rewritten": false,
+    "old_ttl_extended": false,
+    "artifact_manifest_or_writer_renewed": false,
+    "memory_recovery_owner_renewed": false,
+    "global_single_use_parent_lease": false,
+    "fresh_model_update_after_old_replay_expiry": false,
+    "new_candidate_trained_after_expiry": false,
+    "runtime_adoption": false,
+    "evaluation_purpose": false,
+    "proof_of_useful_work": false,
+    "settlement": false,
+    "whole_host_rollback_protection": false,
+    "source_body_exposed_by_parent_use": false
+  },
+  "gates": {
+    "just_test_targeted": "passed",
+    "just_fix": "passed_with_warnings_retained",
+    "just_fmt": "passed",
+    "strict_clippy_qualification": false,
+    "bazel_lock_update": "pending_inherited_stage4_dependency_delta"
+  },
+  "style": {
+    "fix_elapsed_ns": 46472813375,
+    "fmt_elapsed_ns": 371996834,
+    "unrelated_legacy_fixes_restored": [
+      "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+      "codex-rs/hepta-agentd/src/cognitive_context.rs"
+    ],
+    "new_expected_lock_contract_warning": "with_parent_use retains original tokio Current mutex across timed SQL acquisition/rollback",
+    "tests_rerun_after_style": false
+  }
+}
