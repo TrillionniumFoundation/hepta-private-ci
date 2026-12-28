@@ -55,6 +55,8 @@ pub(super) fn trace(id: &str, observations: Value) {
         "OBSERVED_SOURCE_CONTROL_V1 {}",
         serde_json::json!({
             "schema":"hepta.observed-source-control.v1","case":id,"observations":observations,
+            "test_executable":std::env::current_exe().expect("actual control executable"),
+            "process_id":std::process::id(),
             "real_user_authorization":false,"provider_calls":0,"model_calls":0
         })
     );
