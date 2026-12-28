@@ -126,7 +126,7 @@ async fn recovery_uses_the_persisted_key_version_and_preserves_keyless_legacy_ro
         (Some(current.clone()), current),
     ] {
         let pending = AuthorizedEffectPending {
-            owner_agent_id: codex_hepta_contracts::AgentId::new("fixture-owner").expect("fixture owner"),
+            owner_agent_id: codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c52").expect("fixture owner"),
             exact_recovery: false,
             wire_payload: None,
             provider_ack: None,
