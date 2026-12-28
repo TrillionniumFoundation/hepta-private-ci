@@ -6,6 +6,30 @@ use codex_hepta_types::StableId;
 
 const Q: i64 = 1 << 24;
 
+/// Keep the operation label and caller location on an unsuccessful fixture step.
+pub(crate) trait FixtureValue<T> {
+    #[track_caller]
+    fn fixture_value(self, context: &str) -> T;
+}
+
+impl<T, E: std::fmt::Debug> FixtureValue<T> for Result<T, E> {
+    fn fixture_value(self, context: &str) -> T {
+        match self {
+            Ok(value) => value,
+            Err(error) => panic!("{context}: {error:?}"),
+        }
+    }
+}
+
+impl<T> FixtureValue<T> for Option<T> {
+    fn fixture_value(self, context: &str) -> T {
+        match self {
+            Some(value) => value,
+            None => panic!("{context}"),
+        }
+    }
+}
+
 pub(crate) fn checked<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     match result {
         Ok(value) => value,

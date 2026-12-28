@@ -1,4 +1,5 @@
 use super::*;
+use crate::cell_test_support::FixtureValue;
 
 use std::fs;
 use std::fs::OpenOptions;
@@ -181,7 +182,7 @@ fn successor_reopen_requires_exact_predecessor_seed_and_acknowledged_suffix() {
 
     let mut wrong_config = config();
     wrong_config.threshold_rate_q24 += 1;
-    let seed = checked(root.current()).expect("root seed");
+    let seed = checked(root.current()).fixture_value("root seed");
     assert_eq!(
         SparseJournal::open_successor(
             fixture.file("successor"),
