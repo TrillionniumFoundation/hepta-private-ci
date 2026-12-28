@@ -1,0 +1,28 @@
+hia-asm.v1 hepta.hia.program.v8 poolshare
+exports(poolshare)
+fn poolshare(total:u64,weight:u64) -> (u64) effects(trap) entry(entry)
+block entry(total:u64,weight:u64)
+  one:u64 = const() {"value":1}
+  cap:u64 = const() {"value":536870911}
+  positive:bool = compare.le(one,weight)
+  part:bool = compare.le(weight,total)
+  small:bool = compare.le(total,cap)
+  bounded:bool = bool.and(positive,part)
+  valid:bool = bool.and(bounded,small)
+  branch valid run(total,weight) reject()
+block run(s:u64,w:u64)
+  offset:u64 = const() {"value":8388608}
+  half:u64 = const() {"value":134217728}
+  stride:u64 = const() {"value":536870912}
+  product:u64 = int.mul.checked(half,w)
+  share:u64 = int.div.checked(product,s)
+  used:u64 = int.mul.checked(share,s)
+  residue:u64 = int.sub.checked(product,used)
+  whole:u64 = int.add.checked(offset,share)
+  high:u64 = int.mul.checked(whole,stride)
+  packed:u64 = int.add.checked(high,residue)
+  ret(packed)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
