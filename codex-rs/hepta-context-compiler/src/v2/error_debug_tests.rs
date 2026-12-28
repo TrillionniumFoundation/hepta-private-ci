@@ -29,14 +29,19 @@ impl ContextAdmissionVerifierV2 for FixtureVerifier {
 
 #[test]
 fn secret_admission_error_redacts_diagnostics_and_retains_typed_payload() {
-    let item_id =
-        StableId::new("item:private-diagnostic-fixture").expect("bounded fixture identity");
+    let item_id = match StableId::new("item:private-diagnostic-fixture") {
+        Ok(value) => value,
+        Err(error) => panic!("bounded fixture identity: {error:?}"),
+    };
     let scope_digest = Digest32::of_bytes(b"error-format-fixture-scope");
     let authority_domain_digest = Digest32::of_bytes(b"error-format-fixture-authority");
     let observed_unix_ms = 10;
     let revocation_epoch = 1;
-    let raw_snapshot = ContextAdmissionSnapshotV2::new(
-        StableId::new("snapshot:error-format").expect("snapshot identity"),
+    let raw_snapshot = match ContextAdmissionSnapshotV2::new(
+        match StableId::new("snapshot:error-format") {
+            Ok(value) => value,
+            Err(error) => panic!("snapshot identity: {error:?}"),
+        },
         scope_digest,
         authority_domain_digest,
         observed_unix_ms,
@@ -44,14 +49,21 @@ fn secret_admission_error_redacts_diagnostics_and_retains_typed_payload() {
         Vec::new(),
         /*revocation_set_complete*/ true,
         /*predecessor_snapshot_digest*/ None,
-    )
-    .expect("valid fixture snapshot");
-    let snapshot =
-        verify_admission_snapshot_v2(raw_snapshot, &FixtureVerifier).expect("verified fixture cut");
+    ) {
+        Ok(value) => value,
+        Err(error) => panic!("valid fixture snapshot: {error:?}"),
+    };
+    let snapshot = match verify_admission_snapshot_v2(raw_snapshot, &FixtureVerifier) {
+        Ok(value) => value,
+        Err(error) => panic!("verified fixture cut: {error:?}"),
+    };
     let issued_unix_ms = 1;
     let expires_unix_ms = 100;
-    let record = ContextAdmissionRecordV2::new(
-        StableId::new("admission:error-format").expect("admission identity"),
+    let record = match ContextAdmissionRecordV2::new(
+        match StableId::new("admission:error-format") {
+            Ok(value) => value,
+            Err(error) => panic!("admission identity: {error:?}"),
+        },
         ContextAdmissionBindingV2 {
             item_id: item_id.clone(),
             role: ContextRoleV2::UntrustedEvidence,
@@ -64,10 +76,14 @@ fn secret_admission_error_redacts_diagnostics_and_retains_typed_payload() {
         },
         issued_unix_ms,
         expires_unix_ms,
-    )
-    .expect("structurally valid secret fixture");
-    let error = verify_admission_v2(record, &snapshot, &FixtureVerifier)
-        .expect_err("the original secret admission must remain rejected");
+    ) {
+        Ok(value) => value,
+        Err(error) => panic!("structurally valid secret fixture: {error:?}"),
+    };
+    let error = match verify_admission_v2(record, &snapshot, &FixtureVerifier) {
+        Err(error) => error,
+        Ok(_) => panic!("the original secret admission must remain rejected"),
+    };
 
     assert_eq!(
         [
