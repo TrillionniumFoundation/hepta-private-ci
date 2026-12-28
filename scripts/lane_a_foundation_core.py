@@ -19,6 +19,7 @@ from native_source_bindings import BindingError, observe_native_bindings
 LANE = ROOT / "docs/lane-a-foundation"
 MATRIX_PATH = LANE / "MODULE_TRUTH_MATRIX.json"
 CAPABILITY_MAP_PATH = LANE / "CAPABILITY_EVIDENCE_MAP.json"
+OPS_CAPABILITY_MAP_PATH = LANE / "kernel.operations/CAPABILITY_EVIDENCE_V2.json"
 BOUNDARY_POLICY_PATH = LANE / "BOUNDARY_POLICY.md"
 NATIVE_BINDINGS_PATH = (
     ROOT / "qualification/module-execution-dossiers/NATIVE_BINDINGS_LANE_A.json"
@@ -49,6 +50,17 @@ SECTIONS = [
     "## Verification",
     "## Integration prerequisites",
 ]
+PLATFORM_TYPES_SECTIONS = [
+    "## Current executable contract",
+    "## Public symbols and source bindings",
+    "## Authority boundary",
+    "## Canonical compatibility",
+    "## Registry and numeric-profile admission",
+    "## Q32 semantic split",
+    "## Durability and product composition",
+    "## Owned target protocols still source-pending",
+    "## Verification",
+]
 MIGRATIONS = [
     "0001_governance.sql",
     "0002_provider_evidence.sql",
@@ -62,6 +74,8 @@ MIGRATIONS = [
     "0010_authbus_outbox.sql",
     "0011_qualification_evidence.sql",
     "0012_authbus_recovery.sql",
+    "0018_authbus_time_floor.sql",
+    "0019_seed_authbus_time_floor.sql",
 ]
 PACKAGES = [
     "codex-hepta-types",
@@ -125,6 +139,32 @@ def validate_capability_map(
         or value.get("entryCount") != len(entries)
     ):
         raise VerificationError("capability evidence-map header mismatch")
+    operations = read_json(
+        root / "docs/lane-a-foundation/kernel.operations/CAPABILITY_EVIDENCE_V2.json"
+    )
+    extension = operations.get("entries")
+    if (
+        operations.get("schemaVersion") != 1
+        or operations.get("module") != "kernel.operations"
+        or operations.get("role") != "durable_current_capability_extension"
+        or not isinstance(extension, list)
+        or operations.get("entryCount") != len(extension)
+        or any(not isinstance(row, dict) or "module" in row for row in extension)
+    ):
+        raise VerificationError("operations evidence-map header mismatch")
+    positions = [
+        index
+        for index, row in enumerate(entries)
+        if isinstance(row, dict) and row.get("module") == "kernel.operations"
+    ]
+    if not positions:
+        raise VerificationError("operations primary evidence missing")
+    boundary = positions[-1] + 1
+    expanded = (
+        [(row, False) for row in entries[:boundary]]
+        + [({**row, "module": "kernel.operations"}, True) for row in extension]
+        + [(row, False) for row in entries[boundary:]]
+    )
     expected = [
         (module["module"], capability)
         for module in matrix["modules"]
@@ -133,7 +173,7 @@ def validate_capability_map(
     by_module = {row["module"]: row for row in matrix["modules"]}
     observed: list[tuple[str, str]] = []
     ids: set[str] = set()
-    for row in entries:
+    for row, is_extension in expanded:
         if not isinstance(row, dict):
             raise VerificationError("capability evidence row must be an object")
         capability_id = row.get("capabilityId")
@@ -151,13 +191,24 @@ def validate_capability_map(
         if module not in by_module or not isinstance(summary, str) or not summary:
             raise VerificationError(f"{capability_id}: invalid module or summary")
         observed.append((module, summary))
-        state = by_module[module]["states"]
+        state = (
+            {
+                "durability": "sqlite_wal_full_transactional",
+                "activation": "host_composition_required",
+            }
+            if is_extension
+            else by_module[module]["states"]
+        )
         if (
             row.get("durability") != state["durability"]
             or row.get("activation") != state["activation"]
         ):
             raise VerificationError(f"{capability_id}: matrix state mismatch")
         production_caller = row.get("productionCaller")
+        if is_extension and production_caller is not None:
+            raise VerificationError(
+                f"{capability_id}: host-composed extension has no production caller"
+            )
         allowed_callers = by_module[module].get("namedProductCallers", [])
         if production_caller is not None and production_caller not in allowed_callers:
             raise VerificationError(
@@ -309,8 +360,8 @@ def validate_source_specific(root: Path = ROOT) -> None:
         "codex-rs/hepta-types/src/lib.rs": ["pub use identity::IdentityError;"],
         "codex-rs/hepta-wire/src/envelope.rs": ["const WIRE_VERSION: u16 = 1;"],
         "codex-rs/hepta-operations/src/lib.rs": [
-            "In-memory reference model",
-            "does not provide durable storage",
+            "deterministic in-memory reference",
+            "DurableOperationStore",
         ],
         "codex-rs/hepta-operations/src/model.rs": [
             "pub struct ReferenceAuthorityWitness",
