@@ -435,3 +435,41 @@ pub use memory_citation_gate::MemorySnapshotCensusV1;
 pub use memory_citation_gate::VerifiedMemoryCitationGateV1;
 pub use memory_citation_gate::memory_citation_census_payload_v1;
 pub use memory_citation_gate::verify_memory_citation_census_v1;
+
+mod direct_pair_codec;
+mod direct_pair_types;
+mod direct_pair_verify;
+
+pub use direct_pair_codec::direct_pair_observer_signing_payload_v1;
+pub use direct_pair_codec::direct_pair_original_bytes_v1;
+pub use direct_pair_codec::direct_pair_plan_signing_payload_v1;
+pub use direct_pair_codec::freeze_direct_pair_plan_v1;
+pub use direct_pair_types::DIRECT_PAIR_MAX_COST_AXES_V1;
+pub use direct_pair_types::DIRECT_PAIR_MAX_ORIGINAL_BYTES_V1;
+pub use direct_pair_types::DIRECT_PAIR_MAX_SOURCES_V1;
+pub use direct_pair_types::DIRECT_PAIR_MAX_TASKS_V1;
+pub use direct_pair_types::DirectPairArmV1;
+pub use direct_pair_types::DirectPairAttestationsV1;
+pub use direct_pair_types::DirectPairComponentCountsV1;
+pub use direct_pair_types::DirectPairCostAxisV1;
+pub use direct_pair_types::DirectPairErrorV1;
+pub use direct_pair_types::DirectPairFailureRuleV1;
+pub use direct_pair_types::DirectPairMeasuredCostV1;
+pub use direct_pair_types::DirectPairOriginalV1;
+pub use direct_pair_types::DirectPairPhysicalCountsV1;
+pub use direct_pair_types::DirectPairPhysicalStateV1;
+pub use direct_pair_types::DirectPairPlanRequestV1;
+pub use direct_pair_types::DirectPairPlanV1;
+pub use direct_pair_types::DirectPairQualityV1;
+pub use direct_pair_types::DirectPairReadbackV1;
+pub use direct_pair_types::DirectPairRoleV1;
+pub use direct_pair_types::DirectPairTaskResultV1;
+pub use direct_pair_types::DirectPairTaskV1;
+pub use direct_pair_types::DirectPairUsabilityV1;
+pub use direct_pair_types::direct_pair_profile_digest_v1;
+pub use direct_pair_verify::verify_direct_pair_observations_v1;
+
+#[cfg(feature = "direct-pair-memory-host")]
+mod direct_pair_memory_host;
+#[cfg(feature = "direct-pair-memory-host")]
+pub use direct_pair_memory_host::{DirectPairComparedV1, DirectPairCurrentSourcesV1, DirectPairMemoryHostV1, DirectPairMemoryTaskSourceV1};

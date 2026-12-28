@@ -15,6 +15,8 @@ default = []
 # Explicit compatibility escape hatch for trusted in-process fixtures only.
 # Production and qualification consumers must use signed admission APIs.
 trusted-inprocess-eval = []
+# Actual owner-backed source reads for the separate direct-pair composition.
+direct-pair-memory-host = ["dep:codex-hepta-memory"]
 
 [[test]]
 name = "operator_claim"
@@ -27,7 +29,20 @@ workspace = true
 [dependencies]
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 codex-hepta-types = { path = "../hepta-types" }
+codex-hepta-memory = { path = "../hepta-memory", optional = true }
+
+[[example]]
+name = "test_direct_pair_bridge_v1"
+path = "examples/test_direct_pair_bridge_v1.rs"
+required-features = ["direct-pair-memory-host"]
 
 [dev-dependencies]
+base64 = { workspace = true }
+codex-hepta-contracts = { workspace = true }
+codex-hepta-paths = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
 ed25519-dalek = { workspace = true }
 pretty_assertions = { workspace = true }
