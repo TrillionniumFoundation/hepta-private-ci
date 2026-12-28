@@ -109,7 +109,7 @@ impl MemoryCellRidgeStateV1 {
             request,
             MEMORY_CELL_RIDGE_SOLVER_PROFILE_V1,
             None,
-            |state| state.solve(),
+            super::MemoryCellRidgeStateV1::solve,
         )
     }
 

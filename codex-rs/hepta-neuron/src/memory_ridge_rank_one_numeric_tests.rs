@@ -13,8 +13,12 @@ fn r01_add_prefixes_match_fresh_integer_models_and_predictions() {
         observe_exact(&mut fresh, observation.clone());
         let mutation = observe_cached(&mut cached, observation).unwrap();
         assert_eq!(
-            (mutation.mutation, mutation.factor_updated, mutation.diagonal_steps,
-                mutation.off_diagonal_steps),
+            (
+                mutation.mutation,
+                mutation.factor_updated,
+                mutation.diagonal_steps,
+                mutation.off_diagonal_steps
+            ),
             (MemoryCellRidgeMutationV1::Applied, true, 2, 1)
         );
         exact_unchanged(cached.state(), &fresh);
@@ -27,12 +31,15 @@ fn r01_add_prefixes_match_fresh_integer_models_and_predictions() {
             "factor_identity":cached.factor_identity().unwrap().to_string()
         }));
     }
-    emit("R01", serde_json::json!({
-        "prefixes":prefixes,
-        "initialization_factor_bytes":cached.initialization().factor_bytes,
-        "initialization_factor_wall_ns":cached.initialization().factor_wall_nanos.to_string(),
-        "initialization_total_wall_ns":cached.initialization().total_wall_nanos.to_string()
-    }));
+    emit(
+        "R01",
+        serde_json::json!({
+            "prefixes":prefixes,
+            "initialization_factor_bytes":cached.initialization().factor_bytes,
+            "initialization_factor_wall_ns":cached.initialization().factor_wall_nanos.to_string(),
+            "initialization_total_wall_ns":cached.initialization().total_wall_nanos.to_string()
+        }),
+    );
 }
 
 #[test]
@@ -41,8 +48,18 @@ fn r05_original_integer_quality_and_movement_guards_are_not_bypassed() {
     let _rank_trace = RankTraceScope::begin("R05");
     let (anchor, mut fresh, mut cached) = standard_pair();
     for observation in [
-        row(/*identity*/ 1, &[Q as i16], &[4 * Q], /*weight*/ 1),
-        row(/*identity*/ 2, &[Q as i16], &[8 * Q], /*weight*/ 1),
+        row(
+            /*identity*/ 1,
+            &[Q as i16],
+            &[4 * Q],
+            /*weight*/ 1,
+        ),
+        row(
+            /*identity*/ 2,
+            &[Q as i16],
+            &[8 * Q],
+            /*weight*/ 1,
+        ),
     ] {
         observe_exact(&mut fresh, observation.clone());
         observe_cached(&mut cached, observation).unwrap();
@@ -57,7 +74,9 @@ fn r05_original_integer_quality_and_movement_guards_are_not_bypassed() {
                     input_q12: vec![Q as i16],
                     goal: MemoryCellEditGoalV1::PreserveLogits,
                 };
-                MemoryCellRidgeProposalErrorV1::Integer(MemoryCellWeightEditErrorV1::IntegerResidual)
+                MemoryCellRidgeProposalErrorV1::Integer(
+                    MemoryCellWeightEditErrorV1::IntegerResidual,
+                )
             }
             "full-head-drift" => {
                 hard.hard_guards.maximum_raw_logit_delta_q24 = 0;
@@ -90,7 +109,8 @@ fn r05_original_integer_quality_and_movement_guards_are_not_bypassed() {
         let mut fresh = MemoryCellRidgeStateV1::new(&zero, configuration.clone()).unwrap();
         let mut cached = MemoryCellRidgeRankOneStateV1::from_state(
             MemoryCellRidgeStateV1::new(&zero, configuration).unwrap(),
-        ).unwrap();
+        )
+        .unwrap();
         let observation = row(/*identity*/ 1, &[0], &[target], /*weight*/ 1);
         observe_exact(&mut fresh, observation.clone());
         observe_cached(&mut cached, observation).unwrap();
@@ -114,7 +134,10 @@ fn r05_original_integer_quality_and_movement_guards_are_not_bypassed() {
         cases.push(serde_json::json!({"fixture":label,"target_q24":target,
             "fresh_and_cached":format!("{expected:?}")}));
     }
-    emit("R05", serde_json::json!({"refusals":cases,"serving_adoption":false}));
+    emit(
+        "R05",
+        serde_json::json!({"refusals":cases,"serving_adoption":false}),
+    );
 }
 
 #[test]
@@ -122,15 +145,32 @@ fn r06_private_factor_faults_refuse_and_never_publish_partial_mutations() {
     let _trace = TraceScope::begin("R06");
     let _rank_trace = RankTraceScope::begin("R06");
     let (anchor, _, mut good) = standard_pair();
-    observe_cached(&mut good, row(/*identity*/ 1, &[Q as i16], &[6 * Q], /*weight*/ 1)).unwrap();
+    observe_cached(
+        &mut good,
+        row(
+            /*identity*/ 1,
+            &[Q as i16],
+            &[6 * Q],
+            /*weight*/ 1,
+        ),
+    )
+    .unwrap();
     let mut refusals = Vec::new();
-    for label in ["shape", "nan", "zero-pivot", "upper-triangle", "epoch", "revision"] {
+    for label in [
+        "shape",
+        "nan",
+        "zero-pivot",
+        "upper-triangle",
+        "epoch",
+        "revision",
+    ] {
         let mut broken = good.clone();
         let expected = match label {
             "shape" => {
                 broken.lower.pop();
                 MemoryCellRidgeRankOneErrorV1::Solver(MemoryCellRidgeSolveErrorV1::Statistics(
-                    MemoryCellRidgeErrorV1::InvalidStatistics))
+                    MemoryCellRidgeErrorV1::InvalidStatistics,
+                ))
             }
             "nan" => {
                 broken.lower[0] = f64::NAN;
@@ -143,7 +183,8 @@ fn r06_private_factor_faults_refuse_and_never_publish_partial_mutations() {
             "upper-triangle" => {
                 broken.lower[1] = 1.0;
                 MemoryCellRidgeRankOneErrorV1::Solver(MemoryCellRidgeSolveErrorV1::Statistics(
-                    MemoryCellRidgeErrorV1::InvalidStatistics))
+                    MemoryCellRidgeErrorV1::InvalidStatistics,
+                ))
             }
             "epoch" => {
                 broken.epoch_binding = digest(b"fault-epoch");
@@ -157,7 +198,15 @@ fn r06_private_factor_faults_refuse_and_never_publish_partial_mutations() {
         };
         let before = broken.clone();
         assert_eq!(
-            observe_cached(&mut broken, row(/*identity*/ 2, &[Q as i16], &[6 * Q], /*weight*/ 1)),
+            observe_cached(
+                &mut broken,
+                row(
+                    /*identity*/ 2,
+                    &[Q as i16],
+                    &[6 * Q],
+                    /*weight*/ 1
+                )
+            ),
             Err(expected.clone())
         );
         unchanged(&broken, &before);
@@ -170,52 +219,96 @@ fn r06_private_factor_faults_refuse_and_never_publish_partial_mutations() {
     let actual = broken.propose(&anchor, &request(&broken.state, &anchor));
     assert!(matches!(
         actual,
-        Err(MemoryCellRidgeRankOneErrorV1::Proposal(MemoryCellRidgeProposalErrorV1::Solver(
-            MemoryCellRidgeSolveErrorV1::DiagnosticResidual { .. })))
+        Err(MemoryCellRidgeRankOneErrorV1::Proposal(
+            MemoryCellRidgeProposalErrorV1::Solver(
+                MemoryCellRidgeSolveErrorV1::DiagnosticResidual { .. }
+            )
+        ))
     ));
     unchanged(&broken, &before);
-    refusals.push(serde_json::json!({"fault":"finite-wrong-factor","actual":format!("{actual:?}")}));
+    refusals
+        .push(serde_json::json!({"fault":"finite-wrong-factor","actual":format!("{actual:?}")}));
 
     let mut broken = good.clone();
     broken.lower[0] = f64::MIN_POSITIVE;
     let before = broken.clone();
     let actual = observe_cached(
-        &mut broken, row(/*identity*/ 2, &[Q as i16], &[6 * Q], /*weight*/ 1),
+        &mut broken,
+        row(
+            /*identity*/ 2,
+            &[Q as i16],
+            &[6 * Q],
+            /*weight*/ 1,
+        ),
     );
-    assert_eq!(actual, Err(MemoryCellRidgeRankOneErrorV1::Solver(
-        MemoryCellRidgeSolveErrorV1::NonFinite)));
+    assert_eq!(
+        actual,
+        Err(MemoryCellRidgeRankOneErrorV1::Solver(
+            MemoryCellRidgeSolveErrorV1::NonFinite
+        ))
+    );
     unchanged(&broken, &before);
-    refusals.push(serde_json::json!({"fault":"finite-input-overflow-during-update",
-        "actual":format!("{actual:?}")}));
+    refusals.push(
+        serde_json::json!({"fault":"finite-input-overflow-during-update",
+        "actual":format!("{actual:?}")}),
+    );
 
     let mut broken = good.clone();
     broken.lower = vec![8192.0, 0.0, 0.0, 1.0];
     let before = broken.clone();
-    let actual = broken.remove(broken.state.epoch_binding, broken.state.revision, digest(&[1]));
-    assert_eq!(actual, Err(MemoryCellRidgeRankOneErrorV1::Solver(
-        MemoryCellRidgeSolveErrorV1::NonPositivePivot)));
+    let actual = broken.remove(
+        broken.state.epoch_binding,
+        broken.state.revision,
+        digest(&[1]),
+    );
+    assert_eq!(
+        actual,
+        Err(MemoryCellRidgeRankOneErrorV1::Solver(
+            MemoryCellRidgeSolveErrorV1::NonPositivePivot
+        ))
+    );
     unchanged(&broken, &before);
-    refusals.push(serde_json::json!({"fault":"later-downdate-pivot-after-private-partial-work",
-        "actual":format!("{actual:?}")}));
+    refusals.push(
+        serde_json::json!({"fault":"later-downdate-pivot-after-private-partial-work",
+        "actual":format!("{actual:?}")}),
+    );
 
     let mut broken = good.clone();
     broken.state.statistics.c = i128::MAX;
     let before = broken.clone();
     let actual = observe_cached(
-        &mut broken, row(/*identity*/ 2, &[Q as i16], &[6 * Q], /*weight*/ 1),
+        &mut broken,
+        row(
+            /*identity*/ 2,
+            &[Q as i16],
+            &[6 * Q],
+            /*weight*/ 1,
+        ),
     );
-    assert_eq!(actual, Err(MemoryCellRidgeRankOneErrorV1::State(
-        MemoryCellRidgeErrorV1::ArithmeticOverflow)));
+    assert_eq!(
+        actual,
+        Err(MemoryCellRidgeRankOneErrorV1::State(
+            MemoryCellRidgeErrorV1::ArithmeticOverflow
+        ))
+    );
     unchanged(&broken, &before);
-    refusals.push(serde_json::json!({"fault":"exact-statistics-overflow","actual":format!("{actual:?}")}));
-    emit("R06", serde_json::json!({"private_faults":refusals,
-        "private_injections_are_not_public_ingress":true,"automatic_fallback":false}));
+    refusals.push(
+        serde_json::json!({"fault":"exact-statistics-overflow","actual":format!("{actual:?}")}),
+    );
+    emit(
+        "R06",
+        serde_json::json!({"private_faults":refusals,
+        "private_injections_are_not_public_ingress":true,"automatic_fallback":false}),
+    );
 }
 
 fn numerical_refusal(error: &MemoryCellRidgeSolveErrorV1) -> bool {
-    matches!(error, MemoryCellRidgeSolveErrorV1::NonFinite
-        | MemoryCellRidgeSolveErrorV1::NonPositivePivot
-        | MemoryCellRidgeSolveErrorV1::DiagnosticResidual { .. })
+    matches!(
+        error,
+        MemoryCellRidgeSolveErrorV1::NonFinite
+            | MemoryCellRidgeSolveErrorV1::NonPositivePivot
+            | MemoryCellRidgeSolveErrorV1::DiagnosticResidual { .. }
+    )
 }
 
 fn raw_diagnostic(result: Result<SolvedHead, MemoryCellRidgeSolveErrorV1>) -> serde_json::Value {
@@ -229,7 +322,10 @@ fn raw_diagnostic(result: Result<SolvedHead, MemoryCellRidgeSolveErrorV1>) -> se
             "diagnostic_wall_ns":solved.report.diagnostic_wall_nanos.to_string()
         }),
         Err(error) => {
-            assert!(numerical_refusal(&error), "unregistered raw diagnostic failure: {error:?}");
+            assert!(
+                numerical_refusal(&error),
+                "unregistered raw diagnostic failure: {error:?}"
+            );
             serde_json::json!({"kind":"refused","actual":format!("{error:?}")})
         }
     }
@@ -249,9 +345,14 @@ fn proposal_diagnostic(
             if fixture == "half-word" {
                 assert_eq!(words[0], 0);
                 assert!([0, 1].contains(&words[1]));
-                assert_eq!(receipt(&proposal).candidate_objective.total, i128::from(4 * Q * Q));
+                assert_eq!(
+                    receipt(&proposal).candidate_objective.total,
+                    i128::from(4 * Q * Q)
+                );
             }
-            let read = candidate.predict_q12(&vec![0; candidate.input_dimension]).unwrap();
+            let read = candidate
+                .predict_q12(&vec![0; candidate.input_dimension])
+                .unwrap();
             serde_json::json!({"kind":"accepted","proposal":proposal_record(&proposal),
                 "head_words":words,"zero_input_logits_q24":read.logits_q24,
                 "artifact_hex":bytes.iter().map(|b|format!("{b:02x}")).collect::<String>()})
@@ -261,11 +362,13 @@ fn proposal_diagnostic(
                 MemoryCellRidgeProposalErrorV1::Solver(error) => numerical_refusal(error),
                 MemoryCellRidgeProposalErrorV1::FloatTrustRegion
                 | MemoryCellRidgeProposalErrorV1::ObjectiveNotImproved => true,
-                MemoryCellRidgeProposalErrorV1::Integer(error) => matches!(error,
+                MemoryCellRidgeProposalErrorV1::Integer(error) => matches!(
+                    error,
                     MemoryCellWeightEditErrorV1::IntegerResidual
-                    | MemoryCellWeightEditErrorV1::QuantizedTrustRegion
-                    | MemoryCellWeightEditErrorV1::DriftBudget
-                    | MemoryCellWeightEditErrorV1::QuantizationRange),
+                        | MemoryCellWeightEditErrorV1::QuantizedTrustRegion
+                        | MemoryCellWeightEditErrorV1::DriftBudget
+                        | MemoryCellWeightEditErrorV1::QuantizationRange
+                ),
                 MemoryCellRidgeProposalErrorV1::State(_)
                 | MemoryCellRidgeProposalErrorV1::InvalidRequest
                 | MemoryCellRidgeProposalErrorV1::ActiveBinding
@@ -284,21 +387,47 @@ fn r07_half_word_and_low_lambda_retain_all_registered_diagnostics() {
     let mut fixtures = Vec::new();
     for fixture in ["half-word", "low-lambda"] {
         let (anchor, mut configuration, rows) = if fixture == "half-word" {
-            (artifact((1, 1, 1), &[0, 0], &[0, 0]), epoch(),
-                vec![row(/*identity*/ 1, &[0], &[2 * Q], /*weight*/ 1)])
+            (
+                artifact((1, 1, 1), &[0, 0], &[0, 0]),
+                epoch(),
+                vec![row(/*identity*/ 1, &[0], &[2 * Q], /*weight*/ 1)],
+            )
         } else {
-            (artifact((2, 2, 1), &[Q as i16, 0, 0, Q as i16, 0, 0], &[0, 0, 0]),
-                epoch(), vec![
-                    row(/*identity*/ 1, &[Q as i16, Q as i16], &[8 * Q], /*weight*/ 65535),
-                    row(/*identity*/ 2, &[Q as i16, Q as i16], &[10 * Q], /*weight*/ 65535),
-                    row(/*identity*/ 3, &[-(Q as i16), -(Q as i16)], &[-8 * Q], /*weight*/ 65535),
-                ])
+            (
+                artifact((2, 2, 1), &[Q as i16, 0, 0, Q as i16, 0, 0], &[0, 0, 0]),
+                epoch(),
+                vec![
+                    row(
+                        /*identity*/ 1,
+                        &[Q as i16, Q as i16],
+                        &[8 * Q],
+                        /*weight*/ 65535,
+                    ),
+                    row(
+                        /*identity*/ 2,
+                        &[Q as i16, Q as i16],
+                        &[10 * Q],
+                        /*weight*/ 65535,
+                    ),
+                    row(
+                        /*identity*/ 3,
+                        &[-(Q as i16), -(Q as i16)],
+                        &[-8 * Q],
+                        /*weight*/ 65535,
+                    ),
+                ],
+            )
         };
-        configuration.lambda_raw = if fixture == "half-word" { (3 * Q * Q) as u64 } else { 1 };
+        configuration.lambda_raw = if fixture == "half-word" {
+            (3 * Q * Q) as u64
+        } else {
+            1
+        };
         let mut fresh = MemoryCellRidgeStateV1::new(&anchor, configuration.clone()).unwrap();
         let mut cached = MemoryCellRidgeRankOneStateV1::from_state(
             MemoryCellRidgeStateV1::new(&anchor, configuration).unwrap(),
-        ).unwrap();
+        )
+        .unwrap();
         let mut available = true;
         let mut updates = Vec::new();
         for observation in rows {
@@ -308,11 +437,16 @@ fn r07_half_word_and_low_lambda_retain_all_registered_diagnostics() {
                 match observe_cached(&mut cached, observation) {
                     Ok(mutation) => updates.push(mutation_record(&mutation)),
                     Err(error) => {
-                        assert!(matches!(&error, MemoryCellRidgeRankOneErrorV1::Solver(e)
-                            if numerical_refusal(e)), "unregistered rank failure: {error:?}");
+                        assert!(
+                            matches!(&error, MemoryCellRidgeRankOneErrorV1::Solver(e)
+                            if numerical_refusal(e)),
+                            "unregistered rank failure: {error:?}"
+                        );
                         unchanged(&cached, &before);
                         available = false;
-                        updates.push(serde_json::json!({"kind":"refused","actual":format!("{error:?}")}));
+                        updates.push(
+                            serde_json::json!({"kind":"refused","actual":format!("{error:?}")}),
+                        );
                     }
                 }
             } else {
@@ -349,5 +483,8 @@ fn r07_half_word_and_low_lambda_retain_all_registered_diagnostics() {
             "fresh":{"raw":fresh_raw,"proposal":fresh_proposal},"cached":cached_result,
             "agreement_not_required_near_ties":true,"fallback":false}));
     }
-    emit("R07", serde_json::json!({"fixtures":fixtures,"is_speed_benchmark":false}));
+    emit(
+        "R07",
+        serde_json::json!({"fixtures":fixtures,"is_speed_benchmark":false}),
+    );
 }

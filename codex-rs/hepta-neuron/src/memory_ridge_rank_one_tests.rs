@@ -80,8 +80,18 @@ fn row(identity: u8, input: &[i16], targets: &[i64], weight: u16) -> MemoryCellR
 
 fn sequence() -> Vec<MemoryCellRidgeObservationV1> {
     vec![
-        row(/*identity*/ 1, &[Q as i16], &[6 * Q], /*weight*/ 1),
-        row(/*identity*/ 2, &[-(Q as i16)], &[6 * Q], /*weight*/ 1),
+        row(
+            /*identity*/ 1,
+            &[Q as i16],
+            &[6 * Q],
+            /*weight*/ 1,
+        ),
+        row(
+            /*identity*/ 2,
+            &[-(Q as i16)],
+            &[6 * Q],
+            /*weight*/ 1,
+        ),
         row(/*identity*/ 3, &[0], &[8 * Q], /*weight*/ 1),
     ]
 }
@@ -156,7 +166,11 @@ fn unchanged(state: &MemoryCellRidgeRankOneStateV1, before: &MemoryCellRidgeRank
     assert_eq!(lower_bits(state), lower_bits(before));
     assert_eq!(
         (&state.epoch_binding, state.revision, &state.initialization),
-        (&before.epoch_binding, before.revision, &before.initialization)
+        (
+            &before.epoch_binding,
+            before.revision,
+            &before.initialization
+        )
     );
 }
 
@@ -221,19 +235,34 @@ fn compare_proposals(
     assert_eq!(&left.weights[second..], expected_head);
     let (a, b) = (receipt(cached), receipt(fresh));
     assert_eq!(
-        (&a.state, &a.anchor_objective, &a.active_objective, &a.candidate_objective,
-            &a.head_bound, &a.integer_constraints),
-        (&b.state, &b.anchor_objective, &b.active_objective, &b.candidate_objective,
-            &b.head_bound, &b.integer_constraints)
+        (
+            &a.state,
+            &a.anchor_objective,
+            &a.active_objective,
+            &a.candidate_objective,
+            &a.head_bound,
+            &a.integer_constraints
+        ),
+        (
+            &b.state,
+            &b.anchor_objective,
+            &b.active_objective,
+            &b.candidate_objective,
+            &b.head_bound,
+            &b.integer_constraints
+        )
     );
     assert_ne!(a.request_digest, b.request_digest);
     assert_eq!(a.solver.factor_wall_nanos, 0);
-    let predictions = inputs.iter().map(|input| {
-        let a = left.predict_q12(input).unwrap();
-        let b = right.predict_q12(input).unwrap();
-        assert_eq!(a.logits_q24, b.logits_q24);
-        serde_json::json!({"input_q12":input,"logits_q24":a.logits_q24})
-    }).collect::<Vec<_>>();
+    let predictions = inputs
+        .iter()
+        .map(|input| {
+            let a = left.predict_q12(input).unwrap();
+            let b = right.predict_q12(input).unwrap();
+            assert_eq!(a.logits_q24, b.logits_q24);
+            serde_json::json!({"input_q12":input,"logits_q24":a.logits_q24})
+        })
+        .collect::<Vec<_>>();
     serde_json::json!({
         "artifact_hex": cached_bytes.iter().map(|byte| format!("{byte:02x}")).collect::<String>(),
         "head_words": expected_head, "predictions_each_arm":predictions,
@@ -250,9 +279,9 @@ fn emit(control: &str, actual: serde_json::Value) {
     );
 }
 
-#[path = "memory_ridge_rank_one_numeric_tests.rs"]
-mod numeric;
-#[path = "memory_ridge_rank_one_lifecycle_tests.rs"]
-mod lifecycle;
 #[path = "memory_ridge_rank_one_bench_tests.rs"]
 mod bench;
+#[path = "memory_ridge_rank_one_lifecycle_tests.rs"]
+mod lifecycle;
+#[path = "memory_ridge_rank_one_numeric_tests.rs"]
+mod numeric;

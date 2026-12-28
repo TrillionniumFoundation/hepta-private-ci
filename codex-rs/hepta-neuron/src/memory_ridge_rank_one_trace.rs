@@ -97,11 +97,7 @@ impl Scope {
 }
 
 fn value(trace: Trace) -> serde_json::Value {
-    let names = [
-        "initialize",
-        "fresh_factor",
-        "rank_update",
-    ];
+    let names = ["initialize", "fresh_factor", "rank_update"];
     let counts = names
         .into_iter()
         .zip(trace.counters)
@@ -135,8 +131,16 @@ impl Drop for Scope {
 pub(super) fn snapshot_counts() -> Vec<(u64, u64, u64)> {
     CURRENT.with_borrow(|slot| {
         let trace = slot.as_ref().expect("active numerical trace");
-        trace.counters.iter().map(|counter| {
-            (counter.entered, counter.completed, counter.refused_or_unwound)
-        }).collect()
+        trace
+            .counters
+            .iter()
+            .map(|counter| {
+                (
+                    counter.entered,
+                    counter.completed,
+                    counter.refused_or_unwound,
+                )
+            })
+            .collect()
     })
 }

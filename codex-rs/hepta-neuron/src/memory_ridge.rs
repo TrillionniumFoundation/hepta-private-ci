@@ -31,13 +31,13 @@ pub use expansion::MemoryCellRidgeExpansionV1;
 mod lifecycle;
 #[path = "memory_ridge_proposal.rs"]
 mod proposal;
-#[path = "memory_ridge_solve.rs"]
-mod solve;
 #[path = "memory_ridge_rank_one.rs"]
 mod rank_one;
 #[cfg(test)]
 #[path = "memory_ridge_rank_one_trace.rs"]
 mod rank_one_trace;
+#[path = "memory_ridge_solve.rs"]
+mod solve;
 #[path = "memory_ridge_stats.rs"]
 mod stats;
 
@@ -46,14 +46,14 @@ pub use proposal::MemoryCellRidgeProposalErrorV1;
 pub use proposal::MemoryCellRidgeProposalReceiptV1;
 pub use proposal::MemoryCellRidgeProposalRequestV1;
 pub use proposal::MemoryCellRidgeProposalV1;
-pub use solve::MEMORY_CELL_RIDGE_SOLVER_PROFILE_V1;
-pub use solve::MemoryCellRidgeSolveErrorV1;
-pub use solve::MemoryCellRidgeSolveReportV1;
 pub use rank_one::MEMORY_CELL_RIDGE_RANK_ONE_PROFILE_V1;
 pub use rank_one::MemoryCellRidgeRankOneErrorV1;
 pub use rank_one::MemoryCellRidgeRankOneInitReceiptV1;
 pub use rank_one::MemoryCellRidgeRankOneMutationReceiptV1;
 pub use rank_one::MemoryCellRidgeRankOneStateV1;
+pub use solve::MEMORY_CELL_RIDGE_SOLVER_PROFILE_V1;
+pub use solve::MemoryCellRidgeSolveErrorV1;
+pub use solve::MemoryCellRidgeSolveReportV1;
 
 use stats::ExactStatistics;
 

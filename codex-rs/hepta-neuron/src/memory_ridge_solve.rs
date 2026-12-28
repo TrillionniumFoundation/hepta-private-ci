@@ -195,10 +195,7 @@ impl MemoryCellRidgeStateV1 {
     }
 }
 
-pub(super) fn validate_lower(
-    lower: &[f64],
-    p: usize,
-) -> Result<(), MemoryCellRidgeSolveErrorV1> {
+pub(super) fn validate_lower(lower: &[f64], p: usize) -> Result<(), MemoryCellRidgeSolveErrorV1> {
     use MemoryCellRidgeSolveErrorV1 as E;
     if !(2..=257).contains(&p) || lower.len() != p * p {
         return Err(E::Statistics(MemoryCellRidgeErrorV1::InvalidStatistics));
@@ -221,9 +218,8 @@ pub(super) fn fresh_factor(
     state: &MemoryCellRidgeStateV1,
 ) -> Result<Vec<f64>, MemoryCellRidgeSolveErrorV1> {
     #[cfg(test)]
-    let trace_call = super::rank_one_trace::Call::begin(
-        super::rank_one_trace::Operation::FreshFactor,
-    );
+    let trace_call =
+        super::rank_one_trace::Call::begin(super::rank_one_trace::Operation::FreshFactor);
     use MemoryCellRidgeSolveErrorV1 as E;
     let (p, k) = (state.statistics.width, state.statistics.outputs);
     if !(2..=257).contains(&p)

@@ -90,9 +90,8 @@ impl MemoryCellRidgeRankOneStateV1 {
         state: MemoryCellRidgeStateV1,
     ) -> Result<Self, MemoryCellRidgeRankOneErrorV1> {
         #[cfg(test)]
-        let trace_call = super::rank_one_trace::Call::begin(
-            super::rank_one_trace::Operation::Initialize,
-        );
+        let trace_call =
+            super::rank_one_trace::Call::begin(super::rank_one_trace::Operation::Initialize);
         let started = Instant::now();
         let factor_started = Instant::now();
         let lower = fresh_factor(&state).map_err(MemoryCellRidgeRankOneErrorV1::Solver)?;
@@ -166,7 +165,11 @@ impl MemoryCellRidgeRankOneStateV1 {
         expected_revision: u64,
         observation: MemoryCellRidgeObservationV1,
     ) -> Result<MemoryCellRidgeRankOneMutationReceiptV1, MemoryCellRidgeRankOneErrorV1> {
-        self.change(expected_epoch, expected_revision, Change::Observe(observation))
+        self.change(
+            expected_epoch,
+            expected_revision,
+            Change::Observe(observation),
+        )
     }
 
     pub fn remove(
@@ -186,13 +189,16 @@ impl MemoryCellRidgeRankOneStateV1 {
     ) -> Result<MemoryCellRidgeProposalV1, MemoryCellRidgeRankOneErrorV1> {
         let started = Instant::now();
         self.require_factor()?;
-        let mut proposal = self.state.propose_with_solver(
-            active,
-            request,
-            MEMORY_CELL_RIDGE_RANK_ONE_PROFILE_V1,
-            Some(self.checked_factor_identity()),
-            |state| state.solve_with_factor(Some(&self.lower)),
-        ).map_err(MemoryCellRidgeRankOneErrorV1::Proposal)?;
+        let mut proposal = self
+            .state
+            .propose_with_solver(
+                active,
+                request,
+                MEMORY_CELL_RIDGE_RANK_ONE_PROFILE_V1,
+                Some(self.checked_factor_identity()),
+                |state| state.solve_with_factor(Some(&self.lower)),
+            )
+            .map_err(MemoryCellRidgeRankOneErrorV1::Proposal)?;
         let receipt = match &mut proposal {
             MemoryCellRidgeProposalV1::NoUpdate(receipt)
             | MemoryCellRidgeProposalV1::Candidate { receipt, .. } => receipt,
@@ -221,8 +227,12 @@ impl MemoryCellRidgeRankOneStateV1 {
         let exact_started = Instant::now();
         let mutation = match change {
             Change::Observe(row) => next.state.observe(expected_epoch, expected_revision, row),
-            Change::Remove(identity) => next.state.remove(expected_epoch, expected_revision, identity),
-        }.map_err(E::State)?;
+            Change::Remove(identity) => {
+                next.state
+                    .remove(expected_epoch, expected_revision, identity)
+            }
+        }
+        .map_err(E::State)?;
         let exact_mutation_wall_nanos = exact_started.elapsed().as_nanos();
         let (mut diagonal_steps, mut off_diagonal_steps) = (0, 0);
         let mut factor_update_wall_nanos = 0;
@@ -239,7 +249,8 @@ impl MemoryCellRidgeRankOneStateV1 {
                     &row.hidden_q12,
                     row.observation.weight,
                     removal,
-                ).map_err(E::Solver)?;
+                )
+                .map_err(E::Solver)?;
                 factor_update_wall_nanos = factor_started.elapsed().as_nanos();
                 factor_updated = true;
             }
@@ -282,9 +293,8 @@ fn rank_update(
     removal: bool,
 ) -> Result<(usize, usize), MemoryCellRidgeSolveErrorV1> {
     #[cfg(test)]
-    let trace_call = super::rank_one_trace::Call::begin(
-        super::rank_one_trace::Operation::RankUpdate,
-    );
+    let trace_call =
+        super::rank_one_trace::Call::begin(super::rank_one_trace::Operation::RankUpdate);
     use MemoryCellRidgeSolveErrorV1 as E;
     let p = features.len();
     validate_lower(lower, p)?;
@@ -294,7 +304,8 @@ fn rank_update(
         return Ok((0, 0));
     }
     let root_weight = f64::from(weight).sqrt();
-    let mut vector = features.iter()
+    let mut vector = features
+        .iter()
         .map(|value| finite((*value as f64) * root_weight))
         .collect::<Result<Vec<_>, _>>()?;
     let (mut diagonal_steps, mut off_diagonal_steps) = (0, 0);

@@ -35,6 +35,7 @@ mod ridge_trace;
 
 pub use ridge::MEMORY_CELL_RIDGE_EXPANSION_PROFILE_V1;
 pub use ridge::MEMORY_CELL_RIDGE_PROFILE_V1;
+pub use ridge::MEMORY_CELL_RIDGE_RANK_ONE_PROFILE_V1;
 pub use ridge::MEMORY_CELL_RIDGE_SOLVER_PROFILE_V1;
 pub use ridge::MemoryCellRidgeEpochV1;
 pub use ridge::MemoryCellRidgeErrorV1;
@@ -49,15 +50,14 @@ pub use ridge::MemoryCellRidgeProposalErrorV1;
 pub use ridge::MemoryCellRidgeProposalReceiptV1;
 pub use ridge::MemoryCellRidgeProposalRequestV1;
 pub use ridge::MemoryCellRidgeProposalV1;
-pub use ridge::MemoryCellRidgeSnapshotV1;
-pub use ridge::MemoryCellRidgeSolveErrorV1;
-pub use ridge::MemoryCellRidgeSolveReportV1;
-pub use ridge::MemoryCellRidgeStateV1;
-pub use ridge::MEMORY_CELL_RIDGE_RANK_ONE_PROFILE_V1;
 pub use ridge::MemoryCellRidgeRankOneErrorV1;
 pub use ridge::MemoryCellRidgeRankOneInitReceiptV1;
 pub use ridge::MemoryCellRidgeRankOneMutationReceiptV1;
 pub use ridge::MemoryCellRidgeRankOneStateV1;
+pub use ridge::MemoryCellRidgeSnapshotV1;
+pub use ridge::MemoryCellRidgeSolveErrorV1;
+pub use ridge::MemoryCellRidgeSolveReportV1;
+pub use ridge::MemoryCellRidgeStateV1;
 
 pub use head_edit::CompiledMemoryCellEditV1;
 pub use head_edit::MEMORY_CELL_EDIT_PROFILE_V1;
