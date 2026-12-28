@@ -17,10 +17,8 @@ codex_rust_crate(
         "//conditions:default": [],
     }),
     # The Windows launcher executes several libtest batches within one target.
-    unit_test_timeout = select({
-        "@platforms//os:windows": "long",
-        "//conditions:default": "moderate",
-    }),
+    # Bazel test timeouts are nonconfigurable, so this target uses one limit.
+    unit_test_timeout = "long",
 )
 
 # Caller evidence inspected by the Hepta contracts tests.
