@@ -2,6 +2,8 @@
 //! Keys and grants below belong only to this isolated synthetic fixture. They
 //! establish no production deployment, external provider use or FinalUse grant.
 
+#![cfg(test)]
+
 use super::*;
 use codex_hepta_context_compiler::ContextCompilerV2Error;
 use codex_hepta_context_compiler::ContextModelProfileV2;
