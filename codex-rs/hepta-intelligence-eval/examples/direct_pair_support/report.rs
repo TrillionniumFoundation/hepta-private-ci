@@ -40,7 +40,7 @@ pub fn validate_request(loaded: &Loaded, request: &wire::Request) -> Result<()> 
     Ok(())
 }
 
-fn bridge_payload<'a>(source: &'a execution::Process, operation: &str, request: &[u8], command: &[String]) -> Result<Value> {
+fn bridge_payload(source: &execution::Process, operation: &str, request: &[u8], command: &[String]) -> Result<Value> {
     check(source.complete && source.receipt["exit_code"] == 0 && source.receipt["timed_out"] == false,
           "complete original bridge process required")?;
     let mut expected = command.to_vec();

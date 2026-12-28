@@ -2,7 +2,7 @@
 use codex_hepta_intelligence_eval::*;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_types::Digest32;
-use serde_json::{Value, json};
+use serde_json::json;
 
 use super::fixture::{self, Loaded, sid};
 use super::wire::{self, Result, bytes, canonical, check, digest, integer, rows, text};

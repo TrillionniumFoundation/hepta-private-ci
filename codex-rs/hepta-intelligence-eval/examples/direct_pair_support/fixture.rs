@@ -14,7 +14,7 @@ use codex_hepta_types::{Digest32, Generation, StableId};
 use ed25519_dalek::{Signer, SigningKey};
 use serde_json::{Value, json};
 
-use super::wire::{self, Result, canonical, check, digest, integer, rows, text};
+use super::wire::{self, Result, canonical, check, integer, rows, text};
 
 pub fn now() -> Result<u64> { Ok(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs()) }
 pub fn sid(value: &str) -> Result<StableId> { Ok(StableId::new(value)?) }
@@ -72,7 +72,7 @@ pub fn sign(config: &Value, trust: &ActivatedLearningTrustV1, role: LearningEvid
     let key = SigningKey::from_bytes(&[seed; 32]);
     let payload_digest = Digest32::of_bytes(payload);
     let mut value = SignedLearningEvidenceV1 {
-        evidence_id: sid(&format!("{name}:{}", payload_digest))?, principal_id: sid(name)?, role,
+        evidence_id: sid(&format!("{name}:{payload_digest}"))?, principal_id: sid(name)?, role,
         trust_digest: trust.verifier().trust_digest(),
         scope_digest: Digest32::of_bytes(b"test-only-direct-pair-scope-v1"),
         objective_digest: Digest32::of_bytes(b"test-only-direct-pair-objective-v1"),
