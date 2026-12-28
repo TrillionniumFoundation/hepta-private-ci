@@ -75,8 +75,13 @@ mod tests {
             },
             cost_macs: spec.cost_macs,
         });
-        next.choose(before.session_id, before.version, before.joint_digest(), &values)
-            .unwrap();
+        next.choose(
+            before.session_id,
+            before.version,
+            before.joint_digest(),
+            &values,
+        )
+        .unwrap();
         let pending = next.snapshot();
         let mut latents = pending.latent_digests;
         latents[modality as usize] = digest(&format!("fixture-{modality:?}-{}", pending.version));
@@ -95,12 +100,20 @@ mod tests {
         for depth in 0..=last_supported_depth {
             let state_id = joint_portfolio_state_id_v1(&owner, context).unwrap();
             let mut rows = Vec::new();
-            for spec in owner.action_specs().unwrap().into_iter().filter(|s| s.eligible) {
+            for spec in owner
+                .action_specs()
+                .unwrap()
+                .into_iter()
+                .filter(|s| s.eligible)
+            {
                 match spec.action {
                     Action::Emit => {
                         for reward in [depth as i64, depth as i64 + 2] {
-                            rows.push((joint_portfolio_emit_id_v1().unwrap(), terminal.clone(),
-                                reward * FixedQ32::ONE.raw() / 4));
+                            rows.push((
+                                joint_portfolio_emit_id_v1().unwrap(),
+                                terminal.clone(),
+                                reward * FixedQ32::ONE.raw() / 4,
+                            ));
                         }
                     }
                     Action::Refine(modality) => {
@@ -108,7 +121,14 @@ mod tests {
                         let next_id = joint_portfolio_state_id_v1(&next, context).unwrap();
                         // Supplied frozen continuation tests the composition
                         // contract; it is not an optimality or fitting result.
-                        values.insert(next_id.clone(), if modality == Modality::Audio { 0.75 } else { -0.5 });
+                        values.insert(
+                            next_id.clone(),
+                            if modality == Modality::Audio {
+                                0.75
+                            } else {
+                                -0.5
+                            },
+                        );
                         rows.push((joint_portfolio_refine_id_v1(modality).unwrap(), next_id, 0));
                     }
                 }
@@ -116,24 +136,40 @@ mod tests {
             for (action_id, next_state_id, reward) in rows {
                 let label = format!("sample-{}", samples.len());
                 samples.push(WorldModelSampleV1 {
-                    sample_id: id(&label), state_id: state_id.clone(), action_id, next_state_id,
-                    outcome: FixedQ32::from_raw(reward), evidence_digest: digest(&label),
+                    sample_id: id(&label),
+                    state_id: state_id.clone(),
+                    action_id,
+                    next_state_id,
+                    outcome: FixedQ32::from_raw(reward),
+                    evidence_digest: digest(&label),
                 });
             }
             if depth < last_supported_depth {
                 owner = refined(&owner, Modality::Audio);
             }
         }
-        let model = fit_joint_transition_model(id("episode-model"), digest("episode-dataset"), samples).unwrap();
-        let target = FrozenJointEntropicTargetV1::new(id("episode-target"), contract,
-            /*eta*/ 1.25, values.into_iter().collect()).unwrap();
+        let model =
+            fit_joint_transition_model(id("episode-model"), digest("episode-dataset"), samples)
+                .unwrap();
+        let target = FrozenJointEntropicTargetV1::new(
+            id("episode-target"),
+            contract,
+            /*eta*/ 1.25,
+            values.into_iter().collect(),
+        )
+        .unwrap();
         (model, target)
     }
 
     fn episode(last_supported_depth: usize) -> JointPortfolioEpisodeV1 {
         let (model, target) = fixture(last_supported_depth);
-        JointPortfolioEpisodeV1::new(config(), model, target,
-            digest("immutable-generator-and-conditioning")).unwrap()
+        JointPortfolioEpisodeV1::new(
+            config(),
+            model,
+            target,
+            digest("immutable-generator-and-conditioning"),
+        )
+        .unwrap()
     }
 
     #[test]
@@ -144,51 +180,135 @@ mod tests {
         for _ in 0..2 {
             let decision = episode.choose_joint_emit(&control(/*units*/ 18)).unwrap();
             assert_eq!(decision.selected.action, Action::Refine(Modality::Audio));
-            assert_eq!((decision.model_digest, decision.target_digest), (frozen.model_digest, frozen.target_digest));
+            assert_eq!(
+                (decision.model_digest, decision.target_digest),
+                (frozen.model_digest, frozen.target_digest)
+            );
             assert!(decision.after.remaining_macs >= 330_240);
             let pending = episode.snapshot();
-            assert_eq!(episode.choose_joint_emit(&control(/*units*/ 18)),
-                Err(JointEmissionError::Portfolio(JointPortfolioError::Owner(OwnerError::PendingExecution))));
+            assert_eq!(
+                episode.choose_joint_emit(&control(/*units*/ 18)),
+                Err(JointEmissionError::Portfolio(JointPortfolioError::Owner(
+                    OwnerError::PendingExecution
+                )))
+            );
             assert_eq!(episode.snapshot(), pending);
             reference = refined(&reference, Modality::Audio);
             let actual_latents = reference.snapshot().latent_digests;
             let mut wrong_latents = actual_latents;
             wrong_latents[0] = digest("unrelated-text-change");
-            assert_eq!(episode.confirm_refinement(pending.session_id, pending.version, Modality::Audio, wrong_latents),
-                Err(OwnerError::UnrelatedLatentChanged));
+            assert_eq!(
+                episode.confirm_refinement(
+                    pending.session_id,
+                    pending.version,
+                    Modality::Audio,
+                    wrong_latents
+                ),
+                Err(OwnerError::UnrelatedLatentChanged)
+            );
             assert_eq!(episode.snapshot(), pending);
-            episode.confirm_refinement(pending.session_id, pending.version, Modality::Audio, actual_latents).unwrap();
+            episode
+                .confirm_refinement(
+                    pending.session_id,
+                    pending.version,
+                    Modality::Audio,
+                    actual_latents,
+                )
+                .unwrap();
             assert_eq!(episode.snapshot(), reference.snapshot());
             assert_eq!(episode.frozen_identity(), frozen);
         }
         let decision = episode.choose_joint_emit(&control(/*units*/ 6)).unwrap();
         assert_eq!(decision.selected.action, Action::Emit);
         let pending = episode.snapshot();
-        assert_eq!((pending.remaining_macs, pending.phase, episode.output_digests()), (0, Phase::AwaitOutputs, None));
-        let outputs = ["decoded-text", "decoded-audio", "decoded-image", "decoded-video"].map(digest);
-        assert_eq!(episode.confirm_emission(pending.session_id, pending.version - 1, pending.joint_digest(), outputs),
-            Err(OwnerError::SnapshotMismatch));
+        assert_eq!(
+            (
+                pending.remaining_macs,
+                pending.phase,
+                episode.output_digests()
+            ),
+            (0, Phase::AwaitOutputs, None)
+        );
+        let outputs = [
+            "decoded-text",
+            "decoded-audio",
+            "decoded-image",
+            "decoded-video",
+        ]
+        .map(digest);
+        assert_eq!(
+            episode.confirm_emission(
+                pending.session_id,
+                pending.version - 1,
+                pending.joint_digest(),
+                outputs
+            ),
+            Err(OwnerError::SnapshotMismatch)
+        );
         assert_eq!(episode.snapshot(), pending);
-        assert_eq!(episode.confirm_emission(pending.session_id, pending.version, pending.joint_digest(), [Digest32::ZERO; 4]),
-            Err(OwnerError::InvalidOutputs));
+        assert_eq!(
+            episode.confirm_emission(
+                pending.session_id,
+                pending.version,
+                pending.joint_digest(),
+                [Digest32::ZERO; 4]
+            ),
+            Err(OwnerError::InvalidOutputs)
+        );
         assert_eq!(episode.snapshot(), pending);
-        episode.confirm_emission(pending.session_id, pending.version, pending.joint_digest(), outputs).unwrap();
-        assert_eq!((episode.snapshot().phase, episode.output_digests(), episode.frozen_identity()),
-            (Phase::Sealed, Some(outputs), frozen));
+        episode
+            .confirm_emission(
+                pending.session_id,
+                pending.version,
+                pending.joint_digest(),
+                outputs,
+            )
+            .unwrap();
+        assert_eq!(
+            (
+                episode.snapshot().phase,
+                episode.output_digests(),
+                episode.frozen_identity()
+            ),
+            (Phase::Sealed, Some(outputs), frozen)
+        );
     }
 
     #[test]
     fn estimation_failures_and_cancellation_do_not_advance_or_charge_the_episode() {
         let mut episode = episode(/*last_supported_depth*/ 2);
-        let before = (episode.snapshot(), episode.output_digests(), episode.frozen_identity());
-        assert_eq!(episode.choose_joint_emit(&control(/*units*/ 12)),
-            Err(JointEmissionError::Portfolio(JointPortfolioError::Estimation(
-                JointActionTableError::WorkControl(WorkControlError::OperationBudgetExceeded)))));
-        let (cancelled, cancellation) = WorkControlV1::new(/*max_duration_millis*/ 60_000, /*max_operations*/ 18).unwrap();
+        let before = (
+            episode.snapshot(),
+            episode.output_digests(),
+            episode.frozen_identity(),
+        );
+        assert_eq!(
+            episode.choose_joint_emit(&control(/*units*/ 12)),
+            Err(JointEmissionError::Portfolio(
+                JointPortfolioError::Estimation(JointActionTableError::WorkControl(
+                    WorkControlError::OperationBudgetExceeded
+                ))
+            ))
+        );
+        let (cancelled, cancellation) = WorkControlV1::new(
+            /*max_duration_millis*/ 60_000, /*max_operations*/ 18,
+        )
+        .unwrap();
         cancellation.cancel();
-        assert_eq!(episode.choose_joint_emit(&cancelled),
-            Err(JointEmissionError::Portfolio(JointPortfolioError::WorkControl(WorkControlError::Cancelled))));
-        assert_eq!((episode.snapshot(), episode.output_digests(), episode.frozen_identity()), before);
+        assert_eq!(
+            episode.choose_joint_emit(&cancelled),
+            Err(JointEmissionError::Portfolio(
+                JointPortfolioError::WorkControl(WorkControlError::Cancelled)
+            ))
+        );
+        assert_eq!(
+            (
+                episode.snapshot(),
+                episode.output_digests(),
+                episode.frozen_identity()
+            ),
+            before
+        );
     }
 
     #[test]
@@ -198,11 +318,30 @@ mod tests {
         episode.choose_joint_emit(&control(/*units*/ 18)).unwrap();
         let pending = episode.snapshot();
         let next = refined(&Session::new(config()).unwrap(), Modality::Audio);
-        episode.confirm_refinement(pending.session_id, pending.version, Modality::Audio, next.snapshot().latent_digests).unwrap();
+        episode
+            .confirm_refinement(
+                pending.session_id,
+                pending.version,
+                Modality::Audio,
+                next.snapshot().latent_digests,
+            )
+            .unwrap();
         let before = episode.snapshot();
-        assert_eq!(episode.choose_joint_emit(&control(/*units*/ 18)),
-            Err(JointEmissionError::Portfolio(JointPortfolioError::Estimation(
-                JointActionTableError::WorldModel(WorldModelError::UnsupportedStateAction)))));
-        assert_eq!((episode.snapshot(), episode.frozen_identity(), episode.output_digests()), (before, frozen, None));
+        assert_eq!(
+            episode.choose_joint_emit(&control(/*units*/ 18)),
+            Err(JointEmissionError::Portfolio(
+                JointPortfolioError::Estimation(JointActionTableError::WorldModel(
+                    WorldModelError::UnsupportedStateAction
+                ))
+            ))
+        );
+        assert_eq!(
+            (
+                episode.snapshot(),
+                episode.frozen_identity(),
+                episode.output_digests()
+            ),
+            (before, frozen, None)
+        );
     }
 }

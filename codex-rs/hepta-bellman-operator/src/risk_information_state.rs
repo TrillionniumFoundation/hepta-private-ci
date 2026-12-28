@@ -14,6 +14,13 @@ use codex_hepta_types::StableId;
 
 use crate::push_id;
 
+#[path = "risk_finite_horizon.rs"]
+mod risk_finite_horizon;
+pub use risk_finite_horizon::RiskFiniteHorizonDecisionV1;
+pub use risk_finite_horizon::RiskFiniteHorizonError;
+pub use risk_finite_horizon::RiskFiniteHorizonRequestV1;
+pub use risk_finite_horizon::plan_finite_risk_v1;
+
 /// Shared index spaces; the nonzero contract digest declares their meanings.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct RiskFilterShapeV1 {
@@ -158,7 +165,14 @@ impl FrozenRiskObservationModelV1 {
             }
         }
         atoms.sort_by_key(|atom| {
-            (atom.state, atom.action, atom.observation, atom.successor, atom.net_reward.to_bits(), atom.count)
+            (
+                atom.state,
+                atom.action,
+                atom.observation,
+                atom.successor,
+                atom.net_reward.to_bits(),
+                atom.count,
+            )
         });
         let mut bytes = b"hepta.risk-information-state.joint-count-law.f64.v1\0".to_vec();
         push_id(&mut bytes, &model_id);
@@ -228,19 +242,38 @@ impl FrozenRiskObservationModelV1 {
         }
         let mut physical = vec![Vec::new(); self.shape.states];
         let mut tilted = vec![Vec::new(); self.shape.states];
-        let observed = self.atoms.iter().filter(|atom| atom.action == action && atom.observation == observation)
+        let observed = self
+            .atoms
+            .iter()
+            .filter(|atom| atom.action == action && atom.observation == observation)
             .collect::<Vec<_>>();
-        if !observed.iter().any(|atom| previous.ordinary[atom.state] > 0.0) {
+        if !observed
+            .iter()
+            .any(|atom| previous.ordinary[atom.state] > 0.0)
+        {
             return Err(RiskFilterError::ImpossibleObservation);
         }
         // Center the reward before adding log probabilities. A huge common
         // reward must not round away the relative posterior information.
-        let reward_center = observed.iter().filter(|atom| previous.risk[atom.state] > 0.0)
-            .map(|atom| atom.net_reward).fold(f64::INFINITY, f64::min);
+        let reward_center = observed
+            .iter()
+            .filter(|atom| previous.risk[atom.state] > 0.0)
+            .map(|atom| atom.net_reward)
+            .fold(f64::INFINITY, f64::min);
         let absolute_scale = finite(self.eta * reward_center, "absolute risk exponent")?;
         if reward_center != 0.0 && absolute_scale == 0.0 {
             return Err(RiskFilterError::NumericalFailure("risk exponent underflow"));
         }
+        // A complete observation event has physical mass exactly one. With a
+        // common reward on the full positive risk support its tilted mass is
+        // exactly exp(-eta * reward). Prove these identities from all kernel
+        // atoms, rather than treating a small computed increment as zero.
+        let complete_physical_event = self.atoms.iter().filter(|atom| {
+            atom.action == action && previous.ordinary[atom.state] > 0.0
+        }).all(|atom| atom.observation == observation);
+        let complete_constant_reward = self.atoms.iter().filter(|atom| {
+            atom.action == action && previous.risk[atom.state] > 0.0
+        }).all(|atom| atom.observation == observation && atom.net_reward == reward_center);
         for atom in observed {
             let count_probability = f64::from(atom.count)
                 / self.totals[atom.state * self.shape.actions + action] as f64;
@@ -260,16 +293,30 @@ impl FrozenRiskObservationModelV1 {
                 )?);
             }
         }
-        let physical = physical.iter().map(|terms| log_sum_exp(terms)).collect::<Result<Vec<_>, _>>()?;
-        let tilted = tilted.iter().map(|terms| log_sum_exp(terms)).collect::<Result<Vec<_>, _>>()?;
+        let physical = physical
+            .iter()
+            .map(|terms| log_sum_exp(terms))
+            .collect::<Result<Vec<_>, _>>()?;
+        let tilted = tilted
+            .iter()
+            .map(|terms| log_sum_exp(terms))
+            .collect::<Result<Vec<_>, _>>()?;
         let (ordinary, log_observation) = normalize_log_masses(&physical)?;
         let (risk, relative_log_tilt) = normalize_log_masses(&tilted)?;
-        let log_tilt = add_log_mass(-absolute_scale, relative_log_tilt)?;
+        let log_observation = if complete_physical_event { 0.0 } else { log_observation };
+        let log_tilt = if complete_constant_reward {
+            -absolute_scale
+        } else {
+            add_log_mass(-absolute_scale, relative_log_tilt)?
+        };
         Ok(RiskInformationStateV1 {
             model_digest: self.digest,
             ordinary,
             risk,
-            log_history_probability: add_log_mass(previous.log_history_probability, log_observation)?,
+            log_history_probability: add_log_mass(
+                previous.log_history_probability,
+                log_observation,
+            )?,
             log_risk_mass: add_log_mass(previous.log_risk_mass, log_tilt)?,
         })
     }
@@ -295,7 +342,11 @@ fn log_sum_exp(terms: &[f64]) -> Result<f64, RiskFilterError> {
             return Err(RiskFilterError::PositiveMassUnderflow);
         }
         let next = sum + weight;
-        correction += if sum >= weight { (sum - next) + weight } else { (weight - next) + sum };
+        correction += if sum >= weight {
+            (sum - next) + weight
+        } else {
+            (weight - next) + sum
+        };
         sum = next;
     }
     finite(center + (sum + correction).ln(), "log-sum-exp")
@@ -306,15 +357,24 @@ fn normalize_log_masses(logs: &[f64]) -> Result<(Vec<f64>, f64), RiskFilterError
     if center == f64::NEG_INFINITY {
         return Err(RiskFilterError::ImpossibleObservation);
     }
-    let centered = logs.iter().map(|value| if *value == f64::NEG_INFINITY {
-        Ok(f64::NEG_INFINITY)
-    } else {
-        finite(*value - center, "normalized centered weight")
-    }).collect::<Result<Vec<_>, _>>()?;
+    let centered = logs
+        .iter()
+        .map(|value| {
+            if *value == f64::NEG_INFINITY {
+                Ok(f64::NEG_INFINITY)
+            } else {
+                finite(*value - center, "normalized centered weight")
+            }
+        })
+        .collect::<Result<Vec<_>, _>>()?;
     let relative_normalizer = log_sum_exp(&centered)?;
     let mut posterior = Vec::with_capacity(logs.len());
     for log_mass in &centered {
-        let mass = if *log_mass == f64::NEG_INFINITY { 0.0 } else { (*log_mass - relative_normalizer).exp() };
+        let mass = if *log_mass == f64::NEG_INFINITY {
+            0.0
+        } else {
+            (*log_mass - relative_normalizer).exp()
+        };
         if *log_mass != f64::NEG_INFINITY && mass == 0.0 {
             return Err(RiskFilterError::PositiveMassUnderflow);
         }
@@ -326,7 +386,9 @@ fn normalize_log_masses(logs: &[f64]) -> Result<(Vec<f64>, f64), RiskFilterError
 fn add_log_mass(left: f64, right: f64) -> Result<f64, RiskFilterError> {
     let sum = finite(left + right, "log mass addition")?;
     if (right != 0.0 && sum == left) || (left != 0.0 && sum == right) {
-        return Err(RiskFilterError::NumericalFailure("log mass increment rounded away"));
+        return Err(RiskFilterError::NumericalFailure(
+            "log mass increment rounded away",
+        ));
     }
     Ok(sum)
 }
