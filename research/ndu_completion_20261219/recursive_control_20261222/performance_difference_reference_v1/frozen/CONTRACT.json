@@ -1,0 +1,69 @@
+{
+  "schema": "finite-ndu-performance-execution-contract-v1",
+  "identity": "pd_fourcase_reference_v1",
+  "status": "source_only_pending_independent_root_review",
+  "actual": null,
+  "frozen_protocol_blob": "3d57c5806965d06f43803d7120a843250ab75374",
+  "caps": {
+    "cases": 4,
+    "horizon": 2,
+    "nodes_per_case": 8,
+    "total_nodes": 32,
+    "service_branches_per_case": 16,
+    "total_service_branches": 64,
+    "actions_per_case": 16,
+    "rational": 200000,
+    "integer_wrappers": 2000000,
+    "gcd_steps": 1000000,
+    "comparisons": 100000,
+    "structure": 200000,
+    "accepted_and_preflight_bits": 2048,
+    "cooperative_millis": 10000,
+    "output_utf8_bytes": 131072,
+    "member_utf8_exclusive": 524288
+  },
+  "source_freeze": {
+    "bytes": 1964,
+    "sha256": "fffdcb0851eac0f93edc0d7d1d2f19da9e42d00b30c628bf335b11839eb4b47c"
+  },
+  "entry": {
+    "file": "RUN_ONCE.js",
+    "preparation": "new Function(entry_source)()(four_source_map, input_utf8, truth_utf8)",
+    "only_scientific_call": "prepared.run()",
+    "instance_guard": "success and failure consume the instance",
+    "cross_runtime_rule": "Root consumes this immutable execution identity before dispatch; no retry by reconstructing the instance"
+  },
+  "results": {
+    "primary": "returned complete JSON when successful",
+    "failure": "catch original exception only to persist prepared.snapshot() and the original error/stack, then rethrow it unchanged",
+    "statuses": [
+      "GuaranteedImprovement",
+      "CertifiedNondecrease",
+      "NotCertified",
+      "InvalidComparison"
+    ],
+    "failed_entry": "FAILED with original first error and retained prefix; never interpreted as a negative mathematical result"
+  },
+  "measurement": {
+    "topology": "12 unique public nodes, 12 legal actions, 7 service branches; 27 instantiated nodes and 16 branches including the simulator",
+    "rational": "q/add/mul/neg attempts and successful rational returns; sub/div compose those constructors",
+    "integers": "all numerical BigInt basic operations including gcd/division/comparison products use bounded wrappers",
+    "bits": "actual accepted and conservative pre-operation upper bound both <=2048; size-observer formatting is separately bounded",
+    "structure": "explicit finite input/record/traversal/serialization charges; not physical CPU or utility fees",
+    "time": "cooperative 10000ms from arithmetic initialization; source loading outside this timing",
+    "output": "retained payload <=120000 UTF8 bytes plus bounded metadata/first error; complete JSON <=131072 bytes"
+  },
+  "forbidden": {
+    "H": true,
+    "Rust": true,
+    "models": true,
+    "training": true,
+    "network": true,
+    "old_entry_replay": true,
+    "ordinary_ref_write": true
+  },
+  "scope": "finite declared model, exact expected utility, no scientific claim about natural modalities, no production account integration",
+  "hand_truth_source": "3d57c580 HAND_TRUTH_ZH.md; unchanged original four cases",
+  "log_bound": "Only rational bound log(2)<=1, never evaluated by floating log and never replaced by E difference",
+  "data_dependency": "Independent TRUTH values are assertion targets only; C critic bound is separately frozen INPUT data"
+}

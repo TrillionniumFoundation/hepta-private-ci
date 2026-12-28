@@ -1,0 +1,54 @@
+{
+  "schema": "finite-ndu-performance-run-request-plan-v1",
+  "identity": "pd_fourcase_reference_v1",
+  "dispatchable": false,
+  "required_before_dispatch": "Root full source/truth/contract acceptance and persistent single-use identity consumption",
+  "engine": "one V8 functions.exec mathematical invocation, no H",
+  "source_freeze": {
+    "bytes": 1964,
+    "sha256": "fffdcb0851eac0f93edc0d7d1d2f19da9e42d00b30c628bf335b11839eb4b47c"
+  },
+  "contract": {
+    "bytes": 3219,
+    "sha256": "f3109605dd40420df585f4a867f2b0cccb1c42f14b1ab5de21b0c6bc12006c1e"
+  },
+  "source_keys": [
+    "RATIONAL.js",
+    "MODEL.js",
+    "VALUE_AND_SECANT.js",
+    "CONSERVATIVE_UPDATE.js"
+  ],
+  "entry": "RUN_ONCE.js",
+  "input": "INPUT.json",
+  "truth": "TRUTH.json",
+  "calls": {
+    "prepared_run": 1,
+    "old_entries": 0,
+    "H": 0,
+    "Rust": 0,
+    "models": 0,
+    "network": 0
+  },
+  "caps": {
+    "cases": 4,
+    "horizon": 2,
+    "nodes_per_case": 8,
+    "total_nodes": 32,
+    "service_branches_per_case": 16,
+    "total_service_branches": 64,
+    "actions_per_case": 16,
+    "rational": 200000,
+    "integer_wrappers": 2000000,
+    "gcd_steps": 1000000,
+    "comparisons": 100000,
+    "structure": 200000,
+    "accepted_and_preflight_bits": 2048,
+    "cooperative_millis": 10000,
+    "output_utf8_bytes": 131072,
+    "member_utf8_exclusive": 524288
+  },
+  "success_artifact": "complete returned JSON and counter snapshot",
+  "failure_artifact": "unmodified original exception plus deep-copied snapshot; no automatic next attempt",
+  "allowed_followup": "read-only comparison of saved fields; never fill new output from earlier actuals",
+  "actual": null
+}
