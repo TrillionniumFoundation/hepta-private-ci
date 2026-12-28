@@ -1,0 +1,40 @@
+{
+  "schema": "ndu.stopped-control.reference-source.v1",
+  "status": "frozen_source_unexecuted",
+  "source": {
+    "bytes": 7334,
+    "sha256": "79a223bd3ec6bd607dc8ab887c063763ac3f7395334c44e230e14500c4d56d5d",
+    "lines": 124
+  },
+  "parents": {
+    "root_proof": {
+      "bytes": 11110,
+      "sha256": "7b8f436e28ba67c3ea2ce88e8d186d3924bd9d5c939148767a4a87b65cad037e",
+      "ordinary_commit": "0971b1a534efc60265bac5762e07ace2e6ece97c"
+    },
+    "peer_design": {
+      "blob": "25137e2dda70aa1f57d7ab561f301f424a4183f1",
+      "member": "SYMBOLIC_REGRESSIONS.json"
+    }
+  },
+  "independent_truth": [
+    "deterministic exit time and constant terminal BSDE",
+    "deterministic terminal-face trace",
+    "continuous budget upper bound attained by constant half action, checked by all 81 grid paths",
+    "Brownian sign event probabilities 1/2; positive exponential Taylor series with geometric tail"
+  ],
+  "budget": {
+    "rational_operations": 20000,
+    "gcd_steps": 200000,
+    "integer_bits": 4096,
+    "control_paths": 81,
+    "exp_terms": 24,
+    "exp_calls": 3,
+    "model_calls": 0,
+    "h_calls": 0,
+    "random_draws": 0,
+    "source_imports": 0,
+    "output_bytes_expected_below": 65536
+  },
+  "actual": null
+}
