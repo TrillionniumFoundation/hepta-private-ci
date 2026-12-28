@@ -4,8 +4,8 @@
   "symbol": "codex_hia_prompt_local_shadow",
   "entry_profile": "borrowed-buffers-u32-v1",
   "borrowed_buffer_capacity": 1048576,
-  "source_bytes": 97399,
-  "source_sha256": "33fe26ad2ca36dd2216ee103dfaebfdeed12724aa9cea011bebf3e16f0be1721",
+  "source_bytes": 99362,
+  "source_sha256": "f997404040d779bcb477e639510d57a40d7bb8baa7ec24608f8bc348a6d99dda",
   "semantic_reference_revision": "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4",
   "semantic_reference_tree": "17bea794b8fe9e3c3551036877563f9312558910",
   "original_source_manifest": "hia/tests/fixtures/prompt_local_shadow/manifest.json",
@@ -56,9 +56,18 @@
     "trace_base": 384392,
     "trace_rows": 2032,
     "trace_row_bytes": 280,
-    "trace": "Every executed round records each candidate as already selected, over budget, blocked by an original constraint index, or evaluated. Evaluated rows bind the original gain and each ordered original pair index plus checked signed intermediate sum.",
-    "error": "Original domain errors retain full input echo and exact variant arguments; all result statistics, selected records and traces are zero.",
-    "tail": "Bytes beyond the exact returned reply extent remain untouched."
+    "trace": "Each completed round records every candidate as selected, over budget, blocked by an original constraint index, or evaluated. Evaluated rows bind the original gain and each ordered pair index plus checked signed intermediate sum. A marginal-overflow row uses tag 5 and binds the first failed addition in original candidate-ID peer order.",
+    "error": "Original domain errors 1..37 retain the complete input echo and exact variant arguments; all result statistics, selected records and traces are zero. Status 39 carries only an admitted execution prefix and the first failed arithmetic operation; no proposal is published. The typed boundary rejects status 38 because original validated token accounting cannot overflow.",
+    "tail": "Bytes beyond the exact returned reply extent remain untouched.",
+    "arithmetic_error": {
+      "status": 39,
+      "argument0": "1 = marginal checked-add failure; 2 = total-gain checked-add failure",
+      "argument1": "Original candidate index at the first failed operation",
+      "completed_selections": "Header count/accounting and the first count records describe only fully completed rounds.",
+      "round_count": "Completed count + 1, with all later trace rows zero.",
+      "marginal_failure": "The failing row has tag 5, word 8 is the failing peer ordinal, word 16 is the original gain, and ordered steps before that ordinal are successful checked additions. The failing step carries its original edge index and a zero result placeholder. All later candidate rows and unused step slots are zero.",
+      "total_gain_failure": "Record count is the returned pending winner and its checked marginal; all current-round rows prove its dominance. The original completed total plus this pending marginal must overflow i64. The pending record is never published as a selected object."
+    }
   },
   "returns": {
     "invalid": 4294967295,
@@ -67,7 +76,7 @@
     "precedence": "Exact input/work extents, 1MiB output cap, complete grammar/padding and prefix-body shape, then reply capacity. Invalid and short leave output and workspace unchanged."
   },
   "semantics": "HIA owns complete original ordered domain validation, exact pair completeness, hard Conflict/Requires decisions, full greedy rounds, gain/cost/canonical-ID choice and ordered checked i64 pair accumulation. No original resource limit, token budget, signed domain, original error order, proposal or authority semantics is reduced.",
-  "typed_reply_admission": "Before constructing the proposal, typed Rust requires complete source echo, exact framing and zero regions, original-domain consistency, unique selected indices, exact accounting, every returned candidate/constraint/pair witness and every intermediate checked addition. It checks dominance of the returned winner and absence of positive eligible witnesses when HIA stops; it never sorts candidates, selects an alternative or falls back to Rust.",
+  "typed_reply_admission": "Before constructing the proposal, typed Rust requires complete source echo, exact framing and zero regions, original-domain consistency, unique selected indices, exact accounting, every returned candidate/constraint/pair witness and every intermediate checked addition. It validates every constraint preceding the supplied domain-error location. Arithmetic-error admission validates all completed winners, the original scan and peer order, and the first genuinely overflowing checked addition; impossible token-accounting errors are rejected. Winner dominance and exhaustion checks never sort candidates, select an alternative, or fall back to Rust.",
   "production_scope": "The existing public non-test calculate_local_shadow entry and its original Intelligence integration-test consumer. A configured Agentd runtime call to this separate LocalShadow API is not claimed. Original digest construction and complete typed object assembly remain outside this decision slice.",
   "abi_failure": "A violated native protocol panics before proposal publication; no default selection fallback.",
   "original_complete_types_and_tests_frozen": true,
@@ -122,6 +131,12 @@
       "bytes": 6199,
       "sha256": "f270e16c658be985416d4d20908561744cd050f1825a06c87e86fca41280e753",
       "git_blob": "449223590ded07d2f9ced6e7962b6be2e1a13173"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_error_precedence.rs",
+      "bytes": 6384,
+      "sha256": "148f7ca24c9d8be1fc4bece4b5905cd7f179fd4e9cb0b8f66065bce61d7f14ea",
+      "git_blob": "12f9c8c6cb145528f1555f899b00b0bd80edef07"
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_native.rs",

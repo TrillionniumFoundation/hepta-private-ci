@@ -22,6 +22,15 @@ the reported winner before binding original objects. It does not sort, construct
 an alternative plan or fall back to the host algorithm. Original canonical
 digest functions remain in their current owner and are unchanged by this slice.
 
+Error replies are also admitted against the original execution order. A domain
+error must satisfy every constraint before its exact supplied location. A signed
+arithmetic error includes all completed selection witnesses and either the first
+failing ordered pair addition or the returned pending winner whose total-gain
+addition overflows. Later unexecuted rows remain zero, and no partial proposal is
+published. Token-accounting failure is rejected: positive selected cost is at most
+remaining, and completed cost plus remaining equals the original budget at most
+1,000,000, so the original unsigned checked additions/subtractions cannot fail.
+
 The immutable baseline is bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4, with complete
 original algorithm, validation, digest, original tests, original caller tests,
 four type modules and Cargo lock retained under `tests/fixtures/prompt_local_shadow`.

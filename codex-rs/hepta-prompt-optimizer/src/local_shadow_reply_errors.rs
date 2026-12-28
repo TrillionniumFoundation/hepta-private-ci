@@ -1,5 +1,5 @@
-//! Original domain-error mapping with local witness constraints. HIA owns the
-//! first-error order; no host validator supplies an alternative result.
+//! Original domain-error mapping after the supplied first-error location has
+//! satisfied every preceding constraint. No alternative error is produced.
 
 use codex_hepta_types::StableId;
 
@@ -41,7 +41,7 @@ pub(super) fn decode(input: &LocalShadowInput, status: u64, first: u64, second: 
     if prefix != 0 {
         require(status == prefix && first == 0 && second == 0);
     } else {
-        require(status >= 7);
+        super::error_precedence::admit(input, status, first, second);
     }
     let invalid = LocalShadowError::InvalidInput;
     let insufficient = LocalShadowError::InsufficientEvidence;
@@ -232,10 +232,6 @@ pub(super) fn decode(input: &LocalShadowInput, status: u64, first: u64, second: 
             let right = &input.factor_candidates[right].candidate_id;
             require(!input.interaction_edges.iter().any(|edge| &edge.left_candidate_id == left && &edge.right_candidate_id == right));
             insufficient(InsufficientEvidence::MissingPairInteraction(left.to_string(), right.to_string()))
-        }
-        38 | 39 => {
-            require(first == 0 && second == 0);
-            arithmetic(if status == 38 { ArithmeticInvariant::TokenAccounting } else { ArithmeticInvariant::FixedPointOverflow })
         }
         _ => panic!("HIA local shadow returned unknown domain status {status}"),
     }

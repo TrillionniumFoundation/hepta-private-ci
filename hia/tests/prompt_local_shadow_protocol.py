@@ -172,6 +172,65 @@ def error_text(value, status, first, second):
     raise AssertionError(("unknown status", status))
 
 
+def arithmetic_witness(value, output):
+    """Check the explicit failed operation; full winner proofs run in Rust."""
+    kind, failed = word(output, 24), word(output, 32)
+    count, cost, remaining, gain = (word(output, at) for at in (40, 48, 56, 64))
+    gain = signed(gain)
+    assert kind in (1, 2) and count < min(16, value["maximum"])
+    assert word(output, 120) == count + 1
+    selected = [word(output, RECORDS + index * 16) for index in range(count)]
+    marginals = [signed(word(output, RECORDS + index * 16 + 8)) for index in range(count)]
+    assert len(set(selected)) == count and all(index < len(value["factors"]) for index in selected)
+    assert failed < len(value["factors"]) and failed not in selected
+    assert all(marginal > 0 for marginal in marginals)
+    assert sum(marginals) == gain <= (1 << 63) - 1
+    assert sum(value["factors"][index]["cost"] for index in selected) == cost
+    assert cost + remaining == value["budget"]
+    assert value["factors"][failed]["cost"] <= remaining
+    records = count + (kind == 2)
+    assert output[RECORDS + records * 16:TRACE] == bytes(TRACE - RECORDS - records * 16)
+    for round_index in range(16):
+        for index in range(127):
+            at = TRACE + (round_index * 127 + index) * TRACE_ROW
+            row = output[at:at + TRACE_ROW]
+            if round_index > count or index >= len(value["factors"]):
+                assert row == bytes(TRACE_ROW)
+            elif round_index < count or kind == 2 or index < failed:
+                assert 1 <= word(row, 0) <= 4
+            elif index == failed:
+                assert word(row, 0) == 5
+            else:
+                assert row == bytes(TRACE_ROW)
+    at = TRACE + (count * 127 + failed) * TRACE_ROW
+    row = output[at:at + TRACE_ROW]
+    total = signed(word(row, 16))
+    assert total == value["factors"][failed]["gain"]
+    peers = [index for index in range(len(value["factors"])) if index in selected]
+    failed_ordinal = word(row, 8) if kind == 1 else len(peers)
+    assert (kind == 1 and failed_ordinal < len(peers)) or (kind == 2 and word(row, 8) == 0)
+    for ordinal, peer in enumerate(peers):
+        step = 24 + ordinal * 16
+        edge_index = word(row, step)
+        assert edge_index < len(value["edges"])
+        edge = value["edges"][edge_index]
+        left, right = (failed, peer) if failed < peer else (peer, failed)
+        assert (edge["left"], edge["right"]) == (
+            value["factors"][left]["candidate"], value["factors"][right]["candidate"])
+        added = total + edge["gain"]
+        if kind == 1 and ordinal == failed_ordinal:
+            assert not -(1 << 63) <= added <= (1 << 63) - 1
+            assert word(row, step + 8) == 0 and row[step + 16:] == bytes(TRACE_ROW - step - 16)
+            return
+        assert -(1 << 63) <= added <= (1 << 63) - 1
+        assert signed(word(row, step + 8)) == added
+        total = added
+    assert kind == 2 and word(output, RECORDS + count * 16) == failed
+    pending = signed(word(output, RECORDS + count * 16 + 8))
+    assert pending == total and pending > 0 and gain + pending > (1 << 63) - 1
+    assert row[24 + len(peers) * 16:] == bytes(TRACE_ROW - 24 - len(peers) * 16)
+
+
 def check_reply(value, raw_source, returned, output, expected):
     assert returned == REPLY and len(output) >= REPLY
     assert word(output, 0) == 1 and word(output, 8) == 1
@@ -183,8 +242,11 @@ def check_reply(value, raw_source, returned, output, expected):
     status = word(output, 16)
     if not expected["ok"]:
         assert status != 0
-        assert output[40:72] == bytes(32) and word(output, 120) == 0
-        assert output[RECORDS:REPLY] == bytes(REPLY - RECORDS)
+        if status == 39:
+            arithmetic_witness(value, output)
+        else:
+            assert output[40:72] == bytes(32) and word(output, 120) == 0
+            assert output[RECORDS:REPLY] == bytes(REPLY - RECORDS)
         assert error_text(value, status, word(output, 24), word(output, 32)) == expected["display"], value["label"]
         return
     assert status == 0 and word(output, 24) == 0 and word(output, 32) == 0

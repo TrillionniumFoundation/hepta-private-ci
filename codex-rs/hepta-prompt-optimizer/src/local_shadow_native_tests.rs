@@ -227,3 +227,164 @@ fn success_reply_cannot_publish_an_input_outside_original_domain() {
     }));
     assert!(rejected.is_err());
 }
+
+fn altered_error_is_rejected(value: &LocalShadowInput, change: impl Fn(&mut [u8])) {
+    let result = catch_unwind(AssertUnwindSafe(|| {
+        super::execute(value.clone(), |source, output, workspace| {
+            let written = codex_utils_hia_native::prompt_local_shadow(source, output, workspace)
+                .unwrap_or_else(|error| panic!("actual fixture native call: {error}"));
+            change(output);
+            written
+        })
+    }));
+    assert!(result.is_err(), "a forged original-error location was accepted");
+}
+
+#[test]
+fn correct_error_frames_cannot_skip_an_earlier_original_failure() {
+    let mut examples = Vec::new();
+    let mut value = input(/*count*/ 0, /*maximum*/ 0);
+    value.objective_digest = Digest32::ZERO;
+    value.state_digest = Digest32::ZERO;
+    examples.push((value, 9, 0, 0));
+
+    let mut value = input(/*count*/ 0, /*maximum*/ 0);
+    value.no_intervention.arm_id = id("wrong-baseline");
+    value.no_intervention.support_reference_digest = Digest32::ZERO;
+    examples.push((value, 13, 0, 0));
+
+    let mut value = input(/*count*/ 2, /*maximum*/ 1);
+    value.factor_candidates[0].registry_digest = Digest32::ZERO;
+    value.factor_candidates[1].admitted = false;
+    examples.push((value, 23, 1, 0));
+
+    let mut value = input(/*count*/ 1, /*maximum*/ 1);
+    value.factor_candidates[0].registry_digest = Digest32::ZERO;
+    value.factor_candidates[0].support_digest = Digest32::ZERO;
+    examples.push((value, 22, 0, 0));
+
+    let mut value = input(/*count*/ 2, /*maximum*/ 1);
+    value.factor_candidates[1].candidate_id = value.factor_candidates[0].candidate_id.clone();
+    value.factor_candidates[1].factor_id = value.factor_candidates[0].factor_id.clone();
+    examples.push((value, 19, 1, 0));
+
+    let mut value = input(/*count*/ 1, /*maximum*/ 1);
+    value.factor_candidates[0].legal = false;
+    value.factor_candidates[0].cost = 0;
+    examples.push((value, 25, 0, 0));
+
+    let mut value = input(/*count*/ 2, /*maximum*/ 1);
+    value.factor_candidates.reverse();
+    value.factor_candidates[1].admitted = false;
+    examples.push((value, 26, 1, 0));
+
+    let mut value = input(/*count*/ 2, /*maximum*/ 2);
+    complete_pairs(&mut value);
+    value.interaction_edges[0].left_candidate_id = id("unknown:a");
+    value.interaction_edges[0].right_candidate_id = id("unknown:b");
+    examples.push((value, 28, 0, 1));
+
+    let mut value = input(/*count*/ 3, /*maximum*/ 2);
+    complete_pairs(&mut value);
+    value.interaction_edges[0].support_reference_digest = Digest32::ZERO;
+    value.interaction_edges[1].support_reference_digest = Digest32::ZERO;
+    examples.push((value, 29, 1, 0));
+
+    let mut value = input(/*count*/ 2, /*maximum*/ 1);
+    value.hard_constraints.push(LocalHardConstraint::Requires {
+        candidate_id: id("unknown:a"),
+        prerequisite_candidate_id: id("unknown:b"),
+        support_reference_digest: Digest32::from_array([7; 32]),
+    });
+    examples.push((value, 33, 0, 1));
+
+    let mut value = input(/*count*/ 2, /*maximum*/ 1);
+    value.hard_constraints.push(LocalHardConstraint::Conflict {
+        left_candidate_id: value.factor_candidates[0].candidate_id.clone(),
+        right_candidate_id: value.factor_candidates[0].candidate_id.clone(),
+        support_reference_digest: Digest32::ZERO,
+    });
+    examples.push((value, 34, 0, 0));
+    examples.push((input(/*count*/ 3, /*maximum*/ 3), 37, 0, 2));
+
+    for (value, status, first, second) in examples {
+        let expected = original::calculate_local_shadow(value.clone());
+        assert!(expected.is_err());
+        assert_eq!(calculate_local_shadow(value.clone()), expected);
+        altered_error_is_rejected(&value, |output| {
+            // Only the declared location changes. The real frame, complete
+            // input echo, and canonical all-zero domain-error body remain.
+            codec::put(output, /*offset*/ 16, status);
+            codec::put(output, /*offset*/ 24, first);
+            codec::put(output, /*offset*/ 32, second);
+        });
+    }
+}
+
+#[test]
+fn successful_execution_cannot_be_relabelled_as_an_arithmetic_failure() {
+    let mut value = input(/*count*/ 2, /*maximum*/ 2);
+    complete_pairs(&mut value);
+    let expected = original::calculate_local_shadow(value.clone());
+    assert!(expected.is_ok());
+    assert_eq!(calculate_local_shadow(value.clone()), expected);
+    for status in [38, 39] {
+        altered_error_is_rejected(&value, |output| {
+            codec::put(output, /*offset*/ 16, status);
+            codec::put(output, /*offset*/ 24, /*value*/ 0);
+            codec::put(output, /*offset*/ 32, /*value*/ 0);
+            output[40..72].fill(0);
+            codec::put(output, /*offset*/ 120, /*value*/ 0);
+            output[codec::RECORDS..codec::REPLY_BYTES].fill(0);
+        });
+    }
+    altered_error_is_rejected(&value, |output| {
+        // Both complete rounds and the actual second winner remain valid.
+        // Re-label that winner as pending and claim its gain addition fails.
+        codec::put(output, /*offset*/ 16, /*value*/ 39);
+        codec::put(output, /*offset*/ 24, /*value*/ 2);
+        codec::put(output, /*offset*/ 32, /*value*/ 1);
+        codec::put(output, /*offset*/ 40, /*value*/ 1);
+        codec::put(output, /*offset*/ 48, /*value*/ 1);
+        codec::put(output, /*offset*/ 56, value.token_budget - 1);
+        codec::put(output, /*offset*/ 64, /*value*/ 100);
+        assert_eq!(codec::word(output, /*offset*/ 120), 2);
+    });
+}
+
+#[test]
+fn actual_overflow_reply_binds_completed_rounds_and_the_first_failed_addition() {
+    for kind in [1, 2] {
+        let mut value = input(/*count*/ 2, /*maximum*/ 2);
+        complete_pairs(&mut value);
+        value.factor_candidates[0].expected_gain = FixedQ32::from_raw(i64::MAX);
+        value.factor_candidates[1].expected_gain = FixedQ32::from_raw(1);
+        if kind == 1 {
+            value.interaction_edges[0].caller_supplied_marginal_gain = FixedQ32::from_raw(i64::MAX);
+        }
+        let expected = Err(LocalShadowError::ArithmeticInvariant(ArithmeticInvariant::FixedPointOverflow));
+        assert_eq!(original::calculate_local_shadow(value.clone()), expected);
+        assert_eq!(calculate_local_shadow(value.clone()), expected);
+        for mutation in 0..8 {
+            altered_error_is_rejected(&value, |output| {
+                assert_eq!(codec::word(output, /*offset*/ 16), 39);
+                assert_eq!(codec::word(output, /*offset*/ 24), kind);
+                let failing = codec::TRACE + (127 + 1) * codec::TRACE_ROW;
+                match mutation {
+                    0 => codec::put(output, /*offset*/ 32, /*value*/ 0),
+                    1 => codec::put(output, codec::RECORDS, /*value*/ 1),
+                    2 => codec::put(output, codec::TRACE, /*value*/ 0),
+                    3 => codec::put(output, /*offset*/ 120, /*value*/ 1),
+                    4 if kind == 1 => codec::put(output, failing + 8, /*value*/ 1),
+                    4 => codec::put(output, codec::RECORDS + 24, /*value*/ 0),
+                    5 if kind == 1 => codec::put(output, failing + 24, /*value*/ 1),
+                    5 => codec::put(output, codec::RECORDS + 16, /*value*/ 0),
+                    6 if kind == 1 => codec::put(output, failing + 32, /*value*/ 1),
+                    6 => codec::put(output, codec::RECORDS + 24, i64::MAX as u64),
+                    7 => codec::put(output, failing + codec::TRACE_ROW, /*value*/ 1),
+                    _ => unreachable!(),
+                }
+            });
+        }
+    }
+}
