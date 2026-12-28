@@ -1,0 +1,8 @@
+{
+  "schema": "hepta.decoder-completion.semantic-peer-note.v1",
+  "reviewer": "/root/ep11_peer",
+  "scope": "Pure contract/semantics review only; no new source read, no execution and not a full Rust review.",
+  "original_feedback": "这组 completion join 前件未见确定矛盾。需把“恰四条”限定为当前 pending 确属原四模态 Emit 菜单；不能把任意 Refine pending 也按四输出完成。Succeeded 必须对应同一原 request 的终态观察，digest/shape 本身不证明远端执行；canonical raw 的转换若失败，原 wire/chunk 与已返回前缀仍须保留，不能先把 pending 标完成。你已区分 HostedOpaque/LocalPinned 和 caller 才 EMITTED，其他边界吻合。此为纯符号窄核，0 新读取/执行。",
+  "applied": "Added explicit PendingKind::EmitAll gate and a Refine-pending rejection test. Contract requires the original MP1 AwaitOutputs identity and caller-serialized commit; canonicalization failure retains wire/prefix.",
+  "actual": null
+}
