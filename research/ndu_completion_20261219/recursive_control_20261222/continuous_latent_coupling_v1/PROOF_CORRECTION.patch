@@ -1,0 +1,22 @@
+--- a/THEORY_AND_SCOPE_ZH.md
++++ b/THEORY_AND_SCOPE_ZH.md
+@@ -82,7 +82,9 @@
+ 
+ 例如 ψ(ω)=min_t h(ω_t)。若 h 的 Lipschitz 常数为 L_h，则在 sup-path metric 下 ψ 是 L_h-Lipschitz；hit/no-hit 分类改变意味着 |ψ(ω)|≤L_h d_sup(ω,ω_hat)，相应 strip 质量必须针对 ψ 的 law。即使 latent law 连续，ψ 也可能在 grazing/reset/saturation 边界有质量，不能自动断言 strip 界。
+ 
++同属“已 hit”也不一定足够：若 reset 时间进入 clock/C/P，hitting-time 的变化本身还可能不连续。设 h 在两条路径范围内为 L_h-Lipschitz，ε=d_sup(ω,ω_hat)，v>0 是 h∘ω 的横截速度下界（单位是 barrier value / time，不是 state / time）。在共同时间域 [0,T] 内取 crossing window [τ−r,τ+r]（0≤τ−r、τ+r≤T），并将 τ_hat 定义为该域内第一次 h(ω_hat_t)≤0 的时刻；在 0≤s≤r 上要求 h(ω_(τ−s))≥vs、h(ω_(τ+s))≤−vs。还须证明该窗口以前不存在近边界接触，例如 h(ω_t)≥m>0 对全部 t<τ−r 成立，并要求 L_h ε<m；窗口条件要求 L_h ε/v≤r。对 hit 定义为 h≤0，外窗 margin 的等号不能默认安全，因为扰动后恰好触零也算提前 hit；若另有严格 no-hit 证据才可放宽该条件。
++
++在这些前件下，h 的扰动至多 L_h ε，故 τ_hat 不会早于 τ−L_h ε/v，并且最迟在 τ+L_h ε/v 已 hit。因此 |τ−τ_hat|≤L_h d_sup/v。接着才把 reset-map、clock 与费用的误差传播。反例 h(x)=2x、ω(t)=1/2−t、ω_hat=ω+ε 中，L_h=2、v=2、真实时间差 ε；旧写法 d_sup/v=ε/2 不成立。五个固定参考均用 h=id，不受这一文字修正影响。没有横截/窗口/外窗 margin 条件时，尤其不能把一般随机粗糙路径假装具有非零横截速度；应扩大 bad event，或使用另一个已证明的条件模量。
+-同属“已 hit”也不一定足够：若 reset 时间进入 clock/C/P，hitting-time 的变化本身还可能不连续。一个可用的局部条件是先证明 crossing window 外有严格间隔、窗口内有横截速度下界 v>0，则在该局部匹配下 |τ−τ_hat|≤d_sup/v，并把 reset-map、clock 与费用的误差继续传播。没有此条件，尤其不能把一般随机粗糙路径假装具有非零横截速度；应扩大 bad event，或使用另一个已证明的条件模量。
+ 
+ ## 8. 完整图传递、共享 child 与合法动作
+ 
+@@ -121,7 +123,7 @@
+ 
+ ## 11. 已证明、待估计、尚未接入的边界
+ 
++已证明的是 conditional coupling 公式、真实 jump 的作用、事件时钟图上的误差运输、可行动作一致性的必要性，以及上述声明数学 laws 的有限检查。已接受的数学 Q48 / DAG 参考不因此自动获得新的真实模型 law 证据。Rust 新 profile 的正常门仍在推进，本件不声称其已完成生产准入。
+-已证明的是 conditional coupling 公式、真实 jump 的作用、事件时钟图上的误差运输、可行动作一致性的必要性，以及上述声明数学 laws 的有限检查。已接受 Rust Q48 / DAG 内核不因此自动获得新的真实模型 law certificate。
+ 
+ 待真实模型估计或证明的项包括：在实际公开 history / action 下的路径或状态 coupling、conditional transport cost、boundary-strip mass、局部 continuation regularity、reset-time/clock/P/C 的误差、policy-class 覆盖，以及同时置信水平。任何一项缺失都应显式未决。
+ 
