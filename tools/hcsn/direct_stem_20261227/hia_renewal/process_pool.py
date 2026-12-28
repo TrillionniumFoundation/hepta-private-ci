@@ -158,6 +158,7 @@ class ProcessPool:
 
     def next(self,deadline,waiting):
         while True:
+            require(time.monotonic_ns()<deadline,"process_response_timeout")
             for slot in self.slots:
                 if slot.pending:
                     packet,observed=slot.pending.popleft()
@@ -325,9 +326,10 @@ class ProcessPool:
                 first=self.results({0},task,requests,dispatch_started,deadline)[0]
                 self.send(self.slots[1],self.packet(self.slots[1],"inject",task,
                     request_sha256=digest(requests[1]),replay_result=first),deadline)
-                fault_deadline=time.monotonic_ns()+250_000_000 if self.fault=="timeout" else deadline
+                fault_deadline=min(deadline,time.monotonic_ns()+250_000_000) if self.fault=="timeout" else deadline
                 self.results({1},task,requests,dispatch_started,fault_deadline)
                 require(False,"registered_process_fault_did_not_fail")
+            require(time.monotonic_ns()<deadline,"process_validation_timeout")
             require(all(not slot.pending for slot in self.slots),"process_extra_response_before_publication")
             starts=[item["work_start_ns"] for item in responses]
             ends=[item["work_end_ns"] for item in responses]
@@ -336,7 +338,9 @@ class ProcessPool:
                 fully_validated_ns=time.monotonic_ns(),overlap_ns=max(0,min(ends)-max(starts)),
                 result_words=[item["result"] for item in responses],
                 fault="none",native_instruction_overlap_claim=False)
-            self.event("batch_returned",record)
+            self.event("batch_validated",record)
+            record["return_guard_ns"]=time.monotonic_ns()
+            require(record["return_guard_ns"]<deadline,"process_return_timeout")
             self.batches.append(record)
             self.tasks+=1
             return tuple(tuple(item["result"]) for item in responses)
