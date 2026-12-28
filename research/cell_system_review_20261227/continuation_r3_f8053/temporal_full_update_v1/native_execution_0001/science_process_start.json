@@ -1,0 +1,43 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "\"\"\"Verify the entire frozen input inventory, run once, preserve process output.\"\"\"\nimport argparse,hashlib,json,os,subprocess,time\nfrom pathlib import Path\n\ndef sha(raw):return hashlib.sha256(raw).hexdigest()\ndef save(path,data):\n    with path.open('xb') as f:f.write(data);f.flush();os.fsync(f.fileno())\n    fd=os.open(path.parent,os.O_DIRECTORY|os.O_RDONLY)\n    try:os.fsync(fd)\n    finally:os.close(fd)\n\ndef main():\n    p=argparse.ArgumentParser();p.add_argument('--run-root',type=Path,required=True)\n    p.add_argument('--binding-sha256',required=True);p.add_argument('--launch-sha256',required=True)\n    a=p.parse_args();wall=time.perf_counter_ns();cpu=time.process_time_ns()\n    raw=(a.run_root/'PREEXECUTION_BINDING.json').read_bytes()\n    if sha(raw)!=a.binding_sha256:raise ValueError('preexecution binding changed')\n    b=json.loads(raw);source=a.run_root/'source'\n    for name,item in b['files'].items():\n        relative=Path(name)\n        if relative.is_absolute() or '..' in relative.parts:raise ValueError('unsafe input inventory')\n        data=(source/relative).read_bytes()\n        if len(data)!=item['bytes'] or sha(data)!=item['sha256']:raise ValueError('bound input changed '+name)\n    resource=(a.run_root/'resource_evidence.json').read_bytes()\n    if sha(resource)!=b['resource_evidence_sha256']:raise ValueError('resource record changed')\n    launch_raw=(a.run_root/'LAUNCH_COMMAND.json').read_bytes()\n    if sha(launch_raw)!=a.launch_sha256:raise ValueError('launch command changed')\n    launch=json.loads(launch_raw);env=dict(os.environ);env.update(launch['env'])\n    if (a.run_root/'qualification').exists():raise ValueError('refuse to execute over an existing attempt')\n    child_start=time.perf_counter_ns()\n    result=subprocess.run(launch['command'],env=env,cwd=a.run_root,capture_output=True,check=False)\n    child_wall=time.perf_counter_ns()-child_start\n    save(a.run_root/'qualification.stdout',result.stdout);save(a.run_root/'qualification.stderr',result.stderr)\n    summary_path=a.run_root/'qualification/summary.json'\n    summary=json.loads(summary_path.read_text()) if summary_path.exists() else None\n    record={'schema':'hepta.full-update-operator-result.v1','returncode':result.returncode,\n        'preexecution_binding_sha256':a.binding_sha256,'launch_command_sha256':a.launch_sha256,\n        'input_files_verified':len(b['files']),'qualification_summary':summary,\n        'stdout_sha256':sha(result.stdout),'stderr_sha256':sha(result.stderr),\n        'child_process_wall_ns':child_wall,'operator_wall_ns':time.perf_counter_ns()-wall,\n        'operator_cpu_ns_excludes_child':time.process_time_ns()-cpu,\n        'interval_assessment_status':'pending; separate independent root route',\n        'cloud_allocations':0,'provider_actual':'rog'}\n    save(a.run_root/'OPERATOR_RESULT.json',(json.dumps(record,indent=2,sort_keys=True)+'\\n').encode())\n    print(result.stdout.decode(errors='replace'),flush=True)\n    if result.stderr:print(result.stderr.decode(errors='replace'),flush=True)\n    print(json.dumps({k:v for k,v in record.items() if k!='qualification_summary'}),flush=True)\n    return result.returncode\n\nif __name__=='__main__':raise SystemExit(main())\n",
+      "--run-root",
+      "/home/qian-qi/hepta-cell-hia-r2-f8053/full_update_v1/runs/rog_0001",
+      "--binding-sha256",
+      "68bb8dac13f9f7e74fcea69c7d80aa6cbad7f0a4b8bbd848c8bc6d919d7bed45",
+      "--launch-sha256",
+      "29573f7c89189039e130746815225660d5ba46bc1b16e6e36caa3fc128c096fd"
+    ],
+    "created_unix_ms": 1798431029254,
+    "cwd": "/home/qian-qi/hepta-cell-hia-r2-f8053/full_update_v1/runs/rog_0001",
+    "env_keys": [
+      "MKL_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2bad7b806-49c7-39ac",
+    "idempotency_key": "cell-f8053-full-update-qualification-0001",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bad7b806-49c7-39ac",
+    "request_digest": "a4ffc240ceca85ad66a8832e832bfe84f2d07062586dc0450322b1cfddf7ffd2",
+    "request_fingerprint": 11889435124884473261,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2bad7b806-49c7-39ac"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2bad7b806-49c7-39ac"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
