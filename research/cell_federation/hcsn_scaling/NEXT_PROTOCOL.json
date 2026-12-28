@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.hcsn.scalable-convex-routing-next-plan.v1",
+  "status": "registered_future_experiment_not_executed",
+  "prior_four_cell_protocol_unchanged": true,
+  "prior_results_are_not_prospective_results_for_this_plan": true,
+  "purpose": "separate structural contraction, serial coverage cost and atomic-batch coverage; no learning or speedup claim",
+  "N_cases": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "local_profiles": "repeat the four actual prepare/quantize profiles (-3/16,-1/16,1/16,3/16), time_pre=0",
+  "coordinates": "same normalized boundary/ready fractions, centered at1/2, weights1",
+  "Q": 16777216,
+  "alpha": "3/4",
+  "epsilon": "1/16777216",
+  "error_budget": "1/16",
+  "D": 2,
+  "P_age": 2,
+  "kappa": "262143/67108864",
+  "nu_max_formula": "kappa/(H+2)",
+  "schedulers": {
+    "serial": {
+      "B": 1,
+      "H": "N",
+      "logical_transitions": "64*N"
+    },
+    "atomic_batch": {
+      "B": "N/4",
+      "H": 4,
+      "logical_transitions": 256,
+      "groups": "four contiguous groups; group k%4 is updated at transition k"
+    }
+  },
+  "native_work_per_case": "64 updates per cell; 128*N genuine native scalar calls for either scheduler, excluding separately labeled faults",
+  "routing": {
+    "initial": "Q times identity",
+    "allowed": "nonnegative integer rows with exact sum Q, off-diagonal <=floor(Q/20)",
+    "proposals": "for every row updated in this transition transfer4096 words from self to peer(i+1)%N; form one complete endpoint before admission",
+    "rejection": "retain prior endpoint and execute it; do not decrease edit size to turn a registered refusal into a pass"
+  },
+  "predictions": {
+    "serial_N_4_8_16": "registered4096-word endpoint passes the uniform bound",
+    "serial_N_32": "registered4096-word endpoint is rejected, without substituting a smaller edit",
+    "atomic_batch_all_N": "registered4096-word complete endpoint passes with H4"
+  },
+  "read_ages": "coordinate r reads completed state k-min(k,(k+r)%3)",
+  "executed_map_age": "min(k,(2*k+1)%3), measured in that scheduler's completed global transitions",
+  "aggregate_probes": [
+    {
+      "H": 4,
+      "edge_words": 8192
+    },
+    {
+      "H": 8,
+      "edge_words": 8192
+    },
+    {
+      "H": 16,
+      "edge_words": 4096
+    },
+    {
+      "H": 32,
+      "edge_words": 2048
+    }
+  ],
+  "aggregate_probe_rule": "row0 peer1 increment first, peer2 increment second; each successive pair passes, aggregate from original source fails; retain first staged endpoint",
+  "required_preexecution_work": [
+    "new explicitly versioned structural admission profile; existing four-cell common-A profile remains unchanged",
+    "independent review of full local-map preparation, stochastic-row validation and exact aggregate drift",
+    "immutable pre-batch reads and atomic all-block publication with bounded history and real snapshot CAS",
+    "per-worker durable native request/return streams or another independently reviewed concurrent journal contract; bind every result to batch/cell/source",
+    "failure of any block retains all outcomes, prevents whole-batch publication, poisons owner and refuses retry",
+    "bounded evidence layout with full source factors and no unretained dense-map truncation",
+    "exact or certified fixed-point method declared before execution; no approximate residual treated as exact"
+  ],
+  "predeclared_counterexamples": [
+    "bad row sum, negative/bool/out-of-range weight and incompatible coordinate labels",
+    "state-dependent one-hot routing counterexample is mathematical and non-HCSN; cannot certify adaptive attention from stochasticity",
+    "same-transition two-peer aggregate overshoot at the declared H-specific sizes",
+    "stale state/map age3 and stale snapshot refused before backend work",
+    "one failed batch worker retains other outcomes without partial publication",
+    "actual thread competition with events/barriers and bounded waits; no sleeps as ordering evidence"
+  ],
+  "reporting": [
+    "separate mathematical admission outcomes from actual native calls and real-user utility",
+    "measure per-process and per-worker CPU/wall cost, batch latency, communication bytes, raw journal bytes and observed overlap",
+    "retain unknown model/orchestration costs as unknown",
+    "do not infer speedup from logical H or compare different accepted topology traces as identical workloads",
+    "all failures and original protocols remain retained"
+  ],
+  "growth_scope": "independent fixed-N cases; online birth/reset needs a separate common-space activation protocol",
+  "production_reward_authorized": false,
+  "foundation_weights_trained": false,
+  "automatic_semantic_organization_claimed": false
+}
