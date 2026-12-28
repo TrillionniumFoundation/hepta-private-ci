@@ -1,0 +1,34 @@
+hia-asm.v1 hepta.hia.program.v8 memaddr
+exports(memaddr)
+fn memaddr(acc:u64,input:u64,weight:u64) -> (u64) effects(trap) entry(entry)
+block entry(acc:u64,input:u64,weight:u64)
+  low:u64 = const() {"value":16888498602639360}
+  high:u64 = const() {"value":19140298416324608}
+  hmax:u64 = const() {"value":255}
+  wmax:u64 = const() {"value":268435456}
+  lo:bool = compare.le(low,acc)
+  hi:bool = compare.le(acc,high)
+  a:bool = compare.le(input,hmax)
+  b:bool = compare.le(weight,wmax)
+  l:bool = bool.and(lo,hi)
+  r:bool = bool.and(a,b)
+  valid:bool = bool.and(l,r)
+  branch valid dot(acc,input,weight) reject()
+block dot(z:u64,h:u64,w:u64)
+  hb:u64 = const() {"value":255}
+  two:u64 = const() {"value":2}
+  shifted:u64 = int.mul.checked(h,two)
+  wb:u64 = const() {"value":134217728}
+  bias:u64 = int.mul.checked(hb,wb)
+  mult:u64 = int.mul.checked(shifted,w)
+  pos:u64 = int.add.checked(bias,mult)
+  p:u64 = int.mul.checked(shifted,wb)
+  q:u64 = int.mul.checked(w,hb)
+  neg:u64 = int.add.checked(p,q)
+  added:u64 = int.add.checked(z,pos)
+  result:u64 = int.sub.checked(added,neg)
+  ret(result)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end

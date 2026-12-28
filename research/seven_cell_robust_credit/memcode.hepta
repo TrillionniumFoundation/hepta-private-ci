@@ -1,0 +1,44 @@
+hia-asm.v1 hepta.hia.program.v8 memcode
+exports(memcode)
+fn memcode(x:u64,y:u64,z:u64) -> (u64) effects(trap) entry(entry)
+block entry(x:u64,y:u64,z:u64)
+  lo:u64 = const() {"value":16888498602639360}
+  hi:u64 = const() {"value":19140298416324608}
+  left:u64 = const() {"value":18014398507099984}
+  right:u64 = const() {"value":18014398511863984}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  fail:u64 = const() {"value":18446744073709551615}
+  minx:bool = compare.le(lo,x)
+  maxx:bool = compare.le(x,hi)
+  negx:bool = compare.le(x,left)
+  posx:bool = compare.le(right,x)
+  safex:bool = bool.and(minx,maxx)
+  spanx:bool = bool.or(negx,posx)
+  okx:bool = bool.and(safex,spanx)
+  bitx:u64 = select(posx,one,zero)
+  miny:bool = compare.le(lo,y)
+  maxy:bool = compare.le(y,hi)
+  negy:bool = compare.le(y,left)
+  posy:bool = compare.le(right,y)
+  safey:bool = bool.and(miny,maxy)
+  spany:bool = bool.or(negy,posy)
+  oky:bool = bool.and(safey,spany)
+  bity:u64 = select(posy,two,zero)
+  minz:bool = compare.le(lo,z)
+  maxz:bool = compare.le(z,hi)
+  negz:bool = compare.le(z,left)
+  posz:bool = compare.le(right,z)
+  safez:bool = bool.and(minz,maxz)
+  spanz:bool = bool.or(negz,posz)
+  okz:bool = bool.and(safez,spanz)
+  bitz:u64 = select(posz,four,zero)
+  ab:bool = bool.and(okx,oky)
+  ok:bool = bool.and(ab,okz)
+  low:u64 = int.add.checked(bitx,bity)
+  index:u64 = int.add.checked(low,bitz)
+  result:u64 = select(ok,index,fail)
+  ret(result)
+end
