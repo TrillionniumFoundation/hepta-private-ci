@@ -517,6 +517,9 @@ fn signed_current_neuron_dispatch_preserves_full_terminal_and_unknown_quota_on_r
 #[path = "neuron_worker_control_positive_tests.rs"]
 mod typed_port;
 
+#[path = "neuron_worker_control_meter_tests.rs"]
+mod observed_meter;
+
 // Original 7b3980e2/f57e95f9 retained-port deadline controls, adapted to the
 // current opaque-token/current-owner route. The private monotonic anchor is
 // aged without sleeping while the owner clock stays fixed. No caller-provided
