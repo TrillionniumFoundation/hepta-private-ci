@@ -1,9 +1,9 @@
-# State-dependent sparse routing: a conditional HCSN gain certificate
+# State-dependent sparse routing: an HCSN gain bound and admission condition
 
 This note closes a mathematical gap left by the frozen-routing scale experiment.
 A stochastic row evaluated from the state is not automatically nonexpansive.
 The added requirement is a bound on how fast that row changes with the state.
-This is a certificate for a finite typed operator, not evidence of learned
+This is a bound for a finite typed operator, not evidence of learned
 representations, useful work, semantic organization or foundation-model quality.
 
 ## 1. Fixed space, units and local maps
@@ -79,7 +79,7 @@ The simpler bound L_W <= L_logits/tau follows when the logit vector is
 L_logits-Lipschitz from the state norm to the infinity norm. Bounds on sampled
 Jacobians alone do not establish either global condition.
 
-## 3. An exact affine-feature certificate
+## 3. An exact affine-feature bound
 
 For centered state y=x-c, take affine normalized scores
 
@@ -89,7 +89,7 @@ $$
 $$
 
 Define the dual row norm ||a||_(1,w)=sum_r |a_r| w_r, with Cell weights repeated
-over the global coordinates. A valid state-gain certificate is
+over the global coordinates. A valid state-gain bound is
 
 $$
  L_{W,i}=\frac12\max_{j,k\in S_i}\|a_{ij}-a_{ik}\|_{1,w}.
@@ -130,7 +130,7 @@ $$
 $$
 
 It is a sufficient bound, not a necessary stability test. Failure of this
-certificate does not by itself prove divergence.
+sufficient condition does not by itself prove divergence.
 
 For the actual unit-weight HCSN box and alpha_0=3/4, the condition is
 L_W < 2/3. Under the simpler feature bound it requires
@@ -179,7 +179,7 @@ version, not with an earlier uncommitted candidate. Two individually admissible
 increments can exceed the budget when combined within one state transition.
 A refusal must preserve the prior pending endpoint.
 
-A certified edit is not evidence of positive task utility or reward
+An admitted edit is not evidence of positive task utility or reward
 eligibility. Common-shift edits can change parameter bytes while leaving the
 router function exactly unchanged.
 
@@ -230,8 +230,9 @@ $$
 $$
 
 Logical H is not a measurement of physical concurrency or wall-clock latency.
-Uniform bounds on feature gain and coverage are both necessary to discuss
-scale without silently increasing the error allowance.
+For this sufficient bound to provide a uniform guarantee as the system scales,
+feature gain and coverage must be controlled uniformly without silently
+increasing the error allowance.
 
 ## 7. Q24 routing adds an error term
 
@@ -273,7 +274,7 @@ For bar_alpha=27/32, H=4, D=P_age=2, E=1/16 and epsilon=5/(4Q), the resulting
 budget is 3276775/12884901888. A one-port bias increment 1/1024 at tau=1 has
 certified drift at most 3/16384 under the conservative local bound; two such
 increments have bound 3/8192. The first is below the budget and the aggregate
-is above it. This is a certificate-refusal construction, not a claim that every
+is above it. This is an admission-refusal construction, not a claim that every
 rejected candidate is dynamically unstable.
 
 ## 8. Why hard top-k needs another condition
