@@ -42,6 +42,8 @@ mod effect;
 mod fleet;
 #[path = "support/b04_local_task_tests.rs"]
 mod local_task;
+#[path = "support/b04_observed_tests.rs"]
+mod observed_turns;
 #[allow(
     dead_code,
     reason = "the shared test issuer uses the clock from this module"
@@ -727,7 +729,7 @@ async fn restart_retained(
     Ok(current)
 }
 
-async fn run_routed(
+fn run_routed(
     stage_reference: bool,
     exchange: Option<local_task::Exchange>,
     restart_after_revoke: bool,
@@ -736,7 +738,48 @@ async fn run_routed(
     worker_pin: Option<reopen::WorkerPin>,
     public_route: bool,
     recovered: Option<route::Recovered>,
+) -> impl std::future::Future<Output = TestResult<()>> {
+    run_case(
+        observed_turns::Case::Existing { stage_reference },
+        exchange,
+        restart_after_revoke,
+        cold_rebuild,
+        consume_renewed,
+        worker_pin,
+        RouteOptions {
+            public_route,
+            recovered,
+        },
+    )
+}
+
+#[derive(Default)]
+struct RouteOptions {
+    public_route: bool,
+    recovered: Option<route::Recovered>,
+}
+
+async fn run_case(
+    case: observed_turns::Case<'_>,
+    exchange: Option<local_task::Exchange>,
+    restart_after_revoke: bool,
+    cold_rebuild: bool,
+    consume_renewed: bool,
+    worker_pin: Option<reopen::WorkerPin>,
+    route: RouteOptions,
 ) -> TestResult<()> {
+    let RouteOptions {
+        public_route,
+        recovered,
+    } = route;
+    let (stage_reference, mut live) = match case {
+        observed_turns::Case::Existing { stage_reference } => (stage_reference, None),
+        observed_turns::Case::Inspect(probe) => {
+            assert!(exchange.is_none() && worker_pin.is_none() && recovered.is_none());
+            assert!(!restart_after_revoke && !cold_rebuild && !consume_renewed && !public_route);
+            (false, Some(probe))
+        }
+    };
     const PLAIN: &str = "b04-independent";
     let grouped = recovered.as_ref().filter(|source| source.grouped());
     let successor = grouped.is_some();
@@ -1022,6 +1065,11 @@ async fn run_routed(
         .with_turn_start_authorizer(authorizer.clone()))
     };
     let first_driver = make_driver(1)?;
+    let first_driver = if let Some(probe) = live.as_deref_mut() {
+        probe.attach(first_driver, &agent.agent_id, /*generation*/ 1)?
+    } else {
+        first_driver
+    };
     let journal = root.path().join("ordinary.journal");
     if let Some(recovery) = grouped {
         recovery.arm_dispatch(&journal)?;
@@ -1040,6 +1088,9 @@ async fn run_routed(
         .ok_or("first denied")?;
     assert_eq!(first.value, FixedQ32::ONE);
     let saved = control.native_record(FIRST).ok_or("first missing")?.clone();
+    if let Some(probe) = live.as_deref_mut() {
+        probe.read_once(&control, FIRST, first.value)?;
+    }
     assert_eq!(observed.requests().len(), 1);
     drop(first_driver);
     drop(control);
@@ -1084,6 +1135,9 @@ async fn run_routed(
         .ok_or("no successor generation")?;
     assert!(generation > 1);
     let mut driver = make_driver(generation)?;
+    if let Some(probe) = live.as_deref_mut() {
+        driver = probe.attach(driver, &agent.agent_id, generation)?;
+    }
     let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
     assert_eq!(control.native_record(FIRST), Some(&saved));
     if let Some(delivery) = pending {
@@ -1242,6 +1296,9 @@ async fn run_routed(
     assert_eq!(independent.value, Some(next.value.raw()));
     assert_eq!(control.native_record(FIRST), Some(&saved));
     let second = control.native_record(NEXT).ok_or("next missing")?.clone();
+    if let Some(probe) = live.as_deref_mut() {
+        probe.read_once(&control, NEXT, next.value)?;
+    }
     let capture_state = |id: &str| -> TestResult<&'static str> {
         Ok(match control.native_capture_record(id)? {
             None => "absent",
@@ -1457,6 +1514,9 @@ async fn run_routed(
         .filter(|request| request.url.path().ends_with("/responses"))
         .count();
     assert_eq!(sends, 2);
+    if let Some(probe) = live {
+        probe.verify_reopened(&control)?;
+    }
     if let Some(stage) = &stage {
         stage.check().await?;
         eprintln!("B04_LOCAL_REFERENCE next=true stop_denied=true deliveries=1");
