@@ -27,7 +27,7 @@ pub fn run(request: &Request, journal: &mut Journal) -> Result<Value, String> {
         preprocessor: digest(&request.source.selected.preprocessor_digest)?,
         target_projection: digest(&request.target_projection_digest)?,
         objective: digest(&request.objective_digest)?,
-        source_scope: digest(&request.candidate_source_scope)?,
+        source_scope: digest(&request.candidate_source_recipe)?,
         lambda_raw: Q as u64,
         identity_capacity: 1,
     };
@@ -35,7 +35,7 @@ pub fn run(request: &Request, journal: &mut Journal) -> Result<Value, String> {
         "epoch": request.epoch_id, "encoder": request.source.selected.encoder_digest,
         "preprocessor": request.source.selected.preprocessor_digest,
         "target_projection": request.target_projection_digest,
-        "objective": request.objective_digest, "source_scope": request.candidate_source_scope,
+        "objective": request.objective_digest, "source_scope": request.candidate_source_recipe,
         "lambda_raw": Q, "identity_capacity": 1});
     let (_, state) = journal.call(Api::RidgeNew, epoch_input,
         || MemoryCellRidgeStateV1::new(&loaded.artifact, epoch),

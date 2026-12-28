@@ -62,7 +62,7 @@ def verify(readback, plan, request):
     call(readback, 3, "ridge_new", dict(anchor_digest=digest(source.artifact),
         epoch=plan.epoch_id, encoder=selected["encoder_digest"],
         preprocessor=selected["preprocessor_digest"], target_projection=plan.target_projection_digest,
-        objective=plan.objective_digest, source_scope=request["candidate_source_scope"],
+        objective=plan.objective_digest, source_scope=request["candidate_source_recipe"],
         lambda_raw=Q, identity_capacity=1), dict(state_created=True))
     equal(readback.events[15]["data"], dict(phase="before_observation", snapshot=before),
           "ridge_actual_initial_snapshot")
@@ -109,7 +109,7 @@ def verify(readback, plan, request):
     expected_manifest = dict(schema="hepta.memory.native-model.v1", model_id=selected["model_id"],
         generation=generation, weights_sha256=digest(candidate.artifact),
         encoder_sha256=selected["encoder_digest"], preprocessor_sha256=selected["preprocessor_digest"],
-        source_set_sha256=request["candidate_source_scope"], input_dimension=8,
+        source_set_sha256=request["candidate_source_recipe"], input_dimension=8,
         hidden_width=1, output_bits=4)
     equal(decoded(candidate.manifest), expected_manifest, "ridge_actual_new_manifest")
     expected_selected = dict(selected, generation=generation,
@@ -122,7 +122,7 @@ def verify(readback, plan, request):
         selected=attachments["candidate.selected.json"][0], candidate=candidate_meta,
         proposal_receipt=receipt, source_model_identity=source.identity,
         expected_frontier=plan.snapshot.frontier, producer_build_identity=request["producer_build_identity"],
-        candidate_source_scope=request["candidate_source_scope"], generation=generation,
+        candidate_source_recipe=request["candidate_source_recipe"], generation=generation,
         original_serving_generation=selected["generation"],
         inherited_calibration_is_not_a_new_measurement=True,
         independent_user_utility_proven=False, **common), "ridge_entire_candidate_outcome")

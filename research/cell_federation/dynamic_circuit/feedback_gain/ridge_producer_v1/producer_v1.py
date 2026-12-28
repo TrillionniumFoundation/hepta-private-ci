@@ -87,7 +87,7 @@ class Producer:
                 require(time.monotonic_ns() < deadline, "ridge_deadline_after_setup")
                 source_keys = plan.authority_keys(compiled.identity)
                 require(self._input_key == source_keys[1],
-                        "ridge_input_key_must_bind_exact_synthetic_derivation_scope")
+                        "ridge_input_key_must_bind_exact_synthetic_source_recipe_digest")
                 registries = [(self._input_registry, (self._input_key,)),
                               (self._model_registry, source_keys)]
                 # Strong references survive the complete ordered scope.

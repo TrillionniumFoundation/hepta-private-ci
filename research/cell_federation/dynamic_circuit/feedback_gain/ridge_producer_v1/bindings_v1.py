@@ -9,8 +9,8 @@ EDIT_PROFILE = b"hepta.memory.quantized-head-edit.v1:hidden=original-q12;affine-
 
 
 def prelabel_source_binding(request, prelabel_raw, targets):
-    return digest(b"hepta.memory-ridge.producer-observed-source.v1\0"
-        + bytes.fromhex(request["candidate_source_scope"])
+    return digest(b"hepta.memory-ridge.producer-observed-source.v2\0"
+        + bytes.fromhex(request["candidate_source_recipe"])
         + bytes.fromhex(digest(prelabel_raw))
         + bytes.fromhex(request["observation_id"])
         + b"".join(value.to_bytes(8, "little", signed=True) for value in targets)
@@ -21,7 +21,7 @@ def snapshots(request, source, source_binding, targets):
     selected = request["source"]["selected"]
     epoch_parts = (request["epoch_id"], selected["encoder_digest"],
         selected["preprocessor_digest"], request["target_projection_digest"],
-        request["objective_digest"], request["candidate_source_scope"])
+        request["objective_digest"], request["candidate_source_recipe"])
     epoch = digest(RIDGE_PROFILE+Q12_PROFILE+DRIVE_PROFILE+bytes.fromhex(digest(source))
         + b"".join(bytes.fromhex(value) for value in epoch_parts)
         + Q.to_bytes(8, "little")+(1).to_bytes(8, "little"))

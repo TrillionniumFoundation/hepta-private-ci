@@ -6,7 +6,7 @@ from research.cell_federation.memory_router_adapter.records import (
     decoded, digest, encoded, is_digest, require)
 
 API_SOURCE_COMMIT = "08e013ee3bb077a906c60fa9c4798ada5dadbebc"
-PROFILE = "hepta.memory-ridge.producer.v1:one-observation;D=8;H=1;K=4;source=U4090-coordinate1;query=registered-corner;prelabel=actual-port-predict;synthetic-head0=16777216;other-targets=actual-prior;weight=1;lambda-raw=16777216;identity-capacity=1;fresh-propose=1;L2=3/4096;raw-bound=16384;replace-residual=8192;minimum-improvement=402653184;candidate=actual-returned-bytes;wide-integer=canonical-decimal;f64=exact-hex-bits".encode()
+PROFILE = "hepta.memory-ridge.producer.v1:one-observation;D=8;H=1;K=4;source=U4090-coordinate1;query=registered-corner;prelabel=actual-port-predict;synthetic-head0=16777216;other-targets=actual-prior;weight=1;lambda-raw=16777216;identity-capacity=1;fresh-propose=1;L2=3/4096;raw-bound=16384;replace-residual=8192;minimum-improvement=402653184;provenance=predeclared-source-recipe-v2;candidate=actual-returned-bytes;wide-integer=canonical-decimal;f64=exact-hex-bits".encode()
 S, Q = 4096, 1 << 24
 QUERY_WORDS = (-S, S, S, S, -S, -S, -S, -S)
 QUERY_BYTES = b"".join(word.to_bytes(2, "little", signed=True) for word in QUERY_WORDS)
@@ -79,9 +79,9 @@ def attachment(name, raw):
     return dict(path=name, bytes=len(raw), sha256=digest(raw))
 
 
-def derivation_scope(request, source_weights):
-    data = bytearray(b"hepta.memory-ridge.producer-source-scope.v1\0" + PROFILE)
-    for name in ("source_model_identity", "expected_frontier", "producer_build_identity",
+def source_recipe_digest(request, source_weights):
+    data = bytearray(b"hepta.memory-ridge.producer-source-recipe.v2\0" + PROFILE)
+    for name in ("source_model_identity", "producer_build_identity",
                  "epoch_id", "observation_id", "objective_digest", "target_projection_digest"):
         require(is_digest(request[name]) and request[name] != "0"*64, "ridge_scope_digest")
         data.extend(bytes.fromhex(request[name]))

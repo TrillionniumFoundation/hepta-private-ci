@@ -57,9 +57,9 @@ pub fn load(request: &Request, journal: &mut Journal) -> Result<Loaded, String> 
                         4090, -4096, 2048, -2048, 0, 0, 0, 0]
         || artifact.input_dimension() != 8 || artifact.hidden_width() != 1
         || artifact.output_bits() != 4 || artifact.output_width() != 5
-        || request.derivation_scope(artifact.digest())? != digest(&request.candidate_source_scope)?
+        || request.source_recipe_digest(artifact.digest())? != digest(&request.candidate_source_recipe)?
     {
-        return Err("source_shape_or_derivation_scope".to_owned());
+        return Err("source_shape_or_source_recipe_digest".to_owned());
     }
     let selected = request.source.selected.native()?;
     let (_, port) = journal.call(Api::PortFromBytes,
@@ -105,8 +105,8 @@ pub fn predict_then_present(
         "profile": "public-synthetic-head0-and-actual-other-prior-logits",
         "prelabel_attachment": attachment, "target_logits_q24": targets, "weight": 1,
         "blind_evaluation": false, "independent_user_outcome": false}))?;
-    let mut binding = b"hepta.memory-ridge.producer-observed-source.v1\0".to_vec();
-    binding.extend_from_slice(digest(&request.candidate_source_scope)?.as_array());
+    let mut binding = b"hepta.memory-ridge.producer-observed-source.v2\0".to_vec();
+    binding.extend_from_slice(digest(&request.candidate_source_recipe)?.as_array());
     binding.extend_from_slice(Digest32::of_bytes(&raw).as_array());
     binding.extend_from_slice(digest(&request.observation_id)?.as_array());
     for target in &targets {

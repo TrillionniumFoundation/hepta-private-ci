@@ -6,7 +6,7 @@ from research.cell_federation.memory_router_adapter.io_bound import write_new
 from research.cell_federation.memory_router_adapter.records import AuthorityKey
 from ..online_head_owner.records_v1 import Model, Snapshot
 from .codec_v1 import (
-    PROFILE, QUERY_BYTES, SOURCE_WORDS, decoded, derivation_scope, digest,
+    PROFILE, QUERY_BYTES, SOURCE_WORDS, decoded, source_recipe_digest, digest,
     encoded, is_digest, require, words)
 
 
@@ -49,18 +49,37 @@ class Plan:
             epoch_id=self.epoch_id, observation_id=self.observation_id,
             objective_digest=self.objective_digest,
             target_projection_digest=self.target_projection_digest)
-        result["candidate_source_scope"] = derivation_scope(result, digest(self.model.artifact))
+        result["candidate_source_recipe"] = source_recipe_digest(result, digest(self.model.artifact))
         return result
 
     def authority_keys(self, build_identity):
-        # Paths/execution do not enter the source-scope recipe. This only names
-        # the two required keys; a caller must have separately admitted both.
-        request = self.request(Path("/ridge-plan-unexecuted"), "scope-only", build_identity)
         selected = decoded(self.model.selected_json)
+        recipe = recipe_scope(self.model, producer_build_identity=build_identity,
+            epoch_id=self.epoch_id, observation_id=self.observation_id,
+            objective_digest=self.objective_digest,
+            target_projection_digest=self.target_projection_digest)
         source = self.model.endpoint(QUERY_BYTES).authority_key(build_identity)
-        candidate = AuthorityKey(request["candidate_source_scope"],
-            selected["runtime_digest"], selected["device_digest"], build_identity)
+        candidate = AuthorityKey(recipe, selected["runtime_digest"],
+            selected["device_digest"], build_identity)
         return source, candidate
+
+
+def recipe_scope(model, *, producer_build_identity, epoch_id, observation_id,
+                 objective_digest, target_projection_digest):
+    """Name a predeclarable recipe, without an owner observation or a grant.
+
+    A caller may explicitly admit this scope before entering the owner. The
+    actual frontier is later bound by Request/PRELABEL/observation/receipt and
+    the original Snapshot comparison; it is not claimed by this recipe.
+    """
+    require(type(model) is Model and words(model.artifact) == SOURCE_WORDS,
+            "ridge_recipe_original_model")
+    request = dict(source_model_identity=model.identity,
+        producer_build_identity=producer_build_identity, epoch_id=epoch_id,
+        observation_id=observation_id, objective_digest=objective_digest,
+        target_projection_digest=target_projection_digest,
+        source=dict(selected=decoded(model.selected_json), query_bytes=list(QUERY_BYTES)))
+    return source_recipe_digest(request, digest(model.artifact))
 
 
 def prepare(plan, directory, execution, build_identity):

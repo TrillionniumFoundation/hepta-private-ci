@@ -7,7 +7,7 @@ use serde::Serialize;
 
 pub const API_SOURCE_COMMIT: &str = "08e013ee3bb077a906c60fa9c4798ada5dadbebc";
 pub const REQUEST_SCHEMA: &str = "hepta.memory-ridge.producer.request.v1";
-pub const PROFILE: &[u8] = b"hepta.memory-ridge.producer.v1:one-observation;D=8;H=1;K=4;source=U4090-coordinate1;query=registered-corner;prelabel=actual-port-predict;synthetic-head0=16777216;other-targets=actual-prior;weight=1;lambda-raw=16777216;identity-capacity=1;fresh-propose=1;L2=3/4096;raw-bound=16384;replace-residual=8192;minimum-improvement=402653184;candidate=actual-returned-bytes;wide-integer=canonical-decimal;f64=exact-hex-bits";
+pub const PROFILE: &[u8] = b"hepta.memory-ridge.producer.v1:one-observation;D=8;H=1;K=4;source=U4090-coordinate1;query=registered-corner;prelabel=actual-port-predict;synthetic-head0=16777216;other-targets=actual-prior;weight=1;lambda-raw=16777216;identity-capacity=1;fresh-propose=1;L2=3/4096;raw-bound=16384;replace-residual=8192;minimum-improvement=402653184;provenance=predeclared-source-recipe-v2;candidate=actual-returned-bytes;wide-integer=canonical-decimal;f64=exact-hex-bits";
 pub const S: i64 = 4096;
 pub const Q: i64 = 1 << 24;
 
@@ -26,7 +26,7 @@ pub struct Request {
     pub observation_id: String,
     pub objective_digest: String,
     pub target_projection_digest: String,
-    pub candidate_source_scope: String,
+    pub candidate_source_recipe: String,
 }
 
 pub fn digest(value: &str) -> Result<Digest32, String> {
@@ -68,17 +68,17 @@ impl Request {
         for value in [&self.source_model_identity, &self.expected_frontier,
                       &self.producer_build_identity, &self.epoch_id, &self.observation_id,
                       &self.objective_digest, &self.target_projection_digest,
-                      &self.candidate_source_scope] {
+                      &self.candidate_source_recipe] {
             digest(value)?;
         }
         Ok(())
     }
 
-    pub fn derivation_scope(&self, source_weights: Digest32) -> Result<Digest32, String> {
-        let mut bytes = b"hepta.memory-ridge.producer-source-scope.v1\0".to_vec();
+    pub fn source_recipe_digest(&self, source_weights: Digest32) -> Result<Digest32, String> {
+        let mut bytes = b"hepta.memory-ridge.producer-source-recipe.v2\0".to_vec();
         bytes.extend_from_slice(PROFILE);
-        for text in [&self.source_model_identity, &self.expected_frontier,
-                     &self.producer_build_identity, &self.epoch_id, &self.observation_id,
+        for text in [&self.source_model_identity, &self.producer_build_identity,
+                     &self.epoch_id, &self.observation_id,
                      &self.objective_digest, &self.target_projection_digest] {
             bytes.extend_from_slice(digest(text)?.as_array());
         }

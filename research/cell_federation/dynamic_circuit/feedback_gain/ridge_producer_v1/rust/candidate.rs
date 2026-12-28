@@ -34,7 +34,7 @@ pub fn publish(
         "weights_sha256": candidate.digest().to_string(),
         "encoder_sha256": request.source.selected.encoder_digest,
         "preprocessor_sha256": request.source.selected.preprocessor_digest,
-        "source_set_sha256": request.candidate_source_scope,
+        "source_set_sha256": request.candidate_source_recipe,
         "input_dimension": candidate.input_dimension(),
         "hidden_width": candidate.hidden_width(), "output_bits": candidate.output_bits()});
     let manifest_raw = serde_json::to_vec(&manifest)
@@ -56,7 +56,7 @@ pub fn publish(
         "source_model_identity": request.source_model_identity,
         "expected_frontier": request.expected_frontier,
         "producer_build_identity": request.producer_build_identity,
-        "candidate_source_scope": request.candidate_source_scope,
+        "candidate_source_recipe": request.candidate_source_recipe,
         "generation": generation, "original_serving_generation": request.source.selected.generation,
         "inherited_calibration_is_not_a_new_measurement": true,
         "owner_adoption_authorized": false, "source_use_authority_granted": false,
