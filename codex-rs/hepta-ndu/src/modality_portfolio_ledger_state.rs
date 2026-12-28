@@ -113,6 +113,7 @@ pub struct RiccatiPortfolioLedgerV1 {
     pub(super) paid_cost: Option<FixedQ32>,
     pub(super) pending: Option<RiccatiLedgerAttemptV1>,
     pub(super) history: Vec<RiccatiLedgerAttemptV1>,
+    pub(super) preference_source: Option<crate::preference_artifact::AdoptedPreference>,
 }
 
 impl RiccatiPortfolioLedgerV1 {
@@ -165,6 +166,7 @@ impl RiccatiPortfolioLedgerV1 {
             phase: RiccatiLedgerPhaseV1::Ready,
             pending: None,
             history: Vec::new(),
+            preference_source: None,
         })
     }
 
@@ -407,6 +409,9 @@ impl RiccatiPortfolioLedgerV1 {
         axes: [FixedQ32; 2],
         continuation_digest: Digest32,
     ) -> Result<(), RiccatiLedgerErrorV1> {
+        if self.preference_source.is_some() {
+            return Err(RiccatiLedgerErrorV1::RequiresAuthorizedPreference);
+        }
         if self.phase != RiccatiLedgerPhaseV1::Ready || self.pending.is_some() {
             return Err(RiccatiLedgerErrorV1::Phase);
         }

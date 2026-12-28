@@ -23,6 +23,9 @@ use codex_hepta_types::Digest32;
 use std::error::Error;
 use std::fmt;
 
+#[path = "modality_portfolio_preference.rs"]
+mod preference_adoption;
+
 #[path = "modality_portfolio_ledger_state.rs"]
 mod state;
 pub use state::RiccatiLedgerAttemptV1;
@@ -41,6 +44,7 @@ pub enum RiccatiLedgerErrorV1 {
     CostDomain,
     Clock,
     Continuation,
+    RequiresAuthorizedPreference,
     Cost(InformationCostErrorV1),
     Choice(CountedPortfolioErrorV1),
     Encoder(F32PortfolioError),
