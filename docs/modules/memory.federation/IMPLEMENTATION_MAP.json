@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "28290c82037a398fdea6fb3dd99192041cca5b8f",
-    "tree": "0c0424d61d90df6b2f7e4fea69231ccab6c9924f"
+    "commit": "3536adeedab4eaedf2dfa408afb5dd2ad82d58e0",
+    "tree": "9a55c7e36b022d3af623fe3aff5c94a316f9b845"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "memory.federation",
@@ -18,7 +18,7 @@
   ],
   "sourceRootPresent": true,
   "productionImplementation": false,
-  "productCallerState": "composed_candidate_pending_execution",
+  "productCallerState": "composed_candidate_hia_native_terminal_selection_pending_current_execution",
   "productionWriterState": "not_applicable_read_only",
   "operations": [
     {
@@ -29,7 +29,9 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-memory-federation/src/v2_tests.rs",
-        "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs"
+        "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+        "codex-rs/hepta-memory-federation/src/terminal_plan_tests.rs",
+        "hia/tests/test_federation_terminal_plan_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "execute_once",
@@ -37,8 +39,12 @@
       "delegatedCallees": [
         "codex-rs/hepta-memory/src/cognitive_runtime.rs",
         "codex-rs/hepta-agentd/src/runtime.rs",
-        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs"
-      ]
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "codex-rs/hepta-memory-federation/src/terminal_plan.rs",
+        "codex-rs/utils/hia-native/src/federation_terminal_plan.rs",
+        "hia/federation_terminal_plan.hepta"
+      ],
+      "sourceSemantics": "With hia-native enabled, the original execute_once path delegates terminal prefix length, truncated count, validity, completeness and unsigned expiry to federation_terminal_plan.hepta after the original response, authority and post-I/O horizon admission. The typed adapter binds the reply to the source observations and rejects inconsistent validity, incomplete retained prefixes and altered Partial coverage before moving the unchanged item prefix. Authentication, transport, cancellation/deadline races, receipts and final result validation remain owned by the existing Rust owner."
     },
     {
       "operation": "observe_cancellation",
@@ -56,6 +62,7 @@
     }
   ],
   "repositoryControlledGaps": [
+    "Migrate the remaining Rust owner admission, authentication, transport, horizon and lifecycle behavior to HIA. The source presently delegates terminal-plan decisions through the hia-native feature; full owner migration and activation remain pending.",
     "Run exact-current-head focused/package/product-composition/all-target/strict-lint checks and deterministic merge-candidate checks; fix any defect before changing productExecutionProved.",
     "Product turn cancellation is currently enforced by host future-drop propagation; add explicit product cancellation attribution/receipt wiring if canonical cancellation observability is required."
   ],
@@ -150,8 +157,8 @@
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "28290c82037a398fdea6fb3dd99192041cca5b8f",
-    "tree": "0c0424d61d90df6b2f7e4fea69231ccab6c9924f"
+    "commit": "3536adeedab4eaedf2dfa408afb5dd2ad82d58e0",
+    "tree": "9a55c7e36b022d3af623fe3aff5c94a316f9b845"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -181,11 +188,19 @@
     },
     {
       "path": "codex-rs/hepta-memory-federation",
-      "object": "0dbad90233ad86eb46cca05bcbeb630fe8f78a9f"
+      "object": "6d67e5858d3f4e2f3524bf9465848abe1ef9e3c6"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation/src/terminal_plan.rs",
+      "object": "0ce0781aaab9cd33dc89a151c41954576f2762c6"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation/src/terminal_plan_tests.rs",
+      "object": "f49165ca32b9a8a3b9b6fb9975f97cc17e6eae6b"
     },
     {
       "path": "codex-rs/hepta-memory-federation/src/v2.rs",
-      "object": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f"
+      "object": "87a39a37fef61c506a4bd827e72f8ac4d6f4b359"
     },
     {
       "path": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
@@ -200,8 +215,20 @@
       "object": "e9d95645fbb93a262e7ec2e9dcd54889b43d6b4b"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/federation_terminal_plan.rs",
+      "object": "597d067bac48b910b4e79240cbb78fcebbf1795a"
+    },
+    {
       "path": "docs/modules/memory.federation/TECHNICAL.md",
       "object": "cfe666c5e0d3fbc76b86382b6c3c738bd065a335"
+    },
+    {
+      "path": "hia/federation_terminal_plan.hepta",
+      "object": "ed77292bba871d331f8c03bbe388ee2ba3e1a061"
+    },
+    {
+      "path": "hia/tests/test_federation_terminal_plan_abi.py",
+      "object": "ea9aaf106685ed187ae1e4407a8d3a06b95bb4a6"
     }
   ]
 }

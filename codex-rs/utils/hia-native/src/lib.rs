@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "federation-terminal-plan",
     feature = "intuition-calibrated",
     feature = "objective-timestamp",
     feature = "artifact-lifecycle",
@@ -664,3 +665,8 @@ pub use compact_retention::compact_retention;
 mod supervisor_lifecycle;
 #[cfg(feature = "supervisor-lifecycle")]
 pub use supervisor_lifecycle::supervisor_lifecycle;
+
+#[cfg(feature = "federation-terminal-plan")]
+mod federation_terminal_plan;
+#[cfg(feature = "federation-terminal-plan")]
+pub use federation_terminal_plan::federation_terminal_plan;

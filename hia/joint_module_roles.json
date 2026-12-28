@@ -4312,6 +4312,55 @@
       "source_sha256": "e39578c70050bd751ae724d15044a6ab2abc5825db3e64f1864355b81d6b076b",
       "source_git_blob": "2ee5d6360c1028f3866ad2be5d91c088502043fb",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "federation_terminal_plan",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/federation_terminal_plan.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "After the original V2 terminal response and authority validation and post-I/O horizon checks in execute_once, HIA selects the retained prefix length, omitted count, completeness, revocation/staleness validity and the four-way unsigned expiry. The existing owner moves the unchanged prefix and retains authentication, transport, stop/deadline races, receipts and final result validation. No whole federation owner or deployment qualification is claimed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-federation",
+          "path": "codex-rs/hepta-memory-federation"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-federation",
+              "path": "codex-rs/hepta-memory-federation"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-memory-federation",
+              "path": "codex-rs/hepta-memory-federation"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_federation_terminal_plan_abi.py",
+      "source_revision": null,
+      "source_git_blob": "ed77292bba871d331f8c03bbe388ee2ba3e1a061",
+      "source_sha256": "757a7718e13fbbaca4b37bae77250f9c71ef19c0519c5c523fb0262d5851b496",
+      "authored_from_revision": "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4",
+      "abi_contract": "hia/federation_terminal_plan.buffer_contract.json",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [
