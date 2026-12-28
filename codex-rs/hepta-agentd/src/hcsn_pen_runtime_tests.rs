@@ -23,13 +23,20 @@ use support::publish;
 #[path = "hcsn_pen_runtime_rejection_tests.rs"]
 mod rejection;
 
-#[tokio::test]
-async fn pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_handle() {
-    let mut fixture = Fixture::new(WitnessMode::Writable).await;
-    let publication = publish(&mut fixture, MODEL, |_| {}).await;
-    fixture.state.mark_app_server_ready().expect("ready");
-    let task = fixture.start();
-    let model = load(&fixture, &publication).await;
+#[derive(Debug, Eq, PartialEq)]
+struct PenRow {
+    points: [u8; 16],
+    manifest: Digest32,
+    class: u8,
+    spikes: u16,
+    logits: [u32; 10],
+}
+
+async fn evaluate_pen_rows(
+    fixture: &Fixture,
+    publication: &support::Publication,
+    model: &crate::SharedTerminalRuntimeModelV1,
+) -> (Vec<PenRow>, f32) {
     assert_eq!(
         Digest32::of_bytes(MODEL),
         "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
@@ -42,6 +49,8 @@ async fn pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_
             .parse()
             .expect("raw rows SHA")
     );
+    assert_eq!(ROWS.len(), 12 + 8 * 61);
+    let mut rows = Vec::new();
     let mut maximum = 0.0_f32;
     for row in ROWS[12..].chunks_exact(61) {
         let points: [u8; 16] = row[2..18].try_into().expect("raw coordinates");
@@ -79,11 +88,34 @@ async fn pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_
             reference_logits[usize::from(row[18])]
         );
         for (actual, reference) in output.prediction.logits.iter().zip(reference_logits) {
+            assert!(actual.is_finite());
             maximum = maximum.max((actual - reference).abs());
         }
+        rows.push(PenRow {
+            points,
+            manifest: output.manifest_digest,
+            class: output.prediction.class(),
+            spikes: output.prediction.spike_count,
+            logits: output.prediction.logits.map(f32::to_bits),
+        });
     }
-    println!("native owner raw rows=8 max_scalar_logit_abs={maximum}");
+    assert_eq!(rows.len(), 8);
     assert!(maximum <= 0.003);
+    (rows, maximum)
+}
+
+#[tokio::test]
+async fn pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_handle() {
+    let mut fixture = Fixture::new(WitnessMode::Writable).await;
+    let publication = publish(&mut fixture, MODEL, |_| {}).await;
+    fixture.state.mark_app_server_ready().expect("ready");
+    let task = fixture.start();
+    let model = load(&fixture, &publication).await;
+    let (rows, maximum) = evaluate_pen_rows(&fixture, &publication, &model).await;
+    println!(
+        "native owner raw rows={} max_scalar_logit_abs={maximum}",
+        rows.len()
+    );
     let mut other = Fixture::new(WitnessMode::Writable).await;
     other.state.mark_app_server_ready().expect("other ready");
     let other_task = other.start();
@@ -314,6 +346,7 @@ async fn signed_pen_artifact_reopens_and_honors_replay_revocation() {
     fixture.state.mark_app_server_ready().expect("ready");
     let mut task = fixture.start();
     let first = load(&fixture, &publication).await;
+    let (before, cold_max) = evaluate_pen_rows(&fixture, &publication, &first).await;
 
     // The shared terminal owner restarts inside the same Agentd generation.
     // Reopen both stores each time, without reissuing the grant or publishing again.
@@ -375,12 +408,33 @@ async fn signed_pen_artifact_reopens_and_honors_replay_revocation() {
             Phase::Granted => {
                 let restored = load(&fixture, &publication).await;
                 assert!(!Arc::ptr_eq(&first.owner, &restored.owner));
+                let (after, reopened_max) =
+                    evaluate_pen_rows(&fixture, &publication, &restored).await;
+                assert_eq!(before, after);
                 let access = CognitiveAccess::agent_private(publication.source.owner_id().clone());
                 fixture
                     .source
                     .revoke_shared_experience(&access, &publication.source)
                     .await
                     .expect("revoke Replay");
+                let predict = || Request::PredictPenPhase {
+                    model: restored.clone(),
+                    points: before[0].points,
+                };
+                assert!(matches!(
+                    fixture.handle.call(predict()).await,
+                    Err(Error::PenPhase(HcsnPenModelErrorV1::Source(
+                        SharedTerminalCellError::Source(CognitiveStoreError::AccessDenied(_))
+                    )))
+                ));
+                assert!(matches!(
+                    fixture.handle.call(predict()).await,
+                    Err(Error::Binding("model is not resident"))
+                ));
+                println!(
+                    "pen_reopen rows={} cold_max={cold_max} reopened_max={reopened_max} identical=true replay_denied=true evicted=true",
+                    before.len()
+                );
             }
             Phase::Revoked => {
                 assert!(matches!(
