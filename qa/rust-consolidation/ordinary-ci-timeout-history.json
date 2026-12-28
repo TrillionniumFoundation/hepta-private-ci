@@ -1,0 +1,45 @@
+{
+  "source_branch": "fix/rust-scoped-inner-timeout-20261212-e6cc",
+  "source_tip": "83277a7c112d5df77cc9ba7d54bd7d7a0ede4077",
+  "integration_parent": "9b2f264906da8889f9c0818c612ba9f16a4440c6",
+  "best_common_ancestors": [
+    "c1e598d269a11f377e88c745a734f22c20e5a0b6"
+  ],
+  "source_increment_commits": [
+    "83277a7c112d5df77cc9ba7d54bd7d7a0ede4077"
+  ],
+  "source_increment_paths": [
+    ".github/workflows/blocking-ci.yml"
+  ],
+  "current_blob": "40227ea005b8eb95fc1a8171f11a2ca17bf122e1",
+  "donor_blob": "d9a9c6410c6d9cf8ce428e62a4a9c6642f79a6ce",
+  "resolution": "Existing integration contains the same execution timeout and child invocation. Preserve its separate formatting/test steps and original command order; retain source ancestry through a standard merge.",
+  "equivalent_command": {
+    "executable": [
+      "python3",
+      "scripts/hepta_ci_exec.py"
+    ],
+    "options": {
+      "--timeout-seconds": "SHARD_TIMEOUT",
+      "--output": "$RUNNER_TEMP/impact-test.json"
+    },
+    "child": [
+      "python3",
+      "scripts/hepta_ci_dependencies.py",
+      "--base",
+      "$BASE_SHA",
+      "--tested",
+      "$TESTED_SHA",
+      "--shard-count",
+      "4",
+      "--shard-index",
+      "$SHARD_INDEX",
+      "--output",
+      "$RUNNER_TEMP/cargo-impact.json",
+      "--run"
+    ]
+  },
+  "timeout_expression": "${{ matrix.shard == 0 && 6600 || 3600 }}",
+  "job_minutes_expression": "${{ matrix.shard == 0 && 120 || 75 }}",
+  "scope": "No Rust source, individual test timeout, retry setting, HIA path, remote branch or main mutation."
+}
