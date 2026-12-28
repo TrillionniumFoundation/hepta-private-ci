@@ -66,6 +66,12 @@ pub(super) struct Slot {
 }
 
 impl Slot {
+    #[cfg(test)]
+    pub(super) fn partial_reply(&mut self) -> Result<()> {
+        self.file.seek(SeekFrom::End(0))?;
+        self.file.write_all(&[1, 0])?;
+        Ok(())
+    }
     pub(super) fn create(
         mut file: File,
         directory: &File,

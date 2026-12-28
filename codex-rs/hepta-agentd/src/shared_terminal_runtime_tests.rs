@@ -389,3 +389,6 @@ mod capture;
 
 #[path = "cross_owner_terminal_relation_tests.rs"]
 mod cross_owner_relation;
+
+#[path = "ordinary_decision_tests.rs"]
+mod decision_journal;

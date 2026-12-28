@@ -135,7 +135,14 @@ impl Fixture {
                 open("ledger"),
                 binding,
                 64,
-                LedgerRecovery::Acknowledged(prior.anchor),
+                if prior.anchor.sequence == 0 {
+                    // A failed first witness has never acknowledged a record.
+                    // Use the same exact genesis case as historical_append_tests.
+                    assert!(prior.anchor.chain_digest.is_zero());
+                    LedgerRecovery::Unacknowledged
+                } else {
+                    LedgerRecovery::Acknowledged(prior.anchor)
+                },
             )
             .expect("recover ledger");
             let (trust, signing) =

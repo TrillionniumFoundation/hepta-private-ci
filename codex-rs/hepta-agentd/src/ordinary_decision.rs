@@ -84,10 +84,22 @@ impl OrdinaryDecisionJournalV1 {
         if entries.len() >= self.limit || entries.contains_key(&name) {
             return Err(Error::Unavailable);
         }
-        let slot = Slot::create(file, directory, self.ledger, operation, expected)?;
-        let id = slot.id;
-        entries.insert(name, (id, Some(slot)));
-        Ok(id)
+        // Charge the capacity before sync, without serializing unrelated files.
+        entries.insert(name.clone(), (Digest32::ZERO, None));
+        drop(entries);
+        let result = Slot::create(file, directory, self.ledger, operation, expected);
+        let mut entries = self.entries()?;
+        match result {
+            Ok(slot) => {
+                let id = slot.id;
+                entries.insert(name, (id, Some(slot)));
+                Ok(id)
+            }
+            Err(error) => {
+                entries.remove(&name);
+                Err(error)
+            }
+        }
     }
     /// Release an unused slot only. Never remove a file or infer non-commit.
     pub fn cancel(&self, record: &StableId, id: Digest32) -> Result<()> {
@@ -103,14 +115,16 @@ impl OrdinaryDecisionJournalV1 {
         let name = original.decision.record_id.to_string();
         let mut entries = self.entries()?;
         let (_, value) = entries.get_mut(&name).ok_or(Error::Unavailable)?;
-        value
-            .as_mut()
-            .ok_or(Error::Unavailable)?
-            .verify(self.ledger, original)?;
+        let mut slot = value.take().ok_or(Error::Unavailable)?;
+        drop(entries);
+        if let Err(error) = slot.verify(self.ledger, original) {
+            self.entries()?.insert(name, (slot.id, Some(slot)));
+            return Err(error);
+        }
         Ok(Pending {
             owner: self,
             name,
-            slot: value.take().ok_or(Error::Unavailable)?,
+            slot,
         })
     }
 }
@@ -119,6 +133,13 @@ pub(crate) struct Pending<'a> {
     owner: &'a OrdinaryDecisionJournalV1,
     name: String,
     slot: Slot,
+}
+
+#[cfg(test)]
+impl Pending<'_> {
+    pub(crate) fn partial_reply(&mut self) -> Result<()> {
+        self.slot.partial_reply()
+    }
 }
 
 impl Drop for Pending<'_> {
