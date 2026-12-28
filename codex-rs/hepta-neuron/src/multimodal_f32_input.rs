@@ -12,6 +12,8 @@ use crate::SharedEncoderDriver;
 use crate::SharedEncoderError;
 #[cfg(test)]
 use crate::SharedEncoderOwnerV1;
+#[cfg(test)]
+use crate::f32_word_to_q24_v1;
 pub use codex_hepta_encoder_core::multimodal_f32_input::ModalityF32InputV1;
 pub use codex_hepta_encoder_core::multimodal_f32_input::ModalityF32SpecV1;
 pub use codex_hepta_encoder_core::multimodal_f32_input::MultimodalF32BindingV1;
