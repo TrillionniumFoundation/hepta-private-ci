@@ -18,14 +18,14 @@ use super::MEMORY_CELL_Q12_PROFILE_V1;
 use super::MemoryCellArtifactV1;
 use super::MemoryCellModelError;
 
-#[path = "memory_ridge_stats.rs"]
-mod stats;
 #[path = "memory_ridge_lifecycle.rs"]
 mod lifecycle;
-#[path = "memory_ridge_solve.rs"]
-mod solve;
 #[path = "memory_ridge_proposal.rs"]
 mod proposal;
+#[path = "memory_ridge_solve.rs"]
+mod solve;
+#[path = "memory_ridge_stats.rs"]
+mod stats;
 
 pub use proposal::MemoryCellRidgeObjectiveV1;
 pub use proposal::MemoryCellRidgeProposalErrorV1;
@@ -149,8 +149,14 @@ impl MemoryCellRidgeStateV1 {
         if anchor.hidden_width > 256 || anchor.output_bits > 16 {
             return Err(E::UnsupportedShape);
         }
-        let bindings = [epoch.epoch, epoch.encoder, epoch.preprocessor,
-            epoch.target_projection, epoch.objective, epoch.source_scope];
+        let bindings = [
+            epoch.epoch,
+            epoch.encoder,
+            epoch.preprocessor,
+            epoch.target_projection,
+            epoch.objective,
+            epoch.source_scope,
+        ];
         if bindings.contains(&Digest32::ZERO)
             || !(1..=1_u64 << 48).contains(&epoch.lambda_raw)
             || !(1..=4096).contains(&epoch.identity_capacity)
@@ -216,9 +222,13 @@ impl MemoryCellRidgeStateV1 {
     ) -> Result<MemoryCellRidgeMutationV1, MemoryCellRidgeErrorV1> {
         use MemoryCellRidgeErrorV1 as E;
         self.require_current(expected_epoch, expected_revision)?;
-        if observation.identity.is_zero() || observation.source_binding.is_zero()
+        if observation.identity.is_zero()
+            || observation.source_binding.is_zero()
             || observation.target_logits_q24.len() != self.anchor.output_bits
-            || observation.target_logits_q24.iter().any(|value| !(-(1_i64 << 38)..=1_i64 << 38).contains(value))
+            || observation
+                .target_logits_q24
+                .iter()
+                .any(|value| !(-(1_i64 << 38)..=1_i64 << 38).contains(value))
         {
             return Err(E::InvalidObservation);
         }
@@ -237,18 +247,30 @@ impl MemoryCellRidgeStateV1 {
             return Err(E::Capacity);
         }
         let next_revision = self.revision.checked_add(1).ok_or(E::ArithmeticOverflow)?;
-        let hidden_q12 = self.anchor.hidden_q12(&observation.input_q12).map_err(E::Input)?;
+        let hidden_q12 = self
+            .anchor
+            .hidden_q12(&observation.input_q12)
+            .map_err(E::Input)?;
         let mut content = Digest32Builder::default();
         content.update(b"hepta.memory.ridge.observation.v1\0");
         content.update(self.epoch_binding.as_array());
         content.update(observation.identity.as_array());
         content.update(observation.source_binding.as_array());
         content.update(&observation.weight.to_le_bytes());
-        for value in &observation.input_q12 { content.update(&value.to_le_bytes()); }
-        for value in &observation.target_logits_q24 { content.update(&value.to_le_bytes()); }
-        let row = ActiveRow { observation, hidden_q12, content_digest: content.finish() };
+        for value in &observation.input_q12 {
+            content.update(&value.to_le_bytes());
+        }
+        for value in &observation.target_logits_q24 {
+            content.update(&value.to_le_bytes());
+        }
+        let row = ActiveRow {
+            observation,
+            hidden_q12,
+            content_digest: content.finish(),
+        };
         let statistics = self.statistics.with_row(&row, stats::RowChange::Add)?;
-        self.identities.insert(row.observation.identity, IdentityRecord::Active(row));
+        self.identities
+            .insert(row.observation.identity, IdentityRecord::Active(row));
         self.statistics = statistics;
         self.revision = next_revision;
         Ok(MemoryCellRidgeMutationV1::Applied)

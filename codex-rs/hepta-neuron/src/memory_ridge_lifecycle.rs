@@ -47,23 +47,39 @@ impl MemoryCellRidgeStateV1 {
             || self.anchor.input_dimension != shard.anchor.input_dimension
             || self.anchor.hidden_width != shard.anchor.hidden_width
             || self.anchor.output_bits != shard.anchor.output_bits
-            || self.anchor.weights != shard.anchor.weights {
+            || self.anchor.weights != shard.anchor.weights
+        {
             return Err(E::EpochMismatch);
         }
-        if shard.identities.is_empty() { return Err(E::EmptyShard); }
+        if shard.identities.is_empty() {
+            return Err(E::EmptyShard);
+        }
         for (identity, incoming) in &shard.identities {
             if matches!(incoming, IdentityRecord::Active(_))
-                && matches!(self.identities.get(identity), Some(IdentityRecord::Removed)) {
+                && matches!(self.identities.get(identity), Some(IdentityRecord::Removed))
+            {
                 return Err(E::RemovedIdentity);
             }
         }
         let shard_digest = shard.snapshot().contribution_set;
-        if self.imported.contains(&shard_digest) { return Ok(M::AlreadyMerged); }
-        if shard.identities.keys().any(|identity| self.identities.contains_key(identity)) {
+        if self.imported.contains(&shard_digest) {
+            return Ok(M::AlreadyMerged);
+        }
+        if shard
+            .identities
+            .keys()
+            .any(|identity| self.identities.contains_key(identity))
+        {
             return Err(E::Overlap);
         }
-        let count = self.identities.len().checked_add(shard.identities.len()).ok_or(E::Capacity)?;
-        if count > self.epoch.identity_capacity { return Err(E::Capacity); }
+        let count = self
+            .identities
+            .len()
+            .checked_add(shard.identities.len())
+            .ok_or(E::Capacity)?;
+        if count > self.epoch.identity_capacity {
+            return Err(E::Capacity);
+        }
         let revision = self.revision.checked_add(1).ok_or(E::ArithmeticOverflow)?;
         let anchor = ExactStatistics::anchored(&self.anchor, self.epoch.lambda_raw)?;
         let statistics = self.statistics.merge_disjoint(&shard.statistics, &anchor)?;

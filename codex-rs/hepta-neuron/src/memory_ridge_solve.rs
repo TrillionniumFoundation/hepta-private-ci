@@ -37,18 +37,33 @@ pub(super) struct SolvedHead {
 }
 
 fn finite(value: f64) -> Result<f64, MemoryCellRidgeSolveErrorV1> {
-    if value.is_finite() { Ok(value) } else { Err(MemoryCellRidgeSolveErrorV1::NonFinite) }
+    if value.is_finite() {
+        Ok(value)
+    } else {
+        Err(MemoryCellRidgeSolveErrorV1::NonFinite)
+    }
 }
 
 impl MemoryCellRidgeStateV1 {
     pub(super) fn solve(&self) -> Result<SolvedHead, MemoryCellRidgeSolveErrorV1> {
         #[cfg(test)]
-        let trace_call = super::super::ridge_trace::Call::begin(super::super::ridge_trace::Operation::RidgeSolve);
+        let trace_call = super::super::ridge_trace::Call::begin(
+            super::super::ridge_trace::Operation::RidgeSolve,
+        );
         use MemoryCellRidgeSolveErrorV1 as E;
-        let ExactStatistics { width, outputs, s, b, .. } = &self.statistics;
+        let ExactStatistics {
+            width,
+            outputs,
+            s,
+            b,
+            ..
+        } = &self.statistics;
         let (p, k) = (*width, *outputs);
-        if s.len() != p * (p + 1) / 2 || b.len() != p * k
-            || p != self.anchor.hidden_width + 1 || k != self.anchor.output_bits {
+        if s.len() != p * (p + 1) / 2
+            || b.len() != p * k
+            || p != self.anchor.hidden_width + 1
+            || k != self.anchor.output_bits
+        {
             return Err(E::Statistics(MemoryCellRidgeErrorV1::InvalidStatistics));
         }
         let started = Instant::now();
@@ -60,7 +75,9 @@ impl MemoryCellRidgeStateV1 {
                     value = finite(value - lower[row * p + prior] * lower[column * p + prior])?;
                 }
                 lower[row * p + column] = if row == column {
-                    if value <= 0.0 { return Err(E::NonPositivePivot); }
+                    if value <= 0.0 {
+                        return Err(E::NonPositivePivot);
+                    }
                     finite(value.sqrt())?
                 } else {
                     finite(value / lower[column * p + column])?
@@ -76,9 +93,13 @@ impl MemoryCellRidgeStateV1 {
             for row in 0..p {
                 let mut centered = b[row * k + output];
                 for column in 0..p {
-                    let term = mul(self.statistics.at(row, column),
-                        i128::from(anchor[column * k + output])).map_err(E::Statistics)?;
-                    centered = centered.checked_sub(term)
+                    let term = mul(
+                        self.statistics.at(row, column),
+                        i128::from(anchor[column * k + output]),
+                    )
+                    .map_err(E::Statistics)?;
+                    centered = centered
+                        .checked_sub(term)
                         .ok_or(E::Statistics(MemoryCellRidgeErrorV1::ArithmeticOverflow))?;
                 }
                 let mut value = centered as f64;
@@ -95,7 +116,10 @@ impl MemoryCellRidgeStateV1 {
                 delta[row * k + output] = finite(value / lower[row * p + row])?;
             }
         }
-        let words = delta.iter().zip(anchor).map(|(change, word)| finite(change + f64::from(*word)))
+        let words = delta
+            .iter()
+            .zip(anchor)
+            .map(|(change, word)| finite(change + f64::from(*word)))
             .collect::<Result<Vec<_>, _>>()?;
         let solve_wall_nanos = started.elapsed().as_nanos();
         let started = Instant::now();
@@ -106,7 +130,9 @@ impl MemoryCellRidgeStateV1 {
                 let mut predicted = 0.0;
                 let mut denominator = 1.0 + target.abs();
                 for column in 0..p {
-                    let term = finite(self.statistics.at(row, column) as f64 * words[column * k + output])?;
+                    let term = finite(
+                        self.statistics.at(row, column) as f64 * words[column * k + output],
+                    )?;
                     predicted = finite(predicted + term)?;
                     denominator = finite(denominator + term.abs())?;
                 }
@@ -115,27 +141,50 @@ impl MemoryCellRidgeStateV1 {
             }
         }
         if maximum_relative_residual > 1e-10 {
-            return Err(E::DiagnosticResidual { maximum_relative_residual });
+            return Err(E::DiagnosticResidual {
+                maximum_relative_residual,
+            });
         }
         let diagnostic_wall_nanos = started.elapsed().as_nanos();
         #[cfg(test)]
         trace_call.complete();
-        Ok(SolvedHead { words, report: MemoryCellRidgeSolveReportV1 {
-            feature_width_with_bias: p, output_bits: k, maximum_relative_residual,
-            factor_wall_nanos, solve_wall_nanos, diagnostic_wall_nanos,
-        } })
+        Ok(SolvedHead {
+            words,
+            report: MemoryCellRidgeSolveReportV1 {
+                feature_width_with_bias: p,
+                output_bits: k,
+                maximum_relative_residual,
+                factor_wall_nanos,
+                solve_wall_nanos,
+                diagnostic_wall_nanos,
+            },
+        })
     }
 
-    pub(super) fn objective_components(&self, words: &[i16]) -> Result<super::proposal::MemoryCellRidgeObjectiveV1, MemoryCellRidgeErrorV1> {
+    pub(super) fn objective_components(
+        &self,
+        words: &[i16],
+    ) -> Result<super::proposal::MemoryCellRidgeObjectiveV1, MemoryCellRidgeErrorV1> {
         let total = self.statistics.objective(words)?;
         let second = (self.anchor.input_dimension + 1) * self.anchor.hidden_width;
         let mut anchored = 0;
         for (candidate, anchor) in words.iter().zip(&self.anchor.weights[second..]) {
             let delta = i128::from(*candidate) - i128::from(*anchor);
-            anchored = add(anchored, mul(i128::from(self.epoch.lambda_raw), mul(delta, delta)?)?)?;
+            anchored = add(
+                anchored,
+                mul(i128::from(self.epoch.lambda_raw), mul(delta, delta)?)?,
+            )?;
         }
-        let data = total.checked_sub(anchored).ok_or(MemoryCellRidgeErrorV1::ArithmeticOverflow)?;
-        if data < 0 { return Err(MemoryCellRidgeErrorV1::InvalidStatistics); }
-        Ok(super::proposal::MemoryCellRidgeObjectiveV1 { data, anchor: anchored, total })
+        let data = total
+            .checked_sub(anchored)
+            .ok_or(MemoryCellRidgeErrorV1::ArithmeticOverflow)?;
+        if data < 0 {
+            return Err(MemoryCellRidgeErrorV1::InvalidStatistics);
+        }
+        Ok(super::proposal::MemoryCellRidgeObjectiveV1 {
+            data,
+            anchor: anchored,
+            total,
+        })
     }
 }
