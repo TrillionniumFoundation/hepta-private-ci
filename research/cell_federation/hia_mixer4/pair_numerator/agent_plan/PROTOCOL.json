@@ -1,0 +1,46 @@
+{
+  "automatic_retry_or_search": false,
+  "base_commit": "ea4a62dc6032727a8bdb7c70a8b1211f64cbcbf2",
+  "baseline": "Canonical lowering of the same Core in the same fresh context as the candidate.",
+  "budgets": {
+    "candidate_count": 1,
+    "memory_bytes": 268435456,
+    "model_tokens": 100000,
+    "native_time_ms": 60000,
+    "wall_time_ms": 1800000
+  },
+  "candidate": "Exactly the checked-in MACHINE_PLAN.json. No source change or automatic search.",
+  "candidate_count": 1,
+  "canonical_core_sha256": "40e8bbb7e21e0ab35d5110ca0def22188206aa020f080e327e63c075dfa4770f",
+  "core_changes_allowed": false,
+  "cost_policy_sha256": "4fd280e4dcc0a116b27c60596b569a87bbeac2a5f0498fc68849bd071ea630b3",
+  "foundation_model_claim": false,
+  "future_invocation_forecast": 1720,
+  "guard_removal_allowed": false,
+  "hypothesis": "Explicit v5 register allocation can reduce scalar frame storage. Additional callee-save instructions may offset any benefit; no latency benefit is assumed.",
+  "interpretation": "The ordered same-host ctypes timing is descriptive. It cannot by itself establish a training or end-to-end speedup; the full cost and independent semantic evidence remain necessary.",
+  "planned_cases": 430,
+  "prior_functional_receipt_sha256": "85195d4a527a541e072aa808640862176e71115561490acd352acd3a1d322a19",
+  "production_adoption": false,
+  "production_slot_change": false,
+  "record": [
+    "all tool refusals and attempts",
+    "exact Core, plan, image and proof bytes",
+    "complete workload observations",
+    "actual frame/instruction/image sizes",
+    "observed cost prefix and unknown external costs"
+  ],
+  "repetitions": 3,
+  "required_gates": [
+    "fresh context",
+    "Core admission",
+    "machine plan lifetime, leaf and frame validation",
+    "actual emitted encoding validation",
+    "independent all-input actual-ELF refinement",
+    "all 430 frozen cases including all 10 refusal cases"
+  ],
+  "schema": "hepta.hia.pair-register-plan-protocol.v1",
+  "status": "prospective_before_plan_admission_emission_or_execution",
+  "warmup_iterations": 1,
+  "workload_sha256": "7116c9cd09b231addef1d7fc450b19a9d0214a5afe3a4ad3301ea9ba2d074d71"
+}
