@@ -437,6 +437,7 @@ pub use memory_citation_gate::memory_citation_census_payload_v1;
 pub use memory_citation_gate::verify_memory_citation_census_v1;
 
 mod direct_pair_codec;
+mod direct_pair_clock;
 mod direct_pair_types;
 mod direct_pair_verify;
 
@@ -468,6 +469,14 @@ pub use direct_pair_types::DirectPairTaskV1;
 pub use direct_pair_types::DirectPairUsabilityV1;
 pub use direct_pair_types::direct_pair_profile_digest_v1;
 pub use direct_pair_verify::verify_direct_pair_observations_v1;
+pub use direct_pair_verify::verify_direct_pair_observations_at_v1;
+pub use direct_pair_clock::DirectPairVerificationTimeV1;
+pub use direct_pair_clock::DirectPairEvidenceClockUnitV1;
+
+#[cfg(feature = "direct-pair-memory-host")]
+mod direct_pair_trust_owner;
+#[cfg(feature = "direct-pair-memory-host")]
+pub use direct_pair_trust_owner::DirectPairTrustOwnerV1;
 
 #[cfg(feature = "direct-pair-memory-host")]
 mod direct_pair_memory_host;
