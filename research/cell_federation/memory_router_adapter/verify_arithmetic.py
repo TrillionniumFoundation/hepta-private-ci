@@ -12,7 +12,7 @@ from fractions import Fraction as F
 Q = 1 << 24
 Q12 = 4096
 ALPHA, KAPPA, EPSILON = F(27, 32), F(3, 64), F(5, 4 * Q)
-EXPECTED_PROTOCOL = "4a1462111105e1c75defaa03e6043bfb51a46de8bc2a24a433ff035cefbc3eef"
+EXPECTED_PROTOCOL = "23aee71253e8008f97aa2b9ee6b7cf10f6ecd07b438de32cf7bb5844edb07ef8"
 DIRECTORY = Path(__file__).resolve().parent
 
 
@@ -181,12 +181,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    source_names = ("verify_arithmetic.py", "PROTOCOL.json", "THEORY.md",
+    source_names = ("verify_arithmetic.py", "PROTOCOL.json", "PROTOCOL_V2.json", "THEORY.md",
                     "INTERFACE.md", "SOURCE_BINDINGS.json", "README.md")
     before = {name: hashlib.sha256((DIRECTORY / name).read_bytes()).hexdigest()
               for name in source_names}
-    assert before["PROTOCOL.json"] == EXPECTED_PROTOCOL
-    protocol = json.loads((DIRECTORY / "PROTOCOL.json").read_bytes())
+    assert before["PROTOCOL_V2.json"] == EXPECTED_PROTOCOL
+    protocol = json.loads((DIRECTORY / "PROTOCOL_V2.json").read_bytes())
     assert [row["id"] for row in protocol["arithmetic_cases"]] == [
         "A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09"]
     cases = (lambda: a01(protocol), lambda: aggregate(4, 22),
