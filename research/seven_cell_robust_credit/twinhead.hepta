@@ -1,0 +1,85 @@
+hia-asm.v1 hepta.hia.program.v8 twinhead
+exports(twinhead)
+fn twinhead(parent:u64,sample:u64,side:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,sample:u64,side:u64)
+  unit:u64 = const() {"value":4294967296}
+  one:u64 = const() {"value":1}
+  pgood:bool = compare.le(parent,unit)
+  agood:bool = compare.le(sample,one)
+  bvalid:bool = compare.le(side,one)
+  bits:bool = bool.and(agood,bvalid)
+  valid:bool = bool.and(bits,pgood)
+  branch valid orient(parent,sample,side) reject()
+block orient(pr:u64,s:u64,d:u64)
+  full:u64 = const() {"value":4294967296}
+  mid:u64 = const() {"value":2147483648}
+  bit:u64 = const() {"value":1}
+  right:bool = compare.le(mid,pr)
+  mirror:u64 = int.sub.checked(full,pr)
+  sa:u64 = int.sub.checked(bit,s)
+  sd:u64 = int.sub.checked(bit,d)
+  p:u64 = select(right,pr,mirror)
+  a:u64 = select(right,s,sa)
+  j:u64 = select(right,d,sd)
+  bound:u64 = const() {"value":3221225472}
+  outer:bool = compare.le(bound,p)
+  branch outer extreme(p,j,pr) inner(p,a,j,pr)
+block extreme(high:u64,which:u64,source:u64)
+  digit:u64 = const() {"value":1}
+  three:u64 = const() {"value":3}
+  num:u64 = int.add.checked(high,digit)
+  bottom:u64 = int.div.checked(num,three)
+  take:bool = compare.le(digit,which)
+  estimate:u64 = select(take,high,bottom)
+  jump done(estimate,source)
+block inner(u:u64,v:u64,w:u64,o:u64)
+  half:u64 = const() {"value":2147483648}
+  bias:u64 = const() {"value":4611686018427387904}
+  delta:u64 = int.sub.checked(u,half)
+  dist:u64 = int.mul.checked(delta,delta)
+  cost:u64 = int.add.checked(bias,dist)
+  start:u64 = const() {"value":0}
+  width:u64 = const() {"value":1073741824}
+  jump search(start,width,cost,u,v,w,o)
+block search(x:u64,gap:u64,limit:u64,k:u64,act:u64,slot:u64,raw:u64)
+  top:u64 = const() {"value":4294967296}
+  two:u64 = const() {"value":2}
+  zero:u64 = const() {"value":0}
+  trial:u64 = int.add.checked(x,gap)
+  sum:u64 = int.add.checked(top,trial)
+  value:u64 = int.mul.checked(sum,trial)
+  fits:bool = compare.le(value,limit)
+  next:u64 = select(fits,trial,x)
+  step:u64 = int.div.checked(gap,two)
+  last:bool = compare.le(step,zero)
+  branch last round(next,limit,k,act,slot,raw) search(next,step,limit,k,act,slot,raw)
+block round(f:u64,c:u64,m:u64,b:u64,i:u64,r:u64)
+  scale:u64 = const() {"value":4294967296}
+  midpoint:u64 = const() {"value":2147483648}
+  inc:u64 = const() {"value":1}
+  other:u64 = int.add.checked(scale,f)
+  at:u64 = int.mul.checked(f,other)
+  offset:u64 = int.add.checked(midpoint,f)
+  compareto:u64 = int.add.checked(at,offset)
+  below:bool = compare.le(c,compareto)
+  ceil:u64 = int.add.checked(f,inc)
+  z:u64 = select(below,f,ceil)
+  opp:u64 = int.sub.checked(scale,m)
+  lastval:u64 = int.sub.checked(scale,z)
+  positive:bool = compare.le(inc,b)
+  low:u64 = select(positive,opp,z)
+  highval:u64 = select(positive,lastval,m)
+  upper:bool = compare.le(inc,i)
+  out:u64 = select(upper,highval,low)
+  jump done(out,r)
+block done(ans:u64,orig:u64)
+  total:u64 = const() {"value":4294967296}
+  middle:u64 = const() {"value":2147483648}
+  pos:bool = compare.le(middle,orig)
+  invert:u64 = int.sub.checked(total,ans)
+  forecast:u64 = select(pos,ans,invert)
+  ret(forecast)
+block reject()
+  failure:u64 = const() {"value":18446744073709551615}
+  ret(failure)
+end

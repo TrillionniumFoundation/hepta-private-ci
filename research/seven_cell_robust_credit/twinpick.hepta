@@ -1,0 +1,23 @@
+hia-asm.v1 hepta.hia.program.v8 twinpick
+exports(twinpick)
+fn twinpick(parent:u64,lower:u64,upper:u64,label:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,lower:u64,upper:u64,label:u64)
+  unit:u64 = const() {"value":4294967296}
+  bit:u64 = const() {"value":1}
+  x:bool = compare.le(lower,parent)
+  y:bool = compare.le(parent,upper)
+  z:bool = compare.le(upper,unit)
+  good:bool = compare.le(label,bit)
+  order:bool = bool.and(x,y)
+  limit:bool = bool.and(z,good)
+  valid:bool = bool.and(order,limit)
+  branch valid decide(lower,upper,label) reject()
+block decide(left:u64,right:u64,result:u64)
+  one:u64 = const() {"value":1}
+  positive:bool = compare.le(one,result)
+  answer:u64 = select(positive,right,left)
+  ret(answer)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
