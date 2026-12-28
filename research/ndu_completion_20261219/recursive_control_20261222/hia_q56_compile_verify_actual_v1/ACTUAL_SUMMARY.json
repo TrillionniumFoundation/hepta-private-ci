@@ -1,0 +1,150 @@
+{
+  "schema": "hepta.q56.compile-verify-only.actual-summary.v1",
+  "execution_chain_complete": true,
+  "all_nine_transport_domain_joins_accepted": true,
+  "all_required_claims_proved": false,
+  "claims": [
+    {
+      "claim": "core_admission",
+      "status": "proved",
+      "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+      "evidence_artifact": {
+        "id": "a-757b67cc178d4bdf802e212ed19de94b",
+        "sha256": "741b03f76c9a4dd5f4382ecdba0e3e254caf5d672cd20c8691bfdc9152415250",
+        "uri": "hia://artifacts/d33ce5f895f04dc797a170ef65e5758f"
+      },
+      "assumptions_artifact": {
+        "id": "a-60cc0d2f3ec5430caa29f347489d9cd2",
+        "sha256": "5ee286f8e45db76a7f70774d2a2c3117a86df8e59ea2527a8cefb5c18e7e78f8",
+        "uri": "hia://artifacts/26dfdccd256e49bb86395cc713e1eec9"
+      }
+    },
+    {
+      "claim": "encoding_check",
+      "status": "proved",
+      "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim",
+      "evidence_artifact": {
+        "id": "a-77a42abb9bcc461cb4c2cb63b8c5d3ae",
+        "sha256": "ad12991b3269cf6893c679b17b7b1732b51e72a99f49503446d5b6ce104b141c",
+        "uri": "hia://artifacts/8305d5af35a94e73be30b41fa6738c31"
+      },
+      "assumptions_artifact": {
+        "id": "a-a2d46cb1ed0e49ba9d29fab8d25cdee8",
+        "sha256": "2877f96f1fc0d454d8d4e94662441d0c10933fb599aab2146e77640098e31226",
+        "uri": "hia://artifacts/63131a27ff4042efbaaac24558dbede0"
+      }
+    },
+    {
+      "claim": "lowering_refinement",
+      "status": "unsupported",
+      "domain": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions.",
+      "evidence_artifact": {
+        "id": "a-be155b39c3414c46a6878381b2159b23",
+        "sha256": "fa489b087490840bf92215a9da3a64b91a2368a12bbfe6a9e63c84425ece963f",
+        "uri": "hia://artifacts/6819562fd7024d3cac9e3861ece16594"
+      },
+      "assumptions_artifact": {
+        "id": "a-2fceac50b8ab4560b98208b0f1933012",
+        "sha256": "18e6ddbf8b958c03078a55a8f9eeec151611b3192f1e487bf651fc0c36b2dca3",
+        "uri": "hia://artifacts/84461395364c405f88339a4bfc9aaf7c"
+      }
+    }
+  ],
+  "raw_core_sha256": "4a376f53c44dc715792b4c7624606d14f46af5b16cf382be45cccab17bc8dd21",
+  "canonical_core_sha256": "098031c0935c2e8545718581f5caa466bfb0e6d7474a3fc0cd78236d544792d5",
+  "context": {
+    "id": "ctx-0b93634c2d7048d2a885b695f6db1913",
+    "sha256": "334278c8d6bfbc5322d0922e7ebf24063f2dc8ee917c6f16c0f7bf87423bb766"
+  },
+  "candidate": {
+    "id": "a-c7c28041864c463da9987cdecdf34591",
+    "sha256": "098031c0935c2e8545718581f5caa466bfb0e6d7474a3fc0cd78236d544792d5",
+    "uri": "hia://artifacts/ebe006fd0e5d413ba52507a91e92875d"
+  },
+  "emission": {
+    "adopted": false,
+    "backend_profile": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "build_receipt": {
+      "id": "a-700348afcb744167919184d6384feb02",
+      "sha256": "7a81f0cc70e499bdcc9aa9b03e75131bfa910561c07527630a492c259250e285",
+      "uri": "hia://artifacts/63b3180c87bb46b9844fc1527f0ac432"
+    },
+    "candidate": {
+      "id": "a-c7c28041864c463da9987cdecdf34591",
+      "sha256": "098031c0935c2e8545718581f5caa466bfb0e6d7474a3fc0cd78236d544792d5",
+      "uri": "hia://artifacts/ebe006fd0e5d413ba52507a91e92875d"
+    },
+    "codegen_backend": "hia-direct",
+    "external_assembler_used": false,
+    "linker_used": true,
+    "llvm_codegen_used": false,
+    "native_artifact": {
+      "id": "a-306a4f9fdf214a73bd96b50c9e6c6ccd",
+      "sha256": "a90549edae96ce4d2c007e12c788966c40a108f3595ad407c460bc63b491a39a",
+      "uri": "hia://artifacts/d6c91cfa46aa4558817e5788fc97f7e9"
+    },
+    "native_execution_observed": false,
+    "target_profile": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    }
+  },
+  "calls": {
+    "hia_artifact": 4,
+    "hia_context": 1,
+    "hia_candidate": 1,
+    "hia_verify": 2,
+    "hia_emit": 1,
+    "hia_evaluate": 0,
+    "candidate_native_invocations": 0,
+    "hia_adopt": 0,
+    "future_319_workloads": 0,
+    "worker_jobs": 9,
+    "process_status": 9,
+    "process_read": 9,
+    "target_retries": 0
+  },
+  "logs": {
+    "stdout_bytes": 26236,
+    "stderr_bytes": 0,
+    "all_dual_eof": true,
+    "all_complete_durable": true,
+    "all_automatic_retry_false": true
+  },
+  "source_bundle": {
+    "blob": "76150b51c95d591cef2e87c2f41bdb9c2efab2d2",
+    "bytes": 2889629,
+    "sha256": "0544f4ffd1973fa44dbe52fb08c98bcfff8d824a7dca5e5be677e3859861ffea"
+  },
+  "source_review": {
+    "blob": "173c298b617fca770b0789ec943d6666faf7c5ee",
+    "bytes": 9959,
+    "sha256": "3369560c84641a075ce504556ef454901163a72cfff6f4e93dc90f2abe81edfd"
+  },
+  "scope_limits": [
+    "lowering_refinement unsupported is not a passed required proof",
+    "encoding_check is same-implementation reemission equality, not independent ISA refinement",
+    "exact two-export Core/profile/claims unchanged",
+    "two (0,0) cases are interface declarations, not 319-product qualification",
+    "shared artifact and build receipt are issued immutable references; their payload bytes were not separately downloaded in this nine-stage chain",
+    "no candidate native calls, evaluate, adoption, source split, or profile substitution",
+    "internal encoding-check rederivation is reported separately from the single explicit hia_emit invocation"
+  ],
+  "observer_notes": [
+    {
+      "kind": "local_inspection_error",
+      "message": "A cache inspection passed an already-parsed object to structured(), which reported missing structured result. The next local inspection used its value field. No H request or stored original was changed."
+    },
+    {
+      "kind": "display_truncation",
+      "message": "A previous local response projection call completed its stores but the tool display exceeded available context. Cache was inspected before any next dispatch; stage 0 was not repeated."
+    },
+    {
+      "kind": "local_packaging_display_error",
+      "message": "The first final-bundle assembly stored all files successfully, then its display call failed because a local text string shadowed the text() output helper. Packaging was resumed from the saved files; no H or Git create call occurred in that failed display cell."
+    }
+  ]
+}
