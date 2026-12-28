@@ -172,12 +172,17 @@ class EditableFeedbackOwner:
             current.transition, current.prefix, current.frontier, current.state))
 
     def _failed(self, old, observation, error, published, **details):
-        base = self._live if published else old
+        # A BaseException can fall after the Live assignment but before the
+        # caller sets its local flag. The actual locked pointer is authoritative.
+        base = self._live
+        actual_publication = base is not old
         self._live = replace(base, snapshot=replace(base.snapshot, poisoned=True,
             revision=min(MAX_CLOCK, base.snapshot.revision+1),
             risk_observation_json=observation))
         failure = dict(type=type(error).__name__, error=str(error)[:2048],
-            already_published=published, transition=base.snapshot.transition,
+            already_published=actual_publication, local_publication_flag=published,
+            publication_flag_disagrees=(published != actual_publication),
+            transition=base.snapshot.transition,
             prefix=base.snapshot.prefix, state=base.snapshot.state,
             pending=None if base.snapshot.pending is None else base.snapshot.pending.identity,
             attempts=tuple(self._attempts), retained_origins=tuple(self._origins),
