@@ -63,9 +63,24 @@ async fn original_history(schema: HistoricalSchema) -> (tempfile::TempDir, Sqlit
     create_private_directory(home.path()).expect("private owner directory");
     let pool = inspect_history(&home).await;
     let (migrator, target, metadata_version) = match schema {
-        HistoricalSchema::Canonical22 | HistoricalSchema::OriginalWire23 => (&MIGRATOR, 22, 22),
-        HistoricalSchema::Canonical25 => (&MIGRATOR, 25, 25),
-        HistoricalSchema::Canonical30 => (&MIGRATOR, 30, 30),
+        HistoricalSchema::Canonical22 | HistoricalSchema::OriginalWire23 => (
+            migration_profiles::original_effect_migrator()
+                .expect("published original effect catalog"),
+            22,
+            22,
+        ),
+        HistoricalSchema::Canonical25 => (
+            migration_profiles::original_effect_migrator()
+                .expect("published original effect catalog"),
+            25,
+            25,
+        ),
+        HistoricalSchema::Canonical30 => (
+            migration_profiles::original_effect_migrator()
+                .expect("published original effect catalog"),
+            30,
+            30,
+        ),
         HistoricalSchema::OriginalPq20
         | HistoricalSchema::OriginalPq21
         | HistoricalSchema::OriginalPq22
@@ -98,17 +113,26 @@ async fn original_history(schema: HistoricalSchema) -> (tempfile::TempDir, Sqlit
         ),
     };
     migrator
-        .run_to(target, &pool)
+        .run_to(1, &pool)
         .await
-        .expect("real original published migrations");
+        .expect("original owner metadata schema");
     sqlx::query(
-        "INSERT INTO automation_meta (singleton, schema_version, owner_agent_id) VALUES (1, ?, ?)",
+        "INSERT INTO automation_meta (singleton, schema_version, owner_agent_id) VALUES (1, 1, ?)",
     )
-    .bind(metadata_version)
     .bind(OWNER)
     .execute(&pool)
     .await
-    .expect("original logical owner");
+    .expect("original logical owner before its published migrations");
+    migrator
+        .run_to(target, &pool)
+        .await
+        .expect("real original published migrations");
+    let actual_metadata: i64 =
+        sqlx::query_scalar("SELECT schema_version FROM automation_meta WHERE singleton = 1")
+            .fetch_one(&pool)
+            .await
+            .expect("metadata emitted by the original SQL");
+    assert_eq!(actual_metadata, metadata_version);
     if matches!(schema, HistoricalSchema::OriginalWire23) {
         let mut original_wire = migration_profiles::original_wire_migrator()
             .expect("published original wire catalog")
@@ -179,13 +203,26 @@ async fn canonical_and_original_wire_owners_reopen_with_exact_history_and_tasks(
         let mut expected_original = migration_records(&pool).await;
         let tasks = task_records(&pool).await;
         assert_eq!(tasks.len(), 1);
-        if matches!(schema, HistoricalSchema::OriginalWire23) {
-            expected_original
-                .iter_mut()
-                .find(|row| row.0 == 23)
-                .expect("real original wire-v23 row")
-                .0 = 26;
+        // The original effect v25 prefix owns the bounded/listing SQL at
+        // 23/24/25. Its three exact identities move to the current catalog.
+        // Wire v23 is byte-identical to current v23 and retains its version;
+        // shared SQL cannot supply a distinct historical provenance bit.
+        if matches!(schema, HistoricalSchema::Canonical25) {
+            for row in &mut expected_original {
+                row.0 = match row.0 {
+                    23 => 24,
+                    24 => 29,
+                    25 => 30,
+                    version => version,
+                };
+            }
         }
+        let expected_count = match schema {
+            HistoricalSchema::Canonical22
+            | HistoricalSchema::Canonical25
+            | HistoricalSchema::OriginalWire23 => 36,
+            _ => 39,
+        };
         pool.close().await;
         let owner = AgentId::parse(OWNER).expect("owner ID");
         for _ in 0..2 {
@@ -193,7 +230,7 @@ async fn canonical_and_original_wire_owners_reopen_with_exact_history_and_tasks(
                 .await
                 .expect("real owner upgrades and reopens");
             let actual = migration_records(&store.pool).await;
-            assert_eq!(actual.len(), MIGRATOR.iter().count());
+            assert_eq!(actual.len(), expected_count);
             for original in &expected_original {
                 let persisted = actual
                     .iter()
@@ -232,39 +269,46 @@ async fn canonical_and_original_wire_owners_reopen_with_exact_history_and_tasks(
 
 #[tokio::test]
 async fn final_wire_migration_failure_rolls_back_rebinding_and_schema() {
-    let (home, pool) = original_history(HistoricalSchema::OriginalWire23).await;
-    sqlx::query(
-        "CREATE TRIGGER controlled_wire_finalization_failure
-        BEFORE INSERT ON _sqlx_migrations WHEN NEW.version = 27
-        BEGIN SELECT RAISE(ABORT, 'controlled final migration write failure'); END",
-    )
-    .execute(&pool)
-    .await
-    .expect("last-step controlled failure");
-    let before = migration_records(&pool).await;
-    let tasks = task_records(&pool).await;
-    let schema = schema_records(&pool).await;
-    pool.close().await;
-    let owner = AgentId::parse(OWNER).expect("owner ID");
-    assert!(
-        AutomationStore::open_root(home.path().to_path_buf(), owner.clone())
-            .await
-            .is_err()
-    );
-    let pool = inspect_history(&home).await;
-    assert_eq!(migration_records(&pool).await, before);
-    assert_eq!(task_records(&pool).await, tasks);
-    assert_eq!(schema_records(&pool).await, schema);
-    sqlx::query("DROP TRIGGER controlled_wire_finalization_failure")
+    // Retain the original shared-v23 failure cut and also exercise the
+    // divergent wire catalog's actual v26 -> v27 finalization transaction.
+    for history in [
+        HistoricalSchema::OriginalWire23,
+        HistoricalSchema::OriginalWire26,
+    ] {
+        let (home, pool) = original_history(history).await;
+        sqlx::query(
+            "CREATE TRIGGER controlled_wire_finalization_failure
+            BEFORE INSERT ON _sqlx_migrations WHEN NEW.version = 27
+            BEGIN SELECT RAISE(ABORT, 'controlled final migration write failure'); END",
+        )
         .execute(&pool)
         .await
-        .expect("remove only the private test failure");
-    pool.close().await;
-    let store = AutomationStore::open_root(home.path().to_path_buf(), owner)
-        .await
-        .expect("unchanged history can retry the complete owner transaction");
-    assert_eq!(task_records(&store.pool).await, tasks);
-    store.close().await;
+        .expect("last-step controlled failure");
+        let before = migration_records(&pool).await;
+        let tasks = task_records(&pool).await;
+        let schema = schema_records(&pool).await;
+        pool.close().await;
+        let owner = AgentId::parse(OWNER).expect("owner ID");
+        assert!(
+            AutomationStore::open_root(home.path().to_path_buf(), owner.clone())
+                .await
+                .is_err()
+        );
+        let pool = inspect_history(&home).await;
+        assert_eq!(migration_records(&pool).await, before);
+        assert_eq!(task_records(&pool).await, tasks);
+        assert_eq!(schema_records(&pool).await, schema);
+        sqlx::query("DROP TRIGGER controlled_wire_finalization_failure")
+            .execute(&pool)
+            .await
+            .expect("remove only the private test failure");
+        pool.close().await;
+        let store = AutomationStore::open_root(home.path().to_path_buf(), owner)
+            .await
+            .expect("unchanged history can retry the complete owner transaction");
+        assert_eq!(task_records(&store.pool).await, tasks);
+        store.close().await;
+    }
 }
 
 #[tokio::test]
@@ -297,7 +341,7 @@ async fn final_catalog_convergence_failure_preserves_every_original_history() {
         let (home, pool) = original_history(history).await;
         sqlx::query(
             "CREATE TRIGGER controlled_catalog_convergence_failure
-             BEFORE INSERT ON _sqlx_migrations WHEN NEW.version = 33
+             BEFORE INSERT ON _sqlx_migrations WHEN NEW.version = 39
              BEGIN SELECT RAISE(ABORT, 'controlled catalog convergence failure'); END",
         )
         .execute(&pool)
