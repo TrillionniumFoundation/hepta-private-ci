@@ -1,0 +1,11 @@
+--- v1/source/recovery.py
++++ v2/source/recovery.py
+@@ -169,7 +169,7 @@
+ 
+ def page_data(request, terminal):
+     need(terminal.get('status') == 'completed' and type(terminal.get('request_id')) is str
+-         and terminal['request_id'], 'real terminal read identity')
++         and len(terminal['request_id']) > 0, 'real terminal read identity')
+     value = terminal['result']
+     need(jb(value['artifact']) == jb(request['artifact']) and value['encoding'] == 'utf8'
+          and type(value['content']) is str and 'next_cursor' in value, 'actual opaque artifact page')
