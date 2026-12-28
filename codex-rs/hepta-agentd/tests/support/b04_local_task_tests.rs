@@ -173,3 +173,76 @@ impl Exchange {
         Ok(())
     }
 }
+
+// Optional fifth child uses this read-only view of the same ephemeral test
+// exchange. It has no submit or network endpoint and reads no arbitrary path.
+impl Exchange {
+    fn renewed_read(&self) -> Result<Observation> {
+        let next = self.pinned("task-3.json", 1904, COLD)?;
+        let stopped = self.pinned("task-4.json", 1904, COLD)?;
+        let renewed = self.pinned("task-5.json", 1904, COLD)?;
+        ensure!(renewed == stopped && stopped == next);
+        let previous = self.marker(b"B04_NEXT", &next);
+        ensure!(self.read("next.ready", 64)? == previous.as_bytes());
+        ensure!(self.read("stop.done", 64)? == self.marker(b"B04_AFTER", &stopped).as_bytes());
+        let data = [previous.as_bytes(), b"3", renewed.as_slice()].concat();
+        let binding = self.marker(b"B04_RESUME", &data);
+        ensure!(self.read("renew.done", 64)? == binding.as_bytes());
+        ensure!(binding != previous);
+        let suffix = format!(
+            " Revision 3. Local fixture block {BLOCK} at height 2. Readback {COLD}. Prior NEXT {previous}. Renewal {binding}."
+        );
+        Ok(Observation { suffix, binding })
+    }
+
+    pub(super) fn child_read() -> Result<Observation> {
+        let tmp = std::env::temp_dir();
+        let root = tmp.join("b04-chain-v1");
+        let witness = tempfile::tempdir()?;
+        let uid = fs::metadata(witness.path())?.uid();
+        for dir in [&tmp, &root] {
+            let meta = fs::symlink_metadata(dir)?;
+            ensure!(dir.is_absolute() && dir.canonicalize()?.as_path() == dir.as_path());
+            ensure!(meta.is_dir() && meta.uid() == uid && meta.mode() & 0o777 == 0o700);
+        }
+        let mut view = Self {
+            root,
+            tag: Vec::new(),
+            uid,
+        };
+        let tag = view.read("opt-in", 64)?;
+        ensure!(
+            tag.iter()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(b))
+        );
+        view.tag = tag;
+        view.renewed_read()
+    }
+
+    pub(super) async fn before_renewed(&self, previous: &Observation) -> Result<Observation> {
+        let data = [previous.binding.as_bytes(), b"3"].concat();
+        self.write_once("renew.ready", self.marker(b"B04_REGRANT", &data).as_bytes())?;
+        self.wait("renew.done").await?;
+        let observation = self.renewed_read()?;
+        eprintln!("B04_RENEW fresh_read=true linked_to_next=true revision=3");
+        Ok(observation)
+    }
+
+    pub(super) async fn after_response(&self, resumed: &Observation, stage: &Stage) -> Result<()> {
+        stage.check().await?;
+        self.write_once(
+            "response.ready",
+            self.marker(b"B04_RESPONSE", resumed.binding.as_bytes())
+                .as_bytes(),
+        )?;
+        let ack = self.wait("response.done").await?;
+        let current = self.pinned("task-6.json", 1904, COLD)?;
+        ensure!(current == self.pinned("task-4.json", 1904, COLD)?);
+        ensure!(current == self.pinned("task-5.json", 1904, COLD)?);
+        let data = [resumed.binding.as_bytes(), current.as_slice()].concat();
+        ensure!(ack == self.marker(b"B04_FINISH", &data).as_bytes());
+        stage.check().await?;
+        eprintln!("B04_RENEW after_response=true status_unchanged=true deliveries=1");
+        Ok(())
+    }
+}

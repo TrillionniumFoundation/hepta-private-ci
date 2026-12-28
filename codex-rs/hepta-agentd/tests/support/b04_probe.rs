@@ -503,3 +503,162 @@ async fn cold_rebuild() -> TestResult<()> {
     file.sync_all()?;
     Ok(())
 }
+
+// Independent client of the existing local test issuer. This contains only
+// verifier configuration, never a grant, a signer or a prior prediction.
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct RenewedRequest {
+    pub control_socket: PathBuf,
+    pub generation: u64,
+    pub verifier: codex_hepta_infer_worker_host::final_use_authorizer::FinalUseAuthorizerConfig,
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct RenewedResult {
+    pub pid: u32,
+    pub value: i64,
+    pub revision: u64,
+    pub generation: u64,
+    selection: [u8; 32],
+}
+
+pub(super) const RENEWED: &str = "b04-renewed";
+
+pub(super) fn renewed_prompt(value: i64, suffix: &str) -> String {
+    format!("Report the fixture observation {RENEWED} read {value}.{suffix}")
+}
+
+impl ColdPins {
+    pub async fn consume(
+        &self,
+        probe: &Probe,
+        request: RenewedRequest,
+    ) -> TestResult<RenewedResult> {
+        let bytes = serde_json::to_vec(&(probe, self, &request))?;
+        assert!(bytes.len() < 16 * 1024);
+        let pid = tokio::task::spawn_blocking(move || -> TestResult<u32> {
+            let mut child = Command::new(std::env::current_exe()?)
+                .args(["--ignored", "--exact", "reopen::cold_delivery"])
+                .stdin(Stdio::piped())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .spawn()?;
+            let pid = child.id();
+            assert_ne!(pid, std::process::id());
+            let mut input = child.stdin.take().ok_or("missing renewed stdin")?;
+            let sent = input.write_all(&bytes);
+            drop(input);
+            let status = child.wait()?;
+            sent?;
+            assert!(status.success(), "independent renewed client failed");
+            Ok(pid)
+        })
+        .await??;
+        let path = probe.root.join(format!("renewed-{pid}.json"));
+        let result: RenewedResult = serde_json::from_reader(File::open(path)?.take(4096))?;
+        assert_eq!(result.pid, pid);
+        assert_eq!(result.selection, probe.selection);
+        assert_eq!(result.generation, request.generation);
+        Ok(result)
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore = "requires the local renewal test, an existing issuer and private stdin"]
+async fn cold_delivery() -> TestResult<()> {
+    use codex_hepta_infer_worker_host::final_use_authorizer::UnixFinalUseAuthorizer;
+    use std::os::unix::fs::FileTypeExt;
+    use std::os::unix::fs::MetadataExt;
+
+    let (probe, pins, request): (Probe, ColdPins, RenewedRequest) =
+        serde_json::from_reader(std::io::stdin().lock().take(16 * 1024))?;
+    let caller = AgentId::parse(&probe.consumer).map_err(|error| error.to_string())?;
+    let status = super::local_task::Exchange::child_read()?;
+    let ColdUse::Observed { revision, value } = pins.rebuild(&probe).await? else {
+        return Err("renewed source unavailable".into());
+    };
+    assert_eq!(revision, 3);
+    let scope = probe.root.join("effect");
+    assert_eq!(request.verifier.authority_state_dir, scope.join("verifier"));
+    assert!(request.verifier.issuer_socket.ends_with("issuer.sock"));
+    let uid = std::fs::metadata(&scope)?.uid();
+    assert_eq!(uid, request.verifier.issuer_uid);
+    for socket in [&request.control_socket, &request.verifier.issuer_socket] {
+        let meta = std::fs::symlink_metadata(socket)?;
+        assert!(socket.is_absolute() && meta.file_type().is_socket());
+        assert_eq!(meta.uid(), uid);
+    }
+    let verifier = UnixFinalUseAuthorizer::from_config(request.verifier)?;
+    let driver = super::AppServerModelDriver::new(super::NativeWorkerConfig {
+        agentd_socket: request.control_socket,
+        agent_id: caller.clone(),
+        generation: request.generation,
+        model: "gpt-5.2".to_owned(),
+        timeout: std::time::Duration::from_secs(20),
+    })?
+    .with_turn_start_authorizer(std::sync::Arc::new(verifier));
+    let mut journal = super::DurableInferenceControl::open(
+        &probe.root.join("ordinary.journal"),
+        /*capacity*/ 32,
+    )?;
+    assert!(journal.native_record(RENEWED).is_none());
+    assert!(journal.native_record(super::STOP).is_none());
+    let owner = AgentId::parse("00000000-0000-4000-8000-000000000031")
+        .map_err(|error| error.to_string())?;
+    let layout = codex_hepta_paths::HeptaFleetRoot::parse(probe.root.join("source-fleet"))?
+        .layout()
+        .agent(&owner);
+    let source = memory::CognitiveStore::open(&layout).await?;
+    let consumer = memory::FederationConsumerAccess::new(
+        caller.clone(),
+        memory::workspace_binding_digest(&probe.workspace),
+    );
+    let purpose = memory::SharedExperiencePurposeV1::Replay {
+        parameter_scope: SCOPE.to_owned(),
+        artifact_consumer: caller,
+    };
+    let replay = source
+        .read_shared_experience(&consumer, &probe.policy, &purpose)
+        .await?;
+    assert_eq!(replay.policy_revision(), revision);
+    assert_eq!(
+        replay.source_support_digest().as_str(),
+        Digest32::from_array(probe.support).to_string()
+    );
+    let prompt = renewed_prompt(value, &status.suffix);
+    source.revalidate_shared_experience(&replay).await?;
+    let output = driver
+        .run(
+            &mut journal,
+            super::NativeAdmission {
+                request_id: RENEWED.to_owned(),
+                maximum_in_flight: 1,
+            },
+            prompt,
+            /*context_query*/ None,
+            &super::CancellationToken::new(),
+        )
+        .await?;
+    assert!(output.succeeded());
+    let record = journal
+        .native_record(RENEWED)
+        .ok_or("missing fourth record")?;
+    assert_eq!(record.request.worker_generation, request.generation);
+    assert_eq!(record.observation.as_ref(), Some(&output));
+    assert!(journal.native_record(super::STOP).is_none());
+    source.revalidate_shared_experience(&replay).await?;
+    drop(journal);
+    let result = RenewedResult {
+        pid: std::process::id(),
+        selection: probe.selection,
+        generation: request.generation,
+        revision,
+        value,
+    };
+    let mut file = File::create_new(probe.root.join(format!("renewed-{}.json", result.pid)))?;
+    serde_json::to_writer(&mut file, &result)?;
+    file.sync_all()?;
+    Ok(())
+}

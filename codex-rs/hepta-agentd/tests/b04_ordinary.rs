@@ -337,6 +337,30 @@ async fn run_ordinary(
     restart_after_revoke: bool,
     cold_rebuild: bool,
 ) -> TestResult<()> {
+    run_with_renewal(
+        stage_reference,
+        exchange,
+        restart_after_revoke,
+        cold_rebuild,
+        false,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires an explicit, local, disposable NPQ6 receiver and renewal harness"]
+async fn ordinary_turn_consumes_regranted_revision_in_fresh_process() -> TestResult<()> {
+    let exchange = local_task::Exchange::open()?;
+    run_with_renewal(true, Some(exchange), true, true, true).await
+}
+
+async fn run_with_renewal(
+    stage_reference: bool,
+    exchange: Option<local_task::Exchange>,
+    restart_after_revoke: bool,
+    cold_rebuild: bool,
+    consume_renewed: bool,
+) -> TestResult<()> {
     const PLAIN: &str = "b04-independent";
     use std::os::unix::net::SocketAddr;
 
@@ -352,6 +376,9 @@ async fn run_ordinary(
     let mut labels = vec![FIRST, NEXT];
     if cold_rebuild {
         labels.push(PLAIN);
+    }
+    if consume_renewed {
+        labels.push(reopen::RENEWED);
     }
     let expected_claims = u8::try_from(labels.len())?;
     let replies: Vec<_> = labels
@@ -560,7 +587,22 @@ async fn run_ordinary(
     } else {
         None
     };
-    let (authorizer, issuer) = if let Some(temp) = &issuer_temp {
+    let mut public_config = None;
+    let (authorizer, issuer) = if consume_renewed {
+        let socket_directory = issuer_temp
+            .as_ref()
+            .map_or(effect_root.as_path(), |temp| temp.path());
+        SocketAddr::from_pathname(socket_directory.join("issuer.sock"))?;
+        let (active, task, verifier) = effect::start_with_public_config(
+            &effect_root,
+            socket_directory,
+            agent.agent_id.to_string(),
+            expected_claims,
+        )
+        .await?;
+        public_config = Some(verifier);
+        (active, task)
+    } else if let Some(temp) = &issuer_temp {
         SocketAddr::from_pathname(temp.path().join("issuer.sock"))?;
         effect::start_with_socket_directory(
             &effect_root,
@@ -1027,7 +1069,12 @@ async fn run_ordinary(
             )
             .await?;
         assert!(output.succeeded());
-        plain_issuer.ok_or("missing ordinary issuer")?.await??;
+        let remaining_issuer = if consume_renewed {
+            plain_issuer
+        } else {
+            plain_issuer.ok_or("missing ordinary issuer")?.await??;
+            None
+        };
         let record = plain_control
             .native_record(PLAIN)
             .ok_or("plain turn absent")?
@@ -1132,6 +1179,100 @@ async fn run_ordinary(
             .check()
             .await?;
         eprintln!("B04_COLD fresh_processes=4 responses=3 stop_dispatched=false deliveries=1");
+        if consume_renewed {
+            let ex = exchange.as_ref().ok_or("missing local exchange")?;
+            let stage = stage.as_ref().ok_or("missing local stage")?;
+            let renewed_status = ex.before_renewed(status).await?;
+            assert!(final_control.native_record(reopen::RENEWED).is_none());
+            drop(final_control);
+            drop(driver);
+            drop(authorizer);
+            drop(source);
+            let result = pins
+                .consume(
+                    &probe,
+                    reopen::RenewedRequest {
+                        control_socket: agent.layout.agentd_control_socket().to_path_buf(),
+                        generation: plain_generation,
+                        verifier: public_config.ok_or("missing verifier")?,
+                    },
+                )
+                .await?;
+            remaining_issuer.ok_or("missing fourth claim")?.await??;
+            assert_ne!(result.pid, restored.pid);
+            assert_eq!(result.revision, 3);
+            assert_eq!(result.value, first.value.raw());
+            assert_eq!(result.generation, plain_generation);
+            let captured = observed.requests();
+            assert_eq!(captured.len(), 4);
+            let expected = reopen::renewed_prompt(result.value, &renewed_status.suffix);
+            assert!(
+                captured[3]
+                    .message_input_texts("user")
+                    .iter()
+                    .any(|p| p.contains(&expected))
+            );
+            for earlier in &captured[..3] {
+                assert!(
+                    earlier
+                        .message_input_texts("user")
+                        .iter()
+                        .all(|part| !part.contains(&renewed_status.suffix))
+                );
+            }
+            eprintln!(
+                "B04_RENEW fifth_process=true revision=3 rebuilt_value_used=true current_read_used=true"
+            );
+            let journal_after = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
+            assert_eq!(journal_after.native_record(FIRST), Some(&saved));
+            assert_eq!(journal_after.native_record(NEXT), Some(&second));
+            assert_eq!(journal_after.native_record(PLAIN), Some(&record));
+            assert!(journal_after.native_record(STOP).is_none());
+            let last = journal_after
+                .native_record(reopen::RENEWED)
+                .ok_or("fourth missing")?;
+            assert_eq!(last.request.worker_generation, plain_generation);
+            assert!(
+                last.observation
+                    .as_ref()
+                    .is_some_and(|output| output.succeeded())
+            );
+            let grant = last.dispatch.as_ref().ok_or("fourth claim missing")?;
+            assert_eq!(grant.codex_authority_epoch, Some(9));
+            assert_eq!(grant.codex_revocation_revision, Some(1));
+            let witness = grant
+                .codex_authority_witness_sha256
+                .as_ref()
+                .ok_or("missing witness")?;
+            assert_eq!(witness.len(), 64);
+            for prior in [&saved, &second, &record] {
+                let previous = prior.dispatch.as_ref().ok_or("earlier claim missing")?;
+                assert_ne!(
+                    previous.codex_authority_witness_sha256.as_ref(),
+                    Some(witness)
+                );
+            }
+            let source = memory::CognitiveStore::open(&layout).await?;
+            source.revalidate_shared_experience(&renewed).await?;
+            assert!(matches!(
+                source.revalidate_shared_experience(&replay).await,
+                Err(memory::CognitiveStoreError::Conflict(_))
+            ));
+            assert_eq!(
+                provider
+                    .received_requests()
+                    .await
+                    .ok_or("capture disabled")?
+                    .into_iter()
+                    .filter(|r| r.url.path().ends_with("/responses"))
+                    .count(),
+                4
+            );
+            eprintln!(
+                "B04_RENEW fourth_response=true final_use_distinct=true old_receipt_invalid=true stop_dispatched=false"
+            );
+            ex.after_response(&renewed_status, stage).await?;
+        }
     }
     Ok(())
 }

@@ -38,13 +38,29 @@ pub(super) async fn start_with_socket_directory(
     UnixFinalUseAuthorizer,
     tokio::task::JoinHandle<TestResult<()>>,
 )> {
+    let (authorizer, task, _) =
+        start_with_public_config(root, socket_directory, agent, expected_claims).await?;
+    Ok((authorizer, task))
+}
+
+// Only the public verifier settings go to the independent test caller.
+pub(super) async fn start_with_public_config(
+    root: &Path,
+    socket_directory: &Path,
+    agent: String,
+    expected_claims: u8,
+) -> TestResult<(
+    UnixFinalUseAuthorizer,
+    tokio::task::JoinHandle<TestResult<()>>,
+    FinalUseAuthorizerConfig,
+)> {
     std::fs::create_dir(root)?;
     std::fs::set_permissions(root, std::fs::Permissions::from_mode(0o700))?;
     let socket = socket_directory.join("issuer.sock");
     let listener = tokio::net::UnixListener::bind(&socket)?;
     std::fs::set_permissions(&socket, std::fs::Permissions::from_mode(0o660))?;
     let signer = SigningKey::from_bytes(&[79; 32]);
-    let authorizer = UnixFinalUseAuthorizer::from_config(FinalUseAuthorizerConfig {
+    let config = FinalUseAuthorizerConfig {
         issuer_socket: socket,
         issuer_uid: std::fs::metadata(root)?.uid(),
         signer_id: "capture-fixture-effect-authority".to_string(),
@@ -55,7 +71,8 @@ pub(super) async fn start_with_socket_directory(
         revoked_grant_ids: BTreeSet::new(),
         issuer_timeout_ms: 2_000,
         issuer_process_identity: None,
-    })?;
+    };
+    let authorizer = UnixFinalUseAuthorizer::from_config(config.clone())?;
     let task = tokio::spawn(async move {
         for nonce in 1..=expected_claims {
             tokio::time::timeout(Duration::from_secs(30), async {
@@ -111,5 +128,5 @@ pub(super) async fn start_with_socket_directory(
         }
         Ok(())
     });
-    Ok((authorizer, task))
+    Ok((authorizer, task, config))
 }
