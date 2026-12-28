@@ -449,6 +449,8 @@ pub(super) fn finalize_memory_cell_edit(
 }
 
 pub(super) fn quantize_head_word(value: f64) -> Result<i16, MemoryCellWeightEditErrorV1> {
+    #[cfg(test)]
+    let trace_call = super::ridge_trace::Call::begin(super::ridge_trace::Operation::HeadQuantize);
     let scaled = value * Q12 as f64;
     // Exact half-integer thresholds avoid rounding in scaled + 0.5.
     if !scaled.is_finite() || !(-32_768.5..32_767.5).contains(&scaled) {
@@ -460,5 +462,7 @@ pub(super) fn quantize_head_word(value: f64) -> Result<i16, MemoryCellWeightEdit
     } else {
         lower + 1.0
     };
+    #[cfg(test)]
+    trace_call.complete();
     Ok(rounded as i16)
 }

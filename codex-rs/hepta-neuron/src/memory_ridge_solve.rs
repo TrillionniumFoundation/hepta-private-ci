@@ -42,6 +42,8 @@ fn finite(value: f64) -> Result<f64, MemoryCellRidgeSolveErrorV1> {
 
 impl MemoryCellRidgeStateV1 {
     pub(super) fn solve(&self) -> Result<SolvedHead, MemoryCellRidgeSolveErrorV1> {
+        #[cfg(test)]
+        let trace_call = super::super::ridge_trace::Call::begin(super::super::ridge_trace::Operation::RidgeSolve);
         use MemoryCellRidgeSolveErrorV1 as E;
         let ExactStatistics { width, outputs, s, b, .. } = &self.statistics;
         let (p, k) = (*width, *outputs);
@@ -116,6 +118,8 @@ impl MemoryCellRidgeStateV1 {
             return Err(E::DiagnosticResidual { maximum_relative_residual });
         }
         let diagnostic_wall_nanos = started.elapsed().as_nanos();
+        #[cfg(test)]
+        trace_call.complete();
         Ok(SolvedHead { words, report: MemoryCellRidgeSolveReportV1 {
             feature_width_with_bias: p, output_bits: k, maximum_relative_residual,
             factor_wall_nanos, solve_wall_nanos, diagnostic_wall_nanos,

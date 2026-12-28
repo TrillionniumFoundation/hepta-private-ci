@@ -29,6 +29,9 @@ use crate::canonical_model_output_digest_v1;
 mod head_edit;
 #[path = "memory_ridge.rs"]
 mod ridge;
+#[cfg(test)]
+#[path = "memory_ridge_trace.rs"]
+mod ridge_trace;
 
 pub use ridge::MEMORY_CELL_RIDGE_PROFILE_V1;
 pub use ridge::MemoryCellRidgeEpochV1;
@@ -140,6 +143,8 @@ pub struct MemoryCellArtifactV1 {
 
 impl MemoryCellArtifactV1 {
     pub fn from_bytes(bytes: &[u8]) -> Result<Self, MemoryCellModelError> {
+        #[cfg(test)]
+        let trace_call = ridge_trace::Call::begin(ridge_trace::Operation::ArtifactDecode);
         if !(HEADER_BYTES..=MAX_MEMORY_CELL_ARTIFACT_BYTES).contains(&bytes.len())
             || &bytes[..8] != b"HMCELL3\0"
         {
@@ -174,13 +179,16 @@ impl MemoryCellArtifactV1 {
             .chunks_exact(2)
             .map(|pair| i16::from_le_bytes([pair[0], pair[1]]))
             .collect();
-        Ok(Self {
+        let artifact = Self {
             input_dimension,
             hidden_width,
             output_bits,
             weights,
             digest: Digest32::of_bytes(bytes),
-        })
+        };
+        #[cfg(test)]
+        trace_call.complete();
+        Ok(artifact)
     }
 
     pub fn digest(&self) -> Digest32 {
@@ -263,11 +271,18 @@ impl MemoryCellArtifactV1 {
         &self,
         features: &[i16],
     ) -> Result<MemoryCellReadoutV1, MemoryCellModelError> {
+        #[cfg(test)]
+        let trace_call = ridge_trace::Call::begin(ridge_trace::Operation::FullPredict);
         let hidden = self.hidden_q12(features)?;
-        Ok(self.readout_from_hidden_q12(&hidden))
+        let readout = self.readout_from_hidden_q12(&hidden);
+        #[cfg(test)]
+        trace_call.complete();
+        Ok(readout)
     }
 
     fn hidden_q12(&self, features: &[i16]) -> Result<Vec<i64>, MemoryCellModelError> {
+        #[cfg(test)]
+        let trace_call = ridge_trace::Call::begin(ridge_trace::Operation::HiddenFeatures);
         if features.len() != self.input_dimension
             || features
                 .iter()
@@ -289,12 +304,16 @@ impl MemoryCellArtifactV1 {
             hidden.push(((accumulator + Q12 / 2).div_euclid(Q12)).clamp(-Q12, Q12));
         }
         hidden.push(Q12);
+        #[cfg(test)]
+        trace_call.complete();
         Ok(hidden)
     }
 
     // Only called with this artifact's valid hidden vector or after exact
     // first-layer equality has been established by head_edit_bound.
     fn readout_from_hidden_q12(&self, hidden: &[i64]) -> MemoryCellReadoutV1 {
+        #[cfg(test)]
+        let trace_call = ridge_trace::Call::begin(ridge_trace::Operation::CachedReadout);
         debug_assert_eq!(hidden.len(), self.hidden_width + 1);
         debug_assert_eq!(hidden.last(), Some(&Q12));
         let second = (self.input_dimension + 1) * self.hidden_width;
@@ -313,6 +332,8 @@ impl MemoryCellArtifactV1 {
             }
             logits_q24.push(logit);
         }
+        #[cfg(test)]
+        trace_call.complete();
         MemoryCellReadoutV1 { value, logits_q24 }
     }
 }
