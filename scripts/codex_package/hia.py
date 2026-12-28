@@ -168,7 +168,9 @@ def admit_qualified_cli(selected: QualifiedCli) -> None:
     path = REPO_ROOT / "hia/runtime_test_support.py"
     spec = importlib.util.spec_from_file_location("hia_package_runtime_support", path)
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    # Execute these exact source bytes without writing an interpreter cache into
+    # the qualified checkout. The following admission must see that source clean.
+    exec(compile(path.read_bytes(), str(path), "exec"), module.__dict__)
     module.admit_codex_cli(selected.receipt, selected.mode == "native")
 
 

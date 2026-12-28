@@ -82,7 +82,10 @@ pub fn record_canonical_text_serialization_v3(
     }
     let mut by_id = BTreeMap::new();
     for realization in realizations {
-        if by_id.insert(realization.item_id.clone(), realization).is_some() {
+        if by_id
+            .insert(realization.item_id.clone(), realization)
+            .is_some()
+        {
             return Err(ProviderRequestProofErrorV2::SelectedSetMismatch);
         }
     }
@@ -135,10 +138,9 @@ fn build_text_bundle(
     )?;
     for item in realizations {
         if item.content.len() > MAX_CONTEXT_ITEM_BYTES_V2 {
-            return Err(ContextCompilerV2Error::RealizedContentTooLarge(
-                item.item_id.to_string(),
-            )
-            .into());
+            return Err(
+                ContextCompilerV2Error::RealizedContentTooLarge(item.item_id.to_string()).into(),
+            );
         }
         if item.content.is_empty() {
             return Err(ProviderRequestProofErrorV2::InvalidSegment);
