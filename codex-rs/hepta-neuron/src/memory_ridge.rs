@@ -22,6 +22,19 @@ use super::MemoryCellModelError;
 mod stats;
 #[path = "memory_ridge_lifecycle.rs"]
 mod lifecycle;
+#[path = "memory_ridge_solve.rs"]
+mod solve;
+#[path = "memory_ridge_proposal.rs"]
+mod proposal;
+
+pub use proposal::MemoryCellRidgeObjectiveV1;
+pub use proposal::MemoryCellRidgeProposalErrorV1;
+pub use proposal::MemoryCellRidgeProposalReceiptV1;
+pub use proposal::MemoryCellRidgeProposalRequestV1;
+pub use proposal::MemoryCellRidgeProposalV1;
+pub use solve::MEMORY_CELL_RIDGE_SOLVER_PROFILE_V1;
+pub use solve::MemoryCellRidgeSolveErrorV1;
+pub use solve::MemoryCellRidgeSolveReportV1;
 
 use stats::ExactStatistics;
 

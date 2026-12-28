@@ -37,6 +37,14 @@ pub use ridge::MemoryCellRidgeMutationV1;
 pub use ridge::MemoryCellRidgeObservationV1;
 pub use ridge::MemoryCellRidgeSnapshotV1;
 pub use ridge::MemoryCellRidgeStateV1;
+pub use ridge::MemoryCellRidgeObjectiveV1;
+pub use ridge::MemoryCellRidgeProposalErrorV1;
+pub use ridge::MemoryCellRidgeProposalReceiptV1;
+pub use ridge::MemoryCellRidgeProposalRequestV1;
+pub use ridge::MemoryCellRidgeProposalV1;
+pub use ridge::MEMORY_CELL_RIDGE_SOLVER_PROFILE_V1;
+pub use ridge::MemoryCellRidgeSolveErrorV1;
+pub use ridge::MemoryCellRidgeSolveReportV1;
 
 pub use head_edit::CompiledMemoryCellEditV1;
 pub use head_edit::MEMORY_CELL_EDIT_PROFILE_V1;
