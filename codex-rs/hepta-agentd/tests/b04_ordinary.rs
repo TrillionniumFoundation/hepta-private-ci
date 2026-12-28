@@ -153,6 +153,10 @@ struct SelectedInput<'a> {
 }
 
 impl SelectedInput<'_> {
+    fn into_model(self) -> PublishedSharedTerminalModelV1 {
+        self.model
+    }
+
     // Same entry for both successful requests and the post-revocation attempt.
     async fn submit(
         &mut self,
@@ -240,24 +244,60 @@ impl SelectedInput<'_> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use() -> TestResult<()> {
-    run_selected_turns(false, None).await
+    run_selected_turns(false, None, false).await
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn ordinary_turn_stages_one_authorized_local_reference_after_restart() -> TestResult<()> {
-    run_selected_turns(true, None).await
+    run_selected_turns(true, None, false).await
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 #[ignore = "requires an explicit, local, disposable NPQ6 receiver harness"]
 async fn ordinary_turn_binds_verified_local_packet_to_next_and_stop() -> TestResult<()> {
     let exchange = local_task::Exchange::open()?;
-    run_selected_turns(true, Some(exchange)).await
+    run_selected_turns(true, Some(exchange), false).await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires an explicit, local, disposable NPQ6 receiver harness"]
+async fn ordinary_turn_reopens_revoked_replay_before_stop() -> TestResult<()> {
+    let exchange = local_task::Exchange::open()?;
+    run_selected_turns(true, Some(exchange), true).await
+}
+
+async fn stop_worker(
+    fleet: &mut fleet::FleetHarness,
+    agent: &fleet::AgentFixture,
+) -> TestResult<()> {
+    fleet.supervisor.stop(&agent.agent_id, Instant::now())?;
+    tokio::time::timeout(Duration::from_secs(20), async {
+        loop {
+            let report = fleet.supervisor.tick(Instant::now());
+            assert!(report.faults.is_empty(), "{:?}", report.faults);
+            if fleet
+                .supervisor
+                .snapshot(&agent.agent_id)
+                .is_some_and(|s| !s.active)
+                && fleet
+                    .registry
+                    .load()?
+                    .agent(&agent.agent_id)
+                    .is_some_and(|record| record.lifecycle.lifecycle == AgentLifecycle::Stopped)
+            {
+                return Ok::<(), anyhow::Error>(());
+            }
+            tokio::time::sleep(Duration::from_millis(25)).await;
+        }
+    })
+    .await??;
+    Ok(())
 }
 
 async fn run_selected_turns(
     stage_reference: bool,
     exchange: Option<local_task::Exchange>,
+    restart_after_revoke: bool,
 ) -> TestResult<()> {
     use std::os::unix::net::SocketAddr;
 
@@ -549,27 +589,7 @@ async fn run_selected_turns(
 
     // Restart the real supervised Agentd child. The caller retains the
     // independent policy/trust, original publication context and ledger pins.
-    fleet.supervisor.stop(&agent.agent_id, Instant::now())?;
-    tokio::time::timeout(Duration::from_secs(20), async {
-        loop {
-            let report = fleet.supervisor.tick(Instant::now());
-            assert!(report.faults.is_empty(), "{:?}", report.faults);
-            if fleet
-                .supervisor
-                .snapshot(&agent.agent_id)
-                .is_some_and(|s| !s.active)
-                && fleet
-                    .registry
-                    .load()?
-                    .agent(&agent.agent_id)
-                    .is_some_and(|record| record.lifecycle.lifecycle == AgentLifecycle::Stopped)
-            {
-                return Ok::<(), anyhow::Error>(());
-            }
-            tokio::time::sleep(Duration::from_millis(25)).await;
-        }
-    })
-    .await??;
+    stop_worker(&mut fleet, &agent).await?;
     let pending = if let Some(stage) = &stage {
         Some(stage.prepare(&agent, &saved).await?)
     } else {
@@ -587,7 +607,7 @@ async fn run_selected_turns(
         .and_then(|s| s.spawn_generation)
         .ok_or("no successor generation")?;
     assert!(generation > 1);
-    let driver = make_driver(generation)?;
+    let mut driver = make_driver(generation)?;
     let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
     assert_eq!(control.native_record(FIRST), Some(&saved));
     if let Some(delivery) = pending {
@@ -634,20 +654,20 @@ async fn run_selected_turns(
     };
     let independent = probe.launch()?;
     assert_eq!(independent.value, Some(first.value.raw()));
-    let source = Arc::new(memory::CognitiveStore::open(&layout).await?);
+    let mut source = Arc::new(memory::CognitiveStore::open(&layout).await?);
     let replay = source
         .read_shared_experience(&consumer, &policy_id, &grant.purpose)
         .await?;
     assert_eq!(replay.policy_revision(), policy_revision);
     assert_eq!(replay.source_support_digest().as_str(), support.to_string());
     source.revalidate_shared_experience(&replay).await?;
-    let host = AgentdSharedReplayHostV1::new(
+    let mut host = AgentdSharedReplayHostV1::new(
         Arc::clone(&source),
         consumer,
         SCOPE.into(),
         agent.agent_id.clone(),
     )?;
-    let ledger = fixture.recover_writer(/*limit*/ 64, frontier);
+    let mut ledger = fixture.recover_writer(/*limit*/ 64, frontier);
     let mut config = files.config.clone();
     config.required_current_head = Some(publish.signed_current_head.clone());
     // The independently retained owner floor, not the ticket, establishes CURRENT.
@@ -657,7 +677,7 @@ async fn run_selected_turns(
         publish.signed_current_head.clone(),
         OWNER_TIME,
     )?;
-    let ticket = reload_ticket(
+    let mut ticket = reload_ticket(
         root.path(),
         &reader.current_registry_view(OWNER_TIME)?,
         trust,
@@ -763,7 +783,97 @@ async fn run_selected_turns(
     }
     // The signed selection and original ACK still verify. Only Replay changes.
     source.revoke_shared_experience(&access, &replay).await?;
+    if restart_after_revoke {
+        // Retain the still-open model used by NEXT, never a previously denied
+        // model. Its prior authorization must be checked against a fresh store.
+        let model = input.into_model();
+        let old_source = Arc::downgrade(&source);
+        drop(host);
+        drop(source);
+        assert!(old_source.upgrade().is_none());
+        drop(driver);
+        drop(control);
+        drop(owner);
+        drop(ticket);
+        let next_frontier = ledger.witness_frontier()?;
+        drop(ledger);
+        eprintln!("B04_RESTART old_store_released=true");
+
+        stop_worker(&mut fleet, &agent).await?;
+        fleet.supervisor.restart(&agent.agent_id, Instant::now())?;
+        let (_, resumed) = fleet.wait_new_spawn(&agent, generation).await?;
+        assert_ne!(after.process_id, resumed.process_id);
+        assert!(resumed.ready && !resumed.fenced);
+        let resumed_generation = fleet
+            .supervisor
+            .snapshot(&agent.agent_id)
+            .and_then(|s| s.spawn_generation)
+            .ok_or("missing generation after Replay revocation")?;
+        assert!(resumed_generation > generation);
+        driver = make_driver(resumed_generation)?;
+        control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
+        assert_eq!(control.native_record(FIRST), Some(&saved));
+        assert_eq!(control.native_record(NEXT), Some(&second));
+        assert!(control.native_record(STOP).is_none());
+
+        source = Arc::new(memory::CognitiveStore::open(&layout).await?);
+        let resumed_consumer = memory::FederationConsumerAccess::new(
+            agent.agent_id.clone(),
+            memory::workspace_binding_digest(&agent.workspace),
+        );
+        assert_eq!(replay.consumer(), &resumed_consumer);
+        assert_eq!(replay.purpose(), &grant.purpose);
+        replay.revalidate_time_window(i64::try_from(owners::now_ms()? / 1_000)?)?;
+        assert!(matches!(
+            source
+                .read_shared_experience(&resumed_consumer, &policy_id, &grant.purpose)
+                .await,
+            Err(memory::CognitiveStoreError::AccessDenied(_))
+        ));
+        host = AgentdSharedReplayHostV1::new(
+            Arc::clone(&source),
+            resumed_consumer,
+            SCOPE.into(),
+            agent.agent_id.clone(),
+        )?;
+        ledger = fixture.recover_writer(/*limit*/ 64, next_frontier);
+        owner = art::LearningArtifactOwnerService::open(config.clone())?;
+        assert_eq!(
+            owner.acknowledged_publication_receipt(&publish)?.as_ref(),
+            Some(&ack)
+        );
+        let current = owner.current_registry_view(OWNER_TIME)?;
+        ticket = reload_ticket(
+            root.path(),
+            &current,
+            trust,
+            &trusted,
+            &policy,
+            selection_digest,
+        )?;
+        let verified = policy.verify(&ticket, &current, OWNER_TIME)?;
+        assert_eq!(verified.selection_digest(), selection_digest);
+        let (snapshot, payload) = files.files(&owner, artifact);
+        let selected = art::load_selected_candidate(snapshot, payload, verified)?;
+        input = SelectedInput {
+            policy: &policy,
+            ticket: &ticket,
+            pin: &pin,
+            owner: &owner,
+            ledger: &ledger,
+            host: &host,
+            model,
+            selected,
+        };
+        eprintln!(
+            "B04_RESTART new_worker=true fresh_journal=true valid_ticket=true read_denied=true"
+        );
+    }
     assert_eq!(input.submit(STOP, None, &driver, &mut control).await?, None);
+    if restart_after_revoke {
+        replay.revalidate_time_window(i64::try_from(owners::now_ms()? / 1_000)?)?;
+        eprintln!("B04_RESTART source_denied=true");
+    }
     assert!(control.native_record(STOP).is_none());
     assert_eq!(control.native_record(FIRST), Some(&saved));
     assert_eq!(control.native_record(NEXT), Some(&second));
@@ -830,6 +940,9 @@ async fn run_selected_turns(
         let obs = observation.as_ref().ok_or("missing local observation")?;
         let delivery = stage.as_ref().ok_or("missing local delivery")?;
         ex.after_stop(obs, delivery).await?;
+    }
+    if restart_after_revoke {
+        eprintln!("B04_RESTART independent_denied=true stop_dispatched=false provider_requests=2");
     }
     Ok(())
 }
