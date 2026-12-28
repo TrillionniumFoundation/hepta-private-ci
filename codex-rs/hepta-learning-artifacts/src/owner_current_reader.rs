@@ -91,7 +91,8 @@ impl ArtifactOwnerCurrentReaderV1 {
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
         let store = self.store_reader();
         for _ in 0..2 {
-            let (view, before) = store.current_registry_view(now)?;
+            let (view, before) =
+                store.current_registry_view_with_scope(now, ReceiptScope::IndependentReader)?;
             let after = store.discover_current_head(now)?;
             if after.as_ref() == Some(&before) {
                 return Ok(view);
@@ -99,6 +100,13 @@ impl ArtifactOwnerCurrentReaderV1 {
         }
         Err(ArtifactOwnerHostError::CurrentHeadConflict)
     }
+}
+
+// Only an independent, read-only client understands the additional record family.
+// Keep the older owner's CURRENT and recovery paths on their original contract.
+enum ReceiptScope {
+    RegistrationOnly,
+    IndependentReader,
 }
 
 pub(super) struct ArtifactOwnerStoreReader<'a> {
@@ -111,6 +119,7 @@ impl ArtifactOwnerStoreReader<'_> {
     fn current_registry_receipt(
         &self,
         current: &VerifiedCurrentArtifactHeadV1,
+        scope: ReceiptScope,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         let mut matched: Option<RegistrySnapshotReceipt> = None;
         for entry in fs::read_dir(self.root.join("transactions"))? {
@@ -151,6 +160,14 @@ impl ArtifactOwnerStoreReader<'_> {
                 None => matched = Some(registry_receipt),
             }
         }
+        if matches!(scope, ReceiptScope::IndependentReader)
+            && let Some(receipt) = super::revocation_records::registry_receipt(self.root, current)?
+        {
+            if matched.is_some_and(|existing| existing != receipt) {
+                return Err(ArtifactOwnerHostError::IdentityConflict);
+            }
+            matched = Some(receipt);
+        }
         matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)
     }
 
@@ -168,10 +185,21 @@ impl ArtifactOwnerStoreReader<'_> {
         (VerifiedCurrentRegistryViewV1, VerifiedCurrentArtifactHeadV1),
         ArtifactOwnerHostError,
     > {
+        self.current_registry_view_with_scope(now, ReceiptScope::RegistrationOnly)
+    }
+
+    fn current_registry_view_with_scope(
+        &self,
+        now: u64,
+        scope: ReceiptScope,
+    ) -> Result<
+        (VerifiedCurrentRegistryViewV1, VerifiedCurrentArtifactHeadV1),
+        ArtifactOwnerHostError,
+    > {
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;
-        let receipt = self.current_registry_receipt(&current)?;
+        let receipt = self.current_registry_receipt(&current, scope)?;
         let registry = read_registry_snapshot(
             open_owner_file(&self.registry_snapshot_path(receipt))?,
             receipt,
@@ -198,7 +226,7 @@ impl ArtifactOwnerStoreReader<'_> {
         let Some(current) = self.discover_current_head(now)? else {
             return Ok(ArtifactRegistry::new());
         };
-        let receipt = self.current_registry_receipt(&current)?;
+        let receipt = self.current_registry_receipt(&current, ReceiptScope::RegistrationOnly)?;
         let registry = read_registry_snapshot(
             open_owner_file(&self.registry_snapshot_path(receipt))?,
             receipt,

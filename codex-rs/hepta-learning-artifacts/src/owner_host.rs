@@ -64,6 +64,9 @@ pub(crate) use retained_fence::RetainedArtifactOwnerFence;
 #[path = "owner_current_reader.rs"]
 mod current_reader;
 
+#[path = "owner_revocation_records.rs"]
+mod revocation_records;
+
 #[path = "owner_drain_control.rs"]
 mod drain_control;
 
