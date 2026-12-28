@@ -1,0 +1,797 @@
+{
+  "source_commit": "622ff06e19ac2d117cd70bde9169c3a7e790f174",
+  "canonical_comparison_commit": "30e0f35b4a49feb3b61de96c1804ee76ad21e695",
+  "source_blobs": {
+    "cognitive_store.rs": "2906c6be78a26c34bec627c527ca5fa64d79a6d1",
+    "cognitive_legacy_lineage.rs": "b2c93127e7400fc18c40aed626d674cfedcdc9a6",
+    "cognitive_legacy_transition.rs": "a9d415aa954aa9858ef2b45f3fe17d796eeb6d0d",
+    "cognitive_store_recovery.rs": "c674dfabd490b17d83752d493536da8dde6b0f38"
+  },
+  "source_verification": "GitHub exact commit reads; every full blob recomputed with Git blob framing before comparison or retention",
+  "required_schema_objects": [
+    [
+      "cognitive_objective_sender_requests",
+      "table"
+    ],
+    [
+      "cognitive_objective_sender_requests_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_objective_sender_requests_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_objective_sender_events",
+      "table"
+    ],
+    [
+      "cognitive_objective_sender_events_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_objective_sender_events_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_objective_sender_events_append",
+      "trigger"
+    ],
+    [
+      "cognitive_atomic_semantic_commits",
+      "table"
+    ],
+    [
+      "cognitive_atomic_semantic_commits_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_atomic_semantic_commits_no_delete",
+      "trigger"
+    ],
+    [
+      "shared_experience_use_events",
+      "table"
+    ],
+    [
+      "shared_experience_use_no_update",
+      "trigger"
+    ],
+    [
+      "shared_experience_use_no_delete",
+      "trigger"
+    ],
+    [
+      "shared_experience_use_consumer_lookup",
+      "index"
+    ],
+    [
+      "cognitive_meta",
+      "table"
+    ],
+    [
+      "cognitive_meta_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_meta_no_delete",
+      "trigger"
+    ],
+    [
+      "source_ledger",
+      "table"
+    ],
+    [
+      "source_ledger_no_update",
+      "trigger"
+    ],
+    [
+      "source_ledger_no_delete",
+      "trigger"
+    ],
+    [
+      "memory_revisions",
+      "table"
+    ],
+    [
+      "memory_revisions_no_update",
+      "trigger"
+    ],
+    [
+      "memory_revisions_no_delete",
+      "trigger"
+    ],
+    [
+      "memory_citations",
+      "table"
+    ],
+    [
+      "memory_citations_no_update",
+      "trigger"
+    ],
+    [
+      "memory_citations_no_delete",
+      "trigger"
+    ],
+    [
+      "memory_heads",
+      "table"
+    ],
+    [
+      "memory_fts",
+      "table"
+    ],
+    [
+      "kg_projection",
+      "table"
+    ],
+    [
+      "kg_nodes",
+      "table"
+    ],
+    [
+      "kg_edges",
+      "table"
+    ],
+    [
+      "kg_entity_fts",
+      "table"
+    ],
+    [
+      "memory_federation_events",
+      "table"
+    ],
+    [
+      "memory_federation_events_no_update",
+      "trigger"
+    ],
+    [
+      "memory_federation_events_no_delete",
+      "trigger"
+    ],
+    [
+      "memory_federation_heads",
+      "table"
+    ],
+    [
+      "memory_federation_consumer_heads",
+      "index"
+    ],
+    [
+      "kg_revision_fact_sets",
+      "table"
+    ],
+    [
+      "kg_revision_fact_sets_no_update",
+      "trigger"
+    ],
+    [
+      "kg_revision_fact_sets_no_delete",
+      "trigger"
+    ],
+    [
+      "kg_revision_entities",
+      "table"
+    ],
+    [
+      "kg_revision_entities_declared_count",
+      "trigger"
+    ],
+    [
+      "kg_revision_entities_no_update",
+      "trigger"
+    ],
+    [
+      "kg_revision_entities_no_delete",
+      "trigger"
+    ],
+    [
+      "kg_revision_entities_canonical_lookup",
+      "index"
+    ],
+    [
+      "kg_revision_entities_citation_lookup",
+      "index"
+    ],
+    [
+      "kg_revision_relations",
+      "table"
+    ],
+    [
+      "kg_revision_relations_declared_count",
+      "trigger"
+    ],
+    [
+      "kg_revision_relations_no_update",
+      "trigger"
+    ],
+    [
+      "kg_revision_relations_no_delete",
+      "trigger"
+    ],
+    [
+      "kg_revision_relations_from_entity_lookup",
+      "index"
+    ],
+    [
+      "kg_revision_relations_to_entity_lookup",
+      "index"
+    ],
+    [
+      "kg_revision_relations_canonical_lookup",
+      "index"
+    ],
+    [
+      "kg_revision_relations_citation_lookup",
+      "index"
+    ],
+    [
+      "kg_projection_generation_receipts",
+      "table"
+    ],
+    [
+      "kg_projection_generation_receipts_scope_match",
+      "trigger"
+    ],
+    [
+      "kg_projection_generation_receipts_fact_counts_match",
+      "trigger"
+    ],
+    [
+      "kg_projection_generation_receipts_no_update",
+      "trigger"
+    ],
+    [
+      "kg_projection_generation_receipts_no_delete",
+      "trigger"
+    ],
+    [
+      "kg_projection_generation_receipts_trigger_lookup",
+      "index"
+    ],
+    [
+      "kg_projection_generation_receipts_scope_memory_generation",
+      "index"
+    ],
+    [
+      "kg_projection_generation_semantics",
+      "table"
+    ],
+    [
+      "kg_projection_generation_semantics_no_update",
+      "trigger"
+    ],
+    [
+      "kg_projection_generation_semantics_no_delete",
+      "trigger"
+    ],
+    [
+      "kg_projection_generation_semantics_digest_lookup",
+      "index"
+    ],
+    [
+      "kg_projection_current_semantics_on_update",
+      "trigger"
+    ],
+    [
+      "kg_projection_generation_storage",
+      "table"
+    ],
+    [
+      "kg_projection_generation_storage_no_update",
+      "trigger"
+    ],
+    [
+      "kg_projection_generation_storage_no_delete",
+      "trigger"
+    ],
+    [
+      "kg_projection_generation_storage_counts_match",
+      "trigger"
+    ],
+    [
+      "kg_revision_entity_fts",
+      "table"
+    ],
+    [
+      "kg_projection_node_entities",
+      "table"
+    ],
+    [
+      "kg_projection_node_entities_no_update",
+      "trigger"
+    ],
+    [
+      "kg_projection_node_entities_no_delete",
+      "trigger"
+    ],
+    [
+      "kg_projection_node_entities_canonical_lookup",
+      "index"
+    ],
+    [
+      "kg_nodes_no_update",
+      "trigger"
+    ],
+    [
+      "kg_nodes_no_delete",
+      "trigger"
+    ],
+    [
+      "kg_edges_no_update",
+      "trigger"
+    ],
+    [
+      "kg_edges_no_delete",
+      "trigger"
+    ],
+    [
+      "kg_projection_no_delete",
+      "trigger"
+    ],
+    [
+      "kg_projection_scope_no_update",
+      "trigger"
+    ],
+    [
+      "kg_projection_generation_monotonic",
+      "trigger"
+    ],
+    [
+      "kg_projection_current_receipt_on_insert",
+      "trigger"
+    ],
+    [
+      "kg_projection_current_receipt_on_update",
+      "trigger"
+    ],
+    [
+      "cognitive_compact_events",
+      "table"
+    ],
+    [
+      "cognitive_compact_events_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_compact_events_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_compact_events_owner_lookup",
+      "index"
+    ],
+    [
+      "cognitive_compact_events_lease_binding",
+      "index"
+    ],
+    [
+      "cognitive_local_leases",
+      "table"
+    ],
+    [
+      "cognitive_local_leases_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_local_leases_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_local_leases_one_active",
+      "index"
+    ],
+    [
+      "cognitive_local_leases_owner_lookup",
+      "index"
+    ],
+    [
+      "cognitive_local_events",
+      "table"
+    ],
+    [
+      "cognitive_local_events_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_local_events_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_local_events_admission_occurrence",
+      "index"
+    ],
+    [
+      "cognitive_local_events_transition_kind",
+      "index"
+    ],
+    [
+      "cognitive_local_events_owner_lookup",
+      "index"
+    ],
+    [
+      "cognitive_local_outbox",
+      "table"
+    ],
+    [
+      "cognitive_local_outbox_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_local_outbox_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_local_outbox_owner_lookup",
+      "index"
+    ],
+    [
+      "cognitive_local_outbox_occurrence_lookup",
+      "index"
+    ],
+    [
+      "cognitive_h7_trajectory_events",
+      "table"
+    ],
+    [
+      "cognitive_h7_trajectory_events_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_h7_trajectory_events_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_h7_trajectory_events_observation_guard",
+      "trigger"
+    ],
+    [
+      "cognitive_h7_trajectory_events_trajectory_lookup",
+      "index"
+    ],
+    [
+      "cognitive_h7_trajectory_events_turn_lookup",
+      "index"
+    ],
+    [
+      "cognitive_h7_trajectory_events_lease_binding",
+      "index"
+    ],
+    [
+      "cognitive_h7_trajectory_events_causal_lookup",
+      "index"
+    ],
+    [
+      "cognitive_h7_trajectory_events_occurrence_lookup",
+      "index"
+    ],
+    [
+      "cognitive_h7_trajectory_events_receipt_lookup",
+      "index"
+    ],
+    [
+      "cognitive_h7_trajectory_events_kind_lookup",
+      "index"
+    ],
+    [
+      "cognitive_logical_turns",
+      "table"
+    ],
+    [
+      "cognitive_logical_turns_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_logical_turns_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_logical_turn_attempts",
+      "table"
+    ],
+    [
+      "cognitive_logical_turn_attempts_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_logical_turn_attempts_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_logical_turn_attempts_record_digest",
+      "index"
+    ],
+    [
+      "cognitive_logical_turn_attempts_lookup",
+      "index"
+    ],
+    [
+      "cognitive_logical_turn_attempts_attempt_lookup",
+      "index"
+    ],
+    [
+      "cognitive_logical_turn_attempts_lease_lookup",
+      "index"
+    ],
+    [
+      "cognitive_logical_turn_attempts_journal_lookup",
+      "index"
+    ],
+    [
+      "cognitive_logical_turn_attempts_trajectory_lookup",
+      "index"
+    ],
+    [
+      "cognitive_operation_ledger",
+      "table"
+    ],
+    [
+      "cognitive_operation_ledger_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_operation_ledger_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_operation_ledger_destination_lookup",
+      "index"
+    ],
+    [
+      "cognitive_operation_ledger_lease_lookup",
+      "index"
+    ],
+    [
+      "cognitive_operation_dispatch_claims",
+      "table"
+    ],
+    [
+      "cognitive_operation_dispatch_claims_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_operation_dispatch_claims_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_operation_dispatch_claims_active_lookup",
+      "index"
+    ],
+    [
+      "cognitive_operation_dispatch_claims_expiry_lookup",
+      "index"
+    ],
+    [
+      "cognitive_operation_pre_boundary_rejections",
+      "table"
+    ],
+    [
+      "cognitive_operation_pre_boundary_rejections_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_operation_pre_boundary_rejections_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_local_outbox_hos2_delivery",
+      "index"
+    ],
+    [
+      "cognitive_operation_destination_terminal",
+      "table"
+    ],
+    [
+      "cognitive_operation_destination_terminal_no_reinsert",
+      "trigger"
+    ],
+    [
+      "cognitive_operation_destination_terminal_no_update",
+      "trigger"
+    ],
+    [
+      "cognitive_operation_destination_terminal_no_delete",
+      "trigger"
+    ],
+    [
+      "cognitive_operation_destination_terminal_disposition_lookup",
+      "index"
+    ]
+  ],
+  "schema_oracles": {
+    "18": "e846e183f76661fea81aaf57c135d0cc7b7dab28a68edba836927f39274ea865",
+    "19": "671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb",
+    "20": "67e37483d8290390cd8e47d2e0f8aff300cdf0621cb7e71183b354e9dec5747d",
+    "21": "9aba39d2c5eebd144332806cd0307fc64bf357003056cd3a955a88884abd9f44",
+    "22": "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1",
+    "23": "4241310d3094a566044eb1a2f45ce17fa589663925d67b41b5d88f8010fff61f"
+  },
+  "migrations": [
+    {
+      "version": 1,
+      "description": "cognitive plane",
+      "source_path": "codex-rs/hepta-memory/migrations/0001_cognitive_plane.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0001_cognitive_plane.sql",
+      "git_blob": "1663c269ae7b62667d007fae7cb76a023e9c36ab",
+      "sha384": "cba84642f3f74c951ce194f6f5eaf4f4ac56b86cde72bfdc1ddba40da53e4be30750edf3abf3ee547d4972e6258e1a9e"
+    },
+    {
+      "version": 2,
+      "description": "memory federation",
+      "source_path": "codex-rs/hepta-memory/migrations/0002_memory_federation.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0002_memory_federation.sql",
+      "git_blob": "6d1ea6616147946a906ff99ce7a15ea311ab9d49",
+      "sha384": "c8262e65dca15ca652720ece1b8b56b5a776b49f3d0605fe4d9244b6fb896bc11aaa9c98d88946979a02a313a28b9610"
+    },
+    {
+      "version": 3,
+      "description": "cognitive kg revision facts",
+      "source_path": "codex-rs/hepta-memory/migrations/0003_cognitive_kg_revision_facts.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0003_cognitive_kg_revision_facts.sql",
+      "git_blob": "0604d43310d45f997225141e7b057f2b1b467a32",
+      "sha384": "db952e8992ca84784650c9280e0e9a805f071a522e751d5f07a759134f9ead11f24e44c5f53240dec1d817194968a712"
+    },
+    {
+      "version": 4,
+      "description": "local compact events",
+      "source_path": "codex-rs/hepta-memory/migrations/0004_local_compact_events.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0004_local_compact_events.sql",
+      "git_blob": "7a86650dc53cd631c36e3068e1e196638170277f",
+      "sha384": "7be7f91960a8a25476a055dc8bdc32b8eda11042bb4dc0c0d2cb2b99ce54fda45220d2f0d028e602e19ef4fec24fd87c"
+    },
+    {
+      "version": 5,
+      "description": "local lease outbox",
+      "source_path": "codex-rs/hepta-memory/migrations/0005_local_lease_outbox.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0005_local_lease_outbox.sql",
+      "git_blob": "e740740ad241685c6118924dcfa25ead14eb63c4",
+      "sha384": "0cd83608aba0e93b66446d0893304bc7e90c2218d5a265b5bbf6cf905c5ea0b648533356de60eb3816584569c1d4e29d"
+    },
+    {
+      "version": 6,
+      "description": "compact fence epochs",
+      "source_path": "codex-rs/hepta-memory/migrations/0006_compact_fence_epochs.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0006_compact_fence_epochs.sql",
+      "git_blob": "f9beb2c7934311d90411282f0778ca59f7c0c45b",
+      "sha384": "3bd9c985462f35c1706cf4a6b3756bb348f29526c119c29342e21b94ac2c56c48b2a5b254ba2a3a760f8e61aa27511f8"
+    },
+    {
+      "version": 7,
+      "description": "local lease compact binding",
+      "source_path": "codex-rs/hepta-memory/migrations/0007_local_lease_compact_binding.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0007_local_lease_compact_binding.sql",
+      "git_blob": "ec3aa77dd08067904ac72e9c1624024ed3bd1d91",
+      "sha384": "807d0cfea0b70bd212b03d7df1976b4abdb440ceedb559d8ad25ad64900659146e9483c3018946ef1c556a5acadff0dc"
+    },
+    {
+      "version": 8,
+      "description": "h7 trajectory events",
+      "source_path": "codex-rs/hepta-memory/migrations/0008_h7_trajectory_events.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0008_h7_trajectory_events.sql",
+      "git_blob": "037e0edcc3ed3d72f8ddbb89ec5231480fba4e88",
+      "sha384": "2e7f692de6605108ac7973194a56e63d612b0c6a452945ea0ba5e9c7dc1271b25ed121d12bfdec738581a3b90f630931"
+    },
+    {
+      "version": 9,
+      "description": "h7 trajectory observation guard",
+      "source_path": "codex-rs/hepta-memory/migrations/0009_h7_trajectory_observation_guard.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0009_h7_trajectory_observation_guard.sql",
+      "git_blob": "a42f62de7bde2af2a184e7a7b6629669851426ac",
+      "sha384": "2b012a85c3b6025f1ab73d7555d33caa1a20478002c7b089a02c3bdaa27c7fcf05c16658d3298e75559a4acf98cda4b6"
+    },
+    {
+      "version": 10,
+      "description": "logical turn registry",
+      "source_path": "codex-rs/hepta-memory/migrations/0010_logical_turn_registry.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0010_logical_turn_registry.sql",
+      "git_blob": "16a0aec7def811acba72102f3c51a4eb6b73015a",
+      "sha384": "7691e76d91e8e1c59e0656dafa0c576871d35b0d33a4d923f22ed122b080d0a114c8ce1f01b64ec2a0fec7fbbcfedfd4"
+    },
+    {
+      "version": 11,
+      "description": "kernel operations",
+      "source_path": "codex-rs/hepta-memory/migrations/0011_kernel_operations.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0011_kernel_operations.sql",
+      "git_blob": "918195da1b30ce7ebb432df54a7bc247f5154a63",
+      "sha384": "8d0789f0cb95b58ca784c626c8858e1a2027cb661e17470f7ae7c82d0f74f1a8f1931d09da6a9f56bbd3fcd19295e70c"
+    },
+    {
+      "version": 12,
+      "description": "kernel operation dispatch claims",
+      "source_path": "codex-rs/hepta-memory/migrations/0012_kernel_operation_dispatch_claims.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0012_kernel_operation_dispatch_claims.sql",
+      "git_blob": "b8d06d5ca867f6d5b32d78f5276f9a1b4f11f5cc",
+      "sha384": "9d6f2e5d453a76c1dd8e1a60c3289940e30b7ceef96c4503bdba1076a3aa2dcb884a17b9a529e6bb7b9cc6b995876815"
+    },
+    {
+      "version": 13,
+      "description": "kg generation semantics",
+      "source_path": "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
+      "git_blob": "17fb37aafb2d8576a1d298b1ee6b43c29d94ebc1",
+      "sha384": "c1d449dc5fb3b9c3b01584ee176cae4bfd924186de95e2116ca7458f823ea813bfc91156f765076729bc1599821fdc44"
+    },
+    {
+      "version": 14,
+      "description": "kg incremental generation storage",
+      "source_path": "codex-rs/hepta-memory/migrations/0014_kg_incremental_generation_storage.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0014_kg_incremental_generation_storage.sql",
+      "git_blob": "1a78321beb35e3a927d2c4c06f883c0647aeef3b",
+      "sha384": "553b56c834d44d587fdf405207928be75a8c27ecc3ba1a918ed6d49d5bc7eeec404ec507f9f5a82865cbf620dc7519e8"
+    },
+    {
+      "version": 15,
+      "description": "shared experience use",
+      "source_path": "codex-rs/hepta-memory/migrations/0015_shared_experience_use.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0015_shared_experience_use.sql",
+      "git_blob": "7aba239af63d28dc9c357d1a16e7f34fdb2b5dcc",
+      "sha384": "92d6c7b67c972e086e113738bcfd26bcc049a73d054a98c3b4d37f0224d891c2c86de538da7b48da78fa020ca4fc4c3a"
+    },
+    {
+      "version": 16,
+      "description": "atomic semantic commits",
+      "source_path": "codex-rs/hepta-memory/migrations/0016_atomic_semantic_commits.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0016_atomic_semantic_commits.sql",
+      "git_blob": "b1186c6721b1ab1bbe52058c5519e09f169a0f0c",
+      "sha384": "fb96ceb7373b12d258c33a99b1039a884a7d05921fd2e47ebe1538db8069b1ff049e0dfffaa0362ae10acbaaf55a775d"
+    },
+    {
+      "version": 17,
+      "description": "kernel operation destination terminal",
+      "source_path": "codex-rs/hepta-memory/migrations/0017_kernel_operation_destination_terminal.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0017_kernel_operation_destination_terminal.sql",
+      "git_blob": "972164bbc22bc9a6addb590ef27bd67e6d29ea20",
+      "sha384": "7c328d634f16619296acecfa2d5071f2d779030ddd2a1d40251d2e0c7bc3ebf1ab338e74862d2a98d1dfb7f281566e66"
+    },
+    {
+      "version": 18,
+      "description": "objective sender",
+      "source_path": "codex-rs/hepta-memory/legacy_migrations/0018_objective_sender.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0018_objective_sender.sql",
+      "git_blob": "84cbee78827a6338c534d79508c50d46bc919005",
+      "sha384": "07a2688d6426b2959cb8a3eafc10b7864bbde7c1531ae77bd6c617e644f7289afc8c73adeac5415d0351ab104dc5d461"
+    },
+    {
+      "version": 19,
+      "description": "operation pre boundary rejections",
+      "source_path": "codex-rs/hepta-memory/legacy_migrations/0019_operation_pre_boundary_rejections.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0019_operation_pre_boundary_rejections.sql",
+      "git_blob": "02a520702c523ef8e4fe39c2212027dbfb9a79f5",
+      "sha384": "b1d7d9d01878e7afd1e2e36a2f08048ae6ef5a7784a49a6988300665f541f5fceb2feb01e98f725f780d03d19d18a32e"
+    },
+    {
+      "version": 20,
+      "description": "application retirement ack",
+      "source_path": "codex-rs/hepta-memory/legacy_migrations/0020_application_retirement_ack.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0020_application_retirement_ack.sql",
+      "git_blob": "983cba6af9bc2b320e25c8e57bd40dffaf88547a",
+      "sha384": "2b34f2217e4bada6c2de683c9fafae1f59ad6319f1c8a7b47fe08c0d2588707ce7c3a52db25b92018b533e26e1c86170"
+    },
+    {
+      "version": 21,
+      "description": "notes fence settlement",
+      "source_path": "codex-rs/hepta-memory/legacy_migrations/0021_notes_fence_settlement.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0021_notes_fence_settlement.sql",
+      "git_blob": "cc83b8275a844012a9f21cc331cbabf6a6c99213",
+      "sha384": "34ba7683587a62f1478525c4ac79186a23292d8b2331de71ce494880740f7a82510d7b3922f3a5d262e93319f20d3955"
+    },
+    {
+      "version": 22,
+      "description": "legacy destination terminal insert guard",
+      "source_path": "codex-rs/hepta-memory/migrations/0019_kernel_operation_destination_insert_guard.sql",
+      "canonical_path": "codex-rs/hepta-memory/migrations/0025_kernel_operation_destination_insert_guard.sql",
+      "git_blob": "a7a815944e600913116ecc0d450bbdfdd7e9d04d",
+      "sha384": "b9a2f07b814b01f6128cb3d0ff2d2b8860f75b145cede6ef67c2eb91b69edc27d1066fdc11110b20c957c43d3122fbe7"
+    },
+    {
+      "version": 23,
+      "description": "federation terminal revision",
+      "source_path": "codex-rs/hepta-memory/migrations/0023_federation_terminal_revision.sql",
+      "retained_path": "codex-rs/hepta-memory/historical_migrations/legacy_arm/0023_federation_terminal_revision.sql",
+      "git_blob": "a3e513160453c8d1f50c0e415f7a7460181cfb2b",
+      "sha384": "c91ad04c914d1820e9aad601e9947f8289519d739c562cd8ad0ce7dc6d0d3cd07e3bd0e25ebd803bc5a57ec021354dd1"
+    }
+  ],
+  "runtime_legacy_transition_activated": false,
+  "canonical_migration_files_modified": false
+}
