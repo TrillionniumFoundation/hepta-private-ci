@@ -18,12 +18,12 @@ use super::digest_proposal;
 
 #[path = "local_shadow_codec.rs"]
 mod codec;
+#[path = "local_shadow_error_precedence.rs"]
+mod error_precedence;
 #[path = "local_shadow_reply.rs"]
 mod reply;
 #[path = "local_shadow_reply_errors.rs"]
 mod reply_errors;
-#[path = "local_shadow_error_precedence.rs"]
-mod error_precedence;
 #[path = "local_shadow_trace.rs"]
 mod trace;
 

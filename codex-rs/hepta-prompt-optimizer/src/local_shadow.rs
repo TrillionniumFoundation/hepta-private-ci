@@ -23,12 +23,12 @@ use crate::PromptCandidate;
 
 #[path = "local_shadow_digest.rs"]
 mod digest;
-#[cfg(not(feature = "hia-native"))]
-#[path = "local_shadow_validation.rs"]
-mod validation;
 #[cfg(feature = "hia-native")]
 #[path = "local_shadow_native.rs"]
 mod native;
+#[cfg(not(feature = "hia-native"))]
+#[path = "local_shadow_validation.rs"]
+mod validation;
 use digest::ProposalDigestInput;
 use digest::digest_candidate_input;
 use digest::digest_hard_constraints;

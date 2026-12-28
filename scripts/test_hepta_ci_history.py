@@ -220,7 +220,6 @@ class ExactHistoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             fetch_environment(self.checkout)
 
-
     def blobless_checkout(self):
         self.git(self.source, "config", "uploadpack.allowFilter", "true")
         self.git(self.source, "config", "uploadpack.allowAnySHA1InWant", "true")
@@ -278,7 +277,10 @@ class ExactHistoryTests(unittest.TestCase):
         )
         self.archives_unselected()
         self.git(
-            self.checkout, "remote", "set-url", "origin",
+            self.checkout,
+            "remote",
+            "set-url",
+            "origin",
             (self.root / "unavailable-origin").as_uri(),
         )
         with patch(

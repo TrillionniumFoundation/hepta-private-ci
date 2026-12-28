@@ -31,8 +31,7 @@ pub(super) fn blocks(
             right_candidate_id,
             ..
         } => {
-            (candidate == left_candidate_id
-                && selected_id(input, previous, right_candidate_id))
+            (candidate == left_candidate_id && selected_id(input, previous, right_candidate_id))
                 || (candidate == right_candidate_id
                     && selected_id(input, previous, left_candidate_id))
         }
@@ -40,19 +39,11 @@ pub(super) fn blocks(
             candidate_id,
             prerequisite_candidate_id,
             ..
-        } => {
-            candidate == candidate_id
-                && !selected_id(input, previous, prerequisite_candidate_id)
-        }
+        } => candidate == candidate_id && !selected_id(input, previous, prerequisite_candidate_id),
     }
 }
 
-fn marginal_witness(
-    input: &LocalShadowInput,
-    previous: &[usize],
-    index: usize,
-    row: &[u8],
-) -> i64 {
+fn marginal_witness(input: &LocalShadowInput, previous: &[usize], index: usize, row: &[u8]) -> i64 {
     let candidate = &input.factor_candidates[index];
     let mut value = word(row, /*offset*/ 16) as i64;
     require(value == candidate.expected_gain.raw());
@@ -132,20 +123,30 @@ fn admit_row(
         }
         4 => {
             require(!already && affordable && word(row, /*offset*/ 8) == 0);
-            require(input.hard_constraints.iter().all(|constraint| {
-                !blocks(input, previous, index, constraint)
-            }));
+            require(
+                input
+                    .hard_constraints
+                    .iter()
+                    .all(|constraint| !blocks(input, previous, index, constraint)),
+            );
             let gain = marginal_witness(input, previous, index, row);
             match outcome {
-                Outcome::Selected { index: winner, gain: winner_gain } => {
+                Outcome::Selected {
+                    index: winner,
+                    gain: winner_gain,
+                } => {
                     if winner == index {
                         require(winner_gain == gain && gain > 0);
                     }
                     if gain > 0 {
                         let selected = &input.factor_candidates[winner];
-                        require(winner_gain > gain || (winner_gain == gain
-                            && (selected.cost < candidate.cost || (selected.cost == candidate.cost
-                                && selected.candidate_id <= candidate.candidate_id))));
+                        require(
+                            winner_gain > gain
+                                || (winner_gain == gain
+                                    && (selected.cost < candidate.cost
+                                        || (selected.cost == candidate.cost
+                                            && selected.candidate_id <= candidate.candidate_id))),
+                        );
                     }
                 }
                 Outcome::Exhausted => require(gain <= 0),
@@ -171,11 +172,19 @@ fn completed_round(
         None => Outcome::Exhausted,
     };
     for index in 0..127 {
-        admit_row(input, previous, index, row(output, round, index), remaining, outcome);
+        admit_row(
+            input,
+            previous,
+            index,
+            row(output, round, index),
+            remaining,
+            outcome,
+        );
     }
     if let Some((index, _)) = winner {
         require(word(row(output, round, index), /*offset*/ 0) == 4);
-        remaining.checked_sub(input.factor_candidates[index].cost)
+        remaining
+            .checked_sub(input.factor_candidates[index].cost)
             .unwrap_or_else(|| panic!("HIA local shadow winner exceeds remaining budget"))
     } else {
         remaining
@@ -197,16 +206,33 @@ pub(super) fn admit(
             continue;
         }
         let previous = &plan.selected[..round.min(plan.selected.len())];
-        let winner = plan.selected.get(round).copied().zip(marginals.get(round).copied());
+        let winner = plan
+            .selected
+            .get(round)
+            .copied()
+            .zip(marginals.get(round).copied());
         remaining = completed_round(input, output, round, previous, winner, remaining);
     }
     require(remaining == plan.remaining);
 }
 
-fn failed_marginal(input: &LocalShadowInput, previous: &[usize], index: usize, row: &[u8], remaining: u64) {
+fn failed_marginal(
+    input: &LocalShadowInput,
+    previous: &[usize],
+    index: usize,
+    row: &[u8],
+    remaining: u64,
+) {
     let candidate = &input.factor_candidates[index];
-    require(word(row, /*offset*/ 0) == 5 && !previous.contains(&index) && candidate.cost <= remaining);
-    require(input.hard_constraints.iter().all(|constraint| !blocks(input, previous, index, constraint)));
+    require(
+        word(row, /*offset*/ 0) == 5 && !previous.contains(&index) && candidate.cost <= remaining,
+    );
+    require(
+        input
+            .hard_constraints
+            .iter()
+            .all(|constraint| !blocks(input, previous, index, constraint)),
+    );
     let failed = usize::try_from(word(row, /*offset*/ 8))
         .unwrap_or_else(|error| panic!("local shadow failed addition ordinal: {error}"));
     require(failed < previous.len());
@@ -257,8 +283,14 @@ pub(super) fn admit_arithmetic_failure(
     require(word(output, /*offset*/ 120) == (count + 1) as u64);
     let mut remaining = input.token_budget;
     for round in 0..count {
-        remaining = completed_round(input, output, round, &plan.selected[..round],
-            Some((plan.selected[round], marginals[round])), remaining);
+        remaining = completed_round(
+            input,
+            output,
+            round,
+            &plan.selected[..round],
+            Some((plan.selected[round], marginals[round])),
+            remaining,
+        );
     }
     require(remaining == plan.remaining);
     let records = super::codec::RECORDS;
@@ -268,7 +300,14 @@ pub(super) fn admit_arithmetic_failure(
             for index in 0..127 {
                 let witness = row(output, count, index);
                 if index < failed_index {
-                    admit_row(input, &plan.selected, index, witness, remaining, Outcome::Interrupted);
+                    admit_row(
+                        input,
+                        &plan.selected,
+                        index,
+                        witness,
+                        remaining,
+                        Outcome::Interrupted,
+                    );
                 } else if index == failed_index {
                     failed_marginal(input, &plan.selected, index, witness, remaining);
                 } else {
@@ -283,11 +322,21 @@ pub(super) fn admit_arithmetic_failure(
             zeros(output, records + (count + 1) * 16, TRACE);
             // The returned pending winner is validated against every row;
             // Rust neither searches for nor constructs a replacement winner.
-            let _ = completed_round(input, output, count, &plan.selected,
-                Some((failed_index, marginal)), remaining);
+            let _ = completed_round(
+                input,
+                output,
+                count,
+                &plan.selected,
+                Some((failed_index, marginal)),
+                remaining,
+            );
             require(plan.gain.checked_add(marginal).is_none());
         }
         _ => panic!("HIA local shadow arithmetic witness has an unknown operation"),
     }
-    zeros(output, TRACE + (count + 1) * 127 * TRACE_ROW, super::codec::REPLY_BYTES);
+    zeros(
+        output,
+        TRACE + (count + 1) * 127 * TRACE_ROW,
+        super::codec::REPLY_BYTES,
+    );
 }

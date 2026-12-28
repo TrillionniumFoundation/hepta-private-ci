@@ -15,14 +15,23 @@ use super::reply::constraint_key;
 use super::reply::require;
 
 fn index(value: u64) -> usize {
-    usize::try_from(value).unwrap_or_else(|error| panic!("local shadow error witness index: {error}"))
+    usize::try_from(value)
+        .unwrap_or_else(|error| panic!("local shadow error witness index: {error}"))
 }
 
 fn known(input: &LocalShadowInput, id: &StableId) -> bool {
-    input.factor_candidates.iter().any(|candidate| &candidate.candidate_id == id)
+    input
+        .factor_candidates
+        .iter()
+        .any(|candidate| &candidate.candidate_id == id)
 }
 
-pub(super) fn decode(input: &LocalShadowInput, status: u64, first: u64, second: u64) -> LocalShadowError {
+pub(super) fn decode(
+    input: &LocalShadowInput,
+    status: u64,
+    first: u64,
+    second: u64,
+) -> LocalShadowError {
     let prefix = if input.factor_candidates.len() == usize::MAX {
         1
     } else if input.factor_candidates.len() > 127 {
@@ -63,23 +72,44 @@ pub(super) fn decode(input: &LocalShadowInput, status: u64, first: u64, second: 
                 8 => (input.objective_digest, "objective"),
                 9 => (input.state_digest, "state"),
                 10 => (input.registry_snapshot_digest, "registry snapshot"),
-                11 => (input.no_intervention.registry_digest, "no-intervention registry"),
+                11 => (
+                    input.no_intervention.registry_digest,
+                    "no-intervention registry",
+                ),
                 _ => unreachable!(),
             };
             require(digest.is_zero());
             invalid(InvalidInput::EmptyDigest(label))
         }
         12 => {
-            require(first == 0 && second == 0 && input.no_intervention.arm_id.as_str() != LOCAL_NO_INTERVENTION_ID);
-            invalid(InvalidInput::InvalidNoInterventionIdentity(input.no_intervention.arm_id.to_string()))
+            require(
+                first == 0
+                    && second == 0
+                    && input.no_intervention.arm_id.as_str() != LOCAL_NO_INTERVENTION_ID,
+            );
+            invalid(InvalidInput::InvalidNoInterventionIdentity(
+                input.no_intervention.arm_id.to_string(),
+            ))
         }
         13 => {
-            require(first == 0 && second == 0 && input.no_intervention.support_reference_digest.is_zero());
-            insufficient(InsufficientEvidence::EmptySupportReference("no-intervention baseline"))
+            require(
+                first == 0
+                    && second == 0
+                    && input.no_intervention.support_reference_digest.is_zero(),
+            );
+            insufficient(InsufficientEvidence::EmptySupportReference(
+                "no-intervention baseline",
+            ))
         }
         14 => {
-            require(first == 0 && second == 0 && input.no_intervention.registry_digest != input.registry_snapshot_digest);
-            LocalShadowError::IntegrityMismatch(IntegrityMismatch::RegistrySnapshot(input.no_intervention.arm_id.to_string()))
+            require(
+                first == 0
+                    && second == 0
+                    && input.no_intervention.registry_digest != input.registry_snapshot_digest,
+            );
+            LocalShadowError::IntegrityMismatch(IntegrityMismatch::RegistrySnapshot(
+                input.no_intervention.arm_id.to_string(),
+            ))
         }
         15..=25 => {
             let at = index(first);
@@ -106,9 +136,13 @@ pub(super) fn decode(input: &LocalShadowInput, status: u64, first: u64, second: 
                     } else {
                         let prior = index(second);
                         require(prior < at);
-                        require(candidate.candidate_id == input.factor_candidates[prior].candidate_id);
+                        require(
+                            candidate.candidate_id == input.factor_candidates[prior].candidate_id,
+                        );
                     }
-                    invalid(InvalidInput::DuplicateCandidate(candidate.candidate_id.to_string()))
+                    invalid(InvalidInput::DuplicateCandidate(
+                        candidate.candidate_id.to_string(),
+                    ))
                 }
                 19 | 20 => {
                     let prior = index(second);
@@ -116,31 +150,45 @@ pub(super) fn decode(input: &LocalShadowInput, status: u64, first: u64, second: 
                     let original = &input.factor_candidates[prior];
                     if status == 19 {
                         require(candidate.factor_id == original.factor_id);
-                        invalid(InvalidInput::DuplicateFactor(candidate.factor_id.to_string()))
+                        invalid(InvalidInput::DuplicateFactor(
+                            candidate.factor_id.to_string(),
+                        ))
                     } else {
                         require(candidate.realization_id == original.realization_id);
-                        invalid(InvalidInput::DuplicateRealization(candidate.realization_id.to_string()))
+                        invalid(InvalidInput::DuplicateRealization(
+                            candidate.realization_id.to_string(),
+                        ))
                     }
                 }
                 21 => {
                     require(candidate.registry_digest != input.registry_snapshot_digest);
-                    LocalShadowError::IntegrityMismatch(IntegrityMismatch::RegistrySnapshot(candidate.candidate_id.to_string()))
+                    LocalShadowError::IntegrityMismatch(IntegrityMismatch::RegistrySnapshot(
+                        candidate.candidate_id.to_string(),
+                    ))
                 }
                 22 => {
                     require(candidate.support_digest.is_zero());
-                    insufficient(InsufficientEvidence::EmptySupportReference("factor candidate"))
+                    insufficient(InsufficientEvidence::EmptySupportReference(
+                        "factor candidate",
+                    ))
                 }
                 23 => {
                     require(!candidate.admitted);
-                    invalid(InvalidInput::UnadmittedFactor(candidate.candidate_id.to_string()))
+                    invalid(InvalidInput::UnadmittedFactor(
+                        candidate.candidate_id.to_string(),
+                    ))
                 }
                 24 => {
                     require(!candidate.legal);
-                    invalid(InvalidInput::IllegalFactor(candidate.candidate_id.to_string()))
+                    invalid(InvalidInput::IllegalFactor(
+                        candidate.candidate_id.to_string(),
+                    ))
                 }
                 25 => {
                     require(candidate.cost == 0);
-                    invalid(InvalidInput::InvalidFactorCost(candidate.candidate_id.to_string()))
+                    invalid(InvalidInput::InvalidFactorCost(
+                        candidate.candidate_id.to_string(),
+                    ))
                 }
                 _ => unreachable!(),
             }
@@ -148,7 +196,10 @@ pub(super) fn decode(input: &LocalShadowInput, status: u64, first: u64, second: 
         26 => {
             let at = index(first);
             require(second == 0 && at > 0 && at < input.factor_candidates.len());
-            require(input.factor_candidates[at - 1].candidate_id >= input.factor_candidates[at].candidate_id);
+            require(
+                input.factor_candidates[at - 1].candidate_id
+                    >= input.factor_candidates[at].candidate_id,
+            );
             invalid(InvalidInput::NonCanonicalCandidateOrder)
         }
         27..=31 => {
@@ -163,25 +214,42 @@ pub(super) fn decode(input: &LocalShadowInput, status: u64, first: u64, second: 
                 }
                 28 => {
                     require(second <= 1);
-                    let endpoint = if second == 0 { &edge.left_candidate_id } else { &edge.right_candidate_id };
+                    let endpoint = if second == 0 {
+                        &edge.left_candidate_id
+                    } else {
+                        &edge.right_candidate_id
+                    };
                     require(endpoint == &input.no_intervention.arm_id || !known(input, endpoint));
-                    invalid(InvalidInput::UnknownInteractionEndpoint(endpoint.to_string()))
+                    invalid(InvalidInput::UnknownInteractionEndpoint(
+                        endpoint.to_string(),
+                    ))
                 }
                 29 => {
                     require(second == 0 && edge.support_reference_digest.is_zero());
-                    insufficient(InsufficientEvidence::EmptySupportReference("pair interaction"))
+                    insufficient(InsufficientEvidence::EmptySupportReference(
+                        "pair interaction",
+                    ))
                 }
                 30 => {
                     let prior = index(second);
                     require(prior < at);
                     let original = &input.interaction_edges[prior];
-                    require(edge.left_candidate_id == original.left_candidate_id && edge.right_candidate_id == original.right_candidate_id);
-                    invalid(InvalidInput::DuplicateInteractionEdge(edge.left_candidate_id.to_string(), edge.right_candidate_id.to_string()))
+                    require(
+                        edge.left_candidate_id == original.left_candidate_id
+                            && edge.right_candidate_id == original.right_candidate_id,
+                    );
+                    invalid(InvalidInput::DuplicateInteractionEdge(
+                        edge.left_candidate_id.to_string(),
+                        edge.right_candidate_id.to_string(),
+                    ))
                 }
                 31 => {
                     require(second == 0 && at > 0);
                     let prior = &input.interaction_edges[at - 1];
-                    require((&prior.left_candidate_id, &prior.right_candidate_id) >= (&edge.left_candidate_id, &edge.right_candidate_id));
+                    require(
+                        (&prior.left_candidate_id, &prior.right_candidate_id)
+                            >= (&edge.left_candidate_id, &edge.right_candidate_id),
+                    );
                     invalid(InvalidInput::NonCanonicalInteractionOrder)
                 }
                 _ => unreachable!(),
@@ -202,23 +270,46 @@ pub(super) fn decode(input: &LocalShadowInput, status: u64, first: u64, second: 
                     require(second <= 1);
                     let endpoint = if second == 0 { left } else { right };
                     require(endpoint == &input.no_intervention.arm_id || !known(input, endpoint));
-                    invalid(InvalidInput::UnknownHardConstraintEndpoint(endpoint.to_string()))
+                    invalid(InvalidInput::UnknownHardConstraintEndpoint(
+                        endpoint.to_string(),
+                    ))
                 }
                 34 => {
                     let support = match constraint {
-                        LocalHardConstraint::Conflict { support_reference_digest, .. }
-                        | LocalHardConstraint::Requires { support_reference_digest, .. } => support_reference_digest,
+                        LocalHardConstraint::Conflict {
+                            support_reference_digest,
+                            ..
+                        }
+                        | LocalHardConstraint::Requires {
+                            support_reference_digest,
+                            ..
+                        } => support_reference_digest,
                     };
                     require(second == 0 && support.is_zero());
-                    insufficient(InsufficientEvidence::EmptySupportReference("hard constraint"))
+                    insufficient(InsufficientEvidence::EmptySupportReference(
+                        "hard constraint",
+                    ))
                 }
                 35 => {
                     let prior = index(second);
-                    require(prior < at && constraint_key(&input.hard_constraints[prior]) == (kind, left, right));
-                    invalid(InvalidInput::DuplicateHardConstraint(if kind == 0 { "conflict" } else { "requires" }, left.to_string(), right.to_string()))
+                    require(
+                        prior < at
+                            && constraint_key(&input.hard_constraints[prior])
+                                == (kind, left, right),
+                    );
+                    invalid(InvalidInput::DuplicateHardConstraint(
+                        if kind == 0 { "conflict" } else { "requires" },
+                        left.to_string(),
+                        right.to_string(),
+                    ))
                 }
                 36 => {
-                    require(second == 0 && at > 0 && constraint_key(&input.hard_constraints[at - 1]) >= (kind, left, right));
+                    require(
+                        second == 0
+                            && at > 0
+                            && constraint_key(&input.hard_constraints[at - 1])
+                                >= (kind, left, right),
+                    );
                     invalid(InvalidInput::NonCanonicalHardConstraintOrder)
                 }
                 _ => unreachable!(),
@@ -227,11 +318,22 @@ pub(super) fn decode(input: &LocalShadowInput, status: u64, first: u64, second: 
         37 => {
             let left = index(first);
             let right = index(second);
-            require(input.maximum_selected_factors > 1 && left < right && right < input.factor_candidates.len());
+            require(
+                input.maximum_selected_factors > 1
+                    && left < right
+                    && right < input.factor_candidates.len(),
+            );
             let left = &input.factor_candidates[left].candidate_id;
             let right = &input.factor_candidates[right].candidate_id;
-            require(!input.interaction_edges.iter().any(|edge| &edge.left_candidate_id == left && &edge.right_candidate_id == right));
-            insufficient(InsufficientEvidence::MissingPairInteraction(left.to_string(), right.to_string()))
+            require(
+                !input.interaction_edges.iter().any(|edge| {
+                    &edge.left_candidate_id == left && &edge.right_candidate_id == right
+                }),
+            );
+            insufficient(InsufficientEvidence::MissingPairInteraction(
+                left.to_string(),
+                right.to_string(),
+            ))
         }
         _ => panic!("HIA local shadow returned unknown domain status {status}"),
     }

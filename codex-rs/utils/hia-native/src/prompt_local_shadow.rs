@@ -18,10 +18,5 @@ pub fn prompt_local_shadow(
     output: &mut [u8],
     workspace: &mut [u8],
 ) -> Result<u32, NativeAbiError> {
-    crate::borrowed::invoke(
-        codex_hia_prompt_local_shadow,
-        source,
-        output,
-        workspace,
-    )
+    crate::borrowed::invoke(codex_hia_prompt_local_shadow, source, output, workspace)
 }

@@ -1,12 +1,12 @@
 //! Lossless transport only; validation and selection decisions execute in HIA.
 
+use super::super::LOCAL_MAX_TOKEN_BUDGET;
 use super::super::LocalHardConstraint;
 use super::super::LocalShadowInput;
-use super::super::LOCAL_MAX_TOKEN_BUDGET;
 use super::super::MAX_FACTOR_CANDIDATES;
-use super::super::MAX_SELECTED_FACTORS;
-use super::super::MAX_INTERACTION_EDGES;
 use super::super::MAX_HARD_CONSTRAINT_EDGES;
+use super::super::MAX_INTERACTION_EDGES;
+use super::super::MAX_SELECTED_FACTORS;
 use codex_hepta_types::StableId;
 
 pub(super) const SOURCE_BYTES: usize = 384_008;
@@ -100,7 +100,11 @@ pub(super) fn encode(input: &LocalShadowInput) -> Vec<u8> {
         let at = EDGES + index * 312;
         id(&mut raw, at, &edge.left_candidate_id);
         id(&mut raw, at + 136, &edge.right_candidate_id);
-        put(&mut raw, at + 272, edge.caller_supplied_marginal_gain.raw() as u64);
+        put(
+            &mut raw,
+            at + 272,
+            edge.caller_supplied_marginal_gain.raw() as u64,
+        );
         raw[at + 280..at + 312].copy_from_slice(edge.support_reference_digest.as_array());
     }
     for (index, constraint) in input.hard_constraints.iter().enumerate() {
@@ -110,12 +114,22 @@ pub(super) fn encode(input: &LocalShadowInput) -> Vec<u8> {
                 left_candidate_id,
                 right_candidate_id,
                 support_reference_digest,
-            } => (0, left_candidate_id, right_candidate_id, support_reference_digest),
+            } => (
+                0,
+                left_candidate_id,
+                right_candidate_id,
+                support_reference_digest,
+            ),
             LocalHardConstraint::Requires {
                 candidate_id,
                 prerequisite_candidate_id,
                 support_reference_digest,
-            } => (1, candidate_id, prerequisite_candidate_id, support_reference_digest),
+            } => (
+                1,
+                candidate_id,
+                prerequisite_candidate_id,
+                support_reference_digest,
+            ),
         };
         put(&mut raw, at, kind);
         id(&mut raw, at + 8, left);

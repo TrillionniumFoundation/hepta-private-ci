@@ -12,7 +12,10 @@ use super::codec;
 use super::codec::word;
 
 pub(super) fn require(value: bool) {
-    assert!(value, "HIA local shadow reply violates its original-input constraints");
+    assert!(
+        value,
+        "HIA local shadow reply violates its original-input constraints"
+    );
 }
 
 pub(super) fn zeros(raw: &[u8], start: usize, end: usize) {
@@ -21,12 +24,16 @@ pub(super) fn zeros(raw: &[u8], start: usize, end: usize) {
 
 pub(super) fn constraint_key(constraint: &LocalHardConstraint) -> (u8, &StableId, &StableId) {
     match constraint {
-        LocalHardConstraint::Conflict { left_candidate_id, right_candidate_id, .. } => {
-            (0, left_candidate_id, right_candidate_id)
-        }
-        LocalHardConstraint::Requires { candidate_id, prerequisite_candidate_id, .. } => {
-            (1, candidate_id, prerequisite_candidate_id)
-        }
+        LocalHardConstraint::Conflict {
+            left_candidate_id,
+            right_candidate_id,
+            ..
+        } => (0, left_candidate_id, right_candidate_id),
+        LocalHardConstraint::Requires {
+            candidate_id,
+            prerequisite_candidate_id,
+            ..
+        } => (1, candidate_id, prerequisite_candidate_id),
     }
 }
 
@@ -59,8 +66,18 @@ fn success_domain(input: &LocalShadowInput) {
                 && prior.realization_id != candidate.realization_id
         }));
     }
-    require(input.factor_candidates.windows(2).all(|pair| pair[0].candidate_id < pair[1].candidate_id));
-    let known = |id: &StableId| input.factor_candidates.iter().any(|candidate| &candidate.candidate_id == id);
+    require(
+        input
+            .factor_candidates
+            .windows(2)
+            .all(|pair| pair[0].candidate_id < pair[1].candidate_id),
+    );
+    let known = |id: &StableId| {
+        input
+            .factor_candidates
+            .iter()
+            .any(|candidate| &candidate.candidate_id == id)
+    };
     for edge in &input.interaction_edges {
         require(
             edge.left_candidate_id < edge.right_candidate_id
@@ -76,12 +93,29 @@ fn success_domain(input: &LocalShadowInput) {
     for constraint in &input.hard_constraints {
         let (kind, left, right) = constraint_key(constraint);
         let support = match constraint {
-            LocalHardConstraint::Conflict { support_reference_digest, .. }
-            | LocalHardConstraint::Requires { support_reference_digest, .. } => support_reference_digest,
+            LocalHardConstraint::Conflict {
+                support_reference_digest,
+                ..
+            }
+            | LocalHardConstraint::Requires {
+                support_reference_digest,
+                ..
+            } => support_reference_digest,
         };
-        require(left != right && (kind == 1 || left < right) && known(left) && known(right) && !support.is_zero());
+        require(
+            left != right
+                && (kind == 1 || left < right)
+                && known(left)
+                && known(right)
+                && !support.is_zero(),
+        );
     }
-    require(input.hard_constraints.windows(2).all(|pair| constraint_key(&pair[0]) < constraint_key(&pair[1])));
+    require(
+        input
+            .hard_constraints
+            .windows(2)
+            .all(|pair| constraint_key(&pair[0]) < constraint_key(&pair[1])),
+    );
     if input.maximum_selected_factors > 1 {
         for (index, left) in input.factor_candidates.iter().enumerate() {
             for right in input.factor_candidates.iter().skip(index + 1) {
@@ -97,7 +131,11 @@ fn success_domain(input: &LocalShadowInput) {
 fn plan_prefix(input: &LocalShadowInput, output: &[u8]) -> (Plan, Vec<i64>) {
     let count = usize::try_from(word(output, /*offset*/ 40))
         .unwrap_or_else(|error| panic!("local shadow selected count: {error}"));
-    require(count <= 16 && count <= input.maximum_selected_factors && count <= input.factor_candidates.len());
+    require(
+        count <= 16
+            && count <= input.maximum_selected_factors
+            && count <= input.factor_candidates.len(),
+    );
     let mut selected = Vec::with_capacity(count);
     let mut marginals = Vec::with_capacity(count);
     let mut cost = 0_u64;
@@ -109,9 +147,11 @@ fn plan_prefix(input: &LocalShadowInput, output: &[u8]) -> (Plan, Vec<i64>) {
         require(index < input.factor_candidates.len() && !selected.contains(&index));
         let marginal = word(output, at + 8) as i64;
         require(marginal > 0);
-        cost = cost.checked_add(input.factor_candidates[index].cost)
+        cost = cost
+            .checked_add(input.factor_candidates[index].cost)
             .unwrap_or_else(|| panic!("HIA local shadow cost overflow"));
-        gain = gain.checked_add(marginal)
+        gain = gain
+            .checked_add(marginal)
             .unwrap_or_else(|| panic!("HIA local shadow gain overflow"));
         selected.push(index);
         marginals.push(marginal);
@@ -119,7 +159,15 @@ fn plan_prefix(input: &LocalShadowInput, output: &[u8]) -> (Plan, Vec<i64>) {
     let remaining = word(output, /*offset*/ 56);
     require(cost == word(output, /*offset*/ 48) && gain as u64 == word(output, /*offset*/ 64));
     require(cost.checked_add(remaining) == Some(input.token_budget));
-    (Plan { selected, total_cost: cost, remaining, gain }, marginals)
+    (
+        Plan {
+            selected,
+            total_cost: cost,
+            remaining,
+            gain,
+        },
+        marginals,
+    )
 }
 
 pub(super) fn decode(
@@ -135,7 +183,11 @@ pub(super) fn decode(
     );
     require(word(output, /*offset*/ 0) == 1 && word(output, /*offset*/ 8) == 1);
     require(&output[128..codec::RECORDS] == source);
-    require(output[codec::REPLY_BYTES..].iter().all(|byte| *byte == 0xa5));
+    require(
+        output[codec::REPLY_BYTES..]
+            .iter()
+            .all(|byte| *byte == 0xa5),
+    );
     for (offset, value) in [
         (72, codec::count(input.factor_candidates.len())),
         (80, codec::count(input.maximum_selected_factors)),
@@ -159,15 +211,27 @@ pub(super) fn decode(
         let failed_index = usize::try_from(word(output, /*offset*/ 32))
             .unwrap_or_else(|error| panic!("local shadow failing candidate index: {error}"));
         super::trace::admit_arithmetic_failure(
-            input, output, &prefix, &marginals, word(output, /*offset*/ 24), failed_index,
+            input,
+            output,
+            &prefix,
+            &marginals,
+            word(output, /*offset*/ 24),
+            failed_index,
         );
-        return Err(LocalShadowError::ArithmeticInvariant(ArithmeticInvariant::FixedPointOverflow));
+        return Err(LocalShadowError::ArithmeticInvariant(
+            ArithmeticInvariant::FixedPointOverflow,
+        ));
     }
     if status != 0 {
         zeros(output, /*start*/ 40, /*end*/ 72);
         require(word(output, /*offset*/ 120) == 0);
         zeros(output, codec::RECORDS, codec::REPLY_BYTES);
-        return Err(super::reply_errors::decode(input, status, word(output, /*offset*/ 24), word(output, /*offset*/ 32)));
+        return Err(super::reply_errors::decode(
+            input,
+            status,
+            word(output, /*offset*/ 24),
+            word(output, /*offset*/ 32),
+        ));
     }
     require(word(output, /*offset*/ 24) == 0 && word(output, /*offset*/ 32) == 0);
     success_domain(input);

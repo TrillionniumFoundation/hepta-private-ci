@@ -18,12 +18,21 @@ mod original {
     use super::super::super::*;
 
     mod validation {
-        include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/prompt_local_shadow/original_validation.rs.txt"));
+        include!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../hia/tests/fixtures/prompt_local_shadow/original_validation.rs.txt"
+        ));
     }
     use validation::validate_input_structure;
 
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/prompt_local_shadow/original_helpers.rs.txt"));
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/prompt_local_shadow/original_calculate.rs.txt"));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/prompt_local_shadow/original_helpers.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/prompt_local_shadow/original_calculate.rs.txt"
+    ));
 }
 
 fn id(value: impl Into<String>) -> StableId {
@@ -100,24 +109,30 @@ fn complete_original_result_matches_at_all_original_capacity_boundaries() {
     complete_pairs(&mut edges);
     edges.interaction_edges.truncate(512);
     compare(edges.clone());
-    edges.interaction_edges.push(edges.interaction_edges[0].clone());
+    edges
+        .interaction_edges
+        .push(edges.interaction_edges[0].clone());
     compare(edges);
 
     let mut constraints = input(/*count*/ 33, /*maximum*/ 1);
     for left in &constraints.factor_candidates {
         for right in &constraints.factor_candidates {
             if left.candidate_id != right.candidate_id {
-                constraints.hard_constraints.push(LocalHardConstraint::Requires {
-                    candidate_id: left.candidate_id.clone(),
-                    prerequisite_candidate_id: right.candidate_id.clone(),
-                    support_reference_digest: Digest32::from_array([7; 32]),
-                });
+                constraints
+                    .hard_constraints
+                    .push(LocalHardConstraint::Requires {
+                        candidate_id: left.candidate_id.clone(),
+                        prerequisite_candidate_id: right.candidate_id.clone(),
+                        support_reference_digest: Digest32::from_array([7; 32]),
+                    });
             }
         }
     }
     constraints.hard_constraints.truncate(512);
     compare(constraints.clone());
-    constraints.hard_constraints.push(constraints.hard_constraints[0].clone());
+    constraints
+        .hard_constraints
+        .push(constraints.hard_constraints[0].clone());
     compare(constraints);
 }
 
@@ -141,7 +156,8 @@ fn original_signed_extremes_overflow_and_first_error_are_preserved() {
     malformed.no_intervention.arm_id = id("wrong-baseline");
     compare(malformed);
     let mut precedence = input(/*count*/ 2, /*maximum*/ 2);
-    precedence.factor_candidates[1].candidate_id = precedence.factor_candidates[0].candidate_id.clone();
+    precedence.factor_candidates[1].candidate_id =
+        precedence.factor_candidates[0].candidate_id.clone();
     precedence.factor_candidates[1].admitted = false;
     compare(precedence);
 }
@@ -159,8 +175,9 @@ fn actual_native_reply_rejects_coordinated_selection_and_trace_corruption() {
     for mutation in 0..9 {
         let result = catch_unwind(AssertUnwindSafe(|| {
             super::execute(value.clone(), |source, output, workspace| {
-                let written = codex_utils_hia_native::prompt_local_shadow(source, output, workspace)
-                    .unwrap_or_else(|error| panic!("actual fixture native call: {error}"));
+                let written =
+                    codex_utils_hia_native::prompt_local_shadow(source, output, workspace)
+                        .unwrap_or_else(|error| panic!("actual fixture native call: {error}"));
                 match mutation {
                     0 => {
                         // Correct echo, counts, cost and total gain, but a worse
@@ -199,13 +216,20 @@ fn actual_native_reply_rejects_coordinated_selection_and_trace_corruption() {
                     5 => codec::put(output, codec::RECORDS + 16, /*value*/ 0),
                     6 => output[128 + 336] ^= 1,
                     7 => codec::put(output, /*offset*/ 120, /*value*/ 1),
-                    8 => codec::put(output, codec::TRACE + 2 * codec::TRACE_ROW, /*value*/ 1),
+                    8 => codec::put(
+                        output,
+                        codec::TRACE + 2 * codec::TRACE_ROW,
+                        /*value*/ 1,
+                    ),
                     _ => unreachable!(),
                 }
                 written
             })
         }));
-        assert!(result.is_err(), "corrupted native reply was accepted: {mutation}");
+        assert!(
+            result.is_err(),
+            "corrupted native reply was accepted: {mutation}"
+        );
     }
 }
 
@@ -237,7 +261,10 @@ fn altered_error_is_rejected(value: &LocalShadowInput, change: impl Fn(&mut [u8]
             written
         })
     }));
-    assert!(result.is_err(), "a forged original-error location was accepted");
+    assert!(
+        result.is_err(),
+        "a forged original-error location was accepted"
+    );
 }
 
 #[test]
@@ -362,7 +389,9 @@ fn actual_overflow_reply_binds_completed_rounds_and_the_first_failed_addition() 
         if kind == 1 {
             value.interaction_edges[0].caller_supplied_marginal_gain = FixedQ32::from_raw(i64::MAX);
         }
-        let expected = Err(LocalShadowError::ArithmeticInvariant(ArithmeticInvariant::FixedPointOverflow));
+        let expected = Err(LocalShadowError::ArithmeticInvariant(
+            ArithmeticInvariant::FixedPointOverflow,
+        ));
         assert_eq!(original::calculate_local_shadow(value.clone()), expected);
         assert_eq!(calculate_local_shadow(value.clone()), expected);
         for mutation in 0..8 {
