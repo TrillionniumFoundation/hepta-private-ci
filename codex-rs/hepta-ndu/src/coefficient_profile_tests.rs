@@ -144,3 +144,35 @@ fn expired_coefficient_profile_rejects_projection() {
         NduCoefficientProfileError::Expiry
     );
 }
+
+#[test]
+fn original_covariance_z_cannot_be_reinterpreted_as_whitened_coefficients() {
+    let covariance = covariance();
+    let whitened = admit_z_conversion_profile(NduZConversionProfileV1 {
+        units_digest: digest("driver-units"),
+        driver_dimension: 2,
+        utility_dimension: 1,
+        source_coordinates: ZCoordinateConventionV1::WhitenedIncrement,
+        whitening_lower: vec![vec![2.0, 0.0], vec![0.0, 4.0]],
+        maximum_absolute_z: 100.0,
+    })
+    .expect("valid standalone whitened profile");
+
+    let standalone = crate::convert_z_to_original_q24(
+        &[vec![6.0, -4.0]],
+        digest("actual-whitened-source"),
+        &whitened,
+    )
+    .expect("standalone conversion remains supported");
+    assert_eq!(standalone.q24_raw(), &[vec![3 * (1 << 24), -(1 << 24)]]);
+
+    assert_eq!(
+        admit_ndu_coefficient_profile(
+            specification(&covariance, &whitened),
+            &covariance,
+            &whitened,
+        )
+        .expect_err("covariance estimates are already in original coordinates"),
+        NduCoefficientProfileError::ProfileMismatch
+    );
+}
