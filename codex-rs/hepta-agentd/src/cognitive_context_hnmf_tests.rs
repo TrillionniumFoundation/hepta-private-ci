@@ -35,6 +35,9 @@ use crate::CurrentMemoryRetrievalContext;
 use crate::cognitive_context::CognitiveContextError;
 use crate::cognitive_context::read_with_retrieval_context;
 
+#[path = "cognitive_context_ack_tests.rs"]
+mod acknowledgment;
+
 #[derive(Clone)]
 struct SwitchingContext {
     owner: AgentId,
@@ -117,6 +120,14 @@ async fn fixture(
     let owner = AgentId::parse(format!("00000000-0000-4000-8000-{suffix:012}")).unwrap();
     let layout = HeptaFleetRoot::parse(fleet).unwrap().layout().agent(&owner);
     let store = CognitiveStore::open(&layout).await.unwrap();
+    let (context, excluded_id) = seed_context(&store, &owner).await;
+    (temp, store, owner, context, excluded_id)
+}
+
+async fn seed_context(
+    store: &CognitiveStore,
+    owner: &AgentId,
+) -> (RetrievalExecutionContextV1, String) {
     let access = CognitiveAccess::agent_private(owner.clone());
     let scope = CognitiveScope::AgentPrivate;
     let citation = store
@@ -227,13 +238,7 @@ async fn fixture(
         dynamics_policy: EngramDynamicsPolicyV1::product_default().unwrap(),
     };
     context.validate().unwrap();
-    (
-        temp,
-        store,
-        owner,
-        context,
-        first.id.memory_id.as_str().to_string(),
-    )
+    (context, first.id.memory_id.as_str().to_string())
 }
 
 #[tokio::test]

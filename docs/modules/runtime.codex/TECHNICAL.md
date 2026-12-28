@@ -30,11 +30,87 @@ Declared exclusive target roots:
 
 - `codex-rs/codex-app-server`
 - `codex-rs/hepta-codex-adapter`
+- `codex-rs/agent-graph-store`
+- `codex-rs/app-server-client`
+- `codex-rs/app-server-protocol`
+- `codex-rs/core-api`
+- `codex-rs/exec`
+- `codex-rs/ext/agent`
+- `codex-rs/ext/git-attribution`
+- `codex-rs/ext/items`
+- `codex-rs/ext/queue`
+- `codex-rs/history`
+- `codex-rs/rollout`
+- `codex-rs/thread-store`
+- `codex-rs/app-server-protocol-noop-macros`
+- `codex-rs/app-server/tests/common`
+- `codex-rs/async-utils`
+- `codex-rs/codex-backend-openapi-models`
+- `codex-rs/collaboration-mode-templates`
+- `codex-rs/core/tests/common`
+- `codex-rs/diagnostics`
+- `codex-rs/exec-server/tests/support`
+- `codex-rs/file-watcher`
+- `codex-rs/http-client`
+- `codex-rs/install-context`
+- `codex-rs/mcp-server/tests/common`
+- `codex-rs/otel`
+- `codex-rs/process-hardening`
+- `codex-rs/terminal-detection`
+- `codex-rs/uds`
+- `codex-rs/utils/cache`
+- `codex-rs/utils/path-uri`
+- `codex-rs/utils/pty`
+- `codex-rs/utils/redacted-string`
+- `codex-rs/utils/rustls-provider`
+- `codex-rs/utils/sandbox-summary`
+- `codex-rs/utils/string`
+- `codex-rs/utils/template`
+- `codex-rs/utils/yaml`
+- `codex-rs/websocket-client`
 
 Existing declared roots at this exact source snapshot:
 
 - `codex-rs/codex-app-server`
 - `codex-rs/hepta-codex-adapter`
+- `codex-rs/agent-graph-store`
+- `codex-rs/app-server-client`
+- `codex-rs/app-server-protocol`
+- `codex-rs/core-api`
+- `codex-rs/exec`
+- `codex-rs/ext/agent`
+- `codex-rs/ext/git-attribution`
+- `codex-rs/ext/items`
+- `codex-rs/ext/queue`
+- `codex-rs/history`
+- `codex-rs/rollout`
+- `codex-rs/thread-store`
+- `codex-rs/app-server-protocol-noop-macros`
+- `codex-rs/app-server/tests/common`
+- `codex-rs/async-utils`
+- `codex-rs/codex-backend-openapi-models`
+- `codex-rs/collaboration-mode-templates`
+- `codex-rs/core/tests/common`
+- `codex-rs/diagnostics`
+- `codex-rs/exec-server/tests/support`
+- `codex-rs/file-watcher`
+- `codex-rs/http-client`
+- `codex-rs/install-context`
+- `codex-rs/mcp-server/tests/common`
+- `codex-rs/otel`
+- `codex-rs/process-hardening`
+- `codex-rs/terminal-detection`
+- `codex-rs/uds`
+- `codex-rs/utils/cache`
+- `codex-rs/utils/path-uri`
+- `codex-rs/utils/pty`
+- `codex-rs/utils/redacted-string`
+- `codex-rs/utils/rustls-provider`
+- `codex-rs/utils/sandbox-summary`
+- `codex-rs/utils/string`
+- `codex-rs/utils/template`
+- `codex-rs/utils/yaml`
+- `codex-rs/websocket-client`
 
 Non-authoritative implementation evidence roots:
 
@@ -46,9 +122,148 @@ None.
 
 `existing_bound` is a source-location fact: the declared roots exist. The source and test references below identify what can be inspected and invoked; only exact-candidate execution receipts establish that the checks passed. This status does not establish runtime composition, operator acceptance, selection, promotion or release. Any source move updates `MODULES.json`, `SOURCE_BINDINGS.json` and this guide together.
 
+### Product compatibility and thread-session source responsibility
+
+These package bindings make the existing execution and compatibility responsibilities explicit. The source owner is `codex-integration`, with `agent-runtime` as deputy. Source maintenance retains the existing App Server/Core thread owner and the original effect-owner boundaries.
+
+| Package root | Existing responsibility | Source entry |
+|---|---|---|
+| `codex-rs/agent-graph-store` | Storage-neutral parent/child thread topology; LocalAgentGraphStore forwards to the supplied StateRuntime. | [src/local.rs](../../../codex-rs/agent-graph-store/src/local.rs) |
+| `codex-rs/app-server-client` | Starts the in-process AppServer, routes typed requests/events, and owns bounded shutdown of its worker. | [src/lib.rs](../../../codex-rs/app-server-client/src/lib.rs) |
+| `codex-rs/app-server-protocol` | Defines the product JSON-RPC requests, notifications, thread history projection and generated export surfaces. | [src/lib.rs](../../../codex-rs/app-server-protocol/src/lib.rs) |
+| `codex-rs/core-api` | Public facade exporting actual Core thread manager, turn input and environment handles. | [src/lib.rs](../../../codex-rs/core-api/src/lib.rs) |
+| `codex-rs/exec` | Real non-interactive Codex/JSONL client entry with AppServer request/event processing. | [src/lib.rs](../../../codex-rs/exec/src/lib.rs) |
+| `codex-rs/ext/agent` | AgentRunner starts resolved agent invocations using the owning ThreadManager's forked threads. | [src/lib.rs](../../../codex-rs/ext/agent/src/lib.rs) |
+| `codex-rs/ext/git-attribution` | Registers contributor instructions for agent-created commits and pull requests. | [src/lib.rs](../../../codex-rs/ext/git-attribution/src/lib.rs) |
+| `codex-rs/ext/items` | Typed extension-owned display envelopes transported through Core lifecycle events. | [src/lib.rs](../../../codex-rs/ext/items/src/lib.rs) |
+| `codex-rs/ext/queue` | Registers durable caller-owned user-message queue and idle dispatch contributor. | [src/lib.rs](../../../codex-rs/ext/queue/src/lib.rs) |
+| `codex-rs/history` | Model-history and persisted rollout types, recovery bindings and resumed-session metadata. | [src/lib.rs](../../../codex-rs/history/src/lib.rs) |
+| `codex-rs/rollout` | Canonical session rollout recording, discovery and compression; history decoding, metadata reconciliation and explicit Memory delegation. | [src/lib.rs](../../../codex-rs/rollout/src/lib.rs) |
+| `codex-rs/thread-store` | ThreadStore/QueueStore interfaces and implementations; existing Codex thread, project and section organization through StateRuntime. | [src/lib.rs](../../../codex-rs/thread-store/src/lib.rs) |
+
+The App Server client accepts existing runtime/configuration/state handles and forwards generic requests. Its transitional `legacy_core::config::edit` re-export remains a delegated configuration compatibility surface. Maintenance of this facade does not transfer the configuration, account, filesystem or tool effect owner. The default in-process event queue and `RemoteAppServerClient::connect` remain unbounded; the separate bounded-events constructor does not qualify every caller. Source registration therefore does not close the bounded-resource acceptance requirement.
+
+App Server protocol and extension event envelopes are product compatibility schemas. The `v2/hepta.rs` DTOs represent externally owned evidence; thread-history helpers project supplied rollout records in memory. The executable `src/precomputed_exports.rs` export path writes generated files under the requested output directory and remains an explicit generation/delivery responsibility. DTO maintenance does not grant the represented endpoint effect or extend the transport-neutral `platform.wire` contract.
+
+Thread topology, model history, rollout persistence and user-message queue lifecycle retain the existing `thread_session` owner. In [queue service](../../../codex-rs/ext/queue/src/service.rs), dispatch-completion deletion requires durable Core turn admission or the exact persisted-rollout join; explicit user delete and cancel are separate operations. Their original ordering and guards remain required. The git-attribution extension contributes instructions, while repository effects remain in the existing authorized tool path.
+
+SQLite has distinct roles in this path. [Thread-history projection](../../../codex-rs/thread-store/src/local/thread_history.rs) advances projected rows and their JSONL checkpoint together. [Paginated thread metadata](../../../codex-rs/thread-store/src/local/update_thread_metadata.rs) is authoritative in SQLite and stops before the legacy SessionMeta compatibility path. These existing semantics and recovery formats remain unchanged; source maintenance does not transfer the SQLite substrate or turn all database contents into a disposable cache.
+
+ThreadStore also performs existing Codex project and section organization, including roots and metadata CRUD, through the supplied StateRuntime. The [project implementation](../../../codex-rs/thread-store/src/local/projects.rs) retains those delegated writes. This maintenance binding grants no new Hepta project writer or additional canonical data authority. Rollout and metadata migration journals remain necessary upgrade and rollback machinery.
+
+The [rollout state adapter](../../../codex-rs/rollout/src/state_db.rs) delegates `mark_thread_memory_mode_polluted` to the existing [MemoriesRuntime](../../../codex-rs/state/src/runtime/memories.rs). That path updates memory-mode state and may enqueue phase-2 consolidation. It remains an explicit external-owner effect: this source binding does not absorb generated-memory, job or summary authority into `runtime.codex`.
+
+The original `codex-rs/codex-app-server` source alias remains navigation to the existing App Server. Mixed App Server/Core/CLI/TUI and `codex-state` paths require their own explicit namespace or delivery decisions. The separate `codex-rs/app-server-transport` crate retains an open partition: its remote-control enrollment and persisted enablement mutations require a distinct data-owner decision and are not folded into `thread_session`. The historical bootstrap receipt in Section 17 retains its original two-root scope.
+
+These are source-maintenance bindings. Existing implementation-map operations, historical source observations, product caller state, HIA migration status and execution claims retain their separate evidence scopes. The added implementation-map root objects identify the frozen source used for this ownership review; they are not new runtime qualification receipts.
+
+### Exact codex-state source-maintenance partitions
+
+The path-ownership registry assigns the following existing thread, session,
+queue, goal and history implementation paths to `codex-integration`, with
+`agent-runtime` as deputy. These exact file partitions do not add a whole-crate
+Cargo binding or turn the shared SQLite substrate into a product-domain store:
+
+- `codex-rs/state/goals_migrations/0001_thread_goals.sql`
+- `codex-rs/state/goals_migrations/0002_thread_goal_continuation_deferrals.sql`
+- `codex-rs/state/queue_migrations/0001_queued_items.sql`
+- `codex-rs/state/queue_migrations/0002_queued_thread_revisions.sql`
+- `codex-rs/state/queue_migrations/0003_queued_client_bindings.sql`
+- `codex-rs/state/src/audit.rs`
+- `codex-rs/state/src/extract.rs`
+- `codex-rs/state/src/model/backfill_state.rs`
+- `codex-rs/state/src/model/graph.rs`
+- `codex-rs/state/src/model/project.rs`
+- `codex-rs/state/src/model/queued_item.rs`
+- `codex-rs/state/src/model/rollout_migration_state.rs`
+- `codex-rs/state/src/model/thread_goal.rs`
+- `codex-rs/state/src/model/thread_metadata.rs`
+- `codex-rs/state/src/paths.rs`
+- `codex-rs/state/src/runtime/backfill.rs`
+- `codex-rs/state/src/runtime/goals.rs`
+- `codex-rs/state/src/runtime/projects.rs`
+- `codex-rs/state/src/runtime/projects_tests.rs`
+- `codex-rs/state/src/runtime/queued_items.rs`
+- `codex-rs/state/src/runtime/queued_items_tests.rs`
+- `codex-rs/state/src/runtime/rollout_migration.rs`
+- `codex-rs/state/src/runtime/test_support.rs`
+- `codex-rs/state/src/runtime/thread_section_order.rs`
+- `codex-rs/state/src/runtime/thread_section_order_tests.rs`
+- `codex-rs/state/src/runtime/thread_sections.rs`
+- `codex-rs/state/src/runtime/thread_sections_tests.rs`
+- `codex-rs/state/src/runtime/threads.rs`
+- `codex-rs/state/thread_history_migrations/0001_thread_history.sql`
+- `codex-rs/state/thread_history_migrations/0002_thread_items_item_type.sql`
+- `codex-rs/state/thread_history_migrations/0003_turn_rollout_positions.sql`
+- `codex-rs/state/thread_history_migrations/0004_thread_items_updated_at_ordinal.sql`
+
+The read-only audit queries return persisted thread metadata without creating,
+migrating or repairing the database. Extraction and backfill retain the existing
+rollout-to-thread representation and recovery ordering. The timestamp helper
+and test-support file retain their existing filesystem and fixture behavior;
+test setup does not confer production authority.
+
+Thread goals, queued items and client bindings, thread topology, and existing
+Codex project/section organization continue through the supplied StateRuntime.
+The queue's dispatch-completion removal remains conditional on durable Core
+turn admission; explicit user deletion and cancellation retain their distinct
+original guards. JSONL history projection and its checkpoint remain atomic at
+the existing SQLite boundary, while paginated thread metadata retains its
+existing SQLite authority. Source maintenance does not recast every SQLite row
+as a disposable projection or add a new Hepta project writer.
+
+The listed dedicated goals, queue and thread-history migrations remain ordered
+schema resources with their original upgrade lineage. The mixed historical
+`codex-rs/state/migrations` chain is not included in this partition and must not
+be deleted merely because an entry drops an older table. The generated-memory
+and job store, diagnostic logs, remote-control enrollment and enablement,
+external-agent configuration import, shared recovery policy and crate-level
+composition retain separate ownership decisions. Calls from rollout into the
+generated-memory owner remain delegated effects.
+
+The complete `codex-state` member remains partially assigned. Existing canonical
+write domains, runtime/writer authority, module source roots, work-package write
+permissions and historical qualification receipts are unchanged by these exact
+maintenance namespaces.
+
 ### Native source and scope
 
 The registered primary source is [codex-rs/hepta-codex-adapter/src/lib.rs](../../../codex-rs/hepta-codex-adapter/src/lib.rs); the current boundary includes `CodexOperationIntent`, `AppServerRequestBinding`, `TerminalOutcome`, `CodexAdapterReceipt`, typed terminal/rejection adapters, and durable thread-read reconciliation. The named product caller is [codex-rs/hepta-infer-worker-host/src/native_app_server.rs](../../../codex-rs/hepta-infer-worker-host/src/native_app_server.rs); final-use authority is obtained through [codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs](../../../codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs); the production CLI composition root is [codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs](../../../codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs); and durable request/reconciliation ownership is in [codex-rs/hepta-infer-core/src/native_control.rs](../../../codex-rs/hepta-infer-core/src/native_control.rs). This is repository-controlled source composition, not proof of target-host provider execution, independent acceptance, activation, promotion, or release. Read the [fault matrix](FAULT_MATRIX.md) and [current native implementation](../../../qualification/module-execution-dossiers/detail/runtime.codex.md#8-current-native-implementation) together.
+
+### Shared library source maintenance and migration scope
+
+These exact roots are maintenance assignments in the existing registry. They do not change durable write domains, effect owners, production composition, default policy or historical qualification. The separate `HIA-DELIVERY-*` work packages remain planned, with `sourceMutationAllowed=false` and no allowed source-write paths. Co-owners coordinate compatibility and eventual qualification; registration does not authorize an implementation change or certify a HIA replacement.
+
+| Exact package root | Existing responsibility | Preserved boundary and remaining work |
+|---|---|---|
+| `codex-rs/app-server-protocol-noop-macros` | Compile-time empty JsonSchema/TS derives for normal AppServer protocol builds. | Retain separation from actual export-generation features; do not confuse empty derives with runtime experimental API gating. |
+| `codex-rs/app-server/tests/common` | Independent AppServer process, model/analytics services, auth and rollout test support. | Retain original mocks, process shutdown, caller identity, independent oracle and test configuration; no production runtime or evidence authority. |
+| `codex-rs/async-utils` | Core/session/MCP asynchronous operation and cancellation combinator. | Retain tokio::select simultaneous-ready arbitration and cancellation/output semantics; not a stateless wire type or authority token. |
+| `codex-rs/codex-backend-openapi-models` | Existing generated backend request/response DTOs used by the real backend client. | No endpoint writer or generic platform.wire authority is assigned. Original input specification, generator version and reproducible regeneration recipe remain open. |
+| `codex-rs/collaboration-mode-templates` | Plan/default Markdown assets injected into real developer instructions. | These are behavior-bearing prompt assets, not disposable UI resources; preserve original instruction priority, content and model consumer semantics. |
+| `codex-rs/core/tests/common` | Core integration harness, model responses, subprocesses and temporary test environments. | Keep host-resource isolation and test lifecycle separate from production config or state owners; original assertions, inventory and budgets stay required. |
+| `codex-rs/diagnostics` | AppServer/Core process-local gauge registry, lifetime guards and OS process observations. | Mutable gauges and best-effort metrics are not immutable kernel.evidence facts; retain each supported OS observation behavior. |
+| `codex-rs/exec-server/tests/support` | Qualification-only construction of an empty EnvironmentManager with the original outbound policy. | This fixture cannot supply production environment authority or certify a real remote endpoint; keep its original explicit factory configuration. |
+| `codex-rs/file-watcher` | AppServer filesystem/skill watch subscriptions, identities, coalescing and registration lifetime. | Preserve actual OS notifications, delete/recreate behavior and caller-owned root authorization; notification is not a durable write acknowledgement. |
+| `codex-rs/http-client` | Shared Codex HTTP transport, application-selected proxy routes, redirect handling, connection pools and optional cookie state. | Preserve caller credentials/configuration, no-logging request paths, CA policy and established TLS libraries. Higher-level retries remain in codex-client; no new AuthBus or wire authority. |
+| `codex-rs/install-context` | Runtime executable/package layout, bundled resources and installation method discovery. | Preserve host paths, OnceLock, environment overrides, optional failures and supported package/update compatibility; engineering and UI review do not transfer runtime authority. |
+| `codex-rs/mcp-server/tests/common` | MCP subprocess, model and response integration fixtures. | Preserve actual MCP compatibility controls and isolated process ownership; no production endpoint or authority is created by test support. |
+| `codex-rs/otel` | Session telemetry, process metrics, trace context, provider/exporter construction, reload and shutdown. | Retain exporter network effects, configured content/trust boundaries and current provider cleanup. Telemetry does not acquire Evidence or AuthBus durable authority. |
+| `codex-rs/process-hardening` | Existing proxy/sandbox startup hardening through OS APIs and environment filtering. | Preserve startup ordering, exit/error behavior and Linux/macOS/BSD effects. The Windows setup is currently an empty TODO; ownership does not certify equivalent Windows protection. |
+| `codex-rs/terminal-detection` | Core/login/memories and TUI terminal detection, including tmux/zellij subprocess queries. | UI co-review is required for presentation compatibility; retain environment/process effects and distinguish this from a stateless value library. |
+| `codex-rs/uds` | Shared AppServer, Agentd and client local socket creation, connect/accept and peer checks. | Preserve private rendezvous directories, same-user checks and Windows/Unix differences. Agentd co-review does not transfer protocol or persistent facts. |
+| `codex-rs/utils/cache` | Core history and media process-local LRU cache with Tokio-aware locking. | Preserve behavior outside an async runtime, cache key and resource lifecycle; cached content is not durable domain authority. |
+| `codex-rs/utils/path-uri` | Typed file-URI values, AppServer LegacyAppPathString compatibility and native-path conversions. | Keep lexical operations separate from filesystem resolution; retain non-UTF8/Windows round trips, equality, hash and serde. Platform type review does not redefine canonical Hepta types/wire or grant path access. |
+| `codex-rs/utils/pty` | Actual AppServer/Core process spawn, pipe/PTY, signals, output, exit and external driver adapters. | Retain process groups, owner handles, resource release, bounded output and Windows ConPTY behavior. Registration does not broaden command execution authority. |
+| `codex-rs/utils/redacted-string` | String wrapper with redacted Debug display and ordinary serde/inner-string access. | Serialization and into_inner still expose the string; this is not a secret store, encryption, zeroization guarantee or Heptabao authority. |
+| `codex-rs/utils/rustls-provider` | One-time established rustls provider integration for AppServer, HTTP, API and Exec clients. | Keep an embedding host-selected provider intact and retain the established external cryptographic library; source registration grants no secret or protocol authority. |
+| `codex-rs/utils/sandbox-summary` | Human-readable sandbox/permission summaries used by product display and permission instructions. | Keep original policy-to-text conversion and caller-owned permission decisions; a summary never enforces or grants sandbox authority. |
+| `codex-rs/utils/string` | Shared Unicode/byte-safe truncation, JSON, UUID, metric-tag and text helpers. | Preserve original error/ordering/truncation and consumer semantics; optional HIA implementations do not establish whole-crate migration or canonical wire authority. |
+| `codex-rs/utils/template` | Strict template parsing/interpolation used by prompt assets and login HTML. | Preserve exact parse/render errors and original HIA/native selection. Rendering does not escape content; HTML/prompt trust remains with each caller. |
+| `codex-rs/utils/yaml` | Shared YAML 1.2 compatibility parsing and scalar frontmatter extraction for plugin/skill inputs. | Preserve duplicate-key, tag, merge and scalar behavior. Parsed values do not grant plugin trust, canonical wire or secret authority. |
+| `codex-rs/websocket-client` | Actual API, remote code-mode and Exec WebSocket connection, stream and sink lifecycle. | Keep the supplied HttpClientFactory and explicit target/proxy TLS mode; network and provider effects remain with their callers. |
+
+These helpers can be consumed by other products. The supplied caller still owns configuration, credentials, content trust, external effects and resource policy. Process-local mutable state and serialized representations do not become new `thread_session`, AuthBus, Evidence, Prompt or Secrets facts through registration. Backend OpenAPI model regeneration remains open until its exact input specification, generator version and reproducible command are established; existing DTO maintenance does not close that gap.
 
 ## 3. Boundary, responsibilities and non-goals
 
@@ -185,6 +400,8 @@ Current focused test sources (source references, not pass receipts):
 - [codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs](../../../codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs): launches the real Agentd/App Server product process, drives the named runtime.codex caller through a signed final-use grant into a mock Responses transport, and proves one physical provider request plus a durable terminal correlation receipt.
 
 In `codex-rs`, run `just test -p codex-hepta-codex-adapter`. The command is a test invocation, not a stored result. Inspect the exact-candidate output for passes, failures and skips. The [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/runtime.codex.md) separately labels target acceptance designs.
+
+Behavior changes in these packages retain each package's existing owning tests and actual reverse-consumer checks. Metadata and documentation checks establish ownership and navigation consistency; HIA equivalence, installed-entry behavior and target-platform qualification require their own execution evidence.
 
 [Shared verification and qualification requirements](../README.md#shared-verification-and-qualification) retain the source/merge, failure, compilation and independent-evidence obligations.
 

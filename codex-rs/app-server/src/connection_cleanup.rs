@@ -7,12 +7,14 @@ use tracing::warn;
 
 pub(crate) struct ConnectionCleanupTasks {
     tasks: JoinSet<()>,
+    failed: bool,
 }
 
 impl ConnectionCleanupTasks {
     pub(crate) fn new() -> Self {
         Self {
             tasks: JoinSet::new(),
+            failed: false,
         }
     }
 
@@ -25,14 +27,15 @@ impl ConnectionCleanupTasks {
             pending::<()>().await;
         }
         if let Some(result) = self.tasks.join_next().await {
-            log_cleanup_result(result);
+            self.failed |= !log_cleanup_result(result);
         }
     }
 
-    pub(crate) async fn drain(&mut self) {
+    pub(crate) async fn drain(&mut self) -> bool {
         while let Some(result) = self.tasks.join_next().await {
-            log_cleanup_result(result);
+            self.failed |= !log_cleanup_result(result);
         }
+        !self.failed
     }
 
     pub(crate) fn abort(&mut self) {
@@ -40,10 +43,14 @@ impl ConnectionCleanupTasks {
     }
 }
 
-fn log_cleanup_result(result: Result<(), JoinError>) {
-    if let Err(err) = result
-        && !err.is_cancelled()
-    {
-        warn!("connection cleanup task failed: {err}");
+fn log_cleanup_result(result: Result<(), JoinError>) -> bool {
+    match result {
+        Ok(()) => true,
+        Err(err) => {
+            if !err.is_cancelled() {
+                warn!("connection cleanup task failed: {err}");
+            }
+            false
+        }
     }
 }

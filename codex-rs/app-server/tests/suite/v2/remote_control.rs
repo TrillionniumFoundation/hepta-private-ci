@@ -58,8 +58,10 @@ use tokio::net::TcpStream;
 use tokio::sync::oneshot;
 use tokio::task::JoinHandle;
 use tokio::time::timeout;
-use tokio_tungstenite::accept_async;
 use tokio_tungstenite::tungstenite::Message;
+
+#[path = "remote_control_websocket.rs"]
+mod websocket;
 
 const DEFAULT_TIMEOUT: Duration = Duration::from_secs(10);
 const STARTUP_TIMEOUT: Duration = Duration::from_secs(30);
@@ -860,8 +862,7 @@ impl ConnectedRemoteControlBackend {
                 )
                 .await?;
 
-                let (stream, _) = listener.accept().await?;
-                let mut websocket = accept_async(stream).await?;
+                let mut websocket = websocket::accept_remote_control_websocket(&listener).await?;
                 websocket
                     .send(Message::Text(
                         serde_json::json!({
@@ -1210,6 +1211,7 @@ impl Drop for ClientManagementRemoteControlBackend {
 }
 
 struct HttpRequest {
+    raw: Vec<u8>,
     request_line: String,
     body: String,
     reader: BufReader<TcpStream>,
@@ -1242,11 +1244,25 @@ async fn read_http_request(listener: &TcpListener) -> Result<HttpRequest> {
         let mut reader = BufReader::new(stream);
 
         let mut request_line = String::new();
-        reader.read_line(&mut request_line).await?;
+        if reader.read_line(&mut request_line).await? == 0 {
+            return Err(std::io::Error::new(
+                ErrorKind::UnexpectedEof,
+                "remote-control HTTP request closed before the request line",
+            )
+            .into());
+        }
+        let mut raw = request_line.as_bytes().to_vec();
         let mut content_length = 0;
         loop {
             let mut line = String::new();
-            reader.read_line(&mut line).await?;
+            if reader.read_line(&mut line).await? == 0 {
+                return Err(std::io::Error::new(
+                    ErrorKind::UnexpectedEof,
+                    "remote-control HTTP request closed before the headers ended",
+                )
+                .into());
+            }
+            raw.extend_from_slice(line.as_bytes());
             if line == "\r\n" {
                 break;
             }
@@ -1262,6 +1278,7 @@ async fn read_http_request(listener: &TcpListener) -> Result<HttpRequest> {
         if content_length > 0 {
             reader.read_exact(&mut body).await?;
         }
+        raw.extend_from_slice(&body);
 
         let request_line = request_line.trim_end().to_string();
         if request_line.starts_with("GET ") && request_line.contains("/v1/models?") {
@@ -1270,6 +1287,7 @@ async fn read_http_request(listener: &TcpListener) -> Result<HttpRequest> {
         }
 
         return Ok(HttpRequest {
+            raw,
             request_line,
             body: String::from_utf8(body)?,
             reader,

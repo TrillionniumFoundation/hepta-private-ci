@@ -18,6 +18,10 @@ use crate::SparseCheckpoint;
 pub mod real_time_credit;
 mod temporal_credit;
 
+#[cfg(feature = "hia-native")]
+#[path = "plasticity_native.rs"]
+mod native;
+
 pub use temporal_credit::FrozenTemporalCreditProposalV1;
 pub use temporal_credit::TemporalCreditArmV1;
 pub use temporal_credit::TemporalCreditContractV1;
@@ -143,6 +147,7 @@ pub enum PlasticityError {
     ProjectionNormExceeded(String),
     InvalidTrustRegion,
     Arithmetic,
+    NativeBoundary(String),
 }
 
 impl fmt::Display for PlasticityError {
@@ -185,47 +190,54 @@ pub fn accumulate_plasticity(
         )?;
     }
 
-    let mut projection_count = 0_u32;
-    let mut group_deltas = Vec::with_capacity(groups.len());
-    for group in &groups {
-        let eligibility_q24 = dot_q24(&group.eligibility_projection_q24, &eligibility)?;
-        let modulator_q24 = dot_q24(
-            &group.modulator_projection_q24,
-            &independent_modulator.values_q24,
-        )?;
-        let raw_delta = mul_q24(
-            mul_q24(trust_region.learning_rate_q24, modulator_q24)?,
-            eligibility_q24,
-        )?;
-        let delta_q24 = raw_delta.clamp(
-            -trust_region.maximum_group_delta_q24,
-            trust_region.maximum_group_delta_q24,
-        );
-        projection_count += u32::from(delta_q24 != raw_delta);
-        group_deltas.push(ParameterGroupDeltaV1 {
-            group_id: group.group_id.clone(),
-            eligibility_q24,
-            modulator_q24,
-            delta_q24,
-        });
-    }
-
-    let global_l1 = group_deltas.iter().try_fold(0_i64, |sum, group| {
-        sum.checked_add(group.delta_q24.abs())
-            .ok_or(PlasticityError::Arithmetic)
-    })?;
-    if global_l1 > trust_region.maximum_global_l1_q24 {
-        for group in &mut group_deltas {
-            group.delta_q24 = scale_toward_zero(
-                group.delta_q24,
-                trust_region.maximum_global_l1_q24,
-                global_l1,
+    #[cfg(feature = "hia-native")]
+    let (group_deltas, projection_count) =
+        native::project(&eligibility, independent_modulator, &groups, trust_region)?;
+    #[cfg(not(feature = "hia-native"))]
+    let (group_deltas, projection_count) = {
+        let mut projection_count = 0_u32;
+        let mut group_deltas = Vec::with_capacity(groups.len());
+        for group in &groups {
+            let eligibility_q24 = dot_q24(&group.eligibility_projection_q24, &eligibility)?;
+            let modulator_q24 = dot_q24(
+                &group.modulator_projection_q24,
+                &independent_modulator.values_q24,
             )?;
+            let raw_delta = mul_q24(
+                mul_q24(trust_region.learning_rate_q24, modulator_q24)?,
+                eligibility_q24,
+            )?;
+            let delta_q24 = raw_delta.clamp(
+                -trust_region.maximum_group_delta_q24,
+                trust_region.maximum_group_delta_q24,
+            );
+            projection_count += u32::from(delta_q24 != raw_delta);
+            group_deltas.push(ParameterGroupDeltaV1 {
+                group_id: group.group_id.clone(),
+                eligibility_q24,
+                modulator_q24,
+                delta_q24,
+            });
         }
-        projection_count = projection_count
-            .checked_add(1)
-            .ok_or(PlasticityError::Arithmetic)?;
-    }
+
+        let global_l1 = group_deltas.iter().try_fold(0_i64, |sum, group| {
+            sum.checked_add(group.delta_q24.abs())
+                .ok_or(PlasticityError::Arithmetic)
+        })?;
+        if global_l1 > trust_region.maximum_global_l1_q24 {
+            for group in &mut group_deltas {
+                group.delta_q24 = scale_toward_zero(
+                    group.delta_q24,
+                    trust_region.maximum_global_l1_q24,
+                    global_l1,
+                )?;
+            }
+            projection_count = projection_count
+                .checked_add(1)
+                .ok_or(PlasticityError::Arithmetic)?;
+        }
+        (group_deltas, projection_count)
+    };
 
     let eligibility_digest = eligibility_history_digest(signal_history);
     let modulator_digest = modulator_digest(independent_modulator);
@@ -251,6 +263,14 @@ pub fn accumulate_plasticity(
     })
 }
 
+#[cfg(feature = "hia-native")]
+fn aggregate_eligibility(
+    history: &[EligibilityTraceSampleV1],
+) -> Result<Vec<i64>, PlasticityError> {
+    native::aggregate(history)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn aggregate_eligibility(
     history: &[EligibilityTraceSampleV1],
 ) -> Result<Vec<i64>, PlasticityError> {
@@ -456,3 +476,7 @@ fn push_q24(bytes: &mut Vec<u8>, values: &[i64]) {
 #[cfg(test)]
 #[path = "plasticity_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "plasticity_original_tests.rs"]
+mod original_tests;

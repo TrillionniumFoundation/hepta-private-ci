@@ -25,13 +25,17 @@ use crate::SourceDraft;
 use crate::SourceRevisionId;
 use crate::StableMemoryId;
 use crate::cognitive_store::unavailable;
-use crate::framing::frame_part;
 
 #[path = "cognitive_fact_digest_batch.rs"]
 mod fact_digest_batch;
 
+#[path = "cognitive_framed_digest_memo.rs"]
+pub(crate) mod framed_digest_memo;
+
 #[path = "cognitive_canonical_identity_memo.rs"]
 mod canonical_identity_memo;
+
+pub(crate) use canonical_identity_memo::ExpectedIdentities;
 
 #[path = "cognitive_fact_set_digest.rs"]
 mod fact_set_digest;
@@ -91,16 +95,11 @@ impl CognitiveStore {
         draft: &MemoryDraft,
         facts: &KgFactSetDraft,
     ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let receipt = self
-            .remember_with_kg_tx(&mut transaction, access, source, draft, facts)
-            .await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(receipt)
+            .remember_with_kg_tx(transaction.transaction(), access, source, draft, facts)
+            .await;
+        transaction.finish(receipt).await
     }
 
     pub(crate) async fn remember_with_kg_tx(
@@ -150,14 +149,10 @@ impl CognitiveStore {
         draft: &MemoryRevisionDraft,
         facts: &KgFactSetDraft,
     ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let receipt = self
             .correct_with_kg_tx(
-                &mut transaction,
+                transaction.transaction(),
                 access,
                 CorrectionTarget {
                     memory_id,
@@ -167,9 +162,8 @@ impl CognitiveStore {
                 draft,
                 facts,
             )
-            .await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(receipt)
+            .await;
+        transaction.finish(receipt).await
     }
 
     #[allow(
@@ -231,23 +225,18 @@ impl CognitiveStore {
         source: &SourceDraft,
         draft: &ForgetMemoryDraft,
     ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let receipt = self
             .forget_with_kg_tx(
-                &mut transaction,
+                transaction.transaction(),
                 access,
                 memory_id,
                 expected_revision,
                 source,
                 draft,
             )
-            .await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(receipt)
+            .await;
+        transaction.finish(receipt).await
     }
 
     pub(crate) async fn forget_with_kg_tx(
@@ -842,12 +831,7 @@ pub(crate) fn occurrence_edge_id(memory: &str, revision: i64, relation_key: &str
 }
 
 pub(crate) fn framed_digest(domain: &[u8], parts: &[&[u8]]) -> Sha256Digest {
-    let mut hasher = Sha256::new();
-    frame_part(&mut hasher, domain);
-    for part in parts {
-        frame_part(&mut hasher, part);
-    }
-    finish_digest(hasher)
+    Sha256Digest::from_sha256_output(framed_digest_memo::expected(domain, parts))
 }
 
 fn finish_digest(hasher: Sha256) -> Sha256Digest {

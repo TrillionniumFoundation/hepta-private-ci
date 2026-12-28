@@ -25,6 +25,7 @@ use sqlx::SqliteConnection;
 use sqlx::TypeInfo;
 use sqlx::ValueRef;
 
+use super::CognitiveCommitGate;
 use super::CognitiveStore;
 use super::CognitiveStoreError;
 use super::CognitiveStoreOpenGuard;
@@ -44,6 +45,9 @@ use crate::framing::frame_part;
 #[path = "cognitive_store_recovery_read_only.rs"]
 mod read_only;
 pub use read_only::RecoveredCognitiveReadOnly;
+#[path = "cognitive_store_recovery_source.rs"]
+mod source;
+use source::RetainedColdSource;
 
 const PROFILE: &str = "hepta:cognitive:exact-current-cut:v1";
 const MAX_ROWS: i64 = 262_144;
@@ -96,14 +100,52 @@ impl CognitiveStore {
     /// Capture one coherent bounded owner cut. The host retains/authenticates it
     /// independently; this method does not publish an acknowledgement witness.
     pub async fn recovery_anchor(&self) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
-        let anchor = capture(&mut transaction, &self.owner_agent_id).await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(anchor)
+        // A dropped reader must not leave an untracked acquisition or release
+        // this store generation before SQLite finishes the coherent read.
+        // Reading does not acquire write authority or fence later owner writes.
+        let task = self.commit_gate.track_acquisition().map_err(unavailable)?;
+        let pool = self.pool.clone();
+        let open_guard = self._open_guard.clone();
+        let owner = self.owner_agent_id.clone();
+        let (mut reply, pending) = tokio::sync::oneshot::channel();
+        drop(tokio::spawn(async move {
+            let _task = task;
+            let _open_guard = open_guard;
+            let result = async {
+                let mut transaction = pool
+                    .begin_with("BEGIN IMMEDIATE")
+                    .await
+                    .map_err(unavailable)?;
+                // Stop issuing read work after caller cancellation, while
+                // retaining the acquired transaction through rollback ACK.
+                let captured = tokio::select! {
+                    biased;
+                    () = reply.closed() => None,
+                    result = capture(&mut transaction, &owner) => Some(result),
+                };
+                match captured {
+                    Some(Ok(anchor)) => {
+                        transaction.commit().await.map_err(unavailable)?;
+                        Ok(Some(anchor))
+                    }
+                    Some(Err(error)) => match transaction.rollback().await {
+                        Ok(()) => Err(error),
+                        Err(rollback_error) => Err(CognitiveStoreError::Unavailable(format!(
+                            "SQLite rollback was not acknowledged after recovery anchor error ({error}): {rollback_error}"
+                        ))),
+                    },
+                    None => {
+                        transaction.rollback().await.map_err(unavailable)?;
+                        Ok(None)
+                    }
+                }
+            }
+            .await;
+            if let Some(result) = result.transpose() {
+                let _ = reply.send(result);
+            }
+        }));
+        pending.await.map_err(unavailable)?
     }
 
     /// Recover one exact current owner cut into a new writable generation.
@@ -147,25 +189,37 @@ impl CognitiveStore {
                     "cognitive recovery root is redirected".to_string(),
                 )
             })?;
-        let exclusive_guard = CognitiveStoreOpenGuard::acquire_exclusive(&canonical_root)
-            .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+        let exclusive_guard = std::sync::Arc::new(
+            CognitiveStoreOpenGuard::acquire_exclusive(&canonical_root)
+                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?,
+        );
         let source_path = resolve_active_database_path(&canonical_root)
             .map_err(|error| CognitiveRecoveryError::Indeterminate(error.to_string()))?;
         let sqlite_home = AbsolutePathBuf::try_from(canonical_root.clone())
             .map_err(|error| CognitiveRecoveryError::Invalid(error.to_string()))?;
         let config = SqliteConfig::from_sqlite_home(sqlite_home);
-        let source_guard = config
-            .bind_existing_recovery_database(&source_path)
-            .map_err(recovery_error)?;
+        let source_guard = RetainedColdSource::bind(&config, &source_path)?;
 
         let candidate = canonical_root.join(recovered_database_filename(expected, &writer_fence));
         config
-            .materialize_identity_bound_recovery_copy(&source_guard, &candidate)
+            .materialize_identity_bound_recovery_copy(&source_guard.guard, &candidate)
             .map_err(recovery_error)?;
 
+        let provider = super::provider::SqliteProvider::register(
+            &candidate,
+            std::sync::Arc::clone(&exclusive_guard),
+        )
+        .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+
         let result = async {
+            let commit_gate = CognitiveCommitGate::default();
+            let connection_gate = commit_gate.clone();
             let pool = config
-                .open_durable_evidence_pool(&candidate)
+                .open_durable_evidence_pool_observed(
+                    &candidate,
+                    move || connection_gate.commit_allowed(),
+                    provider.observer(),
+                )
                 .await
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             let authenticated = async {
@@ -207,24 +261,42 @@ impl CognitiveStore {
                 return Err(error);
             }
             pool.close().await;
-
-            config
-                .checkpoint_private_recovery_database(&candidate)
+            provider
+                .wait_closed(pool.options().get_acquire_timeout())
                 .await
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
 
+            config
+                .checkpoint_private_recovery_database_observed(&candidate, provider.observer())
+                .await
+                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+
+            let candidate_files = super::provider::ColdAdmission::acquire(&candidate)
+                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             cleanup_candidate_sidecars(&candidate)?;
             protect_database_file(&candidate)
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
-            std::fs::File::open(&candidate)
-                .and_then(|file| file.sync_all())
+            #[cfg(windows)]
+            super::windows::sync_generation(&canonical_root, &candidate)
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
-            std::fs::File::open(&canonical_root)
-                .and_then(|directory| directory.sync_all())
-                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+            #[cfg(not(windows))]
+            {
+                std::fs::File::open(&candidate)
+                    .and_then(|file| file.sync_all())
+                    .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+                std::fs::File::open(&canonical_root)
+                    .and_then(|directory| directory.sync_all())
+                    .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+            }
+            drop(candidate_files);
 
+            let connection_gate = commit_gate.clone();
             let pool = config
-                .open_durable_evidence_pool(&candidate)
+                .open_durable_evidence_pool_observed(
+                    &candidate,
+                    move || connection_gate.commit_allowed(),
+                    provider.observer(),
+                )
                 .await
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             let final_check = async {
@@ -263,20 +335,36 @@ impl CognitiveStore {
             // immediately after a security-sensitive recovery.
             Ok(CognitiveStore {
                 pool,
+                commit_gate,
                 owner_agent_id: layout.agent_id().clone(),
                 path: candidate.clone(),
-                _open_guard: Some(std::sync::Arc::new(exclusive_guard)),
+                _open_guard: Some(exclusive_guard),
+                provider: Some(provider.clone()),
             })
         }
         .await;
 
         match result {
             Ok(store) => Ok(store),
-            Err(error) => Err(reconcile_failed_recovery_candidate(
-                &canonical_root,
-                &candidate,
-                error,
-            )),
+            Err(error) => {
+                provider.disable();
+                // Never unlink a candidate with an unknown physical handle.
+                // Its leaked obligation retains the original recovery fence.
+                if provider
+                    .wait_closed(std::time::Duration::from_secs(30))
+                    .await
+                    .is_err()
+                {
+                    return Err(error);
+                }
+                let _candidate_files = super::provider::ColdAdmission::acquire(&candidate)
+                    .map_err(|failure| CognitiveRecoveryError::Unavailable(failure.to_string()))?;
+                Err(reconcile_failed_recovery_candidate(
+                    &canonical_root,
+                    &candidate,
+                    error,
+                ))
+            }
         }
     }
 }
@@ -622,3 +710,7 @@ async fn capture(
 #[cfg(test)]
 #[path = "cognitive_store_recovery_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cognitive_anchor_lifecycle_tests.rs"]
+mod anchor_lifecycle_tests;

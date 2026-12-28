@@ -14,6 +14,8 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 mod candidate_bound;
+#[cfg(feature = "hia-native")]
+mod context_v1_selection_native;
 mod provider_request;
 mod requirements;
 mod v2;
@@ -164,6 +166,7 @@ pub enum Error {
     UnknownRequiredItem(String),
     RequiredItemMismatch(String),
     Arithmetic,
+    NativeBoundary(String),
 }
 
 impl fmt::Display for Error {
@@ -235,40 +238,47 @@ fn compile_internal(
             .filter(|item| item.role == ContextRole::TrustedInstruction)
             .map(|item| item.item_id.clone()),
     );
-    let required_tokens = request
-        .items
-        .iter()
-        .filter(|item| mandatory_ids.contains(&item.item_id))
-        .map(|item| u128::from(item.token_count))
-        .sum::<u128>();
-    if required_tokens > u128::from(request.token_budget) {
-        return Err(Error::InsufficientContext {
-            required_tokens,
-            token_budget: request.token_budget,
-        });
-    }
-    let mut optional_budget =
-        request.token_budget - u64::try_from(required_tokens).map_err(|_| Error::Arithmetic)?;
-    let mut trusted = Vec::new();
-    let mut evidence = Vec::new();
-    let mut omitted = Vec::new();
-    let mut used_tokens = 0_u64;
-    let mut included = Vec::new();
-    for item in request.items {
-        if !mandatory_ids.contains(&item.item_id) && item.token_count > optional_budget {
-            omitted.push(item.item_id);
-            continue;
+    #[cfg(feature = "hia-native")]
+    let (trusted, evidence, omitted, used_tokens, included) =
+        context_v1_selection_native::select(request.items, &mandatory_ids, request.token_budget)?;
+    #[cfg(not(feature = "hia-native"))]
+    let (trusted, evidence, omitted, used_tokens, included) = {
+        let required_tokens = request
+            .items
+            .iter()
+            .filter(|item| mandatory_ids.contains(&item.item_id))
+            .map(|item| u128::from(item.token_count))
+            .sum::<u128>();
+        if required_tokens > u128::from(request.token_budget) {
+            return Err(Error::InsufficientContext {
+                required_tokens,
+                token_budget: request.token_budget,
+            });
         }
-        if !mandatory_ids.contains(&item.item_id) {
-            optional_budget -= item.token_count;
+        let mut optional_budget =
+            request.token_budget - u64::try_from(required_tokens).map_err(|_| Error::Arithmetic)?;
+        let mut trusted = Vec::new();
+        let mut evidence = Vec::new();
+        let mut omitted = Vec::new();
+        let mut used_tokens = 0_u64;
+        let mut included = Vec::new();
+        for item in request.items {
+            if !mandatory_ids.contains(&item.item_id) && item.token_count > optional_budget {
+                omitted.push(item.item_id);
+                continue;
+            }
+            if !mandatory_ids.contains(&item.item_id) {
+                optional_budget -= item.token_count;
+            }
+            used_tokens += item.token_count;
+            match item.role {
+                ContextRole::TrustedInstruction => trusted.push(item.item_id.clone()),
+                ContextRole::UntrustedEvidence => evidence.push(item.item_id.clone()),
+            }
+            included.push(item);
         }
-        used_tokens += item.token_count;
-        match item.role {
-            ContextRole::TrustedInstruction => trusted.push(item.item_id.clone()),
-            ContextRole::UntrustedEvidence => evidence.push(item.item_id.clone()),
-        }
-        included.push(item);
-    }
+        (trusted, evidence, omitted, used_tokens, included)
+    };
 
     let mut bytes = Vec::new();
     if let Some(digest) = requirements_digest {

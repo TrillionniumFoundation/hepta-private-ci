@@ -327,42 +327,73 @@ fn an_old_census_cannot_outlive_trust_source_withdrawal_or_clock() {
     );
 }
 
+// Each adversarial scenario constructs and verifies the complete signed census.
+// Keep scenarios as separate tests so the bounded per-test watchdog measures
+// one case; none of the samples, signatures, or rejection checks are omitted.
 #[test]
-fn duplicate_roots_wrong_experiments_abstentions_and_low_precision_fail() {
-    for data in [
-        Data::ReusedRoot,
-        Data::WrongExperiment,
-        Data::LowPrecision,
-        Data::Abstain,
-    ] {
-        assert!(Fixture::new(data).check().is_err());
-    }
+fn duplicate_source_roots_fail() {
+    assert!(Fixture::new(Data::ReusedRoot).check().is_err());
 }
 
 #[test]
-fn missing_audits_and_renamed_snapshots_cannot_shrink_the_denominator() {
+fn wrong_experiment_fails() {
+    assert!(Fixture::new(Data::WrongExperiment).check().is_err());
+}
+
+#[test]
+fn low_precision_fails() {
+    assert!(Fixture::new(Data::LowPrecision).check().is_err());
+}
+
+#[test]
+fn abstention_cannot_count_as_citation_precision() {
+    assert!(Fixture::new(Data::Abstain).check().is_err());
+}
+
+#[test]
+fn missing_audit_cannot_shrink_the_denominator() {
     let mut f = Fixture::new(Data::Valid);
     f.audits.pop();
     assert!(f.check().is_err());
+}
+
+#[test]
+fn delivery_count_cannot_shrink_the_denominator() {
     let mut f = Fixture::new(Data::Valid);
     f.census.snapshots[0].attempted_deliveries += 1;
     assert!(f.check().is_err());
+}
+
+#[test]
+fn renamed_source_cut_cannot_shrink_the_denominator() {
     let mut f = Fixture::new(Data::Valid);
     f.census.snapshots[1].source_cut = f.census.snapshots[0].source_cut;
     assert!(f.check().is_err());
+}
+
+#[test]
+fn repeated_request_cannot_shrink_the_denominator() {
     let mut f = Fixture::new(Data::Valid);
     f.census.snapshots[1].request_digests[0] = f.census.snapshots[0].request_digests[0];
     assert!(f.check().is_err());
 }
 
 #[test]
-fn changed_time_count_and_unobserved_intervals_reject() {
+fn changed_observation_count_rejects() {
     let mut f = Fixture::new(Data::Valid);
     f.timing.windows[0].observation_count += 1;
     assert!(f.check().is_err());
+}
+
+#[test]
+fn unobserved_interval_rejects() {
     let mut f = Fixture::new(Data::Valid);
     f.census.snapshots[2].ends_unix_micros = 95;
     assert!(f.check().is_err());
+}
+
+#[test]
+fn changed_interval_start_rejects() {
     let mut f = Fixture::new(Data::Valid);
     f.census.snapshots[2].starts_unix_micros += 1;
     assert!(f.check().is_err());

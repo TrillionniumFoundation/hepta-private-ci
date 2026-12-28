@@ -186,8 +186,14 @@ impl CognitiveStore {
         request: &RetrievalRequest,
         fts_query: &str,
     ) -> Result<GeneratedRetrieval, CognitiveStoreError> {
-        self.generate_retrieval_scoped_tx(transaction, access, request, fts_query, None)
-            .await
+        self.generate_retrieval_scoped_tx(
+            transaction,
+            access,
+            request,
+            fts_query,
+            /*exact_scope*/ None,
+        )
+        .await
     }
 
     pub(super) async fn generate_retrieval_for_scope_tx(
@@ -261,40 +267,65 @@ impl CognitiveStore {
                 exact_scope,
             )
             .await?;
-        let mut ranked = BTreeMap::new();
-        let mut channels = Vec::new();
-        for (channel, keys, limit) in [
-            (RetrievalChannel::MemoryFts, &memory.values, memory.limit),
-            (RetrievalChannel::EntityFts, &entity, seeds.limit),
-            (RetrievalChannel::GraphOneHop, &graph.values, graph.limit),
-            (RetrievalChannel::Recency, &recency.values, recency.limit),
-            (RetrievalChannel::Causal, &causal.values, causal.limit),
+        let channel_inputs = [
+            (
+                RetrievalChannel::MemoryFts,
+                memory.values.as_slice(),
+                memory.limit,
+            ),
+            (RetrievalChannel::EntityFts, entity.as_slice(), seeds.limit),
+            (
+                RetrievalChannel::GraphOneHop,
+                graph.values.as_slice(),
+                graph.limit,
+            ),
+            (
+                RetrievalChannel::Recency,
+                recency.values.as_slice(),
+                recency.limit,
+            ),
+            (
+                RetrievalChannel::Causal,
+                causal.values.as_slice(),
+                causal.limit,
+            ),
             (
                 RetrievalChannel::Procedural,
-                &procedural.values,
+                procedural.values.as_slice(),
                 procedural.limit,
             ),
             (
                 RetrievalChannel::ContradictionSupport,
-                &contradiction.values,
+                contradiction.values.as_slice(),
                 contradiction.limit,
             ),
-        ] {
-            add_rrf_channel(&mut ranked, keys, channel);
-            channels.push(RetrievalChannelObservation {
-                channel,
+        ];
+        let channels = channel_inputs
+            .iter()
+            .map(|(channel, keys, limit)| RetrievalChannelObservation {
+                channel: *channel,
                 candidate_count: keys.iter().collect::<BTreeSet<_>>().len(),
-                limit,
+                limit: *limit,
+            })
+            .collect();
+        #[cfg(feature = "hia-native")]
+        let ranked = rank_native::rank(&channel_inputs)?;
+        #[cfg(not(feature = "hia-native"))]
+        let ranked = {
+            let mut ranked = BTreeMap::new();
+            for (channel, keys, _) in channel_inputs {
+                add_rrf_channel(&mut ranked, keys, channel);
+            }
+            let mut ranked = ranked.into_iter().collect::<Vec<_>>();
+            ranked.sort_by(|left, right| {
+                right
+                    .1
+                    .score
+                    .cmp(&left.1.score)
+                    .then_with(|| left.0.cmp(&right.0))
             });
-        }
-        let mut ranked = ranked.into_iter().collect::<Vec<_>>();
-        ranked.sort_by(|left, right| {
-            right
-                .1
-                .score
-                .cmp(&left.1.score)
-                .then_with(|| left.0.cmp(&right.0))
-        });
+            ranked
+        };
         Ok(GeneratedRetrieval { ranked, channels })
     }
 

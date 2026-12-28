@@ -9,6 +9,9 @@
 mod admission;
 mod delivery;
 mod durable;
+#[cfg(feature = "hia-native")]
+#[path = "prompt_lifecycle_revision_native.rs"]
+mod native_revision;
 mod protocol;
 mod v2;
 
@@ -279,6 +282,8 @@ pub enum Error {
     SelfReview,
     InvalidTransition,
     RevisionOverflow,
+    /// The admitted native decision failed its buffer contract.
+    NativeBoundary,
     InvalidRelation,
     InvalidFactorGraphSource,
 }
@@ -717,20 +722,32 @@ impl PromptRegistry {
         actor_id: &StableId,
         reason_digest: Digest32,
     ) -> Result<RegistryReceipt, Error> {
-        if reason_digest.is_zero() {
-            return Err(Error::EmptyDigest("retirement reason"));
-        }
-        let Some(factor) = self.factors.get(factor_id) else {
-            return Err(Error::FactorNotFound(factor_id.to_string()));
+        #[cfg(not(feature = "hia-native"))]
+        let next_revision = {
+            if reason_digest.is_zero() {
+                return Err(Error::EmptyDigest("retirement reason"));
+            }
+            let Some(factor) = self.factors.get(factor_id) else {
+                return Err(Error::FactorNotFound(factor_id.to_string()));
+            };
+            if factor.lifecycle != Lifecycle::Admitted {
+                return Err(Error::InvalidTransition);
+            }
+            self.next_revision()?
         };
-        if factor.lifecycle != Lifecycle::Admitted {
-            return Err(Error::InvalidTransition);
-        }
-        let evidence_digest = factor.content_digest;
-        let next_revision = self.next_revision()?;
+        #[cfg(feature = "hia-native")]
+        let next_revision = native_revision::decide(
+            native_revision::Request::Retire {
+                factor_id,
+                state: self.factors.get(factor_id).map(|factor| factor.lifecycle),
+                reason: reason_digest,
+            },
+            self.revision,
+        )?;
         let Some(factor) = self.factors.get_mut(factor_id) else {
             return Err(Error::FactorNotFound(factor_id.to_string()));
         };
+        let evidence_digest = factor.content_digest;
         factor.lifecycle = Lifecycle::Retired;
         self.disable_realizations(factor_id);
         self.lifecycle_events.push(lifecycle_event(
@@ -757,24 +774,37 @@ impl PromptRegistry {
         reason_digest: Digest32,
         cutoff_unix_ms: u64,
     ) -> Result<RegistryReceipt, Error> {
-        if reason_digest.is_zero() {
-            return Err(Error::EmptyDigest("revocation reason"));
-        }
-        if cutoff_unix_ms == 0 {
-            return Err(Error::InvalidTransition);
-        }
-        let Some(factor) = self.factors.get(factor_id) else {
-            return Err(Error::FactorNotFound(factor_id.to_string()));
+        #[cfg(not(feature = "hia-native"))]
+        let next_revision = {
+            if reason_digest.is_zero() {
+                return Err(Error::EmptyDigest("revocation reason"));
+            }
+            if cutoff_unix_ms == 0 {
+                return Err(Error::InvalidTransition);
+            }
+            let Some(factor) = self.factors.get(factor_id) else {
+                return Err(Error::FactorNotFound(factor_id.to_string()));
+            };
+            if factor.lifecycle == Lifecycle::Revoked {
+                return Err(Error::InvalidTransition);
+            }
+            self.next_revision()?
         };
-        if factor.lifecycle == Lifecycle::Revoked {
-            return Err(Error::InvalidTransition);
-        }
-        let from = factor.lifecycle;
-        let evidence_digest = factor.content_digest;
-        let next_revision = self.next_revision()?;
+        #[cfg(feature = "hia-native")]
+        let next_revision = native_revision::decide(
+            native_revision::Request::Revoke {
+                factor_id,
+                state: self.factors.get(factor_id).map(|factor| factor.lifecycle),
+                reason: reason_digest,
+                cutoff_unix_ms,
+            },
+            self.revision,
+        )?;
         let Some(factor) = self.factors.get_mut(factor_id) else {
             return Err(Error::FactorNotFound(factor_id.to_string()));
         };
+        let from = factor.lifecycle;
+        let evidence_digest = factor.content_digest;
         factor.lifecycle = Lifecycle::Revoked;
         self.disable_realizations(factor_id);
         self.lifecycle_events.push(lifecycle_event(
@@ -941,7 +971,14 @@ impl PromptRegistry {
     }
 
     fn next_revision(&self) -> Result<Revision, Error> {
-        self.revision.next().map_err(|_| Error::RevisionOverflow)
+        #[cfg(feature = "hia-native")]
+        {
+            native_revision::decide(native_revision::Request::Advance, self.revision)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            self.revision.next().map_err(|_| Error::RevisionOverflow)
+        }
     }
 
     fn commit_revision(&mut self, revision: Revision, revocation: bool) {
@@ -1061,3 +1098,7 @@ fn push_text(bytes: &mut Vec<u8>, value: &str) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "prompt_lifecycle_revision_tests.rs"]
+mod revision_profile_tests;

@@ -1,0 +1,176 @@
+hia-asm.v1 hepta.hia.program.v9 codex_agent_run_context
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  v0:usize = buffer.len(source)
+  v1:usize = const() {"value":96}
+  v2:bool = compare.eq(v0,v1)
+  v3:usize = buffer.len(workspace)
+  v4:usize = const() {"value":0}
+  v5:bool = compare.eq(v3,v4)
+  v6:bool = bool.and(v2,v5)
+  branch v6 header(source,output) invalid()
+block header(hs:readbuf,ho:mutbuf)
+  v7:usize = const() {"value":0}
+  v8:u64 = buffer.load.u64.le(hs,v7)
+  v9:u64 = const() {"value":1}
+  v10:bool = compare.eq(v8,v9)
+  v11:usize = const() {"value":8}
+  v12:u64 = buffer.load.u64.le(hs,v11)
+  v13:u64 = const() {"value":7}
+  v14:bool = compare.le(v12,v13)
+  v15:usize = const() {"value":48}
+  v16:u64 = buffer.load.u64.le(hs,v15)
+  v17:u64 = const() {"value":255}
+  v18:bool = compare.le(v16,v17)
+  v19:usize = const() {"value":56}
+  v20:u64 = buffer.load.u64.le(hs,v19)
+  v21:u64 = const() {"value":1}
+  v22:bool = compare.le(v20,v21)
+  v23:usize = const() {"value":64}
+  v24:u64 = buffer.load.u64.le(hs,v23)
+  v25:u64 = const() {"value":1}
+  v26:bool = compare.le(v24,v25)
+  v27:usize = const() {"value":72}
+  v28:u64 = buffer.load.u64.le(hs,v27)
+  v29:u64 = const() {"value":0}
+  v30:bool = compare.eq(v28,v29)
+  v31:usize = const() {"value":80}
+  v32:u64 = buffer.load.u64.le(hs,v31)
+  v33:u64 = const() {"value":0}
+  v34:bool = compare.eq(v32,v33)
+  v35:usize = const() {"value":88}
+  v36:u64 = buffer.load.u64.le(hs,v35)
+  v37:u64 = const() {"value":0}
+  v38:bool = compare.eq(v36,v37)
+  v39:bool = bool.and(v10,v14)
+  v40:bool = bool.and(v39,v18)
+  v41:bool = bool.and(v40,v22)
+  v42:bool = bool.and(v41,v26)
+  v43:bool = bool.and(v42,v30)
+  v44:bool = bool.and(v43,v34)
+  v45:bool = bool.and(v44,v38)
+  branch v45 capacity(hs,ho) invalid()
+block capacity(cs:readbuf,co:mutbuf)
+  v46:usize = buffer.len(co)
+  v47:usize = const() {"value":160}
+  v48:bool = compare.ge(v46,v47)
+  branch v48 snapshot(cs,co) short()
+block snapshot(ss:readbuf,so:mutbuf)
+  v49:usize = const() {"value":48}
+  v50:u64 = buffer.load.u64.le(ss,v49)
+  v51:usize = const() {"value":8}
+  v52:u64 = buffer.load.u64.le(ss,v51)
+  v53:usize = const() {"value":16}
+  v54:u64 = buffer.load.u64.le(ss,v53)
+  v55:u64 = const() {"value":255}
+  v56:bool = compare.eq(v50,v55)
+  branch v56 idempotence(ss,so,v52,v54) mixed(ss,so,v52,v54)
+block mixed(ms:readbuf,mo:mutbuf,mp:u64,mr:u64)
+  v57:u64 = const() {"value":2}
+  v58:u64 = const() {"value":0}
+  jump emit(ms,mo,v57,mp,mr,v58)
+block idempotence(is:readbuf,io:mutbuf,ip:u64,ir:u64)
+  v59:u64 = const() {"value":1}
+  v60:bool = compare.eq(ip,v59)
+  v61:usize = const() {"value":56}
+  v62:u64 = buffer.load.u64.le(is,v61)
+  v63:u64 = const() {"value":1}
+  v64:bool = compare.eq(v62,v63)
+  v65:usize = const() {"value":64}
+  v66:u64 = buffer.load.u64.le(is,v65)
+  v67:u64 = const() {"value":1}
+  v68:bool = compare.eq(v66,v67)
+  v69:bool = bool.and(v64,v68)
+  v70:bool = bool.and(v60,v69)
+  branch v70 replay(is,io,ip,ir) revision(is,io,ip,ir)
+block replay(rs:readbuf,ro:mutbuf,rp:u64,rr:u64)
+  v71:u64 = const() {"value":1}
+  v72:u64 = const() {"value":0}
+  jump emit(rs,ro,v71,rp,rr,v72)
+block revision(vs:readbuf,vo:mutbuf,vp:u64,vr:u64)
+  v73:usize = const() {"value":24}
+  v74:u64 = buffer.load.u64.le(vs,v73)
+  v75:bool = compare.eq(vr,v74)
+  branch v75 deadline(vs,vo,vp,vr) stale(vs,vo,vp,vr)
+block stale(ts:readbuf,to:mutbuf,tp:u64,tr:u64)
+  v76:u64 = const() {"value":3}
+  v77:u64 = const() {"value":0}
+  jump emit(ts,to,v76,tp,tr,v77)
+block deadline(ds:readbuf,do:mutbuf,dp:u64,dr:u64)
+  v78:usize = const() {"value":32}
+  v79:u64 = buffer.load.u64.le(ds,v78)
+  v80:usize = const() {"value":40}
+  v81:u64 = buffer.load.u64.le(ds,v80)
+  v82:bool = compare.gt(v79,v81)
+  branch v82 phase(ds,do,dp,dr) elapsed(ds,do,dp,dr)
+block elapsed(es:readbuf,eo:mutbuf,ep:u64,er:u64)
+  v83:u64 = const() {"value":4}
+  v84:u64 = const() {"value":0}
+  jump emit(es,eo,v83,ep,er,v84)
+block phase(ps:readbuf,po:mutbuf,pp:u64,pr:u64)
+  v85:u64 = const() {"value":0}
+  v86:bool = compare.eq(pp,v85)
+  branch v86 advance(ps,po,pr) transition(ps,po,pp,pr)
+block transition(xs:readbuf,xo:mutbuf,xp:u64,xr:u64)
+  v87:u64 = const() {"value":5}
+  v88:u64 = const() {"value":0}
+  jump emit(xs,xo,v87,xp,xr,v88)
+block advance(asrc:readbuf,aout:mutbuf,ar:u64)
+  v89:u64 = const() {"value":18446744073709551615}
+  v90:bool = compare.eq(ar,v89)
+  branch v90 overflow(asrc,aout,ar) increment(asrc,aout,ar)
+block overflow(fs:readbuf,fo:mutbuf,fr:u64)
+  v91:u64 = const() {"value":1}
+  v92:u64 = const() {"value":6}
+  v93:u64 = const() {"value":1}
+  jump emit(fs,fo,v92,v91,fr,v93)
+block increment(ns:readbuf,no:mutbuf,nr:u64)
+  v94:u64 = const() {"value":1}
+  v95:u64 = int.add.checked(nr,v94)
+  v96:u64 = const() {"value":1}
+  v97:u64 = const() {"value":0}
+  v98:u64 = const() {"value":1}
+  jump emit(ns,no,v97,v96,v95,v98)
+block emit(os:readbuf,oo:mutbuf,status:u64,next_phase:u64,next_revision:u64,replace_context:u64)
+  v99:u64 = const() {"value":1}
+  v100:u64 = const() {"value":0}
+  v101:usize = const() {"value":0}
+  _ = buffer.store.u64.le(oo,v101,v99)
+  v102:usize = const() {"value":8}
+  _ = buffer.store.u64.le(oo,v102,status)
+  v103:usize = const() {"value":16}
+  _ = buffer.store.u64.le(oo,v103,next_phase)
+  v104:usize = const() {"value":24}
+  _ = buffer.store.u64.le(oo,v104,next_revision)
+  v105:usize = const() {"value":32}
+  _ = buffer.store.u64.le(oo,v105,replace_context)
+  v106:usize = const() {"value":40}
+  _ = buffer.store.u64.le(oo,v106,v100)
+  v107:usize = const() {"value":48}
+  _ = buffer.store.u64.le(oo,v107,v100)
+  v108:usize = const() {"value":56}
+  _ = buffer.store.u64.le(oo,v108,v100)
+  v109:usize = const() {"value":0}
+  jump echo(os,oo,v109)
+block echo(ys:readbuf,yo:mutbuf,yi:usize)
+  v110:usize = const() {"value":96}
+  v111:bool = compare.lt(yi,v110)
+  branch v111 copy(ys,yo,yi) done()
+block copy(zs:readbuf,zo:mutbuf,zi:usize)
+  v112:usize = const() {"value":64}
+  v113:usize = int.add.checked(zi,v112)
+  v114:u8 = buffer.load(zs,zi)
+  _ = buffer.store(zo,v113,v114)
+  v115:usize = const() {"value":1}
+  v116:usize = int.add.checked(zi,v115)
+  jump echo(zs,zo,v116)
+block done()
+  v117:u32 = const() {"value":160}
+  ret(v117)
+block invalid()
+  v118:u32 = const() {"value":4294967295}
+  ret(v118)
+block short()
+  v119:u32 = const() {"value":4294967294}
+  ret(v119)
+end

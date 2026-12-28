@@ -1,0 +1,17 @@
+use std::io::{Read, Write};
+
+fn main() {
+    assert_eq!(usize::BITS, 64, "locked x86_64 oracle profile");
+    let mut input = Vec::new();
+    std::io::stdin().read_to_end(&mut input).expect("input");
+    assert_eq!(input.len() % 128, 0, "complete request frames");
+    let mut output = Vec::with_capacity(input.len() / 16);
+    for frame in input.chunks_exact(128) {
+        let mut words = [0_u64; 16];
+        for (word, bytes) in words.iter_mut().zip(frame.chunks_exact(8)) {
+            *word = u64::from_le_bytes(bytes.try_into().expect("word"));
+        }
+        output.extend_from_slice(&original::evaluate(words).to_le_bytes());
+    }
+    std::io::stdout().write_all(&output).expect("output");
+}

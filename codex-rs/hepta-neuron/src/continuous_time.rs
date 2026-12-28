@@ -345,47 +345,54 @@ fn plan_interval_from_start(
     if previous.profile_digest != profile_digest {
         return Err(HcsnTimeError::ProfileMismatch);
     }
-    previous
-        .sequence
-        .checked_add(1)
-        .ok_or(HcsnTimeError::Arithmetic)?;
-    let elapsed = end_micros
-        .checked_sub(start_micros)
-        .filter(|elapsed| *elapsed > 0)
-        .ok_or(HcsnTimeError::NonIncreasingTime)?;
-    if elapsed > profile.maximum_gap_micros {
-        return Err(HcsnTimeError::GapExceeded);
-    }
-    end_micros
-        .checked_add(profile.forecast_horizon_micros)
-        .ok_or(HcsnTimeError::Arithmetic)?;
-    let (substep_micros, substeps) = match profile.integration {
-        HcsnIntegrationV1::ValueKernel => (elapsed, 1),
-        HcsnIntegrationV1::PopulationGrid {
-            step_micros,
-            max_substeps,
-        } => {
-            if !elapsed.is_multiple_of(step_micros) {
-                return Err(HcsnTimeError::GridMisaligned);
-            }
-            let steps = elapsed / step_micros;
-            if steps > u64::from(max_substeps) {
-                return Err(HcsnTimeError::SubstepLimit);
-            }
-            (step_micros, steps as u32)
+    #[cfg(feature = "hia-native")]
+    let (elapsed, substep_micros, substeps) =
+        native::plan(profile, previous.sequence, start_micros, end_micros)?;
+    #[cfg(not(feature = "hia-native"))]
+    let (elapsed, substep_micros, substeps) = {
+        previous
+            .sequence
+            .checked_add(1)
+            .ok_or(HcsnTimeError::Arithmetic)?;
+        let elapsed = end_micros
+            .checked_sub(start_micros)
+            .filter(|elapsed| *elapsed > 0)
+            .ok_or(HcsnTimeError::NonIncreasingTime)?;
+        if elapsed > profile.maximum_gap_micros {
+            return Err(HcsnTimeError::GapExceeded);
         }
-        HcsnIntegrationV1::PopulationAge {
-            max_step_micros,
-            max_substeps,
-        } => {
-            // Cohort releases can add further boundaries. The native clock
-            // rejects an already impossible budget; the worker performs the
-            // complete state-dependent admission before building the graph.
-            if elapsed.div_ceil(max_step_micros) > u64::from(max_substeps) {
-                return Err(HcsnTimeError::SubstepLimit);
+        end_micros
+            .checked_add(profile.forecast_horizon_micros)
+            .ok_or(HcsnTimeError::Arithmetic)?;
+        let (substep_micros, substeps) = match profile.integration {
+            HcsnIntegrationV1::ValueKernel => (elapsed, 1),
+            HcsnIntegrationV1::PopulationGrid {
+                step_micros,
+                max_substeps,
+            } => {
+                if !elapsed.is_multiple_of(step_micros) {
+                    return Err(HcsnTimeError::GridMisaligned);
+                }
+                let steps = elapsed / step_micros;
+                if steps > u64::from(max_substeps) {
+                    return Err(HcsnTimeError::SubstepLimit);
+                }
+                (step_micros, steps as u32)
             }
-            (max_step_micros, max_substeps)
-        }
+            HcsnIntegrationV1::PopulationAge {
+                max_step_micros,
+                max_substeps,
+            } => {
+                // Cohort releases can add further boundaries. The native clock
+                // rejects an already impossible budget; the worker performs the
+                // complete state-dependent admission before building the graph.
+                if elapsed.div_ceil(max_step_micros) > u64::from(max_substeps) {
+                    return Err(HcsnTimeError::SubstepLimit);
+                }
+                (max_step_micros, max_substeps)
+            }
+        };
+        (elapsed, substep_micros, substeps)
     };
     Ok(HcsnIntervalPlanV1 {
         schema_version: 1,
@@ -490,3 +497,11 @@ impl Error for HcsnTimeError {}
 #[cfg(test)]
 #[path = "continuous_time_tests.rs"]
 mod tests;
+
+#[cfg(feature = "hia-native")]
+#[path = "continuous_time_native.rs"]
+mod native;
+
+#[cfg(test)]
+#[path = "continuous_time_original_tests.rs"]
+mod original_tests;

@@ -18,6 +18,8 @@ use crate::protocol::ReadParams;
 use crate::protocol::ReadResponse;
 use crate::protocol::TerminateParams;
 use crate::protocol::TerminateResponse;
+use crate::protocol::WriteParams;
+use crate::protocol::WriteStatus;
 use crate::rpc::RpcNotificationSender;
 use crate::server::session_registry::SessionRegistry;
 
@@ -185,34 +187,31 @@ async fn long_poll_read_fails_after_session_resume() {
         .expect("initialize");
     first_handler.initialized().expect("initialized");
 
-    // Keep the process quiet and alive so the pending read can only complete
-    // after session resume, not because the process produced output or exited.
-    first_handler
-        .exec(exec_params_with_argv(
-            "proc-long-poll",
-            shell_argv("sleep 5", "ping -n 6 127.0.0.1 >NUL"),
-        ))
-        .await
-        .expect("start process");
+    // Keep the child quiet until the resumed session explicitly releases it.
+    // A manually polled read establishes the pending state without sleeping.
+    let process_id = ProcessId::from("proc-long-poll");
+    let mut params = exec_params_with_argv(
+        process_id.as_str(),
+        shell_argv(
+            "IFS= read -r _wait && printf 'resumed\\n'",
+            "set /p _wait=&& echo resumed",
+        ),
+    );
+    params.pipe_stdin = true;
+    first_handler.exec(params).await.expect("start process");
 
-    let first_read_handler = Arc::clone(&first_handler);
-    let read_task = tokio::spawn(async move {
-        first_read_handler
-            .exec_read(ReadParams {
-                process_id: ProcessId::from("proc-long-poll"),
-                after_seq: None,
-                max_bytes: None,
-                wait_ms: Some(500),
-            })
-            .await
-    });
-
-    tokio::time::sleep(Duration::from_millis(50)).await;
+    let mut read = Box::pin(first_handler.exec_read(ReadParams {
+        process_id: process_id.clone(),
+        after_seq: None,
+        max_bytes: None,
+        wait_ms: Some(500),
+    }));
+    assert!(futures::poll!(read.as_mut()).is_pending());
     first_handler.shutdown().await;
 
     let (second_tx, _second_rx) = mpsc::channel(16);
     let second_handler = Arc::new(ExecServerHandler::new(
-        registry,
+        Arc::clone(&registry),
         RpcNotificationSender::new(second_tx),
         test_runtime_paths(),
         test_http_client_factory(),
@@ -228,9 +227,19 @@ async fn long_poll_read_fails_after_session_resume() {
         .initialized()
         .expect("initialized second connection");
 
-    let err = read_task
+    let write = second_handler
+        .exec_write(WriteParams {
+            process_id: process_id.clone(),
+            chunk: b"release\r\n".to_vec().into(),
+            write_id: "release-after-resume".to_string(),
+        })
         .await
-        .expect("read task should join")
+        .expect("the resumed session should release the child");
+    assert_eq!(write.status, WriteStatus::Accepted);
+
+    let err = tokio::time::timeout(Duration::from_secs(5), read)
+        .await
+        .expect("an evicted read must finish")
         .expect_err("evicted long-poll read should fail");
     assert_eq!(err.code, -32600);
     assert_eq!(
@@ -238,7 +247,12 @@ async fn long_poll_read_fails_after_session_resume() {
         "session has been resumed by another connection"
     );
 
+    let (output, exit_code) = read_process_until_closed(&second_handler, process_id).await;
+    assert_eq!(output.replace("\r\n", "\n"), "resumed\n");
+    assert_eq!(exit_code, Some(0));
+
     second_handler.shutdown().await;
+    registry.shutdown().await;
 }
 
 #[tokio::test]

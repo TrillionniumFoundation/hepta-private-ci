@@ -202,7 +202,8 @@ async fn tool_start_receives_rewritten_payload_and_post_hook_history() -> Result
                 .expect("write pre-tool hook fixture");
         })
         .with_config(trust_discovered_hooks)
-        .build_with_auto_env(&server)
+        // Command hooks execute on the controller and require its filesystem.
+        .build(&server)
         .await?;
 
     test.submit_text_turn("Update the plan.").await?;
@@ -292,7 +293,8 @@ async fn tool_start_is_not_called_when_pre_tool_hook_prevents_execution() -> Res
                     .expect("write pre-tool hook fixture");
             })
             .with_config(trust_discovered_hooks)
-            .build_with_auto_env(&server)
+            // Command hooks execute on the controller and require its filesystem.
+            .build(&server)
             .await?;
 
         test.submit_text_turn("Run the tool.").await?;

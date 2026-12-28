@@ -17,7 +17,11 @@ use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use std::collections::BTreeSet;
 use std::fs;
+use std::fs::File;
 use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::sync::Arc;
 
 const Q: i64 = 1 << 24;
@@ -31,6 +35,17 @@ fn d(name: &str) -> Digest32 {
 }
 fn generation() -> Generation {
     Generation::new(/*value*/ 1).expect("generation")
+}
+
+fn metrics_bytes(mut file: &File) -> Vec<u8> {
+    let position = file.stream_position().expect("owner cursor");
+    file.rewind().expect("rewind owner handle");
+    let mut bytes = Vec::new();
+    let result = file.read_to_end(&mut bytes);
+    file.seek(SeekFrom::Start(position))
+        .expect("restore owner cursor");
+    result.expect("actual owner bytes");
+    bytes
 }
 
 fn runtime() -> NeuronModelRuntimeTupleV1 {
@@ -125,6 +140,13 @@ impl Fixture {
     }
 
     fn worker(&self, authority: &FinalUseAuthority) -> NeuronMicrobatchWorkerV1 {
+        self.worker_and_metrics(authority).0
+    }
+
+    fn worker_and_metrics(
+        &self,
+        authority: &FinalUseAuthority,
+    ) -> (NeuronMicrobatchWorkerV1, File) {
         let file = OpenOptions::new()
             .read(true)
             .write(true)
@@ -132,7 +154,10 @@ impl Fixture {
             .truncate(false)
             .open(self.root.path().join("metrics"))
             .expect("metrics file");
-        NeuronMicrobatchWorkerV1::new_authorized(
+        // A duplicate of the supplied handle shares the owner's lock and cursor.
+        // The writer explicitly releases its lease when it is dropped.
+        let readback = file.try_clone().expect("owner metrics handle");
+        let worker = NeuronMicrobatchWorkerV1::new_authorized(
             id("worker"),
             generation(),
             d("scope"),
@@ -140,7 +165,8 @@ impl Fixture {
                 .expect("metrics"),
             authority.clone(),
         )
-        .expect("worker")
+        .expect("worker");
+        (worker, readback)
     }
 
     fn assign(&self, control: &mut DurableInferenceControl) {
@@ -233,7 +259,7 @@ enum Fault {
     None,
     Runtime,
     Numeric,
-    MetricsTail(std::path::PathBuf),
+    MetricsTail(File),
     #[cfg(unix)]
     ReceiptPermission(std::path::PathBuf),
 }
@@ -268,14 +294,15 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
             Fault::None => (),
             Fault::Runtime => actual_runtime.device_digest = d("different-device"),
             Fault::Numeric => drive[0] = i64::MAX,
-            Fault::MetricsTail(path) => {
+            Fault::MetricsTail(file) => {
                 use std::io::Write;
-                let mut file = OpenOptions::new()
-                    .append(true)
-                    .open(path)
-                    .expect("fixture metrics");
+                let mut file = file;
+                let position = file.stream_position().expect("owner metrics cursor");
+                file.seek(SeekFrom::End(0)).expect("metrics tail");
                 file.write_all(&[0]).expect("partial trailing frame");
                 file.sync_all().expect("sync fixture tail");
+                file.seek(SeekFrom::Start(position))
+                    .expect("restore owner metrics cursor");
             }
             #[cfg(unix)]
             Fault::ReceiptPermission(path) => {
@@ -319,9 +346,9 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
     assert_eq!(worker.metrics.recorded_sequence(), 2);
     assert_eq!(control.get("request").cloned(), original);
     assert!(!receipt.authority.grants_any());
-    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     drop(worker);
     drop(control);
+    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     drop(authority);
     let authority = fixture.authority();
     let mut worker = fixture.worker(&authority);
@@ -342,6 +369,7 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
             .unwrap_err(),
         FinalUseError::AlreadyClaimed
     );
+    drop(control);
     assert_eq!(
         fs::read(fixture.root.path().join("control")).expect("bytes"),
         bytes

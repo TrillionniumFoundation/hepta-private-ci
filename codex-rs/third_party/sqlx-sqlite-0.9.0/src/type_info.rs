@@ -48,6 +48,25 @@ pub(crate) enum DataType {
 #[cfg_attr(feature = "offline", derive(serde::Serialize, serde::Deserialize))]
 pub struct SqliteTypeInfo(pub(crate) DataType);
 
+impl SqliteTypeInfo {
+    /// Validate the actual SQLite storage class of a detached native row.
+    ///
+    /// This does not infer declared affinity or coerce values. Invalid foreign
+    /// class numbers remain a transport failure instead of a fabricated type.
+    #[doc(hidden)]
+    pub fn from_external_storage_class(code: c_int) -> Option<Self> {
+        let data_type = match code {
+            SQLITE_INTEGER => DataType::Integer,
+            SQLITE_FLOAT => DataType::Float,
+            SQLITE_BLOB => DataType::Blob,
+            SQLITE_NULL => DataType::Null,
+            SQLITE_TEXT => DataType::Text,
+            _ => return None,
+        };
+        Some(Self(data_type))
+    }
+}
+
 impl Display for SqliteTypeInfo {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         f.pad(self.name())

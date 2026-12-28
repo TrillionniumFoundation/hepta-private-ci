@@ -61,6 +61,24 @@ mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;
 pub use historical_append::HistoricalAppendStateV1;
 
+#[path = "retrieval_projection.rs"]
+mod retrieval_projection;
+pub use retrieval_projection::VerifiedRetrievalAssignmentV1;
+
+#[path = "retrieval_outcome_relation.rs"]
+mod retrieval_outcome_relation;
+pub use retrieval_outcome_relation::RetrievalOutcomeRelationRequestV1;
+pub use retrieval_outcome_relation::VerifiedRetrievalOutcomeRelationV1;
+
+#[path = "retrieval_dataset_lineage.rs"]
+mod retrieval_dataset_lineage;
+pub use retrieval_dataset_lineage::HistoricalRetrievalDatasetLineageV1;
+pub use retrieval_dataset_lineage::MAX_RETRIEVAL_DATASET_HISTORY_BYTES_V1;
+pub use retrieval_dataset_lineage::RetrievalDatasetLineageReceiptV1;
+pub use retrieval_dataset_lineage::RetrievalDatasetRecordV1;
+pub use retrieval_dataset_lineage::RetrievalDatasetSourceV1;
+pub use retrieval_dataset_lineage::VerifiedRetrievalDatasetLineageV1;
+
 const MAX_PRODUCTION_CANDIDATES: usize = 128;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

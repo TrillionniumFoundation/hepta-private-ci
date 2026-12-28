@@ -16,7 +16,7 @@ Dynamic Git, branch, pull-request, CI, review, operator, selection, promotion an
 - Contracts: **205**
 - Critical protocols: **58**
 - Durable data domains: **67**
-- Work packages: **91**
+- Work packages: **100**
 - Module technical guides: **40**
 - Source bindings: **40**
 - Adaptive algorithm specifications: **6**
@@ -33,7 +33,7 @@ Dynamic Git, branch, pull-request, CI, review, operator, selection, promotion an
 | State | Count |
 |---|---:|
 | `blocked_external` | 1 |
-| `planned` | 43 |
+| `planned` | 52 |
 | `source_implemented` | 25 |
 | `source_implemented_execution_pending` | 20 |
 | `source_implemented_semantic_review_pending` | 2 |

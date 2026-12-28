@@ -38,6 +38,7 @@ use codex_hepta_memory::ProductionFinalUseOutboxDispatcher;
 
 use crate::AgentdConfig;
 use crate::AgentdError;
+use crate::grant_provider_worker::GrantProviderWorker;
 
 /// Externally owned grant source. Agentd asks for a grant bound to the exact
 /// FinalUseBinding; it never receives or constructs the issuer signing key.
@@ -203,8 +204,11 @@ impl AgentdProductionOperationRuntimeConfig {
 #[derive(Clone)]
 pub struct AgentdProductionWriterHost {
     writer: Arc<ProductionDurableWriter>,
+    // Fleet process identity and durable lease sequence have distinct counters.
+    // Production construction binds this to the verified Agentd configuration.
+    spawn_generation: u64,
     dispatchers: BTreeMap<String, ProductionFinalUseOutboxDispatcher>,
-    grants: Option<Arc<dyn AgentdFinalUseGrantProvider>>,
+    grants: Option<Arc<GrantProviderWorker>>,
     // Private read-side clone of the exact recovered generation. Runtime
     // composition can reuse the same fenced owner without reopening by path or
     // exposing ProductionDurableWriter's crate-private raw-store handle.
@@ -217,6 +221,7 @@ impl fmt::Debug for AgentdProductionWriterHost {
         formatter
             .debug_struct("AgentdProductionWriterHost")
             .field("writer", &self.writer)
+            .field("spawn_generation", &self.spawn_generation)
             .field("destination_count", &self.dispatchers.len())
             .field("grant_provider_attached", &self.grants.is_some())
             .field(
@@ -287,6 +292,7 @@ impl AgentdProductionWriterHost {
         let mutation = Arc::new(writer.cognitive_mutation_capability()?);
         Ok(Self {
             writer,
+            spawn_generation: config.identity().spawn_generation,
             cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
                 runtime_store,
             )),
@@ -317,6 +323,9 @@ impl AgentdProductionWriterHost {
                 .await?;
         Ok(Self {
             writer: Arc::new(writer),
+            // This qualification-only seam preserves its historical binding;
+            // it cannot mint the production mutation capability.
+            spawn_generation: lease_generation,
             dispatchers: BTreeMap::new(),
             grants: None,
             cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
@@ -380,6 +389,12 @@ impl AgentdProductionWriterHost {
             .await?)
     }
 
+    /// Fleet spawn to which this host was attached. This is independent of
+    /// writer().generation(), the consecutive durable lease sequence.
+    pub fn spawn_generation(&self) -> u64 {
+        self.spawn_generation
+    }
+
     pub fn writer(&self) -> Arc<ProductionDurableWriter> {
         Arc::clone(&self.writer)
     }
@@ -420,7 +435,7 @@ impl AgentdProductionWriterHost {
             destination,
             ProductionFinalUseOutboxDispatcher::attach(final_use, target),
         );
-        self.grants = Some(grants);
+        self.grants = Some(Arc::new(GrantProviderWorker::new(grants)));
         Ok(self)
     }
 
@@ -492,11 +507,13 @@ impl AgentdProductionWriterHost {
                 "production final-use grant provider is not explicitly attached".to_string(),
             )
         })?;
+        // One reservation spans preflight and the original provider call, including cancellation.
+        let reservation = grants.reserve()?;
         let binding = self
             .writer
             .final_use_binding(&receipt, dispatcher.destination_id())
             .await?;
-        let signed = grants.signed_grant(&binding)?;
+        let signed = reservation.signed_grant(&binding).await?;
         Ok(dispatcher
             .dispatch(self.writer.as_ref(), &signed, &binding, receipt)
             .await?)

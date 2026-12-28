@@ -386,7 +386,7 @@ async fn revoked_owner_profile_and_witness_checks_precede_recovery_admission() {
     }
 }
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 #[tokio::test]
 async fn recovery_without_retained_descriptors_never_activates_a_writer() {
     let temp = TempDir::new().expect("temp dir");
@@ -638,3 +638,7 @@ impl MetadataImage {
         }
     }
 }
+
+#[cfg(windows)]
+#[path = "cognitive_store_recovery_windows_tests.rs"]
+mod windows;

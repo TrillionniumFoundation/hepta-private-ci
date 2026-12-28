@@ -510,3 +510,6 @@ async fn time_window_check_includes_memory_expiry_but_never_substitutes_for_revo
         "the time-only snapshot check cannot discover or override an owner revocation"
     );
 }
+
+#[path = "shared_policy_settlement_tests.rs"]
+mod settlement_tests;

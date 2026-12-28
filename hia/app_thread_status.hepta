@@ -1,0 +1,282 @@
+hia-asm.v1 hepta.hia.program.v9 codex_app_thread_status
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  source_length:usize = buffer.len(source)
+  workspace_length:usize = buffer.len(workspace)
+  source_bytes:usize = const() {"value":64}
+  empty:usize = const() {"value":0}
+  exact:bool = compare.eq(source_length,source_bytes)
+  empty_workspace:bool = compare.eq(workspace_length,empty)
+  envelope:bool = bool.and(exact,empty_workspace)
+  branch envelope header(source,output) invalid()
+block header(hs:readbuf,ho:mutbuf)
+  at0:usize = const() {"value":0}
+  at1:usize = const() {"value":8}
+  at2:usize = const() {"value":16}
+  at3:usize = const() {"value":24}
+  at4:usize = const() {"value":32}
+  at5:usize = const() {"value":40}
+  at6:usize = const() {"value":48}
+  at7:usize = const() {"value":56}
+  schema:u64 = buffer.load.u64.le(hs,at0)
+  step:u64 = buffer.load.u64.le(hs,at1)
+  bits:u64 = buffer.load.u64.le(hs,at2)
+  permission:u64 = buffer.load.u64.le(hs,at3)
+  user_input:u64 = buffer.load.u64.le(hs,at4)
+  status:u64 = buffer.load.u64.le(hs,at5)
+  in_progress:u64 = buffer.load.u64.le(hs,at6)
+  reserved:u64 = buffer.load.u64.le(hs,at7)
+  schema_one:u64 = const() {"value":1}
+  header_zero:u64 = const() {"value":0}
+  schema_ok:bool = compare.eq(schema,schema_one)
+  reserved_ok:bool = compare.eq(reserved,header_zero)
+  arguments_ok:bool = call(step,bits,permission,user_input,status,in_progress) {"function":"valid_args"}
+  prefix_ok:bool = bool.and(schema_ok,reserved_ok)
+  valid:bool = bool.and(prefix_ok,arguments_ok)
+  branch valid capacity(ho,step,bits,permission,user_input,status,in_progress) invalid()
+block capacity(co:mutbuf,cs:u64,cb:u64,cp:u64,cu:u64,ct:u64,ci:u64)
+  available:usize = buffer.len(co)
+  reply_bytes:usize = const() {"value":80}
+  enough:bool = compare.ge(available,reply_bytes)
+  branch enough run(co,cs,cb,cp,cu,ct,ci) short()
+block run(ro:mutbuf,rs:u64,rb:u64,rp:u64,ru:u64,rt:u64,ri:u64)
+  _ = call(ro,rs,rb,rp,ru,rt,ri) {"function":"calculate"}
+  written:u32 = const() {"value":80}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn valid_args(step:u64,bits:u64,permission:u64,user_input:u64,status:u64,in_progress:u64) -> (bool) effects() entry(entry)
+block entry(step:u64,bits:u64,permission:u64,user_input:u64,status:u64,in_progress:u64)
+  resolve_step:u64 = const() {"value":13}
+  is_resolve:bool = compare.eq(step,resolve_step)
+  branch is_resolve resolve(bits,permission,user_input,status,in_progress) state(step,bits,permission,user_input,status,in_progress)
+block resolve(rb:u64,rp:u64,ru:u64,rt:u64,ri:u64)
+  rzero:u64 = const() {"value":0}
+  rone:u64 = const() {"value":1}
+  rthree:u64 = const() {"value":3}
+  left:u64 = bit.or(rb,rp)
+  all_state:u64 = bit.or(left,ru)
+  no_state:bool = compare.eq(all_state,rzero)
+  tag_ok:bool = compare.le(rt,rthree)
+  progress_ok:bool = compare.le(ri,rone)
+  pair_ok:bool = bool.and(no_state,tag_ok)
+  result:bool = bool.and(pair_ok,progress_ok)
+  ret(result)
+block state(ss:u64,sb:u64,sp:u64,su:u64,st:u64,si:u64)
+  szero:u64 = const() {"value":0}
+  sone:u64 = const() {"value":1}
+  last_step:u64 = const() {"value":12}
+  flags_max:u64 = const() {"value":15}
+  counter_max:u64 = const() {"value":4294967295}
+  step_ok:bool = compare.le(ss,last_step)
+  flags_ok:bool = compare.le(sb,flags_max)
+  permission_ok:bool = compare.le(sp,counter_max)
+  user_ok:bool = compare.le(su,counter_max)
+  tail:u64 = bit.or(st,si)
+  tail_ok:bool = compare.eq(tail,szero)
+  presence:u64 = bit.and(sb,sone)
+  present:bool = compare.ne(presence,szero)
+  state_head:u64 = bit.or(sb,sp)
+  whole_state:u64 = bit.or(state_head,su)
+  zero_state:bool = compare.eq(whole_state,szero)
+  canonical_presence:bool = bool.or(present,zero_state)
+  first:bool = bool.and(step_ok,flags_ok)
+  second:bool = bool.and(permission_ok,user_ok)
+  third:bool = bool.and(tail_ok,canonical_presence)
+  first_two:bool = bool.and(first,second)
+  valid_state:bool = bool.and(first_two,third)
+  ret(valid_state)
+end
+fn project_status(bits:u64,permission:u64,user_input:u64) -> (u64) effects() entry(entry)
+block entry(bits:u64,permission:u64,user_input:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  running_bit:u64 = const() {"value":4}
+  error_bit:u64 = const() {"value":8}
+  load_value:u64 = bit.and(bits,two)
+  running_value:u64 = bit.and(bits,running_bit)
+  error_value:u64 = bit.and(bits,error_bit)
+  loaded:bool = compare.ne(load_value,zero)
+  running:bool = compare.ne(running_value,zero)
+  has_error:bool = compare.ne(error_value,zero)
+  waits:u64 = bit.or(permission,user_input)
+  waiting:bool = compare.ne(waits,zero)
+  active:bool = bool.or(running,waiting)
+  idle_status:u64 = select(has_error,two,one)
+  loaded_status:u64 = select(active,three,idle_status)
+  result:u64 = select(loaded,loaded_status,zero)
+  ret(result)
+end
+fn active_mask(bits:u64,permission:u64,user_input:u64) -> (u64) effects() entry(entry)
+block entry(bits:u64,permission:u64,user_input:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  approval:bool = compare.ne(permission,zero)
+  input:bool = compare.ne(user_input,zero)
+  approval_flag:u64 = select(approval,one,zero)
+  input_flag:u64 = select(input,two,zero)
+  flags:u64 = bit.or(approval_flag,input_flag)
+  status:u64 = call(bits,permission,user_input) {"function":"project_status"}
+  active:bool = compare.eq(status,three)
+  result:u64 = select(active,flags,zero)
+  ret(result)
+end
+fn next_bits(step:u64,bits:u64) -> (u64) effects() entry(entry)
+block entry(step:u64,bits:u64)
+  zero:u64 = const() {"value":0}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  five:u64 = const() {"value":5}
+  six:u64 = const() {"value":6}
+  seven:u64 = const() {"value":7}
+  eight:u64 = const() {"value":8}
+  nine:u64 = const() {"value":9}
+  eleven:u64 = const() {"value":11}
+  base:u64 = bit.or(bits,three)
+  started_base:u64 = bit.and(base,seven)
+  started:u64 = bit.or(started_base,four)
+  stopped:u64 = bit.and(base,eleven)
+  unloaded:u64 = bit.and(base,nine)
+  errored:u64 = bit.or(stopped,eight)
+  is_start:bool = compare.eq(step,four)
+  is_complete:bool = compare.eq(step,five)
+  is_interrupt:bool = compare.eq(step,six)
+  is_stop:bool = bool.or(is_complete,is_interrupt)
+  is_shutdown:bool = compare.eq(step,seven)
+  is_error:bool = compare.eq(step,eight)
+  is_remove:bool = compare.eq(step,three)
+  is_project:bool = compare.eq(step,zero)
+  start_value:u64 = select(is_start,started,base)
+  stop_value:u64 = select(is_stop,stopped,start_value)
+  shutdown_value:u64 = select(is_shutdown,unloaded,stop_value)
+  error_value:u64 = select(is_error,errored,shutdown_value)
+  remove_value:u64 = select(is_remove,zero,error_value)
+  result:u64 = select(is_project,bits,remove_value)
+  ret(result)
+end
+fn next_counter(step:u64,current:u64,request_step:u64,release_step:u64) -> (u64) effects(trap) entry(entry)
+block entry(step:u64,current:u64,request_step:u64,release_step:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  three:u64 = const() {"value":3}
+  five:u64 = const() {"value":5}
+  six:u64 = const() {"value":6}
+  seven:u64 = const() {"value":7}
+  eight:u64 = const() {"value":8}
+  maximum:u64 = const() {"value":4294967295}
+  is_remove:bool = compare.eq(step,three)
+  is_complete:bool = compare.eq(step,five)
+  is_interrupt:bool = compare.eq(step,six)
+  is_shutdown:bool = compare.eq(step,seven)
+  is_error:bool = compare.eq(step,eight)
+  stop_first:bool = bool.or(is_complete,is_interrupt)
+  stop_second:bool = bool.or(is_shutdown,is_error)
+  stop_any:bool = bool.or(stop_first,stop_second)
+  clear:bool = bool.or(is_remove,stop_any)
+  is_request:bool = compare.eq(step,request_step)
+  is_release:bool = compare.eq(step,release_step)
+  full:bool = compare.eq(current,maximum)
+  added:u64 = int.add.checked(current,one)
+  incremented:u64 = select(full,current,added)
+  positive:bool = compare.ne(current,zero)
+  safe_current:u64 = select(positive,current,one)
+  decremented:u64 = int.sub.checked(safe_current,one)
+  requested:u64 = select(is_request,incremented,current)
+  released:u64 = select(is_release,decremented,requested)
+  result:u64 = select(clear,zero,released)
+  ret(result)
+end
+fn notification(step:u64,old_bits:u64,old_permission:u64,old_input:u64,bits:u64,permission:u64,user_input:u64) -> (u64) effects() entry(entry)
+block entry(step:u64,old_bits:u64,old_permission:u64,old_input:u64,bits:u64,permission:u64,user_input:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  old_status:u64 = call(old_bits,old_permission,old_input) {"function":"project_status"}
+  old_mask:u64 = call(old_bits,old_permission,old_input) {"function":"active_mask"}
+  new_status:u64 = call(bits,permission,user_input) {"function":"project_status"}
+  new_mask:u64 = call(bits,permission,user_input) {"function":"active_mask"}
+  present_value:u64 = bit.and(old_bits,one)
+  present:bool = compare.ne(present_value,zero)
+  absent:bool = compare.eq(present_value,zero)
+  tag_changed:bool = compare.ne(old_status,new_status)
+  mask_changed:bool = compare.ne(old_mask,new_mask)
+  content_changed:bool = bool.or(tag_changed,mask_changed)
+  changed:bool = bool.or(absent,content_changed)
+  was_loaded:bool = compare.ne(old_status,zero)
+  removal_changed:bool = bool.and(present,was_loaded)
+  is_remove:bool = compare.eq(step,three)
+  changed_after_remove:bool = select(is_remove,removal_changed,changed)
+  is_silent:bool = compare.eq(step,two)
+  is_project:bool = compare.eq(step,zero)
+  suppressed:bool = bool.or(is_silent,is_project)
+  change_word:u64 = select(changed_after_remove,one,zero)
+  result:u64 = select(suppressed,zero,change_word)
+  ret(result)
+end
+fn calculate(output:mutbuf,step:u64,bits:u64,permission:u64,user_input:u64,status:u64,in_progress:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,step:u64,bits:u64,permission:u64,user_input:u64,status:u64,in_progress:u64)
+  resolve_step:u64 = const() {"value":13}
+  is_resolve:bool = compare.eq(step,resolve_step)
+  branch is_resolve resolve(output,step,status,in_progress) transition(output,step,bits,permission,user_input)
+block resolve(ro:mutbuf,rs:u64,rt:u64,ri:u64)
+  rzero:u64 = const() {"value":0}
+  rone:u64 = const() {"value":1}
+  active:u64 = const() {"value":3}
+  promotable:bool = compare.le(rt,rone)
+  progress:bool = compare.eq(ri,rone)
+  promote:bool = bool.and(promotable,progress)
+  resolved_tag:u64 = select(promote,active,rt)
+  promote_word:u64 = select(promote,rone,rzero)
+  _ = call(ro,rs,rzero,rzero,rzero,resolved_tag,rzero,rzero,promote_word) {"function":"reply"}
+  ret()
+block transition(to:mutbuf,ts:u64,tb:u64,tp:u64,tu:u64)
+  tzero:u64 = const() {"value":0}
+  permission_request:u64 = const() {"value":9}
+  permission_release:u64 = const() {"value":10}
+  input_request:u64 = const() {"value":11}
+  input_release:u64 = const() {"value":12}
+  next_flags:u64 = call(ts,tb) {"function":"next_bits"}
+  next_permission:u64 = call(ts,tp,permission_request,permission_release) {"function":"next_counter"}
+  next_input:u64 = call(ts,tu,input_request,input_release) {"function":"next_counter"}
+  projected_tag:u64 = call(next_flags,next_permission,next_input) {"function":"project_status"}
+  mask:u64 = call(next_flags,next_permission,next_input) {"function":"active_mask"}
+  emit:u64 = call(ts,tb,tp,tu,next_flags,next_permission,next_input) {"function":"notification"}
+  _ = call(to,ts,next_flags,next_permission,next_input,projected_tag,mask,emit,tzero) {"function":"reply"}
+  ret()
+end
+fn reply(output:mutbuf,step:u64,bits:u64,permission:u64,user_input:u64,status:u64,mask:u64,emit:u64,promote:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,step:u64,bits:u64,permission:u64,user_input:u64,status:u64,mask:u64,emit:u64,promote:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  at0:usize = const() {"value":0}
+  at1:usize = const() {"value":8}
+  at2:usize = const() {"value":16}
+  at3:usize = const() {"value":24}
+  at4:usize = const() {"value":32}
+  at5:usize = const() {"value":40}
+  at6:usize = const() {"value":48}
+  at7:usize = const() {"value":56}
+  at8:usize = const() {"value":64}
+  at9:usize = const() {"value":72}
+  _ = buffer.store.u64.le(output,at0,one)
+  _ = buffer.store.u64.le(output,at1,step)
+  _ = buffer.store.u64.le(output,at2,bits)
+  _ = buffer.store.u64.le(output,at3,permission)
+  _ = buffer.store.u64.le(output,at4,user_input)
+  _ = buffer.store.u64.le(output,at5,status)
+  _ = buffer.store.u64.le(output,at6,mask)
+  _ = buffer.store.u64.le(output,at7,emit)
+  _ = buffer.store.u64.le(output,at8,promote)
+  _ = buffer.store.u64.le(output,at9,zero)
+  ret()
+end

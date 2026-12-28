@@ -2,9 +2,12 @@ use std::ffi::c_int;
 use std::ffi::CStr;
 use std::ffi::CString;
 use std::io;
+use std::mem::ManuallyDrop;
 use std::ptr;
 use std::ptr::NonNull;
 
+use crate::connection::SqliteConnectionObligation;
+use crate::connection::SqliteConnectionObserver;
 use crate::error::Error;
 use libsqlite3_sys::sqlite3;
 use libsqlite3_sys::sqlite3_close;
@@ -20,7 +23,10 @@ use crate::SqliteError;
 /// Managed SQLite3 database handle.
 /// The database handle will be closed when this is dropped.
 #[derive(Debug)]
-pub(crate) struct ConnectionHandle(NonNull<sqlite3>);
+pub(crate) struct ConnectionHandle {
+    handle: NonNull<sqlite3>,
+    obligation: Option<ManuallyDrop<Box<dyn SqliteConnectionObligation>>>,
+}
 
 // A SQLite3 handle is safe to send between threads, provided not more than
 // one is accessing it at the same time. This is upheld as long as [SQLITE_CONFIG_MULTITHREAD] is
@@ -33,7 +39,14 @@ pub(crate) struct ConnectionHandle(NonNull<sqlite3>);
 unsafe impl Send for ConnectionHandle {}
 
 impl ConnectionHandle {
-    pub(crate) fn open(filename: &CStr, flags: c_int) -> Result<Self, Error> {
+    pub(crate) fn open(
+        filename: &CStr,
+        flags: c_int,
+        observer: Option<&dyn SqliteConnectionObserver>,
+    ) -> Result<Self, Error> {
+        let obligation = observer
+            .map(|observer| observer.opening(filename))
+            .transpose()?;
         let mut handle = ptr::null_mut();
 
         // <https://www.sqlite.org/c3ref/open.html>
@@ -41,12 +54,19 @@ impl ConnectionHandle {
 
         // SAFETY: the database is still initialized as long as the pointer is not `NULL`.
         // We need to close it even if there's an error.
-        let mut handle = Self(NonNull::new(handle).ok_or_else(|| {
-            Error::Io(io::Error::new(
+        let Some(handle) = NonNull::new(handle) else {
+            if let Some(obligation) = obligation {
+                obligation.acknowledge_closed();
+            }
+            return Err(Error::Io(io::Error::new(
                 io::ErrorKind::OutOfMemory,
                 "SQLite is unable to allocate memory to hold the sqlite3 object",
-            ))
-        })?);
+            )));
+        };
+        let mut handle = Self {
+            handle,
+            obligation: obligation.map(ManuallyDrop::new),
+        };
 
         if status != SQLITE_OK {
             return Err(Error::Database(Box::new(handle.expect_error())));
@@ -67,11 +87,11 @@ impl ConnectionHandle {
 
     #[inline]
     pub(crate) fn as_ptr(&self) -> *mut sqlite3 {
-        self.0.as_ptr()
+        self.handle.as_ptr()
     }
 
     pub(crate) fn as_non_null_ptr(&self) -> NonNull<sqlite3> {
-        self.0
+        self.handle
     }
 
     pub(crate) fn call_with_result(
@@ -147,12 +167,15 @@ impl Drop for ConnectionHandle {
     fn drop(&mut self) {
         unsafe {
             // https://sqlite.org/c3ref/close.html
-            let status = sqlite3_close(self.0.as_ptr());
+            let status = sqlite3_close(self.handle.as_ptr());
             if status != SQLITE_OK {
                 // this should *only* happen due to an internal bug in SQLite where we left
                 // SQLite handles open
-                panic!("{}", SqliteError::new(self.0.as_ptr()));
+                panic!("{}", SqliteError::new(self.handle.as_ptr()));
             }
+        }
+        if let Some(obligation) = self.obligation.take() {
+            ManuallyDrop::into_inner(obligation).acknowledge_closed();
         }
     }
 }

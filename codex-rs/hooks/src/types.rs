@@ -84,7 +84,7 @@ fn serialize_triggered_at<S>(
 where
     S: Serializer,
 {
-    serializer.serialize_str(&value.to_rfc3339_opts(SecondsFormat::Secs, true))
+    serializer.serialize_str(&value.to_rfc3339_opts(SecondsFormat::Secs, /*use_z*/ true))
 }
 
 #[derive(Debug, Clone, Serialize)]

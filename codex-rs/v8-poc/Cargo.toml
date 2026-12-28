@@ -10,6 +10,9 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
+# Match the sandboxed native library selected by production Cargo consumers.
+# Compatibility artifact smoke tests explicitly disable default features.
+default = ["sandbox"]
 sandbox = ["v8/v8_enable_sandbox"]
 
 [lints]

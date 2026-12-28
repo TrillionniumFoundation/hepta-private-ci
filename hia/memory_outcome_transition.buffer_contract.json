@@ -1,0 +1,116 @@
+{
+  "schema": "codex.hia.memory-outcome-transition-buffer-contract.v1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_memory_outcome_transition",
+  "source_sha256": "ad2e2e0d03a0a00a331e8f8e1484555209198e05288be8f1ae1f5b5464689f75",
+  "source_bytes": 9560,
+  "source_authority": {
+    "schema": "codex.hia.memory-outcome-original.v1",
+    "revision": "4333c769158e26eda1ceb34878e1c6b45758e59d",
+    "tree": "0ad3af6803814ab93581ad316c7ae0a0c62a2e5f",
+    "files": [
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+        "fixture": "hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
+        "git_blob": "d03eba4c798aca46e143877ec2888d616b86f0d7",
+        "sha256": "259da5a1511f832352a911c6e89e986574b7ab9afcc0921dc257c411ea47f75e",
+        "bytes": 207567
+      }
+    ],
+    "fragments": {
+      "state_enum": {
+        "sha256": "dfd422337398cf52bb7db7afaab9fbf5ae9cd69989620ddf531b9187eafe2ef5",
+        "bytes": 106,
+        "start_line": 230,
+        "end_line": 236
+      },
+      "state_impl": {
+        "sha256": "ab19c285734915efb4e43fbb4bb2c2068dfe8164855baf70873eeea5890f5a9a",
+        "bytes": 324,
+        "start_line": 238,
+        "end_line": 248
+      },
+      "transition": {
+        "sha256": "aeefb05da6814a642790293113ae0d57ec2fed1bf054b6d642afdd7343ce5d55",
+        "bytes": 2854,
+        "start_line": 4219,
+        "end_line": 4286
+      },
+      "corrupt": {
+        "sha256": "71b0ce04c1356dcb1e5b1c9685d3afc86094082588ba3f713e4ca612f79a4f3c",
+        "bytes": 118,
+        "start_line": 5420,
+        "end_line": 5422
+      },
+      "verify_event_chain": {
+        "sha256": "5571264e81225a363afffd376f5b43162bb75f207aaf36167510806e412114ce",
+        "bytes": 4422,
+        "start_line": 4093,
+        "end_line": 4203
+      },
+      "unresolved": {
+        "sha256": "1948d79355295befb71db0eb22b2f30d5d530a09a20b4fc159cb2d555cb59b9e",
+        "bytes": 1666,
+        "start_line": 4310,
+        "end_line": 4355
+      },
+      "current_outcome": {
+        "sha256": "af5a0d885d20e473038e6cefd7c3e1fe5b811f5ff544f09c2eb1438ce2941aa0",
+        "bytes": 1200,
+        "start_line": 4779,
+        "end_line": 4811
+      }
+    },
+    "scope": "Exact one-event advance_outcome_state and the three unchanged replay callers. Raw ABI uses the complete original pure function and real maps/sets. Typed tests additionally compile the original current_outcome, verify_event_chain and ensure_no_unresolved_outcomes_except with unchanged existing SQL decoding/hash helpers, preserving per-event error order. SQL transactions, writes, CAS and effects remain with their existing owner."
+  },
+  "request": {
+    "bytes": 40,
+    "word_encoding": "Five little-endian u64 words.",
+    "words": [
+      "schema=1",
+      "current-present: 0 or 1",
+      "current state: queued=0, indeterminate=1, committed=2, rejected=3, rolled_back=4",
+      "event kind: admitted=0, indeterminate=1, reconcile_committed=2, reconcile_rejected=3, reconcile_still_indeterminate=4, rolled_back=5, any other String=6",
+      "duplicate: 0 or 1 from the original seen_kinds.insert result"
+    ],
+    "canonical": "Exact extent; all scalar ranges validated before capacity. Absent state is ignored after range validation. Production keeps exact full String equality in the host; no hash or shortened key substitutes for it."
+  },
+  "reply": {
+    "bytes": 72,
+    "words": [
+      "schema=1",
+      "disposition: success=0, original domain corruption=1",
+      "next state on success, otherwise zero",
+      "original error code on corruption, otherwise zero",
+      "all five request words echoed exactly"
+    ],
+    "errors": {
+      "1": "duplicate occurrence/kind pair",
+      "2": "transition before admission",
+      "3": "late or duplicate admission with an existing state",
+      "4": "invalid transition from the existing state"
+    }
+  },
+  "refusal": {
+    "invalid_request": 4294967295,
+    "short_output": 4294967294,
+    "precedence": "INVALID before SHORT before semantic outcome. Refusals do not change any borrowed buffer."
+  },
+  "ownership": {
+    "source": "Borrowed read-only; strings and BTreeMap/BTreeSet ownership stay in Rust.",
+    "output": "Exactly the first 72 bytes written after canonical input and sufficient capacity; suffix unchanged.",
+    "workspace": "Unused and unchanged; zero length valid."
+  },
+  "consumers": [
+    "local_lease_outbox::advance_outcome_state",
+    "local_lease_outbox::verify_event_chain",
+    "local_lease_outbox::current_outcome",
+    "local_lease_outbox::ensure_no_unresolved_outcomes_except"
+  ],
+  "decision_placement": [
+    "The original seen_kinds insertion happens before any transition error and remains visible when the transition fails. State maps change only after successful native reply validation.",
+    "Each event keeps the original caller's row decode, owner/fence and digest checks before this one step. There is no whole-chain prevalidation or reordering of per-event failures.",
+    "Original domain errors retain their variant and exact String. Native transport/refusal/malformed-reply errors are NativeBoundary and never trigger a Rust fallback or stored-corruption repair."
+  ],
+  "scope": "Only the existing one-event outcome state decision is HIA. Single authoritative writer, SQLite transaction and CAS, journal hashing, effect execution, rollback/recovery and admission remain with their existing owners."
+}

@@ -1,0 +1,241 @@
+hia-asm.v1 hepta.hia.program.v9 codex_neuron_calibration
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  source_len:usize = buffer.len(source)
+  workspace_len:usize = buffer.len(workspace)
+  request_size:usize = const() {"value":128}
+  empty:usize = const() {"value":0}
+  exact:bool = compare.eq(source_len,request_size)
+  no_workspace:bool = compare.eq(workspace_len,empty)
+  shape:bool = bool.and(exact,no_workspace)
+  branch shape header(source,output) invalid()
+block header(hs:readbuf,ho:mutbuf)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  maximum_field:u64 = const() {"value":4294967295}
+  schema_at:usize = const() {"value":0}
+  schema:u64 = buffer.load.u64.le(hs,schema_at)
+  schema_ok:bool = compare.eq(schema,one)
+  reserved_a_at:usize = const() {"value":112}
+  reserved_a:u64 = buffer.load.u64.le(hs,reserved_a_at)
+  reserved_b_at:usize = const() {"value":120}
+  reserved_b:u64 = buffer.load.u64.le(hs,reserved_b_at)
+  a_ok:bool = compare.eq(reserved_a,zero)
+  b_ok:bool = compare.eq(reserved_b,zero)
+  prefix_a:bool = bool.and(schema_ok,a_ok)
+  prefix_b:bool = bool.and(prefix_a,b_ok)
+  field_7_at:usize = const() {"value":56}
+  field_7:u64 = buffer.load.u64.le(hs,field_7_at)
+  field_7_ok:bool = compare.le(field_7,maximum_field)
+  header_7:bool = bool.and(prefix_b,field_7_ok)
+  field_8_at:usize = const() {"value":64}
+  field_8:u64 = buffer.load.u64.le(hs,field_8_at)
+  field_8_ok:bool = compare.le(field_8,maximum_field)
+  header_8:bool = bool.and(header_7,field_8_ok)
+  field_9_at:usize = const() {"value":72}
+  field_9:u64 = buffer.load.u64.le(hs,field_9_at)
+  field_9_ok:bool = compare.le(field_9,maximum_field)
+  header_9:bool = bool.and(header_8,field_9_ok)
+  field_10_at:usize = const() {"value":80}
+  field_10:u64 = buffer.load.u64.le(hs,field_10_at)
+  field_10_ok:bool = compare.le(field_10,maximum_field)
+  header_10:bool = bool.and(header_9,field_10_ok)
+  field_11_at:usize = const() {"value":88}
+  field_11:u64 = buffer.load.u64.le(hs,field_11_at)
+  field_11_ok:bool = compare.le(field_11,maximum_field)
+  header_11:bool = bool.and(header_10,field_11_ok)
+  field_12_at:usize = const() {"value":96}
+  field_12:u64 = buffer.load.u64.le(hs,field_12_at)
+  field_12_ok:bool = compare.le(field_12,maximum_field)
+  header_12:bool = bool.and(header_11,field_12_ok)
+  field_13_at:usize = const() {"value":104}
+  field_13:u64 = buffer.load.u64.le(hs,field_13_at)
+  field_13_ok:bool = compare.le(field_13,maximum_field)
+  header_13:bool = bool.and(header_12,field_13_ok)
+  branch header_13 capacity(hs,ho) invalid()
+block capacity(cs:readbuf,co:mutbuf)
+  capacity_size:usize = buffer.len(co)
+  reply_size:usize = const() {"value":160}
+  enough:bool = compare.ge(capacity_size,reply_size)
+  branch enough evaluate(cs,co) short()
+block evaluate(es:readbuf,eo:mutbuf)
+  result:u32 = call(es,eo) {"function":"calculate"}
+  ret(result)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn calculate(source:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf)
+  sequence_at:usize = const() {"value":8}
+  sequence:u64 = buffer.load.u64.le(source,sequence_at)
+  from_at:usize = const() {"value":16}
+  valid_from:u64 = buffer.load.u64.le(source,from_at)
+  until_at:usize = const() {"value":24}
+  valid_until:u64 = buffer.load.u64.le(source,until_at)
+  before:bool = compare.lt(sequence,valid_from)
+  after:bool = compare.gt(sequence,valid_until)
+  expired:bool = bool.or(before,after)
+  branch expired expiry(source,output) signed_error(source,output)
+block expiry(xs:readbuf,xo:mutbuf)
+  expiry_zero:u64 = const() {"value":0}
+  expiry_ppm:u64 = const() {"value":1000000}
+  expiry_true:u64 = const() {"value":1}
+  expiry_written:u32 = call(xs,xo,expiry_zero,expiry_zero,expiry_ppm,expiry_true) {"function":"reply"}
+  ret(expiry_written)
+block signed_error(ss:readbuf,so:mutbuf)
+  error_at:usize = const() {"value":32}
+  error_bits:u64 = buffer.load.u64.le(ss,error_at)
+  sign_bit:u64 = const() {"value":9223372036854775808}
+  nonnegative:bool = compare.lt(error_bits,sign_bit)
+  branch nonnegative multiply_bound(ss,so,error_bits) arithmetic_error(ss,so)
+block multiply_bound(ms:readbuf,mo:mutbuf,error:u64)
+  multiplication_limit:u64 = const() {"value":18446744073709}
+  fits:bool = compare.le(error,multiplication_limit)
+  branch fits product(ms,mo,error) saturated(ms,mo)
+block product(ps:readbuf,po:mutbuf,positive_error:u64)
+  million:u64 = const() {"value":1000000}
+  scaled:u64 = int.mul.checked(positive_error,million)
+  jump confidence_denominator(ps,po,scaled)
+block saturated(sats:readbuf,sato:mutbuf)
+  maximum:u64 = const() {"value":18446744073709551615}
+  jump confidence_denominator(sats,sato,maximum)
+block confidence_denominator(ds:readbuf,do:mutbuf,dscaled:u64)
+  confidence_at:usize = const() {"value":40}
+  confidence_denominator:u64 = buffer.load.u64.le(ds,confidence_at)
+  denominator_zero:u64 = const() {"value":0}
+  confidence_nonzero:bool = compare.gt(confidence_denominator,denominator_zero)
+  branch confidence_nonzero confidence(ds,do,dscaled,confidence_denominator) division_panic(ds,do)
+block confidence(cs:readbuf,co:mutbuf,cscaled:u64,cdenominator:u64)
+  quotient:u64 = int.div.checked(cscaled,cdenominator)
+  confidence_ppm:u64 = const() {"value":1000000}
+  confidence_zero:u64 = const() {"value":0}
+  difference:u64 = int.sub.wrap(confidence_ppm,quotient)
+  sub_fits:bool = compare.le(quotient,confidence_ppm)
+  confidence_value:u64 = select(sub_fits,difference,confidence_zero)
+  domain_at:usize = const() {"value":48}
+  domain_denominator:u64 = buffer.load.u64.le(cs,domain_at)
+  domain_nonzero:bool = compare.gt(domain_denominator,confidence_zero)
+  branch domain_nonzero domain(cs,co,cscaled,confidence_value,domain_denominator) division_panic(cs,co)
+block domain(os:readbuf,oo:mutbuf,oscaled:u64,oconfidence:u64,odenominator:u64)
+  domain_quotient:u64 = int.div.checked(oscaled,odenominator)
+  domain_ppm:u64 = const() {"value":1000000}
+  domain_fits:bool = compare.le(domain_quotient,domain_ppm)
+  ood:u64 = select(domain_fits,domain_quotient,domain_ppm)
+  jump thresholds(os,oo,oconfidence,ood)
+block thresholds(ts:readbuf,to:mutbuf,tconfidence:u64,threshold_ood:u64)
+  minimum_confidence_at:usize = const() {"value":56}
+  minimum_confidence:u64 = buffer.load.u64.le(ts,minimum_confidence_at)
+  maximum_ood_at:usize = const() {"value":64}
+  maximum_ood:u64 = buffer.load.u64.le(ts,maximum_ood_at)
+  minimum_active_at:usize = const() {"value":72}
+  minimum_active:u64 = buffer.load.u64.le(ts,minimum_active_at)
+  maximum_active_at:usize = const() {"value":80}
+  maximum_active:u64 = buffer.load.u64.le(ts,maximum_active_at)
+  maximum_projections_at:usize = const() {"value":88}
+  maximum_projections:u64 = buffer.load.u64.le(ts,maximum_projections_at)
+  active_fraction_at:usize = const() {"value":96}
+  active_fraction:u64 = buffer.load.u64.le(ts,active_fraction_at)
+  projection_count_at:usize = const() {"value":104}
+  projection_count:u64 = buffer.load.u64.le(ts,projection_count_at)
+  low_confidence:bool = compare.lt(tconfidence,minimum_confidence)
+  high_ood:bool = compare.gt(threshold_ood,maximum_ood)
+  low_active:bool = compare.lt(active_fraction,minimum_active)
+  high_active:bool = compare.gt(active_fraction,maximum_active)
+  high_projection:bool = compare.gt(projection_count,maximum_projections)
+  calibration_bad:bool = bool.or(low_confidence,high_ood)
+  activation_bad:bool = bool.or(low_active,high_active)
+  first_bad:bool = bool.or(calibration_bad,activation_bad)
+  abstain:bool = bool.or(first_bad,high_projection)
+  result_zero:u64 = const() {"value":0}
+  result_one:u64 = const() {"value":1}
+  abstain_value:u64 = select(abstain,result_one,result_zero)
+  success_written:u32 = call(ts,to,result_zero,tconfidence,threshold_ood,abstain_value) {"function":"reply"}
+  ret(success_written)
+block arithmetic_error(aes:readbuf,aeo:mutbuf)
+  arithmetic_status:u64 = const() {"value":1}
+  arithmetic_zero:u64 = const() {"value":0}
+  arithmetic_written:u32 = call(aes,aeo,arithmetic_status,arithmetic_zero,arithmetic_zero,arithmetic_zero) {"function":"reply"}
+  ret(arithmetic_written)
+block division_panic(dps:readbuf,dpo:mutbuf)
+  division_status:u64 = const() {"value":2}
+  division_zero:u64 = const() {"value":0}
+  division_written:u32 = call(dps,dpo,division_status,division_zero,division_zero,division_zero) {"function":"reply"}
+  ret(division_written)
+end
+fn reply(source:readbuf,output:mutbuf,status:u64,confidence:u64,ood:u64,abstain:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,status:u64,confidence:u64,ood:u64,abstain:u64)
+  schema:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  field_0:usize = const() {"value":0}
+  _ = buffer.store.u64.le(output,field_0,schema)
+  field_1:usize = const() {"value":8}
+  _ = buffer.store.u64.le(output,field_1,status)
+  field_2:usize = const() {"value":16}
+  _ = buffer.store.u64.le(output,field_2,confidence)
+  field_3:usize = const() {"value":24}
+  _ = buffer.store.u64.le(output,field_3,ood)
+  field_4:usize = const() {"value":32}
+  _ = buffer.store.u64.le(output,field_4,abstain)
+  source_1:usize = const() {"value":8}
+  echo_1:u64 = buffer.load.u64.le(source,source_1)
+  output_1:usize = const() {"value":40}
+  _ = buffer.store.u64.le(output,output_1,echo_1)
+  source_2:usize = const() {"value":16}
+  echo_2:u64 = buffer.load.u64.le(source,source_2)
+  output_2:usize = const() {"value":48}
+  _ = buffer.store.u64.le(output,output_2,echo_2)
+  source_3:usize = const() {"value":24}
+  echo_3:u64 = buffer.load.u64.le(source,source_3)
+  output_3:usize = const() {"value":56}
+  _ = buffer.store.u64.le(output,output_3,echo_3)
+  source_4:usize = const() {"value":32}
+  echo_4:u64 = buffer.load.u64.le(source,source_4)
+  output_4:usize = const() {"value":64}
+  _ = buffer.store.u64.le(output,output_4,echo_4)
+  source_5:usize = const() {"value":40}
+  echo_5:u64 = buffer.load.u64.le(source,source_5)
+  output_5:usize = const() {"value":72}
+  _ = buffer.store.u64.le(output,output_5,echo_5)
+  source_6:usize = const() {"value":48}
+  echo_6:u64 = buffer.load.u64.le(source,source_6)
+  output_6:usize = const() {"value":80}
+  _ = buffer.store.u64.le(output,output_6,echo_6)
+  source_7:usize = const() {"value":56}
+  echo_7:u64 = buffer.load.u64.le(source,source_7)
+  output_7:usize = const() {"value":88}
+  _ = buffer.store.u64.le(output,output_7,echo_7)
+  source_8:usize = const() {"value":64}
+  echo_8:u64 = buffer.load.u64.le(source,source_8)
+  output_8:usize = const() {"value":96}
+  _ = buffer.store.u64.le(output,output_8,echo_8)
+  source_9:usize = const() {"value":72}
+  echo_9:u64 = buffer.load.u64.le(source,source_9)
+  output_9:usize = const() {"value":104}
+  _ = buffer.store.u64.le(output,output_9,echo_9)
+  source_10:usize = const() {"value":80}
+  echo_10:u64 = buffer.load.u64.le(source,source_10)
+  output_10:usize = const() {"value":112}
+  _ = buffer.store.u64.le(output,output_10,echo_10)
+  source_11:usize = const() {"value":88}
+  echo_11:u64 = buffer.load.u64.le(source,source_11)
+  output_11:usize = const() {"value":120}
+  _ = buffer.store.u64.le(output,output_11,echo_11)
+  source_12:usize = const() {"value":96}
+  echo_12:u64 = buffer.load.u64.le(source,source_12)
+  output_12:usize = const() {"value":128}
+  _ = buffer.store.u64.le(output,output_12,echo_12)
+  source_13:usize = const() {"value":104}
+  echo_13:u64 = buffer.load.u64.le(source,source_13)
+  output_13:usize = const() {"value":136}
+  _ = buffer.store.u64.le(output,output_13,echo_13)
+  tail_18:usize = const() {"value":144}
+  _ = buffer.store.u64.le(output,tail_18,zero)
+  tail_19:usize = const() {"value":152}
+  _ = buffer.store.u64.le(output,tail_19,zero)
+  written:u32 = const() {"value":160}
+  ret(written)
+end

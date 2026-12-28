@@ -1,0 +1,10 @@
+pub enum NativeOwnerAuthority {
+    #[default]
+    Unverified,
+    /// The exact owner was ready at the last health check, not an atomic grant
+    /// against revocation after that check.
+    ObservedReady,
+    Lost {
+        reason: String,
+    },
+}

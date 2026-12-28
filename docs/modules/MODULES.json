@@ -59,7 +59,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-types"
+        "codex-rs/hepta-types",
+        "hia/numeric_rescale.hepta",
+        "codex-rs/utils/hia-native/src/numeric_rescale.rs",
+        "hia/types_fixed.hepta",
+        "codex-rs/utils/hia-native/src/fixed.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "PLATFORM-0-TYPE-BOUNDARY",
@@ -399,7 +403,9 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-agentd"
+        "codex-rs/hepta-agentd",
+        "hia/cognitive_context_delivery.hepta",
+        "codex-rs/utils/hia-native/src/context_delivery.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "P0.8B-READINESS",
@@ -433,6 +439,158 @@
         },
         {
           "path": "codex-rs/hepta-codex-adapter",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/agent-graph-store",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/app-server-client",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/app-server-protocol",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/core-api",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/exec",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/ext/agent",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/ext/git-attribution",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/ext/items",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/ext/queue",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/history",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/rollout",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/thread-store",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/app-server-protocol-noop-macros",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/app-server/tests/common",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/async-utils",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/codex-backend-openapi-models",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/collaboration-mode-templates",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/core/tests/common",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/diagnostics",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/exec-server/tests/support",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/file-watcher",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/http-client",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/install-context",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/mcp-server/tests/common",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/otel",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/process-hardening",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/terminal-detection",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/uds",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/utils/cache",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/utils/path-uri",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/utils/pty",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/utils/redacted-string",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/utils/rustls-provider",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/utils/sandbox-summary",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/utils/string",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/utils/template",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/utils/yaml",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/websocket-client",
           "mode": "exclusive"
         }
       ],
@@ -760,7 +918,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-ndu"
+        "codex-rs/hepta-ndu",
+        "hia/ndu_pareto.hepta",
+        "codex-rs/utils/hia-native/src/ndu_pareto.rs",
+        "hia/types_fixed.hepta",
+        "codex-rs/utils/hia-native/src/fixed.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "NDU-0-PREFERENCE-UTILITY-CONTRACTS",
@@ -812,7 +974,9 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-neuron"
+        "codex-rs/hepta-neuron",
+        "hia/neuron_sparse.hepta",
+        "codex-rs/utils/hia-native/src/neuron_sparse.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "BIO-0-NEURON-INTUITION-CONTRACTS",
@@ -1012,7 +1176,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-context-compiler"
+        "codex-rs/hepta-context-compiler",
+        "hia/context_selection.hepta",
+        "codex-rs/utils/hia-native/src/context_selection.rs",
+        "hia/context_v1_selection.hepta",
+        "codex-rs/utils/hia-native/src/context_v1_selection.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "CTX-1-CONTEXT-COMPILER",
@@ -1160,7 +1328,9 @@
       "production_implementation": true,
       "sourceEvidenceRoots": [
         "codex-rs/hepta-cognitive-store",
-        "codex-rs/hepta-memory"
+        "codex-rs/hepta-memory",
+        "hia/cognitive_retrieval_rank.hepta",
+        "codex-rs/utils/hia-native/src/retrieval_rank.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-1-STORE",
@@ -1250,7 +1420,9 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-memory-retrieval"
+        "codex-rs/hepta-memory-retrieval",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-2-RETRIEVAL",
@@ -1873,6 +2045,26 @@
       "rootBindings": [
         {
           "path": "apps/hepta-native",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/ansi-escape",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/cloud-tasks-mock-client",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/utils/elapsed",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/utils/fuzzy-match",
+          "mode": "exclusive"
+        },
+        {
+          "path": "codex-rs/utils/sleep-inhibitor",
           "mode": "exclusive"
         }
       ],

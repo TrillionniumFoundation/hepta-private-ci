@@ -6,6 +6,7 @@
 //! measurements and supply a correctly generated random draw; nonzero digests
 //! alone establish neither fact. It grants no dispatch or effect authority.
 
+#[cfg(not(feature = "hia-native"))]
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
@@ -18,6 +19,26 @@ use codex_hepta_types::StableId;
 
 #[path = "calibrated_binding.rs"]
 mod binding;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_selection.rs"]
+mod selection;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_assignment.rs"]
+mod assignment;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_distribution.rs"]
+mod distribution;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_request_admission.rs"]
+mod request_admission;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_routing.rs"]
+mod routing_native;
 
 pub use binding::canonical_calibrated_request_digest_v1;
 pub(crate) use binding::canonical_request_digest_with_risk;
@@ -203,29 +224,43 @@ pub(crate) fn decide_calibrated_with_routing(
 ) -> Result<CalibratedIntuitionReceiptV1, CalibratedError> {
     validate_request(&request)?;
 
-    let mut legal_count = 0usize;
-    let mut ood_count = 0usize;
-    let mut low_confidence_count = 0usize;
-    let mut eligible: Vec<&CalibratedActionCandidateV1> = Vec::new();
+    #[cfg(feature = "hia-native")]
+    let routing_result = routing_native::classify(&request, routing);
+    #[cfg(feature = "hia-native")]
+    let eligible = routing_result.eligible;
+    #[cfg(not(feature = "hia-native"))]
+    let (legal_count, ood_count, low_confidence_count, eligible) = {
+        let mut legal_count = 0usize;
+        let mut ood_count = 0usize;
+        let mut low_confidence_count = 0usize;
+        let mut eligible: Vec<&CalibratedActionCandidateV1> = Vec::new();
 
-    for candidate in &request.candidates {
-        if !candidate.legal || candidate.hard_veto {
-            continue;
+        for candidate in &request.candidates {
+            if !candidate.legal || candidate.hard_veto {
+                continue;
+            }
+            legal_count += 1;
+            if candidate.ood_score > request.ood.maximum_in_domain_score {
+                ood_count += 1;
+                continue;
+            }
+            if candidate.calibrated_confidence < request.minimum_confidence {
+                low_confidence_count += 1;
+                continue;
+            }
+            eligible.push(candidate);
         }
-        legal_count += 1;
-        if candidate.ood_score > request.ood.maximum_in_domain_score {
-            ood_count += 1;
-            continue;
-        }
-        if candidate.calibrated_confidence < request.minimum_confidence {
-            low_confidence_count += 1;
-            continue;
-        }
-        eligible.push(candidate);
-    }
+        (legal_count, ood_count, low_confidence_count, eligible)
+    };
 
     validate_assignment(&request, &eligible)?;
 
+    #[cfg(feature = "hia-native")]
+    let disposition = match routing_result.disposition {
+        Some(disposition) => disposition,
+        None => select(&request, &eligible)?,
+    };
+    #[cfg(not(feature = "hia-native"))]
     let disposition =
         if request.risk_class == RiskClass::High || routing == KernelRiskRouting::ProfileSlowPath {
             CalibratedDispositionV1::SlowPath(SlowPathReasonV1::HighRisk)
@@ -265,6 +300,12 @@ pub(crate) fn decide_calibrated_with_routing(
     })
 }
 
+#[cfg(feature = "hia-native")]
+fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), CalibratedError> {
+    request_admission::validate_request(request)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), CalibratedError> {
     validate_candidate_count(request.candidates.len())?;
     for (name, digest) in [
@@ -362,6 +403,15 @@ fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), Calibra
     Ok(())
 }
 
+#[cfg(feature = "hia-native")]
+fn validate_assignment(
+    request: &CalibratedDecisionRequestV1,
+    eligible: &[&CalibratedActionCandidateV1],
+) -> Result<(), CalibratedError> {
+    assignment::validate_assignment(request, eligible)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn validate_assignment(
     request: &CalibratedDecisionRequestV1,
     eligible: &[&CalibratedActionCandidateV1],
@@ -404,6 +454,15 @@ fn validate_assignment(
     Ok(())
 }
 
+#[cfg(feature = "hia-native")]
+fn select(
+    request: &CalibratedDecisionRequestV1,
+    eligible: &[&CalibratedActionCandidateV1],
+) -> Result<CalibratedDispositionV1, CalibratedError> {
+    selection::select(request, eligible)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn select(
     request: &CalibratedDecisionRequestV1,
     eligible: &[&CalibratedActionCandidateV1],
@@ -446,6 +505,22 @@ fn select(
     }
 }
 
+#[cfg(feature = "hia-native")]
+fn output_distribution(
+    request: &CalibratedDecisionRequestV1,
+    disposition: &CalibratedDispositionV1,
+) -> Result<
+    (
+        Vec<CalibratedCandidatePropensityV1>,
+        ProbabilityQ32,
+        ProbabilityQ32,
+    ),
+    CalibratedError,
+> {
+    distribution::output_distribution(request, disposition)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn output_distribution(
     request: &CalibratedDecisionRequestV1,
     disposition: &CalibratedDispositionV1,

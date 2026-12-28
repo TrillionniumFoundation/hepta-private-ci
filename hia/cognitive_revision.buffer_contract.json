@@ -1,0 +1,262 @@
+{
+  "schema": "codex.hia.cognitive-revision-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_cognitive_revision",
+  "source_bytes": 21923,
+  "source_sha256": "e7cb47f92538976d106591f639bf7602445630b4a282688124e7d0b38a1870ac",
+  "scope": [
+    "complete validate_revision_draft at its existing public call positions",
+    "complete pure scope/CAS/lifecycle/next-revision decision after current row decode and authorization in revise_memory_revision_tx"
+  ],
+  "outside_scope": [
+    "SQLite queries, parameter binding, schema and migration admission",
+    "caller authorization and same-transaction lease admission",
+    "citation validation, stable memory identities and content digests",
+    "revision INSERT, compare-and-swap UPDATE, affected-row checks, projection and commit",
+    "commit uncertainty, durable receipts, crash recovery and restore policy",
+    "whole cognitive store or P2 persistence migration"
+  ],
+  "input": {
+    "bytes": 512,
+    "word_encoding": "little-endian u64; signed i64 observations use their exact two's-complement bits",
+    "words": [
+      {
+        "offset": 0,
+        "name": "protocol",
+        "value": 1
+      },
+      {
+        "offset": 8,
+        "name": "operation",
+        "values": {
+          "0": "draft admission",
+          "1": "revision transition"
+        }
+      },
+      {
+        "offset": 16,
+        "name": "original content UTF-8 byte length",
+        "operation": 0
+      },
+      {
+        "offset": 24,
+        "name": "valid_from i64 bits",
+        "operation": 0
+      },
+      {
+        "offset": 32,
+        "name": "valid_to present",
+        "values": [
+          0,
+          1
+        ],
+        "operation": 0
+      },
+      {
+        "offset": 40,
+        "name": "valid_to i64 bits; zero when absent",
+        "operation": 0
+      },
+      {
+        "offset": 48,
+        "name": "draft lifecycle",
+        "values": {
+          "0": "Active",
+          "1": "Tombstoned"
+        }
+      },
+      {
+        "offset": 56,
+        "name": "original tombstone reason UTF-8 byte length; zero for Active",
+        "operation": 0
+      },
+      {
+        "offset": 64,
+        "name": "current revision i64 bits",
+        "operation": 1
+      },
+      {
+        "offset": 72,
+        "name": "expected revision original u64",
+        "operation": 1
+      },
+      {
+        "offset": 80,
+        "name": "decoded current scope kind",
+        "values": {
+          "0": "AgentPrivate",
+          "1": "WorkspacePrivate"
+        },
+        "operation": 1
+      },
+      {
+        "offset": 88,
+        "name": "draft scope kind",
+        "values": {
+          "0": "AgentPrivate",
+          "1": "WorkspacePrivate"
+        },
+        "operation": 1
+      },
+      {
+        "offset": 96,
+        "name": "original current lifecycle UTF-8 byte length",
+        "operation": 1
+      },
+      {
+        "offset": 104,
+        "name": "original draft workspace digest UTF-8 byte length; zero for AgentPrivate",
+        "operation": 1
+      }
+    ],
+    "regions": [
+      {
+        "offset": 112,
+        "bytes": 64,
+        "name": "complete decoded current workspace digest, or zero for AgentPrivate"
+      },
+      {
+        "offset": 176,
+        "bytes": 64,
+        "name": "first min(draft digest original length,64) bytes, zero padded; zero for AgentPrivate"
+      },
+      {
+        "offset": 240,
+        "bytes": 10,
+        "name": "first min(current lifecycle original length,10) bytes, zero padded"
+      },
+      {
+        "offset": 250,
+        "bytes": 6,
+        "name": "reserved zero"
+      },
+      {
+        "offset": 256,
+        "bytes": 256,
+        "name": "first min(tombstone reason original length,256) bytes, zero padded"
+      }
+    ],
+    "canonical_framing": [
+      "operation 0 requires bytes 64..256 zero; operation 1 requires words 16..48 and 56..64 plus bytes 250..512 zero",
+      "absent valid_to requires word40 zero",
+      "Active in operation0 requires reason length and all reason bytes zero",
+      "scope kind zero requires its digest bytes zero and draft length zero",
+      "prefix padding after a short original length is zero",
+      "Rust String/str supplies UTF-8; a truncated prefix of an overlong value need not end on a character boundary"
+    ]
+  },
+  "bounded_encoding_proof": {
+    "content": "Original draft admission observes only is_empty and byte len; transmitting the full original usize as u64 preserves every representable input without copying or limiting content.",
+    "reason": "Original admission rejects every reason longer than256 bytes with the same Invalid reason after content/time checks. HIA receives the original length and at most256 bytes; all potentially accepted reasons are complete. No Rust trim or whitespace decision is performed.",
+    "current_scope": "decode_scope uses CognitiveScope::parse and Sha256Digest::parse before authorization and this operation; a decoded workspace digest therefore has exactly64 lowercase hexadecimal bytes. SQL/decode errors remain before HIA.",
+    "draft_scope": "Sha256Digest derives Deserialize, so a draft digest can have arbitrary length despite parse's64-byte restriction. Current decoded digest is exactly64 bytes; equality is determined by draft original length and its first64 bytes. No arbitrary draft length becomes a new NativeBoundary.",
+    "current_lifecycle": "Original transition tests equality only with the10-byte string tombstoned. Original full length plus first10 bytes decides that equality for every String, including arbitrary long or noncanonical row strings.",
+    "upper_bound": "112 scalar bytes + 64 current digest + 64 draft digest prefix + 10 lifecycle prefix + 6 reserved + 256 reason prefix = 512 bytes; workspace is empty."
+  },
+  "workspace": {
+    "bytes": 0,
+    "mutation": "unchanged"
+  },
+  "output": {
+    "bytes": 64,
+    "words": [
+      "protocol=1",
+      "operation echo",
+      "status",
+      "next revision as nonnegative i64 on operation 1 success, otherwise 0",
+      "current revision bits echo",
+      "expected revision echo",
+      "original content length echo",
+      "original reason length echo"
+    ],
+    "statuses": {
+      "0": "admitted; operation1 returns next revision only, not a committed write",
+      "1": "Invalid: memory content must contain 1..=65536 bytes",
+      "2": "Invalid: memory valid_to must be after valid_from",
+      "3": "Invalid: tombstone reason must contain 1..=256 bytes",
+      "4": "AccessDenied: memory scope cannot change across revisions",
+      "5": "Invalid: revision exceeds i64",
+      "6": "Conflict: expected memory revision {expected}, found {current}",
+      "7": "Conflict: a tombstoned memory cannot be resurrected by correction",
+      "8": "Corrupt: memory revision overflow"
+    },
+    "operation_statuses": {
+      "0": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "1": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  "priority": {
+    "framing": [
+      "exact source/workspace extent and canonical fields",
+      "output capacity",
+      "selected operation"
+    ],
+    "draft": [
+      "content empty or byte length>65536",
+      "valid_to present and signed valid_to<=valid_from",
+      "Tombstoned reason trim-empty or original byte length>256"
+    ],
+    "transition": [
+      "current scope differs from draft scope",
+      "expected u64 outside i64 range",
+      "current revision differs from expected",
+      "current lifecycle exactly tombstoned and draft Active",
+      "checked signed next-revision overflow"
+    ]
+  },
+  "mutation": "Source and workspace remain unchanged. A complete domain decision writes exactly the first 64 output bytes. Invalid framing or insufficient output writes nothing.",
+  "return_values": {
+    "64": "complete domain decision",
+    "4294967294": "valid frame but output capacity below64",
+    "4294967295": "invalid frame or nonempty workspace"
+  },
+  "integration": "Rust encodes original observations, preserves all existing I/O and authority ordering, checks reply framing/binding, maps exact original domain errors and rejects ABI inconsistency as NativeBoundary. No Rust decision fallback.",
+  "source_authorities": {
+    "revision": "de690add2c00700ce33deb34c41469599966f5c8",
+    "archive": "hia/tests/fixtures/cognitive_revision_original.tar.gz",
+    "archive_sha256": "ffa7b5e37cf0c985b6dab28e1e45973693a0bf31e4211a285cc9d1dda59fc8c8",
+    "manifest": "hia/tests/fixtures/cognitive_revision_original.manifest.json",
+    "files": [
+      {
+        "path": "codex-rs/hepta-contracts/src/receipt.rs",
+        "git_blob": "bc8bb81d4e29d54877fb406899aa9269a924c444",
+        "mode": "100644",
+        "bytes": 4973,
+        "sha256": "06d7bef52524048e0f9e2577dcc4a0d80b5043bcc780dacadca792e7d5f561eb"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_memory_store.rs",
+        "git_blob": "3232f892002d51b80a2dd18b080129bc68ad7e0d",
+        "mode": "100644",
+        "bytes": 19781,
+        "sha256": "044655a505465211c9ecad9cb0231a061097b0126523396583d98eee86a7b99d"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_model.rs",
+        "git_blob": "38f87484a8e07da934ceb429ff73f9104d9241a0",
+        "mode": "100644",
+        "bytes": 13354,
+        "sha256": "d1f920c54c515d8537325da447c309596ed9e58355654e18ce462e0957a99114"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+        "git_blob": "c37247fd02ca80a048bc735d1e92709f26b5c836",
+        "mode": "100644",
+        "bytes": 72763,
+        "sha256": "0634ee931e0fa6d61d5ff55be9cd3dc5ba22b3f419583df4a8a9cc68d77651a1"
+      }
+    ]
+  }
+}

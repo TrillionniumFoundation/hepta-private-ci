@@ -1,0 +1,59 @@
+{
+  "schema": "codex.hia.memory-outcome-original.v1",
+  "revision": "4333c769158e26eda1ceb34878e1c6b45758e59d",
+  "tree": "0ad3af6803814ab93581ad316c7ae0a0c62a2e5f",
+  "files": [
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "fixture": "hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
+      "git_blob": "d03eba4c798aca46e143877ec2888d616b86f0d7",
+      "sha256": "259da5a1511f832352a911c6e89e986574b7ab9afcc0921dc257c411ea47f75e",
+      "bytes": 207567
+    }
+  ],
+  "fragments": {
+    "state_enum": {
+      "sha256": "dfd422337398cf52bb7db7afaab9fbf5ae9cd69989620ddf531b9187eafe2ef5",
+      "bytes": 106,
+      "start_line": 230,
+      "end_line": 236
+    },
+    "state_impl": {
+      "sha256": "ab19c285734915efb4e43fbb4bb2c2068dfe8164855baf70873eeea5890f5a9a",
+      "bytes": 324,
+      "start_line": 238,
+      "end_line": 248
+    },
+    "transition": {
+      "sha256": "aeefb05da6814a642790293113ae0d57ec2fed1bf054b6d642afdd7343ce5d55",
+      "bytes": 2854,
+      "start_line": 4219,
+      "end_line": 4286
+    },
+    "corrupt": {
+      "sha256": "71b0ce04c1356dcb1e5b1c9685d3afc86094082588ba3f713e4ca612f79a4f3c",
+      "bytes": 118,
+      "start_line": 5420,
+      "end_line": 5422
+    },
+    "verify_event_chain": {
+      "sha256": "5571264e81225a363afffd376f5b43162bb75f207aaf36167510806e412114ce",
+      "bytes": 4422,
+      "start_line": 4093,
+      "end_line": 4203
+    },
+    "unresolved": {
+      "sha256": "1948d79355295befb71db0eb22b2f30d5d530a09a20b4fc159cb2d555cb59b9e",
+      "bytes": 1666,
+      "start_line": 4310,
+      "end_line": 4355
+    },
+    "current_outcome": {
+      "sha256": "af5a0d885d20e473038e6cefd7c3e1fe5b811f5ff544f09c2eb1438ce2941aa0",
+      "bytes": 1200,
+      "start_line": 4779,
+      "end_line": 4811
+    }
+  },
+  "scope": "Exact one-event advance_outcome_state and the three unchanged replay callers. Raw ABI uses the complete original pure function and real maps/sets. Typed tests additionally compile the original current_outcome, verify_event_chain and ensure_no_unresolved_outcomes_except with unchanged existing SQL decoding/hash helpers, preserving per-event error order. SQL transactions, writes, CAS and effects remain with their existing owner."
+}

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Regression checks for event-bound source scope and executable CI test gates."""
 
+import contextlib
 import copy
 import importlib.util
+import io
 import json
 import os
 import subprocess
@@ -27,6 +29,7 @@ def load_module(name: str, filename: str):
 LANE_B = load_module("ci_source_lane_b", "hepta-lane-b-truth.py")
 LANE_E = load_module("ci_source_lane_e", "hepta-lane-e-closure.py")
 IMAPS = load_module("ci_implementation_maps", "hepta-implementation-maps.py")
+DOCS = load_module("ci_source_docs", "hepta-docs.py")
 
 
 class GitSourceIdentityTests(unittest.TestCase):
@@ -205,6 +208,55 @@ class GitSourceIdentityTests(unittest.TestCase):
         self.event["pull_request"]["base"]["sha"] = self.base
         (self.root / "owned/provider.py").write_text("uncommitted", encoding="utf-8")
         self.assertNotEqual(self.lane_a().returncode, 0)
+
+    def test_checkout_diagnostics_preserve_the_original_refusal(self) -> None:
+        event = copy.deepcopy(self.event)
+        event["repository"] = {"id": DOCS.REPO_ID, "full_name": DOCS.REPO}
+        event["number"] = 7
+        self.event_path.write_text(json.dumps(event), encoding="utf-8")
+        self.git("checkout", "--detach", self.base)
+        before = (self.git("rev-parse", "HEAD"), self.git("status", "--porcelain"))
+        parents = [
+            line[7:]
+            for line in self.git("cat-file", "commit", "HEAD")
+            .split("\n\n", 1)[0]
+            .splitlines()
+            if line.startswith("parent ")
+        ]
+        diagnostics = io.StringIO()
+        with (
+            mock.patch.object(DOCS, "ROOT", self.root),
+            mock.patch.dict(
+                os.environ, {"GITHUB_EVENT_PATH": str(self.event_path)}, clear=True
+            ),
+            contextlib.redirect_stderr(diagnostics),
+            self.assertRaises(SystemExit) as refusal,
+        ):
+            DOCS.pull_request_changed_paths()
+        self.assertEqual(
+            str(refusal.exception),
+            "FAIL_HEPTA_DEVELOPMENT_DOCS_V8: "
+            "checkout is neither source head nor exact synthetic merge",
+        )
+        observed = json.loads(
+            diagnostics.getvalue().removeprefix("HEPTA_CHECKOUT_IDENTITY_V1: ")
+        )
+        self.assertEqual(
+            observed,
+            {
+                "eventBase": self.base,
+                "eventSource": self.head,
+                "eventMerge": None,
+                "head": self.base,
+                "revListResult": self.git("rev-list", "--parents", "-n", "1", "HEAD"),
+                "rawOrderedParents": parents,
+                "shallow": False,
+                "diagnosticErrors": {},
+            },
+        )
+        self.assertEqual(
+            (self.git("rev-parse", "HEAD"), self.git("status", "--porcelain")), before
+        )
 
     def test_lane_b_scopes_current_delta_despite_historical_merges(self) -> None:
         self.assertTrue(self.git("rev-list", "--merges", f"{self.source_base}..HEAD"))

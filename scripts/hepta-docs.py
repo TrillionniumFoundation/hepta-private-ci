@@ -624,6 +624,77 @@ def validate_path_leases(
     }
 
 
+def checkout_identity_diagnostics(context, actual, parent_line):
+    """Report only checkout identities without changing the original rejection."""
+    try:
+        oid = r"[0-9a-f]{40}"
+        details = {
+            "eventBase": context["base"],
+            "eventSource": context["source"],
+            "eventMerge": context.get("eventMerge"),
+            "head": actual if re.fullmatch(oid, actual) else None,
+            "revListResult": (
+                parent_line
+                if re.fullmatch(oid + r"(?: " + oid + r")*", parent_line)
+                else None
+            ),
+            "rawOrderedParents": None,
+            "shallow": None,
+            "diagnosticErrors": {},
+        }
+        if not isinstance(details["eventMerge"], str) or not re.fullmatch(
+            oid, details["eventMerge"]
+        ):
+            details["eventMerge"] = None
+        environment = dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_OPTIONAL_LOCKS="0")
+        commands = (
+            ("rawCommit", ("cat-file", "commit", actual)),
+            ("shallow", ("rev-parse", "--is-shallow-repository")),
+        )
+        for label, arguments in commands:
+            try:
+                process = subprocess.run(
+                    ["git", "-C", str(ROOT), *arguments],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL,
+                    env=environment,
+                    timeout=5,
+                )
+                if process.returncode:
+                    details["diagnosticErrors"][label] = {
+                        "returncode": process.returncode
+                    }
+                elif label == "rawCommit":
+                    header = process.stdout.partition(b"\n\n")[0].splitlines()
+                    parents = [
+                        line[7:].decode("ascii")
+                        for line in header
+                        if line.startswith(b"parent ")
+                    ]
+                    if not all(re.fullmatch(oid, parent) for parent in parents):
+                        raise ValueError("invalid parent identity")
+                    details["rawOrderedParents"] = parents
+                elif process.stdout.strip() in (b"true", b"false"):
+                    details["shallow"] = process.stdout.strip() == b"true"
+                else:
+                    details["diagnosticErrors"][label] = {"invalid_output": True}
+            except (
+                OSError,
+                subprocess.TimeoutExpired,
+                UnicodeError,
+                ValueError,
+            ) as exc:
+                details["diagnosticErrors"][label] = {"error": type(exc).__name__}
+        print(
+            "HEPTA_CHECKOUT_IDENTITY_V1: "
+            + json.dumps(details, sort_keys=True, separators=(",", ":")),
+            file=sys.stderr,
+        )
+    except Exception:
+        # Optional diagnostics must not replace the original failure or exit code.
+        return
+
+
 def pull_request_changed_paths():
     context = event_context()
     base = context["base"]
@@ -649,7 +720,10 @@ def pull_request_changed_paths():
     git("cat-file", "-e", source + "^{commit}")
     actual = git("rev-parse", "HEAD")
     if actual != source:
-        parents = git("rev-list", "--parents", "-n", "1", "HEAD").split()[1:]
+        parent_line = git("rev-list", "--parents", "-n", "1", "HEAD")
+        parents = parent_line.split()[1:]
+        if not (len(parents) == 2 and parents == [base, source]):
+            checkout_identity_diagnostics(context, actual, parent_line)
         need(
             len(parents) == 2 and parents == [base, source],
             "checkout is neither source head nor exact synthetic merge",

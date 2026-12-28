@@ -24,6 +24,18 @@ mod effect;
 mod endpoint;
 #[path = "support/native_capture_driver_host.rs"]
 mod host;
+#[path = "support/native_objective_product_evaluation.rs"]
+mod objective_evaluation;
+#[path = "support/native_objective_product_inputs.rs"]
+mod objective_inputs;
+#[path = "support/native_objective_product_memory.rs"]
+mod objective_memory;
+#[path = "support/native_objective_product_owner.rs"]
+mod objective_owner;
+#[path = "support/native_objective_product_policy.rs"]
+mod objective_policy;
+#[path = "support/native_objective_product_source.rs"]
+mod objective_source;
 #[path = "support/native_capture_observer.rs"]
 mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]

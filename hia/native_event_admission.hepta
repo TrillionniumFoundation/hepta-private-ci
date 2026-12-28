@@ -1,0 +1,369 @@
+hia-asm.v1 hepta.hia.program.v9 codex_native_event_admission
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  size:usize = buffer.len(source)
+  work_size:usize = buffer.len(workspace)
+  required:usize = const() {"value":296}
+  zero:usize = const() {"value":0}
+  source_ok:bool = compare.eq(size,required)
+  work_ok:bool = compare.eq(work_size,zero)
+  extent_ok:bool = bool.and(source_ok,work_ok)
+  branch extent_ok header(source,output) invalid()
+block header(h_source:readbuf,h_output:mutbuf)
+  schema_at:usize = const() {"value":0}
+  reserved_at:usize = const() {"value":8}
+  schema:u64 = buffer.load.u64.le(h_source,schema_at)
+  reserved:u64 = buffer.load.u64.le(h_source,reserved_at)
+  one:u64 = const() {"value":1}
+  zero_word:u64 = const() {"value":0}
+  schema_ok:bool = compare.eq(schema,one)
+  reserved_ok:bool = compare.eq(reserved,zero_word)
+  header_ok:bool = bool.and(schema_ok,reserved_ok)
+  branch header_ok valid_frame(h_source,h_output) invalid()
+block valid_frame(v_source:readbuf,v_output:mutbuf)
+  frame_ok:bool = call(v_source) {"function":"frame"}
+  branch frame_ok capacity(v_source,v_output) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf)
+  available:usize = buffer.len(c_output)
+  needed:usize = const() {"value":328}
+  enough:bool = compare.ge(available,needed)
+  branch enough evaluate(c_source,c_output) short()
+block evaluate(e_source:readbuf,e_output:mutbuf)
+  status:u64 = call(e_source) {"function":"decide"}
+  _ = call(e_source,e_output,status) {"function":"reply"}
+  written:u32 = const() {"value":328}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn frame(source:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  entry_event_at:usize = const() {"value":16}
+  entry_event:u64 = buffer.load.u64.le(source,entry_event_at)
+  entry_event_max:u64 = const() {"value":4}
+  entry_event_valid:bool = compare.le(entry_event,entry_event_max)
+  entry_state_at:usize = const() {"value":24}
+  entry_state:u64 = buffer.load.u64.le(source,entry_state_at)
+  entry_state_max:u64 = const() {"value":5}
+  entry_state_valid:bool = compare.le(entry_state,entry_state_max)
+  entry_has_rejection_at:usize = const() {"value":32}
+  entry_has_rejection:u64 = buffer.load.u64.le(source,entry_has_rejection_at)
+  entry_has_rejection_max:u64 = const() {"value":1}
+  entry_has_rejection_valid:bool = compare.le(entry_has_rejection,entry_has_rejection_max)
+  entry_has_turn_at:usize = const() {"value":40}
+  entry_has_turn:u64 = buffer.load.u64.le(source,entry_has_turn_at)
+  entry_has_turn_max:u64 = const() {"value":1}
+  entry_has_turn_valid:bool = compare.le(entry_has_turn,entry_has_turn_max)
+  entry_has_observation_at:usize = const() {"value":48}
+  entry_has_observation:u64 = buffer.load.u64.le(source,entry_has_observation_at)
+  entry_has_observation_max:u64 = const() {"value":1}
+  entry_has_observation_valid:bool = compare.le(entry_has_observation,entry_has_observation_max)
+  entry_cancel_requested_at:usize = const() {"value":56}
+  entry_cancel_requested:u64 = buffer.load.u64.le(source,entry_cancel_requested_at)
+  entry_cancel_requested_max:u64 = const() {"value":1}
+  entry_cancel_requested_valid:bool = compare.le(entry_cancel_requested,entry_cancel_requested_max)
+  entry_retry_safe_at:usize = const() {"value":64}
+  entry_retry_safe:u64 = buffer.load.u64.le(source,entry_retry_safe_at)
+  entry_retry_safe_max:u64 = const() {"value":1}
+  entry_retry_safe_valid:bool = compare.le(entry_retry_safe,entry_retry_safe_max)
+  entry_rejection_status_at:usize = const() {"value":72}
+  entry_rejection_status:u64 = buffer.load.u64.le(source,entry_rejection_status_at)
+  entry_rejection_status_max:u64 = const() {"value":2}
+  entry_rejection_status_valid:bool = compare.le(entry_rejection_status,entry_rejection_status_max)
+  entry_all_0:bool = bool.and(entry_event_valid,entry_state_valid)
+  entry_all_1:bool = bool.and(entry_all_0,entry_has_rejection_valid)
+  entry_all_2:bool = bool.and(entry_all_1,entry_has_turn_valid)
+  entry_all_3:bool = bool.and(entry_all_2,entry_has_observation_valid)
+  entry_all_4:bool = bool.and(entry_all_3,entry_cancel_requested_valid)
+  entry_all_5:bool = bool.and(entry_all_4,entry_retry_safe_valid)
+  entry_all_6:bool = bool.and(entry_all_5,entry_rejection_status_valid)
+  ret(entry_all_6)
+end
+fn decide(source:readbuf) -> (u64) effects(read,trap) entry(route_0)
+block route_0(source:readbuf)
+  route_0_event_at:usize = const() {"value":16}
+  route_0_event:u64 = buffer.load.u64.le(source,route_0_event_at)
+  route_0_event_tag:u64 = const() {"value":0}
+  route_0_matches:bool = compare.eq(route_0_event,route_0_event_tag)
+  branch route_0_matches started(source) route_1(source)
+block route_1(route_1_source:readbuf)
+  route_1_event_at:usize = const() {"value":16}
+  route_1_event:u64 = buffer.load.u64.le(route_1_source,route_1_event_at)
+  route_1_event_tag:u64 = const() {"value":1}
+  route_1_matches:bool = compare.eq(route_1_event,route_1_event_tag)
+  branch route_1_matches rejected(route_1_source) route_2(route_1_source)
+block route_2(route_2_source:readbuf)
+  route_2_event_at:usize = const() {"value":16}
+  route_2_event:u64 = buffer.load.u64.le(route_2_source,route_2_event_at)
+  route_2_event_tag:u64 = const() {"value":2}
+  route_2_matches:bool = compare.eq(route_2_event,route_2_event_tag)
+  branch route_2_matches cancel(route_2_source) route_3(route_2_source)
+block route_3(route_3_source:readbuf)
+  route_3_event_at:usize = const() {"value":16}
+  route_3_event:u64 = buffer.load.u64.le(route_3_source,route_3_event_at)
+  route_3_event_tag:u64 = const() {"value":3}
+  route_3_matches:bool = compare.eq(route_3_event,route_3_event_tag)
+  branch route_3_matches stop(route_3_source) abort(route_3_source)
+block started(started_source:readbuf)
+  started_state_at:usize = const() {"value":24}
+  started_state:u64 = buffer.load.u64.le(started_source,started_state_at)
+  started_state_expected:u64 = const() {"value":1}
+  started_state_ok:bool = compare.eq(started_state,started_state_expected)
+  started_rejection_at:usize = const() {"value":32}
+  started_rejection:u64 = buffer.load.u64.le(started_source,started_rejection_at)
+  started_rejection_expected:u64 = const() {"value":0}
+  started_rejection_ok:bool = compare.eq(started_rejection,started_rejection_expected)
+  started_all_0:bool = bool.and(started_state_ok,started_rejection_ok)
+  branch started_all_0 started_identity(started_source) bad_transition()
+block started_identity(started_identity_source:readbuf)
+  started_identity_length_at:usize = const() {"value":88}
+  started_identity_length:u64 = buffer.load.u64.le(started_identity_source,started_identity_length_at)
+  started_identity_start:usize = const() {"value":96}
+  started_identity_valid:bool = call(started_identity_source,started_identity_start,started_identity_length) {"function":"identity"}
+  branch started_identity_valid accepted() bad_turn()
+block rejected(rejected_source:readbuf)
+  rejected_state_at:usize = const() {"value":24}
+  rejected_state:u64 = buffer.load.u64.le(rejected_source,rejected_state_at)
+  rejected_state_expected:u64 = const() {"value":1}
+  rejected_state_ok:bool = compare.eq(rejected_state,rejected_state_expected)
+  rejected_turn_at:usize = const() {"value":40}
+  rejected_turn:u64 = buffer.load.u64.le(rejected_source,rejected_turn_at)
+  rejected_turn_expected:u64 = const() {"value":0}
+  rejected_turn_ok:bool = compare.eq(rejected_turn,rejected_turn_expected)
+  rejected_observation_at:usize = const() {"value":48}
+  rejected_observation:u64 = buffer.load.u64.le(rejected_source,rejected_observation_at)
+  rejected_observation_expected:u64 = const() {"value":0}
+  rejected_observation_ok:bool = compare.eq(rejected_observation,rejected_observation_expected)
+  rejected_reason_length_at:usize = const() {"value":80}
+  rejected_reason_length:u64 = buffer.load.u64.le(rejected_source,rejected_reason_length_at)
+  rejected_reason_minimum:u64 = const() {"value":1}
+  rejected_reason_maximum:u64 = const() {"value":4096}
+  rejected_reason_nonempty:bool = compare.ge(rejected_reason_length,rejected_reason_minimum)
+  rejected_reason_bounded:bool = compare.le(rejected_reason_length,rejected_reason_maximum)
+  rejected_all_0:bool = bool.and(rejected_state_ok,rejected_turn_ok)
+  rejected_all_1:bool = bool.and(rejected_all_0,rejected_observation_ok)
+  rejected_all_2:bool = bool.and(rejected_all_1,rejected_reason_nonempty)
+  rejected_all_3:bool = bool.and(rejected_all_2,rejected_reason_bounded)
+  branch rejected_all_3 rejection_digest(rejected_source) bad_transition()
+block rejection_digest(rejection_digest_source:readbuf)
+  rejection_digest_length_at:usize = const() {"value":224}
+  rejection_digest_length:u64 = buffer.load.u64.le(rejection_digest_source,rejection_digest_length_at)
+  rejection_digest_start:usize = const() {"value":232}
+  rejection_digest_valid:bool = call(rejection_digest_source,rejection_digest_start,rejection_digest_length) {"function":"digest"}
+  branch rejection_digest_valid rejection_retry(rejection_digest_source) bad_digest()
+block rejection_retry(rejection_retry_source:readbuf)
+  rejection_retry_retry_at:usize = const() {"value":64}
+  rejection_retry_retry:u64 = buffer.load.u64.le(rejection_retry_source,rejection_retry_retry_at)
+  rejection_retry_status_at:usize = const() {"value":72}
+  rejection_retry_status:u64 = buffer.load.u64.le(rejection_retry_source,rejection_retry_status_at)
+  rejection_retry_zero:u64 = const() {"value":0}
+  rejection_retry_not_retry_safe:bool = compare.eq(rejection_retry_retry,rejection_retry_zero)
+  rejection_retry_overload_or_unavailable:bool = compare.ne(rejection_retry_status,rejection_retry_zero)
+  rejection_retry_valid:bool = bool.or(rejection_retry_not_retry_safe,rejection_retry_overload_or_unavailable)
+  branch rejection_retry_valid accepted() bad_transition()
+block cancel(cancel_source:readbuf)
+  cancel_released_at:usize = const() {"value":24}
+  cancel_released:u64 = buffer.load.u64.le(cancel_source,cancel_released_at)
+  cancel_released_expected:u64 = const() {"value":5}
+  cancel_released_ok:bool = compare.ne(cancel_released,cancel_released_expected)
+  cancel_reserved_at:usize = const() {"value":24}
+  cancel_reserved:u64 = buffer.load.u64.le(cancel_source,cancel_reserved_at)
+  cancel_reserved_expected:u64 = const() {"value":0}
+  cancel_reserved_ok:bool = compare.ne(cancel_reserved,cancel_reserved_expected)
+  cancel_all_0:bool = bool.and(cancel_released_ok,cancel_reserved_ok)
+  branch cancel_all_0 accepted() bad_transition()
+block stop(stop_source:readbuf)
+  stop_state_at:usize = const() {"value":24}
+  stop_state:u64 = buffer.load.u64.le(stop_source,stop_state_at)
+  stop_state_expected:u64 = const() {"value":0}
+  stop_state_ok:bool = compare.eq(stop_state,stop_state_expected)
+  stop_turn_at:usize = const() {"value":40}
+  stop_turn:u64 = buffer.load.u64.le(stop_source,stop_turn_at)
+  stop_turn_expected:u64 = const() {"value":0}
+  stop_turn_ok:bool = compare.eq(stop_turn,stop_turn_expected)
+  stop_reason_length_at:usize = const() {"value":80}
+  stop_reason_length:u64 = buffer.load.u64.le(stop_source,stop_reason_length_at)
+  stop_reason_minimum:u64 = const() {"value":1}
+  stop_reason_maximum:u64 = const() {"value":4096}
+  stop_reason_nonempty:bool = compare.ge(stop_reason_length,stop_reason_minimum)
+  stop_reason_bounded:bool = compare.le(stop_reason_length,stop_reason_maximum)
+  stop_all_0:bool = bool.and(stop_state_ok,stop_turn_ok)
+  stop_all_1:bool = bool.and(stop_all_0,stop_reason_nonempty)
+  stop_all_2:bool = bool.and(stop_all_1,stop_reason_bounded)
+  branch stop_all_2 accepted() bad_transition()
+block abort(abort_source:readbuf)
+  abort_state_at:usize = const() {"value":24}
+  abort_state:u64 = buffer.load.u64.le(abort_source,abort_state_at)
+  abort_state_expected:u64 = const() {"value":1}
+  abort_state_ok:bool = compare.eq(abort_state,abort_state_expected)
+  abort_turn_at:usize = const() {"value":40}
+  abort_turn:u64 = buffer.load.u64.le(abort_source,abort_turn_at)
+  abort_turn_expected:u64 = const() {"value":0}
+  abort_turn_ok:bool = compare.eq(abort_turn,abort_turn_expected)
+  abort_observation_at:usize = const() {"value":48}
+  abort_observation:u64 = buffer.load.u64.le(abort_source,abort_observation_at)
+  abort_observation_expected:u64 = const() {"value":0}
+  abort_observation_ok:bool = compare.eq(abort_observation,abort_observation_expected)
+  abort_rejection_at:usize = const() {"value":32}
+  abort_rejection:u64 = buffer.load.u64.le(abort_source,abort_rejection_at)
+  abort_rejection_expected:u64 = const() {"value":0}
+  abort_rejection_ok:bool = compare.eq(abort_rejection,abort_rejection_expected)
+  abort_cancel_at:usize = const() {"value":56}
+  abort_cancel:u64 = buffer.load.u64.le(abort_source,abort_cancel_at)
+  abort_cancel_expected:u64 = const() {"value":0}
+  abort_cancel_ok:bool = compare.eq(abort_cancel,abort_cancel_expected)
+  abort_reason_length_at:usize = const() {"value":80}
+  abort_reason_length:u64 = buffer.load.u64.le(abort_source,abort_reason_length_at)
+  abort_reason_minimum:u64 = const() {"value":1}
+  abort_reason_maximum:u64 = const() {"value":4096}
+  abort_reason_nonempty:bool = compare.ge(abort_reason_length,abort_reason_minimum)
+  abort_reason_bounded:bool = compare.le(abort_reason_length,abort_reason_maximum)
+  abort_all_0:bool = bool.and(abort_state_ok,abort_turn_ok)
+  abort_all_1:bool = bool.and(abort_all_0,abort_observation_ok)
+  abort_all_2:bool = bool.and(abort_all_1,abort_rejection_ok)
+  abort_all_3:bool = bool.and(abort_all_2,abort_cancel_ok)
+  abort_all_4:bool = bool.and(abort_all_3,abort_reason_nonempty)
+  abort_all_5:bool = bool.and(abort_all_4,abort_reason_bounded)
+  branch abort_all_5 accepted() bad_transition()
+block accepted()
+  accepted_tag:u64 = const() {"value":0}
+  ret(accepted_tag)
+block bad_transition()
+  bad_transition_tag:u64 = const() {"value":1}
+  ret(bad_transition_tag)
+block bad_turn()
+  bad_turn_tag:u64 = const() {"value":2}
+  ret(bad_turn_tag)
+block bad_digest()
+  bad_digest_tag:u64 = const() {"value":3}
+  ret(bad_digest_tag)
+end
+fn identity(source:readbuf,start:usize,length:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,start:usize,length:u64)
+  minimum:u64 = const() {"value":1}
+  maximum:u64 = const() {"value":128}
+  nonempty:bool = compare.ge(length,minimum)
+  bounded:bool = compare.le(length,maximum)
+  length_ok:bool = bool.and(nonempty,bounded)
+  branch length_ok extent(source,start,length) bad()
+block extent(e_source:readbuf,e_start:usize,e_length:u64)
+  width:usize = int.cast(e_length) {"mode":"checked"}
+  end:usize = int.add.checked(e_start,width)
+  jump loop(e_source,e_start,end)
+block loop(l_source:readbuf,l_index:usize,l_end:usize)
+  more:bool = compare.lt(l_index,l_end)
+  branch more byte(l_source,l_index,l_end) good()
+block byte(b_source:readbuf,b_index:usize,b_end:usize)
+  octet:u8 = buffer.load(b_source,b_index)
+  allowed:bool = call(octet) {"function":"identity_byte"}
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(b_index,one)
+  branch allowed loop(b_source,next,b_end) bad()
+block good()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block bad()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn identity_byte(octet:u8) -> (bool) effects() entry(entry)
+block entry(octet:u8)
+  digit_low:u8 = const() {"value":48}
+  digit_high:u8 = const() {"value":57}
+  upper_low:u8 = const() {"value":65}
+  upper_high:u8 = const() {"value":90}
+  lower_low:u8 = const() {"value":97}
+  lower_high:u8 = const() {"value":122}
+  dot:u8 = const() {"value":46}
+  underscore:u8 = const() {"value":95}
+  colon:u8 = const() {"value":58}
+  hyphen:u8 = const() {"value":45}
+  digit_ge:bool = compare.ge(octet,digit_low)
+  digit_le:bool = compare.le(octet,digit_high)
+  digit:bool = bool.and(digit_ge,digit_le)
+  upper_ge:bool = compare.ge(octet,upper_low)
+  upper_le:bool = compare.le(octet,upper_high)
+  upper:bool = bool.and(upper_ge,upper_le)
+  lower_ge:bool = compare.ge(octet,lower_low)
+  lower_le:bool = compare.le(octet,lower_high)
+  lower:bool = bool.and(lower_ge,lower_le)
+  alpha:bool = bool.or(upper,lower)
+  alnum:bool = bool.or(alpha,digit)
+  is_dot:bool = compare.eq(octet,dot)
+  is_underscore:bool = compare.eq(octet,underscore)
+  is_colon:bool = compare.eq(octet,colon)
+  is_hyphen:bool = compare.eq(octet,hyphen)
+  first_punctuation:bool = bool.or(is_dot,is_underscore)
+  last_punctuation:bool = bool.or(is_colon,is_hyphen)
+  punctuation:bool = bool.or(first_punctuation,last_punctuation)
+  accepted:bool = bool.or(alnum,punctuation)
+  ret(accepted)
+end
+fn digest(source:readbuf,start:usize,length:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,start:usize,length:u64)
+  required:u64 = const() {"value":64}
+  exact:bool = compare.eq(length,required)
+  width:usize = const() {"value":64}
+  end:usize = int.add.checked(start,width)
+  nonzero:bool = const() {"value":false}
+  branch exact loop(source,start,end,nonzero) bad()
+block loop(l_source:readbuf,l_index:usize,l_end:usize,l_nonzero:bool)
+  more:bool = compare.lt(l_index,l_end)
+  branch more byte(l_source,l_index,l_end,l_nonzero) done(l_nonzero)
+block byte(b_source:readbuf,b_index:usize,b_end:usize,b_nonzero:bool)
+  octet:u8 = buffer.load(b_source,b_index)
+  digit_low:u8 = const() {"value":48}
+  digit_high:u8 = const() {"value":57}
+  hex_low:u8 = const() {"value":97}
+  hex_high:u8 = const() {"value":102}
+  digit_ge:bool = compare.ge(octet,digit_low)
+  digit_le:bool = compare.le(octet,digit_high)
+  digit:bool = bool.and(digit_ge,digit_le)
+  hex_ge:bool = compare.ge(octet,hex_low)
+  hex_le:bool = compare.le(octet,hex_high)
+  hex:bool = bool.and(hex_ge,hex_le)
+  allowed:bool = bool.or(digit,hex)
+  differs:bool = compare.ne(octet,digit_low)
+  seen_nonzero:bool = bool.or(b_nonzero,differs)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(b_index,one)
+  branch allowed loop(b_source,next,b_end,seen_nonzero) bad()
+block done(d_nonzero:bool)
+  ret(d_nonzero)
+block bad()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn reply(source:readbuf,output:mutbuf,status:u64) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,status:u64)
+  schema_at:usize = const() {"value":0}
+  status_at:usize = const() {"value":8}
+  schema:u64 = const() {"value":1}
+  _ = buffer.store.u64.le(output,schema_at,schema)
+  _ = buffer.store.u64.le(output,status_at,status)
+  first:usize = const() {"value":0}
+  jump loop(source,output,first)
+block loop(l_source:readbuf,l_output:mutbuf,l_index:usize)
+  end:usize = const() {"value":296}
+  more:bool = compare.lt(l_index,end)
+  branch more word(l_source,l_output,l_index) finish(l_output)
+block word(w_source:readbuf,w_output:mutbuf,w_index:usize)
+  prefix:usize = const() {"value":16}
+  output_at:usize = int.add.checked(w_index,prefix)
+  value:u64 = buffer.load.u64.le(w_source,w_index)
+  _ = buffer.store.u64.le(w_output,output_at,value)
+  width:usize = const() {"value":8}
+  next:usize = int.add.checked(w_index,width)
+  jump loop(w_source,w_output,next)
+block finish(f_output:mutbuf)
+  reserved0_at:usize = const() {"value":312}
+  reserved1_at:usize = const() {"value":320}
+  zero:u64 = const() {"value":0}
+  _ = buffer.store.u64.le(f_output,reserved0_at,zero)
+  _ = buffer.store.u64.le(f_output,reserved1_at,zero)
+  ret()
+end

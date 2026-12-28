@@ -37,20 +37,24 @@ impl SqliteConfig {
         guard: &ExistingSqliteRecoveryGuard,
         target: &std::path::Path,
     ) -> Result<(), SqliteRecoveryError> {
-        #[cfg(unix)]
+        #[cfg(any(unix, windows))]
         {
             use super::RetainedOptionalObject;
+            #[cfg(unix)]
             use std::fs::OpenOptions;
+            #[cfg(unix)]
             use std::io::Write;
-            use std::os::unix::fs::FileExt;
+            #[cfg(unix)]
             use std::os::unix::fs::OpenOptionsExt;
 
             const MAX_DATABASE_BYTES: u64 = super::content::MAX_FILE_BYTES;
             const MAX_SIDECAR_BYTES: u64 = super::content::MAX_FILE_BYTES;
             const MAX_BUNDLE_BYTES: u64 = super::content::MAX_COPY_BUNDLE_BYTES;
 
-            if target.parent() != Some(self.home())
-                || target == guard.inner.database_path
+            if !target
+                .parent()
+                .is_some_and(|parent| super::same_recovery_path(parent, self.home()))
+                || super::same_recovery_path(target, &guard.inner.database_path)
                 || target.file_name().is_none()
             {
                 return Err(SqliteRecoveryError::Indeterminate);
@@ -74,7 +78,6 @@ impl SqliteConfig {
                 let mut bytes = vec![0; size];
                 if !bytes.is_empty() {
                     object
-                        .descriptor
                         .read_exact_at(&mut bytes, 0)
                         .map_err(super::indeterminate)?;
                 }
@@ -120,45 +123,63 @@ impl SqliteConfig {
             }
             guard.revalidate_for(self)?;
 
-            let target_wal = super::sqlite_sidecar_path(target, "-wal");
-            let target_journal = super::sqlite_sidecar_path(target, "-journal");
-            let mut created = Vec::new();
-            let write_private =
-                |path: &std::path::Path, bytes: &[u8]| -> Result<(), SqliteRecoveryError> {
-                    let mut file = OpenOptions::new()
-                        .write(true)
-                        .create_new(true)
-                        .mode(0o600)
-                        .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
-                        .open(path)
-                        .map_err(super::indeterminate)?;
-                    file.write_all(bytes).map_err(super::indeterminate)?;
-                    file.sync_all().map_err(super::indeterminate)
-                };
-
-            let result = (|| {
-                write_private(target, &database)?;
-                created.push(target.to_path_buf());
-                if let Some(bytes) = wal.as_deref() {
-                    write_private(&target_wal, bytes)?;
-                    created.push(target_wal.clone());
-                }
-                if let Some(bytes) = journal.as_deref() {
-                    write_private(&target_journal, bytes)?;
-                    created.push(target_journal.clone());
-                }
-                let directory = std::fs::File::open(self.home()).map_err(super::indeterminate)?;
-                directory.sync_all().map_err(super::indeterminate)?;
-                Ok(())
-            })();
-            if result.is_err() {
-                for path in created.into_iter().rev() {
-                    let _ = std::fs::remove_file(path);
-                }
+            #[cfg(windows)]
+            {
+                super::windows::materialize_copy(
+                    &guard.inner.parent.descriptor,
+                    target,
+                    &database,
+                    wal.as_deref(),
+                    journal.as_deref(),
+                )
             }
-            result
+            #[cfg(unix)]
+            {
+                let target_wal = super::sqlite_sidecar_path(target, "-wal");
+                let target_journal = super::sqlite_sidecar_path(target, "-journal");
+                let mut created = Vec::new();
+                let write_private =
+                    |path: &std::path::Path, bytes: &[u8]| -> Result<(), SqliteRecoveryError> {
+                        #[cfg(unix)]
+                        let mut file = OpenOptions::new()
+                            .write(true)
+                            .create_new(true)
+                            .mode(0o600)
+                            .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
+                            .open(path)
+                            .map_err(super::indeterminate)?;
+                        file.write_all(bytes).map_err(super::indeterminate)?;
+                        file.sync_all().map_err(super::indeterminate)
+                    };
+
+                let result = (|| {
+                    write_private(target, &database)?;
+                    created.push(target.to_path_buf());
+                    if let Some(bytes) = wal.as_deref() {
+                        write_private(&target_wal, bytes)?;
+                        created.push(target_wal.clone());
+                    }
+                    if let Some(bytes) = journal.as_deref() {
+                        write_private(&target_journal, bytes)?;
+                        created.push(target_journal.clone());
+                    }
+                    #[cfg(unix)]
+                    {
+                        let directory =
+                            std::fs::File::open(self.home()).map_err(super::indeterminate)?;
+                        directory.sync_all().map_err(super::indeterminate)?;
+                    }
+                    Ok(())
+                })();
+                if result.is_err() {
+                    for path in created.into_iter().rev() {
+                        let _ = std::fs::remove_file(path);
+                    }
+                }
+                result
+            }
         }
-        #[cfg(not(unix))]
+        #[cfg(not(any(unix, windows)))]
         {
             let _ = (guard, target);
             Err(SqliteRecoveryError::Unavailable)
@@ -166,7 +187,7 @@ impl SqliteConfig {
     }
 
     #[cfg_attr(
-        unix,
+        any(unix, windows),
         expect(
             clippy::disallowed_methods,
             reason = "this is codex-state's retained-descriptor cold-image connection shim"
@@ -176,10 +197,9 @@ impl SqliteConfig {
         &self,
         guard: &ExistingSqliteRecoveryGuard,
     ) -> Result<SqlitePool, SqliteRecoveryError> {
-        #[cfg(unix)]
+        #[cfg(any(unix, windows))]
         {
             use super::RetainedOptionalObject;
-            use std::os::unix::fs::FileExt;
             use std::sync::Arc;
 
             guard.revalidate_metadata_for(self)?;
@@ -208,7 +228,6 @@ impl SqliteConfig {
             guard
                 .inner
                 .database
-                .descriptor
                 .read_exact_at(&mut bytes, 0)
                 .map_err(super::indeterminate)?;
             guard.inner.database.verify_copied_bytes(&bytes)?;
@@ -280,7 +299,7 @@ impl SqliteConfig {
             }
             Ok(pool)
         }
-        #[cfg(not(unix))]
+        #[cfg(not(any(unix, windows)))]
         {
             let _ = guard;
             Err(SqliteRecoveryError::Unavailable)

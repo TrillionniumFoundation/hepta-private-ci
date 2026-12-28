@@ -1,0 +1,460 @@
+{
+  "schema": "hepta.stage1.ndu-default-feature-source-closure.v1",
+  "status": "UPSTREAM_SOURCE_GRAPH_ONLY",
+  "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+  "root_direct_dependency": {
+    "name": "sha2",
+    "version": "0.10.9",
+    "default_features": true
+  },
+  "workspace_resolver": "2",
+  "registry_archive_admission": false,
+  "cargo_metadata_executed": false,
+  "targets": [
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "host": "x86_64-unknown-linux-gnu",
+      "cross_compile_claimed": false,
+      "nodes": [
+        {
+          "package": "block-buffer",
+          "version": "0.10.4",
+          "context": "target",
+          "features": [],
+          "source": "upstream/block-buffer-0.10.4/Cargo.toml"
+        },
+        {
+          "package": "cfg-if",
+          "version": "1.0.4",
+          "context": "target",
+          "features": [],
+          "source": "upstream/cfg-if-1.0.4/Cargo.toml"
+        },
+        {
+          "package": "cpufeatures",
+          "version": "0.2.17",
+          "context": "target",
+          "features": [],
+          "source": "upstream/cpufeatures-0.2.17/Cargo.toml"
+        },
+        {
+          "package": "crypto-common",
+          "version": "0.1.7",
+          "context": "target",
+          "features": [
+            "std"
+          ],
+          "source": "upstream/crypto-common-0.1.7/Cargo.toml"
+        },
+        {
+          "package": "digest",
+          "version": "0.10.7",
+          "context": "target",
+          "features": [
+            "alloc",
+            "block-buffer",
+            "core-api",
+            "default",
+            "std"
+          ],
+          "source": "upstream/digest-0.10.7/Cargo.toml"
+        },
+        {
+          "package": "generic-array",
+          "version": "0.14.7",
+          "context": "target",
+          "features": [
+            "more_lengths"
+          ],
+          "source": "upstream/generic-array-0.14.7/Cargo.toml"
+        },
+        {
+          "package": "sha2",
+          "version": "0.10.9",
+          "context": "target",
+          "features": [
+            "default",
+            "std"
+          ],
+          "source": "upstream/sha2-0.10.9/Cargo.toml"
+        },
+        {
+          "package": "typenum",
+          "version": "1.20.0",
+          "context": "target",
+          "features": [],
+          "source": "upstream/typenum-1.20.0/Cargo.toml"
+        },
+        {
+          "package": "version_check",
+          "version": "0.9.5",
+          "context": "host",
+          "features": [],
+          "source": "upstream/version_check-0.9.5/Cargo.toml"
+        }
+      ],
+      "library_package_nodes": 9,
+      "target_library_packages": [
+        "block-buffer",
+        "cfg-if",
+        "cpufeatures",
+        "crypto-common",
+        "digest",
+        "generic-array",
+        "sha2",
+        "typenum"
+      ],
+      "host_only_library_packages": [
+        "version_check"
+      ],
+      "edges": [
+        {
+          "from": "block-buffer",
+          "from_context": "target",
+          "to": "generic-array",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "0.14"
+        },
+        {
+          "from": "crypto-common",
+          "from_context": "target",
+          "to": "generic-array",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "=0.14.7"
+        },
+        {
+          "from": "crypto-common",
+          "from_context": "target",
+          "to": "typenum",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "1.14"
+        },
+        {
+          "from": "digest",
+          "from_context": "target",
+          "to": "block-buffer",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "0.10"
+        },
+        {
+          "from": "digest",
+          "from_context": "target",
+          "to": "crypto-common",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "0.1.3"
+        },
+        {
+          "from": "generic-array",
+          "from_context": "target",
+          "to": "typenum",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "1.12"
+        },
+        {
+          "from": "generic-array",
+          "from_context": "target",
+          "to": "version_check",
+          "to_context": "host",
+          "target_condition": "unconditional",
+          "version_requirement": "0.9"
+        },
+        {
+          "from": "sha2",
+          "from_context": "target",
+          "to": "cfg-if",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "1.0"
+        },
+        {
+          "from": "sha2",
+          "from_context": "target",
+          "to": "cpufeatures",
+          "to_context": "target",
+          "target_condition": "cfg(any(target_arch = \"aarch64\", target_arch = \"x86_64\", target_arch = \"x86\"))",
+          "version_requirement": "0.2"
+        },
+        {
+          "from": "sha2",
+          "from_context": "target",
+          "to": "digest",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "0.10.7"
+        }
+      ],
+      "actual_cargo_resolution": false
+    },
+    {
+      "target": "aarch64-apple-darwin",
+      "host": "aarch64-apple-darwin",
+      "cross_compile_claimed": false,
+      "nodes": [
+        {
+          "package": "block-buffer",
+          "version": "0.10.4",
+          "context": "target",
+          "features": [],
+          "source": "upstream/block-buffer-0.10.4/Cargo.toml"
+        },
+        {
+          "package": "cfg-if",
+          "version": "1.0.4",
+          "context": "target",
+          "features": [],
+          "source": "upstream/cfg-if-1.0.4/Cargo.toml"
+        },
+        {
+          "package": "cpufeatures",
+          "version": "0.2.17",
+          "context": "target",
+          "features": [],
+          "source": "upstream/cpufeatures-0.2.17/Cargo.toml"
+        },
+        {
+          "package": "crypto-common",
+          "version": "0.1.7",
+          "context": "target",
+          "features": [
+            "std"
+          ],
+          "source": "upstream/crypto-common-0.1.7/Cargo.toml"
+        },
+        {
+          "package": "digest",
+          "version": "0.10.7",
+          "context": "target",
+          "features": [
+            "alloc",
+            "block-buffer",
+            "core-api",
+            "default",
+            "std"
+          ],
+          "source": "upstream/digest-0.10.7/Cargo.toml"
+        },
+        {
+          "package": "generic-array",
+          "version": "0.14.7",
+          "context": "target",
+          "features": [
+            "more_lengths"
+          ],
+          "source": "upstream/generic-array-0.14.7/Cargo.toml"
+        },
+        {
+          "package": "libc",
+          "version": "0.2.186",
+          "context": "target",
+          "features": [],
+          "source": "upstream/libc-0.2.186/Cargo.toml"
+        },
+        {
+          "package": "sha2",
+          "version": "0.10.9",
+          "context": "target",
+          "features": [
+            "default",
+            "std"
+          ],
+          "source": "upstream/sha2-0.10.9/Cargo.toml"
+        },
+        {
+          "package": "typenum",
+          "version": "1.20.0",
+          "context": "target",
+          "features": [],
+          "source": "upstream/typenum-1.20.0/Cargo.toml"
+        },
+        {
+          "package": "version_check",
+          "version": "0.9.5",
+          "context": "host",
+          "features": [],
+          "source": "upstream/version_check-0.9.5/Cargo.toml"
+        }
+      ],
+      "library_package_nodes": 10,
+      "target_library_packages": [
+        "block-buffer",
+        "cfg-if",
+        "cpufeatures",
+        "crypto-common",
+        "digest",
+        "generic-array",
+        "libc",
+        "sha2",
+        "typenum"
+      ],
+      "host_only_library_packages": [
+        "version_check"
+      ],
+      "edges": [
+        {
+          "from": "block-buffer",
+          "from_context": "target",
+          "to": "generic-array",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "0.14"
+        },
+        {
+          "from": "cpufeatures",
+          "from_context": "target",
+          "to": "libc",
+          "to_context": "target",
+          "target_condition": "cfg(all(target_arch = \"aarch64\", target_vendor = \"apple\"))",
+          "version_requirement": "0.2.155"
+        },
+        {
+          "from": "crypto-common",
+          "from_context": "target",
+          "to": "generic-array",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "=0.14.7"
+        },
+        {
+          "from": "crypto-common",
+          "from_context": "target",
+          "to": "typenum",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "1.14"
+        },
+        {
+          "from": "digest",
+          "from_context": "target",
+          "to": "block-buffer",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "0.10"
+        },
+        {
+          "from": "digest",
+          "from_context": "target",
+          "to": "crypto-common",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "0.1.3"
+        },
+        {
+          "from": "generic-array",
+          "from_context": "target",
+          "to": "typenum",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "1.12"
+        },
+        {
+          "from": "generic-array",
+          "from_context": "target",
+          "to": "version_check",
+          "to_context": "host",
+          "target_condition": "unconditional",
+          "version_requirement": "0.9"
+        },
+        {
+          "from": "sha2",
+          "from_context": "target",
+          "to": "cfg-if",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "1.0"
+        },
+        {
+          "from": "sha2",
+          "from_context": "target",
+          "to": "cpufeatures",
+          "to_context": "target",
+          "target_condition": "cfg(any(target_arch = \"aarch64\", target_arch = \"x86_64\", target_arch = \"x86\"))",
+          "version_requirement": "0.2"
+        },
+        {
+          "from": "sha2",
+          "from_context": "target",
+          "to": "digest",
+          "to_context": "target",
+          "target_condition": "unconditional",
+          "version_requirement": "0.10.7"
+        }
+      ],
+      "actual_cargo_resolution": false
+    }
+  ],
+  "expected_all_target_lock_inventory": [
+    {
+      "name": "sha2",
+      "version": "0.10.9",
+      "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.4",
+      "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
+    },
+    {
+      "name": "cpufeatures",
+      "version": "0.2.17",
+      "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+    },
+    {
+      "name": "digest",
+      "version": "0.10.7",
+      "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+    },
+    {
+      "name": "crypto-common",
+      "version": "0.1.7",
+      "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+    },
+    {
+      "name": "block-buffer",
+      "version": "0.10.4",
+      "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+    },
+    {
+      "name": "generic-array",
+      "version": "0.14.7",
+      "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+    },
+    {
+      "name": "typenum",
+      "version": "1.20.0",
+      "checksum": "40ce102ab67701b8526c123c1bab5cbe42d7040ccfd0f64af1a385808d2f43de"
+    },
+    {
+      "name": "version_check",
+      "version": "0.9.5",
+      "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+    },
+    {
+      "name": "libc",
+      "version": "0.2.186",
+      "checksum": "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
+    }
+  ],
+  "expected_lock_inventory_status": "Expectation only; future generated Cargo.lock requires actual normalized archive admission.",
+  "inactive_optional_dependencies": [
+    "sha2-asm",
+    "subtle",
+    "rand_core",
+    "zeroize",
+    "serde",
+    "scale-info",
+    "rustc-std-workspace-core",
+    "blobby",
+    "const-oid"
+  ],
+  "build_scripts": {
+    "generic-array": "Host build.rs calls version_check::is_min_version -> RUSTC --verbose --version on both targets.",
+    "libc": "Mac target selection builds host build.rs. It probes RUSTC and honors RUSTC_WRAPPER; environment unbound."
+  },
+  "prior103_difference": "Old harness forced ten direct packages and a target version_check artifact. Here only sha2 is direct; no old artifact count or successful receipt transfers."
+}

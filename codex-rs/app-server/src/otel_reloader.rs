@@ -5,6 +5,7 @@ use codex_otel::OtelProvider;
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::task::JoinHandle;
+use tokio::task::JoinSet;
 use tokio_util::sync::CancellationToken;
 use tracing::Subscriber;
 use tracing::info;
@@ -48,16 +49,26 @@ pub(crate) fn spawn<S>(
     auth_manager: Arc<AuthManager>,
     default_analytics_enabled: bool,
     shutdown_token: CancellationToken,
-) -> JoinHandle<()>
+) -> JoinHandle<bool>
 where
     S: Subscriber + for<'span> LookupSpan<'span> + Send + Sync + 'static,
 {
     let mut auth_changes = auth_manager.auth_change_receiver();
 
     tokio::spawn(async move {
+        // Retired exporters still use Tokio workers. Join their shutdowns before
+        // the app-server runtime can exit and cancel those workers.
+        let mut provider_shutdowns = JoinSet::new();
+        let mut shutdown_failed = false;
         loop {
             tokio::select! {
                 _ = shutdown_token.cancelled() => break,
+                completion = provider_shutdowns.join_next(), if !provider_shutdowns.is_empty() => {
+                    if let Some(Err(error)) = completion {
+                        shutdown_failed = true;
+                        warn!(%error, "retired telemetry provider shutdown failed");
+                    }
+                },
                 changed = auth_changes.changed() => {
                     if changed.is_err() {
                         break;
@@ -95,7 +106,7 @@ where
                         continue;
                     }
                     if let Some(previous_provider) = std::mem::replace(&mut provider, next_provider) {
-                        drop(tokio::task::spawn_blocking(move || previous_provider.shutdown()));
+                        provider_shutdowns.spawn_blocking(move || previous_provider.shutdown());
                     }
                     info!(
                         event.name = "codex.app_server.otel_reloaded",
@@ -106,7 +117,24 @@ where
         }
 
         if let Some(provider) = provider {
-            let _ = tokio::task::spawn_blocking(move || provider.shutdown()).await;
+            provider_shutdowns.spawn_blocking(move || provider.shutdown());
         }
+        let providers_joined = drain_provider_shutdowns(provider_shutdowns).await;
+        !shutdown_failed && providers_joined
     })
 }
+
+async fn drain_provider_shutdowns(mut provider_shutdowns: JoinSet<()>) -> bool {
+    let mut joined = true;
+    while let Some(completion) = provider_shutdowns.join_next().await {
+        if let Err(error) = completion {
+            joined = false;
+            warn!(%error, "telemetry provider shutdown failed");
+        }
+    }
+    joined
+}
+
+#[cfg(test)]
+#[path = "otel_reloader_tests.rs"]
+mod tests;

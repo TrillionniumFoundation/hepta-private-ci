@@ -689,20 +689,30 @@ impl<D: ProcessDriver> Supervisor<D> {
             &mut slot.matrix.restart_window_started_at,
             now,
         ) {
-            RestartSchedule::Retry { attempt, retry_at } => {
+            Ok(RestartSchedule::Retry { attempt, retry_at }) => {
                 if attempt == 1 || slot.matrix.restart_window_started_unix_millis.is_none() {
                     slot.matrix.restart_window_started_unix_millis = Some(wall_now);
                 }
                 slot.matrix.retry_at = Some(retry_at);
                 slot.matrix.restart_exhausted = false;
             }
-            RestartSchedule::Exhausted { attempts } => {
+            Ok(RestartSchedule::Exhausted { attempts }) => {
                 slot.matrix.retry_at = None;
                 slot.matrix.restart_exhausted = true;
                 slot.event(
                     generation,
                     SupervisorEventKind::MatrixRestartBudgetExhausted { attempts },
                 );
+            }
+            Err(error) => {
+                let message = bounded_message(format!(
+                    "Matrix restart backoff could not be calculated: {error}"
+                ));
+                slot.matrix.retry_at = None;
+                slot.matrix.restart_exhausted = true;
+                slot.matrix.last_error = Some(message.clone());
+                slot.event(generation, SupervisorEventKind::MatrixDegraded(message));
+                return;
             }
         }
         if let Err(error) = self.persist_restart_budget(agent_id, slot) {

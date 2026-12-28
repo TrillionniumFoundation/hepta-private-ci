@@ -1,0 +1,5 @@
+fn push_len(bytes: &mut Vec<u8>, value: usize) -> Result<(), CalibratedError> {
+    let value = u32::try_from(value).map_err(|_| CalibratedError::Arithmetic)?;
+    bytes.extend_from_slice(&value.to_be_bytes());
+    Ok(())
+}

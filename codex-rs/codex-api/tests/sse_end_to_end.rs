@@ -4,10 +4,12 @@ use std::time::Duration;
 
 use anyhow::Result;
 use bytes::Bytes;
+use codex_api::ApiError;
 use codex_api::AuthProvider;
 use codex_api::Compression;
 use codex_api::Provider;
 use codex_api::ResponseEvent;
+use codex_api::ResponseStream;
 use codex_api::ResponsesClient;
 use codex_client::HttpTransport;
 use codex_client::Request;
@@ -87,6 +89,109 @@ fn build_responses_body(events: Vec<Value>) -> String {
         }
     }
     body
+}
+
+async fn stream_fixture(events: Vec<Value>) -> Result<ResponseStream> {
+    let transport = FixtureSseTransport::new(build_responses_body(events));
+    let client = ResponsesClient::new(transport, provider("openai"), Arc::new(NoAuth));
+    Ok(client
+        .stream(
+            serde_json::json!({"echo": true}),
+            HeaderMap::new(),
+            Compression::None,
+            /*turn_state*/ None,
+        )
+        .await?)
+}
+
+#[tokio::test]
+async fn responses_dispatch_preserves_payloads_and_missing_fields() -> Result<()> {
+    use serde_json::json;
+
+    let mut stream = stream_fixture(vec![
+        json!({"type": "response.custom_tool_call_input.delta", "item_id": "", "call_id": "call", "delta": ""}),
+        json!({"type": "response.custom_tool_call_input.delta", "call_id": "fallback", "delta": "β"}),
+        json!({"type": "response.reasoning_summary_text.delta", "summary_index": -1, "delta": "γ"}),
+        json!({"type": "response.reasoning_text.delta", "content_index": -2, "delta": "δ"}),
+        json!({"type": "response.output_text.delta", "item_id": "missing-delta"}),
+        json!({"type": format!("{}.delta", "β".repeat(1024 * 1024)), "delta": "unknown"}),
+        json!({"type": "response.output_text.delta\u{0}", "delta": "not-a-known-event"}),
+        json!({"type": "response.completed", "response": {"id": "done", "end_turn": false}}),
+    ])
+    .await?;
+    let mut observed = Vec::new();
+    while let Some(event) = stream.next().await {
+        observed.push(match event? {
+            ResponseEvent::ToolCallInputDelta {
+                item_id,
+                call_id,
+                delta,
+            } => {
+                json!(["tool", item_id, call_id, delta])
+            }
+            ResponseEvent::ReasoningSummaryDelta {
+                delta,
+                summary_index,
+            } => {
+                json!(["summary", delta, summary_index])
+            }
+            ResponseEvent::ReasoningContentDelta {
+                delta,
+                content_index,
+            } => {
+                json!(["reasoning", delta, content_index])
+            }
+            ResponseEvent::Completed {
+                response_id,
+                token_usage,
+                end_turn,
+            } => {
+                assert!(token_usage.is_none());
+                json!(["completed", response_id, end_turn])
+            }
+            ResponseEvent::RateLimits(_) => continue,
+            other => panic!("unexpected dispatched event: {other:?}"),
+        });
+    }
+    assert_eq!(
+        observed,
+        vec![
+            json!(["tool", "", "call", ""]),
+            json!(["tool", "fallback", "fallback", "β"]),
+            json!(["summary", "γ", -1]),
+            json!(["reasoning", "δ", -2]),
+            json!(["completed", "done", false]),
+        ]
+    );
+    Ok(())
+}
+
+#[tokio::test]
+async fn responses_rate_limit_delay_overflow_keeps_the_stream_error() -> Result<()> {
+    for (delay_text, expected) in [
+        (format!("{}s", "9".repeat(400)), None),
+        ("18446744073709551616s".to_string(), None),
+        ("1.898s".to_string(), Some(Duration::from_secs_f64(1.898))),
+        ("1.898ms".to_string(), Some(Duration::from_millis(1))),
+        ("35 seconds".to_string(), Some(Duration::from_secs(35))),
+    ] {
+        let message = format!("Please try again in {delay_text}.");
+        let mut stream = stream_fixture(vec![serde_json::json!({
+            "type": "response.failed",
+            "response": {"error": {"code": "rate_limit_exceeded", "message": message}},
+        })])
+        .await?;
+        let mut failures = Vec::new();
+        while let Some(event) = stream.next().await {
+            match event {
+                Err(ApiError::Retryable { message, delay }) => failures.push((message, delay)),
+                Ok(ResponseEvent::RateLimits(_)) => {}
+                other => panic!("expected original retryable stream error, got {other:?}"),
+            }
+        }
+        assert_eq!(failures, vec![(message, expected)]);
+    }
+    Ok(())
 }
 
 #[tokio::test]

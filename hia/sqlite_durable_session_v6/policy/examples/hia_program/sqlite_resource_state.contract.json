@@ -1,0 +1,469 @@
+{
+  "schema": "hepta.hia.sqlite-resource-state-contract.v1",
+  "scope": "Pure bounded resource-state policy. No foreign calls, native resource ownership proof, SQL execution, business transition, or product writer handoff.",
+  "toolchain_ref": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source": "examples/hia_program/sqlite_resource_state.core.hepta",
+  "entry": "sqlite_resource_state",
+  "core_schema": "hepta.hia.program.v9",
+  "existing_native_profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+  "native_export_tuple": [
+    [
+      "sqlite_resource_state",
+      4096
+    ]
+  ],
+  "native_signature": "uint64_t sqlite_resource_state(const void *request, uint64_t request_len, void *reply, uint64_t reply_len, void *workspace, uint64_t workspace_len)",
+  "native_return": "Existing wrapper: high u32 ABI status, low u32 Core result. Core success is 160; invalid frame UINT32_MAX; short output UINT32_MAX-1.",
+  "contract_consumption": "Standalone review/test contract, not a newly implemented toolchain manifest or extern ABI.",
+  "request": {
+    "bytes": 200,
+    "encoding": "25 little-endian u64 words",
+    "state": [
+      {
+        "word": 0,
+        "byte": 0,
+        "name": "version"
+      },
+      {
+        "word": 1,
+        "byte": 8,
+        "name": "owner"
+      },
+      {
+        "word": 2,
+        "byte": 16,
+        "name": "database"
+      },
+      {
+        "word": 3,
+        "byte": 24,
+        "name": "revision"
+      },
+      {
+        "word": 4,
+        "byte": 32,
+        "name": "connection_generation"
+      },
+      {
+        "word": 5,
+        "byte": 40,
+        "name": "connection"
+      },
+      {
+        "word": 6,
+        "byte": 48,
+        "name": "transaction_generation"
+      },
+      {
+        "word": 7,
+        "byte": 56,
+        "name": "transaction"
+      },
+      {
+        "word": 8,
+        "byte": 64,
+        "name": "transaction_parent"
+      },
+      {
+        "word": 9,
+        "byte": 72,
+        "name": "statement_generation"
+      },
+      {
+        "word": 10,
+        "byte": 80,
+        "name": "statement"
+      },
+      {
+        "word": 11,
+        "byte": 88,
+        "name": "statement_connection"
+      },
+      {
+        "word": 12,
+        "byte": 96,
+        "name": "statement_transaction"
+      },
+      {
+        "word": 13,
+        "byte": 104,
+        "name": "cancelled"
+      },
+      {
+        "word": 14,
+        "byte": 112,
+        "name": "pending"
+      },
+      {
+        "word": 15,
+        "byte": 120,
+        "name": "last_result"
+      }
+    ],
+    "command": [
+      {
+        "name": "event",
+        "word": 16,
+        "byte": 128
+      },
+      {
+        "name": "expected_owner",
+        "word": 17,
+        "byte": 136
+      },
+      {
+        "name": "expected_database",
+        "word": 18,
+        "byte": 144
+      },
+      {
+        "name": "expected_revision",
+        "word": 19,
+        "byte": 152
+      },
+      {
+        "name": "expected_connection_generation",
+        "word": 20,
+        "byte": 160
+      },
+      {
+        "name": "expected_transaction_generation",
+        "word": 21,
+        "byte": 168
+      },
+      {
+        "name": "expected_statement_generation",
+        "word": 22,
+        "byte": 176
+      },
+      {
+        "name": "expected_pending_call_ticket",
+        "word": 23,
+        "byte": 184
+      },
+      {
+        "name": "reserved_zero",
+        "word": 24,
+        "byte": 192
+      }
+    ],
+    "state_capacity": "One externally exposed connection, one transaction, one statement. Internal SQLite-owned objects are not exposed or modeled by this policy."
+  },
+  "states": {
+    "connection": {
+      "CLOSED": 0,
+      "OPENING": 1,
+      "OPEN": 2,
+      "CLOSING": 3,
+      "QUARANTINED": 4
+    },
+    "transaction": {
+      "NONE": 0,
+      "BEGINNING": 1,
+      "ACTIVE": 2,
+      "COMMITTING": 3,
+      "ROLLING_BACK": 4,
+      "UNKNOWN": 5
+    },
+    "statement": {
+      "NONE": 0,
+      "PREPARING": 1,
+      "READY": 2,
+      "STEPPING": 3,
+      "ROW": 4,
+      "DONE": 5,
+      "FINALIZING": 6,
+      "FAILED": 7,
+      "UNKNOWN": 8
+    },
+    "last_result": {
+      "NONE": 0,
+      "COMMITTED": 1,
+      "ROLLED_BACK": 2,
+      "NOT_COMMITTED": 3
+    }
+  },
+  "reply": {
+    "bytes": 160,
+    "header": [
+      "version=1",
+      "semantic status code",
+      "event echoed",
+      "resulting pending-call ticket"
+    ],
+    "state": "The complete resulting 16-word state follows the 32-byte header. Semantic refusal echoes the entire original state unchanged.",
+    "writes": "Only first 160 output bytes are written; output suffix, request and workspace remain unchanged.",
+    "workspace": "Unused; zero length admitted by existing native wrapper."
+  },
+  "refusal_order": [
+    "Invalid canonical request => Core UINT32_MAX, no borrowed-buffer writes",
+    "Short output => Core UINT32_MAX-1, no borrowed-buffer writes",
+    "Owner => database => revision => connection generation => transaction generation => statement generation => pending ticket mismatch",
+    "Illegal event transition",
+    "Generation exhaustion on an allocation request",
+    "Insufficient remaining revision capacity for the exact next state cleanup/unknown-resolution reserve",
+    "Accepted transition"
+  ],
+  "semantic_status": {
+    "ACCEPTED": 0,
+    "WRONG_OWNER": 1,
+    "WRONG_DATABASE": 2,
+    "STALE_REVISION": 3,
+    "STALE_CONNECTION_GENERATION": 4,
+    "STALE_TRANSACTION_GENERATION": 5,
+    "STALE_STATEMENT_GENERATION": 6,
+    "WRONG_PENDING_CALL": 7,
+    "ILLEGAL_TRANSITION": 8,
+    "GENERATION_EXHAUSTED": 9,
+    "REVISION_HEADROOM_EXHAUSTED": 10
+  },
+  "events": [
+    {
+      "event": 1,
+      "name": "OPEN_REQUEST",
+      "guard": "closed connection; no unresolved transaction",
+      "transition": "Increment connection generation; OPENING; assign pending call ticket",
+      "required_external_fact": "Request only; does not establish an open connection"
+    },
+    {
+      "event": 2,
+      "name": "OPENED",
+      "guard": "OPENING",
+      "transition": "OPEN; clear pending",
+      "required_external_fact": "Actual open succeeded, correct canonical database and exclusive owner authority already held"
+    },
+    {
+      "event": 3,
+      "name": "OPEN_FAILED",
+      "guard": "OPENING",
+      "transition": "CLOSED; clear pending",
+      "required_external_fact": "No surviving foreign connection from the failed attempt"
+    },
+    {
+      "event": 4,
+      "name": "BEGIN_REQUEST",
+      "guard": "OPEN; no transaction or statement",
+      "transition": "Increment transaction generation; BEGINNING; bind connection generation; clear old result; assign ticket",
+      "required_external_fact": "Issue the original BEGIN IMMEDIATE only at its original ordered position"
+    },
+    {
+      "event": 5,
+      "name": "BEGAN",
+      "guard": "BEGINNING",
+      "transition": "ACTIVE; clear pending; retain cancellation flag",
+      "required_external_fact": "The same connection began the actual transaction"
+    },
+    {
+      "event": 6,
+      "name": "BEGIN_FAILED",
+      "guard": "BEGINNING",
+      "transition": "No active transaction; clear parent, cancellation, pending and result",
+      "required_external_fact": "Provider verified no active transaction survived; failure is not unknown"
+    },
+    {
+      "event": 7,
+      "name": "PREPARE_REQUEST",
+      "guard": "ACTIVE; no statement; no cancellation",
+      "transition": "Increment statement generation; PREPARING; bind connection and transaction generations; assign ticket",
+      "required_external_fact": "One externally exposed statement at a time in this bounded profile"
+    },
+    {
+      "event": 8,
+      "name": "PREPARED",
+      "guard": "PREPARING",
+      "transition": "READY; clear pending",
+      "required_external_fact": "Actual statement exists and has the bound parents"
+    },
+    {
+      "event": 9,
+      "name": "PREPARE_FAILED",
+      "guard": "PREPARING",
+      "transition": "No statement; clear parents and pending",
+      "required_external_fact": "Any partially created foreign statement has already been released"
+    },
+    {
+      "event": 10,
+      "name": "STEP_REQUEST",
+      "guard": "READY or ROW; ACTIVE; no cancellation",
+      "transition": "STEPPING; assign ticket",
+      "required_external_fact": "One pending operation only"
+    },
+    {
+      "event": 11,
+      "name": "ROW",
+      "guard": "STEPPING",
+      "transition": "ROW; clear pending",
+      "required_external_fact": "Actual matching call produced a row; no statement destruction implied"
+    },
+    {
+      "event": 12,
+      "name": "DONE",
+      "guard": "STEPPING",
+      "transition": "DONE; clear pending",
+      "required_external_fact": "Actual matching call completed stepping; statement still requires finalization"
+    },
+    {
+      "event": 13,
+      "name": "STEP_FAILED",
+      "guard": "STEPPING",
+      "transition": "FAILED; clear pending",
+      "required_external_fact": "Call completion is known; actual statement remains owned and must be finalized"
+    },
+    {
+      "event": 14,
+      "name": "FINALIZE_REQUEST",
+      "guard": "READY, ROW, DONE or FAILED; ACTIVE",
+      "transition": "FINALIZING; assign ticket",
+      "required_external_fact": "Cannot overlap an in-flight step or prepare"
+    },
+    {
+      "event": 15,
+      "name": "FINALIZED",
+      "guard": "FINALIZING",
+      "transition": "No statement; clear parents and pending",
+      "required_external_fact": "Actual foreign statement is released; original finalize error remains a separate provider/domain result"
+    },
+    {
+      "event": 16,
+      "name": "CANCEL_REQUEST",
+      "guard": "BEGINNING, ACTIVE, COMMITTING or ROLLING_BACK",
+      "transition": "Set cancelled; retain pending ticket and actual resource states",
+      "required_external_fact": "Only a cancellation request; does not acknowledge interrupt, rollback or cleanup"
+    },
+    {
+      "event": 17,
+      "name": "COMMIT_REQUEST",
+      "guard": "ACTIVE; no statement; no cancellation",
+      "transition": "COMMITTING; assign ticket",
+      "required_external_fact": "Only after the complete original transaction read/write sequence and all statements settled"
+    },
+    {
+      "event": 18,
+      "name": "COMMITTED",
+      "guard": "COMMITTING",
+      "transition": "No transaction; clear parent/cancellation/pending; last_result COMMITTED",
+      "required_external_fact": "Actual matching commit completed; a concurrent cancellation cannot relabel it as rollback"
+    },
+    {
+      "event": 19,
+      "name": "COMMIT_FAILED_ACTIVE",
+      "guard": "COMMITTING",
+      "transition": "ACTIVE; clear pending; retain cancellation",
+      "required_external_fact": "Provider explicitly verified the transaction remains active; error code alone is insufficient"
+    },
+    {
+      "event": 20,
+      "name": "COMMIT_FAILED_ROLLED_BACK",
+      "guard": "COMMITTING",
+      "transition": "No transaction; clear parent/cancellation/pending; last_result ROLLED_BACK",
+      "required_external_fact": "Provider explicitly verified completed rollback"
+    },
+    {
+      "event": 21,
+      "name": "ROLLBACK_REQUEST",
+      "guard": "ACTIVE; no statement",
+      "transition": "ROLLING_BACK; assign ticket",
+      "required_external_fact": "Does not itself prove rollback"
+    },
+    {
+      "event": 22,
+      "name": "ROLLED_BACK",
+      "guard": "ROLLING_BACK",
+      "transition": "No transaction; clear parent/cancellation/pending; last_result ROLLED_BACK",
+      "required_external_fact": "Actual matching rollback completed"
+    },
+    {
+      "event": 23,
+      "name": "CLOSE_REQUEST",
+      "guard": "OPEN; no transaction or statement",
+      "transition": "CLOSING; assign ticket",
+      "required_external_fact": "Refuses outstanding children"
+    },
+    {
+      "event": 24,
+      "name": "CLOSED",
+      "guard": "CLOSING",
+      "transition": "CLOSED; clear pending",
+      "required_external_fact": "Actual foreign connection has been released"
+    },
+    {
+      "event": 25,
+      "name": "CALL_UNKNOWN",
+      "guard": "A nonzero pending call ticket",
+      "transition": "QUARANTINED; any live transaction/statement becomes UNKNOWN; clear pending",
+      "required_external_fact": "No claim about which external effect occurred; caller forbids retries and isolates all affected foreign resources"
+    },
+    {
+      "event": 26,
+      "name": "QUARANTINE_DISPOSED",
+      "guard": "QUARANTINED",
+      "transition": "CLOSED; clear physical statement and cancellation; preserve UNKNOWN transaction and parent",
+      "required_external_fact": "Trusted owner proved all foreign handles and calls quiescent and disposed; this is not transaction-result resolution"
+    },
+    {
+      "event": 27,
+      "name": "RESOLVE_COMMITTED",
+      "guard": "CLOSED with UNKNOWN transaction",
+      "transition": "Clear UNKNOWN transaction; last_result COMMITTED",
+      "required_external_fact": "Trusted unique owner validated original database, full occurrence/event/payload/fence and receipt readback; no synthetic second journal"
+    },
+    {
+      "event": 28,
+      "name": "RESOLVE_NOT_COMMITTED",
+      "guard": "CLOSED with UNKNOWN transaction",
+      "transition": "Clear UNKNOWN transaction; last_result NOT_COMMITTED",
+      "required_external_fact": "Trusted unique owner established non-commit from actual recovery/readback; absence of an acknowledgement alone does not qualify"
+    }
+  ],
+  "invariants": [
+    "Owner and database are nonzero trusted registry identities and immutable within the state. They do not authenticate pointers, paths, leases or user input.",
+    "Registry identity is not a shortened digest or replacement for original full business identities; existing canonical path/inode/authority/fence validation remains external.",
+    "All counters and tickets are u64, never wrap, and are bounded by revision. Every accepted event increments revision.",
+    "Connection, transaction and statement allocations each increment their own generation; generations are retained after destruction.",
+    "An active transaction binds the exact connection generation. A live statement binds the exact connection and transaction generations.",
+    "At most one external call is pending; its ticket is the revision allocated at request time. Cancellation changes revision but preserves that ticket.",
+    "ACKs use the current serialized owner snapshot plus the original pending ticket. A delayed result from an older call is rejected even when the same statement generation is reused.",
+    "Normal close refuses child resources. Unknown calls quarantine; physical disposal preserves unresolved transaction outcome.",
+    "Caller supplies every resource fact from a trusted provider and adopts accepted output with actual snapshot CAS. Arbitrary clients cannot write this ledger or submit resolution facts.",
+    "last_result describes the resource transaction only; it must not be substituted for the product operation outcome.",
+    "Every accepted post-state reserves its required cleanup/readback transitions; request admission and repeated cancellation cannot consume that reserve."
+  ],
+  "product_transaction_boundary": [
+    "No production route or SQL implementation is changed by this patch.",
+    "The complete original reconcile_with_payload sequence and original database remain authoritative.",
+    "Do not move the Indeterminate-before-replay check, payload CAS, fence checks, event insert or receipt construction.",
+    "Do not split apply_in_transaction from its original domain mutation transaction.",
+    "Use only isolated/compute-only shadow policy during transition; never replay actual writes into the same database through a second owner."
+  ],
+  "qualification": {
+    "local_source_policy_tests": "separately recorded",
+    "original_hepta_verifier": "NOT_RUN_BY_CHILD",
+    "original_direct_native_backend": "NOT_RUN_BY_CHILD",
+    "sqlite_provider": "NOT_IMPLEMENTED",
+    "product_hia_writer_exit": false
+  },
+  "policy_revision": 2,
+  "supersedes_source_sha256": "893a3483da11961e03565c237d20f7a6873f5042960ca6278d434f3d1ec2034a",
+  "revision_headroom": {
+    "admission": "U64_MAX - current_revision > reserve(exact_next_state), after identity / legality / generation guards",
+    "purpose": "Leave enough revisions for every actual in-flight result followed by a bounded close path, including close-unknown disposal and unknown-transaction resolution. Cancel retains the same reserve and cannot consume it.",
+    "reserves": {
+      "CLOSED_NONE": 0,
+      "CLOSED_UNKNOWN_TRANSACTION": 1,
+      "OPENING": 4,
+      "OPEN_NO_TRANSACTION": 3,
+      "BEGINNING": 6,
+      "ACTIVE_NO_STATEMENT": 5,
+      "ACTIVE_PREPARING_OR_STEPPING": 8,
+      "ACTIVE_READY_ROW_DONE_FAILED": 7,
+      "ACTIVE_FINALIZING": 6,
+      "COMMITTING": 6,
+      "ROLLING_BACK": 4,
+      "CLOSING": 2,
+      "QUARANTINED_NO_TRANSACTION": 1,
+      "QUARANTINED_UNKNOWN_TRANSACTION": 2
+    },
+    "limits": "The budget preserves representability of state transitions. It does not manufacture an unavailable provider acknowledgement, physical disposal fact or durable readback. Waiting without a fact consumes no revision.",
+    "canonical_vs_admitted": "Canonical encoding checks shape, not authorized history. Actual owner snapshots must originate from initialization and accepted transitions. Inputs from the unsafe superseded policy cannot be adopted merely because their encoding is canonical."
+  }
+}

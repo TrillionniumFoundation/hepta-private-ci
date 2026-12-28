@@ -34,6 +34,8 @@ mod tests {
     #[test]
     fn retry_policy_is_variant_specific() {
         assert!(ObjectiveError::FeasibilityBudgetExhausted.retryable());
+        assert!(!ObjectiveError::NativeBoundary.retryable());
+        assert_eq!(ObjectiveError::NativeBoundary.code(), "OBJ-E010");
         assert!(ObjectiveAdmissionError::SourceFromFuture.retryable());
         assert!(!ObjectiveAdmissionError::LocaleNotAllowed.retryable());
         assert!(!ObjectiveAdmissionError::SourceStale.retryable());

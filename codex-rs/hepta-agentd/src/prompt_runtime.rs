@@ -52,6 +52,12 @@ use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
 
+#[path = "prompt_runtime_current.rs"]
+mod current;
+
+pub use current::PromptBoundRetrievalContext;
+pub use current::PromptRegistryCurrentV1;
+
 pub const AGENTD_PROMPT_REGISTRY_MAX_RECORDS: usize = 16_384;
 const MAX_STAGED_TURNS: usize = 256;
 const MAX_DISPATCH_RECORDS: usize = 1024;
@@ -843,6 +849,14 @@ struct PromptRuntimeStore {
     secure_root: File,
     #[cfg(test)]
     fail_directory_sync_after_rename_once: AtomicBool,
+}
+
+impl Drop for PromptRuntimeStore {
+    fn drop(&mut self) {
+        // A concurrent fork may retain this file description until exec.
+        // The lock belongs to this owner, not to the inherited descriptor.
+        let _ = self._lock.unlock();
+    }
 }
 
 impl PromptRuntimeStore {

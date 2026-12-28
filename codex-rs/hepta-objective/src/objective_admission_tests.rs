@@ -533,3 +533,215 @@ fn measurement_ordinary_admission_compile_v1() {
         })
     );
 }
+
+#[test]
+fn timestamp_admission_keeps_observation_clock_and_deadline_error_order() {
+    let profile = profile();
+    let mut envelope = envelope();
+    envelope.deadline = Some("2100-02-29T10:05:00Z".to_string());
+    let mut context = context(&profile, &envelope);
+
+    context.now_unix_micros = OBSERVED_MICROS - profile.maximum_future_skew_micros - 1;
+    assert_eq!(
+        admit_objective_v1(&envelope, &profile, &context).expect_err("future observation"),
+        ObjectiveAdmissionError::SourceFromFuture
+    );
+    context.now_unix_micros = OBSERVED_MICROS + profile.maximum_source_age_micros + 1;
+    assert_eq!(
+        admit_objective_v1(&envelope, &profile, &context).expect_err("stale observation"),
+        ObjectiveAdmissionError::SourceStale
+    );
+    context.now_unix_micros = u64::MAX;
+    assert_eq!(
+        admit_objective_v1(&envelope, &profile, &context).expect_err("clock bound"),
+        ObjectiveAdmissionError::InvalidTimestamp("now")
+    );
+
+    envelope.observed_at = "2100-02-29T10:00:00Z".to_string();
+    let error = admit_objective_v1(&envelope, &profile, &context)
+        .expect_err("observation precedes clock and deadline errors");
+    assert_eq!(
+        error,
+        ObjectiveAdmissionError::InvalidTimestamp("observedAt")
+    );
+    assert_eq!(error.code(), "OBJ-E001");
+
+    envelope.observed_at = "2026-09-08T10:00:00Z".to_string();
+    context.now_unix_micros = NOW_MICROS;
+    let error = admit_objective_v1(&envelope, &profile, &context)
+        .expect_err("deadline parsed after a valid observation");
+    assert_eq!(error, ObjectiveAdmissionError::InvalidTimestamp("deadline"));
+    assert_eq!(error.code(), "OBJ-E001");
+}
+
+#[test]
+fn timestamp_admission_retains_required_missing_before_and_expired_deadlines() {
+    let mut profile = profile();
+    let mut envelope = envelope();
+    let mut context = context(&profile, &envelope);
+    envelope.deadline = None;
+    assert_eq!(
+        admit_objective_v1(&envelope, &profile, &context).expect_err("required deadline"),
+        ObjectiveAdmissionError::DeadlineMissing
+    );
+
+    profile.deadline_required = false;
+    context.selected_profile_digest = profile.digest().expect("optional deadline profile");
+    let admitted =
+        admit_objective_v1(&envelope, &profile, &context).expect("optional missing deadline");
+    assert_eq!(admitted.receipt().deadline_unix_micros, None);
+
+    envelope.deadline = Some("2026-09-08T09:59:59Z".to_string());
+    assert_eq!(
+        admit_objective_v1(&envelope, &profile, &context).expect_err("deadline before observation"),
+        ObjectiveAdmissionError::DeadlineBeforeObservation
+    );
+    envelope.deadline = Some("2026-09-08T10:00:00.500000Z".to_string());
+    assert_eq!(
+        admit_objective_v1(&envelope, &profile, &context).expect_err("expired deadline"),
+        ObjectiveAdmissionError::DeadlineExpired
+    );
+    envelope.deadline = Some("2026-09-08T10:00:01Z".to_string());
+    let admitted =
+        admit_objective_v1(&envelope, &profile, &context).expect("deadline equal to trusted now");
+    assert_eq!(admitted.receipt().deadline_unix_micros, Some(NOW_MICROS));
+}
+
+#[test]
+fn timestamp_epoch_and_maximum_reach_real_admission_and_compilation() {
+    for (timestamp, micros) in [
+        ("1970-01-01T00:00:00Z", 0),
+        ("9999-12-31T23:59:59.999999Z", 253_402_300_799_999_999),
+    ] {
+        let profile = profile();
+        let mut envelope = envelope();
+        envelope.observed_at = timestamp.to_string();
+        envelope.deadline = Some(timestamp.to_string());
+        let mut context = context(&profile, &envelope);
+        context.now_unix_micros = micros;
+
+        let admitted =
+            admit_objective_v1(&envelope, &profile, &context).expect("timestamp admission");
+        assert_eq!(admitted.receipt().observed_at_unix_micros, micros);
+        assert_eq!(admitted.receipt().deadline_unix_micros, Some(micros));
+        let compiled = compile_admitted_objective_v1(admitted).expect("admitted compilation");
+        assert_eq!(compiled.receipt.observed_at_unix_micros, micros);
+        assert_eq!(compiled.receipt.deadline_unix_micros, Some(micros));
+        assert!(!compiled.receipt.authority.grants_any());
+        assert!(compiled.compile_result.is_ok());
+    }
+}
+
+#[test]
+fn evidence_confidence_q32_reaches_admission_and_protocol_with_original_truncation()
+-> Result<(), Box<dyn std::error::Error>> {
+    let profile = profile();
+    for (ppm, expected_raw) in [
+        (0, 0),
+        (1, 4_294),
+        (15_624, 67_104_569),
+        (15_625, 67_108_864),
+        (333_333, 1_431_654_333),
+        (500_000, 2_147_483_648),
+        (999_999, 4_294_963_001),
+        (1_000_000, 4_294_967_296),
+    ] {
+        let mut envelope = envelope();
+        envelope.structured_intent.evidence_requirements[0].minimum_confidence_ppm = ppm;
+        refresh_intent_digest(&mut envelope);
+        let context = context(&profile, &envelope);
+        let outcome = admit_and_compile_objective_v1(&envelope, &profile, &context)?;
+        let Ok(compiled) = outcome.compile_result else {
+            panic!("valid evidence fixture must compile");
+        };
+        let evidence = compiled
+            .objective
+            .success_predicates
+            .iter()
+            .find(|predicate| predicate.id.as_str() == "evidence.quality")
+            .ok_or("compiled evidence predicate is missing")?;
+        assert_eq!(evidence.bound.raw(), expected_raw);
+        let artifact =
+            encode_objective_function_v1(&compiled, &envelope, &profile, &outcome.receipt)?;
+        let decoded = crate::decode_objective_function_v1(artifact.canonical_bytes())?;
+        assert_eq!(decoded.canonical_bytes(), artifact.canonical_bytes());
+        let wire: serde_json::Value = serde_json::from_slice(artifact.canonical_bytes())?;
+        assert_eq!(
+            wire["evidenceRequirements"],
+            serde_json::json!([{
+                "id": "evidence.quality",
+                "axis": "evidence.confidence",
+                "minimumConfidencePpm": ppm,
+                "evidenceSource": "observer.evidence",
+                "terminal": true,
+            }])
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn evidence_confidence_validation_keeps_mapping_range_and_identifier_precedence() {
+    let mut profile = profile();
+    let mut envelope = envelope();
+    let source = &mut envelope.structured_intent.evidence_requirements[0];
+    source.requirement_id = "missing".to_string();
+    source.evidence_source_id = "invalid / evidence".to_string();
+    source.minimum_confidence_ppm = u32::MAX;
+    assert_eq!(
+        super::adapt_evidence_requirement(source, &profile),
+        Err(ObjectiveAdmissionError::UnknownEvidenceRequirement)
+    );
+    profile.evidence_requirements[0].source_requirement_id = source.requirement_id.clone();
+    assert_eq!(
+        super::adapt_evidence_requirement(source, &profile),
+        Err(ObjectiveAdmissionError::ResourceOverflow(
+            "minimumConfidencePpm"
+        ))
+    );
+    source.minimum_confidence_ppm = 1;
+    source.requirement_id = "invalid / requirement".to_string();
+    profile.evidence_requirements[0].source_requirement_id = source.requirement_id.clone();
+    assert_eq!(
+        super::adapt_evidence_requirement(source, &profile),
+        Err(ObjectiveAdmissionError::InvalidIdentifier("requirementId"))
+    );
+    source.requirement_id = "evidence.quality".to_string();
+    profile.evidence_requirements[0].source_requirement_id = source.requirement_id.clone();
+    assert_eq!(
+        super::adapt_evidence_requirement(source, &profile),
+        Err(ObjectiveAdmissionError::InvalidIdentifier(
+            "requirement.evidenceSourceId"
+        ))
+    );
+}
+
+#[test]
+fn evidence_protocol_rejects_a_nearest_rounded_bound() -> Result<(), Box<dyn std::error::Error>> {
+    let profile = profile();
+    let mut envelope = envelope();
+    envelope.structured_intent.evidence_requirements[0].minimum_confidence_ppm = 1;
+    refresh_intent_digest(&mut envelope);
+    let context = context(&profile, &envelope);
+    let outcome = admit_and_compile_objective_v1(&envelope, &profile, &context)?;
+    let Ok(mut compiled) = outcome.compile_result else {
+        panic!("valid evidence fixture must compile");
+    };
+    let evidence = compiled
+        .objective
+        .success_predicates
+        .iter_mut()
+        .find(|predicate| predicate.id.as_str() == "evidence.quality")
+        .ok_or("compiled evidence predicate is missing")?;
+    evidence.bound = FixedQ32::from_raw(/*raw*/ 4_295);
+    compiled.objective.semantic_digest = Digest32::of_bytes(
+        &crate::canonical_native_objective_semantic_bytes_v1(&compiled.objective),
+    );
+    assert_eq!(
+        encode_objective_function_v1(&compiled, &envelope, &profile, &outcome.receipt),
+        Err(crate::ObjectiveFunctionV1Error::ProjectionMismatch(
+            "evidence lowering"
+        ))
+    );
+    Ok(())
+}

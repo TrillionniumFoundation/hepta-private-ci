@@ -14,6 +14,11 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
+#[cfg(feature = "hia-native")]
+mod native_portfolio_selection;
+#[cfg(any(feature = "hia-native", test))]
+mod request_admission;
+
 pub mod canonical;
 mod graph;
 pub mod local_shadow;
@@ -39,8 +44,11 @@ pub use resource_portfolio::canonical_action_risk_profile_digest;
 pub use resource_portfolio::select_resource_portfolio_shadow_v1;
 pub use resource_portfolio::validate_action_risk_profile_v1;
 
+#[cfg(not(feature = "hia-native"))]
 const MAX_CANDIDATES: usize = 4_096;
+#[cfg(not(feature = "hia-native"))]
 const MAX_SELECTED: usize = 128;
+#[cfg(not(feature = "hia-native"))]
 const MAX_BUDGET: u64 = 1_000_000;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -119,9 +127,42 @@ impl fmt::Display for Error {
 impl StdError for Error {}
 
 pub fn optimize(request: OptimizationRequest) -> Result<PromptPortfolioReceipt, Error> {
-    optimize_with_factor_graph_constraints(request, &BTreeSet::new(), &BTreeSet::new())
+    #[cfg(feature = "hia-native")]
+    {
+        optimize_with_native_factor_graph_constraints(
+            request,
+            &BTreeSet::new(),
+            &BTreeSet::new(),
+            native_portfolio_selection::PublicScope::Unconstrained,
+        )
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        optimize_with_factor_graph_constraints(request, &BTreeSet::new(), &BTreeSet::new())
+    }
 }
 
+#[cfg(feature = "hia-native")]
+pub(crate) fn optimize_with_native_factor_graph_constraints(
+    request: OptimizationRequest,
+    conflicts: &BTreeSet<(StableId, StableId)>,
+    substitutes: &BTreeSet<(StableId, StableId)>,
+    scope: native_portfolio_selection::PublicScope,
+) -> Result<PromptPortfolioReceipt, Error> {
+    native_portfolio_selection::execute_public(
+        request,
+        conflicts,
+        substitutes,
+        scope,
+        |source, output, workspace| {
+            codex_utils_hia_native::prompt_portfolio_selection(source, output, workspace)
+                .map_err(|error| error.to_string())
+        },
+    )
+    .unwrap_or_else(|error| panic!("native Prompt selection boundary failed: {error:?}"))
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub(crate) fn optimize_with_factor_graph_constraints(
     mut request: OptimizationRequest,
     conflicts: &BTreeSet<(StableId, StableId)>,
@@ -229,6 +270,12 @@ pub(crate) fn optimize_with_factor_graph_constraints(
     })
 }
 
+#[cfg(feature = "hia-native")]
+fn validate_request(request: &OptimizationRequest) -> Result<(), Error> {
+    request_admission::validate(request)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn validate_request(request: &OptimizationRequest) -> Result<(), Error> {
     if request.candidates.len() > MAX_CANDIDATES {
         return Err(Error::CandidateLimitExceeded);

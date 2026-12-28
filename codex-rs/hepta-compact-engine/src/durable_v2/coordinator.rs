@@ -350,6 +350,73 @@ impl MemoryCheckpointCoordinatorV2 {
         ))
     }
 
+    /// Read and revalidate CURRENT without changing durable checkpoint state.
+    /// Recovery of outbox claims remains an explicit owner operation.
+    pub async fn read_current_checkpoint(
+        &self,
+        scope_id: &str,
+        purpose_id: &str,
+        now_unix_seconds: u64,
+    ) -> Result<Option<VerifiedCompactionSelectionV2>, CompactionCoordinatorErrorV2> {
+        self.store.verify_integrity().await?;
+        self.active_registry()?
+            .validate_current_at(now_unix_seconds)?;
+        let Some(selection) = self.store.select_current(scope_id, purpose_id).await? else {
+            return Ok(None);
+        };
+        let started = Instant::now();
+        let archive = expand_archive(&selection.proof_image, &selection.payload)?;
+        let archive_registry_digest = registry_digest_from_compact_archive(&selection.proof_image)?;
+        let historical_registry = self
+            .registries
+            .get(&archive_registry_digest.to_string())
+            .ok_or(CompactionCoordinatorErrorV2::Corrupt(
+                "historical signed manifest was not supplied at reopen",
+            ))?;
+        let publication = VerifiedCompactionPublicationV1::reopen(
+            &archive,
+            &selection.payload,
+            historical_registry,
+        )?;
+        publication.readmit_current_trust(self.active_registry()?, now_unix_seconds)?;
+
+        let checkpoint = publication.candidate().checkpoint();
+        if publication.owner_id().as_str() != selection.owner_id
+            || checkpoint.source_snapshot.vector.scope_id.as_str() != selection.scope_id
+            || checkpoint.source_snapshot.vector.purpose_id.as_str() != selection.purpose_id
+            || checkpoint.generation.get() != selection.generation
+            || checkpoint.checkpoint_digest != selection.checkpoint_digest
+            || checkpoint.predecessor_digest != selection.predecessor_checkpoint_digest
+            || checkpoint.source_snapshot.vector_digest != selection.source_snapshot_digest
+            || checkpoint.source_memory_snapshot_digest != selection.source_memory_snapshot_digest
+            || publication.candidate().candidate_digest() != selection.candidate_digest
+            || checkpoint.payload_digest != selection.payload_digest
+            || publication.proof().proof.proof_digest != selection.proof_digest
+        {
+            return Err(CompactionCoordinatorErrorV2::Corrupt(
+                "reopened publication differs from durable checkpoint metadata",
+            ));
+        }
+
+        let metrics = CompactionReopenMetricsV2 {
+            payload_bytes: u64::try_from(selection.payload.len()).unwrap_or(u64::MAX),
+            durable_archive_bytes: u64::try_from(selection.proof_image.len()).unwrap_or(u64::MAX),
+            observed_content_hashes: 4,
+            reopen_latency_micros: saturating_micros(started.elapsed().as_micros()),
+        };
+        Ok(Some(VerifiedCompactionSelectionV2 {
+            owner_id: selection.owner_id,
+            scope_id: selection.scope_id,
+            purpose_id: selection.purpose_id,
+            generation: selection.generation,
+            checkpoint_digest: selection.checkpoint_digest,
+            publication_digest: selection.publication_digest,
+            fell_back_from_revoked_head: selection.fell_back_from_revoked_head,
+            metrics,
+            publication,
+        }))
+    }
+
     pub async fn recover_current_checkpoint(
         &self,
         scope_id: &str,

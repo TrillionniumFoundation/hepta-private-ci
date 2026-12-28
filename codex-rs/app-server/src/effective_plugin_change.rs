@@ -1,6 +1,10 @@
 use std::collections::BTreeSet;
+use std::future::Future;
 use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
 
+use codex_analytics::AnalyticsEventsClient;
 use codex_app_server_protocol::ConfigBatchWriteParams;
 use codex_app_server_protocol::ConfigEdit;
 use codex_app_server_protocol::MergeStrategy;
@@ -11,58 +15,171 @@ use codex_core_plugins::remote::RemotePluginScope;
 use codex_core_plugins::remote::RemotePluginShareDiscoverability;
 use codex_login::AuthManager;
 use serde_json::json;
+use tokio_util::sync::CancellationToken;
+use tokio_util::task::TaskTracker;
 use tracing::warn;
 
 use crate::config_manager::ConfigManager;
+use crate::outgoing_message::OutgoingMessageSender;
 use crate::request_processors::ConfigRequestProcessor;
 use crate::request_serialization::RequestSerializationAccess;
 use crate::request_serialization::RequestSerializationQueueKey;
 use crate::request_serialization::RequestSerializationQueues;
+
+/// Background plugin notifications belong to the embedding runtime, not to
+/// the potentially longer-lived plugin synchronization threads.
+#[derive(Clone, Default)]
+pub(crate) struct PluginChangeTasks {
+    tracker: TaskTracker,
+    cancellation: CancellationToken,
+    failed: Arc<AtomicBool>,
+}
+
+struct PluginTaskCompletion {
+    failed: Arc<AtomicBool>,
+    completed: bool,
+}
+
+impl PluginTaskCompletion {
+    fn complete(mut self) {
+        self.completed = true;
+    }
+}
+
+impl Drop for PluginTaskCompletion {
+    fn drop(&mut self) {
+        if !self.completed {
+            self.failed.store(true, Ordering::Release);
+        }
+    }
+}
+
+impl PluginChangeTasks {
+    pub(crate) fn shutdown(&self) {
+        self.cancellation.cancel();
+        self.tracker.close();
+    }
+
+    pub(crate) async fn shutdown_and_wait(&self) -> bool {
+        self.shutdown();
+        self.tracker.wait().await;
+        !self.failed.load(Ordering::Acquire)
+    }
+
+    async fn run_queued(&self, future: impl Future<Output = ()>) {
+        // Queue entries acquire retirement ownership only when entered.
+        let _admission = self.tracker.token();
+        if self.cancellation.is_cancelled() {
+            return;
+        }
+        let completion = PluginTaskCompletion {
+            failed: Arc::clone(&self.failed),
+            completed: false,
+        };
+        // Config persistence offloads blocking writes. Once entered, await
+        // the original completion chain instead of detaching those writes.
+        future.await;
+        completion.complete();
+    }
+
+    fn spawn(&self, future: impl Future<Output = ()> + Send + 'static) {
+        let cancellation = self.cancellation.clone();
+        let completion = PluginTaskCompletion {
+            failed: Arc::clone(&self.failed),
+            completed: false,
+        };
+        // Consume the whole guard inside the task. Capturing only its Copy
+        // completion field would leave the failure guard in the caller.
+        self.tracker.spawn(async move {
+            tokio::select! {
+                biased;
+                () = cancellation.cancelled() => {}
+                () = future => {}
+            }
+            completion.complete();
+        });
+    }
+}
 
 /// Refresh plugin consumers and trust hooks from newly materialized Workspace + Listed bundles.
 pub(crate) fn effective_plugins_changed_callback(
     auth_manager: Arc<AuthManager>,
     thread_manager: Arc<ThreadManager>,
     config_manager: ConfigManager,
-    config_processor: ConfigRequestProcessor,
+    outgoing: Arc<OutgoingMessageSender>,
+    analytics_events_client: AnalyticsEventsClient,
     request_serialization_queues: RequestSerializationQueues,
+    tasks: PluginChangeTasks,
 ) -> Arc<dyn Fn(EffectivePluginsChange) + Send + Sync> {
+    let auth_manager = Arc::downgrade(&auth_manager);
+    let thread_manager = Arc::downgrade(&thread_manager);
+    let outgoing = Arc::downgrade(&outgoing);
     Arc::new(move |change| {
-        thread_manager.plugins_manager().clear_cache();
-        thread_manager.skills_service().clear_cache();
+        // Count admission before checking cancellation. Shutdown cannot finish
+        // between this check and registration of the work below.
+        let _admission = tasks.tracker.token();
+        if tasks.cancellation.is_cancelled() {
+            return;
+        }
+        let Some(manager) = thread_manager.upgrade() else {
+            return;
+        };
+        manager.plugins_manager().clear_cache();
+        manager.skills_service().clear_cache();
 
-        let refresh_thread_manager = Arc::clone(&thread_manager);
-        tokio::spawn(async move {
-            refresh_thread_manager.invalidate_mcp_runtimes().await;
-            refresh_thread_manager.refresh_hook_runtimes().await;
+        tasks.spawn(async move {
+            manager.invalidate_mcp_runtimes().await;
+            manager.refresh_hook_runtimes().await;
         });
 
         if change.materialized_remote_plugins.is_empty() {
             return;
         }
 
-        let trust_auth_manager = Arc::clone(&auth_manager);
-        let trust_thread_manager = Arc::clone(&thread_manager);
+        let trust_auth_manager = auth_manager.clone();
+        let trust_thread_manager = thread_manager.clone();
+        let trust_outgoing = outgoing.clone();
         let trust_config_manager = config_manager.clone();
-        let trust_config_processor = config_processor.clone();
+        let trust_analytics = analytics_events_client.clone();
         let trust_request_serialization_queues = request_serialization_queues.clone();
-        tokio::spawn(async move {
+        let queued_tasks = tasks.clone();
+        tasks.spawn(async move {
             trust_request_serialization_queues
                 .enqueue_background(
                     RequestSerializationQueueKey::Global("config"),
                     RequestSerializationAccess::Exclusive,
                     async move {
-                        if let Err(err) = trust_materialized_plugin_hooks(
-                            change.materialized_remote_plugins,
-                            &trust_auth_manager,
-                            &trust_thread_manager,
-                            &trust_config_manager,
-                            &trust_config_processor,
-                        )
-                        .await
-                        {
-                            warn!(error = %err, "failed to trust materialized plugin hooks");
-                        }
+                        // Queued work retains only weak runtime capabilities.
+                        queued_tasks
+                            .run_queued(async move {
+                                let Some(trust_auth_manager) = trust_auth_manager.upgrade() else {
+                                    return;
+                                };
+                                let Some(trust_thread_manager) = trust_thread_manager.upgrade() else {
+                                    return;
+                                };
+                                let Some(trust_outgoing) = trust_outgoing.upgrade() else {
+                                    return;
+                                };
+                                let trust_config_processor = ConfigRequestProcessor::new(
+                                    trust_outgoing,
+                                    trust_config_manager.clone(),
+                                    Arc::clone(&trust_thread_manager),
+                                    trust_analytics,
+                                );
+                                if let Err(err) = trust_materialized_plugin_hooks(
+                                    change.materialized_remote_plugins,
+                                    &trust_auth_manager,
+                                    &trust_thread_manager,
+                                    &trust_config_manager,
+                                    &trust_config_processor,
+                                )
+                                .await
+                                {
+                                    warn!(error = %err, "failed to trust materialized plugin hooks");
+                                }
+                            })
+                            .await;
                     },
                 )
                 .await;

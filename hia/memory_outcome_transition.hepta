@@ -1,0 +1,187 @@
+hia-asm.v1 hepta.hia.program.v9 codex_memory_outcome_transition
+fn f0(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf)
+  entry_valid:bool = call(entry_s) {"function":"valid_frame"}
+  branch entry_valid capacity(entry_s,entry_o) invalid()
+block capacity(capacity_s:readbuf,capacity_o:mutbuf)
+  capacity_size:usize = buffer.len(capacity_o)
+  capacity_required:usize = const() {"value":72}
+  capacity_enough:bool = compare.ge(capacity_size,capacity_required)
+  branch capacity_enough admitted(capacity_s,capacity_o) short()
+block admitted(admitted_s:readbuf,admitted_o:mutbuf)
+  _ = call(admitted_s,admitted_o) {"function":"decide"}
+  _ = call(admitted_s,admitted_o) {"function":"echo_source"}
+  admitted_size:u32 = const() {"value":72}
+  ret(admitted_size)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn valid_frame(entry_s:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf)
+  entry_size:usize = buffer.len(entry_s)
+  entry_required:usize = const() {"value":40}
+  entry_exact:bool = compare.eq(entry_size,entry_required)
+  branch entry_exact fields(entry_s) no()
+block fields(fields_s:readbuf)
+  fields_i0:usize = const() {"value":0}
+  fields_i1:usize = const() {"value":1}
+  fields_i2:usize = const() {"value":2}
+  fields_i3:usize = const() {"value":3}
+  fields_i4:usize = const() {"value":4}
+  fields_version:u64 = call(fields_s,fields_i0) {"function":"word"}
+  fields_present:u64 = call(fields_s,fields_i1) {"function":"word"}
+  fields_state:u64 = call(fields_s,fields_i2) {"function":"word"}
+  fields_kind:u64 = call(fields_s,fields_i3) {"function":"word"}
+  fields_duplicate:u64 = call(fields_s,fields_i4) {"function":"word"}
+  fields_one:u64 = const() {"value":1}
+  fields_four:u64 = const() {"value":4}
+  fields_six:u64 = const() {"value":6}
+  fields_version_ok:bool = compare.eq(fields_version,fields_one)
+  fields_present_ok:bool = compare.le(fields_present,fields_one)
+  fields_state_ok:bool = compare.le(fields_state,fields_four)
+  fields_kind_ok:bool = compare.le(fields_kind,fields_six)
+  fields_duplicate_ok:bool = compare.le(fields_duplicate,fields_one)
+  fields_pair0:bool = bool.and(fields_version_ok,fields_present_ok)
+  fields_pair1:bool = bool.and(fields_state_ok,fields_kind_ok)
+  fields_first_four:bool = bool.and(fields_pair0,fields_pair1)
+  fields_valid:bool = bool.and(fields_first_four,fields_duplicate_ok)
+  ret(fields_valid)
+block no()
+  no_value:bool = const() {"value":false}
+  ret(no_value)
+end
+fn decide(entry_s:readbuf,entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf)
+  entry_i4:usize = const() {"value":4}
+  entry_duplicate:u64 = call(entry_s,entry_i4) {"function":"word"}
+  entry_one:u64 = const() {"value":1}
+  entry_seen:bool = compare.eq(entry_duplicate,entry_one)
+  branch entry_seen duplicate(entry_o) presence(entry_s,entry_o)
+block duplicate(duplicate_o:mutbuf)
+  duplicate_code:u64 = const() {"value":1}
+  _ = call(duplicate_o,duplicate_code) {"function":"domain_error"}
+  ret()
+block presence(presence_s:readbuf,presence_o:mutbuf)
+  presence_i1:usize = const() {"value":1}
+  presence_i3:usize = const() {"value":3}
+  presence_value:u64 = call(presence_s,presence_i1) {"function":"word"}
+  presence_kind:u64 = call(presence_s,presence_i3) {"function":"word"}
+  presence_zero:u64 = const() {"value":0}
+  presence_missing:bool = compare.eq(presence_value,presence_zero)
+  branch presence_missing missing(presence_o,presence_kind) existing(presence_s,presence_o,presence_kind)
+block missing(missing_o:mutbuf,missing_kind:u64)
+  missing_zero:u64 = const() {"value":0}
+  missing_admission:bool = compare.eq(missing_kind,missing_zero)
+  branch missing_admission queued(missing_o) before_admission(missing_o)
+block queued(queued_o:mutbuf)
+  queued_state:u64 = const() {"value":0}
+  _ = call(queued_o,queued_state) {"function":"success"}
+  ret()
+block before_admission(before_admission_o:mutbuf)
+  before_admission_code:u64 = const() {"value":2}
+  _ = call(before_admission_o,before_admission_code) {"function":"domain_error"}
+  ret()
+block existing(existing_s:readbuf,existing_o:mutbuf,existing_kind:u64)
+  existing_zero:u64 = const() {"value":0}
+  existing_admission:bool = compare.eq(existing_kind,existing_zero)
+  branch existing_admission late_admission(existing_o) state(existing_s,existing_o,existing_kind)
+block late_admission(late_admission_o:mutbuf)
+  late_admission_code:u64 = const() {"value":3}
+  _ = call(late_admission_o,late_admission_code) {"function":"domain_error"}
+  ret()
+block state(state_s:readbuf,state_o:mutbuf,state_kind:u64)
+  state_i2:usize = const() {"value":2}
+  state_value:u64 = call(state_s,state_i2) {"function":"word"}
+  state_one:u64 = const() {"value":1}
+  state_three:u64 = const() {"value":3}
+  state_pending:bool = compare.le(state_value,state_one)
+  state_basic_kind:bool = compare.le(state_kind,state_three)
+  state_basic:bool = bool.and(state_pending,state_basic_kind)
+  branch state_basic basic(state_o,state_kind) still_indeterminate(state_o,state_kind,state_value,state_pending)
+block basic(basic_o:mutbuf,basic_kind:u64)
+  _ = call(basic_o,basic_kind) {"function":"success"}
+  ret()
+block still_indeterminate(still_indeterminate_o:mutbuf,still_indeterminate_kind:u64,still_indeterminate_state:u64,still_indeterminate_pending:bool)
+  still_indeterminate_one:u64 = const() {"value":1}
+  still_indeterminate_four:u64 = const() {"value":4}
+  still_indeterminate_current:bool = compare.eq(still_indeterminate_state,still_indeterminate_one)
+  still_indeterminate_kind_ok:bool = compare.eq(still_indeterminate_kind,still_indeterminate_four)
+  still_indeterminate_allowed:bool = bool.and(still_indeterminate_current,still_indeterminate_kind_ok)
+  branch still_indeterminate_allowed remain(still_indeterminate_o) rollback(still_indeterminate_o,still_indeterminate_kind,still_indeterminate_state,still_indeterminate_pending)
+block remain(remain_o:mutbuf)
+  remain_state:u64 = const() {"value":1}
+  _ = call(remain_o,remain_state) {"function":"success"}
+  ret()
+block rollback(rollback_o:mutbuf,rollback_kind:u64,rollback_state:u64,rollback_pending:bool)
+  rollback_four:u64 = const() {"value":4}
+  rollback_five:u64 = const() {"value":5}
+  rollback_already:bool = compare.eq(rollback_state,rollback_four)
+  rollback_state_ok:bool = bool.or(rollback_pending,rollback_already)
+  rollback_kind_ok:bool = compare.eq(rollback_kind,rollback_five)
+  rollback_allowed:bool = bool.and(rollback_state_ok,rollback_kind_ok)
+  branch rollback_allowed rolled_back(rollback_o) invalid_transition(rollback_o)
+block rolled_back(rolled_back_o:mutbuf)
+  rolled_back_state:u64 = const() {"value":4}
+  _ = call(rolled_back_o,rolled_back_state) {"function":"success"}
+  ret()
+block invalid_transition(invalid_transition_o:mutbuf)
+  invalid_transition_code:u64 = const() {"value":4}
+  _ = call(invalid_transition_o,invalid_transition_code) {"function":"domain_error"}
+  ret()
+end
+fn domain_error(entry_o:mutbuf,entry_code:u64) -> () effects(write,trap) entry(entry)
+block entry(entry_o:mutbuf,entry_code:u64)
+  entry_disposition:u64 = const() {"value":1}
+  entry_zero:u64 = const() {"value":0}
+  _ = call(entry_o,entry_disposition,entry_zero,entry_code) {"function":"write_result"}
+  ret()
+end
+fn success(entry_o:mutbuf,entry_state:u64) -> () effects(write,trap) entry(entry)
+block entry(entry_o:mutbuf,entry_state:u64)
+  entry_zero:u64 = const() {"value":0}
+  _ = call(entry_o,entry_zero,entry_state,entry_zero) {"function":"write_result"}
+  ret()
+end
+fn write_result(entry_o:mutbuf,entry_disposition:u64,entry_state:u64,entry_code:u64) -> () effects(write,trap) entry(entry)
+block entry(entry_o:mutbuf,entry_disposition:u64,entry_state:u64,entry_code:u64)
+  entry_i0:usize = const() {"value":0}
+  entry_i8:usize = const() {"value":8}
+  entry_i16:usize = const() {"value":16}
+  entry_i24:usize = const() {"value":24}
+  entry_one:u64 = const() {"value":1}
+  _ = buffer.store.u64.le(entry_o,entry_i0,entry_one)
+  _ = buffer.store.u64.le(entry_o,entry_i8,entry_disposition)
+  _ = buffer.store.u64.le(entry_o,entry_i16,entry_state)
+  _ = buffer.store.u64.le(entry_o,entry_i24,entry_code)
+  ret()
+end
+fn word(entry_s:readbuf,entry_index:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_index:usize)
+  entry_eight:usize = const() {"value":8}
+  entry_offset:usize = int.mul.checked(entry_index,entry_eight)
+  entry_value:u64 = buffer.load.u64.le(entry_s,entry_offset)
+  ret(entry_value)
+end
+fn echo_source(entry_s:readbuf,entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf)
+  entry_zero:usize = const() {"value":0}
+  jump words(entry_s,entry_o,entry_zero)
+block words(words_s:readbuf,words_o:mutbuf,words_index:usize)
+  words_length:usize = const() {"value":40}
+  words_more:bool = compare.lt(words_index,words_length)
+  branch words_more copy(words_s,words_o,words_index) done()
+block copy(copy_s:readbuf,copy_o:mutbuf,copy_index:usize)
+  copy_value:u64 = buffer.load.u64.le(copy_s,copy_index)
+  copy_header:usize = const() {"value":32}
+  copy_output:usize = int.add.checked(copy_index,copy_header)
+  _ = buffer.store.u64.le(copy_o,copy_output,copy_value)
+  copy_eight:usize = const() {"value":8}
+  copy_next:usize = int.add.checked(copy_index,copy_eight)
+  jump words(copy_s,copy_o,copy_next)
+block done()
+  ret()
+end

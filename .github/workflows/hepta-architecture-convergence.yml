@@ -11,7 +11,9 @@ permissions:
 
 concurrency:
   group: hepta-architecture-convergence-${{ github.event.pull_request.head.ref || github.ref_name }}
-  cancel-in-progress: true
+  # Preserve an active full integration run while new commits accumulate.
+  # Other branches continue to cancel superseded qualification runs.
+  cancel-in-progress: ${{ (github.event.pull_request.head.ref || github.ref_name) != 'source/hia-product-integration-7b2979' }}
 
 env:
   SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -311,7 +313,7 @@ jobs:
 
   required:
     name: Architecture required
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     needs: qualification
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 5

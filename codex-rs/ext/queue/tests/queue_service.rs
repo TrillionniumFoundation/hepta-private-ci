@@ -957,7 +957,8 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
-        .build_with_auto_env(&server)
+        // The prompt hook and its barrier files are controller-local.
+        .build(&server)
         .await?;
     let thread_id = test.session_configured.thread_id;
     let primary_runtime = test.codex.state_db().context("state runtime unavailable")?;
@@ -1068,7 +1069,8 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
-        .build_with_auto_env(&server)
+        // The prompt hook and its barrier files are controller-local.
+        .build(&server)
         .await?;
     let thread_id = test.session_configured.thread_id;
     let primary_runtime = test.codex.state_db().context("state runtime unavailable")?;
@@ -2486,7 +2488,8 @@ async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow:
         .with_pre_build_hook(write_rejecting_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
-        .build_with_auto_env(&server)
+        // The prompt hook and its barrier files are controller-local.
+        .build(&server)
         .await?;
     let thread_id = test.session_configured.thread_id;
     let staging = QueuedItemService::new(
@@ -2543,7 +2546,8 @@ async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::
         .with_pre_build_hook(write_rejecting_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
-        .build_with_auto_env(&server)
+        // The prompt hook and its barrier files are controller-local.
+        .build(&server)
         .await?;
     let thread_id = test.session_configured.thread_id;
     let queue = QueuedItemService::new(

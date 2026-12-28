@@ -70,11 +70,9 @@ impl CognitiveStore {
         let home = AbsolutePathBuf::try_from(layout.cognitive_root().to_path_buf())
             .map_err(|error| CognitiveRecoveryError::Invalid(error.to_string()))?;
         let config = SqliteConfig::from_sqlite_home(home);
-        let guard = config
-            .bind_existing_recovery_database(&path)
-            .map_err(recovery_error)?;
+        let guard = RetainedColdSource::bind(&config, &path)?;
         let pool = config
-            .open_cold_image_read_only_pool(&guard)
+            .open_cold_image_read_only_pool(&guard.guard)
             .await
             .map_err(recovery_error)?;
         let result = async {

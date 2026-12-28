@@ -83,6 +83,8 @@ impl SharedTerminalCandidateV1 {
             dataset: dataset.clone(),
             source,
             source_relation,
+            retrieval_dataset: None,
+            retrieval_training_profile: None,
             payload_digest: Digest32::of_bytes(&bytes),
             payload_bytes: bytes.len() as u64,
         })
@@ -118,6 +120,37 @@ impl AgentdSharedReplayHostV1 {
     ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
         // Bound and validate the actual profile before materializing owner records.
         let frozen = freeze_terminal_cell_from_owner_v1(ledger, dataset, profile, now)?;
+        let records = ledger.read_dataset_records(dataset, now)?;
+        let digest = verify_decision_replay_bindings_v1(
+            &source,
+            source.consumer(),
+            dataset,
+            &records,
+            ledger.verifier(),
+            &bindings,
+            now,
+        )?;
+        let artifact = fit_terminal_cell_from_owner_v1(ledger, frozen, now)?;
+        SharedTerminalCandidateV1::from_artifact(
+            artifact,
+            dataset,
+            source,
+            SharedTerminalSourceRelationV1::GeneratorAttested { bindings, digest },
+        )
+    }
+
+    pub(crate) fn fit_supported_bound_from_source(
+        source: SharedExperienceUseV1,
+        ledger: &LedgerWriter,
+        dataset: &DatasetSnapshotReceiptV3,
+        profile: codex_hepta_bellman_operator::TerminalSupportedCellProfileV1,
+        bindings: Vec<SignedDecisionReplayBindingV1>,
+        now: u64,
+    ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
+        // Bound and validate the actual profile before materializing owner records.
+        let frozen = codex_hepta_bellman_operator::freeze_supported_terminal_cells_from_owner_v1(
+            ledger, dataset, profile, now,
+        )?;
         let records = ledger.read_dataset_records(dataset, now)?;
         let digest = verify_decision_replay_bindings_v1(
             &source,

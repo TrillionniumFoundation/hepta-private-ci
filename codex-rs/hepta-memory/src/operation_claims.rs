@@ -6,8 +6,16 @@ use sqlx::Transaction;
 use crate::CognitiveStore;
 use crate::LocalLeaseOutboxError;
 
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "operation_claim_transition_tests.rs"]
+mod native_tests;
+#[cfg(feature = "hia-native")]
+#[path = "operation_claim_transition_native.rs"]
+mod native_transition;
+
 pub(crate) const MAX_DURABLE_DISPATCH_ATTEMPTS: u32 = 64;
 pub(crate) const MAX_DURABLE_CLAIM_LEASE_MS: u64 = 60_000;
+#[cfg(not(feature = "hia-native"))]
 const MAX_RETRY_BACKOFF_MS: u64 = 5_000;
 const CLAIM_GENESIS: &[u8] = b"hepta:kernel.operations:dispatch-claim:genesis:v1";
 
@@ -81,87 +89,126 @@ pub(crate) async fn claim(
         now_unix_ms,
         lease_duration_ms,
     )?;
-    let mut transaction = store
-        .pool
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
+    let mut transaction = store.begin_write_transaction().await?;
+    let result = claim_tx(
+        transaction.transaction(),
+        store,
+        operation_id,
+        owner_generation,
+        fencing_token,
+        now_unix_ms,
+        lease_duration_ms,
+    )
+    .await;
+    let row = transaction.finish(result).await?;
+    Ok(to_receipt(operation_id, &row))
+}
+
+async fn claim_tx(
+    transaction: &mut Transaction<'_, Sqlite>,
+    store: &CognitiveStore,
+    operation_id: &str,
+    owner_generation: u64,
+    fencing_token: &str,
+    now_unix_ms: u64,
+    lease_duration_ms: u64,
+) -> Result<ClaimRow, LocalLeaseOutboxError> {
     verify_operation_fence(
-        &mut transaction,
+        transaction,
         store,
         operation_id,
         owner_generation,
         fencing_token,
     )
     .await?;
-    let previous = latest_claim(&mut transaction, operation_id).await?;
+    let previous = latest_claim(transaction, operation_id).await?;
 
-    if let Some(previous) = previous.as_ref() {
-        match previous.state {
-            ClaimState::Claimed | ClaimState::Renewed => {
-                if previous.owner_generation == owner_generation
-                    && previous.fencing_token == fencing_token
-                    && now_unix_ms < previous.lease_expires_at_unix_ms
-                {
-                    transaction
-                        .commit()
-                        .await
-                        .map_err(crate::cognitive_store::unavailable)?;
-                    return Ok(to_receipt(operation_id, previous));
-                }
-                if now_unix_ms < previous.lease_expires_at_unix_ms {
-                    return Err(LocalLeaseOutboxError::StaleFence(
-                        "durable dispatch claim is held by a live owner".to_string(),
-                    ));
-                }
-                if owner_generation <= previous.owner_generation {
-                    return Err(LocalLeaseOutboxError::StaleFence(
+    #[cfg(not(feature = "hia-native"))]
+    let (attempt, lease_expires_at_unix_ms, next_eligible_at_unix_ms) = {
+        if let Some(previous) = previous.as_ref() {
+            match previous.state {
+                ClaimState::Claimed | ClaimState::Renewed => {
+                    if previous.owner_generation == owner_generation
+                        && previous.fencing_token == fencing_token
+                        && now_unix_ms < previous.lease_expires_at_unix_ms
+                    {
+                        return Ok(previous.clone());
+                    }
+                    if now_unix_ms < previous.lease_expires_at_unix_ms {
+                        return Err(LocalLeaseOutboxError::StaleFence(
+                            "durable dispatch claim is held by a live owner".to_string(),
+                        ));
+                    }
+                    if owner_generation <= previous.owner_generation {
+                        return Err(LocalLeaseOutboxError::StaleFence(
                         "expired durable dispatch claim requires a strictly newer owner generation"
                             .to_string(),
                     ));
+                    }
+                    if now_unix_ms < previous.next_eligible_at_unix_ms {
+                        return Err(LocalLeaseOutboxError::IllegalTransition(format!(
+                            "durable dispatch retry is not eligible until {}",
+                            previous.next_eligible_at_unix_ms
+                        )));
+                    }
                 }
-                if now_unix_ms < previous.next_eligible_at_unix_ms {
-                    return Err(LocalLeaseOutboxError::IllegalTransition(format!(
-                        "durable dispatch retry is not eligible until {}",
-                        previous.next_eligible_at_unix_ms
-                    )));
-                }
-            }
-            ClaimState::Entered => {
-                return Err(LocalLeaseOutboxError::IllegalTransition(
+                ClaimState::Entered => {
+                    return Err(LocalLeaseOutboxError::IllegalTransition(
                     "durable dispatch already entered the effect boundary; reconcile instead of retry"
                         .to_string(),
                 ));
-            }
-            ClaimState::Settled => {
-                return Err(LocalLeaseOutboxError::IllegalTransition(
-                    "durable dispatch claim is already terminal".to_string(),
-                ));
+                }
+                ClaimState::Settled => {
+                    return Err(LocalLeaseOutboxError::IllegalTransition(
+                        "durable dispatch claim is already terminal".to_string(),
+                    ));
+                }
             }
         }
-    }
 
-    let attempt = match previous.as_ref() {
-        Some(previous) => previous
-            .attempt
-            .checked_add(1)
-            .filter(|attempt| *attempt <= MAX_DURABLE_DISPATCH_ATTEMPTS)
-            .ok_or(LocalLeaseOutboxError::CapacityExceeded {
-                resource: "durable dispatch attempts",
-                maximum: MAX_DURABLE_DISPATCH_ATTEMPTS as usize,
-            })?,
-        None => 1,
+        let attempt = match previous.as_ref() {
+            Some(previous) => previous
+                .attempt
+                .checked_add(1)
+                .filter(|attempt| *attempt <= MAX_DURABLE_DISPATCH_ATTEMPTS)
+                .ok_or(LocalLeaseOutboxError::CapacityExceeded {
+                    resource: "durable dispatch attempts",
+                    maximum: MAX_DURABLE_DISPATCH_ATTEMPTS as usize,
+                })?,
+            None => 1,
+        };
+        let lease_expires_at_unix_ms =
+            now_unix_ms.checked_add(lease_duration_ms).ok_or_else(|| {
+                LocalLeaseOutboxError::Invalid("dispatch claim lease overflow".to_string())
+            })?;
+        let next_eligible_at_unix_ms = lease_expires_at_unix_ms
+            .checked_add(retry_backoff_ms(attempt))
+            .ok_or_else(|| {
+                LocalLeaseOutboxError::Invalid("dispatch retry deadline overflow".to_string())
+            })?;
+        (attempt, lease_expires_at_unix_ms, next_eligible_at_unix_ms)
     };
-    let lease_expires_at_unix_ms = now_unix_ms.checked_add(lease_duration_ms).ok_or_else(|| {
-        LocalLeaseOutboxError::Invalid("dispatch claim lease overflow".to_string())
-    })?;
-    let next_eligible_at_unix_ms = lease_expires_at_unix_ms
-        .checked_add(retry_backoff_ms(attempt))
-        .ok_or_else(|| {
-            LocalLeaseOutboxError::Invalid("dispatch retry deadline overflow".to_string())
-        })?;
+    #[cfg(feature = "hia-native")]
+    let (attempt, lease_expires_at_unix_ms, next_eligible_at_unix_ms) =
+        match native_transition::claim(
+            previous.as_ref(),
+            owner_generation,
+            fencing_token,
+            now_unix_ms,
+            lease_duration_ms,
+        )? {
+            native_transition::Decision::Append(value) => {
+                (value.attempt, value.expiry, value.eligible)
+            }
+            native_transition::Decision::ReusePrevious => {
+                let previous = previous.as_ref().ok_or_else(|| {
+                    native_transition::boundary("Memory claim replay has no previous row")
+                })?;
+                return Ok(previous.clone());
+            }
+        };
     let row = append_claim(
-        &mut transaction,
+        transaction,
         operation_id,
         previous.as_ref(),
         attempt,
@@ -173,11 +220,7 @@ pub(crate) async fn claim(
         now_unix_ms,
     )
     .await?;
-    transaction
-        .commit()
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
-    Ok(to_receipt(operation_id, &row))
+    Ok(row)
 }
 
 pub(crate) async fn renew(
@@ -193,54 +236,79 @@ pub(crate) async fn renew(
         now_unix_ms,
         lease_duration_ms,
     )?;
-    let mut transaction = store
-        .pool
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
+    let mut transaction = store.begin_write_transaction().await?;
+    let result = renew_tx(
+        transaction.transaction(),
+        store,
+        claim,
+        now_unix_ms,
+        lease_duration_ms,
+    )
+    .await;
+    let row = transaction.finish(result).await?;
+    Ok(to_receipt(&claim.operation_id, &row))
+}
+
+async fn renew_tx(
+    transaction: &mut Transaction<'_, Sqlite>,
+    store: &CognitiveStore,
+    claim: &DurableDispatchClaim,
+    now_unix_ms: u64,
+    lease_duration_ms: u64,
+) -> Result<ClaimRow, LocalLeaseOutboxError> {
     verify_operation_fence(
-        &mut transaction,
+        transaction,
         store,
         &claim.operation_id,
         claim.owner_generation,
         &claim.fencing_token,
     )
     .await?;
-    let previous = latest_claim(&mut transaction, &claim.operation_id)
-        .await?
-        .ok_or_else(|| {
-            LocalLeaseOutboxError::StaleFence("dispatch claim is missing".to_string())
-        })?;
-    if !matches!(previous.state, ClaimState::Claimed | ClaimState::Renewed)
-        || previous.attempt != claim.attempt
-        || previous.owner_generation != claim.owner_generation
-        || previous.fencing_token != claim.fencing_token
-        || previous.claim_sha256 != claim.claim_sha256
-    {
-        return Err(LocalLeaseOutboxError::StaleFence(
-            "dispatch claim renewal does not match the current claim head".to_string(),
-        ));
-    }
-    if now_unix_ms >= previous.lease_expires_at_unix_ms {
-        return Err(LocalLeaseOutboxError::StaleFence(
-            "dispatch claim lease already expired".to_string(),
-        ));
-    }
-    let lease_expires_at_unix_ms = now_unix_ms.checked_add(lease_duration_ms).ok_or_else(|| {
-        LocalLeaseOutboxError::Invalid("dispatch claim lease overflow".to_string())
+    let previous = latest_claim(transaction, &claim.operation_id).await?;
+    #[cfg(feature = "hia-native")]
+    let deadlines =
+        native_transition::renew(previous.as_ref(), claim, now_unix_ms, lease_duration_ms)?;
+    let previous = previous.ok_or_else(|| {
+        LocalLeaseOutboxError::StaleFence("dispatch claim is missing".to_string())
     })?;
-    if lease_expires_at_unix_ms <= previous.lease_expires_at_unix_ms {
-        return Err(LocalLeaseOutboxError::Invalid(
-            "dispatch claim renewal must extend the lease".to_string(),
-        ));
-    }
-    let next_eligible_at_unix_ms = lease_expires_at_unix_ms
-        .checked_add(retry_backoff_ms(previous.attempt))
-        .ok_or_else(|| {
-            LocalLeaseOutboxError::Invalid("dispatch retry deadline overflow".to_string())
-        })?;
+    #[cfg(not(feature = "hia-native"))]
+    let (lease_expires_at_unix_ms, next_eligible_at_unix_ms) = {
+        if !matches!(previous.state, ClaimState::Claimed | ClaimState::Renewed)
+            || previous.attempt != claim.attempt
+            || previous.owner_generation != claim.owner_generation
+            || previous.fencing_token != claim.fencing_token
+            || previous.claim_sha256 != claim.claim_sha256
+        {
+            return Err(LocalLeaseOutboxError::StaleFence(
+                "dispatch claim renewal does not match the current claim head".to_string(),
+            ));
+        }
+        if now_unix_ms >= previous.lease_expires_at_unix_ms {
+            return Err(LocalLeaseOutboxError::StaleFence(
+                "dispatch claim lease already expired".to_string(),
+            ));
+        }
+        let lease_expires_at_unix_ms =
+            now_unix_ms.checked_add(lease_duration_ms).ok_or_else(|| {
+                LocalLeaseOutboxError::Invalid("dispatch claim lease overflow".to_string())
+            })?;
+        if lease_expires_at_unix_ms <= previous.lease_expires_at_unix_ms {
+            return Err(LocalLeaseOutboxError::Invalid(
+                "dispatch claim renewal must extend the lease".to_string(),
+            ));
+        }
+        let next_eligible_at_unix_ms = lease_expires_at_unix_ms
+            .checked_add(retry_backoff_ms(previous.attempt))
+            .ok_or_else(|| {
+                LocalLeaseOutboxError::Invalid("dispatch retry deadline overflow".to_string())
+            })?;
+        (lease_expires_at_unix_ms, next_eligible_at_unix_ms)
+    };
+    #[cfg(feature = "hia-native")]
+    let (lease_expires_at_unix_ms, next_eligible_at_unix_ms) =
+        (deadlines.expiry, deadlines.eligible);
     let row = append_claim(
-        &mut transaction,
+        transaction,
         &claim.operation_id,
         Some(&previous),
         previous.attempt,
@@ -252,11 +320,7 @@ pub(crate) async fn renew(
         now_unix_ms,
     )
     .await?;
-    transaction
-        .commit()
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
-    Ok(to_receipt(&claim.operation_id, &row))
+    Ok(row)
 }
 
 pub(crate) async fn mark_entered(
@@ -286,60 +350,75 @@ async fn transition_claim(
             "dispatch claim timestamp must be non-zero".to_string(),
         ));
     }
-    let mut transaction = store
-        .pool
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
+    let mut transaction = store.begin_write_transaction().await?;
+    let result =
+        transition_claim_tx(transaction.transaction(), store, claim, now_unix_ms, target).await;
+    let row = transaction.finish(result).await?;
+    Ok(to_receipt(&claim.operation_id, &row))
+}
+
+async fn transition_claim_tx(
+    transaction: &mut Transaction<'_, Sqlite>,
+    store: &CognitiveStore,
+    claim: &DurableDispatchClaim,
+    now_unix_ms: u64,
+    target: ClaimState,
+) -> Result<ClaimRow, LocalLeaseOutboxError> {
     verify_operation_fence(
-        &mut transaction,
+        transaction,
         store,
         &claim.operation_id,
         claim.owner_generation,
         &claim.fencing_token,
     )
     .await?;
-    let previous = latest_claim(&mut transaction, &claim.operation_id)
-        .await?
-        .ok_or_else(|| {
-            LocalLeaseOutboxError::StaleFence("dispatch claim is missing".to_string())
-        })?;
+    let previous = latest_claim(transaction, &claim.operation_id).await?;
+    #[cfg(feature = "hia-native")]
+    let decision = native_transition::transition(previous.as_ref(), claim, now_unix_ms, target)?;
+    let previous = previous.ok_or_else(|| {
+        LocalLeaseOutboxError::StaleFence("dispatch claim is missing".to_string())
+    })?;
 
-    if target == ClaimState::Settled
-        && previous.state == ClaimState::Settled
-        && previous.attempt == claim.attempt
-        && previous.owner_generation == claim.owner_generation
-        && previous.fencing_token == claim.fencing_token
+    #[cfg(not(feature = "hia-native"))]
     {
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        return Ok(to_receipt(&claim.operation_id, &previous));
-    }
+        if target == ClaimState::Settled
+            && previous.state == ClaimState::Settled
+            && previous.attempt == claim.attempt
+            && previous.owner_generation == claim.owner_generation
+            && previous.fencing_token == claim.fencing_token
+        {
+            return Ok(previous);
+        }
 
-    let allowed = match target {
-        ClaimState::Entered => matches!(previous.state, ClaimState::Claimed | ClaimState::Renewed),
-        ClaimState::Settled => previous.state == ClaimState::Entered,
-        ClaimState::Claimed | ClaimState::Renewed => false,
-    };
-    if !allowed
-        || previous.attempt != claim.attempt
-        || previous.owner_generation != claim.owner_generation
-        || previous.fencing_token != claim.fencing_token
-    {
-        return Err(LocalLeaseOutboxError::StaleFence(
-            "dispatch claim transition does not match the current claim head".to_string(),
-        ));
+        let allowed = match target {
+            ClaimState::Entered => {
+                matches!(previous.state, ClaimState::Claimed | ClaimState::Renewed)
+            }
+            ClaimState::Settled => previous.state == ClaimState::Entered,
+            ClaimState::Claimed | ClaimState::Renewed => false,
+        };
+        if !allowed
+            || previous.attempt != claim.attempt
+            || previous.owner_generation != claim.owner_generation
+            || previous.fencing_token != claim.fencing_token
+        {
+            return Err(LocalLeaseOutboxError::StaleFence(
+                "dispatch claim transition does not match the current claim head".to_string(),
+            ));
+        }
+        if target == ClaimState::Entered && now_unix_ms >= previous.lease_expires_at_unix_ms {
+            return Err(LocalLeaseOutboxError::StaleFence(
+                "dispatch claim expired before effect entry".to_string(),
+            ));
+        }
     }
-    if target == ClaimState::Entered && now_unix_ms >= previous.lease_expires_at_unix_ms {
-        return Err(LocalLeaseOutboxError::StaleFence(
-            "dispatch claim expired before effect entry".to_string(),
-        ));
+    #[cfg(feature = "hia-native")]
+    if matches!(decision, native_transition::Decision::ReusePrevious) {
+        return Ok(previous);
     }
 
     let row = append_claim(
-        &mut transaction,
+        transaction,
         &claim.operation_id,
         Some(&previous),
         previous.attempt,
@@ -351,11 +430,7 @@ async fn transition_claim(
         now_unix_ms,
     )
     .await?;
-    transaction
-        .commit()
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
-    Ok(to_receipt(&claim.operation_id, &row))
+    Ok(row)
 }
 
 async fn verify_operation_fence(
@@ -609,6 +684,7 @@ fn validate_claim_input(
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn retry_backoff_ms(attempt: u32) -> u64 {
     let exponent = attempt.saturating_sub(1).min(10);
     50_u64
@@ -628,3 +704,7 @@ fn to_i64(value: u64, label: &str) -> Result<i64, LocalLeaseOutboxError> {
     i64::try_from(value)
         .map_err(|_| LocalLeaseOutboxError::Invalid(format!("{label} overflows SQLite INTEGER")))
 }
+
+#[cfg(test)]
+#[path = "operation_claim_settlement_tests.rs"]
+mod settlement_tests;

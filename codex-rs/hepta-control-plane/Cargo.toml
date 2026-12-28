@@ -10,6 +10,13 @@ name = "codex_hepta_control_plane"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+default = []
+hia-native = [
+    "codex-hepta-ndu/hia-native",
+    "codex-hepta-types/hia-native",
+]
+
 [lints]
 workspace = true
 

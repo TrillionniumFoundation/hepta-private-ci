@@ -65,6 +65,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
 #[tokio::test]
@@ -524,6 +525,74 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         MemoryLifecycleState::Tombstoned { .. }
     ));
 
+    // Repeated forget remains a legal new revision with its own exact reason.
+    let second_forget_reason = "Second forget retains the deletion reason: 删除。";
+    let second_forget_source = SourceDraft {
+        scope: scope.clone(),
+        kind: LedgerSourceKind::ExplicitMemoryDirective,
+        event_key: "product-recovery-semantic-write:4".to_string(),
+        content: second_forget_reason.as_bytes().to_vec(),
+        observed_at_unix_seconds: now,
+    };
+    let forgotten_again = host
+        .forget_with_kg(
+            &access,
+            &written.write.memory.id.memory_id,
+            /*expected_revision*/ 3,
+            &second_forget_source,
+            &ForgetMemoryDraft {
+                scope: scope.clone(),
+                reason: second_forget_reason.to_string(),
+                valid_from_unix_seconds: now,
+                citations: Vec::new(),
+            },
+        )
+        .await?;
+    forgotten_again.validate()?;
+    assert_eq!(forgotten_again.write.memory.id.revision, 4);
+
+    for (receipt, reason, event_id) in [
+        (
+            &forgotten,
+            forget_reason,
+            "event:production-semantic-forget:3",
+        ),
+        (
+            &forgotten_again,
+            second_forget_reason,
+            "event:production-semantic-forget:4",
+        ),
+    ] {
+        let mut event = canonical_event.clone();
+        event.event_id = ContractIdV1::new(event_id)?;
+        event.provenance = vec![ProvenanceRefV1 {
+            source_id: ContractIdV1::new(receipt.write.source.source_id.as_str())?,
+            source_revision: receipt.write.source.revision,
+            source_sha256: ContractDigestV1::parse(receipt.source_content_sha256.as_str())?,
+            observed_at_unix_ms: u64::try_from(receipt.source_observed_at_unix_seconds)?
+                .saturating_mul(1000),
+        }];
+        event.lifecycle = MemoryLifecycleV1::Tombstoned {
+            reason_sha256: ContractDigestV1::parse(
+                Sha256Digest::for_bytes(reason.as_bytes()).as_str(),
+            )?,
+        };
+        bind_canonical_event_to_durable_receipt(&event, receipt)?.validate()?;
+
+        // A valid canonical event and a valid committed receipt must still
+        // agree on the UTF-8 deletion reason, beyond their lifecycle tag.
+        event.lifecycle = MemoryLifecycleV1::Tombstoned {
+            reason_sha256: ContractDigestV1::parse(
+                Sha256Digest::for_bytes(b"other reason").as_str(),
+            )?,
+        };
+        event.validate()?;
+        assert!(matches!(
+            bind_canonical_event_to_durable_receipt(&event, receipt),
+            Err(codex_hepta_cognitive_store::CognitiveStoreV2Error::CanonicalDurableStateMismatch)
+        ));
+    }
+
     let cut_before_revoked_write = host.writer().recovery_anchor().await?;
     authority_live.store(false, Ordering::SeqCst);
     assert!(matches!(
@@ -567,11 +636,15 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     );
     authority_live.store(true, Ordering::SeqCst);
     host.writer().release().await?;
+    let released_path = host.writer().database_path().to_path_buf();
+    let released_cut = host.writer().recovery_anchor().await?;
     drop(compaction);
     drop(host);
 
     let reopened = DurableCognitiveStore::open(&config.identity().layout).await?;
+    assert_eq!(reopened.path(), released_path.as_path());
     let post_recovery_anchor = reopened.recovery_anchor().await?;
+    assert_eq!(post_recovery_anchor, released_cut);
     assert_ne!(post_recovery_anchor, expected);
     Ok(())
 }
