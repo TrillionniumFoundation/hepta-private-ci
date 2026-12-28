@@ -599,9 +599,12 @@ async fn falls_back_to_registered_fallback_port_when_default_port_is_in_use() ->
     let actual_port = server.actual_port;
     let auth_url = server.auth_url.clone();
     server.cancel();
-    let _ = tokio::time::timeout(Duration::from_secs(2), server.block_until_done())
+    // Allow startup and cancellation to be scheduled on loaded native runners,
+    // while keeping this port-fallback fixture teardown bounded.
+    tokio::time::timeout(Duration::from_secs(10), server.block_until_done())
         .await
-        .expect("login server should shut down after cancel");
+        .expect("login server should shut down after cancel")
+        .expect_err("cancelled login should not complete authentication");
 
     assert_eq!(actual_port, FALLBACK_LOGIN_PORT);
     assert!(auth_url.contains(&format!(
