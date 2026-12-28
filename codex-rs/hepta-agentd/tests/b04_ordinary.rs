@@ -779,6 +779,11 @@ async fn run_case(
             assert!(!restart_after_revoke && !cold_rebuild && !consume_renewed && !public_route);
             (false, Some(probe))
         }
+        observed_turns::Case::InspectRestart(probe) => {
+            assert!(exchange.is_none() && worker_pin.is_none() && recovered.is_none());
+            assert!(restart_after_revoke && !cold_rebuild && !consume_renewed && !public_route);
+            (true, Some(probe))
+        }
     };
     const PLAIN: &str = "b04-independent";
     let grouped = recovered.as_ref().filter(|source| source.grouped());
@@ -1388,6 +1393,9 @@ async fn run_case(
             .ok_or("missing generation after Replay revocation")?;
         assert!(resumed_generation > generation);
         driver = make_driver(resumed_generation)?;
+        if let Some(probe) = live.as_deref_mut() {
+            driver = probe.attach(driver, &agent.agent_id, resumed_generation)?;
+        }
         control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
         assert_eq!(control.native_record(FIRST), Some(&saved));
         assert_eq!(control.native_record(NEXT), Some(&second));

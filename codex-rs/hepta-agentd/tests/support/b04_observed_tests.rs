@@ -44,15 +44,46 @@ async fn ordinary_observations_match_reopened_dispatches_and_stop() -> TestResul
     Ok(())
 }
 
+// One supervised restart precedes NEXT and one follows Replay revocation.
+// Staging the local reference does not commit it to a chain, and does not
+// place any prompt, observation or payload in the reference.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "opt in to two local Agentd restarts and one loopback reference"]
+async fn local_observation_reopens_after_staging_and_revocation() -> TestResult<()> {
+    let mut probe = Probe::default();
+    Box::pin(super::run_case(
+        Case::InspectRestart(&mut probe),
+        /*exchange*/ None,
+        /*restart_after_revoke*/ true,
+        /*cold_rebuild*/ false,
+        /*consume_renewed*/ false,
+        /*worker_pin*/ None,
+        super::RouteOptions::default(),
+    ))
+    .await?;
+    assert!(probe.verified && probe.owner.is_none());
+    let [first, next, stopped] = probe.generations.as_slice() else {
+        return Err("expected three distinct worker generations".into());
+    };
+    assert_eq!(*first, 1);
+    assert!(first < next && next < stopped);
+    eprintln!(
+        "B04_REOPEN_OBSERVED restarts=2 generation_owners=3 observations=2 terminals=2 loopback_deliveries=1 stopped_observations=0 provider_calls=2"
+    );
+    Ok(())
+}
+
 pub(super) enum Case<'a> {
     Existing { stage_reference: bool },
     Inspect(&'a mut Probe),
+    InspectRestart(&'a mut Probe),
 }
 
 #[derive(Default)]
 pub(super) struct Probe {
     owner: Option<Arc<NativeTurnObservationOwnerV1>>,
     pins: Vec<Pin>,
+    generations: Vec<u64>,
     verified: bool,
 }
 
@@ -71,8 +102,10 @@ impl Probe {
         generation: u64,
     ) -> TestResult<AppServerModelDriver> {
         if let Some(previous) = self.owner.take() {
-            // FIRST must have released all its observed payloads before restart.
-            assert!(previous.get(FIRST)?.is_none());
+            // Each observed payload must be consumed before the next owner opens.
+            for id in [FIRST, NEXT, STOP] {
+                assert!(previous.get(id)?.is_none());
+            }
             assert_eq!(previous.capacity_refusals()?, 0);
         }
         let owner = Arc::new(NativeTurnObservationOwnerV1::new(
@@ -85,6 +118,8 @@ impl Probe {
             },
         )?);
         let driver = driver.with_observation_owner(Arc::clone(&owner))?;
+        assert_eq!(self.generations.len(), self.pins.len());
+        self.generations.push(generation);
         self.owner = Some(owner);
         Ok(driver)
     }
@@ -199,6 +234,14 @@ impl Probe {
         let successor = control.native_record(NEXT).ok_or("missing next turn")?;
         assert!(source.request.principal_id == successor.request.principal_id);
         assert!(source.request.worker_generation < successor.request.worker_generation);
+        assert_eq!(
+            self.generations.first(),
+            Some(&source.request.worker_generation)
+        );
+        assert_eq!(
+            self.generations.get(1),
+            Some(&successor.request.worker_generation)
+        );
         assert!(source.request.payload_digest != successor.request.payload_digest);
         assert!(first.selection == expected && next.selection == expected);
         assert!(Digest32::of_parts(&[&reloaded.signing_bytes(), &reloaded.signature]) == expected);
