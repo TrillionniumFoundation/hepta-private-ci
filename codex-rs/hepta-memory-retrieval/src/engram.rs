@@ -843,7 +843,10 @@ fn settle_engram_with_path_order(
     if !distance.contains(&0) {
         return empty_receipt(union, snapshot, policy);
     }
+    #[cfg(not(feature = "hia-native"))]
     graph.expand(&mut distance, policy.maximum_graph_hops);
+    #[cfg(feature = "hia-native")]
+    expansion::expand(&graph, &mut distance, policy.maximum_graph_hops)?;
     let expanded = distance
         .iter()
         .enumerate()
@@ -1346,6 +1349,7 @@ struct IndexedSnapshot<'a> {
 }
 
 impl IndexedSnapshot<'_> {
+    #[cfg(any(not(feature = "hia-native"), test))]
     fn expand(&self, distance: &mut [u8], hops: u8) {
         if !distance.contains(&u8::MAX) {
             return;
@@ -1713,6 +1717,14 @@ const fn relation_code(value: SynapseRelationV1) -> u8 {
         SynapseRelationV1::Contradicts => 7,
     }
 }
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "engram_expansion.rs"]
+mod expansion;
+
+#[cfg(test)]
+#[path = "engram_expansion_tests.rs"]
+mod expansion_tests;
 
 #[cfg(feature = "hia-native")]
 #[path = "engram_sparse_selection.rs"]

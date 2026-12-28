@@ -214,6 +214,30 @@ def git_oracles(repo):
             rows.append({"revision": revision, "path": authority["path"],
                          "sha256": authority["sha256"], "bytes": authority["bytes"],
                          "git_blob": authority["git_blob"], "ancestor": True})
+    expansion = repo / "hia/tests/fixtures/memory_engram_expansion/manifest.json"
+    if expansion.is_file():
+        manifest = json.loads(expansion.read_text())
+        require(manifest.get("schema") == "codex.hia.memory-engram-expansion-original.v1",
+                "original expansion source manifest schema differs")
+        revision, tree = manifest["revision"], manifest["tree"]
+        require(re.fullmatch(r"[0-9a-f]{40}", revision)
+                and re.fullmatch(r"[0-9a-f]{40}", tree),
+                "original expansion source requires exact commit and tree identities")
+        expected_paths = {
+            "codex-rs/hepta-memory-retrieval/src/engram.rs",
+            "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+        }
+        retained = manifest["retained_files"]
+        require(len(retained) == 2 and {row["original_path"] for row in retained} == expected_paths,
+                "original expansion requires both complete source and test identities")
+        for authority in retained:
+            require(type(authority["bytes"]) is int and authority["bytes"] > 0
+                    and re.fullmatch(r"[0-9a-f]{64}", authority["sha256"])
+                    and re.fullmatch(r"[0-9a-f]{40}", authority["git_blob"]),
+                    "original expansion source requires exact file identities")
+            rows.append({"revision": revision, "tree": tree, "path": authority["original_path"],
+                         "sha256": authority["sha256"], "bytes": authority["bytes"],
+                         "git_blob": authority["git_blob"], "ancestor": True})
     return rows
 
 
@@ -1141,6 +1165,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_inference_journal_budget_abi.py",
                           "test_compact_capacity_abi.py",
                           "test_compact_retention_abi.py",
+                          "test_memory_engram_expansion_abi.py",
                           "test_memory_engram_sparse_select_abi.py",
                           "test_memory_engram_confidence_abi.py",
                           "test_native_reserve_admission_abi.py", "test_native_dispatch_admission_abi.py",

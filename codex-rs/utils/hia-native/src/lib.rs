@@ -441,6 +441,11 @@ mod engram_resource_budget;
 #[cfg(feature = "memory-engram-resource-budget")]
 pub use engram_resource_budget::memory_engram_resource_budget;
 
+#[cfg(feature = "memory-engram-expansion")]
+mod engram_expansion;
+#[cfg(feature = "memory-engram-expansion")]
+pub use engram_expansion::memory_engram_expansion;
+
 #[cfg(feature = "memory-engram-confidence")]
 mod engram_confidence;
 #[cfg(feature = "memory-engram-confidence")]

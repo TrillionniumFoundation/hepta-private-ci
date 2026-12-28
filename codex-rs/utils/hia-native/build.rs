@@ -86,6 +86,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_MEMORY_CANDIDATE_ADMISSION").is_some() {
         link_native("memory_candidate_admission");
     }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_EXPANSION").is_some() {
+        link_native("memory_engram_expansion");
+    }
     if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_CONFIDENCE").is_some() {
         link_native("memory_engram_confidence");
     }
