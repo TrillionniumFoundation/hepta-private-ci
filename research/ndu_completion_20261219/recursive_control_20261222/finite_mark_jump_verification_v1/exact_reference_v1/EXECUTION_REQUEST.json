@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.jump-riccati.reference.once-request.v1",
+  "state": "FROZEN_SOURCE_ONLY_NOT_DISPATCHED",
+  "executor": "Root; JavaScript V8 with BigInt and Object.hasOwn",
+  "entry": {
+    "member": "RUN_REFERENCE.js",
+    "bytes": 23096,
+    "sha256": "52655e54905095fec8c3c647c4eb7c2d607d72ad40fb4ee24567720796e3e3d4",
+    "construction": "new Function(source)",
+    "invocation": "call the constructed function once with no arguments",
+    "entry_invocations": 1
+  },
+  "fixed_inputs": {
+    "member": "INPUTS.json",
+    "bytes": 1539,
+    "sha256": "f3ce28354a2c0fab60068fc444921bb72e460d0699ae0115f9af2b73a724d696",
+    "runtime_override": false
+  },
+  "independent_expectations": {
+    "member": "INDEPENDENT_TRUTH.json",
+    "bytes": 2498,
+    "sha256": "8c918feead230056f4615474380f371a8ec0c8bb4e6b69d42341ce40de216aa6",
+    "runtime_override": false
+  },
+  "proof": {
+    "member": "CONTRACT_AND_PROOF_ZH.md",
+    "bytes": 8475,
+    "sha256": "1d336638b3ceb8f899bdaba7a99961f211e949cd6d29ab6de0acf5b003c482d2"
+  },
+  "limits": {
+    "q_constructions": 20000,
+    "integer_operations": 200000,
+    "gcd_steps": 200000,
+    "comparisons": 10000,
+    "integer_bits": 4096,
+    "polynomial_calls": 2000,
+    "polynomial_terms": 16,
+    "polynomial_input_terms": 64,
+    "absolute_exponent": 8,
+    "exponential_calls": 1,
+    "exponential_terms": 24,
+    "checks": 96,
+    "cases": 6,
+    "wall_ms": 10000,
+    "output_bytes": 65536
+  },
+  "output": {
+    "serialize": "JSON.stringify(returned_result,null,2) plus one newline",
+    "capture_limit_bytes": 65536,
+    "retain_on_any_failure": [
+      "exact source and inputs",
+      "returned object",
+      "firstError and truncation flag",
+      "work counters",
+      "completed checks/cases",
+      "current retained prefix",
+      "external invocation time"
+    ],
+    "oversize_or_unexpected_throw": "preserve the first actual; do not change source/caps or rerun"
+  },
+  "admission": {
+    "root_full_source_read_required": true,
+    "root_budget_acceptance_required": true,
+    "repeats": 0,
+    "old_reference_calls": 0,
+    "H": 0,
+    "Rust": 0,
+    "native": 0,
+    "model": 0,
+    "training": 0,
+    "network": 0,
+    "RNG": 0
+  },
+  "current_actual": null
+}
