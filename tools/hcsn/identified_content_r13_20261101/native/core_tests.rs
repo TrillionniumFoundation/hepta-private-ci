@@ -1,7 +1,7 @@
+use super::Failure;
 use super::observe_row;
 use super::probability_mass;
 use super::propagate_row;
-use super::Failure;
 
 #[test]
 fn overflowing_finite_probability_mass_is_rejected() {

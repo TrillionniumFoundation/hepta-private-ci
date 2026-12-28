@@ -47,11 +47,11 @@ impl AgentRunCoordinator {
     }
 
     pub(super) fn ensure_effect_frontier(&mut self) -> Result<(), AgentRunError> {
-        if self.effects.is_none() {
-            if let Some(path) = self.effect_path.as_ref() {
-                let journal = CodexEffectJournal::open(path, &self.composition.agent_id)?;
-                self.install_effect_frontier(journal)?;
-            }
+        if self.effects.is_none()
+            && let Some(path) = self.effect_path.as_ref()
+        {
+            let journal = CodexEffectJournal::open(path, &self.composition.agent_id)?;
+            self.install_effect_frontier(journal)?;
         }
         if let Some(effects) = &self.effects {
             effects.validate_current()?;

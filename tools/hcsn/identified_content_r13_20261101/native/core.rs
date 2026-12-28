@@ -62,13 +62,11 @@ pub fn prepare(n: usize, q: &[f64]) -> Result<Uniformized, Failure> {
         {
             return Err(Failure::Generator);
         }
-        let outgoing = compensated_sum(row.iter().enumerate().filter_map(|(j, x)| {
-            if i == j {
-                None
-            } else {
-                Some(*x)
-            }
-        }));
+        let outgoing = compensated_sum(
+            row.iter()
+                .enumerate()
+                .filter_map(|(j, x)| if i == j { None } else { Some(*x) }),
+        );
         let scale = outgoing.max(-row[i]).max(f64::MIN_POSITIVE);
         if !outgoing.is_finite() || (outgoing + row[i]).abs() > 64.0 * f64::EPSILON * scale {
             return Err(Failure::Generator);

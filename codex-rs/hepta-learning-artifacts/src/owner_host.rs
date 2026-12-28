@@ -31,7 +31,6 @@ use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
 
 use crate::ArtifactEvent;
-use crate::ArtifactManifest;
 use crate::ArtifactPublicationError;
 use crate::ArtifactPublicationPhaseV1;
 use crate::ArtifactPublicationTransactionSnapshotV1;
@@ -124,6 +123,14 @@ pub use revocation::ArtifactRevocationBindingV2;
 
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
+
+#[path = "owner_manifest_provenance.rs"]
+mod manifest_provenance;
+#[path = "owner_manifest_provenance_restore.rs"]
+mod manifest_provenance_restore;
+
+pub use manifest_provenance_restore::ManifestProvenanceRestorePlanV1;
+pub use manifest_provenance_restore::ManifestProvenanceRestoreReceiptV1;
 pub(crate) use pft_sidecars::PublicationPayloadV1;
 
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
@@ -629,25 +636,9 @@ impl LearningArtifactOwnerHost {
             transaction.intent().intent_digest
         ))
         .map_err(|_| ArtifactOwnerHostError::InternalInvariant)?;
-        let predecessor_id = if v2.predecessor_ids.len() == 1 {
-            v2.predecessor_ids.first().cloned()
-        } else {
-            None
-        };
         Ok(registry.append(ArtifactEvent::Register {
             event_id,
-            manifest: ArtifactManifest {
-                artifact_id: v2.artifact_id.clone(),
-                kind: v2.kind,
-                generation: v2.generation,
-                predecessor_id,
-                content_digest: v2.bytes_digest,
-                objective_digest: v2.objective_class_digest,
-                support_digest: admission.validated_manifest.manifest_digest,
-                producer_id: v2.producer_id.clone(),
-                compatibility_digest: v2.compatibility_digest,
-                encoded_size_bytes: v2.encoded_size_bytes,
-            },
+            manifest: admission.validated_manifest.compatibility_manifest(),
         })?)
     }
 
@@ -760,6 +751,7 @@ impl LearningArtifactOwnerHost {
             transaction,
             ArtifactPublicationPhaseV1::PayloadDurable,
         )?;
+        self.persist_manifest_provenance(transaction, registry)?;
         let encoded = encode_snapshot(registry, binding)?;
         let expected = RegistrySnapshotReceipt {
             binding,
@@ -1572,6 +1564,9 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 
 #[derive(Debug)]
 pub enum ArtifactOwnerHostError {
+    DatasetRevocation(crate::DatasetRevocationError),
+    ManifestProvenanceMissing,
+    ManifestProvenanceMismatch,
     UnsupportedObservationPlatform,
     CurrentObservationFence,
     CurrentObservationBusy,
@@ -2759,3 +2754,7 @@ mod current_validity_tests;
 #[cfg(test)]
 #[path = "owner_host_open_tests.rs"]
 mod open_tests;
+
+#[cfg(test)]
+#[path = "owner_manifest_provenance_tests.rs"]
+mod manifest_provenance_tests;

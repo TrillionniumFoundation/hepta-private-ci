@@ -23,7 +23,7 @@ fn http_diagnostic_retains_only_numeric_status_and_static_category() {
     let error = ApiError::Transport(TransportError::Http {
         status: StatusCode::TOO_MANY_REQUESTS,
         url: Some(format!("https://{SECRET}/responses")),
-        headers: Some(headers),
+        headers: Some(Box::new(headers)),
         body: Some(SECRET.into()),
     });
     let safe = ResponsesFailure::from_api(ResponsesFailureStage::Request, &error);

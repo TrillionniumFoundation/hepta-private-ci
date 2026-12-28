@@ -510,10 +510,16 @@ fn require_named(
     }
     // SAFETY: a successful fstatat initialized the complete stat object.
     let stat = unsafe { stat.assume_init() };
-    if stat.st_dev as u64 != identity.device
-        || stat.st_ino as u64 != identity.inode
+    // Linux 64-bit stat fields already match MetadataExt's identity widths.
+    // Retain the original conversions for other Unix ABIs.
+    #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
+    let (device, inode, mode) = (stat.st_dev, stat.st_ino, stat.st_mode);
+    #[cfg(not(all(target_os = "linux", target_pointer_width = "64")))]
+    let (device, inode, mode) = (stat.st_dev as u64, stat.st_ino as u64, stat.st_mode as u32);
+    if device != identity.device
+        || inode != identity.inode
         || stat.st_uid != identity.owner
-        || stat.st_mode as u32 != identity.mode
+        || mode != identity.mode
     {
         return Err("named entry differs from its retained descriptor".into());
     }

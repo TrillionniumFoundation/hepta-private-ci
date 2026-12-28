@@ -687,7 +687,7 @@ fn terminal_stop_reason_cannot_be_removed_to_upgrade_qualification() {
     assert_eq!(control.settle_native("r1", observed), Err(Error::Conflict));
     assert_eq!(control.native_record("r1"), Some(&settled));
     assert_eq!(read_held_journal(&mut control, &path).unwrap(), bytes);
-    let mut changed = settled.clone();
+    let mut changed = settled;
     changed.observation.as_mut().unwrap().stop_reason = None;
     assert!(validate_checkpoint_record(&changed).is_err());
     drop(control);

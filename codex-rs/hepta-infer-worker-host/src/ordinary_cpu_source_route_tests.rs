@@ -51,12 +51,12 @@ fn registered_worker(
 ) -> OrdinaryCpuRegistration {
     let mut registration = registration(temp);
     registration.binding.subject_id = StableId::new(agent.as_str()).expect("owner subject");
-    let code = match behavior {
-        WorkerBehavior::ExitZero => 0,
-        WorkerBehavior::ExitNonzero => 7,
-    };
     #[cfg(unix)]
     {
+        let code = match behavior {
+            WorkerBehavior::ExitZero => 0,
+            WorkerBehavior::ExitNonzero => 7,
+        };
         registration.arguments = vec![
             "-c".to_owned(),
             format!("printf 'x\\n' >> child-marker; exit {code}"),
@@ -64,17 +64,10 @@ fn registered_worker(
     }
     #[cfg(windows)]
     {
-        registration.arguments = vec![
-            "/D".to_owned(),
-            "/C".to_owned(),
-            // Eight fixed arguments retain the original registration bound.
-            "echo".to_owned(),
-            "x>>child-marker".to_owned(),
-            "&".to_owned(),
-            "exit".to_owned(),
-            "/b".to_owned(),
-            code.to_string(),
-        ];
+        registration.arguments = registered_child_arguments(match behavior {
+            WorkerBehavior::ExitZero => RegisteredChildMode::ExitZero,
+            WorkerBehavior::ExitNonzero => RegisteredChildMode::ExitNonzero,
+        });
     }
     registration
 }

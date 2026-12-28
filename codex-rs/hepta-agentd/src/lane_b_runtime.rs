@@ -236,7 +236,7 @@ pub enum AgentRunError {
 pub(crate) struct RunRecord {
     pub(crate) snapshot: RunSnapshot,
     pub(crate) incarnation: u64,
-    #[serde(default, skip_serializing_if = "is_false")]
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub(crate) pre_effect_aborted: bool,
     pub(crate) revision: u64,
     pub(crate) phase: RunPhase,
@@ -1070,7 +1070,3 @@ mod tests;
 #[cfg(test)]
 #[path = "lane_b_runtime_fault_tests.rs"]
 mod fault_tests;
-
-fn is_false(value: &bool) -> bool {
-    !*value
-}

@@ -31,6 +31,14 @@ BUILD_SCRIPT_CONTRACTS = {
         "commands": (("RUSTC", "--version"),),
         "requires_reviewed_compiler_configuration": True,
     },
+    "codex-rs/third_party/starlark_map-0.14.2-stable-hash/build.rs": {
+        "sha256": "03b17dc7ca19ed3a576133fdbafa93a52fe4894c470696582d34dff883b2c0a8",
+        # This retained fork has the same complete version probe as starlark;
+        # its exact path and compiler configuration remain independently bound.
+        "environment": ("RUSTC",),
+        "commands": (("RUSTC", "--version"),),
+        "requires_reviewed_compiler_configuration": True,
+    },
 }
 
 

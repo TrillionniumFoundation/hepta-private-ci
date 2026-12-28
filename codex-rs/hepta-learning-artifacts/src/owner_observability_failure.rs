@@ -2,6 +2,7 @@
 
 use crate::ArtifactOwnerHostError;
 use crate::ArtifactStorageError;
+use crate::DatasetRevocationError;
 use crate::LearningArtifactOwnerServiceError;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -77,6 +78,15 @@ impl LearningArtifactOwnerServiceError {
 
 fn classify_host_error(error: &ArtifactOwnerHostError) -> ArtifactOwnerFailureClassV1 {
     match error {
+        ArtifactOwnerHostError::DatasetRevocation(error) => {
+            classify_dataset_revocation_error(error)
+        }
+        ArtifactOwnerHostError::ManifestProvenanceMissing => {
+            ArtifactOwnerFailureClassV1::RecoveryRequired
+        }
+        ArtifactOwnerHostError::ManifestProvenanceMismatch => {
+            ArtifactOwnerFailureClassV1::CorruptDurableState
+        }
         ArtifactOwnerHostError::Capacity => ArtifactOwnerFailureClassV1::Capacity,
         ArtifactOwnerHostError::Indeterminate
         | ArtifactOwnerHostError::Io(_)
@@ -119,6 +129,18 @@ fn classify_host_error(error: &ArtifactOwnerHostError) -> ArtifactOwnerFailureCl
         | ArtifactOwnerHostError::Publication(_)
         | ArtifactOwnerHostError::Registry(_) => ArtifactOwnerFailureClassV1::PublicationRejected,
         ArtifactOwnerHostError::InternalInvariant => ArtifactOwnerFailureClassV1::InternalInvariant,
+    }
+}
+
+fn classify_dataset_revocation_error(
+    error: &DatasetRevocationError,
+) -> ArtifactOwnerFailureClassV1 {
+    match error {
+        DatasetRevocationError::Capacity => ArtifactOwnerFailureClassV1::Capacity,
+        DatasetRevocationError::StaleSnapshot => ArtifactOwnerFailureClassV1::IdentityConflict,
+        DatasetRevocationError::EmptyDigest
+        | DatasetRevocationError::NoMatchingArtifacts
+        | DatasetRevocationError::Registry(_) => ArtifactOwnerFailureClassV1::PublicationRejected,
     }
 }
 

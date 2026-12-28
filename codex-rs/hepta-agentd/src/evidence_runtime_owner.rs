@@ -38,7 +38,9 @@ impl EvidenceRuntimeOwner {
                 )
             },
         );
-        async move {
+        // Box at this constructor boundary so callers do not embed admission
+        // state in every enclosing startup future. The close owner is unchanged.
+        Box::pin(async move {
             let (frontier, identity, writer) = prepared?;
             Self::open_owned(
                 writer,
@@ -46,7 +48,7 @@ impl EvidenceRuntimeOwner {
                 CloseSchedule::default(),
             )
             .await
-        }
+        })
     }
 
     async fn open_owned<Open>(

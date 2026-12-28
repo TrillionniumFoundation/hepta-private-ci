@@ -82,8 +82,12 @@ pub use owner_read::VerifiedArtifactReadV1;
 mod revocation;
 pub use revocation::ArtifactRevocationReceiptV1;
 pub use revocation::LearningArtifactRevokeRequestV1;
+#[path = "owner_service_dataset_revocation.rs"]
+mod dataset_revocation;
 #[path = "owner_service_observation.rs"]
 mod observation;
+#[path = "owner_service_provenance_restore.rs"]
+mod provenance_restore;
 
 #[path = "owner_service_controls.rs"]
 mod controls;

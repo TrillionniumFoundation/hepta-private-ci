@@ -164,8 +164,18 @@ pub fn evaluate(values: [f64; 10]) -> Result<[Dual; 5]> {
         values[9].is_finite() && (0.0..=0.6).contains(&values[9]),
         "log-distance outside nonnegative continuation profile",
     )?;
-    let [r, delta, alpha, tax, coupon, principal, sigma, liquidity, m, x] =
-        std::array::from_fn(|i| Dual::variable(values[i], i));
+    let [
+        r,
+        delta,
+        alpha,
+        tax,
+        coupon,
+        principal,
+        sigma,
+        liquidity,
+        m,
+        x,
+    ] = std::array::from_fn(|i| Dual::variable(values[i], i));
     let s2 = sigma * sigma;
     let rate = r + liquidity;
     let a = (r - delta - s2 / 2.0) / s2;

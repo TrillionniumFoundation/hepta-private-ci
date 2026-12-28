@@ -26,7 +26,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         if objective_publication.is_some()
             != run_start
                 .as_ref()
-                .is_some_and(|original| original.is_checkpointed())
+                .is_some_and(crate::intelligence_run_start::RunStartProvenance::is_checkpointed)
         {
             return Err(AgentdIntelligenceProductError::Run(
                 crate::AgentRunError::MixedSnapshot,
@@ -35,10 +35,10 @@ impl AgentdIntelligenceProductRunnerV1 {
         #[cfg(unix)]
         if objective_publication
             .as_ref()
-            .is_some_and(|publication| publication.is_authenticated_replay())
+            .is_some_and(super::checkpointed_preparation::CheckpointedObjectiveValidationV1::is_authenticated_replay)
             != checkpointed_custody
                 .as_ref()
-                .is_some_and(|context| context.authenticated_replay())
+                .is_some_and(crate::AgentdCheckpointedIntelligenceInvocationContextV1::authenticated_replay)
         {
             return Err(AgentdIntelligenceProductError::Run(
                 crate::AgentRunError::MixedSnapshot,

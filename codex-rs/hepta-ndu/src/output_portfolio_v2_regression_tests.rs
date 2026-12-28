@@ -640,7 +640,7 @@ fn receipt_integrity_replay_rejects_tampered_fields() {
     tampered_frontier.frontier.clear();
     let mut tampered_allocation = receipt.clone();
     tampered_allocation.allocations[0].weight = FixedQ32::ZERO;
-    let mut tampered_digest = receipt.clone();
+    let mut tampered_digest = receipt;
     tampered_digest.selection_digest = Digest32::ZERO;
 
     for forged in [

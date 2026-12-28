@@ -511,6 +511,7 @@ class DocumentInputTests(unittest.TestCase):
         contracts = (
             ("third_party/native-tls-0.2.14-source-chain", "native-tls"),
             ("third_party/starlark-0.14.2-blake3-backport", "starlark"),
+            ("third_party/starlark_map-0.14.2-stable-hash", "starlark_map"),
         )
         for relative, package in contracts:
             with self.subTest(package=package):
@@ -552,7 +553,7 @@ class DocumentInputTests(unittest.TestCase):
                             configuration.__getitem__,
                         )
                     )
-                if package == "starlark":
+                if package in {"starlark", "starlark_map"}:
                     changed_configuration = dict(configuration)
                     changed_configuration[".cargo/config.toml"] += b"\n# changed\n"
                     self.assertIsNone(

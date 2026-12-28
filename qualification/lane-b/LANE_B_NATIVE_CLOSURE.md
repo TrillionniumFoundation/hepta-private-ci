@@ -131,10 +131,10 @@ The actual Agent-fenced App Server client supplies matching turn observations th
 
 | Operation | Class | Owner entrypoint |
 |---|---|---|
-| `reserve_request` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control.rs` — `pub fn reserve_native(` |
-| `schedule` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control.rs` — `pub fn dispatch_native(` |
-| `cancel` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control.rs` — `pub fn cancel_native(` |
-| `settle` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control.rs` — `pub fn settle_native(` |
+| `reserve_request` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs` — `pub fn reserve_native(` |
+| `schedule` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs` — `pub fn dispatch_native(` |
+| `cancel` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control_v2_control_a.rs` — `pub fn cancel_native(` |
+| `settle` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control_v2_control_b.rs` — `pub fn settle_native(` |
 
 Remaining repository implementation gaps:
 
@@ -159,11 +159,29 @@ The hosted native-app-server profile observes real matching turn events; the loc
 | `load_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/model_worker.rs` — `pub fn load_model(` |
 | `run` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/native_run_control.rs` — `pub async fn run(` |
 | `unload` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/model_worker.rs` — `pub fn unload_model(` |
+| `verify_local_resource_grant` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model.rs` — `pub fn verify(` |
+| `load_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model.rs` — `pub async fn load_model(` |
+| `run_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model.rs` — `pub async fn run(` |
+| `reconcile_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model_recovery.rs` — `pub async fn resolve_indeterminate(` |
+| `unload_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model.rs` — `pub async fn unload_model(` |
+| `resolve_hosted_history` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/native_recovery.rs` — `pub async fn resolve_indeterminate(` |
+| `apply_provider_terminal_receipt` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/native_recovery.rs` — `pub fn resolve_with_provider_receipt(` |
+| `native_metrics_snapshot` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/native_observability.rs` — `pub fn native_metrics_snapshot(` |
+| `verify_measured_local_grant` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model_measurement_grant.rs` — `pub fn verify(` |
+| `load_measured_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs` — `pub async fn load_model(` |
+| `run_measured_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs` — `pub async fn run(` |
+| `inspect_measured_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs` — `pub async fn resolve_indeterminate(` |
+| `unload_measured_local_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs` — `pub async fn unload_model(` |
+| `archive_and_reconcile_signed_recovery` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs` — `pub async fn reconcile(` |
+| `archive_and_retire_signed_unknown_execution` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs` — `pub async fn retire(` |
+| `reference_load_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs` — `pub fn load_model(` |
+| `reference_run` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs` — `pub fn run(` |
+| `reference_unload` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs` — `pub fn unload_model(` |
 
 Remaining repository implementation gaps:
 
 - Implement a local model driver that acquires and proves actual weights, device and memory grants before claiming isolated local inference.
-- Implement trusted provider reconciliation for dispatch-unknown/reopened runs and later missing token usage; do not infer zero usage or safe replay from transport loss.
+- Qualify exact-history and independently governed signed recovery on the deployed target, including the explicit trusted-host compatibility port and feature-gated local inspection recovery. Transport loss never proves zero usage or safe replay.
 
 External evidence gates:
 
@@ -233,9 +251,9 @@ External evidence gates:
 
 ## 11. `ui.control`
 
-Owns presentation/session state and pending request identities only; backend modules retain authority and durable facts.
+Maps the historical JavaScript compatibility reference and its sequential presentation/session examples only. It is not the active Rust Robrix client or a composed production owner.
 
-The authenticated backend observation establishes terminal state; local acknowledgement or disconnect never does.
+Within the injected reference, backend observations supply terminal state. This map does not prove epoch fencing, pre-await reservation, or durable retention of ambiguous asynchronous failures.
 
 | Operation | Class | Owner entrypoint |
 |---|---|---|
@@ -251,9 +269,9 @@ External evidence gates:
 
 ## 12. `ui.native`
 
-Owns shell/window/session state and opaque platform references; domain facts and secrets remain with their owners.
+Maps the historical JavaScript native-shell compatibility reference and injected window/session/platform examples only; it is not an installed native product or the active Rust client.
 
-The backend, platform permission adapter, and updater each supply their own observations; the shell cannot self-issue success.
+The injected backend, permission and updater adapters provide the reference observations. Sequential fixture behavior does not establish concurrent/epoch fencing or retained uncertain-update state.
 
 | Operation | Class | Owner entrypoint |
 |---|---|---|
@@ -270,6 +288,6 @@ External evidence gates:
 
 ## 13. Cross-module acceptance boundary
 
-All 59 operations require an owner entrypoint, build target and test path. Owner entrypoints remain inside owner roots; delegated callees name their real owner. Exact-head and deterministic synthetic-merge validation must agree with all eleven maps and generated projections.
+All 77 operations require an owner entrypoint, build target and test path. Owner entrypoints remain inside owner roots; delegated callees name their real owner. Exact-head and deterministic synthetic-merge validation must agree with all eleven maps and generated projections.
 
 Repository source closure does not self-issue real model/provider execution, Servo or Matrix effects, deployed Web/native artifacts, target-host measurements, hardware evidence, external-owner consent, independent acceptance, selection, promotion or release.

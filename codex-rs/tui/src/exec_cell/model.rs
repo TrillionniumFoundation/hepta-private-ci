@@ -174,7 +174,7 @@ impl ExecCell {
                 && existing
                     .output
                     .as_ref()
-                    .is_some_and(|output| output.is_success())
+                    .is_some_and(CommandOutput::is_success)
         });
         if continues_exploration || continues_compact_group {
             self.calls.push(call);
@@ -222,10 +222,7 @@ impl ExecCell {
         if self.calls.iter().all(|call| {
             Self::is_groupable_source(call.source)
                 && call.duration.is_some()
-                && call
-                    .output
-                    .as_ref()
-                    .is_some_and(|output| output.is_success())
+                && call.output.as_ref().is_some_and(CommandOutput::is_success)
         }) {
             return false;
         }

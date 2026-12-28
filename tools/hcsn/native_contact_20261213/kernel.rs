@@ -18,8 +18,17 @@ pub fn evaluate(values: [f64; 9]) -> Result<[Dual; 4], &'static str> {
     if !values[8].is_finite() || !(-0.1..=0.3).contains(&values[8]) {
         return Err("log-margin outside dual-contact profile [-0.1, 0.3]");
     }
-    let [r, delta, tax, coupon, principal, sigma, liquidity, maturity, x] =
-        std::array::from_fn(|index| Dual::variable(values[index], index));
+    let [
+        r,
+        delta,
+        tax,
+        coupon,
+        principal,
+        sigma,
+        liquidity,
+        maturity,
+        x,
+    ] = std::array::from_fn(|index| Dual::variable(values[index], index));
     let s2 = sigma * sigma;
     let rate = r + liquidity;
     let a = (r - delta - s2 / 2.0) / s2;

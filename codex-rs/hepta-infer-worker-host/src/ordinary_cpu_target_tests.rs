@@ -21,18 +21,36 @@ fn registration(temp: &TempDir) -> OrdinaryCpuRegistration {
     }
     #[cfg(windows)]
     {
-        registration.program =
-            std::path::PathBuf::from(std::env::var_os("SystemRoot").expect("Windows root"))
-                .join("System32/cmd.exe");
-        registration.arguments = vec![
-            "/D".to_owned(),
-            "/C".to_owned(),
-            // Keep the fixed cmd script outside CRT argument quotes.
-            "echo".to_owned(),
-            "ordinary-child>child-marker".to_owned(),
-        ];
+        registration.program = std::env::current_exe().expect("original test executable");
+        registration.arguments = registered_child_arguments(RegisteredChildMode::Observer);
     }
     registration
+}
+
+#[cfg(windows)]
+#[derive(Clone, Copy)]
+enum RegisteredChildMode {
+    Observer,
+    ExitZero,
+    ExitNonzero,
+}
+
+#[cfg(windows)]
+fn registered_child_arguments(mode: RegisteredChildMode) -> Vec<String> {
+    let mode = match mode {
+        RegisteredChildMode::Observer => "observer",
+        RegisteredChildMode::ExitZero => "exit-zero",
+        RegisteredChildMode::ExitNonzero => "exit-seven",
+    };
+    // This private tag is accepted by libtest but cannot match the selected
+    // case. It carries the fixed child mode without changing the production
+    // target's empty environment or adding a public command surface.
+    vec![
+        "--exact".to_owned(),
+        "ordinary_cpu_target::tests::original_child_observer_keeps_durability_failure_and_disk_only_recreation_unknown".to_owned(),
+        "--nocapture".to_owned(),
+        format!("--skip=hepta-ordinary-fixture-v1:{mode}"),
+    ]
 }
 
 struct Fixture {
@@ -131,6 +149,44 @@ async fn unsigned_dispatch_and_missing_entry_never_spawn_or_complete() {
 
 #[tokio::test]
 async fn original_child_observer_keeps_durability_failure_and_disk_only_recreation_unknown() {
+    #[cfg(windows)]
+    {
+        let arguments = std::env::args().skip(/*n*/ 1).collect::<Vec<_>>();
+        if let Some(tag) = arguments
+            .iter()
+            .find(|argument| argument.starts_with("--skip=hepta-ordinary-fixture-v1:"))
+        {
+            let (mode, code) = match tag.as_str() {
+                "--skip=hepta-ordinary-fixture-v1:observer" => (RegisteredChildMode::Observer, 0),
+                "--skip=hepta-ordinary-fixture-v1:exit-zero" => (RegisteredChildMode::ExitZero, 0),
+                "--skip=hepta-ordinary-fixture-v1:exit-seven" => {
+                    (RegisteredChildMode::ExitNonzero, 7)
+                }
+                _ => panic!("unknown fixed ordinary-child mode"),
+            };
+            assert_eq!(
+                arguments,
+                registered_child_arguments(mode),
+                "the child requires the complete fixed libtest invocation"
+            );
+            match mode {
+                RegisteredChildMode::Observer => {
+                    std::fs::write("child-marker", b"ordinary-child\r\n")
+                        .expect("actual observer child effect");
+                }
+                RegisteredChildMode::ExitZero | RegisteredChildMode::ExitNonzero => {
+                    use std::io::Write as _;
+                    let mut marker = std::fs::OpenOptions::new()
+                        .create(true)
+                        .append(true)
+                        .open("child-marker")
+                        .expect("actual source-route child effect");
+                    marker.write_all(b"x\r\n").expect("complete child marker");
+                }
+            }
+            std::process::exit(/*code*/ code);
+        }
+    }
     let fixture = Fixture::new().await;
     let intent = fixture
         .target

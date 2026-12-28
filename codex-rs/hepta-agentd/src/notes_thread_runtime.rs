@@ -178,7 +178,7 @@ impl AgentdNotesThreadToolRuntime {
                                 }
                             }
                             match core {
-                                status::StatusDiscovery::Found(original) => original,
+                                status::StatusDiscovery::Found(original) => *original,
                                 status::StatusDiscovery::Unknown(reason) => return Ok(json!({
                                     "status":"unknown", "reason":reason, "thread_id":self.route.thread_id,
                                     "original_reference":null, "operation_id":null,

@@ -20,8 +20,10 @@ const DEADLINE: Duration = Duration::from_secs(/*secs*/ 5);
 #[test]
 fn runtime_options_equality_uses_original_drain_identity_not_observed_counters() {
     let owner = AppServerDrainHandle::new();
-    let mut options = crate::AppServerRuntimeOptions::default();
-    options.graceful_drain = Some(owner.clone());
+    let options = crate::AppServerRuntimeOptions {
+        graceful_drain: Some(owner.clone()),
+        ..Default::default()
+    };
     let cloned = options.clone();
     std::assert!(
         options == cloned,

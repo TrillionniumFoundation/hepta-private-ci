@@ -266,10 +266,7 @@ impl ExecCell {
                     call.source,
                     ExecCommandSource::Agent | ExecCommandSource::UnifiedExecStartup
                 ) && call.duration.is_some()
-                    && call
-                        .output
-                        .as_ref()
-                        .is_some_and(|output| output.is_success())
+                    && call.output.as_ref().is_some_and(CommandOutput::is_success)
             })
             .count();
         let mut lines = Vec::new();
@@ -409,7 +406,7 @@ impl ExecCell {
         let layout = EXEC_DISPLAY_LAYOUT;
         let success = call
             .duration
-            .and_then(|_| call.output.as_ref().map(|o| o.is_success()));
+            .and_then(|_| call.output.as_ref().map(CommandOutput::is_success));
         let bullet = match success {
             Some(true) => "•".green().bold(),
             Some(false) => "•".red().bold(),

@@ -80,7 +80,7 @@ pub(super) enum StatusUnknownReason {
 }
 
 pub(super) enum StatusDiscovery {
-    Found(VerifiedNotesThreadOperation),
+    Found(Box<VerifiedNotesThreadOperation>),
     Unknown(StatusUnknownReason),
 }
 
@@ -171,14 +171,14 @@ pub(super) async fn discover_latest_original_replace(
                 {
                     // Ascending original items designate the FIRST write of
                     // the latest matching turn, including a lost tool reply.
-                    return Ok(StatusDiscovery::Found(
+                    return Ok(StatusDiscovery::Found(Box::new(
                         VerifiedNotesThreadOperation::from_original_item(
                             route,
                             &turn.id,
                             id,
                             &entry.item,
                         )?,
-                    ));
+                    )));
                 }
             }
             cursor = page.next_cursor;

@@ -781,6 +781,7 @@ fn cell_split_cns_runtime_port_executes_real_governed_runtime() -> Result<()> {
     use std::fs;
     use std::io::Write as _;
     use std::os::unix::fs::OpenOptionsExt as _;
+    use std::os::unix::fs::PermissionsExt as _;
     use std::path::PathBuf;
 
     use codex_hepta_contracts::SignedFinalUseGrant;
@@ -1085,6 +1086,10 @@ fn cell_split_cns_runtime_port_executes_real_governed_runtime() -> Result<()> {
     )
     .map_err(|e| anyhow::anyhow!("{e}"))?;
     let owner_root = tempfile::tempdir()?;
+    fs::set_permissions(
+        owner_root.path(),
+        fs::Permissions::from_mode(/*mode*/ 0o700),
+    )?;
     let mut owner = codex_hepta_operator_acceptance::CellSplitCnsCutoverOwnerV1::open(
         owner_root.path(),
         plan,

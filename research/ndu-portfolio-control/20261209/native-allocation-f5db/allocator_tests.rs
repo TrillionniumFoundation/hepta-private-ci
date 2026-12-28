@@ -1,5 +1,5 @@
-use super::allocate;
 use super::AllocationError;
+use super::allocate;
 
 #[test]
 fn exhaustive_global_optima_including_linear_and_congested_channels() {

@@ -453,7 +453,7 @@ impl AgentdState {
                         match host.submit(self, request, current_generation).await? {
                             crate::checkpointed_objective_host::ObjectiveStartResult::Admitted(
                                 receipt,
-                            ) => AgentdPayload::CheckpointedObjectiveRun(receipt),
+                            ) => AgentdPayload::CheckpointedObjectiveRun(*receipt),
                             crate::checkpointed_objective_host::ObjectiveStartResult::Conflict {
                                 run_id,
                                 conflict_digest,

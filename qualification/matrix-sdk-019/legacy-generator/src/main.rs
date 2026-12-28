@@ -1,10 +1,18 @@
 //! Generates disposable historical state with the actual pinned SDK 0.18 engine.
 //! No network, live accounts, supplied databases or advisory-triggering API is used.
-use matrix_sdk_crypto::store::{CryptoStore, types::Changes};
-use matrix_sdk_crypto::{EncryptionSettings, GossipRequest, OlmMachine, SecretInfo};
+use matrix_sdk_crypto::EncryptionSettings;
+use matrix_sdk_crypto::GossipRequest;
+use matrix_sdk_crypto::OlmMachine;
+use matrix_sdk_crypto::SecretInfo;
+use matrix_sdk_crypto::store::CryptoStore;
+use matrix_sdk_crypto::store::types::Changes;
 use matrix_sdk_sqlite::SqliteCryptoStore;
-use ruma::events::{room::message::RoomMessageEventContent, secret::request::SecretName};
-use ruma::{TransactionId, device_id, room_id, user_id};
+use ruma::TransactionId;
+use ruma::device_id;
+use ruma::events::room::message::RoomMessageEventContent;
+use ruma::events::secret::request::SecretName;
+use ruma::room_id;
+use ruma::user_id;
 use serde_json::json;
 
 #[tokio::main]

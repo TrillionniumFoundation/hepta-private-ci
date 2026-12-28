@@ -11,7 +11,7 @@ pub enum TransportError {
     Http {
         status: StatusCode,
         url: Option<String>,
-        headers: Option<HeaderMap>,
+        headers: Option<Box<HeaderMap>>,
         body: Option<String>,
     },
     #[error("retry limit reached")]

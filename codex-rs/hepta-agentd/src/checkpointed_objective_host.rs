@@ -71,7 +71,7 @@ use replay::resolve_authenticated_replay;
 const MAX_RUN_START_RECORDS: usize = 4_096;
 
 pub(crate) enum ObjectiveStartResult {
-    Admitted(CheckpointedObjectiveRunAdmission),
+    Admitted(Box<CheckpointedObjectiveRunAdmission>),
     Conflict {
         run_id: String,
         conflict_digest: String,
@@ -451,7 +451,7 @@ impl ObjectiveRuntimeHost {
             RunStartObjectiveDispositionV1::ExplicitAbstain => ("explicit_abstain", None),
         };
 
-        Ok(ObjectiveStartResult::Admitted(
+        Ok(ObjectiveStartResult::Admitted(Box::new(
             CheckpointedObjectiveRunAdmission {
                 admission: ObjectiveRunAdmission {
                     run_id: record.snapshot.run_id.to_string(),
@@ -466,7 +466,7 @@ impl ObjectiveRuntimeHost {
                 },
                 execution,
             },
-        ))
+        )))
     }
 }
 

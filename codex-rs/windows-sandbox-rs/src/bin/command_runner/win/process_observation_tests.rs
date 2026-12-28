@@ -6,6 +6,7 @@ use anyhow::Result;
 use anyhow::ensure;
 use pretty_assertions::assert_eq;
 use std::io;
+use std::io::Read as _;
 use std::io::Write as _;
 use std::os::windows::ffi::OsStringExt;
 use std::os::windows::io::AsHandle;
@@ -30,14 +31,37 @@ use windows_sys::Win32::System::Threading::PROCESS_QUERY_LIMITED_INFORMATION;
 use windows_sys::Win32::System::Threading::PROCESS_SYNCHRONIZE;
 use windows_sys::Win32::System::Threading::QueryFullProcessImageNameW;
 
-fn command(script: &str) -> Result<Command> {
-    let shell = std::path::PathBuf::from(std::env::var_os("SystemRoot").context("SystemRoot")?)
-        .join("System32/cmd.exe");
-    let mut command = Command::new(shell);
-    // These test-owned scripts use cmd syntax, not CRT argument quoting.
-    command.args(["/D", "/C"]).raw_arg(script);
-    // Run the original real cmd.exe child in a redirected headless test worker.
-    // Keep its actual exit-status, owned-handle and pending-state assertions.
+const CHILD_ENTRY_ENV: &str = "CODEX_PROCESS_OBSERVATION_TEST_CHILD_ENTRY";
+const CHILD_ENTRY_VALUE: &str = "command-runner-process-observation-v1";
+const CHILD_MODE_ENV: &str = "CODEX_PROCESS_OBSERVATION_TEST_CHILD";
+const CHILD_ARGUMENTS: [&str; 3] = [
+    "--exact",
+    "win::process_observation::tests::original_signalled_exit_zero_seven_and_259_require_successful_query",
+    "--nocapture",
+];
+
+enum ChildFixture {
+    Exit { code: u32 },
+    StdinEof,
+}
+
+fn command(fixture: ChildFixture) -> Result<Command> {
+    ensure!(
+        std::env::var_os(CHILD_ENTRY_ENV).is_none() && std::env::var_os(CHILD_MODE_ENV).is_none(),
+        "an observation fixture child cannot spawn another child"
+    );
+    // These tests observe the original process handle, not shell parsing. Launch
+    // this real test executable with one exact child entry and a private mode.
+    let executable = std::env::current_exe().context("observation test executable")?;
+    let mode = match fixture {
+        ChildFixture::Exit { code } => format!("exit-{code}"),
+        ChildFixture::StdinEof => "stdin-eof".to_owned(),
+    };
+    let mut command = Command::new(executable);
+    command
+        .args(CHILD_ARGUMENTS)
+        .env(CHILD_ENTRY_ENV, CHILD_ENTRY_VALUE)
+        .env(CHILD_MODE_ENV, mode);
     command.creation_flags(CREATE_NO_WINDOW);
     command
         .stdin(Stdio::piped())
@@ -200,8 +224,44 @@ fn reduced(process: BorrowedHandle<'_>, rights: u32) -> io::Result<OwnedHandle> 
 
 #[test]
 fn original_signalled_exit_zero_seven_and_259_require_successful_query() -> Result<()> {
+    let exact_child_arguments = std::env::args_os()
+        .skip(/*n*/ 1)
+        .eq(CHILD_ARGUMENTS.map(std::ffi::OsString::from));
+    match (
+        std::env::var_os(CHILD_ENTRY_ENV),
+        std::env::var_os(CHILD_MODE_ENV),
+    ) {
+        (None, None) => {}
+        (Some(entry), Some(mode)) => {
+            ensure!(
+                entry == CHILD_ENTRY_VALUE,
+                "invalid observation child entry marker"
+            );
+            ensure!(
+                exact_child_arguments,
+                "observation child requires its complete exact argument list"
+            );
+            let code = match mode.to_str() {
+                Some("exit-0") => 0,
+                Some("exit-7") => 7,
+                Some("exit-259") => 259,
+                Some("stdin-eof") => {
+                    let mut byte = [0u8; 1];
+                    ensure!(
+                        io::stdin().read(&mut byte)? == 0,
+                        "observation child requires stdin EOF without input bytes"
+                    );
+                    0
+                }
+                _ => anyhow::bail!("invalid observation child mode"),
+            };
+            // A real process exit is observed through the original owned handle.
+            std::process::exit(code);
+        }
+        _ => anyhow::bail!("observation child requires both its entry marker and mode"),
+    }
     for code in [0, 7, 259] {
-        with_child(command(&format!("exit /b {code}"))?, |child, deadline| {
+        with_child(command(ChildFixture::Exit { code })?, |child, deadline| {
             assert_eq!(
                 observe_process(child.as_handle(), remaining(deadline)?)?,
                 ProcessObservation::Exited(code)
@@ -214,28 +274,31 @@ fn original_signalled_exit_zero_seven_and_259_require_successful_query() -> Resu
 
 #[test]
 fn actual_wait_and_query_rights_failures_do_not_publish_exit() -> Result<()> {
-    with_child(command("exit /b 7")?, |child, deadline| {
-        assert_eq!(
-            observe_process(child.as_handle(), remaining(deadline)?)?,
-            ProcessObservation::Exited(7)
-        );
-        for rights in [PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SYNCHRONIZE] {
-            let handle = reduced(child.as_handle(), rights)?;
-            let error = observe_process(handle.as_handle(), /*timeout_ms*/ 0).unwrap_err();
-            assert_eq!(error.raw_os_error(), Some(ERROR_ACCESS_DENIED as i32));
-        }
-        // Failed reduced views cannot change the original process's real exit.
-        assert_eq!(
-            observe_process(child.as_handle(), remaining(deadline)?)?,
-            ProcessObservation::Exited(7)
-        );
-        Ok(())
-    })
+    with_child(
+        command(ChildFixture::Exit { code: 7 })?,
+        |child, deadline| {
+            assert_eq!(
+                observe_process(child.as_handle(), remaining(deadline)?)?,
+                ProcessObservation::Exited(7)
+            );
+            for rights in [PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SYNCHRONIZE] {
+                let handle = reduced(child.as_handle(), rights)?;
+                let error = observe_process(handle.as_handle(), /*timeout_ms*/ 0).unwrap_err();
+                assert_eq!(error.raw_os_error(), Some(ERROR_ACCESS_DENIED as i32));
+            }
+            // Failed reduced views cannot change the original process's real exit.
+            assert_eq!(
+                observe_process(child.as_handle(), remaining(deadline)?)?,
+                ProcessObservation::Exited(7)
+            );
+            Ok(())
+        },
+    )
 }
 
 #[test]
 fn actual_live_child_is_pending_until_original_stdin_closes() -> Result<()> {
-    with_child(command("set /p value= & exit /b 0")?, |child, deadline| {
+    with_child(command(ChildFixture::StdinEof)?, |child, deadline| {
         assert_eq!(
             observe_process(child.as_handle(), /*timeout_ms*/ 0)?,
             ProcessObservation::Pending

@@ -1186,7 +1186,7 @@ async fn ephemeral_unauthorized_and_stream_errors_are_redacted() -> anyhow::Resu
         TransportError::Http {
             status: http::StatusCode::UNAUTHORIZED,
             url: Some(format!("https://example.test/{SENTINEL}")),
-            headers: Some(headers),
+            headers: Some(Box::new(headers)),
             body: Some(SENTINEL.to_string()),
         },
         &mut auth_recovery,

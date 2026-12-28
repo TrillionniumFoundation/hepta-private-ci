@@ -98,7 +98,7 @@ def main(argv: list[str]) -> int:
         child_environment = git_environment(dict(os.environ), mirror)
         # Dylint resolves its temporary driver outside this checkout.
         # Keep fresh dependency selection compatible with the pinned nightly.
-        child_environment["CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS"] = "fallback"
+        child_environment.setdefault("CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS", "fallback")
         completed = subprocess.run(argv[1:], env=child_environment)
         return completed.returncode
 
