@@ -18,8 +18,6 @@ import subprocess
 import time
 import uuid
 
-PRODUCT_COMMIT = "e20ab931d1ebe5c4facf218a1e08df998b90c58c"
-COMPILER_COMMIT = "ef784f65c50bcc3c72ffffbb715caadcf0f96b44"
 REQUEST_FIELDS = {
     "operation_id",
     "request_id",
@@ -177,8 +175,6 @@ def initialize(
         "shape": [n, h, bits],
         "partition_digest": partition_digest,
         "epoch": epoch,
-        "product_base_commit": PRODUCT_COMMIT,
-        "compiler_commit": COMPILER_COMMIT,
         "build_evidence_role": "host-retained provenance; not independent execution authority",
     }
     identity = {

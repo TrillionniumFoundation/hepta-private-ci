@@ -1,5 +1,11 @@
 # Native memory Cell：本地资格验证与持久 next-use
 
+## 当前整合与历史来源
+
+下列固定来源、构建摘要和测试数字记录历史实测版本。当前适配器的 store 身份只保留实际 driver、model、manifest、build-evidence 和 adapter 字节绑定；已移除未经验证的 product/compiler Git 常量标签。新的产品 commit、tree、编译器与可执行文件来源由实际构建及运行回执分别记录，build-evidence 仍是 host-retained provenance，不提供独立执行授权。
+
+两个历史 manifest 和原验证脚本保留原始身份。adapter 自身字节摘要已变化，历史 store 继续要求其原归档 adapter；不改写旧 identity 以接纳新代码。run_adapter_identity_validation.py 在原 run_operation_validation.py 全部通过后，以其真实 completed-owner 的独立副本检查当前身份可读，以及历史 adapter 绑定在 readback/execute 两个入口均拒绝且 store 字节不变。该补充检查不替代任何原案例。
+
 本批已完成实际 HIA native 构建、整数 ABI 验证、Rust owner 冷进程 next-use，以及 operation 与实际 representation 的原子提交/恢复。对象是合成冻结 Q12 参数模型，不是已学习 MEM 头迁移、完整七类能力或 RSI。
 
 ## 固定来源
