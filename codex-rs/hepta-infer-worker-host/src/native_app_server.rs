@@ -225,6 +225,14 @@ struct CodexTurnBinding {
     turn_id: StableId,
 }
 
+/// The exact input associated with a single durable reservation.
+struct ReservedTurn<'a> {
+    request_id: &'a str,
+    prompt: String,
+    context_query: Option<String>,
+    intelligence: Option<&'a NativeIntelligenceRunBinding>,
+}
+
 impl AppServerModelDriver {
     pub fn new(config: NativeWorkerConfig) -> Result<Self> {
         if !config.agentd_socket.is_absolute()
@@ -500,13 +508,16 @@ impl AppServerModelDriver {
     async fn run_once(
         &self,
         control: &mut DurableInferenceControl,
-        request_id: &str,
-        prompt: String,
-        context_query: Option<String>,
-        intelligence: Option<&NativeIntelligenceRunBinding>,
+        turn: ReservedTurn<'_>,
         cancellation: &CancellationToken,
         pending_capture: &mut Option<PendingNativeTurn>,
     ) -> Result<NativeRunOutput> {
+        let ReservedTurn {
+            request_id,
+            prompt,
+            context_query,
+            intelligence,
+        } = turn;
         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
         }

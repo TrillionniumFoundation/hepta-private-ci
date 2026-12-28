@@ -1,3 +1,4 @@
+#![cfg(test)]
 #![cfg(unix)]
 //! Real native Outcome -> covered training -> explicit owner CAS -> next canonical use.
 //! Credentials, model qualification and the exact-output oracle are local fixtures.
@@ -19,13 +20,13 @@ mod direct_pair_owner_probe;
 #[path = "support/native_capture_effect.rs"]
 mod effect;
 #[path = "support/native_capture_driver_host.rs"]
-mod host;
+pub mod host;
 #[path = "support/native_capture_observer.rs"]
-mod observer;
+pub mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
-mod owners;
+pub mod owners;
 #[path = "support/native_capture_durable_response.rs"]
-mod response;
+pub mod response;
 #[path = "support/native_canonical_training.rs"]
 mod training;
 

@@ -1,3 +1,4 @@
+#![cfg(test)]
 #![cfg(unix)]
 //! Original signed ObjectiveStart validity bounds the real pending provider.
 //! Independent local fixtures keep synthetic qualification and DENY_ALL authority.
@@ -12,13 +13,13 @@ type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 #[path = "support/native_capture_effect.rs"]
 mod effect;
 #[path = "support/native_capture_driver_host.rs"]
-mod host;
+pub mod host;
 #[path = "support/native_capture_observer.rs"]
-mod observer;
+pub mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
-mod owners;
+pub mod owners;
 #[path = "support/native_capture_durable_response.rs"]
-mod response;
+pub mod response;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_provider_wait_ends_at_original_authbus_expiry() -> TestResult<()> {

@@ -19,8 +19,7 @@ use crate::AgentdTopologyHostErrorV1;
 
 #[path = "plasticity_shared_runtime_test_support.rs"]
 mod support;
-#[path = "shared_terminal_runtime_test_support.rs"]
-mod terminal;
+use crate::intuition_policy::shared_terminal_runtime_tests::support as terminal;
 
 use support::Fixture;
 use support::topology_request;

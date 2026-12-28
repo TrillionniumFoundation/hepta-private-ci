@@ -117,9 +117,7 @@ pub(super) async fn train(host: &DriverHost) -> TestResult<Trained> {
     let bindings = snapshot
         .records()
         .iter()
-        .filter_map(|record| {
-            matches!(record.event, LedgerEvent::AuthenticatedDecisionV2(_)).then_some(record)
-        })
+        .filter(|record| matches!(record.event, LedgerEvent::AuthenticatedDecisionV2(_)))
         .map(|record| {
             let binding = DecisionReplayBindingV1::for_decision(
                 &source,

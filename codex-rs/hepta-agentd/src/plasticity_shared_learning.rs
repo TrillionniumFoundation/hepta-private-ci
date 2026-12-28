@@ -101,9 +101,11 @@ impl PlasticityRuntimeOwnerV1 {
                 &owner.ledger,
                 self.owner_evidence_resolver.as_ref(),
                 &self.owner_evidence_policy,
-                &owner.verifier,
-                &mut self.parameter_writer,
-                &mut self.parameter_anchor_store,
+                crate::ParameterCommitV1 {
+                    verifier: &owner.verifier,
+                    writer: &mut self.parameter_writer,
+                    anchor_store: &mut self.parameter_anchor_store,
+                },
                 legacy_now,
             )
             .map_err(PlasticityRuntimeCallErrorV1::Parameter),

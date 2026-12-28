@@ -11,7 +11,7 @@ use crate::TestResult;
 use crate::owners::id;
 
 #[derive(Clone, Debug)]
-pub(crate) struct PredictionTrace {
+pub struct PredictionTrace {
     pub generation: u64,
     pub model: Digest32,
     pub action: StableId,

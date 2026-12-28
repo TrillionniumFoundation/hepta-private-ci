@@ -1,3 +1,4 @@
+#![cfg(test)]
 #![cfg(unix)]
 //! Cold receipt scope in a separate process from the durable driver fixture.
 
@@ -24,14 +25,14 @@ mod effect;
 #[path = "support/native_capture_observer_endpoint.rs"]
 mod endpoint;
 #[path = "support/native_capture_driver_host.rs"]
-mod host;
+pub mod host;
 #[path = "support/native_capture_observer.rs"]
-mod observer;
+pub mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
-mod owners;
+pub mod owners;
 
 #[path = "support/native_capture_durable_response.rs"]
-mod response;
+pub mod response;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn cold_history_preserves_outcome_ack_without_claiming_relation_admission() -> TestResult<()>

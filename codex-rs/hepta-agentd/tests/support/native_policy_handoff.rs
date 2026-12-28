@@ -18,13 +18,13 @@ use crate::owners;
 use crate::owners::digest;
 use crate::owners::id;
 
-pub(crate) struct QualifiedVersion {
+pub struct QualifiedVersion {
     pub host: Arc<AgentdIntuitionPolicyHostV1>,
     pub prepared: PreparedAgentdIntuitionDecisionV3,
     pub evidence: SignedLearningEvidenceV1,
 }
 
-pub(crate) fn prepare(
+pub fn prepare(
     fixture: &DriverHost,
     generation: u64,
     model: Digest32,

@@ -19,8 +19,7 @@ use codex_hepta_learning_ledger::decision_signing_payload_v2;
 use codex_hepta_learning_ledger::outcome_signing_payload_v2;
 use std::time::Duration;
 
-#[path = "shared_terminal_runtime_test_support.rs"]
-mod terminal;
+use crate::intuition_policy::shared_terminal_runtime_tests::support as terminal;
 
 struct PausedResolver {
     inner: ConcretePlasticityOwnerEvidenceResolverV1,

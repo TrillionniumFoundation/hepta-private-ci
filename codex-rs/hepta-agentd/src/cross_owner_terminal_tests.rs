@@ -449,11 +449,13 @@ async fn final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work() {
                 &request,
                 &recipient,
                 &f.policy,
-                a,
-                b,
-                &f.owner,
-                start_ms,
-                start_us,
+                validation::Admission {
+                    ledger: a,
+                    evaluation_ledger: b,
+                    owner: &f.owner,
+                    now: start_ms,
+                    now_unix_micros: start_us,
+                },
                 || {
                     callback_ran = true;
                     std::thread::sleep(std::time::Duration::from_millis(150));

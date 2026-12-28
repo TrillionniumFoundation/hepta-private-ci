@@ -118,10 +118,6 @@ impl ObjectiveFixture {
             .with_objective_profile_file(profile))
     }
 
-    pub fn request(&self, identity: &AgentdIdentity) -> TestResult<AuthBusObjectiveIngress> {
-        self.request_for_run(identity, RUN, /*sequence*/ 1)
-    }
-
     pub fn request_for_run(
         &self,
         identity: &AgentdIdentity,

@@ -1006,6 +1006,13 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         topology_anchor_store,
     )
     .expect("runtime bootstrap");
+    let submission = bootstrap.submission();
+    assert!(matches!(
+        submission
+            .submit_parameter(request.clone(), /*now*/ 50)
+            .await,
+        Err(crate::PlasticityRuntimeCallErrorV1::Closed)
+    ));
     let state = daemon.state().await;
     let owner = crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, Some(bootstrap))
         .expect("compose daemon plasticity owner");
@@ -1016,8 +1023,8 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         cancellation.clone(),
     );
 
-    let first = state
-        .submit_parameter_plasticity_v1(request.clone(), 50)
+    let first = submission
+        .submit_parameter(request.clone(), /*now*/ 50)
         .await
         .expect("first product proposal");
     assert_eq!(
@@ -1027,8 +1034,8 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     assert_eq!(first.registry.sequence, 1);
     assert_eq!(first.registry.disposition, AppendDisposition::Inserted);
 
-    let first_topology = state
-        .submit_topology_plasticity_v1(topology_request.clone(), 50)
+    let first_topology = submission
+        .submit_topology(topology_request.clone(), /*now*/ 50)
         .await
         .expect("first topology product proposal");
     assert_eq!(first_topology.durable.sequence, 1);
@@ -1092,6 +1099,13 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         restarted_cancellation.clone(),
     );
 
+    // A retained port must never migrate to a fresh owner, even after recovery.
+    assert!(matches!(
+        submission
+            .submit_topology(topology_request.clone(), /*now*/ 50)
+            .await,
+        Err(crate::PlasticityRuntimeCallErrorV1::Closed)
+    ));
     let second = restarted_state
         .submit_parameter_plasticity_v1(request, 50)
         .await

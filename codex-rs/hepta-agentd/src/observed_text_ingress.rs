@@ -231,15 +231,19 @@ impl PreparedObservedTextIngressV1 {
     }
 }
 
-#[cfg(all(test, unix))]
+#[cfg(test)]
+#[cfg(unix)]
 #[path = "observed_text_ingress_refusal_tests.rs"]
 mod refusal_tests;
-#[cfg(all(test, unix))]
+#[cfg(test)]
+#[cfg(unix)]
 #[path = "observed_text_ingress_socket_test_support.rs"]
 mod socket_test_support;
-#[cfg(all(test, unix))]
+#[cfg(test)]
+#[cfg(unix)]
 #[path = "observed_text_ingress_test_support.rs"]
 mod test_support;
-#[cfg(all(test, unix))]
+#[cfg(test)]
+#[cfg(unix)]
 #[path = "observed_text_ingress_tests.rs"]
 mod tests;

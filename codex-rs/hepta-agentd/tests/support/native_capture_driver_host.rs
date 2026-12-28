@@ -31,11 +31,11 @@ use crate::owners::{self};
 #[path = "native_canonical_provider.rs"]
 mod canonical;
 #[path = "native_policy_handoff.rs"]
-pub(super) mod handoff;
+pub mod handoff;
 #[path = "native_capture_policy.rs"]
 mod policy;
 #[path = "native_provider_wait.rs"]
-pub(super) mod provider_wait;
+pub mod provider_wait;
 
 #[derive(Clone, Copy)]
 enum AdmissionMode {
@@ -44,7 +44,7 @@ enum AdmissionMode {
     CanonicalLearning,
 }
 
-pub(super) struct DriverHost {
+pub struct DriverHost {
     pub root: tempfile::TempDir,
     pub identity: AgentdIdentity,
     pub handle: SharedTerminalRuntimeHandleV1,

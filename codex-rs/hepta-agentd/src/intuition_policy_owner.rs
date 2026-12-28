@@ -51,6 +51,7 @@ impl AgentdIntuitionPolicyRevisionV1 {
 pub struct AgentdIntuitionPolicySelectionV1 {
     revision: AgentdIntuitionPolicyRevisionV1,
     host: Arc<AgentdIntuitionPolicyHostV1>,
+    pins: Arc<AgentdIntuitionPolicyPinsV2>,
     model: Option<SharedTerminalRuntimeModelV1>,
     qualification: Option<PreparedAgentdIntuitionDecisionV3>,
     handoff: Option<AgentdIntuitionPolicyHandoffReceiptV1>,
@@ -66,12 +67,7 @@ impl AgentdIntuitionPolicySelectionV1 {
     }
 
     pub fn pins(&self) -> &AgentdIntuitionPolicyPinsV2 {
-        &self
-            .host
-            .product
-            .as_ref()
-            .expect("selected product host")
-            .pins
+        &self.pins
     }
 
     pub fn model(&self) -> Option<&SharedTerminalRuntimeModelV1> {
@@ -140,6 +136,7 @@ impl AgentdIntuitionPolicyOwnerV1 {
             learning,
             selected: Mutex::new(AgentdIntuitionPolicySelectionV1 {
                 revision,
+                pins: Arc::new(product.pins.clone()),
                 host,
                 model: None,
                 qualification: None,
@@ -276,6 +273,7 @@ impl AgentdIntuitionPolicyOwnerV1 {
         ledger.selected_policy = Some(Arc::downgrade(&host));
         *selected = AgentdIntuitionPolicySelectionV1 {
             revision,
+            pins: Arc::new(product.pins.clone()),
             host,
             model: Some(model),
             qualification: Some(prepared),

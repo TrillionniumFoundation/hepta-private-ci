@@ -1,7 +1,6 @@
 //! Current-head admission shared by the existing dedicated and shared ledger owners.
 //! The caller must retain its actual owner borrow through the proposal commit.
 
-use codex_hepta_intelligence::AnchoredPlasticityWriterV1;
 use codex_hepta_intelligence::ParameterPlasticityProductErrorV1;
 use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;
 use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;
@@ -9,14 +8,13 @@ use codex_hepta_intelligence::PlasticityAdmissionEvidenceV1;
 use codex_hepta_intelligence::propose_authenticated_parameter_plasticity_v1;
 use codex_hepta_learning_artifacts::ArtifactKind;
 use codex_hepta_learning_artifacts::ArtifactRegistry;
-use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
 use codex_hepta_plasticity::GeneratorCoverageReceiptV1;
 use codex_hepta_plasticity::verify_generator_coverage_receipt_v1;
 use codex_hepta_types::Digest32;
 
 use super::AgentdPlasticityAdmissionInputV1;
-use super::AgentdPlasticityAnchorStoreV1;
 use super::AgentdPlasticityHostErrorV1;
+use super::ParameterCommitV1;
 use super::PlasticityOwnerEvidencePolicyV1;
 use super::PlasticityOwnerEvidenceResolverV1;
 use super::resolve_agentd_plasticity_owner_evidence_set_v1;
@@ -102,9 +100,7 @@ pub(crate) fn propose_parameter_at_owner_head(
     ledger_head_digest: Digest32,
     owner_evidence_resolver: &dyn PlasticityOwnerEvidenceResolverV1,
     owner_evidence_policy: &PlasticityOwnerEvidencePolicyV1,
-    verifier: &LearningEvidenceVerifierV1,
-    writer: &mut AnchoredPlasticityWriterV1,
-    anchor_store: &mut AgentdPlasticityAnchorStoreV1,
+    commit: ParameterCommitV1<'_>,
     now: u64,
 ) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
     let request = prepare_parameter_at_owner_head(
@@ -115,8 +111,14 @@ pub(crate) fn propose_parameter_at_owner_head(
         owner_evidence_policy,
         now,
     )?;
-    propose_authenticated_parameter_plasticity_v1(request, verifier, writer, anchor_store, now)
-        .map_err(Into::into)
+    propose_authenticated_parameter_plasticity_v1(
+        request,
+        commit.verifier,
+        commit.writer,
+        commit.anchor_store,
+        now,
+    )
+    .map_err(Into::into)
 }
 
 pub(crate) fn prepare_parameter_at_owner_head(

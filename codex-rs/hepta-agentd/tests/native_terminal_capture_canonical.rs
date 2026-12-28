@@ -1,3 +1,4 @@
+#![cfg(test)]
 #![cfg(unix)]
 //! Real signed ObjectiveStart -> product writer -> retained original -> native driver.
 //! Local independently signed fixtures do not establish live production qualification.
@@ -16,13 +17,13 @@ type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 #[path = "support/native_capture_effect.rs"]
 mod effect;
 #[path = "support/native_capture_driver_host.rs"]
-mod host;
+pub mod host;
 #[path = "support/native_capture_observer.rs"]
-mod observer;
+pub mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
-mod owners;
+pub mod owners;
 #[path = "support/native_capture_durable_response.rs"]
-mod response;
+pub mod response;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn signed_canonical_objective_reaches_the_same_owner_and_actual_native_consumer()

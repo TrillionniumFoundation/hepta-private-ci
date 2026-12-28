@@ -273,13 +273,8 @@ impl Provider {
         NativeIntelligenceRunBinding,
         codex_hepta_agent_protocol::ObjectiveRunAdmission,
     )> {
-        self.admit_run(
-            identity,
-            handle,
-            "canonical.native.run",
-            /*sequence*/ 1,
-        )
-        .await
+        self.admit_run(identity, handle, objective::RUN, /*sequence*/ 1)
+            .await
     }
 
     pub async fn admit_run(

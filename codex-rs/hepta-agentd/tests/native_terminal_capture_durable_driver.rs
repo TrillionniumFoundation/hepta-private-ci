@@ -1,3 +1,4 @@
+#![cfg(test)]
 #![cfg(unix)]
 //! The real public daemon and driver with a local independent Observer fixture.
 //! This target owns its own process-wide Codex home.
@@ -23,14 +24,14 @@ mod effect;
 #[path = "support/native_capture_observer_endpoint.rs"]
 mod endpoint;
 #[path = "support/native_capture_driver_host.rs"]
-mod host;
+pub mod host;
 #[path = "support/native_capture_observer.rs"]
-mod observer;
+pub mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
-mod owners;
+pub mod owners;
 
 #[path = "support/native_capture_durable_response.rs"]
-mod response;
+pub mod response;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends()

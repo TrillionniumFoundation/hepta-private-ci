@@ -9,6 +9,8 @@
 use std::error::Error as StdError;
 use std::fmt;
 use std::sync::Arc;
+use std::sync::OnceLock;
+use std::sync::Weak;
 
 use codex_hepta_intelligence::AnchoredPlasticityWriterV1;
 use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;
@@ -118,11 +120,49 @@ impl PlasticityRuntimeHandleV1 {
     }
 }
 
+/// Optional in-process submission port for the bootstrap's exact generation.
+/// The weak binding cannot retain the daemon, reopen a writer or switch generations.
+/// The existing owner decides every request, including during cancellation.
+#[derive(Clone)]
+pub struct PlasticitySubmissionV1 {
+    binding: Arc<OnceLock<Weak<AgentdState>>>,
+}
+
+impl PlasticitySubmissionV1 {
+    fn owner(&self) -> Result<Arc<AgentdState>, PlasticityRuntimeCallErrorV1> {
+        self.binding
+            .get()
+            .and_then(Weak::upgrade)
+            .ok_or(PlasticityRuntimeCallErrorV1::Closed)
+    }
+
+    pub async fn submit_parameter(
+        &self,
+        request: ParameterPlasticityProductRequestV1,
+        now: u64,
+    ) -> Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
+        self.owner()?
+            .submit_parameter_plasticity_v1(request, now)
+            .await
+    }
+
+    pub async fn submit_topology(
+        &self,
+        request: TopologyPlasticityProductRequestV1,
+        now: u64,
+    ) -> Result<TopologyPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
+        self.owner()?
+            .submit_topology_plasticity_v1(request, now)
+            .await
+    }
+}
+
 /// Immutable construction envelope consumed exactly once by Agentd runtime
 /// composition. Creating this value does not start a second owner or grant
 /// proposal authority; the real daemon creates the bounded channel and retains
 /// the resulting owner/handle pair for its generation.
 pub struct PlasticityRuntimeBootstrapV1 {
+    submission: PlasticitySubmissionV1,
     capacity: usize,
     artifacts: ArtifactRegistry,
     learning: PlasticityLearningOwnerV1,
@@ -135,6 +175,13 @@ pub struct PlasticityRuntimeBootstrapV1 {
 }
 
 impl PlasticityRuntimeBootstrapV1 {
+    /// Use only inside the trusted host that owns this bootstrap. Calls return
+    /// Closed until composition succeeds and after this generation shuts down.
+    #[must_use]
+    pub fn submission(&self) -> PlasticitySubmissionV1 {
+        self.submission.clone()
+    }
+
     #[allow(clippy::too_many_arguments)]
     pub fn new(
         capacity: usize,
@@ -150,6 +197,9 @@ impl PlasticityRuntimeBootstrapV1 {
     ) -> Result<Self, AgentdError> {
         validate_plasticity_runtime_capacity(capacity)?;
         Ok(Self {
+            submission: PlasticitySubmissionV1 {
+                binding: Arc::new(OnceLock::new()),
+            },
             capacity,
             artifacts,
             learning: PlasticityLearningOwnerV1::dedicated(ledger, verifier),
@@ -179,6 +229,9 @@ impl PlasticityRuntimeBootstrapV1 {
     ) -> Result<Self, AgentdError> {
         validate_plasticity_runtime_capacity(capacity)?;
         Ok(Self {
+            submission: PlasticitySubmissionV1 {
+                binding: Arc::new(OnceLock::new()),
+            },
             capacity,
             artifacts,
             learning: PlasticityLearningOwnerV1::Shared(learning),
@@ -278,8 +331,12 @@ pub(crate) fn compose_plasticity_runtime_v1(
 ) -> Result<Option<PlasticityRuntimeOwnerV1>, AgentdError> {
     match bootstrap {
         Some(bootstrap) => {
+            let submission = bootstrap.submission();
             let (handle, owner) = bootstrap.into_channel()?;
             state.attach_plasticity_runtime(handle)?;
+            submission.binding.set(Arc::downgrade(state)).map_err(|_| {
+                AgentdError::Protocol("plasticity submission already bound".to_string())
+            })?;
             Ok(Some(owner))
         }
         None => Ok(None),
