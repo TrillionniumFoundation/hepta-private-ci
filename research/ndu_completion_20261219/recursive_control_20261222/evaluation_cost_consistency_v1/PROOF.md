@@ -82,6 +82,8 @@ Set
  L_h=\max_{a\in A_h}L_{h,a}.
 \]
 
+This Bellman policy class permits the declared continuation choice at each decision state. A shared static actor may constrain choices at several states jointly. The recursion does not by itself prove that all statewise maxima are realizable by one parameter vector.
+
 **Proposition.** V_h and every Q_{h,a} are nonincreasing in C and Lipschitz with their respective constants L_h and L_{h,a}.
 
 **Proof.** The terminal statement is exact. Assume it for the children. A complete probability-weighted child average is nonincreasing, and changing C by delta changes that average by at most sum_j p_j L_j |delta|. The increasing flow preserves the order; its derivative bound multiplies the variation by at most E_{ha}. Finally, a maximum over the same action set preserves monotonicity and the maximum Lipschitz constant: compare each action at C_1 and C_2, then take maxima. This is backward induction on the acyclic graph. No differentiability of the maximizing policy is assumed. In particular the optimal policy may change with C, as in Section 2. QED.
