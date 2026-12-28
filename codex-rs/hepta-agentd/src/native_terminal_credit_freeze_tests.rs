@@ -1,8 +1,11 @@
 //! Native terminal observation to dataset through one live owner. All identities
 //! and grants are test fixtures. A dataset is not an authorization to train.
+use std::fs::OpenOptions;
+
 use codex_hepta_learning_ledger::CreditAllocationBatchV1;
 use codex_hepta_learning_ledger::CreditAllocationV1;
 use codex_hepta_learning_ledger::DatasetFreezePlanV2;
+use codex_hepta_learning_ledger::HistoricalAppendStateV1 as AppendState;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1 as Role;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_learning_ledger::credit_batch_signing_payload_v2;
@@ -14,7 +17,10 @@ use super::super::support::Fixture;
 use super::super::support::WitnessMode;
 use super::super::support::digest;
 use super::super::support::id;
+use super::super::support::open_directory;
 use super::Capture;
+use crate::SharedTerminalCreditJournalErrorV1 as JournalError;
+use crate::SharedTerminalCreditJournalV1 as Journal;
 use crate::SharedTerminalCreditV1 as Intent;
 use crate::SharedTerminalRuntimeErrorV1 as Error;
 use crate::SharedTerminalRuntimeReplyV1 as Reply;
@@ -22,6 +28,7 @@ use crate::SharedTerminalRuntimeRequestV1 as Request;
 
 async fn observation(capture: &Capture, censored: bool) -> Intent {
     let prepared = capture.prepare().await;
+    let ledger_binding_digest = prepared.ledger_binding_digest();
     let signed = capture.signed(
         prepared.binding(),
         censored,
@@ -59,6 +66,7 @@ async fn observation(capture: &Capture, censored: bool) -> Intent {
         .expect("canonical allocation");
     let payload = credit_batch_signing_payload_v2(&batch, identity.batch_digest);
     Intent {
+        ledger_binding_digest,
         predecessor: outcome.chain_digest,
         batch,
         evidence: capture
@@ -91,20 +99,27 @@ async fn freeze_command(capture: &Capture, role: Role) -> Request {
 }
 
 #[tokio::test]
-async fn native_credit_freeze_requires_fresh_evaluator_and_reopens_exact_three_events() {
-    let (root, issued, dataset, records) = {
+async fn native_credit_freeze_requires_fresh_evaluator_and_reopens_exact_three_events()
+-> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    let operation = digest("native.first.delivery");
+    let (root, issued, dataset, records, journal_id) = {
         let mut capture = Capture::new().await;
         let task = capture.fixture.start();
         let intent = observation(&capture, false).await;
         let old = freeze_command(&capture, Role::Evaluator).await;
         let handle = &capture.fixture.handle;
-        let Reply::Append(credit) = handle
-            .call(Request::Credit(Box::new(intent.clone())))
-            .await
-            .expect("one credit")
-        else {
-            panic!("expected allocation receipt");
-        };
+        let parent = capture.fixture.root.path();
+        let file = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .open(parent.join("credit.native"))?;
+        let mut journal =
+            Journal::prepare(file, &open_directory(parent)?, operation, intent.clone())?;
+        let journal_id = journal.intent_digest();
+        let credit = journal.submit(handle).await?;
+        journal.persist_receipt()?;
+        drop(journal);
         let records = capture.records();
         assert_eq!(records.len(), 3);
         assert!(matches!(
@@ -148,10 +163,39 @@ async fn native_credit_freeze_requires_fresh_evaluator_and_reopens_exact_three_e
             capture.fixture.signing.now,
             dataset,
             records,
+            journal_id,
         )
     };
     let path = root.path().join("learning");
-    let recovered = Fixture::recovered(&path, issued, WitnessMode::Writable).await;
+    let mut recovered = Fixture::recovered(&path, issued, WitnessMode::Writable).await;
+    recovered.state.mark_app_server_ready()?;
+    let task = recovered.start();
+    let journal_path = root.path().join("credit.native");
+    let before = std::fs::read(&journal_path)?;
+    let file = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .open(&journal_path)?;
+    let mut query = Journal::reopen(file, operation, journal_id)?;
+    assert!(matches!(
+        query.submit(&recovered.handle).await,
+        Err(JournalError::HistoricalOnly)
+    ));
+    let found = query
+        .inspect(&recovered.handle)
+        .await?
+        .ok_or("credit absent on cold read")?;
+    assert_eq!(found.state, AppendState::WitnessAcknowledged);
+    assert_eq!(
+        found.append.chain_digest,
+        dataset.snapshot.ledger_head_digest
+    );
+    assert_eq!(found.append.event_digest, records[2].event_digest);
+    query.persist_receipt()?;
+    drop(query);
+    assert_eq!(std::fs::read(&journal_path)?, before);
+    recovered.cancellation.cancel();
+    task.await??;
     recovered
         .learning
         .with_writer(|writer| {
@@ -165,6 +209,7 @@ async fn native_credit_freeze_requires_fresh_evaluator_and_reopens_exact_three_e
             assert!(writer.read_dataset_records(&changed, now).is_err());
         })
         .expect("sole reopened owner");
+    Ok(())
 }
 
 #[tokio::test]

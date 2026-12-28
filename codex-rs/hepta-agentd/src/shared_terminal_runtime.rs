@@ -27,6 +27,10 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 #[path = "shared_terminal_runtime_credit.rs"]
 mod credit;
 pub use credit::SharedTerminalCreditV1;
+#[path = "shared_terminal_credit_journal.rs"]
+mod credit_journal;
+pub use credit_journal::SharedTerminalCreditJournalErrorV1;
+pub use credit_journal::SharedTerminalCreditJournalV1;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]

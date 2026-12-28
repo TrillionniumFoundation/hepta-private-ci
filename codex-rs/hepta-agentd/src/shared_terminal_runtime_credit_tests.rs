@@ -108,6 +108,7 @@ async fn prepare(fixture: &Fixture) -> Intent {
     let identity = finalize_credit_batch(batch.clone(), now).expect("canonical credit");
     let payload = credit_batch_signing_payload_v2(&batch, identity.batch_digest);
     Intent {
+        ledger_binding_digest: digest("native-ledger-binding"),
         predecessor: reward.chain_digest,
         batch,
         evidence: fixture.signing.sign(Role::CreditAllocator, &payload),
@@ -416,3 +417,36 @@ async fn credit_queue_time_consumes_authority_without_committing() {
     owner.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }
+
+#[tokio::test]
+async fn ledger_binding_is_required_even_for_absence_and_exact_replay() {
+    let mut fixture = Fixture::new(WitnessMode::Writable).await;
+    fixture.state.mark_app_server_ready().expect("ready");
+    let task = fixture.start();
+    let intent = prepare(&fixture).await;
+    for committed in [false, true] {
+        if committed {
+            append(&fixture, Request::Credit(Box::new(intent.clone()))).await;
+        }
+        let before = snapshot(&fixture).await;
+        for owner in [Digest32::ZERO, digest("other.ledger")] {
+            let mut other = intent.clone();
+            other.ledger_binding_digest = owner;
+            for command in [
+                Request::Credit(Box::new(other.clone())),
+                Request::HistoricalCredit(Box::new(other)),
+            ] {
+                assert!(matches!(
+                    fixture.handle.call(command).await,
+                    Err(Error::Binding("credit ledger owner"))
+                ));
+            }
+        }
+        assert_eq!(snapshot(&fixture).await, before);
+    }
+    fixture.cancellation.cancel();
+    task.await.expect("join").expect("shutdown");
+}
+
+#[path = "shared_terminal_credit_journal_tests.rs"]
+mod journal;

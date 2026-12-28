@@ -29,6 +29,7 @@ use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 mod owners;
 pub(crate) use owners::WitnessMode;
 pub(crate) use owners::digest;
+pub(crate) use owners::open_directory;
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.

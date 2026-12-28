@@ -50,6 +50,13 @@ pub struct HistoricalAppendReceiptV1 {
 }
 
 impl LedgerWriter {
+    /// Identity of the existing ledger. This is neither an authorization nor
+    /// a freshness statement. Compare it under the same writer lock as use.
+    #[must_use]
+    pub fn ledger_binding_digest(&self) -> Digest32 {
+        self.backend.binding()
+    }
+
     /// Inspect the exact original Decision and evidence without admitting it.
     ///
     /// Current evidence expiry/revocation is deliberately irrelevant. The
@@ -258,7 +265,7 @@ impl LedgerWriter {
                 // be ahead. This does not upgrade that commit to an ACK.
                 HistoricalAppendStateV1::LedgerCommittedUnacknowledged
             },
-            ledger_binding_digest: self.backend.binding(),
+            ledger_binding_digest: self.ledger_binding_digest(),
             append: AppendReceipt {
                 disposition: AppendDisposition::IdempotentReplay,
                 sequence: record.sequence,

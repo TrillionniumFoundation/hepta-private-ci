@@ -11,9 +11,10 @@ use super::SharedTerminalRuntimeReplyV1 as Reply;
 use crate::AgentdState;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
-/// Retain all three inputs until an admitted Credit has been reconciled.
+/// Retain the ledger identity and all three inputs until an admitted Credit has been reconciled.
 #[derive(Clone)]
 pub struct SharedTerminalCreditV1 {
+    pub ledger_binding_digest: Digest32,
     pub predecessor: Digest32,
     pub batch: CreditAllocationBatchV1,
     pub evidence: SignedLearningEvidenceV1,
@@ -33,6 +34,7 @@ impl SharedTerminalRuntimeOwnerV1 {
         cancellation: &CancellationToken,
     ) -> Result<Reply, Error> {
         let SharedTerminalCreditV1 {
+            ledger_binding_digest,
             predecessor,
             batch,
             evidence,
@@ -40,6 +42,11 @@ impl SharedTerminalRuntimeOwnerV1 {
         self.learning
             .with_writer(|writer| -> Result<Reply, Error> {
                 Self::require_admission(state, cancellation)?;
+                if ledger_binding_digest.is_zero()
+                    || writer.ledger_binding_digest() != ledger_binding_digest
+                {
+                    return Err(Error::Binding("credit ledger owner"));
+                }
                 match operation {
                     Operation::Append => {
                         // Queue time and the synchronous writer lock both consume the lease.
