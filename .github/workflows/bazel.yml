@@ -237,9 +237,10 @@ jobs:
     # Split the native Windows Bazel test leg across separate Windows hosts.
     # Build actions and host-loaded proc macros use the same MSVC ABI as the
     # test binaries, avoiding cross-ABI native archive linkage.
-    # Only shards 3 and 4 exhausted their budgets while compiling test binaries.
-    # Shards 1 and 2 keep 60 minutes; their actual test/evidence failures stay failures.
-    timeout-minutes: ${{ (matrix.shard == 3 || matrix.shard == 4) && 90 || 60 }}
+    # Shards 1 and 2 reached their one-hour job caps in run 52204042920.
+    # All four shards use 90 minutes for the complete native build and test work.
+    # Target selection, per-test deadlines and failure handling stay unchanged.
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:

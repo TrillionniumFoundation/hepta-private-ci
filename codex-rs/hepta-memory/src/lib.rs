@@ -48,8 +48,10 @@ mod shadow_advisory;
 mod shadow_model_runtime;
 mod shared_experience;
 
+pub use shared_experience::MAX_SHARED_EXPERIENCE_READBACK_BYTES_V1;
 pub use shared_experience::SharedExperienceGrantV1;
 pub use shared_experience::SharedExperiencePurposeV1;
+pub use shared_experience::SharedExperienceReadbackV1;
 pub use shared_experience::SharedExperienceUseV1;
 
 pub use lane_c_snapshot::CognitiveOwnerFrontiers;
@@ -60,6 +62,13 @@ pub use lane_c_snapshot::DurableCognitiveSnapshotPage;
 pub use lane_c_snapshot::MAX_LANE_C_PAGE_ANCESTRY_REVISIONS;
 pub use lane_c_snapshot::MAX_LANE_C_PAGE_CITATIONS;
 pub use lane_c_snapshot::MAX_LANE_C_SNAPSHOT_PAGE_HEADS;
+
+pub use shared_experience::SharedReplayConsumerBudgetV1;
+pub use shared_experience::SharedReplayConsumerEntryV1;
+pub use shared_experience::SharedReplayConsumerOutcomeV1;
+pub use shared_experience::SharedReplayOwnerV1;
+pub use shared_experience::SharedReplaySourceEvidenceV1;
+pub use shared_experience::with_shared_replay_sources_v1;
 
 pub use codex_hepta_memory_retrieval::RetrievalCandidateIdentityV1;
 pub use cognitive_compact::COGNITIVE_COMPACT_HOOK_NAMESPACE;
