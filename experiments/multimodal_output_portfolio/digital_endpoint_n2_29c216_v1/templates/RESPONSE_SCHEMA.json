@@ -1,0 +1,43 @@
+{
+  "schema": "ndu.digital-endpoint.response-contract.v1",
+  "successful_values": [
+    "J",
+    "H_T",
+    "H_I",
+    "H_A",
+    "H_V"
+  ],
+  "representation": {
+    "interval": [
+      "signed_hex_lower_numerator",
+      "signed_hex_upper_numerator"
+    ],
+    "denominator": "2^192",
+    "measurements": "original float.hex strings"
+  },
+  "counts": {
+    "exp_intervals": 110,
+    "exp_points": 220,
+    "log_intervals": 30,
+    "log_points": 60,
+    "ln2_series": 1,
+    "cubic_intervals": 8,
+    "cubic_endpoint_steps": 3104,
+    "endpoint_rows": 2,
+    "endpoint_contexts": 5,
+    "endpoint_C0": 8
+  },
+  "complete_success_conjunction": [
+    "RESULT.math_passed",
+    "all declared counts",
+    "source before/after equality",
+    "full archive members SHA/CRC/EOF + whole archive SHA",
+    "FINAL_RECEIPT.passed",
+    "actual external normal exit0 + complete streams"
+  ],
+  "final_receipt_location": "output_directory/FINAL_RECEIPT.json (outside original.zip)",
+  "historical_profile_relabel": false,
+  "whole_IEEE_equivalence": false,
+  "generator_Jacobian": false,
+  "automatic_adoption": false
+}
