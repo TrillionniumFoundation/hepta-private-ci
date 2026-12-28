@@ -58,12 +58,21 @@ class Threads:
                 joins.append(dict(thread=name, type=type(error).__name__, error=str(error)))
                 alive.append(name)
         self.control.concurrent_unresolved = tuple(alive)
-        self.control.event("thread_completion", dict(alive=alive, errors=self.errors, join_errors=joins,
-            enclosing_exception=None if enclosing is None else dict(type=type(enclosing).__name__,
-                error=str(enclosing), traceback="".join(traceback.format_exception(enclosing))[:16384]),
+        enclosing_record = None if enclosing is None else dict(type=type(enclosing).__name__,
+            error=str(enclosing), traceback="".join(traceback.format_exception(enclosing))[:16384])
+        if alive:
+            # No shared journal/owner/builder/registry lock, and no read of the
+            # still-changing worker results/errors, is permitted on this path.
+            publish_json(self.control.directory/"THREAD_COMPLETION_UNKNOWN.json",
+                dict(unresolved_threads=alive, started_threads=[name for name, _, _ in self.started],
+                    join_observations=joins, enclosing_exception=enclosing_record,
+                    shared_results_not_read=True, journal_sealed=False,
+                    governed_use_completion=None, authority_reset=False))
+            raise RuntimeError("controlled_thread_completion_unknown")
+        self.control.event("thread_completion", dict(alive=[], errors=self.errors, join_errors=joins,
+            enclosing_exception=enclosing_record,
             joined=[name for name, _, done in self.started if done.is_set()],
             artificial_coordination_not_throughput=True))
-        require(not alive, "controlled_thread_completion_unknown")
         require(not self.errors and not joins, "controlled_thread_exception:"+repr((self.errors, joins)))
 
 

@@ -113,7 +113,8 @@ def m11(c):
               contains="source_or_runtime_authority_denied")
     retained_live_except_poison(before, c.capture("after-old-source-refusal", owner))
     require(workers[0].entries == count, "revoked_old_parameter_dispatched")
-    return dict(current_source_still_admitted=True, actual_historical_source_checked=True)
+    return dict(current_source_still_admitted=True, historical_version_selected=True,
+                retained_used_lineage_also_denies=True, authority_checks_independently_isolated=False)
 
 
 def m12(c):
