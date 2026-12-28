@@ -40,8 +40,12 @@ impl FederationAuthorityV2 for AuthorityFixture {
             (FederationAuthorityStateV2::Current, lease.lease_epoch)
         } else {
             match self.after_io {
-                PostIoAuthority::Current => (FederationAuthorityStateV2::Current, lease.lease_epoch),
-                PostIoAuthority::Revoked => (FederationAuthorityStateV2::Revoked, lease.lease_epoch),
+                PostIoAuthority::Current => {
+                    (FederationAuthorityStateV2::Current, lease.lease_epoch)
+                }
+                PostIoAuthority::Revoked => {
+                    (FederationAuthorityStateV2::Revoked, lease.lease_epoch)
+                }
                 PostIoAuthority::ChangedEpoch => {
                     (FederationAuthorityStateV2::Current, lease.lease_epoch + 1)
                 }
@@ -85,11 +89,8 @@ fn lease(query: &FederatedQueryV2) -> FederatedLeaseV2 {
     }
 }
 
-fn adapter() -> FederationWireTransportV2<
-    InMemoryFederationRecoveryStoreV1,
-    LoopbackExchange,
-    SequenceClock,
-> {
+fn adapter()
+-> FederationWireTransportV2<InMemoryFederationRecoveryStoreV1, LoopbackExchange, SequenceClock> {
     FederationWireTransportV2::with_clock(
         client(),
         LoopbackExchange {
