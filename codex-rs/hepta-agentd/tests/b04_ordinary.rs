@@ -573,6 +573,136 @@ async fn ordinary_turn_reads_retained_history_after_agent_restart() -> TestResul
     .await
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the separate pinned fixture worker and test-only disposable history"]
+async fn ordinary_turn_checks_retained_permission_after_each_restart() -> TestResult<()> {
+    let mut pin = reopen::WorkerPin::with_temporary_history()?;
+    pin.inspect_after_restart = true;
+    pin.audit_revocation = true;
+    let recovered = route::Recovered::with_snapshot()?;
+    let exchange = local_task::Exchange::open()?;
+    run_routed(
+        true,
+        Some(exchange),
+        true,
+        true,
+        true,
+        Some(pin),
+        true,
+        Some(recovered),
+    )
+    .await
+}
+
+// Read only the disposable test agent's existing restart journal.
+// The supervisor owns all writes, including window transitions.
+fn inspect_window(agent: &fleet::AgentFixture, attempts: u64) -> TestResult<(u64, bool)> {
+    let bytes = std::fs::read(
+        agent
+            .layout
+            .run_root()
+            .join("supervisor-restart-budget.json"),
+    )?;
+    assert!(bytes.len() <= 4096);
+    let record: serde_json::Value = serde_json::from_slice(&bytes)?;
+    assert_eq!(record["schema_version"].as_u64(), Some(2));
+    let main = &record["main"];
+    assert_eq!(main["schema_version"].as_u64(), Some(1));
+    assert_eq!(main["attempts"].as_u64(), Some(attempts));
+    let pending = main["pending"].as_bool().ok_or("no pending flag")?;
+    let started = main["window_started_unix_ms"]
+        .as_u64()
+        .ok_or("no restart window")?;
+    assert!(started > 0);
+    Ok((started, pending))
+}
+
+fn budget_clock_ms() -> TestResult<u64> {
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?;
+    Ok(u64::try_from(now.as_millis())?)
+}
+
+async fn restart_retained(
+    fleet: &mut fleet::FleetHarness,
+    agent: &fleet::AgentFixture,
+    previous: u64,
+    attempt: u64,
+) -> TestResult<u64> {
+    let policy = codex_hepta_supervisor::SupervisorConfig::local_default();
+    assert_eq!(policy.restart_max_attempts, 3);
+    assert_eq!(policy.restart_window, Duration::from_secs(300));
+    assert_eq!(policy.restart_backoff_base, Duration::from_millis(250));
+    let window = u64::try_from(policy.restart_window.as_millis())?;
+    assert!(matches!(attempt, 1 | 2));
+    let initial = if attempt == 1 { 3 } else { 1 };
+    let old = fleet.control_client(agent, previous)?.health().await?;
+    assert!(old.ready && !old.fenced);
+    let prior_peer = retained::listener_pid(agent.layout.app_server_socket()).await?;
+    stop_worker(fleet, agent).await?;
+    assert!(matches!(
+        std::os::unix::net::UnixStream::connect(agent.layout.app_server_socket()),
+        Err(e) if matches!(e.kind(), std::io::ErrorKind::NotFound | std::io::ErrorKind::ConnectionRefused)
+    ));
+    let (started, pending) = inspect_window(agent, initial)?;
+    assert!(!pending);
+    let end = started
+        .checked_add(window)
+        .ok_or("restart window overflow")?;
+    let now = budget_clock_ms()?;
+    assert!(now >= started);
+    if attempt == 1 {
+        // Stop first. Both clocks must pass the remaining real cooldown.
+        let rest = end
+            .checked_sub(now)
+            .ok_or("expected a full restart budget")?;
+        assert!(rest > 0);
+        let clock = Instant::now();
+        tokio::time::sleep(Duration::from_millis(rest + 50)).await;
+        assert!(clock.elapsed() >= Duration::from_millis(rest));
+        assert!(budget_clock_ms()? >= end);
+        assert_eq!(inspect_window(agent, initial)?, (started, false));
+        eprintln!(
+            "B04_WINDOW maximum=3 window_ms={window} prior=3 pending=false elapsed=true remaining_ms={rest}"
+        );
+    } else {
+        assert!(now < end);
+    }
+    fleet.supervisor.restart(&agent.agent_id, Instant::now())?;
+    let (_, next) = fleet.wait_new_spawn(agent, previous).await?;
+    let current = fleet
+        .supervisor
+        .snapshot(&agent.agent_id)
+        .and_then(|s| s.spawn_generation)
+        .ok_or("new spawn not found")?;
+    assert!(next.ready && !next.fenced && next.process_id != old.process_id);
+    assert!(next.workspace == old.workspace && next.home_root == old.home_root);
+    assert!(current > previous);
+    let new_peer = retained::listener_pid(agent.layout.app_server_socket()).await?;
+    assert!(new_peer != prior_peer);
+    // The socket can report ready just before completion is recorded by tick.
+    let deadline = Instant::now() + Duration::from_secs(2);
+    let observed = loop {
+        let (observed, pending) = inspect_window(agent, attempt)?;
+        if !pending {
+            break observed;
+        }
+        assert!(Instant::now() < deadline);
+        let report = fleet.supervisor.tick(Instant::now());
+        assert!(report.faults.is_empty());
+        tokio::time::sleep(Duration::from_millis(25)).await;
+    };
+    if attempt == 1 {
+        assert!(observed >= end);
+    } else {
+        assert_eq!(observed, started);
+    }
+    eprintln!(
+        "B04_WINDOW attempt={attempt} pending=false ready=true new_window={}",
+        attempt == 1
+    );
+    Ok(current)
+}
+
 async fn run_routed(
     stage_reference: bool,
     exchange: Option<local_task::Exchange>,
@@ -586,9 +716,11 @@ async fn run_routed(
     const PLAIN: &str = "b04-independent";
     let grouped = recovered.as_ref().filter(|source| source.grouped());
     let successor = grouped.is_some();
+    let audit_revocation = worker_pin.as_ref().is_some_and(|pin| pin.audit_revocation);
     let inspect_after_restart = worker_pin
         .as_ref()
         .is_some_and(|pin| pin.inspect_after_restart);
+    assert!(!audit_revocation || inspect_after_restart);
     let temporary = worker_pin
         .as_ref()
         .is_some_and(|pin| pin.temporary_history());
@@ -1579,10 +1711,10 @@ async fn run_routed(
                     "B04_ROUTE persisted=true first=M10 next=M04 plain=observed renewed=M04 stop=false"
                 );
             }
-            let grant = last.dispatch.as_ref().ok_or("fourth claim missing")?;
-            assert_eq!(grant.codex_authority_epoch, Some(9));
-            assert_eq!(grant.codex_revocation_revision, Some(1));
-            let witness = grant
+            let claim = last.dispatch.as_ref().ok_or("fourth claim missing")?;
+            assert_eq!(claim.codex_authority_epoch, Some(9));
+            assert_eq!(claim.codex_revocation_revision, Some(1));
+            let witness = claim
                 .codex_authority_witness_sha256
                 .as_ref()
                 .ok_or("missing witness")?;
@@ -1662,7 +1794,7 @@ async fn run_routed(
                     plain_generation,
                     current,
                     prefix,
-                    &terminal,
+                    Some((3, &terminal)),
                 )?;
                 eprintln!(
                     "B04_REHOST reader=fresh revision=3 prefix_only=true turn_equal=true output_equal=true"
@@ -1685,6 +1817,98 @@ async fn run_routed(
                 eprintln!(
                     "B04_REHOST provider_requests=4 primary_unchanged=true calls=8 frames=3 journal={route_state}"
                 );
+                if audit_revocation {
+                    // Only the disposable source owner can change Replay here.
+                    // The reader gets no source receipt, dispatch or answer on denial.
+                    source.revoke_shared_experience(&access, &renewed).await?;
+                    drop(source);
+                    let denied = restart_retained(&mut fleet, &agent, current, 1).await?;
+                    retained::check_history(
+                        &probe,
+                        agent.layout.agentd_control_socket(),
+                        plain_generation,
+                        denied,
+                        &[],
+                        None,
+                    )?;
+                    let source = memory::CognitiveStore::open(&layout).await?;
+                    renewed.revalidate_time_window(i64::try_from(owners::now_ms()? / 1_000)?)?;
+                    assert!(matches!(
+                        source.revalidate_shared_experience(&renewed).await,
+                        Err(memory::CognitiveStoreError::AccessDenied(_))
+                    ));
+                    assert!(std::fs::read(&journal)? == original);
+                    assert_eq!(route.terminal_checkpoint()?, route_state);
+                    assert_eq!(observed.requests().len(), 4);
+                    assert_eq!(
+                        provider
+                            .received_requests()
+                            .await
+                            .ok_or("capture disabled")?
+                            .into_iter()
+                            .filter(|r| r.url.path().ends_with("/responses"))
+                            .count(),
+                        4
+                    );
+                    eprintln!(
+                        "B04_PERMISSION revoked=true restart=true fresh=true access_denied=true prefix=false thread_read=false provider_requests=4 primary_unchanged=true"
+                    );
+
+                    // This explicit new fixture grant is independent of restart.
+                    // It never permits another dispatch or external effect.
+                    let restored = source
+                        .grant_shared_experience(&access, &grant, /*expected_revision*/ 4)
+                        .await?;
+                    assert_eq!(restored.policy_id(), &policy_id);
+                    assert_eq!(restored.policy_revision(), 5);
+                    assert_eq!(
+                        restored.source_support_digest(),
+                        renewed.source_support_digest()
+                    );
+                    source.revalidate_shared_experience(&restored).await?;
+                    assert!(matches!(
+                        source.revalidate_shared_experience(&renewed).await,
+                        Err(memory::CognitiveStoreError::Conflict(_))
+                    ));
+                    drop(source);
+                    let active = restart_retained(&mut fleet, &agent, denied, 2).await?;
+                    retained::check_history(
+                        &probe,
+                        agent.layout.agentd_control_socket(),
+                        plain_generation,
+                        active,
+                        prefix,
+                        Some((5, &terminal)),
+                    )?;
+                    let source = memory::CognitiveStore::open(&layout).await?;
+                    source.revalidate_shared_experience(&restored).await?;
+                    for expired in [&replay, &renewed] {
+                        assert!(matches!(
+                            source.revalidate_shared_experience(expired).await,
+                            Err(memory::CognitiveStoreError::Conflict(_))
+                        ));
+                    }
+                    eprintln!(
+                        "B04_PERMISSION grant=explicit revision=5 restart=true fresh=true old_invalid=true prefix_only=true turn_equal=true output_equal=true"
+                    );
+                    assert!(std::fs::read(&journal)? == original);
+                    assert_eq!(route.terminal_checkpoint()?, route_state);
+                    assert_eq!(observed.requests().len(), 4);
+                    assert_eq!(
+                        provider
+                            .received_requests()
+                            .await
+                            .ok_or("capture disabled")?
+                            .into_iter()
+                            .filter(|r| r.url.path().ends_with("/responses"))
+                            .count(),
+                        4
+                    );
+                    stage.check().await?;
+                    eprintln!(
+                        "B04_PERMISSION provider_requests=4 primary_unchanged=true deliveries=1 calls=8 frames=3 journal={route_state}"
+                    );
+                }
             }
         }
     }

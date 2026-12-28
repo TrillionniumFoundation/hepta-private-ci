@@ -940,6 +940,8 @@ pub(super) struct WorkerPin {
     #[serde(default)]
     pub inspect_after_restart: bool,
     #[serde(default)]
+    pub audit_revocation: bool,
+    #[serde(default)]
     trial: Option<Box<WorkerPin>>,
     #[serde(default)]
     disposable: bool,
@@ -1015,6 +1017,7 @@ impl WorkerPin {
         assert_eq!(sha256, expected);
         let pin = Self {
             inspect_after_restart: false,
+            audit_revocation: false,
             trial: None,
             disposable,
             device: meta.dev(),

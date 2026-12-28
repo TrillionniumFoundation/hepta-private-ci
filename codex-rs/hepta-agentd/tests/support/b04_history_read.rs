@@ -55,24 +55,33 @@ pub(super) fn check_history(
     old_generation: u64,
     new_generation: u64,
     prefix: &[u8],
-    expected: &codex_hepta_infer_core::durable_control::native::NativeRunOutput,
+    expected: Option<(
+        u64,
+        &codex_hepta_infer_core::durable_control::native::NativeRunOutput,
+    )>,
 ) -> TestResult<()> {
     use std::os::unix::fs::OpenOptionsExt;
     use std::os::unix::fs::PermissionsExt;
 
-    assert!(expected.terminal_observed && expected.succeeded());
-    assert!(!expected.turn_id.is_empty() && !expected.output.is_empty());
+    assert_eq!(prefix.is_empty(), expected.is_none());
+    if let Some((revision, expected)) = expected {
+        assert!(matches!(revision, 3 | 5));
+        assert!(expected.terminal_observed && expected.succeeded());
+        assert!(!expected.turn_id.is_empty() && !expected.output.is_empty());
+    }
     let temp = tempfile::tempdir_in(&probe.root)?;
     std::fs::set_permissions(temp.path(), std::fs::Permissions::from_mode(0o700))?;
     let path = temp.path().join("pending.journal");
-    let mut file = File::options()
-        .write(true)
-        .create_new(true)
-        .mode(0o600)
-        .open(&path)?;
-    file.write_all(prefix)?;
-    file.sync_all()?;
-    drop(file);
+    if !prefix.is_empty() {
+        let mut file = File::options()
+            .write(true)
+            .create_new(true)
+            .mode(0o600)
+            .open(&path)?;
+        file.write_all(prefix)?;
+        file.sync_all()?;
+        drop(file);
+    }
     let scope = ReadScope {
         consumer: probe.consumer.clone(),
         workspace: probe.workspace.clone(),
@@ -104,8 +113,18 @@ pub(super) fn check_history(
     let status = reader.wait()?;
     sent?;
     assert!(status.success(), "isolated history lookup failed");
-    let observed: Readback =
+    let denied = temp.path().join("denied.json");
+    let Some((revision, expected)) = expected else {
+        let reader: u32 = serde_json::from_reader(File::open(denied)?.take(128))?;
+        assert_eq!(pid, reader);
+        assert!(!path.try_exists()? && !temp.path().join("readback.json").try_exists()?);
+        temp.close()?;
+        return Ok(());
+    };
+    assert!(!denied.try_exists()?);
+    let (actual, observed): (u64, Readback) =
         serde_json::from_reader(File::open(temp.path().join("readback.json"))?.take(4096))?;
+    assert_eq!(revision, actual);
     assert!(pid == observed.reader);
     assert_eq!(observed.generation, new_generation);
     assert!(observed.thread == digest(expected.thread_id.as_bytes()));
@@ -140,10 +159,21 @@ async fn cold_history_read() -> TestResult<()> {
         parameter_scope: super::SCOPE.to_owned(),
         artifact_consumer: caller.clone(),
     };
-    let replay = source
+    let replay = match source
         .read_shared_experience(&access, &scope.policy, &purpose)
-        .await?;
-    assert_eq!(replay.policy_revision(), 3);
+        .await
+    {
+        Err(memory::CognitiveStoreError::AccessDenied(_)) => {
+            assert!(!Path::new("pending.journal").try_exists()?);
+            assert!(scope.prefix == digest(&[]));
+            let mut file = File::create_new("denied.json")?;
+            serde_json::to_writer(&mut file, &std::process::id())?;
+            file.sync_all()?;
+            return Ok(());
+        }
+        result => result?,
+    };
+    assert!(matches!(replay.policy_revision(), 3 | 5));
     assert!(
         replay.source_support_digest().as_str() == Digest32::from_array(scope.support).to_string()
     );
@@ -155,7 +185,7 @@ async fn cold_history_read() -> TestResult<()> {
     .await??;
     source.revalidate_shared_experience(&replay).await?;
     let mut file = File::create_new("readback.json")?;
-    serde_json::to_writer(&mut file, &reply)?;
+    serde_json::to_writer(&mut file, &(replay.policy_revision(), reply))?;
     file.sync_all()?;
     Ok(())
 }
