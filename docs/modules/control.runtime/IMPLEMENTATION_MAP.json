@@ -80,7 +80,7 @@
         }
       ],
       "sourcePathExists": true,
-      "sourceSemantics": "The existing Agentd cognitive_context_core and cognitive_candidate_delivery paths call planner_context::plan_observed_context -> public planner_ingress::prepare_plan -> planner::prepare_plan. The opt-in hia-native path retains the unchanged public ingress and original snapshot digest/time/completeness authentication, then delegates the full preparation prefix, stable candidate/owner/payload/cost/reservation sorting, original domain checks, available-resource calculation, all candidate resource decisions and feasible-abstain requirement to control_prepare_plan HIA. The original 128 candidates, 32 resource axes and owners, 64 payloads, 128-byte IDs, complete signed i64 values, usize64 counts and first-error order remain. Each fixed input/output is below the existing 1 MiB per-buffer cap, including the maximum 612928-byte source and 647808-byte reply. Typed Rust verifies the complete source echo, canonical bijective order, first-error constraints, resource mappings and complete feasible/infeasible evidence before moving original complete objects. It contains no host sorting, availability calculation, selection or fallback. Original candidate/prepared digests, authority DENY_ALL, snapshot collection, NDU binding, finalization and grant requests remain Rust-owned. The exact complete original planner, public ingress, type primitives, tests and callsites are frozen from bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4, planner blob 51f277c7a3529680c62f7eb482b790db46eb0a93. Default Rust remains available for full-object comparison. This source delegation does not establish whole-owner migration, target product execution, production writer activation or release."
+      "sourceSemantics": "The existing Agentd cognitive_context_core and cognitive_candidate_delivery paths call planner_context::plan_observed_context -> public planner_ingress::prepare_plan -> planner::prepare_plan. The opt-in hia-native path retains the unchanged public ingress and original snapshot digest/time/completeness authentication, then delegates the full preparation prefix, stable candidate/owner/payload/cost/reservation sorting, original domain checks, available-resource calculation, all candidate resource decisions and feasible-abstain requirement to control_prepare_plan HIA. The original 128 candidates, 32 resource axes and owners, 64 payloads, 128-byte IDs, complete signed i64 values, usize64 counts and first-error order remain. Each fixed input/output is below the existing 1 MiB per-buffer cap, including the maximum 612928-byte source and 647808-byte reply. Typed Rust verifies the complete source echo, canonical bijective order, first-error constraints, resource mappings and complete feasible/infeasible evidence before moving original complete objects. It contains no host sorting, availability calculation, selection or fallback. Original candidate/prepared and NDU binding digests, authority DENY_ALL, snapshot collection, opaque NDU owner execution, finalization and grant requests remain Rust-owned; inner NDU projection decisions have a separate opt-in HIA delegation. The exact complete original planner, public ingress, type primitives, tests and callsites are frozen from bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4, planner blob 51f277c7a3529680c62f7eb482b790db46eb0a93. Default Rust remains available for full-object comparison. This source delegation does not establish whole-owner migration, target product execution, production writer activation or release."
     },
     {
       "operation": "bind_ndu_plan_evaluation_v1",
@@ -92,19 +92,41 @@
       "outputs": [
         "NduPlanEvaluationV1"
       ],
-      "state": "source_implemented_owner_port_adapter",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "authority": "deny_all",
       "ownerBoundary": "utility.ndu computes the opaque evaluation digest; control.runtime binds only the consumed projection",
       "tests": [
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "tampered_ndu_binding_is_rejected"
-        }
+        },
+        "codex-rs/hepta-control-plane/src/ndu_binding_tests.rs",
+        "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+        "hia/tests/test_control_ndu_binding_abi.py",
+        "hia/tests/fixtures/control_ndu_binding/manifest.json"
       ],
       "designOperation": "bind_ndu_plan_evaluation_v1",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourcePathExists": true
+      "delegatedCallees": [
+        {
+          "symbol": "bind",
+          "path": "codex-rs/hepta-control-plane/src/ndu_binding_native.rs"
+        },
+        {
+          "symbol": "decode",
+          "path": "codex-rs/hepta-control-plane/src/ndu_binding_admission.rs"
+        },
+        {
+          "symbol": "control_ndu_binding",
+          "path": "codex-rs/utils/hia-native/src/control_ndu_binding.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_ndu_binding.hepta"
+        }
+      ],
+      "sourcePathExists": true,
+      "sourceSemantics": "The real planner_ndu::evaluate_prepared_plan_with_ndu calls unchanged public planner_ingress::bind_ndu_plan_evaluation_v1 and consumes the sealed projection in finalize_plan. The opt-in HIA kernel owns the complete inner four-digest first-error sequence, original usize64 saturating count bound, three stable ID permutations, evaluated/rejected/Pareto duplicate priority, disjoint/subset constraints and all five disposition/advisory decisions. The original combined 128 evaluated/rejected IDs, 128 Pareto IDs, 128-byte ASCII IDs and full nonzero u64 generation remain. Public ingress still checks projection limits before inner digests. Fixed 52552-byte input and 57744-byte reply retain the 1 MiB per-buffer cap. Typed Rust verifies complete input echo, stable permutations, prior errors and every HIA lower-bound neighbor before moving original objects. It neither sorts nor searches for replacement set answers and has no Rust fallback. Original binding digest, opaque NDU evaluation and DENY_ALL authority remain Rust; the default bind function is unchanged. The original bf2 function is byte-equal to its d5 predecessor. Candidate qualification does not inherit historical passes. Snapshot collection, NDU owner computation, finalization, grants, durability, target activation and whole-owner migration remain outside this slice."
     },
     {
       "operation": "finalize_plan",
