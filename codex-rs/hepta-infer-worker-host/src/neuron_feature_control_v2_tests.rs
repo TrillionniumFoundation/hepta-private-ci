@@ -132,18 +132,22 @@ impl Fixture {
         self.worker_with_metrics_handle(authority).0
     }
 
-    // The clone shares the writer's cursor and lock lifetime; close it before cold open.
-    fn worker_with_metrics_handle(
-        &self,
-        authority: &FinalUseAuthority,
-    ) -> (NeuronMicrobatchWorkerV1, File) {
-        let file = OpenOptions::new()
+    fn metrics_file(&self) -> File {
+        OpenOptions::new()
             .read(true)
             .write(true)
             .create(true)
             .truncate(false)
             .open(self.root.path().join("metrics"))
-            .expect("metrics file");
+            .expect("metrics file")
+    }
+
+    // The clone shares the writer's cursor and lock lifetime; close it before cold open.
+    fn worker_with_metrics_handle(
+        &self,
+        authority: &FinalUseAuthority,
+    ) -> (NeuronMicrobatchWorkerV1, File) {
+        let file = self.metrics_file();
         let observed = file.try_clone().expect("original metrics handle");
         let worker = NeuronMicrobatchWorkerV1::new_authorized(
             id("worker"),
