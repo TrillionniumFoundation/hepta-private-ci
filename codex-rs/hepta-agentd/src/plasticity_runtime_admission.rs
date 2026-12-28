@@ -73,13 +73,12 @@ impl<'a, 'b> FinalPlasticityAdmissionV1<'a, 'b> {
             })?;
         let guard = state
             .plasticity_final_admission_guard(generation)
-            .map_err(|error| {
+            .inspect_err(|error| {
                 self.recheck
                     .metrics
                     .unavailable
                     .fetch_add(1, Ordering::Relaxed);
                 self.failure = Some(PlasticityRuntimeCallErrorV1::Unavailable);
-                error
             })?;
         if self.recheck.cancellation.is_cancelled() {
             self.recheck

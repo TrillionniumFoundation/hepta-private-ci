@@ -102,7 +102,10 @@ fn learning_owner_replays_training_no_update_v2_without_a_candidate() -> TestRes
     owner = acknowledge_and_recover(owner, dir, observed.clone())?;
     assert_eq!(owner.state.candidate(), None);
     assert_eq!(owner.state.snapshot().receipts.last(), Some(&observed));
-    assert_eq!(owner.state.next_stage(), Some(LearningIterationStageV1::Selection));
+    assert_eq!(
+        owner.state.next_stage(),
+        Some(LearningIterationStageV1::Selection)
+    );
     assert_eq!(owner.selected(), Ok(None));
     for _ in 0..2 {
         let item = receipt(&owner.state);
@@ -131,7 +134,10 @@ fn learning_owner_replays_all_local_v2_choices_through_the_eighth_receipt() -> T
         owner = acknowledge_and_recover(owner, dir, observed.clone())?;
         assert_eq!(&owner.state.snapshot().receipts[..5], qualified.as_slice());
         assert_eq!(owner.state.snapshot().receipts.last(), Some(&observed));
-        assert_eq!(owner.state.next_stage(), Some(LearningIterationStageV1::Selection));
+        assert_eq!(
+            owner.state.next_stage(),
+            Some(LearningIterationStageV1::Selection)
+        );
         assert_eq!(owner.selected(), Ok(None));
         for _ in 0..2 {
             let item = receipt(&owner.state);
@@ -169,7 +175,10 @@ fn learning_owner_v2_codec_rejects_changed_fields_tags_padding_and_owner() -> Te
         for &offset in field_starts {
             let mut changed = bytes;
             changed[offset] ^= 0xff;
-            assert_eq!(codec::decode(snapshot, &changed), Err(Error::InvalidJournal));
+            assert_eq!(
+                codec::decode(snapshot, &changed),
+                Err(Error::InvalidJournal)
+            );
         }
         let mut foreign = item.clone();
         foreign.actor_id = id("owner:foreign");
@@ -214,7 +223,10 @@ fn learning_owner_v2_partial_or_lost_ack_recovers_only_the_original_record() -> 
             assert_eq!(recovered.reserve(now), Ok(Action::ReadBack(stage)));
             let mut replacement = item.clone();
             replacement.evidence_digest = digest("substituted observation");
-            assert_eq!(recovered.acknowledge(replacement, now), Err(Error::ConflictingTail));
+            assert_eq!(
+                recovered.acknowledge(replacement, now),
+                Err(Error::ConflictingTail)
+            );
             assert_eq!(recovered.snapshot(), Ok(&before));
             assert_eq!(recovered.acknowledge(item.clone(), now), Ok(true));
             drop(recovered);
@@ -257,7 +269,10 @@ fn learning_owner_reopens_the_original_fifteen_anchor_file_without_rewriting_it(
         initial.request.selected_bundle.generation,
         15,
     ))?;
-    assert_eq!(checked(witness.current())?.map(|anchor| anchor.sequence), Some(15));
+    assert_eq!(
+        checked(witness.current())?.map(|anchor| anchor.sequence),
+        Some(15)
+    );
     drop(witness);
     let mut recovered = recover(dir);
     assert_eq!(recovered.snapshot(), Ok(&expected));
