@@ -230,3 +230,12 @@ retries = 0
 # passphrase migration without competing with unrelated workspace tests.
 filter = 'package(codex-hepta-matrix-sdk) & test(=sdk::implementation::store_version_migration_tests::encrypted_state_identity_session_and_queues_survive_restart)'
 threads-required = 'num-test-threads'
+
+# This ignored capacity qualification writes 1,025 original Notes commits and
+# checks both sides of the 1,024-row read limit. Serialize it with other
+# durable growth tests, preserving the live lease and every product deadline.
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-memory) & binary(=codex_hepta_memory) & test(=production_writer::notes_owner::tests::read_floor::notes_document_floor_history_cap_refuses_without_ignoring_later_commits)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 20 }
+retries = 0
