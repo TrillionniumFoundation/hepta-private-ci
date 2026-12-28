@@ -1,0 +1,39 @@
+{
+  "schema": "shared-gradient-reference-successor-request-v1",
+  "status": "source_only_requires_Root_review",
+  "id": "shared-gradient-reference-snapshot-v2-once",
+  "source": {
+    "bytes": 14697,
+    "sha256": "a44d72e195ba6ef6badb0d6973256f6732291fa0b7abc3beb58bcec78360941c"
+  },
+  "contract": {
+    "bytes": 3893,
+    "sha256": "a20c392bfa34e9d7789778ab9e786b18358267681d1feae38c300f7f5abaaff3"
+  },
+  "entry": "runNduSharedGradientReference()",
+  "arguments": [],
+  "maximum_entry_calls": 1,
+  "snapshot": "readNduSharedGradientReferencePrefix()",
+  "setup": "Evaluate frozen source only to define its two functions and private module guard; do not invoke run during setup.",
+  "execution": "After Root acceptance, invoke run once. On success preserve the entire original result. On failure preserve the original rethrown exception and call only snapshot to copy completed prefixes and metrics.",
+  "one_shot": "Success and failure both consume the source identity. Do not reload the source to evade its guard.",
+  "caps_unchanged": {
+    "rational": 1200000,
+    "integer_wrappers": 12000000,
+    "gcd_steps": 4000000,
+    "max_integer_bits": 2048,
+    "models": 27,
+    "max_nodes_per_model": 12,
+    "max_paths_per_model": 42,
+    "wall_ms": 60000
+  },
+  "actual": null,
+  "no_calls": {
+    "old_references": true,
+    "H": true,
+    "Rust": true,
+    "model": true,
+    "training": true,
+    "network": true
+  }
+}

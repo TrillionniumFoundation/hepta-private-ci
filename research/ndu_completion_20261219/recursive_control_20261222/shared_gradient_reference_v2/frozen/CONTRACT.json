@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.ndu.shared-gradient-reference-source-freeze.v1",
+  "status": "source-only successor; unexecuted; pending Root complete source review",
+  "proof_candidate": {
+    "blob": "4e154aff83234b7c401046e0985a03e16955f98e",
+    "bytes": 9234,
+    "sha256": "ab540caa96f3c78a2ddf5bcb49fc458d8edcd5b174d7dde9f6aec042f480ed73"
+  },
+  "source": {
+    "bytes": 14697,
+    "sha256": "a44d72e195ba6ef6badb0d6973256f6732291fa0b7abc3beb58bcec78360941c"
+  },
+  "entry": "runNduSharedGradientReference()",
+  "entry_arguments": [],
+  "entry_count": 0,
+  "peer_review": null,
+  "caps": {
+    "rational": 1200000,
+    "integer_wrappers": 12000000,
+    "gcd_steps": 4000000,
+    "max_integer_bits": 2048,
+    "models": 27,
+    "max_nodes_per_model": 12,
+    "max_paths_per_model": 42,
+    "wall_ms": 60000
+  },
+  "fixed_grid": {
+    "theta_numerator": [
+      -1,
+      0,
+      1
+    ],
+    "theta_denominator": 8,
+    "horizons": [
+      0,
+      1,
+      2
+    ],
+    "models": 27,
+    "nodes": 216,
+    "full_paths": 486
+  },
+  "checks": [
+    "Phi hand truth (-8/3, dm=8/9, dE=-4/9)",
+    "N0 population exact hand value -5/2+theta0/64 and gradient(1/64,0)",
+    "generic dual arithmetic vs closed-form adjoint at every public state",
+    "unnormalized forward occupation vs root gradient",
+    "complete exact score path expectation vs root gradient",
+    "predictable theta-dependent baseline held at stop-gradient",
+    "fixed six negative controls: omit policy, transition, clock, stop-cost gradient; normalize L; drop future credit"
+  ],
+  "negative_control_rule": "Each must differ at fixed N2 theta=(1/8,-1/8); any zero difference is preserved as failed control, not retuned in this candidate.",
+  "scientific_scope": "Finite two-symbolic-output shared-parameter value/gradient correctness. No model training, parameter updates, media generation, finite-difference estimate or performance superiority.",
+  "resource_scope": "Pure bounded JS exact arithmetic, no tools, filesystem, network, imports or remote process. Work counters count explicitly wrapped high-level arithmetic; they are not hardware instruction/FLOP or production Episode usage counts.",
+  "terminal_definition": "Fixed task reward r=-39/16+y/2+(2x-1)/8-k/16 minus positive endogenous stop cost c=1/16-theta0/64+(2x-1)*theta1/128, debited once. Assessor is not fitted.",
+  "clock_definition": "E=exp(lambda)=2+1[a=image]/2+k/8+y/16+theta0/32+(2*(2x-1)+1)*theta1/64; lambda derivative represented exactly via Phi_E*dE.",
+  "preserved_authoring": "Initial unexecuted draft retained in memory; added N0 independent hand checks and clarified reference counters before this freeze.",
+  "predecessor": {
+    "blob": "4a83c8aa94e371211b1cb7bea373464b95c1bf0b",
+    "bytes": 18616,
+    "sha256": "e94733654222ec1401e3f9cac97f2f9d49cd7f7206c2f866b0e8ecb8d4ffd045"
+  },
+  "failure_capture": "On failure the original exception is rethrown. Read readNduSharedGradientReferencePrefix() without invoking run again; it copies attempted counters, completed models, negative-control prefix and first error.",
+  "bit_scope": "2048 is the accepted operand/result magnitude-bit limit. iz computes one primitive and checks its result; this is not a preflight bound. Accepted operands are at most 2048 bits, so a rejected product has at most 4096 bits (addition/subtraction at most 2049). meter.max_bits includes the observed rejected result.",
+  "counter_scope": "rational counts R constructor attempts, including a rejected increment; integer counts explicitly wrapped iz primitives; direct signs/comparisons, bounded JS indices and metadata are not counted as integer wrappers. These are not complete machine instruction counts.",
+  "time_scope": "Date.now checks are cooperative observations, not a preemptive CPU timeout or protection against arbitrary host clock changes. Fixed loops and work limits separately bound this source."
+}
