@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v8 stagehead
+exports(stagehead)
+fn stagehead(previous:u64,positive:u64,a:u64,index:u64) -> (u64) effects(trap) entry(entry)
+block entry(previous:u64,positive:u64,a:u64,index:u64)
+  cap:u64 = const() {"value":120}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  bounded:bool = compare.le(previous,cap)
+  fit:bool = compare.le(positive,previous)
+  bit:bool = compare.le(a,one)
+  limited:bool = compare.le(index,two)
+  past:bool = bool.and(bounded,fit)
+  current:bool = bool.and(bit,limited)
+  ok:bool = bool.and(past,current)
+  branch ok form(previous,positive,a,index) reject()
+block form(m:u64,u:u64,x:u64,i:u64)
+  base:u64 = const() {"value":5}
+  square:u64 = const() {"value":4294967296}
+  first:u64 = const() {"value":0}
+  next:u64 = const() {"value":1}
+  last:u64 = const() {"value":2}
+  mid:bool = compare.le(i,first)
+  bot:bool = compare.le(i,next)
+  other:u64 = select(bot,first,last)
+  j:u64 = select(mid,next,other)
+  before:u64 = int.add.checked(u,x)
+  offset:u64 = int.add.checked(next,j)
+  count:u64 = int.add.checked(before,offset)
+  numer:u64 = int.mul.checked(count,square)
+  denom:u64 = int.add.checked(m,base)
+  half:u64 = int.div.checked(denom,last)
+  rounded:u64 = int.add.checked(numer,half)
+  answer:u64 = int.div.checked(rounded,denom)
+  ret(answer)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

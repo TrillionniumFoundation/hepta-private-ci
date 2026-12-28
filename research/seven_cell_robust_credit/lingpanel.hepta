@@ -1,0 +1,36 @@
+hia-asm.v1 hepta.hia.program.v8 lingpanel
+exports(lingpanel)
+fn lingpanel(parent:u64,sample:u64,slot:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,sample:u64,slot:u64)
+  known:u64 = const() {"value":3221225472}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  atmost:bool = compare.le(parent,known)
+  atleast:bool = compare.le(known,parent)
+  fixed:bool = bool.and(atmost,atleast)
+  binary:bool = compare.le(sample,one)
+  room:bool = compare.le(slot,two)
+  fields:bool = bool.and(binary,room)
+  valid:bool = bool.and(fixed,fields)
+  branch valid lookup(sample,slot) reject()
+block lookup(a:u64,i:u64)
+  p:u64 = const() {"value":3221225472}
+  r:u64 = const() {"value":819827711}
+  v:u64 = const() {"value":1731714814}
+  w:u64 = const() {"value":2314615422}
+  z:u64 = const() {"value":3475139585}
+  begin:u64 = const() {"value":0}
+  next:u64 = const() {"value":1}
+  positive:bool = compare.le(next,a)
+  lo:u64 = select(positive,v,r)
+  mid:u64 = select(positive,w,v)
+  hi:u64 = select(positive,z,p)
+  first:bool = compare.le(i,begin)
+  second:bool = compare.le(i,next)
+  other:u64 = select(second,mid,hi)
+  score:u64 = select(first,lo,other)
+  ret(score)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
