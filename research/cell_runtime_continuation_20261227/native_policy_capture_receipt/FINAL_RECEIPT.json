@@ -1,0 +1,139 @@
+{
+  "status": "bounded source integration verified; no production or ordinary canonical-provider completion claim",
+  "source_commit": "79d7e99a9a0d0c2487314127eb5e244fb29d984b",
+  "base_commit": "413bce29cb3376e4691025ebdb5c2243c9744da3",
+  "source_bindings": "source-bindings.json",
+  "change": {
+    "files": 10,
+    "insertions": 397,
+    "deletions": 67,
+    "exact_original": "The acknowledged product prepare/commit path retains the original predecessor, ProductionDecisionV2 and SignedLearningEvidence. Both native consumers can take that receipt; no re-signing, payload reconstruction, or authority-time extension occurs.",
+    "native_fixture": "Existing real temporary daemon/app-server and physical mock-provider tests now enter through product prepare/commit and the native receipt constructors instead of manually appending a Decision.",
+    "wire_compatibility": "ProductionDecisionV2 signing payload, signature bytes, ledger event and verifier rules are unchanged. A crate-private process-local field and accessor are added to AgentdIntuitionDecisionReceiptV2; external struct-literal construction of that receipt is no longer possible."
+  },
+  "gate": {
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "-p",
+      "codex-hepta-infer-worker-host"
+    ],
+    "job_id": "1a2ba5e64d0-49c7-280b",
+    "exit_code": 0,
+    "passed": 497,
+    "skipped": 6,
+    "seconds": 67.956,
+    "raw_summary": [
+      "     Summary [  67.956s] 497 tests run: 497 passed, 6 skipped"
+    ],
+    "source_before_execution": "attempt-2.sources.json",
+    "source_patch_before_execution": "attempt-2.sources.patch.gz",
+    "junit": "standard-tests.junit.xml.gz",
+    "junit_counts": {
+      "executed_cases": 497,
+      "failures": 0,
+      "errors": 0,
+      "skipped_nodes": 0
+    }
+  },
+  "earlier_gate": {
+    "job_id": "1a2ba5808f5-49c7-277c",
+    "exit_code": 0,
+    "passed": 497,
+    "skipped": 6,
+    "seconds": 80.855,
+    "scope": "Original-decision retention and consumer constructors before conversion of the native fixtures.",
+    "source_before_execution": "attempt-1.sources.json",
+    "source_patch_before_execution": "attempt-1.sources.patch.gz",
+    "junit": "attempt-1.junit.xml.gz"
+  },
+  "formatting": {
+    "fix": {
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-infer-worker-host"
+      ],
+      "job_id": "1a2ba6231c0-49c7-28af",
+      "exit_code": 0
+    },
+    "fmt": {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "job_id": "1a2ba6415ac-49c7-28ef",
+      "exit_code": 0
+    },
+    "tests_rerun_after_fix_fmt": false,
+    "reviewed_post_test_style_patch": "post-test-style.patch.gz",
+    "reviewed_style_patch_lines": 107,
+    "unrelated_auto_fixes": "Only the two unrelated PoisonError method-reference changes in compaction_checkpoint_host.rs were reverted; exact patch retained.",
+    "pre_fix_bytes": "pre-fix-source-bytes.json.gz"
+  },
+  "runtime": {
+    "host": "mac",
+    "tmpdir": "/private/tmp/hpr-f83",
+    "tmpdir_mode": "0700",
+    "cargo_build_jobs": 4,
+    "target": "/Users/qianqi/hepta-f83-continuation-20261227/work-runtime/codex-rs/target",
+    "nextest_profile": "local",
+    "test_thresholds_relaxed": false,
+    "reused_cli_binary": "app-server-binary.json",
+    "cli_note": "The app-server executable is the ABC source-built binary. E changed libraries and test binaries were rebuilt by the standard gate; there was no E-head full CLI rebuild."
+  },
+  "skipped": [
+    {
+      "suite": "codex-hepta-agentd::cognitive_product_e2e",
+      "name": "real_agentd_external_gpt53_spark_read_only_smoke",
+      "reason": "#[ignore = \"set HEPTA_EXTERNAL_CODEX_AUTH_JSON to run the bounded GPT-5.3 Spark provider smoke\"]",
+      "passed": false
+    },
+    {
+      "suite": "codex-hepta-agentd::cognitive_product_e2e",
+      "name": "real_agentd_loopback_provider_read_only_smoke",
+      "reason": "#[ignore = \"set HEPTA_LOCAL_PROVIDER_BASE_URL and HEPTA_LOCAL_PROVIDER_MODEL for a loopback model smoke\"]",
+      "passed": false
+    },
+    {
+      "suite": "codex-hepta-agentd::cognitive_product_e2e",
+      "name": "real_agentd_remember_recall_correct_and_forget_revalidate_physical_sends",
+      "reason": "ignore = \"requires the explicit qualification-cognitive-write profile; local-development keeps remember/correct/forget disabled\"",
+      "passed": false
+    },
+    {
+      "suite": "codex-hepta-agentd::cognitive_product_e2e",
+      "name": "two_real_agentd_app_servers_never_cross_recall",
+      "reason": "ignore = \"requires the explicit qualification-cognitive-write profile; default/local binary keeps cognitive writes disabled\"",
+      "passed": false
+    },
+    {
+      "suite": "codex-hepta-agentd::optional_module_restart",
+      "name": "optional_module_process_entrypoint",
+      "reason": "#[ignore = \"subprocess entrypoint; invoked by the parent regression with exact arguments\"]",
+      "passed": false
+    },
+    {
+      "suite": "codex-hepta-agentd::terminal_cell_owner",
+      "name": "durable_owner_history_and_concurrent_training_profile",
+      "reason": "#[ignore = \"explicit local-host history/concurrent training profile, not an SLO\"]",
+      "passed": false
+    }
+  ],
+  "skip_provenance": "skip-provenance.json.gz",
+  "skip_interpretation": "The raw standard summary excludes six tests. JUnit contains only the 497 executed cases and has no skipped nodes. Linux-cfg-only worker-host cases are uncompiled on this macOS host, not counted as passing or ignored.",
+  "scope_limits": [
+    "Receipt retention is process-local. This change does not create a durable store of the full original Decision/signature for a cold caller that has lost all original material.",
+    "Historical cold recovery uses the caller-retained original bytes and original witness; it does not recreate a missing signature or refresh historical authority.",
+    "The fixture uses the compatibility RunStart route, not the canonical ObjectiveStart ordinary-request runner.",
+    "Existing signed observer, censored outcome, FinalUse issuer, physical-provider and lost-response checks remain; synthetic fixture identities are not production qualification.",
+    "No default descriptor change, provider authorization issuance, model-parameter adoption, live deployment, performance superiority, or complete useful-work reward claim is made.",
+    "The post-admission resolver/commit lifecycle window remains a separate follow-up; these E gates do not close it."
+  ],
+  "raw_process_logs": "process-receipts.json"
+}
