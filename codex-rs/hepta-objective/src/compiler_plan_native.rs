@@ -30,8 +30,8 @@ fn canonicalize_with(
 ) -> Result<CompilePlan, ObjectiveError> {
     let (input, layout) = codec::encode(source).map_err(|()| ObjectiveError::NativeBoundary)?;
     let mut output = vec![0; layout.output_bytes];
-    let written = invoke(&input, &mut output, &mut [])
-        .map_err(|_| ObjectiveError::NativeBoundary)?;
+    let written =
+        invoke(&input, &mut output, &mut []).map_err(|_| ObjectiveError::NativeBoundary)?;
     let admitted = reply::decode(source, &layout, &output, written)
         .map_err(|()| ObjectiveError::NativeBoundary)?;
 

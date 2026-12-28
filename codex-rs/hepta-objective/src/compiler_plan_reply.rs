@@ -114,7 +114,9 @@ pub(super) fn decode(
         (false, None | Some(_)) => return Err(()),
     }
     let legal_count = allowed.len() + usize::from(insert_abstain);
-    if legal_count > 128 || word(output, /*at*/ 64)? != u64::try_from(legal_count).map_err(|_| ())? {
+    if legal_count > 128
+        || word(output, /*at*/ 64)? != u64::try_from(legal_count).map_err(|_| ())?
+    {
         return Err(());
     }
     let disposition = match (legal_count, word(output, /*at*/ 88)?) {

@@ -166,7 +166,11 @@ fn original_full_overlap_replay_and_scalar_first_precedence_are_preserved() {
         &value,
         vec![id("action-000"), id("action-001"), id("action-002")],
     );
-    for published in [Some(legacy.conflict_digest), Some(Digest32::of_bytes(b"other")), None] {
+    for published in [
+        Some(legacy.conflict_digest),
+        Some(Digest32::of_bytes(b"other")),
+        None,
+    ] {
         assert_eq!(
             original::compile_with_published_conflict(value.clone(), published),
             crate::compiler::compile_with_published_conflict(value.clone(), published)
@@ -183,12 +187,15 @@ fn original_full_overlap_replay_and_scalar_first_precedence_are_preserved() {
     scalar.constraints[1].axis = id("same-axis");
     scalar.constraints[1].relation = ConstraintRelation::AtMost;
     scalar.constraints[1].bound = FixedQ32::from_raw(i64::MIN);
-    let expected = original::compile_with_published_conflict(scalar.clone(), Some(legacy.conflict_digest));
+    let expected =
+        original::compile_with_published_conflict(scalar.clone(), Some(legacy.conflict_digest));
     assert_eq!(
         crate::compiler::compile_with_published_conflict(scalar, Some(legacy.conflict_digest)),
         expected
     );
-    assert!(matches!(expected, Ok(Err(ref conflict)) if conflict.conflicting_ids == vec![id("constraint-000"), id("constraint-001")]));
+    assert!(
+        matches!(expected, Ok(Err(ref conflict)) if conflict.conflicting_ids == vec![id("constraint-000"), id("constraint-001")])
+    );
 }
 
 #[test]

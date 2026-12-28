@@ -21,7 +21,11 @@ pub(super) fn encode(source: &ObjectiveSourceEnvelope) -> Result<(Vec<u8>, Layou
         source.forbidden_actions.len(),
         source.soft_preferences.len(),
     ];
-    if counts.iter().zip(LIMITS).any(|(&count, limit)| count > limit) {
+    if counts
+        .iter()
+        .zip(LIMITS)
+        .any(|(&count, limit)| count > limit)
+    {
         return Err(());
     }
     let input_bytes = 64 + 136 + counts.iter().zip(WIDTHS).map(|(n, w)| n * w).sum::<usize>();

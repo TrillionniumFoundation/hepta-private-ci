@@ -103,9 +103,8 @@ fn id(input: &[u8], at: usize) -> StableId {
 }
 
 fn parse(input: &[u8]) -> ObjectiveSourceEnvelope {
-    let n: [usize; 5] = std::array::from_fn(|index| {
-        usize::try_from(word(input, (index + 1) * 8)).unwrap()
-    });
+    let n: [usize; 5] =
+        std::array::from_fn(|index| usize::try_from(word(input, (index + 1) * 8)).unwrap());
     let mut at = 64;
     let constraints = (0..n[0])
         .map(|_| {
@@ -163,10 +162,22 @@ fn parse(input: &[u8]) -> ObjectiveSourceEnvelope {
 fn keys(source: &ObjectiveSourceEnvelope) -> [Vec<&StableId>; 5] {
     [
         source.constraints.iter().map(|value| &value.id).collect(),
-        source.success_predicates.iter().map(|value| &value.id).collect(),
-        source.allowed_actions.iter().map(|value| &value.id).collect(),
+        source
+            .success_predicates
+            .iter()
+            .map(|value| &value.id)
+            .collect(),
+        source
+            .allowed_actions
+            .iter()
+            .map(|value| &value.id)
+            .collect(),
         source.forbidden_actions.iter().collect(),
-        source.soft_preferences.iter().map(|value| &value.dimension).collect(),
+        source
+            .soft_preferences
+            .iter()
+            .map(|value| &value.dimension)
+            .collect(),
     ]
 }
 
@@ -197,27 +208,44 @@ fn answer(input: &[u8]) -> Vec<u8> {
         u64::try_from(overlaps.len()).unwrap(),
         u64::try_from(legal_actions.len()).unwrap(),
         u64::try_from(legal_actions.len() - source.allowed_actions.len()).unwrap(),
-        u64::try_from(legal_actions.iter().position(|a| a.id.0 == "abstain").unwrap()).unwrap(),
+        u64::try_from(
+            legal_actions
+                .iter()
+                .position(|a| a.id.0 == "abstain")
+                .unwrap(),
+        )
+        .unwrap(),
         match disposition {
             CompileDisposition::Compiled => 0,
             CompileDisposition::ExplicitAbstain => 1,
         },
-        0, 0, 0, 0,
+        0,
+        0,
+        0,
+        0,
     ]);
     for permutation in &permutations {
-        words.extend(permutation.iter().map(|&index| u64::try_from(index).unwrap()));
+        words.extend(
+            permutation
+                .iter()
+                .map(|&index| u64::try_from(index).unwrap()),
+        );
     }
     let sorted_forbidden: Vec<_> = permutations[3]
         .iter()
         .map(|&index| &source.forbidden_actions[index])
         .collect();
     for (index, value) in sorted_forbidden.iter().enumerate() {
-        words.push(u64::from(index == 0 || sorted_forbidden[index - 1] != *value));
+        words.push(u64::from(
+            index == 0 || sorted_forbidden[index - 1] != *value,
+        ));
     }
     // These positions only encode the new ABI's independently checked witness;
     // semantic ordering, overlap IDs and legal actions came from frozen Rust.
     for action in &canonical.allowed_actions {
-        let lower = sorted_forbidden.iter().position(|id| **id >= action.id)
+        let lower = sorted_forbidden
+            .iter()
+            .position(|id| **id >= action.id)
             .unwrap_or(sorted_forbidden.len());
         words.push(u64::try_from(lower).unwrap());
     }
@@ -237,7 +265,9 @@ fn main() {
         at += 8;
         let result = answer(&input[at..at + length]);
         at += length;
-        output.write_all(&u64::try_from(result.len()).unwrap().to_le_bytes()).unwrap();
+        output
+            .write_all(&u64::try_from(result.len()).unwrap().to_le_bytes())
+            .unwrap();
         output.write_all(&result).unwrap();
     }
     assert_eq!(at, input.len());
