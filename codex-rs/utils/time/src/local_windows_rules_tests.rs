@@ -93,8 +93,8 @@ fn recurring_rules_resolve_in_original_year_outside_os_query_range() {
         assert_eq!(rules.offset(timestamp), Ok(-14_400));
         assert!((1601..=30_827).contains(&query_year(year)));
     }
-    assert_eq!(query_year(-1), 1601);
-    assert_eq!(query_year(40_000), 30_827);
+    assert_eq!(query_year(/*year*/ -1), 1601);
+    assert_eq!(query_year(/*year*/ 40_000), 30_827);
 }
 
 #[test]
