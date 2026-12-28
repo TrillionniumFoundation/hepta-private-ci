@@ -1,0 +1,38 @@
+{
+  "eligible": false,
+  "reason": "historical exposure, no prospective paired receipts",
+  "independent_clusters_proven": 0,
+  "rows": 4,
+  "episodes_per_row": [
+    1261,
+    1261,
+    1261,
+    1261
+  ],
+  "lower_mse_than_persistence": 0,
+  "absent_v1_fields": {
+    "protocol": [
+      "generation",
+      "horizon",
+      "policy",
+      "slots",
+      "clusters",
+      "environment_sha"
+    ],
+    "observations": [
+      "task_sha",
+      "slot",
+      "cluster",
+      "ack_at",
+      "receipt_sha",
+      "costs",
+      "retention_bps"
+    ]
+  },
+  "baseline_names": [
+    "current_observation_persistence",
+    "no_change_initial_model",
+    "train_mean"
+  ],
+  "automatic_upgrade": false
+}
