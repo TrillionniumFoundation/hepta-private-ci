@@ -1,9 +1,9 @@
 //! Local process handoffs. Each invocation runs just one stage and exits.
 //! Use previously committed read witnesses and never repeat a charged attempt.
 use super::*;
-use pretty_assertions::assert_eq;
 use crate::AgentdForecastReadIntentV1 as Intent;
 use crate::AgentdForecastStorageErrorV1 as Fault;
+use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
 

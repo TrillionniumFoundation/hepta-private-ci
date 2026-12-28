@@ -831,7 +831,8 @@ fn unobserved_native_failure_cannot_be_terminalized() {
 }
 
 #[test]
-fn codex_binding_rejects_unsupported_protocol_and_noncanonical_version() -> Result<(), &'static str> {
+fn codex_binding_rejects_unsupported_protocol_and_noncanonical_version() -> Result<(), &'static str>
+{
     let mut cell = intent().cell;
     cell.kind = ExecutionIntentKindV1::CodexTurn;
     cell.codex_binding = Some(CodexTurnBindingV1 {
@@ -945,14 +946,32 @@ fn execution_receipt_status_recovery_matrix_is_fail_closed() {
     let allowed = [
         (ExecutionStatusV1::Completed, RecoveryDispositionV1::None),
         (ExecutionStatusV1::Failed, RecoveryDispositionV1::None),
-        (ExecutionStatusV1::Failed, RecoveryDispositionV1::ReconcileSameOperation),
+        (
+            ExecutionStatusV1::Failed,
+            RecoveryDispositionV1::ReconcileSameOperation,
+        ),
         (ExecutionStatusV1::Failed, RecoveryDispositionV1::Quarantine),
-        (ExecutionStatusV1::Failed, RecoveryDispositionV1::RollbackToPredecessor),
-        (ExecutionStatusV1::Indeterminate, RecoveryDispositionV1::ReconcileSameOperation),
-        (ExecutionStatusV1::Indeterminate, RecoveryDispositionV1::Quarantine),
+        (
+            ExecutionStatusV1::Failed,
+            RecoveryDispositionV1::RollbackToPredecessor,
+        ),
+        (
+            ExecutionStatusV1::Indeterminate,
+            RecoveryDispositionV1::ReconcileSameOperation,
+        ),
+        (
+            ExecutionStatusV1::Indeterminate,
+            RecoveryDispositionV1::Quarantine,
+        ),
         (ExecutionStatusV1::Rejected, RecoveryDispositionV1::None),
-        (ExecutionStatusV1::Rejected, RecoveryDispositionV1::RetryBeforeAdmission),
-        (ExecutionStatusV1::Rejected, RecoveryDispositionV1::Quarantine),
+        (
+            ExecutionStatusV1::Rejected,
+            RecoveryDispositionV1::RetryBeforeAdmission,
+        ),
+        (
+            ExecutionStatusV1::Rejected,
+            RecoveryDispositionV1::Quarantine,
+        ),
     ];
     for &status in &statuses {
         for &recovery in &recoveries {
@@ -1193,7 +1212,10 @@ fn native_retry_hint_requires_exact_preadmission_recovery() {
             RecoveryDispositionV1::Quarantine,
         ),
         (ExecutionStatusV1::Rejected, RecoveryDispositionV1::None),
-        (ExecutionStatusV1::Rejected, RecoveryDispositionV1::Quarantine),
+        (
+            ExecutionStatusV1::Rejected,
+            RecoveryDispositionV1::Quarantine,
+        ),
     ] {
         receipt.execution.status = status;
         receipt.execution.recovery = recovery;
