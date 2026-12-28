@@ -287,16 +287,27 @@ async fn published_physical_provider_retains_original_facts_and_writer_after_can
     task.abort();
     assert!(matches!(task.await, Err(error) if error.is_cancelled()));
     assert!(weak.upgrade().is_some());
-    assert!(contender.try_lock().is_err());
+    assert!(matches!(
+        contender.try_lock(),
+        Err(std::fs::TryLockError::WouldBlock)
+    ));
     release.send(()).unwrap();
     tokio::time::timeout(Duration::from_secs(/*secs*/ 3), async {
         while weak.upgrade().is_some() {
             tokio::task::yield_now().await;
         }
+        // The strong count reaches zero before File::drop closes the
+        // descriptor. Observe the lock itself within the same deadline.
+        loop {
+            match contender.try_lock() {
+                Ok(()) => break,
+                Err(std::fs::TryLockError::WouldBlock) => tokio::task::yield_now().await,
+                Err(error) => panic!("writer release failed: {error}"),
+            }
+        }
     })
     .await
     .unwrap();
     assert!(finished.load(Ordering::SeqCst));
-    contender.try_lock().unwrap();
     contender.unlock().unwrap();
 }
