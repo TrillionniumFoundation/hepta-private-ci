@@ -40,7 +40,7 @@ pub(crate) struct Signing {
     pub now: u64,
     pub verifier: Arc<LearningEvidenceVerifierV1>,
     pub principals: Vec<AuthenticatedPrincipalV1>,
-    keys: [SigningKey; 3],
+    keys: [SigningKey; 4],
 }
 
 impl Signing {
@@ -62,6 +62,7 @@ impl Signing {
             LearningEvidenceRoleV1::Generator => 0,
             LearningEvidenceRoleV1::Observer => 1,
             LearningEvidenceRoleV1::Evaluator => 2,
+            LearningEvidenceRoleV1::CreditAllocator => 3,
             _ => return Err("unsupported test role".into()),
         };
         let principal = &self.principals[index];
@@ -105,16 +106,46 @@ pub(crate) fn learning(
     now: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
+    let (activated, signing) = learning_identity(now, now)?;
+    let create = |name: &str| {
+        OpenOptions::new()
+            .create_new(true)
+            .read(true)
+            .write(true)
+            .open(path.join(name))
+    };
+    let binding = digest("native-ledger-binding");
+    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
+    let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
+    let witness = match mode {
+        WitnessMode::Writable => writable,
+        WitnessMode::ReadOnly => {
+            drop(writable);
+            LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)?
+        }
+    };
+    let parent = open_directory(path)?;
+    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
+    Ok((writer, signing))
+}
+
+/// Preserve the original issuance times when a test reopens the durable files.
+pub(crate) fn learning_identity(
+    now: u64,
+    activated_at: u64,
+) -> TestResult<(ActivatedLearningTrustV1, Signing)> {
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
         SigningKey::from_bytes(&[22; 32]),
         SigningKey::from_bytes(&[33; 32]),
+        SigningKey::from_bytes(&[44; 32]),
     ];
-    let names = ["generator", "observer", "evaluator"];
+    let names = ["generator", "observer", "evaluator", "allocator"];
     let roles = [
         LearningEvidenceRoleV1::Generator,
         LearningEvidenceRoleV1::Observer,
         LearningEvidenceRoleV1::Evaluator,
+        LearningEvidenceRoleV1::CreditAllocator,
     ];
     let principals: Vec<_> = names
         .iter()
@@ -172,29 +203,10 @@ pub(crate) fn learning(
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
-    let activated = activate_learning_trust(&root, distribution, None, now)?;
+    let activated = activate_learning_trust(&root, distribution, None, activated_at)?;
     let verifier = Arc::new(activated.verifier().clone());
-    let create = |name: &str| {
-        OpenOptions::new()
-            .create_new(true)
-            .read(true)
-            .write(true)
-            .open(path.join(name))
-    };
-    let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
-    let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
-    let witness = match mode {
-        WitnessMode::Writable => writable,
-        WitnessMode::ReadOnly => {
-            drop(writable);
-            LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)?
-        }
-    };
-    let parent = open_directory(path)?;
-    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
     Ok((
-        writer,
+        activated,
         Signing {
             now,
             verifier,

@@ -88,6 +88,7 @@ pub use shared_terminal_runtime::NativeTerminalPhysicalStatusV1;
 pub use shared_terminal_runtime::NativeTerminalRunBindingV1;
 pub use shared_terminal_runtime::NativeTerminalSignedOutcomeWireV1;
 pub use shared_terminal_runtime::PreparedNativeTerminalCaptureV1;
+pub use shared_terminal_runtime::SharedTerminalCreditV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeBootstrapV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeErrorV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeHandleV1;

@@ -24,6 +24,9 @@ use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
+#[path = "shared_terminal_runtime_credit.rs"]
+mod credit;
+pub use credit::SharedTerminalCreditV1;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
@@ -320,6 +323,12 @@ impl SharedTerminalRuntimeOwnerV1 {
                         },
                     )??;
                 Reply::Append(Box::new(receipt))
+            }
+            Request::Credit(intent) => {
+                self.execute_credit(credit::Operation::Append, *intent, state, cancellation)?
+            }
+            Request::HistoricalCredit(intent) => {
+                self.execute_credit(credit::Operation::Inspect, *intent, state, cancellation)?
             }
             Request::HistoricalDecision {
                 predecessor,

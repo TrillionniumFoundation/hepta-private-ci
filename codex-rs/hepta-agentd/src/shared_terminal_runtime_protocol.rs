@@ -55,6 +55,10 @@ pub enum SharedTerminalRuntimeRequestV1 {
         outcome: Box<AuthenticatedOutcomeV1>,
         evidence: Box<SignedLearningEvidenceV1>,
     },
+    /// Apply an independently signed batch under the live owner checks.
+    Credit(Box<super::SharedTerminalCreditV1>),
+    /// Read an exact past commit without renewing authority or retrying a write.
+    HistoricalCredit(Box<super::SharedTerminalCreditV1>),
     HistoricalDecision {
         predecessor: Digest32,
         decision: Box<ProductionDecisionV2>,
@@ -232,6 +236,14 @@ impl SharedTerminalRuntimeHandleV1 {
         // Bound caller-owned vectors before admitting them to the 64-slot queue.
         // Raw coordinates are a fixed array; model references remain opaque and
         // process-local, with no JSON model or token deserialization surface.
+        if let SharedTerminalRuntimeRequestV1::Credit(intent)
+        | SharedTerminalRuntimeRequestV1::HistoricalCredit(intent) = &request
+            && !(1..=256).contains(&intent.batch.allocations.len())
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "credit allocation count",
+            ));
+        }
         if let SharedTerminalRuntimeRequestV1::LoadPenPhase { manifest, .. } = &request
             && (!(1..=64).contains(&manifest.source_dataset_digests.len())
                 || !(1..=1024).contains(&manifest.lineage_digests.len())

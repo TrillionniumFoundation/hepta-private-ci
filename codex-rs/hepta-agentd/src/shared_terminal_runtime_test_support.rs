@@ -105,6 +105,54 @@ pub(crate) struct Fixture {
 
 impl Fixture {
     pub async fn new(mode: WitnessMode) -> Self {
+        Self::with_learning(|path, now| learning(path, mode, now)).await
+    }
+
+    pub async fn recovered(path: &Path, issued: u64, mode: WitnessMode) -> Self {
+        use codex_hepta_learning_ledger::DurableLedger;
+        use codex_hepta_learning_ledger::LedgerRecovery;
+        use codex_hepta_learning_ledger::LedgerWitnessStore;
+        use codex_hepta_learning_ledger::LedgerWriter;
+        use std::fs::File;
+        use std::fs::OpenOptions;
+        Self::with_learning(|_, now| {
+            let binding = digest("native-ledger-binding");
+            let open = |name: &str| {
+                OpenOptions::new()
+                    .read(true)
+                    .write(true)
+                    .open(path.join(name))
+                    .expect("existing learning file")
+            };
+            let file = match mode {
+                WitnessMode::Writable => open("witness"),
+                WitnessMode::ReadOnly => File::open(path.join("witness")).expect("read witness"),
+            };
+            let witness = LedgerWitnessStore::recover(file, binding).expect("recover witness");
+            let prior = witness.frontier().expect("trusted frontier");
+            let ledger = DurableLedger::recover(
+                open("ledger"),
+                binding,
+                64,
+                LedgerRecovery::Acknowledged(prior.anchor),
+            )
+            .expect("recover ledger");
+            let (trust, signing) =
+                owners::learning_identity(issued, now).expect("original test trust");
+            let dir = owners::open_directory(path).expect("existing durable directory");
+            let writer = LedgerWriter::from_durable(ledger, witness, trust, &dir, &dir)
+                .expect("recovered production writer");
+            (
+                Arc::new(IntuitionPolicyLearningSink::new(writer)),
+                Signing(signing),
+            )
+        })
+        .await
+    }
+
+    async fn with_learning(
+        prepare: impl FnOnce(&Path, u64) -> (Arc<IntuitionPolicyLearningSink>, Signing),
+    ) -> Self {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -138,7 +186,7 @@ impl Fixture {
         .expect("real config");
         let identity = config.identity().clone();
         let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
-        let (learning, signing) = learning(&canonical.join("learning"), mode, now);
+        let (learning, signing) = prepare(&canonical.join("learning"), now);
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
             policy_digest: digest("native-policy"),
