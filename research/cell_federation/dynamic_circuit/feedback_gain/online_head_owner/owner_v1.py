@@ -48,6 +48,7 @@ class EditableFeedbackOwner:
         self._origins, self._gains, self._models = {}, {}, {}
         self._attempts, self._publications, self._events = [], [], []
         self._event_bytes, self._journal_failed, self._last_failure = 0, False, None
+        self._sealed = False
         self._journal = ControlJournal(root/"EVENTS.jsonl")
         self._input_scope = identity(dict(owner=self._label, profile=digest(PROFILE),
             registry=input_registry.identity, key=input_key, anchor_query=digest(WITNESS_QUERY),
@@ -103,7 +104,7 @@ class EditableFeedbackOwner:
     def _checked(self, expected, *, initialized=True):
         require(type(expected) is Snapshot and expected is self._live.snapshot,
                 "editable_stale_or_foreign_frontier")
-        require(not expected.poisoned and expected.revision < MAX_CLOCK,
+        require(not self._sealed and not expected.poisoned and expected.revision < MAX_CLOCK,
                 "editable_poisoned_or_exhausted_frontier")
         require((expected.active is not None) is initialized, "editable_initialization_scope")
         return self._live
@@ -252,3 +253,31 @@ class EditableFeedbackOwner:
     def diagnose(self, *, expected):
         from .transition_v1 import diagnose
         return diagnose(self, expected=expected)
+
+    def seal(self, *, expected):
+        """Close this owner's journal after its writer and host workers are quiet."""
+        from .views_v1 import snapshot_view
+        with self._lock:
+            require(expected is self._live.snapshot and not self._sealed
+                    and not expected.poisoned, "editable_seal_current_usable_snapshot")
+            self._quiet()
+            status = self._port.status()
+            require(status["governed_lease_active"] is False,
+                    "editable_seal_no_active_governed_lease")
+            old = self._live
+            try:
+                self._record("owner_seal", dict(snapshot=snapshot_view(expected),
+                    native_port_failed=status["failed"], model_calls=0, pair_calls=0,
+                    scope="owner journal only; unknown native tails are separate"))
+                self._sealed = True
+                result = self._journal.seal()
+                require(result["records"] == len(self._events),
+                        "editable_sealed_owner_record_count")
+                return dict(journal=result, snapshot=snapshot_view(expected),
+                    native_port_failed=status["failed"], retry_allowed=False)
+            except BaseException as error:
+                self._sealed = True
+                self._journal_failed = True
+                self._failed(old, old.snapshot.risk_observation_json, error, False,
+                             operation="seal", native_port_failed=status["failed"])
+                raise
