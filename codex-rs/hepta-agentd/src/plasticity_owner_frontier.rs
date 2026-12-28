@@ -97,7 +97,7 @@ pub(crate) fn resolve_parameter_at_owner_head(
 }
 
 pub(crate) fn propose_parameter_at_owner_head(
-    mut request: ParameterPlasticityProductRequestV1,
+    request: ParameterPlasticityProductRequestV1,
     artifacts: &ArtifactRegistry,
     ledger_head_digest: Digest32,
     owner_evidence_resolver: &dyn PlasticityOwnerEvidenceResolverV1,
@@ -107,6 +107,26 @@ pub(crate) fn propose_parameter_at_owner_head(
     anchor_store: &mut AgentdPlasticityAnchorStoreV1,
     now: u64,
 ) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
+    let request = prepare_parameter_at_owner_head(
+        request,
+        artifacts,
+        ledger_head_digest,
+        owner_evidence_resolver,
+        owner_evidence_policy,
+        now,
+    )?;
+    propose_authenticated_parameter_plasticity_v1(request, verifier, writer, anchor_store, now)
+        .map_err(Into::into)
+}
+
+pub(crate) fn prepare_parameter_at_owner_head(
+    mut request: ParameterPlasticityProductRequestV1,
+    artifacts: &ArtifactRegistry,
+    ledger_head_digest: Digest32,
+    owner_evidence_resolver: &dyn PlasticityOwnerEvidenceResolverV1,
+    owner_evidence_policy: &PlasticityOwnerEvidencePolicyV1,
+    now: u64,
+) -> Result<ParameterPlasticityProductRequestV1, AgentdPlasticityHostErrorV1> {
     let resolved = resolve_parameter_at_owner_head(
         &AgentdPlasticityAdmissionInputV1 {
             baseline_id: request.admission.baseline_id.clone(),
@@ -132,6 +152,5 @@ pub(crate) fn propose_parameter_at_owner_head(
         return Err(AgentdPlasticityHostErrorV1::AdmissionDrift);
     }
     request.admission = resolved;
-    propose_authenticated_parameter_plasticity_v1(request, verifier, writer, anchor_store, now)
-        .map_err(Into::into)
+    Ok(request)
 }

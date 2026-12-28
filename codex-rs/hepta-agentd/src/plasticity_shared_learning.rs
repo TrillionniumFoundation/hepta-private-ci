@@ -7,6 +7,7 @@ use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;
 use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;
 use codex_hepta_intelligence::TopologyPlasticityProductReceiptV1;
 use codex_hepta_intelligence::TopologyPlasticityProductRequestV1;
+use codex_hepta_intelligence::propose_authenticated_parameter_plasticity_v1;
 use codex_hepta_learning_ledger::DurableLedger;
 use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
 use codex_hepta_learning_ledger::LedgerWriter;
@@ -16,15 +17,20 @@ use tokio_util::sync::CancellationToken;
 use crate::AgentdError;
 use crate::AgentdIntuitionPolicyError;
 use crate::AgentdIntuitionPolicyHostV1;
+use crate::AgentdPlasticityHostErrorV1;
 use crate::AgentdState;
 use crate::IntuitionPolicyLearningSink;
-use crate::plasticity_host::owner_frontier::propose_parameter_at_owner_head;
+use crate::plasticity_host::owner_frontier::prepare_parameter_at_owner_head;
 use crate::propose_agentd_plasticity_v1;
 use crate::propose_agentd_topology_plasticity_v1;
 use crate::topology_plasticity_host::owner_frontier::propose_topology_at_owner_head;
 
 use super::PlasticityRuntimeCallErrorV1;
 use super::PlasticityRuntimeOwnerV1;
+
+#[path = "plasticity_resolution_admission.rs"]
+mod resolution_admission;
+use resolution_admission::AdmissionOwnerEvidence;
 
 pub(super) struct DedicatedLearningOwner {
     ledger: DurableLedger,
@@ -103,18 +109,42 @@ impl PlasticityRuntimeOwnerV1 {
             .map_err(PlasticityRuntimeCallErrorV1::Parameter),
             PlasticityLearningOwnerV1::Shared(learning) => learning
                 .with_writer(|writer| {
-                    let (head, now) = current_frontier(writer, state, cancellation)?;
-                    propose_parameter_at_owner_head(
+                    let (head, query_now) = current_frontier(writer, state, cancellation)?;
+                    let evidence =
+                        AdmissionOwnerEvidence::new(self.owner_evidence_resolver.as_ref());
+                    let request = prepare_parameter_at_owner_head(
                         request,
                         &self.artifacts,
                         head,
-                        self.owner_evidence_resolver.as_ref(),
+                        &evidence,
                         &self.owner_evidence_policy,
+                        query_now,
+                    )
+                    .map_err(PlasticityRuntimeCallErrorV1::Parameter)?;
+                    // An external resolver may block. Final admission observes current
+                    // lifecycle, time and the original evidence validity after it returns.
+                    let (current_head, admission_now) =
+                        current_frontier(writer, state, cancellation)?;
+                    if current_head != head {
+                        return Err(PlasticityRuntimeCallErrorV1::Parameter(
+                            AgentdPlasticityHostErrorV1::AdmissionDrift,
+                        ));
+                    }
+                    evidence.require_current(admission_now).map_err(|error| {
+                        PlasticityRuntimeCallErrorV1::Parameter(
+                            AgentdPlasticityHostErrorV1::OwnerEvidence(error),
+                        )
+                    })?;
+                    // Once this append/anchor transaction starts, return its actual
+                    // terminal or indeterminate result even if shutdown is requested.
+                    propose_authenticated_parameter_plasticity_v1(
+                        request,
                         writer.verifier(),
                         &mut self.parameter_writer,
                         &mut self.parameter_anchor_store,
-                        now,
+                        admission_now,
                     )
+                    .map_err(AgentdPlasticityHostErrorV1::Product)
                     .map_err(PlasticityRuntimeCallErrorV1::Parameter)
                 })
                 .map_err(|error| PlasticityRuntimeCallErrorV1::LearningOwner(Box::new(error)))?,
