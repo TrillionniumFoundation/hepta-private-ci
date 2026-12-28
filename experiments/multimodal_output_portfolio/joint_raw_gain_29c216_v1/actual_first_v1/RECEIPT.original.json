@@ -1,0 +1,29 @@
+{
+  "archive": {
+    "bytes": 75006482,
+    "full_member_sha_and_eof_crc_checked": true,
+    "member_count": 3882,
+    "passed": true,
+    "path": "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/first_fixed_vector_v1/ORIGINALS.zip",
+    "sha256": "76f059b454bfb682850994df318b6ef8507bb2741845f0a2f7debf324d2b76fd"
+  },
+  "archive_report": {
+    "bytes": 710638,
+    "path": "/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/first_fixed_vector_v1/ARCHIVE_REPORT.json",
+    "sha256": "f1ae26de5d720fef766b2c55891c070a27d3fde4f04061bda6c282a5ca9deb10"
+  },
+  "binding_sha256": "dc0afbd3ff5415a3bed7bcfc7c9453569bca651d2b475df6161b6a9f59bd86bb",
+  "closing_seconds": 12.612098411889747,
+  "deadline_exit_retains_only_prior_durable_prefix": true,
+  "error": {
+    "message": "Predeclared complete typed-node byte budget",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package/source/run_once.py\", line 45, in main\n    result=experiment(root,a.source_sha,store)\n  File \"/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package/source/gain_experiment.py\", line 114, in run\n    observed = call(store.snapshot,'gain.target_free_probe',probe.evaluate,packet,tape,\n                    seed=.5 if case=='center' else None)\n  File \"/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package/dependencies/h2/h2_calls.py\", line 16, in call\n    keep(retain,label+'.request',{'args':args,'kwargs':kwargs})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package/dependencies/h2/h2_calls.py\", line 7, in keep\n    receipt=retain(label,value)\n  File \"/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package/source/gain_retention.py\", line 213, in snapshot\n    graph = self._encode(projected); comparison = None\n  File \"/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package/source/gain_retention.py\", line 109, in _encode\n    try: return Encoder(self.graph_id, self.emit_part, self.classes).encode(value)\n                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package/dependencies/paired/dependencies/base/runner/mm4_typed.py\", line 196, in encode\n    root=self._walk(value,0);self._flush()\n                             ~~~~~~~~~~~^^\n  File \"/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package/dependencies/paired/dependencies/base/runner/mm4_typed.py\", line 128, in _flush\n    pin=self.emit_part(value)\n  File \"/home/qian-qi/work/ndu-joint-raw-gain-29c21622-v1/source_package/source/gain_retention.py\", line 99, in emit_part\n    if self.node_bytes[role]+len(part['nodes_jsonl'])>cap: raise ValueError('Predeclared complete typed-node byte budget')\n                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Predeclared complete typed-node byte budget\n",
+    "type": "ValueError"
+  },
+  "passed": false,
+  "preservation_errors": [],
+  "schema": "ndu.joint-raw-gain.receipt.v1",
+  "scientific_retry_performed": false,
+  "source_manifest_sha256": "9159d14f07ed49e988f6ae9b8c3a684fe4da53c3e07be16b95aae18858f6d5ff",
+  "wall_seconds": 198.06309220613912
+}
