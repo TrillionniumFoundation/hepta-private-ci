@@ -11,6 +11,7 @@ import hashlib
 import json
 import math
 import operator
+import os
 from pathlib import Path
 import platform
 import sys
@@ -64,8 +65,230 @@ def quantize(coeff, *, preparation="exact"):
     return values
 
 
+class RetentionError(RuntimeError):
+    """The next native call is forbidden after any retention failure."""
+
+
+def exception_record(error):
+    return dict(module=type(error).__module__, type=type(error).__qualname__,
+                message=str(error), representation=repr(error),
+                traceback="".join(traceback.format_exception(type(error), error, error.__traceback__)))
+
+
+def sync_directory(directory):
+    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def durable_json(path, value):
+    """Create-only control; no truncation, overwrite or success on failed sync."""
+    data = (json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)+"\n").encode()
+    if len(data) > 1024*1024:
+        raise RetentionError("control exceeds one MiB; original failure remains non-success")
+    with Path(path).open("xb") as handle:
+        if handle.write(data) != len(data):
+            raise RetentionError("short control write")
+        handle.flush()
+        os.fsync(handle.fileno())
+    sync_directory(Path(path).parent)
+    if Path(path).read_bytes() != data:
+        raise RetentionError("control readback differs")
+
+
+class NativeReturnPrefix:
+    """One bounded journal; each request and outcome fsynced before continuing.
+
+    Request durability precedes invocation. Outcome durability precedes the next
+    scalar invocation, int conversion, or scientific assertion. A process abort
+    can leave a request without an outcome; it never becomes a returned call.
+    """
+    MAX_RECORD_BYTES = 256*1024
+    MAX_BYTES = 64*1024*1024
+    MAX_RECORDS = 26000  # 2*12852 native calls + header/terminal, with bounded reserve.
+
+    def __init__(self, output):
+        self.path = Path(output)/"NATIVE_RETURNS.jsonl"
+        self.fd = None
+        self.poisoned = False
+        self.closed = False
+        self.durable_records = self.durable_bytes = 0
+        self.last_sha256 = "0"*64
+        self.stream_hash = hashlib.sha256()
+        self.requests = self.invoked = self.returned = self.raised = 0
+        self.durable_outcomes = 0
+        self.pending = None
+        self.last_observed = None
+        self.fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        try:
+            sync_directory(Path(output))
+            self._append("header", dict(schema="hepta.hcsn.native-return-prefix.v1",
+                runtime_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                native_sha256=NATIVE_SHA, profile_sha256=PROFILE_SHA,
+                runtime_job_id=os.environ.get("HEPTA_RUNTIME_JOB_ID"),
+                normal_terminal_status="external; not inferred from this journal"))
+        except BaseException:
+            self.poisoned = True
+            self.release()
+            raise
+
+    def _sync(self):
+        os.fsync(self.fd)
+
+    def _append(self, kind, data):
+        if self.poisoned or self.closed or self.fd is None:
+            raise RetentionError("native return journal is closed or failed")
+        record = dict(sequence=self.durable_records, previous_sha256=self.last_sha256,
+                      kind=kind, data=data)
+        try:
+            line = (json.dumps(record, sort_keys=True, separators=(",", ":"),
+                               allow_nan=False)+"\n").encode()
+            if (len(line) > self.MAX_RECORD_BYTES or self.durable_records >= self.MAX_RECORDS
+                    or self.durable_bytes+len(line) > self.MAX_BYTES):
+                raise RetentionError("bounded native journal capacity exceeded")
+            view = memoryview(line)
+            while view:
+                n = os.write(self.fd, view)
+                if n <= 0:
+                    raise RetentionError("native journal write made no progress")
+                view = view[n:]
+            self._sync()
+        except BaseException:
+            self.poisoned = True
+            raise
+        # These are ACKs of successful fsync, not merely successful write().
+        self.durable_records += 1
+        self.durable_bytes += len(line)
+        self.last_sha256 = hashlib.sha256(line).hexdigest()
+        self.stream_hash.update(line)
+
+    def call(self, function, invoke, arguments, location):
+        request = dict(call_sequence=self.requests+1, function=function,
+                       arguments=list(arguments), location=location)
+        self._append("request", request)
+        self.requests += 1
+        self.pending = request
+        self.invoked += 1
+        try:
+            value = invoke(*arguments)
+        except BaseException as original:
+            observed = dict(call_sequence=self.requests, exception=exception_record(original))
+            self.last_observed = dict(kind="raised", **observed)
+            self.raised += 1
+            try:
+                self._append("raised", observed)
+            except BaseException as storage_error:
+                failure = RetentionError("native exception occurred and its journal retention failed")
+                failure.original_native_exception = observed["exception"]
+                failure.retention_exception = exception_record(storage_error)
+                raise failure from original
+            self.durable_outcomes += 1
+            self.pending = None
+            raise
+        self.returned += 1
+        observed = dict(call_sequence=self.requests, raw_return=value,
+                        raw_type=type(value).__qualname__)
+        self.last_observed = dict(kind="returned", **observed)
+        self._append("returned", observed)
+        self.durable_outcomes += 1
+        self.pending = None
+        return value
+
+    def snapshot(self):
+        return dict(path=self.path.name, durable_records=self.durable_records,
+                    durable_bytes=self.durable_bytes,
+                    durable_prefix_sha256=self.stream_hash.hexdigest(),
+                    last_durable_record_sha256=self.last_sha256,
+                    requests=self.requests, invocations_observed=self.invoked,
+                    returns_observed=self.returned, exceptions_observed=self.raised,
+                    durable_outcomes=self.durable_outcomes, pending_request=self.pending,
+                    last_observed=self.last_observed, poisoned=self.poisoned,
+                    closed=self.closed, normal_terminal_status="external; not inferred")
+
+    def _verify(self):
+        previous = "0"*64
+        digest = hashlib.sha256()
+        records = size = 0
+        pending = None
+        calls = outcomes = 0
+        fd = os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(fd, "rb") as handle:
+            before = os.fstat(handle.fileno())
+            written = os.fstat(self.fd)
+            if (before.st_dev, before.st_ino, before.st_nlink, before.st_size) != (
+                    written.st_dev, written.st_ino, 1, self.durable_bytes):
+                raise RetentionError("journal readback identity differs")
+            while True:
+                line = handle.readline(self.MAX_RECORD_BYTES+1)
+                if not line:
+                    break
+                if len(line) > self.MAX_RECORD_BYTES or not line.endswith(b"\n"):
+                    raise RetentionError("incomplete or oversized native journal record")
+                record = json.loads(line)
+                if (record["sequence"] != records or record["previous_sha256"] != previous
+                        or (json.dumps(record, sort_keys=True, separators=(",", ":"),
+                                       allow_nan=False)+"\n").encode() != line):
+                    raise RetentionError("native journal sequence or canonical bytes differ")
+                kind, data = record["kind"], record["data"]
+                if kind == "request":
+                    if pending is not None or data["call_sequence"] != calls+1:
+                        raise RetentionError("native request sequence differs")
+                    calls += 1
+                    pending = calls
+                elif kind in ("returned", "raised"):
+                    if pending is None or data["call_sequence"] != pending:
+                        raise RetentionError("native outcome has no matching request")
+                    outcomes += 1
+                    pending = None
+                elif kind == "header":
+                    if records != 0:
+                        raise RetentionError("native header is not first")
+                elif kind == "terminal":
+                    if records != self.durable_records-1 or pending is not None:
+                        raise RetentionError("native terminal does not close its requests")
+                else:
+                    raise RetentionError("unknown native record kind")
+                digest.update(line)
+                previous = hashlib.sha256(line).hexdigest()
+                records += 1
+                size += len(line)
+            after = os.fstat(handle.fileno())
+            if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) != (
+                    after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns):
+                raise RetentionError("native journal changed during readback")
+        if (records != self.durable_records or size != self.durable_bytes
+                or digest.hexdigest() != self.stream_hash.hexdigest()
+                or previous != self.last_sha256 or calls != self.requests
+                or outcomes != self.durable_outcomes or pending is not None):
+            raise RetentionError("complete native journal readback differs")
+
+    def finish(self, outcome):
+        if outcome not in ("scientific_checks_completed", "failed"):
+            raise RetentionError("unknown qualification outcome")
+        try:
+            self._append("terminal", dict(outcome=outcome, state=self.snapshot()))
+            self._verify()
+            self.release()
+        except BaseException:
+            self.poisoned = True
+            raise
+        self.closed = True
+        return self.snapshot()
+
+    def release(self):
+        # Close once. An unsuccessful close is never silently retried or success.
+        if self.fd is not None:
+            fd, self.fd = self.fd, None
+            os.close(fd)
+
+
 class NativeRenewal:
-    def __init__(self, directory):
+    def __init__(self, directory, retention):
+        if not isinstance(retention, NativeReturnPrefix):
+            raise TypeError("explicit native return retention required")
+        self.retention = retention
         directory = Path(directory)
         if platform.system() != "Linux" or platform.machine() not in ("x86_64", "AMD64"):
             raise OSError("retained ELF requires Linux x86-64")
@@ -84,14 +307,17 @@ class NativeRenewal:
         self.boundary.restype = self.ready.restype = ctypes.c_uint64
         self.calls = 0
 
-    def step(self, state, coefficients):
+    def step(self, state, coefficients, *, location):
         if len(state) != 2 or len(coefficients) != 5:
             raise ValueError("require two state and five coefficient words")
         b, a = map(word, state)
         db, g, rb, da, ra = map(word, coefficients)
         if db+g+rb > Q or da+ra > Q or db+g > ROW_MAX or da > ROW_MAX:
             raise ValueError("native invariant/contraction guard would trap")
-        result = int(self.boundary(b, a, db, g, rb)), int(self.ready(a, da, ra))
+        result = (int(self.retention.call("renewal_b_q24", self.boundary,
+                                          (b, a, db, g, rb), location)),
+                  int(self.retention.call("renewal_a_q24", self.ready,
+                                          (a, da, ra), location)))
         self.calls += 2
         if not all(0 <= x <= Q for x in result):
             raise ArithmeticError("native invariant failed")
@@ -163,25 +389,64 @@ def qualify(directory, output, source_root=None):
     require_unoptimized()
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
-    with (output/"stdout.log").open("x") as stdout, (output/"stderr.log").open("x") as stderr:
-        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+    prefix = None
+    try:
+        with (output/"stdout.log").open("x") as stdout, (output/"stderr.log").open("x") as stderr:
+            with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                prefix = NativeReturnPrefix(output)
+                report = _qualify(directory, output, source_root, prefix)
+                retained = prefix.finish("scientific_checks_completed")
+                for stream in (stdout, stderr):
+                    stream.flush()
+                    os.fsync(stream.fileno())
+        # The scientific fields are unchanged. Success publication follows full
+        # journal readback/close and log synchronization, never a pending return.
+        report["native_return_retention"] = retained
+        durable_json(output/"QUALIFICATION.json", report)
+        return report
+    except BaseException as error:
+        failure = dict(schema="hepta.hcsn.native-affine-renewal.failure.v2", passed=False,
+                       python_optimize=sys.flags.optimize, error_type=type(error).__name__,
+                       error_message=str(error), traceback=traceback.format_exc(),
+                       runtime_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                       normal_terminal_status="external; original normal is never rewritten",
+                       retention_errors=[])
+        if hasattr(error, "original_native_exception"):
+            failure["original_native_exception"] = error.original_native_exception
+            failure["original_retention_exception"] = error.retention_exception
+        if prefix is not None:
+            if not prefix.closed and not prefix.poisoned:
+                try:
+                    prefix.finish("failed")
+                except BaseException as closing_error:
+                    failure["retention_errors"].append(exception_record(closing_error))
             try:
-                return _qualify(directory, output, source_root)
-            except BaseException as error:
-                failure = dict(schema="hepta.hcsn.native-affine-renewal.failure.v2", passed=False,
-                               python_optimize=sys.flags.optimize, error_type=type(error).__name__,
-                               error_message=str(error), traceback=traceback.format_exc(),
-                               runtime_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
-                with (output/"FAILURE.json").open("x") as handle:
-                    handle.write(json.dumps(failure, indent=2)+"\n")
+                prefix.release()
+            except BaseException as closing_error:
+                failure["retention_errors"].append(exception_record(closing_error))
+            failure["native_return_retention"] = prefix.snapshot()
+        try:
+            durable_json(output/"FAILURE.json", failure)
+        except BaseException as saving_error:
+            # A dead/full filesystem cannot be promised durable. Keep the
+            # original exception and all secondary errors on actual stderr.
+            print("Failure control could not be retained: "+repr(saving_error), file=sys.stderr)
+            print(json.dumps(failure, sort_keys=True, allow_nan=False), file=sys.stderr)
+        try:
+            with (output/"stderr.log").open("a") as stderr:
                 print(failure["traceback"], file=stderr)
-                raise
+                stderr.flush()
+                os.fsync(stderr.fileno())
+        except BaseException as saving_error:
+            print("Failure stderr file could not be retained: "+repr(saving_error), file=sys.stderr)
+        print(failure["traceback"], file=sys.stderr)
+        raise
 
 
-def _qualify(directory, output, source_root=None):
+def _qualify(directory, output, source_root, retention):
     require_unoptimized()
     directory = Path(directory)
-    native = NativeRenewal(directory)
+    native = NativeRenewal(directory, retention)
     errors, ode_error, largest_row = [0., 0.], 0., 0.
     traces = []
     bound = 3.5/Q/(1-122/125)
@@ -191,10 +456,10 @@ def _qualify(directory, output, source_root=None):
             words = tuple(math.floor(x*Q+.5) for x in initial)
             integer = words
             trace = dict(profile=profile, initial=initial, steps=[])
-            for drive, time_pre in controls(profile, 512):
+            for step_index, (drive, time_pre) in enumerate(controls(profile, 512)):
                 coeff = prepare(drive, time_pre)
                 qc = quantize(coeff)
-                words = native.step(words, qc)
+                words = native.step(words, qc, location=("trajectory", profile, initial, step_index))
                 integer = exact_integer_step(integer, qc)
                 require(words == integer, "native/integer recurrence mismatch")
                 b, a = real
@@ -222,12 +487,12 @@ def _qualify(directory, output, source_root=None):
         if index % 64 == 0:
             state = b, a
         require(state == (b, a), "frozen sequence is not linked to preceding native result")
-        state = native.step(state, (db, g, rb, da, ra))
+        state = native.step(state, (db, g, rb, da, ra), location=("frozen_service", index//2))
         require(state == (bc["expected"]["values"][0], ac["expected"]["values"][0]),
                 "frozen service/native sequence mismatch")
     rejected = 0
     before = native.calls
-    for case in workload["cases"]:
+    for case_index, case in enumerate(workload["cases"]):
         if case["expected"]["status"] != "trapped":
             continue
         if case["function"] == "renewal_b_q24":
@@ -237,7 +502,7 @@ def _qualify(directory, output, source_root=None):
             a, da, ra = case["arguments"]
             state, qc = (0, a), (0, 0, 0, da, ra)
         try:
-            native.step(state, qc)
+            native.step(state, qc, location=("expected_rejection", case_index))
         except ValueError:
             rejected += 1
         else:
@@ -268,8 +533,6 @@ def _qualify(directory, output, source_root=None):
         handle.write(trace_bytes)
     report["trajectory_sha256"] = hashlib.sha256(trace_bytes).hexdigest()
     report["trajectory_bytes"] = len(trace_bytes)
-    with (output/"QUALIFICATION.json").open("x") as handle:
-        handle.write(json.dumps(report, indent=2, allow_nan=False)+"\n")
     return report
 
 
@@ -308,7 +571,8 @@ def compare_upstream(native, source_root):
             coefficient_error = max(coefficient_error,
                                     max(abs(scalar[name]-prepared[name]) for name in NAMES))
             mode = "float32" if dtype == torch.float32 else "exact"
-            words = native.step(words, quantize(prepared, preparation=mode))
+            words = native.step(words, quantize(prepared, preparation=mode),
+                                location=("torch_comparison", str(dtype), t))
             state_error = max(state_error, *(abs(words[j]/Q-actual[j][t]) for j in range(2)))
         require(coefficient_error < tolerance, "pinned Torch coefficient error budget failed")
         require(state_error < 2e-5, "pinned Torch sequential-state error budget failed")
