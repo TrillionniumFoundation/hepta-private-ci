@@ -742,6 +742,20 @@ pub fn collect_snapshot(
     Ok(snapshot)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "planner_native.rs"]
+mod native;
+
+#[cfg(feature = "hia-native")]
+pub fn prepare_plan(
+    snapshot: &GlobalStateSnapshotV1,
+    request: PlanningRequestV1,
+) -> Result<PreparedPlanInputV1, PlannerError> {
+    validate_snapshot_for_planning(snapshot, request.now_micros)?;
+    native::prepare(snapshot, request)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn prepare_plan(
     snapshot: &GlobalStateSnapshotV1,
     mut request: PlanningRequestV1,
@@ -1073,6 +1087,7 @@ fn validate_snapshot_for_planning(
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn validate_candidates(
     snapshot: &GlobalStateSnapshotV1,
     candidates: &mut [PlanCandidateV1],
@@ -1154,6 +1169,7 @@ fn validate_candidates(
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn validate_reservations(reservations: &[ResourceReservationV1]) -> Result<(), PlannerError> {
     for window in reservations.windows(2) {
         if window[0].axis == window[1].axis {
@@ -1175,6 +1191,7 @@ fn validate_reservations(reservations: &[ResourceReservationV1]) -> Result<(), P
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn candidate_within_resources(
     candidate: &PlanCandidateV1,
     available: &BTreeMap<StableId, FixedQ32>,

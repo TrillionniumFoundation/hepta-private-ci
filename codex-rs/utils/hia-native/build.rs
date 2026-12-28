@@ -290,6 +290,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_LEARNING_LEDGER_APPEND").is_some() {
         link_native("learning_ledger_append");
     }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_PREPARE_PLAN").is_some() {
+        link_native("control_prepare_plan");
+    }
     if std::env::var_os("CARGO_FEATURE_PROMPT_LIFECYCLE_REVISION").is_some() {
         link_native("prompt_lifecycle_revision");
     }
