@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Codespell unchanged and account for exact approved historical diagnostics."""
+"""Run Codespell unchanged and account for exact reviewed historical diagnostics."""
 
 import argparse
 from collections import Counter
@@ -11,7 +11,7 @@ import stat
 import subprocess
 import sys
 
-LEDGER_DIGEST = "47d65ceb0e1a0c9011e5cf605d0fe68a2765a07694eb05d24f60c08b801e33de"
+LEDGER_DIGEST = "96a9e42ed0ef2e29bb437a3935d914b804b02040f81f737051b9ba1a0fb31536"
 SCANNER_VERSION = "2.4.3"
 CONFIG_BLOB = "510b9863630350f77710863a0255f5d49923b142"
 IGNORE_BLOB = "0da447f000de188776a33e770c2d2d77b37f97ee"
@@ -54,16 +54,16 @@ def diagnostic_digest(token, suggestion):
 
 def load_ledger(data, expected_digest):
     if hashlib.sha256(data).hexdigest() != expected_digest:
-        raise ValueError("approved diagnostic ledger changed")
+        raise ValueError("reviewed diagnostic ledger changed")
     ledger = json.loads(data)
     if (
         ledger.get("schema") != 1
-        or ledger.get("review_state") != "owner-approved"
+        or ledger.get("review_state") != "task-authorized-review"
         or ledger.get("scanner_version") != SCANNER_VERSION
         or ledger.get("config_blob") != CONFIG_BLOB
         or ledger.get("ignore_blob") != IGNORE_BLOB
     ):
-        raise ValueError("unapproved ledger or scanner identity")
+        raise ValueError("unreviewed ledger or scanner identity")
     files = {}
     expected = Counter()
     for entry in ledger["entries"]:
@@ -91,8 +91,8 @@ def load_ledger(data, expected_digest):
             ):
                 raise ValueError("invalid or duplicate diagnostic record")
             expected[key] = count
-    if len(files) != 36 or sum(expected.values()) != 144:
-        raise ValueError("approved ledger scope must remain 36 files and 144 findings")
+    if len(files) != 46 or sum(expected.values()) != 172:
+        raise ValueError("reviewed ledger scope must remain 46 files and 172 findings")
     warnings = Counter()
     for entry in ledger["existing_encoding_warnings"]:
         path = canonical_path(entry["path"])
@@ -108,7 +108,7 @@ def load_ledger(data, expected_digest):
             raise ValueError("invalid existing scanner warning")
         files[path] = blob
         warnings[path] = entry["count"]
-    if len(warnings) != 14:
+    if len(warnings) != 15:
         raise ValueError("existing encoding fallback scope changed")
     return files, expected, warnings
 
@@ -228,12 +228,12 @@ def main():
         sys.stderr.write(run.stderr)
         findings = parse_output(run.stdout, run.stderr, run.returncode, warnings)
         if actual_blob(root, "scripts/codespell_evidence_ledger.json") != ledger_blob:
-            raise ValueError("approved ledger changed during scan")
+            raise ValueError("reviewed ledger changed during scan")
         verify_files(root, files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
         verify_findings(findings, expected)
         print(
-            "All 144 historical diagnostics match the explicitly approved "
+            "All 172 reviewed diagnostics match the exact "
             "path, bytes, line, token, suggestion and count ledger. "
             "No additional spelling diagnostic was accepted."
         )

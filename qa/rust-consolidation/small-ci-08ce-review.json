@@ -1,0 +1,984 @@
+{
+  "schema": "hepta.rust-consolidation.normal-ci-merge-review.v1",
+  "left": "573b9fcd92a73f06910acfbaf60337bbb88e7fea",
+  "right": "08ce512b379a088839a76fd419671b6fae3ee4b9",
+  "merge_method": "git merge --no-ff --no-commit; standard ort recursive handling of all natural common bases",
+  "common_bases": [
+    "b8983a075e9ea00c73e5480afe95d6211057758e",
+    "80c6fd8e5464e23587d62ad3c16ba2122ab88f7f",
+    "cc1e325268522b0b2fc51bccdbc38ebdcc7cca7e",
+    "e6be547abf9e97292df76b398bdd130e18865990",
+    "592dd6b994113041a8f65834535c4177399ea64f",
+    "faca5f9265bacc8874aa74ee2eecfdad1cc8ae4a",
+    "477940276df023c0a67ca364f919524a609dbdb3",
+    "a53d6606382f736cc1069078a7b5589b015094c3",
+    "02d521f7b4e8d731b93722802437d0ac7fba1d23",
+    "68c11018f476c990b97a0919f580ffff5ae9068e",
+    "239ce67f7a433cadf6548c17c17c7abbc7785df7",
+    "cb867c44ef533ecaeb8461f9040c206d5002bfea",
+    "5baa1a490fbd75b3d99edf0b83271aecf29f65df",
+    "1caa6ce0701082a3d1ce82d7faa858663246e1ec",
+    "d51bcf0d84ba93525503b655722ec428e80f956d",
+    "c2cde152a352a239ee0992c7104f117c8e861266",
+    "f569ffef127aaf1cb9561b6cfd530fe7a5904a5d",
+    "87d708982f962316ab5e3ab74cbffe6274c539e9",
+    "3ca24f99f4d1bb20e7a670e84c9bbd2015579b72",
+    "e2320fa99ea6ad89f6774053eff5cb67fa500af0",
+    "56bcc344d46e9aafe9c7a5f00b688e7b0d90a053",
+    "00a64bb2b8e2d234508faa8f9fbf8539be024147",
+    "f984d155fc53601e3b50ddcad6c371fb901e3e67",
+    "59c47fd115e507a7c31eddbaa27d0cdf281a9795",
+    "95b1cc447b7e5dab35f5b86617508cb84982bd69",
+    "011403b6d2b68db8acccc13c1ee4bd18b4a150de",
+    "5a179d532c321aa63565dcadc4585f77b3baa1c1",
+    "8e32952706e8ad031c686a750f67c3f69ee88f19",
+    "e0aa267c14f0490cbc08b8cb2d23cf588b85287a",
+    "4c1aedc72a4d32c9774a0ca3d07bb6c2351ed4e7",
+    "9681dd33a6f2452662b8b74f6f0d94050797d74e",
+    "c76514a6d28d3f6b4e552269e8342347f8ad6b52",
+    "25a96955c48692bc44e7fae4123ffe37b337ce8b",
+    "07cff6c85f6f057ba9a1188fa1c008a0b874b539",
+    "c00acafde297ca81a4b33df9db4746a02dc25de8",
+    "b767698524ee5fbb02ae0d25ba8c9087d9ec53f9",
+    "0703970c71aaf434771fc7318ed11e27ff4e1a49",
+    "97d47722caf9ed33c72436994ecdbf6edc8554ef",
+    "dadc0f04ddc816916d60e87af2cb42845e6c3347",
+    "b4a2850bc1f81d68ed66a80f99be71411ecf344f",
+    "d8c68a0bbabd8b8d58460fd03c1bb16e3595aafe"
+  ],
+  "initial_conflict_paths": 34,
+  "predecessor_premerge_conflicts": 38,
+  "predecessor_note": "The completed b898 merge in the left parent resolves four overlaps before this actual normal merge.",
+  "conflicts": [
+    {
+      "path": ".github/scripts/test_run_bazel_with_buildbuddy.py",
+      "final_sha256": "b67cc043bce4c71376ddfe1c6c6eb3f7c207b7ee2f67ec848db356283937dae7",
+      "left_sha256": "60ccfe07270188b4f49e734de3d15582fe643243a513260a91ecd1d23d614633",
+      "donor_sha256": "bc77b70f63e11a1b2ac4ba8ef11af7915a7a98dff704c502816987bffb7039ff",
+      "equals_left": false,
+      "donor_equals_observed_common_ancestor_80c6": false,
+      "observed_common_ancestor_blob": "268d10dc4df53ec90e68bbda14052282344c7dae",
+      "donor_blob": "ba44da614719188bef1c53c566306ce15a70db45"
+    },
+    {
+      "path": ".github/workflows/bazel.yml",
+      "final_sha256": "1c83e4916af2971bfa621bc2d8beae0fd575112b886548f4e0135a8c7599c433",
+      "left_sha256": "1c83e4916af2971bfa621bc2d8beae0fd575112b886548f4e0135a8c7599c433",
+      "donor_sha256": "994a866a7e4b08a1d241da0250511f82697f4c4897e49532f9b41ce2237b97a8",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": false,
+      "observed_common_ancestor_blob": "da1e9a49afde2bed77b226d65c0d24927e8df1cc",
+      "donor_blob": "c822fcf24871016648d6ae1a38029ec840e6227b"
+    },
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "final_sha256": "0a7c62f9391f65a1ad38b4c45dcb99e9706ef4d62ed0fbb1c6ae43e004d2133d",
+      "left_sha256": "50c70976f21335d091086f27d4d779b24812b540f641579776e7795d65fc8bb7",
+      "donor_sha256": "185601b264b87557b92717c087d0c26aacf72164b78dc85c93c36d8ab92c0b49",
+      "equals_left": false,
+      "donor_equals_observed_common_ancestor_80c6": false,
+      "observed_common_ancestor_blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+      "donor_blob": "8a0e4dfda5dd9a7cf071a7c15dcf3751f2bfc0c7"
+    },
+    {
+      "path": ".github/workflows/v8-canary.yml",
+      "final_sha256": "6662d78e0665d48c6d815861e254df43c100da1cb294b87466a9fc4e1b06f270",
+      "left_sha256": "6662d78e0665d48c6d815861e254df43c100da1cb294b87466a9fc4e1b06f270",
+      "donor_sha256": "c25a930d095fa70076e7309356bdb98c2bea800835a2fb87e543fa5f08c56c93",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": false,
+      "observed_common_ancestor_blob": "f6d15a951696607b4a7b03b8dc9e58c74334e2f4",
+      "donor_blob": "704913fd71d8ef91348174d819f707bdc25b11df"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "final_sha256": "6712287d35a907adf67a1119cac4a16606d078d889cf66f0d76d611f3a27d38f",
+      "left_sha256": "6712287d35a907adf67a1119cac4a16606d078d889cf66f0d76d611f3a27d38f",
+      "donor_sha256": "aae977d0285189a758e1d211396e07adbfa8b643a4c91da49a018523714f6c3f",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": false,
+      "observed_common_ancestor_blob": "a85fff734f48c1661b2ebb6c98e167c55f8756ac",
+      "donor_blob": "97ba1910e0e244920c1904a121b63aa3511685c4"
+    },
+    {
+      "path": "codex-rs/exec-server/tests/authorized_read_rpc.rs",
+      "final_sha256": "d610a0a9a5028127996d8a51e46f78d7c094f66878ce3e4589680a42129ea2b2",
+      "left_sha256": "d610a0a9a5028127996d8a51e46f78d7c094f66878ce3e4589680a42129ea2b2",
+      "donor_sha256": "6921e3ceff8e8367e947a1642b90efcae2d61c04bd61810188e59c6193538aa9",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": false,
+      "observed_common_ancestor_blob": "591fbdc22983891731d751b9e9cd2a3680e77193",
+      "donor_blob": "8ecbfbd5535f115242617165620fc4dee5ea317a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "final_sha256": "40ea38562760f2d0143ffbb96f97a02a86c168a2b26bd2eba8ca939ea4edd3ea",
+      "left_sha256": "40ea38562760f2d0143ffbb96f97a02a86c168a2b26bd2eba8ca939ea4edd3ea",
+      "donor_sha256": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "donor_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+      "final_sha256": "7a0feb566c10aac5320449e81a45d0b5be4dcacb5d8bdc2d0a39dbf4a9e04add",
+      "left_sha256": "7a0feb566c10aac5320449e81a45d0b5be4dcacb5d8bdc2d0a39dbf4a9e04add",
+      "donor_sha256": "81ac1f8798c0825c2866a46bc241c1dc5d1c89ba05592e0e8d7ae6ea8074b689",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "ffbe3b17e4dd1926ba87dfeea7764c9b30ff08e4",
+      "donor_blob": "ffbe3b17e4dd1926ba87dfeea7764c9b30ff08e4"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+      "final_sha256": "855f4899b0d7e6e35856f0bf00cfd54a9ad5a3bb76a904586f0baa00f27750c8",
+      "left_sha256": "855f4899b0d7e6e35856f0bf00cfd54a9ad5a3bb76a904586f0baa00f27750c8",
+      "donor_sha256": "1fc497c743737f4002f26c5cecc39f47297c4497fbb532c71133cc32ddf5ce0e",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "d287cb7a77a06cf906252e1311bfd3f53fb74114",
+      "donor_blob": "d287cb7a77a06cf906252e1311bfd3f53fb74114"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "final_sha256": "9df2744e93648055ca0bb41d6b7b9c0fb986433beaf6c75a828ae444c239d900",
+      "left_sha256": "9df2744e93648055ca0bb41d6b7b9c0fb986433beaf6c75a828ae444c239d900",
+      "donor_sha256": "6f07892fb301027aea18a9cd9b2eb7d3aedee847b4c857f80adb5656cda8c05b",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "bc691719ebbd1af7747814e41fc3cd668a647624",
+      "donor_blob": "bc691719ebbd1af7747814e41fc3cd668a647624"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+      "final_sha256": "28bd8f51164f070ee0bd473fc4779002700de08b6d32526cd3da394e65fd2a17",
+      "left_sha256": "28bd8f51164f070ee0bd473fc4779002700de08b6d32526cd3da394e65fd2a17",
+      "donor_sha256": "e4af7c80ead6152025df10e25032d26620f4fec85697ec46f683f952d6fc0780",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "1bbc54f28975f1939e280148407cb366ef4408ff",
+      "donor_blob": "1bbc54f28975f1939e280148407cb366ef4408ff"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "final_sha256": "24c509ccdc52750a9d80f83d6920279bcf9b03f3acf531c9359a555d8677d179",
+      "left_sha256": "24c509ccdc52750a9d80f83d6920279bcf9b03f3acf531c9359a555d8677d179",
+      "donor_sha256": "a36d499822e8edf47564377fe8aae148c4ae77df628985621848de0d479a5704",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "3f95e32841ce326f80be77dac9e0279d1602351b",
+      "donor_blob": "3f95e32841ce326f80be77dac9e0279d1602351b"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/test_support.rs",
+      "final_sha256": "d3f134bf658f7103c28214fae7229fa5971947ebe311c0f11303d4e9f2a958dd",
+      "left_sha256": "d3f134bf658f7103c28214fae7229fa5971947ebe311c0f11303d4e9f2a958dd",
+      "donor_sha256": "bfb74f04b83fae7c30f96b2d3d24a1a4d2a76122a092207a26d273fa2340c76b",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "ac7ba596d49ed5fad98f7a33a9066e71a6ffddef",
+      "donor_blob": "ac7ba596d49ed5fad98f7a33a9066e71a6ffddef"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib.rs",
+      "final_sha256": "f6eb215c7d36f8bccfb9fefbeaea153bf66f712d34347e941ba65fd7ef003531",
+      "left_sha256": "f6eb215c7d36f8bccfb9fefbeaea153bf66f712d34347e941ba65fd7ef003531",
+      "donor_sha256": "6e4077b48ff499be4379a2367150e36d91bec3286da5d95006275c8c34e1e5ce",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "5196046d210eacae05712ccaa8fcd0d02be75a34",
+      "donor_blob": "5196046d210eacae05712ccaa8fcd0d02be75a34"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "final_sha256": "f1310919f8cba0bd0d15e0d8ddfda449e33326e1ff4ffcaf82a6f63c427a0e62",
+      "left_sha256": "f1310919f8cba0bd0d15e0d8ddfda449e33326e1ff4ffcaf82a6f63c427a0e62",
+      "donor_sha256": "e0ed77fa3be06615ab8ebe4a104084c3b2cd123324084e841b6e420da88373d8",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "e1722f4f219ef60c0672159508239531c106be58",
+      "donor_blob": "e1722f4f219ef60c0672159508239531c106be58"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "final_sha256": "1131411bbc99837e2451013636e629cbf9b38af82c374eca51916a2562db4e74",
+      "left_sha256": "1131411bbc99837e2451013636e629cbf9b38af82c374eca51916a2562db4e74",
+      "donor_sha256": "6cf13b25b93d203d82bb8cce28a69ab70681c81e26f07b07ece876e1fbfcc1bb",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "1c90897d59610f53276786936da4c0470ba8f7b8",
+      "donor_blob": "1c90897d59610f53276786936da4c0470ba8f7b8"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+      "final_sha256": "98d042f38f1cf2a7802adcd13739358a64c93d0facf1222281d4998a2b808d15",
+      "left_sha256": "98d042f38f1cf2a7802adcd13739358a64c93d0facf1222281d4998a2b808d15",
+      "donor_sha256": "e7d64cc7bdff1ab00b31ae3b64c95aba1aef73b92d9be369846ca0063d74a1e8",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "06a34149ed3f1928c10859f231d57b9ee399a72d",
+      "donor_blob": "06a34149ed3f1928c10859f231d57b9ee399a72d"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production_tests.rs",
+      "final_sha256": "656686b77d608e38867b131ae6552744270013506e9b0ea1ed18c54688eb4db1",
+      "left_sha256": "656686b77d608e38867b131ae6552744270013506e9b0ea1ed18c54688eb4db1",
+      "donor_sha256": "bb6a84c905a10be37f8248df265ec4144c96986bc6c2e584de4411f035b2d0b2",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "db99394dce5e97d1e229b0824374ecc9e083a407",
+      "donor_blob": "db99394dce5e97d1e229b0824374ecc9e083a407"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "final_sha256": "3b63a0538aa3bbd9d82a1e6b57f8607a798ed170576a1b85f04442226d9d9e17",
+      "left_sha256": "3b63a0538aa3bbd9d82a1e6b57f8607a798ed170576a1b85f04442226d9d9e17",
+      "donor_sha256": "4608a56ec98040649ba24c7bebd928eea36af23db3e71b69f6203757425e07bd",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "fcd48ccdc79de79a6b3140f38b0f803ef4f47fcf",
+      "donor_blob": "fcd48ccdc79de79a6b3140f38b0f803ef4f47fcf"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/EXECUTION.md",
+      "final_sha256": "290a39690eb298921e476b8e4d2a3e380fd5a0f44d0b15a109dfea941c444c03",
+      "left_sha256": "290a39690eb298921e476b8e4d2a3e380fd5a0f44d0b15a109dfea941c444c03",
+      "donor_sha256": "3d64931ba28429da6328ff8737c19b62e6ead5bc630628b6fce109d291dc97d9",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "becfb068fb3556d0d44036fb05585faefb1c486d",
+      "donor_blob": "becfb068fb3556d0d44036fb05585faefb1c486d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "final_sha256": "af4f84df962baa04056590afedc6a95d881a137cdd21e0fab7e3d36564d1f90e",
+      "left_sha256": "af4f84df962baa04056590afedc6a95d881a137cdd21e0fab7e3d36564d1f90e",
+      "donor_sha256": "9d87a35658f5b3da729945a5a3a54fd893da1224e5055e0db1531c5a1bf68803",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "1ce8b8db6d1aa44916c9e2d8f0ae3d5ae5d5cc32",
+      "donor_blob": "1ce8b8db6d1aa44916c9e2d8f0ae3d5ae5d5cc32"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "final_sha256": "bb8edbc65ed974cb52098b1fe19045591c87e4786ed031f1a69efac565e4a2f0",
+      "left_sha256": "bb8edbc65ed974cb52098b1fe19045591c87e4786ed031f1a69efac565e4a2f0",
+      "donor_sha256": "c6784f36825e0376d7e6a105ec47ba88de3d42fc0c757d568d245f99d408042d",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "1eec6d5e67f94876f723ca91bf37b13986aa5f5a",
+      "donor_blob": "1eec6d5e67f94876f723ca91bf37b13986aa5f5a"
+    },
+    {
+      "path": "codex-rs/hepta-operations/Cargo.toml",
+      "final_sha256": "a80f3f4f184ec284d6b4cf8da579292469f1e3fe2186cffc58a14adfa24e96e2",
+      "left_sha256": "a80f3f4f184ec284d6b4cf8da579292469f1e3fe2186cffc58a14adfa24e96e2",
+      "donor_sha256": "140c5b0d1b003dcb08d58d9ae2fe5069975b178ae79603f70ea2027f8b444533",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "af2e656fcacea8db6ea84d8bdc8715f3aa62e739",
+      "donor_blob": "af2e656fcacea8db6ea84d8bdc8715f3aa62e739"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_store.rs",
+      "final_sha256": "cfe241fe1fc610353d918257d4d5533448aba0a43fa411f04bb2859e0d99c06a",
+      "left_sha256": "cfe241fe1fc610353d918257d4d5533448aba0a43fa411f04bb2859e0d99c06a",
+      "donor_sha256": "9d3a6a0175faff981686edc3382656d5fd39a2d6a6b3b1df9ae598d98700b5da",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "b26176f600d761225c4f592c4b77c1398baddecf",
+      "donor_blob": "b26176f600d761225c4f592c4b77c1398baddecf"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/lib.rs",
+      "final_sha256": "11eaa87e501b12f4da46235ab8698fe98a78e1f5492688a55eb773f9e0e760fb",
+      "left_sha256": "11eaa87e501b12f4da46235ab8698fe98a78e1f5492688a55eb773f9e0e760fb",
+      "donor_sha256": "bdea497f60c975ea09db2310ca20c5f194a3f16cf1708d306e3ad68237f45037",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "0cbf64b1c0ec7fd1138f0a6671a82eff1d47ebb3",
+      "donor_blob": "0cbf64b1c0ec7fd1138f0a6671a82eff1d47ebb3"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_evidence.rs",
+      "final_sha256": "d8a62e73dce78e44deee64a606512bc29592a6a8476d96e06b555b8af6e19eb2",
+      "left_sha256": "d8a62e73dce78e44deee64a606512bc29592a6a8476d96e06b555b8af6e19eb2",
+      "donor_sha256": "e37592b19cb10c25db432d87e486e2783d3462196c1791ad1c80a02765500592",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "64ce75f6244e1003cd950a83d56d4d02808039bf",
+      "donor_blob": "64ce75f6244e1003cd950a83d56d4d02808039bf"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_evidence_tests.rs",
+      "final_sha256": "f9a7d3aef0e6d7eb821eb2585f54e3d862d7710a97a1fa67cd15da1d696f5d2d",
+      "left_sha256": "f9a7d3aef0e6d7eb821eb2585f54e3d862d7710a97a1fa67cd15da1d696f5d2d",
+      "donor_sha256": "3a537128ab35f74e019db596ab54589f346f7c870f5476b18def75d418b71b3f",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "d41e916bcaf16937b7c637396f27e4ab6c61ed7c",
+      "donor_blob": "d41e916bcaf16937b7c637396f27e4ab6c61ed7c"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime.rs",
+      "final_sha256": "717c95aa932c9cc84f6f930c9d41097bef02750e91ced0dd381862024a3d932b",
+      "left_sha256": "717c95aa932c9cc84f6f930c9d41097bef02750e91ced0dd381862024a3d932b",
+      "donor_sha256": "19bda2e0ded1c2dbeff39954ac5d0c29e4b9ac9c890209257fe6a3d1ce130cf7",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "c6ac390de3ac3093e2f068e114101fa4e4e13616",
+      "donor_blob": "c6ac390de3ac3093e2f068e114101fa4e4e13616"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_runtime_tests.rs",
+      "final_sha256": "27a6fab03c56896f9ecf93b52c0f99dcbee603e08df60c74a65065bbf061f73a",
+      "left_sha256": "27a6fab03c56896f9ecf93b52c0f99dcbee603e08df60c74a65065bbf061f73a",
+      "donor_sha256": "5aba0a1e0b82699754fa726852ca6f22fd27cc4b5f66672a5e24a88b668f38e6",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "6e82cfec5b26d805f659d13e2b638306cd14cad8",
+      "donor_blob": "6e82cfec5b26d805f659d13e2b638306cd14cad8"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/lib.rs",
+      "final_sha256": "b3a246b2c8ce6a4ca618d1ab83ec45dd0f51c2654635b0d9cd87a90971eda73d",
+      "left_sha256": "b3a246b2c8ce6a4ca618d1ab83ec45dd0f51c2654635b0d9cd87a90971eda73d",
+      "donor_sha256": "3849713c5d3622cc05995eaba9184f4b439fc9097908a4bf23959899adcbc94b",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "f04a40e3d8bcb2d45334dc89317bb210bd34d83a",
+      "donor_blob": "f04a40e3d8bcb2d45334dc89317bb210bd34d83a"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/lib.rs",
+      "final_sha256": "3a2d5be72a9c733ece5de25434ea60b83cea345e65507cbd6eea45bffd2c001d",
+      "left_sha256": "3a2d5be72a9c733ece5de25434ea60b83cea345e65507cbd6eea45bffd2c001d",
+      "donor_sha256": "8d9bc85d713a982e1eaf72a5936fb79a176c66047112c954b66dfbfd9a6dc6d7",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "ba10c760be1c448cb68b14b024ae2dde57e44601",
+      "donor_blob": "ba10c760be1c448cb68b14b024ae2dde57e44601"
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/durable.rs",
+      "final_sha256": "986e38bbfc4b71d8e7fc9dfbc03e6d7397f69bb233649fc8eeb0e3a180619f67",
+      "left_sha256": "ba7574ed277fe36726380183a1054dba9c0deb2f51a5c53b7c66c969066440e1",
+      "donor_sha256": "17eefe985e6f58a3798730d4d75c23bd4d5f22458c4798fafa0779245eec5046",
+      "equals_left": false,
+      "donor_equals_observed_common_ancestor_80c6": false,
+      "observed_common_ancestor_blob": "0b8cf5198b31f82f4fbaffe413eed2350b4fa059",
+      "donor_blob": "1b24e9c0b7662a7ddf352286a783af581b7b1903"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/restart_journal.rs",
+      "final_sha256": "5dbdc35b4f50b0a781fa3461741576bfd86c110ebb66944c1c696abceb5af43e",
+      "left_sha256": "d808b91685fa60784c88eeedd3e41132f80e2a178742be712dcd8f4450bd39c8",
+      "donor_sha256": "74c7b0501974f122fa1c26e8715c5a5fc4094c47341fdb37fe44611fbba96816",
+      "equals_left": false,
+      "donor_equals_observed_common_ancestor_80c6": false,
+      "observed_common_ancestor_blob": "bf4ecea5c76ebc5949b0354bb02ae13da5d20a0c",
+      "donor_blob": "da578704bdd7249187b8b42857d5e0ba462c28e6"
+    },
+    {
+      "path": "docs/modules/intelligence.control/IMPLEMENTATION_MAP.json",
+      "final_sha256": "d7829873ddaa6fdc3f6d105b2a0182afe4263794dad1d49c990d9173e8f793fb",
+      "left_sha256": "d7829873ddaa6fdc3f6d105b2a0182afe4263794dad1d49c990d9173e8f793fb",
+      "donor_sha256": "42a3b87758c79273e0a49cd36289f01929ca574fe6206fe9d41bc4d3cc80f402",
+      "equals_left": true,
+      "donor_equals_observed_common_ancestor_80c6": true,
+      "observed_common_ancestor_blob": "3150d8b367552e69b9988cff9548f8c2840c8dd1",
+      "donor_blob": "3150d8b367552e69b9988cff9548f8c2840c8dd1"
+    }
+  ],
+  "net_source_paths": [
+    {
+      "path": ".bazelrc",
+      "sha256": "0c841a99c59d445c5fa2fb9747de04582fc048a86b3e410a917d6e61a93c2555"
+    },
+    {
+      "path": ".github/scripts/test_run_bazel_with_buildbuddy.py",
+      "sha256": "b67cc043bce4c71376ddfe1c6c6eb3f7c207b7ee2f67ec848db356283937dae7"
+    },
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "sha256": "0a7c62f9391f65a1ad38b4c45dcb99e9706ef4d62ed0fbb1c6ae43e004d2133d"
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/account.rs",
+      "sha256": "ae9947c59ab735c5ee1c3001192c30f43ba5fd29cc670bd51ca1bab9c62c9e02"
+    },
+    {
+      "path": "codex-rs/core/tests/suite/compact.rs",
+      "sha256": "4c9de8ea925b7717a055e08f6a640743a7e8d7bea08ddbf4a9b4b9f89fb3a90d"
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/durable.rs",
+      "sha256": "986e38bbfc4b71d8e7fc9dfbc03e6d7397f69bb233649fc8eeb0e3a180619f67"
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/durable_windows_directory_sync_tests.rs",
+      "sha256": "e8dd77ee5dc2111708038791abaa68318d338b1db1073833fcd759e4f4d96190"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/restart_journal.rs",
+      "sha256": "5dbdc35b4f50b0a781fa3461741576bfd86c110ebb66944c1c696abceb5af43e"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/restart_journal_canonical_history_tests.rs",
+      "sha256": "2b71284b79847f4fe2b2aedd8e8dfa44fcfdbced582e87472b2aba21814ce7af"
+    },
+    {
+      "path": "codex-rs/login/tests/suite/login_server_e2e.rs",
+      "sha256": "bcfda167518dfcba9f7a0282177458b09e404deae904494fa272565f0004b8fe"
+    },
+    {
+      "path": "codex-rs/rmcp-client/src/rmcp_client.rs",
+      "sha256": "8c19e3eb69fd38bd9bf96baddbc97782170c65c0c450047489376336cfdd743a"
+    },
+    {
+      "path": "codex-rs/utils/image/benches/prompt_images.rs",
+      "sha256": "7b5e7615a043b77e1ac1a09fe2ba10938cf764031ae5856fe307ae5fcf938426"
+    },
+    {
+      "path": "scripts/check_codespell_evidence.py",
+      "sha256": "5449fe40b35a7955af14907ab9939ba2b04223e7ae61378792c185b479b3c183"
+    },
+    {
+      "path": "scripts/codespell_evidence_ledger.json",
+      "sha256": "96a9e42ed0ef2e29bb437a3935d914b804b02040f81f737051b9ba1a0fb31536"
+    },
+    {
+      "path": "scripts/rust_branch_retention_candidates_20261227.json",
+      "sha256": "602f0c6dbdd72ffa107fee2d3bf1ae2bffb3c511402ba665474a5d80bf977d39"
+    },
+    {
+      "path": "scripts/test_codespell_evidence.py",
+      "sha256": "1748be4e487eddfa7cad9973f3d9509daaffd2f3690354bf7e97558930a6adab"
+    },
+    {
+      "path": "scripts/test_verify_branch_retention.py",
+      "sha256": "8bb2a0a1ee998a8eb0f35244d6c0c12b0b2d22f0db230efcf82f3259b01ca8b2"
+    },
+    {
+      "path": "scripts/verify_branch_retention.py",
+      "sha256": "d024ce51bde301f6dd52a8c7c2c343ded62c14ca55b8393959b99e572ed3c575"
+    },
+    {
+      "path": "tools/hcsn/feasible_target_control_20261227/RESULT.md",
+      "sha256": "18648d7ae9e133fa287629ce229e473835ffe79fa108ff2346f3f9bb4dbd93fc"
+    }
+  ],
+  "scope": {
+    "protected_refs_modified": false,
+    "remote_refs_modified": false,
+    "main_modified": false,
+    "private_worktree_only": true,
+    "functional_completion_claim": false
+  },
+  "decisions": [
+    "Resolve overlap against both complete versions and actual existing module/caller seams. The 80c6 comparison is an additional blob-identity observation, not a substituted merge base.",
+    "Preserve current Agentd typed PublishedRunStart, physical/Cell/observation ownership, frozen deadline, finish/drop custody and all existing test modules. Duplicate old prepare_with_run_fence body remains represented by the current intelligence_product_prepare forwarding path and its callers.",
+    "Preserve current owner/trust/CAS/ledger/neuron/control/operations/target-host interfaces and every original registered regression; older donor versions in these conflicts are unchanged from an observed natural common ancestor.",
+    "Retain current complete Cargo.lock and MODULE.bazel.lock paired with byte-identical current Cargo.toml files. No source dependency/API declaration from the donor remains unapplied. Do not compose unrelated partial Windows/zbus/zruntime lock graphs.",
+    "Retain explicit V8 no-default-features smoke selection, sandbox/archive correspondence, private-repository native conversion, inner test deadlines, and original workflow caps. Add only host-derived rbe execution-platform eligibility and jobs=2 to the existing native alias; no remote executor is enabled.",
+    "Use the donor extracted supervisor history-test file, proven identical to the existing complete inline bodies after dedent, while preserving the original historical_record_tests module and four full test identities.",
+    "Register both Windows directory scenarios: current private subdirectory creation and incoming root-directory write. Keep all original assertions and regular-file rejection checks.",
+    "Preserve existing RMCP 75/90/50 ms paused-clock regression and add the complete donor blocked-operation regression separately. Keep login teardown at its original 2 seconds while retaining the stronger cancellation-must-error assertion.",
+    "Account tests create private Unix homes without changing global umask. A real file lock, retained until after app-server teardown, replaces process-local serial markers only for the same six fixed-port fixtures. All test names/assertions remain.",
+    "Retain all 144 original spelling diagnostics and 14 encoding-warning entries unchanged. Independently inspect the ten exact supplemental source identities and contexts; the ledger binds 28 more diagnostic occurrences plus one existing binary warning. No file/word wildcard added. Prior owner approval is accurately distinguished from task-authorized supplemental review.",
+    "The new branch-retention tool is read-only and explicitly never authorizes deletion. Its real temporary-Git tests reject HIA/default dependency candidates, protected ancestry, stale refs, different trees, unretained deletion/mode changes, duplicate JSON keys and multiple merge bases."
+  ],
+  "validation": {
+    "python_buildbuddy": {
+      "passed": 36,
+      "exit": 0,
+      "command": "python3 -B -m unittest discover -s .github/scripts -p test_run_bazel_with_buildbuddy.py -v"
+    },
+    "python_evidence_and_retention": [
+      {
+        "pattern": "test_codespell_evidence.py",
+        "exit": 0,
+        "elapsed_seconds": 0.281,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "91a74035f8834b4dda55e26afb79bdb338a319719cf79802dd7e5e77122690c4",
+        "tail": "test_changed_scope_fails_even_with_matching_digest (test_codespell_evidence.EvidenceCheckTests.test_changed_scope_fails_even_with_matching_digest) ... ok\ntest_exact_existing_encoding_fallback_and_count (test_codespell_evidence.EvidenceCheckTests.test_exact_existing_encoding_fallback_and_count) ... ok\ntest_exact_scanner_diagnostic (test_codespell_evidence.EvidenceCheckTests.test_exact_scanner_diagnostic) ... ok\ntest_extra_same_diagnostic_fails (test_codespell_evidence.EvidenceCheckTests.test_extra_same_diagnostic_fails) ... ok\ntest_file_identity_is_bound_to_index_and_bytes (test_codespell_evidence.EvidenceCheckTests.test_file_identity_is_bound_to_index_and_bytes) ... ok\ntest_invalid_paths_fail (test_codespell_evidence.EvidenceCheckTests.test_invalid_paths_fail) ... ok\ntest_malformed_incomplete_or_abnormal_scanner_fails (test_codespell_evidence.EvidenceCheckTests.test_malformed_incomplete_or_abnormal_scanner_fails) ... ok\ntest_missing_reviewed_diagnostic_fails (test_codespell_evidence.EvidenceCheckTests.test_missing_reviewed_diagnostic_fails) ... ok\ntest_modified_ledger_fails (test_codespell_evidence.EvidenceCheckTests.test_modified_ledger_fails) ... ok\ntest_other_path_line_word_or_suggestion_fails (test_codespell_evidence.EvidenceCheckTests.test_other_path_line_word_or_suggestion_fails) ... ok\ntest_reviewed_ledger_exact_digest_and_size (test_codespell_evidence.EvidenceCheckTests.test_reviewed_ledger_exact_digest_and_size) ... ok\ntest_scanner_suggestion_with_apostrophe_is_not_truncated (test_codespell_evidence.EvidenceCheckTests.test_scanner_suggestion_with_apostrophe_is_not_truncated) ... ok\ntest_wrong_review_state_fails_even_with_matching_digest (test_codespell_evidence.EvidenceCheckTests.test_wrong_review_state_fails_even_with_matching_digest) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.109s\n\nOK\n"
+      },
+      {
+        "pattern": "test_verify_branch_retention.py",
+        "exit": 0,
+        "elapsed_seconds": 2.122,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "ba1c1e8845564a04c587ba54e6a408f333eafd15ecff6a66ef076687f2d42384",
+        "tail": "test_additional_protection_and_protected_alias_ancestry_are_rejected (test_verify_branch_retention.RetentionGitTests.test_additional_protection_and_protected_alias_ancestry_are_rejected) ... ok\ntest_canonical_main_remains_protected_when_auditing_an_integration_ref (test_verify_branch_retention.RetentionGitTests.test_canonical_main_remains_protected_when_auditing_an_integration_ref) ... ok\ntest_changed_head_is_rejected_even_when_the_tree_is_identical (test_verify_branch_retention.RetentionGitTests.test_changed_head_is_rejected_even_when_the_tree_is_identical) ... ok\ntest_cli_rejects_stale_main_and_duplicate_manifest_keys (test_verify_branch_retention.RetentionGitTests.test_cli_rejects_stale_main_and_duplicate_manifest_keys) ... ok\ntest_crisscross_graph_with_two_merge_bases_is_rejected (test_verify_branch_retention.RetentionGitTests.test_crisscross_graph_with_two_merge_bases_is_rejected) ... ok\ntest_deleted_file_replaced_by_a_directory_in_main_is_not_absent (test_verify_branch_retention.RetentionGitTests.test_deleted_file_replaced_by_a_directory_in_main_is_not_absent) ... ok\ntest_different_tree_is_rejected_despite_a_valid_main_ancestor (test_verify_branch_retention.RetentionGitTests.test_different_tree_is_rejected_despite_a_valid_main_ancestor) ... ok\ntest_endpoint_checks_add_modify_delete_and_keeps_unrelated_main_work (test_verify_branch_retention.RetentionGitTests.test_endpoint_checks_add_modify_delete_and_keeps_unrelated_main_work) ... ok\ntest_equal_tree_outside_main_history_is_not_a_witness (test_verify_branch_retention.RetentionGitTests.test_equal_tree_outside_main_history_is_not_a_witness) ... ok\ntest_executable_mode_mismatch_is_rejected_with_identical_blob_bytes (test_verify_branch_retention.RetentionGitTests.test_executable_mode_mismatch_is_rejected_with_identical_blob_bytes) ... ok\ntest_hia_and_all_default_dependencies_cannot_be_unprotected_by_empty_input (test_verify_branch_retention.RetentionGitTests.test_hia_and_all_default_dependencies_cannot_be_unprotected_by_empty_input) ... ok\ntest_historical_tree_requires_main_witness_and_preserves_repository (test_verify_branch_retention.RetentionGitTests.test_historical_tree_requires_main_witness_and_preserves_repository) ... ok\ntest_uncovered_unique_file_and_unmatched_deletion_are_rejected (test_verify_branch_retention.RetentionGitTests.test_uncovered_unique_file_and_unmatched_deletion_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 1.948s\n\nOK\n"
+      }
+    ],
+    "rustfmt": {
+      "rustfmt_version": "rustfmt 1.9.0-stable (59807616e1 2026-04-14)",
+      "config_sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c",
+      "files": [
+        {
+          "path": "codex-rs/app-server/tests/suite/v2/account.rs",
+          "exit": 0,
+          "before_sha256": "ae9947c59ab735c5ee1c3001192c30f43ba5fd29cc670bd51ca1bab9c62c9e02",
+          "stdout_sha256": "ae9947c59ab735c5ee1c3001192c30f43ba5fd29cc670bd51ca1bab9c62c9e02",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "changed": false
+        },
+        {
+          "path": "codex-rs/core/tests/suite/compact.rs",
+          "exit": 0,
+          "before_sha256": "4c9de8ea925b7717a055e08f6a640743a7e8d7bea08ddbf4a9b4b9f89fb3a90d",
+          "stdout_sha256": "4c9de8ea925b7717a055e08f6a640743a7e8d7bea08ddbf4a9b4b9f89fb3a90d",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "changed": false
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/src/durable.rs",
+          "exit": 0,
+          "before_sha256": "986e38bbfc4b71d8e7fc9dfbc03e6d7397f69bb233649fc8eeb0e3a180619f67",
+          "stdout_sha256": "986e38bbfc4b71d8e7fc9dfbc03e6d7397f69bb233649fc8eeb0e3a180619f67",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "changed": false
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/src/durable_windows_directory_sync_tests.rs",
+          "exit": 0,
+          "before_sha256": "e8dd77ee5dc2111708038791abaa68318d338b1db1073833fcd759e4f4d96190",
+          "stdout_sha256": "e8dd77ee5dc2111708038791abaa68318d338b1db1073833fcd759e4f4d96190",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "changed": false
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/restart_journal.rs",
+          "exit": 0,
+          "before_sha256": "5dbdc35b4f50b0a781fa3461741576bfd86c110ebb66944c1c696abceb5af43e",
+          "stdout_sha256": "5dbdc35b4f50b0a781fa3461741576bfd86c110ebb66944c1c696abceb5af43e",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "changed": false
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/restart_journal_canonical_history_tests.rs",
+          "exit": 0,
+          "before_sha256": "2b71284b79847f4fe2b2aedd8e8dfa44fcfdbced582e87472b2aba21814ce7af",
+          "stdout_sha256": "2b71284b79847f4fe2b2aedd8e8dfa44fcfdbced582e87472b2aba21814ce7af",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "changed": false
+        },
+        {
+          "path": "codex-rs/login/tests/suite/login_server_e2e.rs",
+          "exit": 0,
+          "before_sha256": "bcfda167518dfcba9f7a0282177458b09e404deae904494fa272565f0004b8fe",
+          "stdout_sha256": "bcfda167518dfcba9f7a0282177458b09e404deae904494fa272565f0004b8fe",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "changed": false
+        },
+        {
+          "path": "codex-rs/rmcp-client/src/rmcp_client.rs",
+          "exit": 0,
+          "before_sha256": "8c19e3eb69fd38bd9bf96baddbc97782170c65c0c450047489376336cfdd743a",
+          "stdout_sha256": "8c19e3eb69fd38bd9bf96baddbc97782170c65c0c450047489376336cfdd743a",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "changed": false
+        },
+        {
+          "path": "codex-rs/utils/image/benches/prompt_images.rs",
+          "exit": 0,
+          "before_sha256": "7b5e7615a043b77e1ac1a09fe2ba10938cf764031ae5856fe307ae5fcf938426",
+          "stdout_sha256": "7b5e7615a043b77e1ac1a09fe2ba10938cf764031ae5856fe307ae5fcf938426",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "changed": false
+        }
+      ],
+      "diff_check_exit": 0,
+      "diff_check_output": "",
+      "common_bases": [
+        "b8983a075e9ea00c73e5480afe95d6211057758e",
+        "80c6fd8e5464e23587d62ad3c16ba2122ab88f7f",
+        "cc1e325268522b0b2fc51bccdbc38ebdcc7cca7e",
+        "e6be547abf9e97292df76b398bdd130e18865990",
+        "592dd6b994113041a8f65834535c4177399ea64f",
+        "faca5f9265bacc8874aa74ee2eecfdad1cc8ae4a",
+        "477940276df023c0a67ca364f919524a609dbdb3",
+        "a53d6606382f736cc1069078a7b5589b015094c3",
+        "02d521f7b4e8d731b93722802437d0ac7fba1d23",
+        "68c11018f476c990b97a0919f580ffff5ae9068e",
+        "239ce67f7a433cadf6548c17c17c7abbc7785df7",
+        "cb867c44ef533ecaeb8461f9040c206d5002bfea",
+        "5baa1a490fbd75b3d99edf0b83271aecf29f65df",
+        "1caa6ce0701082a3d1ce82d7faa858663246e1ec",
+        "d51bcf0d84ba93525503b655722ec428e80f956d",
+        "c2cde152a352a239ee0992c7104f117c8e861266",
+        "f569ffef127aaf1cb9561b6cfd530fe7a5904a5d",
+        "87d708982f962316ab5e3ab74cbffe6274c539e9",
+        "3ca24f99f4d1bb20e7a670e84c9bbd2015579b72",
+        "e2320fa99ea6ad89f6774053eff5cb67fa500af0",
+        "56bcc344d46e9aafe9c7a5f00b688e7b0d90a053",
+        "00a64bb2b8e2d234508faa8f9fbf8539be024147",
+        "f984d155fc53601e3b50ddcad6c371fb901e3e67",
+        "59c47fd115e507a7c31eddbaa27d0cdf281a9795",
+        "95b1cc447b7e5dab35f5b86617508cb84982bd69",
+        "011403b6d2b68db8acccc13c1ee4bd18b4a150de",
+        "5a179d532c321aa63565dcadc4585f77b3baa1c1",
+        "8e32952706e8ad031c686a750f67c3f69ee88f19",
+        "e0aa267c14f0490cbc08b8cb2d23cf588b85287a",
+        "4c1aedc72a4d32c9774a0ca3d07bb6c2351ed4e7",
+        "9681dd33a6f2452662b8b74f6f0d94050797d74e",
+        "c76514a6d28d3f6b4e552269e8342347f8ad6b52",
+        "25a96955c48692bc44e7fae4123ffe37b337ce8b",
+        "07cff6c85f6f057ba9a1188fa1c008a0b874b539",
+        "c00acafde297ca81a4b33df9db4746a02dc25de8",
+        "b767698524ee5fbb02ae0d25ba8c9087d9ec53f9",
+        "0703970c71aaf434771fc7318ed11e27ff4e1a49",
+        "97d47722caf9ed33c72436994ecdbf6edc8554ef",
+        "dadc0f04ddc816916d60e87af2cb42845e6c3347",
+        "b4a2850bc1f81d68ed66a80f99be71411ecf344f",
+        "d8c68a0bbabd8b8d58460fd03c1bb16e3595aafe"
+      ]
+    },
+    "remaining": [
+      "Actual merged Rust compilation and scoped tests via repository just test remain with parent native validation.",
+      "Repository nightly formatting gate remains required; available stable rustfmt parsed all nine changed Rust files without changing bytes, but warned that imports_granularity requires nightly.",
+      "A complete current-tree Codespell scan was not performed in the sparse worktree; source-byte checks and all gate regression tests passed.",
+      "Windows directory-flush regression execution requires a Windows runner. No directory-durability guarantee is inferred from test registration."
+    ]
+  },
+  "external_evidence_directory": "/home/alex/hepta-rust-consolidation-9d500bb94167/merge-review-ci-08ce",
+  "external_evidence": [
+    {
+      "file": "normal-merge-04-result.json",
+      "bytes": 6812,
+      "sha256": "7a6ca7a4ffe7fb4857b4f7820afdfd631dbd07142e16d1a617db6db3ffb942ef"
+    },
+    {
+      "file": "normal-merge-04.stdout",
+      "bytes": 6367,
+      "sha256": "290b20db37e2bb0129567357cb8df51c6a1d485d62d9ca01b133a1399dea897a"
+    },
+    {
+      "file": "normal-merge-04.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "normal-conflict-chunks.json",
+      "bytes": 197428,
+      "sha256": "3b0e049e3cea0374a5c31325d36e59e5e7aa68026afbf735d366da4dec6d629c"
+    },
+    {
+      "file": "resolution-group-ci.json",
+      "bytes": 2487,
+      "sha256": "5e1690f160c4fb3897093ec57bee54e80a1468750cf84effeb662cfc3fe8a0e1"
+    },
+    {
+      "file": "resolution-group-ci-integrity.json",
+      "bytes": 1956,
+      "sha256": "b71c145764440dceb80732ca18c361fbebc81789e55d766fef357490f3bc9bd2"
+    },
+    {
+      "file": "resolution-group-agentd.json",
+      "bytes": 1914,
+      "sha256": "3ff17c484628f46d44943a3bd98b0a69f92d4efaef6ddad7a78067090a4fc36f"
+    },
+    {
+      "file": "resolution-group-owner.json",
+      "bytes": 3047,
+      "sha256": "3fc9d0aa7ecc7876d2b0379736a76d846b2248f6ee3fde1f4159497732e45a4f"
+    },
+    {
+      "file": "resolution-group-target-host.json",
+      "bytes": 1950,
+      "sha256": "d86ef4c36ebfa51dcad6ebe64c1ed835b2e2363054fb070af0e152274da4f5ec"
+    },
+    {
+      "file": "resolution-group-test-registration.json",
+      "bytes": 1039,
+      "sha256": "8f5fe9aeec92e5de2df5d3507727b4cb5be8344c3ce07b8524310fc10f2a8968"
+    },
+    {
+      "file": "resolution-group-auto-merge-integrity.json",
+      "bytes": 1442,
+      "sha256": "65025684a362c886f3639d9002854273bd8dffb62a0d5dd9d4e10606ee2327a7"
+    },
+    {
+      "file": "dependency-merge-review.json",
+      "bytes": 49764,
+      "sha256": "df2c7820ae31cf928c4de3b30e852ff88a8f630ce109be16399440db295b8424"
+    },
+    {
+      "file": "retained-platform-and-owner-proof.json",
+      "bytes": 2466,
+      "sha256": "02da62f253bf00a09df3e8512b9ea689ee111509c918373d125937a31f167133"
+    },
+    {
+      "file": "native-v8-exec-platform-review.json",
+      "bytes": 1851,
+      "sha256": "6177fc613293c1b0cb5b8a3f513d364dfce75bffce05e18f937cfb5fbb2774e0"
+    },
+    {
+      "file": "native-net-python-tests.json",
+      "bytes": 5008,
+      "sha256": "1840f7700cffbc869a3baab9249e8949c17efb6848a77845cc8d0ae95f2e5f7c"
+    },
+    {
+      "file": "native-merged-rustfmt.json",
+      "bytes": 6099,
+      "sha256": "542cbb05e3adc56fd568fca94c3bde69752a34e3be69881fb6f13e1cab554015"
+    }
+  ],
+  "codespell_supplement_source_review": {
+    "ledger_sha256": "96a9e42ed0ef2e29bb437a3935d914b804b02040f81f737051b9ba1a0fb31536",
+    "rows": [
+      {
+        "path": "research/hcsn_audit_20261227/runtime/cloud_v1/qualification_source.py",
+        "blob": "3fa7ca3139aa440d4bf10bb9b20ba9e25b35147a",
+        "head_blob": "3fa7ca3139aa440d4bf10bb9b20ba9e25b35147a",
+        "matches": true,
+        "read_exit": 0,
+        "contexts": [
+          {
+            "line": 19,
+            "source": {
+              "bytes": 82606,
+              "kind": "unchanged base64 payload line",
+              "sha256": "8ec1fae54f560f4622aba90608989ede9b08cedce02bbaf6f479c2e2e17bcb5b"
+            },
+            "source_sha256": "8ec1fae54f560f4622aba90608989ede9b08cedce02bbaf6f479c2e2e17bcb5b"
+          }
+        ]
+      },
+      {
+        "path": "research/hcsn_audit_20261227/runtime/cloud_v3/qualification_source.py",
+        "blob": "6bc7cd0456fcdd23096d660c46b5299acbeb9723",
+        "head_blob": "6bc7cd0456fcdd23096d660c46b5299acbeb9723",
+        "matches": true,
+        "read_exit": 0,
+        "contexts": [
+          {
+            "line": 17,
+            "source": {
+              "bytes": 61193,
+              "kind": "unchanged base64 payload line",
+              "sha256": "b79ab49a0e3977fda4e48a893aae1b207c293ccdf8d34b2a50d690436ac83145"
+            },
+            "source_sha256": "b79ab49a0e3977fda4e48a893aae1b207c293ccdf8d34b2a50d690436ac83145"
+          },
+          {
+            "line": 17,
+            "source": {
+              "bytes": 61193,
+              "kind": "unchanged base64 payload line",
+              "sha256": "b79ab49a0e3977fda4e48a893aae1b207c293ccdf8d34b2a50d690436ac83145"
+            },
+            "source_sha256": "b79ab49a0e3977fda4e48a893aae1b207c293ccdf8d34b2a50d690436ac83145"
+          }
+        ]
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py",
+        "blob": "aea33509dc5512c0e845d387e01577c22f027676",
+        "head_blob": "aea33509dc5512c0e845d387e01577c22f027676",
+        "matches": true,
+        "read_exit": 0,
+        "contexts": [
+          {
+            "line": 110,
+            "source": "108:     @final\n109:     def __init__(self, *, filepath=None, prefix=None, parent=None):\n110:         \"\"\"This is not meant to be overriden by subclasses.\"\"\"\n111:         self.parent = parent\n112:         self.prefix = prefix",
+            "source_sha256": "60a22b971c0ffaa1814e0c6a19d5bb1f5f4cd35cb2e1acc33fbc0d63eb636a0c"
+          },
+          {
+            "line": 136,
+            "source": "134:         \"\"\"Exposes the current thread limit as a dynamic property\n135: \n136:         This is not meant to be used or overriden by subclasses.\n137:         \"\"\"\n138:         return self.get_num_threads()",
+            "source_sha256": "090fb54cedf659bd34bd771da958c4a8b61886297aa9831097582255e64a526f"
+          },
+          {
+            "line": 157,
+            "source": "155: \n156:     def _get_symbol(self, name):\n157:         \"\"\"Return the symbol of the shared library accounding for the affixes\"\"\"\n158:         return getattr(\n159:             self.dynlib, f\"{self._symbol_prefix}{name}{self._symbol_suffix}\", None",
+            "source_sha256": "20de2bfa946bd9be97d977ef84d09b6a11665ac77153254e992eab5eafb223d8"
+          },
+          {
+            "line": 1176,
+            "source": "1174:                 else:\n1175:                     # We ignore libblas on other platforms than windows because there\n1176:                     # might be a libblas dso comming with openblas for instance that\n1177:                     # can't be used to instantiate a pertinent LibController (many\n1178:                     # symbols are missing) and would create confusion by making a",
+            "source_sha256": "c8aad9a27813440ec0bd40ad2b8f4b80481b274a2d4c86e2ff16aa1c4da0bf81"
+          }
+        ]
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_equivalence_v1/reference/threadpoolctl.py",
+        "blob": "aea33509dc5512c0e845d387e01577c22f027676",
+        "head_blob": "aea33509dc5512c0e845d387e01577c22f027676",
+        "matches": true,
+        "read_exit": 0,
+        "contexts": [
+          {
+            "line": 110,
+            "source": "108:     @final\n109:     def __init__(self, *, filepath=None, prefix=None, parent=None):\n110:         \"\"\"This is not meant to be overriden by subclasses.\"\"\"\n111:         self.parent = parent\n112:         self.prefix = prefix",
+            "source_sha256": "60a22b971c0ffaa1814e0c6a19d5bb1f5f4cd35cb2e1acc33fbc0d63eb636a0c"
+          },
+          {
+            "line": 136,
+            "source": "134:         \"\"\"Exposes the current thread limit as a dynamic property\n135: \n136:         This is not meant to be used or overriden by subclasses.\n137:         \"\"\"\n138:         return self.get_num_threads()",
+            "source_sha256": "090fb54cedf659bd34bd771da958c4a8b61886297aa9831097582255e64a526f"
+          },
+          {
+            "line": 157,
+            "source": "155: \n156:     def _get_symbol(self, name):\n157:         \"\"\"Return the symbol of the shared library accounding for the affixes\"\"\"\n158:         return getattr(\n159:             self.dynlib, f\"{self._symbol_prefix}{name}{self._symbol_suffix}\", None",
+            "source_sha256": "20de2bfa946bd9be97d977ef84d09b6a11665ac77153254e992eab5eafb223d8"
+          },
+          {
+            "line": 1176,
+            "source": "1174:                 else:\n1175:                     # We ignore libblas on other platforms than windows because there\n1176:                     # might be a libblas dso comming with openblas for instance that\n1177:                     # can't be used to instantiate a pertinent LibController (many\n1178:                     # symbols are missing) and would create confusion by making a",
+            "source_sha256": "c8aad9a27813440ec0bd40ad2b8f4b80481b274a2d4c86e2ff16aa1c4da0bf81"
+          }
+        ]
+      },
+      {
+        "path": "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_local_event_v2/reference/threadpoolctl.py",
+        "blob": "aea33509dc5512c0e845d387e01577c22f027676",
+        "head_blob": "aea33509dc5512c0e845d387e01577c22f027676",
+        "matches": true,
+        "read_exit": 0,
+        "contexts": [
+          {
+            "line": 110,
+            "source": "108:     @final\n109:     def __init__(self, *, filepath=None, prefix=None, parent=None):\n110:         \"\"\"This is not meant to be overriden by subclasses.\"\"\"\n111:         self.parent = parent\n112:         self.prefix = prefix",
+            "source_sha256": "60a22b971c0ffaa1814e0c6a19d5bb1f5f4cd35cb2e1acc33fbc0d63eb636a0c"
+          },
+          {
+            "line": 136,
+            "source": "134:         \"\"\"Exposes the current thread limit as a dynamic property\n135: \n136:         This is not meant to be used or overriden by subclasses.\n137:         \"\"\"\n138:         return self.get_num_threads()",
+            "source_sha256": "090fb54cedf659bd34bd771da958c4a8b61886297aa9831097582255e64a526f"
+          },
+          {
+            "line": 157,
+            "source": "155: \n156:     def _get_symbol(self, name):\n157:         \"\"\"Return the symbol of the shared library accounding for the affixes\"\"\"\n158:         return getattr(\n159:             self.dynlib, f\"{self._symbol_prefix}{name}{self._symbol_suffix}\", None",
+            "source_sha256": "20de2bfa946bd9be97d977ef84d09b6a11665ac77153254e992eab5eafb223d8"
+          },
+          {
+            "line": 1176,
+            "source": "1174:                 else:\n1175:                     # We ignore libblas on other platforms than windows because there\n1176:                     # might be a libblas dso comming with openblas for instance that\n1177:                     # can't be used to instantiate a pertinent LibController (many\n1178:                     # symbols are missing) and would create confusion by making a",
+            "source_sha256": "c8aad9a27813440ec0bd40ad2b8f4b80481b274a2d4c86e2ff16aa1c4da0bf81"
+          }
+        ]
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/root_theory/paired_ndu_bounds.py",
+        "blob": "174b64e04acbc2059432a5aa4a318651b808e41f",
+        "head_blob": "174b64e04acbc2059432a5aa4a318651b808e41f",
+        "matches": true,
+        "read_exit": 0,
+        "contexts": [
+          {
+            "line": 131,
+            "source": "129:     for i, eta in enumerate(grid):\n130:         line = []\n131:         alo, ahi = score_range(eta)\n132:         for j, xi in enumerate(grid):\n133:             blo, bhi = score_range(xi)",
+            "source_sha256": "6645d1127c1b293112af3324b259ce00b41ef3eb84a9dea3c6f713e50fe567ea"
+          },
+          {
+            "line": 135,
+            "source": "133:             blo, bhi = score_range(xi)\n134:             values = [a[i] - b[j] for a, b in zip(left_scores, right_scores)]\n135:             known_lo, known_hi = alo - bhi, ahi - blo\n136:             assert all(known_lo <= x <= known_hi for x in values)\n137:             mean, variance = sample_moments(values)",
+            "source_sha256": "9b8c01880a3b27a09c08f3a7e6755d1e0599f27922b19fe3c1d1bb536bc5b4b7"
+          }
+        ]
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/root_theory/qualify_eta_upper_envelope.py",
+        "blob": "414301dd5c62c640f6fdbef581f23f614a4e52e3",
+        "head_blob": "414301dd5c62c640f6fdbef581f23f614a4e52e3",
+        "matches": true,
+        "read_exit": 0,
+        "contexts": [
+          {
+            "line": 7,
+            "source": "5: from pathlib import Path\n6: import eta_upper_envelope as env\n7: import paired_ndu_bounds as nd\n8: \n9: ",
+            "source_sha256": "435c9ba58e4e63c725a45369c22d3a594e902edd0d073975ce6069bba3eb08e4"
+          },
+          {
+            "line": 20,
+            "source": "18:             policies.append({'payoff':{-x:F(k,4) for x,k in zip(atoms,counts) if k},'calls':F(1)})\n19:     @lru_cache(None)\n20:     def val(index,eta):return nd.score(policies[index],eta)\n21:     objectives=[nd.objective(p) for p in policies]\n22:     grids=[(F(-1),F(3)),(F(-1),F(0),F(3)),tuple(F(i,4) for i in range(-4,13))]",
+            "source_sha256": "12c88341892dc8bd56d52c56fc3e6417f8c9031093fe20dbe393f74b1228c04b"
+          },
+          {
+            "line": 21,
+            "source": "19:     @lru_cache(None)\n20:     def val(index,eta):return nd.score(policies[index],eta)\n21:     objectives=[nd.objective(p) for p in policies]\n22:     grids=[(F(-1),F(3)),(F(-1),F(0),F(3)),tuple(F(i,4) for i in range(-4,13))]\n23:     cases=checks=0",
+            "source_sha256": "0f31cd32985ead7572fbc49b73270d49e4793e9ea7db2d6625b71712e7b98054"
+          },
+          {
+            "line": 43,
+            "source": "41:     constant={'payoff':{F(0):F(1)},'calls':F(1)}\n42:     risky={'payoff':{F(1):F(9,10),F(-3):F(1,10)},'calls':F(1)}\n43:     curve=[max(nd.score(p,eta) for p in (constant,risky)) for eta in (F(0),F(3,2),F(3))]\n44:     assert curve[1]<(curve[0]+curve[2])/2\n45:     root=Path(__file__).resolve().parent",
+            "source_sha256": "ff6e187eb4db98ef3e166042e7716a245f292f97f3b3dbc4e0aac19e3387f86b"
+          }
+        ]
+      },
+      {
+        "path": "research/wsp_continuation_20261226_e044/safe_action_margin_v6/execution_dependency/threadpoolctl.py",
+        "blob": "aea33509dc5512c0e845d387e01577c22f027676",
+        "head_blob": "aea33509dc5512c0e845d387e01577c22f027676",
+        "matches": true,
+        "read_exit": 0,
+        "contexts": [
+          {
+            "line": 110,
+            "source": "108:     @final\n109:     def __init__(self, *, filepath=None, prefix=None, parent=None):\n110:         \"\"\"This is not meant to be overriden by subclasses.\"\"\"\n111:         self.parent = parent\n112:         self.prefix = prefix",
+            "source_sha256": "60a22b971c0ffaa1814e0c6a19d5bb1f5f4cd35cb2e1acc33fbc0d63eb636a0c"
+          },
+          {
+            "line": 136,
+            "source": "134:         \"\"\"Exposes the current thread limit as a dynamic property\n135: \n136:         This is not meant to be used or overriden by subclasses.\n137:         \"\"\"\n138:         return self.get_num_threads()",
+            "source_sha256": "090fb54cedf659bd34bd771da958c4a8b61886297aa9831097582255e64a526f"
+          },
+          {
+            "line": 157,
+            "source": "155: \n156:     def _get_symbol(self, name):\n157:         \"\"\"Return the symbol of the shared library accounding for the affixes\"\"\"\n158:         return getattr(\n159:             self.dynlib, f\"{self._symbol_prefix}{name}{self._symbol_suffix}\", None",
+            "source_sha256": "20de2bfa946bd9be97d977ef84d09b6a11665ac77153254e992eab5eafb223d8"
+          },
+          {
+            "line": 1176,
+            "source": "1174:                 else:\n1175:                     # We ignore libblas on other platforms than windows because there\n1176:                     # might be a libblas dso comming with openblas for instance that\n1177:                     # can't be used to instantiate a pertinent LibController (many\n1178:                     # symbols are missing) and would create confusion by making a",
+            "source_sha256": "c8aad9a27813440ec0bd40ad2b8f4b80481b274a2d4c86e2ff16aa1c4da0bf81"
+          }
+        ]
+      },
+      {
+        "path": "research/hcsn_foundation_20261227/WEIGHT_PROGRAMMING_RESEARCH.md",
+        "blob": "78e92c0fa40e24e12d9af9365ebe69d60e8417af",
+        "head_blob": "78e92c0fa40e24e12d9af9365ebe69d60e8417af",
+        "matches": true,
+        "read_exit": 0,
+        "contexts": [
+          {
+            "line": 124,
+            "source": "122: \n123: \\[\n124: \\dot z=Az+Bu,\\qquad A=-D-LL^\\top+S,\n125: \\quad D\\succeq d_{\\min}I,\\quad S^\\top=-S.\n126: \\]",
+            "source_sha256": "5447cfad87bd223eafc2d84fa2ec279aa7b147a642111417e40c22b5e515e7de"
+          }
+        ]
+      },
+      {
+        "path": "tools/hcsn/foundation_20261227/hia_phase/build_source.py",
+        "blob": "a2bf76b5fee999769ead328e4a5cba1706064ce6",
+        "head_blob": "a2bf76b5fee999769ead328e4a5cba1706064ce6",
+        "matches": true,
+        "read_exit": 0,
+        "contexts": [
+          {
+            "line": 167,
+            "source": "165:                           (\"new_x\", \"i64\"), (\"call\", \"i64\"), (\"risk\", \"i64\"),\n166:                           (\"residual\", \"i64\"), (\"count\", \"i64\")])\n167:     q, heps, den = [done.const(value) for value in (Q, profile[\"heps_q24\"], profile[\"den_q24\"])]\n168:     vn = done.qdiv(done.add(\"old_v\", done.qmul(heps, \"new_x\", q)), den, q)\n169:     for value in (\"new_x\", vn):",
+            "source_sha256": "8671ea29502e9cc85384bd05e9a61d2a8c3d67038196e171e280fed45d16b581"
+          },
+          {
+            "line": 168,
+            "source": "166:                           (\"residual\", \"i64\"), (\"count\", \"i64\")])\n167:     q, heps, den = [done.const(value) for value in (Q, profile[\"heps_q24\"], profile[\"den_q24\"])]\n168:     vn = done.qdiv(done.add(\"old_v\", done.qmul(heps, \"new_x\", q)), den, q)\n169:     for value in (\"new_x\", vn):\n170:         done.interval(value, done.const(-32 * Q), done.const(32 * Q))",
+            "source_sha256": "d6e723ce23f136e1568247269820f3ca42e753bef97cd0a45b05443112af5c1a"
+          }
+        ]
+      }
+    ]
+  },
+  "reviewed_test_filters": [
+    "codex-hepta-supervisor: restart_journal::historical_record_tests",
+    "codex-hepta-shadow-qualification on Windows: windows_directory_sync_tests and windows_root_directory_sync_tests",
+    "codex-rmcp-client: active_time_timeout",
+    "codex-login: falls_back_to_registered_fallback_port_when_default_port_is_in_use",
+    "codex-app-server: suite::v2::account",
+    "codex-core: remote_v2_compaction_keeps_creation_time_instructions_after_same_path"
+  ]
+}
