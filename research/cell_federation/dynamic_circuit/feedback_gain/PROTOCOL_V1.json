@@ -1,0 +1,423 @@
+{
+  "schema": "hepta.actual-feedback-gain.protocol.v1",
+  "status": "prospective",
+  "helper_source_commit": "2cbd4cadb1e2bf5b3d500721f680adfc383a60c5",
+  "scientific_source_commits": [
+    "93843b03c4ccc99546467c1571eb598618d98ba5",
+    "6f28ac3dc9a0719ba748647990e1f1bf1562f642",
+    "292a92b3a46a70d692c173b650bf0ffe86a9c487"
+  ],
+  "gate_deadline_seconds": 1200,
+  "outer_deadline_seconds": 1800,
+  "stock_retry_limit": 1,
+  "stock_fail_fast": false,
+  "qualification_requires_first_attempt": true,
+  "outer_retry": false,
+  "filter": "test(memory_model::feedback_gain::tests::)",
+  "threads": 1,
+  "profile": "local",
+  "target": "fresh three-crate release leaf",
+  "methods": [
+    "decode",
+    "derive",
+    "profile",
+    "check"
+  ],
+  "controls": [
+    {
+      "control": "E01",
+      "test": "memory_model::feedback_gain::tests::e01_actual_four_head_tensor_family",
+      "decode": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "derive": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 16,
+        "returned": 16,
+        "accepted": 16,
+        "refused": 0
+      }
+    },
+    {
+      "control": "E02",
+      "test": "memory_model::feedback_gain::tests::e02_state_dependent_route_terms_are_present",
+      "decode": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "derive": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 16,
+        "returned": 16,
+        "accepted": 16,
+        "refused": 0
+      }
+    },
+    {
+      "control": "E03",
+      "test": "memory_model::feedback_gain::tests::e03_actual_head_gain_excess_is_refused",
+      "decode": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "derive": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 0,
+        "refused": 1
+      },
+      "profile": {
+        "entered": 0,
+        "returned": 0,
+        "accepted": 0,
+        "refused": 0
+      },
+      "check": {
+        "entered": 0,
+        "returned": 0,
+        "accepted": 0,
+        "refused": 0
+      }
+    },
+    {
+      "control": "E04",
+      "test": "memory_model::feedback_gain::tests::e04_noise_guard_is_independent_of_gain",
+      "decode": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "derive": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 0,
+        "refused": 1
+      },
+      "profile": {
+        "entered": 0,
+        "returned": 0,
+        "accepted": 0,
+        "refused": 0
+      },
+      "check": {
+        "entered": 0,
+        "returned": 0,
+        "accepted": 0,
+        "refused": 0
+      }
+    },
+    {
+      "control": "E05",
+      "test": "memory_model::feedback_gain::tests::e05_actual_domain_and_profile_preconditions",
+      "decode": {
+        "entered": 3,
+        "returned": 3,
+        "accepted": 3,
+        "refused": 0
+      },
+      "derive": {
+        "entered": 5,
+        "returned": 5,
+        "accepted": 0,
+        "refused": 5
+      },
+      "profile": {
+        "entered": 0,
+        "returned": 0,
+        "accepted": 0,
+        "refused": 0
+      },
+      "check": {
+        "entered": 0,
+        "returned": 0,
+        "accepted": 0,
+        "refused": 0
+      }
+    },
+    {
+      "control": "E06",
+      "test": "memory_model::feedback_gain::tests::e06_result_binds_immutable_actual_inputs",
+      "decode": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "derive": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 16,
+        "returned": 16,
+        "accepted": 16,
+        "refused": 0
+      }
+    },
+    {
+      "control": "E07",
+      "test": "memory_model::feedback_gain::tests::e07_complete_three_endpoint_tensors_pass",
+      "decode": {
+        "entered": 3,
+        "returned": 3,
+        "accepted": 3,
+        "refused": 0
+      },
+      "derive": {
+        "entered": 3,
+        "returned": 3,
+        "accepted": 3,
+        "refused": 0
+      },
+      "profile": {
+        "entered": 3,
+        "returned": 3,
+        "accepted": 3,
+        "refused": 0
+      },
+      "check": {
+        "entered": 48,
+        "returned": 48,
+        "accepted": 48,
+        "refused": 0
+      }
+    },
+    {
+      "control": "E08",
+      "test": "memory_model::feedback_gain::tests::e08_outward_rounding_can_refuse_a_continuous_boundary",
+      "decode": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "derive": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 0,
+        "refused": 1
+      },
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 0,
+        "refused": 1
+      }
+    }
+  ],
+  "first_attempt_expected": {
+    "tests": 8,
+    "call_records": 260,
+    "control_summaries": 8,
+    "decode_entered": 12,
+    "decode_returned": 12,
+    "derive_entered": 14,
+    "derive_returned": 14,
+    "profile_entered": 7,
+    "profile_returned": 7,
+    "check_entered": 97,
+    "check_returned": 97
+  },
+  "maximum_all_stock_attempts": {
+    "decode": 24,
+    "derive": 28,
+    "profile": 14,
+    "check": 194
+  },
+  "new_predictions": 0,
+  "new_hia": 0,
+  "new_live_transitions": 0,
+  "new_risk_operations": 0,
+  "fixtures": {
+    "Q": 16777216,
+    "S": 4096,
+    "input_dimension": 8,
+    "hidden_width": 1,
+    "output_heads": 4,
+    "U_words": [
+      0,
+      4096,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4096,
+      -4096,
+      2048,
+      -2048,
+      0,
+      0,
+      0,
+      0
+    ],
+    "head_endpoints": {
+      "first_head_words": [
+        4090,
+        4093,
+        4096
+      ],
+      "all_other_words": "exactly U_words"
+    },
+    "gain_excess": {
+      "first_head_word": 4097,
+      "all_other_words": "exactly U_words"
+    },
+    "noise_excess": {
+      "first_layer_all_zero": true,
+      "first_head_word": 8193,
+      "other_heads": [
+        -4096,
+        2048,
+        -2048
+      ],
+      "all_biases_zero": true
+    },
+    "boundary": {
+      "hidden_width": 2,
+      "words": [
+        1,
+        0,
+        0,
+        4097,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        4095,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "local_cell0": [
+        12582912,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_first_vertex_row_excess_q24": 1
+    },
+    "local_coefficients": [
+      [
+        11316612,
+        170811,
+        1120286,
+        11930877,
+        3731867
+      ],
+      [
+        11316612,
+        205473,
+        1252426,
+        11733238,
+        3702624
+      ],
+      [
+        11316612,
+        245937,
+        1430280,
+        11502410,
+        3668249
+      ],
+      [
+        11316612,
+        292715,
+        1660989,
+        11235433,
+        3628184
+      ]
+    ],
+    "default_anchor_q24": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "binding_control_anchor_q24": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "preconditions": [
+      "input7 with otherwise complete legal HMCELL3",
+      "three real heads with otherwise legal artifact",
+      "local [Q,0,1,0,0]",
+      "local [3Q/4+1,0,0,0,0]",
+      "anchor i32::MIN"
+    ]
+  },
+  "scope": [
+    "actual immutable HMCELL3 tensors are parsed; no model prediction",
+    "all accepted derivations include actual native common-profile checks for all sixteen matrices",
+    "state-dependent routing terms are included before the convex-family argument",
+    "physical weight Q means 1; no extra error division by Q",
+    "all failures, retries, unpaired actual calls and original diagnostics retained",
+    "none of the prior twelve gain controls or live feedback trajectories is repeated"
+  ]
+}

@@ -133,6 +133,28 @@ pub fn verify_direct_pair_observations_v1(
     trust: &ActivatedLearningTrustV1,
     now: u64,
 ) -> Result<DirectPairReadbackV1, Error> {
+    verify_direct_pair_observations_at_v1(
+        plan,
+        artifacts,
+        original,
+        evidence,
+        trust,
+        crate::DirectPairVerificationTimeV1::unix_seconds(now),
+    )
+}
+
+/// Verify with explicit observation seconds and the actual signed-evidence
+/// clock. The native caller derives both from one owner clock sample; it never
+/// rewrites a signed timestamp to fit the library's compatibility convention.
+pub fn verify_direct_pair_observations_at_v1(
+    plan: &DirectPairPlanV1,
+    artifacts: ProductArtifactPairV1<'_>,
+    original: &DirectPairOriginalV1,
+    evidence: &DirectPairAttestationsV1,
+    trust: &ActivatedLearningTrustV1,
+    time: crate::DirectPairVerificationTimeV1,
+) -> Result<DirectPairReadbackV1, Error> {
+    let now = time.evidence_at();
     let plan_payload = direct_pair_plan_signing_payload_v1(plan)?;
     let original_bytes = direct_pair_original_bytes_v1(original)?;
     if artifacts.baseline.identity() != plan.parent
@@ -140,7 +162,7 @@ pub fn verify_direct_pair_observations_v1(
         || original.plan_digest != plan.digest
         || original.tasks.len() != plan.request.tasks.len()
         || original.observed_at == 0
-        || original.observed_at > now
+        || original.observed_at > time.observation_unix_seconds()
         || original.parent_batch_call_id != plan.request.parent_batch_call_id
         || original.candidate_batch_call_id != plan.request.candidate_batch_call_id
     {

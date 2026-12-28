@@ -84,17 +84,32 @@ pub struct ControlRuntimePublicationV1 {
     pub publication_digest: Digest32,
 }
 
+/// Inputs used to validate and create one runtime publication.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ControlRuntimePublicationRequestV1 {
+    pub owner_id: StableId,
+    pub policy_epoch: u64,
+    pub kind: ControlRuntimePublicationKindV1,
+    pub subject_digest: Digest32,
+    pub payload: Vec<u8>,
+    pub journal_head: PlannerJournalHeadV1,
+    pub occurred_at_micros: u64,
+}
+
 impl ControlRuntimePublicationV1 {
     pub fn new(
-        owner_id: StableId,
         expected: ControlRuntimePublicationHeadV1,
-        policy_epoch: u64,
-        kind: ControlRuntimePublicationKindV1,
-        subject_digest: Digest32,
-        payload: Vec<u8>,
-        journal_head: PlannerJournalHeadV1,
-        occurred_at_micros: u64,
+        request: ControlRuntimePublicationRequestV1,
     ) -> Result<Self, ControlRuntimePublicationErrorV1> {
+        let ControlRuntimePublicationRequestV1 {
+            owner_id,
+            policy_epoch,
+            kind,
+            subject_digest,
+            payload,
+            journal_head,
+            occurred_at_micros,
+        } = request;
         if policy_epoch == 0 {
             return Err(ControlRuntimePublicationErrorV1::InvalidPolicyEpoch);
         }
@@ -732,17 +747,19 @@ mod tests {
         payload: &[u8],
     ) -> ControlRuntimePublicationV1 {
         ControlRuntimePublicationV1::new(
-            id("control.runtime"),
             expected,
-            1,
-            ControlRuntimePublicationKindV1::DecisionCommitted,
-            Digest32::of_bytes(payload),
-            payload.to_vec(),
-            PlannerJournalHeadV1 {
-                sequence: 1,
-                entry_digest: digest("journal"),
+            ControlRuntimePublicationRequestV1 {
+                owner_id: id("control.runtime"),
+                policy_epoch: 1,
+                kind: ControlRuntimePublicationKindV1::DecisionCommitted,
+                subject_digest: Digest32::of_bytes(payload),
+                payload: payload.to_vec(),
+                journal_head: PlannerJournalHeadV1 {
+                    sequence: 1,
+                    entry_digest: digest("journal"),
+                },
+                occurred_at_micros: 10,
             },
-            10,
         )
         .expect("record")
     }

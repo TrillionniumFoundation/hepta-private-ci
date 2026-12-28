@@ -253,6 +253,16 @@ impl LedgerWriter {
         self.trust.generation()
     }
 
+    /// Borrow this writer's actual activation for a synchronous read-only check.
+    /// The caller retains its existing owner lock and current-host fence.
+    /// This does not rotate trust, create a signer, or grant admission.
+    pub fn with_activated_trust<T>(
+        &self,
+        operation: impl FnOnce(&ActivatedLearningTrustV1) -> T,
+    ) -> T {
+        operation(&self.trust)
+    }
+
     pub fn snapshot(&self) -> Result<LedgerSnapshot, ProductionLedgerError> {
         self.backend.snapshot().map_err(Into::into)
     }

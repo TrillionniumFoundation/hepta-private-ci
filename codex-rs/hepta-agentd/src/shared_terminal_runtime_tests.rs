@@ -391,3 +391,6 @@ mod cross_owner_relation;
 
 #[path = "shared_terminal_runtime_credit_tests.rs"]
 mod credit;
+
+#[path = "direct_pair_owner_tests.rs"]
+mod direct_pair;

@@ -1,0 +1,18 @@
+--- dynamic-circuit-finite-budget-v1.md
++++ dynamic-circuit-finite-budget-v2.md
+@@ -1,4 +1,4 @@
+-# Finite-block edit budget for the dynamic circuit
++# Finite-block edit budget for the dynamic circuit — V2
+ 
+ Status: algebraic consequence of DYNAMIC_TRACKING_V2.md. No new numerical
+ control, model prediction, training run or scheduling measurement.
+@@ -28,7 +28,8 @@
+ Proof. If R>=E0, the envelope is R<=R_cap<=tau. If R<E0, it is
+ a E0+(1-a)R<=tau by the second cap. For later blocks, a decreases and the
+ envelope cannot increase. Substituting R0+K delta gives the rule.
+-When E0>tau, the finite-horizon cap is stricter than the steady-state cap.
++When E0>tau and 0<kappa<1, the finite-horizon cap is strictly smaller than
++the steady-state cap. For kappa=0 and k>=1 it instead equals that cap.
+ Neither a local objective decrease nor a utility improvement was assumed.
+ 
+ ## Earliest block established by this envelope

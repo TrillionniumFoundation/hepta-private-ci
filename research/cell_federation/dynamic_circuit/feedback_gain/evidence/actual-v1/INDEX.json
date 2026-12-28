@@ -1,0 +1,117 @@
+{
+  "accepted": true,
+  "actual_calls": {
+    "check": {
+      "accepted": 96,
+      "entered": 97,
+      "refused": 1,
+      "returned": 97
+    },
+    "decode": {
+      "accepted": 12,
+      "entered": 12,
+      "refused": 0,
+      "returned": 12
+    },
+    "derive": {
+      "accepted": 6,
+      "entered": 14,
+      "refused": 8,
+      "returned": 14
+    },
+    "profile": {
+      "accepted": 7,
+      "entered": 7,
+      "refused": 0,
+      "returned": 7
+    }
+  },
+  "actual_gate_job": "1a2be2eae08-49c7-c12b",
+  "actual_gate_pid": 41171,
+  "actual_native_tests": 8,
+  "archive": {
+    "bytes": 4728412,
+    "members": 205,
+    "name": "FEEDBACK_GAIN_EXTRACTOR_ACTUAL_V1.zip",
+    "sha256": "dfb333f519cc0d8b95e129d3a2aff0de9dddf9da271a470163bef407760bf2bc"
+  },
+  "clippy_warning_free": false,
+  "control_summaries": 8,
+  "costs": {
+    "fix_system_seconds": 1.213855,
+    "fix_user_seconds": 9.902194,
+    "fix_wall_ns": 9440369375,
+    "format_system_seconds": 0.28692,
+    "format_user_seconds": 0.191223,
+    "format_wall_ns": 555494791,
+    "gate_system_seconds": 2.614097,
+    "gate_user_seconds": 48.549609,
+    "gate_wall_ns": 46662738958
+  },
+  "durable_jobs": [
+    "1a2be234d46-49c7-bf87",
+    "1a2be25191f-49c7-bfdc",
+    "1a2be269ad9-49c7-c016",
+    "1a2be28be04-49c7-c055",
+    "1a2be2970df-49c7-c06a",
+    "1a2be2a4084-49c7-c08f",
+    "1a2be2a9270-49c7-c09f",
+    "1a2be2b5b75-49c7-c0b8",
+    "1a2be2eae08-49c7-c12b",
+    "1a2be3018d8-49c7-c15f",
+    "1a2be33640e-49c7-c1ed",
+    "1a2be33adf3-49c7-c1fc",
+    "1a2be3416b0-49c7-c20b"
+  ],
+  "extra_outer_gate_attempts": 0,
+  "first_attempt_finish_sha256": "0c51faad56ece9a63be829126301ad6912f2c9055d5378114fcdf71bf8ee915e",
+  "independent_readback_sha256": "94fb84f2a64d849dfc05d71d1c7d9573941012883528579cca221c98eed0a9ff",
+  "inventory_failure_job": "1a2be33adf3-49c7-c1fc",
+  "inventory_failure_scope": "rg not in remote default PATH; zero native/model calls",
+  "manifest_sha256": "9d7b52e87371cf2ef26e25c0e864838bbffdc79b20c272888373c4dc62e4ce50",
+  "new_hia": 0,
+  "new_live_feedback_trajectories": 0,
+  "new_models": 0,
+  "new_risk_operations": 0,
+  "old_tests_executed": 0,
+  "parts": [
+    {
+      "bytes": 4194304,
+      "name": "FEEDBACK_GAIN_EXTRACTOR_ACTUAL_V1.zip.part01",
+      "offset": 0,
+      "sha256": "d27db0d3a176030f72fbaf8c20bc12ac2d6cf3905620f8917110b458a88b81b2"
+    },
+    {
+      "bytes": 534108,
+      "name": "FEEDBACK_GAIN_EXTRACTOR_ACTUAL_V1.zip.part02",
+      "offset": 4194304,
+      "sha256": "09c4ca059b7d3be8725f7e20996339a401cbfca7a90f35cb21dfc7ff8b9da119"
+    }
+  ],
+  "payloads": 204,
+  "raw_call_records": 260,
+  "reader_failure_note": "readback/READER_NOTE.json",
+  "retained_clippy_lint": "needless_range_loop; no automatic source change",
+  "schema": "hepta.feedback-gain-extractor.actual-index.v1",
+  "scope": "actual immutable HMCELL3 tensor-to-complete-feedback gain derivation, state-dependent route term and native common-profile admission; no prediction or owner adoption",
+  "scoped_fix_and_format_passed": true,
+  "scoped_fix_changed_files": 0,
+  "skipped_nonselected_old_tests": 313,
+  "source_before_equals_after": true,
+  "source_commit": "7ef1165d13a4c8fc3bc5b7d157eb06e420fcef61",
+  "source_commits": [
+    "93843b03c4ccc99546467c1571eb598618d98ba5",
+    "6f28ac3dc9a0719ba748647990e1f1bf1562f642",
+    "292a92b3a46a70d692c173b650bf0ffe86a9c487",
+    "61050b3b9ff9a60535fc80f7b0802798e562adff",
+    "ac0bee968ca0803b6b62940090716136ad25519a",
+    "7ef1165d13a4c8fc3bc5b7d157eb06e420fcef61"
+  ],
+  "stock_retry_executed": false,
+  "tested_binary": {
+    "bytes": 4334368,
+    "path": "/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/feedback-gain-extractor-run-v1/gate-v1/tested-neuron-binary",
+    "sha256": "e7c512a06c845596e1987e1cf32528647b0bd31cd0134e6a2a291fe9c60b0d98"
+  },
+  "unknown_tail_calls": 0
+}

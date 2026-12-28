@@ -36,6 +36,11 @@ use crate::SignedDecisionReplayBindingV1;
 /// Native typed values, not a public wire protocol. Signatures and open files
 /// must be supplied by the already authorized owner composition.
 pub enum SharedTerminalRuntimeRequestV1 {
+    /// Read existing Replay policies through this running owner. The returned
+    /// local capability performs fresh selected-host and trust checks on use.
+    OpenDirectPair {
+        tasks: Vec<super::AgentdDirectPairTaskRequestV1>,
+    },
     PrepareNativeTerminal {
         policy_id: Sha256Digest,
         observation: Box<super::NativeTerminalObservationV1>,
@@ -139,6 +144,7 @@ pub enum SharedTerminalRuntimeRequestV1 {
 }
 
 pub enum SharedTerminalRuntimeReplyV1 {
+    DirectPairHost(Box<crate::AgentdDirectPairMemoryHostV1>),
     NativeTerminalPrepared(Box<super::PreparedNativeTerminalCaptureV1>),
     RetainedPolicyDecision(Option<Box<super::NativeTerminalDecisionV1>>),
     Snapshot(Box<LedgerSnapshot>),
@@ -176,6 +182,8 @@ pub enum SharedTerminalRuntimeErrorV1 {
     Closed,
     #[error("terminal runtime is not ready")]
     NotReady,
+    #[error("direct pair current owner: {0}")]
+    DirectPair(#[from] codex_hepta_intelligence_eval::DirectPairErrorV1),
     #[error("terminal runtime binding: {0}")]
     Binding(&'static str),
     #[error("agentd admission: {0}")]
@@ -222,7 +230,7 @@ impl SharedTerminalRuntimeErrorV1 {
             | Self::Agentd(_)
             | Self::LearningOwner(_)
             | Self::Ledger(_) => None,
-            Self::PenPhase(_) => None,
+            Self::PenPhase(_) | Self::DirectPair(_) => None,
         }
     }
 }
@@ -253,6 +261,9 @@ impl SharedTerminalRuntimeHandleV1 {
         &self,
         request: SharedTerminalRuntimeRequestV1,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        if let SharedTerminalRuntimeRequestV1::OpenDirectPair { tasks } = &request {
+            super::direct_pair::validate_tasks(tasks)?;
+        }
         if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
             observation,
             decision,

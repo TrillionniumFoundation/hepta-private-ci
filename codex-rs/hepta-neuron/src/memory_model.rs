@@ -25,6 +25,15 @@ use crate::NeuronModelRequestV1;
 use crate::NeuronRuntimeConfigV1;
 use crate::canonical_model_output_digest_v1;
 
+#[path = "memory_feedback_gain.rs"]
+mod feedback_gain;
+
+pub use feedback_gain::MEMORY_FEEDBACK_ERROR_DENOMINATOR_V1;
+pub use feedback_gain::MEMORY_FEEDBACK_GAIN_KAPPA_Q24_V1;
+pub use feedback_gain::MEMORY_FEEDBACK_GAIN_PROFILE_V1;
+pub use feedback_gain::MemoryFeedbackGainErrorV1;
+pub use feedback_gain::MemoryFeedbackGainV1;
+
 #[path = "memory_head_edit.rs"]
 mod head_edit;
 #[path = "memory_ridge.rs"]
