@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.stopped-control.symbolic-regression-design.v1",
+  "status": "design_only_unexecuted",
+  "inputs_fixed": true,
+  "production_driver_or_law_changed": false,
+  "numeric_entry": null,
+  "cases": [
+    {
+      "id": "A_missing_spatial_exit_boundary",
+      "scope": "deterministic special case of the stated bounded scalar BSDE theorem",
+      "time_horizon": "2",
+      "domain": "(-1,1)",
+      "initial_state": "0",
+      "drift": "1",
+      "diffusion": "0",
+      "controls": "singleton",
+      "forced_exit": "tau=1",
+      "driver": "f=0",
+      "terminal_payoff": "G=-1",
+      "candidate": "v(t,x)=-2",
+      "independently_known_value": "J=-1",
+      "exact_terms": {
+        "gamma": "1",
+        "boundary_xi": "-1",
+        "residual": "0",
+        "v0_minus_J": "-1"
+      },
+      "incorrect_formula": "dropping Gamma_tau*xi returns 0",
+      "defect_exposed": "An interior residual of zero alone falsely identifies v0=-2 with J=-1 and can claim an invalid upper bound.",
+      "pass_condition": "Retain boundary=-1; reject equality/upper-bound verification without xi>=0.",
+      "actual": null
+    },
+    {
+      "id": "B_wrong_residual_sign_and_terminal_time_face",
+      "scope": "deterministic terminal-time special case",
+      "time_horizon": "1",
+      "domain": "(-1,1)",
+      "initial_state": "0",
+      "drift": "0",
+      "diffusion": "0",
+      "controls": "singleton",
+      "forced_exit": "tau=T=1 while X stays inside D",
+      "driver": "f=0",
+      "terminal_payoff": "G=-1",
+      "candidate": "v(t,x)=t-2",
+      "independently_known_value": "J=-1",
+      "exact_terms": {
+        "gamma": "1",
+        "boundary_xi": "0",
+        "residual": "1",
+        "residual_integral": "1",
+        "v0_minus_J": "-1"
+      },
+      "incorrect_formula": "+ integral Gamma*R returns +1",
+      "defect_exposed": "Wrong sign for the residual; omission of the T-terminal trace.",
+      "pass_condition": "Require v(1,0)=G and calculate boundary minus residual integral=-1.",
+      "actual": null
+    },
+    {
+      "id": "C_pointwise_selector_violates_path_budget",
+      "scope": "global budget constraint additional to a necessary local menu",
+      "time_horizon": "1",
+      "domain": "(-1,2)",
+      "initial_state": "0",
+      "drift": "a",
+      "diffusion": "0",
+      "local_menu": "0<=a<=1",
+      "admissible_class": "public controls with integral_0^1 a_t dt<=1/2 pathwise",
+      "forced_exit": "tau=T=1 for all controls in the local menu from X0=0",
+      "driver": "f=0",
+      "terminal_payoff": "G=X_T-2",
+      "candidate": "v(t,x)=x-t-1",
+      "relaxed_HJB": "v_t+sup_{a in [0,1]} a*v_x=-1+1=0",
+      "pointwise_selector": "a=1",
+      "selector_budget": "integral a dt=1>1/2; not in A_adm",
+      "independently_known_value": "V*=-3/2 because X_T<=1/2; attained by a=1/2",
+      "exact_terms": {
+        "candidate_at_initial": "-1",
+        "feasible_witness": "a=1/2",
+        "witness_value": "-3/2",
+        "relaxation_gap": "1/2"
+      },
+      "defect_exposed": "A measurable pointwise maximizing feedback is not automatically an admissible attaining policy.",
+      "pass_condition": "Keep v as an upper bound; reject the claimed equality witness a=1.",
+      "actual": null
+    },
+    {
+      "id": "D_random_stopping_expectation_cannot_use_mean_time",
+      "scope": "bounded-stopping multiplier lemma only; no new production Stop option or exit-domain claim",
+      "time_horizon": "1",
+      "filtration": "standard Brownian public filtration, trivial F0",
+      "stopping_time": "tau=1/2 when W_(1/2)>=0, else tau=1",
+      "stopped_coefficients": "alpha=1, beta=0 until tau; zero afterward",
+      "gamma_at_stop": "exp(tau)",
+      "event_probabilities": [
+        "1/2",
+        "1/2"
+      ],
+      "independently_known_expectations": {
+        "E_tau": "3/4",
+        "E_gamma_tau": "(exp(1/2)+exp(1))/2=exp(3/4)*cosh(1/4)",
+        "wrong_mean_time_bound": "exp(3/4)",
+        "valid_uniform_bound": "exp(1)"
+      },
+      "strict_comparison": "cosh(1/4)>1, hence E_gamma_tau>exp(E_tau); E_gamma_tau<=exp(1).",
+      "defect_exposed": "Replacing the safe exp(LT) bound with exp(L E0 tau).",
+      "pass_condition": "Use bounded optional stopping/positive multiplier bound, not a mean-duration substitution.",
+      "actual": null
+    }
+  ],
+  "notes": [
+    "These are independent hand-derived designs, not executed reference results.",
+    "The first three use f=0 within the theorem's stated mathematical family; no canonical production utility, law or code is altered.",
+    "No Monte Carlo/PDE/BSDE solver, H, model or Rust entry has run.",
+    "Any later executable reference would require a separate frozen source/request and actual record."
+  ]
+}
