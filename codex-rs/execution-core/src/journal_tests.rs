@@ -516,7 +516,8 @@ fn mutating_action_without_any_final_use_never_reaches_the_verifier() {
 }
 
 #[test]
-fn tagged_execution_and_final_use_envelopes_reject_discarded_fields() -> Result<(), serde_json::Error> {
+fn tagged_execution_and_final_use_envelopes_reject_discarded_fields()
+-> Result<(), serde_json::Error> {
     let intent = ExecutionRecord::ExecutionIntent(ExecutionIntent {
         binding: binding(ExecutionClass::ReadOnlyInspection),
         class: ExecutionClass::ReadOnlyInspection,
@@ -533,7 +534,8 @@ fn tagged_execution_and_final_use_envelopes_reject_discarded_fields() -> Result<
         "opaque_authority",
     ] {
         let mut changed = original.clone();
-        changed["record"]["binding"]["final_use"][field] = serde_json::json!(digest(/*index*/ 7));
+        changed["record"]["binding"]["final_use"][field] =
+            serde_json::json!(digest(/*index*/ 7));
         assert!(serde_json::from_value::<ExecutionRecord>(changed).is_err());
     }
     let restored: ExecutionRecord = serde_json::from_value(original)?;
@@ -542,7 +544,8 @@ fn tagged_execution_and_final_use_envelopes_reject_discarded_fields() -> Result<
 }
 
 #[test]
-fn final_use_decode_preserves_exact_claims_without_granting_authority() -> Result<(), serde_json::Error> {
+fn final_use_decode_preserves_exact_claims_without_granting_authority()
+-> Result<(), serde_json::Error> {
     for original in [
         FinalUse::NotGranted,
         FinalUse::Verified {
