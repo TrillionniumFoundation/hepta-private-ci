@@ -1,0 +1,10 @@
+{
+  "schema": "hepta.hia.Root-retained-review-order-correction.v1",
+  "original_probe_preserved": true,
+  "issue": "Authenticated transport order and original peer filename ordering differ. Every reconstructed native assertion passed; the first comparison rejected only the order of the 24 whole-output check names. ASCII sort does not reproduce the peer collation.",
+  "correction": "Compare the complete named assertion multiset after deterministic name sort, and compare all other recorded fields exactly. Every output retains its independent raw transport, whole bytes, hash, version and manifest checks.",
+  "source_or_candidate_changes": 0,
+  "new_H": 0,
+  "new_Rust": 0,
+  "new_native": 0
+}
