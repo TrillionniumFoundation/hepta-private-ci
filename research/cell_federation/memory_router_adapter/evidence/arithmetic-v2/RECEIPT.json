@@ -1,0 +1,133 @@
+{
+  "actual_model_calls": {
+    "Cell": 0,
+    "HIA": 0,
+    "memory": 0,
+    "native": 0
+  },
+  "archive": {
+    "bytes": 368686,
+    "members": 40,
+    "path": "ARITHMETIC_CONTINUATION.zip",
+    "sha256": "c519481437374dd01bcc7b400fe024d2575c4e0a2ed6a0bd51211f81e9741c20"
+  },
+  "attempted": 9,
+  "completed": 9,
+  "historical_invalid_protocol_copies": [
+    "execution/source/research/cell_federation/memory_router_adapter/PROTOCOL.json",
+    "representation-fix/ORIGINAL_PROTOCOL.json"
+  ],
+  "jobs": [
+    {
+      "exit_code": 0,
+      "job_id": "1a2bbc3d2ee-49c7-5bb4",
+      "prefix": "memory_router_arithmetic_first_seal"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2bbc5fe12-49c7-5c1e",
+      "prefix": "memory_router_arithmetic_fix"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2bbc94069-49c7-5cb6",
+      "prefix": "memory_router_arithmetic_v2_execution"
+    }
+  ],
+  "new_cases_or_threshold_changes": false,
+  "original_attempt": {
+    "archive_sha256": "ea84954acb15163d4d239a64ca27ecc110660d394c77e177bb277c708a554f7d",
+    "arithmetic_attempted": 0,
+    "arithmetic_completed": 0,
+    "evidence_commit": "c969ba0480a2013dd87a4e59f9101c3ef2212531",
+    "exit_code": 1,
+    "status_changed": false
+  },
+  "process": {
+    "actual_model_calls": 0,
+    "child_system_seconds": 0.0069049999999999945,
+    "child_user_seconds": 0.027622999999999995,
+    "child_wall_ns": 36398958,
+    "report": {
+      "attempted": 9,
+      "bytes": 6729,
+      "completed": 9,
+      "passed": true,
+      "sha256": "7221790164b06030b79b4be6f360e0e87b0f6692e3bb17f4e24efc8d3b758949"
+    },
+    "returncode": 0,
+    "scope": "one exact arithmetic subprocess; no Memory/Cell/HIA/native API imports",
+    "source_commit": "e917c14174f0616cee50dbd508d8f24bb3e1e1d2",
+    "source_unchanged": true,
+    "stderr_bytes": 0,
+    "stdout_bytes": 248
+  },
+  "readback_reexecutes_arithmetic": false,
+  "report": {
+    "bytes": 6729,
+    "narrow_cpu_ns": 306000,
+    "narrow_wall_ns": 305042,
+    "sha256": "7221790164b06030b79b4be6f360e0e87b0f6692e3bb17f4e24efc8d3b758949"
+  },
+  "schema": "hepta.memory-router.arithmetic-continuation.v2",
+  "source_commit": "e917c14174f0616cee50dbd508d8f24bb3e1e1d2",
+  "source_files": [
+    {
+      "bytes": 2072,
+      "path": "research/cell_federation/memory_router_adapter/ARITHMETIC_REPRESENTATION_FIX.md",
+      "sha256": "86c954c036ab9931e8679c282e1c989f05344bb6ba0cc68ff6256cb67fd45322"
+    },
+    {
+      "bytes": 2285,
+      "path": "research/cell_federation/memory_router_adapter/ARITHMETIC_RUNNER.md",
+      "sha256": "3e94f3db50453501d718018d64ad898be7d922812434932e0f3917e54f2203e2"
+    },
+    {
+      "bytes": 12949,
+      "path": "research/cell_federation/memory_router_adapter/INTERFACE.md",
+      "sha256": "f74deacdf4501fad308336c21a22b067428bcf4b3e1a00f4ef0e778a53b14cd9"
+    },
+    {
+      "bytes": 6680,
+      "path": "research/cell_federation/memory_router_adapter/PROTOCOL.json",
+      "sha256": "4a1462111105e1c75defaa03e6043bfb51a46de8bc2a24a433ff035cefbc3eef"
+    },
+    {
+      "bytes": 2222,
+      "path": "research/cell_federation/memory_router_adapter/PROTOCOL_CLARIFICATION.json",
+      "sha256": "6f277f0c6a16d45fe21f623e19c2d42890d36b9ea2de80c0351f4605ee4b3eb4"
+    },
+    {
+      "bytes": 6682,
+      "path": "research/cell_federation/memory_router_adapter/PROTOCOL_V2.json",
+      "sha256": "23aee71253e8008f97aa2b9ee6b7cf10f6ecd07b438de32cf7bb5844edb07ef8"
+    },
+    {
+      "bytes": 1491,
+      "path": "research/cell_federation/memory_router_adapter/README.md",
+      "sha256": "4951468eaff101fa88f743de1139f06ee1654e5374ab1a589d906b998d5b25ee"
+    },
+    {
+      "bytes": 6078,
+      "path": "research/cell_federation/memory_router_adapter/REVIEW_CLARIFICATIONS.md",
+      "sha256": "249efe8b84a00de804c0ff64b29f03eb64db69870082aaa83846fd6f12ea3dd5"
+    },
+    {
+      "bytes": 1965,
+      "path": "research/cell_federation/memory_router_adapter/SOURCE_BINDINGS.json",
+      "sha256": "51de5aec6717d13e2014eba55fa37a1cbe3ecaf0f9f0e3a33e790c62b267212f"
+    },
+    {
+      "bytes": 14241,
+      "path": "research/cell_federation/memory_router_adapter/THEORY.md",
+      "sha256": "23835a345d2dd65aa873a772f124c8564dcbe88b525c07627054ab54e24dc5ff"
+    },
+    {
+      "bytes": 9114,
+      "path": "research/cell_federation/memory_router_adapter/verify_arithmetic.py",
+      "sha256": "7118da5a77111793540c93b84258b2923aeeb983b25882b0148750d9d91e2bc8"
+    }
+  ],
+  "source_unchanged": true,
+  "status": "nine_original_cases_passed"
+}
