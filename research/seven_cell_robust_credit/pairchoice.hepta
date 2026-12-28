@@ -1,0 +1,21 @@
+hia-asm.v1 hepta.hia.program.v8 pairchoice
+exports(pairchoice)
+fn pairchoice(fit:u64,probe:u64) -> (u64) effects(trap) entry(entry)
+block entry(fit:u64,probe:u64)
+  one:u64 = const() {"value":1}
+  fitok:bool = compare.le(fit,one)
+  probeok:bool = compare.le(probe,one)
+  valid:bool = bool.and(fitok,probeok)
+  branch valid pick(fit,probe) reject()
+block pick(a:u64,b:u64)
+  zero:u64 = const() {"value":0}
+  adopt:u64 = const() {"value":1}
+  first:bool = compare.le(a,zero)
+  second:bool = compare.le(b,zero)
+  agree:bool = bool.and(first,second)
+  answer:u64 = select(agree,adopt,zero)
+  ret(answer)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
