@@ -8,12 +8,14 @@ import sys
 from types import MappingProxyType
 import numpy as np
 from . import journal
+from . import budget_features as bf
+from .knowledge.budget import budget_policies as bp
 from .dynamics import core as dynamics
 from .knowledge import typed_knowledge as knowledge
 from .. import finite_control as fc
 
-SCHEMA = "hepta.hcsn.composed-provider.v1"
-BRIDGE = "hcsn.shared-encoder.bridge.v1"
+SCHEMA = "hepta.hcsn.composed-provider.v2"
+BRIDGE = "hcsn.shared-encoder.bridge.v2"
 Q = 1 << 24
 CONTRACT = dict(schema=SCHEMA, internal_time_to_seconds=1,
     time_mapping="declared synthetic law, not a physical calibration",
@@ -22,7 +24,11 @@ CONTRACT = dict(schema=SCHEMA, internal_time_to_seconds=1,
                   "power_watts", "resource_amount", "episode_budget_utility"],
     feature_fields=["posterior_ready", "hold_endpoint_ready", "emit_endpoint_ready",
                     "hold_value_div4", "emit_value_div4", "value_div4",
-                    "observed_cost_div4", "budget_margin_div256"],
+                    "observed_cost_div4", "budget_margin_div256", "stop_value_div4"],
+    decision_head_fields=["stop_value_div4", "hold_value_div4", "emit_value_div4"],
+    decision_action_order=["stop", "hold", "emit"],
+    exact_budget_constraint="maximum undiscounted cost over all conditional branches",
+    future_cost_coordinates="Q24 action profiles",
     action_profiles=[dict(duration=.4, power=0., resource=0.),
                      dict(duration=.8, power=5., resource=3.02)],
     execution_price_bounds=[0., 1.], scope_authentication=False,
@@ -50,7 +56,8 @@ def input_digest(values):
 
 def source_contract():
     files = [Path(p) for p in (__file__, journal.__file__, dynamics.__file__,
-             fc.__file__, dynamics.phase.__file__, knowledge.__file__)]
+             fc.__file__, dynamics.phase.__file__, knowledge.__file__, bf.__file__, bp.__file__)]
+    files += [Path(__file__).with_name("readback.py")]
     files += [Path(knowledge.__file__).with_name(n) for n in ("catalog.py", "pft_constraints.py")]
     return dict(contract=CONTRACT, sources={str(p.relative_to(Path(__file__).parents[1])):
                 hashlib.sha256(p.read_bytes()).hexdigest() for p in files})
@@ -116,62 +123,50 @@ def skill_for_bank(bank, generation):
     if np.any(prices < 0) or np.any(prices > 1):
         raise ValueError("adapter execution-price coefficients must lie in [0,1]")
     spec = dynamics.default_spec()
-    spec["cost"] = [observed_cost(bank, p["duration"], p["power"], p["resource"])
+    spec["cost"] = [observed_cost(bank, *bf.action_profile(p))
                     for p in CONTRACT["action_profiles"]]
     return dynamics.compile_skill(spec, 3, "publication-" + str(generation))
 
 
-def bundle_identity(bank, skill):
+def bundle_identity(bank, skill, policies):
     return journal.digest(dict(contract=source_contract(), bank=bank.model_identity,
-                               numeric_dynamics=fc.generation_digest(skill.generation)))
+                               numeric_dynamics=fc.generation_digest(skill.generation),
+                               budget_policies=policies.model_identity))
 
 
 def _restore(state, scope):
     keys = {"schema", "generation", "model_identity", "contract", "bank", "skill",
-            "session", "spent_utility", "last_cost", "episode_budget", "proposal"}
+            "session", "spent_utility_exact", "last_cost", "episode_budget", "proposal",
+            "budget_policies", "profile_mismatches"}
     if type(state) is not dict or set(state) != keys or state["schema"] != SCHEMA:
         raise ValueError("invalid provider snapshot")
     if state["contract"] != source_contract():
         raise ValueError("provider source or typed contract changed")
     journal.counter(state["generation"], "publication generation", 1)
     bank, skill = knowledge.KnowledgeBank.restore(state["bank"]), restore_skill(state["skill"])
-    if state["model_identity"] != bundle_identity(bank, skill):
+    policies = bp.restore_budget_policies(state["budget_policies"], skill.generation)
+    if state["model_identity"] != bundle_identity(bank, skill, policies):
         raise ValueError("provider model identity mismatch")
     expected = skill_for_bank(bank, state["generation"])
     if skill.model_digest != expected.model_digest:
         raise ValueError("objective tables differ from current authored price weights")
     session = dynamics.restore_session(skill, state["session"], journal.digest(scope))
-    for k in ("spent_utility", "last_cost"):
+    bf.valid_spent(state["spent_utility_exact"])
+    if type(state["profile_mismatches"]) is not int or not 0 <= state["profile_mismatches"] <= session.revision:
+        raise ValueError("invalid profile mismatch count")
+    for k in ("last_cost",):
         v = state[k]
         if type(v) not in (int, float) or not math.isfinite(v) or not 0 <= v <= 2048:
             raise ValueError("invalid observed cost ledger")
     b = state["episode_budget"]
     if b is not None and (type(b) not in (int, float) or not math.isfinite(b) or not 0 <= b <= 8):
         raise ValueError("invalid episode budget")
-    return bank, skill, session
+    return bank, skill, session, policies
 
 
-def features(bank, session, spent, last_cost, budget):
-    p = np.asarray(session.posterior)
-    alpha, actions, _ = session.skill.generation.levels[3]
-    scores = alpha @ p
-    roots = [float(np.max(scores[actions == a])) for a in range(2)]
-    limit = bank.quantity(0. if budget is None else budget, "utility")
-    consumed = bank.quantity(spent, "utility")
-    if limit.dimensions != consumed.dimensions:
-        raise ValueError("utility ledger dimensions differ")
-    margin = limit.si_value - consumed.si_value
-    values = [float(p[1]), session.predict("hold")["endpoint_ready"],
-              session.predict("emit")["endpoint_ready"], roots[0]/4, roots[1]/4,
-              max(roots)/4, last_cost/4, margin/256]
-    if any(not math.isfinite(v) or not -8 <= v <= 8 for v in values):
-        raise ValueError("typed representation exceeds canonical Q24 range")
-    return dict(feature_vector_q24=[int(round(v * Q)) for v in values], decoded_features=values,
-        selected_action=fc.ACTIONS[int(roots[1] > roots[0])], root_values=roots,
-        q24_action_ambiguous=abs(roots[1]-roots[0]) <= 4/Q,
-        posterior=list(session.posterior), spent_utility=spent, budget_margin=margin,
-        observed_cost=last_cost, internal_time=session.internal_time,
-        event_count=session.revision, advisory=True, effect_authority="none")
+def features(state, session, policies):
+    return bf.features(session, policies, state["spent_utility_exact"], state["last_cost"],
+                       state["episode_budget"], state["profile_mismatches"], CONTRACT["max_events"])
 
 
 class Provider:
@@ -181,27 +176,32 @@ class Provider:
     def close(self):
         self.store.close()
 
-    def initialize(self, scope, prior_ready=.4):
+    def initialize(self, scope, prior_ready=.4, budget_q24=None):
+        scope = json.loads(journal.scope_key(scope))
+        if budget_q24 is not None and (type(budget_q24) is not int or not 0 <= budget_q24 <= 8*Q):
+            raise ValueError("initial budget must be bounded Q24")
         def create(current):
             if current is not None:
                 raise ValueError("session already exists")
             bank = knowledge.build_default_bank()
             skill = skill_for_bank(bank, 1)
             session = dynamics.start_session(skill, prior_ready, journal.digest(scope))
-            state = dict(schema=SCHEMA, generation=1, model_identity=bundle_identity(bank, skill),
+            policies = bp.compile_budget_policies(skill.generation)
+            state = dict(schema=SCHEMA, generation=1, model_identity=bundle_identity(bank, skill, policies),
                 contract=source_contract(), bank=bank.snapshot(), skill=skill_payload(skill),
-                session=session.snapshot(), spent_utility=0., last_cost=0., episode_budget=None, proposal=None)
-            return state, features(bank, session, 0., 0., None)
+                session=session.snapshot(), spent_utility_exact=bp.rational_payload(0), last_cost=0.,
+                episode_budget=None if budget_q24 is None else budget_q24/Q, proposal=None,
+                profile_mismatches=0, budget_policies=policies.snapshot())
+            return state, features(state, session, policies)
         return self.store.transact(scope, "initialize", -1, 1,
-                                   {"op": "initialize", "prior_ready": prior_ready}, create)
+                                   {"op": "initialize", "prior_ready": prior_ready, "budget_q24": budget_q24}, create)
 
     def read(self, scope):
         current = self.store.read(scope)
-        bank, _, session = _restore(current["state"], scope)
+        bank, _, session, policies = _restore(current["state"], scope)
         s = current["state"]
         return dict(ok=True, revision=current["revision"], generation=current["generation"],
-            model_identity=s["model_identity"], **features(bank, session, s["spent_utility"],
-                                                         s["last_cost"], s["episode_budget"]))
+            model_identity=s["model_identity"], **features(s, session, policies))
 
     def mutate(self, request, scope):
         request = strict_json(journal.canonical(request))
@@ -216,7 +216,7 @@ class Provider:
         def transition(state):
             if state is None:
                 raise ValueError("initialize this scope first")
-            bank, skill, session = _restore(state, scope)
+            bank, skill, session, policies = _restore(state, scope)
             if op == "encode":
                 if set(payload) != {"input_features_q24", "encoder_digest", "input_digest", "bridge_request_id"}:
                     raise ValueError("invalid encode payload")
@@ -242,8 +242,11 @@ class Provider:
                     raise ValueError("episode budget binding changed")
                 cost = observed_cost(bank, *v[2:5])
                 session.observe(fc.ACTIONS[action], fc.OBSERVATIONS[observation])
-                state.update(session=session.snapshot(), spent_utility=state["spent_utility"]+cost,
-                             last_cost=cost, episode_budget=v[5])
+                conforming = tuple(v[2:5]) == bf.action_profile(CONTRACT["action_profiles"][action])
+                state.update(session=session.snapshot(),
+                    spent_utility_exact=bf.add_cost(state["spent_utility_exact"], cost),
+                    profile_mismatches=state["profile_mismatches"] + int(not conforming),
+                    last_cost=cost, episode_budget=v[5])
             elif op == "propose_cost":
                 if set(payload) != {"coefficients"}:
                     raise ValueError("invalid cost proposal")
@@ -254,14 +257,16 @@ class Provider:
                 replacement = skill_for_bank(bank, state["generation"]+1)
                 if replacement.protected_digest != skill.protected_digest:
                     raise ValueError("cost proposal changed protected physical weights")
+                candidate_policies = bp.compile_budget_policies(replacement.generation)
                 proposal = dict(parent_identity=state["model_identity"], parent_generation=state["generation"],
-                                bank=bank.snapshot(), skill=skill_payload(replacement))
+                    bank=bank.snapshot(), skill=skill_payload(replacement), budget_policies=candidate_policies.snapshot())
                 proposal["candidate_id"] = journal.digest(proposal)
                 state["proposal"] = proposal
                 return state, dict(candidate_id=proposal["candidate_id"], adopted=False,
                     old_cost=skill.generation.tensors["cost"].tolist(),
                     candidate_cost=replacement.generation.tensors["cost"].tolist(),
-                    before=session.decide(), after=session.rebind(replacement).decide(),
+                    before=features(state, session, policies),
+                    after=features(state, session.rebind(replacement), candidate_policies),
                     physical_state_unchanged=True, protected_weights_unchanged=True)
             elif op == "adopt":
                 proposal = state["proposal"]
@@ -273,25 +278,27 @@ class Provider:
                     raise ValueError("stale or mismatched proposal")
                 bank = knowledge.KnowledgeBank.restore(proposal["bank"])
                 replacement = restore_skill(proposal["skill"])
+                policies = bp.restore_budget_policies(proposal["budget_policies"], replacement.generation)
                 session = session.rebind(replacement)
                 state.update(generation=state["generation"]+1, bank=bank.snapshot(),
                     skill=skill_payload(replacement), session=session.snapshot(), proposal=None,
-                    model_identity=bundle_identity(bank, replacement))
+                    model_identity=bundle_identity(bank, replacement, policies), budget_policies=policies.snapshot())
             else:
                 if set(payload) != {"target_revision"}:
                     raise ValueError("invalid rollback request")
                 target = self.store.snapshot_at(scope, payload["target_revision"])
-                target_bank, target_skill, _ = _restore(target, scope)
+                target_bank, target_skill, _, _ = _restore(target, scope)
                 if target_skill.protected_digest != skill.protected_digest:
                     raise ValueError("rollback would reinterpret physical state")
                 bank.rollback(target_bank.snapshot(), bank.generation)
                 replacement = skill_for_bank(bank, state["generation"]+1)
+                policies = bp.compile_budget_policies(replacement.generation)
                 session = session.rebind(replacement)
                 state.update(generation=state["generation"]+1, bank=bank.snapshot(),
                     skill=skill_payload(replacement), session=session.snapshot(), proposal=None,
-                    model_identity=bundle_identity(bank, replacement))
+                    model_identity=bundle_identity(bank, replacement, policies), budget_policies=policies.snapshot())
             _restore(state, scope)
-            return state, features(bank, session, state["spent_utility"], state["last_cost"], state["episode_budget"])
+            return state, features(state, session, policies)
 
         return self.store.transact(scope, request["request_id"], request["expected_revision"],
                                   request["expected_generation"], request, transition)
@@ -302,13 +309,14 @@ def main():
     parser.add_argument("--db", required=True)
     parser.add_argument("--scope", required=True)
     parser.add_argument("--init", action="store_true")
+    parser.add_argument("--budget-q24", type=int)
     parser.add_argument("--bridge", action="store_true")
     args = parser.parse_args()
     scope = {"principal": "local-provider", "run": args.scope, "cell": "shared"}
     provider = Provider(args.db)
     try:
         if args.init:
-            result = provider.initialize(scope)
+            result = provider.initialize(scope, budget_q24=args.budget_q24)
         else:
             raw = sys.stdin.buffer.readline(journal.MAX_JSON_BYTES+1)
             if len(raw) > journal.MAX_JSON_BYTES or not raw:

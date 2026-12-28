@@ -1,0 +1,162 @@
+{
+  "schema": "hepta.hcsn.budget-provider-qualification.v1",
+  "passed": true,
+  "contract": {
+    "contract": {
+      "schema": "hepta.hcsn.composed-provider.v2",
+      "internal_time_to_seconds": 1,
+      "time_mapping": "declared synthetic law, not a physical calibration",
+      "max_events": 64,
+      "horizon_decisions": 3,
+      "publication_generation_minimum": 1,
+      "input_fields": [
+        "action_index",
+        "observation_index",
+        "duration_seconds",
+        "power_watts",
+        "resource_amount",
+        "episode_budget_utility"
+      ],
+      "feature_fields": [
+        "posterior_ready",
+        "hold_endpoint_ready",
+        "emit_endpoint_ready",
+        "hold_value_div4",
+        "emit_value_div4",
+        "value_div4",
+        "observed_cost_div4",
+        "budget_margin_div256",
+        "stop_value_div4"
+      ],
+      "decision_head_fields": [
+        "stop_value_div4",
+        "hold_value_div4",
+        "emit_value_div4"
+      ],
+      "decision_action_order": [
+        "stop",
+        "hold",
+        "emit"
+      ],
+      "exact_budget_constraint": "maximum undiscounted cost over all conditional branches",
+      "future_cost_coordinates": "Q24 action profiles",
+      "action_profiles": [
+        {
+          "duration": 0.4,
+          "power": 0.0,
+          "resource": 0.0
+        },
+        {
+          "duration": 0.8,
+          "power": 5.0,
+          "resource": 3.02
+        }
+      ],
+      "execution_price_bounds": [
+        0.0,
+        1.0
+      ],
+      "scope_authentication": false,
+      "external_action_authority": false,
+      "dense_stem_integrated": false
+    },
+    "sources": {
+      "r2/provider.py": "6a876e5e0f3e9e6897ad339b842b40bc3fe2a906fc36029852b1e878272ed177",
+      "r2/journal.py": "4a1ae672cc3b86d99935b052253b5fdda661b7ee067b71e097bfeec780257d56",
+      "r2/dynamics/core.py": "1f019ee17b014ac750615d3be7a6b43c081b97ae936b2bc3075993bcb79c41b7",
+      "finite_control.py": "7aa8df10b5d02e11ca03069d5fab681f5206a9f7025061c691ca92cd9c6ba6c2",
+      "phase_primitives.py": "b1bf9e6d91a212cae3b857b26822ecfc5987ec272f8651291285d741172a48af",
+      "r2/knowledge/typed_knowledge.py": "3942ab570c950ea36cafcbd6e692cbb20f927f00ab322787802f061a5949b6b5",
+      "r2/budget_features.py": "005952fcbb5a1c850860783d629de045b077bccd437e8e92e259508599eaded0",
+      "r2/knowledge/budget/budget_policies.py": "92b07064d2c09fb1dc5a7c3d3327f21eb3ed1a47bdd525ce4115fa5c157efc2c",
+      "r2/readback.py": "5a7f35e5bbcc6edd761eb915f85d96fe5cb79e9f92381aab5c39b245441fb764",
+      "r2/knowledge/catalog.py": "70ccda12b6f03326d4c68e740cff9be751eb260899e448d0d4bd70805032ef2a",
+      "r2/knowledge/pft_constraints.py": "7e503d4751ec57034c852ef6c43d1cfd643d642081af37c3088a879011f76cfd"
+    }
+  },
+  "groups": [
+    {
+      "name": "independent_scalar_budget_recursion",
+      "passed": true,
+      "cases": 110,
+      "max_error": 3.3306690738754696e-16,
+      "max_q24_regret": 1.1920928931485886e-09
+    },
+    {
+      "name": "actual_rolling_episodes_and_event_cap",
+      "passed": true,
+      "episodes": [
+        {
+          "budget_q24": 0,
+          "steps": 0,
+          "spent_exact": {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          "horizon": 3
+        },
+        {
+          "budget_q24": 838861,
+          "steps": 2,
+          "spent_exact": {
+            "denominator": "36028797018963968",
+            "numerator": "1441151794859213"
+          },
+          "horizon": 3
+        },
+        {
+          "budget_q24": 8388608,
+          "steps": 25,
+          "spent_exact": {
+            "denominator": "72057594037927936",
+            "numerator": "36028794871480325"
+          },
+          "horizon": 3
+        },
+        {
+          "budget_q24": 134217728,
+          "steps": 64,
+          "spent_exact": {
+            "denominator": "1125899906842624",
+            "numerator": "1441151794859213"
+          },
+          "horizon": 0
+        }
+      ],
+      "profile_costs_exact": true
+    },
+    {
+      "name": "read_only_original_reconciliation_and_cost_edit",
+      "passed": true,
+      "missing_db_not_created": true,
+      "absent_request_not_executed": true,
+      "type_changed_request_rejected": true,
+      "generations": [
+        1,
+        2,
+        3
+      ],
+      "past_cost_preserved": true
+    },
+    {
+      "name": "realized_profile_mismatch_and_negative_budget",
+      "passed": true,
+      "observed_cost": 0.8263999984264374,
+      "remaining_budget_exact": {
+        "denominator": "2251799813685248",
+        "numerator": "-1838369385824125"
+      },
+      "retained_physical_event": true
+    },
+    {
+      "name": "actual_composed_crashes_and_read_only_lookup",
+      "passed": true,
+      "exit_codes": [
+        73,
+        74
+      ],
+      "committed_events": 3,
+      "duplicate_updates": 0
+    }
+  ]
+}
