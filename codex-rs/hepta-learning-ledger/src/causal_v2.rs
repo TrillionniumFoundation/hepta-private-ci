@@ -266,10 +266,21 @@ pub struct CreditAllocationReceiptV1 {
 }
 
 pub fn finalize_credit_batch(
-    mut batch: CreditAllocationBatchV1,
+    batch: CreditAllocationBatchV1,
     now: u64,
 ) -> Result<CreditAllocationReceiptV1, CausalV2Error> {
     batch.allocator.validate(now)?;
+    canonical_credit_batch_receipt(batch)
+}
+
+/// Canonical structure and conserved values only; never current authority.
+///
+/// The write API checks the allocator's actual current time before this helper.
+/// Historical readback uses the same bytes without inventing a historical clock,
+/// and must still match the complete already-admitted event and signed evidence.
+pub(crate) fn canonical_credit_batch_receipt(
+    mut batch: CreditAllocationBatchV1,
+) -> Result<CreditAllocationReceiptV1, CausalV2Error> {
     require_digest(batch.support_digest, "credit support")?;
     if !batch.finalized {
         return Err(CausalV2Error::CreditNotFinalized);

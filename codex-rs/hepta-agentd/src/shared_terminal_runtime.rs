@@ -8,6 +8,8 @@ use std::sync::Arc;
 use std::sync::Weak;
 
 use codex_hepta_contracts::AgentId;
+use codex_hepta_intelligence::OutcomeCreditHistoryRequestV1;
+use codex_hepta_intelligence::read_outcome_credit_history_v1;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use tokio::sync::mpsc;
 use tokio_util::sync::CancellationToken;
@@ -198,6 +200,9 @@ impl SharedTerminalRuntimeOwnerV1 {
                                     SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
                                 })
                             }
+                            SharedTerminalRuntimeReplyV1::HistoricalOutcomeCredit(receipt) => Some(
+                                SharedTerminalRuntimeRecoveryV1::HistoricalOutcomeCredit(*receipt),
+                            ),
                             SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
                             | SharedTerminalRuntimeReplyV1::Snapshot(_)
                             | SharedTerminalRuntimeReplyV1::Dataset(_)
@@ -351,6 +356,28 @@ impl SharedTerminalRuntimeOwnerV1 {
                     },
                 )??;
                 Reply::HistoricalAppend(receipt.map(Box::new))
+            }
+            Request::HistoricalOutcomeCredit {
+                decision_predecessor,
+                decision,
+                decision_evidence,
+                closure,
+            } => {
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        Ok(read_outcome_credit_history_v1(
+                            writer,
+                            OutcomeCreditHistoryRequestV1 {
+                                decision_predecessor,
+                                decision: &decision,
+                                decision_evidence: &decision_evidence,
+                                closure: &closure,
+                            },
+                        )?)
+                    },
+                )??;
+                Reply::HistoricalOutcomeCredit(Box::new(receipt))
             }
             Request::Freeze { plan, evidence } => {
                 let dataset = learning.with_writer(
