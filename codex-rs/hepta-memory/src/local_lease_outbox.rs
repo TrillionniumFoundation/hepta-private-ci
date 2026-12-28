@@ -4223,20 +4223,30 @@ async fn verify_operation_ledger(
     events: &[EventRow],
     outbox_rows: &[OutboxRow],
 ) -> Result<(), LocalLeaseOutboxError> {
+    // Count every exact active binding in this same snapshot once. The left
+    // join keeps missing bindings at zero and duplicate bindings above one;
+    // neither can pass the original bound_lease == 1 check below.
     let rows = sqlx::query(
-        "SELECT o.operation_id, o.semantic_sha256, o.subject_id, o.destination_id,
+        "WITH active_lease_bindings AS (
+             SELECT generation, fencing_token, authority_epoch, owner_epoch,
+                    COUNT(*) AS bound_lease
+             FROM cognitive_local_leases
+             WHERE lease_id = ? AND state = 'active'
+             GROUP BY generation, fencing_token, authority_epoch, owner_epoch
+         )
+         SELECT o.operation_id, o.semantic_sha256, o.subject_id, o.destination_id,
                 o.payload_sha256, o.scope_sha256, o.policy_generation,
                 o.expected_predecessor_sha256, o.lease_id, o.event_id, o.outbox_id,
                 o.owner_agent_id, o.generation, o.fencing_token, o.authority_epoch, o.owner_epoch,
-                (SELECT COUNT(*) FROM cognitive_local_leases l
-                 WHERE l.lease_id = o.lease_id AND l.generation = o.generation
-                   AND l.fencing_token = o.fencing_token AND l.state = 'active'
-                   AND l.authority_epoch = o.authority_epoch AND l.owner_epoch = o.owner_epoch
-                ) AS bound_lease
+                COALESCE(l.bound_lease, 0) AS bound_lease
          FROM cognitive_operation_ledger o
+         LEFT JOIN active_lease_bindings l
+           ON l.generation = o.generation AND l.fencing_token = o.fencing_token
+             AND l.authority_epoch = o.authority_epoch AND l.owner_epoch = o.owner_epoch
          WHERE o.lease_id = ?
          ORDER BY o.operation_id",
     )
+    .bind(lease_id)
     .bind(lease_id)
     .fetch_all(&mut **transaction)
     .await
