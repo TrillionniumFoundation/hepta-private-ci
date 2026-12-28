@@ -119,6 +119,24 @@ fn preserves_overlong_descriptions_and_short_descriptions() {
 }
 
 #[test]
+fn preserves_anchors_and_aliases_in_nested_frontmatter() {
+    let parsed = parse_skill_frontmatter_metadata(
+        "---\nname: reusable\ndescription: &shared Reusable skill description\nmetadata:\n  short-description: *shared\n---\n",
+        || "fallback".to_string(),
+    )
+    .expect("YAML anchors and aliases must remain supported");
+
+    assert_eq!(
+        parsed,
+        ParsedSkillFrontmatter {
+            name: "reusable".to_string(),
+            description: "Reusable skill description".to_string(),
+            short_description: Some("Reusable skill description".to_string()),
+        }
+    );
+}
+
+#[test]
 fn safe_yaml_compat_preserves_literal_scalar_types_in_skill_frontmatter() {
     // Regression fixtures for the archived serde_yaml 0.9 compatibility
     // surface. The maintained parser must not turn a quoted-looking name

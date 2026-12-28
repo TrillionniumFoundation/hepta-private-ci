@@ -538,3 +538,7 @@ mod tests {
 #[cfg(all(test, unix))]
 #[path = "restart_journal_persistence_tests.rs"]
 mod persistence_tests;
+
+#[cfg(test)]
+#[path = "restart_journal_canonical_history_tests.rs"]
+mod canonical_restart_history_tests;

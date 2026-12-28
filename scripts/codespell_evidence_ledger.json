@@ -3,7 +3,7 @@
   "review_state": "task-authorized-review",
   "review_date": "2026-12-27",
   "review_timezone": "America/New_York",
-  "basis_commit": "9cc44853515e1c56a00206f91be9fe02039bb979",
+  "basis_commit": "1a3f08758e176e15349e05c8a3e200342ac6b6be",
   "prior_owner_review": {
     "review_state": "owner-approved",
     "review_date_utc": "2026-12-25",
@@ -1035,6 +1035,33 @@
           "count": 1
         }
       ]
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/WEIGHT_PROGRAMMING_RESEARCH.md",
+      "blob": "78e92c0fa40e24e12d9af9365ebe69d60e8417af",
+      "diagnostics": [
+        {
+          "line": 124,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tools/hcsn/foundation_20261227/hia_phase/build_source.py",
+      "blob": "a2bf76b5fee999769ead328e4a5cba1706064ce6",
+      "diagnostics": [
+        {
+          "line": 167,
+          "diagnostic_sha256": "4fdbc1e5886022c5c47faae49eddb2102e03b0e3e20967fcd516516c26b89f28",
+          "count": 1
+        },
+        {
+          "line": 168,
+          "diagnostic_sha256": "4fdbc1e5886022c5c47faae49eddb2102e03b0e3e20967fcd516516c26b89f28",
+          "count": 1
+        }
+      ]
     }
   ],
   "existing_encoding_warnings": [
@@ -1142,6 +1169,21 @@
       "from_encoding": "utf-8",
       "to_encoding": "iso-8859-1",
       "count": 1
+    }
+  ],
+  "additional_task_authorized_supplements": [
+    {
+      "reviewed_source_commit": "1a3f08758e176e15349e05c8a3e200342ac6b6be",
+      "same_source_blobs_at_commit": "3b45f83559e508a0b90ea1614031e3424d7e682f",
+      "previous_ledger_sha256": "c30873fc729701cab6bb4be314a9756b2b43b32d87195443dbe58a142cb20ce8",
+      "native_scan_job_id": "1a2ba454c8c-49c7-258e",
+      "scanner_stdout_sha256": "e64dc0463ea96580af369706b3c60e8fda69f0c061c6fcb780f2cabce08d67db",
+      "scanner_stderr_sha256": "9dd249ba9a03437f19b4aff9b8cde90e848c48fa7f8437edcb461b6d00d7be10",
+      "readable_review_sha256": "e7aaa92e3e1e6226eb1af65bbd395af3360fb88ae4fc034c8ca083cbfb9e84f5",
+      "diagnostic_paths": 2,
+      "diagnostic_occurrences": 3,
+      "encoding_warning_paths": 0,
+      "review_method": "Reviewed a mathematical product and a Python local identifier in the exact source blobs under current maintenance-task authorization; both source files remain unchanged."
     }
   ]
 }
