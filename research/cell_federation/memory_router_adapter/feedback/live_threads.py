@@ -1,5 +1,5 @@
 """One Event-coordinated real revocation race; no sleeps or added work."""
-from threading import Event, Thread
+from threading import Event, Thread, get_ident
 import time
 import traceback
 from unittest import mock
@@ -18,8 +18,32 @@ def L04(control):
     label = control.case["context_query"]["label"]
     control.enter(label, adopt=True)
     before = control.capture("before-race")
-    paused, release, revoke_entered, revoke_done = Event(), Event(), Event(), Event()
-    results, errors, started = {}, {}, []
+    paused, release, revoke_blocked, revoke_done = Event(), Event(), Event(), Event()
+    results, errors, started, probe_records = {}, {}, [], []
+    underlying_lock, revoker_ident = control.inputs.registry._lock, [None]
+    class ContentionProbe:
+        def acquire(self, *args, **kwargs):
+            return underlying_lock.acquire(*args, **kwargs)
+        def release(self):
+            return underlying_lock.release()
+        def locked(self):
+            return underlying_lock.locked()
+        def __enter__(self):
+            if get_ident() == revoker_ident[0]:
+                require(not probe_records, "feedback_duplicate_revocation_lock_probe")
+                acquired = underlying_lock.acquire(blocking=False)
+                probe_records.append(dict(thread_ident=get_ident(),
+                    underlying_lock_id=id(underlying_lock),
+                    registry_identity=control.inputs.registry.identity,
+                    nonblocking_acquire_succeeded=acquired,
+                    probe_monotonic_ns=time.monotonic_ns()))
+                if acquired:
+                    underlying_lock.release()
+                    raise ValueError("feedback_actual_revocation_lock_not_contended")
+                revoke_blocked.set()
+            return underlying_lock.__enter__()
+        def __exit__(self, *exc):
+            return underlying_lock.__exit__(*exc)
     original = control.owner._record
     def hold(event, data):
         value = original(event, data)
@@ -36,7 +60,7 @@ def L04(control):
                 traceback="".join(traceback.format_exception(error))[:16384])
     def revoke():
         try:
-            revoke_entered.set()
+            revoker_ident[0] = get_ident()
             epoch = control.inputs.revoke(control.inputs.permit(label))
             results["revoke"] = dict(epoch=epoch, returned_monotonic_ns=time.monotonic_ns())
         except BaseException as error:
@@ -48,10 +72,14 @@ def L04(control):
     # turn it into a reusable or quiescent owner.
     transition_thread = Thread(target=advance, name="feedback-owned-transition", daemon=True)
     revoke_thread = Thread(target=revoke, name="feedback-input-revocation", daemon=True)
-    patch = mock.patch.object(control.owner, "_record", hold)
-    patch.start()
+    patches = (mock.patch.object(control.owner, "_record", hold),
+               mock.patch.object(control.inputs.registry, "_lock", ContentionProbe()))
+    active_patches = []
     primary, joins, lifecycle_errors = None, [], []
     try:
+        for patch in patches:
+            patch.start()
+            active_patches.append(patch)
         started.append(transition_thread)
         transition_thread.start()
         require(paused.wait(10), "feedback_publication_pause_not_observed")
@@ -60,7 +88,10 @@ def L04(control):
                 "feedback_real_use_through_publication_locks")
         started.append(revoke_thread)
         revoke_thread.start()
-        require(revoke_entered.wait(10), "feedback_revocation_attempt_not_observed")
+        require(revoke_blocked.wait(10), "feedback_actual_revocation_lock_contention_not_observed")
+        require(len(probe_records) == 1
+                and probe_records[0]["nonblocking_acquire_succeeded"] is False
+                and underlying_lock.locked(), "feedback_same_underlying_lock_contention")
         require(not revoke_done.is_set(), "feedback_revocation_bypassed_held_input_guard")
     except BaseException as error:
         primary = error
@@ -100,11 +131,14 @@ def L04(control):
             patch_retained=True, owner_reuse_authorized=False,
             native_overlap_or_training_speedup_claimed=False))
         raise ThreadCompletionUnknown("feedback_actual_thread_completion_unknown") from primary
-    try:
-        patch.stop()
-    except BaseException as error:
-        lifecycle_errors.append(dict(phase="patch_restore", type=type(error).__name__, error=str(error)))
+    for index, patch in enumerate(reversed(active_patches)):
+        try:
+            patch.stop()
+        except BaseException as error:
+            lifecycle_errors.append(dict(phase="patch_restore", index=index,
+                                        type=type(error).__name__, error=str(error)))
     observed = dict(results=results, errors=errors, joins=joins, lifecycle_errors=lifecycle_errors,
+        actual_lock_probe=probe_records, underlying_lock_id=id(underlying_lock),
         primary=None if primary is None else dict(type=type(primary).__name__, error=str(primary)),
         confirmed_all_threads_joined=True)
     publish_json(control.root/"THREAD_RESULTS.json", observed)
@@ -112,7 +146,8 @@ def L04(control):
         raise primary
     require(not errors and not lifecycle_errors and all(not row.get("alive", True) and "join_error_type" not in row
                                for row in joins), "feedback_race_thread_failure")
-    require(set(results) == {"advance", "revoke"} and results["revoke"]["epoch"] == 1,
+    require(len(probe_records) == 1 and probe_records[0]["nonblocking_acquire_succeeded"] is False
+            and set(results) == {"advance", "revoke"} and results["revoke"]["epoch"] == 1,
             "feedback_race_actual_return_scope")
     published = control.capture("after-race-publication")
     stamp = published["global_publications"][-1]
@@ -129,7 +164,10 @@ def L04(control):
             and len(denied["readout_attempts"]) == 3,
             "feedback_revoked_followup_has_no_new_backend_work")
     return dict(actual_revocation_epoch=1, first_transition_published=1,
-        held_input_guard_observed=True, publication_observed_ns=stamp[1],
+        held_input_guard_observed=True, actual_contended_lock_acquire_observed=True,
+        nonblocking_contention_probes=1,
+        contention_probe_ns=probe_records[0]["probe_monotonic_ns"],
+        publication_observed_ns=stamp[1],
         revoke_return_ns=results["revoke"]["returned_monotonic_ns"],
         denied_followup_new_Rust_or_pair_calls=0, consumed_owner_attempts=3,
         actual_Memory_readouts=2, all_threads_joined=True)
