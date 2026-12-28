@@ -40,7 +40,7 @@ pub(crate) struct Signing {
     pub now: u64,
     pub verifier: Arc<LearningEvidenceVerifierV1>,
     pub principals: Vec<AuthenticatedPrincipalV1>,
-    keys: [SigningKey; 3],
+    keys: Vec<SigningKey>,
 }
 
 impl Signing {
@@ -62,6 +62,7 @@ impl Signing {
             LearningEvidenceRoleV1::Generator => 0,
             LearningEvidenceRoleV1::Observer => 1,
             LearningEvidenceRoleV1::Evaluator => 2,
+            LearningEvidenceRoleV1::CreditAllocator if self.keys.len() == 4 => 3,
             _ => return Err("unsupported test role".into()),
         };
         let principal = &self.principals[index];
@@ -104,18 +105,33 @@ pub(crate) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
+    let (writer, signing, _) = learning_with_allocator(path, mode, now, /*allocator*/ None)?;
+    Ok((writer, signing))
+}
+
+pub(crate) fn learning_with_allocator(
+    path: &Path,
+    mode: WitnessMode,
+    now: u64,
+    allocator: Option<SigningKey>,
+) -> TestResult<(LedgerWriter, Signing, ActivatedLearningTrustV1)> {
     std::fs::create_dir(path)?;
-    let keys = [
+    let mut keys = vec![
         SigningKey::from_bytes(&[11; 32]),
         SigningKey::from_bytes(&[22; 32]),
         SigningKey::from_bytes(&[33; 32]),
     ];
-    let names = ["generator", "observer", "evaluator"];
-    let roles = [
+    let mut names = vec!["generator", "observer", "evaluator"];
+    let mut roles = vec![
         LearningEvidenceRoleV1::Generator,
         LearningEvidenceRoleV1::Observer,
         LearningEvidenceRoleV1::Evaluator,
     ];
+    if let Some(key) = allocator {
+        keys.push(key);
+        names.push("allocator");
+        roles.push(LearningEvidenceRoleV1::CreditAllocator);
+    }
     let principals: Vec<_> = names
         .iter()
         .zip(&keys)
@@ -192,7 +208,7 @@ pub(crate) fn learning(
         }
     };
     let parent = open_directory(path)?;
-    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
+    let writer = LedgerWriter::from_durable(ledger, witness, activated.clone(), &parent, &parent)?;
     Ok((
         writer,
         Signing {
@@ -201,6 +217,7 @@ pub(crate) fn learning(
             principals,
             keys,
         },
+        activated,
     ))
 }
 

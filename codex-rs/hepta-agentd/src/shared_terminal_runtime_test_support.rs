@@ -26,13 +26,13 @@ use crate::SharedTerminalRuntimeHandleV1;
 use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 
 #[path = "native_terminal_owners_test_support.rs"]
-mod owners;
+pub(crate) mod owners;
 pub(crate) use owners::WitnessMode;
 pub(crate) use owners::digest;
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
-pub(super) struct Signing(owners::Signing);
+pub(crate) struct Signing(pub(crate) owners::Signing);
 
 impl std::ops::Deref for Signing {
     type Target = owners::Signing;
@@ -105,6 +105,12 @@ pub(crate) struct Fixture {
 
 impl Fixture {
     pub async fn new(mode: WitnessMode) -> Self {
+        Self::with_learning(|path, now| learning(path, mode, now)).await
+    }
+
+    pub(crate) async fn with_learning(
+        make: impl FnOnce(&Path, u64) -> (Arc<IntuitionPolicyLearningSink>, Signing),
+    ) -> Self {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -138,7 +144,7 @@ impl Fixture {
         .expect("real config");
         let identity = config.identity().clone();
         let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
-        let (learning, signing) = learning(&canonical.join("learning"), mode, now);
+        let (learning, signing) = make(&canonical.join("learning"), now);
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
             policy_digest: digest("native-policy"),
