@@ -1,0 +1,44 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_library")
+load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:qualification_lease_clock.bzl", "qualification_lease_clock_library")
+
+_UNIT_TEST_DEPENDENCIES = {
+    "//codex-rs/hepta-bellman-operator": "//codex-rs/hepta-bellman-operator:hepta-bellman-operator-test-lib",
+    "//codex-rs/hepta-intelligence": "//codex-rs/hepta-intelligence:hepta-intelligence-test-lib",
+    "//codex-rs/hepta-intelligence-eval": "//codex-rs/hepta-intelligence-eval:hepta-intelligence-eval-test-lib",
+    "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
+    "//codex-rs/hepta-prompt-optimizer": "//codex-rs/hepta-prompt-optimizer:hepta-prompt-optimizer-test-lib",
+}
+
+codex_rust_crate(
+    name = "hepta-agent-components",
+    crate_name = "codex_hepta_agent_components",
+    integration_test_library_targets = {
+        "hepta-agent-components-frozen_generator_wire-test": ":hepta-agent-components-frozen-wire-lib",
+    },
+    unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
+    unit_test_features = ["qualification-legacy-learning-write"],
+)
+
+# The bounded wire transport has no effectful Eval or Ledger host dependencies.
+rust_library(
+    name = "hepta-agent-components-frozen-wire-lib",
+    srcs = glob(["src/**/*.rs"]),
+    crate_features = ["frozen-generator-wire"],
+    crate_name = "codex_hepta_agent_components",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    visibility = ["//visibility:public"],
+    deps = all_crate_deps() + [
+        "@crates//:serde",
+        "@crates//:serde_json",
+    ],
+)
+
+qualification_lease_clock_library(
+    name = "hepta-agent-components",
+    base_replacements = _UNIT_TEST_DEPENDENCIES,
+    crate_features = ["qualification-legacy-learning-write"],
+    crate_name = "codex_hepta_agent_components",
+)

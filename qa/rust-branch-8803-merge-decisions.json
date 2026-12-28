@@ -1,0 +1,637 @@
+[
+  {
+    "path": "codex-rs/codex-mcp/src/binding_retained_tests.rs",
+    "resolution": "ours",
+    "reason": "Current rmcp server handler interface uses ServerConfig; donor restores obsolete ServerInfo spelling."
+  },
+  {
+    "path": "codex-rs/core/src/guardian/review_session_completion_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep retained submission-loop sender and observable termination future, rather than reverting to an eternally pending fixture future."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/client_automation_listing.rs",
+    "resolution": "ours",
+    "reason": "timeout is already imported through parent client module; donor is only an extra redundant use."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/client_dev_memory_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve repository pretty_assertions import; donor only removes it."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/dev_memory_owner.rs",
+    "resolution": "ours",
+    "reason": "Preserve dedicated owner-private State module; donor moves secret token state back into RPC protocol."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/dev_memory_owner_client.rs",
+    "resolution": "ours",
+    "reason": "Keep boxed Pending Head enum variant and corresponding equality dereference; donor reverts large-enum layout fix."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/dev_memory_owner_protocol.rs",
+    "resolution": "ours",
+    "reason": "State is already defined exactly in dev_memory_owner_state.rs, separate from client frames."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/dev_memory_owner_store.rs",
+    "resolution": "ours",
+    "reason": "Keep private State import required by the current state-module boundary."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/dev_memory_owner_transition_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve pretty_assertions import; no other donor change."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/dev_native_record_host_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve pretty_assertions import; no other donor change."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/dev_native_record_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve pretty_assertions import; no other donor change."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/intelligence_ingress_authoritative.rs",
+    "resolution": "ours",
+    "reason": "Current AgentdIntelligenceInvocationProviderV1 retains build(identity,record), plus explicit required product/physical qualification methods. Donor restores an incompatible published-only build ABI and removes qualification boundary documentation."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/intelligence_ingress_authoritative_tests.rs",
+    "resolution": "ours",
+    "reason": "Retain current trait build call and both default qualification-denial assertions; donor replaces trait ABI and removes denials."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/learning_withdrawal_tests.rs",
+    "resolution": "ours",
+    "reason": "Current guarded candidate use requires explicit now alongside current registry view; donor removes time input."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/native_memory_factory_lifecycle.rs",
+    "resolution": "ours",
+    "reason": "Keep documentation specifying bounded owner and reconciliation responsibility; no behavioral donor change."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/neuron_selected_artifact.rs",
+    "resolution": "ours",
+    "reason": "Keep current with_current(view,now,callback) ABI and all inline tests. Donor extracts old tests and removes explicit freshness time."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/notes_root_inputs.rs",
+    "resolution": "ours",
+    "reason": "Preserve paired recovery trust inputs, absolute checked session deadline and registered input tests; donor removes them and replaces deadline by duration."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/notes_root_startup.rs",
+    "resolution": "ours",
+    "reason": "Preserve prepared-config root admission, original absolute deadline bounded recovery preflight, and Notes organ profile gate. Donor restores weaker and incompatible lifetime/input path."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/shared_dense_cell.rs",
+    "resolution": "ours",
+    "reason": "Current learner API supports explicit CellHeadUpdateObjectiveV1; donor removes required objective selection."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/shared_dense_cell_training.rs",
+    "resolution": "ours",
+    "reason": "Retain explicit objective and separately retained parent anchors passed to new_with_objective; donor reverts to old dataset anchor layout and implicit objective."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/control_lifecycle_tests.rs",
+    "resolution": "ours",
+    "reason": "Current control_join_tests already tests accepted-health join, abort owner cleanup, and stronger exact owner-entry failure behavior. Donor third test contradicts current deliberate rejection of malformed/unadmitted frames without poisoning healthy shutdown."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/state_native_memory_drain_tests.rs",
+    "resolution": "theirs",
+    "reason": "Retain donor Unix 0700 home fixture creation before child CODEX_HOME lookup; no production behavior or assertion removed."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_admissions.rs",
+    "resolution": "ours",
+    "reason": "Current sync_recovered_owner_file takes the original retained File only; donor adds an obsolete pathname argument."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_admissions_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep CurrentRegistryValidityV1 and explicit use-time checks in the current guarded ABI."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_current_closure.rs",
+    "resolution": "ours",
+    "reason": "Keep settled-revocation gate for new closure and original recovery semantics for historical closures."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_current_closure_tests.rs",
+    "resolution": "ours",
+    "reason": "Current explicit witness checkpoint obstruction targets the post-CURRENT phase; physical pre-existing obstruction is separately tested as preflight refusal."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_current_closure_validation.rs",
+    "resolution": "ours",
+    "reason": "Preserve explicit revocation exclusion in publication-closure validation."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_current_reader_complete.rs",
+    "resolution": "ours",
+    "reason": "Retain mandatory complete withdrawal floor check through current DurableWithdrawalFloor API."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_drain_control.rs",
+    "resolution": "ours",
+    "reason": "Retain atomic drain installation, exact private staging recovery and inode/link checks. Donor removes this implemented recovery path."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_drain_control_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep host interoperability tests; all donor staging tests already exist in registered owner_drain_staging_original_tests.rs with same assertions."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_file_boundary.rs",
+    "resolution": "ours",
+    "reason": "Current terminal pair reader verifies same file before/after open. Donor invokes open_owner_file_read_only, absent from current host API."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_file_boundary_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep additional completed-payload retry regression proving missing durable bytes are never recreated."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_host_witness_preflight_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep deterministic post-CURRENT obstruction and separate pre-existing obstruction refusal regression; donor removes the latter."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_pending_retirement.rs",
+    "resolution": "ours",
+    "reason": "Preserve settled revocations, exclusion of revocation checkpoints, and retained-File synchronization ABI."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_pending_retirement_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep post-CURRENT fault injection matching current strict preflight protocol."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_publication_suffix.rs",
+    "resolution": "ours",
+    "reason": "Preserve settled-revocations requirement before publication suffix validation."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_read_channel_files.rs",
+    "resolution": "ours",
+    "reason": "Preserve complete current withdrawal floor requirement before opening the read channel."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_service_clock.rs",
+    "resolution": "ours",
+    "reason": "Keep public fallible phase-clock publication APIs and monotonic refresh; donor removes these APIs."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_service_current_closure.rs",
+    "resolution": "ours",
+    "reason": "Preserve settled withdrawal, preparation/recovery fences and observation retention on uncertain failure."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_service_retirement.rs",
+    "resolution": "ours",
+    "reason": "Preserve settled withdrawal, preparation/recovery fences and observation retention on uncertain retirement."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_service_suffix.rs",
+    "resolution": "ours",
+    "reason": "Preserve current settled-withdrawal, original-preparation and revocation gates."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_service_withdrawal.rs",
+    "resolution": "ours",
+    "reason": "Preserve stronger settled-withdrawal requirement before exposing current reader."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_service_withdrawn_current_closure.rs",
+    "resolution": "ours",
+    "reason": "Preserve current original-preparation, revocation and observation uncertainty gates."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/pinned_provenance_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep explicit CURRENT validity bounds and consuming time in every cache use."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/publication_tests.rs",
+    "resolution": "theirs",
+    "reason": "Retain additive donor V2-source substitution denial regression, all existing publication tests unchanged."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/snapshot_directory.rs",
+    "resolution": "ours",
+    "reason": "Preserve Unix symlink-directory refusal before platform-native directory synchronization."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/typed_candidate_owner_positive_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep current authenticated withdrawal.CURRENT record fixture; numbered floor is separate mode."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/typed_candidate_owner_v5.rs",
+    "resolution": "ours",
+    "reason": "Keep current explicit-time guarded candidate ABI and validity regression registration; donor removes now and validity checks."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/typed_candidate_v5.rs",
+    "resolution": "ours",
+    "reason": "Keep current explicit-time guarded candidate ABI and validity regression registration; donor removes now and validity checks."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/typed_candidate_v5_fixtures.rs",
+    "resolution": "ours",
+    "reason": "Keep current explicit-time guarded candidate ABI and validity regression registration; donor removes now and validity checks."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/typed_candidate_v5_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep current explicit-time guarded candidate ABI and validity regression registration; donor removes now and validity checks."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/selection_currentness.rs",
+    "resolution": "ours",
+    "reason": "Keep split selection_guard implementation; donor additional validation is composed into that existing guard instead of defining duplicate method."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_service_original_read_view.rs",
+    "resolution": "ours",
+    "reason": "Keep mandatory original withdrawal floor opening and existing exact ACK reader in owner_service_original_inputs. Additional complete profile entry is composed with current strict open."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/selection_guard.rs",
+    "resolution": "composed",
+    "reason": "Preserve donor deny-all, retained credential issuance and artifact-owner-trust checks in existing split guard without duplicate impl."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/model_worker_dynamic_gate_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep pretty_assertions imports; donor only removes them."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs",
+    "resolution": "ours",
+    "reason": "Preserve encoder completion exports and original-owner observed path API, removed by donor."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v7_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve required owner identity and receipt-binding regression tests absent from donor."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_shadow_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep pretty_assertions imports; donor only removes them."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_generation.rs",
+    "resolution": "ours",
+    "reason": "Keep explicit current-input binding, provider admission and continuation APIs; donor replaces them by the older ungated loop."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs",
+    "resolution": "ours",
+    "reason": "Keep current provider and continuation gates on Refine and local Emit, including the gate-bound decision digest."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_generation_profile.rs",
+    "resolution": "ours",
+    "reason": "Preserve complete current-action catalog required by current bound per-step policy."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_generation_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep retained-owner qualification_file_bytes API and registered continuation regressions."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_persistent_history_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve real warm read and complete App Server restart before cold reconciliation. Donor removes those assertions and references absent child-runner helpers."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_reconciliation_physical_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve pretty_assertions import; no other donor difference."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_turn_record_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve CognitiveBranchPlainPayload refusal case and precise assertions."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_turn_remote_memory_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve positive proof that mutated receipts reached complete persistence checks and reject cognitive-branch export; retain valid Running-envelope generation."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_turn_replay.rs",
+    "resolution": "ours",
+    "reason": "Preserve exhaustive refusal of newer private projections under the original v1 Replay grant."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_turn_replay_physical_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve pretty_assertions import; no other donor difference."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_turn_replay_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve plain-profile, final-answer projection and cognitive-branch refusal regression coverage."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_turn_replay_wire.rs",
+    "resolution": "ours",
+    "reason": "Preserve has_plain_visible_input_profile gate before serializing original Replay request."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_dispatch.rs",
+    "resolution": "ours",
+    "reason": "Keep current retained FinalUseAuthority observe_now_unix_ms ABI; donor restores alternate method spelling."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/smollm_cognitive_daemon_args.rs",
+    "resolution": "ours",
+    "reason": "Preserve reviewed OwnerV1 default and explicit OwnerV1/OwnerV2/CellV2 support; donor removes backward-compatible mode."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/smollm_cognitive_daemon_args_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve explicit and omitted OwnerV1 compatibility tests."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/durable_metrics_panic_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve real concrete Evidence writer and deterministic post-sync panic injection; donor reverts to an arbitrary callback sink absent from current production boundary."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/journal_checkpoint_replay.rs",
+    "resolution": "ours",
+    "reason": "Preserve current separate canonical feature/dispatch namespaces, capacity bounds, physical CRLF frame accounting, complete liability sum and final disjointness pass. Donor restores older two-family layout and weaker aggregate reservations."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/journal_checkpoint_replay_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve exact current replay state, legacy inline compatibility fixture, CRLF physical-boundary regression and separate canonical feature/dispatch assertions."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/journal_reservation_merge_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve complete cross-family liabilities, exact current serializer measurements, independent dispatch reserve positive control and prefix-compaction regressions."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/local_candidate_checkpoint.rs",
+    "resolution": "ours",
+    "reason": "Keep current generation_maintenance seam and validated dependent-history preservation before checkpointing."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/local_candidate_completion.rs",
+    "resolution": "ours",
+    "reason": "Keep complete liability accounting across all source/candidate families and registered completion tests."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/native_candidate_completion.rs",
+    "resolution": "ours",
+    "reason": "Keep complete liability accounting and original plaintext-only exclusions for execution-bound and retired sources."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/native_candidate_completion_tests.rs",
+    "resolution": "composed",
+    "reason": "Preserve all current compaction/reservation/protected-output tests; append additive donor reconciliation-marker refusal regression."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/native_checkpoint.rs",
+    "resolution": "ours",
+    "reason": "Keep modern content-addressed active writer, old inline read compatibility, mixed-format refusal, current counters and legacy line conversion. Donor restores old inline writer and stale active_reservations field."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/native_growth_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve real current compaction failpoints, exact child-owned unpublished file checks and current counter names."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/native_prepared_input_v2_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve current prepared-input checkpoints and old inline compatibility registrations; donor restores older alternate test module."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/native_usage_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve current stale-revision error distinction, in_flight_count ABI and exact full-journal usage liability assertions."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/neuron_control.rs",
+    "resolution": "ours",
+    "reason": "Preserve current neuron_dispatch identity namespace and complete append liabilities for all optional owners."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/neuron_feature_readback.rs",
+    "resolution": "ours",
+    "reason": "Keep current canonical typed feature-request readback and explicit dispatch readback contract; donor restores old legacy feature layout."
+  },
+  {
+    "path": "codex-rs/hepta-ndu/src/generation_completion.rs",
+    "resolution": "ours",
+    "reason": "Keep current execution-evidence module and exports; donor only removes those active interfaces."
+  },
+  {
+    "path": "codex-rs/hepta-ndu/src/generation_execution.rs",
+    "resolution": "ours",
+    "reason": "Keep actual observed generation event log and passive-path method; donor deletes observation calls and existing API."
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/cell_head_training_compatibility_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep CellHeadTrainingJournal and status imports required by current fixture; remaining donor differences are formatting."
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/cell_head_update_anchor_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve current separate-anchor, explicit-objective API and u128::MAX retained-binding regression; donor restores obsolete embedded anchors."
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/cell_training_data.rs",
+    "resolution": "ours",
+    "reason": "Keep explicit frame_store::Store::recover disambiguation; donor changes only equivalent receiver spelling."
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/cell_training_data_tests.rs",
+    "resolution": "ours",
+    "reason": "No functional donor delta; retain current formatted tests."
+  },
+  {
+    "path": "codex-rs/hepta-prompt-optimizer/src/policy.rs",
+    "resolution": "ours",
+    "reason": "Retain registered policy_restoration_tests and argument comments; donor removes test registration without replacing functionality."
+  },
+  {
+    "path": "codex-rs/hepta-prompt-optimizer/src/policy_digest.rs",
+    "resolution": "ours",
+    "reason": "Donor differences are argument comments and formatting only."
+  },
+  {
+    "path": "codex-rs/hepta-prompt-optimizer/src/policy_enumeration_pricing.rs",
+    "resolution": "ours",
+    "reason": "Donor differences are argument comments and formatting only."
+  },
+  {
+    "path": "codex-rs/hepta-prompt-optimizer/src/policy_portfolio.rs",
+    "resolution": "ours",
+    "reason": "Donor differences are argument comments and formatting only."
+  },
+  {
+    "path": "codex-rs/hepta-prompt-optimizer/src/policy_portfolio_helpers.rs",
+    "resolution": "ours",
+    "reason": "Donor differences are argument comments and formatting only."
+  },
+  {
+    "path": "codex-rs/hepta-memory-retrieval/src/lifecycle.rs",
+    "resolution": "ours",
+    "reason": "Preserve documented contract and registered lifecycle_tests.rs; donor inlines the same three lifecycle tests."
+  },
+  {
+    "path": "codex-rs/hepta-memory-retrieval/src/lifecycle_append.rs",
+    "resolution": "ours",
+    "reason": "Only argument-comment removal on checked_add; preserve current source."
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_retirement_migration_tests.rs",
+    "resolution": "ours",
+    "reason": "Use current test-pool API and exact historical replay migration; donor restores absent helper and obsolete active migration path."
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/local_notes_fence.rs",
+    "resolution": "ours",
+    "reason": "Current local_lease_outbox already performs donor reconciliation, exact source-chain pairing and transactional proof validation; retain these implementations and current typed/legacy receipt compatibility, not duplicate obsolete ReconciliationEvidence API."
+  },
+  {
+    "path": "codex-rs/hepta-native-journal/src/journal.rs",
+    "resolution": "ours",
+    "reason": "Preserve clone of checksum accessed through a borrowed first record; donor removes clone only."
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/production_history.rs",
+    "resolution": "ours",
+    "reason": "Preserve verify_current_evidence local epoch and authority qualification; donor bypasses that wrapper."
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/production_unlearning.rs",
+    "resolution": "ours",
+    "reason": "Preserve authenticated historical issuance-context verification, which does not grant present authority; donor wrongly treats historical issuance as active-use validation."
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/production_unlearning_recovery_tests.rs",
+    "resolution": "ours",
+    "reason": "Preserve retained_unlearning_metadata_does_not_grant_current_admission test and expiry/activation append denials; donor removes coverage."
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/product_owner_contract_tests.rs",
+    "resolution": "ours",
+    "reason": "Same fixture and whole-object contract assertions on both sides; keep current imports and formatting."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_admission_recovery.rs",
+    "resolution": "ours",
+    "reason": "Current exact-domain reconstruction and recovery_view validate the journal before returning DENY_ALL historical recovery. Current owner_revocation_current inspect/validate_chain derives and checks all durable effect files and receipts before current read/use. Donor calls absent revocation::validate_transition/validate_durable_binding and would replace the stronger current shared chain invariant with an older one."
+  },
+  {
+    "path": "codex-rs/hepta-automation/src/store_open.rs",
+    "resolution": "composed",
+    "reason": "Retain exact current migration lineage; compose donor task-row ownership preflight before any migration under the same write transaction."
+  },
+  {
+    "path": "codex-rs/hepta-automation/src/owner_preflight_tests.rs",
+    "resolution": "composed",
+    "reason": "Retain current historical migration versions and rollback cases; add matching metadata plus foreign task row denial regression with unchanged full migration history and retained facts."
+  },
+  {
+    "path": "codex-rs/hepta-types/src/execution_contract_tests.rs",
+    "resolution": "composed",
+    "reason": "Preserve V2 receipt/status/retry and protocol-boundary tests; append donor protocol/version/connection digest-binding regression with its fixture."
+  },
+  {
+    "path": "codex-rs/windows-sandbox-rs/src/token_filesystem_tests.rs",
+    "resolution": "composed",
+    "reason": "Preserve private token filesystem characterization; add donor public legacy-factory refusal tests using explicit public entry points, without replacing actual filesystem tests."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/launch_publication_tests.rs",
+    "resolution": "ours",
+    "reason": "Retain current TickLaunchFleet argument and Unix runtime-owned pending_exit assertions; donor restores obsolete slot-level layout."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/process_exit_diagnostic_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep legacy witness import for legacy diagnostic fixture; current Unix process_exit_witness is the distinct modern observed-exit protocol."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/process_launch_failure_tests.rs",
+    "resolution": "ours",
+    "reason": "Keep current Unix launch protocol and raw pre-creation versus attempted-creation denial tests. Donor uses absent before_spawn/proves_no_spawn APIs and replaces exact current launch witnesses with obsolete portable layout."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/recovery_admission_tests.rs",
+    "resolution": "ours",
+    "reason": "Retain immutable release-qualified fixture, actual deferred Stop application on normal tick, and its public-recovery regression. Donor mutates a published lease and removes that regression."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/recovery_control_tests.rs",
+    "resolution": "ours",
+    "reason": "No functional donor change; formatting only."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/recovery_ownership.rs",
+    "resolution": "ours",
+    "reason": "Keep collection of both main and Matrix faults; donor collapses Vec into one Option and would hide one fault."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/recovery_ownership_tests.rs",
+    "resolution": "ours",
+    "reason": "Retain current Vec-of-faults and TickLaunchFleet APIs. Donor changes only these older signatures and formatting."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/unix_child_handoff_macos_tests.rs",
+    "resolution": "ours",
+    "reason": "On macOS UnixProcessHandle::Child is cfg-excluded; donor adds a nonexistent macOS match variant."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/unix_control_io.rs",
+    "resolution": "ours",
+    "reason": "Current shared unix_connect already implements bounded nonblocking connect, CLOEXEC, Darwin SO_NOSIGPIPE, peer verification and backlog refusal across platforms. Preserve shared tested helper instead of donor duplicated local implementation."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/restart_budget_identity_tests.rs",
+    "resolution": "theirs",
+    "reason": "Add donor exact window identity assertions and cancellation/corruption/companion-domain tests. Current unchanged publisher reconfirms descriptors without rewriting and supplies all tested APIs."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/process_exit_record.rs",
+    "resolution": "composed",
+    "reason": "Retain donor V3 exact observed-exit bridge and byte-compatible V2 serialization; wire bridge type to actual current legacy module."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/process_exit_recovery.rs",
+    "resolution": "composed",
+    "reason": "Compose donor V3 exact facts through the current modern descriptor-bound ACK/removal/completion protocol; preserve modern launch/absence fences, pending Kill ownership and marker clearing. Missing or substituted secondary proof fails closed instead of using V2 cleanup."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/process_exit_recovery_tests.rs",
+    "resolution": "composed",
+    "reason": "Retain current legacy/current protocol boundary tests and current restart APIs. Donor owned-restart ACK coverage already exists in active process_launch_publication_tests; add real-file V3 import, ACK retry, post-unlink retry, missing/substituted-proof denial and exact lifecycle denial regressions."
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/process_exit_witness_tests.rs",
+    "resolution": "composed",
+    "reason": "Add donor exact V2 serialized bytes/digest compatibility regression while preserving every current legacy witness test."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/cell_evidence_runtime_tests.rs",
+    "resolution": "composed",
+    "reason": "Keep donor real runtime V4 recovery setup, wiring the existing tests/support/recovery.rs product-owner fixture instead of a missing evidence_image_preparation helper. Add a stopped-registration setup hook to the current runtime fixture before its Starting transition and live state ownership."
+  }
+]

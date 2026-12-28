@@ -4,6 +4,7 @@ use crate::ProcessExit;
 use crate::ProcessIdentity;
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::ProcessLease;
+use crate::process_exit_bridge::ObservedExitBridge;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
@@ -54,6 +55,8 @@ pub(crate) struct DurableProcessExitWitness {
     exit_success: Option<bool>,
     exit_code: Option<i32>,
     pub cleanup: Option<ExitCleanup>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub observed_exit_bridge: Option<ObservedExitBridge>,
     pub operation_sha256: Sha256Digest,
     pub record_sha256: Sha256Digest,
 }
@@ -75,6 +78,7 @@ impl DurableProcessExitWitness {
             exit_success: None,
             exit_code: None,
             cleanup: None,
+            observed_exit_bridge: None,
             operation_sha256: Sha256Digest::for_bytes(b"pending"),
             record_sha256: Sha256Digest::for_bytes(b"pending"),
         };
@@ -91,19 +95,26 @@ impl DurableProcessExitWitness {
         kind: ProcessExitObservationKind,
         exit: ProcessExit,
         cleanup: ExitCleanup,
+        bridge: Option<ObservedExitBridge>,
     ) -> Result<Self, ProcessExitWitnessError> {
         self.phase = ProcessExitWitnessPhase::ExitObserved;
         self.observation_kind = Some(kind);
         self.exit_success = Some(exit.success);
         self.exit_code = exit.code;
         self.cleanup = Some(cleanup);
+        if let Some(bridge) = bridge {
+            self.schema_version = 3;
+            self.observed_exit_bridge = Some(bridge);
+            self.operation_sha256 = self.operation_digest()?;
+        }
         self.seal()
     }
     pub(super) fn validate(&self) -> Result<(), ProcessExitWitnessError> {
         let no_exit = self.observation_kind.is_none()
             && self.exit_success.is_none()
             && self.exit_code.is_none()
-            && self.cleanup.is_none();
+            && self.cleanup.is_none()
+            && self.observed_exit_bridge.is_none();
         let valid_state = match self.phase {
             ProcessExitWitnessPhase::LaunchPrepared
             | ProcessExitWitnessPhase::AbortedBeforeOwner => {
@@ -128,7 +139,19 @@ impl DurableProcessExitWitness {
                         || (self.exit_success == Some(false) && self.exit_code.is_none()))
             }
         };
-        if self.schema_version != 2 || self.spawn_generation == 0 || !valid_state {
+        let valid_version = match self.schema_version {
+            2 => self.observed_exit_bridge.is_none(),
+            3 => {
+                self.observed_exit_bridge.is_some()
+                    && matches!(
+                        self.phase,
+                        ProcessExitWitnessPhase::ExitObserved | ProcessExitWitnessPhase::Completed
+                    )
+                    && self.observation_kind == Some(ProcessExitObservationKind::PolledExit)
+            }
+            _ => false,
+        };
+        if !valid_version || self.spawn_generation == 0 || !valid_state {
             return Err(ProcessExitWitnessError::Invalid(
                 "process exit phase or bounded ownership facts are invalid".to_string(),
             ));
@@ -136,6 +159,24 @@ impl DurableProcessExitWitness {
         if let Some(identity) = &self.process_identity {
             ProcessIdentity::new(identity.system_id(), identity.incarnation())
                 .map_err(|error| ProcessExitWitnessError::Invalid(error.to_string()))?;
+        }
+        #[cfg(not(unix))]
+        if self.observed_exit_bridge.is_some() {
+            return Err(ProcessExitWitnessError::Invalid(
+                "this exit requires the Unix retained-descriptor acknowledgement protocol"
+                    .to_owned(),
+            ));
+        }
+        if let Some(bridge) = &self.observed_exit_bridge {
+            bridge.validate(
+                &self.lease()?,
+                self.exit().ok_or_else(|| {
+                    ProcessExitWitnessError::Invalid("bridge has no exit".to_owned())
+                })?,
+                self.cleanup.ok_or_else(|| {
+                    ProcessExitWitnessError::Invalid("bridge has no cleanup".to_owned())
+                })?,
+            )?;
         }
         if self.operation_sha256 != self.operation_digest()?
             || self.record_sha256 != self.record_digest()?
@@ -153,25 +194,47 @@ impl DurableProcessExitWitness {
         ))?;
         Ok(Sha256Digest::from_sha256_output(Sha256::digest(
             [
-                b"hepta-supervisor:process-exit-operation:v2".as_slice(),
+                if self.schema_version == 2 {
+                    b"hepta-supervisor:process-exit-operation:v2".as_slice()
+                } else {
+                    b"hepta-supervisor:process-exit-operation:v3".as_slice()
+                },
                 &bytes,
             ]
             .concat(),
         )))
     }
     fn record_digest(&self) -> Result<Sha256Digest, ProcessExitWitnessError> {
-        let bytes = serde_json::to_vec(&(
-            &self.operation_sha256,
-            &self.process_identity,
-            self.phase,
-            self.observation_kind,
-            self.exit_success,
-            self.exit_code,
-            self.cleanup,
-        ))?;
+        // Keep the v2 tuple and domain exactly unchanged for existing records.
+        let bytes = if self.schema_version == 2 {
+            serde_json::to_vec(&(
+                &self.operation_sha256,
+                &self.process_identity,
+                self.phase,
+                self.observation_kind,
+                self.exit_success,
+                self.exit_code,
+                self.cleanup,
+            ))?
+        } else {
+            serde_json::to_vec(&(
+                &self.operation_sha256,
+                &self.process_identity,
+                self.phase,
+                self.observation_kind,
+                self.exit_success,
+                self.exit_code,
+                self.cleanup,
+                &self.observed_exit_bridge,
+            ))?
+        };
         Ok(Sha256Digest::from_sha256_output(Sha256::digest(
             [
-                b"hepta-supervisor:process-exit-record:v2".as_slice(),
+                if self.schema_version == 2 {
+                    b"hepta-supervisor:process-exit-record:v2".as_slice()
+                } else {
+                    b"hepta-supervisor:process-exit-record:v3".as_slice()
+                },
                 &bytes,
             ]
             .concat(),

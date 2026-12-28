@@ -84,6 +84,12 @@ struct RuntimeFixture {
 }
 
 fn runtime_fixture() -> RuntimeFixture {
+    runtime_fixture_with_setup(|_, _, _| {})
+}
+
+fn runtime_fixture_with_setup(
+    setup: impl FnOnce(&FleetRegistry, &codex_hepta_fleet::AgentRecord, &std::path::Path),
+) -> RuntimeFixture {
     #[cfg(target_os = "macos")]
     let temp = tempfile::tempdir_in("/tmp").expect("temporary root");
     #[cfg(not(target_os = "macos"))]
@@ -113,6 +119,9 @@ fn runtime_fixture() -> RuntimeFixture {
     let manifest = AgentManifest::new(agent_id.clone(), binding, ResourceBudget::local_default())
         .expect("agent manifest");
     let record = registry.register(manifest).expect("register agent");
+    // Offline image preparation must hold the actual stopped owner before the
+    // fixture starts this generation or acquires its live state writers.
+    setup(&registry, &record, &root);
     registry
         .compare_and_transition(
             &agent_id,

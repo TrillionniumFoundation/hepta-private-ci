@@ -2,6 +2,8 @@
 
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
+use std::error::Error;
+use std::fmt;
 
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
@@ -123,6 +125,14 @@ pub enum OrganGraphError {
     UnsafeFallback,
     FailureDomain,
 }
+
+impl fmt::Display for OrganGraphError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "{self:?}")
+    }
+}
+
+impl Error for OrganGraphError {}
 
 impl OrganGraphsV1 {
     pub fn validate(&self) -> Result<ValidatedOrganGraphsV1, OrganGraphError> {

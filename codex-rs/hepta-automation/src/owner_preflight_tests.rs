@@ -449,3 +449,57 @@ async fn competing_fresh_owners_cannot_both_initialize() {
         _ => panic!("competing fresh initialization must admit exactly one owner"),
     }
 }
+
+#[tokio::test]
+async fn matching_metadata_owner_cannot_adopt_foreign_task_rows() {
+    let directory = tempfile::tempdir().expect("owner root");
+    let root = directory.path().canonicalize().expect("canonical root");
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("owner");
+    let store = AutomationStore::open_root(root.clone(), owner.clone())
+        .await
+        .expect("new owner");
+    sqlx::query(
+        "INSERT INTO automation_tasks(task_id, owner_agent_id, thread_id, prompt, schedule_kind, state, next_occurrence, created_at_ms, updated_at_ms)
+         VALUES ('018f4f72-5f8f-7cc1-8f55-df9fb3aa2c30', '018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13', 'retained-thread', 'foreign row', 'once', 'cancelled', 1, 10, 20)",
+    )
+    .execute(&store.pool)
+    .await
+    .expect("foreign retained task fixture");
+    let before: Vec<(i64, String, String, Vec<u8>, bool, i64)> = sqlx::query_as(
+        "SELECT version,description,CAST(installed_on AS TEXT),checksum,success,execution_time FROM _sqlx_migrations ORDER BY version",
+    )
+    .fetch_all(&store.pool)
+    .await
+    .expect("migration history");
+    assert!(matches!(
+        AutomationStore::open_root(root, owner.clone()).await,
+        Err(AutomationError::AccessDenied)
+    ));
+    let after: Vec<(i64, String, String, Vec<u8>, bool, i64)> = sqlx::query_as(
+        "SELECT version,description,CAST(installed_on AS TEXT),checksum,success,execution_time FROM _sqlx_migrations ORDER BY version",
+    )
+    .fetch_all(&store.pool)
+    .await
+    .expect("unchanged migration history");
+    assert_eq!(after, before);
+    let metadata_owner: String =
+        sqlx::query_scalar("SELECT owner_agent_id FROM automation_meta")
+            .fetch_one(&store.pool)
+            .await
+            .expect("retained metadata owner");
+    assert_eq!(metadata_owner, owner.as_str());
+    let facts: Vec<(String, String, String)> =
+        sqlx::query_as("SELECT owner_agent_id,prompt,state FROM automation_tasks ORDER BY task_id")
+            .fetch_all(&store.pool)
+            .await
+            .expect("retained task facts");
+    assert_eq!(
+        facts,
+        vec![(
+            "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13".to_owned(),
+            "foreign row".to_owned(),
+            "cancelled".to_owned(),
+        )]
+    );
+    store.close().await;
+}

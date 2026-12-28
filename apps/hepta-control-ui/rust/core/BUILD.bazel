@@ -1,0 +1,37 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+_CORE_DEPS = [
+    "@crates//:serde",
+    "@crates//:serde_json",
+    "@crates//:sha2",
+    "@crates//:unicode-normalization-0.1.26",
+]
+
+# Preserve the app crate's real relative source paths and shared UI modules.
+rust_library(
+    name = "core",
+    srcs = glob(
+        ["src/**/*.rs"],
+        exclude = ["src/bin/**/*.rs"],
+    ),
+    compile_data = [
+        "//apps/hepta-ui-shared:chat.rs",
+        "//apps/hepta-ui-shared:chat_transport.rs",
+    ],
+    crate_name = "hepta_control_core",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    version = "0.1.0",
+    visibility = ["//visibility:public"],
+    deps = _CORE_DEPS,
+)
+
+rust_test(
+    name = "core-unit-tests",
+    compile_data = glob([
+        "tests/fixtures/**",
+        "tests/unit/**/*.rs",
+    ]),
+    crate = ":core",
+    deps = _CORE_DEPS,
+)

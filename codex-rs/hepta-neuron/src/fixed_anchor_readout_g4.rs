@@ -1,0 +1,158 @@
+//! Fixed-original-anchor numerics for the bounded g3 -> g4 readout step.
+//!
+//! This separate adapter leaves the existing g1/g2/g3 V1 entry point unchanged.
+//!
+//! The g1 contract and moments define the objective. The actual g3 head supplies
+//! deployment identity and every non-action parameter. This module neither
+//! authenticates sources nor publishes, installs, or adopts its g4 candidate.
+
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+
+use crate::CellHeadV1;
+use crate::FixedAnchorReadoutErrorV1;
+use crate::HeadRidgeFitV1;
+use crate::HeadStatisticsV1;
+use crate::canonical_cell_head_digest_v1;
+use crate::fit_cell_head_ridge_v1;
+
+/// A numerical candidate, not a source grant or installed-model receipt.
+/// Private fields bind the result to the exact moments actually passed to fit.
+#[derive(Clone, Debug)]
+pub struct FixedAnchorReadoutG4FitV1 {
+    head: CellHeadV1,
+    training_fit: HeadRidgeFitV1,
+    anchor_head_digest: Digest32,
+    deployed_head_digest: Digest32,
+    numeric_snapshot_digest: Digest32,
+    numeric_snapshot_bytes: u64,
+    regularization_q24: u64,
+    has_action_change: bool,
+}
+
+impl FixedAnchorReadoutG4FitV1 {
+    /// The g4 candidate with fitted action rows and unchanged g3 auxiliary rows.
+    pub fn head(&self) -> &CellHeadV1 {
+        &self.head
+    }
+
+    /// Original g1-space solver diagnostics. Its head is not the g4 candidate.
+    pub fn training_fit(&self) -> &HeadRidgeFitV1 {
+        &self.training_fit
+    }
+
+    pub fn anchor_head_digest(&self) -> Digest32 {
+        self.anchor_head_digest
+    }
+
+    pub fn deployed_head_digest(&self) -> Digest32 {
+        self.deployed_head_digest
+    }
+
+    /// Exact contract, sample identities and moments consumed by this solve.
+    pub fn numeric_snapshot_digest(&self) -> Digest32 {
+        self.numeric_snapshot_digest
+    }
+
+    /// Canonical snapshot length, not raw trace bytes or measured working RSS.
+    pub fn numeric_snapshot_bytes(&self) -> u64 {
+        self.numeric_snapshot_bytes
+    }
+
+    pub fn regularization_q24(&self) -> u64 {
+        self.regularization_q24
+    }
+
+    /// Compares only action coefficients and bias against the supplied g3 head.
+    /// A false result does not authorize discarding newly retained source rows.
+    pub fn has_action_change(&self) -> bool {
+        self.has_action_change
+    }
+}
+
+/// Fit the original-anchor objective using cumulative, already compiled moments.
+///
+/// This preserves the existing solver's g1 contract, prior, objective and bounded
+/// arithmetic checks. It does not relabel g3 as g1 or use g3 as a moving prior.
+/// The snapshot binding commits to supplied members; it does not authenticate
+/// their origin. The caller must establish ordered actions, feature/normalization
+/// semantics, actual deployment and all inherited and successor source closures.
+/// Equal head dimensions do not establish those facts. Runtime publication/adoption is a separate owner
+/// operation. Floating-point fitting is not a consensus primitive.
+///
+/// The function is synchronous and bounded by the existing moment/solver limits;
+/// it does not preempt a running fit or claim an OS memory/time reservation.
+pub fn fit_fixed_anchor_readout_g4_v1(
+    statistics: &HeadStatisticsV1,
+    anchor: &CellHeadV1,
+    deployed: &CellHeadV1,
+    regularization_q24: u64,
+) -> Result<FixedAnchorReadoutG4FitV1, FixedAnchorReadoutErrorV1> {
+    if anchor.generation().get() != 1 || deployed.generation().get() != 3 {
+        return Err(FixedAnchorReadoutErrorV1::GenerationMismatch);
+    }
+    if anchor.cell_id() != deployed.cell_id()
+        || anchor.encoder_digest() != deployed.encoder_digest()
+        || anchor.input_width() != deployed.input_width()
+        || anchor.action_width() != deployed.action_width()
+    {
+        return Err(FixedAnchorReadoutErrorV1::DeployedHeadMismatch);
+    }
+
+    let (numeric_snapshot_digest, numeric_snapshot_bytes) = statistics
+        .snapshot_binding()
+        .map_err(FixedAnchorReadoutErrorV1::Statistics)?;
+    let training_fit = fit_cell_head_ridge_v1(statistics, anchor, regularization_q24)
+        .map_err(FixedAnchorReadoutErrorV1::Fit)?;
+
+    let action_width = deployed.action_width();
+    let action_weights = deployed.input_width() * action_width;
+    let fitted = &training_fit.head;
+    let has_action_change = fitted.weights_q24()[..action_weights]
+        != deployed.weights_q24()[..action_weights]
+        || fitted.bias_q24()[..action_width] != deployed.bias_q24()[..action_width];
+    let mut weights = deployed.weights_q24().to_vec();
+    let mut bias = deployed.bias_q24().to_vec();
+    weights[..action_weights].copy_from_slice(&fitted.weights_q24()[..action_weights]);
+    bias[..action_width].copy_from_slice(&fitted.bias_q24()[..action_width]);
+
+    let generation =
+        Generation::new(/*value*/ 4).map_err(|_| FixedAnchorReadoutErrorV1::GenerationMismatch)?;
+    let digest = canonical_cell_head_digest_v1(
+        deployed.cell_id(),
+        generation,
+        deployed.encoder_digest(),
+        deployed.input_width(),
+        action_width,
+        &weights,
+        &bias,
+        deployed.abstain_threshold_q24(),
+    );
+    let head = CellHeadV1::new(
+        deployed.cell_id().clone(),
+        generation,
+        deployed.encoder_digest(),
+        digest,
+        deployed.input_width(),
+        action_width,
+        weights,
+        bias,
+        deployed.abstain_threshold_q24(),
+    )
+    .map_err(FixedAnchorReadoutErrorV1::Head)?;
+
+    Ok(FixedAnchorReadoutG4FitV1 {
+        head,
+        training_fit,
+        anchor_head_digest: anchor.head_digest(),
+        deployed_head_digest: deployed.head_digest(),
+        numeric_snapshot_digest,
+        numeric_snapshot_bytes,
+        regularization_q24,
+        has_action_change,
+    })
+}
+
+#[cfg(test)]
+#[path = "fixed_anchor_readout_g4_tests.rs"]
+mod tests;

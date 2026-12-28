@@ -2,6 +2,10 @@
 use super::*;
 use crate::AgentdCellEvidenceBootstrapV1 as Bootstrap;
 use crate::AgentdCellEvidenceErrorV1 as Error;
+use crate as recovery_api;
+
+#[path = "../tests/support/recovery.rs"]
+mod recovery;
 use codex_hepta_infer_core::*;
 use codex_hepta_neuron::*;
 use codex_hepta_types::Digest32;
@@ -236,7 +240,19 @@ async fn real_run_owns_cell_queries_from_startup_through_generation_fence_and_ex
     use std::future::Future;
     use std::task::Context;
     use std::task::Waker;
-    let fixture = runtime_fixture();
+    let mut recovery = None;
+    let fixture = runtime_fixture_with_setup(|_, record, root| {
+        recovery = Some(
+            recovery::stage_initial_with_owner(
+                root.to_owned(),
+                root.join("fleet"),
+                record.manifest.agent_id.clone(),
+                record.lifecycle.generation,
+            )
+            .expect("actual stopped image preparation and external fixture authority"),
+        );
+    });
+    let (frontier, trust) = recovery.expect("prepared initial recovery files");
     // The real run must acquire the fixture's durable prompt owners.
     drop(fixture.state);
     let identity = &fixture.identity;
@@ -292,6 +308,7 @@ async fn real_run_owns_cell_queries_from_startup_through_generation_fence_and_ex
         identity.workspace.clone(),
     )
     .expect("real config")
+    .with_evidence_recovery_frontier_files(frontier, trust)
     .with_cell_evidence_runtime(bootstrap)
     .expect("configured owner");
     codex_utils_home_dir::set_process_codex_home_override(
