@@ -18,7 +18,7 @@
   ],
   "sourceRootPresent": true,
   "productionImplementation": false,
-  "productCallerState": "composed_candidate_pending_execution",
+  "productCallerState": "composed_candidate_hia_native_terminal_selection_pending_current_execution",
   "productionWriterState": "not_applicable_read_only",
   "operations": [
     {
@@ -29,7 +29,9 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-memory-federation/src/v2_tests.rs",
-        "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs"
+        "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+        "codex-rs/hepta-memory-federation/src/terminal_plan_tests.rs",
+        "hia/tests/test_federation_terminal_plan_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "execute_once",
@@ -37,8 +39,12 @@
       "delegatedCallees": [
         "codex-rs/hepta-memory/src/cognitive_runtime.rs",
         "codex-rs/hepta-agentd/src/runtime.rs",
-        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs"
-      ]
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "codex-rs/hepta-memory-federation/src/terminal_plan.rs",
+        "codex-rs/utils/hia-native/src/federation_terminal_plan.rs",
+        "hia/federation_terminal_plan.hepta"
+      ],
+      "sourceSemantics": "With hia-native enabled, the original execute_once path delegates terminal prefix length, truncated count, validity, completeness and unsigned expiry to federation_terminal_plan.hepta after the original response, authority and post-I/O horizon admission. The typed adapter binds the reply to the source observations and rejects inconsistent validity, incomplete retained prefixes and altered Partial coverage before moving the unchanged item prefix. Authentication, transport, cancellation/deadline races, receipts and final result validation remain owned by the existing Rust owner."
     },
     {
       "operation": "observe_cancellation",
@@ -56,6 +62,7 @@
     }
   ],
   "repositoryControlledGaps": [
+    "Migrate the remaining Rust owner admission, authentication, transport, horizon and lifecycle behavior to HIA. The source presently delegates terminal-plan decisions through the hia-native feature; full owner migration and activation remain pending.",
     "Run exact-current-head focused/package/product-composition/all-target/strict-lint checks and deterministic merge-candidate checks; fix any defect before changing productExecutionProved.",
     "Product turn cancellation is currently enforced by host future-drop propagation; add explicit product cancellation attribution/receipt wiring if canonical cancellation observability is required."
   ],
