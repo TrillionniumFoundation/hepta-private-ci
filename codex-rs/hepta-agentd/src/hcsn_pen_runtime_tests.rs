@@ -269,3 +269,144 @@ async fn pen_current_registry_corruption_never_falls_back_to_cached_bytes() {
     fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }
+
+#[tokio::test]
+async fn signed_pen_artifact_reopens_and_honors_replay_revocation() {
+    use std::sync::Arc;
+
+    use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
+    use codex_hepta_memory::CognitiveStore;
+    use codex_hepta_memory::CognitiveStoreError;
+    use codex_hepta_paths::HeptaFleetRoot;
+    use tokio_util::sync::CancellationToken;
+
+    use crate::AgentdSharedReplayHostV1;
+    use crate::HcsnPenModelErrorV1;
+    use crate::SharedTerminalCellError;
+    use crate::SharedTerminalRuntimeBootstrapV1;
+
+    let mut fixture = Fixture::new(WitnessMode::Writable).await;
+    let publication = publish(&mut fixture, MODEL, |_| {}).await;
+    let source_layout = HeptaFleetRoot::parse(fixture.identity.fleet_root.clone())
+        .expect("fleet root")
+        .layout()
+        .agent(publication.source.owner_id());
+    let current = fixture
+        .owner
+        .as_ref()
+        .expect("initial owner")
+        .artifacts
+        .current_registry_view(crate::authbus_ingress::now_ms().expect("clock"))
+        .expect("signed publication");
+    let entry = current
+        .registry()
+        .manifest(&publication.manifest.artifact_id)
+        .expect("registered model");
+    assert_eq!(entry.generation, publication.manifest.generation);
+    assert_eq!(entry.content_digest, Digest32::of_bytes(MODEL));
+    let pin = fixture
+        .artifact_config
+        .required_current_head
+        .clone()
+        .expect("retained signed head");
+    assert_eq!(current.receipt().head_digest, pin.witness.head_digest);
+
+    fixture.state.mark_app_server_ready().expect("ready");
+    let mut task = fixture.start();
+    let first = load(&fixture, &publication).await;
+
+    // The shared terminal owner restarts inside the same Agentd generation.
+    // Reopen both stores each time, without reissuing the grant or publishing again.
+    enum Phase {
+        Granted,
+        Revoked,
+    }
+    for phase in [Phase::Granted, Phase::Revoked] {
+        fixture.cancellation.cancel();
+        task.await.expect("join").expect("shutdown");
+        assert!(matches!(
+            fixture.handle.call(Request::Snapshot).await,
+            Err(Error::Closed)
+        ));
+        drop(fixture.source);
+        fixture.source = Arc::new(
+            CognitiveStore::open(&source_layout)
+                .await
+                .expect("reopen Memory"),
+        );
+        let mut config = fixture.artifact_config.clone();
+        config.now = crate::authbus_ingress::now_ms().expect("clock");
+        let now = config.now;
+        let artifacts = LearningArtifactOwnerService::open(config).expect("reopen at pinned head");
+        let reopened = artifacts.current_registry_view(now).expect("current view");
+        assert_eq!(reopened.receipt(), current.receipt());
+        assert_eq!(reopened.witness_digest(), current.witness_digest());
+        assert_eq!(reopened.trust_digest(), current.trust_digest());
+        assert_eq!(
+            reopened.registry().manifest(&entry.artifact_id),
+            Some(entry)
+        );
+        let replay = AgentdSharedReplayHostV1::new(
+            Arc::clone(&fixture.source),
+            publication.source.consumer().clone(),
+            "native.terminal".into(),
+            fixture.identity.agent_id.clone(),
+        )
+        .expect("reopened Replay host");
+        let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
+            fixture.identity.agent_id.clone(),
+            fixture.identity.spawn_generation,
+            replay,
+            Arc::clone(&fixture.learning),
+            artifacts,
+            /*capacity*/ 1,
+        )
+        .expect("new owner");
+        fixture.config = fixture
+            .config
+            .with_shared_terminal_runtime(bootstrap)
+            .expect("attach");
+        fixture.owner = fixture.config.take_shared_terminal_runtime();
+        fixture.handle = handle;
+        fixture.cancellation = CancellationToken::new();
+        task = fixture.start();
+
+        match phase {
+            Phase::Granted => {
+                let restored = load(&fixture, &publication).await;
+                assert!(!Arc::ptr_eq(&first.owner, &restored.owner));
+                let access = CognitiveAccess::agent_private(publication.source.owner_id().clone());
+                fixture
+                    .source
+                    .revoke_shared_experience(&access, &publication.source)
+                    .await
+                    .expect("revoke Replay");
+            }
+            Phase::Revoked => {
+                assert!(matches!(
+                    fixture
+                        .source
+                        .revalidate_shared_experience(&publication.source)
+                        .await,
+                    Err(CognitiveStoreError::AccessDenied(_))
+                ));
+            }
+        }
+        assert!(matches!(
+            fixture.handle.call(publication.request()).await,
+            Err(Error::PenPhase(HcsnPenModelErrorV1::Source(
+                SharedTerminalCellError::Source(CognitiveStoreError::AccessDenied(_))
+            )))
+        ));
+    }
+    fixture.cancellation.cancel();
+    task.await.expect("join").expect("shutdown");
+    println!(
+        "pen_owner_lifecycle model_generation={} head_generation={} records={} payload_bytes={} policy_revision={}",
+        entry.generation.get(),
+        pin.witness.generation.get(),
+        current.receipt().records,
+        entry.encoded_size_bytes,
+        publication.source.policy_revision()
+    );
+}

@@ -94,6 +94,7 @@ pub(crate) struct Fixture {
     pub registry: FleetRegistry,
     pub identity: AgentdIdentity,
     pub config: AgentdConfig,
+    pub artifact_config: codex_hepta_learning_artifacts::LearningArtifactOwnerServiceConfigV1,
     pub state: Arc<AgentdState>,
     pub learning: Arc<IntuitionPolicyLearningSink>,
     pub signing: Signing,
@@ -184,12 +185,18 @@ impl Fixture {
             agent_id,
         )
         .expect("Replay host");
+        let artifact_config = owners::new_artifact_config(&canonical.join("artifacts"), now)
+            .expect("artifact config");
+        let artifacts = codex_hepta_learning_artifacts::LearningArtifactOwnerService::open(
+            artifact_config.clone(),
+        )
+        .expect("fixture artifact owner");
         let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
             identity.agent_id.clone(),
             1,
             replay,
             Arc::clone(&learning),
-            artifact_owner(&canonical.join("artifacts"), now),
+            artifacts,
             1,
         )
         .expect("native bootstrap");
@@ -225,6 +232,7 @@ impl Fixture {
             registry,
             identity,
             config,
+            artifact_config,
             state,
             learning,
             signing,
