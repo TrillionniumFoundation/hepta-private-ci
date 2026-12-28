@@ -4,6 +4,7 @@ use crate::outgoing_message::OutgoingEnvelope;
 use crate::outgoing_message::OutgoingMessage;
 use crate::outgoing_message::OutgoingMessageSender;
 use codex_app_server_protocol::ServerNotification;
+#[cfg(test)]
 use codex_app_server_protocol::ThreadActiveFlag;
 use codex_app_server_protocol::ThreadStatus;
 use codex_app_server_protocol::ThreadStatusChangedNotification;
@@ -14,6 +15,11 @@ use tokio::sync::Mutex;
 #[cfg(test)]
 use tokio::sync::mpsc;
 use tokio::sync::watch;
+
+#[path = "thread_status_kernel.rs"]
+mod kernel;
+use kernel::Event;
+use kernel::RuntimeFacts;
 
 #[derive(Clone)]
 pub(crate) struct ThreadWatchManager {
@@ -145,49 +151,28 @@ impl ThreadWatchManager {
     }
 
     pub(crate) async fn note_turn_started(&self, thread_id: &str) {
-        self.update_runtime_for_thread(thread_id, |runtime| {
-            runtime.is_loaded = true;
-            runtime.running = true;
-            runtime.has_system_error = false;
-        })
-        .await;
+        self.update_runtime_for_thread(thread_id, Event::TurnStarted)
+            .await;
     }
 
     pub(crate) async fn note_turn_completed(&self, thread_id: &str, _failed: bool) {
-        self.clear_active_state(thread_id).await;
+        self.update_runtime_for_thread(thread_id, Event::TurnCompleted)
+            .await;
     }
 
     pub(crate) async fn note_turn_interrupted(&self, thread_id: &str) {
-        self.clear_active_state(thread_id).await;
+        self.update_runtime_for_thread(thread_id, Event::TurnInterrupted)
+            .await;
     }
 
     pub(crate) async fn note_thread_shutdown(&self, thread_id: &str) {
-        self.update_runtime_for_thread(thread_id, |runtime| {
-            runtime.running = false;
-            runtime.pending_permission_requests = 0;
-            runtime.pending_user_input_requests = 0;
-            runtime.is_loaded = false;
-        })
-        .await;
+        self.update_runtime_for_thread(thread_id, Event::ThreadShutdown)
+            .await;
     }
 
     pub(crate) async fn note_system_error(&self, thread_id: &str) {
-        self.update_runtime_for_thread(thread_id, |runtime| {
-            runtime.running = false;
-            runtime.pending_permission_requests = 0;
-            runtime.pending_user_input_requests = 0;
-            runtime.has_system_error = true;
-        })
-        .await;
-    }
-
-    async fn clear_active_state(&self, thread_id: &str) {
-        self.update_runtime_for_thread(thread_id, move |runtime| {
-            runtime.running = false;
-            runtime.pending_permission_requests = 0;
-            runtime.pending_user_input_requests = 0;
-        })
-        .await;
+        self.update_runtime_for_thread(thread_id, Event::SystemError)
+            .await;
     }
 
     pub(crate) async fn note_permission_requested(
@@ -211,12 +196,11 @@ impl ThreadWatchManager {
         thread_id: &str,
         guard_type: ThreadWatchActiveGuardType,
     ) -> ThreadWatchActiveGuard {
-        self.update_runtime_for_thread(thread_id, move |runtime| {
-            runtime.is_loaded = true;
-            let counter = Self::pending_counter(runtime, guard_type);
-            *counter = counter.saturating_add(1);
-        })
-        .await;
+        let event = match guard_type {
+            ThreadWatchActiveGuardType::Permission => Event::PermissionRequested,
+            ThreadWatchActiveGuardType::UserInput => Event::UserInputRequested,
+        };
+        self.update_runtime_for_thread(thread_id, event).await;
         ThreadWatchActiveGuard::new(self.clone(), thread_id.to_string(), guard_type)
     }
 
@@ -264,30 +248,17 @@ impl ThreadWatchManager {
         thread_id: String,
         guard_type: ThreadWatchActiveGuardType,
     ) {
-        self.update_runtime_for_thread(&thread_id, move |runtime| {
-            let counter = Self::pending_counter(runtime, guard_type);
-            *counter = counter.saturating_sub(1);
-        })
-        .await;
+        let event = match guard_type {
+            ThreadWatchActiveGuardType::Permission => Event::PermissionReleased,
+            ThreadWatchActiveGuardType::UserInput => Event::UserInputReleased,
+        };
+        self.update_runtime_for_thread(&thread_id, event).await;
     }
 
-    async fn update_runtime_for_thread<F>(&self, thread_id: &str, update: F)
-    where
-        F: FnOnce(&mut RuntimeFacts),
-    {
+    async fn update_runtime_for_thread(&self, thread_id: &str, event: Event) {
         let thread_id = thread_id.to_string();
-        self.mutate_and_publish(move |state| state.update_runtime(&thread_id, update))
+        self.mutate_and_publish(move |state| state.update_runtime(&thread_id, event))
             .await;
-    }
-
-    fn pending_counter(
-        runtime: &mut RuntimeFacts,
-        guard_type: ThreadWatchActiveGuardType,
-    ) -> &mut u32 {
-        match guard_type {
-            ThreadWatchActiveGuardType::Permission => &mut runtime.pending_permission_requests,
-            ThreadWatchActiveGuardType::UserInput => &mut runtime.pending_user_input_requests,
-        }
     }
 }
 
@@ -295,16 +266,7 @@ pub(crate) fn resolve_thread_status(
     status: ThreadStatus,
     has_in_progress_turn: bool,
 ) -> ThreadStatus {
-    // Running-turn events can arrive before the watch runtime state is observed by
-    // the listener loop. In that window we prefer to reflect a real active turn as
-    // `Active` instead of `Idle`/`NotLoaded`.
-    if has_in_progress_turn && matches!(status, ThreadStatus::Idle | ThreadStatus::NotLoaded) {
-        return ThreadStatus::Active {
-            active_flags: Vec::new(),
-        };
-    }
-
-    status
+    kernel::resolve(status, has_in_progress_turn)
 }
 
 #[derive(Default)]
@@ -319,57 +281,47 @@ impl ThreadWatchState {
         thread_id: String,
         emit_notification: bool,
     ) -> Option<ThreadStatusChangedNotification> {
-        let previous_status = self.status_for(&thread_id);
-        let runtime = self
-            .runtime_by_thread_id
-            .entry(thread_id.clone())
-            .or_default();
-        runtime.is_loaded = true;
-        self.update_status_watcher_for_thread(&thread_id);
-        if emit_notification {
-            self.status_changed_notification(thread_id, previous_status)
+        let event = if emit_notification {
+            Event::Upsert
         } else {
-            None
-        }
+            Event::SilentUpsert
+        };
+        self.update_runtime(&thread_id, event)
     }
 
     fn remove_thread(&mut self, thread_id: &str) -> Option<ThreadStatusChangedNotification> {
-        let previous_status = self.status_for(thread_id);
-        self.runtime_by_thread_id.remove(thread_id);
-        self.update_status_watcher(thread_id, &ThreadStatus::NotLoaded);
-        if previous_status.is_some() && previous_status != Some(ThreadStatus::NotLoaded) {
-            Some(ThreadStatusChangedNotification {
-                thread_id: thread_id.to_string(),
-                status: ThreadStatus::NotLoaded,
-            })
-        } else {
-            None
-        }
+        self.update_runtime(thread_id, Event::Remove)
     }
 
-    fn update_runtime<F>(
+    fn update_runtime(
         &mut self,
         thread_id: &str,
-        mutate: F,
-    ) -> Option<ThreadStatusChangedNotification>
-    where
-        F: FnOnce(&mut RuntimeFacts),
-    {
-        let previous_status = self.status_for(thread_id);
-        let runtime = self
-            .runtime_by_thread_id
-            .entry(thread_id.to_string())
-            .or_default();
-        runtime.is_loaded = true;
-        mutate(runtime);
-        self.update_status_watcher_for_thread(thread_id);
-        self.status_changed_notification(thread_id.to_string(), previous_status)
+        event: Event,
+    ) -> Option<ThreadStatusChangedNotification> {
+        // The pure decision is validated before the single owner changes any state.
+        let transition = kernel::transition(self.runtime_by_thread_id.get(thread_id), event);
+        match transition.runtime {
+            Some(runtime) => {
+                self.runtime_by_thread_id
+                    .insert(thread_id.to_string(), runtime);
+            }
+            None => {
+                self.runtime_by_thread_id.remove(thread_id);
+            }
+        }
+        self.update_status_watcher(thread_id, &transition.status);
+        transition
+            .emit_notification
+            .then(|| ThreadStatusChangedNotification {
+                thread_id: thread_id.to_string(),
+                status: transition.status,
+            })
     }
 
     fn status_for(&self, thread_id: &str) -> Option<ThreadStatus> {
         self.runtime_by_thread_id
             .get(thread_id)
-            .map(loaded_thread_status)
+            .map(kernel::project)
     }
 
     fn loaded_status_for_thread(&self, thread_id: &str) -> ThreadStatus {
@@ -384,11 +336,6 @@ impl ThreadWatchState {
             .entry(thread_id)
             .or_insert_with(|| watch::channel(status.clone()).0);
         sender.subscribe()
-    }
-
-    fn update_status_watcher_for_thread(&mut self, thread_id: &str) {
-        let status = self.loaded_status_for_thread(thread_id);
-        self.update_status_watcher(thread_id, &status);
     }
 
     fn update_status_watcher(&mut self, thread_id: &str, status: &ThreadStatus) {
@@ -410,53 +357,6 @@ impl ThreadWatchState {
             self.status_watcher_by_thread_id.remove(thread_id);
         }
     }
-
-    fn status_changed_notification(
-        &self,
-        thread_id: String,
-        previous_status: Option<ThreadStatus>,
-    ) -> Option<ThreadStatusChangedNotification> {
-        let status = self.status_for(&thread_id)?;
-
-        if previous_status.as_ref() == Some(&status) {
-            return None;
-        }
-
-        Some(ThreadStatusChangedNotification { thread_id, status })
-    }
-}
-
-#[derive(Clone, Default)]
-struct RuntimeFacts {
-    is_loaded: bool,
-    running: bool,
-    pending_permission_requests: u32,
-    pending_user_input_requests: u32,
-    has_system_error: bool,
-}
-
-fn loaded_thread_status(runtime: &RuntimeFacts) -> ThreadStatus {
-    if !runtime.is_loaded {
-        return ThreadStatus::NotLoaded;
-    }
-
-    let mut active_flags = Vec::new();
-    if runtime.pending_permission_requests > 0 {
-        active_flags.push(ThreadActiveFlag::WaitingOnApproval);
-    }
-    if runtime.pending_user_input_requests > 0 {
-        active_flags.push(ThreadActiveFlag::WaitingOnUserInput);
-    }
-
-    if runtime.running || !active_flags.is_empty() {
-        return ThreadStatus::Active { active_flags };
-    }
-
-    if runtime.has_system_error {
-        return ThreadStatus::SystemError;
-    }
-
-    ThreadStatus::Idle
 }
 
 #[cfg(test)]

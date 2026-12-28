@@ -187,6 +187,43 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             ],
         )
 
+    def test_native_v8_keeps_artifact_platform_and_sandbox_selection(self) -> None:
+        for runner, config, platform, cpu in (
+            ("Linux", "ci-v8-native", "linux_amd64", "x64"),
+            ("Linux", "ci-v8-native", "linux_arm64", "arm64"),
+            ("macOS", "ci-macos-native", "macos_arm64", "arm64"),
+        ):
+            for sandbox in (False, True):
+                with self.subTest(runner=runner, platform=platform, sandbox=sandbox):
+                    env = {
+                        "GITHUB_ACTIONS": "true",
+                        "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+                        "RUNNER_OS": runner,
+                        "BUILDBUDDY_API_KEY": "test-only-token",
+                    }
+                    args = [
+                        "build",
+                        f"--config={config}",
+                        f"--platforms=@llvm//platforms:{platform}",
+                        "--config=rusty-v8-upstream-libcxx",
+                        f"--config=v8-target-{cpu}",
+                    ]
+                    if not sandbox:
+                        args.append("--config=v8-release-compat")
+                    args.extend(["--", "//third_party/v8:pair"])
+                    actual = run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                        args, env
+                    )
+                    self.assertEqual(
+                        actual,
+                        [
+                            "build",
+                            "--config=buildbuddy-generic-native",
+                            "--remote_header=x-buildbuddy-api-key=test-only-token",
+                            *args[1:],
+                        ],
+                    )
+
     def test_native_availability_profile_is_private_workflow_only(self) -> None:
         env = {
             "GITHUB_ACTIONS": "true",

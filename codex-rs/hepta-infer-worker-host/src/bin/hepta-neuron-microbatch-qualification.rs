@@ -70,7 +70,7 @@ fn now_ms() -> Result<u64, Box<dyn std::error::Error>> {
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let cells = parse_cells().map_err(std::io::Error::other)?;
     let scope = Digest32::of_bytes(b"qualification.reference.scope");
-    let generation = Generation::new(1)?;
+    let generation = Generation::new(/*value*/ 1)?;
     let snapshot = Arc::new(NeuronFrozenFeatureV1::freeze(
         NeuronSnapshotIdentityV1 {
             subject_id: id("qualification.reference.subject".into())?,

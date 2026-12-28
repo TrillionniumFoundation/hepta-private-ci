@@ -232,6 +232,10 @@ common:ci-v8 --config=ci
 common:ci-v8 --build_metadata=TAG_workflow=v8
 common:ci-v8 --build_metadata=TAG_os=linux
 
+# Build V8 on its matching CI runner; cache/download availability is optional.
+# Target triples, artifact ABI, and sandbox variants stay selected by the matrix.
+common:ci-v8-native --config=ci-v8
+
 # Source-built Bazel V8 artifacts use the in-process sandbox by default. This
 # does not affect Cargo's default prebuilt rusty_v8 path.
 common --@v8//:v8_enable_pointer_compression=True

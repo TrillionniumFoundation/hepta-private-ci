@@ -18,6 +18,10 @@ const Q: i64 = 1 << 24;
 const H: i64 = 8 * Q;
 const ELIGIBILITY_L1: i64 = 4 * Q;
 
+#[cfg(feature = "hia-native")]
+#[path = "sparse_native.rs"]
+mod native;
+
 #[derive(Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 pub struct InhibitoryEdge {
     pub source: usize,
@@ -103,6 +107,7 @@ pub enum SparseError {
     ConfigDrift,
     Sequence,
     Clock,
+    NativeBoundary,
 }
 
 impl fmt::Display for SparseError {
@@ -437,61 +442,72 @@ pub fn sparse_tick(
         eligibility: vec![0; config.width],
         digest: Digest32::ZERO,
     };
-    let mut inhibition = vec![0_i64; config.width];
-    if let Some(prior) = previous {
-        for edge in &config.inhibition {
-            inhibition[edge.target] += mul(edge.weight_q24, prior.activation[edge.source]);
+    #[cfg(feature = "hia-native")]
+    let native_metrics = native::compute(config, input, previous, &mut next)?;
+    #[cfg(feature = "hia-native")]
+    let projections = native_metrics.projections;
+    #[cfg(not(feature = "hia-native"))]
+    let projections = {
+        let mut inhibition = vec![0_i64; config.width];
+        if let Some(prior) = previous {
+            for edge in &config.inhibition {
+                inhibition[edge.target] += mul(edge.weight_q24, prior.activation[edge.source]);
+            }
         }
-    }
-    let mut scores = Vec::with_capacity(config.width);
-    let mut projections = 0_u32;
-    for (index, drive) in input.drive_q24.iter().enumerate() {
-        let old_h = previous.map_or(0, |p| p.temporal[index]);
-        let raw_h = mul(config.temporal_decay_q24, old_h) + drive;
-        next.temporal[index] = raw_h.clamp(-H, H);
-        projections += u32::from(raw_h != next.temporal[index]);
-        next.threshold[index] = previous.map_or(
-            0_i64.clamp(config.threshold_min_q24, config.threshold_max_q24),
-            |p| p.threshold[index],
-        );
-        let score = next.temporal[index]
-            - mul(config.inhibition_gain_q24, inhibition[index])
-            - next.threshold[index];
-        if score > 0 {
-            scores.push((index, score));
-        }
-    }
-    scores.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
-    for &(index, score) in scores.iter().take(config.top_k) {
-        next.activation[index] = score.min(H);
-        projections += u32::from(score > H);
-    }
-    for (index, drive) in input.drive_q24.iter().enumerate() {
-        let active = if next.activation[index] > 0 { Q } else { 0 };
-        let old_rate = previous.map_or(0, |p| p.activity[index]);
-        next.activity[index] =
-            mul(config.activity_decay_q24, old_rate) + mul(Q - config.activity_decay_q24, active);
-        let raw_theta = next.threshold[index]
-            + mul(
-                config.threshold_rate_q24,
-                next.activity[index] - config.target_activity_q24,
+        let mut scores = Vec::with_capacity(config.width);
+        let mut projections = 0_u32;
+        for (index, drive) in input.drive_q24.iter().enumerate() {
+            let old_h = previous.map_or(0, |p| p.temporal[index]);
+            let raw_h = mul(config.temporal_decay_q24, old_h) + drive;
+            next.temporal[index] = raw_h.clamp(-H, H);
+            projections += u32::from(raw_h != next.temporal[index]);
+            next.threshold[index] = previous.map_or(
+                0_i64.clamp(config.threshold_min_q24, config.threshold_max_q24),
+                |p| p.threshold[index],
             );
-        next.threshold[index] = raw_theta.clamp(config.threshold_min_q24, config.threshold_max_q24);
-        projections += u32::from(raw_theta != next.threshold[index]);
-        let old_e = previous.map_or(0, |p| p.eligibility[index]);
-        next.eligibility[index] =
-            mul(config.eligibility_decay_q24, old_e) + mul(*drive, next.activation[index]);
-    }
-    let norm: i64 = next.eligibility.iter().map(|v| v.abs()).sum();
-    if norm > ELIGIBILITY_L1 {
-        for value in &mut next.eligibility {
-            // Toward-zero radial L1 projection cannot exceed the declared norm.
-            *value = (i128::from(*value) * i128::from(ELIGIBILITY_L1) / i128::from(norm)) as i64;
+            let score = next.temporal[index]
+                - mul(config.inhibition_gain_q24, inhibition[index])
+                - next.threshold[index];
+            if score > 0 {
+                scores.push((index, score));
+            }
         }
-        projections += 1;
-    }
+        scores.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+        for &(index, score) in scores.iter().take(config.top_k) {
+            next.activation[index] = score.min(H);
+            projections += u32::from(score > H);
+        }
+        for (index, drive) in input.drive_q24.iter().enumerate() {
+            let active = if next.activation[index] > 0 { Q } else { 0 };
+            let old_rate = previous.map_or(0, |p| p.activity[index]);
+            next.activity[index] = mul(config.activity_decay_q24, old_rate)
+                + mul(Q - config.activity_decay_q24, active);
+            let raw_theta = next.threshold[index]
+                + mul(
+                    config.threshold_rate_q24,
+                    next.activity[index] - config.target_activity_q24,
+                );
+            next.threshold[index] =
+                raw_theta.clamp(config.threshold_min_q24, config.threshold_max_q24);
+            projections += u32::from(raw_theta != next.threshold[index]);
+            let old_e = previous.map_or(0, |p| p.eligibility[index]);
+            next.eligibility[index] =
+                mul(config.eligibility_decay_q24, old_e) + mul(*drive, next.activation[index]);
+        }
+        let norm: i64 = next.eligibility.iter().map(|v| v.abs()).sum();
+        if norm > ELIGIBILITY_L1 {
+            for value in &mut next.eligibility {
+                // Toward-zero radial L1 projection cannot exceed the declared norm.
+                *value =
+                    (i128::from(*value) * i128::from(ELIGIBILITY_L1) / i128::from(norm)) as i64;
+            }
+            projections += 1;
+        }
+        projections
+    };
     next.projection_count = projections;
     next.digest = next.calculate_digest();
+    #[cfg(not(feature = "hia-native"))]
     let active_count = next.activation.iter().filter(|&&v| v > 0).count();
     let receipt = SparseSignalReceipt {
         config_digest,
@@ -499,7 +515,13 @@ pub fn sparse_tick(
         checkpoint_before: before,
         checkpoint_after: next.digest,
         activation_q24: next.activation.clone(),
+        #[cfg(feature = "hia-native")]
+        active_fraction_ppm: native_metrics.active_fraction_ppm,
+        #[cfg(not(feature = "hia-native"))]
         active_fraction_ppm: (active_count * 1_000_000 / config.width) as u32,
+        #[cfg(feature = "hia-native")]
+        prediction_error_q24: native_metrics.prediction_error_q24,
+        #[cfg(not(feature = "hia-native"))]
         prediction_error_q24: input
             .drive_q24
             .iter()
@@ -524,6 +546,7 @@ fn digest_q24(domain: &[u8], values: &[i64]) -> Digest32 {
 }
 
 // Inputs are bounded before this helper. i128 handles products exactly.
+#[cfg(any(not(feature = "hia-native"), test))]
 fn mul(a: i64, b: i64) -> i64 {
     let product = i128::from(a) * i128::from(b);
     let magnitude = product.abs();

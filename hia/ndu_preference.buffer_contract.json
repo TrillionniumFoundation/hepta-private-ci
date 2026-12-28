@@ -1,0 +1,76 @@
+{
+  "schema": "codex.hia.ndu-preference-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_ndu_preference",
+  "source_bytes": 22181,
+  "source_sha256": "fb937c63f0f0c08b437e1fc2a9a3078cd371b95d6b16e5a376ca0e83fb0292e5",
+  "scope": "Complete bounded numerical preference iteration; typed Rust retains normalized axis identities, state/revision/digest/receipt construction and authority.",
+  "input": {
+    "exact_bytes": "32 + 16 * dimensions",
+    "encoding": "Little endian; signed i64 two's-complement values.",
+    "header": {
+      "0": "u64 protocol=1",
+      "8": "u64 dimensions in 1..=64",
+      "16": "u64 eta in 268435456..=1073741824",
+      "24": "u64 initial revision in 1..=18446744073709551615"
+    },
+    "axes": "From byte 32, one signed i64 current and one signed i64 target per axis; each value in -4294967296..=4294967296."
+  },
+  "output": {
+    "minimum_capacity": "64 + 64 * (16 + 8 * dimensions)",
+    "maximum_required_capacity": 33856,
+    "header": [
+      "protocol=1",
+      "dimensions",
+      "status",
+      "iterations",
+      "initial residual",
+      "terminal residual",
+      "maximum residual",
+      "total projection count"
+    ],
+    "header_encoding": "Eight little-endian u64 values.",
+    "statuses": {
+      "0": "Converged; complete accepted iteration trace follows.",
+      "1": "Original revision arithmetic error; exactly 64 bytes and all five summary values zero.",
+      "2": "Exhausted 64 iterations; exactly 64 bytes with original terminal summary."
+    },
+    "trace_record": "u64 residual, u64 projection count, followed by dimensions signed i64 values; all little endian.",
+    "success_written_bytes": "64 + iterations * (16 + 8 * dimensions)",
+    "tail_unchanged": true
+  },
+  "workspace": {
+    "minimum_capacity": "8 * dimensions + 64 * (16 + 8 * dimensions)",
+    "maximum_required_capacity": 34304,
+    "tail_unchanged": true,
+    "ownership": "Invocation-local values and trace scratch only; never externally authoritative."
+  },
+  "semantics": {
+    "rounding": "Signed Q32 multiplication with nearest-even rounding, followed by the original bounded projection.",
+    "convergence": "Residual <= 4096 before the first step or after any accepted step, including step 64.",
+    "ordering": "After each numerical step, revision overflow precedes convergence and exhaustion; an initially converged state performs no revision increment.",
+    "iteration_limit": 64
+  },
+  "return_values": {
+    "64 or trace length": "A complete domain response; status determines typed success or the original domain error.",
+    "4294967294": "Valid frame with insufficient full output or workspace capacity; no writes.",
+    "4294967295": "Invalid frame length/version/dimensions/eta/revision/value; no writes."
+  },
+  "mutation": "Input unchanged. Full frame validation precedes capacity checks and all writes. ABI refusals preserve every output/workspace byte; domain errors may use private workspace and publish only their complete 64-byte header.",
+  "typed_host": "The safe utility bridge checks each slice against the original 1 MiB bound, calls only the fixed admitted symbol and validates the return code. The domain adapter validates the whole reply before constructing original state, digest and receipts; no native-production numerical fallback.",
+  "original_reference": {
+    "preference_path": "codex-rs/hepta-ndu/src/preference.rs",
+    "preference_sha256": "aef065bbf686589e1e5542d57da5495c9fa3e150281e4499f66b523eb8dd9839",
+    "fixed_path": "codex-rs/hepta-ndu/src/fixed.rs",
+    "fixed_sha256": "007836841eef7c7ddc6bf2a5d0aff56648e5c617431aa2e04c40e708caaf3aa7",
+    "raw_reference": "Independent Fraction/nearest-even model; separate full-crate typed tests retain the original Rust loop and receipts."
+  },
+  "qualification": {
+    "source_candidate_only": true,
+    "raw_abi_executed_for_candidate": false,
+    "typed_consumer_qualified": false,
+    "locked_aggregate_qualified": false,
+    "whole_product_qualified": false,
+    "historical_qualification_transferred": false
+  }
+}

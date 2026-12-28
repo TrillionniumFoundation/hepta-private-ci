@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.producer-entry-packing.contract.v1",
+  "status": "integration-candidate",
+  "base": "818aee4efeea5acbdf187454897d24e2577e218b",
+  "pin": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "function": "f0(source:readbuf,output:mutbuf,workspace:mutbuf)->u32",
+  "frame": {
+    "byte_order": "little",
+    "fixed_bytes": 240,
+    "fields": [
+      [
+        "schema",
+        0,
+        1
+      ],
+      [
+        "image_bytes_L",
+        8,
+        "u64>=176"
+      ],
+      [
+        "stub_bytes_S",
+        16,
+        "8..1024"
+      ],
+      [
+        "window_offset_W",
+        24,
+        "u64"
+      ],
+      [
+        "window_bytes_C",
+        32,
+        "1..1047312"
+      ],
+      [
+        "reserved0",
+        40,
+        0
+      ],
+      [
+        "reserved1",
+        48,
+        0
+      ],
+      [
+        "reserved2",
+        56,
+        0
+      ]
+    ],
+    "original_header": [
+      64,
+      240
+    ],
+    "stub_start": 240,
+    "payload_start": "240+S",
+    "payload": "original_image[min(L,max(W,176)):max(min(L,max(W,176)),min(L,W+C))]"
+  },
+  "checks": [
+    "source bytes 248..1048576; output <=1048576; workspace empty",
+    "schema/reserved/field ranges",
+    "L+15, align16(L)+0x400000 and align16(L)+S fit u64",
+    "W<N and C<=N-W, with N=align16(L)+S",
+    "exact frame length; original closed 176-byte header; zero stub tail of 8 bytes",
+    "all invalid checks before output capacity check; no writes on invalid/short capacity"
+  ],
+  "result": {
+    "success": "C output bytes, output tail unchanged",
+    "invalid": "0xffffffff",
+    "capacity": "0xfffffffe"
+  },
+  "ownership": "stateless pure packing; caller owns immutable source/stub capture and complete ordered window coverage; no publication/execution on partial output",
+  "global_elf_limit": "none added; u64 layout representability retained",
+  "budgets": {
+    "producer_original_batch_wall_seconds": 20,
+    "original_assembly_timeout_seconds_each": 60,
+    "new_packing_gate": "one child CPU limit and one cumulative 20-second packing deadline; awaits integration qualification",
+    "buffers_max_bytes": 1048576
+  },
+  "retained_host": [
+    "ordered original short/header precheck before assembler",
+    "selection and immutable capture",
+    "ordered complete windows and total custody",
+    "I/O, receipts, memfd sealing"
+  ],
+  "remaining": [
+    "cumulative observer and original real-wrap byte qualification",
+    "selected Python and Cargo admission verification",
+    "applicable merge candidate CI"
+  ],
+  "component_evidence": {
+    "job_id": "1a28cfd34ba-774e-792e",
+    "report_sha256": "d88852152bb6cd99264948f57584740ff332b7f873bcc941f3965d34c9f2f7c6",
+    "scope": "6 generated fixtures and 41 component calls; launcher assembly mocked"
+  }
+}

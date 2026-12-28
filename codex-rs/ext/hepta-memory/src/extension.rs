@@ -356,7 +356,10 @@ where
 
             let preflight =
                 shadow_recall(&request, query.as_str(), &[], /*now_unix_seconds*/ 0);
-            if preflight.reason == RecallObservationReason::SecretLikeQuery {
+            if matches!(
+                preflight.reason,
+                RecallObservationReason::SecretLikeQuery | RecallObservationReason::NativeBoundary
+            ) {
                 commit_turn_observation(
                     turn_store,
                     ShadowRecallTurnObservation::from_recall(preflight),
@@ -437,6 +440,13 @@ where
                 &recall_candidates,
                 /*now_unix_seconds*/ 0,
             );
+            if observation.reason == RecallObservationReason::NativeBoundary {
+                commit_turn_observation(
+                    turn_store,
+                    ShadowRecallTurnObservation::from_recall(observation),
+                );
+                return Vec::new();
+            }
             let prepared_attachment = prepare_memory_attachment(
                 &thread_state,
                 &request,

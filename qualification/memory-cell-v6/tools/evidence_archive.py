@@ -92,8 +92,9 @@ def pack(specification, index):
     )
 
 
-def unpack(index, output):
+def unpack(index, output, *, parts_directory=None):
     index, output = Path(index), Path(output).absolute()
+    parts_directory = index.parent if parts_directory is None else Path(parts_directory)
     manifest = json.loads(index.read_bytes())
     if manifest["schema"] != "hepta.memory.v6.evidence-archive.v1" or output.exists():
         raise ValueError("invalid archive schema or output already exists")
@@ -104,7 +105,7 @@ def unpack(index, output):
             for part in manifest["parts"]:
                 if Path(part["path"]).name != part["path"]:
                     raise ValueError("invalid transport part path")
-                path = index.parent / part["path"]
+                path = parts_directory / part["path"]
                 if path.is_symlink() or identity(path) != {
                     key: part[key] for key in ("bytes", "sha256")
                 }:
@@ -156,8 +157,17 @@ if __name__ == "__main__":
     extracting = subparsers.add_parser("unpack")
     extracting.add_argument("--index", required=True, type=Path)
     extracting.add_argument("--output", required=True, type=Path)
+    extracting.add_argument(
+        "--parts-directory",
+        type=Path,
+        help="Directory containing the indexed parts (default: beside the index); no downloads.",
+    )
     arguments = parser.parse_args()
     if arguments.command == "pack":
         pack(arguments.specification, arguments.index)
     else:
-        unpack(arguments.index, arguments.output)
+        unpack(
+            arguments.index,
+            arguments.output,
+            parts_directory=arguments.parts_directory,
+        )

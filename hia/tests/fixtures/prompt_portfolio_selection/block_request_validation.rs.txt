@@ -1,0 +1,18 @@
+fn validate_request(request: &OptimizationRequest) -> Result<(), Error> {
+    if request.candidates.len() > MAX_CANDIDATES {
+        return Err(Error::CandidateLimitExceeded);
+    }
+    if request.maximum_selected == 0 || request.maximum_selected > MAX_SELECTED {
+        return Err(Error::SelectionLimitExceeded);
+    }
+    if request.budget > MAX_BUDGET {
+        return Err(Error::BudgetLimitExceeded);
+    }
+    if request.objective_digest.is_zero() {
+        return Err(Error::EmptyDigest("objective"));
+    }
+    if request.registry_snapshot_digest.is_zero() {
+        return Err(Error::EmptyDigest("registry snapshot"));
+    }
+    Ok(())
+}

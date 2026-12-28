@@ -5,6 +5,7 @@ use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::io::Read;
+use std::io::Write;
 use std::os::fd::AsRawFd;
 use std::os::fd::FromRawFd;
 use std::os::unix::ffi::OsStrExt;
@@ -1391,9 +1392,19 @@ fn exit_with_wait_status(status: libc::c_int) -> ! {
 
     if libc::WIFSIGNALED(status) {
         let signal = libc::WTERMSIG(status);
+        // Re-raise on this thread, after unblocking the signal. A process-directed
+        // kill can select a different thread and return before delivery, letting
+        // the fallback exit below replace the child's signal with an exit code.
+        // SAFETY: the signal comes from a signaled child's wait status, and the
+        // initialized mask is valid for the duration of pthread_sigmask. This
+        // process is terminating, so restoring its previous disposition is moot.
         unsafe {
+            let mut signal_set = std::mem::zeroed();
+            libc::sigemptyset(&mut signal_set);
+            libc::sigaddset(&mut signal_set, signal);
             libc::signal(signal, libc::SIG_DFL);
-            libc::kill(libc::getpid(), signal);
+            libc::pthread_sigmask(libc::SIG_UNBLOCK, &signal_set, std::ptr::null_mut());
+            libc::raise(signal);
         }
         std::process::exit(128 + signal);
     }
@@ -1488,6 +1499,11 @@ fn run_bwrap_in_child_capture_stderr(bwrap_args: crate::bwrap::BwrapArgs) -> Str
     signal_forwarders.restore();
     cleanup_signal_mask.restore();
     if libc::WIFSIGNALED(status) {
+        // Preserve bounded preflight diagnostics before propagating the original signal.
+        // Diagnostic I/O failures must not replace the recorded wait status.
+        let mut stderr = std::io::stderr().lock();
+        let _ = stderr.write_all(&stderr_bytes);
+        let _ = stderr.flush();
         exit_with_wait_status(status);
     }
 
@@ -1595,3 +1611,7 @@ fn exec_or_panic(command: Vec<String>) -> ! {
 #[cfg(test)]
 #[path = "linux_run_main_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "linux_run_main_preflight_stderr_tests.rs"]
+mod preflight_stderr_tests;

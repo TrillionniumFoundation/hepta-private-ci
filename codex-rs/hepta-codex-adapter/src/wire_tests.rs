@@ -34,7 +34,8 @@ fn wire_v2_can_only_produce_indeterminate_authority_free_request() -> Result<(),
     let intent = unbound();
     let envelope =
         encode_codex_operation_intent_wire_v2(&intent, id("runtime.agentd"), Generation::new(3)?)?;
-    let receipt = adapt_wire_v2(1, &envelope)?;
+    let transported = WireEnvelopeV2::decode(&envelope.encode())?;
+    let receipt = adapt_wire_v2(/*now_ms*/ 1, &transported)?;
     assert_eq!(receipt.status, AdapterStatus::Indeterminate);
     assert!(!receipt.model_authority);
     assert!(!receipt.provider_authority);
@@ -82,7 +83,10 @@ fn wire_v2_rejects_unknown_fields_and_payload_drift() -> Result<(), Box<dyn StdE
         .into_bytes(),
     )?;
     assert!(matches!(
-        adapt_wire_v2(1, &invalid),
+        adapt_wire_v2(
+            /*now_ms*/ 1,
+            &WireEnvelopeV2::decode(&invalid.encode())?
+        ),
         Err(WireAdapterError::Payload(SchemaCodecError::Rejected(
             "codex operation intent schema rejected"
         )))
@@ -99,7 +103,7 @@ fn wire_v2_rejects_unknown_fields_and_payload_drift() -> Result<(), Box<dyn StdE
         .into_bytes(),
     )?;
     assert!(matches!(
-        adapt_wire_v2(1, &drift),
+        adapt_wire_v2(/*now_ms*/ 1, &WireEnvelopeV2::decode(&drift.encode())?),
         Err(WireAdapterError::Payload(SchemaCodecError::Rejected(
             "payload binding mismatch"
         )))
@@ -115,7 +119,10 @@ fn wire_v2_rejects_unknown_fields_and_payload_drift() -> Result<(), Box<dyn StdE
         .into_bytes(),
     )?;
     assert!(matches!(
-        adapt_wire_v2(1, &wrong_producer),
+        adapt_wire_v2(
+            /*now_ms*/ 1,
+            &WireEnvelopeV2::decode(&wrong_producer.encode())?
+        ),
         Err(WireAdapterError::UnexpectedProducer(_))
     ));
     Ok(())

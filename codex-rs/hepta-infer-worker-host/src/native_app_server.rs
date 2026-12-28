@@ -41,6 +41,7 @@ use codex_hepta_agentd::AgentRunPhase;
 use codex_hepta_agentd::AgentdClient;
 use codex_hepta_agentd::AgentdError;
 use codex_hepta_agentd::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY;
+use codex_hepta_agentd::COGNITIVE_RETRIEVAL_OWNER_SELECTOR_CAPABILITY;
 use codex_hepta_agentd::HealthSnapshot;
 use codex_hepta_agentd::MAX_COGNITIVE_CONTEXT_BYTES;
 use codex_hepta_codex_adapter::APP_SERVER_V2_PROTOCOL_ID;
@@ -82,6 +83,10 @@ use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
 
+#[path = "native_retrieval_selector.rs"]
+mod retrieval_selector;
+pub use retrieval_selector::NativeRetrievalRelationV1;
+
 #[path = "native_terminal_learning.rs"]
 mod learning;
 pub use learning::NativeIntelligenceLearningRunV1;
@@ -92,11 +97,13 @@ pub use learning::NativeTerminalObserverV1;
 #[path = "native_terminal_observer_wire.rs"]
 mod observer_wire;
 pub use observer_wire::NATIVE_OBSERVER_SCHEMA_V1;
+pub use observer_wire::NATIVE_RETRIEVAL_OBSERVER_SCHEMA_V2;
 pub use observer_wire::NativeObserverOperationV1;
 pub use observer_wire::NativeObserverPayloadV1;
 pub use observer_wire::NativeObserverRequestV1;
 pub use observer_wire::NativeObserverResponseStateV1;
 pub use observer_wire::NativeObserverResponseV1;
+pub use observer_wire::NativeRetrievalObserverPayloadV2;
 
 #[path = "native_terminal_observer_transport.rs"]
 mod observer_transport;
@@ -507,7 +514,7 @@ impl AppServerModelDriver {
         if !health.ready || health.fenced {
             return Err("Agent is not ready".into());
         }
-        if context_query.is_some() {
+        let supports_owner_selector = if context_query.is_some() {
             let capabilities = owner.capabilities().await?;
             let supports_revalidation = capabilities.capabilities.iter().any(|capability| {
                 capability.id == COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY && capability.major == 1
@@ -517,7 +524,13 @@ impl AppServerModelDriver {
                     "owning Agent does not support final-use cognitive revalidation".into(),
                 );
             }
-        }
+            capabilities.capabilities.iter().any(|capability| {
+                capability.id == COGNITIVE_RETRIEVAL_OWNER_SELECTOR_CAPABILITY
+                    && capability.major == 1
+            })
+        } else {
+            false
+        };
         let intelligence_handoff = match intelligence {
             Some(binding) => Some(require_intelligence_handoff(&owner, binding).await?),
             None => None,
@@ -786,6 +799,27 @@ impl AppServerModelDriver {
             pause_before_final_revalidation_for_test().await;
         }
         if let Some(snapshot) = context.as_ref() {
+            if supports_owner_selector
+                && let Err(error) = retrieval_selector::retain_acknowledged_selector(
+                    &owner,
+                    control,
+                    &pre_effect_abort,
+                    snapshot,
+                )
+                .await
+            {
+                let reason: String = format!("retrieval ACK retention failed: {error}")
+                    .chars()
+                    .take(1024)
+                    .collect();
+                let stopped = control.abort_native_before_effect(pre_effect_abort, reason);
+                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                stopped?;
+                return Err(error);
+            }
+            // Retaining a selector adds journal I/O. Reacquire the original
+            // owner/lease/readiness fences after that I/O. The shared publication
+            // reuses the original receipt and never appends another assignment.
             let revalidated = match owner.revalidate_cognitive_context(snapshot).await {
                 Ok(revalidated) => revalidated,
                 Err(error) => {
@@ -1341,7 +1375,7 @@ async fn reconcile_intelligence_start_unknown(
                 binding.run_id.clone(),
                 revision,
                 AgentRunPhase::Indeterminate,
-                false,
+                /*terminal_observed*/ false,
             )
             .await
     {
@@ -1591,3 +1625,7 @@ fn observe_event(
 #[cfg(test)]
 #[path = "native_app_server_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "native_retrieval_learning_tests.rs"]
+mod retrieval_learning_tests;

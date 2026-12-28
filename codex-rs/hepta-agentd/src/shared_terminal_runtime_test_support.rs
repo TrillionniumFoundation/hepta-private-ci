@@ -28,7 +28,9 @@ use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 #[path = "native_terminal_owners_test_support.rs"]
 mod owners;
 pub(crate) use owners::WitnessMode;
+pub(crate) use owners::artifact_owner_config;
 pub(crate) use owners::digest;
+pub(crate) use owners::reopen_artifact_owner;
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
@@ -164,8 +166,21 @@ impl Fixture {
         );
         let source_id =
             AgentId::parse("00000000-0000-4000-8000-000000000031").expect("source owner");
+        let source_workspace = canonical.join("source-workspace");
+        std::fs::create_dir(&source_workspace).expect("source workspace");
+        let source_record = registry
+            .register(
+                AgentManifest::new(
+                    source_id,
+                    WorkspaceBinding::new(&source_workspace, &fleet)
+                        .expect("source workspace binding"),
+                    ResourceBudget::local_default(),
+                )
+                .expect("source manifest"),
+            )
+            .expect("register the source Memory owner in the original Fleet");
         let source = Arc::new(
-            CognitiveStore::open(&fleet.layout().agent(&source_id))
+            CognitiveStore::open(&source_record.layout)
                 .await
                 .expect("source Memory"),
         );

@@ -10,9 +10,14 @@ name = "codex_hepta_memory_retrieval"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+hia-native = ["hia-native-admission"]
+hia-native-admission = ["dep:codex-utils-hia-native", "codex-utils-hia-native/memory-candidate-admission"]
+
 [lints]
 workspace = true
 
 [dependencies]
+codex-utils-hia-native = { workspace = true, optional = true }
 codex-hepta-types = { path = "../hepta-types" }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }

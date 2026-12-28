@@ -1,0 +1,21 @@
+{
+  "schema": "codex.hia.fd-transfer-source.v1",
+  "repository": "https://github.com/TrillionniumFoundation/Hepta",
+  "revision": "e3a9df1102c72f8b86b0f0017a6b900b09a4c486",
+  "inputs": [
+    {
+      "path": "examples/hia_bootstrap/fd_transfer_policy.hepta",
+      "local": "fd_transfer.hepta",
+      "git_blob": "df60a541abe91b91fd81894eb43657db9954df87",
+      "sha256": "5c02f93d3dbf91fc4a892df43181d7f899774e17089e9b62d6ded7590b29b1d6"
+    },
+    {
+      "path": "tools/hia_fd_transfer_syscalls.S",
+      "local": "fd_transfer_syscalls.S",
+      "git_blob": "8c69d86e75a724fa76d3b3a73f3029b2b3c33f66",
+      "sha256": "cb290cdedbdb11e68dd27c356dff6e7a8a0192133b50494fecc8516c84e607c8"
+    }
+  ],
+  "compiler": "The product's exact toolchain.json compiler rebuilds this policy. Upstream qualification is not inherited.",
+  "namespacing": "Only ELF symbols change to codex_hia_fd_transfer and codex_hia_fd_transfer_policy_v1; instruction bytes must match."
+}

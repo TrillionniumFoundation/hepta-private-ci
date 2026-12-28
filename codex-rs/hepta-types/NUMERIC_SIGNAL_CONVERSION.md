@@ -7,11 +7,18 @@
 conventions, not new production wire registrations. Existing `FixedQ32`
 methods keep their original truncation and checked arithmetic.
 
-The target profile controls rounding. The function computes
+The target profile controls rounding. The default Rust path computes
 `raw * target_scale` with checked i128 arithmetic, rounds the magnitude,
-restores its sign and checks the i64 result. Overflow or a violated declared
+restores its sign and checks the i64 result. With `hia-native`, the existing
+conversion API delegates the vector arithmetic to the locked `numeric_rescale`
+component using bounded unsigned quotient/remainder decomposition. This keeps
+`i64::MIN`, target ties-to-even, and the first per-element overflow/range error
+exact without narrowing the original domain. Overflow or a violated declared
 range returns an error; there is no implicit saturation or projection.
-Unknown profile IDs reject.
+Unknown profile IDs reject. Schema and registry checks, the complete source-range
+precheck, canonical digest encoding and the unreduced u128 receipt denominator
+remain in the typed caller. Native transport or malformed-reply failures return
+`NativeBoundary` without executing a Rust arithmetic fallback.
 
 Source and target must have identical shape, unit and normalization digest.
 Scalar shape is empty; other shapes have rank at most four, positive dimensions

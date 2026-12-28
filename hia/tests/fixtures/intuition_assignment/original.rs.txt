@@ -1,0 +1,1066 @@
+#[allow(dead_code)]
+mod bounded {
+use std::error::Error;
+use std::fmt;
+
+/// UTF-8 text whose encoded byte length is bounded at construction.
+#[derive(Clone, Eq, Hash, Ord, PartialEq, PartialOrd)]
+pub struct BoundedText<const MAX_BYTES: usize>(String);
+
+impl<const MAX_BYTES: usize> BoundedText<MAX_BYTES> {
+    pub fn new(value: impl Into<String>) -> Result<Self, BoundedValueError> {
+        let value = value.into();
+        validate_text(&value, MAX_BYTES)?;
+        Ok(Self(value))
+    }
+
+    /// Validates the borrowed input before allocating the owned bounded value.
+    pub fn try_from_str(value: &str) -> Result<Self, BoundedValueError> {
+        validate_text(value, MAX_BYTES)?;
+        Ok(Self(value.to_owned()))
+    }
+
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+
+    pub fn into_inner(self) -> String {
+        self.0
+    }
+}
+
+impl<const MAX_BYTES: usize> fmt::Debug for BoundedText<MAX_BYTES> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.debug_tuple("BoundedText").field(&self.0).finish()
+    }
+}
+
+impl<const MAX_BYTES: usize> fmt::Display for BoundedText<MAX_BYTES> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str(&self.0)
+    }
+}
+
+/// Opaque bytes whose size is bounded at construction.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct BoundedBytes<const MAX_BYTES: usize>(Vec<u8>);
+
+impl<const MAX_BYTES: usize> BoundedBytes<MAX_BYTES> {
+    pub fn new(value: Vec<u8>) -> Result<Self, BoundedValueError> {
+        validate_length(value.len(), MAX_BYTES)?;
+        Ok(Self(value))
+    }
+
+    /// Validates the borrowed input before allocating the owned bounded value.
+    pub fn try_from_slice(value: &[u8]) -> Result<Self, BoundedValueError> {
+        validate_length(value.len(), MAX_BYTES)?;
+        Ok(Self(value.to_vec()))
+    }
+
+    pub fn as_slice(&self) -> &[u8] {
+        &self.0
+    }
+
+    pub fn into_inner(self) -> Vec<u8> {
+        self.0
+    }
+}
+
+fn validate_text(value: &str, maximum: usize) -> Result<(), BoundedValueError> {
+    validate_length(value.len(), maximum)?;
+    if value.contains('\0') {
+        return Err(BoundedValueError::Nul);
+    }
+    Ok(())
+}
+
+fn validate_length(actual: usize, maximum: usize) -> Result<(), BoundedValueError> {
+    if maximum == 0 {
+        return Err(BoundedValueError::InvalidMaximum);
+    }
+    if actual == 0 {
+        return Err(BoundedValueError::Empty);
+    }
+    if actual > maximum {
+        return Err(BoundedValueError::TooLarge { actual, maximum });
+    }
+    Ok(())
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum BoundedValueError {
+    InvalidMaximum,
+    Empty,
+    Nul,
+    TooLarge { actual: usize, maximum: usize },
+}
+
+impl fmt::Display for BoundedValueError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::InvalidMaximum => formatter.write_str("maximum length must be positive"),
+            Self::Empty => formatter.write_str("bounded value must not be empty"),
+            Self::Nul => formatter.write_str("bounded text must not contain NUL"),
+            Self::TooLarge { actual, maximum } => {
+                write!(
+                    formatter,
+                    "bounded value has {actual} bytes; maximum is {maximum}"
+                )
+            }
+        }
+    }
+}
+
+impl Error for BoundedValueError {}
+
+#[cfg(test)]
+#[path = "bounded_tests.rs"]
+mod tests;
+
+}
+#[allow(dead_code)]
+mod fixed {
+use std::error::Error;
+use std::fmt;
+
+#[cfg(not(feature = "hia-native"))]
+const SCALE: i128 = 1_i128 << 32;
+
+/// Arithmetic semantics for FixedQ32 compatibility methods. This is distinct
+/// from signed-q32-nearest-ties-even-v1: the raw scale matches, the arithmetic
+/// rounding rule does not.
+pub const FIXED_Q32_ARITHMETIC_PROFILE_V1: &str = "fixed-q32-toward-zero-v1";
+
+/// Signed Q32 fixed-point value with checked deterministic arithmetic.
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+pub struct FixedQ32(i64);
+
+impl FixedQ32 {
+    pub const ZERO: Self = Self(0);
+    pub const ONE: Self = Self(1_i64 << 32);
+
+    pub const fn from_raw(raw: i64) -> Self {
+        Self(raw)
+    }
+
+    pub const fn raw(self) -> i64 {
+        self.0
+    }
+
+    pub const fn arithmetic_profile_id() -> &'static str {
+        FIXED_Q32_ARITHMETIC_PROFILE_V1
+    }
+
+    #[cfg(not(feature = "hia-native"))]
+    pub fn checked_add(self, other: Self) -> Result<Self, FixedQ32Error> {
+        self.0
+            .checked_add(other.0)
+            .map(Self)
+            .ok_or(FixedQ32Error::Overflow)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
+    pub fn checked_sub(self, other: Self) -> Result<Self, FixedQ32Error> {
+        self.0
+            .checked_sub(other.0)
+            .map(Self)
+            .ok_or(FixedQ32Error::Overflow)
+    }
+
+    pub fn checked_mul(self, other: Self) -> Result<Self, FixedQ32Error> {
+        self.checked_mul_toward_zero(other)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
+    pub fn checked_mul_toward_zero(self, other: Self) -> Result<Self, FixedQ32Error> {
+        let product = i128::from(self.0) * i128::from(other.0);
+        let scaled = product / SCALE;
+        i64::try_from(scaled)
+            .map(Self)
+            .map_err(|_| FixedQ32Error::Overflow)
+    }
+
+    pub fn checked_div(self, other: Self) -> Result<Self, FixedQ32Error> {
+        self.checked_div_toward_zero(other)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
+    pub fn checked_div_toward_zero(self, other: Self) -> Result<Self, FixedQ32Error> {
+        if other.0 == 0 {
+            return Err(FixedQ32Error::DivisionByZero);
+        }
+        let numerator = i128::from(self.0) * SCALE;
+        let quotient = numerator / i128::from(other.0);
+        i64::try_from(quotient)
+            .map(Self)
+            .map_err(|_| FixedQ32Error::Overflow)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
+    pub fn clamp(self, minimum: Self, maximum: Self) -> Result<Self, FixedQ32Error> {
+        if minimum > maximum {
+            return Err(FixedQ32Error::InvalidRange);
+        }
+        Ok(Self(self.0.clamp(minimum.0, maximum.0)))
+    }
+}
+
+/// Unsigned Q32 probability in the closed interval `[0, 1]`.
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+pub struct ProbabilityQ32(u64);
+
+impl ProbabilityQ32 {
+    pub const ZERO: Self = Self(0);
+    pub const ONE: Self = Self(1_u64 << 32);
+
+    #[cfg(not(feature = "hia-native"))]
+    pub fn from_raw(raw: u64) -> Result<Self, FixedQ32Error> {
+        if raw > Self::ONE.0 {
+            return Err(FixedQ32Error::ProbabilityOutOfRange(raw));
+        }
+        Ok(Self(raw))
+    }
+
+    pub const fn raw(self) -> u64 {
+        self.0
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum FixedQ32Error {
+    NativeBoundary,
+    Overflow,
+    DivisionByZero,
+    InvalidRange,
+    ProbabilityOutOfRange(u64),
+}
+
+impl fmt::Display for FixedQ32Error {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::NativeBoundary => {
+                formatter.write_str("HIA fixed-point boundary rejected the result")
+            }
+            Self::Overflow => formatter.write_str("Q32 arithmetic overflow"),
+            Self::DivisionByZero => formatter.write_str("Q32 division by zero"),
+            Self::InvalidRange => formatter.write_str("Q32 clamp range is inverted"),
+            Self::ProbabilityOutOfRange(raw) => {
+                write!(formatter, "Q32 probability is outside [0, 1]: {raw}")
+            }
+        }
+    }
+}
+
+impl Error for FixedQ32Error {}
+
+#[cfg(test)]
+#[path = "fixed_tests.rs"]
+mod tests;
+
+#[cfg(feature = "hia-native")]
+impl FixedQ32 {
+    pub fn checked_add(self, other: Self) -> Result<Self, FixedQ32Error> {
+        crate::hia_native_fixed::evaluate(0, self.0 as u64, other.0 as u64, 0)
+            .map(|raw| Self(raw as i64))
+    }
+
+    pub fn checked_sub(self, other: Self) -> Result<Self, FixedQ32Error> {
+        crate::hia_native_fixed::evaluate(1, self.0 as u64, other.0 as u64, 0)
+            .map(|raw| Self(raw as i64))
+    }
+
+    pub fn checked_mul_toward_zero(self, other: Self) -> Result<Self, FixedQ32Error> {
+        crate::hia_native_fixed::evaluate(2, self.0 as u64, other.0 as u64, 0)
+            .map(|raw| Self(raw as i64))
+    }
+
+    pub fn checked_div_toward_zero(self, other: Self) -> Result<Self, FixedQ32Error> {
+        crate::hia_native_fixed::evaluate(3, self.0 as u64, other.0 as u64, 0)
+            .map(|raw| Self(raw as i64))
+    }
+
+    pub fn clamp(self, minimum: Self, maximum: Self) -> Result<Self, FixedQ32Error> {
+        crate::hia_native_fixed::evaluate(4, self.0 as u64, minimum.0 as u64, maximum.0 as u64)
+            .map(|raw| Self(raw as i64))
+    }
+}
+
+#[cfg(feature = "hia-native")]
+impl ProbabilityQ32 {
+    pub fn from_raw(raw: u64) -> Result<Self, FixedQ32Error> {
+        crate::hia_native_fixed::evaluate(5, raw, 0, 0).map(Self)
+    }
+}
+
+}
+#[allow(dead_code)]
+mod identity {
+use std::error::Error;
+use std::fmt;
+
+use crate::BoundedText;
+use crate::BoundedValueError;
+
+const MAX_STABLE_ID_BYTES: usize = 128;
+
+#[cfg(feature = "hia-native")]
+#[path = "identity_native.rs"]
+mod native;
+
+/// Versioned identifier profiles. `Stable` preserves the original V1 grammar;
+/// stricter profiles make module and namespace semantics explicit.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum IdProfileV1 {
+    Stable,
+    Module,
+    Namespaced,
+    Execution,
+    Schema,
+    Normalization,
+    Receipt,
+    Artifact,
+}
+
+impl IdProfileV1 {
+    pub const fn id(self) -> &'static str {
+        match self {
+            Self::Stable => "stable-v1",
+            Self::Module => "module-v1",
+            Self::Namespaced => "namespaced-v1",
+            Self::Execution => "execution-id-v1",
+            Self::Schema => "schema-id-v1",
+            Self::Normalization => "normalization-id-v1",
+            Self::Receipt => "receipt-id-v1",
+            Self::Artifact => "artifact-id-v1",
+        }
+    }
+
+    pub fn from_id(id: &str) -> Result<Self, IdentityError> {
+        match id {
+            "stable-v1" => Ok(Self::Stable),
+            "module-v1" => Ok(Self::Module),
+            "namespaced-v1" => Ok(Self::Namespaced),
+            "execution-id-v1" => Ok(Self::Execution),
+            "schema-id-v1" => Ok(Self::Schema),
+            "normalization-id-v1" => Ok(Self::Normalization),
+            "receipt-id-v1" => Ok(Self::Receipt),
+            "artifact-id-v1" => Ok(Self::Artifact),
+            _ => Err(IdentityError::UnknownProfile),
+        }
+    }
+}
+
+/// Stable, bounded identifier suitable for content and protocol records.
+#[derive(Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+pub struct StableId(BoundedText<MAX_STABLE_ID_BYTES>);
+
+impl StableId {
+    /// Backward-compatible constructor using the original stable V1 grammar.
+    pub fn new(value: impl Into<String>) -> Result<Self, IdentityError> {
+        let value = value.into();
+        validate_id_profile_raw(&value, IdProfileV1::Stable)?;
+        let value = BoundedText::new(value).map_err(IdentityError::Bounded)?;
+        Ok(Self(value))
+    }
+
+    /// Validates a borrowed identifier under an explicit profile before the
+    /// single bounded allocation used to own the accepted value.
+    pub fn with_profile(value: &str, profile: IdProfileV1) -> Result<Self, IdentityError> {
+        validate_id(value, profile)
+    }
+
+    pub fn as_str(&self) -> &str {
+        self.0.as_str()
+    }
+}
+
+/// Validates a borrowed identifier under the named V1 grammar.
+pub fn validate_id(raw: &str, profile: IdProfileV1) -> Result<StableId, IdentityError> {
+    validate_id_profile_raw(raw, profile)?;
+    let value = BoundedText::try_from_str(raw).map_err(IdentityError::Bounded)?;
+    Ok(StableId(value))
+}
+
+pub(crate) fn validate_id_profile_raw(
+    raw: &str,
+    profile: IdProfileV1,
+) -> Result<(), IdentityError> {
+    #[cfg(feature = "hia-native")]
+    {
+        native::validate(raw, profile)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        validate_id_profile_raw_rust(raw, profile)
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn validate_id_profile_raw_rust(raw: &str, profile: IdProfileV1) -> Result<(), IdentityError> {
+    validate_bound(raw)?;
+    match profile {
+        IdProfileV1::Stable => validate_stable(raw),
+        IdProfileV1::Module => validate_module(raw),
+        IdProfileV1::Namespaced => validate_namespaced(raw),
+        IdProfileV1::Execution => validate_prefixed(raw, "execution:"),
+        IdProfileV1::Schema => validate_prefixed(raw, "schema:"),
+        IdProfileV1::Normalization => validate_prefixed(raw, "normalization:"),
+        IdProfileV1::Receipt => validate_prefixed(raw, "receipt:"),
+        IdProfileV1::Artifact => validate_prefixed(raw, "artifact:"),
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn validate_bound(raw: &str) -> Result<(), IdentityError> {
+    if raw.is_empty() {
+        return Err(IdentityError::Bounded(BoundedValueError::Empty));
+    }
+    if raw.len() > MAX_STABLE_ID_BYTES {
+        return Err(IdentityError::Bounded(BoundedValueError::TooLarge {
+            actual: raw.len(),
+            maximum: MAX_STABLE_ID_BYTES,
+        }));
+    }
+    if raw.contains('\0') {
+        return Err(IdentityError::Bounded(BoundedValueError::Nul));
+    }
+    Ok(())
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn validate_stable(raw: &str) -> Result<(), IdentityError> {
+    if raw
+        .bytes()
+        .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'_' | b'-' | b':'))
+    {
+        Ok(())
+    } else {
+        Err(IdentityError::InvalidCharacter)
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn validate_module(raw: &str) -> Result<(), IdentityError> {
+    if raw.bytes().any(|byte| {
+        !(byte.is_ascii_lowercase() || byte.is_ascii_digit() || matches!(byte, b'.' | b'_' | b'-'))
+    }) {
+        return Err(IdentityError::InvalidCharacter);
+    }
+    for segment in raw.split('.') {
+        let bytes = segment.as_bytes();
+        if bytes.is_empty()
+            || !bytes[0].is_ascii_alphanumeric()
+            || !bytes[bytes.len() - 1].is_ascii_alphanumeric()
+        {
+            return Err(IdentityError::NonCanonical);
+        }
+    }
+    Ok(())
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn validate_namespaced(raw: &str) -> Result<(), IdentityError> {
+    let Some((namespace, local)) = raw.split_once(':') else {
+        return Err(IdentityError::NonCanonical);
+    };
+    if local.contains(':') {
+        return Err(IdentityError::NonCanonical);
+    }
+    validate_module(namespace)?;
+    validate_local(local)
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn validate_prefixed(raw: &str, prefix: &str) -> Result<(), IdentityError> {
+    let Some(local) = raw.strip_prefix(prefix) else {
+        return Err(IdentityError::NonCanonical);
+    };
+    if local.contains(':') {
+        return Err(IdentityError::NonCanonical);
+    }
+    validate_local(local)
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn validate_local(local: &str) -> Result<(), IdentityError> {
+    let bytes = local.as_bytes();
+    if bytes.is_empty()
+        || !bytes[0].is_ascii_alphanumeric()
+        || !bytes[bytes.len() - 1].is_ascii_alphanumeric()
+        || bytes.iter().any(|byte| {
+            !(byte.is_ascii_lowercase()
+                || byte.is_ascii_digit()
+                || matches!(byte, b'.' | b'_' | b'-'))
+        })
+    {
+        return Err(IdentityError::NonCanonical);
+    }
+    Ok(())
+}
+
+impl fmt::Display for StableId {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.0.fmt(formatter)
+    }
+}
+
+/// Canonical module namespace used to construct namespaced identifiers.
+#[derive(Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+pub struct IdNamespaceV1(StableId);
+
+impl IdNamespaceV1 {
+    pub fn new(raw: &str) -> Result<Self, IdentityError> {
+        validate_id(raw, IdProfileV1::Module).map(Self)
+    }
+
+    pub fn as_str(&self) -> &str {
+        self.0.as_str()
+    }
+
+    pub fn qualify(&self, local: &str) -> Result<StableId, IdentityError> {
+        if local.contains(':') {
+            return Err(IdentityError::NonCanonical);
+        }
+        let combined_len = self
+            .as_str()
+            .len()
+            .checked_add(1)
+            .and_then(|value| value.checked_add(local.len()))
+            .ok_or(IdentityError::Overflow)?;
+        if combined_len > MAX_STABLE_ID_BYTES {
+            return Err(IdentityError::Bounded(BoundedValueError::TooLarge {
+                actual: combined_len,
+                maximum: MAX_STABLE_ID_BYTES,
+            }));
+        }
+        let qualified = format!("{}:{local}", self.as_str());
+        validate_id(&qualified, IdProfileV1::Namespaced)
+    }
+}
+
+impl fmt::Display for IdNamespaceV1 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.0.fmt(formatter)
+    }
+}
+
+macro_rules! monotonic_identity {
+    ($name:ident) => {
+        #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+        pub struct $name(u64);
+
+        impl $name {
+            pub fn new(value: u64) -> Result<Self, IdentityError> {
+                if value == 0 {
+                    return Err(IdentityError::Zero);
+                }
+                Ok(Self(value))
+            }
+
+            pub const fn get(self) -> u64 {
+                self.0
+            }
+
+            pub fn next(self) -> Result<Self, IdentityError> {
+                self.0
+                    .checked_add(1)
+                    .map(Self)
+                    .ok_or(IdentityError::Overflow)
+            }
+        }
+    };
+}
+
+monotonic_identity!(Generation);
+monotonic_identity!(Revision);
+monotonic_identity!(LogicalSequence);
+
+/// Untrusted authority flags used only at decode/admission boundaries. They are
+/// never themselves an authority token and cannot be converted to a trusted
+/// posture when any grant bit is set.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub struct AuthorityFlagsV1 {
+    pub runtime: bool,
+    pub production_writer: bool,
+    pub model_invocation: bool,
+    pub provider_dispatch: bool,
+    pub external_effect: bool,
+    pub selection: bool,
+    pub promotion: bool,
+    pub release: bool,
+}
+
+impl AuthorityFlagsV1 {
+    pub const fn grants_any(self) -> bool {
+        self.runtime
+            || self.production_writer
+            || self.model_invocation
+            || self.provider_dispatch
+            || self.external_effect
+            || self.selection
+            || self.promotion
+            || self.release
+    }
+
+    pub const fn from_wire_mask(mask: u8) -> Self {
+        Self {
+            runtime: mask & 0x01 != 0,
+            production_writer: mask & 0x02 != 0,
+            model_invocation: mask & 0x04 != 0,
+            provider_dispatch: mask & 0x08 != 0,
+            external_effect: mask & 0x10 != 0,
+            selection: mask & 0x20 != 0,
+            promotion: mask & 0x40 != 0,
+            release: mask & 0x80 != 0,
+        }
+    }
+
+    pub const fn wire_mask(self) -> u8 {
+        (self.runtime as u8)
+            | ((self.production_writer as u8) << 1)
+            | ((self.model_invocation as u8) << 2)
+            | ((self.provider_dispatch as u8) << 3)
+            | ((self.external_effect as u8) << 4)
+            | ((self.selection as u8) << 5)
+            | ((self.promotion as u8) << 6)
+            | ((self.release as u8) << 7)
+    }
+}
+
+/// Authority-free posture. The representation is sealed so a granting posture
+/// cannot be constructed in this foundational crate.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct AuthorityPosture {
+    _deny_all: (),
+}
+
+impl AuthorityPosture {
+    pub const DENY_ALL: Self = Self { _deny_all: () };
+
+    pub const fn grants_any(self) -> bool {
+        false
+    }
+
+    pub fn try_from_flags(flags: AuthorityFlagsV1) -> Result<Self, AuthorityPostureError> {
+        if flags.grants_any() {
+            return Err(AuthorityPostureError::GrantRequested);
+        }
+        Ok(Self::DENY_ALL)
+    }
+
+    /// Raw V1 ingress is exactly one byte. Any nonzero grant bit rejects before
+    /// a trusted posture is constructed.
+    pub fn try_from_wire_bytes(bytes: &[u8]) -> Result<Self, AuthorityPostureError> {
+        if bytes.len() != 1 {
+            return Err(AuthorityPostureError::InvalidWireLength(bytes.len()));
+        }
+        Self::try_from_flags(AuthorityFlagsV1::from_wire_mask(bytes[0]))
+    }
+
+    pub const fn flags(self) -> AuthorityFlagsV1 {
+        AuthorityFlagsV1::from_wire_mask(/*mask*/ 0)
+    }
+}
+
+/// Explicit proof type for receipts and values that are structurally unable to
+/// carry runtime/effect authority.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct NonAuthorizingPosture {
+    _deny_all: (),
+}
+
+impl NonAuthorizingPosture {
+    pub const DENY_ALL: Self = Self { _deny_all: () };
+
+    pub const fn grants_any(self) -> bool {
+        false
+    }
+
+    pub const fn as_legacy(self) -> AuthorityPosture {
+        AuthorityPosture::DENY_ALL
+    }
+}
+
+impl From<AuthorityPosture> for NonAuthorizingPosture {
+    fn from(_value: AuthorityPosture) -> Self {
+        Self::DENY_ALL
+    }
+}
+
+impl From<NonAuthorizingPosture> for AuthorityPosture {
+    fn from(_value: NonAuthorizingPosture) -> Self {
+        Self::DENY_ALL
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum AuthorityPostureError {
+    GrantRequested,
+    InvalidWireLength(usize),
+}
+
+impl fmt::Display for AuthorityPostureError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::GrantRequested => {
+                formatter.write_str("platform.types cannot construct a granting authority posture")
+            }
+            Self::InvalidWireLength(length) => {
+                write!(
+                    formatter,
+                    "authority wire V1 must be exactly one byte, found {length}"
+                )
+            }
+        }
+    }
+}
+
+impl Error for AuthorityPostureError {}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum IdentityError {
+    Bounded(BoundedValueError),
+    InvalidCharacter,
+    NonCanonical,
+    UnknownProfile,
+    Zero,
+    Overflow,
+    NativeBoundary,
+}
+
+impl fmt::Display for IdentityError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Bounded(error) => error.fmt(formatter),
+            Self::InvalidCharacter => {
+                formatter.write_str("identifier contains an invalid character")
+            }
+            Self::NonCanonical => {
+                formatter.write_str("identifier is not canonical for its profile")
+            }
+            Self::UnknownProfile => formatter.write_str("unknown identifier profile"),
+            Self::Zero => formatter.write_str("monotonic identity must be non-zero"),
+            Self::Overflow => formatter.write_str("monotonic identity overflow"),
+            Self::NativeBoundary => formatter.write_str("identifier native boundary failed"),
+        }
+    }
+}
+
+impl Error for IdentityError {}
+
+#[cfg(test)]
+#[path = "identity_tests.rs"]
+mod tests;
+
+#[cfg(test)]
+#[path = "identity_profile_tests.rs"]
+mod profile_tests;
+
+}
+
+pub use bounded::{BoundedText, BoundedValueError};
+#[allow(dead_code)]
+mod original {
+use std::fmt;
+use super::fixed::{FixedQ32, ProbabilityQ32};
+use super::identity::StableId;
+#[derive(Clone, Copy, Eq, Hash, Ord, PartialEq, PartialOrd)]
+pub struct Digest32([u8; 32]);
+
+impl Digest32 {
+    pub const fn from_array(bytes: [u8; 32]) -> Self {
+        Self(bytes)
+    }
+}
+impl fmt::Debug for Digest32 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_tuple("Digest32")
+            .field(&self.to_string())
+            .finish()
+    }
+}
+impl fmt::Display for Digest32 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        for byte in self.0 {
+            write!(formatter, "{byte:02x}")?;
+        }
+        Ok(())
+    }
+}
+const MAX_CANDIDATES: usize = 128;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum RiskClass {
+    Low,
+    Elevated,
+    High,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CandidateSetCompletenessBindingV1 {
+    pub receipt_digest: Digest32,
+    pub generator_digest: Digest32,
+    pub grammar_digest: Digest32,
+    pub hard_filter_digest: Digest32,
+    pub truncation_digest: Digest32,
+    pub candidate_set_digest: Digest32,
+    pub canonical_order_digest: Digest32,
+    pub candidate_count: u32,
+    pub omitted_count_bound: u32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CalibrationArtifactV1 {
+    pub artifact_digest: Digest32,
+    pub policy_digest: Digest32,
+    pub objective_class_digest: Digest32,
+    pub generation: u64,
+    pub valid_from_sequence: u64,
+    pub expires_after_sequence: u64,
+    pub measured_ece_ppm: u32,
+    pub subgroup_audit_digest: Digest32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct OodArtifactV1 {
+    pub artifact_digest: Digest32,
+    pub policy_digest: Digest32,
+    pub detector_digest: Digest32,
+    pub support_digest: Digest32,
+    pub generation: u64,
+    pub valid_from_sequence: u64,
+    pub expires_after_sequence: u64,
+    pub maximum_in_domain_score: ProbabilityQ32,
+    pub measured_false_acceptance_ppm: u32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CalibratedActionCandidateV1 {
+    pub candidate_id: StableId,
+    pub legal: bool,
+    pub hard_veto: bool,
+    pub utility: FixedQ32,
+    pub calibrated_confidence: ProbabilityQ32,
+    pub ood_score: ProbabilityQ32,
+    pub assignment_probability: ProbabilityQ32,
+    pub support_digest: Digest32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum AssignmentModeV1 {
+    Deterministic,
+    CounterBased {
+        random_stream_digest: Digest32,
+        draw: ProbabilityQ32,
+        abstain_probability: ProbabilityQ32,
+    },
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CalibratedDecisionRequestV1 {
+    pub decision_id: StableId,
+    pub objective_digest: Digest32,
+    pub objective_class_digest: Digest32,
+    pub state_digest: Digest32,
+    pub policy_digest: Digest32,
+    pub policy_generation: u64,
+    pub sequence: u64,
+    pub minimum_confidence: ProbabilityQ32,
+    pub maximum_ece_ppm: u32,
+    pub maximum_ood_false_acceptance_ppm: u32,
+    pub risk_class: RiskClass,
+    pub completeness: CandidateSetCompletenessBindingV1,
+    pub calibration: CalibrationArtifactV1,
+    pub ood: OodArtifactV1,
+    pub assignment: AssignmentModeV1,
+    pub candidates: Vec<CalibratedActionCandidateV1>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum SlowPathReasonV1 {
+    HighRisk,
+    OutOfDistribution,
+    LowConfidence,
+    Unsupported,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum AbstentionReasonV1 {
+    NoLegalCandidate,
+    RandomizedAbstain,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum CalibratedDispositionV1 {
+    Selected(StableId),
+    SlowPath(SlowPathReasonV1),
+    Abstained(AbstentionReasonV1),
+}
+
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum CalibratedError {
+    CandidateCountOutOfRange,
+    DuplicateCandidate(String),
+    EmptyDigest(&'static str),
+    CandidateSetMismatch,
+    CandidateOrderDigestMismatch,
+    CandidateCountMismatch,
+    IncompleteCandidateSet,
+    NonCanonicalCandidateOrder,
+    ArtifactPolicyMismatch,
+    ArtifactObjectiveMismatch,
+    ArtifactGenerationMismatch,
+    ArtifactWindowInvalid,
+    ArtifactExpired,
+    CalibrationQualityInsufficient,
+    OodQualityInsufficient,
+    ProbabilityForIneligibleCandidate(String),
+    ProbabilityNotNormalized,
+    RandomDrawOutOfRange,
+    Arithmetic,
+}
+
+
+use std::collections::BTreeSet;
+impl Digest32 {
+    pub const ZERO: Self = Self([0; 32]);
+
+    pub fn is_zero(self) -> bool {
+        self == Self::ZERO
+    }
+}
+
+fn validate_assignment(
+    request: &CalibratedDecisionRequestV1,
+    eligible: &[&CalibratedActionCandidateV1],
+) -> Result<(), CalibratedError> {
+    let AssignmentModeV1::CounterBased {
+        random_stream_digest,
+        draw,
+        abstain_probability,
+    } = &request.assignment
+    else {
+        return Ok(());
+    };
+
+    if random_stream_digest.is_zero() {
+        return Err(CalibratedError::EmptyDigest("random stream"));
+    }
+    if *draw == ProbabilityQ32::ONE {
+        return Err(CalibratedError::RandomDrawOutOfRange);
+    }
+    let eligible_ids = eligible
+        .iter()
+        .map(|candidate| candidate.candidate_id.clone())
+        .collect::<BTreeSet<_>>();
+    let mut total = u128::from(abstain_probability.raw());
+    for candidate in &request.candidates {
+        if !eligible_ids.contains(&candidate.candidate_id)
+            && candidate.assignment_probability != ProbabilityQ32::ZERO
+        {
+            return Err(CalibratedError::ProbabilityForIneligibleCandidate(
+                candidate.candidate_id.to_string(),
+            ));
+        }
+        total = total
+            .checked_add(u128::from(candidate.assignment_probability.raw()))
+            .ok_or(CalibratedError::Arithmetic)?;
+    }
+    if total != u128::from(ProbabilityQ32::ONE.raw()) {
+        return Err(CalibratedError::ProbabilityNotNormalized);
+    }
+    Ok(())
+}
+
+
+pub fn evaluate(source: &[u8]) -> [u64; 2] {
+    assert!(source.len() >= 112 && source.len() <= 2144);
+    assert_eq!(source.len() % 8, 0);
+    let words = source[..64].chunks_exact(8)
+        .map(|raw| u64::from_le_bytes(raw.try_into().unwrap())).collect::<Vec<_>>();
+    assert_eq!(words[0], 1);
+    assert!(words[1] <= 1);
+    let count = usize::try_from(words[2]).expect("bounded candidate count");
+    assert!((1..=MAX_CANDIDATES).contains(&count));
+    assert_eq!(source.len(), 96 + 16 * count);
+    assert_eq!(&words[6..8], &[0; 2]);
+    assert!(words[3] <= ProbabilityQ32::ONE.raw());
+    assert!(words[4] <= ProbabilityQ32::ONE.raw());
+    let stream = Digest32::from_array(source[64..96].try_into().unwrap());
+    if words[1] == 0 {
+        assert_eq!(&words[3..5], &[0; 2]);
+        assert!(stream.is_zero());
+    }
+    let digest = Digest32::from_array([1; 32]);
+    let mut flags = Vec::with_capacity(count);
+    let mut candidates = Vec::with_capacity(count);
+    for (index, row) in source[96..].chunks_exact(16).enumerate() {
+        let probability = u64::from_le_bytes(row[..8].try_into().unwrap());
+        let admitted = u64::from_le_bytes(row[8..].try_into().unwrap());
+        assert!(admitted <= 1);
+        flags.push(admitted == 1);
+        candidates.push(CalibratedActionCandidateV1 {
+            candidate_id: StableId::new(format!("candidate.{index:03}")).unwrap(),
+            legal: admitted == 1, hard_veto: false,
+            utility: FixedQ32::from_raw(0),
+            calibrated_confidence: ProbabilityQ32::ONE,
+            ood_score: ProbabilityQ32::ZERO,
+            assignment_probability: ProbabilityQ32::from_raw(probability).unwrap(),
+            support_digest: digest,
+        });
+    }
+    assert_eq!(words[5] as usize, flags.iter().filter(|flag| **flag).count());
+    assert!(candidates.windows(2).all(|pair| pair[0].candidate_id < pair[1].candidate_id));
+    let assignment = if words[1] == 0 { AssignmentModeV1::Deterministic } else {
+        AssignmentModeV1::CounterBased {
+            random_stream_digest: stream,
+            draw: ProbabilityQ32::from_raw(words[3]).unwrap(),
+            abstain_probability: ProbabilityQ32::from_raw(words[4]).unwrap(),
+        }
+    };
+    // Only assignment, candidate IDs/probabilities and eligible references are read here.
+    let request = CalibratedDecisionRequestV1 {
+        decision_id: StableId::new("oracle.decision").unwrap(),
+        objective_digest: digest, objective_class_digest: digest,
+        state_digest: digest, policy_digest: digest, policy_generation: 1, sequence: 1,
+        minimum_confidence: ProbabilityQ32::ZERO,
+        maximum_ece_ppm: 0, maximum_ood_false_acceptance_ppm: 0,
+        risk_class: RiskClass::Low,
+        completeness: CandidateSetCompletenessBindingV1 {
+            receipt_digest: digest, generator_digest: digest, grammar_digest: digest,
+            hard_filter_digest: digest, truncation_digest: digest,
+            candidate_set_digest: digest, canonical_order_digest: digest,
+            candidate_count: count as u32, omitted_count_bound: 0,
+        },
+        calibration: CalibrationArtifactV1 {
+            artifact_digest: digest, policy_digest: digest, objective_class_digest: digest,
+            generation: 1, valid_from_sequence: 0, expires_after_sequence: 1,
+            measured_ece_ppm: 0, subgroup_audit_digest: digest,
+        },
+        ood: OodArtifactV1 {
+            artifact_digest: digest, policy_digest: digest, detector_digest: digest,
+            support_digest: digest, generation: 1,
+            valid_from_sequence: 0, expires_after_sequence: 1,
+            maximum_in_domain_score: ProbabilityQ32::ONE,
+            measured_false_acceptance_ppm: 0,
+        },
+        assignment, candidates,
+    };
+    let eligible = request.candidates.iter().zip(flags)
+        .filter_map(|(candidate, admitted)| admitted.then_some(candidate)).collect::<Vec<_>>();
+    match validate_assignment(&request, &eligible) {
+        Ok(()) => [0, u64::MAX],
+        Err(CalibratedError::EmptyDigest("random stream")) => [1, u64::MAX],
+        Err(CalibratedError::RandomDrawOutOfRange) => [2, u64::MAX],
+        Err(CalibratedError::ProbabilityForIneligibleCandidate(id)) => [
+            3, request.candidates.iter().position(|candidate| candidate.candidate_id.as_str() == id).unwrap() as u64
+        ],
+        Err(CalibratedError::ProbabilityNotNormalized) => [4, u64::MAX],
+        Err(CalibratedError::Arithmetic) => [5, u64::MAX],
+        value => panic!("unexpected original assignment result: {value:?}"),
+    }
+}
+
+}

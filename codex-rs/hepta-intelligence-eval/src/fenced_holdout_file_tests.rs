@@ -448,3 +448,143 @@ fn corrupt_original_locked_file_is_refused_without_rewrite() -> Result<(), Box<d
     }
     Ok(())
 }
+
+#[test]
+fn readonly_inspection_replays_original_writer_bytes_and_preserves_exclusive_recovery()
+-> Result<(), Box<dyn StdError>> {
+    let temp = TempFile::new();
+    let initial = FinalHoldoutCasAnchorV1 {
+        fence_generation: 1,
+        record_count: 1,
+        state_digest: OLD_STATE,
+    };
+    let mut file = temp.create();
+    file.write_all(HISTORICAL_FENCED_CAS_BYTES)?;
+    file.sync_all()?;
+    drop(file);
+
+    // A read-only descriptor is sufficient; inspection grants no writer/fence.
+    let original =
+        inspect_locked_file_final_holdout_v1(File::open(&temp.path)?, digest("binding"), initial)?;
+    assert_eq!(original.records.len(), 1);
+    assert_eq!(original.head_digest, OLD_HEAD);
+    assert_eq!(original.records[0].record_digest, OLD_HEAD);
+    assert_eq!(fs::read(&temp.path)?, HISTORICAL_FENCED_CAS_BYTES);
+
+    let store =
+        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), Some(initial))?;
+    assert_eq!(
+        inspect_locked_file_final_holdout_v1(File::open(&temp.path)?, digest("binding"), initial)
+            .err(),
+        Some(LockedFileCasErrorV1::Busy),
+    );
+    let mut recovered = owner(store, Some(initial));
+    let appended = recovered.consume(&plan("after-readonly-inspection"))?;
+    let latest = recovered.anchor();
+    assert_eq!(latest.record_count, 2);
+    drop(recovered);
+
+    let bytes = fs::read(&temp.path)?;
+    assert!(bytes.starts_with(HISTORICAL_FENCED_CAS_BYTES));
+    let current =
+        inspect_locked_file_final_holdout_v1(File::open(&temp.path)?, digest("binding"), latest)?;
+    assert_eq!(current.records[0], original.records[0]);
+    assert_eq!(current.records[1].record_digest, appended.record_digest);
+    // A later valid tail is returned as history; the caller still uses its
+    // independent ACK anchor to decide which receipt it may rely upon.
+    let from_old_minimum =
+        inspect_locked_file_final_holdout_v1(File::open(&temp.path)?, digest("binding"), initial)?;
+    assert_eq!(from_old_minimum, current);
+    assert_eq!(fs::read(&temp.path)?, bytes);
+
+    let shared = File::open(&temp.path)?;
+    shared.try_lock_shared()?;
+    assert_eq!(
+        inspect_locked_file_final_holdout_v1(File::open(&temp.path)?, digest("binding"), latest,)?,
+        current
+    );
+    assert_eq!(
+        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), Some(latest),)
+            .err(),
+        Some(LockedFileCasErrorV1::Busy)
+    );
+    shared.unlock()?;
+    assert!(
+        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), Some(latest),)
+            .is_ok()
+    );
+    assert_eq!(fs::read(&temp.path)?, bytes);
+    Ok(())
+}
+
+#[test]
+fn readonly_inspection_rejects_bad_or_unacknowledged_history_without_rewrite_or_lock_leak()
+-> Result<(), Box<dyn StdError>> {
+    let initial = FinalHoldoutCasAnchorV1 {
+        fence_generation: 1,
+        record_count: 1,
+        state_digest: OLD_STATE,
+    };
+    let mut corrupt = HISTORICAL_FENCED_CAS_BYTES.to_vec();
+    *corrupt.last_mut().ok_or("original checksum")? ^= 1;
+    let truncated = HISTORICAL_FENCED_CAS_BYTES[..HISTORICAL_FENCED_CAS_BYTES.len() - 1].to_vec();
+    let mut missing_ack = initial;
+    missing_ack.record_count += 1;
+    let mut divergent_ack = initial;
+    divergent_ack.state_digest = digest("different-acknowledged-history");
+    let mut unowned_anchor = initial;
+    unowned_anchor.fence_generation = 0;
+    for (bytes, binding, anchor, expected) in [
+        (
+            corrupt,
+            digest("binding"),
+            initial,
+            LockedFileCasErrorV1::Corrupt,
+        ),
+        (
+            truncated,
+            digest("binding"),
+            initial,
+            LockedFileCasErrorV1::Corrupt,
+        ),
+        (
+            HISTORICAL_FENCED_CAS_BYTES.to_vec(),
+            digest("other-binding"),
+            initial,
+            LockedFileCasErrorV1::Corrupt,
+        ),
+        (
+            HISTORICAL_FENCED_CAS_BYTES.to_vec(),
+            digest("binding"),
+            missing_ack,
+            LockedFileCasErrorV1::Rollback,
+        ),
+        (
+            HISTORICAL_FENCED_CAS_BYTES.to_vec(),
+            digest("binding"),
+            divergent_ack,
+            LockedFileCasErrorV1::Rollback,
+        ),
+        (
+            HISTORICAL_FENCED_CAS_BYTES.to_vec(),
+            digest("binding"),
+            unowned_anchor,
+            LockedFileCasErrorV1::Binding,
+        ),
+    ] {
+        let temp = TempFile::new();
+        let mut file = temp.create();
+        file.write_all(&bytes)?;
+        file.sync_all()?;
+        drop(file);
+        assert_eq!(
+            inspect_locked_file_final_holdout_v1(File::open(&temp.path)?, binding, anchor,).err(),
+            Some(expected)
+        );
+        assert_eq!(fs::read(&temp.path)?, bytes);
+        let exclusive = temp.open();
+        exclusive.try_lock()?;
+        exclusive.unlock()?;
+    }
+    Ok(())
+}

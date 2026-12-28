@@ -12,6 +12,10 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+hia-native = ["codex-hepta-memory/hia-native"]
+
 [dependencies]
 codex-utils-path-uri = { path = "../../utils/path-uri" }
 codex-utils-absolute-path = { path = "../../utils/absolute-path" }
@@ -28,6 +32,7 @@ sha2 = { workspace = true }
 tokio = { workspace = true, features = ["time"] }
 
 [dev-dependencies]
+pretty_assertions = { workspace = true }
 codex-utils-time = { workspace = true }
 codex-hepta-paths = { workspace = true }
 codex-utils-absolute-path = { workspace = true }

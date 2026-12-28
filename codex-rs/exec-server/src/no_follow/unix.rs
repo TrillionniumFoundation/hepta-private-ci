@@ -17,6 +17,7 @@ use rustix::fs::statx;
 use rustix::fs::unlinkat;
 use std::ffi::OsString;
 use std::io;
+#[cfg(not(feature = "hia-native-fd"))]
 use std::io::Write;
 use std::os::fd::OwnedFd;
 use std::path::Component;
@@ -139,7 +140,14 @@ pub(super) async fn write_file(path: PathBuf, contents: Vec<u8>) -> io::Result<(
             ));
         }
         file.set_len(0)?;
-        file.write_all(&contents)
+        #[cfg(feature = "hia-native-fd")]
+        {
+            crate::hia_native_fd::write_all(&mut file, &contents)
+        }
+        #[cfg(not(feature = "hia-native-fd"))]
+        {
+            file.write_all(&contents)
+        }
     })
     .await
     .map_err(|error| io::Error::other(format!("filesystem task failed: {error}")))?
@@ -327,3 +335,7 @@ pub(super) async fn remove(path: PathBuf, recursive: bool, force: bool) -> io::R
     .await
     .map_err(|error| io::Error::other(format!("filesystem task failed: {error}")))?
 }
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "unix_write_tests.rs"]
+mod write_tests;

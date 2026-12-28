@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "f00aeeed694c6d12c57ed56756a4360eeb48265b",
+    "tree": "8272f6fc4144c8dea1cfcc58726a6617ea5eb27a"
   },
   "laneId": "LANE-F-ADAPTIVE-POLICY",
   "module": "neuron.runtime",
@@ -169,13 +169,44 @@
       "designOperation": "population_sparse_v2",
       "mappingClass": "owner_native",
       "delegatedCallees": []
+    },
+    {
+      "operation": "sparse_tick",
+      "designOperation": "bounded_sparse_successor",
+      "nativeSymbol": "sparse_tick",
+      "sourcePath": "codex-rs/hepta-neuron/src/sparse.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_partial_hia_opt_in_existing_typed_callers",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/sparse_native.rs",
+          "symbol": "compute"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/neuron_sparse.rs",
+          "symbol": "neuron_sparse"
+        },
+        {
+          "path": "hia/neuron_sparse.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/sparse_tests.rs",
+        "codex-rs/hepta-neuron/src/sparse_native_tests.rs",
+        "hia/tests/test_neuron_sparse_abi.py"
+      ],
+      "sourceSemantics": "After original configuration, shape, frontier, sequence and clock validation, HIA computes temporal state, bounded inhibition, stable-score top-k, activity, threshold adaptation and L1-projected eligibility with exact Q24 arithmetic. The host validates all successor vectors and aggregates before publishing any state, retains canonical checkpoint/receipt digests, and reports NativeBoundary without Rust fallback. Journal, witness, model selection and authoritative state ownership remain with the original owners."
     }
   ],
   "repositoryControlledGaps": [
     "Stack/rebase the compiled AgentdNeuronOwner onto the daemon-owned runtime.agentd run lifecycle and bind a concrete current inference.control feature port plus selected-artifact/witness lifecycle; a compiled owner boundary is not daemon activation.",
     "If PopulationSparseConfigV2 is promoted beyond qualification, implement a separately versioned durable journal/owner migration and recovery path; never reinterpret V1 journal bytes as V2 state.",
     "Run current exact-head, deterministic synthetic-merge and product-host qualification before changing productionImplementation or productExecutionProved.",
-    "Execute unified-candidate rollover/anchor, learned feature host and lost-witness-ack reconciliation tests."
+    "Execute unified-candidate rollover/anchor, learned feature host and lost-witness-ack reconciliation tests.",
+    "Qualify the final combined Agentd feature build and actual collect_neural_signal consumers at the exact candidate and ordered-parent merge; isolated sparse-kernel and complete neuron-crate receipts do not imply daemon activation."
   ],
   "externalEvidenceGates": [
     "target-host product execution with authenticated selected model/runtime/device evidence",
@@ -205,16 +236,29 @@
       "state": "typed_intelligence_caller_source_implemented",
       "sourcePath": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
       "nativeSymbol": "run_neuron_tick_v1"
+    },
+    {
+      "state": "existing_collect_neural_signal_partial_hia_opt_in_combined_product_gate_pending",
+      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "nativeSymbol": "collect_neural_signal"
     }
   ],
   "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "object": "edcbd54efea985e39b9b589d6f8d383ea4f96990"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
+    },
     {
       "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
       "object": "58b196367826f87b9a0c65f7d24fd229b8d47413"
     },
     {
       "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
-      "object": "03fab127ea8daedd4f5b1d332a47c2e78aa5f8b6"
+      "object": "f3725c47ea2e9fc0847a119698699f6f654f4857"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
@@ -222,7 +266,7 @@
     },
     {
       "path": "codex-rs/hepta-neuron",
-      "object": "5a9df7d0307c12a7f615d7bb9ffebc3caec4802e"
+      "object": "d1a59cc349c3c7abe2750d769794a8005dd765cc"
     },
     {
       "path": "codex-rs/hepta-neuron/src/deletion.rs",
@@ -254,7 +298,7 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/plasticity.rs",
-      "object": "e8918cea2b8eee409bbdc122c0fa4fdd42a2edca"
+      "object": "855387b8f851bace69d7265cc0af5d145de9a3f5"
     },
     {
       "path": "codex-rs/hepta-neuron/src/plasticity_tests.rs",
@@ -262,11 +306,11 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/population_v2.rs",
-      "object": "641633af99c0ea5e9a9df390c3330d788487ee95"
+      "object": "d175fdffadc49a3084962e6ebe67f742cca88c35"
     },
     {
       "path": "codex-rs/hepta-neuron/src/population_v2_tests.rs",
-      "object": "c4643e9c01c36b05863e3ec16bad12ead26a4e23"
+      "object": "5960103375642bda383ab7ee2033a92722cc861d"
     },
     {
       "path": "codex-rs/hepta-neuron/src/protocol.rs",
@@ -290,11 +334,27 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/runtime_tests.rs",
-      "object": "903c681bf5d7821bfbd8ad0c81e6324b6d32807c"
+      "object": "6905527c2ee477e3c6b3f05d6fc21f3683ea91f7"
     },
     {
       "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
-      "object": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4"
+      "object": "5cdfdca0d5d084c4bd66abf70c4711f41fd8c7c8"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "object": "59761ef047348cce033fe760ba00bb341367a9ff"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_native.rs",
+      "object": "eca13ed48906e1d95b49602421a1b73bc1c1c888"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_native_tests.rs",
+      "object": "a403ac720bcd1e12a33d17c82108bf299558004a"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_tests.rs",
+      "object": "2724f18dcffc795cf234d272453cd960ae6ad12d"
     },
     {
       "path": "codex-rs/hepta-neuron/src/witness.rs",
@@ -305,8 +365,60 @@
       "object": "3929ffb851bae4aae25afd3d094aab642e911cbe"
     },
     {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "object": "4362e21b50ffb627d0b65fc0eb74fb4484f653a5"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "object": "9d4daf1d6312537ef4cc4130792dfdb4c529cd87"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "object": "eb6d7c6107e961bca7aec152cb1245ef8c2b2c57"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/neuron_sparse.rs",
+      "object": "b02e1223bab9a3607b742652b4dcab26c67e2399"
+    },
+    {
       "path": "docs/modules/neuron.runtime/TECHNICAL.md",
       "object": "aff785fa12439d958f035ca8a069029004864c24"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "object": "3c5f9f5054d6f946a69dfabdd8d23a4a2cda56ec"
+    },
+    {
+      "path": "hia/neuron_sparse.hepta",
+      "object": "ba9607bbfd602a985e4afa94c40c58e1536664c9"
+    },
+    {
+      "path": "hia/tests/fixtures/neuron_sparse",
+      "object": "3df60ae289691368c8cc8338f9ffc1b2fbc0c86e"
+    },
+    {
+      "path": "hia/tests/neuron_sparse_cases.py",
+      "object": "308d39a168802fdcf6d5189ef4b1ff1a94b2954f"
+    },
+    {
+      "path": "hia/tests/neuron_sparse_consumer_cases.py",
+      "object": "a928370f95b80606df0d241012b3559b2ca6b0d5"
+    },
+    {
+      "path": "hia/tests/neuron_sparse_consumer_oracle.py",
+      "object": "dab4e41a5f968bb8bd5552fd5713671609484985"
+    },
+    {
+      "path": "hia/tests/neuron_sparse_original.py",
+      "object": "6f5b290c521fc3725339b1dbddd2658a22a89d38"
+    },
+    {
+      "path": "hia/tests/test_neuron_sparse_abi.py",
+      "object": "1fdbfbb7e9c6512c9ea1014c0e30d8ad1bc79406"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "object": "3339ee475143ff9f28586cf8826bdda0e870fee7"
     }
   ]
 }

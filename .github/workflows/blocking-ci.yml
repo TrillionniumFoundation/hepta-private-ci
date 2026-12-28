@@ -7,7 +7,8 @@ on:
 
 concurrency:
   group: blocking-ci-${{ github.event.pull_request.head.ref || github.ref_name }}
-  cancel-in-progress: true
+  # Let running HIA qualification finish; retain the latest pending revision.
+  cancel-in-progress: ${{ (github.event.pull_request.head.ref || github.ref_name) != 'rewrite/hia-native' }}
 
 permissions:
   contents: read
@@ -141,8 +142,9 @@ jobs:
         shard: [0, 1, 2, 3]
     runs-on: ubuntu-24.04
     # The full-workspace fallback retains one feature-unified test run on shard 0.
-    # Allow its cold helper and test compilation without changing per-test limits.
-    timeout-minutes: ${{ matrix.shard == 0 && 120 || 40 }}
+    # Allow cold compilation without changing per-test limits. Keep the inner
+    # deadline below the job deadline for setup and evidence retention.
+    timeout-minutes: ${{ matrix.shard == 0 && 120 || 70 }}
     env:
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
@@ -194,7 +196,9 @@ jobs:
           HEPTA_CI_LANE: source-head
           SHARD_INDEX: ${{ matrix.shard }}
         run: >-
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json" --
+          python3 scripts/hepta_ci_exec.py
+          --timeout-seconds "${{ matrix.shard == 0 && 6600 || 3600 }}"
+          --output "$RUNNER_TEMP/impact-test.json" --
           python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --output "$RUNNER_TEMP/cargo-impact.json" --run

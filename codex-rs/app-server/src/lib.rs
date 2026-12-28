@@ -1154,7 +1154,9 @@ pub async fn run_main_with_transport_options(
         info!("outbound router task exited (channel closed)");
     });
 
-    let processor_handle = tokio::spawn({
+    // Keep the processor future inside this runtime owner. Dropping an outer
+    // runtime must not detach a task that still holds embedded capabilities.
+    let processor_future = {
         let auth_manager = Arc::clone(&auth_manager);
         let analytics_events_client =
             analytics_events_client_from_config(Arc::clone(&auth_manager), &config);
@@ -1224,9 +1226,6 @@ pub async fn run_main_with_transport_options(
                     let _ = outbound_control_tx
                         .send(OutboundControlEvent::DisconnectAll)
                         .await;
-                    if let Some(handle) = graceful_drain.as_ref() {
-                        handle.mark_drained();
-                    }
                     break "shutdown_requested";
                 }
 
@@ -1475,6 +1474,8 @@ pub async fn run_main_with_transport_options(
             };
 
             if !shutdown_state.forced() {
+                processor.clear_runtime_references();
+                processor.cancel_active_login().await;
                 futures::future::join_all(connections.iter().map(
                     |(&connection_id, connection_state)| {
                         processor.connection_closed(connection_id, &connection_state.session)
@@ -1482,6 +1483,9 @@ pub async fn run_main_with_transport_options(
                 ))
                 .await;
                 connection_cleanup_tasks.drain().await;
+                // Disconnecting a client leaves its thread listener alive.
+                // Release those listeners and their retained host owners.
+                processor.clear_all_thread_listeners().await;
                 processor.drain_background_tasks().await;
                 processor.shutdown_threads().await;
             } else {
@@ -1493,12 +1497,21 @@ pub async fn run_main_with_transport_options(
                 shutdown_forced = shutdown_state.forced(),
                 "processor task exited"
             );
+            // The embedding may stop and fence its owner on this ACK.
+            // Finish cleanup and release processor capabilities first.
+            drop(processor);
+            if exit_reason == "shutdown_requested"
+                && !shutdown_state.forced()
+                && let Some(handle) = graceful_drain.as_ref()
+            {
+                handle.mark_drained();
+            }
         }
-    });
+    };
 
     drop(transport_event_tx);
 
-    let _ = processor_handle.await;
+    processor_future.await;
     let _ = outbound_handle.await;
 
     transport_shutdown_token.cancel();

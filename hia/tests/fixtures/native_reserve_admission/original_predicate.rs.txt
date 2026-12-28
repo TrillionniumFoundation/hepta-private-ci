@@ -1,0 +1,12 @@
+            validate_identity(&request.request_id, "native request")?;
+            validate_identity(&request.principal_id, "native principal")?;
+            validate_digest(&request.payload_digest, "native payload")?;
+            if request.worker_generation == 0
+                || request.model.is_empty()
+                || request.model.len() > 256
+            {
+                return Err(Error::InvalidIdentity("native worker/model"));
+            }
+            if !(1..=256).contains(&maximum_in_flight) {
+                return Err(Error::CapacityExceeded);
+            }

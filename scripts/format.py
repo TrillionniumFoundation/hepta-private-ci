@@ -2,6 +2,7 @@
 """Format repository sources or check that they are already formatted."""
 
 import argparse
+import hashlib
 import os
 import shlex
 import subprocess
@@ -371,6 +372,58 @@ def formatting_configuration_changed(path: str, base: str | None = None) -> bool
     return previous != current
 
 
+def retained_rust_reference_paths(paths: set[str]) -> set[str]:
+    """Keep byte-pinned lookup oracles unchanged, without exempting their directory."""
+    directory = Path("hia/tests/fixtures/tabular_grid_lookup")
+    names = {
+        "fixture.rs",
+        "lookup_common.rs",
+        "original_lookup.rs",
+        "original_types.rs",
+    }
+    selected = paths & {(directory / name).as_posix() for name in names}
+    if not selected:
+        return set()
+
+    manifest = REPO_ROOT / directory / "original-reference.json"
+    try:
+        document = json.loads(manifest.read_bytes())
+        if (
+            not isinstance(document, dict)
+            or document.get("schema")
+            != "codex.hia.tabular-grid.original-rust-reference.v1"
+            or not isinstance(document.get("files"), list)
+        ):
+            raise ValueError("invalid retained Rust reference manifest")
+        rows = {}
+        for row in document["files"]:
+            if not isinstance(row, dict) or not isinstance(row.get("path"), str):
+                raise ValueError("invalid retained Rust reference entry")
+            name = row["path"]
+            if Path(name).suffix != ".rs":
+                continue
+            if name not in names or name in rows:
+                raise ValueError("unexpected retained Rust reference entry")
+            rows[name] = row
+        if set(rows) != names:
+            raise ValueError("incomplete retained Rust reference manifest")
+        for path in sorted(selected):
+            source = REPO_ROOT / path
+            if not source.resolve().is_relative_to(REPO_ROOT.resolve()):
+                raise ValueError(f"Rust format input escapes repository: {path!r}")
+            data = source.read_bytes()
+            row = rows[source.name]
+            if (
+                type(row.get("bytes")) is not int
+                or len(data) != row["bytes"]
+                or hashlib.sha256(data).hexdigest() != row.get("sha256")
+            ):
+                raise ValueError(f"retained Rust reference drift: {path}")
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f"cannot read retained Rust reference: {manifest}") from error
+    return selected
+
+
 def rust_configuration_scope(paths: list[str]) -> list[str]:
     """Expand changed Rust configuration to its subtree, never unrelated crates.
 
@@ -401,7 +454,7 @@ def rust_configuration_scope(paths: list[str]) -> list[str]:
                 raise ValueError(f"Rust format input escapes repository: {value!r}")
             if target.is_file():
                 selected.add(value)
-    return sorted(selected)
+    return sorted(selected - retained_rust_reference_paths(selected))
 
 
 def scoped_formatter_groups(

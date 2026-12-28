@@ -19,6 +19,10 @@ use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
 
+#[cfg(any(feature = "hia-native", test))]
+#[path = "query_rules.rs"]
+mod query_rules;
+
 #[path = "indexed_query.rs"]
 mod indexed_query;
 pub use indexed_query::VerifiedKnowledgeGenerationV2;
@@ -74,6 +78,7 @@ pub struct KnowledgeSupportV2 {
 }
 
 impl KnowledgeSupportV2 {
+    #[cfg(not(feature = "hia-native"))]
     fn validate(&self) -> Result<(), KnowledgeGenerationErrorV2> {
         ensure_digest("support_fact", self.source_fact_digest)?;
         ensure_digest("support_validity", self.validity_digest)?;
@@ -87,12 +92,22 @@ impl KnowledgeSupportV2 {
         Ok(())
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn visible_at(&self, unix_seconds: i64) -> bool {
         self.valid_from_unix_seconds
             .is_none_or(|valid_from| valid_from <= unix_seconds)
             && self
                 .valid_to_unix_seconds
                 .is_none_or(|valid_to| unix_seconds < valid_to)
+    }
+    #[cfg(feature = "hia-native")]
+    fn validate(&self) -> Result<(), KnowledgeGenerationErrorV2> {
+        query_rules::validate(self)
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn visible_at(&self, unix_seconds: i64) -> bool {
+        query_rules::visible_at(self, unix_seconds)
     }
 }
 
@@ -475,6 +490,7 @@ struct SupportWorkBudget {
 }
 
 impl SupportWorkBudget {
+    #[cfg(not(feature = "hia-native"))]
     fn external(maximum: Option<u64>) -> Result<Self, KnowledgeQueryAdmissionErrorV2> {
         let maximum = maximum.unwrap_or(DEFAULT_QUERY_SUPPORT_WORK_V2);
         if maximum == 0 || maximum > MAX_QUERY_SUPPORT_WORK_V2 {
@@ -489,6 +505,7 @@ impl SupportWorkBudget {
         })
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn charge(&mut self, amount: usize) -> Result<(), KnowledgeQueryAdmissionErrorV2> {
         let Some(maximum) = self.maximum else {
             return Ok(());
@@ -502,6 +519,15 @@ impl SupportWorkBudget {
         }
         self.used = attempted;
         Ok(())
+    }
+    #[cfg(feature = "hia-native")]
+    fn external(maximum: Option<u64>) -> Result<Self, KnowledgeQueryAdmissionErrorV2> {
+        query_rules::external(maximum)
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn charge(&mut self, amount: usize) -> Result<(), KnowledgeQueryAdmissionErrorV2> {
+        query_rules::charge(self, amount)
     }
 }
 
@@ -535,6 +561,7 @@ pub fn query_relations_external(
     query_relations_impl::<true>(generation, query, budget)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn admit_external_query_shape(
     query: &KnowledgeRelationQueryV2,
 ) -> Result<(), KnowledgeGenerationErrorV2> {
@@ -544,6 +571,13 @@ fn admit_external_query_shape(
         return Err(KnowledgeGenerationErrorV2::InvalidQueryLimit);
     }
     Ok(())
+}
+
+#[cfg(feature = "hia-native")]
+fn admit_external_query_shape(
+    query: &KnowledgeRelationQueryV2,
+) -> Result<(), KnowledgeGenerationErrorV2> {
+    query_rules::admit_external_query_shape(query)
 }
 
 fn query_relations_impl<const MEASURE_WORK: bool>(

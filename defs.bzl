@@ -4,6 +4,7 @@ load("@rules_rust//cargo/private:cargo_build_script_wrapper.bzl", "cargo_build_s
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_proc_macro", "rust_test")
 load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
 load("//bazel/rules/testing:foreign_platform_binary.bzl", "foreign_platform_binary")
+load("//bazel/rules/testing:local_test_dependencies.bzl", "local_test_dependencies")
 load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
 load("//bazel/rules/testing/wine:wine_runtime.bzl", "WINE_TEST_TARGET_COMPATIBLE_WITH", "wine_test_runtime")
 
@@ -189,6 +190,7 @@ def codex_rust_crate(
         proc_macro = False,
         build_script_enabled = True,
         build_script_data = [],
+        build_script_compile_data = [],
         compile_data = [],
         binary_compile_data_extra = {},
         lib_data_extra = [],
@@ -243,6 +245,7 @@ def codex_rust_crate(
             You probably don't want this, it's only here for a single caller.
         proc_macro: Whether this crate builds a proc-macro library.
         build_script_data: Data files exposed to the build script at runtime.
+        build_script_compile_data: Files required when compiling the build script.
         compile_data: Non-Rust compile-time data for the library target.
         binary_compile_data_extra: Mapping from binary names to extra non-Rust
             compile-time data for those binary targets.
@@ -255,7 +258,8 @@ def codex_rust_crate(
             Typically only needed when features add additional deps.
         integration_compile_data_extra: Extra compile_data for integration tests.
         integration_test_dependency_replacements: Test-only workspace library
-            replacements keyed by generated integration test target name.
+            replacements keyed by generated integration test target name. An
+            explicit label for this package can also replace its own library.
         integration_test_args: Optional args for integration test binaries.
         unit_test_args: Optional args for the unit test binary.
         binary_test_target_compatible_with: Platform constraints for binary unit tests.
@@ -339,6 +343,7 @@ def codex_rust_crate(
             aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS, build = True),
             deps = all_crate_deps(build = True),
             data = build_script_data,
+            compile_data = build_script_compile_data,
             # Some build script deps sniff version-related env vars...
             version = "0.0.0",
         )
@@ -563,7 +568,7 @@ def codex_rust_crate(
         windows_cross_test_binary = test_name + "-windows-cross-bin"
 
         replacements = integration_test_dependency_replacements.get(test_name, {})
-        test_deps = rust_test_dependencies(replacements, normal_dev = True) + maybe_deps + deps_extra
+        test_deps = rust_test_dependencies(replacements, normal_dev = True) + local_test_dependencies(maybe_deps, name, replacements) + deps_extra
 
         test_kwargs = {}
         test_kwargs.update(integration_test_kwargs)

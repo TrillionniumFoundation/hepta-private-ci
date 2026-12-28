@@ -533,3 +533,101 @@ fn measurement_ordinary_admission_compile_v1() {
         })
     );
 }
+
+#[test]
+fn timestamp_admission_keeps_observation_clock_and_deadline_error_order() {
+    let profile = profile();
+    let mut envelope = envelope();
+    envelope.deadline = Some("2100-02-29T10:05:00Z".to_string());
+    let mut context = context(&profile, &envelope);
+
+    context.now_unix_micros = OBSERVED_MICROS - profile.maximum_future_skew_micros - 1;
+    assert_eq!(
+        admit_objective_v1(&envelope, &profile, &context).expect_err("future observation"),
+        ObjectiveAdmissionError::SourceFromFuture
+    );
+    context.now_unix_micros = OBSERVED_MICROS + profile.maximum_source_age_micros + 1;
+    assert_eq!(
+        admit_objective_v1(&envelope, &profile, &context).expect_err("stale observation"),
+        ObjectiveAdmissionError::SourceStale
+    );
+    context.now_unix_micros = u64::MAX;
+    assert_eq!(
+        admit_objective_v1(&envelope, &profile, &context).expect_err("clock bound"),
+        ObjectiveAdmissionError::InvalidTimestamp("now")
+    );
+
+    envelope.observed_at = "2100-02-29T10:00:00Z".to_string();
+    let error = admit_objective_v1(&envelope, &profile, &context)
+        .expect_err("observation precedes clock and deadline errors");
+    assert_eq!(
+        error,
+        ObjectiveAdmissionError::InvalidTimestamp("observedAt")
+    );
+    assert_eq!(error.code(), "OBJ-E001");
+
+    envelope.observed_at = "2026-09-08T10:00:00Z".to_string();
+    context.now_unix_micros = NOW_MICROS;
+    let error = admit_objective_v1(&envelope, &profile, &context)
+        .expect_err("deadline parsed after a valid observation");
+    assert_eq!(error, ObjectiveAdmissionError::InvalidTimestamp("deadline"));
+    assert_eq!(error.code(), "OBJ-E001");
+}
+
+#[test]
+fn timestamp_admission_retains_required_missing_before_and_expired_deadlines() {
+    let mut profile = profile();
+    let mut envelope = envelope();
+    let mut context = context(&profile, &envelope);
+    envelope.deadline = None;
+    assert_eq!(
+        admit_objective_v1(&envelope, &profile, &context).expect_err("required deadline"),
+        ObjectiveAdmissionError::DeadlineMissing
+    );
+
+    profile.deadline_required = false;
+    context.selected_profile_digest = profile.digest().expect("optional deadline profile");
+    let admitted =
+        admit_objective_v1(&envelope, &profile, &context).expect("optional missing deadline");
+    assert_eq!(admitted.receipt().deadline_unix_micros, None);
+
+    envelope.deadline = Some("2026-09-08T09:59:59Z".to_string());
+    assert_eq!(
+        admit_objective_v1(&envelope, &profile, &context).expect_err("deadline before observation"),
+        ObjectiveAdmissionError::DeadlineBeforeObservation
+    );
+    envelope.deadline = Some("2026-09-08T10:00:00.500000Z".to_string());
+    assert_eq!(
+        admit_objective_v1(&envelope, &profile, &context).expect_err("expired deadline"),
+        ObjectiveAdmissionError::DeadlineExpired
+    );
+    envelope.deadline = Some("2026-09-08T10:00:01Z".to_string());
+    let admitted =
+        admit_objective_v1(&envelope, &profile, &context).expect("deadline equal to trusted now");
+    assert_eq!(admitted.receipt().deadline_unix_micros, Some(NOW_MICROS));
+}
+
+#[test]
+fn timestamp_epoch_and_maximum_reach_real_admission_and_compilation() {
+    for (timestamp, micros) in [
+        ("1970-01-01T00:00:00Z", 0),
+        ("9999-12-31T23:59:59.999999Z", 253_402_300_799_999_999),
+    ] {
+        let profile = profile();
+        let mut envelope = envelope();
+        envelope.observed_at = timestamp.to_string();
+        envelope.deadline = Some(timestamp.to_string());
+        let mut context = context(&profile, &envelope);
+        context.now_unix_micros = micros;
+
+        let admitted =
+            admit_objective_v1(&envelope, &profile, &context).expect("timestamp admission");
+        assert_eq!(admitted.receipt().observed_at_unix_micros, micros);
+        assert_eq!(admitted.receipt().deadline_unix_micros, Some(micros));
+        let compiled = compile_admitted_objective_v1(admitted).expect("admitted compilation");
+        assert_eq!(compiled.receipt.observed_at_unix_micros, micros);
+        assert_eq!(compiled.receipt.deadline_unix_micros, Some(micros));
+        assert!(!compiled.receipt.authority.grants_any());
+        assert!(compiled.compile_result.is_ok());
+    }
+}

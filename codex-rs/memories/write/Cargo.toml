@@ -9,6 +9,12 @@ name = "codex_memories_write"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+# Checked native HIA components for Linux x86-64 GNU.
+hia-native = [
+    "codex-utils-template/hia-native",
+]
+
 [lints]
 workspace = true
 

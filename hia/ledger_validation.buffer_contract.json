@@ -1,0 +1,111 @@
+{
+  "schema": "codex.hia.ledger-validation-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_ledger_validation",
+  "source_bytes": 30830,
+  "source_sha256": "b3b2d6d79242be90eb08c6580d0927dbaf7da6498ef0b51d5fc7ecc365be0d1b",
+  "input": {
+    "encoding": "little-endian u64 words; signed credit fields retain their i64 two-complement bits",
+    "version": 1,
+    "outcome": {
+      "kind": 0,
+      "exact_bytes": 96,
+      "words": [
+        "version",
+        "kind",
+        "authority_epoch",
+        "terminality:0=Pending,1=Censored,2=Terminal",
+        "has_observed",
+        "has_value",
+        "has_finalized",
+        "has_censor",
+        "has_correction",
+        "observed",
+        "finalized",
+        "latest"
+      ],
+      "boolean_words": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "retrieval": {
+      "kind": 1,
+      "header_bytes": 80,
+      "words": [
+        "version",
+        "kind",
+        "candidate_count",
+        "legal_count",
+        "selected_count",
+        "delivered_count",
+        "assignment_propensity_raw",
+        "delivery_propensity_raw",
+        "context_exposed",
+        "published_digest_present"
+      ],
+      "vectors": "legal, selected, delivered; each index is u64",
+      "max_each_vector_count": 512,
+      "exact_extent_required": true,
+      "owner_precondition": "Original normalize_event validates candidate count, remapping, bounds and duplicate indices before validation."
+    },
+    "credit": {
+      "kind": 2,
+      "header_bytes": 48,
+      "words": [
+        "version",
+        "kind",
+        "allocation_count",
+        "residual_i64",
+        "terminal_i64",
+        "reserved=0"
+      ],
+      "vector": "allocation_count signed i64 credit values",
+      "max_allocation_count": 256,
+      "exact_extent_required": true,
+      "sum": "exact signed i128 via two-word sign-extension and carry; at most 257 signed i64 terms cannot overflow i128"
+    }
+  },
+  "output": {
+    "exact_written_bytes": 16,
+    "words": [
+      "version=1",
+      "domain status"
+    ],
+    "tail_unchanged": true,
+    "statuses": {
+      "0": "accepted",
+      "1": "InvalidAuthorityEpoch",
+      "2": "OutcomeStateMismatch",
+      "3": "RetrievalCandidateLimitExceeded",
+      "4": "ZeroSelectedPropensity",
+      "5": "ZeroDeliveryPropensity",
+      "6": "RetrievalIndexOutOfRange",
+      "7": "RetrievalSelectionOutsideLegal",
+      "8": "RetrievalDeliveryOutsideSelection",
+      "9": "RetrievalExposureStateMismatch",
+      "10": "CreditConservation"
+    }
+  },
+  "workspace": {
+    "required_bytes": 0,
+    "complete_buffer_unchanged": true
+  },
+  "return_values": {
+    "16": "complete typed domain reply",
+    "4294967294": "valid request and insufficient output capacity; no writes",
+    "4294967295": "malformed complete frame; no writes"
+  },
+  "error_priority": [
+    "validate complete frame before capacity or writes",
+    "outcome: authority epoch before terminality state and timestamp consistency",
+    "retrieval: candidate and selection limits, assignment propensity, delivery propensity, index bounds, selection subset, delivery subset, exposure consistency",
+    "credit: original owner validation precedes exact conservation"
+  ],
+  "owner_boundary": "Pure predicates only. Existing ledger normalization, digest and identity, idempotent retry, independent authority, lineage, credit limits and duplicate checks, CAS, append and durability remain ordered by one existing writer. No comparison write, Rust fallback or new store schema. Native transport or malformed replies use LRN-E013; recovery preserves this error instead of classifying unchanged data as corrupt.",
+  "original_source_commit": "a2d84a2d4cb3a6fdff163596deeb2b73ac7a8ea9",
+  "full_product_owner_migrated": false
+}

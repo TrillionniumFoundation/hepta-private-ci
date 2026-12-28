@@ -428,3 +428,6 @@ fn semantic_or_protocol_drift_after_reopen_conflicts() {
         Err(RunStartStoreError::Conflict)
     );
 }
+
+#[path = "run_start_recovery_tests.rs"]
+mod recovery;

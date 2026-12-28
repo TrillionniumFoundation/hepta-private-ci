@@ -15,7 +15,12 @@ use crate::Error;
 use crate::OptimizationRequest;
 use crate::PromptPortfolioReceipt;
 use crate::canonical_factor_pair;
+#[cfg(feature = "hia-native")]
+use crate::native_portfolio_selection::PublicScope;
+#[cfg(not(feature = "hia-native"))]
 use crate::optimize_with_factor_graph_constraints;
+#[cfg(feature = "hia-native")]
+use crate::optimize_with_native_factor_graph_constraints;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct GraphBoundPromptPortfolioReceipt {
@@ -161,6 +166,14 @@ pub fn optimize_with_factor_graph(
         }
     }
 
+    #[cfg(feature = "hia-native")]
+    let portfolio = optimize_with_native_factor_graph_constraints(
+        request,
+        &conflicts,
+        &substitutes,
+        PublicScope::ValidatedFactorProjection,
+    )?;
+    #[cfg(not(feature = "hia-native"))]
     let portfolio = optimize_with_factor_graph_constraints(request, &conflicts, &substitutes)?;
     let mut result = GraphBoundPromptPortfolioReceipt {
         portfolio,
@@ -178,3 +191,7 @@ pub fn optimize_with_factor_graph(
     result.validate()?;
     Ok(result)
 }
+
+#[cfg(test)]
+#[path = "graph_tests.rs"]
+mod tests;

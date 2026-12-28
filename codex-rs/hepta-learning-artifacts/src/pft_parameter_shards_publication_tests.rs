@@ -729,7 +729,8 @@ fn owner_sharded_ack_is_rechecked_in_a_fresh_process() {
         .publish_pft_shards(fixture.request.clone(), &proof, &full_payloads())
         .fixture("publish");
     drop(owner);
-    let output = std::process::Command::new(std::env::current_exe().fixture("test binary"))
+    let executable = std::env::current_exe().fixture("test binary");
+    let child = std::process::Command::new(&executable)
         .args([
             "--exact",
             "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_cold_worker",
@@ -741,14 +742,19 @@ fn owner_sharded_ack_is_rechecked_in_a_fresh_process() {
             "HEPTA_PFT_OWNER_STATE_PIN",
             receipt.state_digest.to_string(),
         )
-        .output()
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
         .fixture("new owner process");
+    let child_pid = child.id();
+    let output = child.wait_with_output().fixture("reap new owner process");
     assert!(
         output.status.success(),
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
     assert!(String::from_utf8_lossy(&output.stdout).contains("COLD_OWNER_ACK_RECHECKED"));
+    crate::test_support::artifact_fixture_evidence::sharded_cold(&executable, child_pid, &output);
 }
 
 #[test]

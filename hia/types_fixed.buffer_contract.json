@@ -1,0 +1,74 @@
+{
+  "schema": "codex.hia.types-fixed-buffer-contract.v1",
+  "source_sha256": "4419e6abbbfa3cd92ffa19e70fde4d64cedc935d965220f9f0d0f2d36adc35f8",
+  "source_bytes": 14399,
+  "source_authority": {
+    "revision": "5d2675d280af50bc653fcd5dddec83af27f2c699",
+    "path": "codex-rs/hepta-types/src/fixed.rs",
+    "sha256": "38de891c6a9dd6a2889c0d6a83fd0bcecf6ed17e2b7090739df8d2effe0b2cff",
+    "bytes": 3717,
+    "fixture": "hia/tests/fixtures/types_fixed_original.rs.gz",
+    "fixture_sha256": "17ba87abc706ee195d4a4f5f3310d44ddc10a2eb5aa011a9da720704a15b8e98"
+  },
+  "arithmetic_profile": "fixed-q32-toward-zero-v1",
+  "byte_order": "little",
+  "input": {
+    "bytes": 48,
+    "words": [
+      "protocol=1",
+      "operation",
+      "a",
+      "b",
+      "c",
+      "reserved=0"
+    ],
+    "operations": {
+      "0": "signed checked add",
+      "1": "signed checked subtract",
+      "2": "signed product divided by 2^32 toward zero, using complete 128-bit intermediate precision",
+      "3": "signed a multiplied by 2^32 then divided by b toward zero",
+      "4": "signed clamp(a,b,c)",
+      "5": "probability in [0,2^32]",
+      "6": "signed product divided by 2^32 with round-to-nearest ties-to-even, using complete 128-bit intermediate precision"
+    },
+    "canonical_unused_words": "c=0 except clamp; b=0 for probability"
+  },
+  "output": {
+    "bytes": 24,
+    "words": [
+      "protocol=1",
+      "tag",
+      "value"
+    ],
+    "tags": {
+      "0": "success; signed bits or probability raw",
+      "1": "arithmetic overflow; value=0",
+      "2": "division by zero; value=0",
+      "3": "inverted clamp range; value=0",
+      "4": "probability outside range; value=a"
+    }
+  },
+  "abi": {
+    "success_return": 24,
+    "invalid_return": 4294967295,
+    "short_return": 4294967294,
+    "invalid_before_short": true,
+    "source_unchanged": true,
+    "workspace_unchanged": true,
+    "output_unchanged_on_abi_rejection": true
+  },
+  "arithmetic_profiles": {
+    "6": "signed-q32-nearest-ties-even-v1",
+    "0..5": "fixed-q32-toward-zero-v1"
+  },
+  "ties_even_authority": {
+    "revision": "abf7367b744829bf0fc1a052c756e7e2549de821",
+    "current_baseline": "1ab482d98ad848f0f024a77a5278b6b9311757c4",
+    "path": "codex-rs/hepta-ndu/src/fixed.rs",
+    "git_blob": "eb6b1fe339c7ebdfc2d647cebebd899e7a0a507a",
+    "bytes": 935,
+    "sha256": "f400db811f757422339f5800de2451a7250bc582726c70c617138461ea52ead2",
+    "fixture": "hia/tests/fixtures/ndu_pareto/fixed.rs.txt",
+    "original_manifest": "hia/tests/fixtures/ndu_pareto/original.json"
+  }
+}

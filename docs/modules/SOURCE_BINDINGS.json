@@ -26,12 +26,16 @@
         "codex-rs/hepta-types"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-types"
+        "codex-rs/hepta-types",
+        "hia/numeric_rescale.hepta",
+        "codex-rs/utils/hia-native/src/numeric_rescale.rs",
+        "hia/types_fixed.hepta",
+        "codex-rs/utils/hia-native/src/fixed.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "PLATFORM-0-TYPE-BOUNDARY",
       "technicalDocument": "docs/modules/platform.types/TECHNICAL.md",
-      "interpretation": "declared_root_is_materialized_but_activation_and_release_remain_separate"
+      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_partial_opt_in_HIA_fixed_Q32_and_exact_signal_rescaling_at_existing_APIs;_original_toward_zero_FixedQ32_profile_is_distinct_from_NDU_nearest_ties_even;_schema_registry_shape_checks_and_canonical_receipts_retained"
     },
     {
       "module": "platform.wire",
@@ -170,12 +174,63 @@
         "codex-rs/hepta-agentd"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-agentd"
+        "codex-rs/hepta-agentd",
+        "hia/cognitive_context_delivery.hepta",
+        "codex-rs/utils/hia-native/src/context_delivery.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_ack_identity_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_ack_state_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_ack_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_lease_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_publication.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_selector_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_learned_order_native.rs",
+        "codex-rs/hepta-agentd/src/cognitive_learned_order_native_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_rank_batch_native.rs",
+        "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+        "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+        "codex-rs/hepta-agentd/src/cognitive_retrieval_selector.rs",
+        "codex-rs/hepta-agentd/src/control_connection_shutdown_tests.rs",
+        "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture.rs",
+        "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture_protocol.rs",
+        "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_candidate_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_history.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_wire.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_restore_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+        "codex-rs/hepta-agentd/tests/native_retrieval_terminal_capture_durable.rs",
+        "codex-rs/hepta-agentd/tests/support/native_evaluated_retrieval_candidate_loop_tests.rs",
+        "codex-rs/hepta-agentd/tests/support/native_retrieval_candidate_loop_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/production.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage.rs",
+        "codex-rs/utils/hia-native/src/learned_order.rs",
+        "codex-rs/utils/hia-native/src/tabular_grid_lookup.rs",
+        "hia/cognitive_learned_order.hepta",
+        "hia/tabular_grid_lookup.hepta",
+        "hia/tests/cognitive_learned_order_original.py",
+        "hia/tests/test_cognitive_learned_order_abi.py",
+        "hia/tests/test_tabular_grid_lookup_abi.py",
+        "hia/cognitive_learned_order.buffer_contract.json",
+        "codex-rs/hepta-agentd/src/client.rs",
+        "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop_reopen.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "P0.8B-READINESS",
       "technicalDocument": "docs/modules/runtime.agentd/TECHNICAL.md",
-      "interpretation": "evidence_roots_are_non_authoritative_and_documentation_readiness_is_not_implementation"
+      "interpretation": "evidence_roots_are_non_authoritative_and_documentation_readiness_is_not_implementation;_the_existing_cognitive_context_read_path_has_an_opt_in_HIA_post_serialization_budget_then_limit_decision;_Rust_retains_authority_materialization_exact_JSON_receipts_revalidation_learning_and_all_state_owners;_full_Agentd_and_external_provider_qualification_remain_separate"
     },
     {
       "module": "runtime.codex",
@@ -262,7 +317,11 @@
       ],
       "sourceEvidenceRoots": [
         "codex-rs/hepta-infer-core",
-        "codex-rs/hepta-inferd"
+        "codex-rs/hepta-inferd",
+        "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
+        "codex-rs/hepta-infer-core/src/native_retrieval_selector_tests.rs",
+        "codex-rs/hepta-infer-core/src/native_retrieval_terminal.rs",
+        "codex-rs/hepta-infer-core/src/native_retrieval_terminal_tests.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "P0.7B-B1A-PROVIDER-BOUNDARY",
@@ -282,7 +341,19 @@
         "codex-rs/hepta-infer-worker-host"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-infer-worker-host"
+        "codex-rs/hepta-infer-worker-host",
+        "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+        "codex-rs/hepta-agentd/tests/native_retrieval_terminal_capture_durable.rs",
+        "codex-rs/hepta-agentd/tests/support/native_evaluated_retrieval_candidate_loop_tests.rs",
+        "codex-rs/hepta-agentd/tests/support/native_retrieval_candidate_loop_tests.rs",
+        "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs",
+        "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_retrieval_durable_learning.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_retrieval_learning_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_retrieval_selector.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_retrieval_selector_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "INFER-V4-T4",
@@ -302,7 +373,16 @@
         "codex-rs/hepta-objective"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-objective"
+        "codex-rs/hepta-objective",
+        "codex-rs/hepta-objective/src/objective_admission.rs",
+        "codex-rs/hepta-objective/src/objective_timestamp_native.rs",
+        "codex-rs/utils/hia-native/src/objective_timestamp.rs",
+        "hia/objective_timestamp.hepta",
+        "codex-rs/hepta-objective/src/objective_admission_tests.rs",
+        "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+        "codex-rs/hepta-objective/src/objective_timestamp_native_tests.rs",
+        "hia/tests/test_objective_timestamp_abi.py",
+        "hia/objective_timestamp.buffer_contract.json"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "OBJ-0-OBJECTIVE-CONTRACTS",
@@ -322,12 +402,49 @@
         "codex-rs/hepta-ndu"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-ndu"
+        "codex-rs/hepta-ndu",
+        "hia/ndu_pareto.hepta",
+        "codex-rs/utils/hia-native/src/ndu_pareto.rs",
+        "hia/types_fixed.hepta",
+        "codex-rs/utils/hia-native/src/fixed.rs",
+        "codex-rs/hepta-ndu/src/evaluator.rs",
+        "codex-rs/hepta-ndu/src/pareto_native.rs",
+        "codex-rs/hepta-ndu/src/scalarization_native.rs",
+        "codex-rs/utils/hia-native/src/ndu_scalarization.rs",
+        "hia/ndu_scalarization.hepta",
+        "codex-rs/hepta-ndu/src/aggregation_native.rs",
+        "codex-rs/utils/hia-native/src/ndu_aggregation.rs",
+        "hia/ndu_aggregation.hepta",
+        "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+        "codex-rs/hepta-ndu/src/pareto_native_tests.rs",
+        "hia/tests/test_ndu_pareto_abi.py",
+        "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+        "hia/tests/test_ndu_fixed_abi.py",
+        "hia/tests/ndu_fixed_consumer_oracle.py",
+        "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+        "hia/tests/test_ndu_scalarization_abi.py",
+        "hia/tests/ndu_pareto_consumer_oracle.py",
+        "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+        "hia/tests/test_ndu_aggregation_abi.py",
+        "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+        "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+        "codex-rs/hepta-ndu/src/preference.rs",
+        "codex-rs/hepta-ndu/src/fixed_native.rs",
+        "codex-rs/hepta-ndu/src/preference_native.rs",
+        "codex-rs/utils/hia-native/src/ndu_preference.rs",
+        "hia/ndu_preference.hepta",
+        "codex-rs/hepta-ndu/src/preference_tests.rs",
+        "hia/tests/ndu_fixed_types6_original.py",
+        "codex-rs/hepta-ndu/src/preference_native_differential_tests.rs",
+        "codex-rs/hepta-ndu/src/preference_native_tests.rs",
+        "hia/tests/test_ndu_preference_abi.py",
+        "hia/ndu_preference.buffer_contract.json",
+        "hia/ndu_aggregation.buffer_contract.json"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "NDU-0-PREFERENCE-UTILITY-CONTRACTS",
       "technicalDocument": "docs/modules/utility.ndu/TECHNICAL.md",
-      "interpretation": "source_root_present_is_separate_from_production_implementation; activation_acceptance_promotion_and_release_remain_separate"
+      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_partial_opt_in_HIA_Pareto_frontier_and_nearest_ties_even_Q32_products_in_original_policy_scoring_and_preference_solver;_original_validation_iteration_receipts_digests_and_durable_projection_owner_retained"
     },
     {
       "module": "neuron.runtime",
@@ -342,12 +459,14 @@
         "codex-rs/hepta-neuron"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-neuron"
+        "codex-rs/hepta-neuron",
+        "hia/neuron_sparse.hepta",
+        "codex-rs/utils/hia-native/src/neuron_sparse.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "BIO-0-NEURON-INTUITION-CONTRACTS",
       "technicalDocument": "docs/modules/neuron.runtime/TECHNICAL.md",
-      "interpretation": "source_root_present_is_separate_from_production_implementation; activation_acceptance_promotion_and_release_remain_separate"
+      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_partial_opt_in_HIA_sparse_successor_in_original_sparse_tick_and_Agentd_neural_signal_consumer;_checkpoint_digests_journal_witness_currentness_and_single_state_owner_retained"
     },
     {
       "module": "intuition.policy",
@@ -422,12 +541,16 @@
         "codex-rs/hepta-context-compiler"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-context-compiler"
+        "codex-rs/hepta-context-compiler",
+        "hia/context_selection.hepta",
+        "codex-rs/utils/hia-native/src/context_selection.rs",
+        "hia/context_v1_selection.hepta",
+        "codex-rs/utils/hia-native/src/context_v1_selection.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "CTX-1-CONTEXT-COMPILER",
       "technicalDocument": "docs/modules/context.compiler/TECHNICAL.md",
-      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate"
+      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_existing_V1_compile_internal_and_V2_budget_selection_are_partial_opt_in_HIA;_the_existing_Agentd_compile_context_call_uses_V1;_verified_V2_ingress_and_provider_effect_composition_remain_separate;_no_state_or_provider_owner_is_replaced"
     },
     {
       "module": "intelligence.control",
@@ -483,12 +606,36 @@
       ],
       "sourceEvidenceRoots": [
         "codex-rs/hepta-cognitive-store",
-        "codex-rs/hepta-memory"
+        "codex-rs/hepta-memory",
+        "hia/cognitive_retrieval_rank.hepta",
+        "codex-rs/utils/hia-native/src/retrieval_rank.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+        "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+        "codex-rs/hepta-memory/src/cognitive_revalidation_native.rs",
+        "codex-rs/utils/hia-native/src/revalidation.rs",
+        "hia/cognitive_revalidation.hepta",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_revalidation_owner_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_revalidation_native_tests.rs",
+        "hia/tests/test_cognitive_revalidation_abi.py",
+        "hia/tests/cognitive_revalidation_original.py",
+        "hia/tests/fixtures/cognitive_revalidation/original.json",
+        "hia/tests/fixtures/cognitive_revalidation/cognitive_retrieval.rs.txt",
+        "hia/tests/fixtures/cognitive_revalidation/cognitive_model.rs.txt",
+        "codex-rs/hepta-memory/src/recall.rs",
+        "codex-rs/hepta-memory/src/recall_native.rs",
+        "codex-rs/utils/hia-native/src/memory_recall_decision.rs",
+        "hia/memory_recall_decision.hepta",
+        "codex-rs/hepta-memory/src/recall_native_consumer_tests.rs",
+        "codex-rs/hepta-memory/src/recall_native_tests.rs",
+        "hia/tests/test_memory_recall_decision_abi.py",
+        "hia/memory_recall_decision.buffer_contract.json",
+        "hia/cognitive_revalidation.buffer_contract.json"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-1-STORE",
       "technicalDocument": "docs/modules/cognitive.store/TECHNICAL.md",
-      "interpretation": "normal_agentd_runtime_accepts_only_the_sealed_exact_cut_recovered_cognitive_mutation_capability;_production_implementation_remains_false_until_exact_candidate_execution_and_external_bootstrap_evidence_are_current"
+      "interpretation": "normal_agentd_runtime_accepts_only_the_sealed_exact_cut_recovered_cognitive_mutation_capability;_production_implementation_is_the_registered_product_callsite_and_executable_test_source_fact;_IMPLEMENTATION_MAP.productionImplementation_and_productExecutionProved_remain_false_pending_exact_candidate_execution_and_external_bootstrap_evidence;_cognitive_retrieval_rank_is_a_partial_read_only_HIA_computation_selected_by_codex-hepta-memory/hia-native;_its_Rust_owner_adapter_and_shared_ABI_bridge_do_not_replace_SQLite_queries_authorization_revalidation_transactions_or_the_authoritative_writer"
     },
     {
       "module": "cognitive.read",
@@ -523,12 +670,26 @@
         "codex-rs/hepta-memory-retrieval"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-memory-retrieval"
+        "codex-rs/hepta-memory-retrieval",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context.rs",
+        "codex-rs/hepta-memory-retrieval/src/generator.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram.rs",
+        "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+        "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+        "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
+        "hia/memory_candidate_admission.hepta",
+        "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
+        "hia/tests/test_memory_candidate_admission_abi.py",
+        "hia/memory_candidate_admission.buffer_contract.json"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-2-RETRIEVAL",
       "technicalDocument": "docs/modules/memory.retrieval/TECHNICAL.md",
-      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate"
+      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_execute_owner_observation_consumes_cognitive.store_owned_candidate_ranks_through_the_existing_Rust_adapter;_upstream_HIA_RRF_and_fixed_point_arithmetic_are_opt_in_partial_computation_not_a_migration_of_the_retrieval_engine_or_any_state_owner"
     },
     {
       "module": "memory.federation",
@@ -603,7 +764,39 @@
         "codex-rs/hepta-learning-ledger"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-learning-ledger"
+        "codex-rs/hepta-learning-ledger",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs",
+        "codex-rs/hepta-learning-ledger/src/production.rs",
+        "codex-rs/hepta-learning-ledger/src/ledger.rs",
+        "codex-rs/hepta-learning-ledger/src/validation_native.rs",
+        "codex-rs/utils/hia-native/src/ledger_validation.rs",
+        "hia/ledger_validation.hepta",
+        "codex-rs/hepta-learning-ledger/src/production_tests.rs",
+        "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+        "codex-rs/hepta-learning-ledger/src/validation_native_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/validation_native_recovery_tests.rs",
+        "hia/tests/test_ledger_validation_abi.py",
+        "codex-rs/hepta-learning-ledger/src/ledger_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_wire.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_encoding.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_wire.rs",
+        "codex-rs/hepta-learning-ledger/src/witness.rs",
+        "codex-rs/hepta-learning-ledger/src/witness_history_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/witness_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_validation_native.rs",
+        "codex-rs/utils/hia-native/src/learning_ledger_retrieval.rs",
+        "hia/learning_ledger_retrieval.hepta",
+        "codex-rs/hepta-learning-ledger/src/retrieval_projection_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/durable_tests.rs",
+        "hia/tests/test_learning_ledger_retrieval_abi.py",
+        "hia/ledger_validation.buffer_contract.json"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "LRN-0-CAUSAL-LEARNING-CONTRACTS",
@@ -623,7 +816,35 @@
         "codex-rs/hepta-bellman-operator"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-bellman-operator"
+        "codex-rs/hepta-bellman-operator",
+        "codex-rs/hepta-agentd/src/cognitive_rank_batch_native.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+        "codex-rs/hepta-bellman-operator/src/learned.rs",
+        "codex-rs/hepta-bellman-operator/src/learned_statistics_native.rs",
+        "codex-rs/utils/hia-native/src/tabular_statistics.rs",
+        "hia/tabular_statistics.hepta",
+        "codex-rs/hepta-bellman-operator/src/learned_statistics_native_tests.rs",
+        "hia/tests/test_tabular_statistics_abi.py",
+        "hia/tests/tabular_statistics_original.py",
+        "hia/tests/fixtures/tabular_statistics/learned.rs.txt",
+        "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
+        "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs",
+        "hia/tabular_cell_bounds.hepta",
+        "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
+        "hia/tests/test_tabular_cell_bounds_abi.py",
+        "hia/tests/tabular_cell_bounds_original.py",
+        "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt",
+        "codex-rs/hepta-bellman-operator/src/loaded.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs",
+        "hia/tests/test_tabular_grid_lookup_abi.py",
+        "codex-rs/utils/hia-native/src/tabular_grid_lookup.rs",
+        "hia/tabular_grid_lookup.hepta",
+        "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs",
+        "hia/tabular_statistics.buffer_contract.json",
+        "hia/tabular_cell_bounds.buffer_contract.json",
+        "hia/tabular_grid_lookup.buffer_contract.json"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "HBO-0-BELLMAN-OPERATOR-CONTRACTS",
@@ -663,7 +884,23 @@
         "codex-rs/hepta-learning-artifacts"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-learning-artifacts"
+        "codex-rs/hepta-learning-artifacts",
+        "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+        "codex-rs/hepta-learning-artifacts/src/lifecycle_journal.rs",
+        "codex-rs/hepta-learning-artifacts/src/closure_v2.rs",
+        "codex-rs/hepta-learning-artifacts/src/transition_native.rs",
+        "codex-rs/utils/hia-native/src/artifact_lifecycle.rs",
+        "hia/artifact_lifecycle.hepta",
+        "codex-rs/hepta-learning-artifacts/src/lifecycle_native_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/transition_native_tests.rs",
+        "hia/tests/test_artifact_lifecycle_abi.py",
+        "codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs",
+        "codex-rs/hepta-learning-artifacts/src/iteration.rs",
+        "codex-rs/hepta-learning-artifacts/src/iteration_native_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs",
+        "hia/artifact_lifecycle.buffer_contract.json"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "ART-1-LEARNING-ARTIFACT-REGISTRY",

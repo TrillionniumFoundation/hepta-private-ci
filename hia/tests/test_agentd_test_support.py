@@ -1,0 +1,201 @@
+import copy
+import json
+import os
+from pathlib import Path
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import agentd_test_support as binding
+
+
+class ProcessBindingTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="agentd-binding-unit-")
+        self.root = Path(self.temp.name).resolve()
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def artifact_messages(self, profile, native):
+        rows = []
+        for package, relative in binding.UNITS.items():
+            if package == "codex-utils-hia-native" and not native:
+                continue
+            target = {"name": "lib", "kind": ["lib"],
+                      "src_path": str(self.root / "codex-rs" / relative / "src/lib.rs")}
+            features = sorted(binding.expected_features(profile, native)) if package == binding.PACKAGE else (["hia-native"] if native else [])
+            rows.append({"reason": "compiler-artifact",
+                         "package_id": "path+file://" + str(self.root / "codex-rs" / relative) + "#" + package + "@0.0.0",
+                         "manifest_path": str(self.root / "codex-rs" / relative / "Cargo.toml"),
+                         "features": features, "target": target, "profile": {"test": False}})
+            if package == binding.PACKAGE:
+                binary = copy.deepcopy(rows[-1])
+                binary["target"] = {"name": binding.PACKAGE, "kind": ["bin"],
+                                    "src_path": str(self.root / "codex-rs/hepta-agentd/src/main.rs")}
+                binary["executable"] = str(self.root / "target/debug" / binding.PACKAGE)
+                binary["filenames"] = [binary["executable"]]
+                rows.append(binary)
+        return rows + [{"reason": "build-finished", "success": True}]
+
+    def runtime(self):
+        fixtures = self.root / "fixtures"
+        fixtures.mkdir()
+        binaries = {}
+        for name in binding.SUPPORT:
+            path = fixtures / name
+            path.write_text("#!/usr/bin/python3\nprint(" + repr(name) + ")\n")
+            path.chmod(0o755)
+            binaries[name] = {**binding.file_record(path), "package_id": name,
+                              "target": {"kind": ["bin"], "name": name},
+                              "features": [], "profile": {"test": False}}
+        state = {"support": binding.freeze_artifacts(
+            {"binaries": binaries, "native": False, "consumer_profile": "production",
+             "input_hashes": {}}, self.root / "frozen")}
+        binary = fixtures / "test-probe"
+        binary.write_text("""#!/usr/bin/python3
+import json,os,pathlib,stat,subprocess,sys
+if '--list' in sys.argv:
+ print('probe: test')
+ raise SystemExit(0)
+root=pathlib.Path(os.environ['PROBE_ROOT'])
+made=root/'created';made.mkdir()
+file=made/'value';file.write_text('private')
+explicit=root/'explicit';explicit.mkdir();explicit.chmod(0o775)
+keys=['CARGO_BIN_EXE_codex-hepta-agentd','CARGO_BIN_EXE_codex_hepta_agentd','CARGO_BIN_EXE_codex','HEPTA_COGNITIVE_TEST_CODEX_EXE']
+result={'bindings':{key:os.environ[key] for key in keys},
+ 'directory_mode':stat.S_IMODE(made.stat().st_mode),'file_mode':stat.S_IMODE(file.stat().st_mode),
+ 'explicit_mode':stat.S_IMODE(explicit.stat().st_mode),
+ 'agentd':subprocess.check_output([os.environ[keys[0]]],text=True).strip(),
+ 'codex':subprocess.check_output([os.environ[keys[3]]],text=True).strip()}
+(root/'probe.json').write_text(json.dumps(result))
+""")
+        binary.chmod(0o755)
+        output = self.root / "output"
+        (output / "logs").mkdir(parents=True)
+        prefix = "default-codex-hepta-agentd-production"
+        inventory = output / "logs" / (prefix + "-selection.stdout")
+        suite = "codex-hepta-agentd::binding_probe"
+        inventory.write_text(json.dumps({"rust-suites": {suite: {"binary-path": str(binary)}}}))
+        selection = {"inventory": str(inventory), "inventory_sha256": binding.file_record(inventory)["sha256"],
+                     "profile": "production", "selected_test_ids": [[suite, "probe"]]}
+        env = {key: value for key, value in os.environ.items()
+               if not (key.startswith("CARGO_TARGET_") and key.endswith("_RUNNER"))}
+        env.pop("CARGO_BUILD_TARGET", None)
+        env.update(PROBE_ROOT=str(self.root))
+        with patch.object(binding.subprocess, "check_output", return_value="host: x86_64-unknown-linux-gnu\n"):
+            binding.bind_runtime(self.root, env, state, selection, output)
+        return state, env, selection, output, prefix, binary
+
+    def invoke(self, state, env, binary, case="probe"):
+        child = dict(env)
+        for key in ("CARGO_BIN_EXE_codex-hepta-agentd", "CARGO_BIN_EXE_codex_hepta_agentd",
+                    "CARGO_BIN_EXE_codex", "HEPTA_COGNITIVE_TEST_CODEX_EXE"):
+            child[key] = "/unadmitted/nextest-override"
+        return subprocess.run([state["runtime"]["wrapper"]["path"], str(binary),
+                               "--exact", case, "--nocapture"], env=child,
+                              capture_output=True, text=True, timeout=10)
+
+    def test_exact_six_profile_feature_routes(self):
+        for native in (False, True):
+            for profile in ("production", "read-only", "qualification"):
+                with self.subTest(native=native, profile=profile):
+                    units, artifact = binding.artifact_inventory(
+                        self.root, profile, native, self.artifact_messages(profile, native))
+                    self.assertEqual(set(artifact["features"]), binding.expected_features(profile, native))
+                    self.assertEqual(bool(units["codex-utils-hia-native"]), native)
+                    self.assertIn("--locked", binding.build_command(profile, native))
+                    self.assertEqual("--no-default-features" in binding.build_command(profile, native),
+                                     profile == "read-only")
+
+    def test_foreign_profile_dependency_and_target_are_rejected(self):
+        mutations = []
+        rows = self.artifact_messages("production", True)
+        wrong = copy.deepcopy(rows); wrong[0]["features"].append("qualification-cognitive-write")
+        mutations.append(wrong)
+        wrong = copy.deepcopy(rows); wrong[0]["profile"]["test"] = True
+        mutations.append(wrong)
+        wrong = copy.deepcopy(rows)
+        for row in wrong:
+            if row.get("manifest_path", "").endswith("hepta-neuron/Cargo.toml"):
+                row["features"] = []
+        mutations.append(wrong)
+        wrong = copy.deepcopy(rows)
+        for row in wrong:
+            if row.get("manifest_path", "").endswith("hepta-learning-ledger/Cargo.toml"):
+                row["features"].append("qualification-legacy-write")
+        mutations.append(wrong)
+        wrong = copy.deepcopy(rows); wrong[0]["target"]["src_path"] = "/foreign/src/lib.rs"
+        mutations.append(wrong)
+        wrong = copy.deepcopy(rows)
+        wrong = [row for row in wrong if not row.get("manifest_path", "").endswith("hepta-memory/Cargo.toml")]
+        mutations.append(wrong)
+        for index, messages in enumerate(mutations):
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                binding.artifact_inventory(self.root, "production", True, messages)
+
+    def test_real_child_overrides_nextest_bindings_and_private_creation_only(self):
+        state, env, selection, output, prefix, binary = self.runtime()
+        result = self.invoke(state, env, binary)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        observed = json.loads((self.root / "probe.json").read_text())
+        self.assertEqual(observed["agentd"], binding.PACKAGE)
+        self.assertEqual(observed["codex"], "codex")
+        self.assertEqual(observed["directory_mode"], 0o700)
+        self.assertEqual(observed["file_mode"], 0o600)
+        self.assertEqual(observed["explicit_mode"], 0o775)
+        self.assertEqual(observed["bindings"]["CARGO_BIN_EXE_codex-hepta-agentd"],
+                         state["support"]["binaries"][binding.PACKAGE]["path"])
+        post = binding.recheck_support(state, env, True)
+        self.assertEqual(post["runtime"]["actual_bound_tests"], 1)
+        transport = self.root / "transport"
+        shutil.copytree(output, transport)
+        (self.root / "fixtures").rename(self.root / "retired-fixtures")
+        (self.root / "frozen").rename(self.root / "retired-frozen")
+        replay = binding.replay_runtime(transport, prefix, selection, state["support"], post)
+        self.assertEqual(replay, {"actual_bound_tests": 1, "frozen_helpers": 2})
+        audit = transport / "reports" / (prefix + "-runtime.jsonl")
+        row = json.loads(audit.read_text()); row["case"] = "foreign"
+        audit.write_text(json.dumps(row) + "\n")
+        with self.assertRaises(ValueError):
+            binding.replay_runtime(transport, prefix, selection, state["support"], post)
+
+    def test_unselected_invocation_and_changed_helper_fail_before_execution(self):
+        state, env, selection, output, prefix, binary = self.runtime()
+        result = self.invoke(state, env, binary, "foreign")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((self.root / "probe.json").exists())
+        self.assertFalse(Path(state["runtime"]["audit"]).exists())
+        helper = Path(state["support"]["binaries"][binding.PACKAGE]["path"])
+        helper.chmod(0o700)
+        helper.write_text("#!/usr/bin/python3\nprint('changed')\n")
+        helper.chmod(0o500)
+        result = self.invoke(state, env, binary)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((self.root / "probe.json").exists())
+        with self.assertRaises(ValueError):
+            binding.recheck_support(state, env)
+
+    def test_metadata_and_runner_rebinding_fail_closed(self):
+        state, env, selection, output, prefix, binary = self.runtime()
+        alternate = dict(env); alternate[state["runtime"]["runner_key"]] = "/foreign/runner"
+        with self.assertRaises(ValueError):
+            binding.recheck_support(state, alternate)
+        metadata = Path(state["runtime"]["metadata"]["path"])
+        metadata.chmod(0o600)
+        data = json.loads(metadata.read_text()); data["creation_mask"] = 0
+        metadata.write_text(json.dumps(data))
+        metadata.chmod(0o400)
+        result = self.invoke(state, env, binary)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((self.root / "probe.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
