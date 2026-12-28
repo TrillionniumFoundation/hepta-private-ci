@@ -338,3 +338,49 @@ fn failed_real_file_write_poison_fences_readback_until_reopen() {
         None
     );
 }
+
+#[test]
+fn live_receipt_snapshots_preserve_partial_reads_across_completion() {
+    fn check_cursor(control: &DurableInferenceControl) -> Vec<u8> {
+        let mut file = &control.file;
+        checked(file.rewind());
+        let mut expected = Vec::new();
+        checked(file.read_to_end(&mut expected));
+        assert!(expected.len() > 1);
+        for offset in [0, expected.len() / 2, expected.len()] {
+            let position = checked(u64::try_from(offset));
+            checked(file.seek(SeekFrom::Start(position)));
+            assert_eq!(checked(snapshot(file)), expected);
+            assert_eq!(checked(file.stream_position()), position);
+            let mut suffix = Vec::new();
+            checked(file.read_to_end(&mut suffix));
+            assert_eq!(suffix.as_slice(), &expected[offset..]);
+        }
+        expected
+    }
+
+    let fixture = Fixture::new();
+    let req = request("snapshot-cursor");
+    let mut control = fixture.open();
+    checked(assign(&mut control, &req));
+    checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
+    let pending = check_cursor(&control);
+    let receipt =
+        checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req)));
+    checked(verify_neuron_feature_receipt_v1(&req, &receipt));
+    let completed = check_cursor(&control);
+    assert!(completed.len() > pending.len());
+    assert!(completed.starts_with(&pending));
+    drop(control);
+    assert_eq!(checked(fs::read(&fixture.0)), completed);
+    let restored = fixture.open();
+    assert_eq!(check_cursor(&restored), completed);
+    assert_eq!(
+        checked(restored.neuron_feature_record(&req)),
+        Some(&NeuronFeatureJournalRecordV1 {
+            request: req,
+            runtime: runtime(),
+            receipt: Some(receipt),
+        })
+    );
+}
