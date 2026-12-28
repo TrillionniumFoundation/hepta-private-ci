@@ -257,6 +257,7 @@ class Live:
     states: tuple
     maps: tuple
     latest: tuple
+    state_models: tuple = ()
 
 
 @dataclass(frozen=True)
