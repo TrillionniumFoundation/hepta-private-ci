@@ -28,18 +28,19 @@ fn failed_bridge_ack_stays_unready_and_blocks_controls_until_real_cold_recovery(
         bridge(&record, &lease, &observed)?;
         let state = Arc::new(Mutex::new(State::default()));
         let now = Instant::now();
-        let (mut supervisor, report) = crate::durability::with_qualification_fault(
-            point,
-            ErrorKind::StorageFull,
-            || crate::Supervisor::recover(
-                fleet.registry.clone(),
-                Driver(Arc::clone(&state)),
-                config(),
-                now,
-            ),
-        )?;
+        let (mut supervisor, report) =
+            crate::durability::with_qualification_fault(point, ErrorKind::StorageFull, || {
+                crate::Supervisor::recover(
+                    fleet.registry.clone(),
+                    Driver(Arc::clone(&state)),
+                    config(),
+                    now,
+                )
+            })?;
         assert_eq!(report.faults.len(), 1);
-        let before = supervisor.snapshot(&fleet.first).context("quarantined slot")?;
+        let before = supervisor
+            .snapshot(&fleet.first)
+            .context("quarantined slot")?;
         assert!(before.runtime_fenced);
         assert!(!supervisor.health_ownership_state()?.1);
         assert!(supervisor.preflight_start(&fleet.first).is_err());
@@ -53,10 +54,16 @@ fn failed_bridge_ack_stays_unready_and_blocks_controls_until_real_cold_recovery(
         assert!(supervisor.restart(&fleet.first, now).is_err());
         assert_eq!(supervisor.tick(now).faults.len(), 1);
         assert_eq!(
-            supervisor.snapshot(&fleet.first).context("retained slot")?.control_revision,
+            supervisor
+                .snapshot(&fleet.first)
+                .context("retained slot")?
+                .control_revision,
             before.control_revision
         );
-        assert_eq!(fleet.registry.load_agent(&fleet.first)?.lifecycle, record.lifecycle);
+        assert_eq!(
+            fleet.registry.load_agent(&fleet.first)?.lifecycle,
+            record.lifecycle
+        );
         assert_no_process_calls(&state);
         drop(supervisor);
 
@@ -67,9 +74,17 @@ fn failed_bridge_ack_stays_unready_and_blocks_controls_until_real_cold_recovery(
             now,
         )?;
         assert!(report.faults.is_empty());
-        assert!(!reopened.snapshot(&fleet.first).context("settled slot")?.runtime_fenced);
+        assert!(
+            !reopened
+                .snapshot(&fleet.first)
+                .context("settled slot")?
+                .runtime_fenced
+        );
         assert!(reopened.health_ownership_state()?.1);
-        assert_eq!(fleet.registry.load_agent(&fleet.first)?.lifecycle, observed.settled);
+        assert_eq!(
+            fleet.registry.load_agent(&fleet.first)?.lifecycle,
+            observed.settled
+        );
         assert_no_process_calls(&state);
     }
     Ok(())
@@ -84,12 +99,14 @@ fn deleting_recovery_files_does_not_release_the_live_quarantine() -> Result<()> 
     let (mut supervisor, report) = crate::durability::with_qualification_fault(
         "observed_exit_lease.directory_sync",
         ErrorKind::StorageFull,
-        || crate::Supervisor::recover(
-            fleet.registry.clone(),
-            Driver(Arc::clone(&state)),
-            config(),
-            now,
-        ),
+        || {
+            crate::Supervisor::recover(
+                fleet.registry.clone(),
+                Driver(Arc::clone(&state)),
+                config(),
+                now,
+            )
+        },
     )?;
     assert_eq!(report.faults.len(), 1);
     let root = record.layout.run_root();
@@ -105,7 +122,10 @@ fn deleting_recovery_files_does_not_release_the_live_quarantine() -> Result<()> 
     assert!(supervisor.preflight_start(&fleet.first).is_err());
     assert!(supervisor.start(&fleet.first, command()?, now).is_err());
     assert_eq!(supervisor.tick(now).faults.len(), 1);
-    assert_eq!(fleet.registry.load_agent(&fleet.first)?.lifecycle, lifecycle);
+    assert_eq!(
+        fleet.registry.load_agent(&fleet.first)?.lifecycle,
+        lifecycle
+    );
     assert_no_process_calls(&state);
     Ok(())
 }
@@ -120,17 +140,25 @@ fn unbridged_modern_exit_ack_failure_keeps_the_fatal_recovery_gate() -> Result<(
     let result = crate::durability::with_qualification_fault(
         "observed_exit.file_sync",
         ErrorKind::StorageFull,
-        || crate::Supervisor::recover(
-            fleet.registry.clone(),
-            Driver(Arc::clone(&state)),
-            config(),
-            Instant::now(),
-        ),
+        || {
+            crate::Supervisor::recover(
+                fleet.registry.clone(),
+                Driver(Arc::clone(&state)),
+                config(),
+                Instant::now(),
+            )
+        },
     );
     assert!(result.is_err());
-    assert_eq!(std::fs::read(root.join("supervisor-observed-exit.json"))?, modern);
+    assert_eq!(
+        std::fs::read(root.join("supervisor-observed-exit.json"))?,
+        modern
+    );
     assert_eq!(crate::lease::read_lease(root)?, Some(lease));
-    assert_eq!(fleet.registry.load_agent(&fleet.first)?.lifecycle, record.lifecycle);
+    assert_eq!(
+        fleet.registry.load_agent(&fleet.first)?.lifecycle,
+        record.lifecycle
+    );
     assert_no_process_calls(&state);
     Ok(())
 }

@@ -149,16 +149,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                 )?;
                 Ok(process_faults)
             });
-            match result {
-                Ok(errors) => {
-                    for error in errors {
-                        supervisor.record_fault(&agent_id, &error, &mut report);
-                    }
+            {
+                let errors = result?;
+                for error in errors {
+                    supervisor.record_fault(&agent_id, &error, &mut report);
                 }
-                // Corrupt/unreadable durable restart, release or signed-intent
-                // state is not an ordinary process fault. Starting without
-                // those fences could widen mutation authority, so fail closed.
-                Err(error) => return Err(error),
             }
         }
         // Never expose the daemon after skipping empty owners without a final
