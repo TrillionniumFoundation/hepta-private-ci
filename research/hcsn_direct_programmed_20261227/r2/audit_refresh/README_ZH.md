@@ -11,8 +11,21 @@
 | hepta-private-ci | `a09f6a410113eea200c5d4651d1c61d8dc7e0fea` | 43 个提交，262 个改变路径，均为 HCSN 范围 |
 | hepta-papers | `161fd87fdc875414a018ad8f24cb0edddd85e25d` | 1 个提交，2 个 DQN 当前版本索引文件；本增量未改变 PFT 正文 |
 | HeptaKernel | `5448fe1df773e4dd207cbe5fe89be7456bd28126` | 13 个提交，164 个改变路径，未见 HCSN 命名路径 |
-| HeptaTorch | `fd7e45c4e9027432543dcaae8e99d73bbc0f97eb` | 70 个提交，compare 返回 300 个文件达到上限；差异列表不完整 |
-| theta-theory | `b2fbed6da19347e9d8c5a75ea432aaddda602312` | 31 个提交，compare 返回 300 个文件达到上限；差异列表不完整 |
+| HeptaTorch | `fd7e45c4e9027432543dcaae8e99d73bbc0f97eb` | 70 个提交；完整树差异为 1,920 个叶路径：新增 1,909、修改 11、删除 0 |
+| theta-theory | `b2fbed6da19347e9d8c5a75ea432aaddda602312` | 31 个提交；完整树差异为 471 个叶路径：新增 454、修改 17、删除 0 |
+
+上述两个仓库最初的 compare 接口均返回 300 条，原始截断记录保留在 `CONNECTED_DEFAULT_HEADS.json`。随后按固定 Git tree 对象递归展开全部变化子树，对未变化子树按相同对象身份复用先前完整路径基线。实际展开 367 个子树对，按 Git tree 的对象字节编码独立重算并核对 418 个唯一树对象，未展开队列为空。HeptaTorch 当前文件对象数为 194,549，theta-theory 为 35,513；两者本增量均没有 HCSN 命名的变化路径。这个方法闭合了默认头增量路径列表的截断问题；文件名未命中并不证明其内容与 HCSN 无关。
+
+完整接口证据保存在 [COMPLETE_CHANGED_TREE_METADATA.json.gz](COMPLETE_CHANGED_TREE_METADATA.json.gz)，全部变化叶路径与复用前缀保存在 [COMPLETE_CHANGED_TREE_VERIFICATION.json.gz](COMPLETE_CHANGED_TREE_VERIFICATION.json.gz)，可直接阅读的计数与内容身份见 [COMPLETE_CHANGED_TREE_SUMMARY.json](COMPLETE_CHANGED_TREE_SUMMARY.json)。校验器在 `python -O` 下运行成功，使用显式错误检查，源文件位置为 `tools/hcsn/direct_programmed_stem_20261227/r2/audit/verify_tree_delta.py`。复现命令从仓库根目录执行：
+
+```bash
+python -O tools/hcsn/direct_programmed_stem_20261227/r2/audit/verify_tree_delta.py \
+  --metadata research/hcsn_direct_programmed_20261227/r2/audit_refresh/COMPLETE_CHANGED_TREE_METADATA.json.gz \
+  --prior research/hcsn_direct_programmed_20261227/audit/CURRENT_COVERAGE.json \
+  --output /tmp/hcsn_changed_tree_verification.json
+```
+
+该校验读取树元数据，不读取源码 blob，也不重跑这些仓库的实验。完整路径覆盖、源码语义审计和实际实验验证是三个不同范围。
 
 主仓库本次 `git ls-remote --heads` 返回 5,934 个分支，其中 249 个名称含 HCSN。原先 248 个 HCSN 命名分支均保持原提交；新增的是本任务的 `research/hcsn-direct-programmed-20261227-7ccdb09f`。见 [PRIMARY_HCSN_BRANCH_HEADS.json](PRIMARY_HCSN_BRANCH_HEADS.json)。这仍然是命名与版本覆盖，不是 5,934 个分支的语义审计。
 
@@ -36,4 +49,4 @@ R2 已实际测试本任务的 100,807,692、503,654,412、996,651,532 参数稠
 
 ## 已发现缺陷的处理原则
 
-本轮 PFT 图场编辑器的独立审阅发现三个数值反例，详见 [数值状态纠正](../parameter_field/NUMERICAL_STATUS.md)。原始成功和失败记录一并保留；信任域保证需按实际物化权重重新验证。这个修正独立于三档模型权重的 CPU 构造与已有正常尺度 provider 联动。
+本轮 PFT 图场编辑器的独立审阅发现三个数值反例，详见 [数值状态纠正](../parameter_field/NUMERICAL_STATUS.md)。原始成功和失败记录一并保留。后续 v2 对实际物化后的二进制浮点权重用有理数精确计算信任域条件，并在本机和 Pocket4 完成回归；详细适用条件见 [v2 根审阅](../parameter_field/v2/ROOT_REVIEW_ZH.md)。这个修正独立于三档模型权重的 CPU 构造与已有正常尺度 provider 联动。
