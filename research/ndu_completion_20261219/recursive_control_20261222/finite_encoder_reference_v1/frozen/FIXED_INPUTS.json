@@ -1,0 +1,74 @@
+{
+  "schema": "finite-encoder-ndu-input-v1",
+  "N": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "scenes": [
+    "normal",
+    "slow"
+  ],
+  "x": [
+    0,
+    1
+  ],
+  "initial_budget": 3,
+  "initial_clock": 3,
+  "initial_mask": 0,
+  "cost": [
+    1,
+    1,
+    1,
+    2
+  ],
+  "duration": [
+    1,
+    1,
+    2,
+    2
+  ],
+  "slow_video_duration": 3,
+  "weights": [
+    [
+      14,
+      4,
+      6,
+      4
+    ],
+    [
+      4,
+      6,
+      4,
+      14
+    ]
+  ],
+  "success_numerators": [
+    [
+      6,
+      4,
+      4,
+      2
+    ],
+    [
+      2,
+      4,
+      4,
+      6
+    ]
+  ],
+  "probability_denominator": 8,
+  "public_nuisance": [
+    0,
+    1
+  ],
+  "approximate_delta": "1/1024",
+  "tie_order": [
+    "stop",
+    "text",
+    "sound",
+    "image",
+    "video"
+  ]
+}
