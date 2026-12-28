@@ -1111,7 +1111,7 @@ startup_timeout_sec = 10
             && name != PRE_REGISTERED_OAUTH_MCP_SERVER_NAME
     }));
 
-    let (connects, forwarded_requests, errors) = proxy.observations();
+    let (connects, forwarded_requests, errors) = proxy.observations()?;
     assert!(
         !connects.is_empty(),
         "OAuth must traverse the configured CONNECT proxy"

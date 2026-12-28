@@ -1841,7 +1841,7 @@ async fn plugin_install_starts_mcp_oauth_through_configured_http_proxy() -> Resu
             .and_then(axum::http::uri::Authority::port_u16),
         Some(plugin_callback_port)
     );
-    let (connects, _, errors) = proxy.observations();
+    let (connects, _, errors) = proxy.observations()?;
     assert!(
         !connects.is_empty(),
         "OAuth discovery must traverse the configured CONNECT proxy"
