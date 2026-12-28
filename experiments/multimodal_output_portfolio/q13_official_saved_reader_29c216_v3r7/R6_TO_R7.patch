@@ -1,0 +1,131 @@
+--- R6/PROTOCOL_ZH.md
++++ R7/PROTOCOL_ZH.md
+@@ -94,3 +94,30 @@
+ R5 在最后 finally 清除 SIGALRM 后 return/sys.exit，解释器 finalizer 因此不再受原绝对 deadline 约束。R6 仅替换这个结尾：最后 closing.terminal() 守卫后直接 os._exit(0 if final_passed else 1)，不再清除 timer，不再返回给解释器。已到同一 deadline 时守卫和 handler 仍 exit124；成功与普通失败的退出仍分别0/1。先前已 flush/fsync 的正常流、receipt、完整原件保全不变；若硬截止来不及终态，则保留真实前缀并失败。
+ 
+ 总 work300+close60、CPU200/240、AS1GiB、outer390、24输入选择、1..5型/4512候选与baseline原词/3760边及所有科学阈值完全不变。其余10 Python helper逐字继承R5。绑定仍v3r1、结果schema仍v3r2，本版由新的source MF精确识别。只做AST/compile和精确源差分，未执行reader、计时fixture、候选或H。R5 frozen原包完全保留；不追认它的最终hard终结能力。
++
++
++## R7：完整同字 completed 后缀保全
++
++本版继承 R6 全部数值、MAP、normal、分页、EOF、归档与硬截止门；仅修正
++operation_response 对已保存重复终态的准入。原 R6 actual exit 1 与完整失败
++档案保留，未追认为成功；没有重发任何服务或重新计算原结果。
++
++原绑定保留了实际 completed poll 和独立保存的 COMPLETED.original.json。
++R7 允许的序列为原 accepted/pending/受限 observe_original UNKNOWN 前缀，
++随后一个非空 completed 后缀。后缀内每份完整原响应必须与最后一份逐字相等，
++并且解析对象相同；所有原文件、顺序、路径与 SHA 均保留，不做去重。
++出现 completed 后任何 accepted/pending/unknown 都拒绝；任何 failed、不同
++completed 或非 completed 终态仍拒绝。原 operation 三元组、request_id 原文、
++独立 proof/evaluation normal 合取与页级 custody 限制保持不变。
++
++对重复终态另写 REPEATED_COMPLETED_ORIGINALS.json，列出原链索引及原件 pin。
++重复文件数不解释为执行次数。终态缺 operation 时仍不虚构正常进程身份。
++
++绑定适配器是独立 root-only 元数据工具：只在精确 R6 actual binding 的原始
++965934 字节内替换一处 64 字节 reader source SHA。全部 96 artifact、168 服务
++链、743 artifact page 链、history 与其排序保持原字；不重新 JSON 序列化绑定，
++不经过 JS Number。root 必须先审阅新源码，再唯一执行适配器与只读 R7 reader。
++
++静态元数据分析发现 99 个完整同字 completed 后缀，0 差异终态或逆序状态；
++这些是已保存状态/原件关系检查，不是新 reader 执行或完整科学验收。
++本版不调用 H、native、Core、模型、梯度、interval 或任何旧科学函数。
+--- R6/source/q13_custody.py
++++ R7/source/q13_custody.py
+@@ -24,16 +24,23 @@
+     require(item.get('custody_kind', 'started_original') == 'started_original',
+             'complete original started/synchronous custody required outside workload-only port')
+     request = parse(audit.original(item['request'], prefix + '/REQUEST.original.json'))
+-    initial = service(audit.original(item['initial'], prefix + '/INITIAL.original.json'))
++    initial_raw = audit.original(item['initial'], prefix + '/INITIAL.original.json')
++    initial = service(initial_raw)
+     polls = item.get('polls', [])
+     require(type(polls) is list and len(polls) <= 256, 'bounded complete poll history')
+     chain = [initial]
++    chain_raw = [initial_raw]
+     for i, entry in enumerate(polls):
+-        chain.append(service(audit.original(entry, prefix + '/POLL_%03d.original.json' % i)))
++        raw = audit.original(entry, prefix + '/POLL_%03d.original.json' % i)
++        chain_raw.append(raw)
++        chain.append(service(raw))
+     require(all(obj.get('contract_version') == CONTRACT for obj in chain), 'official envelopes')
++    completed = chain[-1]
+     started = initial.get('status') in ('accepted', 'unknown')
+     op = initial.get('operation') if started else None
+     unavailable = []
++    repeated_completed = []
++    terminal_seen = False
+     if started:
+         require(type(op) is dict and type(op.get('job_id')) is str and
+                 type(op.get('host')) is str and type(op.get('request_sha256')) is str,
+@@ -42,20 +49,26 @@
+             require(observation_unavailable(initial, op, initial.get('request_id')),
+                     'initial unknown must be explicit observe-original transport state')
+         for index, obj in enumerate(chain[:-1]):
+-            if obj.get('status') == 'unknown':
+-                require(observation_unavailable(obj, op, initial.get('request_id')),
+-                        'only same-operation observe-original unavailability is recoverable')
+-                unavailable.append({'chain_index': index, 'operation': obj['operation'],
+-                                    'error': obj['error'], 'status_remains': 'unknown'})
++            if obj.get('status') == 'completed':
++                require(chain_raw[index] == chain_raw[-1] and same(obj, completed),
++                        'only byte-identical completed suffix may repeat; no terminal history discarded')
++                terminal_seen = True
++                repeated_completed.append(index)
+             else:
+-                require(obj.get('status') in ('accepted', 'pending'), 'no terminal history discarded')
++                require(not terminal_seen, 'no nonterminal observation after completed')
++                if obj.get('status') == 'unknown':
++                    require(observation_unavailable(obj, op, initial.get('request_id')),
++                            'only same-operation observe-original unavailability is recoverable')
++                    unavailable.append({'chain_index': index, 'operation': obj['operation'],
++                                        'error': obj['error'], 'status_remains': 'unknown'})
++                else:
++                    require(obj.get('status') in ('accepted', 'pending'), 'no terminal history discarded')
+             if obj.get('operation') is not None:
+                 for key in ('job_id', 'host', 'request_sha256'):
+                     require(obj['operation'].get(key) == op[key], 'same accepted operation')
+     else:
+         require(initial.get('status') == 'completed' and not polls,
+                 'synchronous complete response or explicit accepted chain')
+-    completed = chain[-1]
+     require(completed.get('status') == 'completed' and type(completed.get('result')) is dict,
+             'actual terminal completed response')
+     require(type(completed.get('request_id')) is str and bool(completed['request_id']),
+@@ -69,8 +82,26 @@
+     # The deployed completed envelope omits operation and uses a backend r- id,
+     # while accepted/UNKNOWN uses hia_<dispatch digest>. Never equate these ids.
+     if item.get('completed') is not None:
+-        other = service(audit.original(item['completed'], prefix + '/COMPLETED.original.json'))
++        other_raw = audit.original(item['completed'], prefix + '/COMPLETED.original.json')
++        other = service(other_raw)
+         require(same(other, completed), 'saved completed and terminal poll exact object')
++        if repeated_completed:
++            require(other_raw == chain_raw[-1], 'separate completed original matches repeated suffix bytes')
++    if repeated_completed:
++        chain_pins = [item['initial']] + polls
++        audit.save(prefix + '/REPEATED_COMPLETED_ORIGINALS.json', {
++            'schema': 'q13.saved-completed-suffix-custody.v1',
++            'completed_chain_indices': repeated_completed + [len(chain) - 1],
++            'original_pins_in_same_order': [chain_pins[i] for i in repeated_completed + [len(chain) - 1]],
++            'complete_raw_original_identity': pin(chain_raw[-1]),
++            'all_repeated_raw_bytes_and_parsed_objects_identical': True,
++            'all_request_initial_poll_completed_originals_retained': True,
++            'no_nonterminal_after_first_completed': True,
++            'terminal_request_id': completed['request_id'],
++            'terminal_operation_present_and_matched': terminal_operation_bound,
++            'proof_evaluation_normal_requirement_unchanged': need_normal,
++            'duplicate_count_is_not_execution_count': True,
++            'new_dispatch_performed': False})
+     if need_normal:
+         require(started, 'proof/evaluation original started job required')
+         report = normal(audit, item['normal'], op['job_id'], prefix + '/normal')
+@@ -93,7 +124,6 @@
+                     'page_terminal_job_identity_not_inferred_from_body_SHA': True,
+                     'new_dispatch_performed': False})
+     return request, completed
+-
+ 
+ def workload_upload_response(audit, item, prefix):
+     """Explicit terminal-only custody is confined to nonexecuting workload upload."""
