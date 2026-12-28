@@ -127,7 +127,20 @@ pub struct SqliteConfig {
     sqlite_home: AbsolutePathBuf,
 }
 
+tokio::task_local! {
+    static SERIAL_EVIDENCE: ();
+}
+
 impl SqliteConfig {
+    /// Use one connection per new file-backed evidence pool opened while
+    /// polling this future. This is for serial owners that never acquire a
+    /// second connection while holding the first. Existing pools, spawned
+    /// tasks, state and URL pools keep their own policies. A created pool
+    /// retains its limit after leaving this scope.
+    pub async fn with_serial_evidence_pools<F: std::future::Future>(work: F) -> F::Output {
+        SERIAL_EVIDENCE.scope((), work).await
+    }
+
     pub fn from_sqlite_home(sqlite_home: AbsolutePathBuf) -> Self {
         Self { sqlite_home }
     }
@@ -318,8 +331,9 @@ impl SqliteConfig {
             .pragma("recursive_triggers", "ON")
             .busy_timeout(Duration::from_secs(5))
             .log_statements(LevelFilter::Off);
+        let connections = SERIAL_EVIDENCE.try_with(|()| 1).unwrap_or(5);
         SqlitePoolOptions::new()
-            .max_connections(5)
+            .max_connections(connections)
             .connect_with(options)
             .await
     }
@@ -444,6 +458,49 @@ mod tests {
         }
         drop((first, second));
         pool.close().await;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn serial_evidence_connections_are_scoped_to_the_opening_future() -> anyhow::Result<()> {
+        let home = unique_temp_dir();
+        std::fs::create_dir(&home)?;
+        let _cleanup = scopeguard::guard(home.clone(), |home| {
+            let _ = std::fs::remove_dir_all(home);
+        });
+        let config = SqliteConfig::new_for_testing(home.as_path().abs());
+        let path = home.join("evidence.sqlite3");
+        let serial = SqliteConfig::with_serial_evidence_pools(async {
+            let result = config.open_durable_evidence_pool(&path).await?;
+            let other = SqliteConfig::new_for_testing(home.as_path().abs());
+            let file = home.join("worker.sqlite3");
+            let worker = tokio::spawn(async move { other.open_durable_evidence_pool(&file).await })
+                .await??;
+            assert_eq!(worker.options().get_max_connections(), 5);
+            worker.close().await;
+            Ok::<_, anyhow::Error>(result)
+        })
+        .await?;
+        assert_eq!(serial.options().get_max_connections(), 1);
+        let mut handle = serial.acquire().await?;
+        assert!(serial.try_acquire().is_none());
+        for (pragma, expected) in [
+            ("PRAGMA foreign_keys", 1_i64),
+            ("PRAGMA recursive_triggers", 1),
+            ("PRAGMA synchronous", 2),
+        ] {
+            let actual: i64 = sqlx::query_scalar(pragma).fetch_one(&mut *handle).await?;
+            assert_eq!(actual, expected);
+        }
+        let journal: String = sqlx::query_scalar("PRAGMA journal_mode")
+            .fetch_one(&mut *handle)
+            .await?;
+        assert_eq!(journal, "wal");
+        drop(handle);
+        serial.close().await;
+        let ordinary = config.open_durable_evidence_pool(&path).await?;
+        assert_eq!(ordinary.options().get_max_connections(), 5);
+        ordinary.close().await;
         Ok(())
     }
 

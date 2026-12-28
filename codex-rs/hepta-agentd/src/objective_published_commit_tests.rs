@@ -371,7 +371,8 @@ async fn published_terminal_uses_original_confidence_after_no_update() {
 async fn published_terminal_scored_sample_survives_restart() {
     if !terminal::inspect_child() {
         for data in sample::Sample::inputs() {
-            exercise(Case::Sample(data)).await;
+            codex_state::SqliteConfig::with_serial_evidence_pools(exercise(Case::Sample(data)))
+                .await;
         }
     }
 }
