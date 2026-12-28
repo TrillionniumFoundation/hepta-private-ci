@@ -14,6 +14,8 @@ use std::time::Duration;
 use tokio_util::sync::CancellationToken;
 
 type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
+#[path = "support/native_direct_pair_owner_probe.rs"]
+mod direct_pair_owner_probe;
 #[path = "support/native_capture_effect.rs"]
 mod effect;
 #[path = "support/native_capture_driver_host.rs"]
@@ -70,12 +72,14 @@ async fn adopt_and_use() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let physical_first = response::mount_response(&server, "learning-first").await;
     let mut host = host::DriverHost::start_canonical_learning(&server.uri()).await?;
+    direct_pair_owner_probe::retain_root(&mut host)?;
     let owner = Arc::clone(host.policy_owner.as_ref().ok_or("explicit owner absent")?);
     let baseline = owner.snapshot()?;
     assert!(
         AgentdIntuitionPolicyOwnerV1::new(Arc::clone(baseline.host())).is_err(),
         "a second selection owner cannot share the writer"
     );
+    let direct_pair_probe = direct_pair_owner_probe::Probe::before_adoption(&host).await?;
     let first_original = host.original.clone();
     let observer = observer::Observer::new(
         Arc::clone(&host.signing),
@@ -235,6 +239,7 @@ async fn adopt_and_use() -> TestResult<()> {
     assert_eq!(selected.revision().generation().get(), 2);
     assert_eq!(selected.revision().model_artifact_digest(), model_digest);
     assert_eq!(selected.qualification(), Some(&replacement.prepared));
+    direct_pair_probe.after_actual_adoption(&host).await?;
     let recovered = selected.handoff().ok_or("retained adoption receipt")?;
     assert_eq!(recovered.admitted_at, receipt.admitted_at);
     assert_eq!(recovered.prepared_digest, receipt.prepared_digest);
