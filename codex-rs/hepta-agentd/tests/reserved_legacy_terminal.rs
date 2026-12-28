@@ -2,6 +2,7 @@
 #![cfg(unix)]
 
 use codex_hepta_bellman_operator::*;
+use codex_hepta_bellman_operator::authoritative as qualified;
 use codex_hepta_learning_ledger::*;
 use codex_hepta_types::Generation;
 
@@ -69,6 +70,21 @@ fn profile() -> TestResult<TerminalCellProfileV1> {
     })
 }
 
+fn qualified_profile() -> TestResult<qualified::TerminalCellProfileV1> {
+    let profile = profile()?;
+    Ok(qualified::TerminalCellProfileV1 {
+        artifact_id: profile.artifact_id,
+        producer_id: profile.producer_id,
+        generation: profile.generation,
+        sensor_id: profile.sensor_id,
+        objective_digest: profile.objective_digest,
+        run_snapshot_digest: profile.run_snapshot_digest,
+        unit_profile_digest: profile.unit_profile_digest,
+        action_ids: profile.action_ids,
+        minimum_samples_per_action: profile.minimum_samples_per_action,
+    })
+}
+
 fn plan() -> DatasetFreezePlanV2 {
     DatasetFreezePlanV2 {
         snapshot_id: id("terminal-source-dataset"),
@@ -94,6 +110,13 @@ fn legacy_terminal_cell_refuses_mixed_reserved_sources_without_partial_training(
     let frozen = freeze_terminal_cell_from_owner_v1(&legacy, &dataset, profile()?, 50)?;
     assert_eq!(frozen.sample_count(), 2);
     fit_terminal_cell_from_owner_v1(&legacy, frozen, 50)?;
+    let qualified = qualified::freeze_terminal_cell_from_owner_v1(
+        &legacy,
+        &dataset,
+        qualified_profile()?,
+        /*now*/ 50,
+    )?;
+    assert_eq!(qualified.sample_count(), 2);
 
     // These exact same V2 targets coexist with a real original reservation,
     // V3 Decision and independently signed tag12 outcome in the owner.
@@ -115,6 +138,17 @@ fn legacy_terminal_cell_refuses_mixed_reserved_sources_without_partial_training(
     assert!(matches!(
         freeze_terminal_cell_from_owner_v1(&reserved.writer, &receipt.dataset, profile()?, 50),
         Err(TerminalCellError::Unsupported(
+            "reserved source requires reservation-aware Cell profile"
+        ))
+    ));
+    assert!(matches!(
+        qualified::freeze_terminal_cell_from_owner_v1(
+            &reserved.writer,
+            &receipt.dataset,
+            qualified_profile()?,
+            /*now*/ 50,
+        ),
+        Err(qualified::TerminalCellError::Unsupported(
             "reserved source requires reservation-aware Cell profile"
         ))
     ));
@@ -171,6 +205,17 @@ fn legacy_terminal_cell_refuses_mixed_reserved_sources_without_partial_training(
         assert!(matches!(
             freeze_terminal_cell_from_owner_v1(&reserved.writer, &partial, profile()?, 50),
             Err(TerminalCellError::Unsupported(
+                "reserved source requires reservation-aware Cell profile"
+            ))
+        ));
+        assert!(matches!(
+            qualified::freeze_terminal_cell_from_owner_v1(
+                &reserved.writer,
+                &partial,
+                qualified_profile()?,
+                /*now*/ 50,
+            ),
+            Err(qualified::TerminalCellError::Unsupported(
                 "reserved source requires reservation-aware Cell profile"
             ))
         ));

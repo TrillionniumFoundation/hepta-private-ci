@@ -1855,7 +1855,8 @@
       "kind": "test_or_example",
       "imports": [
         "*"
-      ]
+      ],
+      "integration_regression": "existing durable owner fixture now exercises qualified V2 acceptance and complete/partial reserved-source rejection"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/support/decision_replay_training.rs",
@@ -1947,6 +1948,19 @@
   "validation_status": {
     "native_tests": "pending: no local Rust/just toolchain",
     "source_graph": "explicit qualified library module added; original root modules retained",
-    "production_consumers": "existing Agentd type paths preserved; new external test consumes default qualified API"
-  }
+    "production_consumers": "existing Agentd type paths preserved; new external test consumes default qualified API",
+    "owner_compatibility": "qualified terminal preserves current reservation rejection; elapsed clock converts to original owner milliseconds with upward rounding"
+  },
+  "added_public_methods": [
+    {
+      "owner": "authoritative::TabularTrainingRequestV1",
+      "method": "signing_payload",
+      "effect": "bounded canonical row bytes; no signature or capability"
+    },
+    {
+      "owner": "authoritative::WorldModelTrainingRequestV1",
+      "method": "signing_payload",
+      "effect": "bounded canonical row bytes; no signature or capability"
+    }
+  ]
 }

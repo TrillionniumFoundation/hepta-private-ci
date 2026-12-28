@@ -9,6 +9,7 @@ use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::error::Error;
 use std::fmt;
+use std::time::Duration;
 use std::time::Instant;
 
 use codex_hepta_learning_ledger::AuthenticatedOutcomeTerminality;
@@ -177,6 +178,13 @@ pub fn freeze_terminal_cell_from_owner_v1(
         }
         found.insert(record.event_digest);
         match &record.event {
+            LedgerEvent::AuthenticatedInputReservationV1(_)
+            | LedgerEvent::AuthenticatedDecisionV3(_)
+            | LedgerEvent::AuthenticatedReservedOutcomeV3(_) => {
+                return Err(TerminalCellError::Unsupported(
+                    "reserved source requires reservation-aware Cell profile",
+                ));
+            }
             LedgerEvent::AuthenticatedDecisionV2(value) => {
                 let mut actions = value.candidate_ids.clone();
                 actions.sort();
@@ -221,7 +229,15 @@ pub fn freeze_terminal_cell_from_owner_v1(
             }
             // The frozen owner provenance may include additional causal facts.
             // They stay bound by the exact dataset but do not invent targets.
-            _ => {}
+            // New event families require an explicit Cell-profile handling rule.
+            LedgerEvent::Decision(_)
+            | LedgerEvent::RetrievalAssignment(_)
+            | LedgerEvent::Outcome(_)
+            | LedgerEvent::Credit(_)
+            | LedgerEvent::PromptDelivery(_)
+            | LedgerEvent::Revocation(_)
+            | LedgerEvent::CreditBatchV2(_)
+            | LedgerEvent::UnlearningLineageV1(_) => {}
         }
     }
     if found != frozen || decisions.is_empty() || decisions.len() != outcomes.len() {
@@ -278,19 +294,22 @@ pub fn fit_terminal_cell_from_owner_v1(
 ) -> Result<TabularOperatorArtifactV1, TerminalCellError> {
     let started = Instant::now();
     fit_terminal_cell_at(owner, &frozen, now, || {
-        terminal_effective_now(now, &started)
+        terminal_effective_now(now, started.elapsed())
     })
     .map(|(artifact, _)| artifact)
 }
 
 pub(super) fn terminal_effective_now(
     observed_at: u64,
-    started: &Instant,
+    elapsed: Duration,
 ) -> Result<u64, TerminalCellError> {
-    let elapsed = u64::try_from(started.elapsed().as_micros())
+    // Ledger trust, signed evidence and native Agentd owner clocks use
+    // milliseconds. Round elapsed time upward so a fractional millisecond can
+    // never extend the original exclusive expiry or refresh the observation.
+    let elapsed_millis = u64::try_from(elapsed.as_nanos().div_ceil(1_000_000))
         .map_err(|_| TerminalCellError::TimeOverflow)?;
     observed_at
-        .checked_add(elapsed)
+        .checked_add(elapsed_millis)
         .ok_or(TerminalCellError::TimeOverflow)
 }
 

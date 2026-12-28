@@ -61,7 +61,7 @@ distribution, authenticated Decision and Outcome, and a dataset freeze. Fixture
 keys and host selection witnesses are isolated test data, not production
 authorization.
 
-The two new regressions cover:
+The three new public-API regressions cover:
 
 1. Original owner and signed rows through public request issuance, consuming fit,
    candidate publication view, independently supplied selection, loading and
@@ -69,6 +69,29 @@ The two new regressions cover:
    expiry, and its prediction retains deny-all authority.
 2. Changed numeric rows with the original observer signature are rejected; the
    original request with cancelled WorkControl is also rejected.
+3. Terminal V3 derives two action targets from the original authenticated owner,
+   obtains an independent signature over that exact projection, and consumes its
+   verified token through the public fitter while retaining deny-all authority.
+
+Comparison with the current Agentd terminal consumer identified two additional
+integration defects in the previously unrooted implementation. They are fixed
+without changing the existing root API:
+
+- The donor's catch-all event arm silently ignored reservation/V3 events. It now
+  uses the current root terminal profile's explicit event classification and
+  rejects every reservation, reserved Decision and reserved Outcome. The
+  existing `hepta-agentd/tests/reserved_legacy_terminal.rs` durable-owner test now
+  exercises both root and qualified profiles: V2 sources still freeze, complete
+  mixed sources fail, and each individually included reserved source fails.
+  Original root assertions and the no-owner-mutation assertion remain.
+- Terminal elapsed time had been added in microseconds to the ledger's
+  millisecond clock. `SharedTerminalClockV1::NativeMilliseconds` and the explicit
+  final-use-to-learning millisecond conversion establish the existing caller
+  unit. Terminal V1/V3 now add elapsed milliseconds rounded upward; a fractional
+  millisecond never grants extra lifetime. Neither original observation nor
+  absolute trust/signature expiry changes. A deterministic conversion regression
+  covers submillisecond, exact-millisecond and exclusive-window boundaries; the
+  existing overflow and during-fit expiry regressions are retained.
 
 The donor's previously unregistered regression files are now part of the module
 tree, and all preexisting root tests are preserved. The source map is not a claim
@@ -85,6 +108,7 @@ Required native commands from `codex-rs`:
 ```text
 just test -p codex-hepta-bellman-operator
 just test -p codex-hepta-bellman-operator --features qualification-unverified-input
+just test -p codex-hepta-agentd --test reserved_legacy_terminal
 just fix -p codex-hepta-bellman-operator
 just fmt
 ```

@@ -179,11 +179,31 @@ fn terminal_elapsed_clock_overflow_stops_the_consumer() {
         .checked_sub(std::time::Duration::from_micros(2))
         .unwrap();
     let error =
-        crate::authoritative::legacy::owner_terminal::terminal_effective_now(u64::MAX, &started)
+        crate::authoritative::legacy::owner_terminal::terminal_effective_now(u64::MAX, started.elapsed())
             .unwrap_err();
     assert!(error.disposition().stops_consumer());
     assert!(matches!(
         error,
         crate::authoritative::TerminalCellError::TimeOverflow
     ));
+}
+
+#[test]
+fn terminal_elapsed_clock_keeps_the_original_owner_millisecond_window() {
+    use crate::authoritative::legacy::owner_terminal::terminal_effective_now;
+    use std::time::Duration;
+
+    let advances = [
+        Duration::ZERO,
+        Duration::from_nanos(/*nanos*/ 1),
+        Duration::from_micros(/*micros*/ 1_000),
+        Duration::from_micros(/*micros*/ 1_001),
+        Duration::from_millis(/*millis*/ 39),
+        Duration::from_nanos(/*nanos*/ 39_000_001),
+    ];
+    let times: Vec<_> = advances
+        .into_iter()
+        .map(|elapsed| terminal_effective_now(/*observed_at*/ 50, elapsed).unwrap())
+        .collect();
+    assert_eq!(times, vec![50, 51, 51, 52, 89, 90]);
 }

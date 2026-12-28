@@ -225,6 +225,9 @@ impl Fixture {
         append_fixture_episode_at(
             &mut owner, vec![id("action"), id("abstain")], "action", "", expires_at, now_ms,
         );
+        append_fixture_episode_at(
+            &mut owner, vec![id("action"), id("abstain")], "abstain", "-abstain", expires_at, now_ms,
+        );
         Self { owner, now_ms, root }
     }
 

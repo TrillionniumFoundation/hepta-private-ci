@@ -168,3 +168,49 @@ fn default_public_api_rejects_substituted_rows_and_cancelled_original_work() {
         Err(qualified::FinalUseErrorV1::Work(qualified::OperatorWorkErrorV1::Cancelled)),
     ));
 }
+
+#[test]
+fn default_public_terminal_v3_uses_original_owner_projection_and_independent_signature() {
+    let fixture = Fixture::new();
+    let (receipt, freeze) = fixture.dataset();
+    let profile = qualified::TerminalCellProfileV1 {
+        artifact_id: id("terminal-operator"),
+        producer_id: id("generator"),
+        generation: Generation::new(/*value*/ 1).unwrap(),
+        sensor_id: id("fixed-state"),
+        objective_digest: hash("objective"),
+        run_snapshot_digest: hash("run"),
+        unit_profile_digest: hash("unit"),
+        action_ids: vec![id("abstain"), id("action")],
+        minimum_samples_per_action: 1,
+    };
+    let prepared = qualified::prepare_terminal_cell_from_owner_v3(
+        &fixture.owner,
+        &receipt,
+        profile,
+        &freeze,
+        wall_micros() / 1_000,
+    )
+    .expect("real complete original owner projection");
+    assert_eq!(prepared.sample_count(), 2);
+    assert_eq!(prepared.dataset(), &receipt);
+    let rows = fixture.observe(prepared.signing_payload());
+    let verified = prepared
+        .verify(&rows, wall_micros() / 1_000)
+        .expect("independent observer attests the exact owner-derived rows");
+    let artifact = qualified::fit_terminal_cell_verified_v3(verified, wall_micros() / 1_000)
+        .expect("original millisecond trust window survives actual fitting");
+    let actual: Vec<_> = artifact
+        .cells
+        .iter()
+        .map(|cell| (cell.action_id.clone(), cell.mean_target, cell.sample_count))
+        .collect();
+    assert_eq!(
+        actual,
+        vec![
+            (id("abstain"), FixedQ32::from_raw(/*raw*/ 20), 1),
+            (id("action"), FixedQ32::from_raw(/*raw*/ 20), 1),
+        ],
+    );
+    assert!(!artifact.authority.grants_any());
+}
