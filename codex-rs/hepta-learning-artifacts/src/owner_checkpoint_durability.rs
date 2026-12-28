@@ -55,7 +55,33 @@ impl LearningArtifactOwnerHost {
         if checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged {
             return Err(ArtifactOwnerHostError::CheckpointMismatch);
         }
-        self.persist_publication_checkpoint(checkpoint)
+        // A retained receipt is not a writer continuation. Recover the actual
+        // complete chain (including provenance when required), then reopen the
+        // ACK without create or write access. Missing records must stay missing.
+        let recovered = self
+            .recover_publication(&checkpoint.operation_id)?
+            .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
+        if &recovered.checkpoint != checkpoint {
+            return Err(ArtifactOwnerHostError::CheckpointMismatch);
+        }
+        let path = self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase);
+        if path.canonicalize()? != path {
+            return Err(ArtifactOwnerHostError::PathBoundary);
+        }
+        let (file, bytes) = open_small_record(&path, MAX_SMALL_RECORD_BYTES)?;
+        if bytes != encode_checkpoint(checkpoint) {
+            return Err(ArtifactOwnerHostError::CheckpointMismatch);
+        }
+        #[cfg(test)]
+        if self
+            .acknowledgement_sync_fault
+            .swap(/*val*/ false, std::sync::atomic::Ordering::Relaxed)
+        {
+            return Err(ArtifactOwnerHostError::Indeterminate);
+        }
+        sync_recovered_owner_file(&file)?;
+        sync_owner_directory(path.parent().ok_or(ArtifactOwnerHostError::PathBoundary)?)?;
+        verify_owner_file(&file, &path)
     }
 
     pub(crate) fn reconcile_readable_acknowledgements(&self) -> Result<(), ArtifactOwnerHostError> {
@@ -170,3 +196,7 @@ fn write_create_only_or_exact_with_sync(
     let parent = path.parent().ok_or(ArtifactOwnerHostError::PathBoundary)?;
     sync_owner_directory(parent)
 }
+
+#[cfg(test)]
+#[path = "owner_acknowledgement_readback_tests.rs"]
+mod tests;
