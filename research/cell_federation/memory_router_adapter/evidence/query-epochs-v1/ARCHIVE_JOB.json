@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.memory-router.query-epochs.archive-job.v1",
+  "request": {
+    "host": "mac",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3 /Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/audit-query-epochs-evidence-v1.py",
+    "cwd": "/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn",
+    "idempotency_key": "f83-query-epochs-originals-archive-v1",
+    "timeout_seconds": 180
+  },
+  "launch_raw": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3 /Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/audit-query-epochs-evidence-v1.py\"\n    ],\n    \"created_unix_ms\": 1798465763171,\n    \"cwd\": \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a2bce9b763-49c7-9142\",\n    \"idempotency_key\": \"f83-query-epochs-originals-archive-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2bce9b763-49c7-9142\",\n    \"request_digest\": \"3fd2a44d53d74ab54b94e4b9d29248468a87395b6afcbb388ea7e54b41bf903a\",\n    \"request_fingerprint\": 4598918821524753077,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bce9b763-49c7-9142\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 96055,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2bce9b763-49c7-9142\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status_raw": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798465765782,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bce9b763-49c7-9142\",\n  \"launch_nonce\": \"7ef90c2b23db9d4dbdbba52ee669068d\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1027,\n      \"stored\": 1027\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "output_raw": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bce9b763-49c7-9142\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261637475616c5f686f73745f7061697273223a203232332c202261637475616c5f6d6f64656c5f70726564696374696f6e73223a2031312c202261637475616c5f72756e5f6279746573223a2031343139343730382c202261637475616c5f72756e5f66696c6573223a20313332332c202261726368697665223a207b226279746573223a20373138313735372c202270617468223a20222f55736572732f7169616e71692f68657074612d6638332d636f6e74696e756174696f6e2d32303236313232372f6863736e2d72756e732f6d656d6f72792d726f757465722d71756572792d65706f6368732d65766964656e63652d76312f45564944454e43452e7a6970222c2022736861323536223a202234336263376361323164613065653637643237616234656438633566316565643062646466623765303836613534303963663035636435636531343832386536227d2c20226175646974223a207b226279746573223a2034363330312c202270617468223a20222f55736572732f7169616e71692f68657074612d6638332d636f6e74696e756174696f6e2d32303236313232372f6863736e2d72756e732f6d656d6f72792d726f757465722d71756572792d65706f6368732d65766964656e63652d76312f41554449542e6a736f6e222c2022736861323536223a202264646265303030303332383735653938346234306236376437373239333337613534306466323537356130666631623265336335383961393533363563623631227d2c20226d616e6966657374223a207b226279746573223a203434313838302c202270617468223a20222f55736572732f7169616e71692f68657074612d6638332d636f6e74696e756174696f6e2d32303236313232372f6863736e2d72756e732f6d656d6f72792d726f757465722d71756572792d65706f6368732d65766964656e63652d76312f415243484956455f4d414e49464553542e6a736f6e222c2022736861323536223a202261383561636561613135323639376536366330636330636237653066623237653234333031393230636163393433613161626132383032353464313532633035227d2c20226e65775f6d6f64656c5f6f725f63656c6c5f63616c6c73223a20302c20227061796c6f61645f66696c6573223a20313434302c2022736f757263655f636f6d6d6974223a202231353738333030313937613730366664623537366662333236356238303563383961663730653930222c202273746174655f7075626c69636174696f6e73223a203136372c2022737461747573223a20226f726967696e616c735f726561645f616e645f6172636869766564222c202277616c6c5f6e73223a203937373239383333342c20227a69705f6d656d62657273223a20313434317d0a\",\n    \"eof\": true,\n    \"next_offset\": 1027,\n    \"offset\": 0,\n    \"size\": 1027,\n    \"text\": \"{\\\"actual_host_pairs\\\": 223, \\\"actual_model_predictions\\\": 11, \\\"actual_run_bytes\\\": 14194708, \\\"actual_run_files\\\": 1323, \\\"archive\\\": {\\\"bytes\\\": 7181757, \\\"path\\\": \\\"/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-router-query-epochs-evidence-v1/EVIDENCE.zip\\\", \\\"sha256\\\": \\\"43bc7ca21da0ee67d27ab4ed8c5f1eed0bddfb7e086a5409cf05cd5ce14828e6\\\"}, \\\"audit\\\": {\\\"bytes\\\": 46301, \\\"path\\\": \\\"/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-router-query-epochs-evidence-v1/AUDIT.json\\\", \\\"sha256\\\": \\\"ddbe000032875e984b40b67d7729337a540df2575a0ff1b2e3c589a95365cb61\\\"}, \\\"manifest\\\": {\\\"bytes\\\": 441880, \\\"path\\\": \\\"/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-router-query-epochs-evidence-v1/ARCHIVE_MANIFEST.json\\\", \\\"sha256\\\": \\\"a85aceaa152697e66c0cc0cb7e0fb27e24301920cac943a1aba280254d152c05\\\"}, \\\"new_model_or_cell_calls\\\": 0, \\\"payload_files\\\": 1440, \\\"source_commit\\\": \\\"1578300197a706fdb576fb3265b805c89af70e90\\\", \\\"state_publications\\\": 167, \\\"status\\\": \\\"originals_read_and_archived\\\", \\\"wall_ns\\\": 977298334, \\\"zip_members\\\": 1441}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "archive_receipt": {
+    "actual_host_pairs": 223,
+    "actual_model_predictions": 11,
+    "actual_run_bytes": 14194708,
+    "actual_run_files": 1323,
+    "archive": {
+      "bytes": 7181757,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-router-query-epochs-evidence-v1/EVIDENCE.zip",
+      "sha256": "43bc7ca21da0ee67d27ab4ed8c5f1eed0bddfb7e086a5409cf05cd5ce14828e6"
+    },
+    "audit": {
+      "bytes": 46301,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-router-query-epochs-evidence-v1/AUDIT.json",
+      "sha256": "ddbe000032875e984b40b67d7729337a540df2575a0ff1b2e3c589a95365cb61"
+    },
+    "manifest": {
+      "bytes": 441880,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-router-query-epochs-evidence-v1/ARCHIVE_MANIFEST.json",
+      "sha256": "a85aceaa152697e66c0cc0cb7e0fb27e24301920cac943a1aba280254d152c05"
+    },
+    "new_model_or_cell_calls": 0,
+    "payload_files": 1440,
+    "source_commit": "1578300197a706fdb576fb3265b805c89af70e90",
+    "state_publications": 167,
+    "status": "originals_read_and_archived",
+    "wall_ns": 977298334,
+    "zip_members": 1441
+  },
+  "readback_reuses_frozen_original_file_readers": true,
+  "new_model_or_cell_calls": 0
+}
