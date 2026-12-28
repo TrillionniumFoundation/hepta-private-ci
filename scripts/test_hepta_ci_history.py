@@ -13,6 +13,7 @@ from scripts.hepta_ci_history import merge_blob_inputs
 from scripts.hepta_ci_history import merge_input_commits
 from scripts.hepta_ci_history import prepare
 from scripts.hepta_ci_history import prepare_qualification
+from scripts.hepta_ci_history import prepare_scope
 
 
 class ExactHistoryTests(unittest.TestCase):
@@ -362,6 +363,70 @@ class ExactHistoryTests(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             self.git(self.checkout, "cat-file", "-t", retired)
         self.archives_unselected()
+
+    @patch.dict(os.environ, {"GH_TOKEN": "", "GIT_NO_LAZY_FETCH": "1"})
+    def test_full_repository_scope_leaves_unused_base_blobs_unfetched(self):
+        self.git(self.source, "config", "uploadpack.allowFilter", "true")
+        self.git(self.source, "config", "uploadpack.allowReachableSHA1InWant", "true")
+        prepare_scope(self.checkout, [self.head, self.base])
+        self.assertEqual(self.git(self.checkout, "rev-parse", "HEAD"), self.head)
+        self.assertEqual(
+            self.git(
+                self.checkout,
+                "diff",
+                "--no-renames",
+                "--name-only",
+                self.base,
+                self.head,
+            ),
+            self.git(
+                self.source, "diff", "--no-renames", "--name-only", self.base, self.head
+            ),
+        )
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.git(self.checkout, "show", f"{self.base}:base")
+        self.missing(self.common)
+        self.archives_unselected()
+
+    @patch.dict(os.environ, {"GH_TOKEN": "", "GIT_NO_LAZY_FETCH": "1"})
+    def test_native_only_scope_leaves_unused_base_blobs_unfetched(self):
+        self.git(self.source, "config", "uploadpack.allowFilter", "true")
+        self.git(self.source, "config", "uploadpack.allowReachableSHA1InWant", "true")
+        self.git(self.source, "switch", "-q", "-c", "scope-base", self.head)
+        path = "codex-rs/hepta-neuron/src/lib.rs"
+        target = self.source / path
+        target.parent.mkdir(parents=True)
+        target.write_text("pub fn old_source() {}\n")
+        self.commit("native base source")
+        base = self.git(self.source, "rev-parse", "HEAD")
+        prepare_scope(self.checkout, [self.head, base])
+        self.assertEqual(self.git(self.checkout, "rev-parse", "HEAD"), self.head)
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.git(self.checkout, "show", f"{base}:{path}")
+        self.archives_unselected()
+
+    @patch.dict(os.environ, {"GH_TOKEN": "", "GIT_NO_LAZY_FETCH": "1"})
+    def test_static_scope_materializes_original_snapshot_for_input_graph(self):
+        self.git(self.source, "config", "uploadpack.allowFilter", "true")
+        self.git(self.source, "config", "uploadpack.allowReachableSHA1InWant", "true")
+        self.git(self.source, "switch", "-q", "-c", "scope-base", self.head)
+        (self.source / "README.md").write_text("potential embedded input\n")
+        self.commit("static base input")
+        base = self.git(self.source, "rev-parse", "HEAD")
+        prepare_scope(self.checkout, [self.head, base])
+        self.git(self.checkout, "remote", "remove", "origin")
+        self.assertEqual(self.git(self.checkout, "rev-parse", "HEAD"), self.head)
+        self.assertEqual(
+            self.git(self.checkout, "show", f"{base}:README.md"),
+            "potential embedded input",
+        )
+        self.missing(self.common)
+
+    @patch.dict(os.environ, {"GH_TOKEN": ""})
+    def test_scope_unavailable_base_fails_without_replacing_checkout(self):
+        with self.assertRaises(subprocess.CalledProcessError):
+            prepare_scope(self.checkout, [self.head, "a" * 40])
+        self.assertEqual(self.git(self.checkout, "rev-parse", "HEAD"), self.head)
 
     @patch.dict(os.environ, {"GH_TOKEN": ""})
     def test_unavailable_exact_commit_fails_without_replacing_checkout(self):

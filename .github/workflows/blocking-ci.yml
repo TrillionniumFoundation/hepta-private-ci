@@ -37,12 +37,13 @@ jobs:
           fetch-tags: false
           persist-credentials: false
 
-      - name: Fetch exact base snapshot for dependency selection
+      - name: Fetch exact comparison inputs for dependency selection
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/hepta_ci_history.py --with-blobs --commit "$BASE_SHA"
+        run: python3 scripts/hepta_ci_history.py --scope-inputs --commit "$HEAD_SHA" --commit "$BASE_SHA"
 
       - name: Select dependency impact
         id: scope

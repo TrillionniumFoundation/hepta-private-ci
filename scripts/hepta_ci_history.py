@@ -112,6 +112,48 @@ def prepare(repository, commits, *, full_history=False, with_blobs=False):
             raise ValueError("comparison input is not a commit object")
 
 
+def prepare_scope(repository, commits):
+    """Fetch bodies only when the unchanged scope selector needs an input graph."""
+    if len(commits) != 2:
+        raise ValueError("scope inputs require the exact head followed by the base")
+    head, base = commits
+    prepare(repository, commits)
+    if git(repository, "rev-parse", "HEAD") != head:
+        raise ValueError("scope inputs must start at the exact source checkout")
+    records = subprocess.check_output(
+        [
+            "git",
+            "--no-replace-objects",
+            "diff",
+            "--no-ext-diff",
+            "--no-textconv",
+            "--name-only",
+            "--no-renames",
+            "-z",
+            base,
+            head,
+            "--",
+        ],
+        cwd=repository,
+        stderr=subprocess.PIPE,
+    )
+    paths = [path.decode("utf-8", "strict") for path in records.split(b"\0") if path]
+    select = runpy.run_path(str(Path(__file__).with_name("hepta_ci_scope.py")))[
+        "select"
+    ]
+    # Match include_input_scope's two existing exits. Full-repository and
+    # native-only plans never read the old Cargo/embedded-input graph.
+    needs_graph = not select(paths)["full_repo"] and any(
+        not select([path])["native"] for path in paths
+    )
+    print(
+        f"scope inputs: {len(paths)} changed paths; input graph required: {needs_graph}",
+        flush=True,
+    )
+    if needs_graph:
+        prepare(repository, commits, with_blobs=True)
+
+
 def merge_input_commits(repository, commits):
     """Include recursive merge bases without fetching unrelated branch tips."""
     inputs = set(commits)
@@ -287,7 +329,17 @@ def main():
         action="store_true",
         help="complete ancestry plus only exact merge and implementation-map file inputs",
     )
+    parser.add_argument(
+        "--scope-inputs",
+        action="store_true",
+        help="exact head/base trees plus file content only for scope input graphs",
+    )
     args = parser.parse_args()
+    if args.scope_inputs:
+        if args.full_history or args.with_blobs or args.qualification_inputs:
+            parser.error("--scope-inputs cannot be combined with other fetch modes")
+        prepare_scope(Path.cwd(), args.commit)
+        return
     if args.qualification_inputs:
         if not args.full_history or args.with_blobs:
             parser.error(
