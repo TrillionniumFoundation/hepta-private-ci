@@ -273,18 +273,7 @@ impl AgentdAutomationEffectHost {
         path: &Path,
         entry: EffectHostEntry,
     ) -> Result<Self, AgentdError> {
-        let config = read_host_file(path)?;
-        if entry == EffectHostEntry::OrdinaryPq
-            && matches!(
-                &config,
-                AutomationEffectHostFile::Http(_) | AutomationEffectHostFile::Pon(_)
-            )
-        {
-            return Err(AgentdError::Invalid(
-                "ordinary automation effects require explicit PQ host schema 4".into(),
-            ));
-        }
-        let config = match config {
+        let config = match read_host_file_for_entry(path, entry)? {
             #[cfg(target_os = "linux")]
             AutomationEffectHostFile::OrdinaryPq(bytes) => return pq::open(identity, &bytes),
             AutomationEffectHostFile::Http(config) => config,
@@ -1365,7 +1354,15 @@ fn serialized_observation_digest(domain: &[u8], value: &impl serde::Serialize) -
     Sha256Digest::for_bytes(&bytes)
 }
 
+#[cfg(all(test, unix))]
 fn read_host_file(path: &Path) -> Result<AutomationEffectHostFile, AgentdError> {
+    read_host_file_for_entry(path, EffectHostEntry::ClassicalQualification)
+}
+
+fn read_host_file_for_entry(
+    path: &Path,
+    entry: EffectHostEntry,
+) -> Result<AutomationEffectHostFile, AgentdError> {
     let bytes = read_protected_file(
         path,
         MAX_HCSN_HOST_FILE_BYTES,
@@ -1415,6 +1412,11 @@ fn read_host_file(path: &Path) -> Result<AutomationEffectHostFile, AgentdError> 
                 "unsupported HCSN host schema".to_string(),
             )),
         };
+    }
+    if entry == EffectHostEntry::OrdinaryPq {
+        return Err(AgentdError::Invalid(
+            "ordinary automation effects require explicit PQ host schema 4".into(),
+        ));
     }
     // Signed PQ/HCSN files never enlarge the legacy HTTP or PoN bound.
     if bytes.len() as u64 > MAX_AUTOMATION_EFFECT_HOST_FILE_BYTES {
