@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.ndu.combined-counted-ledger.delivery.v1",
+  "prefix": {
+    "path": "PREFIX.json",
+    "bytes": 2153435,
+    "sha256": "db1ea4487b8f0ffde146eb910f52e35a9f09bea0029a507ff4bd70d9e584e237"
+  },
+  "completion": {
+    "parts": [
+      {
+        "path": "COMPLETION.part00.utf8",
+        "bytes": 687658,
+        "sha256": "c30c0000571d27d2dca3f4ba79ed02bd7e1cca41e0d5b00f016585e0aa651072"
+      },
+      {
+        "path": "COMPLETION.part01.utf8",
+        "bytes": 1667766,
+        "sha256": "1c0de71d5d728ed3bec1d6be52e52bea3cb3ad678f88fb9bee7a48d2423da5ef"
+      }
+    ],
+    "blob": "14685aa5724b6e932d19d030a10cf9faf037b4b9",
+    "bytes": 2355424,
+    "sha256": "966ae4f94ee1bccb434d2f8d4856293492aaddd6029e1da34e03eec09ba04dc0"
+  },
+  "capture": {
+    "bytes": 2761368,
+    "sha256": "074882ef6fc8ae374c72a70de5efaad7896c11d87e7ddd6064e779584260c9c4"
+  },
+  "final_code_head": "f607f1d8464fac190aa1aae909edffc96a949dfd",
+  "source_files": 48,
+  "source_bytes": 921891,
+  "tests": {
+    "passed": 348,
+    "skipped": 0,
+    "retries": 0,
+    "bellman": 67,
+    "ndu_lib": 233,
+    "mp1_binary": 48
+  },
+  "normal_order": [
+    "just test",
+    "just fix",
+    "just fmt"
+  ],
+  "test_after_fix_or_fmt": false,
+  "original_failed_operations_retained": [
+    "fmt_v1",
+    "ruff_repair_v1"
+  ],
+  "lost_original_starts_retained_as_null": [
+    "prepare",
+    "test",
+    "fix"
+  ]
+}
