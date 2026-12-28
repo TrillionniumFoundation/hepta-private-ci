@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.memory-head-edit-bound.validation.v1",
+  "source_base": "cc03476c0dac216aea1901b2ecef5a96a556a715",
+  "artifact_format": "HMCELL3 integer hard-tanh Q12 V1",
+  "candidate_scope": "identical dimensions and byte-identical first-layer integer tensors",
+  "feature_condition": "the same already encoded valid Q12 vector is supplied to both artifacts",
+  "raw_logit_bound": "4096 * sum_j abs(candidate_head[j,k] - source_head[j,k]), including bias",
+  "model_port_drive_bound": "min(raw_logit_bound, 16 * 2^24); zero padded coordinates",
+  "prediction_head": "both model ports return zero prediction vectors",
+  "maximum_raw_bound": 275142144000,
+  "integer_accumulator_type": "i64",
+  "controls": [
+    "unchanged artifact zero bound; each dimension mismatch and first-layer change refuse",
+    "bias and mixed-sign head edits attain coordinate bounds and preserve explicit zero padding",
+    "all 49 pairs in the prespecified 7 by 7 Q12 feature grid obey the bound",
+    "maximum dimensions with extreme i16 head difference attain the raw bound and actual two model ports attain the clamp-diameter bound",
+    "one bias word at a zero margin flips a bit; strictly larger old logit margins preserve bits"
+  ],
+  "grid_q12": [
+    -4096,
+    -2049,
+    -1,
+    0,
+    1,
+    2049,
+    4096
+  ],
+  "rust_gate": "original just test scoped nextest on a complete copied 3-crate leaf, with source and lock-entry bindings; then scoped just fix and just fmt",
+  "leaf_crates": [
+    "hepta-neuron",
+    "hepta-types",
+    "hepta-infer-core"
+  ],
+  "dependency_change_planned": false,
+  "new_model_training": false,
+  "experiment_speedup_claim_planned": false,
+  "production_authority": false,
+  "original_existing_model_experiments_rerun": false,
+  "retain": "source-before and source-after digests, complete command outputs, all failed attempts, original dependency identities, final reviewed diff",
+  "theory_review": "independent review before freezing final theory; full two-input map drift and the existing unweighted infinity norm are required for HCSN composition"
+}
