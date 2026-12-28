@@ -1467,6 +1467,14 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
 #[path = "migration_convergence_tests.rs"]
 mod migration_convergence_tests;
 
+#[cfg(test)]
+#[path = "migration_wire_lineage_tests.rs"]
+mod migration_wire_lineage_tests;
+
+#[cfg(test)]
+#[path = "migration_effect_profile_tests.rs"]
+mod migration_effect_profile_tests;
+
 #[path = "store_open.rs"]
 mod open;
 
