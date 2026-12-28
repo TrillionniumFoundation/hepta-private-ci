@@ -18,7 +18,9 @@ import qualification_custody as custody
 
 class CoreSupportTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix="core-support-", dir="/tmp")
+        temporary = tempfile.TemporaryDirectory(
+            prefix="core-support-", dir=os.environ.get("HIA_VALIDATION_TMP_ROOT", "/tmp")
+        )
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.repo = self.root / "repo"
