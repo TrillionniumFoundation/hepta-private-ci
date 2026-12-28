@@ -73,7 +73,7 @@ async fn required_token_budget_off_removes_resolved_history_notes_after_request_
 
     manager
         .require_feature_states([(Feature::TokenBudget, false)])
-        .expect("host constraint lock");
+        .map_err(|()| std::io::Error::other("host constraint lock"))?;
     let disabled = manager
         .load_for_cwd(
             Some(request),
