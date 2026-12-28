@@ -2,6 +2,9 @@
 //! This borrows the one real driver. The caller holds the sole native control
 //! and supplies its pre-admitted Agentd endpoint and protected Observer client.
 //! Nothing here creates a model dispatch grant, trust root, or learning signer.
+use codex_hepta_agentd::NativeTerminalDecisionV1;
+use codex_hepta_agentd::OrdinaryDecisionJournalV1;
+use std::fs::File;
 use std::time::Duration;
 
 use codex_hepta_agentd::OrdinaryDecisionFileV1;
@@ -81,6 +84,24 @@ impl<'a> OrdinaryLearningHostV1<'a> {
             request.context_query.as_deref().map(text),
         ))?;
         Ok(Digest32::of_bytes(&raw))
+    }
+
+    /// Sync the exact generator intent before the owner admits a Decision.
+    /// The caller retains the returned pin and operation in its private
+    /// request record before committing. Call on a blocking thread. No
+    /// ledger mutation, physical dispatch or new signature occurs here.
+    pub fn reserve_decision(
+        &self,
+        request: &NativeIntelligenceLearningRunV1,
+        journal: &OrdinaryDecisionJournalV1,
+        file: File,
+        directory: &File,
+        original: &NativeTerminalDecisionV1,
+    ) -> Result<Digest32> {
+        if original.decision.episode_id.as_str() != request.intelligence.run_id {
+            return Err("ordinary reservation does not identify this run".into());
+        }
+        Ok(journal.reserve(file, directory, self.operation(request)?, original)?)
     }
 
     async fn recover(

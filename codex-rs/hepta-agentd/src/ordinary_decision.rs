@@ -193,3 +193,30 @@ pub(crate) fn retain(mut pending: Option<Pending<'_>>, result: Append) -> Append
     }
     result
 }
+
+/// Keep the original terminal error (including the actual witness failure).
+/// If a local suffix fails after acknowledgment, preserve that receipt exactly.
+pub(crate) fn retain_terminal(
+    mut pending: Option<Pending<'_>>,
+    result: std::result::Result<AppendReceipt, SharedTerminalRuntimeErrorV1>,
+) -> std::result::Result<AppendReceipt, SharedTerminalRuntimeErrorV1> {
+    if let Some(p) = pending.as_mut() {
+        match &result {
+            Ok(receipt) => {
+                if p.slot.save(receipt, true).is_err() {
+                    return Err(PolicyError::DecisionJournalAfterCommit {
+                        receipt: receipt.clone(),
+                    }
+                    .into());
+                }
+            }
+            Err(SharedTerminalRuntimeErrorV1::Ledger(
+                ProductionLedgerError::IndeterminateAfterLedgerCommit { receipt, .. },
+            )) => {
+                let _ = p.slot.save(receipt, false);
+            }
+            _ => {}
+        }
+    }
+    result
+}

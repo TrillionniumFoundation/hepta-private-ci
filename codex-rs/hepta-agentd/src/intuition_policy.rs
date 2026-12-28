@@ -95,7 +95,8 @@ impl IntuitionPolicyLearningSink {
     }
 
     /// Construct an owner that requires a durable exact reservation before
-    /// every selected intuition policy commit. No fallback to unjournaled writes.
+    /// every selected intuition policy commit and shared-runtime Decision.
+    /// Neither entry may fall back to an unjournaled write.
     pub fn with_decision_journal(
         writer: LedgerWriter,
         journal: Arc<crate::OrdinaryDecisionJournalV1>,
@@ -111,6 +112,10 @@ impl IntuitionPolicyLearningSink {
 
     pub fn trust_digest(&self) -> Result<Digest32, AgentdIntuitionPolicyError> {
         self.with_writer(|writer| writer.verifier().trust_digest())
+    }
+
+    pub(crate) fn decision_journal(&self) -> Option<&crate::OrdinaryDecisionJournalV1> {
+        self.decisions.as_deref()
     }
 
     /// Borrow the sole writer only for a synchronous operation. The returned

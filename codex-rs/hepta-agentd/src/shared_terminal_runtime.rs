@@ -296,8 +296,17 @@ impl SharedTerminalRuntimeOwnerV1 {
                 decision,
                 evidence,
             } => {
-                let receipt = learning.with_writer(
-                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                // Use exactly the same reserved generator evidence as policy
+                // admission. The reservation I/O runs outside the writer lock.
+                Self::require_admission(state, cancellation)?;
+                let pending = crate::ordinary_decision::start(
+                    learning.decision_journal(),
+                    predecessor,
+                    Some(&decision),
+                    Some(&evidence),
+                )?;
+                let result =
+                    learning.with_writer(|writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
                         Self::require_admission(state, cancellation)?;
                         Ok(writer.append_decision(
                             predecessor,
@@ -305,8 +314,8 @@ impl SharedTerminalRuntimeOwnerV1 {
                             &evidence,
                             clock.now()?,
                         )?)
-                    },
-                )??;
+                    })?;
+                let receipt = crate::ordinary_decision::retain_terminal(pending, result)?;
                 Reply::Append(Box::new(receipt))
             }
             Request::Outcome {

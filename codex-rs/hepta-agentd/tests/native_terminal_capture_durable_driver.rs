@@ -4,12 +4,17 @@
 //! Close/reopen covers the caller journal. This is not an entire daemon restart
 //! or a claim about live users, independent usefulness, or tool trajectory capture.
 
+use codex_hepta_agentd::AgentdIntuitionPolicyError as PolicyError;
 use codex_hepta_agentd::OrdinaryDecisionFileV1;
 use codex_hepta_agentd::OrdinaryDecisionJournalV1;
+use codex_hepta_agentd::SharedTerminalRuntimeErrorV1 as RuntimeError;
+use codex_hepta_agentd::SharedTerminalRuntimeReplyV1 as Reply;
+use codex_hepta_agentd::SharedTerminalRuntimeRequestV1 as Request;
 use codex_hepta_memory::workspace_binding_digest;
 use codex_hepta_types::Digest32;
 use std::fs::File;
 use std::fs::OpenOptions;
+use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
@@ -44,10 +49,70 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
     tokio::task::LocalSet::new().run_until(run_fixture()).await
 }
 
+fn submit(host: &host::DriverHost, predecessor: Digest32) -> Request {
+    Request::Decision {
+        predecessor,
+        decision: Box::new(host.original.decision.clone()),
+        evidence: Box::new(host.original.evidence.clone()),
+    }
+}
+
+async fn reserve_then_commit(
+    host: &host::DriverHost,
+    learning: &OrdinaryLearningHostV1<'_>,
+    book: &OrdinaryDecisionJournalV1,
+    path: &Path,
+) -> TestResult<Digest32> {
+    let initial = host.records().await?;
+    let head = host.original.predecessor;
+    assert!(matches!(
+        host.handle.call(submit(host, head)).await,
+        Err(RuntimeError::LearningOwner(PolicyError::DecisionJournal))
+    ));
+    assert_eq!(host.records().await?, initial);
+    let slot = OpenOptions::new()
+        .create_new(true)
+        .read(true)
+        .write(true)
+        .open(path)?;
+    let pin = learning.reserve_decision(
+        &host.request(),
+        book,
+        slot,
+        &owners::open_directory(host.root.path())?,
+        &host.original,
+    )?;
+    let reserved = std::fs::metadata(path)?.len();
+    assert!(reserved > 0);
+    let wrong = owners::digest("unrelated-predecessor");
+    assert_ne!(wrong, head);
+    assert!(matches!(
+        host.handle.call(submit(host, wrong)).await,
+        Err(RuntimeError::LearningOwner(PolicyError::DecisionJournal))
+    ));
+    assert_eq!(host.records().await?, initial);
+    assert_eq!(std::fs::metadata(path)?.len(), reserved);
+    let Reply::Append(ack) = host.handle.call(submit(host, head)).await? else {
+        return Err("expected Decision append".into());
+    };
+    assert_eq!(std::fs::metadata(path)?.len(), reserved + 105);
+    assert!(matches!(
+        host.handle.call(submit(host, head)).await,
+        Err(RuntimeError::LearningOwner(PolicyError::DecisionJournal))
+    ));
+    let records = host.records().await?;
+    assert_eq!(records.len(), initial.len() + 1);
+    assert_eq!(records[initial.len()].event_digest, ack.event_digest);
+    Ok(pin)
+}
+
 async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let first = response::mount_response(&server, "durable-first").await;
-    let mut host = host::DriverHost::start(&server.uri()).await?;
+    let ledger = owners::digest("native-ledger-binding");
+    let book = Arc::new(OrdinaryDecisionJournalV1::new(ledger, 1)?);
+    let mut host =
+        host::DriverHost::start_configured(&server.uri(), Some(Arc::clone(&book))).await?;
     let journal = host.root.path().join("durable-native.journal");
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     let observer =
@@ -60,9 +125,8 @@ async fn run_fixture() -> TestResult<()> {
     .await?;
     let client = endpoint.client(host.signing.principals[1].principal_id.clone())?;
 
-    // This fixture has already appended the original through the runtime.
-    // Replay its exact signed input into a private file without an ACK suffix.
-    // The product integration suite separately covers pre-commit reservation.
+    // The runtime has not appended the signed intent yet. Bind it before
+    // admitting the first Decision and opening the native driver.
     let workspace: Digest32 = workspace_binding_digest(&host.identity.workspace)
         .as_str()
         .parse()?;
@@ -76,21 +140,9 @@ async fn run_fixture() -> TestResult<()> {
     )?;
     let first_id = host.request().admission.request_id;
     let operation = learning.operation(&host.request())?;
-    let ledger = owners::digest("native-ledger-binding");
     let decision_file = host.root.path().join("ordinary-decision");
-    let slot = OpenOptions::new()
-        .create_new(true)
-        .read(true)
-        .write(true)
-        .open(&decision_file)?;
-    let journal_owner = OrdinaryDecisionJournalV1::new(ledger, 1)?;
-    let pin = journal_owner.reserve(
-        slot,
-        &owners::open_directory(host.root.path())?,
-        operation,
-        &host.original,
-    )?;
-    drop(journal_owner);
+    let pin = reserve_then_commit(&host, &learning, &book, &decision_file).await?;
+    assert!(first.requests().is_empty());
     let original =
         OrdinaryDecisionFileV1::reopen(File::open(&decision_file)?, ledger, operation, pin)?;
     let mut wrong = host.request();
@@ -246,10 +298,28 @@ async fn run_fixture() -> TestResult<()> {
     )
     .await?;
     let client = endpoint.client(host.signing.principals[1].principal_id.clone())?;
+    let owner = OrdinaryLearningHostV1::new(
+        &host.driver,
+        workspace,
+        host.handle.clone(),
+        host.policy.clone(),
+        client.clone(),
+        Duration::from_secs(5),
+    )?;
+    let path = host.root.path().join("second-decision");
+    let next = reserve_then_commit(&host, &owner, &book, &path).await?;
+    let prepared = OrdinaryDecisionFileV1::reopen(
+        File::open(path)?,
+        ledger,
+        owner.operation(&host.request())?,
+        next,
+    )?;
+    let acknowledged = prepared.for_capture(&host.handle).await?;
+    assert_eq!(acknowledged, host.original);
     let learning = NativeDurableTerminalLearningV1::new(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
+        acknowledged,
         client.clone(),
         Duration::from_millis(500),
     )?;

@@ -30,7 +30,14 @@ use crate::owners::Signing;
 use crate::owners::digest;
 use crate::owners::{self};
 
+#[derive(Clone, Copy)]
+enum Admission {
+    Append,
+    AwaitReservation,
+}
+
 pub(super) struct DriverHost {
+    admission: Admission,
     pub root: tempfile::TempDir,
     pub identity: AgentdIdentity,
     pub handle: SharedTerminalRuntimeHandleV1,
@@ -46,6 +53,13 @@ pub(super) struct DriverHost {
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
+        Self::start_configured(base_url, None).await
+    }
+
+    pub async fn start_configured(
+        base_url: &str,
+        book: Option<Arc<OrdinaryDecisionJournalV1>>,
+    ) -> TestResult<Self> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -134,7 +148,14 @@ impl DriverHost {
             owners::WitnessMode::Writable,
             now,
         )?;
-        let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
+        let (sink, admission) = match book {
+            Some(journal) => (
+                IntuitionPolicyLearningSink::with_decision_journal(writer, journal)?,
+                Admission::AwaitReservation,
+            ),
+            None => (IntuitionPolicyLearningSink::new(writer), Admission::Append),
+        };
+        let learning = Arc::new(sink);
         let signing = Arc::new(signing);
         let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
             agent.clone(),
@@ -252,9 +273,17 @@ impl DriverHost {
             timeout: Duration::from_secs(20),
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
-        let (original, intelligence) =
-            admit(&handle, &signing, &identity, &registry, "capture-first").await?;
+        let (original, intelligence) = admit(
+            &handle,
+            &signing,
+            &identity,
+            &registry,
+            "capture-first",
+            admission,
+        )
+        .await?;
         Ok(Self {
+            admission,
             root,
             identity,
             handle,
@@ -276,6 +305,7 @@ impl DriverHost {
             &self.identity,
             &self.registry,
             "capture-recovery",
+            self.admission,
         )
         .await?;
         self.original = original;
@@ -334,6 +364,7 @@ async fn admit(
     identity: &AgentdIdentity,
     registry: &FleetRegistry,
     name: &str,
+    mode: Admission,
 ) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
     let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = handle
         .call(SharedTerminalRuntimeRequestV1::Snapshot)
@@ -346,13 +377,15 @@ async fn admit(
         LearningEvidenceRoleV1::Generator,
         &decision_signing_payload_v2(&decision)?,
     )?;
-    handle
-        .call(SharedTerminalRuntimeRequestV1::Decision {
-            predecessor: snapshot.head_digest,
-            decision: Box::new(decision.clone()),
-            evidence: Box::new(evidence.clone()),
-        })
-        .await?;
+    if matches!(mode, Admission::Append) {
+        handle
+            .call(SharedTerminalRuntimeRequestV1::Decision {
+                predecessor: snapshot.head_digest,
+                decision: Box::new(decision.clone()),
+                evidence: Box::new(evidence.clone()),
+            })
+            .await?;
+    }
     let original = NativeTerminalDecisionV1 {
         predecessor: snapshot.head_digest,
         decision,
