@@ -829,3 +829,452 @@ fn unobserved_native_failure_cannot_be_terminalized() {
         Err(ExecutionContractErrorV2::StatusOutcomeMismatch)
     );
 }
+
+#[test]
+fn codex_binding_rejects_unsupported_protocol_and_noncanonical_version() -> Result<(), &'static str> {
+    let mut cell = intent().cell;
+    cell.kind = ExecutionIntentKindV1::CodexTurn;
+    cell.codex_binding = Some(CodexTurnBindingV1 {
+        source_admission_digest: digest("admission"),
+        session_id: id("session:1"),
+        thread_id: id("thread:1"),
+        client_user_message_id: id("message:1"),
+        user_input_digest: digest("input"),
+        protocol_id: id("codex.app-server.v2"),
+        app_server_version: "v2".to_owned(),
+        codex_home_digest: digest("codex-home"),
+        connection_id: 1,
+    });
+    assert_eq!(cell.validate_v2(), Ok(()));
+
+    cell.codex_binding.as_mut().ok_or("binding")?.protocol_id = id("codex.app-server.v1");
+    assert_eq!(
+        cell.validate_v2(),
+        Err(ExecutionContractErrorV2::UnsupportedProtocol)
+    );
+
+    cell.codex_binding.as_mut().ok_or("binding")?.protocol_id = id("codex.app-server.v2");
+    cell.codex_binding
+        .as_mut()
+        .ok_or("binding")?
+        .app_server_version = "v2\n".to_owned();
+    assert_eq!(
+        cell.validate_v2(),
+        Err(ExecutionContractErrorV2::InvalidText("app server version"))
+    );
+
+    cell.codex_binding
+        .as_mut()
+        .ok_or("binding")?
+        .app_server_version = "v".repeat(crate::MAX_APP_SERVER_VERSION_BYTES + 1);
+    assert_eq!(
+        cell.validate_v2(),
+        Err(ExecutionContractErrorV2::InvalidText("app server version"))
+    );
+    Ok(())
+}
+
+#[test]
+fn completion_and_unknown_admission_enforce_recovery_posture() {
+    let value = intent();
+    let mut receipt = ExecutionReceiptV1 {
+        operation_id: value.cell.operation_id.clone(),
+        intent_digest: value.cell.intent_digest(),
+        generation: value.cell.generation,
+        final_payload_digest: value.cell.final_payload.clone(),
+        outcome_digest: Some(digest("outcome")),
+        status: ExecutionStatusV1::Completed,
+        recovery: RecoveryDispositionV1::None,
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    assert_eq!(receipt.validate_against_v2(&value.cell), Ok(()));
+
+    receipt.recovery = RecoveryDispositionV1::RetryBeforeAdmission;
+    assert_eq!(
+        receipt.validate_against_v2(&value.cell),
+        Err(ExecutionContractErrorV2::StatusRecoveryMismatch)
+    );
+    receipt.status = ExecutionStatusV1::Indeterminate;
+    receipt.outcome_digest = None;
+    for invalid in [
+        RecoveryDispositionV1::None,
+        RecoveryDispositionV1::RetryBeforeAdmission,
+        RecoveryDispositionV1::RollbackToPredecessor,
+    ] {
+        receipt.recovery = invalid;
+        assert_eq!(
+            receipt.validate_against_v2(&value.cell),
+            Err(ExecutionContractErrorV2::StatusRecoveryMismatch)
+        );
+    }
+    for safe in [
+        RecoveryDispositionV1::ReconcileSameOperation,
+        RecoveryDispositionV1::Quarantine,
+    ] {
+        receipt.recovery = safe;
+        assert_eq!(receipt.validate_against_v2(&value.cell), Ok(()));
+    }
+}
+
+#[test]
+fn execution_receipt_status_recovery_matrix_is_fail_closed() {
+    let value = intent();
+    let mut receipt = ExecutionReceiptV1 {
+        operation_id: value.cell.operation_id.clone(),
+        intent_digest: value.cell.intent_digest(),
+        generation: value.cell.generation,
+        final_payload_digest: value.cell.final_payload.clone(),
+        outcome_digest: Some(digest("outcome")),
+        status: ExecutionStatusV1::Completed,
+        recovery: RecoveryDispositionV1::None,
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    let statuses = [
+        ExecutionStatusV1::Completed,
+        ExecutionStatusV1::Failed,
+        ExecutionStatusV1::Indeterminate,
+        ExecutionStatusV1::Rejected,
+    ];
+    let recoveries = [
+        RecoveryDispositionV1::None,
+        RecoveryDispositionV1::RetryBeforeAdmission,
+        RecoveryDispositionV1::ReconcileSameOperation,
+        RecoveryDispositionV1::Quarantine,
+        RecoveryDispositionV1::RollbackToPredecessor,
+    ];
+    let allowed = [
+        (ExecutionStatusV1::Completed, RecoveryDispositionV1::None),
+        (ExecutionStatusV1::Failed, RecoveryDispositionV1::None),
+        (ExecutionStatusV1::Failed, RecoveryDispositionV1::ReconcileSameOperation),
+        (ExecutionStatusV1::Failed, RecoveryDispositionV1::Quarantine),
+        (ExecutionStatusV1::Failed, RecoveryDispositionV1::RollbackToPredecessor),
+        (ExecutionStatusV1::Indeterminate, RecoveryDispositionV1::ReconcileSameOperation),
+        (ExecutionStatusV1::Indeterminate, RecoveryDispositionV1::Quarantine),
+        (ExecutionStatusV1::Rejected, RecoveryDispositionV1::None),
+        (ExecutionStatusV1::Rejected, RecoveryDispositionV1::RetryBeforeAdmission),
+        (ExecutionStatusV1::Rejected, RecoveryDispositionV1::Quarantine),
+    ];
+    for &status in &statuses {
+        for &recovery in &recoveries {
+            receipt.status = status;
+            receipt.recovery = recovery;
+            let expected = if allowed.contains(&(status, recovery)) {
+                Ok(())
+            } else {
+                Err(ExecutionContractErrorV2::StatusRecoveryMismatch)
+            };
+            assert_eq!(
+                receipt.validate_against_v2(&value.cell),
+                expected,
+                "status={status:?} recovery={recovery:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn pre_admission_rejection_cannot_claim_observed_native_output() {
+    let value = intent();
+    let outcome = ToolOutcomeV1 {
+        terminal_observed: false,
+        exit_code: None,
+        stdout_digest: None,
+        stderr_digest: None,
+        retryable: true,
+    };
+    let mut receipt = RuntimeReceiptV2 {
+        execution: ExecutionReceiptV1 {
+            operation_id: value.cell.operation_id.clone(),
+            intent_digest: value.cell.intent_digest(),
+            generation: value.cell.generation,
+            final_payload_digest: value.cell.final_payload.clone(),
+            outcome_digest: Some(outcome.outcome_digest()),
+            status: ExecutionStatusV1::Rejected,
+            recovery: RecoveryDispositionV1::RetryBeforeAdmission,
+            authority: AuthorityPosture::DENY_ALL,
+        },
+        runtime_intent_digest: value.intent_digest_v2(),
+        tool_outcome: outcome,
+    };
+    // A refusal before dispatch has no native output, and remains retry-safe.
+    assert_eq!(receipt.validate_against_v2(&value), Ok(()));
+
+    // Partial native output contradicts pre-admission rejection even without
+    // a process exit. Bind each forged output to its matching digest so the
+    // security gate, not the digest-integrity gate, rejects it.
+    for (stdout, stderr) in [
+        (Some(digest("stdout")), None),
+        (None, Some(digest("stderr"))),
+        (Some(digest("stdout")), Some(digest("stderr"))),
+    ] {
+        receipt.tool_outcome.stdout_digest = stdout;
+        receipt.tool_outcome.stderr_digest = stderr;
+        receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+        assert_eq!(
+            receipt.validate_against_v2(&value),
+            Err(ExecutionContractErrorV2::StatusOutcomeMismatch)
+        );
+
+        // The same partial bytes may be genuine indeterminate evidence: they
+        // require same-operation reconciliation, never a new retry admission.
+        receipt.execution.status = ExecutionStatusV1::Indeterminate;
+        receipt.execution.recovery = RecoveryDispositionV1::ReconcileSameOperation;
+        receipt.tool_outcome.retryable = false;
+        receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+        assert_eq!(receipt.validate_against_v2(&value), Ok(()));
+        receipt.execution.status = ExecutionStatusV1::Rejected;
+        receipt.execution.recovery = RecoveryDispositionV1::RetryBeforeAdmission;
+        receipt.tool_outcome.retryable = true;
+        receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    }
+}
+
+#[test]
+fn nonzero_process_exit_cannot_be_a_successful_runtime_receipt() {
+    let value = intent();
+    let outcome = ToolOutcomeV1 {
+        terminal_observed: true,
+        exit_code: Some(0),
+        stdout_digest: Some(digest("stdout")),
+        stderr_digest: None,
+        retryable: false,
+    };
+    let mut receipt = RuntimeReceiptV2 {
+        execution: ExecutionReceiptV1 {
+            operation_id: value.cell.operation_id.clone(),
+            intent_digest: value.cell.intent_digest(),
+            generation: value.cell.generation,
+            final_payload_digest: value.cell.final_payload.clone(),
+            outcome_digest: Some(outcome.outcome_digest()),
+            status: ExecutionStatusV1::Completed,
+            recovery: RecoveryDispositionV1::None,
+            authority: AuthorityPosture::DENY_ALL,
+        },
+        runtime_intent_digest: value.intent_digest_v2(),
+        tool_outcome: outcome,
+    };
+    assert_eq!(receipt.validate_against_v2(&value), Ok(()));
+
+    receipt.tool_outcome.exit_code = Some(17);
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(
+        receipt.validate_against_v2(&value),
+        Err(ExecutionContractErrorV2::StatusOutcomeMismatch)
+    );
+
+    // Non-process tools may have a terminal observation without an exit code.
+    receipt.tool_outcome.exit_code = None;
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(receipt.validate_against_v2(&value), Ok(()));
+}
+
+#[test]
+fn failed_receipt_never_retries_as_unadmitted() {
+    let value = intent();
+    let mut receipt = ExecutionReceiptV1 {
+        operation_id: value.cell.operation_id.clone(),
+        intent_digest: value.cell.intent_digest(),
+        generation: value.cell.generation,
+        final_payload_digest: value.cell.final_payload.clone(),
+        outcome_digest: Some(digest("failed outcome")),
+        status: ExecutionStatusV1::Failed,
+        recovery: RecoveryDispositionV1::RetryBeforeAdmission,
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    assert_eq!(
+        receipt.validate_against_v2(&value.cell),
+        Err(ExecutionContractErrorV2::StatusRecoveryMismatch)
+    );
+    receipt.recovery = RecoveryDispositionV1::ReconcileSameOperation;
+    assert_eq!(receipt.validate_against_v2(&value.cell), Ok(()));
+}
+
+#[test]
+fn native_tool_exit_and_status_must_be_consistent() {
+    let value = intent();
+    let outcome = ToolOutcomeV1 {
+        terminal_observed: true,
+        exit_code: Some(0),
+        stdout_digest: Some(digest("stdout")),
+        stderr_digest: None,
+        retryable: false,
+    };
+    let mut receipt = RuntimeReceiptV2 {
+        execution: ExecutionReceiptV1 {
+            operation_id: value.cell.operation_id.clone(),
+            intent_digest: value.cell.intent_digest(),
+            generation: value.cell.generation,
+            final_payload_digest: value.cell.final_payload.clone(),
+            outcome_digest: Some(outcome.outcome_digest()),
+            status: ExecutionStatusV1::Completed,
+            recovery: RecoveryDispositionV1::None,
+            authority: AuthorityPosture::DENY_ALL,
+        },
+        runtime_intent_digest: value.intent_digest_v2(),
+        tool_outcome: outcome,
+    };
+    assert_eq!(receipt.validate_against_v2(&value), Ok(()));
+
+    // A successful native tool is not an unadmitted rejection.
+    receipt.execution.status = ExecutionStatusV1::Rejected;
+    assert_eq!(
+        receipt.validate_against_v2(&value),
+        Err(ExecutionContractErrorV2::StatusOutcomeMismatch)
+    );
+
+    // A completed effect is not independently marked retryable.
+    receipt.execution.status = ExecutionStatusV1::Completed;
+    receipt.tool_outcome.retryable = true;
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(
+        receipt.validate_against_v2(&value),
+        Err(ExecutionContractErrorV2::StatusOutcomeMismatch)
+    );
+
+    // Even a digest-matching exit code is invalid without terminal observation.
+    receipt.tool_outcome.retryable = false;
+    receipt.tool_outcome.terminal_observed = false;
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(
+        receipt.tool_outcome.validate_v2(),
+        Err(ExecutionContractErrorV2::StatusOutcomeMismatch)
+    );
+    assert_eq!(
+        receipt.validate_against_v2(&value),
+        Err(ExecutionContractErrorV2::StatusOutcomeMismatch)
+    );
+
+    // A genuine pre-admission rejection has no observed native tool exit.
+    receipt.tool_outcome.exit_code = None;
+    receipt.tool_outcome.stdout_digest = None;
+    receipt.tool_outcome.retryable = true;
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    receipt.execution.status = ExecutionStatusV1::Rejected;
+    receipt.execution.recovery = RecoveryDispositionV1::RetryBeforeAdmission;
+    assert_eq!(receipt.validate_against_v2(&value), Ok(()));
+}
+
+#[test]
+fn native_retry_hint_requires_exact_preadmission_recovery() {
+    let value = intent();
+    let outcome = ToolOutcomeV1 {
+        terminal_observed: false,
+        exit_code: None,
+        stdout_digest: None,
+        stderr_digest: None,
+        retryable: true,
+    };
+    let mut receipt = RuntimeReceiptV2 {
+        execution: ExecutionReceiptV1 {
+            operation_id: value.cell.operation_id.clone(),
+            intent_digest: value.cell.intent_digest(),
+            generation: value.cell.generation,
+            final_payload_digest: value.cell.final_payload.clone(),
+            outcome_digest: Some(outcome.outcome_digest()),
+            status: ExecutionStatusV1::Rejected,
+            recovery: RecoveryDispositionV1::RetryBeforeAdmission,
+            authority: AuthorityPosture::DENY_ALL,
+        },
+        runtime_intent_digest: value.intent_digest_v2(),
+        tool_outcome: outcome,
+    };
+    // Only this exact pre-admission state is eligible for a new attempt.
+    assert_eq!(receipt.validate_against_v2(&value), Ok(()));
+
+    // A valid, digested backend hint cannot override reconciliation, a
+    // quarantine or a rejected operation's explicit no-retry posture.
+    for (status, recovery) in [
+        (
+            ExecutionStatusV1::Indeterminate,
+            RecoveryDispositionV1::ReconcileSameOperation,
+        ),
+        (
+            ExecutionStatusV1::Indeterminate,
+            RecoveryDispositionV1::Quarantine,
+        ),
+        (ExecutionStatusV1::Rejected, RecoveryDispositionV1::None),
+        (ExecutionStatusV1::Rejected, RecoveryDispositionV1::Quarantine),
+    ] {
+        receipt.execution.status = status;
+        receipt.execution.recovery = recovery;
+        assert_eq!(
+            receipt.validate_against_v2(&value),
+            Err(ExecutionContractErrorV2::StatusOutcomeMismatch),
+            "status={status:?} recovery={recovery:?}"
+        );
+    }
+
+    // Likewise, the recovery instruction cannot authorize a retry if the
+    // backend explicitly marks that same pre-admission result non-retryable.
+    receipt.execution.status = ExecutionStatusV1::Rejected;
+    receipt.execution.recovery = RecoveryDispositionV1::RetryBeforeAdmission;
+    receipt.tool_outcome.retryable = false;
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(
+        receipt.validate_against_v2(&value),
+        Err(ExecutionContractErrorV2::StatusOutcomeMismatch)
+    );
+
+    // Admitted failures may be reconciled, but not repeated as fresh effects.
+    receipt.execution.status = ExecutionStatusV1::Failed;
+    receipt.execution.recovery = RecoveryDispositionV1::ReconcileSameOperation;
+    receipt.tool_outcome.terminal_observed = true;
+    receipt.tool_outcome.exit_code = Some(9);
+    receipt.tool_outcome.stderr_digest = Some(digest("native error"));
+    receipt.tool_outcome.retryable = true;
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(
+        receipt.validate_against_v2(&value),
+        Err(ExecutionContractErrorV2::StatusOutcomeMismatch)
+    );
+
+    receipt.tool_outcome.retryable = false;
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(receipt.validate_against_v2(&value), Ok(()));
+    receipt.execution.status = ExecutionStatusV1::Indeterminate;
+    receipt.execution.recovery = RecoveryDispositionV1::ReconcileSameOperation;
+    assert_eq!(receipt.validate_against_v2(&value), Ok(()));
+}
+
+#[test]
+fn silent_native_process_exit_is_valid_terminal_evidence() {
+    let value = intent();
+    let mut receipt = valid_native_receipt(&value);
+    // Empty stdout/stderr are normal for successful native commands.
+    receipt.tool_outcome.stdout_digest = None;
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(receipt.tool_outcome.validate_v2(), Ok(()));
+    assert_eq!(receipt.validate_against_v2(&value), Ok(()));
+
+    // Silent nonzero exits are terminal failures, never Completed successes.
+    receipt.tool_outcome.exit_code = Some(21);
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(
+        receipt.validate_against_v2(&value),
+        Err(ExecutionContractErrorV2::StatusOutcomeMismatch),
+    );
+    receipt.execution.status = ExecutionStatusV1::Failed;
+    receipt.execution.recovery = RecoveryDispositionV1::ReconcileSameOperation;
+    assert_eq!(receipt.validate_against_v2(&value), Ok(()));
+
+    // No output AND no exit observation cannot be promoted into terminality.
+    receipt.tool_outcome.exit_code = None;
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(
+        receipt.tool_outcome.validate_v2(),
+        Err(ExecutionContractErrorV2::MissingTerminalOutcome),
+    );
+    assert_eq!(
+        receipt.validate_against_v2(&value),
+        Err(ExecutionContractErrorV2::MissingTerminalOutcome),
+    );
+
+    // An exit code cannot claim terminality if no terminal observation exists.
+    receipt.tool_outcome.exit_code = Some(0);
+    receipt.tool_outcome.terminal_observed = false;
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(
+        receipt.validate_against_v2(&value),
+        Err(ExecutionContractErrorV2::StatusOutcomeMismatch),
+    );
+}
