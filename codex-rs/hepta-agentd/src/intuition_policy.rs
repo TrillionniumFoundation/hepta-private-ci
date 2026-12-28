@@ -43,6 +43,9 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 /// Immutable owner identities admitted by the historical Agentd composition.
+#[path = "intuition_policy_capture.rs"]
+mod capture;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AgentdIntuitionPolicyPinsV1 {
     pub model_artifact_digest: Digest32,
@@ -201,6 +204,7 @@ impl PreparedAgentdIntuitionDecisionV3 {
 /// Final product receipt. A selected result always contains a durable append.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AgentdIntuitionDecisionReceiptV2 {
+    pub(crate) original_decision: Option<Box<crate::NativeTerminalDecisionV1>>,
     pub decision: AuthenticatedIntuitionDecisionV3,
     pub host_binding_digest: Digest32,
     pub production_record_id: Option<StableId>,
@@ -587,7 +591,7 @@ impl AgentdIntuitionPolicyHostV1 {
         if current_binding != prepared.host_binding_digest {
             return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
         }
-        let (production_record_id, learning) =
+        let (production_record_id, learning, original_decision) =
             product.learning.with_current_writer(clock, |writer, now| {
                 if writer.verifier().trust_digest() != prepared.owner_trust_digest {
                     return Err(AgentdIntuitionPolicyError::PreparedOwnerMismatch);
@@ -602,12 +606,16 @@ impl AgentdIntuitionPolicyHostV1 {
                 match (prepared.production, decision_evidence) {
                     (Some(production), Some(evidence)) => {
                         let record_id = production.record_id.clone();
-                        let retry_production = production.clone();
+                        let original = Box::new(crate::NativeTerminalDecisionV1 {
+                            predecessor: expected_ledger_head,
+                            decision: production.clone(),
+                            evidence,
+                        });
                         let receipt = match append_decision_locked(
                             writer,
                             expected_ledger_head,
                             production,
-                            &evidence,
+                            &original.evidence,
                             now,
                         ) {
                             Ok(receipt) => receipt,
@@ -620,8 +628,8 @@ impl AgentdIntuitionPolicyHostV1 {
                                     append_decision_locked(
                                         writer,
                                         expected_ledger_head,
-                                        retry_production,
-                                        &evidence,
+                                        original.decision.clone(),
+                                        &original.evidence,
                                         now,
                                     ),
                                 )
@@ -633,11 +641,11 @@ impl AgentdIntuitionPolicyHostV1 {
                             }
                             Err(error) => return Err(error),
                         };
-                        Ok((Some(record_id), Some(receipt)))
+                        Ok((Some(record_id), Some(receipt), Some(original)))
                     }
                     (Some(_), None) => Err(AgentdIntuitionPolicyError::MissingDecisionEvidence),
                     (None, Some(_)) => Err(AgentdIntuitionPolicyError::UnexpectedDecisionEvidence),
-                    (None, None) => Ok((None, None)),
+                    (None, None) => Ok((None, None, None)),
                 }
             })?;
 
@@ -653,6 +661,7 @@ impl AgentdIntuitionPolicyHostV1 {
             None => bytes.push(0),
         }
         Ok(AgentdIntuitionDecisionReceiptV2 {
+            original_decision,
             decision: prepared.decision,
             host_binding_digest: prepared.host_binding_digest,
             production_record_id,

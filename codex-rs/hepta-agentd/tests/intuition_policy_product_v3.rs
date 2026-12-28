@@ -494,6 +494,14 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() -> Result<()>
         "evidence:durable-decision:v3",
         &decision_payload,
     )?;
+    let original = codex_hepta_agentd::NativeTerminalDecisionV1 {
+        predecessor: Digest32::ZERO,
+        decision: prepared
+            .production_decision()
+            .expect("selected Decision")
+            .clone(),
+        evidence: decision_evidence.clone(),
+    };
     let replay_prepared = prepared.clone();
     let first = host
         .commit_v3(
@@ -515,6 +523,14 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() -> Result<()>
             NOW,
         )
         .expect("idempotent durable replay");
+    assert_eq!(first.original_decision(), Some(&original));
+    assert_eq!(replay.original_decision(), Some(&original));
+    let captured = codex_hepta_agentd::NativeTerminalDecisionV1::try_from(&first)?;
+    assert_eq!(captured, original);
+    assert_eq!(
+        codex_hepta_agentd::NativeTerminalDecisionV1::try_from(&replay)?,
+        original
+    );
     let first_append = first.learning.as_ref().expect("first append receipt");
     let replay_append = replay.learning.as_ref().expect("replay append receipt");
     assert_eq!(first_append.disposition, AppendDisposition::Appended);
@@ -554,6 +570,20 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() -> Result<()>
         &witness_directory,
     )
     .expect("reopened writer");
+    let ledger_before_history = std::fs::read(&ledger_path)?;
+    let witness_before_history = std::fs::read(&witness_path)?;
+    let recovered_original = reopened
+        .historical_decision_receipt(captured.predecessor, &captured.decision, &captured.evidence)?
+        .expect("the consumer material identifies the original witnessed Decision after reopen");
+    assert_eq!(
+        recovered_original.state,
+        codex_hepta_learning_ledger::HistoricalAppendStateV1::WitnessAcknowledged,
+    );
+    let mut expected_history = first_append.clone();
+    expected_history.disposition = AppendDisposition::IdempotentReplay;
+    assert_eq!(recovered_original.append, expected_history);
+    assert_eq!(std::fs::read(&ledger_path)?, ledger_before_history);
+    assert_eq!(std::fs::read(&witness_path)?, witness_before_history);
     let records = reopened.records().expect("reopened records");
     assert_eq!(records.len(), 1, "idempotent replay appended a duplicate");
     assert_eq!(reopened.snapshot().expect("snapshot").records().len(), 1);

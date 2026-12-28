@@ -6,6 +6,7 @@
 
 use std::time::Duration;
 
+use codex_hepta_agentd::AgentdIntuitionDecisionReceiptV2;
 use codex_hepta_agentd::NativeTerminalDecisionV1;
 use codex_hepta_agentd::PreparedNativeTerminalCaptureV1;
 use codex_hepta_agentd::SharedTerminalRuntimeHandleV1;
@@ -47,6 +48,18 @@ pub struct NativeDurableTerminalLearningV1 {
 }
 
 impl NativeDurableTerminalLearningV1 {
+    /// Consume the exact acknowledged product Decision. The runtime keeps its
+    /// existing history, active-Decision and source checks before every capture.
+    pub fn from_policy_receipt(
+        runtime: SharedTerminalRuntimeHandleV1,
+        policy_id: Sha256Digest,
+        receipt: &AgentdIntuitionDecisionReceiptV2,
+        observer: UnixNativeTerminalObserverV1,
+        timeout: Duration,
+    ) -> Result<Self> {
+        Self::new(runtime, policy_id, receipt.try_into()?, observer, timeout)
+    }
+
     pub fn new(
         runtime: SharedTerminalRuntimeHandleV1,
         policy_id: Sha256Digest,

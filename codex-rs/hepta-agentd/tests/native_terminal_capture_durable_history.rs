@@ -55,10 +55,10 @@ async fn run_fixture() -> TestResult<()> {
     )
     .await?;
     let client = endpoint.client(host.signing.principals[1].principal_id.clone())?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let learning = NativeDurableTerminalLearningV1::from_policy_receipt(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
+        &host.policy_receipt,
         client.clone(),
         Duration::from_millis(500),
     )?;
@@ -145,10 +145,10 @@ async fn run_fixture() -> TestResult<()> {
         endpoint::ReplyMode::Immediate,
     )
     .await?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let learning = NativeDurableTerminalLearningV1::from_policy_receipt(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
+        &host.policy_receipt,
         client,
         Duration::from_secs(5),
     )?;

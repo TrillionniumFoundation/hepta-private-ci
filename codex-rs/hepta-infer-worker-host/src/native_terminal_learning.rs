@@ -9,6 +9,7 @@ use std::pin::Pin;
 use std::sync::Arc;
 use std::time::Duration;
 
+use codex_hepta_agentd::AgentdIntuitionDecisionReceiptV2;
 use codex_hepta_agentd::NativeTerminalAppendIntentV1;
 use codex_hepta_agentd::NativeTerminalBoundaryV1;
 use codex_hepta_agentd::NativeTerminalCaptureAcknowledgementV1;
@@ -69,6 +70,18 @@ pub struct NativeTerminalLearningV1 {
 }
 
 impl NativeTerminalLearningV1 {
+    /// Consume the exact acknowledged product Decision. The runtime keeps its
+    /// existing history, active-Decision and source checks before every capture.
+    pub fn from_policy_receipt(
+        runtime: SharedTerminalRuntimeHandleV1,
+        policy_id: Sha256Digest,
+        receipt: &AgentdIntuitionDecisionReceiptV2,
+        observer: Arc<dyn NativeTerminalObserverV1>,
+        timeout: Duration,
+    ) -> Result<Self> {
+        Self::new(runtime, policy_id, receipt.try_into()?, observer, timeout)
+    }
+
     pub fn new(
         runtime: SharedTerminalRuntimeHandleV1,
         policy_id: Sha256Digest,

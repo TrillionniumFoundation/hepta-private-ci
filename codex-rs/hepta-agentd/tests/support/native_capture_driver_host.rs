@@ -16,9 +16,7 @@ use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_infer_worker_host::native_app_server::*;
-use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LedgerRecord;
-use codex_hepta_learning_ledger::decision_signing_payload_v2;
 use codex_hepta_memory::*;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_utils_absolute_path::AbsolutePathBuf;
@@ -30,6 +28,9 @@ use crate::owners::Signing;
 use crate::owners::digest;
 use crate::owners::{self};
 
+#[path = "native_capture_policy.rs"]
+mod policy;
+
 pub(super) struct DriverHost {
     pub root: tempfile::TempDir,
     pub identity: AgentdIdentity,
@@ -37,6 +38,8 @@ pub(super) struct DriverHost {
     pub signing: Arc<Signing>,
     pub policy: Sha256Digest,
     pub original: NativeTerminalDecisionV1,
+    pub policy_receipt: AgentdIntuitionDecisionReceiptV2,
+    policy_host: Arc<AgentdIntuitionPolicyHostV1>,
     pub intelligence: NativeIntelligenceRunBinding,
     pub driver: AppServerModelDriver,
     registry: FleetRegistry,
@@ -136,24 +139,7 @@ impl DriverHost {
         )?;
         let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
         let signing = Arc::new(signing);
-        let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
-            agent.clone(),
-            1,
-            Arc::clone(&signing.verifier),
-            AgentdIntuitionPolicyPinsV2 {
-                policy_profile_digest: digest("native-policy-profile"),
-                policy_digest: digest("native-policy"),
-                policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)?,
-                objective_class_digest: digest("native-objective-class"),
-                model_artifact_digest: digest("native-model"),
-                scorer_contract_digest: digest("native-scorer"),
-                calibration_artifact_digest: digest("native-calibration"),
-                ood_artifact_digest: digest("native-ood"),
-                risk_rule_digest: digest("native-risk-rule"),
-                rng_owner_digest: None,
-            },
-            Arc::clone(&learning),
-        )?);
+        let policy_host = policy::new_host(&identity, Arc::clone(&learning), &signing)?;
         let source_id = AgentId::parse("00000000-0000-4000-8000-000000000031")?;
         // The real daemon enumerates every physical agent root. Register the
         // source owner before opening its store so the Fleet remains complete.
@@ -184,7 +170,7 @@ impl DriverHost {
             4,
         )?;
         let config = config
-            .with_intuition_policy_host(policy_host)?
+            .with_intuition_policy_host(Arc::clone(&policy_host))?
             .with_shared_terminal_runtime(bootstrap)?;
         let policy = seed_replay(&source, &consumer).await?;
         let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
@@ -252,8 +238,16 @@ impl DriverHost {
             timeout: Duration::from_secs(20),
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
-        let (original, intelligence) =
-            admit(&handle, &signing, &identity, &registry, "capture-first").await?;
+        let (policy_receipt, intelligence) = admit(
+            &handle,
+            &policy_host,
+            &signing,
+            &identity,
+            &registry,
+            "capture-first",
+        )
+        .await?;
+        let original = NativeTerminalDecisionV1::try_from(&policy_receipt)?;
         Ok(Self {
             root,
             identity,
@@ -261,6 +255,8 @@ impl DriverHost {
             signing,
             policy,
             original,
+            policy_receipt,
+            policy_host,
             intelligence,
             driver,
             registry,
@@ -270,15 +266,17 @@ impl DriverHost {
     }
 
     pub async fn admit_next(&mut self) -> TestResult<()> {
-        let (original, intelligence) = admit(
+        let (policy_receipt, intelligence) = admit(
             &self.handle,
+            &self.policy_host,
             &self.signing,
             &self.identity,
             &self.registry,
             "capture-recovery",
         )
         .await?;
-        self.original = original;
+        self.original = NativeTerminalDecisionV1::try_from(&policy_receipt)?;
+        self.policy_receipt = policy_receipt;
         self.intelligence = intelligence;
         Ok(())
     }
@@ -300,10 +298,10 @@ impl DriverHost {
         observer: Arc<Observer>,
         timeout: Duration,
     ) -> TestResult<NativeTerminalLearningV1> {
-        NativeTerminalLearningV1::new(
+        NativeTerminalLearningV1::from_policy_receipt(
             self.handle.clone(),
             self.policy.clone(),
-            self.original.clone(),
+            &self.policy_receipt,
             observer,
             timeout,
         )
@@ -330,34 +328,23 @@ impl DriverHost {
 
 async fn admit(
     handle: &SharedTerminalRuntimeHandleV1,
+    policy_host: &AgentdIntuitionPolicyHostV1,
     signing: &Signing,
     identity: &AgentdIdentity,
     registry: &FleetRegistry,
     name: &str,
-) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
+) -> TestResult<(
+    AgentdIntuitionDecisionReceiptV2,
+    NativeIntelligenceRunBinding,
+)> {
     let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = handle
         .call(SharedTerminalRuntimeRequestV1::Snapshot)
         .await?
     else {
         return Err("Snapshot reply".into());
     };
-    let decision = owners::decision(name)?;
-    let evidence = signing.sign(
-        LearningEvidenceRoleV1::Generator,
-        &decision_signing_payload_v2(&decision)?,
-    )?;
-    handle
-        .call(SharedTerminalRuntimeRequestV1::Decision {
-            predecessor: snapshot.head_digest,
-            decision: Box::new(decision.clone()),
-            evidence: Box::new(evidence.clone()),
-        })
-        .await?;
-    let original = NativeTerminalDecisionV1 {
-        predecessor: snapshot.head_digest,
-        decision,
-        evidence,
-    };
+    let receipt = policy::commit(policy_host, identity, signing, name, snapshot.head_digest)?;
+    let original = NativeTerminalDecisionV1::try_from(&receipt)?;
     let generation = registry
         .load()?
         .agent(&identity.agent_id)
@@ -406,7 +393,7 @@ async fn admit(
         )
         .await?;
     Ok((
-        original,
+        receipt,
         NativeIntelligenceRunBinding {
             run_id: run.run_id,
             expected_revision: attached.revision,

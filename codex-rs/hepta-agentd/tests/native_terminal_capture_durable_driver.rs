@@ -53,10 +53,10 @@ async fn run_fixture() -> TestResult<()> {
     )
     .await?;
     let client = endpoint.client(host.signing.principals[1].principal_id.clone())?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let learning = NativeDurableTerminalLearningV1::from_policy_receipt(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
+        &host.policy_receipt,
         client.clone(),
         Duration::from_secs(5),
     )?;
@@ -110,10 +110,10 @@ async fn run_fixture() -> TestResult<()> {
     endpoint.stop().await?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     assert_eq!(control.native_capture_record(&first_id)?, Some(&saved));
-    let recovered = NativeDurableTerminalLearningV1::new(
+    let recovered = NativeDurableTerminalLearningV1::from_policy_receipt(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
+        &host.policy_receipt,
         client,
         Duration::from_secs(5),
     )?;
@@ -155,10 +155,10 @@ async fn run_fixture() -> TestResult<()> {
     )
     .await?;
     let client = endpoint.client(host.signing.principals[1].principal_id.clone())?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let learning = NativeDurableTerminalLearningV1::from_policy_receipt(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
+        &host.policy_receipt,
         client.clone(),
         Duration::from_millis(500),
     )?;
@@ -205,10 +205,10 @@ async fn run_fixture() -> TestResult<()> {
         endpoint::ReplyMode::Immediate,
     )
     .await?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let learning = NativeDurableTerminalLearningV1::from_policy_receipt(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
+        &host.policy_receipt,
         client,
         Duration::from_secs(5),
     )?;
@@ -252,10 +252,10 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(host.records().await?, before);
 
     let wrong_client = endpoint.client(owners::id("another-observer")?)?;
-    let wrong = NativeDurableTerminalLearningV1::new(
+    let wrong = NativeDurableTerminalLearningV1::from_policy_receipt(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
+        &host.policy_receipt,
         wrong_client,
         Duration::from_secs(5),
     )?;
