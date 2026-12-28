@@ -17,7 +17,10 @@ HISTORICAL_ADAPTER_SHA256 = (
 
 
 def snapshot(root):
-    result = {}
+    root_mode = root.lstat().st_mode
+    if not stat.S_ISDIR(root_mode):
+        raise ValueError("store root must be a directory")
+    result = {"./": {"mode": stat.S_IMODE(root_mode)}}
     for path in sorted(root.rglob("*")):
         mode = path.lstat().st_mode
         name = path.relative_to(root).as_posix()
