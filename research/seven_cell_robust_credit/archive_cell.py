@@ -7,7 +7,7 @@ from pathlib import Path
 import struct
 import sys
 
-import numpy as np
+from functools import cache
 
 from lineage_arithmetic import sealed_load
 from lineage_rule import GRID,PARENT,PAIRS,S
@@ -17,9 +17,7 @@ SUPPORT=tuple(product(range(24),range(2),range(2),range(2)))
 FRAME=struct.Struct("<B1152H42I")
 SLOTS=4
 K=462
-W=np.array(GRID,dtype=np.int64)
 P=GRID.index(PARENT)
-A=np.column_stack([6*W,*[-W[:,i]*W[:,j] for i,j in PAIRS]])
 INVALID=2**64-1
 HEADER=b"HARC1"
 
@@ -37,7 +35,16 @@ def load(native):
     return keep,ops["archpush"],ops["archread"]
 
 
+@cache
+def matrices():
+    import numpy as np
+    w=np.array(GRID,dtype=np.int64)
+    a=np.column_stack([6*w,*[-w[:,i]*w[:,j] for i,j in PAIRS]])
+    return np,w,a
+
+
 def unpack(body):
+    np,W,A=matrices()
     empty,*v=FRAME.unpack(body)
     check(empty in (0,1) and max(v[:1152])<=S and max(v[1152:])<1<<30)
     heads=np.array(v[:1152],dtype=np.int64).reshape((192,6))
