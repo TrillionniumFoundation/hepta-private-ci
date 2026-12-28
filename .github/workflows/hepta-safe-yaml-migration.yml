@@ -67,7 +67,7 @@ jobs:
           metadata = json.loads((Path(os.environ["RUNNER_TEMP"]) / "safe-yaml/cargo-metadata.json").read_text())
           for packages in [tomllib.loads(lock.decode("utf-8"))["package"], metadata["packages"]]:
               names = {package["name"] for package in packages}
-              forbidden = names & {"serde_yaml", "unsafe-libyaml"}
+              forbidden = names & {"serde_yaml", "serde_yml", "unsafe-libyaml"}
               if forbidden:
                   raise SystemExit(f"legacy YAML packages remain in the exact graph: {sorted(forbidden)}")
               if "serde-saphyr" not in names:
@@ -82,7 +82,7 @@ jobs:
         with:
           name: safe-yaml-cargo-lock-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/safe-yaml/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 7
       - name: Check source formatting
         run: cargo fmt --all -- --check
