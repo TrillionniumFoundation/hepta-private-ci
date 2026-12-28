@@ -469,3 +469,7 @@ impl NeuronModelPort for MemoryCellModelPortV1 {
 #[cfg(test)]
 #[path = "memory_model_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "memory_head_comparison_tests.rs"]
+mod head_comparison;
