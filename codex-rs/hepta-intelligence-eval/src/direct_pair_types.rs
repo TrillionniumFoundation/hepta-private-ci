@@ -21,7 +21,9 @@ pub const DIRECT_PAIR_MAX_ORIGINAL_BYTES_V1: usize = 32 * 1024 * 1024;
 
 /// Fixed profile for observed binary task acceptance and a pre-comparison cost cut.
 pub fn direct_pair_profile_digest_v1() -> Digest32 {
-    Digest32::of_bytes(b"hepta.direct-pair.v1:binary:256-tasks:256-sources:8-costs:32MiB:precomparison:deny-all")
+    Digest32::of_bytes(
+        b"hepta.direct-pair.v1:binary:256-tasks:256-sources:8-costs:32MiB:precomparison:deny-all",
+    )
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

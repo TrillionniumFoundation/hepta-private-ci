@@ -43,7 +43,10 @@ fn arm_quality(
     row: &DirectPairArmV1,
     rule: DirectPairFailureRuleV1,
 ) -> Result<Option<bool>, Error> {
-    for digest in [row.original_run_digest, row.original_output_digest].into_iter().flatten() {
+    for digest in [row.original_run_digest, row.original_output_digest]
+        .into_iter()
+        .flatten()
+    {
         nonzero(digest, "original arm identity")?;
     }
     match row.physical {
@@ -91,7 +94,11 @@ fn costs(
     if axes.len() != values.len() {
         return Err(Error::Binding("exact cost axis coverage"));
     }
-    let mut read = CostRead { complete: true, totals: Vec::new(), receipts: BTreeSet::new() };
+    let mut read = CostRead {
+        complete: true,
+        totals: Vec::new(),
+        receipts: BTreeSet::new(),
+    };
     for (axis, value) in axes.iter().zip(values) {
         if value.axis_id != axis.axis_id {
             return Err(Error::Binding("cost axis order or identity"));
@@ -108,7 +115,8 @@ fn costs(
         } else if value.scope_complete {
             return Err(Error::Binding("unknown cost declared complete"));
         }
-        read.complete &= value.scope_complete && value.amount.is_some()
+        read.complete &= value.scope_complete
+            && value.amount.is_some()
             && value.original_receipt_digest.is_some();
     }
     if !read.complete {
@@ -127,21 +135,32 @@ pub fn verify_direct_pair_observations_v1(
 ) -> Result<DirectPairReadbackV1, Error> {
     let plan_payload = direct_pair_plan_signing_payload_v1(plan)?;
     let original_bytes = direct_pair_original_bytes_v1(original)?;
-    if artifacts.baseline.identity() != plan.parent || artifacts.candidate.identity() != plan.candidate
-        || original.plan_digest != plan.digest || original.tasks.len() != plan.request.tasks.len()
-        || original.observed_at == 0 || original.observed_at > now
+    if artifacts.baseline.identity() != plan.parent
+        || artifacts.candidate.identity() != plan.candidate
+        || original.plan_digest != plan.digest
+        || original.tasks.len() != plan.request.tasks.len()
+        || original.observed_at == 0
+        || original.observed_at > now
         || original.parent_batch_call_id != plan.request.parent_batch_call_id
         || original.candidate_batch_call_id != plan.request.candidate_batch_call_id
     {
-        return Err(Error::Binding("actual pair, plan, cohort or observation time"));
+        return Err(Error::Binding(
+            "actual pair, plan, cohort or observation time",
+        ));
     }
-    for digest in [original.execution_claim_digest, original.observer_request_digest,
-        original.execution_manifest_digest]
-    {
+    for digest in [
+        original.execution_claim_digest,
+        original.observer_request_digest,
+        original.execution_manifest_digest,
+    ] {
         nonzero(digest, "original execution/observer binding")?;
     }
-    for digest in [original.parent_batch_receipt_digest,
-        original.candidate_batch_receipt_digest].into_iter().flatten()
+    for digest in [
+        original.parent_batch_receipt_digest,
+        original.candidate_batch_receipt_digest,
+    ]
+    .into_iter()
+    .flatten()
     {
         nonzero(digest, "batch receipt")?;
     }
@@ -152,12 +171,24 @@ pub fn verify_direct_pair_observations_v1(
     }
     let verifier = trust.verifier();
     let generator = verifier.verify(
-        LearningEvidenceRoleV1::Generator, &evidence.generator_plan, &plan_payload, now)?;
+        LearningEvidenceRoleV1::Generator,
+        &evidence.generator_plan,
+        &plan_payload,
+        now,
+    )?;
     let evaluator = verifier.verify(
-        LearningEvidenceRoleV1::Evaluator, &evidence.evaluator_plan, &plan_payload, now)?;
+        LearningEvidenceRoleV1::Evaluator,
+        &evidence.evaluator_plan,
+        &plan_payload,
+        now,
+    )?;
     let observer_payload = direct_pair_observer_signing_payload_v1(original)?;
     let observer = verifier.verify(
-        LearningEvidenceRoleV1::Observer, &evidence.observer_outcomes, &observer_payload, now)?;
+        LearningEvidenceRoleV1::Observer,
+        &evidence.observer_outcomes,
+        &observer_payload,
+        now,
+    )?;
     if generator.principal().principal_id != plan.request.generator_id
         || evaluator.principal().principal_id != plan.request.evaluator_id
         || observer.principal().principal_id != plan.request.observer_id
@@ -172,7 +203,9 @@ pub fn verify_direct_pair_observations_v1(
     }
 
     let mut calls = BTreeSet::from([
-        original.parent_batch_call_id.clone(), original.candidate_batch_call_id.clone()]);
+        original.parent_batch_call_id.clone(),
+        original.candidate_batch_call_id.clone(),
+    ]);
     let mut parent_physical = DirectPairPhysicalCountsV1::default();
     let mut candidate_physical = DirectPairPhysicalCountsV1::default();
     let mut components = BTreeMap::<[u8; 32], DirectPairComponentCountsV1>::new();
@@ -183,10 +216,13 @@ pub fn verify_direct_pair_observations_v1(
         }
         for (arm, artifact, call) in [
             (&result.parent, plan.parent, &task.parent_call_id),
-            (&result.candidate, plan.candidate, &task.candidate_call_id)]
-        {
-            if &arm.call_id != call || arm.input_digest != task.input_digest || arm.environment_digest != task.environment_digest
-                || arm.artifact != artifact || !calls.insert(arm.call_id.clone())
+            (&result.candidate, plan.candidate, &task.candidate_call_id),
+        ] {
+            if &arm.call_id != call
+                || arm.input_digest != task.input_digest
+                || arm.environment_digest != task.environment_digest
+                || arm.artifact != artifact
+                || !calls.insert(arm.call_id.clone())
             {
                 return Err(Error::Binding("arm input/environment/artifact/call"));
             }
@@ -199,12 +235,21 @@ pub fn verify_direct_pair_observations_v1(
             observed_pairs = observed_pairs.checked_add(1).ok_or(Error::Arithmetic)?;
             let row = components.entry(*task.component_id.as_array()).or_insert(
                 DirectPairComponentCountsV1 {
-                    component_id: task.component_id, tasks: 0,
-                    parent_accepted: 0, candidate_accepted: 0,
-                });
+                    component_id: task.component_id,
+                    tasks: 0,
+                    parent_accepted: 0,
+                    candidate_accepted: 0,
+                },
+            );
             row.tasks = row.tasks.checked_add(1).ok_or(Error::Arithmetic)?;
-            row.parent_accepted = row.parent_accepted.checked_add(u32::from(old)).ok_or(Error::Arithmetic)?;
-            row.candidate_accepted = row.candidate_accepted.checked_add(u32::from(new)).ok_or(Error::Arithmetic)?;
+            row.parent_accepted = row
+                .parent_accepted
+                .checked_add(u32::from(old))
+                .ok_or(Error::Arithmetic)?;
+            row.candidate_accepted = row
+                .candidate_accepted
+                .checked_add(u32::from(new))
+                .ok_or(Error::Arithmetic)?;
         }
     }
     let parent_cost = costs(&plan.request.cost_axes, &original.parent_costs)?;
@@ -214,13 +259,19 @@ pub fn verify_direct_pair_observations_v1(
         || !parent_cost.receipts.is_disjoint(&common_cost.receipts)
         || !candidate_cost.receipts.is_disjoint(&common_cost.receipts)
     {
-        return Err(Error::Binding("one cost receipt reused across measured owners"));
+        return Err(Error::Binding(
+            "one cost receipt reused across measured owners",
+        ));
     }
-    let complete_cost = parent_cost.complete && candidate_cost.complete && common_cost.complete
+    let complete_cost = parent_cost.complete
+        && candidate_cost.complete
+        && common_cost.complete
         && original.parent_batch_receipt_digest.is_some()
         && original.candidate_batch_receipt_digest.is_some();
     let planned_tasks = u32::try_from(plan.request.tasks.len()).map_err(|_| Error::Arithmetic)?;
-    let missing_pairs = planned_tasks.checked_sub(observed_pairs).ok_or(Error::Arithmetic)?;
+    let missing_pairs = planned_tasks
+        .checked_sub(observed_pairs)
+        .ok_or(Error::Arithmetic)?;
     let usability = match (missing_pairs == 0, complete_cost) {
         (true, true) => DirectPairUsabilityV1::CompleteScopedObservations,
         (false, true) => DirectPairUsabilityV1::MissingQuality,
@@ -234,7 +285,11 @@ pub fn verify_direct_pair_observations_v1(
     };
     let mut authentication = b"hepta.direct-pair.authentication.v1\0".to_vec();
     authentication.extend_from_slice(trust.distribution_digest().as_array());
-    for signed in [&evidence.generator_plan, &evidence.evaluator_plan, &evidence.observer_outcomes] {
+    for signed in [
+        &evidence.generator_plan,
+        &evidence.evaluator_plan,
+        &evidence.observer_outcomes,
+    ] {
         authentication.extend_from_slice(&signed.signing_bytes());
         authentication.extend_from_slice(&signed.signature);
     }
@@ -243,8 +298,13 @@ pub fn verify_direct_pair_observations_v1(
         original_digest: Digest32::of_bytes(&original_bytes),
         trust_distribution_digest: trust.distribution_digest(),
         authentication_digest: Digest32::of_bytes(&authentication),
-        usability, planned_tasks, parent_physical, candidate_physical,
-        observed_pairs, missing_pairs, components,
+        usability,
+        planned_tasks,
+        parent_physical,
+        candidate_physical,
+        observed_pairs,
+        missing_pairs,
+        components,
         parent_cost_totals: parent_cost.totals,
         candidate_cost_totals: candidate_cost.totals,
         authority: AuthorityPosture::DENY_ALL,

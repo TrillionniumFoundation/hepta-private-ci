@@ -69,13 +69,20 @@ pub struct DirectPairCurrentSourcesV1 {
 }
 
 fn now() -> Result<u64, Error> {
-    SystemTime::now().duration_since(UNIX_EPOCH)
-        .map(|time| time.as_secs()).map_err(|_| Error::Binding("actual host clock"))
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|time| time.as_secs())
+        .map_err(|_| Error::Binding("actual host clock"))
 }
 
 fn append(bytes: &mut Vec<u8>, part: &[u8]) -> Result<(), Error> {
     let length = u32::try_from(part.len()).map_err(|_| Error::Arithmetic)?;
-    if bytes.len().checked_add(part.len()).ok_or(Error::Arithmetic)? > 1024 * 1024 {
+    if bytes
+        .len()
+        .checked_add(part.len())
+        .ok_or(Error::Arithmetic)?
+        > 1024 * 1024
+    {
         return Err(Error::Bounds("source receipt binding"));
     }
     bytes.extend_from_slice(&length.to_be_bytes());
@@ -93,14 +100,23 @@ fn binding(sources: &[DirectPairMemoryTaskSourceV1]) -> Result<Digest32, Error> 
     let mut bytes = b"hepta.direct-pair.memory-uses.v1\0".to_vec();
     for source in sources {
         let receipt = &source.original_use;
-        let SharedExperiencePurposeV1::Replay { parameter_scope, artifact_consumer } = receipt.purpose() else {
+        let SharedExperiencePurposeV1::Replay {
+            parameter_scope,
+            artifact_consumer,
+        } = receipt.purpose()
+        else {
             return Err(Error::Binding("Replay source use required"));
         };
         let support = receipt.source_support_digest();
         for part in [
-            source.task_id.as_str(), receipt.policy_id().as_str(), receipt.owner_id().as_str(),
-            receipt.consumer().agent_id().as_str(), receipt.consumer().workspace_sha256().as_str(),
-            parameter_scope.as_str(), artifact_consumer.as_str(), support.as_str(),
+            source.task_id.as_str(),
+            receipt.policy_id().as_str(),
+            receipt.owner_id().as_str(),
+            receipt.consumer().agent_id().as_str(),
+            receipt.consumer().workspace_sha256().as_str(),
+            parameter_scope.as_str(),
+            artifact_consumer.as_str(),
+            support.as_str(),
         ] {
             append(&mut bytes, part.as_bytes())?;
         }
@@ -122,16 +138,28 @@ impl DirectPairMemoryHostV1 {
         let mut tasks = BTreeSet::new();
         let mut tokens = BTreeSet::new();
         for source in &sources {
-            if !tasks.insert(source.task_id.clone()) || !tokens.insert(*source_token(&source.original_use).as_array()) {
+            if !tasks.insert(source.task_id.clone())
+                || !tokens.insert(*source_token(&source.original_use).as_array())
+            {
                 return Err(Error::Binding("duplicate actual source/task"));
             }
-            source.owner.revalidate_shared_experience(&source.original_use).await
+            source
+                .owner
+                .revalidate_shared_experience(&source.original_use)
+                .await
                 .map_err(|_| Error::Binding("actual source owner refused"))?;
         }
-        let root_digest = current_trust.read().map_err(|_| Error::Binding("poisoned current trust owner"))?
+        let root_digest = current_trust
+            .read()
+            .map_err(|_| Error::Binding("poisoned current trust owner"))?
             .root_digest();
         let source_binding = binding(&sources)?;
-        Ok(Self { sources, trust: current_trust, root_digest, source_binding })
+        Ok(Self {
+            sources,
+            trust: current_trust,
+            root_digest,
+            source_binding,
+        })
     }
 
     pub const fn source_use_binding(&self) -> Digest32 {
@@ -139,14 +167,29 @@ impl DirectPairMemoryHostV1 {
     }
 
     pub fn source_events(&self) -> Vec<String> {
-        self.sources.iter().map(|source| source.original_use.source_support_digest().as_str().to_owned()).collect()
+        self.sources
+            .iter()
+            .map(|source| {
+                source
+                    .original_use
+                    .source_support_digest()
+                    .as_str()
+                    .to_owned()
+            })
+            .collect()
     }
 
     pub fn task_sources(&self) -> Vec<(StableId, Digest32, Digest32)> {
-        self.sources.iter().map(|source| (
-            source.task_id.clone(), source_token(&source.original_use),
-            Digest32::of_bytes(source.original_use.memory().content.as_bytes()),
-        )).collect()
+        self.sources
+            .iter()
+            .map(|source| {
+                (
+                    source.task_id.clone(),
+                    source_token(&source.original_use),
+                    Digest32::of_bytes(source.original_use.memory().content.as_bytes()),
+                )
+            })
+            .collect()
     }
 
     fn validate_plan(&self, plan: &DirectPairPlanV1) -> Result<(), Error> {
@@ -157,10 +200,13 @@ impl DirectPairMemoryHostV1 {
         }
         for (task, source) in plan.request().tasks.iter().zip(&self.sources) {
             if task.task_id != source.task_id
-                || task.input_digest != Digest32::of_bytes(source.original_use.memory().content.as_bytes())
+                || task.input_digest
+                    != Digest32::of_bytes(source.original_use.memory().content.as_bytes())
                 || task.source_tokens != vec![source_token(&source.original_use)]
             {
-                return Err(Error::Binding("task must use the exact current owner's source bytes"));
+                return Err(Error::Binding(
+                    "task must use the exact current owner's source bytes",
+                ));
             }
         }
         Ok(())
@@ -169,34 +215,54 @@ impl DirectPairMemoryHostV1 {
     /// Revalidates through the actual owner immediately before input attachment.
     /// The returned bytes are not a permission lease for later asynchronous work.
     pub async fn input_for_task(&self, task: &StableId) -> Result<Vec<u8>, Error> {
-        let source = self.sources.iter().find(|source| &source.task_id == task)
+        let source = self
+            .sources
+            .iter()
+            .find(|source| &source.task_id == task)
             .ok_or(Error::Binding("task outside the frozen source cohort"))?;
-        source.owner.revalidate_shared_experience(&source.original_use).await
+        source
+            .owner
+            .revalidate_shared_experience(&source.original_use)
+            .await
             .map_err(|_| Error::Binding("source input currently refused"))?;
         Ok(source.original_use.memory().content.as_bytes().to_vec())
     }
 
-    pub async fn current(&self, plan: &DirectPairPlanV1) -> Result<DirectPairCurrentSourcesV1, Error> {
+    pub async fn current(
+        &self,
+        plan: &DirectPairPlanV1,
+    ) -> Result<DirectPairCurrentSourcesV1, Error> {
         self.validate_plan(plan)?;
         for source in &self.sources {
-            source.owner.revalidate_shared_experience(&source.original_use).await
+            source
+                .owner
+                .revalidate_shared_experience(&source.original_use)
+                .await
                 .map_err(|_| Error::Binding("final source owner refused"))?;
         }
         // This is the actual host-owned trust lock, not a copied request snapshot.
-        let trust = self.trust.read().map_err(|_| Error::Binding("poisoned current trust owner"))?;
+        let trust = self
+            .trust
+            .read()
+            .map_err(|_| Error::Binding("poisoned current trust owner"))?;
         if trust.root_digest() != self.root_digest {
-            return Err(Error::Binding("trust root changed outside the original host ceremony"));
+            return Err(Error::Binding(
+                "trust root changed outside the original host ceremony",
+            ));
         }
         let finished_at = now()?;
         for source in &self.sources {
-            source.original_use.revalidate_time_window(
-                i64::try_from(finished_at).map_err(|_| Error::Arithmetic)?)
+            source
+                .original_use
+                .revalidate_time_window(i64::try_from(finished_at).map_err(|_| Error::Arithmetic)?)
                 .map_err(|_| Error::Binding("source window ended during final read"))?;
         }
         Ok(DirectPairCurrentSourcesV1 {
-            source_use_binding: self.source_binding, source_event_sha256: self.source_events(),
+            source_use_binding: self.source_binding,
+            source_event_sha256: self.source_events(),
             trust_distribution_digest: trust.distribution_digest(),
-            finished_at_unix_seconds: finished_at, atomic_cross_owner_snapshot: false,
+            finished_at_unix_seconds: finished_at,
+            atomic_cross_owner_snapshot: false,
             production_reward_authorized: false,
         })
     }
@@ -211,18 +277,33 @@ impl DirectPairMemoryHostV1 {
         evaluator: &SignedLearningEvidenceV1,
     ) -> Result<DirectPairCurrentSourcesV1, Error> {
         self.validate_plan(plan)?;
-        if artifacts.baseline.identity() != plan.parent() || artifacts.candidate.identity() != plan.candidate() {
+        if artifacts.baseline.identity() != plan.parent()
+            || artifacts.candidate.identity() != plan.candidate()
+        {
             return Err(Error::Binding("actual input artifact pair"));
         }
         let payload = direct_pair_plan_signing_payload_v1(plan)?;
         let distribution = {
-            let trust = self.trust.read().map_err(|_| Error::Binding("poisoned current trust owner"))?;
+            let trust = self
+                .trust
+                .read()
+                .map_err(|_| Error::Binding("poisoned current trust owner"))?;
             if trust.root_digest() != self.root_digest {
                 return Err(Error::Binding("current root differs"));
             }
             let timestamp = now()?;
-            let old = trust.verifier().verify(LearningEvidenceRoleV1::Generator, generator, &payload, timestamp)?;
-            let new = trust.verifier().verify(LearningEvidenceRoleV1::Evaluator, evaluator, &payload, timestamp)?;
+            let old = trust.verifier().verify(
+                LearningEvidenceRoleV1::Generator,
+                generator,
+                &payload,
+                timestamp,
+            )?;
+            let new = trust.verifier().verify(
+                LearningEvidenceRoleV1::Evaluator,
+                evaluator,
+                &payload,
+                timestamp,
+            )?;
             if old.principal().principal_id != plan.request().generator_id
                 || new.principal().principal_id != plan.request().evaluator_id
             {
@@ -247,16 +328,31 @@ impl DirectPairMemoryHostV1 {
         evidence: &DirectPairAttestationsV1,
     ) -> Result<DirectPairComparedV1, Error> {
         self.validate_plan(plan)?;
-        if expected_execution_claim.is_zero() || original.execution_claim_digest != expected_execution_claim {
+        if expected_execution_claim.is_zero()
+            || original.execution_claim_digest != expected_execution_claim
+        {
             return Err(Error::Binding("actual committed execution claim"));
         }
-        let trust = self.trust.read().map_err(|_| Error::Binding("poisoned current trust owner"))?;
+        let trust = self
+            .trust
+            .read()
+            .map_err(|_| Error::Binding("poisoned current trust owner"))?;
         if trust.root_digest() != self.root_digest {
             return Err(Error::Binding("current host root differs"));
         }
-        let readback = verify_direct_pair_observations_v1(plan, artifacts, original, evidence, &trust, now()?)?;
+        let readback = verify_direct_pair_observations_v1(
+            plan,
+            artifacts,
+            original,
+            evidence,
+            &trust,
+            now()?,
+        )?;
         Ok(DirectPairComparedV1 {
-            readback, plan: plan.clone(), original: original.clone(), evidence: evidence.clone(),
+            readback,
+            plan: plan.clone(),
+            original: original.clone(),
+            evidence: evidence.clone(),
         })
     }
 
@@ -267,7 +363,10 @@ impl DirectPairMemoryHostV1 {
         compared: &DirectPairComparedV1,
     ) -> Result<DirectPairCurrentSourcesV1, Error> {
         let mut current = self.current(&compared.plan).await?;
-        let trust = self.trust.read().map_err(|_| Error::Binding("poisoned current trust owner"))?;
+        let trust = self
+            .trust
+            .read()
+            .map_err(|_| Error::Binding("poisoned current trust owner"))?;
         if trust.root_digest() != self.root_digest
             || trust.distribution_digest() != compared.readback.trust_distribution_digest
             || trust.distribution_digest() != current.trust_distribution_digest
@@ -278,15 +377,28 @@ impl DirectPairMemoryHostV1 {
         let observer_payload = direct_pair_observer_signing_payload_v1(&compared.original)?;
         let timestamp = now()?;
         for (role, signed, payload) in [
-            (LearningEvidenceRoleV1::Generator, &compared.evidence.generator_plan, &plan_payload),
-            (LearningEvidenceRoleV1::Evaluator, &compared.evidence.evaluator_plan, &plan_payload),
-            (LearningEvidenceRoleV1::Observer, &compared.evidence.observer_outcomes, &observer_payload),
+            (
+                LearningEvidenceRoleV1::Generator,
+                &compared.evidence.generator_plan,
+                &plan_payload,
+            ),
+            (
+                LearningEvidenceRoleV1::Evaluator,
+                &compared.evidence.evaluator_plan,
+                &plan_payload,
+            ),
+            (
+                LearningEvidenceRoleV1::Observer,
+                &compared.evidence.observer_outcomes,
+                &observer_payload,
+            ),
         ] {
             trust.verifier().verify(role, signed, payload, timestamp)?;
         }
         for source in &self.sources {
-            source.original_use.revalidate_time_window(
-                i64::try_from(timestamp).map_err(|_| Error::Arithmetic)?)
+            source
+                .original_use
+                .revalidate_time_window(i64::try_from(timestamp).map_err(|_| Error::Arithmetic)?)
                 .map_err(|_| Error::Binding("source expired during trust read"))?;
         }
         current.finished_at_unix_seconds = timestamp;

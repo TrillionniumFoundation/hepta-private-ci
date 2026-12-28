@@ -472,4 +472,10 @@ pub use direct_pair_verify::verify_direct_pair_observations_v1;
 #[cfg(feature = "direct-pair-memory-host")]
 mod direct_pair_memory_host;
 #[cfg(feature = "direct-pair-memory-host")]
-pub use direct_pair_memory_host::{DirectPairComparedV1, DirectPairCurrentSourcesV1, DirectPairMemoryHostV1, DirectPairMemoryTaskSourceV1};
+pub use direct_pair_memory_host::DirectPairComparedV1;
+#[cfg(feature = "direct-pair-memory-host")]
+pub use direct_pair_memory_host::DirectPairCurrentSourcesV1;
+#[cfg(feature = "direct-pair-memory-host")]
+pub use direct_pair_memory_host::DirectPairMemoryHostV1;
+#[cfg(feature = "direct-pair-memory-host")]
+pub use direct_pair_memory_host::DirectPairMemoryTaskSourceV1;
