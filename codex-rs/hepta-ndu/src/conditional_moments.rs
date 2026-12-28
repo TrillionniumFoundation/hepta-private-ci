@@ -36,6 +36,8 @@ pub(crate) fn duration_seconds(duration_micros: u64) -> Result<f64, CovarianceEr
 }
 
 /// Estimates one declared stratum with bounded, centered online moments.
+/// Accumulation uses offsets from the first sample so a large common location
+/// does not round away small mean updates. Reported means retain original units.
 /// Upstream must verify source provenance and that conditioning uses no future
 /// features. Matching digests do not establish conditional identification.
 pub fn estimate_conditional_moments(
@@ -88,21 +90,29 @@ pub fn estimate_conditional_moments(
         let count = (index + 1) as f64;
         let mut delta = [0.0; 32];
         for (i, mean) in result.mean_increment.iter_mut().enumerate() {
-            delta[i] = sample.increment[i] - *mean;
+            delta[i] = (sample.increment[i] - first.increment[i]) - *mean;
             *mean += delta[i] / count;
         }
         for (i, row) in result.covariance.iter_mut().enumerate() {
             for (j, value) in row.iter_mut().enumerate() {
-                *value += delta[i] * (sample.increment[j] - result.mean_increment[j]);
+                *value += delta[i]
+                    * ((sample.increment[j] - first.increment[j]) - result.mean_increment[j]);
             }
         }
         for (i, mean) in result.mean_utility.iter_mut().enumerate() {
-            let utility_delta = sample.utility[i] - *mean;
+            let utility_delta = (sample.utility[i] - first.utility[i]) - *mean;
             *mean += utility_delta / count;
             for (j, value) in result.cross_moment[i].iter_mut().enumerate() {
-                *value += utility_delta * (sample.increment[j] - result.mean_increment[j]);
+                *value += utility_delta
+                    * ((sample.increment[j] - first.increment[j]) - result.mean_increment[j]);
             }
         }
+    }
+    for (mean, origin) in result.mean_increment.iter_mut().zip(&first.increment) {
+        *mean += origin;
+    }
+    for (mean, origin) in result.mean_utility.iter_mut().zip(&first.utility) {
+        *mean += origin;
     }
     let covariance_divisor = samples.len() as f64
         * match spec.convention {

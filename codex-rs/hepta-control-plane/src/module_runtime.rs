@@ -340,6 +340,8 @@ impl RuntimeModuleRegistryV1 {
         Ok(())
     }
 
+    /// A replacement retains the predecessor's handoff requirements even
+    /// when its own ABI is stateless.
     pub fn promote_after_handoff(
         &mut self,
         module_id: &StableId,
@@ -372,6 +374,7 @@ impl RuntimeModuleRegistryV1 {
             if predecessor.lifecycle != RuntimeModuleLifecycleV1::Active {
                 return Err(RuntimeModuleRegistryError::InvalidLifecycleTransition);
             }
+            witness.validate_for(&predecessor.abi)?;
             predecessor.lifecycle = RuntimeModuleLifecycleV1::Retired;
         } else if self.active.contains_key(module_id) {
             return Err(RuntimeModuleRegistryError::ActiveGenerationConflict);
@@ -854,6 +857,10 @@ mod tests {
 #[cfg(test)]
 #[path = "module_runtime_safety_tests.rs"]
 mod safety_tests;
+
+#[cfg(test)]
+#[path = "module_runtime_predecessor_tests.rs"]
+mod predecessor_tests;
 
 #[cfg(test)]
 #[path = "module_runtime_retention_tests.rs"]
