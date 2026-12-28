@@ -317,6 +317,25 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         ))
     }
 
+    /// Receive the actual publication record and append receipt retained by the
+    /// authenticated ObjectiveStart owner. The original context and product
+    /// qualification remain mandatory; the default uses the existing qualified
+    /// provider and never calls either legacy builder.
+    fn build_published_product_qualified_in_context(
+        &self,
+        published: &AgentdPublishedRunStartV1<'_>,
+        context: &crate::AgentdIntelligenceInvocationContextV1,
+    ) -> Result<AgentdContextualQualifiedInvocationV1, AgentdError> {
+        context.require_record(published.record())?;
+        let value = self.build_product_qualified_in_context(
+            published.identity(),
+            published.record(),
+            context,
+        )?;
+        context.require_record(published.record())?;
+        Ok(value)
+    }
+
     fn build_physical_product_qualified_in_context(
         &self,
         identity: &AgentdIdentity,
@@ -329,6 +348,24 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         Ok(AgentdContextualPhysicalInvocationV1::without_semantics(
             value,
         ))
+    }
+
+    /// Carry the same immutable publication facts into a physical qualified
+    /// provider. The runner retains the original writer and absolute cutoff;
+    /// the returned prompt must still bind the exact qualified request.
+    fn build_published_physical_product_qualified_in_context(
+        &self,
+        published: &AgentdPublishedRunStartV1<'_>,
+        context: &crate::AgentdIntelligenceInvocationContextV1,
+    ) -> Result<AgentdContextualPhysicalInvocationV1, AgentdError> {
+        context.require_record(published.record())?;
+        let value = self.build_physical_product_qualified_in_context(
+            published.identity(),
+            published.record(),
+            context,
+        )?;
+        context.require_record(published.record())?;
+        Ok(value)
     }
 }
 

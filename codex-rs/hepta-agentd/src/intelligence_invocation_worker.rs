@@ -98,6 +98,61 @@ fn invocation_error(error: AgentdIntelligenceProductError) -> AgentdError {
 }
 
 impl AgentdIntelligenceProductRunnerV1 {
+    pub(crate) async fn build_host_published_contextual_invocation(
+        &self,
+        provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        published: &crate::AgentdPublishedRunStartV1<'_>,
+        writer: Option<Arc<std::fs::File>>,
+    ) -> Result<
+        (
+            crate::AgentdContextualQualifiedInvocationV1,
+            crate::AgentdIntelligenceInvocationContextV1,
+        ),
+        AgentdError,
+    > {
+        let owned = published.owned_for_worker();
+        self.build_host_contextual_invocation_with(
+            owned.record().clone(),
+            writer,
+            move |_, context| {
+                provider.build_published_product_qualified_in_context(&owned.as_view(), context)
+            },
+        )
+        .await
+    }
+
+    pub(crate) async fn build_host_published_contextual_physical_invocation(
+        &self,
+        provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        published: &crate::AgentdPublishedRunStartV1<'_>,
+        writer: Arc<std::fs::File>,
+    ) -> Result<
+        (
+            crate::AgentdContextualPhysicalInvocationV1,
+            crate::AgentdIntelligenceInvocationContextV1,
+        ),
+        AgentdError,
+    > {
+        let owned = published.owned_for_worker();
+        self.build_host_contextual_invocation_with(
+            owned.record().clone(),
+            Some(writer),
+            move |_, context| {
+                let value = provider.build_published_physical_product_qualified_in_context(
+                    &owned.as_view(),
+                    context,
+                )?;
+                value
+                    .prompt
+                    .require_request(&value.qualified.qualified.invocation.request)
+                    .map_err(|error| AgentdError::Invalid(format!("physical prompt: {error}")))?;
+                Ok(value)
+            },
+        )
+        .await
+    }
+
+    #[cfg(test)]
     pub(crate) async fn build_host_contextual_invocation(
         &self,
         provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
@@ -117,6 +172,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         .await
     }
 
+    #[cfg(test)]
     pub(crate) async fn build_host_contextual_physical_invocation(
         &self,
         provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,

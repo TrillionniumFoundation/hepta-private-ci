@@ -2,6 +2,9 @@
 //! RunStart. Synthetic evaluation rows exercise ProductRunner's receipt seal;
 //! the explicit Test intuition profile does not qualify production deployment.
 
+#[path = "intelligence_published_provider_tests.rs"]
+mod published_provider;
+
 use std::fs::OpenOptions;
 use std::sync::Arc;
 use std::sync::Mutex;

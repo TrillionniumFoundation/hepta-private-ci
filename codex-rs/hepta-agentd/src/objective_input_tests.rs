@@ -427,3 +427,6 @@ mod replay;
 
 #[path = "predecision_input_tests.rs"]
 mod predecision;
+
+#[path = "objective_published_provider_tests.rs"]
+mod published_provider;

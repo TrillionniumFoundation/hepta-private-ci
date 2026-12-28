@@ -176,6 +176,13 @@ enum GenerationObservationOutcome {
     Superseded,
 }
 
+#[derive(Clone, Copy)]
+enum CanonicalRunStartSource<'a> {
+    Published(&'a crate::AgentdPublishedRunStartV1<'a>),
+    #[cfg(test)]
+    Fixture(&'a RunStartRecordV1),
+}
+
 struct RuntimeState {
     current_generation: u64,
     lifecycle: AgentLifecycle,
@@ -1025,7 +1032,8 @@ impl AgentdState {
                 "published RunStart belongs to another Agentd host".to_string(),
             ));
         }
-        self.start_canonical_intelligence_record(published.record()).await
+        self.start_canonical_intelligence_source(CanonicalRunStartSource::Published(published))
+            .await
     }
 
     #[cfg(test)]
@@ -1033,13 +1041,19 @@ impl AgentdState {
         &self,
         record: &RunStartRecordV1,
     ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError> {
-        self.start_canonical_intelligence_record(record).await
+        self.start_canonical_intelligence_source(CanonicalRunStartSource::Fixture(record))
+            .await
     }
 
-    async fn start_canonical_intelligence_record(
+    async fn start_canonical_intelligence_source(
         &self,
-        record: &RunStartRecordV1,
+        source: CanonicalRunStartSource<'_>,
     ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError> {
+        let record = match source {
+            CanonicalRunStartSource::Published(published) => published.record(),
+            #[cfg(test)]
+            CanonicalRunStartSource::Fixture(record) => record,
+        };
         // This check precedes every early return, including an entirely absent
         // canonical composition. The inner serving gate alone cannot guard it.
         self.require_intuition_host_configuration()?;
@@ -1085,26 +1099,55 @@ impl AgentdState {
             .transpose()?;
         let invocation_custody = self.invocation_owner_custody()?;
         let (contextual, prompt, invocation_context) = if let Some(custody) = &physical_custody {
-            let (physical, context) = runner
-                .build_host_contextual_physical_invocation(
-                    Arc::clone(provider),
-                    self.identity.clone(),
-                    record.clone(),
-                    Arc::clone(&custody.writer),
-                )
-                .await?;
+            let (physical, context) = match source {
+                CanonicalRunStartSource::Published(published) => {
+                    runner
+                        .build_host_published_contextual_physical_invocation(
+                            Arc::clone(provider),
+                            published,
+                            Arc::clone(&custody.writer),
+                        )
+                        .await?
+                }
+                #[cfg(test)]
+                CanonicalRunStartSource::Fixture(record) => {
+                    runner
+                        .build_host_contextual_physical_invocation(
+                            Arc::clone(provider),
+                            self.identity.clone(),
+                            record.clone(),
+                            Arc::clone(&custody.writer),
+                        )
+                        .await?
+                }
+            };
             (physical.qualified, Some(physical.prompt), context)
         } else {
-            let (qualified, context) = runner
-                .build_host_contextual_invocation(
-                    Arc::clone(provider),
-                    self.identity.clone(),
-                    record.clone(),
-                    invocation_custody
-                        .as_ref()
-                        .map(|custody| Arc::clone(&custody.writer)),
-                )
-                .await?;
+            let writer = invocation_custody
+                .as_ref()
+                .map(|custody| Arc::clone(&custody.writer));
+            let (qualified, context) = match source {
+                CanonicalRunStartSource::Published(published) => {
+                    runner
+                        .build_host_published_contextual_invocation(
+                            Arc::clone(provider),
+                            published,
+                            writer,
+                        )
+                        .await?
+                }
+                #[cfg(test)]
+                CanonicalRunStartSource::Fixture(record) => {
+                    runner
+                        .build_host_contextual_invocation(
+                            Arc::clone(provider),
+                            self.identity.clone(),
+                            record.clone(),
+                            writer,
+                        )
+                        .await?
+                }
+            };
             (qualified, None, context)
         };
         let crate::AgentdContextualQualifiedInvocationV1 {
