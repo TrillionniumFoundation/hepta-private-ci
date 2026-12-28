@@ -86,8 +86,8 @@ fn admit_reply(
     let retained_word = word(output, /*index*/ 1);
     let truncated_word = word(output, /*index*/ 2);
     let count = word(source, /*index*/ 3);
-    if retained_word > count || retained_word > word(source, /*index*/ 2) || truncated_word > count
-    {
+    let maximum = word(source, /*index*/ 2);
+    if retained_word > count || retained_word > maximum || truncated_word > count {
         return Err("retained prefix or omitted count");
     }
     let completeness = match word(output, /*index*/ 3) {
@@ -102,9 +102,30 @@ fn admit_reply(
         2 => FederatedValidityV2::Revoked,
         _ => return Err("validity"),
     };
+    // Verify the returned state against the echoed observation. These constraints
+    // reject an inconsistent plan; they never construct a replacement plan.
+    let revoked = word(source, /*index*/ 1) == 1;
+    let stale = word(source, /*index*/ 1) == 2 || source[80..112] != source[112..144];
+    if (validity == FederatedValidityV2::Revoked) != revoked
+        || (validity == FederatedValidityV2::StaleGeneration) != (!revoked && stale)
+        || (validity == FederatedValidityV2::Valid) != (!revoked && !stale)
+    {
+        return Err("validity differs from authority or generation observation");
+    }
     if validity == FederatedValidityV2::Valid {
         if retained_word + truncated_word != count {
             return Err("item accounting");
+        }
+        if retained_word != count && retained_word != maximum {
+            return Err("retained prefix is incomplete");
+        }
+        let partial = word(source, /*index*/ 4) == 1 || truncated_word != 0;
+        if (completeness == FederatedCompletenessV2::Partial) != partial
+            || (completeness == FederatedCompletenessV2::Empty) != (!partial && retained_word == 0)
+            || (completeness == FederatedCompletenessV2::Complete)
+                != (!partial && retained_word != 0)
+        {
+            return Err("completeness differs from coverage or retained prefix");
         }
     } else if retained_word != 0
         || truncated_word != 0

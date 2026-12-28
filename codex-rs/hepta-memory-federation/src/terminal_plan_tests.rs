@@ -208,3 +208,134 @@ fn native_reply_admission_rejects_binding_and_accounting_mutations() {
         assert!(admit_reply(&source, &output, wrong_length).is_err());
     }
 }
+
+#[test]
+fn native_reply_admission_rejects_coordinated_state_and_prefix_mutations() {
+    struct Case {
+        name: &'static str,
+        authority: u64,
+        count: u64,
+        remote_completeness: u64,
+        generation_mismatch: bool,
+        mutations: &'static [(usize, u64)],
+    }
+    let cases = [
+        Case {
+            name: "revoked observation relabeled as valid evidence",
+            authority: 1,
+            count: 1,
+            remote_completeness: 0,
+            generation_mismatch: false,
+            mutations: &[(1, 1), (3, 0), (4, 0)],
+        },
+        Case {
+            name: "stale generation relabeled as valid evidence",
+            authority: 0,
+            count: 1,
+            remote_completeness: 0,
+            generation_mismatch: true,
+            mutations: &[(1, 1), (3, 0), (4, 0)],
+        },
+        Case {
+            name: "stale authority relabeled as revoked",
+            authority: 2,
+            count: 1,
+            remote_completeness: 0,
+            generation_mismatch: false,
+            mutations: &[(4, 2)],
+        },
+        Case {
+            name: "revoked authority relabeled as stale",
+            authority: 1,
+            count: 1,
+            remote_completeness: 0,
+            generation_mismatch: false,
+            mutations: &[(4, 1)],
+        },
+        Case {
+            name: "empty partial response relabeled as empty complete coverage",
+            authority: 0,
+            count: 0,
+            remote_completeness: 1,
+            generation_mismatch: false,
+            mutations: &[(3, 2)],
+        },
+        Case {
+            name: "balanced accounting conceals an incomplete retained prefix",
+            authority: 0,
+            count: 5,
+            remote_completeness: 0,
+            generation_mismatch: false,
+            mutations: &[(1, 1), (2, 4)],
+        },
+        Case {
+            name: "nonempty partial response relabeled as complete",
+            authority: 0,
+            count: 1,
+            remote_completeness: 1,
+            generation_mismatch: false,
+            mutations: &[(3, 0)],
+        },
+        Case {
+            name: "complete response relabeled as partial",
+            authority: 0,
+            count: 1,
+            remote_completeness: 0,
+            generation_mismatch: false,
+            mutations: &[(3, 1)],
+        },
+        Case {
+            name: "empty response relabeled as partial",
+            authority: 0,
+            count: 0,
+            remote_completeness: 2,
+            generation_mismatch: false,
+            mutations: &[(3, 1)],
+        },
+        Case {
+            name: "truncated response relabeled as complete",
+            authority: 0,
+            count: 5,
+            remote_completeness: 0,
+            generation_mismatch: false,
+            mutations: &[(3, 0)],
+        },
+    ];
+    for case in cases {
+        let mut source = [0_u8; REQUEST_BYTES];
+        let words = [
+            1,
+            case.authority,
+            2,
+            case.count,
+            case.remote_completeness,
+            100,
+            90,
+            80,
+            95,
+            0,
+        ];
+        for (index, value) in words.into_iter().enumerate() {
+            source[index * 8..(index + 1) * 8].copy_from_slice(&value.to_le_bytes());
+        }
+        source[80] = 1;
+        source[112] = if case.generation_mismatch { 2 } else { 1 };
+        let mut output = [0_u8; REPLY_BYTES];
+        let written =
+            codex_utils_hia_native::federation_terminal_plan(&source, &mut output, &mut [])
+                .unwrap_or_else(|error| panic!("{error:?}"));
+        assert!(
+            admit_reply(&source, &output, written).is_ok(),
+            "unaltered native reply: {}",
+            case.name,
+        );
+        for &(index, value) in case.mutations {
+            output[index * 8..(index + 1) * 8].copy_from_slice(&value.to_le_bytes());
+        }
+        assert!(
+            admit_reply(&source, &output, written).is_err(),
+            "coordinated mutation: {}",
+            case.name,
+        );
+    }
+}
