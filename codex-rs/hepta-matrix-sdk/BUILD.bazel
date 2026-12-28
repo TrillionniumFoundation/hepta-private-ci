@@ -1,10 +1,15 @@
 load("@rules_rust//rust:defs.bzl", "rust_test")
 load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS", "codex_rust_crate", "workspace_root_test")
+load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
 
 codex_rust_crate(
     name = "hepta-matrix-sdk",
     compile_data = ["src/sdk_implementation.rs"],
     crate_name = "codex_hepta_matrix_sdk",
+    integration_test_tags = {
+        "hepta-matrix-sdk-crypto_store_upgrade-test": ["manual"],
+        "hepta-matrix-sdk-synapse_sdk_upgrade-test": ["manual"],
+    },
 )
 
 # Exercise the existing marker helper directly without enabling the SDK's
@@ -32,4 +37,37 @@ workspace_root_test(
     name = "hepta-matrix-sdk-qualification-marker-test",
     test_bin = ":hepta-matrix-sdk-qualification-marker-test-bin",
     workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
+# These explicit opt-in targets enable the same tests as the Linux qualification
+# runners. Missing real fixtures fail; the default feature-disabled targets above
+# do not provide migration or live protocol evidence.
+rust_test(
+    name = "hepta-matrix-sdk-crypto-migration-qualification-test",
+    srcs = ["tests/crypto_store_upgrade.rs"],
+    crate_features = ["crypto-migration-qualification"],
+    crate_name = "crypto_store_upgrade",
+    crate_root = "tests/crypto_store_upgrade.rs",
+    edition = "2024",
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//os:linux"],
+    deps = rust_test_dependencies(
+        {},
+        normal_dev = True,
+    ) + [":hepta-matrix-sdk"],
+)
+
+rust_test(
+    name = "hepta-matrix-sdk-synapse-qualification-test",
+    srcs = ["tests/synapse_sdk_upgrade.rs"],
+    crate_features = ["synapse-sdk-qualification"],
+    crate_name = "synapse_sdk_upgrade",
+    crate_root = "tests/synapse_sdk_upgrade.rs",
+    edition = "2024",
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//os:linux"],
+    deps = rust_test_dependencies(
+        {},
+        normal_dev = True,
+    ) + [":hepta-matrix-sdk"],
 )
