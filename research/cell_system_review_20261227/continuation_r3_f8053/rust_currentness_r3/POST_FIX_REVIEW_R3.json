@@ -1,0 +1,12 @@
+{
+  "status": "reviewed",
+  "normalized_patch_sha256": "08ef34836be82201e3829f81d5446b6d76d9309817563b6bc85ef16f52cbe370",
+  "remaining_files": 6,
+  "findings": [
+    "Rustfmt flattened imports in four test modules; names and bindings unchanged.",
+    "Clippy removed an unused codex_hepta_neuron::* import from the test-only Reader fixture; original names remain supplied by the ancestor context.",
+    "Clippy collapsed nested if-let/send-is-ok in cfg(test) admission observer to a short-circuit let-chain. Evaluation order and the bounded receive condition remain the same."
+  ],
+  "production_behavior_changed_by_fix": false,
+  "source_identity": "92836b48fa429c7cc90bc23d4804814bde094586eee2b550f19e6756a133f1b5"
+}

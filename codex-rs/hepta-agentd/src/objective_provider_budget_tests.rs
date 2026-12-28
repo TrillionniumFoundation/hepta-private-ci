@@ -78,7 +78,9 @@ async fn signed_objective_provider_timeout_retains_publication_without_admitting
     );
     let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
     let mut submission = request(&fixture, /*sequence*/ 1, &["read"]);
-    submission.expires_at_ms = now_ms().unwrap() + 2_000;
+    // The signed budget expires before the real client's two-second read guard.
+    // Equal timers can return the transport error before the host timeout reply.
+    submission.expires_at_ms = now_ms().unwrap() + 1_000;
     sign_request(&fixture, &mut submission);
     let host_thread = std::thread::current().id();
     {

@@ -69,6 +69,9 @@ pub(crate) struct AgentdState {
     runs: Mutex<AgentRunCoordinator>,
     #[cfg(test)]
     canonical_admission_wait: Mutex<Option<canonical_admission_test_support::WaitObserver>>,
+    #[cfg(test)]
+    canonical_admission_after_start:
+        Mutex<Option<canonical_admission_test_support::AfterStartObserver>>,
     app_server_drain: AppServerDrainHandle,
     pub(crate) prompt_pipeline: Arc<crate::AgentdPromptPipelineOwner>,
 }
@@ -232,6 +235,8 @@ impl AgentdState {
             runs: Mutex::new(run_coordinator),
             #[cfg(test)]
             canonical_admission_wait: Mutex::new(None),
+            #[cfg(test)]
+            canonical_admission_after_start: Mutex::new(None),
             app_server_drain: AppServerDrainHandle::new(),
             prompt_pipeline,
         })

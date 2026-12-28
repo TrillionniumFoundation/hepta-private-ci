@@ -66,3 +66,9 @@ pub(crate) fn admit(
         prepared.outcome,
     )
 }
+
+#[path = "state_canonical_after_start_test_support.rs"]
+mod after_start;
+pub(crate) use after_start::AfterStartObserver;
+pub(crate) use after_start::install_after_start_observer;
+pub(super) use after_start::observe_after_start;

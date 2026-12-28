@@ -1183,3 +1183,10 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
 mod published_fixture;
 pub(crate) use published_fixture::PreparedPublishedFixture;
 pub(crate) use published_fixture::prepare_published_fixture;
+
+#[path = "intelligence_neural_owner_tests.rs"]
+mod neural_owner;
+
+#[cfg(target_os = "linux")]
+#[path = "intelligence_neural_worker_tests.rs"]
+mod neural_worker;

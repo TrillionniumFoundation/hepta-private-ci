@@ -42,6 +42,7 @@ pub use feature_control_v2::recover_neuron_feature_v2;
 #[path = "sequence_reader_host_v2.rs"]
 mod sequence_host_v2;
 pub use sequence_host_v2::CellSequenceBridgeErrorV1;
+pub use sequence_host_v2::CellSequenceCanonicalOwnerV1;
 pub use sequence_host_v2::CellSequenceDispatchV1;
 pub use sequence_host_v2::CellSequenceRunHostV1;
 pub use sequence_host_v2::CellSequenceRunPreparationV1;

@@ -192,3 +192,6 @@ async fn real_ready_admission_waiting_for_runs_lock_rejects_expiry_and_retains_p
         Some(durable)
     );
 }
+
+#[path = "objective_admission_cleanup_tests.rs"]
+mod cleanup;

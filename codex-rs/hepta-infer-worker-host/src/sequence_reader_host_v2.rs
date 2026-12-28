@@ -219,6 +219,7 @@ pub use cell_bridge::CellSequenceDispatchV1;
 
 #[path = "cell_sequence_run_host_v1.rs"]
 mod installed_run;
+pub use installed_run::CellSequenceCanonicalOwnerV1;
 pub use installed_run::CellSequenceRunHostV1;
 pub use installed_run::CellSequenceRunPreparationV1;
 pub use installed_run::CellSequenceRunPreparedV1;

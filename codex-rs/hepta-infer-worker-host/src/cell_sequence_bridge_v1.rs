@@ -67,7 +67,18 @@ impl SequenceReaderHostV2 {
         &mut self,
         run: &mut CellPopulationRunV1<W>,
         dispatch: CellSequenceDispatchV1<'_, '_>,
+        clock_micros: impl FnMut() -> u64,
+    ) -> Result<CellDecisionReceiptV1, CellSequenceBridgeErrorV1> {
+        self.dispatch_prepared_cell_guarded(run, dispatch, clock_micros, || Ok(()))
+            .await
+    }
+
+    pub(super) async fn dispatch_prepared_cell_guarded<W: AnchorWitnessStore>(
+        &mut self,
+        run: &mut CellPopulationRunV1<W>,
+        dispatch: CellSequenceDispatchV1<'_, '_>,
         mut clock_micros: impl FnMut() -> u64,
+        mut require_live: impl FnMut() -> Result<(), CellExecutionError>,
     ) -> Result<CellDecisionReceiptV1, CellSequenceBridgeErrorV1> {
         let CellSequenceDispatchV1 {
             reader,
@@ -110,13 +121,21 @@ impl SequenceReaderHostV2 {
         {
             return Err(CellSequenceBridgeErrorV1::ReconcileOnly);
         }
+        require_live().map_err(CellSequenceBridgeErrorV1::Cell)?;
         let pending = run
             .admit_deferred_step(prepared, clock_micros())
             .map_err(CellSequenceBridgeErrorV1::Cell)?;
+        require_live().map_err(CellSequenceBridgeErrorV1::Cell)?;
         let mut timing = None;
         let mut cell_error = None;
         let outcome = {
             let mut material = reader.bind_request(request, || {
+                // The issuer await and both native intent writes have completed.
+                // A caller cutoff must still hold before sampling or computation.
+                if let Err(error) = require_live() {
+                    cell_error = Some(error);
+                    return Err(NeuronMicrobatchErrorV1::BackendRejected);
+                }
                 match run.sample_deferred_dispatch(&pending, clock_micros()) {
                     Ok(sample) => {
                         timing = Some(sample);

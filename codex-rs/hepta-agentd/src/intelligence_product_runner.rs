@@ -1,5 +1,6 @@
 //! Bounded execution of the existing canonical owner composition.
 
+use super::neural_owner::AgentdOwnerPreparationV1;
 use super::*;
 use crate::objective_deadline::PreparationDeadline;
 #[cfg(test)]
@@ -25,6 +26,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             authority_file,
             authority_verifier,
             evaluation_trust: None,
+            neural_owner: None,
         })
     }
 
@@ -169,7 +171,8 @@ impl AgentdIntelligenceProductRunnerV1 {
         let authority_verifier = self.authority_verifier.clone();
         let evaluation_trust = self.evaluation_trust.clone();
         let owner_deadline = budget.deadline().into_std();
-        let (outcome, budget) = budget
+        let has_neural_owner = self.neural_owner.is_some();
+        let (preparation, budget) = budget
             .run(move || {
                 let evaluation_session = match inputs.signed_evaluation.take() {
                     None => None,
@@ -201,11 +204,29 @@ impl AgentdIntelligenceProductRunnerV1 {
                 // Preserve the original invocation cutoff inside the worker,
                 // including every freshness read and every owner boundary.
                 // A completed late owner cannot start the following stage.
-                suspend_after_ndu(request, &mut ports, &mut oracle, owner_deadline)
-                    .and_then(codex_hepta_intelligence::CanonicalNduPrefixV1::resume)
+                if has_neural_owner {
+                    codex_hepta_intelligence::suspend_after_ndu_owned(
+                        request,
+                        ports,
+                        oracle,
+                        owner_deadline,
+                    )
+                    .map(|prefix| AgentdOwnerPreparationV1::Neural(Box::new(prefix)))
                     .map_err(AgentdIntelligenceProductError::Canonical)
+                } else {
+                    suspend_after_ndu(request, &mut ports, &mut oracle, owner_deadline)
+                        .and_then(codex_hepta_intelligence::CanonicalNduPrefixV1::resume)
+                        .map(|outcome| AgentdOwnerPreparationV1::Complete(Box::new(outcome)))
+                        .map_err(AgentdIntelligenceProductError::Canonical)
+                }
             })
             .await?;
+        let (outcome, budget) = match preparation {
+            AgentdOwnerPreparationV1::Complete(outcome) => (*outcome, budget),
+            AgentdOwnerPreparationV1::Neural(prefix) => {
+                self.continue_with_neural(*prefix, budget).await?
+            }
+        };
         budget.require_live()?;
 
         match outcome {
@@ -289,9 +310,10 @@ impl AgentdIntelligenceProductRunnerV1 {
             AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
                 let snapshot = prepared.run_snapshot();
                 prepared.require_live_budget()?;
+                let start_now_ms = wall_clock_ms()?;
                 let admitted = coordinator
                     .start_run(
-                        wall_clock_ms()?,
+                        start_now_ms,
                         crate::RunSnapshot {
                             run_id: snapshot.run_id,
                             request_digest: snapshot.request_digest,
@@ -305,27 +327,38 @@ impl AgentdIntelligenceProductRunnerV1 {
                         },
                     )
                     .map_err(AgentdIntelligenceProductError::Run)?;
-                let attachment = prepared.context_attachment();
-                prepared.require_live_budget()?;
+                let attached = (|| {
+                    let attachment = prepared.context_attachment();
+                    prepared.require_live_budget()?;
+                    coordinator
+                        .attach_context(
+                            wall_clock_ms()?,
+                            admitted.revision,
+                            crate::ContextAttachment {
+                                run_id: attachment.run_id,
+                                request_digest: attachment.request_digest,
+                                objective_digest: attachment.objective_digest,
+                                body_digest: attachment.body_digest,
+                                artifact_set_digest: attachment.artifact_set_digest,
+                                authority_epoch: attachment.authority_epoch,
+                                generation: attachment.generation,
+                                fence_digest: attachment.fence_digest,
+                                deadline_ms: attachment.deadline_ms,
+                                context_digest: attachment.context_digest,
+                                compilation_receipt_digest: attachment.compilation_receipt_digest,
+                            },
+                        )
+                        .map_err(AgentdIntelligenceProductError::Run)
+                })();
                 let run_receipt = coordinator
-                    .attach_context(
-                        wall_clock_ms()?,
-                        admitted.revision,
-                        crate::ContextAttachment {
-                            run_id: attachment.run_id,
-                            request_digest: attachment.request_digest,
-                            objective_digest: attachment.objective_digest,
-                            body_digest: attachment.body_digest,
-                            artifact_set_digest: attachment.artifact_set_digest,
-                            authority_epoch: attachment.authority_epoch,
-                            generation: attachment.generation,
-                            fence_digest: attachment.fence_digest,
-                            deadline_ms: attachment.deadline_ms,
-                            context_digest: attachment.context_digest,
-                            compilation_receipt_digest: attachment.compilation_receipt_digest,
+                    .complete_context_admission(start_now_ms, &admitted, attached)
+                    .map_err(|failure| match failure.cleanup {
+                        None => failure.source,
+                        Some(cleanup) => AgentdIntelligenceProductError::AdmissionCleanupFailed {
+                            source: Box::new(failure.source),
+                            cleanup,
                         },
-                    )
-                    .map_err(AgentdIntelligenceProductError::Run)?;
+                    })?;
                 Ok(AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,

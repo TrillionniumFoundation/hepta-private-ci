@@ -231,6 +231,37 @@ impl<W: AnchorWitnessStore, C: FnMut() -> u64> CellSequenceRunHostV1<W, C> {
         attempt_file: File,
         resources: NeuronHostResourceSampleV1,
     ) -> Result<CellDecisionReceiptV1, CellSequenceBridgeErrorV1> {
+        self.execute_guarded(prepared, attempt_file, resources, || Ok(()))
+            .await
+    }
+
+    /// Enforce an already-existing caller cutoff before admission and again at
+    /// the native callback after issuer await. The original Cell clock is never
+    /// rewritten to express this independent orchestration deadline.
+    pub async fn execute_before(
+        &mut self,
+        prepared: CellSequenceRunPreparedV1,
+        attempt_file: File,
+        resources: NeuronHostResourceSampleV1,
+        deadline: std::time::Instant,
+    ) -> Result<CellDecisionReceiptV1, CellSequenceBridgeErrorV1> {
+        self.execute_guarded(prepared, attempt_file, resources, || {
+            if std::time::Instant::now() >= deadline {
+                Err(CellExecutionError::DeadlineExceeded)
+            } else {
+                Ok(())
+            }
+        })
+        .await
+    }
+
+    async fn execute_guarded(
+        &mut self,
+        prepared: CellSequenceRunPreparedV1,
+        attempt_file: File,
+        resources: NeuronHostResourceSampleV1,
+        require_live: impl FnMut() -> Result<(), CellExecutionError>,
+    ) -> Result<CellDecisionReceiptV1, CellSequenceBridgeErrorV1> {
         if !Arc::ptr_eq(&self.incarnation, &prepared.incarnation) {
             return Err(CellSequenceBridgeErrorV1::Cell(
                 CellExecutionError::CommitConflict,
@@ -244,7 +275,7 @@ impl<W: AnchorWitnessStore, C: FnMut() -> u64> CellSequenceRunHostV1<W, C> {
         )
         .map_err(CellSequenceBridgeErrorV1::Provider)?;
         self.host
-            .dispatch_prepared_cell(
+            .dispatch_prepared_cell_guarded(
                 &mut self.run,
                 CellSequenceDispatchV1 {
                     reader: &reader,
@@ -255,6 +286,7 @@ impl<W: AnchorWitnessStore, C: FnMut() -> u64> CellSequenceRunHostV1<W, C> {
                     prepared: prepared.prepared,
                 },
                 &mut self.clock_micros,
+                require_live,
             )
             .await
     }
@@ -289,3 +321,7 @@ impl<W: AnchorWitnessStore, C: FnMut() -> u64> CellSequenceRunHostV1<W, C> {
         )
     }
 }
+
+#[path = "cell_sequence_canonical_owner_v1.rs"]
+mod canonical_owner;
+pub use canonical_owner::CellSequenceCanonicalOwnerV1;

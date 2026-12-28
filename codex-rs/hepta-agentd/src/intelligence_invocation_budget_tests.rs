@@ -44,6 +44,71 @@ fn fixture() -> (
 }
 
 #[tokio::test]
+async fn real_budget_expiry_after_start_closes_an_independently_live_coordinator_run() {
+    let (_root, runner, record) = fixture();
+    let mut budget = AgentdInvocationBudgetV1::reserve_published(&runner, &record).unwrap();
+    budget.cap_total(50_000).unwrap();
+    let start_ms = super::super::wall_clock_ms().unwrap();
+    // This focused boundary fixture deliberately keeps the coordinator's wall
+    // deadline later than the budget. It is not a prepared production run.
+    let mut coordinator = crate::AgentRunCoordinator::compose_runtime(crate::RuntimeComposition {
+        agent_id: "agent.budget-cleanup".to_string(),
+        supervisor_generation: 1,
+        agentd_generation: 1,
+        configuration_digest: "1".repeat(64),
+        ports_digest: "2".repeat(64),
+        max_active_runs: 1,
+    })
+    .unwrap();
+    let admitted = coordinator
+        .start_run(
+            start_ms,
+            crate::RunSnapshot {
+                run_id: "run.budget-cleanup".to_string(),
+                request_digest: "3".repeat(64),
+                objective_digest: "4".repeat(64),
+                body_digest: "5".repeat(64),
+                artifact_set_digest: "6".repeat(64),
+                authority_epoch: 1,
+                generation: 1,
+                fence_digest: "7".repeat(64),
+                deadline_ms: record.authentication.expires_at_ms,
+            },
+        )
+        .unwrap();
+    budget
+        .require_live()
+        .expect("new run was created while budget was live");
+    tokio::time::sleep_until(budget.deadline() + Duration::from_millis(1)).await;
+    let error = budget
+        .require_live()
+        .expect_err("original real budget elapsed");
+    assert!(matches!(error, AgentdIntelligenceProductError::TimedOut));
+    assert!(super::super::wall_clock_ms().unwrap() < admitted.deadline_ms);
+    let failure = coordinator
+        .complete_context_admission(start_ms, &admitted, Err(error))
+        .unwrap_err();
+    assert!(matches!(
+        failure.source,
+        AgentdIntelligenceProductError::TimedOut
+    ));
+    assert_eq!(failure.cleanup, None);
+    let closed = crate::RunReceipt {
+        revision: 2,
+        phase: crate::RunPhase::Cancelled,
+        cancel_reason: Some("canonical_context_admission_failed".to_string()),
+        terminal_observed: true,
+        ..admitted
+    };
+    assert_eq!(coordinator.run(&closed.run_id), Some(closed.clone()));
+    assert_eq!(coordinator.active_run_count(), 0);
+    assert_eq!(
+        coordinator.mark_dispatched(start_ms, &closed.run_id, closed.revision),
+        Err(crate::AgentRunError::ContextRequired)
+    );
+}
+
+#[tokio::test]
 async fn published_budget_caps_both_signed_limits_and_never_restarts_elapsed_time() {
     let (_root, runner, mut record) = fixture();
     let mut budget = AgentdInvocationBudgetV1::reserve_published(&runner, &record).unwrap();

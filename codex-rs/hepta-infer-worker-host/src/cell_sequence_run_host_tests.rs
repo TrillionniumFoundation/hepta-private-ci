@@ -333,3 +333,6 @@ async fn installed_owner_honors_current_control_cancellation_before_cell_pending
     assert_eq!(metrics(&host)?.completed_execution_count(), 0);
     Ok(())
 }
+
+#[path = "cell_sequence_canonical_deadline_tests.rs"]
+mod canonical_deadline;

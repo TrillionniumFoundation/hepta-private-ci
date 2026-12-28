@@ -77,19 +77,26 @@ impl AgentdState {
                         },
                     )
                     .map_err(run_error)?;
-                let context_now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);
-                prepared.require_live_budget().map_err(|error| {
-                    AgentdError::Protocol(format!(
-                        "canonical intelligence preparation failed: {error}"
-                    ))
-                })?;
-                if attachment.deadline_ms <= context_now_ms {
-                    return Err(AgentdError::Invalid(
-                        "canonical preparation deadline has expired".to_string(),
-                    ));
-                }
-                let run_receipt = runs
-                    .attach_context(
+                #[cfg(test)]
+                test_support::observe_after_start(
+                    self,
+                    &admitted,
+                    &prepared,
+                    authenticated_intuition.as_ref(),
+                );
+                let attached = (|| {
+                    let context_now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);
+                    prepared.require_live_budget().map_err(|error| {
+                        AgentdError::Protocol(format!(
+                            "canonical intelligence preparation failed: {error}"
+                        ))
+                    })?;
+                    if attachment.deadline_ms <= context_now_ms {
+                        return Err(AgentdError::Invalid(
+                            "canonical preparation deadline has expired".to_string(),
+                        ));
+                    }
+                    runs.attach_context(
                         context_now_ms,
                         admitted.revision,
                         crate::ContextAttachment {
@@ -106,7 +113,17 @@ impl AgentdState {
                             compilation_receipt_digest: attachment.compilation_receipt_digest,
                         },
                     )
-                    .map_err(run_error)?;
+                    .map_err(run_error)
+                })();
+                let run_receipt = runs
+                    .complete_context_admission(now_ms, &admitted, attached)
+                    .map_err(|failure| match failure.cleanup {
+                        None => failure.source,
+                        Some(cleanup) => AgentdError::Protocol(format!(
+                            "canonical context admission failed ({}); new run cleanup failed ({cleanup:?})",
+                            failure.source
+                        )),
+                    })?;
                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,
