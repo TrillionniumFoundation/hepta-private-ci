@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.ndu.laya-readonly-identity-failure.v1",
+  "files": [
+    {
+      "filename": "READONLY_IDENTITY_REVIEW.md",
+      "encoding": "utf-8",
+      "bytes": 2599,
+      "sha256": "1680769d91a919c2abf850dcb14f8a131e15d067c2819afd6810f1f97562d820",
+      "content": "# Laya 既有任务身份定位：只读失败记录\n\n本项继 30487bb30c3fe023e78b7e62f3825f52bfa2a9db 的资源观察，按 Root 追加授权只定位既有任务身份。没有启动 preflight、模型或新的 application H 作业，没有读 env/keyring/secret，没有改变服务、门限、manual hold 或 lease。\n\n## 固定搜索与真实终态\n\n搜索根采用原已读 supervisor 中明示的用户状态目录 /home/qian-qi/.local/state/heptatrader；在已有配置别名 rog 与 desktop 各执行一次 h.search_start，kind=files，限定文件名 regex laya|offline[_-]capture|status|guard|manifest，2000 entries、32 results、1 MiB、10s，并排除 keyring/secret/credential/token 文件名。没有读取匹配文件内容。\n\n- rog search_id：b738b527414411138192d3d157b2c63db4d6a7afde334c657cb02c7bd36fea9f。\n- desktop search_id：d00613ab31b25cf56ba1e19d583eb799f659b58343aff78696fca8fd56af4271。\n\n两者 admission 均真实返回 start_acknowledged，随后沿同一 search_id 取回 failed/native_worker_setup_error；committed_results=0、coverage_complete=false、traversal_complete=false。这不证明该目录或 Laya 记录不存在，也没有给出可以进一步归因的明确策略拒绝原因。未更换路径或重新启动搜索。\n\n## 原 owned-process 列表与收取缺口\n\n按同一只读授权，另对 rog 与 desktop 各调用一次 h.process_list。它只读取原 durable job 列表，没有申请新 process。\n\nrog 返回原工具错误：Mcp error -32603，MCP request timed out。原 MCP DTO 已保留。\n\n本地 collector 使用 Promise.allSettled 等待两项，随后在解包第一项工具错误时抛出异常；它已保存 rog 原返回，但尚未把 desktop 的第二项返回写入持久缓存。因此 desktop 本次列表的终态与内容为 unknown，不把它冒称为空、成功或同样超时。此收取缺口单独保存；没有重新请求来覆盖原记录。后续若另获只读收取授权，应先整体保留所有 settled DTO，再逐项解包。\n\n## 结论\n\n没有定位到可以安全绑定的原 registered service unit、guard path 或任务 manifest；因而没有继续猜测 service_status/file_info 的目标。当前 Laya manual hold/PSI/service 及 Colab/Kaggle 账户状态仍未知。\n\n本次保留两次只读搜索 admission＋终态、两次 owned-process 请求事实及实际收取缺口。application process_start/shell/PTY/preflight/model 调用全部为 0。该失败不影响已取得的通用硬件快照，也不授权任何模型执行。47 件后继仍等待真实 post-fmt 父源。\n"
+    },
+    {
+      "filename": "SEARCH_REQUESTS.json",
+      "encoding": "utf-8",
+      "bytes": 937,
+      "sha256": "6407e2750158f6c3de1cc4d81bfeae697b3bdf0f4af901ab44f7c52856b79ff0",
+      "content": "[\n  {\n    \"host\": \"rog\",\n    \"root\": \"/home/qian-qi/.local/state/heptatrader\",\n    \"kind\": \"files\",\n    \"query\": \"laya|offline[_-]capture|status|guard|manifest\",\n    \"query_mode\": \"regex\",\n    \"ignore_case\": true,\n    \"include_hidden\": true,\n    \"max_entries\": 2000,\n    \"max_results\": 32,\n    \"max_bytes\": 1048576,\n    \"timeout_seconds\": 10,\n    \"exclude_patterns\": [\n      \"**/*keyring*\",\n      \"**/*secret*\",\n      \"**/*credential*\",\n      \"**/*token*\"\n    ]\n  },\n  {\n    \"host\": \"desktop\",\n    \"root\": \"/home/qian-qi/.local/state/heptatrader\",\n    \"kind\": \"files\",\n    \"query\": \"laya|offline[_-]capture|status|guard|manifest\",\n    \"query_mode\": \"regex\",\n    \"ignore_case\": true,\n    \"include_hidden\": true,\n    \"max_entries\": 2000,\n    \"max_results\": 32,\n    \"max_bytes\": 1048576,\n    \"timeout_seconds\": 10,\n    \"exclude_patterns\": [\n      \"**/*keyring*\",\n      \"**/*secret*\",\n      \"**/*credential*\",\n      \"**/*token*\"\n    ]\n  }\n]\n"
+    },
+    {
+      "filename": "originals/rog.search_start.mcp.json",
+      "encoding": "utf-8",
+      "bytes": 1369,
+      "sha256": "8081659969a1b0954e9110d378361acf76d756312123dc5a00374a797d33bafc",
+      "content": "{\n  \"status\": \"fulfilled\",\n  \"value\": {\n    \"content\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"{\\\"authenticated_chatgpt_caller_isolation\\\":false,\\\"automatic_retry\\\":false,\\\"committed_progressive_pages\\\":true,\\\"credential_metadata_resume\\\":true,\\\"effect_confirmed\\\":true,\\\"effect_outcome\\\":\\\"start_acknowledged\\\",\\\"limits\\\":{\\\"bytes\\\":1048576,\\\"entries\\\":2000,\\\"results\\\":32,\\\"seconds\\\":10},\\\"metadata_durability_confirmed\\\":true,\\\"metadata_resume_after_restart\\\":true,\\\"native\\\":{\\\"action\\\":\\\"start\\\",\\\"backend\\\":\\\"native_search_worker\\\",\\\"search_id\\\":\\\"b738b527414411138192d3d157b2c63db4d6a7afde334c657cb02c7bd36fea9f\\\",\\\"snapshot_ready\\\":false,\\\"state\\\":\\\"running\\\"},\\\"observed_state\\\":\\\"running\\\",\\\"ownership_scope\\\":\\\"authenticated_private_operator_credential\\\",\\\"reconcile_via\\\":\\\"search_results or search_list using this existing search_id; never relaunch automatically\\\",\\\"search\\\":{\\\"created_unix_ms\\\":1798456813509,\\\"host\\\":\\\"rog\\\",\\\"kind\\\":\\\"files\\\",\\\"reason\\\":null,\\\"root\\\":\\\"/home/qian-qi/.local/state/heptatrader\\\",\\\"search_id\\\":\\\"b738b527414411138192d3d157b2c63db4d6a7afde334c657cb02c7bd36fea9f\\\",\\\"state\\\":\\\"running\\\"},\\\"session_resume_after_restart\\\":false,\\\"terminal_pages_only\\\":false,\\\"unfinished_search_after_controller_restart\\\":\\\"interrupted_without_relaunch\\\"}\"\n      }\n    ],\n    \"structuredContent\": null,\n    \"isError\": false\n  }\n}\n"
+    },
+    {
+      "filename": "originals/rog.search_results.mcp.json",
+      "encoding": "utf-8",
+      "bytes": 1323,
+      "sha256": "f8d41f240ea4fc8000a8b3d14a80477f4e2982fcd81d89d3598d92f8f5cb000b",
+      "content": "{\n  \"status\": \"fulfilled\",\n  \"value\": {\n    \"content\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"{\\\"authenticated_chatgpt_caller_isolation\\\":false,\\\"credential_metadata_resume\\\":true,\\\"metadata_resume_after_restart\\\":true,\\\"ownership_scope\\\":\\\"authenticated_private_operator_credential\\\",\\\"search\\\":{\\\"created_unix_ms\\\":1798456813509,\\\"host\\\":\\\"rog\\\",\\\"kind\\\":\\\"files\\\",\\\"reason\\\":\\\"native_worker_setup_error\\\",\\\"root\\\":\\\"/home/qian-qi/.local/state/heptatrader\\\",\\\"search_id\\\":\\\"b738b527414411138192d3d157b2c63db4d6a7afde334c657cb02c7bd36fea9f\\\",\\\"state\\\":\\\"failed\\\"},\\\"session_resume_after_restart\\\":false,\\\"snapshot\\\":{\\\"action\\\":\\\"results\\\",\\\"backend\\\":\\\"native_search_worker\\\",\\\"committed_result_bytes\\\":0,\\\"committed_results\\\":0,\\\"next_cursor\\\":null,\\\"progressive\\\":false,\\\"reason\\\":\\\"native_worker_setup_error\\\",\\\"results\\\":[],\\\"search_id\\\":\\\"b738b527414411138192d3d157b2c63db4d6a7afde334c657cb02c7bd36fea9f\\\",\\\"snapshot_ready\\\":false,\\\"state\\\":\\\"failed\\\",\\\"statistics\\\":{\\\"coverage_complete\\\":false,\\\"coverage_reasons\\\":[\\\"native_worker_setup_error\\\"],\\\"coverage_scope\\\":\\\"selected_authorized_regular_single_link_files\\\",\\\"traversal_complete\\\":false}},\\\"unfinished_search_after_controller_restart\\\":\\\"interrupted_without_relaunch\\\"}\"\n      }\n    ],\n    \"structuredContent\": null,\n    \"isError\": false\n  }\n}\n"
+    },
+    {
+      "filename": "originals/desktop.search_start.mcp.json",
+      "encoding": "utf-8",
+      "bytes": 1373,
+      "sha256": "16524f79c082bcfe6abf48cbaa545cf4355c5a6f5c11378b4aec8238d3d971fd",
+      "content": "{\n  \"status\": \"fulfilled\",\n  \"value\": {\n    \"content\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"{\\\"authenticated_chatgpt_caller_isolation\\\":false,\\\"automatic_retry\\\":false,\\\"committed_progressive_pages\\\":true,\\\"credential_metadata_resume\\\":true,\\\"effect_confirmed\\\":true,\\\"effect_outcome\\\":\\\"start_acknowledged\\\",\\\"limits\\\":{\\\"bytes\\\":1048576,\\\"entries\\\":2000,\\\"results\\\":32,\\\"seconds\\\":10},\\\"metadata_durability_confirmed\\\":true,\\\"metadata_resume_after_restart\\\":true,\\\"native\\\":{\\\"action\\\":\\\"start\\\",\\\"backend\\\":\\\"native_search_worker\\\",\\\"search_id\\\":\\\"d00613ab31b25cf56ba1e19d583eb799f659b58343aff78696fca8fd56af4271\\\",\\\"snapshot_ready\\\":false,\\\"state\\\":\\\"running\\\"},\\\"observed_state\\\":\\\"running\\\",\\\"ownership_scope\\\":\\\"authenticated_private_operator_credential\\\",\\\"reconcile_via\\\":\\\"search_results or search_list using this existing search_id; never relaunch automatically\\\",\\\"search\\\":{\\\"created_unix_ms\\\":1798456803949,\\\"host\\\":\\\"desktop\\\",\\\"kind\\\":\\\"files\\\",\\\"reason\\\":null,\\\"root\\\":\\\"/home/qian-qi/.local/state/heptatrader\\\",\\\"search_id\\\":\\\"d00613ab31b25cf56ba1e19d583eb799f659b58343aff78696fca8fd56af4271\\\",\\\"state\\\":\\\"running\\\"},\\\"session_resume_after_restart\\\":false,\\\"terminal_pages_only\\\":false,\\\"unfinished_search_after_controller_restart\\\":\\\"interrupted_without_relaunch\\\"}\"\n      }\n    ],\n    \"structuredContent\": null,\n    \"isError\": false\n  }\n}\n"
+    },
+    {
+      "filename": "originals/desktop.search_results.mcp.json",
+      "encoding": "utf-8",
+      "bytes": 1327,
+      "sha256": "5105e00045858cd0356d1e5fa28b0a0d11d03bc703d5ad1803d2c264085d1827",
+      "content": "{\n  \"status\": \"fulfilled\",\n  \"value\": {\n    \"content\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"{\\\"authenticated_chatgpt_caller_isolation\\\":false,\\\"credential_metadata_resume\\\":true,\\\"metadata_resume_after_restart\\\":true,\\\"ownership_scope\\\":\\\"authenticated_private_operator_credential\\\",\\\"search\\\":{\\\"created_unix_ms\\\":1798456803949,\\\"host\\\":\\\"desktop\\\",\\\"kind\\\":\\\"files\\\",\\\"reason\\\":\\\"native_worker_setup_error\\\",\\\"root\\\":\\\"/home/qian-qi/.local/state/heptatrader\\\",\\\"search_id\\\":\\\"d00613ab31b25cf56ba1e19d583eb799f659b58343aff78696fca8fd56af4271\\\",\\\"state\\\":\\\"failed\\\"},\\\"session_resume_after_restart\\\":false,\\\"snapshot\\\":{\\\"action\\\":\\\"results\\\",\\\"backend\\\":\\\"native_search_worker\\\",\\\"committed_result_bytes\\\":0,\\\"committed_results\\\":0,\\\"next_cursor\\\":null,\\\"progressive\\\":false,\\\"reason\\\":\\\"native_worker_setup_error\\\",\\\"results\\\":[],\\\"search_id\\\":\\\"d00613ab31b25cf56ba1e19d583eb799f659b58343aff78696fca8fd56af4271\\\",\\\"snapshot_ready\\\":false,\\\"state\\\":\\\"failed\\\",\\\"statistics\\\":{\\\"coverage_complete\\\":false,\\\"coverage_reasons\\\":[\\\"native_worker_setup_error\\\"],\\\"coverage_scope\\\":\\\"selected_authorized_regular_single_link_files\\\",\\\"traversal_complete\\\":false}},\\\"unfinished_search_after_controller_restart\\\":\\\"interrupted_without_relaunch\\\"}\"\n      }\n    ],\n    \"structuredContent\": null,\n    \"isError\": false\n  }\n}\n"
+    },
+    {
+      "filename": "originals/rog.process_list.mcp.json",
+      "encoding": "utf-8",
+      "bytes": 274,
+      "sha256": "91fc95bf094ac0938a61c727bc41dac602fceb6401d33b3e81304c9eecccfabc",
+      "content": "{\n  \"status\": \"fulfilled\",\n  \"value\": {\n    \"content\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"tool call error: tool call failed for `codex_apps/h.process_list`\\n\\nCaused by:\\n    Mcp error: -32603: MCP request timed out\"\n      }\n    ],\n    \"isError\": true\n  }\n}\n"
+    },
+    {
+      "filename": "COLLECTION_GAP.json",
+      "encoding": "utf-8",
+      "bytes": 327,
+      "sha256": "c84d35de24d304f52b19de89838dd97019e81b02b890fff7fb8bfab6b70def29",
+      "content": "{\n  \"kind\": \"collector_decode_error_after_both_promises_settled\",\n  \"message\": \"h.process_list returned MCP request timed out for the first result; unwrap threw before saving the second result\",\n  \"rog_saved\": true,\n  \"desktop_raw_response_retained\": false,\n  \"desktop_terminal_result\": \"unknown\",\n  \"automatic_retry\": false\n}\n"
+    }
+  ]
+}
