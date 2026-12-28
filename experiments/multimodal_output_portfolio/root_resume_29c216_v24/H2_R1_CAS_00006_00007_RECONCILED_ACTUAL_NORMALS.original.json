@@ -1,0 +1,153 @@
+{
+  "schema": "ndu.h2.fixed-normal-originals.v1",
+  "source_manifest_sha256": "833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57",
+  "automatic_scientific_retry": false,
+  "stages": [
+    {
+      "id": "cas_00006",
+      "request_original_utf8": "{\"args\":[\"-I\",\"-B\",\"-u\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\"--root\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\"--source-sha\",\"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\"--binding\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\"--binding-sha\",\"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\"--stage\",\"cas\",\"--output\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00006\",\"--plan\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\"--plan-sha\",\"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\"--task\",\"cas_00006\"],\"cpu_quota_percent\":100,\"cwd\":\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\"executable\":\"/usr/bin/python3.14\",\"host\":\"rog\",\"idempotency_key\":\"ndu-h2-saved-cas_00006-29c21622-v1r1\",\"memory_max_bytes\":2147483648,\"nice\":15,\"timeout_seconds\":420}\n",
+      "request_pin": {
+        "bytes": 1087,
+        "path": "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/metadata_requests_once_v1/cas_00006.NORMAL_REQUEST.json",
+        "sha256": "6d4985413899b04b90e4e299759c3a4aeca25ffa57138b11c1aa2d4ce56d6e08"
+      },
+      "start_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\n      \"--root\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\n      \"--source-sha\",\n      \"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\n      \"--binding\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\n      \"--binding-sha\",\n      \"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\n      \"--stage\",\n      \"cas\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00006\",\n      \"--plan\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\n      \"--plan-sha\",\n      \"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\n      \"--task\",\n      \"cas_00006\"\n    ],\n    \"created_unix_ms\": 1798439574498,\n    \"cwd\": \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb5a1be2-49c7-4a5e\",\n    \"idempotency_key\": \"ndu-h2-saved-cas_00006-29c21622-v1r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb5a1be2-49c7-4a5e\",\n    \"request_digest\": \"48595bc2fbd12c7cb2e13d28712a561dd801d1172731d7d23d56dd43f14ae6d1\",\n    \"request_fingerprint\": 5213298936664632444,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb5a1be2-49c7-4a5e\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb5a1be2-49c7-4a5e\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status_observations_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "tool call error: tool call failed for `codex_apps/h.process_status`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+            }
+          ],
+          "isError": true
+        }
+      ],
+      "status_final_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798439579274,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb5a1be2-49c7-4a5e\",\n  \"launch_nonce\": \"7cc956fa4365429356d6d572044188f7\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "logs_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bb5a1be2-49c7-4a5e\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a747275652c22726563656970745f736861323536223a2261363134366634363865383539393737393361323339646562623263326633623239663464353362323432376235346537313565356362343061646163366537227d0a\",\n    \"eof\": true,\n    \"next_offset\": 100,\n    \"offset\": 0,\n    \"size\": 100,\n    \"text\": \"{\\\"passed\\\":true,\\\"receipt_sha256\\\":\\\"a6146f468e85997793a239debb2c2f3b29f4d53b2427b54e715e5cb40adac6e7\\\"}\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ]
+    },
+    {
+      "id": "cas_00007",
+      "request_original_utf8": "{\"args\":[\"-I\",\"-B\",\"-u\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\"--root\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\"--source-sha\",\"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\"--binding\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\"--binding-sha\",\"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\"--stage\",\"cas\",\"--output\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00007\",\"--plan\",\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\"--plan-sha\",\"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\"--task\",\"cas_00007\"],\"cpu_quota_percent\":100,\"cwd\":\"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\"executable\":\"/usr/bin/python3.14\",\"host\":\"rog\",\"idempotency_key\":\"ndu-h2-saved-cas_00007-29c21622-v1r1\",\"memory_max_bytes\":2147483648,\"nice\":15,\"timeout_seconds\":420}\n",
+      "request_pin": {
+        "bytes": 1087,
+        "path": "/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/metadata_requests_once_v1/cas_00007.NORMAL_REQUEST.json",
+        "sha256": "9595955a74c4e0e06f6fe7ef9578d56b80044e2f6ecc13350f7db0fb66e9b067"
+      },
+      "start_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package/source/h2_saved_runner.py\",\n      \"--root\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/source_package\",\n      \"--source-sha\",\n      \"833bed02e1341559eb01212dff579dc26f002c0c471fa947ca1f747046581d57\",\n      \"--binding\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/ROOT_BINDING.json\",\n      \"--binding-sha\",\n      \"50d888c1d45888ef7f1d46b9f3b691c0859e4086f2ecbdf9ebd280bf89a5ea86\",\n      \"--stage\",\n      \"cas\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/cas_00007\",\n      \"--plan\",\n      \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1/first_saved_readback_v1r1/plan/PLAN.json\",\n      \"--plan-sha\",\n      \"12598b08f932a793dbe0cb43d2e9510db9aa3ba3e149f60549189698ab4785d3\",\n      \"--task\",\n      \"cas_00007\"\n    ],\n    \"created_unix_ms\": 1798439772856,\n    \"cwd\": \"/home/qian-qi/work/ndu-h2-sharded-saved-readback-29c21622-v1r1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb5d22b8-49c7-4ad2\",\n    \"idempotency_key\": \"ndu-h2-saved-cas_00007-29c21622-v1r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb5d22b8-49c7-4ad2\",\n    \"request_digest\": \"65e640c4afac472b2492e0bc2fb742972fa36f836ddc5cf0cc2d3c33a7b1a66d\",\n    \"request_fingerprint\": 7342627455979243307,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb5d22b8-49c7-4ad2\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb5d22b8-49c7-4ad2\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status_observations_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2bb5d22b8-49c7-4ad2\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2bb5d22b8-49c7-4ad2 cdac759eb63a065208bb14421039fc90\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2001956\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"3ab86fdf36b24df384cb551a72e0d934\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2bb5d22b8-49c7-4ad2\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2bb5d22b8-49c7-4ad2 cdac759eb63a065208bb14421039fc90\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2001956\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"3ab86fdf36b24df384cb551a72e0d934\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2bb5d22b8-49c7-4ad2\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2bb5d22b8-49c7-4ad2 cdac759eb63a065208bb14421039fc90\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2001956\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"3ab86fdf36b24df384cb551a72e0d934\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a2bb5d22b8-49c7-4ad2\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a2bb5d22b8-49c7-4ad2 cdac759eb63a065208bb14421039fc90\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2001956\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"3ab86fdf36b24df384cb551a72e0d934\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        },
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1798439798547,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb5d22b8-49c7-4ad2\",\n  \"launch_nonce\": \"cdac759eb63a065208bb14421039fc90\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ],
+      "status_final_original": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798439798547,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bb5d22b8-49c7-4ad2\",\n  \"launch_nonce\": \"cdac759eb63a065208bb14421039fc90\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 100,\n      \"stored\": 100\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "logs_original": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bb5d22b8-49c7-4ad2\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a747275652c22726563656970745f736861323536223a2232643533666263363230353738663231356635656465383333336336356565666435373861613130336234363432353264663032333931613065626336386363227d0a\",\n    \"eof\": true,\n    \"next_offset\": 100,\n    \"offset\": 0,\n    \"size\": 100,\n    \"text\": \"{\\\"passed\\\":true,\\\"receipt_sha256\\\":\\\"2d53fbc620578f215f5ede8333c65eefd578aa103b464252df02391a0ebc68cc\\\"}\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      ]
+    }
+  ],
+  "complete": true
+}
