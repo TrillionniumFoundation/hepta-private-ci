@@ -331,7 +331,7 @@ pub(super) fn advance_owner_current(
     owner: &Arc<Mutex<LearningArtifactOwnerService>>,
 ) -> anyhow::Result<()> {
     publish(
-        &mut owner.lock().fixture_result("original owner")?,
+        &mut *owner.lock().fixture_result("original owner")?,
         "unrelated",
         &[1, 2, 3],
         /*head_generation*/ 4,
