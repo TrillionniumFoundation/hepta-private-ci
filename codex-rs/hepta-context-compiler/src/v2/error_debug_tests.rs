@@ -102,7 +102,7 @@ fn secret_admission_error_redacts_diagnostics_and_retains_typed_payload() {
         ]
     );
     assert_eq!(
-        error.clone(),
+        error,
         ContextCompilerV2Error::SecretRejected(item_id.to_string())
     );
     let ContextCompilerV2Error::SecretRejected(retained_item_id) = error else {
