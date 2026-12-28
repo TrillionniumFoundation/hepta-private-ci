@@ -361,6 +361,33 @@ async fn run_with_renewal(
     cold_rebuild: bool,
     consume_renewed: bool,
 ) -> TestResult<()> {
+    run_bound_ordinary(
+        stage_reference,
+        exchange,
+        restart_after_revoke,
+        cold_rebuild,
+        consume_renewed,
+        None,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the fixed sibling worker and an explicit local renewal exchange"]
+async fn ordinary_turn_consumes_regranted_revision_through_worker_cli() -> TestResult<()> {
+    let pin = reopen::WorkerPin::verify_build()?;
+    let exchange = local_task::Exchange::open()?;
+    run_bound_ordinary(true, Some(exchange), true, true, true, Some(pin)).await
+}
+
+async fn run_bound_ordinary(
+    stage_reference: bool,
+    exchange: Option<local_task::Exchange>,
+    restart_after_revoke: bool,
+    cold_rebuild: bool,
+    consume_renewed: bool,
+    worker_pin: Option<reopen::WorkerPin>,
+) -> TestResult<()> {
     const PLAIN: &str = "b04-independent";
     use std::os::unix::net::SocketAddr;
 
@@ -1188,6 +1215,7 @@ async fn run_with_renewal(
             drop(driver);
             drop(authorizer);
             drop(source);
+            let through_cli = worker_pin.is_some();
             let result = pins
                 .consume(
                     &probe,
@@ -1195,6 +1223,7 @@ async fn run_with_renewal(
                         control_socket: agent.layout.agentd_control_socket().to_path_buf(),
                         generation: plain_generation,
                         verifier: public_config.ok_or("missing verifier")?,
+                        worker_pin,
                     },
                 )
                 .await?;
@@ -1203,6 +1232,9 @@ async fn run_with_renewal(
             assert_eq!(result.revision, 3);
             assert_eq!(result.value, first.value.raw());
             assert_eq!(result.generation, plain_generation);
+            if through_cli {
+                eprintln!("B04_HOST cli_exit=0 terminal_success=true output_equals_journal=true");
+            }
             let captured = observed.requests();
             assert_eq!(captured.len(), 4);
             let expected = reopen::renewed_prompt(result.value, &renewed_status.suffix);

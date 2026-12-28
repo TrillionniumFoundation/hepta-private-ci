@@ -509,6 +509,7 @@ async fn cold_rebuild() -> TestResult<()> {
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct RenewedRequest {
+    pub worker_pin: Option<WorkerPin>,
     pub control_socket: PathBuf,
     pub generation: u64,
     pub verifier: codex_hepta_infer_worker_host::final_use_authorizer::FinalUseAuthorizerConfig,
@@ -536,11 +537,16 @@ impl ColdPins {
         probe: &Probe,
         request: RenewedRequest,
     ) -> TestResult<RenewedResult> {
+        let entry = if request.worker_pin.is_some() {
+            "reopen::cold_host_delivery"
+        } else {
+            "reopen::cold_delivery"
+        };
         let bytes = serde_json::to_vec(&(probe, self, &request))?;
         assert!(bytes.len() < 16 * 1024);
         let pid = tokio::task::spawn_blocking(move || -> TestResult<u32> {
             let mut child = Command::new(std::env::current_exe()?)
-                .args(["--ignored", "--exact", "reopen::cold_delivery"])
+                .args(["--ignored", "--exact", entry])
                 .stdin(Stdio::piped())
                 .stdout(Stdio::null())
                 .stderr(Stdio::null())
@@ -568,6 +574,16 @@ impl ColdPins {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[ignore = "requires the local renewal test, an existing issuer and private stdin"]
 async fn cold_delivery() -> TestResult<()> {
+    deliver(false).await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore = "requires the local worker CLI test and its private stdin"]
+async fn cold_host_delivery() -> TestResult<()> {
+    deliver(true).await
+}
+
+async fn deliver(through_cli: bool) -> TestResult<()> {
     use codex_hepta_infer_worker_host::final_use_authorizer::UnixFinalUseAuthorizer;
     use std::os::unix::fs::FileTypeExt;
     use std::os::unix::fs::MetadataExt;
@@ -590,15 +606,7 @@ async fn cold_delivery() -> TestResult<()> {
         assert!(socket.is_absolute() && meta.file_type().is_socket());
         assert_eq!(meta.uid(), uid);
     }
-    let verifier = UnixFinalUseAuthorizer::from_config(request.verifier)?;
-    let driver = super::AppServerModelDriver::new(super::NativeWorkerConfig {
-        agentd_socket: request.control_socket,
-        agent_id: caller.clone(),
-        generation: request.generation,
-        model: "gpt-5.2".to_owned(),
-        timeout: std::time::Duration::from_secs(20),
-    })?
-    .with_turn_start_authorizer(std::sync::Arc::new(verifier));
+    assert_eq!(through_cli, request.worker_pin.is_some());
     let mut journal = super::DurableInferenceControl::open(
         &probe.root.join("ordinary.journal"),
         /*capacity*/ 32,
@@ -617,7 +625,7 @@ async fn cold_delivery() -> TestResult<()> {
     );
     let purpose = memory::SharedExperiencePurposeV1::Replay {
         parameter_scope: SCOPE.to_owned(),
-        artifact_consumer: caller,
+        artifact_consumer: caller.clone(),
     };
     let replay = source
         .read_shared_experience(&consumer, &probe.policy, &purpose)
@@ -628,28 +636,45 @@ async fn cold_delivery() -> TestResult<()> {
         Digest32::from_array(probe.support).to_string()
     );
     let prompt = renewed_prompt(value, &status.suffix);
-    source.revalidate_shared_experience(&replay).await?;
-    let output = driver
-        .run(
-            &mut journal,
-            super::NativeAdmission {
-                request_id: RENEWED.to_owned(),
-                maximum_in_flight: 1,
-            },
-            prompt,
-            /*context_query*/ None,
-            &super::CancellationToken::new(),
-        )
-        .await?;
-    assert!(output.succeeded());
-    let record = journal
-        .native_record(RENEWED)
-        .ok_or("missing fourth record")?;
-    assert_eq!(record.request.worker_generation, request.generation);
-    assert_eq!(record.observation.as_ref(), Some(&output));
-    assert!(journal.native_record(super::STOP).is_none());
-    source.revalidate_shared_experience(&replay).await?;
-    drop(journal);
+    if let Some(pin) = &request.worker_pin {
+        // Release the writer before the genuine host opens this same journal.
+        drop(journal);
+        source.revalidate_shared_experience(&replay).await?;
+        pin.run(&request, &probe, &prompt)?;
+        source.revalidate_shared_experience(&replay).await?;
+    } else {
+        let verifier = UnixFinalUseAuthorizer::from_config(request.verifier)?;
+        let driver = super::AppServerModelDriver::new(super::NativeWorkerConfig {
+            agentd_socket: request.control_socket,
+            agent_id: caller,
+            generation: request.generation,
+            model: "gpt-5.2".to_owned(),
+            timeout: std::time::Duration::from_secs(20),
+        })?
+        .with_turn_start_authorizer(std::sync::Arc::new(verifier));
+        source.revalidate_shared_experience(&replay).await?;
+        let output = driver
+            .run(
+                &mut journal,
+                super::NativeAdmission {
+                    request_id: RENEWED.to_owned(),
+                    maximum_in_flight: 1,
+                },
+                prompt,
+                /*context_query*/ None,
+                &super::CancellationToken::new(),
+            )
+            .await?;
+        assert!(output.succeeded());
+        let record = journal
+            .native_record(RENEWED)
+            .ok_or("missing fourth record")?;
+        assert_eq!(record.request.worker_generation, request.generation);
+        assert_eq!(record.observation.as_ref(), Some(&output));
+        assert!(journal.native_record(super::STOP).is_none());
+        source.revalidate_shared_experience(&replay).await?;
+        drop(journal);
+    }
     let result = RenewedResult {
         pid: std::process::id(),
         selection: probe.selection,
@@ -661,4 +686,135 @@ async fn cold_delivery() -> TestResult<()> {
     serde_json::to_writer(&mut file, &result)?;
     file.sync_all()?;
     Ok(())
+}
+
+// The isolated Cargo build must have produced this exact sibling executable.
+// The environment may supply only the expected digest, never a command.
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct WorkerPin {
+    device: u64,
+    inode: u64,
+    bytes: u64,
+    change: i64,
+    nanos: i64,
+    sha256: String,
+}
+
+impl WorkerPin {
+    fn binary() -> TestResult<PathBuf> {
+        let resolved = codex_utils_cargo_bin::cargo_bin("hepta-infer-worker")?;
+        let mut sibling = std::env::current_exe()?;
+        assert!(sibling.pop());
+        if sibling.ends_with("deps") {
+            assert!(sibling.pop());
+        }
+        sibling.push("hepta-infer-worker");
+        assert_eq!(resolved, sibling);
+        assert_eq!(resolved.canonicalize()?, resolved);
+        assert!(std::fs::symlink_metadata(&resolved)?.is_file());
+        Ok(resolved)
+    }
+
+    pub fn verify_build() -> TestResult<Self> {
+        use sha2::Digest;
+        use std::os::unix::fs::MetadataExt;
+
+        let expected = std::env::var("HEPTA_B04_WORKER_SHA256")?;
+        assert_eq!(expected.len(), 64);
+        let path = Self::binary()?;
+        let mut file = File::open(path)?;
+        let meta = file.metadata()?;
+        let mut hasher = sha2::Sha256::new();
+        let mut buffer = vec![0_u8; 64 * 1024];
+        loop {
+            let count = file.read(&mut buffer)?;
+            if count == 0 {
+                break;
+            }
+            hasher.update(&buffer[..count]);
+        }
+        let sha256 = Digest32::from_array(hasher.finalize().into()).to_string();
+        assert_eq!(sha256, expected);
+        let pin = Self {
+            device: meta.dev(),
+            inode: meta.ino(),
+            bytes: meta.len(),
+            change: meta.ctime(),
+            nanos: meta.ctime_nsec(),
+            sha256,
+        };
+        pin.recheck()?;
+        eprintln!(
+            "B04_HOST verified_sha256={} bytes={}",
+            pin.sha256, pin.bytes
+        );
+        Ok(pin)
+    }
+
+    fn recheck(&self) -> TestResult<PathBuf> {
+        use std::os::unix::fs::MetadataExt;
+
+        let path = Self::binary()?;
+        let meta = std::fs::metadata(&path)?;
+        assert_eq!(meta.dev(), self.device);
+        assert_eq!(meta.ino(), self.inode);
+        assert_eq!(meta.len(), self.bytes);
+        assert_eq!(meta.ctime(), self.change);
+        assert_eq!(meta.ctime_nsec(), self.nanos);
+        Ok(path)
+    }
+
+    fn run(&self, request: &RenewedRequest, probe: &Probe, prompt: &str) -> TestResult<()> {
+        use std::os::unix::fs::OpenOptionsExt;
+        let path = self.recheck()?;
+        let config = probe.root.join("effect").join("local-verifier.json");
+        let mut file = std::fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .mode(0o600)
+            .open(&config)?;
+        serde_json::to_writer(&mut file, &request.verifier)?;
+        file.sync_all()?;
+        drop(file);
+        let journal = probe.root.join("ordinary.journal");
+        let mut worker = Command::new(&path)
+            .env_clear()
+            .env("HOME", &probe.root)
+            .env("TMPDIR", &probe.root)
+            .current_dir(&probe.root)
+            .args(["--profile", "native-app-server", "--agentd-socket"])
+            .arg(&request.control_socket)
+            .arg("--agent-id")
+            .arg(&probe.consumer)
+            .arg("--generation")
+            .arg(request.generation.to_string())
+            .args(["--model", "gpt-5.2", "--journal"])
+            .arg(&journal)
+            .args(["--request-id", RENEWED, "--maximum-in-flight", "1"])
+            .args(["--timeout-ms", "20000", "--final-use-authority-config"])
+            .arg(&config)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null())
+            .spawn()?;
+        assert_ne!(worker.id(), std::process::id());
+        let mut input = worker.stdin.take().ok_or("missing worker stdin")?;
+        let sent = input.write_all(prompt.as_bytes());
+        drop(input);
+        let output = worker.wait_with_output()?;
+        std::fs::remove_file(&config)?;
+        sent?;
+        assert!(output.status.success(), "host command failed");
+        self.recheck()?;
+        let host_output: serde_json::Value = serde_json::from_slice(&output.stdout)?;
+        let opened = super::DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
+        let record = opened.native_record(RENEWED).ok_or("missing host record")?;
+        assert_eq!(record.request.worker_generation, request.generation);
+        let saved = record.observation.as_ref().ok_or("missing host output")?;
+        assert!(saved.succeeded());
+        assert_eq!(host_output, serde_json::to_value(saved)?);
+        assert!(opened.native_record(super::STOP).is_none());
+        Ok(())
+    }
 }
