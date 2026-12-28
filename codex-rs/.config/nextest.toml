@@ -127,3 +127,12 @@ retries = 0
 filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }
+
+# Match the existing FLEET_FIXTURE semaphore's intent under libtest.
+# Nextest runs tests in separate processes, so coordinate the two scenarios here.
+[test-groups.hepta_agentd_fleet_fixture]
+max-threads = 1
+
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-agentd) & binary(five_agent_rolling_upgrade)'
+test-group = 'hepta_agentd_fleet_fixture'

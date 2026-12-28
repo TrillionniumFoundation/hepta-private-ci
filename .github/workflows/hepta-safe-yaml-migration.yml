@@ -1,0 +1,109 @@
+name: Hepta Safe YAML Parser Migration
+
+on:
+  pull_request:
+    paths:
+      - "codex-rs/Cargo.toml"
+      - "codex-rs/Cargo.lock"
+      - "codex-rs/utils/yaml/**"
+      - "codex-rs/third_party/serde-saphyr-2.0.0/**"
+      - "codex-rs/skills/**"
+      - "codex-rs/ext/skills/**"
+      - "codex-rs/core-plugins/**"
+      - "codex-rs/external-agent-migration/**"
+      - ".github/workflows/hepta-safe-yaml-migration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-safe-yaml-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-head-parser-regression:
+    name: Safe Rust YAML admission and compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        shell: bash
+        working-directory: codex-rs
+    steps:
+      - name: Checkout exact PR head without stored credentials
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ci
+      - name: Install exact source toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          components: rustfmt, clippy
+      - name: Install pinned nextest
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
+        with:
+          tool: nextest@0.9.103
+      - name: Bind qualification to the exact source and committed lockfile
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git diff --check
+          mkdir -p "$RUNNER_TEMP/safe-yaml"
+          cargo metadata --locked --format-version 1 > "$RUNNER_TEMP/safe-yaml/cargo-metadata.json"
+          cp Cargo.lock "$RUNNER_TEMP/safe-yaml/Cargo.lock"
+          git diff --binary -- Cargo.lock > "$RUNNER_TEMP/safe-yaml/Cargo.lock.patch"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import tomllib
+
+          lock = Path("Cargo.lock").read_bytes()
+          metadata = json.loads((Path(os.environ["RUNNER_TEMP"]) / "safe-yaml/cargo-metadata.json").read_text())
+          for packages in [tomllib.loads(lock.decode("utf-8"))["package"], metadata["packages"]]:
+              names = {package["name"] for package in packages}
+              forbidden = names & {"serde_yaml", "serde_yml", "unsafe-libyaml"}
+              if forbidden:
+                  raise SystemExit(f"legacy YAML packages remain in the exact graph: {sorted(forbidden)}")
+              if "serde-saphyr" not in names:
+                  raise SystemExit("maintained YAML parser is absent from the exact graph")
+          print("HEPTA_YAML_LOCK_SHA256=" + hashlib.sha256(lock).hexdigest())
+          print("HEPTA_YAML_LOCK_BYTES=" + str(len(lock)))
+          PY
+          git diff --exit-code
+      - name: Retain the exact lockfile and resolved graph
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: safe-yaml-cargo-lock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/safe-yaml/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Check source formatting
+        run: cargo fmt --all -- --check
+      - name: Exercise strict admission and shared compatibility
+        run: >-
+          just test --locked -p codex-utils-yaml -p codex-skills
+          -p codex-skills-extension -p codex-core-plugins
+          -p codex-external-agent-migration --lib
+          --no-tests=fail --retries 0 --failure-output immediate
+      - name: Exercise the unchanged legacy projection corpus
+        run: >-
+          just test --locked -p codex-utils-yaml --test legacy_projection
+          --no-tests=fail --retries 0 --failure-output immediate
+      - name: Strict Clippy for all YAML owner targets
+        run: >-
+          cargo clippy --locked -p codex-utils-yaml -p codex-skills
+          -p codex-skills-extension -p codex-core-plugins
+          -p codex-external-agent-migration --all-targets -- -D warnings
+      - name: Verify exact source cleanliness
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          git diff --check
+          git diff --exit-code

@@ -10,6 +10,7 @@
 //! claim can be made.
 
 use std::collections::BTreeMap;
+use std::collections::btree_map::Entry;
 
 use codex_hepta_contracts::Sha256Digest;
 use serde::Deserialize;
@@ -482,15 +483,26 @@ impl H7QualificationRuntime {
         &mut self,
         event: H7TrajectoryEvent,
     ) -> Result<Sha256Digest, H7RuntimeError> {
-        let trajectory = self
-            .trajectories
-            .entry(event.trajectory_id.clone())
-            .or_insert(H7Trajectory::new(event.trajectory_id.clone())?);
-        trajectory.append(event)?;
-        trajectory
-            .trajectory_sha256
-            .clone()
-            .ok_or(H7RuntimeError::EmptyTrajectory)
+        match self.trajectories.entry(event.trajectory_id.clone()) {
+            Entry::Occupied(entry) => {
+                let trajectory = entry.into_mut();
+                trajectory.append(event)?;
+                trajectory
+                    .trajectory_sha256
+                    .clone()
+                    .ok_or(H7RuntimeError::EmptyTrajectory)
+            }
+            Entry::Vacant(entry) => {
+                let mut trajectory = H7Trajectory::new(entry.key().clone())?;
+                trajectory.append(event)?;
+                let digest = trajectory
+                    .trajectory_sha256
+                    .clone()
+                    .ok_or(H7RuntimeError::EmptyTrajectory)?;
+                entry.insert(trajectory);
+                Ok(digest)
+            }
+        }
     }
 
     pub fn evaluate_trajectory(
@@ -894,6 +906,10 @@ fn digest_serialized<T: Serialize>(value: &T) -> Result<Sha256Digest, H7RuntimeE
         .map_err(|error| H7RuntimeError::Serialization(error.to_string()))?;
     Ok(Sha256Digest::for_bytes(&encoded))
 }
+
+#[cfg(test)]
+#[path = "h7_runtime_append_tests.rs"]
+mod append_tests;
 
 #[cfg(test)]
 mod tests {

@@ -10,6 +10,9 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
+# Production and CI link the sandbox-enabled rusty_v8 archive on every target.
+# Keep Cargo aligned with MODULE.bazel / BUILD.bazel, which already enable this.
+default = ["sandbox"]
 sandbox = ["v8/v8_enable_sandbox"]
 
 [lints]

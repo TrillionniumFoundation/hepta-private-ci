@@ -77,7 +77,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build:
-    timeout-minutes: 30
+    timeout-minutes: ${{ matrix.bazel_config == 'ci-v8-native' && 180 || 30 }}
     name: Build ${{ matrix.variant }} ${{ matrix.target }}
     needs: metadata
     # Metadata always runs; only relevant changes pay for the large matrix.
@@ -94,28 +94,28 @@ jobs:
       matrix:
         include:
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64
             sandbox: false
             target: x86_64-unknown-linux-gnu
             v8_cpu: x64
             variant: release
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64
             sandbox: true
             target: x86_64-unknown-linux-gnu
             v8_cpu: x64
             variant: ptrcomp-sandbox
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64
             sandbox: false
             target: aarch64-unknown-linux-gnu
             v8_cpu: arm64
             variant: release
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64
             sandbox: true
             target: aarch64-unknown-linux-gnu
@@ -150,28 +150,28 @@ jobs:
             v8_cpu: arm64
             variant: ptrcomp-sandbox
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64_musl
             sandbox: false
             target: x86_64-unknown-linux-musl
             v8_cpu: x64
             variant: release
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64_musl
             sandbox: true
             target: x86_64-unknown-linux-musl
             v8_cpu: x64
             variant: ptrcomp-sandbox
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64_musl
             sandbox: false
             target: aarch64-unknown-linux-musl
             v8_cpu: arm64
             variant: release
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64_musl
             sandbox: true
             target: aarch64-unknown-linux-musl
@@ -194,8 +194,6 @@ jobs:
 
       - name: Set up Rust toolchain for Cargo smoke
         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
-        with:
-          toolchain: "1.96.0"
 
       - name: Pin installed Cargo binary
         shell: bash
@@ -318,6 +316,8 @@ jobs:
           cargo_args=(test -p codex-v8-poc)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
+          else
+            cargo_args+=(--no-default-features)
           fi
 
           (
@@ -342,7 +342,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    timeout-minutes: 30
+    timeout-minutes: 180
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
@@ -388,7 +388,6 @@ jobs:
       - name: Set up Codex Rust toolchain for Cargo smoke
         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
         with:
-          toolchain: "1.96.0"
           targets: ${{ matrix.target }}
 
       - name: Install rusty_v8 Rust toolchain

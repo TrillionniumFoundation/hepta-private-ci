@@ -721,12 +721,20 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
     if not selected["full_workspace"]:
         for package in selected["packages"]:
             packages.extend(["-p", package])
+    # Native Hepta CI resolves the verified ptrcomp_sandbox_release V8 pair.
+    # Keep this wrapper feature aligned without changing the selected packages.
+    features = (
+        ["--features", "codex-v8-poc/sandbox"]
+        if "codex-v8-poc" in selected["packages"]
+        else []
+    )
     if action == "test":
         return [
             "just",
             "test",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
         ]
     if action == "fmt":
         return [
@@ -742,6 +750,7 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             "clippy",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
             "--all-targets",
             "--",
             "-D",

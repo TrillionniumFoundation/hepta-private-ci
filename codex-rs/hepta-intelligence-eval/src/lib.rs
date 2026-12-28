@@ -488,3 +488,15 @@ pub use direct_pair_memory_host::DirectPairCurrentSourcesV1;
 pub use direct_pair_memory_host::DirectPairMemoryHostV1;
 #[cfg(feature = "direct-pair-memory-host")]
 pub use direct_pair_memory_host::DirectPairMemoryTaskSourceV1;
+
+mod structural_comparison;
+pub use structural_comparison::FrozenStructuralComparisonV1;
+pub use structural_comparison::SignedStructuralComparisonDecisionV1;
+pub use structural_comparison::SignedStructuralComparisonV1;
+pub use structural_comparison::StructuralComparisonDispositionV1;
+pub use structural_comparison::StructuralComparisonErrorV1;
+pub use structural_comparison::StructuralComparisonObservationV1;
+pub use structural_comparison::StructuralMutationKindV1;
+pub use structural_comparison::assess_signed_structural_comparison_v1;
+pub use structural_comparison::structural_comparison_plan_signing_payload_v1;
+pub use structural_comparison::structural_comparison_signing_payload_v1;

@@ -1,7 +1,11 @@
 use super::from_slice;
+use super::from_slice_strict;
 use super::from_str;
+use super::from_str_strict;
 use super::scalar_mapping;
+use super::scalar_mapping_strict;
 use super::validate;
+use super::validate_strict;
 use pretty_assertions::assert_eq;
 use serde::Deserialize;
 
@@ -113,4 +117,45 @@ fn typed_manifests_and_utf8_slices_share_the_same_parser() {
     assert_eq!(from_slice::<Manifest>(input.as_bytes()).unwrap(), expected);
     assert!(from_slice::<Manifest>(&[0xff, 0xfe]).is_err());
     assert!(from_str::<Manifest>("name: demo\ndescription: [wrong]").is_err());
+}
+
+#[test]
+fn strict_entrypoints_reject_unsupported_tags_on_root_keys_values_and_ignored_fields() {
+    for input in [
+        "!custom\nname: demo\ndescription: visible\n",
+        "!custom name: demo\ndescription: visible\n",
+        "name: demo\ndescription: !custom hidden\n",
+        "name: demo\ndescription: visible\nignored: !custom [hidden]\n",
+    ] {
+        assert!(from_str_strict::<Manifest>(input).is_err(), "{input}");
+        assert!(
+            from_slice_strict::<Manifest>(input.as_bytes()).is_err(),
+            "{input}"
+        );
+        assert!(validate_strict(input).is_err(), "{input}");
+        assert!(scalar_mapping_strict(input).is_err(), "{input}");
+    }
+}
+
+#[test]
+fn strict_entrypoints_preserve_standard_tags_aliases_and_literal_scalar_compatibility() {
+    let input = "name: &name !!str 0123\ndescription: *name\n";
+    let expected = Manifest {
+        name: "0123".to_string(),
+        description: "0123".to_string(),
+    };
+    assert_eq!(from_str_strict::<Manifest>(input).unwrap(), expected);
+    assert_eq!(
+        from_slice_strict::<Manifest>(input.as_bytes()).unwrap(),
+        expected
+    );
+    validate_strict(input).unwrap();
+    assert_eq!(
+        scalar_mapping_strict(input).unwrap(),
+        scalar_mapping(input).unwrap()
+    );
+    assert_eq!(
+        scalar_mapping_strict("name: NO\ndescription: 0x10\n").unwrap(),
+        scalar_mapping("name: NO\ndescription: 0x10\n").unwrap()
+    );
 }
