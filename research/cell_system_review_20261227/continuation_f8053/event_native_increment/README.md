@@ -65,7 +65,9 @@ v2 输入/权重/状态/输出仍为 Q40，RMS 内部改为两个 base-2^60 正�
 证明 wide square/sum/search 的全部中间值 fit i64。全域 RMS Lipschitz 界
 可从未改变的预注册 9001 收紧为 1964；16 事件七头理论外界从
 0.6730561466292784 改善为 0.03806821336365829。这个界仍然很松，不能
-据此宣称全域百万分之一精度。独立证明由 root 保存在 continuation_r2_f8053。
+据此宣称全域百万分之一精度。独立证明已恢复、重新执行并保存为
+[R3 数值复核](../../continuation_r3_f8053/EVENT_STEM_NUMERICAL_REVIEW.md)，其中包含
+v1 舍入估计勘误、精确有理数递推和可运行检查器；冻结协议与实验阈值保持原样。
 
 两次真实编译失败均保留：build_0001 不支持 bool.xor；build_0002 入口漏写
 alloc effect。修复 HIA 接线后，build_0003 为 v1，build_0004_v2 为 v2。
