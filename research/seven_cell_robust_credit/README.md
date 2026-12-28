@@ -4,6 +4,14 @@
 
 **建议保留 V8 的宿主和权责边界，把细胞内部的计算、状态与改变自己的方式拆开。** 一个有状态、可追溯后果、可拒绝更新的 DecisionCell 可以作为共同基本单位。先保留七种功能职责，允许同一职责产生多种时间尺度和专业化实例。本次在一个 Rust 候选树中接通了类型化时间状态、持久记忆信用、分裂与学习阶段恢复，在研究程序中跑通了七个 HIA 数值职责。现有证据不支持一般性递归自我改进或全面胜过已有 Agent。
 
+## 12 月 28 日 03:19 UTC
+
+[七类职责与架构](CELL_STATUS.md) · [全分支对象审计](DEC27_AUDIT.md) · [计算神经科学研究依据](DECISION.md) · [普通任务证据库合批](SCHEMA_BATCH_RUN.md) · [16 项计时](SAMPLE_TICKS.md)
+
+**当前决策是保留七种职责和一个可分化接口，允许替换单个输出的选择规则。** [纽约六站试验](REG47_RESULTS.md)上，12078 个后续问题的主组 Brier 为 .151131，比外部 GEPA 低 3.3291%。按[原登记的冷进程与访问成本](REG47_COST.md)两机通过，工程优化后的[常驻 CPU](REG49_WARM.md)也低于外部方法。第二、三代继承未通过，排除有历史重叠风险的两站后，预测和三次继承均未达到全部条件。
+
+[跨代共同选择](LINKED_TRANSFER.md) · [保持旧预测的精确限制](IDENTITY_RETENTION.md) · [首次纽约缺测](NYC_RESULTS.md) · [加速方法](NYC_GRID.md) · [版本保存](ARCHIVE.md) · [三种恢复代价](ARCHIVE_RESULTS.md) · [历史定标与混合登记](METRO_DESIGN.md) · [冻结记录](REG47_LOCK.md) · [连续分离界与事后可行解](REG48_LIMITS.md) · [新站点资格](REG50_CLOCK.md)
+
 ## 12 月 28 日 01:30 UTC
 
 [七类职责、共同干细胞与架构取舍](CELL_STATUS.md) · [全分支清点](DEC27_AUDIT.md) · [研究依据](DECISION.md) · [证据池并发修复](SERIAL_EVIDENCE_RUN.md) · [普通任务的受控实测](SAMPLE_RESULTS.md)
