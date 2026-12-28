@@ -400,3 +400,33 @@ fn original_read_view_keeps_failed_ack_phase_chain_fenced_after_restoration() {
     );
     assert_eq!(fixture.checkpoint_files(), restored);
 }
+
+#[cfg(windows)]
+#[test]
+fn ack_readback_requires_writable_flush_and_actual_retry_without_rewriting() {
+    use std::os::windows::fs::OpenOptionsExt;
+
+    const FILE_SHARE_READ: u32 = 0x0000_0001;
+    for complete_provenance in [false, true] {
+        let fixture = AcknowledgedStore::new(complete_provenance);
+        let before = fixture.checkpoint_files();
+        let blocker = OpenOptions::new()
+            .read(/*read*/ true)
+            .share_mode(FILE_SHARE_READ)
+            .open(fixture.ack_path())
+            .fixture("existing ACK denies a writable reopen");
+        assert!(matches!(
+            fixture
+                .owner
+                .reconcile_acknowledged_publication(&fixture.checkpoint),
+            Err(ArtifactOwnerHostError::Indeterminate)
+        ));
+        assert_eq!(fixture.checkpoint_files(), before);
+        drop(blocker);
+        fixture
+            .owner
+            .reconcile_acknowledged_publication(&fixture.checkpoint)
+            .fixture("actual retry flushes the same existing ACK");
+        assert_eq!(fixture.checkpoint_files(), before);
+    }
+}

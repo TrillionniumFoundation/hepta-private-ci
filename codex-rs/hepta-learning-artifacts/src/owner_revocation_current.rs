@@ -511,7 +511,7 @@ pub(super) fn validate_reader_store(
             ArtifactPublicationPhaseV1::Acknowledged,
         );
         let file = open_owner_file(&path)?;
-        sync_recovered_owner_file(&file)?;
+        sync_recovered_owner_file(&file, &path)?;
         durability::sync_parent(&path)?;
         verify_owner_file(&file, &path)?;
     }

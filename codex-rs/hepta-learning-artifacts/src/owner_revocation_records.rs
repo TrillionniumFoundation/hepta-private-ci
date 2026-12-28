@@ -88,7 +88,7 @@ impl Checkpoint {
         if bytes != self.encode() {
             return Err(ArtifactOwnerHostError::CheckpointMismatch);
         }
-        sync_recovered_owner_file(&file)?;
+        sync_recovered_owner_file(&file, &path)?;
         sync_owner_directory(&root.join(DIRECTORY))?;
         verify_owner_file(&file, &path)
     }

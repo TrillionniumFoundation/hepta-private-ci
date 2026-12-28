@@ -79,7 +79,7 @@ impl LearningArtifactOwnerHost {
         {
             return Err(ArtifactOwnerHostError::Indeterminate);
         }
-        sync_recovered_owner_file(&file)?;
+        sync_recovered_owner_file(&file, &path)?;
         sync_owner_directory(path.parent().ok_or(ArtifactOwnerHostError::PathBoundary)?)?;
         verify_owner_file(&file, &path)
     }

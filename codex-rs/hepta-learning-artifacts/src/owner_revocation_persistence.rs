@@ -24,12 +24,13 @@ impl LearningArtifactOwnerHost {
             match write_registry_snapshot_beneath(&self.root, &relative, registry, binding) {
                 Ok(receipt) => receipt,
                 Err(crate::ArtifactStorageError::AlreadyExists) => {
-                    let file = File::open(self.root.join(&relative))?;
+                    let path = self.root.join(&relative);
+                    let file = File::open(&path)?;
                     let reopened = read_registry_snapshot(file.try_clone()?, expected)?;
                     if reopened.snapshot().head_digest != expected.head_digest {
                         return Err(ArtifactOwnerHostError::CheckpointMismatch);
                     }
-                    sync_recovered_owner_file(&file)?;
+                    sync_recovered_owner_file(&file, &path)?;
                     expected
                 }
                 Err(error) => return Err(error.into()),
@@ -74,13 +75,14 @@ impl LearningArtifactOwnerHost {
         ) {
             Ok(receipt) => receipt,
             Err(crate::ArtifactStorageError::AlreadyExists) => {
-                let file = File::open(self.root.join(&relative))?;
+                let path = self.root.join(&relative);
+                let file = File::open(&path)?;
                 let reopened =
                     read_registry_head_witness(file.try_clone()?, expected_receipt, &requirement)?;
                 if reopened != signed.witness {
                     return Err(ArtifactOwnerHostError::CurrentHeadConflict);
                 }
-                sync_recovered_owner_file(&file)?;
+                sync_recovered_owner_file(&file, &path)?;
                 expected_receipt
             }
             Err(error) => return Err(error.into()),

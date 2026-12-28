@@ -128,7 +128,7 @@ impl LearningArtifactOwnerHost {
                 if !complete_installation && !separate_staging {
                     return Err(ArtifactOwnerHostError::PathBoundary);
                 }
-                sync_recovered_owner_file(file)?;
+                sync_recovered_owner_file(file, path)?;
                 if !same_drain_recovery_file(metadata, &fs::symlink_metadata(path)?)
                     || !same_drain_recovery_file(metadata, &file.metadata()?)
                 {

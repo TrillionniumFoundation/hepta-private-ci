@@ -142,6 +142,12 @@ mod checkpoint_codec;
 mod checkpoint_durability;
 #[path = "owner_durability.rs"]
 mod durability;
+#[cfg(windows)]
+#[path = "owner_recovered_sync_windows.rs"]
+mod recovered_sync_windows;
+#[cfg(all(test, windows))]
+#[path = "owner_recovered_sync_tests.rs"]
+mod recovered_sync_tests;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 #[path = "owner_current_store.rs"]
 mod owner_current_store;
@@ -777,7 +783,7 @@ impl LearningArtifactOwnerHost {
                     &manifest.artifact_id,
                 )?;
                 verify_owner_file(&file, &path)?;
-                sync_recovered_owner_file(&file)?;
+                sync_recovered_owner_file(&file, &path)?;
                 (Digest32::of_bytes(&loaded), loaded.len() as u64)
             }
             Err(error) => return Err(error.into()),
@@ -873,7 +879,7 @@ impl LearningArtifactOwnerHost {
                     if reopened.snapshot().head_digest != expected.head_digest {
                         return Err(ArtifactOwnerHostError::CheckpointMismatch);
                     }
-                    sync_recovered_owner_file(&file)?;
+                    sync_recovered_owner_file(&file, &path)?;
                     expected
                 }
                 Err(error) => return Err(error.into()),
@@ -992,7 +998,7 @@ impl LearningArtifactOwnerHost {
                 if reopened != signed.witness {
                     return Err(ArtifactOwnerHostError::CurrentHeadConflict);
                 }
-                sync_recovered_owner_file(&file)?;
+                sync_recovered_owner_file(&file, &path)?;
                 expected_receipt
             }
             Err(error) => return Err(error.into()),
@@ -1544,13 +1550,22 @@ fn sync_owner_directory(path: &Path) -> Result<(), ArtifactOwnerHostError> {
     Ok(())
 }
 
-fn sync_recovered_owner_file(file: &File) -> Result<(), ArtifactOwnerHostError> {
+fn sync_recovered_owner_file(file: &File, path: &Path) -> Result<(), ArtifactOwnerHostError> {
     #[cfg(unix)]
-    file.sync_all()
-        .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
-    #[cfg(not(unix))]
-    let _ = file;
-    Ok(())
+    {
+        let _ = path;
+        file.sync_all()
+            .map_err(|_| ArtifactOwnerHostError::Indeterminate)
+    }
+    #[cfg(windows)]
+    {
+        recovered_sync_windows::sync(file, path)
+    }
+    #[cfg(not(any(unix, windows)))]
+    {
+        let _ = (file, path);
+        Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::Unsupported))
+    }
 }
 
 fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactOwnerHostError> {
@@ -1569,7 +1584,7 @@ fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactO
             if existing != bytes {
                 return Err(ArtifactOwnerHostError::IdentityConflict);
             }
-            sync_recovered_owner_file(&file)?;
+            sync_recovered_owner_file(&file, path)?;
         }
         Err(error) => return Err(error.into()),
     }

@@ -492,3 +492,50 @@ fn dataset_ack_durability_recheck_never_recreates_a_missing_ack() {
         receipt
     );
 }
+
+#[cfg(windows)]
+#[test]
+fn dataset_ack_retry_requires_an_actual_existing_file_flush() {
+    use std::os::windows::fs::OpenOptionsExt;
+
+    const FILE_SHARE_READ: u32 = 0x0000_0001;
+    let Fixture {
+        directory,
+        mut owner,
+        withdrawals,
+        request,
+        before: _,
+        after,
+    } = fixture();
+    let (receipt, _) = owner
+        .publish_dataset_revocation(&request, &after, &withdrawals, /*now*/ 20)
+        .fixture("actual acknowledged dataset Revoke");
+    let checkpoint = super::super::revocation_records::latest(directory.path())
+        .fixture("durable dataset journal")
+        .pop()
+        .fixture("acknowledged dataset transaction");
+    assert_eq!(checkpoint.phase, Phase::Acknowledged);
+    let path = checkpoint.path(directory.path());
+    let before = fs::read(&path).fixture("retain exact dataset ACK bytes");
+    let blocker = OpenOptions::new()
+        .read(/*read*/ true)
+        .share_mode(FILE_SHARE_READ)
+        .open(&path)
+        .fixture("dataset ACK denies a writable reopen");
+    assert!(matches!(
+        checkpoint.sync_existing_ack(directory.path()),
+        Err(ArtifactOwnerHostError::Indeterminate)
+    ));
+    assert!(matches!(
+        owner.publish_dataset_revocation(&request, &after, &withdrawals, /*now*/ 20),
+        Err(ArtifactOwnerHostError::Indeterminate)
+    ));
+    assert_eq!(fs::read(&path).fixture("failed retry preserves ACK"), before);
+    drop(blocker);
+    let (replayed_receipt, replayed) = owner
+        .publish_dataset_revocation(&request, &after, &withdrawals, /*now*/ 20)
+        .fixture("exact retry performs the real dataset ACK flush");
+    assert!(replayed);
+    assert_eq!(replayed_receipt, receipt);
+    assert_eq!(fs::read(path).fixture("successful retry preserves ACK"), before);
+}

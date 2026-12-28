@@ -2,6 +2,7 @@
 use super::*;
 use crate::test_support::FixtureValue;
 use crate::test_support::artifact_test_dir;
+use pretty_assertions::assert_eq;
 use std::os::windows::fs::OpenOptionsExt;
 
 #[test]
@@ -43,4 +44,40 @@ fn recovered_file_sync_reports_indeterminate_when_write_sharing_is_denied() {
         sync_recovered_owner_file(&held, &path),
         Err(ArtifactOwnerHostError::Indeterminate)
     ));
+}
+
+#[test]
+fn recovered_file_sync_rejects_same_bytes_under_a_replaced_name() {
+    let directory = artifact_test_dir();
+    let path = directory.path().join("record");
+    let retained = directory.path().join("retained-record");
+    let expected = b"same-record-bytes";
+    write_create_only_or_exact(&path, expected).fixture("original owner record");
+    let held = open_owner_file(&path).fixture("retain original read handle");
+    fs::rename(&path, &retained).fixture("retain original object under another name");
+    write_create_only_or_exact(&path, expected).fixture("different object with identical bytes");
+    assert!(matches!(
+        sync_recovered_owner_file(&held, &path),
+        Err(ArtifactOwnerHostError::PathBoundary)
+    ));
+    assert_eq!(fs::read(&path).fixture("replacement bytes"), expected);
+    assert_eq!(fs::read(retained).fixture("original bytes"), expected);
+}
+
+#[test]
+fn recovered_file_sync_never_creates_a_missing_name() {
+    let directory = artifact_test_dir();
+    let path = directory.path().join("record");
+    let missing = directory.path().join("missing-record");
+    write_create_only_or_exact(&path, b"retained-record").fixture("original owner record");
+    let held = open_owner_file(&path).fixture("retain original read handle");
+    assert!(matches!(
+        sync_recovered_owner_file(&held, &missing),
+        Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound))
+    ));
+    assert!(!missing.try_exists().fixture("missing name remains absent"));
+    assert_eq!(
+        fs::read(path).fixture("original record remains exact"),
+        b"retained-record"
+    );
 }
