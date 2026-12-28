@@ -1239,6 +1239,18 @@ async fn run_routed(
     assert_eq!(independent.value, Some(next.value.raw()));
     assert_eq!(control.native_record(FIRST), Some(&saved));
     let second = control.native_record(NEXT).ok_or("next missing")?.clone();
+    let capture_state = |id: &str| -> TestResult<&'static str> {
+        Ok(match control.native_capture_record(id)? {
+            None => "absent",
+            Some(row) if row.response.is_some() => "response",
+            Some(_) => "pending",
+        })
+    };
+    eprintln!(
+        "B04_ORDINARY_HISTORY physical=2 first_capture={} next_capture={}",
+        capture_state(FIRST)?,
+        capture_state(NEXT)?,
+    );
     assert_eq!(second.request.worker_generation, generation);
     assert_ne!(
         saved.request.worker_generation,

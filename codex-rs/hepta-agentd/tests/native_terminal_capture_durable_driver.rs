@@ -26,6 +26,8 @@ mod endpoint;
 mod host;
 #[path = "support/native_capture_observer.rs"]
 mod observer;
+#[path = "support/native_capture_original.rs"]
+mod original;
 #[path = "../src/native_terminal_owners_test_support.rs"]
 mod owners;
 
@@ -53,6 +55,9 @@ async fn run_fixture() -> TestResult<()> {
     )
     .await?;
     let client = endpoint.client(host.signing.principals[1].principal_id.clone())?;
+    let first_id = host.request().admission.request_id;
+    let original_path = host.root.path().join("original-decision.json");
+    let pin = original::freeze(&original_path, &first_id, &host.original)?;
     let learning = NativeDurableTerminalLearningV1::new(
         host.handle.clone(),
         host.policy.clone(),
@@ -60,7 +65,7 @@ async fn run_fixture() -> TestResult<()> {
         client.clone(),
         Duration::from_secs(5),
     )?;
-    let first_id = host.request().admission.request_id;
+
     let result = host
         .driver
         .run_intelligence_with_durable_learning(
@@ -102,14 +107,20 @@ async fn run_fixture() -> TestResult<()> {
     };
     assert_eq!(outcome.value, None);
     assert_eq!(outcome.observed_at, None);
+    assert_eq!(
+        outcome.terminality,
+        codex_hepta_learning_ledger::AuthenticatedOutcomeTerminality::Censored
+    );
 
     // Destroy caller objects and close the actual file owner. The independent
     // endpoint can be absent: a complete saved intent needs only exact history.
     drop(learning);
     drop(control);
+    drop(host.original);
     endpoint.stop().await?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     assert_eq!(control.native_capture_record(&first_id)?, Some(&saved));
+    host.original = original::read(&original_path, &first_id, pin)?;
     let recovered = NativeDurableTerminalLearningV1::new(
         host.handle.clone(),
         host.policy.clone(),
@@ -138,6 +149,52 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(
         receipt.ledger_binding_digest.to_string(),
         saved.request.ledger_binding_digest
+    );
+    let snapshot_bytes = [
+        journal.clone(),
+        host.root.path().join("learning/ledger"),
+        host.root.path().join("learning/witness"),
+        original_path.clone(),
+    ];
+    let capture_bytes = || -> TestResult<Vec<Vec<u8>>> {
+        Ok(snapshot_bytes
+            .iter()
+            .map(std::fs::read)
+            .collect::<std::io::Result<_>>()?)
+    };
+    let unchanged = capture_bytes()?;
+    for _ in 0..2 {
+        let pair = recovered
+            .saved_history_pair(&control, &first_id, &CancellationToken::new())
+            .await?;
+        let Some(
+            [
+                SharedTerminalRuntimeRecoveryV1::HistoricalAppend(decision),
+                SharedTerminalRuntimeRecoveryV1::HistoricalAppend(outcome),
+            ],
+        ) = pair
+        else {
+            return Err("missing physical request history pair".into());
+        };
+        assert_eq!(decision.state, HistoricalAppendStateV1::WitnessAcknowledged);
+        assert_eq!(decision.witness, receipt.witness);
+        assert_eq!(
+            decision.ledger_binding_digest,
+            receipt.ledger_binding_digest
+        );
+        assert_eq!(decision.append.sequence, before[0].sequence);
+        assert_eq!(decision.append.event_digest, before[0].event_digest);
+        assert_eq!(decision.append.chain_digest, before[0].chain_digest);
+        assert_eq!(outcome, receipt);
+        assert_eq!(control.native_capture_record(&first_id)?, Some(&saved));
+        assert!(
+            capture_bytes()? == unchanged,
+            "read-only handoff changed durable bytes"
+        );
+    }
+    assert_eq!(observer.calls.load(Ordering::SeqCst), 1);
+    eprintln!(
+        "B04_SAVED_HISTORY physical=1 original_reloaded=true reads=2 decision=true outcome=censored observer_stopped=true files_unchanged=true"
     );
     assert_eq!(host.records().await?, before);
     assert_eq!(first.requests().len(), 1);
@@ -184,6 +241,14 @@ async fn run_fixture() -> TestResult<()> {
         .ok_or("pending persisted")?
         .clone();
     assert!(pending.response.is_none());
+    assert!(
+        learning
+            .saved_history_pair(&control, &second_id, &CancellationToken::new())
+            .await?
+            .is_none()
+    );
+    assert_eq!(endpoint.queries.load(Ordering::SeqCst), 0);
+    assert_eq!(control.native_capture_record(&second_id)?, Some(&pending));
     assert_eq!(endpoint.submits.load(Ordering::SeqCst), 1);
     assert_eq!(observer.calls.load(Ordering::SeqCst), 2);
     let before = host.records().await?;
@@ -226,6 +291,14 @@ async fn run_fixture() -> TestResult<()> {
         .clone();
     assert_eq!(after.request, pending.request);
     assert!(after.response.is_some());
+    assert!(
+        learning
+            .saved_history_pair(&control, &second_id, &CancellationToken::new())
+            .await?
+            .is_none()
+    );
+    assert_eq!(control.native_capture_record(&second_id)?, Some(&after));
+    eprintln!("B04_SAVED_HISTORY pending_read=absent signed_without_append=absent");
     assert_eq!(endpoint.submits.load(Ordering::SeqCst), 0);
     assert_eq!(endpoint.queries.load(Ordering::SeqCst), 1);
     assert_eq!(observer.calls.load(Ordering::SeqCst), 2);
