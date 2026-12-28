@@ -86,10 +86,13 @@ ELF、上游模型/参数源码、编译回执与协议。重跑必须用新输�
 
 ## 资源、运输与复现
 
-当前 h 工具目录、已安装 HeptaRuntime CLI 和插件目录未暴露可调用的
-Colab/Kaggle facade；旧 Colab allocation 已 released。本轮先用 operator/
-local CPU 完成资格，未称为云执行，未安装其他 provider 或修改访问控制。
-待真实云通道恢复，可以直接运行保留的自包含 CPU 载荷。
+首轮资格使用 operator/local CPU，旧 Colab allocation 已 released。
+后续资源复核在 ROG 定位到已有官方 `hepta-compute` 入口，版本
+`0.1.11-private-owned-encoder-v1+adoption-v1`。纽约时间 2026-12-27 20:21
+的实际 evaluate 显示三个 Colab CPU 账户 ready、三个 Kaggle 账户 HTTP_ERROR，
+见 [原始观察](../../continuation_r3_f8053/COMPUTE_READINESS_R3.json)。
+因此此前未发现入口的记录不应被解释为云接入不存在。新梯度阶段按同一官方
+router 的 plan/execute/collect 合同执行；本表已有 ROG/local 前向记录不重标为云结果。
 
 ```bash
 python3 cloud_native_event_v2.py \
