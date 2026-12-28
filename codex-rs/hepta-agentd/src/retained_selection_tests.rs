@@ -410,6 +410,60 @@ fn matching_selection_reopens_read_only_and_still_waits_for_a_task() -> Result<(
         )?;
         assert_eq!(wait, art::RetainedUseWaitV1::NextTask);
     }
+    let pins = saved.pins(&registry, &trust);
+    let read = || -> Result<RetainedSelectionReadbackV1> {
+        Ok(read_retained_selection_v1(
+            File::open(&saved.file)?,
+            &pins,
+            &registry.ticket,
+            &saved.attestation,
+            NOW,
+        )?)
+    };
+    let original = art::read_learning_iteration_snapshot(
+        File::open(&saved.file)?,
+        saved.pin,
+        saved.scope.clone(),
+    )?;
+    let snapshot = original.snapshot();
+    let last = snapshot.receipts.last().ok_or("selection")?;
+    let previous = last.predecessor;
+    let mut operation = b"hepta.agentd.learning-retained-task-operation.v1\0".to_vec();
+    operation.extend_from_slice(snapshot.request.operation_id.as_str().as_bytes());
+    operation.extend_from_slice(previous.as_array());
+    let source = art::CellStatePartitionV1 {
+        principal_id: snapshot.request.principal_id.clone(),
+        agent_id: snapshot.request.agent_id.clone(),
+        cell_id: snapshot.request.cell_id.clone(),
+        run_id: snapshot.request.source_run_id.clone(),
+    };
+    let original_ticket = registry
+        .policy
+        .verify(&registry.ticket, &registry.current, NOW)?;
+    let baseline = snapshot.request.selected_bundle.digest()?;
+    let observed = serde_json::to_value(read()?)?;
+    assert_eq!(
+        observed,
+        serde_json::json!({
+            "schema": "hepta.agentd.retained-selection-pins.v1",
+            "authority": "DENY_ALL",
+            "current_permission": "NOT_EXPORTED",
+            "snapshot_sha256": Digest32::of_bytes(&before).to_string(),
+            "scope_binding": saved.scope.binding().to_string(),
+            "records": saved.pin.records,
+            "learning_head": saved.pin.head_digest.to_string(),
+            "learning_decision_head": previous.to_string(),
+            "selection_digest": original_ticket.selection_digest().to_string(),
+            "source_task_receipt": snapshot.request.completed_task_receipt.to_string(),
+            "source_selected_artifact": registry.ticket.content_digest.to_string(),
+            "source_selected_bundle": baseline.to_string(),
+            "source_partition_digest": source.digest().to_string(),
+            "retained_operation_digest": Digest32::of_bytes(&operation).to_string(),
+            "principal_is_digest": false,
+        })
+    );
+    assert_eq!(serde_json::to_value(read()?)?, observed);
+    eprintln!("B04_RETAINED_SELECTION {observed}");
     assert_eq!(std::fs::read(&saved.file)?, before);
     Ok(())
 }
@@ -475,6 +529,18 @@ fn separate_operations_keep_their_own_scope_and_selection_attestation() -> Resul
     );
     assert!(matches!(
         recheck_retained_selection_v1(
+            File::open(&second.file)?,
+            &pins,
+            &registry.ticket,
+            &first.attestation,
+            NOW
+        ),
+        Err(RetainedSelectionErrorV1::Evidence(
+            ledger::SignedEvidenceError::PayloadMismatch
+        ))
+    ));
+    assert!(matches!(
+        read_retained_selection_v1(
             File::open(&second.file)?,
             &pins,
             &registry.ticket,

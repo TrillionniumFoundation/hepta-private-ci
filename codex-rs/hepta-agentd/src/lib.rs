@@ -73,6 +73,8 @@ pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
 pub use retained_selection::RetainedSelectionErrorV1;
 pub use retained_selection::RetainedSelectionPinsV1;
+pub use retained_selection::RetainedSelectionReadbackV1;
+pub use retained_selection::read_retained_selection_v1;
 pub use retained_selection::recheck_retained_selection_v1;
 pub use shared_terminal_cell::AgentdSharedReplayHostV1;
 pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
