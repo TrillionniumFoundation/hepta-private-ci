@@ -4,6 +4,12 @@
 //! Close/reopen covers the caller journal. This is not an entire daemon restart
 //! or a claim about live users, independent usefulness, or tool trajectory capture.
 
+use codex_hepta_agentd::OrdinaryDecisionFileV1;
+use codex_hepta_agentd::OrdinaryDecisionJournalV1;
+use codex_hepta_memory::workspace_binding_digest;
+use codex_hepta_types::Digest32;
+use std::fs::File;
+use std::fs::OpenOptions;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
@@ -53,23 +59,86 @@ async fn run_fixture() -> TestResult<()> {
     )
     .await?;
     let client = endpoint.client(host.signing.principals[1].principal_id.clone())?;
-    let learning = NativeDurableTerminalLearningV1::new(
+
+    // This fixture has already appended the original through the runtime.
+    // Replay its exact signed input into a private file without an ACK suffix.
+    // The product integration suite separately covers pre-commit reservation.
+    let workspace: Digest32 = workspace_binding_digest(&host.identity.workspace)
+        .as_str()
+        .parse()?;
+    let learning = OrdinaryLearningHostV1::new(
+        &host.driver,
+        workspace,
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
         client.clone(),
         Duration::from_secs(5),
     )?;
     let first_id = host.request().admission.request_id;
-    let result = host
-        .driver
-        .run_intelligence_with_durable_learning(
+    let operation = learning.operation(&host.request())?;
+    let ledger = owners::digest("native-ledger-binding");
+    let decision_file = host.root.path().join("ordinary-decision");
+    let slot = OpenOptions::new()
+        .create_new(true)
+        .read(true)
+        .write(true)
+        .open(&decision_file)?;
+    let journal_owner = OrdinaryDecisionJournalV1::new(ledger, 1)?;
+    let pin = journal_owner.reserve(
+        slot,
+        &owners::open_directory(host.root.path())?,
+        operation,
+        &host.original,
+    )?;
+    drop(journal_owner);
+    let original =
+        OrdinaryDecisionFileV1::reopen(File::open(&decision_file)?, ledger, operation, pin)?;
+    let mut wrong = host.request();
+    wrong.prompt.push('!');
+    assert!(
+        learning
+            .run(&mut control, wrong, &original, &CancellationToken::new())
+            .await
+            .is_err()
+    );
+    let mut changed = host.request();
+    changed.intelligence.expected_revision += 1;
+    assert!(
+        learning
+            .run(&mut control, changed, &original, &CancellationToken::new())
+            .await
+            .is_err()
+    );
+    let cancelled = CancellationToken::new();
+    cancelled.cancel();
+    assert!(
+        learning
+            .run(&mut control, host.request(), &original, &cancelled)
+            .await
+            .is_err()
+    );
+    assert!(control.native_record(&first_id).is_none());
+    assert_eq!(endpoint.submits.load(Ordering::SeqCst), 0);
+    let result = learning
+        .run(
             &mut control,
             host.request(),
-            Some(&learning),
+            &original,
             &CancellationToken::new(),
         )
         .await?;
+    assert!(
+        learning
+            .run(
+                &mut control,
+                host.request(),
+                &original,
+                &CancellationToken::new()
+            )
+            .await
+            .is_err()
+    );
+    drop(original);
     assert!(result.output.succeeded());
     let NativeDurableCaptureV1::KnownCommit {
         attempt_id,
@@ -110,16 +179,38 @@ async fn run_fixture() -> TestResult<()> {
     endpoint.stop().await?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     assert_eq!(control.native_capture_record(&first_id)?, Some(&saved));
-    let recovered = NativeDurableTerminalLearningV1::new(
+
+    let recovered = OrdinaryLearningHostV1::new(
+        &host.driver,
+        workspace,
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
         client,
         Duration::from_secs(5),
     )?;
+    let restored_file =
+        OrdinaryDecisionFileV1::reopen(File::open(&decision_file)?, ledger, operation, pin)?;
+    assert!(
+        recovered
+            .reconcile(
+                &mut control,
+                &first_id,
+                Digest32::ZERO,
+                &restored_file,
+                &CancellationToken::new()
+            )
+            .await
+            .is_err()
+    );
     let status = recovered
-        .reconcile_capture(&mut control, &first_id, &CancellationToken::new())
-        .await;
+        .reconcile(
+            &mut control,
+            &first_id,
+            operation,
+            &restored_file,
+            &CancellationToken::new(),
+        )
+        .await?;
     let NativeDurableCaptureV1::HistoricalOutcomeReceipt {
         attempt_id: restored,
         recovery,

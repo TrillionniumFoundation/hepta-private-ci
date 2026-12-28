@@ -52,6 +52,7 @@ fn lock(file: &File) -> Result<()> {
 /// Read the exact journaled generator evidence on cold start. Never use the
 /// local suffix alone as an acknowledgement. No writer capability is stored.
 pub struct OrdinaryDecisionFileV1 {
+    operation: Digest32,
     ledger: Digest32,
     intent: Intent,
     observed: Option<[u8; LEN]>,
@@ -170,11 +171,19 @@ impl OrdinaryDecisionFileV1 {
             None
         };
         Ok(Self {
+            operation,
             ledger,
             intent,
             observed,
             uncertain: extra != 0 && observed.is_none(),
         })
+    }
+
+    pub fn operation_digest(&self) -> Digest32 {
+        self.operation
+    }
+    pub fn episode_id(&self) -> &codex_hepta_types::StableId {
+        &self.intent.decision.episode_id
     }
 
     pub fn storage_uncertain(&self) -> bool {
@@ -227,8 +236,14 @@ impl OrdinaryDecisionFileV1 {
     /// Recover inputs for the normal native preparation path. The native owner
     /// must still check the run, observed source and live grants in that path.
     pub async fn for_capture(&self, handle: &Handle) -> Result<Intent> {
+        Ok(self.confirmed_for_capture(handle).await?.0)
+    }
+
+    /// Return both the authenticated input and the exact receipt observed in
+    /// the same query. Neither substitutes for current native admission.
+    pub async fn confirmed_for_capture(&self, handle: &Handle) -> Result<(Intent, History)> {
         match self.inspect(handle).await? {
-            Some(h) if h.state == State::WitnessAcknowledged => Ok(self.intent.clone()),
+            Some(h) if h.state == State::WitnessAcknowledged => Ok((self.intent.clone(), h)),
             _ => Err(Error::Unconfirmed),
         }
     }

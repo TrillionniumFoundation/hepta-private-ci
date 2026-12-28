@@ -1,0 +1,176 @@
+//! Explicit in-process host for an intelligence-bound ordinary request.
+//! This borrows the one real driver. The caller holds the sole native control
+//! and supplies its pre-admitted Agentd endpoint and protected Observer client.
+//! Nothing here creates a model dispatch grant, trust root, or learning signer.
+use std::time::Duration;
+
+use codex_hepta_agentd::OrdinaryDecisionFileV1;
+use codex_hepta_agentd::SharedTerminalRuntimeHandleV1;
+use codex_hepta_contracts::Sha256Digest;
+use codex_hepta_infer_core::durable_control::DurableInferenceControl;
+use codex_hepta_types::Digest32;
+use tokio::time::timeout;
+use tokio_util::sync::CancellationToken;
+
+use super::AppServerModelDriver;
+use super::NativeDurableCaptureV1;
+use super::NativeDurableLearningRunOutputV1;
+use super::NativeDurableTerminalLearningV1;
+use super::NativeIntelligenceLearningRunV1;
+use super::NativeObserverPayloadV1;
+use super::Result;
+use super::UnixNativeTerminalObserverV1;
+
+pub struct OrdinaryLearningHostV1<'a> {
+    driver: &'a AppServerModelDriver,
+    workspace: Digest32,
+    runtime: SharedTerminalRuntimeHandleV1,
+    policy: Sha256Digest,
+    observer: UnixNativeTerminalObserverV1,
+    wait: Duration,
+}
+
+impl<'a> OrdinaryLearningHostV1<'a> {
+    pub fn new(
+        driver: &'a AppServerModelDriver,
+        workspace: Digest32,
+        runtime: SharedTerminalRuntimeHandleV1,
+        policy: Sha256Digest,
+        observer: UnixNativeTerminalObserverV1,
+        wait: Duration,
+    ) -> Result<Self> {
+        if workspace.is_zero() || wait.is_zero() || wait > Duration::from_secs(30) {
+            return Err("invalid ordinary host workspace or decision timeout".into());
+        }
+        Ok(Self {
+            driver,
+            workspace,
+            runtime,
+            policy,
+            observer,
+            wait,
+        })
+    }
+
+    /// Use this digest when reserving a private Decision journal. The caller
+    /// retains the operation and returned intent digest independently. The
+    /// serialized identity contains only digests for prompt and context text.
+    pub fn operation(&self, request: &NativeIntelligenceLearningRunV1) -> Result<Digest32> {
+        let config = &self.driver.config;
+        let binding = &request.intelligence;
+        let text = |s: &str| Digest32::of_bytes(s.as_bytes()).into_array();
+        let raw = serde_json::to_vec(&(
+            "hepta.worker.ordinary-decision-operation.v1",
+            self.workspace.into_array(),
+            (config.agent_id.as_str(), config.generation, &config.model),
+            (
+                self.policy.as_str(),
+                self.observer.endpoint_digest().to_string(),
+            ),
+            (
+                &request.admission.request_id,
+                request.admission.maximum_in_flight,
+            ),
+            (
+                &binding.run_id,
+                binding.expected_revision,
+                &binding.context_digest,
+                &binding.envelope_digest,
+            ),
+            text(&request.prompt),
+            request.context_query.as_deref().map(text),
+        ))?;
+        Ok(Digest32::of_bytes(&raw))
+    }
+
+    async fn recover(
+        &self,
+        record: &OrdinaryDecisionFileV1,
+        cancel: &CancellationToken,
+    ) -> Result<(NativeDurableTerminalLearningV1, Digest32, Digest32)> {
+        let (original, history) = tokio::select! {
+            biased;
+            _=cancel.cancelled()=>return Err("ordinary decision check cancelled".into()),
+            data=timeout(self.wait,record.confirmed_for_capture(&self.runtime))=>data??,
+        };
+        let learning = NativeDurableTerminalLearningV1::new(
+            self.runtime.clone(),
+            self.policy.clone(),
+            original,
+            self.observer.clone(),
+            self.wait,
+        )?;
+        Ok((
+            learning,
+            history.append.event_digest,
+            history.ledger_binding_digest,
+        ))
+    }
+
+    /// First dispatch only. Retrying this call cannot repeat a physical record.
+    /// Ordinary driver admission, final-use authority and the native Observer
+    /// retain their full checks. The capture status is separate from output.
+    pub async fn run(
+        &self,
+        control: &mut DurableInferenceControl,
+        request: NativeIntelligenceLearningRunV1,
+        record: &OrdinaryDecisionFileV1,
+        cancel: &CancellationToken,
+    ) -> Result<NativeDurableLearningRunOutputV1> {
+        if self.operation(&request)? != record.operation_digest()
+            || record.episode_id().as_str() != request.intelligence.run_id
+        {
+            return Err("journal does not bind this ordinary request".into());
+        }
+        let id = &request.admission.request_id;
+        if control.native_record(id).is_some() || control.native_capture_record(id)?.is_some() {
+            return Err("existing physical request requires read-only reconciliation".into());
+        }
+        let (learning, _, _) = self.recover(record, cancel).await?;
+        if cancel.is_cancelled() {
+            return Err("cancelled before native dispatch".into());
+        }
+        self.driver
+            .run_intelligence_with_durable_learning(control, request, Some(&learning), cancel)
+            .await
+    }
+
+    /// No prompt, new physical call, or new Observer submission on cold read.
+    /// The operation is looked up by the host using its own retained request ID.
+    pub async fn reconcile(
+        &self,
+        control: &mut DurableInferenceControl,
+        request_id: &str,
+        operation: Digest32,
+        record: &OrdinaryDecisionFileV1,
+        cancel: &CancellationToken,
+    ) -> Result<NativeDurableCaptureV1> {
+        let saved = control
+            .native_capture_record(request_id)?
+            .ok_or("missing saved ordinary attempt")?;
+        let payload: NativeObserverPayloadV1 = serde_json::from_str(&saved.request.request_json)?;
+        let binding = payload.binding()?;
+        if operation != record.operation_digest()
+            || saved.request.native_request_id != request_id
+            || binding.observation.operation_id.as_str() != request_id
+            || binding.observation.agent_id != self.driver.config.agent_id
+            || binding.observation.spawn_generation != self.driver.config.generation
+            || binding.observation.model != self.driver.config.model
+            || binding.observation.run_id != *record.episode_id()
+            || binding.consumer_workspace_digest != self.workspace
+            || binding.source_policy_id.to_string() != self.policy.as_str()
+            || self.observer.endpoint_digest().to_string() != saved.request.observer_endpoint_digest
+        {
+            return Err("saved attempt does not match this host or Decision".into());
+        }
+        let (learning, event, ledger) = self.recover(record, cancel).await?;
+        if event != binding.decision_event_digest
+            || ledger.to_string() != saved.request.ledger_binding_digest
+        {
+            return Err("saved attempt was made against another ledger or Decision".into());
+        }
+        Ok(learning
+            .reconcile_capture(control, request_id, cancel)
+            .await)
+    }
+}
