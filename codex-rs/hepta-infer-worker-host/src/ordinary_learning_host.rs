@@ -13,6 +13,7 @@ use std::fs::File;
 use std::time::Duration;
 
 use codex_hepta_agentd::OrdinaryDecisionFileV1;
+use codex_hepta_agentd::OrdinaryDecisionInspectionV1;
 use codex_hepta_agentd::SharedTerminalRuntimeHandleV1;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
@@ -138,21 +139,92 @@ impl<'a> OrdinaryLearningHostV1<'a> {
     }
 
     fn lookup(&self, request_id: &str) -> Result<Digest32> {
-        if request_id.is_empty() {
-            return Err("missing ordinary lookup request ID".into());
-        }
         let config = &self.driver.config;
-        let body = serde_json::to_vec(&(
-            "hepta.worker.ordinary-lookup.v1",
-            self.workspace.into_array(),
+        Self::lookup_key(
+            self.workspace,
             config.agent_id.as_str(),
             config.generation,
             &config.model,
             self.policy.as_str(),
-            self.observer.endpoint_digest().to_string(),
+            &self.observer.endpoint_digest().to_string(),
+            request_id,
+        )
+    }
+
+    fn lookup_key(
+        workspace: Digest32,
+        agent: &str,
+        generation: u64,
+        model: &str,
+        policy: &str,
+        endpoint: &str,
+        request_id: &str,
+    ) -> Result<Digest32> {
+        if request_id.is_empty() {
+            return Err("missing ordinary lookup request ID".into());
+        }
+        let body = serde_json::to_vec(&(
+            "hepta.worker.ordinary-lookup.v1",
+            workspace.into_array(),
+            agent,
+            generation,
+            model,
+            policy,
+            endpoint,
             request_id,
         ))?;
         Ok(Digest32::of_bytes(&body))
+    }
+
+    /// Read the original identities from the host's durable physical and
+    /// capture journals. This requires no live driver, endpoint, signer, or
+    /// previous-generation process. The caller supplies the configured ledger
+    /// and private files. Only exact offline Decision inspection is exposed.
+    pub fn inspect_saved_decision(
+        control: &DurableInferenceControl,
+        request_id: &str,
+        ledger: Digest32,
+        file: File,
+        index: File,
+    ) -> Result<OrdinaryDecisionInspectionV1> {
+        let saved = control
+            .native_capture_record(request_id)?
+            .ok_or("missing saved capture")?;
+        let physical = control
+            .native_record(request_id)
+            .ok_or("missing original native record")?;
+        let request = &saved.request;
+        let payload: NativeObserverPayloadV1 = serde_json::from_str(&request.request_json)?;
+        let binding = payload.binding()?;
+        let observed = &binding.observation;
+        if request.native_request_id != request_id
+            || request.ledger_binding_digest != ledger.to_string()
+            || request.ledger_binding_digest != payload.ledger_binding_digest
+            || request.expected_predecessor != payload.expected_predecessor
+            || request.native_record_digest != payload.native_record_digest
+            || request.observer_endpoint_digest != payload.observer_endpoint_digest
+            || observed.operation_id.as_str() != request_id
+            || physical.request.principal_id != observed.agent_id.to_string()
+            || physical.request.worker_generation != observed.spawn_generation
+            || physical.request.model != observed.model
+            || physical.observation.as_ref() != Some(&payload.output)
+        {
+            return Err("recorded owner and physical capture differ".into());
+        }
+        let key = Self::lookup_key(
+            binding.consumer_workspace_digest,
+            observed.agent_id.as_str(),
+            observed.spawn_generation,
+            &observed.model,
+            &binding.source_policy_id.to_string(),
+            &request.observer_endpoint_digest,
+            request_id,
+        )?;
+        let record = OrdinaryDecisionFileV1::reopen_indexed(file, index, ledger, key)?;
+        if record.episode_id() != &observed.run_id {
+            return Err("Decision and captured run differ".into());
+        }
+        Ok(record.for_inspection(binding.decision_event_digest)?)
     }
 
     /// Sync two private files in the same directory on a blocking thread.

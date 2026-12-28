@@ -1,7 +1,7 @@
 #![cfg(unix)]
 //! The real public daemon and driver with a local independent Observer fixture.
 //! This target owns its own process-wide Codex home.
-//! Close/reopen covers the caller journal. This is not an entire daemon restart
+//! Fresh process reads caller and owner files after Agentd exits. No new live daemon
 //! or a claim about live users, independent usefulness, or tool trajectory capture.
 
 use codex_hepta_agentd::AgentdIntuitionPolicyError as PolicyError;
@@ -41,6 +41,9 @@ mod owners;
 
 #[path = "support/native_capture_durable_response.rs"]
 mod response;
+
+#[path = "support/native_capture_cold_process.rs"]
+mod cold;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends()
@@ -609,6 +612,12 @@ async fn run_fixture() -> TestResult<()> {
         2
     );
     endpoint.stop().await?;
-    host.shutdown().await;
+    let issued = host.signing.now;
+    drop(control);
+    drop(learning);
+    drop(wrong);
+    drop(owner);
+    let root = host.stop_preserving_root().await;
+    cold::check(root.path(), issued)?;
     Ok(())
 }

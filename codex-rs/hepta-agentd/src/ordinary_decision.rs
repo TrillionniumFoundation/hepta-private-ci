@@ -26,6 +26,7 @@ mod record;
 #[path = "ordinary_decision_wire.rs"]
 mod wire;
 pub use record::OrdinaryDecisionFileV1;
+pub use record::OrdinaryDecisionInspectionV1;
 use record::Slot;
 
 #[derive(Debug, thiserror::Error)]

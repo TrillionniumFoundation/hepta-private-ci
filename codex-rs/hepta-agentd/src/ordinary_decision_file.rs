@@ -255,3 +255,35 @@ impl OrdinaryDecisionFileV1 {
         }
     }
 }
+
+/// A saved physical attempt constrains the event digest that the ledger must
+/// return. The offline reader cannot issue tickets or recover dispatch inputs.
+pub struct OrdinaryDecisionInspectionV1 {
+    saved: OrdinaryDecisionFileV1,
+    event: Digest32,
+}
+
+impl OrdinaryDecisionFileV1 {
+    pub fn for_inspection(self, expected: Digest32) -> Result<OrdinaryDecisionInspectionV1> {
+        if expected.is_zero() {
+            return Err(Error::Malformed);
+        }
+        Ok(OrdinaryDecisionInspectionV1 {
+            saved: self,
+            event: expected,
+        })
+    }
+}
+
+impl OrdinaryDecisionInspectionV1 {
+    pub fn inspect_owner(&self, writer: &LedgerWriter) -> Result<History> {
+        let history = self
+            .saved
+            .inspect_owner(writer)?
+            .ok_or(Error::Unconfirmed)?;
+        if history.append.event_digest != self.event {
+            return Err(Error::Conflict);
+        }
+        Ok(history)
+    }
+}

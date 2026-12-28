@@ -351,10 +351,15 @@ impl DriverHost {
     }
 
     pub async fn shutdown(self) {
+        drop(self.stop_preserving_root().await);
+    }
+
+    pub async fn stop_preserving_root(self) -> tempfile::TempDir {
         self.runtime.abort();
         let _ = self.runtime.await;
         self.issuer.abort();
         let _ = self.issuer.await;
+        self.root
     }
 }
 

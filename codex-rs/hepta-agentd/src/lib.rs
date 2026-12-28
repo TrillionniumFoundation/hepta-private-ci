@@ -254,6 +254,7 @@ pub use objective_runtime::AgentdObservedObjectiveInputV1;
 pub use objective_runtime::ObjectiveInputCapacityV1;
 pub use ordinary_decision::OrdinaryDecisionErrorV1;
 pub use ordinary_decision::OrdinaryDecisionFileV1;
+pub use ordinary_decision::OrdinaryDecisionInspectionV1;
 pub use ordinary_decision::OrdinaryDecisionJournalV1;
 pub use ordinary_decision::OrdinaryReservedDecisionV1;
 pub use plasticity_host::AgentdPlasticityAdmissionInputV1;
