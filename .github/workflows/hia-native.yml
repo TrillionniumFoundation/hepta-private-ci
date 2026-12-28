@@ -233,6 +233,7 @@ jobs:
         run: |
           python3 scripts/test_hepta_ci_v8.py
           python3 hia/tests/test_validate.py
+          python3 hia/tests/test_prepare_ndu_original_archives.py
           python3 hia/tests/test_validation_mode_compatibility.py
           python3 hia/tests/test_qualification_custody.py
           python3 hia/tests/test_validation_matrix.py
@@ -274,6 +275,12 @@ jobs:
           python3 hia/tests/refresh_qualification_contracts.py --check
           python3 hia/tests/test_algorithm_input_provenance.py
           CODEX_REPO_ROOT="$PWD" python3 scripts/codex_package/test_hia.py
+
+      - name: Prepare exact original NDU archive inputs
+        run: |
+          python3 -B source/hia/prepare_ndu_original_archives.py \
+            --archive-cache "${CARGO_HOME:-$HOME/.cargo}/registry/cache/index.crates.io-1949cf8c6b5b557f" \
+            --report "${{ runner.temp }}/hia-ndu-original-archives-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}.json"
 
       - name: Test Linux sandbox library
         id: linux_sandbox
@@ -365,6 +372,7 @@ jobs:
           producer = temporary / ("hia-source-producer-" + suffix)
           file_limit, total_limit, entry_limit = 16 * 1024**2, 64 * 1024**2, 4096
           patterns = [
+              (temporary, "hia-ndu-original-archives-" + suffix + ".json"),
               (owners, "summary.json"), (producer, "preparation.json"),
               (producer, "cold.json"), (producer, "cold.cold/qualification.json"),
               (owners, "logs/*.stderr"), (owners, "logs/*.stdout"),
@@ -454,6 +462,7 @@ jobs:
           name: "hia-native-evidence-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
           path: |
             ${{ runner.temp }}/hia-agentd-inputs-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/
+            ${{ runner.temp }}/hia-ndu-original-archives-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-exec-skew-nextest-control/
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-sandbox-target-${{ github.run_id }}-${{ github.run_attempt }}.json
