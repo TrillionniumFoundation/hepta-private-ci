@@ -12,6 +12,7 @@ pub(super) struct Sample {
     pub(super) ticket: Digest32,
     a: bool,
     local: Option<(bool, bool)>,
+    pub(super) replica: Option<FixedQ32>,
 }
 
 pub(super) fn value(one: bool) -> FixedQ32 {
@@ -59,6 +60,16 @@ impl Sample {
         }
     }
 
+    // Cover every A/B1/B2 triple. These cases never use external labels.
+    pub(super) fn pairs() -> [Self; 8] {
+        std::array::from_fn(|i| Self {
+            ticket: Digest32::of_bytes(&[0xb2, i as u8]),
+            a: i & 4 != 0,
+            local: Some((i & 2 != 0, i & 4 == 0)),
+            replica: Some(value(i & 1 != 0)),
+        })
+    }
+
     pub(super) fn inputs() -> Vec<Self> {
         match std::env::var("HEPTA_PUBLISHED_TEST_SAMPLE") {
             Ok(s) => {
@@ -69,6 +80,7 @@ impl Sample {
                     ticket,
                     a: a == "1",
                     local: None,
+                    replica: None,
                 }]
             }
             Err(std::env::VarError::NotPresent) => [
@@ -83,6 +95,7 @@ impl Sample {
                 ticket: Digest32::of_bytes(&[i as u8]),
                 a,
                 local: Some((b, c)),
+                replica: None,
             })
             .collect(),
             Err(_) => panic!("invalid sample"),

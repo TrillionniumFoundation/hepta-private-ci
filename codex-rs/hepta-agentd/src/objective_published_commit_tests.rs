@@ -398,3 +398,11 @@ async fn published_terminal_scored_sample_survives_restart() {
         }
     }
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn published_terminal_orders_two_shadow_probes_before_observation() {
+    for data in sample::Sample::pairs() {
+        let run = Box::pin(exercise(Case::Sample(data)));
+        codex_state::SqliteConfig::with_serial_evidence_pools(run).await;
+    }
+}

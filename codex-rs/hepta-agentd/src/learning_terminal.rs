@@ -37,8 +37,11 @@ pub use forecast_read::selected_forecast_use_v1;
 
 #[path = "learning_forecast.rs"]
 mod forecast;
+pub use forecast::AgentdForecastBankReadV1;
+pub use forecast::AgentdForecastBankV1;
 pub use forecast::AgentdForecastTrialV1;
 pub use forecast::selected_forecast_probe_v1;
+pub use forecast::selected_forecast_replica_v1;
 pub use forecast::selected_success_unit_v1;
 
 #[path = "learning_heads.rs"]

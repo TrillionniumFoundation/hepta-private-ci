@@ -27,6 +27,8 @@ use codex_hepta_types::FixedQ32;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
 
+#[path = "objective_published_bank_tests.rs"]
+mod bank;
 #[path = "objective_published_use_tests.rs"]
 mod consumption;
 #[path = "objective_published_learning_tests.rs"]
@@ -154,6 +156,15 @@ async fn compare(
     file.sync_all().unwrap();
     std::fs::File::open(storage).unwrap().sync_all().unwrap();
     assert_eq!(std::fs::read(&path).unwrap(), trial.commitment().as_array());
+    let shadow = Box::pin(bank::prepare(
+        case,
+        frozen,
+        profile,
+        fit,
+        (&retained.prepared, &sink),
+        storage,
+    ))
+    .await;
     let (label, expected) = match case {
         super::Case::Improve | super::Case::UseCandidate => (FixedQ32::ONE, Disposition::Qualified),
         super::Case::Retain | super::Case::UseParent => (FixedQ32::ZERO, Disposition::NoUpdate),
@@ -209,6 +220,17 @@ async fn compare(
     assert_eq!(*disposition, expected);
     assert!(!judged.1.is_zero());
     assert_eq!(std::fs::read(path).unwrap(), trial.commitment().as_array());
+    if let Some(pending) = shadow {
+        Box::pin(pending.verify(
+            case,
+            &observed,
+            label,
+            parent,
+            &fixture.state.identity().home_root,
+            storage,
+        ))
+        .await;
+    }
     observed.cancellation.cancel();
     observed.actor.await.unwrap().unwrap();
     cancellation.cancel();
@@ -634,6 +656,10 @@ pub(super) fn check_child(
             "handoff",
             "answer",
             "use-ledger",
+            "bank-plan",
+            "bank-observation",
+            "bank-first",
+            "bank-replica",
         ]
         .map(|name| match std::fs::read(dir.join(name)) {
             Ok(data) => Some(data),
@@ -646,6 +672,10 @@ pub(super) fn check_child(
                         | "handoff"
                         | "answer"
                         | "use-ledger"
+                        | "bank-plan"
+                        | "bank-observation"
+                        | "bank-first"
+                        | "bank-replica"
                 ) && error.kind() == std::io::ErrorKind::NotFound =>
             {
                 None
@@ -684,6 +714,22 @@ pub(super) fn check_child(
             .collect::<Vec<_>>();
         assert_eq!(lines.len(), 1);
         println!("{}", lines[0]);
+        let reports: Vec<_> = stdout
+            .lines()
+            .filter(|s| s.starts_with("SHADOW "))
+            .collect();
+        if path
+            .parent()
+            .unwrap()
+            .join("bank-plan")
+            .try_exists()
+            .unwrap()
+        {
+            assert_eq!(reports.len(), 1);
+            println!("{}", reports[0]);
+        } else {
+            assert!(reports.is_empty());
+        }
     }
     assert_eq!(before(), original);
 }

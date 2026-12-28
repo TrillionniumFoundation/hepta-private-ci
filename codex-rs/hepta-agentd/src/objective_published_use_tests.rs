@@ -22,7 +22,7 @@ use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 
-fn persist(root: &Path, key: &str, value: &[u8]) -> Digest32 {
+pub(super) fn persist(root: &Path, key: &str, value: &[u8]) -> Digest32 {
     let path = root.join(key);
     let mut f = File::create_new(&path).unwrap();
     f.write_all(value).unwrap();
@@ -145,6 +145,9 @@ pub(super) async fn consume(
     checkpoint.extend_from_slice(estimate.input_digest.as_array());
     checkpoint.extend_from_slice(&estimate.prediction_q32.to_be_bytes());
     checkpoint.extend_from_slice(&prior.to_be_bytes());
+    if matches!(case, Case::Sample(sample) if sample.replica.is_some()) {
+        checkpoint.extend_from_slice(super::bank::shadow(root).as_array());
+    }
     let checkpoint_digest = persist(root, "answer", &checkpoint);
     let handoff = if !estimate.retained {
         let mut pair = parent.as_array().to_vec();
@@ -237,7 +240,8 @@ pub(super) fn recover(
     let choice = std::fs::read(root.join("chosen")).unwrap();
     assert_eq!(choice, selected.as_array());
     let raw = std::fs::read(root.join("answer")).unwrap();
-    assert_eq!(raw.len(), 80);
+    let paired = root.join("bank-plan").try_exists().unwrap();
+    assert_eq!(raw.len(), if paired { 112 } else { 80 });
     assert_eq!(&raw[..32], choice.as_slice());
     assert_ne!(&raw[32..64], [0; 32].as_slice());
     let predicted = u64::from_be_bytes(raw[64..72].try_into().unwrap());
@@ -297,6 +301,10 @@ pub(super) fn recover(
     };
     assert_eq!(*selection, Digest32::of_bytes(&choice));
     assert_eq!(*checkpoint, Digest32::of_bytes(&raw));
+    if paired {
+        assert!(sample);
+        super::bank::recover(root, source, reference, &raw[80..]);
+    }
     let mut prefix = finished.clone();
     prefix.receipts.pop();
     prefix.head_digest = last.predecessor;

@@ -30,6 +30,12 @@ use crate::PreparedAgentdIntuitionDecisionV3;
 use crate::learning_runtime::confirm_terminal_history;
 use crate::learning_runtime::now_seconds;
 
+#[path = "learning_forecast_bank.rs"]
+mod bank;
+pub use bank::AgentdForecastBankReadV1;
+pub use bank::AgentdForecastBankV1;
+pub use bank::selected_forecast_replica_v1;
+
 /// The Observer must use a binary success label for the selected action.
 pub fn selected_success_unit_v1() -> Digest32 {
     Digest32::of_bytes(b"hepta.agentd.observed-binary-success.v1\0")
@@ -73,7 +79,24 @@ impl AgentdForecastTrialV1 {
         prepared: &PreparedAgentdIntuitionDecisionV3,
         sink: &IntuitionPolicyLearningSink,
     ) -> Result<Self, Error> {
-        let run = selected_forecast_probe_v1(frozen)?;
+        Self::open_for_probe(
+            frozen,
+            profile,
+            fitted,
+            prepared,
+            sink,
+            selected_forecast_probe_v1(frozen)?,
+        )
+    }
+
+    fn open_for_probe(
+        frozen: &Snapshot,
+        profile: &TerminalCellProfileV1,
+        fitted: &AgentdSelectedForecastV1,
+        prepared: &PreparedAgentdIntuitionDecisionV3,
+        sink: &IntuitionPolicyLearningSink,
+        run: StableId,
+    ) -> Result<Self, Error> {
         let request = &frozen.request;
         let start = frozen.receipts.last().ok_or(INVALID)?;
         let Observation::Training {
@@ -205,6 +228,27 @@ impl AgentdForecastTrialV1 {
         terminal: &SharedTerminalRuntimeHandleV1,
         capture: &Capture,
     ) -> Result<(Observation, Digest32), Error> {
+        let (y, evidence) = self.observed(terminal, capture).await?;
+        let disposition = if self.proposed.abs_diff(y) < self.reference.abs_diff(y) {
+            Disposition::Qualified
+        } else {
+            Disposition::NoUpdate
+        };
+        Ok((
+            Observation::Evaluation {
+                candidate_bundle: self.candidate,
+                evaluation_profile: selected_forecast_evaluation_v1(),
+                disposition,
+            },
+            evidence,
+        ))
+    }
+
+    async fn observed(
+        &self,
+        terminal: &SharedTerminalRuntimeHandleV1,
+        capture: &Capture,
+    ) -> Result<(u64, Digest32), Error> {
         confirm_terminal_history(terminal, capture)
             .await
             .map_err(|_| INVALID)?;
@@ -234,24 +278,12 @@ impl AgentdForecastTrialV1 {
             return Err(INVALID);
         }
         let y = u64::try_from(actual.raw()).map_err(|_| INVALID)?;
-        let disposition = if self.proposed.abs_diff(y) < self.reference.abs_diff(y) {
-            Disposition::Qualified
-        } else {
-            Disposition::NoUpdate
-        };
         let evidence = Digest32::of_parts(&[
             b"hepta.agentd.selected-forecast.observed.v1",
             self.context.as_array(),
             o.event_digest.as_array(),
             ledger.head_digest.as_array(),
         ]);
-        Ok((
-            Observation::Evaluation {
-                candidate_bundle: self.candidate,
-                evaluation_profile: selected_forecast_evaluation_v1(),
-                disposition,
-            },
-            evidence,
-        ))
+        Ok((y, evidence))
     }
 }
