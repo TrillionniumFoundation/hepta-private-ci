@@ -40,10 +40,45 @@ fn report_never_promotes_a_fixture_and_contains_all_controls() {
     let rows = data::parse(&data::smoke_corpus()).unwrap();
     let arms = controls::train_arms(&rows).unwrap();
     let text = report::experiment_report(&arms, &rows, 123, true).unwrap();
-    assert!(text.contains("\"production_qualified\":false"));
-    assert!(text.contains("\"citation_entailment_precision\":null"));
-    assert_eq!(text.matches("\"arm\":").count(), 7);
-    assert_eq!(text.matches("\"simultaneous_95_interval\":").count(), 21);
+    #[derive(serde::Deserialize)]
+    struct Window {
+        simultaneous_95_interval: [f64; 2],
+        citation_entailment_precision: serde_json::Value,
+    }
+    #[derive(serde::Deserialize)]
+    #[serde(deny_unknown_fields, rename_all = "PascalCase")]
+    struct Windows {
+        future_a: Window,
+        future_b: Window,
+        retention: Window,
+    }
+    #[derive(serde::Deserialize)]
+    struct ArmReport {
+        arm: String,
+        windows: Windows,
+    }
+    #[derive(serde::Deserialize)]
+    struct LabReport {
+        synthetic_smoke: bool,
+        production_qualified: bool,
+        superiority_claim: bool,
+        arms: Vec<ArmReport>,
+    }
+
+    let parsed: LabReport = serde_json::from_str(&text).unwrap();
+    assert!(parsed.synthetic_smoke);
+    assert!(!parsed.production_qualified);
+    assert!(!parsed.superiority_claim);
+    assert_eq!(parsed.arms.len(), 7);
+    for (record, trained) in parsed.arms.iter().zip(&arms) {
+        assert_eq!(record.arm, trained.name);
+        let windows = &record.windows;
+        for window in [&windows.future_a, &windows.future_b, &windows.retention] {
+            assert!(window.citation_entailment_precision.is_null());
+            let [lower, upper] = window.simultaneous_95_interval;
+            assert!(0.0 <= lower && lower <= upper && upper <= 1.0);
+        }
+    }
 }
 
 #[test]
@@ -53,8 +88,8 @@ fn clean_agent_transfer_uses_only_immutable_parameters_in_a_new_process() {
     bundle
         .train(&rows, &mut model::Meter::default(), 1_000_000)
         .unwrap();
-    let dir = std::env::temp_dir().join(format!("hepta-clean-agent-{}", std::process::id()));
-    fs::create_dir(&dir).unwrap();
+    let session = tempfile::tempdir().unwrap();
+    let dir = session.path();
     let path = dir.join("model.bundle");
     fs::write(&path, bundle.encode()).unwrap();
     let output = dir.join("prediction.txt");
@@ -73,8 +108,8 @@ fn clean_agent_transfer_uses_only_immutable_parameters_in_a_new_process() {
     let expected = format!("{} {}", model::argmax(&p[0]), model::argmax(&p[1]));
     assert_eq!(fs::read_to_string(&output).unwrap(), expected);
     // The worker receives neither the corpus nor predecessor working state.
-    assert_eq!(fs::read_dir(&dir).unwrap().count(), 2);
-    fs::remove_dir_all(dir).unwrap();
+    assert_eq!(fs::read_dir(dir).unwrap().count(), 2);
+    session.close().unwrap();
 }
 
 #[test]

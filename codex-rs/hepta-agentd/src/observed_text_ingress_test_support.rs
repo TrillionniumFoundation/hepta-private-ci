@@ -74,6 +74,9 @@ pub(super) struct OwnerFixture {
     pub host: Option<AgentdProductionWriterHost>,
 }
 
+// Match the module gate in observed_text_ingress.rs at the fixture's
+// implementation site. The writer fixture is only built by Unix tests.
+#[cfg(all(test, unix))]
 impl OwnerFixture {
     pub async fn new() -> Self {
         let temp = TempDir::new().expect("temporary owner");

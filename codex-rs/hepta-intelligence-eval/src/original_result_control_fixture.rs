@@ -318,6 +318,8 @@ pub(super) fn wait_for(path: &Path) {
     }
 }
 
+// This entry point replays fixtures only inside product_runner_tests.
+#[cfg(test)]
 pub(super) fn child_main() {
     let path =
         PathBuf::from(std::env::var_os("HEPTA_RECOVERY_CHILD_CASE").expect("declared child case"));
