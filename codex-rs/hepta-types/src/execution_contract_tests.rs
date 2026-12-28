@@ -513,7 +513,7 @@ fn codex_intent() -> CellExecutionIntentV1 {
         thread_id: id("thread:7"),
         client_user_message_id: id("message:7"),
         user_input_digest: digest("user input"),
-        protocol_id: id(CODEX_APP_SERVER_V2_PROTOCOL_ID_V1),
+        protocol_id: id("codex.app-server.v2"),
         app_server_version: "1.0.0".to_string(),
         codex_home_digest: digest("codex home"),
         connection_id: 7,
