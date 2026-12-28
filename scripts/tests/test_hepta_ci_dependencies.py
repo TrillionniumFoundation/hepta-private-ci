@@ -605,9 +605,12 @@ class DocumentInputTests(unittest.TestCase):
             )
         }
         incoming = dict(current)
-        incoming["codex-rs/.cargo/config.toml"] = current[
-            "codex-rs/.cargo/config.toml"
-        ].split(b"# Original typed-successor fixtures;", 1)[0].rstrip() + b"\n"
+        incoming["codex-rs/.cargo/config.toml"] = (
+            current["codex-rs/.cargo/config.toml"]
+            .split(b"# Original typed-successor fixtures;", 1)[0]
+            .rstrip()
+            + b"\n"
+        )
         prior = dict(incoming)
         prior["codex-rs/rust-toolchain.toml"] = incoming[
             "codex-rs/rust-toolchain.toml"
@@ -626,9 +629,7 @@ class DocumentInputTests(unittest.TestCase):
                     frozenset(inputs),
                 )
         mixed = dict(current)
-        mixed["codex-rs/rust-toolchain.toml"] = prior[
-            "codex-rs/rust-toolchain.toml"
-        ]
+        mixed["codex-rs/rust-toolchain.toml"] = prior["codex-rs/rust-toolchain.toml"]
         self.assertIsNone(
             ci.reviewed_build_script_inputs(path, body, inputs, mixed.__getitem__)
         )
@@ -878,37 +879,44 @@ class ExecutionShardTests(unittest.TestCase):
         self.assertEqual(sorted(actual), packages)
         self.assertEqual(len({shard["coverage_digest"] for shard in shards}), 1)
 
-    def test_full_workspace_v8_feature_keeps_one_intact_execution(self):
+    def test_full_workspace_v8_feature_keeps_the_full_graph_on_each_partition(self):
         selected = {
             "packages": ["codex-core", "codex-v8-poc"],
             "full_workspace": True,
         }
-        commands = [
-            ci.execution_command(
-                {
-                    **selected,
-                    "packages": ci.execution_shard(selected, index, 4)["packages"],
-                },
-                "test",
-            )
-            for index in range(4)
-        ]
-        self.assertEqual(
-            commands,
-            [
-                [
+        for count in range(1, 5):
+            with self.subTest(count=count):
+                shards = [
+                    ci.execution_shard(selected, index, count) for index in range(count)
+                ]
+                self.assertEqual(
+                    [s["packages"] for s in shards], [selected["packages"]] * count
+                )
+                commands = [
+                    ci.execution_command(
+                        {**selected, "packages": shard["packages"]},
+                        "test",
+                        test_partition=shard.get("test_partition"),
+                    )
+                    for shard in shards
+                ]
+                base = [
                     "just",
                     "test",
                     "--locked",
                     "--workspace",
                     "--features",
                     "codex-v8-poc/sandbox",
-                ],
-                None,
-                None,
-                None,
-            ],
-        )
+                ]
+                expected = (
+                    [base]
+                    if count == 1
+                    else [
+                        [*base, "--partition", f"hash:{i}/{count}"]
+                        for i in range(1, count + 1)
+                    ]
+                )
+                self.assertEqual(commands, expected)
 
 
 class RuntimeBinaryTests(unittest.TestCase):
@@ -1487,7 +1495,7 @@ class RuntimeBinaryTests(unittest.TestCase):
                                     "--all-targets",
                                     "--",
                                     "-D",
-                                    "clippy::correctness",
+                                    "warnings",
                                 ]
                             ],
                         )
