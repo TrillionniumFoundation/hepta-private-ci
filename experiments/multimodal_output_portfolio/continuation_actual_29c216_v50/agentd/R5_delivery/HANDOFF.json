@@ -1,0 +1,82 @@
+{
+  "schema": "ndu.agentd.r5.application-resume.handoff.v1",
+  "status": "SOURCE_ONLY_READY_FOR_ROOT_REVIEW",
+  "source_root": "/workspace/library-files/hepta_private_ci_29c21622_work/runtime_hia/agentd_lifecycle_r5_v1",
+  "source_manifest": {
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/runtime_hia/agentd_lifecycle_r5_v1/SOURCE_MANIFEST.json",
+    "bytes": 4904,
+    "sha256": "e2b7e34aa0407c3944857c270b23f80d3ee30aa29d91a4c88cd6edd2ed454d5b"
+  },
+  "source_originals": {
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/runtime_hia/agentd_lifecycle_r5_v1_delivery/SOURCE_ORIGINALS.zip",
+    "bytes": 340665,
+    "sha256": "92c390a9524dcdc898c48036efa0469d43a54f63206e3c7ab4f9ea3ff0e2d240"
+  },
+  "application": {
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/runtime_hia/agentd_lifecycle_r5_v1_delivery/APPLY_RESUME_R5.py",
+    "bytes": 490294,
+    "sha256": "6fd95322379c33c6e908def6d9f4761110cd156e06263b747b435e5e8b0dd2af"
+  },
+  "normal_request": {
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/runtime_hia/agentd_lifecycle_r5_v1_delivery/NORMAL_REQUEST.json",
+    "bytes": 491301,
+    "sha256": "c5aae5b037f3e25f9e27665d695cd26c042a35b3f91c9765b8d39db205572e68"
+  },
+  "readable_nonexecutable_view": "/workspace/library-files/hepta_private_ci_29c21622_work/runtime_hia/agentd_lifecycle_r5_v1_delivery/REVIEW_WITHOUT_PAYLOAD.py.txt",
+  "actual_R4": {
+    "job": "1a2be68a4bc-49c7-cac8",
+    "result_sha256": "805b9dbeb140aa25e5cda61725b9875d19e86a6a85675b984e97a5f2a3f22b15",
+    "closure_sha256": "3578981be64e3399a0a26928ee9c04e37ed42384224062a4ac89d74c089067b3",
+    "full_stderr_sha256": "8b924d6cdd131baf4db015d0a75ce97cb32b91f360190bcaa5244ca6362a9265",
+    "retained": "owner12 PASS; full Agentd 326 PASS/3 FAIL/5 timeout/6 skipped. R4 overall failed."
+  },
+  "only_modified_source_paths": [
+    "codex-rs/hepta-agentd/src/objective_input_tests.rs",
+    "codex-rs/hepta-agentd/src/objective_input_replay_tests.rs",
+    "codex-rs/.config/nextest.toml"
+  ],
+  "actual_source_count": 10480,
+  "next_order": [
+    "cargo build --locked -p codex-cli --bin codex",
+    "just test -p codex-hepta-agentd",
+    "just fix -p codex-hepta-neuron",
+    "just fix -p codex-hepta-agentd"
+  ],
+  "normal_key": "ndu-agentd-lifecycle-build-29c21622-v1r5",
+  "normal_output": "/home/qian-qi/HeptaRuntimeTasks/ndu-agentd-four-gate-source-29c21622-v1/build_actual_v1r5",
+  "normal_resources_unchanged": true,
+  "time_window_disclosure": "Six scenarios formerly shared two test-process windows; split into six per-scenario 60s/one-retry windows. Their aggregate window increases; full Agentd7200s and normal36000s stay fixed. No claim that timeout root cause is proved solved.",
+  "validation": {
+    "source_only": true,
+    "written_code_calls": 0,
+    "H_calls": 0,
+    "Cargo_calls": 0,
+    "candidate_calls": 0,
+    "source_payload_count": 27,
+    "source_ZIP_members": 28,
+    "all_members_complete_CRC_EOF_SHA": true,
+    "Python_AST_compile_only": 3,
+    "normal_inherited_fields_except_stdin_key": true,
+    "request_stdin_exact_executor": true,
+    "package": {
+      "bytes": 340665,
+      "sha256": "92c390a9524dcdc898c48036efa0469d43a54f63206e3c7ab4f9ea3ff0e2d240"
+    },
+    "source_manifest": {
+      "bytes": 4904,
+      "sha256": "e2b7e34aa0407c3944857c270b23f80d3ee30aa29d91a4c88cd6edd2ed454d5b"
+    },
+    "application": {
+      "bytes": 490294,
+      "sha256": "6fd95322379c33c6e908def6d9f4761110cd156e06263b747b435e5e8b0dd2af",
+      "lines": 635
+    },
+    "normal": {
+      "bytes": 491301,
+      "sha256": "c5aae5b037f3e25f9e27665d695cd26c042a35b3f91c9765b8d39db205572e68"
+    },
+    "new_runtime_result": null
+  },
+  "author_H_Cargo_Rust_science_calls": 0,
+  "new_actual_result": null
+}
