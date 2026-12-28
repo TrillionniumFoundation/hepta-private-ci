@@ -73,6 +73,7 @@ pub struct Compare {
     pub source: Endpoint,
     pub candidate: Endpoint,
     pub active_origin_identity: String,
+    pub active_version_identity: String,
     pub active_drive_q24: [i64; 4],
     pub mode: ComparisonScope,
     pub scheduler: Scheduler,

@@ -117,6 +117,34 @@ impl Journal {
         Ok(journal)
     }
 
+    pub fn attach(&mut self, name: &str, raw: &[u8], limit: usize) -> Result<Value, String> {
+        if self.poisoned
+            || self.sealed
+            || name.is_empty()
+            || name.len() > 128
+            || name == "."
+            || name == ".."
+            || !name
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || b"._-".contains(&byte))
+            || raw.len() > limit
+        {
+            return Err("attachment_name_or_budget".to_owned());
+        }
+        if let Err(error) = write_new(&self.directory.join(name), raw)
+            .and_then(|()| sync_directory(&self.directory))
+        {
+            self.poisoned = true;
+            return Err(error);
+        }
+        let binding = json!({
+            "path": name, "bytes": raw.len(),
+            "sha256": Digest32::of_bytes(raw).to_string(),
+        });
+        self.record("attachment", binding.clone())?;
+        Ok(binding)
+    }
+
     pub fn record(&mut self, event: &str, data: Value) -> Result<(), String> {
         if self.poisoned || self.sealed {
             return Err("journal_unavailable".to_owned());
