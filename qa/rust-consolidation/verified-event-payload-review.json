@@ -1,0 +1,253 @@
+{
+  "scope": "Reuse only exact event payload bytes verified during this Notes history call and transaction.",
+  "base_commit": "94c6010d2a18ee59ce27ad8c2d0d6c72e9f8f132",
+  "implementation": {
+    "verified_source": "Private VerifiedEvents::read returns only after verify_event_chain completes every original event check.",
+    "storage": "The bounded index borrows immutable EventRow values. It owns no copied payloads and survives only this call.",
+    "lookup": "Exact event_id lookup retains the first matching ID. Full payload_json byte equality is mandatory.",
+    "miss": "Missing ID or different payload bytes execute the original SHA-256 computation.",
+    "outbox_validation": "All original field decoding, owner/fence checks, stored digest errors, sequence and row-chain checks remain in their original order.",
+    "pairing": "Original missing/duplicate/admission cardinality checks and full event/outbox pairing remain unchanged.",
+    "other_callers": "The existing verify_outbox_chain entry uses no verified-payload index."
+  },
+  "unchanged_test_contract": {
+    "operation_count": 1025,
+    "nextest_timeout_seconds": 60,
+    "test_source_sha256": "91f7240adf9244eca0ea6d24b1ff6a8fa10d786ac9ee6743ffd1d5e7a3843bf8",
+    "nextest_config_sha256": "a513a9d55d68f80932a6b2aa2ca45ab544c52bc70928ee8323405fa676cb6f68",
+    "cpu_max": "100000 100000",
+    "memory_max_bytes": 3221225472,
+    "jobs": 1,
+    "test_threads": 1,
+    "retries": 0,
+    "instrumentation": false
+  },
+  "new_differential_cases": [
+    "unchanged rows",
+    "changed payload with old digest",
+    "changed payload with recomputed valid digests",
+    "wrong canonical stored digest",
+    "malformed stored digest",
+    "wrong event ID with identical payload bytes",
+    "missing event ID",
+    "corrupt event payload cannot produce verified source"
+  ],
+  "static_comparison": {
+    "original_outbox_validation_body_preserved_except_payload_recomputation": true,
+    "normalized_body_sha256": "265751b53ce6988c1f9f7a49208b3d25bb69bd50dd451fced96dc6e74f746056",
+    "pairing_body_byte_identical": true,
+    "pairing_body_sha256": "5e1f5d3f2db1bccfef273e49f19caf0e8e2631b4eddc935e67318f1a59aef67e",
+    "production_verified_constructor_calls": 1,
+    "scope": "private current-transaction value reuse; no persistent or cross-call cache"
+  },
+  "native_validation": {
+    "job_id": "1a2bae06be2-49c7-3afa",
+    "source_head": "7cf643bd6f1a636e4773b48a3439d5b8c4df874a",
+    "result_sha256": "8990daafa0d0f555fac8b975f653357c779f42d30486f021a3e0d0df6886d70a",
+    "runs": [
+      {
+        "label": "verified-payload-differential",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "-E",
+          "test(verified_payload)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 158.241,
+        "summaries": [
+          "    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 35s",
+          "     Summary [   0.848s] 2 tests run: 2 passed, 736 skipped"
+        ],
+        "log_sha256": "b3a390bf71ccecd4f410410b32017715ef3ef6d9ee2aae9ed7332ef6867ba515"
+      },
+      {
+        "label": "capacity",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "--run-ignored",
+          "only",
+          "-E",
+          "test(notes_document_floor_history_cap_refuses_without_ignoring_later_commits)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 56.989,
+        "summaries": [
+          "    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.46s",
+          "     Summary [  55.138s] 1 test run: 1 passed (1 slow), 737 skipped"
+        ],
+        "log_sha256": "0bf32f31e6d39dbf25ffbf984350b99bd689313df011bfae3e0b6849a696aeff",
+        "test_process_samples": {
+          "count": 110,
+          "observed_wall_seconds": 54.573352922001504,
+          "observed_cpu_seconds": 54.31,
+          "last_cpu_seconds": 54.46,
+          "processors": [
+            9
+          ]
+        }
+      },
+      {
+        "label": "operation-notes-row-regressions",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "-E",
+          "test(operation) | test(notes_) | test(row_digest) | test(verified_payload)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-tests",
+          "fail"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 28.304,
+        "summaries": [
+          "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.50s",
+          "     Summary [  27.504s] 70 tests run: 70 passed, 668 skipped"
+        ],
+        "log_sha256": "ee1fa2d1af92cedeee2b6688d12b2083e76d7e74f3bbf63a36550dc67c3534ed"
+      }
+    ],
+    "exact_source_hashes": [
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+        "sha256": "1871b72ad9db0e8bf9f5fdf4877c945da190773304139379effc928124330b95"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_notes_fence.rs",
+        "sha256": "7f4f57f8e9e982c2a00b118fb19bc4e1975480ad911c68ca7055d1666d90bbdb"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_verified_payload_tests.rs",
+        "sha256": "5c8589360f82cf0ecd8e90310b1f4b63a9d74021989cfb9e3659b5ce9a47c54c"
+      }
+    ],
+    "profile_required_for_reported_measurement": {
+      "cargo_sha256": "87e66e0c68d2a98074293fcc249d7a1bb640edbdd921e0559196f9786022554b",
+      "sha2@0.10.9": {
+        "opt-level": 3,
+        "debug-assertions": true,
+        "overflow-checks": true
+      },
+      "sqlx-sqlite@0.9.0": {
+        "opt-level": 3,
+        "debug-assertions": true,
+        "overflow-checks": true
+      }
+    },
+    "profile_changes_in_this_commit": false,
+    "qualification_of_current_merged_main": false
+  },
+  "formatter_and_lint": {
+    "job_id": "1a2bae57576-49c7-3b9f",
+    "result_sha256": "be9b51176639255c1e84d3ab9dc705e90b6eb17bedb4753fb06874947eb43102",
+    "steps": [
+      {
+        "label": "fix",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "fix",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 416.764,
+        "log_sha256": "c29b5b5691714f7fbfd081f714b20eda3a6da631115e7e8bc95db617ac8010d6",
+        "summaries": [
+          "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6m 54s"
+        ]
+      },
+      {
+        "label": "fmt",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "fmt",
+          "--base",
+          "7cf643bd6f1a636e4773b48a3439d5b8c4df874a"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.758,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "summaries": []
+      },
+      {
+        "label": "clippy",
+        "command": [
+          "/home/alex/.cargo/bin/just",
+          "clippy",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib"
+        ],
+        "exit_code": 101,
+        "elapsed_seconds": 30.535,
+        "log_sha256": "308d7a7b60930c7a3c60b71cc567954069ac60b4f4b00c85413dbef2f8fbc7e9",
+        "summaries": [
+          "error: used `expect()` on a `Result` value",
+          "error: could not compile `codex-hepta-contracts` (lib) due to 1 previous error; 3 warnings emitted",
+          "error: recipe `clippy` failed on line 61 with exit code 101"
+        ]
+      }
+    ],
+    "candidate_changed_by_fix": [],
+    "restored_unrelated_baseline_fixes": [
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_checkpoint.rs",
+        "fix_sha256": "6a3ff87ca5db6d4f29003129252fa920bfef2d18be1218d4b868a3b35fd77c01",
+        "restored_sha256": "f4412b521646af44bd169679fc70d96e172ef366d1c0e1062be8e8be2fabc1b8"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_lease_clock.rs",
+        "fix_sha256": "1fe9e19551477dbd921089c62b91ad8c9a293923198710b8fffc1a6b79f6a1d2",
+        "restored_sha256": "4324443a2b4ddf018ba99a3b2e18ff7f347c54dc6af8fbb495edb7d4b11a5035"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+        "fix_sha256": "364f991e2a6c79fc0ee3bc1c2c7db6c4b3570548541eae574d35beb95496b03f",
+        "restored_sha256": "6603f2753dd3fa184e14b7a7d9e61038c4775b8068f012436677aa0e5b2e3103"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_store_gate.rs",
+        "fix_sha256": "042000fcacb314496cab7581a943ca47353accc59680cb08b4fcceded594b49c",
+        "restored_sha256": "d977cc4eff0c8bbff218d4303608584e6c407a6dadfd9446528b3f953c41e5a3"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox_row_digest.rs",
+        "fix_sha256": "8482232d5e145f0137037c6184e406ba322ad112c47b7356c244b974bf158859",
+        "restored_sha256": "72e2225c8377f1754dbabe0e699f4f37edb4b85d43738536e2d49fbe56e965f2"
+      }
+    ],
+    "remaining_baseline_lint_blocker": "hepta-contracts/src/receipt.rs:39 String::from_utf8(encoded).expect violates -D clippy::expect-used; tracked separately for correction.",
+    "strict_clippy_pass_claimed": false
+  }
+}
