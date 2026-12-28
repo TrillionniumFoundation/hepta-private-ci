@@ -18,6 +18,7 @@ use codex_extension_api::ModelProviderPolicyFuture;
 use codex_extension_api::ModelProviderSha256Digest;
 use codex_extension_api::ObjectiveMemoryInputSourceFactoryV1;
 use codex_hepta_evidence::HeptaEvidenceStore;
+use codex_hepta_evidence::StoredProviderIntent;
 use futures::future::BoxFuture;
 use pretty_assertions::assert_eq;
 use sha2::Digest as _;
@@ -150,14 +151,7 @@ impl EphemeralModelInputFinalUseGuard for Guard {
                 "original enforcing installer persisted intent before final guard"
             );
             let original = &snapshot.attempts[0];
-            assert_eq!(
-                original.intent.intent.attempt_id.as_str(),
-                binding.attempt_id
-            );
-            assert_eq!(
-                original.intent.intent.request_binding_id.as_str(),
-                binding.request_binding_id
-            );
+            assert_original_governance_identity(&original.intent, &binding);
             assert!(original.receipt.is_none());
             assert!(
                 self.0
@@ -217,11 +211,17 @@ impl EncodedRequestBodyObserver for Source {
                 .await
                 .map_err(|error| error.to_string())?;
             assert_eq!(snapshot.attempts.len(), 1);
-            let receipt = snapshot.attempts[0]
+            let original = &snapshot.attempts[0];
+            assert_original_governance_identity(&original.intent, &binding);
+            let receipt = original
                 .receipt
                 .as_ref()
                 .expect("original governance observed actual terminal first");
-            assert_eq!(receipt.receipt.attempt_id.as_str(), binding.attempt_id);
+            receipt
+                .receipt
+                .validate()
+                .expect("valid original governance receipt");
+            assert_eq!(&receipt.receipt.intent, &original.intent.intent);
             assert!(
                 self.terminal
                     .lock()
@@ -232,6 +232,28 @@ impl EncodedRequestBodyObserver for Source {
             Ok(())
         })
     }
+}
+
+fn assert_original_governance_identity(
+    stored: &StoredProviderIntent,
+    binding: &EphemeralModelInputFinalUseBinding,
+) {
+    let intent = &stored.intent;
+    intent.validate().expect("valid original governance intent");
+    // Core retains opaque host IDs. Governance persists their digests and
+    // derives its own request and attempt IDs from the complete binding.
+    assert_eq!(
+        intent.attempt_nonce_sha256.as_str(),
+        digest(binding.attempt_id.as_bytes()).as_str()
+    );
+    assert_eq!(
+        intent.binding.host_request_binding_id_sha256.as_str(),
+        digest(binding.request_binding_id.as_bytes()).as_str()
+    );
+    assert_eq!(
+        (&intent.binding.thread_id, &intent.binding.turn_id),
+        (&binding.thread_id, &binding.turn_id)
+    );
 }
 
 fn digest(bytes: &[u8]) -> ModelProviderSha256Digest {

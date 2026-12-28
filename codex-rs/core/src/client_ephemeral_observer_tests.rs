@@ -27,6 +27,8 @@ struct Order {
     calls: Mutex<Vec<&'static str>>,
     begins: AtomicUsize,
     terminals: AtomicUsize,
+    provider_terminals: Mutex<Vec<ModelProviderTerminal>>,
+    observer_terminals: Mutex<Vec<(&'static str, EncodedRequestTerminal)>>,
     required_rejections: AtomicUsize,
 }
 
@@ -52,10 +54,18 @@ impl ModelProviderPolicyContributor for Policy {
 impl ModelProviderAttemptLease for Lease {
     fn finish(
         self: Box<Self>,
-        _terminal: ModelProviderTerminal,
+        terminal: ModelProviderTerminal,
     ) -> ModelProviderPolicyFuture<'static, ()> {
-        self.0.terminals.fetch_add(1, Ordering::SeqCst);
-        Box::pin(std::future::ready(Ok(())))
+        Box::pin(async move {
+            tokio::task::yield_now().await;
+            self.0
+                .provider_terminals
+                .lock()
+                .expect("provider terminal")
+                .push(terminal);
+            self.0.terminals.fetch_add(1, Ordering::SeqCst);
+            Ok(())
+        })
     }
 }
 
@@ -81,6 +91,21 @@ impl EncodedRequestBodyObserver for ExistingObserver {
             self.original_owner
                 .observe(changed)
                 .map_err(|error| error.detail().to_owned())?;
+            Ok(())
+        })
+    }
+
+    fn observe_terminal<'a>(
+        &'a self,
+        terminal: EncodedRequestTerminal,
+    ) -> BoxFuture<'a, Result<(), String>> {
+        Box::pin(async move {
+            assert_eq!(self.order.terminals.load(Ordering::SeqCst), 1);
+            self.order
+                .observer_terminals
+                .lock()
+                .expect("observer terminals")
+                .push(("existing", terminal));
             Ok(())
         })
     }
@@ -111,11 +136,17 @@ impl EncodedRequestBodyObserver for RequiredObserver {
 
     fn observe_terminal<'a>(
         &'a self,
-        _terminal: EncodedRequestTerminal,
+        terminal: EncodedRequestTerminal,
     ) -> BoxFuture<'a, Result<(), String>> {
-        Box::pin(std::future::ready(Err(
-            "no provider stream was dispatched".to_owned()
-        )))
+        Box::pin(async move {
+            assert_eq!(self.order.terminals.load(Ordering::SeqCst), 1);
+            self.order
+                .observer_terminals
+                .lock()
+                .expect("observer terminals")
+                .push(("required", terminal));
+            Err("qualification terminal observer rejection".to_owned())
+        })
     }
 }
 
@@ -274,6 +305,25 @@ async fn session_observer_owner_change_is_seen_by_the_required_observer_before_h
     assert_eq!(order.required_rejections.load(Ordering::SeqCst), 1);
     assert_eq!(order.begins.load(Ordering::SeqCst), 1);
     assert_eq!(order.terminals.load(Ordering::SeqCst), 1);
+    let reason_code = "provider_http_not_dispatched".to_owned();
+    assert_eq!(
+        *order.provider_terminals.lock().expect("provider terminal"),
+        vec![ModelProviderTerminal::NotDispatched {
+            reason_code: reason_code.clone(),
+        }]
+    );
+    assert_eq!(
+        *order.observer_terminals.lock().expect("observer terminals"),
+        vec![
+            (
+                "existing",
+                EncodedRequestTerminal::Rejected {
+                    reason_code: reason_code.clone(),
+                },
+            ),
+            ("required", EncodedRequestTerminal::Rejected { reason_code }),
+        ]
+    );
     assert!(
         server
             .received_requests()
