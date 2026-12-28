@@ -1,0 +1,11 @@
+--- R1/source/trial_generation.py
++++ R2/source/trial_generation.py
+@@ -198,7 +198,7 @@
+             and result['target_cache']['new_private_target_source_reads']==0
+             and result['target_cache']['previous_exposure_not_erased'] is True
+             and len(result['target_cache']['attempts'])==1
+-            and result['target_cache']['attempts'][0]==dict(request,returned=True)
++            and same(result['target_cache']['attempts'][0],dict(request,returned=True))
+             and result['target_cache']['value_digest']==release['value_digest'], 'Complete one-release accounting')
+     return rows,nodes,hard,{'bundles':18,'payloads':72,'actual_hard_returns':18,
+         'first_target_request_sequence':request_seq,'whole_generation_seal_sequence':seal_seq,
