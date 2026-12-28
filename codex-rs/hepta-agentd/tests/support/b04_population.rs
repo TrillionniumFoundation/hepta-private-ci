@@ -16,6 +16,8 @@ use std::path::PathBuf;
 use std::process::Command;
 use std::process::Stdio;
 use std::sync::Mutex;
+use std::sync::atomic::AtomicUsize;
+use std::sync::atomic::Ordering;
 
 const CLI: &str = "hepta-cell-population";
 const SCHEMA: &str = "hepta.native-module-route.v1";
@@ -25,10 +27,12 @@ pub(super) struct Native {
     executable: PathBuf,
     expected: String,
     receipts: Mutex<Vec<Value>>,
+    pub(super) grouped: bool,
+    calls: AtomicUsize,
 }
 
 impl Native {
-    pub fn new() -> TestResult<Self> {
+    pub fn new(grouped: bool) -> TestResult<Self> {
         let mut path = std::env::current_exe()?;
         assert!(path.pop());
         if path.ends_with("deps") {
@@ -40,6 +44,8 @@ impl Native {
             executable: path,
             expected: std::env::var("HEPTA_B04_POPULATION_SHA256")?,
             receipts: Mutex::new(Vec::new()),
+            grouped,
+            calls: AtomicUsize::new(0),
         };
         native.verify()?;
         eprintln!("B04_POPULATION verified_sha256={}", native.expected);
@@ -53,20 +59,53 @@ impl Native {
         Ok(())
     }
 
+    pub fn checkpoint(&self, phase: &str) -> TestResult<String> {
+        assert!(self.grouped);
+        assert_eq!(self.calls.load(Ordering::SeqCst), 5);
+        assert_eq!(
+            self.receipts
+                .lock()
+                .map_err(|_| "native receipt state")?
+                .len(),
+            2
+        );
+        let durable = std::fs::read(self.temp.path().join("population.jsonl"))?;
+        assert_eq!(durable.iter().filter(|x| **x == b'\n').count(), 2);
+        let hash = digest(&durable);
+        eprintln!("B04_GROUP phase={phase} calls=5 frames=2 journal={hash}");
+        Ok(hash)
+    }
+
     fn call(&self, request: &str, command: Value, frames: usize) -> TestResult<Value> {
         self.verify()?;
         let root = self.temp.path();
         let journal = root.join("population.jsonl");
         let op = command["operation"].as_str().ok_or("missing operation")?;
+        let (flag, schema) = if self.grouped {
+            ("--module-route-atomic", "hepta.native-module-route.v2")
+        } else {
+            ("--module-route", SCHEMA)
+        };
+        let frames = if self.grouped {
+            match frames {
+                5 => 1,
+                10 => 2,
+                14 => 3,
+                _ => return Err("unknown group boundary".into()),
+            }
+        } else {
+            frames
+        };
+        self.calls.fetch_add(1, Ordering::SeqCst);
         let bytes = serde_json::to_vec(&json!({
-            "schema": SCHEMA,
+            "schema": schema,
             "context": {"principal_id":"local-public-route","scope_id":"public-module-observation"},
             "request_id":request, "command":command
         }))?;
         let mut child = Command::new(&self.executable)
             .arg("--journal")
             .arg(&journal)
-            .arg("--module-route")
+            .arg(flag)
             .env_clear()
             .env("HOME", root)
             .env("TMPDIR", root)
@@ -90,12 +129,22 @@ impl Native {
         assert_eq!(reply["profile"], "native-q24-affine-reference.v1");
         assert_eq!(reply["grants_authority"], false);
         let result = &reply["result"];
-        assert_eq!(result["schema"], SCHEMA);
+        assert_eq!(result["schema"], schema);
         let parts = result["parts"].as_array().ok_or("missing parts")?;
         assert_eq!(parts.len(), 4);
         for (index, part) in parts.iter().enumerate() {
             assert_eq!(part["session"]["selection"], result["selection"]);
             assert_eq!(part["session"]["request_id"], format!("{request}-{index}"));
+        }
+        if self.grouped && op != "reopen" {
+            let logits: Vec<_> = parts
+                .iter()
+                .map(|part| &part["output"]["action_logits_q24"])
+                .collect();
+            eprintln!(
+                "B04_GROUP request={request} logits={}",
+                serde_json::to_string(&logits)?
+            );
         }
         let durable = std::fs::read(&journal)?;
         assert_eq!(durable.iter().filter(|x| **x == b'\n').count(), frames);
@@ -126,7 +175,18 @@ impl Native {
         parent: &[u8],
         vector: &[u8],
     ) -> TestResult<&'static str> {
-        assert_eq!(digest(vector), VECTOR);
+        let feature = digest(vector);
+        assert_eq!(
+            feature,
+            if self.grouped && index != 0 {
+                super::SUCCESSOR
+            } else {
+                VECTOR
+            }
+        );
+        if self.grouped {
+            eprintln!("B04_GROUP observed={index} public_sha256={feature}");
+        }
         assert_eq!(parent.len(), BYTES);
         assert_eq!(digest(parent), BASE);
         let x: Vec<_> = vector.iter().map(|&v| i8::from_le_bytes([v])).collect();
@@ -158,13 +218,23 @@ impl Native {
                     "model_directory":root,"matrix_sha256":RECOVERED,"input_i8":x});
                 let next = self.call("next", command, 10)?;
                 assert_ne!(next["selection"], prior[0]["selection"]);
-                assert_ne!(next["choice"], prior[0]["choice"]);
+                if self.grouped {
+                    assert_ne!(
+                        next["parts"][0]["session"]["request_id"],
+                        prior[0]["parts"][0]["session"]["request_id"]
+                    );
+                } else {
+                    assert_ne!(next["choice"], prior[0]["choice"]);
+                }
                 self.reopen("first", &prior[0], 10)?;
                 self.reopen("next", &next, 10)?;
                 next
             }
             3 => {
                 assert_eq!(prior.len(), 2);
+                if self.grouped {
+                    self.reopen("next", &prior[1], 10)?;
+                }
                 let command = json!({"operation":"evaluate_current",
                     "selection_digest":prior[1]["selection"]["selection_digest"],"input_i8":x});
                 let fresh = self.call("fresh", command, 14)?;

@@ -17,6 +17,15 @@ use super::TestResult;
 const BASE: &str = "cbddbf5b3b2f6185975c9fcdf7225c4e52122f61fe394f704e2664a13226a141";
 const FIT: &str = "855e9e53172f943af065718ad2b9ad7288c2cc6514ef7a1c99bfb5a1d8fd3fdc";
 const VECTOR: &str = "389f48a4aba122a3e78fcfd9438ce33b1cddcb1c6f8edc4b27e6066bdb5cbd02";
+const SUCCESSOR: &str = "aeed474ba16cb7327682c82847c884b314e8e07f888be77f8956fd90e915034d";
+const SUCCESSOR_HEX: &str = concat!(
+    "ff0000000000000000000000000000ff0000000000fd00000000000000000000000000000000ff0000000000",
+    "00000000000000fe00000000000000000000000000000000000000000400000001000100000000000000ff00",
+    "0000fe0000000000000000ff0000000000000000000000000000000000000000000000000000ff0000000000",
+    "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "0000ff000000ff00000000000000000000000000000000000002000000000000000000000000000000000000",
+    "0000000000000000000100000000000000000000000000000002ff0000ff00000000000008",
+);
 const PREFIX: &str = " [public-route-v1=";
 const N: usize = 257;
 const BYTES: usize = 2 * 3 * N;
@@ -48,8 +57,25 @@ impl Recovered {
 
     pub fn with_native() -> TestResult<Self> {
         let mut value = Self::open()?;
-        value.native = Some(std::sync::Arc::new(population::Native::new()?));
+        value.native = Some(std::sync::Arc::new(population::Native::new(false)?));
         Ok(value)
+    }
+
+    pub fn with_group() -> TestResult<Self> {
+        let mut value = Self::open()?;
+        value.native = Some(std::sync::Arc::new(population::Native::new(true)?));
+        Ok(value)
+    }
+
+    pub fn grouped(&self) -> bool {
+        self.native.as_ref().is_some_and(|owner| owner.grouped)
+    }
+
+    pub fn checkpoint(&self, phase: &str) -> TestResult<String> {
+        self.native
+            .as_ref()
+            .ok_or("missing local population")?
+            .checkpoint(phase)
     }
 
     fn read(&self, phase: &str) -> TestResult<Vec<u8>> {
@@ -97,9 +123,13 @@ fn decode(s: &str) -> Vec<u8> {
         .collect()
 }
 
-pub(super) fn append(prompt: &mut String) {
+pub(super) fn append(prompt: &mut String, successor: bool) {
     prompt.push_str(PREFIX);
-    prompt.push_str(&PUBLIC[4 * BYTES..]);
+    prompt.push_str(if successor {
+        SUCCESSOR_HEX
+    } else {
+        &PUBLIC[4 * BYTES..]
+    });
     prompt.push(']');
 }
 
@@ -221,7 +251,14 @@ fn stream(
         if let Some(distributed) = recovered {
             // Decode only the original parent and fixed public feature row here.
             let a = decode(&PUBLIC[..2 * BYTES]);
-            assert_eq!(digest(&x), VECTOR);
+            assert_eq!(
+                digest(&x),
+                if distributed.grouped() && index != 0 {
+                    SUCCESSOR
+                } else {
+                    VECTOR
+                }
+            );
             if let Some(native) = &distributed.native {
                 native.observe(index, &distributed.root, &a, &x)?
             } else {

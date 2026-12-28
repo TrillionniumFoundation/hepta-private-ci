@@ -510,6 +510,8 @@ async fn cold_rebuild() -> TestResult<()> {
 #[serde(deny_unknown_fields)]
 pub(super) struct RenewedRequest {
     pub public_route: bool,
+    #[serde(default)]
+    pub successor: bool,
     pub worker_pin: Option<WorkerPin>,
     pub control_socket: PathBuf,
     pub generation: u64,
@@ -639,7 +641,7 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
     let mut prompt = renewed_prompt(value, &status.suffix);
     if request.public_route {
         assert!(through_cli);
-        super::route::append(&mut prompt);
+        super::route::append(&mut prompt, request.successor);
     }
     if let Some(pin) = &request.worker_pin {
         // Release the writer before the genuine host opens this same journal.

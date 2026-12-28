@@ -165,6 +165,7 @@ impl SelectedInput<'_> {
         request_id: &str,
         local_observation: Option<&local_task::Observation>,
         public_route: bool,
+        successor: bool,
         driver: &AppServerModelDriver,
         control: &mut DurableInferenceControl,
     ) -> TestResult<Option<TabularOperatorPredictionV1>> {
@@ -216,7 +217,7 @@ impl SelectedInput<'_> {
             prompt.push_str(&observation.suffix);
         }
         if public_route {
-            route::append(&mut prompt);
+            route::append(&mut prompt, successor);
         }
         let output = driver
             .run(
@@ -474,6 +475,25 @@ async fn ordinary_turn_routes_native_population_through_worker_cli() -> TestResu
     .await
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the grouped population binary and recovered public weight file, pinned local host and disposable exchange"]
+async fn ordinary_turn_routes_grouped_successor_through_worker_cli() -> TestResult<()> {
+    let pin = reopen::WorkerPin::verify_build()?;
+    let recovered = route::Recovered::with_group()?;
+    let exchange = local_task::Exchange::open()?;
+    run_routed(
+        true,
+        Some(exchange),
+        true,
+        true,
+        true,
+        Some(pin),
+        true,
+        Some(recovered),
+    )
+    .await
+}
+
 async fn run_routed(
     stage_reference: bool,
     exchange: Option<local_task::Exchange>,
@@ -485,6 +505,8 @@ async fn run_routed(
     recovered: Option<route::Recovered>,
 ) -> TestResult<()> {
     const PLAIN: &str = "b04-independent";
+    let grouped = recovered.as_ref().filter(|source| source.grouped());
+    let successor = grouped.is_some();
     use std::os::unix::net::SocketAddr;
 
     let identity = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
@@ -758,7 +780,14 @@ async fn run_routed(
     let journal = root.path().join("ordinary.journal");
     let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
     let first = input
-        .submit(FIRST, None, public_route, &first_driver, &mut control)
+        .submit(
+            FIRST,
+            None,
+            public_route,
+            false,
+            &first_driver,
+            &mut control,
+        )
         .await?
         .ok_or("first denied")?;
     assert_eq!(first.value, FixedQ32::ONE);
@@ -955,6 +984,7 @@ async fn run_routed(
             NEXT,
             observation.as_ref(),
             public_route,
+            successor,
             &driver,
             &mut control,
         )
@@ -1009,6 +1039,9 @@ async fn run_routed(
         eprintln!("B04_CHAIN next_bound=true first_unbound=true");
     }
     // The signed selection and original ACK still verify. Only Replay changes.
+    let sealed = grouped
+        .map(|source| source.checkpoint("before_revoke"))
+        .transpose()?;
     source.revoke_shared_experience(&access, &replay).await?;
     if restart_after_revoke {
         // Retain the still-open model used by NEXT, never a previously denied
@@ -1098,7 +1131,7 @@ async fn run_routed(
     }
     assert_eq!(
         input
-            .submit(STOP, None, public_route, &driver, &mut control)
+            .submit(STOP, None, public_route, false, &driver, &mut control)
             .await?,
         None
     );
@@ -1186,6 +1219,12 @@ async fn run_routed(
         assert_ne!(denied.pid, initial_pid);
         assert_ne!(denied.pid, stopped.pid);
         assert_eq!(denied.outcome, reopen::ColdUse::SourceDenied);
+        assert_eq!(
+            sealed,
+            grouped
+                .map(|source| source.checkpoint("cold_denied"))
+                .transpose()?
+        );
         eprintln!(
             "B04_COLD fresh=true selected=true ledger_recovered=true train_source_denied=true"
         );
@@ -1254,6 +1293,12 @@ async fn run_routed(
         let still_denied = pins.fresh(&probe)?;
         assert_ne!(still_denied.pid, denied.pid);
         assert_eq!(still_denied.outcome, reopen::ColdUse::SourceDenied);
+        assert_eq!(
+            sealed,
+            grouped
+                .map(|source| source.checkpoint("plain_denied"))
+                .transpose()?
+        );
         let source = memory::CognitiveStore::open(&layout).await?;
         replay.revalidate_time_window(i64::try_from(owners::now_ms()? / 1_000)?)?;
         assert!(matches!(
@@ -1323,6 +1368,12 @@ async fn run_routed(
             let ex = exchange.as_ref().ok_or("missing local exchange")?;
             let stage = stage.as_ref().ok_or("missing local stage")?;
             let renewed_status = ex.before_renewed(status).await?;
+            assert_eq!(
+                sealed,
+                grouped
+                    .map(|source| source.checkpoint("regranted"))
+                    .transpose()?
+            );
             assert!(final_control.native_record(reopen::RENEWED).is_none());
             drop(final_control);
             drop(driver);
@@ -1334,6 +1385,7 @@ async fn run_routed(
                     &probe,
                     reopen::RenewedRequest {
                         public_route,
+                        successor,
                         control_socket: agent.layout.agentd_control_socket().to_path_buf(),
                         generation: plain_generation,
                         verifier: public_config.ok_or("missing verifier")?,
