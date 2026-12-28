@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.ndu.survival-cohort.reference-request.v1",
+  "idempotency_key": "ndu-survival-cohort-exact-282018-v1",
+  "status": "source_only_pending_Root_review",
+  "execution_owner": "Root",
+  "entry": {
+    "filename": "ENTRY_BODY.js",
+    "export": "runCohortReferenceV1",
+    "invocations": 1
+  },
+  "definition_bodies": {
+    "arithmetic": "COHORT_ARITHMETIC.js",
+    "cohort": "COHORT_REFERENCE.js",
+    "oracle": "FULL_HISTORY_ORACLE.js",
+    "checks": "COHORT_CHECKS.js"
+  },
+  "pin_helper": "PIN_HELPERS_BODY.js",
+  "spec": "FIXTURES.json",
+  "input_filenames": [
+    "inputs/duration_correlated.json",
+    "inputs/duration_product_counterfactual.json",
+    "inputs/cost_joint_a.json",
+    "inputs/cost_joint_b.json",
+    "inputs/hidden_atoms.json",
+    "inputs/zero_hazard.json",
+    "inputs/different_histories.json",
+    "inputs/prefix_cost.json",
+    "inputs/right_censored.json",
+    "inputs/unknown_completion.json",
+    "inputs/duplicate_evidence.json"
+  ],
+  "clock": "synchronous Date.now callback; private monotone-safe-integer and elapsed guard in the entry",
+  "source_freeze": {
+    "filename": "SOURCE_FREEZE.json",
+    "bytes": 3189,
+    "sha256": "5f5fbd31ecc303a90e4ff298b8118928a7012393c95831885246497f9850fcac"
+  },
+  "limits": {
+    "rational_constructions": 120000,
+    "comparisons": 60000,
+    "gcd_steps": 500000,
+    "structure_units": 100000,
+    "reduced_bits": 512,
+    "intermediate_bits": 1024,
+    "input_bits": 32,
+    "elapsed_ms": 10000,
+    "input_files": 11,
+    "input_bytes_each": 65536,
+    "checks": 2048,
+    "result_bytes": 2097152,
+    "atoms_per_source": 16,
+    "waiting_ticks": 4,
+    "next_states": 4,
+    "actions_per_public_state": 3,
+    "post_ticks": 2,
+    "history_nodes_per_query": 256
+  },
+  "planned_counts": {
+    "compile_attempts": 11,
+    "compiled_laws": 8,
+    "solve_attempts": 10,
+    "solve_returns": 10,
+    "positive_roots": 9,
+    "unreachable_histories": 1,
+    "expected_rejections": 3,
+    "core_flow_calls": 26,
+    "oracle_transport_calls": 27,
+    "conditional_divisions": 37
+  },
+  "failure_policy": "Retain the first complete raw result, all returned prefixes and counters. No automatic retry, no cap increase, no overwritten first failure. Any correction is a separate frozen successor.",
+  "non_goals": [
+    "H",
+    "Rust",
+    "Reader",
+    "model",
+    "training",
+    "RNG",
+    "prior reference entry",
+    "production owner mutation",
+    "normal Git ref mutation"
+  ],
+  "metadata_hash_and_source_loading_outside_rational_counter": true,
+  "actual": null
+}
