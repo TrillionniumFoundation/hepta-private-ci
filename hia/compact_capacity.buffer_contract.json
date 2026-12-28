@@ -1,0 +1,68 @@
+{
+  "schema": "codex.hia.compact-capacity-buffer-contract.v1",
+  "semantic_reference_revision": "4d3be07f7b4241dbcc3347780c021406c9c520c5",
+  "semantic_reference_tree": "43276fd8ad4a36ec35ccea1cc4ec1001e5d45a58",
+  "original_source_manifest": "hia/tests/fixtures/compact_capacity/manifest.json",
+  "source_bytes": 5768,
+  "source_sha256": "affed0831d9ddabcdfd84875ee200dac41da1f7fd21c1796dbaad67c4b6c5988",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "request": {
+    "bytes": 64,
+    "encoding": "eight little-endian u64 words",
+    "words": [
+      "schema=1",
+      "semantic_payload_bytes",
+      "source_metadata_bytes",
+      "receipts_and_proof_bytes",
+      "archive_bytes",
+      "durable_transaction_bytes",
+      "transient_memory_bytes",
+      "reserved=0"
+    ]
+  },
+  "reply": {
+    "bytes": 96,
+    "prefix": [
+      "schema=1",
+      "status=0..6"
+    ],
+    "source_echo": {
+      "offset": 16,
+      "bytes": 64
+    },
+    "reserved_zero": {
+      "offset": 80,
+      "bytes": 16
+    },
+    "tail": "Bytes after the exact reply remain untouched."
+  },
+  "workspace_bytes": 0,
+  "returns": {
+    "invalid": 4294967295,
+    "short": 4294967294,
+    "written": 96,
+    "precedence": "Exact source/workspace extents, schema/reserved header, output capacity, semantics. Invalid/short never writes output."
+  },
+  "statuses": {
+    "0": "Ok",
+    "1": "SemanticPayload",
+    "2": "SourceMetadata",
+    "3": "ReceiptsAndProof",
+    "4": "Archive",
+    "5": "DurableTransaction",
+    "6": "TransientMemory"
+  },
+  "limits_bytes": [
+    67108864,
+    134217728,
+    134217728,
+    67108864,
+    335544320,
+    469762048
+  ],
+  "semantic_order": "The first domain above its original limit wins in request word order 1 through 6. Equality is accepted. Domains are independent; there is no total or payload-sized resource cap.",
+  "numeric_domain": "Every count retains the complete u64 range, including the full usize range of all supported Rust hosts. Counts are quantities, not buffers.",
+  "host_scope": "Fixed framing, lossless usize conversion and strict reply length/schema/status/full echo/reserved admission. ABI failure is an invariant panic, without Rust semantic fallback.",
+  "caller_scope": "Only CompactionCapacityUsageV2::validate. Existing Rust owners retain reservations, memory, SQLite transactions, archive/publication and all mutations. No whole compact-engine ownership migration is claimed.",
+  "historical_qualification_transferred": false
+}

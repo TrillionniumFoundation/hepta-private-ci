@@ -4089,6 +4089,43 @@
       "source_sha256": "f3abeefccb2d84fb2ed340f07a4166f42d6b15ce5229362511af17e850bde395",
       "authored_from_revision": "8c9f4b0ffe38bd4768ec09d830b68f3a7dd77ed5",
       "abi_contract": "hia/agent_run_start_cancel.buffer_contract.json"
+    },
+    {
+      "module": "compact_capacity",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/compact_capacity.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Only CompactionCapacityUsageV2::validate. Existing Rust owners retain reservations, memory, SQLite transactions, archive/publication and all mutations. No whole compact-engine ownership migration is claimed.",
+      "raw_abi_gate": "test_compact_capacity_abi.py",
+      "source_revision": null,
+      "source_git_blob": "634c8b78a56fd653cd0f30a45a317cbf5acd4e07",
+      "source_sha256": "affed0831d9ddabcdfd84875ee200dac41da1f7fd21c1796dbaad67c4b6c5988",
+      "authored_from_revision": "4d3be07f7b4241dbcc3347780c021406c9c520c5",
+      "abi_contract": "hia/compact_capacity.buffer_contract.json",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-compact-engine",
+          "path": "codex-rs/hepta-compact-engine",
+          "link_feature": "compact-capacity"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-compact-engine",
+              "path": "codex-rs/hepta-compact-engine"
+            }
+          ],
+          "link_feature": "compact-capacity"
+        }
+      ],
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

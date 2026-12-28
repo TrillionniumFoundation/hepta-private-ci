@@ -392,3 +392,9 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-agentd:__pkg__"],
 )
+
+filegroup(
+    name = "compact_capacity_original_fixture",
+    srcs = ["tests/fixtures/compact_capacity/original_capacity.rs.txt"],
+    visibility = ["//codex-rs/hepta-compact-engine:__pkg__"],
+)
