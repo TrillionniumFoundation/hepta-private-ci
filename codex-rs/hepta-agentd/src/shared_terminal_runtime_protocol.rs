@@ -38,7 +38,9 @@ use crate::SignedDecisionReplayBindingV1;
 pub enum SharedTerminalRuntimeRequestV1 {
     /// Read existing Replay policies through this running owner. The returned
     /// local capability performs fresh selected-host and trust checks on use.
-    OpenDirectPair { tasks: Vec<super::AgentdDirectPairTaskRequestV1> },
+    OpenDirectPair {
+        tasks: Vec<super::AgentdDirectPairTaskRequestV1>,
+    },
     PrepareNativeTerminal {
         policy_id: Sha256Digest,
         observation: Box<super::NativeTerminalObservationV1>,

@@ -22,17 +22,21 @@ pub struct AgentdDirectPairTaskRequestV1 {
     pub policy_id: Sha256Digest,
 }
 
-pub(super) fn validate_tasks(tasks: &[AgentdDirectPairTaskRequestV1])
-    -> Result<(), SharedTerminalRuntimeErrorV1>
-{
+pub(super) fn validate_tasks(
+    tasks: &[AgentdDirectPairTaskRequestV1],
+) -> Result<(), SharedTerminalRuntimeErrorV1> {
     if !(1..=255).contains(&tasks.len()) {
-        return Err(SharedTerminalRuntimeErrorV1::Binding("direct pair source cohort bound"));
+        return Err(SharedTerminalRuntimeErrorV1::Binding(
+            "direct pair source cohort bound",
+        ));
     }
     let mut ids = BTreeSet::new();
     let mut policies = BTreeSet::new();
     for task in tasks {
         if !ids.insert(task.task_id.clone()) || !policies.insert(task.policy_id.as_str()) {
-            return Err(SharedTerminalRuntimeErrorV1::Binding("duplicate direct pair source/task"));
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "duplicate direct pair source/task",
+            ));
         }
     }
     Ok(())
@@ -49,12 +53,19 @@ impl SharedTerminalRuntimeOwnerV1 {
         Self::require_admission(state, cancellation)?;
         self.require_identity(state.identity())?;
         let trust = AgentdDirectPairTrustOwnerV1::from_running_runtime(
-            state, &self.learning, Arc::downgrade(&self.direct_pair_lifetime), cancellation,
+            state,
+            &self.learning,
+            Arc::downgrade(&self.direct_pair_lifetime),
+            cancellation,
         )?;
         let mut sources = Vec::with_capacity(tasks.len());
         for task in tasks {
             trust.with_current_trust(|_, _| Ok(()))?;
-            sources.push(self.replay.direct_pair_task_source(task.task_id, &task.policy_id).await?);
+            sources.push(
+                self.replay
+                    .direct_pair_task_source(task.task_id, &task.policy_id)
+                    .await?,
+            );
         }
         // This revalidates the exact original Memory uses and the selected
         // writer after the final await. The writer is never held across it.

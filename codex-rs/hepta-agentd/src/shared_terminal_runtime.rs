@@ -24,14 +24,14 @@ use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
+#[path = "shared_terminal_direct_pair_runtime.rs"]
+mod direct_pair;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_policy_handoff.rs"]
 mod policy_handoff;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
-#[path = "shared_terminal_direct_pair_runtime.rs"]
-mod direct_pair;
 pub use direct_pair::AgentdDirectPairTaskRequestV1;
 use protocol::Command;
 pub use protocol::SharedTerminalRuntimeErrorV1;
@@ -276,7 +276,8 @@ impl SharedTerminalRuntimeOwnerV1 {
         };
         Ok(match request {
             Request::OpenDirectPair { tasks } => Reply::DirectPairHost(Box::new(
-                self.open_direct_pair_host(tasks, state, cancellation).await?,
+                self.open_direct_pair_host(tasks, state, cancellation)
+                    .await?,
             )),
             Request::PrepareNativeTerminal {
                 policy_id,

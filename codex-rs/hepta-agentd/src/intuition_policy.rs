@@ -46,10 +46,10 @@ use codex_hepta_types::StableId;
 /// Immutable owner identities admitted by the historical Agentd composition.
 #[path = "intuition_policy_capture.rs"]
 mod capture;
-#[path = "intuition_policy_owner.rs"]
-mod owner;
 #[path = "intuition_policy_direct_pair.rs"]
 mod direct_pair;
+#[path = "intuition_policy_owner.rs"]
+mod owner;
 pub use direct_pair::AgentdDirectPairMemoryHostV1;
 pub use direct_pair::AgentdDirectPairTrustOwnerV1;
 pub use owner::AgentdIntuitionPolicyHandoffReceiptV1;
@@ -114,7 +114,9 @@ impl IntuitionPolicyLearningOwner {
     ) -> Result<(), AgentdIntuitionPolicyError> {
         if let Some(selection_owner) = &self.policy_owner
             && (selection_owner.upgrade().is_none()
-                || self.selected_policy.as_ref()
+                || self
+                    .selected_policy
+                    .as_ref()
                     .is_none_or(|selected| !std::ptr::eq(selected.as_ptr(), policy_host)))
         {
             return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
