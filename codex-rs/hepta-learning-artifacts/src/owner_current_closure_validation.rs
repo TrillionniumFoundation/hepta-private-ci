@@ -2,6 +2,7 @@
 //! and prefixes of the owner's current withdrawal registry. No frontier is set.
 
 use super::*;
+use crate::ArtifactManifest;
 use crate::ArtifactPublicationIntentV1;
 
 pub(super) enum ClosureQualification<'a> {

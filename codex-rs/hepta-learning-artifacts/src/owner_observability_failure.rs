@@ -102,7 +102,9 @@ fn classify_host_error(error: &ArtifactOwnerHostError) -> ArtifactOwnerFailureCl
         | ArtifactOwnerHostError::CurrentHeadConflict
         | ArtifactOwnerHostError::CurrentHeadFork
         | ArtifactOwnerHostError::IdentityConflict => ArtifactOwnerFailureClassV1::IdentityConflict,
-        ArtifactOwnerHostError::CheckpointMissing | ArtifactOwnerHostError::CheckpointGap => {
+        ArtifactOwnerHostError::CheckpointMissing
+        | ArtifactOwnerHostError::CheckpointGap
+        | ArtifactOwnerHostError::DatasetRevocationRecoveryRequired(_) => {
             ArtifactOwnerFailureClassV1::RecoveryRequired
         }
         ArtifactOwnerHostError::RetirementMismatch
@@ -111,6 +113,9 @@ fn classify_host_error(error: &ArtifactOwnerHostError) -> ArtifactOwnerFailureCl
             ArtifactOwnerFailureClassV1::CorruptDurableState
         }
         ArtifactOwnerHostError::ProvenanceMismatch
+        | ArtifactOwnerHostError::ManifestProvenanceMissing
+        | ArtifactOwnerHostError::ManifestProvenanceMismatch
+        | ArtifactOwnerHostError::DatasetRevocationNoticeMismatch
         | ArtifactOwnerHostError::InvalidTrust
         | ArtifactOwnerHostError::InvalidKey
         | ArtifactOwnerHostError::UnknownSigner
@@ -128,6 +133,8 @@ fn classify_host_error(error: &ArtifactOwnerHostError) -> ArtifactOwnerFailureCl
         | ArtifactOwnerHostError::ShardedPayloadRequired
         | ArtifactOwnerHostError::LegacyShardedCheckpoint
         | ArtifactOwnerHostError::Publication(_)
+        | ArtifactOwnerHostError::DatasetRevocation(_)
+        | ArtifactOwnerHostError::DatasetRevocationNoChange
         | ArtifactOwnerHostError::Registry(_) => ArtifactOwnerFailureClassV1::PublicationRejected,
         ArtifactOwnerHostError::WithdrawalFloorConflict
         | ArtifactOwnerHostError::RetirementFrontierConflict

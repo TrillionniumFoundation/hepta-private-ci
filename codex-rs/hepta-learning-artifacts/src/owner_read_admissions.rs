@@ -1,6 +1,7 @@
 //! Full V2 provenance from immutable private owner files.
 use super::admissions::CurrentArtifactProvenance;
 use super::*;
+use crate::ArtifactManifest;
 use crate::read_artifact_admission_by_digest;
 use crate::read_artifact_admission_by_manifest_digest;
 use std::collections::BTreeSet;
