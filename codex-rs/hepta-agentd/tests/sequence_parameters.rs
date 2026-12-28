@@ -54,8 +54,34 @@ fn wall_clock_ms() -> Result<u64, std::time::SystemTimeError> {
         .duration_since(std::time::UNIX_EPOCH)?
         .as_millis() as u64)
 }
-fn live_record(value: &Fixture) -> RunStartRecordV1 {
-    run_record(value, "agent.product")
+fn live_record(value: &Fixture) -> anyhow::Result<RunStartRecordV1> {
+    let mut record = run_record(value, "agent.product");
+    let admitted = admit_and_compile_objective_v1(
+        &value.inputs.objective_envelope,
+        &value.inputs.objective_profile,
+        &value.inputs.objective_context,
+    )
+    .map_err(|error| anyhow::anyhow!("original fixture objective admission: {error:?}"))?;
+    let compiled = admitted
+        .compile_result
+        .map_err(|error| anyhow::anyhow!("original fixture objective compilation: {error:?}"))?;
+    let protocol = encode_authenticated_objective_function_v1(
+        &compiled,
+        &value.inputs.objective_envelope,
+        &value.inputs.objective_profile,
+        &value.inputs.objective_context,
+        &admitted.receipt,
+    )?;
+    let semantic_bytes = canonical_native_objective_semantic_bytes_v1(&compiled.objective);
+    anyhow::ensure!(
+        protocol.native_semantic_digest() == record.snapshot.objective_digest
+            && Digest32::of_bytes(&semantic_bytes) == record.snapshot.objective_digest,
+        "canonical objective must retain the original Sequence fixture identity"
+    );
+    record.objective_semantic_bytes = semantic_bytes;
+    record.objective_function_v1_digest = protocol.protocol_digest();
+    record.objective_function_v1_bytes = protocol.canonical_bytes().to_vec();
+    Ok(record)
 }
 fn neural_input(value: &Fixture) -> CanonicalPortInputV1 {
     CanonicalPortInputV1 {
@@ -183,7 +209,7 @@ async fn real_published_head_numbers_change_committed_features_and_agentd_consum
             qualified: [read, abstain],
             observed: Arc::clone(&observed),
         });
-        let record = live_record(&value);
+        let record = live_record(&value)?;
         let case = material::Case::new(&value, expiry, weight)?;
         let prepared = case.prepared()?;
         let capture = Arc::new(Mutex::new(Vec::new()));
@@ -277,7 +303,7 @@ async fn changed_current_before_ready_dispatch_keeps_original_attempt_and_cell_f
     let directory = authority_test_directory().expect("Cell files");
     let expiry = wall_clock_ms().expect("source clock") + 60_000;
     let (value, trust) = signed::signed_fixture();
-    let record = live_record(&value);
+    let record = live_record(&value)?;
     let case = material::Case::new(&value, expiry, Q24)?;
     let prepared = case.prepared()?;
     let capture = Arc::new(Mutex::new(Vec::new()));
@@ -331,7 +357,7 @@ async fn changed_current_after_dispatch_preserves_ack_and_cold_replay_without_sc
     let directory = authority_test_directory().expect("Cell files");
     let expiry = wall_clock_ms().expect("original source clock") + 60_000;
     let (value, trust) = signed::signed_fixture();
-    let record = live_record(&value);
+    let record = live_record(&value)?;
     let case = material::Case::new(&value, expiry, Q24)?;
     let first = case.prepared()?;
     let second = case.prepared()?; // Same original accepted frontier, retained before any change.
@@ -429,7 +455,7 @@ async fn pending_original_attempt_survives_current_change_without_reacquisition(
     let directory = authority_test_directory().expect("Cell files");
     let expiry = wall_clock_ms().expect("original source clock") + 60_000;
     let (value, trust) = signed::signed_fixture();
-    let record = live_record(&value);
+    let record = live_record(&value)?;
     let case = material::Case::new(&value, expiry, Q24)?;
     let first = case.prepared()?;
     let second = case.prepared()?;
