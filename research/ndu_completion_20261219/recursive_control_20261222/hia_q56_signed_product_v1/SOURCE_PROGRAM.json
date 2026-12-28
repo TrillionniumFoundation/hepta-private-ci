@@ -1,0 +1,300 @@
+{
+  "schema": "hepta.hia.program.v9",
+  "module": "ndu_q56_signed_product_v1",
+  "functions": [
+    {
+      "name": "q56_product_lo",
+      "params": [
+        {
+          "name": "a_bits",
+          "type": "u64"
+        },
+        {
+          "name": "b_bits",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ],
+      "effects": [
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "a_bits",
+              "type": "u64"
+            },
+            {
+              "name": "b_bits",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "mask32",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4294967295
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "shift32",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "a_bits",
+                "mask32"
+              ],
+              "out": [
+                {
+                  "name": "a0",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.shr.checked",
+              "args": [
+                "a_bits",
+                "shift32"
+              ],
+              "out": [
+                {
+                  "name": "a1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "b_bits",
+                "mask32"
+              ],
+              "out": [
+                {
+                  "name": "b0",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.shr.checked",
+              "args": [
+                "b_bits",
+                "shift32"
+              ],
+              "out": [
+                {
+                  "name": "b1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "a0",
+                "b0"
+              ],
+              "out": [
+                {
+                  "name": "p00",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.shr.checked",
+              "args": [
+                "p00",
+                "shift32"
+              ],
+              "out": [
+                {
+                  "name": "carry00",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "a1",
+                "b0"
+              ],
+              "out": [
+                {
+                  "name": "p10",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "p10",
+                "carry00"
+              ],
+              "out": [
+                {
+                  "name": "t10",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "t10",
+                "mask32"
+              ],
+              "out": [
+                {
+                  "name": "middle10",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "a0",
+                "b1"
+              ],
+              "out": [
+                {
+                  "name": "p01",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "p01",
+                "middle10"
+              ],
+              "out": [
+                {
+                  "name": "t01",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "t01",
+                "mask32"
+              ],
+              "out": [
+                {
+                  "name": "middle01",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.shl.checked",
+              "args": [
+                "middle01",
+                "shift32"
+              ],
+              "out": [
+                {
+                  "name": "low_high",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "p00",
+                "mask32"
+              ],
+              "out": [
+                {
+                  "name": "low_low",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.or",
+              "args": [
+                "low_high",
+                "low_low"
+              ],
+              "out": [
+                {
+                  "name": "answer",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "answer"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "q56_product_hi",
+      "params": [
+        {
+          "name": "a_bits",
+          "type": "u64"
+        },
+        {
+          "name": "b_bits",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ],
+      "effects": [
+        "trap"
