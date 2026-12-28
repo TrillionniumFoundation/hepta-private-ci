@@ -42,6 +42,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         now: Instant,
         #[cfg(unix)] launch_fleet: &crate::process_launch_settlement::TickLaunchFleet,
     ) -> Result<(), SupervisorError> {
+        crate::control_admission::require_exit_recovery_settled(agent_id, slot)?;
         #[cfg(unix)]
         self.resume_launch_refusal(agent_id, slot, launch_fleet)?;
         // Completed-exit faults remain in the slot across later fallible phases.

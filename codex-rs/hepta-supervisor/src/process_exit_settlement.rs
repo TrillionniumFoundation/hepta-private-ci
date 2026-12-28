@@ -32,6 +32,7 @@ pub(crate) fn require_no_pending_exit<P>(
     agent_id: &AgentId,
     slot: &AgentSlot<P>,
 ) -> Result<(), SupervisorError> {
+    crate::control_admission::require_exit_recovery_settled(agent_id, slot)?;
     if slot
         .runtime
         .as_ref()

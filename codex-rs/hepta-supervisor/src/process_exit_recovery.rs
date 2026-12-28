@@ -56,7 +56,15 @@ impl<D: ProcessDriver> Supervisor<D> {
                     .to_string(),
             )),
             ProcessExitWitnessPhase::ExitObserved => {
+                #[cfg(unix)]
+                {
+                    // The validated portable record identifies the blocked replay,
+                    // not permission to skip the exact secondary ACK. Keep a live
+                    // quarantine if any subsequent settlement boundary fails.
+                    slot.exit_recovery_quarantined = witness.observed_exit_bridge.is_some();
+                }
                 self.finish_recovered_exit(agent_id, slot, record, &witness)?;
+                slot.exit_recovery_quarantined = false;
                 Ok(WitnessRecovery::Recovered)
             }
             ProcessExitWitnessPhase::OwnerBound | ProcessExitWitnessPhase::LeasePublished => {

@@ -130,8 +130,18 @@ impl<D: ProcessDriver> Supervisor<D> {
                     Err(error @ SupervisorError::Driver { .. }) => process_faults.push(error),
                     Err(error) => return Err(error),
                 }
+                // A failed V3 replay already contributes its original process
+                // fault. Its live quarantine blocks readiness, all controls,
+                // and tick work without treating retained bytes as an ACK.
+                // Every unquarantined modern exit keeps the fatal check.
                 #[cfg(unix)]
-                crate::process_exit_witness::check_startable(record.layout.run_root(), &agent_id)?;
+                if let Err(error) = crate::process_exit_witness::check_startable(
+                    record.layout.run_root(),
+                    &agent_id,
+                ) && !slot.exit_recovery_quarantined
+                {
+                    return Err(error);
+                }
                 #[cfg(unix)]
                 crate::process_absence_witness::check_startable(
                     record.layout.run_root(),
@@ -234,7 +244,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                     .runtime
                     .as_ref()
                     .map(|runtime| runtime.identity.incarnation().to_string()),
-                runtime_fenced: slot.runtime.as_ref().is_some_and(|runtime| runtime.fenced),
+                runtime_fenced: slot.exit_recovery_quarantined
+                    || slot.runtime.as_ref().is_some_and(|runtime| runtime.fenced),
                 release_change: slot
                     .release_change
                     .as_ref()
@@ -359,6 +370,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::control_admission::require_exit_recovery_settled(agent_id, slot)?;
         if slot.runtime.is_some() {
             return Err(SupervisorError::AlreadyActive(agent_id.clone()));
         }
@@ -411,6 +423,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             return false;
         };
         if slot.runtime.is_some()
+            || slot.exit_recovery_quarantined
             || slot.last_command.is_some()
             || slot.active_release.is_some()
             || slot.previous_release.is_some()
