@@ -1,0 +1,68 @@
+{
+  "schema": "ndu.full-joint-five-columns.handoff.v1",
+  "status": "SOURCE_ONLY_FIXED_CALLABLE_PORTS_NOT_EXECUTED",
+  "root": "/workspace/scratch/29c21622cfa1/ndu_full_joint_multi_vjp_v1",
+  "physical_root": "/dev/shm/ndu_full_joint_multi_vjp_29c21622_v1",
+  "source_manifest": {
+    "bytes": 66003,
+    "sha256": "ead0bbc279a517e906c23313437ff045719b1f092512d6de0296f79bfcb08d7e",
+    "git_blob": "f5a39eae2e641579609b295d020313e443f0b84d"
+  },
+  "source_originals_zip": {
+    "path": "SOURCE_ORIGINALS.zip",
+    "bytes": 1057554,
+    "sha256": "0824063df279ed6a2fd079208afa275d9f09a284abad34d98a44b2a9facd47c9",
+    "git_blob": "e9a01a1a999f15994e38364969ebd24dc106239a"
+  },
+  "payload_members": 257,
+  "zip_members": 258,
+  "new_python_modules": 8,
+  "new_python_lines": 943,
+  "AST_compile_only": 8,
+  "inherited_original_members": 241,
+  "inherited_manifest_sha256": "a293a7dc5233ed8d21eb196d7de9b07366ed5496bf2db4ea1b9c602701f055e4",
+  "entries": {
+    "joint_same_forward": "source/gain_columns.py:JointFiveColumns",
+    "N2_original_full_graph": "source/full_live_columns.py:forward_and_columns",
+    "new11_matrix": "source/parameter_columns.py:new11_columns",
+    "fixed_joint_N2_qualification": "source/qualification_ports.py:joint_n2_once",
+    "fixed_full_N2_qualification": "source/qualification_ports.py:full_n2_once"
+  },
+  "source_calls_and_actual_status": {
+    "new_candidate_imports": 0,
+    "functions_or_qualification_executed": 0,
+    "native_H_model_FD_interval_target_calls": 0,
+    "Git_tree_commit_ref_writes": 0,
+    "immutable_blob_preservation": true
+  },
+  "main_differences": [
+    "One ownership transfer for five local VJP columns, not five old vjp calls or a reset consumption flag.",
+    "Product-state raw/output carries are separate; numeric activation occurs only on the selected new branch.",
+    "N2 J keeps original raw CE/current fees and state-dependent fixed utility; four H are explicit new normalized path-modal CE definitions.",
+    "J alone uses eight fresh native VJPs; H uses policy/event-law/terminal chains without invented C0 or hard-codec derivatives.",
+    "Actor/state/value contributions meet before single root readout/initial/input per column-row.",
+    "Only embedding boundary bars; encoder parameter gradients absent. Old23 bars are fixed diagnostics; new11 matrix is16255x5."
+  ],
+  "non_equivalences": [
+    "Gain-flow forward is not wired into old N2 overwrite graph; these are two explicit ports.",
+    "No unknown four hard gradients fabricated; provider values/definitions/gradient scope are required.",
+    "F64 VJP matrix is not a rigorous real/IEEE Jacobian error enclosure.",
+    "No normal ready claim: actual graph/provider/native/environment/complete resource-retention admission still required."
+  ],
+  "required_inputs": "metadata/REQUIRED_ACTUAL_INPUTS.json",
+  "full_protocol": "INTERFACE_AND_QUALIFICATION_ZH.md",
+  "theory": "THEORY_ZH.md",
+  "partial_resource_inventory": {
+    "matrix_bytes": 650200,
+    "only_dense_head_arrays_in_120_actuator_PB_returns_bytes": 780226560,
+    "full_memory_and_evidence_upper_bound_proved": false,
+    "old_resource_caps_silently_inherited": false
+  },
+  "immutable_blob_map": {
+    "path": "IMMUTABLE_BLOBS.json",
+    "git_blob": "59a04fda1a10c8bd7efc87911f041ac81824e7b3"
+  },
+  "qualification_failure_policy": "single transaction; no retry or automatic adoption; actual outer not yet authorized",
+  "peer_review_pending": true,
+  "root_sole_scientific_launcher": true
+}
