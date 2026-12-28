@@ -1,3 +1,5 @@
+#![cfg(test)]
+
 //! Isolated durable fixtures, never installed data or scientific qualification.
 use super::*;
 use codex_hepta_types::FixedQ32;

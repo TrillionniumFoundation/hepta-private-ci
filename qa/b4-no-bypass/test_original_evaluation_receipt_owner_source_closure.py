@@ -46,6 +46,14 @@ CALLERS = {
         TRAINER,
         TRAINING_OPERATION,
         QUALIFICATION,
+        # Original Material signatures retained by the Trainer source capture.
+        AGENT + "cell_q24_training_source.rs",
+        # Original Training/Evaluation predecessors of Model selection.
+        AGENT + "circuit_model_selection_receipt_sources.rs",
+        # Original Training/Selection predecessors of NextUse.
+        AGENT + "circuit_next_use_receipt_owner.rs",
+        # Original Training predecessor of Selection.
+        AGENT + "circuit_selection_receipt_owner.rs",
     ),
     "cell_completed_evaluation_readback": (OWNER,),
     "learning_original_evaluation_key": (
@@ -146,6 +154,17 @@ class OriginalEvaluationReceiptOwnerSourceClosureTests(unittest.TestCase):
                     PROOF._verify_boundary(
                         ROOT, replace(row, product_callers=without_required), self.sources, ()
                     )
+                if identifier == "learning_evidence_original_owner_readback":
+                    for caller in callers[5:]:
+                        with self.subTest(registered_original_owner=caller):
+                            without_caller = tuple(path for path in callers if path != caller)
+                            with self.assertRaises(PROOF.VerificationFailure):
+                                PROOF._verify_boundary(
+                                    ROOT,
+                                    replace(row, product_callers=without_caller),
+                                    self.sources,
+                                    (),
+                                )
                 self.reject_unregistered_caller(row)
 
     def test_four_receipt_ports_and_stage_assembly_remain_closed(self):

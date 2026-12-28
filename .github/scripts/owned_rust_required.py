@@ -133,6 +133,37 @@ def step_requirements(contract, command, records):
     }
 
 
+def verify_step_requirements(contract, lane, step, records):
+    required = step_requirements(contract, step["command"], records)
+    if not required["missing"]:
+        return
+    present = {tuple(identity) for identity in records}
+    detail = {
+        "lane": lane,
+        "step": step["name"],
+        "original_step": required["original_step"],
+        "command": step["command"],
+        "exit": step["exit"],
+        "passed": step["passed"],
+        "missing": [
+            {
+                "name": binding["name"],
+                "status": binding["status"],
+                "identities": [
+                    identity
+                    for identity in binding_identities(binding)
+                    if tuple(identity) not in present
+                ],
+            }
+            for binding in required["missing"]
+        ],
+    }
+    raise ValueError(
+        "native step omitted an original per-command requirement: "
+        + json.dumps(detail, sort_keys=True)
+    )
+
+
 def check_requirements(contract, results, lane=None):
     observed = {}
     for result in results:
@@ -229,11 +260,7 @@ def aggregate(artifact_root, output, root=ROOT):
             records = parse_pass_records(data.decode("utf-8", errors="replace"))
             if records != json.loads(named):
                 raise ValueError("PASS identities do not match the actual native log")
-            required = step_requirements(contract, step["command"], records)
-            if required["missing"]:
-                raise ValueError(
-                    "native step omitted an original per-command requirement"
-                )
+            verify_step_requirements(contract, lane, step, records)
             results.append({**step, "pass_records": records})
         receipts.append(receipt)
     report = check_requirements(contract, results)

@@ -1,12 +1,14 @@
 """Exercise rejection boundaries for original nextest identity matching."""
 
 import copy
+import json
 import unittest
 
 from owned_rust_required import (
     check_requirements,
     parse_pass_records,
     step_requirements,
+    verify_step_requirements,
 )
 
 
@@ -143,6 +145,52 @@ class OriginalRequirementTests(unittest.TestCase):
             self.contract, self.command, [["package", "original::same_leaf"]]
         )
         self.assertEqual(report["missing"], [self.binding])
+
+    def test_failed_native_step_still_rejects_with_exact_missing_command_identity(self):
+        step = {
+            "name": "native-command",
+            "command": self.command,
+            "exit": 100,
+            "passed": False,
+        }
+        with self.assertRaisesRegex(
+            ValueError, "native step omitted an original per-command requirement"
+        ) as error:
+            verify_step_requirements(
+                self.contract, "runtime", step, [["package", "original::same_leaf"]]
+            )
+        detail = json.loads(str(error.exception).split(": ", 1)[1])
+        self.assertEqual(detail["lane"], "runtime")
+        self.assertEqual(detail["step"], "native-command")
+        self.assertEqual(detail["original_step"], "original-command")
+        self.assertEqual(detail["command"], self.command)
+        self.assertEqual(detail["exit"], 100)
+        self.assertFalse(detail["passed"])
+        self.assertEqual(
+            detail["missing"],
+            [{
+                "name": "same_leaf",
+                "status": "bound",
+                "identities": [["package::integration", "original::same_leaf"]],
+            }],
+        )
+
+    def test_per_command_diagnostic_keeps_only_missing_require_all_identities(self):
+        present = ["package::integration", "original::same_leaf"]
+        missing = ["package::integration", "restored::same_leaf"]
+        self.binding.update(status="require_all", identities=[present, missing])
+        step = {
+            "name": "native-command",
+            "command": self.command,
+            "exit": 0,
+            "passed": True,
+        }
+        # Even a nominally successful command cannot omit an original identity.
+        with self.assertRaises(ValueError) as error:
+            verify_step_requirements(self.contract, "runtime", step, [present])
+        detail = json.loads(str(error.exception).split(": ", 1)[1])
+        self.assertEqual(detail["missing"][0]["identities"], [missing])
+        verify_step_requirements(self.contract, "runtime", step, [present, missing])
 
     def test_require_all_does_not_accept_one_of_two_original_identities(self):
         self.binding.update(
