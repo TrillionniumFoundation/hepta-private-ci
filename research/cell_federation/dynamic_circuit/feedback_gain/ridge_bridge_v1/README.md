@@ -72,7 +72,9 @@ There is no target of convergence within these two transitions.
 | Subsequent actual use | 3 | 1 | 0 | 2 |
 | Total | 26 | 6 | 1 | 4 |
 
-There are five owned Rust processes, four owner actions/publications and
+PROTOCOL_V2.json retains the unexecuted V1 and explicitly counts the final
+public owner.seal action. There are five owned Rust processes, five observed
+owner actions, four state/metadata publication marks, one journal seal and
 nine read-only risk observations. No HIA call, new risk ledger, trial,
 refund or reward is included. Internal solver and gain-row counts derived
 from the frozen source are distinguished from actual public API records.
