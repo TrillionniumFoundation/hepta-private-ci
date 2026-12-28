@@ -1,0 +1,11 @@
+--- a/source/WHITENING_CHECKS.js
++++ b/source/WHITENING_CHECKS.js
+@@ -83,7 +83,7 @@
+       check(raw===rne(A.mul(truth[j],A.rat(Q)))&&A.cmp(error,half)<=0,"accepted Q24 is exact true-coordinate RNE without epsilon");
+     }
+     if(c.name==="cancellation_original_counterexample"){
+-      check(JSON.stringify(shadow.q24_raw)===JSON.stringify(c.expected.legacy_raw),"actual legacy counterexample raw");
++      check(JSON.stringify(shadow.q24_raw)===JSON.stringify(c.expected.legacy_raw[0]),"actual legacy counterexample raw");
+       check(eq(sv[0],zero)&&eq(sv[1],A.rat(6004799503160661n,1n<<54n)),"actual legacy shadow is [0, nearest 1/3]");
+       check(eq(read(r.residual[0].residual[1]),read(c.expected.residual_second)),"nonzero residual hidden by f64 multiply");
+       check(eq(abs(A.sub(truth[0],sv[0])),read(c.expected.legacy_solve_error_first)),"exact amplified cancellation error");
