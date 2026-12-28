@@ -1,0 +1,120 @@
+name: BM25 module lock regeneration diagnostic
+
+on:
+  pull_request:
+    branches:
+      - fix/rust-bm25-stable-hash-20261225-dot
+    paths:
+      - .github/workflows/bm25-lock-regeneration-diagnostic.yml
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'diagnostic/bm25-module-lock-20261225-dot' &&
+      github.event.pull_request.base.ref == 'fix/rust-bm25-stable-hash-20261225-dot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+
+      - name: Verify exact ordinary candidate
+        env:
+          EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${EVENT_HEAD}"
+          test "${EVENT_BASE}" = 5d6ea7e1fa4254f9120eb42c83c50aefe5650cc0
+          test "$(git rev-parse HEAD^)" = "${EVENT_BASE}"
+          test "$(git rev-parse HEAD^^)" = c85ff8b89a7111f5deb37e0c42434ab78dac2026
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/bm25-lock-regeneration-diagnostic.yml
+          test "$(git hash-object MODULE.bazel)" = 3a58f4bb2bf370113a6e44b1c77b79b9df07e617
+          test "$(git hash-object MODULE.bazel.lock)" = f936f3864e540dd8e6b80fe80274bfd77b31a08a
+          test "$(git hash-object codex-rs/Cargo.toml)" = eb24023fa7556bf822a739a386bda9bbb0954219
+          test "$(git hash-object codex-rs/Cargo.lock)" = 77b2512e6b80d0ee6c714e22f4af975ad89a0e34
+          test -z "$(git status --porcelain=v1 --untracked-files=normal)"
+
+      - name: Prepare Bazel CI
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-unknown-linux-gnu
+          cache-scope: bazel-bm25-lock-diagnostic
+
+      - name: Verify the original baseline lock in a clean worktree
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline="${RUNNER_TEMP}/hepta-bm25-baseline"
+          git worktree add --detach "${baseline}" c85ff8b89a7111f5deb37e0c42434ab78dac2026
+          (
+            cd "${baseline}"
+            test "$(git hash-object MODULE.bazel.lock)" = f936f3864e540dd8e6b80fe80274bfd77b31a08a
+            test -z "$(git status --porcelain=v1 --untracked-files=normal)"
+            ./scripts/check-module-bazel-lock.sh
+            test -z "$(git status --porcelain=v1 --untracked-files=normal)"
+          )
+
+      - name: Regenerate and verify the ordinary module lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain=v1 --untracked-files=normal)"
+          just bazel-lock-update
+          test "$(git diff --name-only)" = MODULE.bazel.lock
+          test -z "$(git ls-files --others --exclude-standard)"
+          generated="$(git hash-object MODULE.bazel.lock)"
+          test "${generated}" != f936f3864e540dd8e6b80fe80274bfd77b31a08a
+          ./scripts/check-module-bazel-lock.sh
+          test "$(git hash-object MODULE.bazel.lock)" = "${generated}"
+          test "$(git status --porcelain=v1 --untracked-files=normal)" = ' M MODULE.bazel.lock'
+          python3 - <<'PYLOCK'
+          import hashlib
+          import json
+          import pathlib
+          import subprocess
+
+          baseline = json.loads(subprocess.check_output(
+              ["git", "show", "HEAD^:MODULE.bazel.lock"], text=True
+          ))
+          generated = json.loads(pathlib.Path("MODULE.bazel.lock").read_text())
+          extension = "@@rules_rs+//rs:extensions.bzl%crate"
+          old = baseline["facts"].pop(extension)
+          new = generated["facts"].pop(extension)
+          if baseline != generated:
+              raise SystemExit("Unexpected non-crate-fact lock change; no upload")
+          removed = set(old) - set(new)
+          added = set(new) - set(old)
+          modified = {key for key in set(old) & set(new) if old[key] != new[key]}
+          path_key = "path+crates/third_party/bm25-2.3.2-stable-hash_bm25"
+          print("crate fact counts removed/added/modified:", len(removed), len(added), len(modified))
+          if removed != {"bm25_2.3.2"} or added != {path_key} or modified:
+              raise SystemExit("Unexpected crate fact change; no upload")
+          if hashlib.sha256(new[path_key].encode()).hexdigest() != (
+              "572639d1e2dbd424d199eaf28e22364b938af4bb795bc4af27046fac913cc014"
+          ):
+              raise SystemExit("Generated BM25 fact differs from reviewed public dependency metadata")
+          PYLOCK
+          output="${RUNNER_TEMP}/hepta-bm25-module-lock"
+          mkdir -p "${output}"
+          cp MODULE.bazel.lock "${output}/MODULE.bazel.lock"
+          printf 'candidate=%s\ndiagnostic_head=%s\noriginal_blob=%s\ngenerated_blob=%s\n' \
+            5d6ea7e1fa4254f9120eb42c83c50aefe5650cc0 "$(git rev-parse HEAD)" \
+            f936f3864e540dd8e6b80fe80274bfd77b31a08a "${generated}" > "${output}/receipt.txt"
+          (cd "${output}" && sha256sum MODULE.bazel.lock >> receipt.txt)
+
+      - name: Upload only the verified generated lock
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: bm25-verified-module-lock
+          path: ${{ runner.temp }}/hepta-bm25-module-lock/
+          if-no-files-found: error
+          retention-days: 7
