@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.compiled-use-source-ownership-decision.v1",
+  "decision_date": "2026-12-27",
+  "decision": "Explicit new source responsibility: codex-hepta-compiled-use -> runtime.codex, owner codex-integration, deputy agent-runtime.",
+  "history": "Prior callers and registrations did not prove a unique owner. This is a new assignment, not a historical ownership claim.",
+  "source_base_proof": "COMPILED_USE_BASE_TREE_PROOF.json",
+  "qualification_scope": "Static working-tree source ownership and development navigation; no historical execution evidence renewal.",
+  "unchanged": [
+    "DENY_ALL proposals",
+    "NotConfigured default sandbox",
+    "no transport product caller",
+    "no independently reviewed sandbox",
+    "production_implementation=false",
+    "historical sourceBase and existing operations/claimBoundary"
+  ],
+  "restored_and_executed_after_environment_reset": true,
+  "checks": [
+    {
+      "command": "python scripts/hepta_module_registry.py --strict",
+      "chunk_id": "bd7e98",
+      "wall_time_seconds": 0.254851317,
+      "exit_code": 0,
+      "original_token_count": 179,
+      "output": "{\"ambiguousRootBindings\": [], \"boundCrateCount\": 53, \"canonicalModuleCount\": 40, \"cargoHeptaCrateCount\": 53, \"declaredRootsWithoutCargoPackage\": [\"apps/hepta-browser\", \"apps/hepta-control-ui\", \"apps/hepta-native\", \"codex-rs/codex-app-server\", \"external/HeptaBao\", \"third_party/servo-patches\", \"tools/hepta-engineering-control\"], \"modulesWithoutCargoPackage\": [{\"module\": \"browser.servo\", \"paths\": [\"apps/hepta-browser\", \"third_party/servo-patches\"]}, {\"module\": \"ui.control\", \"paths\": [\"apps/hepta-control-ui\"]}, {\"module\": \"ui.native\", \"paths\": [\"apps/hepta-native\"]}], \"schema\": \"hepta.module-registry-drift.v1\", \"status\": \"aligned\", \"unclaimedCargoCrates\": [], \"unknownModules\": [], \"unregisteredBindings\": []}\n"
+    },
+    {
+      "command": "python scripts/hepta-docs.py verify --profile development",
+      "chunk_id": "5e049b",
+      "wall_time_seconds": 6.319373661,
+      "exit_code": 0,
+      "original_token_count": 171,
+      "output": "{\"adaptiveSpecifications\": 6, \"cnsOrgans\": 24, \"cnsReferenceGaps\": 22, \"contracts\": 205, \"dataDomains\": 67, \"declaredLeaseCount\": 1, \"externallyAttestedLeaseCount\": 0, \"historicalEvidenceRevalidated\": false, \"hnmfReferenceGaps\": 18, \"leaseActivationEvaluated\": false, \"leasedPathCount\": 1, \"legacyPaths\": 0, \"moduleTechnicalDocuments\": 40, \"modules\": 40, \"paperSources\": 4, \"planVersion\": \"8.0.0\", \"protocols\": 58, \"readinessDocumentationGaps\": 54, \"readinessProtocols\": 31, \"readinessSpecifications\": 9, \"sourceBindings\": 40, \"status\": \"PASS_HEPTA_DEVELOPMENT_DOCS_V8\", \"touchedLeaseCount\": 0, \"unresolvedPathConflicts\": 0, \"verificationProfile\": \"development\", \"workPackages\": 91}\n"
+    },
+    {
+      "command": "python scripts/hepta-module-docs.py refresh-derived --check",
+      "chunk_id": "e865ef",
+      "wall_time_seconds": 0.129653982,
+      "exit_code": 0,
+      "original_token_count": 11,
+      "output": "{\"updatedDerived\": [], \"checkOnly\": true}\n"
+    },
+    {
+      "command": "git diff --check",
+      "chunk_id": "ce8e64",
+      "wall_time_seconds": 0.009816287,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ],
+  "final_checks_passed": true,
+  "pre_reset_initial_development_failure": {
+    "chunk_id": "deecea",
+    "wall_time_seconds": 7.335999221,
+    "exit_code": 1,
+    "original_token_count": 40,
+    "output": "FAIL_HEPTA_DEVELOPMENT_DOCS_V8: module docs verifier FAIL_HEPTA_MODULE_DOCS: implementation maps: FAIL_HEPTA_IMPLEMENTATION_MAPS: runtime.codex: declared roots\n"
+  }
+}

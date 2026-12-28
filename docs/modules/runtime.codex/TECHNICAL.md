@@ -30,11 +30,13 @@ Declared exclusive target roots:
 
 - `codex-rs/codex-app-server`
 - `codex-rs/hepta-codex-adapter`
+- `codex-rs/hepta-compiled-use`
 
 Existing declared roots at this exact source snapshot:
 
 - `codex-rs/codex-app-server`
 - `codex-rs/hepta-codex-adapter`
+- `codex-rs/hepta-compiled-use`
 
 Non-authoritative implementation evidence roots:
 
@@ -46,7 +48,24 @@ None.
 
 `existing_bound` is a source-location fact: the declared roots exist. The source and test references below identify what can be inspected and invoked; only exact-candidate execution receipts establish that the checks passed. This status does not establish runtime composition, operator acceptance, selection, promotion or release. Any source move updates `MODULES.json`, `SOURCE_BINDINGS.json` and this guide together.
 
-### Native source and scope
+### Source responsibility decision — 2026-12-27
+
+This audit assigns `codex-rs/hepta-compiled-use` to `runtime.codex`, owned by
+`codex-integration` with `agent-runtime` as deputy. It is a typed action adapter
+and proposal carrier intended for the sole Codex tool execution spine. This is
+a new source-ownership decision: the previous registry did not assign the
+crate, and the earlier source/caller audit could not establish a unique
+historical owner. The canonical Cargo and module registries now record this
+responsibility.
+
+The [crate contract](../../../codex-rs/hepta-compiled-use/README.md) remains
+proposal-only. Its product caller and independently reviewed sandbox are still
+absent; proposals remain `DENY_ALL`, and the default sandbox returns
+`NotConfigured`. This ownership decision neither supplies an external-effect
+port nor raises production capability. It does not enlarge historical
+bootstrap work or execution evidence.
+
+### Existing native adapter composition
 
 The registered primary source is [codex-rs/hepta-codex-adapter/src/lib.rs](../../../codex-rs/hepta-codex-adapter/src/lib.rs); the current boundary includes `CodexOperationIntent`, `AppServerRequestBinding`, `TerminalOutcome`, `CodexAdapterReceipt`, typed terminal/rejection adapters, and durable thread-read reconciliation. The named product caller is [codex-rs/hepta-infer-worker-host/src/native_app_server.rs](../../../codex-rs/hepta-infer-worker-host/src/native_app_server.rs); final-use authority is obtained through [codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs](../../../codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs); the production CLI composition root is [codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs](../../../codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs); and durable request/reconciliation ownership is in [codex-rs/hepta-infer-core/src/native_control.rs](../../../codex-rs/hepta-infer-core/src/native_control.rs). This is repository-controlled source composition, not proof of target-host provider execution, independent acceptance, activation, promotion, or release. Read the [fault matrix](FAULT_MATRIX.md) and [current native implementation](../../../qualification/module-execution-dossiers/detail/runtime.codex.md#8-current-native-implementation) together.
 

@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.build-source-audit.recovered-observation.v1",
+  "baseline": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "tested_source": "ec5b962083b5711fff49749333e778403a41fe9a",
+  "recovery": "Restored from retained actual tool outputs after environment reset. This is a scoped observation summary, not a byte-identical recovery of the original expanded package-list JSON.",
+  "rust_files_checked": 28,
+  "new_compile_time_input_macros": [],
+  "bazel": {
+    "source_collection": "defs.bzl:331 native.glob(src/**/*.rs)",
+    "integration_collection": "defs.bzl:557 native.glob(tests/*.rs)",
+    "dependency_collection": "MODULE.bazel crate.from_cargo and all_crate_deps",
+    "normal_dependency_confirmed": "codex-hepta-ndu -> codex-hepta-bellman-operator",
+    "additional_explicit_build_declaration_required": false,
+    "actual_bazel_execution": "Owned by root; this source audit did not run or claim the Bazel gate."
+  },
+  "ci_observations_before_reset": {
+    "individual_path_checks": [
+      {"path":"codex-rs/hepta-bellman-operator/src/risk_finite_horizon.rs","required_selected":["codex-hepta-bellman-operator","codex-hepta-ndu"],"selected_package_count":145,"native":true},
+      {"path":"codex-rs/hepta-ndu/src/joint_episode.rs","required_selected":["codex-hepta-ndu"],"selected_package_count":145,"native":true},
+      {"path":"codex-rs/hepta-ndu/tests/joint_portfolio_episode.rs","required_selected":["codex-hepta-ndu"],"selected_package_count":145,"native":true},
+      {"path":"codex-rs/hepta-neuron/src/multimodal_shared_encoder.rs","required_selected":["codex-hepta-neuron"],"selected_package_count":146,"native":true}
+    ],
+    "complete_diff_selects_full_workspace": true,
+    "complete_diff_package_count": 196,
+    "reasons_include": ["Cargo.lock shared input", "unowned experiment/document inputs"],
+    "full_expanded_selected_package_lists_recovered": false
+  },
+  "inventory_observations_for_both_exact_trees": {
+    "cargo_manifests_under_codex_rs":220,
+    "hepta_package_name_manifests":53,
+    "main_workspace_hepta_packages":52,
+    "separate_fuzz_workspace_packages":1,
+    "old_single_level_directory_glob":49,
+    "omitted_by_old_glob":[
+      {"path":"codex-rs/ext/hepta-governance","package":"codex-hepta-governance","main_workspace":true},
+      {"path":"codex-rs/ext/hepta-memory","package":"codex-hepta-memory-extension","main_workspace":true},
+      {"path":"codex-rs/ext/hepta-prompt","package":"codex-hepta-prompt-extension","main_workspace":true},
+      {"path":"codex-rs/hepta-intuition/fuzz","package":"codex-hepta-intuition-fuzz","main_workspace":false}
+    ]
+  },
+  "before_new_ownership_decision": {
+    "three_scoped_crate_ownership":"aligned",
+    "baseline_unclaimed":["codex-hepta-compiled-use","codex-hepta-intuition-fuzz"],
+    "candidate_unclaimed":["codex-hepta-compiled-use"],
+    "strict_registry_exit_code":1,
+    "unique_historical_owner_proven":false,
+    "evidence":"No canonical root or external product consumer established an owner; the crate declared proposal-only transport with an absent reviewed sandbox."
+  },
+  "subsequent_new_decision": {
+    "date":"2026-12-27",
+    "package":"codex-hepta-compiled-use",
+    "module":"runtime.codex",
+    "owner":"codex-integration",
+    "kind":"explicit new source responsibility, not inferred historical ownership",
+    "authority_or_production_level_changed":false,
+    "validation":"validation/OWNERSHIP_DECISION_CHECKS.json",
+    "historical_tree_presence_proof":"validation/COMPILED_USE_BASE_TREE_PROOF.json"
+  },
+  "other_static_checks_before_reset": [
+    {"command":"python scripts/hepta-ndu-source-policy.py","exit_code":0},
+    {"command":"python scripts/verify_cargo_lock.py","exit_code":0,"package_records":1525}
+  ]
+}
