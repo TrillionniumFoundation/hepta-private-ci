@@ -5,6 +5,8 @@ type TestResult = Result<(), Box<dyn std::error::Error>>;
 fn plan(maximum_regressions: u32) -> Result<StructuralCanaryPlanV1, Box<dyn std::error::Error>> {
     Ok(StructuralCanaryPlanV1 {
         topology_admission_digest: Digest32::of_bytes(b"admission"),
+        durable_registry_scope_digest: Digest32::of_bytes(b"registry-scope"),
+        durable_registry_writer_fence: 1,
         durable_registry_sequence: 1,
         durable_registry_frame_digest: Digest32::of_bytes(b"durable-frame"),
         candidate_id: StableId::new("topology:candidate:regression")?,
@@ -146,5 +148,25 @@ fn terminal_fault_does_not_earn_success_or_keep_reclassified_successes() -> Test
     assert_eq!(aborted.state, StructuralCanaryStateV1::Aborted);
     assert_eq!(aborted.successful_steps, 0);
     assert_eq!(controller.finish()?, aborted);
+    Ok(())
+}
+
+#[test]
+fn canary_receipt_binds_registry_scope_and_writer_epoch() -> TestResult {
+    let base = StructuralCanaryControllerV1::new(plan(/*maximum_regressions*/ 1)?)?.receipt();
+    let mut other_scope = plan(/*maximum_regressions*/ 1)?;
+    other_scope.durable_registry_scope_digest = Digest32::of_bytes(b"other-registry");
+    let mut next_writer = plan(/*maximum_regressions*/ 1)?;
+    next_writer.durable_registry_writer_fence = 2;
+    for changed in [other_scope, next_writer] {
+        let receipt = StructuralCanaryControllerV1::new(changed)?.receipt();
+        assert_ne!(receipt.plan_digest, base.plan_digest);
+    }
+    let mut missing = plan(/*maximum_regressions*/ 1)?;
+    missing.durable_registry_writer_fence = 0;
+    assert!(matches!(
+        StructuralCanaryControllerV1::new(missing),
+        Err(StructuralCanaryErrorV1::InvalidPlan)
+    ));
     Ok(())
 }

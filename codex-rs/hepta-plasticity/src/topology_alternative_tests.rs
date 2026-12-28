@@ -255,6 +255,14 @@ fn canary_cumulative_regressions_cannot_decrease_or_advance_rejected_observation
     );
     assert_eq!(
         actual.observe(observation(2, 0)),
+        Err(StructuralCanaryErrorV1::Sequence)
+    );
+    // A malformed observation with the correct cumulative count must also
+    // leave step two and the receipt chain available for a valid retry.
+    let mut missing_evidence = observation(2, 1);
+    missing_evidence.evidence_digest = Digest32::ZERO;
+    assert_eq!(
+        actual.observe(missing_evidence),
         Err(StructuralCanaryErrorV1::Observation)
     );
     assert_eq!(
