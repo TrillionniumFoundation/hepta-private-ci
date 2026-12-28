@@ -11,6 +11,9 @@ use super::snapshot::restore_client_snapshot;
 use crate::codec::encode_registered_frame_v1;
 use crate::codec::registered_codec_v1;
 use crate::credential::PeerCredentialRegistryV1;
+use crate::credential::CompactPeerCredentialRegistryV2;
+use crate::credential::CurrentCredentialLookup;
+use crate::credential::PeerCredentialOwner;
 use crate::credential::PeerCredentialV1;
 use crate::host::FederationOutboundCredentialV1;
 use crate::host::MAX_FEDERATION_HOST_PEERS;
@@ -33,6 +36,49 @@ where
     pub fn open(
         local_peer_id: StableId,
         credentials: PeerCredentialRegistryV1,
+        replay_capacity: usize,
+        replay_per_credential_capacity: usize,
+        limits: FederationRecoveryLimitsV1,
+        recovery_store: S,
+        now_unix_ms: u64,
+    ) -> Result<Self, FederationClientError> {
+        Self::open_with_credentials(
+            local_peer_id,
+            PeerCredentialOwner::Legacy(credentials),
+            replay_capacity,
+            replay_per_credential_capacity,
+            limits,
+            recovery_store,
+            now_unix_ms,
+        )
+    }
+
+    /// Selects compact V2 trust storage explicitly without converting or
+    /// discarding the caller's legacy generation history. Recovery continues
+    /// through the same durable attempt and replay owner as the V1 constructor.
+    pub fn open_compact_v2(
+        local_peer_id: StableId,
+        credentials: CompactPeerCredentialRegistryV2,
+        replay_capacity: usize,
+        replay_per_credential_capacity: usize,
+        limits: FederationRecoveryLimitsV1,
+        recovery_store: S,
+        now_unix_ms: u64,
+    ) -> Result<Self, FederationClientError> {
+        Self::open_with_credentials(
+            local_peer_id,
+            PeerCredentialOwner::Compact(credentials),
+            replay_capacity,
+            replay_per_credential_capacity,
+            limits,
+            recovery_store,
+            now_unix_ms,
+        )
+    }
+
+    fn open_with_credentials(
+        local_peer_id: StableId,
+        credentials: PeerCredentialOwner,
         replay_capacity: usize,
         replay_per_credential_capacity: usize,
         limits: FederationRecoveryLimitsV1,

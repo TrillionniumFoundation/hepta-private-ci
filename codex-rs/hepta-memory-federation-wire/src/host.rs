@@ -10,6 +10,9 @@ use crate::codec::decode_registered_frame_v1;
 use crate::codec::encode_registered_frame_v1;
 use crate::codec::registered_codec_v1;
 use crate::credential::CredentialError;
+use crate::credential::CompactPeerCredentialRegistryV2;
+use crate::credential::CurrentCredentialLookup;
+use crate::credential::PeerCredentialOwner;
 use crate::credential::PeerCredentialRegistryV1;
 use crate::credential::PeerCredentialV1;
 use crate::protocol::AuthenticatedFederationFrameV1;
@@ -138,7 +141,7 @@ where
     S: FederationRecoveryStoreV1,
 {
     local_peer_id: StableId,
-    credentials: PeerCredentialRegistryV1,
+    credentials: PeerCredentialOwner,
     outbound_credentials: BTreeMap<String, FederationOutboundCredentialV1>,
     replay: ReplayCacheV1,
     recovery: DurableFederationStateV1,
@@ -152,6 +155,49 @@ where
     pub fn open(
         local_peer_id: StableId,
         credentials: PeerCredentialRegistryV1,
+        replay_capacity: usize,
+        replay_per_credential_capacity: usize,
+        recovery_limits: FederationRecoveryLimitsV1,
+        recovery_store: S,
+        now_unix_ms: u64,
+    ) -> Result<Self, FederationHostError> {
+        Self::open_with_credentials(
+            local_peer_id,
+            PeerCredentialOwner::Legacy(credentials),
+            replay_capacity,
+            replay_per_credential_capacity,
+            recovery_limits,
+            recovery_store,
+            now_unix_ms,
+        )
+    }
+
+    /// Selects compact V2 trust storage explicitly. Its bounded directional
+    /// records support rotation at key capacity and strict repeated revocation.
+    /// The caller retains responsibility for authorized restart provisioning.
+    pub fn open_compact_v2(
+        local_peer_id: StableId,
+        credentials: CompactPeerCredentialRegistryV2,
+        replay_capacity: usize,
+        replay_per_credential_capacity: usize,
+        recovery_limits: FederationRecoveryLimitsV1,
+        recovery_store: S,
+        now_unix_ms: u64,
+    ) -> Result<Self, FederationHostError> {
+        Self::open_with_credentials(
+            local_peer_id,
+            PeerCredentialOwner::Compact(credentials),
+            replay_capacity,
+            replay_per_credential_capacity,
+            recovery_limits,
+            recovery_store,
+            now_unix_ms,
+        )
+    }
+
+    fn open_with_credentials(
+        local_peer_id: StableId,
+        credentials: PeerCredentialOwner,
         replay_capacity: usize,
         replay_per_credential_capacity: usize,
         recovery_limits: FederationRecoveryLimitsV1,

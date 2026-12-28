@@ -10,6 +10,7 @@ use rand::rngs::OsRng;
 use sha2::Sha256;
 
 use crate::credential::CredentialError;
+use crate::credential::CurrentCredentialLookup;
 use crate::credential::PeerCredentialRegistryV1;
 use crate::credential::PeerCredentialV1;
 use crate::replay::ReplayAdmissionV1;
@@ -271,11 +272,11 @@ impl AuthenticatedFederationFrameV1 {
 
     /// Authenticate immutable bytes before any durable owner transaction is
     /// staged. Only consuming the returned token can admit its exact nonce.
-    pub(crate) fn authenticate(
+    pub(crate) fn authenticate<C: CurrentCredentialLookup + ?Sized>(
         &self,
         expected_receiver_peer_id: &StableId,
         now_unix_ms: u64,
-        credentials: &PeerCredentialRegistryV1,
+        credentials: &C,
     ) -> Result<AuthenticatedFrameAdmissionV1<'_>, FederationProtocolError> {
         self.validate_shape(now_unix_ms)?;
         if &self.receiver_peer_id != expected_receiver_peer_id {

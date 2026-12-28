@@ -159,3 +159,33 @@ constructor path is the next increment; there is no automatic V1 conversion,
 secret reconstruction or replacement of the caller's trust owner. Durable
 enrollment and authorized restart provisioning remain host responsibilities,
 as for the existing V1 registry. Native execution remains pending.
+
+## Stage three B: select compact ownership through the real host/client
+
+`FederationWireHostV1::open_compact_v2` and
+`FederationWireClientV1::open_compact_v2` now explicitly consume the compact
+registry. A closed private enum retains the selected owner; its lookup contract
+returns only that owner's exact current directional credential. The original
+`open` constructors and public frame `verify` signatures are unchanged. No
+external authentication implementation or implicit trust-history conversion is
+introduced. Frame validation, MAC input and verification, durable replay/attempt
+staging, store acknowledgement, expiry and terminal-current-authority checks
+continue through the same implementations.
+
+The new duplex test fills both compact owners to directional capacity, admits
+a generation-one request, rotates the inbound owner and verifies that both old
+completion and old frame admission fail without changing the recovery snapshot.
+It then rotates the client, rejects its obsolete selector without altering
+durable intent, selects generation two and completes a new correlated request.
+The old pending query is still cancellable under the current credential and its
+exact cancellation acknowledgement is consumed by the client. Repeated compact
+revocation remains strict. A separate test drives the original client constructor
+through full-capacity rotation refusal, proves that the prior credential still
+authenticates a query, and retains the original idempotent revoke behavior.
+
+All 38 introduced source/test paths now have literal module reachability; there
+are 52 literal Rust paths including original code and new tests. This is not a
+compilation or deployment result. Native tests and Clippy remain pending; the
+local executor has no Rust/just toolchain. The retained capacity executable is
+still a separate unfinished target-wiring increment. Authorized credential
+restart provisioning and the selected secure transport remain host duties.

@@ -12,7 +12,7 @@ use codex_hepta_types::StableId;
 
 use self::snapshot::ClientAttemptIdentity;
 use self::snapshot::ClientAttemptMetadata;
-use crate::credential::PeerCredentialRegistryV1;
+use crate::credential::PeerCredentialOwner;
 use crate::host::FederationOutboundCredentialV1;
 use crate::protocol::AuthenticatedFrontierV1;
 use crate::recovery::DurableFederationStateV1;
@@ -38,7 +38,7 @@ where
 {
     local_peer_id: StableId,
     limits: FederationRecoveryLimitsV1,
-    credentials: PeerCredentialRegistryV1,
+    credentials: PeerCredentialOwner,
     outbound_credentials: BTreeMap<String, FederationOutboundCredentialV1>,
     replay: ReplayCacheV1,
     recovery: DurableFederationStateV1,

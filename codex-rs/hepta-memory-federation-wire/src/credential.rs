@@ -9,6 +9,10 @@ use zeroize::Zeroize;
 #[path = "credential_compact.rs"]
 mod compact;
 pub use compact::CompactPeerCredentialRegistryV2;
+#[path = "credential_owner.rs"]
+mod owner;
+pub(crate) use owner::CurrentCredentialLookup;
+pub(crate) use owner::PeerCredentialOwner;
 
 pub const FEDERATION_MAC_KEY_BYTES: usize = 32;
 /// Includes retained generation metadata, so rotation cannot erase anti-rollback state.
