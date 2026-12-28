@@ -124,7 +124,7 @@ impl RestrictedTunnel {
         let path = origin_request
             .uri()
             .path_and_query()
-            .map(|value| value.as_str())
+            .map(http::uri::PathAndQuery::as_str)
             .unwrap_or("/")
             .parse::<http::Uri>()
             .map_err(|_| HttpAddressPolicyError::InvalidDestination)?;

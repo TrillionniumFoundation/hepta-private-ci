@@ -201,8 +201,7 @@ impl Resolve for SystemResolver {
         let host = name.as_str().to_owned();
         Box::pin(async move {
             let addresses = tokio::net::lookup_host((host.as_str(), 0)).await?;
-            let addresses = addresses.collect::<Vec<_>>();
-            Ok(Box::new(addresses.into_iter()) as Addrs)
+            Ok(Box::new(addresses) as Addrs)
         })
     }
 }
