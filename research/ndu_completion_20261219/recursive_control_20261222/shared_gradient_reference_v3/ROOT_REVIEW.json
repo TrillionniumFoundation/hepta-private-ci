@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.ndu.shared-gradient-v3-root-source-review.v1",
+  "source_blob": "3381aeacb74276b6b5f15c83cbedd9f5b579944f",
+  "source_pin": {
+    "bytes": 42192,
+    "sha256": "0dbbcdda3e624701bf7108f008571db82b6bb5a87f4c11a3e09d4167b9ab8321"
+  },
+  "peer_blob": "86ae26d0d8bd488a55fc00f0ca0c95d6234dbfbb",
+  "peer_pin": {
+    "bytes": 11837,
+    "sha256": "8538169533c4b98991d966200e29788085deab2f431a7eb92fa2384a29abdb63"
+  },
+  "predecessor_review_blob": "fce3525f2f12d3af882d79ce15b707742ee83c67",
+  "predecessor_review_pin": {
+    "bytes": 2443,
+    "sha256": "8b612f977356e5504b1d5681a0dffd4cae88cefbcba1aadbe1e92095f71a0cdd"
+  },
+  "predecessor_actual_blob": "55de5059e6cb294d5f8b20a5828e9736e29091d8",
+  "source_member_pins": [
+    {
+      "name": "before/RUN.js",
+      "bytes": 14697,
+      "sha256": "a44d72e195ba6ef6badb0d6973256f6732291fa0b7abc3beb58bcec78360941c"
+    },
+    {
+      "name": "candidate/RUN.js",
+      "bytes": 15081,
+      "sha256": "56df7b6f3cea785825abf1a2eeceec898228ec093412e78d6b9625f572c5abe5"
+    },
+    {
+      "name": "candidate/CONTRACT.json",
+      "bytes": 4569,
+      "sha256": "24c382aa737eb560e29dc5290820b00924fb4d3520f70fa3db60077c6ef0aa3e"
+    },
+    {
+      "name": "ARITHMETIC_DELTA.patch",
+      "bytes": 1351,
+      "sha256": "eecd52abc38466f0813e356c0d2f03c71088a881902f377f1e0875898c93f3dd"
+    },
+    {
+      "name": "ARITHMETIC_EQUIVALENCE_ZH.md",
+      "bytes": 4228,
+      "sha256": "1fa685bdd7f1d26803ab8778333e3bf1818f1c69df8fdf67125ce7b1dbe544b1"
+    }
+  ],
+  "checks": [
+    {
+      "name": "exact qualified frozen V2 source",
+      "passed": true
+    },
+    {
+      "name": "source stored exact",
+      "passed": true
+    },
+    {
+      "name": "forward patch exact",
+      "passed": true
+    },
+    {
+      "name": "reverse patch exact",
+      "passed": true
+    },
+    {
+      "name": "single arithmetic hunk",
+      "passed": true
+    },
+    {
+      "name": "unchanged caps",
+      "passed": true
+    },
+    {
+      "name": "unchanged fixed_grid",
+      "passed": true
+    },
+    {
+      "name": "unchanged checks",
+      "passed": true
+    },
+    {
+      "name": "unchanged negative_control_rule",
+      "passed": true
+    },
+    {
+      "name": "unchanged scientific_scope",
+      "passed": true
+    },
+    {
+      "name": "unchanged terminal_definition",
+      "passed": true
+    },
+    {
+      "name": "unchanged clock_definition",
+      "passed": true
+    },
+    {
+      "name": "unchanged failure_capture",
+      "passed": true
+    },
+    {
+      "name": "unchanged bit_scope",
+      "passed": true
+    },
+    {
+      "name": "unchanged time_scope",
+      "passed": true
+    },
+    {
+      "name": "prefix primitives unchanged",
+      "passed": true
+    },
+    {
+      "name": "complete scientific source suffix unchanged",
+      "passed": true
+    },
+    {
+      "name": "closed canonical constructor exactly two calls",
+      "passed": true
+    },
+    {
+      "name": "no existing v3 execution intent",
+      "passed": true
+    }
+  ],
+  "root_full_arithmetic_and_peer_review": true,
+  "algebraic_review": [
+    "Canonical add cancels precisely gcd(new numerator, gcd(old denominators)); zero reduces to 0/1.",
+    "Cross-cancelled multiply is already canonical, including either zero numerator and negative signs.",
+    "Only two closed callers use fromReduced; accepted bit limits, primitive counters and first-error retention stay fixed.",
+    "Unique canonical representation yields equal successful rational values, but work counts and failure locations may change."
+  ],
+  "authorization": {
+    "entry_count": 1,
+    "entry": "runNduSharedGradientReference()",
+    "arguments": [],
+    "caps": {
+      "rational": 1200000,
+      "integer_wrappers": 12000000,
+      "gcd_steps": 4000000,
+      "max_integer_bits": 2048,
+      "models": 27,
+      "max_nodes_per_model": 12,
+      "max_paths_per_model": 42,
+      "wall_ms": 60000
+    },
+    "fixed_grid": {
+      "theta_numerator": [
+        -1,
+        0,
+        1
+      ],
+      "theta_denominator": 8,
+      "horizons": [
+        0,
+        1,
+        2
+      ],
+      "models": 27,
+      "nodes": 216,
+      "full_paths": 486
+    },
+    "old_entry_replay": false,
+    "source_mutations": false,
+    "no_promised_budget_success": true
+  },
+  "actual": null
+}
