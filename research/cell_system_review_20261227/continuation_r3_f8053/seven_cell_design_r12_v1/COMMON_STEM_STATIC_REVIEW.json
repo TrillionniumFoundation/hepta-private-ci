@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.common-stem.composition-static-review.v1",
+  "status": "passed-under-stated-analytical-assumptions",
+  "input_sha256": "658d50fd7ba51bf7bf6eff7d0afb9b4f98ed4d4b6e186158f352fd37fe0bc0a4",
+  "input_publication_commit": "5730b47bc2a876d3a8592cfd3639712e2ba4b3e3",
+  "checks": {
+    "positive_exact_cascade_gain": true,
+    "original_weight_recovered": true,
+    "first_row_ratio": true,
+    "second_row_ratio": true,
+    "common_weight_row_inequality": true,
+    "individual_triangular_spectral_radii": true,
+    "switched_product_exact": true,
+    "strict_positive_growth_vector": true,
+    "switched_product_growth_at_least_four": true,
+    "persistent_memory_distinct_fixed_points": true,
+    "conditional_transient_contraction": true,
+    "conditional_native_error_multiplier": true
+  },
+  "exact_check_count": 12,
+  "common_weight": [
+    {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    {
+      "numerator": "967953446419499239586650459607948761725",
+      "denominator": "10384593717069655257060992658440192"
+    }
+  ],
+  "row_ratios": [
+    {
+      "numerator": "40",
+      "denominator": "41"
+    },
+    {
+      "numerator": "81",
+      "denominator": "82"
+    }
+  ],
+  "switched_product": [
+    [
+      {
+        "numerator": "1",
+        "denominator": "4"
+      },
+      {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    ],
+    [
+      {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      {
+        "numerator": "17",
+        "denominator": "4"
+      }
+    ]
+  ],
+  "native_error_multiplier_if_a_valid_local_error_bound_is_supplied": 164,
+  "native_local_error_bound_supplied": false,
+  "seven_family_circuit_gains_measured": false,
+  "new_model_evaluations": 0,
+  "new_gradient_calls": 0,
+  "new_native_calls": 0,
+  "scope": "Frozen continuous cascade constants and exact mathematical counterexamples; no production stability, retention capacity, task-gain or RSI claim."
+}
