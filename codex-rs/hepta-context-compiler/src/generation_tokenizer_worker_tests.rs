@@ -309,9 +309,10 @@ fn diagnostic_lock_owner(worker: Worker) -> super::super::GenerationTokenizerArt
         pin,
         pin,
     )
-    .expect("well-shaped diagnostic-lock fixture identity");
+    .unwrap_or_else(|error| panic!("well-shaped diagnostic-lock fixture identity: {error:?}"));
     GenerationTokenizerArtifactV1 {
-        attempt_id: StableId::new("diagnostic-lock-cleanup-attempt").expect("fixture attempt"),
+        attempt_id: StableId::new("diagnostic-lock-cleanup-attempt")
+            .unwrap_or_else(|error| panic!("fixture attempt: {error:?}")),
         selection,
         observation,
         identity,
@@ -368,5 +369,7 @@ fn generation_owner_poisoned_diagnostics_reaps_worker_before_returning_without_c
     assert!(fixture.input("first").is_empty());
     assert!(fixture.input("second").is_empty());
     fixture.assert_reaped_and_absent();
-    owner.close().expect("checked close does not depend on poisoned diagnostics");
+    owner
+        .close()
+        .expect("checked close does not depend on poisoned diagnostics");
 }
