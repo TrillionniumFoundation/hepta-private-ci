@@ -1,0 +1,60 @@
+--- post_attribution_method_v1/METHOD_ZH.md
++++ METHOD_INTEGRATED_ZH.md
+@@ -1,4 +1,6 @@
+ # 三角归因之后：条件伴随、真实输出律与可验证局部更新
++
++> 完整合并审阅版：在原 METHOD（23,761 B / 6e486ebf04a30f7bd3d78e917bec1837706294d7fc79d916099d04b464623755）上直接合入作者链式勘误（2,252 B / fb5a4fbc0c4a257cb2cdbb8539e17e937ab77ad438f7bd97240f637350a1ee5f）。原两件均在 provenance 中原字保留；本稿不修改任何实验、源码、数值定义或既有接受门，也没有运行新数学。C5a/C5b 明确初始化切口与局部参数边，读者无需拼接附注。其余命题及 CE/C0 公式保留原文。
+ 
+ 本文在根线程尚未提供 A/B/C 实际数值时冻结。它给出可检验命题和后继方案的条件分支，不预填哪个通道占主导，不改当前三臂、B、FULL94、sampler 或已冻结 attribution outer。没有执行数学、模型、reader、target、H 或任何新候选。
+ 
+@@ -151,18 +153,33 @@
+ 
+ 当前图的 root J 是 raw context CE；每 row 的 action J 也是 raw CE。反向先传 context 的 payoff posterior，再传 action 的 payoff/log-law 两路；J 的四个 paid action 各穿 (C1)，H 的事件节点穿 normalized CE。各叶的 terminal seed 由该列整条递归链产生，不能用普通 rollout 频率代替。
+ 
+-一般共享参数 θ 的链式分解是
++共享参数 θ 的链式表达必须分成以下两个层次，不能把两层全微分混加。
++
++**第一层：NDU 标量子图的独立输入切口。** 每条跨切口输入只列一次，将 t、ℓ、w、x、ν、c 当作该标量子图的独立输入，则
+ 
+ \[
+ dJ=\sum_l\bar t_l\,dt_l+\sum_n\bar\ell_n\,d\ell_n+
+ \sum_n(\bar w_n\,dw_n+\bar x_n\,dx_n+
+-\bar\nu_n\,d\nu_n+\bar c_n\,dc_n)+\bar s_{\rm init}\,ds_{\rm init}.
+-\tag{C5}
+-\]
+-
+-这里不是把所有独立图相加：每个 bar 必须来自同一次实际图、同一 owner、同一列和完整终端定义；重复使用的 θ 将所有真实路径之贡献求和。若 critic 输出 m 同时进入 logits αm 和某个 value，必须加上两条直接导数；当前 critic 路由与真正 terminal/action payoff 并非无条件同一 m，不能套用一个不满足共享输入前提的公式。
+-
+-对 current held-hard provider，`terminal.derivatives` 为 None，故它把 (C5) 的硬内容 dtl 路径设为0；其他 policy/event/ψ/state 路仍存在。这解释了非零 gW 如何出现，也指出它缺了什么，不能据此说共享 W 完全无法改变真实生成。
++\bar\nu_n\,d\nu_n+\bar c_n\,dc_n).
++\tag{C5a}
++\]
++
++若这里的微分已包含参数通过初态传到这些切口的变化，就不能再加一个完整初态 bar 项。每个 bar 必须来自同一次实际图、同一 owner、同一列和完整终端定义。
++
++**第二层：实际生成 DAG 的局部参数偏导。** 把 z_init 作为该 DAG 的根输入；其余每条运算为 z_v=f_v(z_parents,θ)。以上述切口 bars 作 seeds，沿每条真实边反传 λ_v，得到
++
++\[
++\nabla_\theta J=(\partial_\theta z_{\rm init})^T\lambda_{\rm init}
+++\sum_{v\ne {\rm init}}
++\left(\left.\partial_\theta f_v\right|_{z_{\rm parents}\;\rm fixed}\right)^T\lambda_v.
++\tag{C5b}
++\]
++
++这里每个局部参数偏导都固定该运算的父输入。父状态、carry、readout 路径仅通过逐边 adjoint 返回一次；物理 transition、费用函数和输出 law 的显式参数路径在各自 f_v 中保留。共享 θ 在 encoder、actor、generator 或多条边出现时，求和的是不同局部参数边的贡献。若进一步把 z_init 的 encoder 内部展开为 DAG 节点，就只累加这些局部节点，不能又对整个 z_init 加一次已含相同节点的全参数导数。
++
++若 critic 输出 m 同时进入 logits αm 和某个 value，必须加上这两条不同直接边；当前 critic 路由与真正 terminal/action payoff 并非无条件同一 m，不能套用一个不满足共享输入前提的公式。
++
++对 current held-hard provider，`terminal.derivatives` 为 None，故它把 (C5a) 的硬内容 dtl 路径设为0；其他 policy/event/ψ/state 路仍存在。这解释了非零 gW 如何出现，也指出它缺了什么，不能据此说共享 W 完全无法改变真实生成。
+ 
+ 生成反向必须分别携带 raw/output 两类 cotangent；numeric output 的 tanh 只在实际 raw→output 边上转换一次。物理 successor 的 state bar 与 candidate feature→readout 的 state bar 汇总后，再到 initial/input。`common_pullback` 的 embedding 是 `input.embedding + initial.embedding`；现有同点 F/R 投影桥再把两行同列的 shared W bars 相加，context 权重已在上游，不能额外除2。固定 tower 的局部投影训练不是全 foundation encoder 训练。
+ 
+@@ -192,7 +209,7 @@
+ | `gc_cells.evaluate/pullback` | (5) 的 payoff/log-law/eta diagnostic；raw 与 normalized 两路 | 全 IEEE 导数、自动训练 η |
+ | `modal_native_adapter.forward/pullback` | (C1)–(C4)，raw-weight+increment p 链、固定 ψ state 链 | 独立改变任意 wire 字、物理 clock 梯度 |
+ | `gc_objective.evaluate` | Stop / terminal / current / dynamic / critic 原费用位置；五列同图 | 免费在线全枚举、部署 sampler 已闭合 |
+-| `gc_reverse._row_scalar/common_pullback/consume` | (C5)，同图五列、shared 参数求和、raw/output/state/embedding 边界 | held-hard 的 dt 路、全 tower 反传 |
++| `gc_reverse._row_scalar/common_pullback/consume` | (C5a)(C5b)，同图五列、shared 参数求和、raw/output/state/embedding 边界 | held-hard 的 dt 路、全 tower 反传 |
+ | strict `math_cells.c0/ce_pair` 与 `evaluate._row` | word-real 端点和原费用/拓扑的区间解释 | 该核本身证明 g 是同函数完整梯度 |
+ | `modal_finite_objective.aggregate` | 原 frozen-table policy seeds | generator/event law 的完整导数；源码本身也明确不包含 |
+ 
