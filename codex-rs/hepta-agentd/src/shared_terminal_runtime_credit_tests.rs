@@ -26,9 +26,13 @@ use crate::intuition_policy::shared_terminal_runtime_tests::support::*;
 
 type Task = JoinHandle<Result<(), crate::AgentdError>>;
 
+#[path = "shared_terminal_runtime_credit_process_tests.rs"]
+mod process;
+
 struct Case {
     files: tempfile::TempDir,
     trust: ActivatedLearningTrustV1,
+    public: owners::QualificationTrust,
     original: NativeTerminalDecisionV1,
     outcome_parent: Digest32,
     signed: SignedNativeTerminalOutcomeV1,
@@ -44,7 +48,7 @@ async fn fixture(writer: LedgerWriter, signing: Signing) -> Fixture {
 
 async fn setup() -> (Case, Fixture, Task) {
     let files = tempfile::tempdir().expect("isolated files");
-    let (writer, signing, trust) = owners::learning_with_allocator(
+    let (writer, signing, trust, public) = owners::learning_with_allocator(
         &files.path().join("learning"),
         WitnessMode::Writable,
         owners::now_ms().expect("clock"),
@@ -101,6 +105,7 @@ async fn setup() -> (Case, Fixture, Task) {
     let case = Case {
         files,
         trust,
+        public,
         original: capture.original,
         outcome_parent,
         signed,
@@ -264,9 +269,7 @@ async fn rejected_credit_preserves_ledger_and_witness_bytes() {
     assert_eq!(case.bytes(), before);
 }
 
-#[tokio::test]
-async fn lost_credit_reply_reconciles_original_after_owner_restart() {
-    let (case, f, task) = setup().await;
+async fn drop_credit_response(case: &Case, f: &Fixture) -> Box<LedgerSnapshot> {
     let mut response = Box::pin(f.handle.call(case.credit()));
     assert!(
         response
@@ -275,7 +278,7 @@ async fn lost_credit_reply_reconciles_original_after_owner_restart() {
             .is_pending()
     );
     drop(response);
-    let snapshot = tokio::time::timeout(Duration::from_secs(3), async {
+    tokio::time::timeout(Duration::from_secs(3), async {
         loop {
             match f.handle.call(Request::Snapshot).await {
                 Err(Error::Busy) => tokio::task::yield_now().await,
@@ -285,7 +288,13 @@ async fn lost_credit_reply_reconciles_original_after_owner_restart() {
         }
     })
     .await
-    .expect("queue drained");
+    .expect("queue drained")
+}
+
+#[tokio::test]
+async fn lost_credit_reply_reconciles_original_after_owner_restart() {
+    let (case, f, task) = setup().await;
+    let snapshot = drop_credit_response(&case, &f).await;
     let records = snapshot.records();
     assert_eq!(records.len(), 3);
     let before = case.bytes();
