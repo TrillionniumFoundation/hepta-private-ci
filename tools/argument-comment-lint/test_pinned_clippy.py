@@ -99,6 +99,7 @@ class PinnedClippyTests(unittest.TestCase):
         with (
             patch("with_pinned_clippy.pinned_inputs", return_value=("a" * 40, "nightly-2025-09-18")),
             patch("with_pinned_clippy.prepare_mirror"),
+            patch("with_pinned_clippy.prepare_locked_driver", return_value=self.root / "drivers"),
             patch("with_pinned_clippy.subprocess.run", return_value=subprocess.CompletedProcess(command, 37)) as run,
         ):
             self.assertEqual(main(["--", *command]), 37)
