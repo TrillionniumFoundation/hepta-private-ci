@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.hcsn.linear-work-scan.protocol.v1",
+  "date": "2026-12-28",
+  "baseline_commit": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "objective": "Qualify a linear-work exact-real renewal prefix and complete first-order sequence adjoint; measure implementations before speed claims.",
+  "source": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+  "seed": 20261228,
+  "qualification_shapes": [[1,1,1],[2,2,3],[2,3,5],[3,7,9],[2,32,11],[1,257,7]],
+  "qualification_dtypes": ["float64", "float32"],
+  "absolute_tolerance": {"float64": 2e-11, "float32": 0.00002},
+  "relative_tolerance": {"float64": 2e-10, "float32": 0.0002},
+  "finite_difference": {"dtype": "float64", "epsilon": 0.000001, "absolute_tolerance": 0.0000002, "relative_tolerance": 0.000002},
+  "stem": {"layers": 3, "width": 32, "input_dim": 9, "head_dim": 6, "batch": 2, "time": 65},
+  "benchmark_shapes": [[2,128,64],[4,512,128],[2,2048,128],[1,8192,128]],
+  "benchmark_modes": ["sequential", "parallel", "tree", "manual"],
+  "benchmark_dtype": "float32",
+  "benchmark_warmups": 2,
+  "benchmark_repeats": 7,
+  "benchmark_rotation": "cyclic order by repeat; identical inputs and loss weights",
+  "measurements": ["forward_seconds", "forward_backward_seconds", "cuda_peak_allocated_bytes_above_inputs", "all_repeats", "all_failures", "source_digests", "device_software_profile"],
+  "training_claim": "none: changes execution but supplies no semantic knowledge and does not replace BP",
+  "limits": ["Manual backward is first-order only.", "No global HIA slot changes.", "No frozen checkpoint/report is relabeled.", "Floating reassociation is qualified, not bitwise equality.", "Scan-only timing excludes channel preparation, dense layers and complete optimization.", "No whole-model constant-memory or hardware-energy claim."]
+}
