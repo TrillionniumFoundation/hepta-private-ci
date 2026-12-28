@@ -1,0 +1,37 @@
+hia-asm.v1 hepta.hia.program.v8 capstep
+exports(capstep)
+fn capstep(p:u64,q:u64,left:u64,right:u64) -> (u64) effects(trap) entry(entry)
+block entry(p:u64,q:u64,left:u64,right:u64)
+  scale:u64 = const() {"value":6144}
+  limit:u64 = const() {"value":150994944}
+  vp:bool = compare.le(p,scale)
+  vq:bool = compare.le(q,scale)
+  vl:bool = compare.le(left,limit)
+  vr:bool = compare.le(right,limit)
+  predictions:bool = bool.and(vp,vq)
+  tails:bool = bool.and(vl,vr)
+  valid:bool = bool.and(predictions,tails)
+  branch valid scores(p,q,left,right) reject()
+block scores(x:u64,y:u64,l:u64,r:u64)
+  d:u64 = const() {"value":6144}
+  m:u64 = const() {"value":37748736}
+  xx:u64 = int.mul.checked(x,x)
+  yy:u64 = int.mul.checked(y,y)
+  lx:u64 = int.sub.checked(d,x)
+  ly:u64 = int.sub.checked(d,y)
+  a:u64 = int.mul.checked(lx,lx)
+  b:u64 = int.mul.checked(ly,ly)
+  base0:u64 = int.sub.checked(m,xx)
+  base1:u64 = int.sub.checked(m,a)
+  value0:u64 = int.add.checked(base0,yy)
+  value1:u64 = int.add.checked(base1,b)
+  z0:u64 = int.add.checked(value0,l)
+  z1:u64 = int.add.checked(value1,r)
+  order:bool = compare.le(z0,z1)
+  branch order done(z1) done(z0)
+block done(v:u64)
+  ret(v)
+block reject()
+  failure:u64 = const() {"value":18446744073709551615}
+  ret(failure)
+end

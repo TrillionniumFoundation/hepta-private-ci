@@ -1,0 +1,26 @@
+hia-asm.v1 hepta.hia.program.v8 capdrop
+exports(capdrop)
+fn capdrop(total:u64,peak:u64,n:u64) -> (u64) effects(trap) entry(entry)
+block entry(total:u64,peak:u64,n:u64)
+  one:u64 = const() {"value":1}
+  count:u64 = const() {"value":6}
+  bound:u64 = const() {"value":19025362944}
+  nonempty:bool = compare.le(one,n)
+  small:bool = compare.le(n,count)
+  ok:bool = bool.and(nonempty,small)
+  size:bool = compare.le(peak,bound)
+  subset:bool = compare.le(peak,total)
+  allow:bool = bool.and(size,subset)
+  valid:bool = bool.and(ok,allow)
+  branch valid compare(total,peak,n) reject()
+block compare(u:u64,v:u64,k:u64)
+  hi:u64 = int.mul.checked(v,k)
+  good:bool = compare.le(u,hi)
+  branch good result(u,v) reject()
+block result(a:u64,b:u64)
+  margin:u64 = int.sub.checked(a,b)
+  ret(margin)
+block reject()
+  failure:u64 = const() {"value":18446744073709551615}
+  ret(failure)
+end
