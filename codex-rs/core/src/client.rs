@@ -463,25 +463,41 @@ impl AdmittedProviderAttempt {
         self,
         http_status: Option<u16>,
         operation: &'static str,
+        encoded_request_observer: Option<&Arc<dyn codex_api::EncodedRequestBodyObserver>>,
     ) -> Result<()> {
-        let terminal = if !self.dispatch.transport_invoked() {
-            ModelProviderTerminal::NotDispatched {
-                reason_code: format!("provider_{operation}_not_dispatched"),
-            }
+        let (terminal, observed_terminal) = if !self.dispatch.transport_invoked() {
+            let reason_code = format!("provider_{operation}_not_dispatched");
+            (
+                ModelProviderTerminal::NotDispatched {
+                    reason_code: reason_code.clone(),
+                },
+                codex_api::EncodedRequestTerminal::Rejected { reason_code },
+            )
         } else if http_status == Some(StatusCode::UNAUTHORIZED.as_u16()) {
-            ModelProviderTerminal::Rejected {
-                reason_code: format!("provider_{operation}_unauthorized"),
-            }
+            let reason_code = format!("provider_{operation}_unauthorized");
+            (
+                ModelProviderTerminal::Rejected {
+                    reason_code: reason_code.clone(),
+                },
+                codex_api::EncodedRequestTerminal::Rejected { reason_code },
+            )
         } else {
-            ModelProviderTerminal::Indeterminate {
-                reason_code: format!("provider_{operation}_send_failed"),
-                partial_response_sha256: None,
-            }
+            let reason_code = format!("provider_{operation}_send_failed");
+            (
+                ModelProviderTerminal::Indeterminate {
+                    reason_code: reason_code.clone(),
+                    partial_response_sha256: None,
+                },
+                codex_api::EncodedRequestTerminal::Indeterminate { reason_code },
+            )
         };
+        // Immediate failures close the same attempt-local observer as streamed
+        // terminals. Finish the policy first so observers can read its receipt.
         self.owner
             .finish(terminal)
             .await
-            .map_err(model_provider_policy_error)
+            .map_err(model_provider_policy_error)?;
+        observe_encoded_request_terminal(encoded_request_observer, observed_terminal).await
     }
 }
 
@@ -965,7 +981,11 @@ impl ModelClient {
                 Err(error) => {
                     if let Some(attempt) = admitted_provider_attempt.take()
                         && let Err(terminal_error) = attempt
-                            .finish_immediate(api_error_http_status(&error), "http")
+                            .finish_immediate(
+                                api_error_http_status(&error),
+                                "http",
+                                /*encoded_request_observer*/ None,
+                            )
                             .await
                     {
                         trace_attempt.record_failed(&terminal_error);
@@ -2239,6 +2259,7 @@ impl ModelClientSession {
                         .finish_immediate(
                             /*http_status*/ None,
                             "ephemeral_final_use_revalidation",
+                            attempt_encoded_body_observer.as_ref(),
                         )
                         .await
                 {
@@ -2253,6 +2274,7 @@ impl ModelClientSession {
                         .finish_immediate(
                             /*http_status*/ None,
                             "hosted_model_configuration_revalidation",
+                            attempt_encoded_body_observer.as_ref(),
                         )
                         .await?;
                 }
@@ -2303,7 +2325,13 @@ impl ModelClientSession {
                         _ => None,
                     };
                     if let Some(attempt) = admitted_provider_attempt.take() {
-                        attempt.finish_immediate(http_status, "http").await?;
+                        attempt
+                            .finish_immediate(
+                                http_status,
+                                "http",
+                                attempt_encoded_body_observer.as_ref(),
+                            )
+                            .await?;
                     }
                     let response_debug_context = redact_ephemeral_response_debug_context(
                         extract_response_debug_context(&unauthorized_transport),
@@ -2342,7 +2370,13 @@ impl ModelClientSession {
                 Err(err) => {
                     let http_status = api_error_http_status(&err);
                     if let Some(attempt) = admitted_provider_attempt.take() {
-                        attempt.finish_immediate(http_status, "http").await?;
+                        attempt
+                            .finish_immediate(
+                                http_status,
+                                "http",
+                                attempt_encoded_body_observer.as_ref(),
+                            )
+                            .await?;
                     }
                     let retry_delay = if governed_memory_attempt {
                         match &err {
@@ -2728,7 +2762,11 @@ impl ModelClientSession {
             let Some(websocket_connection) = self.websocket_session.connection.as_ref() else {
                 if let Some(attempt) = admitted_provider_attempt.take() {
                     attempt
-                        .finish_immediate(/*http_status*/ None, "websocket")
+                        .finish_immediate(
+                            /*http_status*/ None,
+                            "websocket",
+                            /*encoded_request_observer*/ None,
+                        )
                         .await?;
                 }
                 return Err(self.client.state.provider.map_api_error(ApiError::Stream(
@@ -2759,7 +2797,11 @@ impl ModelClientSession {
                 Err(err) => {
                     if let Some(attempt) = admitted_provider_attempt.take() {
                         attempt
-                            .finish_immediate(api_error_http_status(&err), "websocket")
+                            .finish_immediate(
+                                api_error_http_status(&err),
+                                "websocket",
+                                /*encoded_request_observer*/ None,
+                            )
                             .await?;
                     }
                     let response_debug_context =
