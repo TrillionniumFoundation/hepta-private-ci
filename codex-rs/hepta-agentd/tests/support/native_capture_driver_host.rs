@@ -51,8 +51,20 @@ fn observe_capture_host_phase(started: Instant, phase: &'static str) {
     eprintln!("CAPTURE_HOST_PHASE phase={phase} elapsed_us={elapsed_us}");
 }
 
+enum Admission {
+    Append,
+    Deferred,
+}
+
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<(Self, AgentdIdentity, FleetRegistry)> {
+        Self::start_configured(base_url, None).await
+    }
+
+    pub async fn start_configured(
+        base_url: &str,
+        book: Option<Arc<OrdinaryDecisionJournalV1>>,
+    ) -> TestResult<(Self, AgentdIdentity, FleetRegistry)> {
         let observed_start = Instant::now();
         observe_capture_host_phase(observed_start, "start-enter");
         // The Observer requires protected socket ancestry even under a
@@ -167,7 +179,14 @@ impl DriverHost {
             |witness, _binding| Ok(witness),
             now,
         )?;
-        let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
+        let (learning, admission) = match book {
+            None => (IntuitionPolicyLearningSink::new(writer), Admission::Append),
+            Some(book) => (
+                IntuitionPolicyLearningSink::with_decision_journal(writer, book)?,
+                Admission::Deferred,
+            ),
+        };
+        let learning = Arc::new(learning);
         let signing = Arc::new(signing);
         let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
             agent.clone(),
@@ -311,8 +330,15 @@ impl DriverHost {
             timeout: Duration::from_secs(20),
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
-        let (original, intelligence) =
-            admit(&handle, &signing, &identity, &registry, "capture-first").await?;
+        let (original, intelligence) = prepare(
+            &handle,
+            &signing,
+            &identity,
+            &registry,
+            "capture-first",
+            admission,
+        )
+        .await?;
         Ok((
             Self {
                 root,
@@ -354,10 +380,15 @@ impl DriverHost {
     }
 
     pub async fn shutdown(self) {
+        drop(self.stop_preserving_root().await);
+    }
+
+    pub async fn stop_preserving_root(self) -> tempfile::TempDir {
         self.runtime.abort();
         let _ = self.runtime.await;
         self.issuer.abort();
         let _ = self.issuer.await;
+        self.root
     }
 }
 
@@ -367,6 +398,35 @@ pub(super) async fn admit(
     identity: &AgentdIdentity,
     registry: &FleetRegistry,
     name: &str,
+) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
+    prepare(handle, signing, identity, registry, name, Admission::Append).await
+}
+
+pub(super) async fn admit_reserved(
+    handle: &SharedTerminalRuntimeHandleV1,
+    signing: &Signing,
+    identity: &AgentdIdentity,
+    registry: &FleetRegistry,
+    name: &str,
+) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
+    prepare(
+        handle,
+        signing,
+        identity,
+        registry,
+        name,
+        Admission::Deferred,
+    )
+    .await
+}
+
+async fn prepare(
+    handle: &SharedTerminalRuntimeHandleV1,
+    signing: &Signing,
+    identity: &AgentdIdentity,
+    registry: &FleetRegistry,
+    name: &str,
+    admission: Admission,
 ) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
     let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = handle
         .call(SharedTerminalRuntimeRequestV1::Snapshot)
@@ -379,13 +439,15 @@ pub(super) async fn admit(
         LearningEvidenceRoleV1::Generator,
         &decision_signing_payload_v2(&decision)?,
     )?;
-    handle
-        .call(SharedTerminalRuntimeRequestV1::Decision {
-            predecessor: snapshot.head_digest,
-            decision: Box::new(decision.clone()),
-            evidence: Box::new(evidence.clone()),
-        })
-        .await?;
+    if matches!(admission, Admission::Append) {
+        handle
+            .call(SharedTerminalRuntimeRequestV1::Decision {
+                predecessor: snapshot.head_digest,
+                decision: Box::new(decision.clone()),
+                evidence: Box::new(evidence.clone()),
+            })
+            .await?;
+    }
     let original = NativeTerminalDecisionV1 {
         predecessor: snapshot.head_digest,
         decision,

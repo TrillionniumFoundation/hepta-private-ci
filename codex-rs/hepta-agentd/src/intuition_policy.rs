@@ -83,6 +83,7 @@ pub struct AgentdIntuitionPolicyHostV1 {
 /// Sole Agentd-owned durable Decision sink for this module.
 pub struct IntuitionPolicyLearningSink {
     writer: Mutex<LedgerWriter>,
+    decisions: Option<Arc<crate::OrdinaryDecisionJournalV1>>,
 }
 
 impl IntuitionPolicyLearningSink {
@@ -90,11 +91,32 @@ impl IntuitionPolicyLearningSink {
     pub fn new(writer: LedgerWriter) -> Self {
         Self {
             writer: Mutex::new(writer),
+            decisions: None,
         }
+    }
+
+    /// Construct an owner that requires a durable exact reservation before
+    /// every selected intuition policy commit and shared-runtime Decision.
+    /// Neither entry may fall back to an unjournaled write.
+    pub fn with_decision_journal(
+        writer: LedgerWriter,
+        journal: Arc<crate::OrdinaryDecisionJournalV1>,
+    ) -> Result<Self, AgentdIntuitionPolicyError> {
+        if writer.binding_digest() != journal.ledger {
+            return Err(AgentdIntuitionPolicyError::DecisionJournal);
+        }
+        Ok(Self {
+            writer: Mutex::new(writer),
+            decisions: Some(journal),
+        })
     }
 
     pub fn trust_digest(&self) -> Result<Digest32, AgentdIntuitionPolicyError> {
         self.with_writer(|writer| writer.verifier().trust_digest())
+    }
+
+    pub(crate) fn decision_journal(&self) -> Option<&crate::OrdinaryDecisionJournalV1> {
+        self.decisions.as_deref()
     }
 
     /// Borrow the sole writer only for a synchronous operation. The returned
@@ -271,6 +293,10 @@ pub enum AgentdIntuitionPolicyError {
     QualificationV3(IntuitionQualificationErrorV3),
     LearningLockBusy,
     LearningLockPoisoned,
+    DecisionJournal,
+    DecisionJournalAfterCommit {
+        receipt: AppendReceipt,
+    },
     Learning(ProductionLedgerError),
     IndeterminateAfterLedgerCommit {
         receipt: AppendReceipt,
@@ -313,6 +339,10 @@ impl AgentdIntuitionPolicyError {
             Self::UnexpectedDecisionEvidence => "agentd.intuition.unexpected_decision_evidence",
             Self::Qualification(_) => "agentd.intuition.legacy_qualification_rejected",
             Self::QualificationV3(source) => source.code(),
+            Self::DecisionJournal => "agentd.intuition.decision_journal_unavailable",
+            Self::DecisionJournalAfterCommit { .. } => {
+                "agentd.intuition.decision_journal_after_commit"
+            }
             Self::LearningLockBusy => "agentd.intuition.learning_lock_busy",
             Self::LearningLockPoisoned => "agentd.intuition.learning_lock_poisoned",
             Self::Learning(_) => "agentd.intuition.learning_append_rejected",
@@ -699,6 +729,14 @@ impl AgentdIntuitionPolicyHostV1 {
         if current_binding != prepared.host_binding_digest {
             return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
         }
+        // Optional exact intent storage is a prerequisite for both writer
+        // paths. Keep its file I/O outside the existing writer and outbox locks.
+        let reserved = crate::ordinary_decision::start(
+            product.learning.decision_journal(),
+            expected_ledger_head,
+            prepared.production.as_ref(),
+            decision_evidence.as_ref(),
+        )?;
         // Preserve the original source before the existing owner consumes it.
         // It is exposed only after the unchanged durable commit succeeds.
         let original_decision = prepared
@@ -772,7 +810,7 @@ impl AgentdIntuitionPolicyHostV1 {
                 (None, None) => Ok((None, None)),
             }
         };
-        let (production_record_id, learning) = match (&product.recording, recorded_request) {
+        let durable = match (&product.recording, recorded_request) {
             (Some(recording), Some(request)) => {
                 let record_id = request.decision.record_id.clone();
                 let receipt = recording.record_policy_decision(
@@ -785,11 +823,12 @@ impl AgentdIntuitionPolicyHostV1 {
                             "selected policy append missing",
                         ))
                     },
-                )?;
-                (Some(record_id), Some(receipt))
+                );
+                receipt.map(|r| (Some(record_id), Some(r)))
             }
-            _ => product.learning.with_current_writer(clock, commit)?,
+            _ => product.learning.with_current_writer(clock, commit),
         };
+        let (production_record_id, learning) = crate::ordinary_decision::retain(reserved, durable)?;
 
         let mut bytes = b"hepta.agentd.committed-intuition.v1\0".to_vec();
         bytes.extend_from_slice(prepared.prepared_digest.as_array());

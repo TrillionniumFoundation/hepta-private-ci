@@ -109,6 +109,9 @@ pub(crate) async fn run_app_server_with_provider(
         && (COGNITIVE_WRITE_ENABLED || production_mutation.is_some());
     let config_overrides =
         app_server_config_overrides_for_profile(cognitive_write_enabled, model_tools);
+    // Retain the real prompt owner until the transport finishes draining.
+    // Detached extension handles must not extend this lifetime themselves.
+    let prompt_pipeline = state.prompt_pipeline_owner();
     let mut runtime_options = match model_tools {
         AppServerModelToolProfile::Standard => app_server_runtime_options_for_agent(
             &identity,
@@ -175,6 +178,7 @@ pub(crate) async fn run_app_server_with_provider(
             .await
         }
     };
+    drop(prompt_pipeline);
     result.map_err(|error| {
         contextual_io_error(
             /* operation */ "run Codex App Server unix socket transport",
@@ -259,8 +263,7 @@ fn app_server_runtime_options_for_agent_with_profile(
 ) -> std::io::Result<AppServerRuntimeOptions> {
     let prompt_runtime_host = state
         .prompt_pipeline_owner()
-        .runtime_owner()
-        .host()
+        .app_server_host()
         .map_err(std::io::Error::other)?;
     let graceful_drain = state.app_server_drain_handle();
     let writer = qualification_turn_writer_host(identity, Arc::clone(&state), &cognitive_runtime);

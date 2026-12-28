@@ -65,13 +65,15 @@ fn step_for(
     definition: &CellDefinitionV2,
     predecessor: Digest32,
     state_bytes: &[u8],
-) -> CellStepReceiptV1 {
-    CellStepReceiptV1 {
+) -> Result<CellStepReceiptV1, String> {
+    Ok(CellStepReceiptV1 {
         cell_id: definition.cell_id.clone(),
         generation: definition.generation,
         scope_digest: definition.scope_digest,
         role: definition.role,
-        capability_digest: definition.capability_digest().expect("capability"),
+        capability_digest: definition
+            .capability_digest()
+            .map_err(|error| format!("invalid test capability: {error:?}"))?,
         input_frontier_digest: Digest32::of_bytes(b"actual owner input"),
         state_predecessor_digest: predecessor,
         state_successor_digest: Digest32::of_bytes(state_bytes),
@@ -82,11 +84,11 @@ fn step_for(
         evidence_digest: Digest32::of_bytes(b"evidence receipt"),
         status: CellStepStatusV1::Accepted,
         authority: AuthorityPosture::DENY_ALL,
-    }
+    })
 }
 
 #[test]
-fn persisted_step_refuses_another_owners_confirmed_successor() {
+fn persisted_step_refuses_another_owners_confirmed_successor() -> Result<(), String> {
     let definition = definition();
     let fixture = crate::test_support::artifact_test_dir();
     let path = fixture.path().join("state.snapshot");
@@ -111,7 +113,7 @@ fn persisted_step_refuses_another_owners_confirmed_successor() {
     let original_snapshot = owner.snapshot();
     let mut stale = owner.clone();
     let next_bytes = b"confirmed current state".to_vec();
-    let step = step_for(&definition, first.state_digest, &next_bytes);
+    let step = step_for(&definition, first.state_digest, &next_bytes)?;
     owner
         .commit_step_persisted(
             &path,
@@ -125,7 +127,7 @@ fn persisted_step_refuses_another_owners_confirmed_successor() {
     let confirmed = std::fs::read(&path).expect("confirmed bytes");
     let current_digest = Digest32::of_bytes(&confirmed);
     let stale_bytes = b"stale writer alternative".to_vec();
-    let stale_step = step_for(&definition, first.state_digest, &stale_bytes);
+    let stale_step = step_for(&definition, first.state_digest, &stale_bytes)?;
     let refused = stale.commit_step_persisted(
         &path,
         id("operation.stale"),
@@ -146,10 +148,12 @@ fn persisted_step_refuses_another_owners_confirmed_successor() {
     assert_eq!(stale.snapshot(), original_snapshot);
     assert!(!stale.durability_recovery_required());
     assert_eq!(std::fs::read(&path).expect("unchanged snapshot"), confirmed);
+    Ok(())
 }
 
 #[test]
-fn candidate_persistence_failure_fences_live_owner_and_preserves_the_original_stage() {
+fn candidate_persistence_failure_fences_live_owner_and_preserves_the_original_stage()
+-> Result<(), String> {
     let definition = definition();
     let key = SigningKey::from_bytes(&[74; 32]);
     let owner_id = id("owner.retained-stage");
@@ -170,7 +174,7 @@ fn candidate_persistence_failure_fences_live_owner_and_preserves_the_original_st
     let before = std::fs::read(&path).expect("original bytes");
     let before_state = owner.snapshot();
     let next_bytes = b"candidate successor state".to_vec();
-    let step = step_for(&definition, first.state_digest, &next_bytes);
+    let step = step_for(&definition, first.state_digest, &next_bytes)?;
     let mut candidate = owner.clone();
     candidate
         .commit_step(
@@ -262,4 +266,5 @@ fn candidate_persistence_failure_fences_live_owner_and_preserves_the_original_st
         std::fs::read(&retained_stage).expect("original stage is never adopted or removed"),
         original_stage_bytes
     );
+    Ok(())
 }

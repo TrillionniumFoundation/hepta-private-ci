@@ -251,3 +251,225 @@ fn prepared_decision_rejects_every_changed_host_pin_before_writing() -> Result<(
     assert_eq!(replay.chain_digest, first.chain_digest);
     Ok(())
 }
+
+#[test]
+fn journaled_product_preserves_the_original_and_cold_owner_receipt() -> Result<()> {
+    use codex_hepta_agentd::NativeTerminalDecisionV1;
+    use codex_hepta_agentd::OrdinaryDecisionFileV1;
+    use codex_hepta_agentd::OrdinaryDecisionJournalV1;
+    use codex_hepta_learning_ledger::HistoricalAppendStateV1;
+    let agent_id = AgentId::parse("019153a4-3088-7e03-a56a-9b1964f75dde").expect("agent");
+    let (request, profile) = request_and_profile()?;
+    let (scoring, assignment) = commitments(&request, &profile)?;
+    let (activated, verifier, keys, principals) = trust_material()?;
+    let directory = tempdir().expect("ledger directory");
+    let ledger_path = directory.path().join("ledger");
+    let witness_path = directory.path().join("witness");
+    File::create(&ledger_path).expect("ledger file");
+    File::create(&witness_path).expect("witness file");
+    let binding = digest("binding:commit-boundary");
+    let ledger = DurableLedger::create(open_rw(&ledger_path)?, binding, 64).expect("ledger");
+    let witness = LedgerWitnessStore::create(open_rw(&witness_path)?, binding).expect("witness");
+    let parent = open_directory_for_sync(directory.path())?;
+    let writer =
+        LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent).expect("writer");
+    let journal = Arc::new(OrdinaryDecisionJournalV1::new(binding, 1)?);
+    let learning = Arc::new(IntuitionPolicyLearningSink::with_decision_journal(
+        writer,
+        journal.clone(),
+    )?);
+    let pins = AgentdIntuitionPolicyPinsV2 {
+        policy_profile_digest: canonical_policy_profile_digest_v1(&profile).expect("profile"),
+        policy_digest: profile.policy_digest,
+        policy_generation: PolicyGeneration::new(GENERATION).expect("generation"),
+        objective_class_digest: profile.objective_class_digest,
+        model_artifact_digest: profile.scorer.model_digest,
+        scorer_contract_digest: profile.scorer.scorer_contract_digest,
+        calibration_artifact_digest: profile.calibration_artifact_digest,
+        ood_artifact_digest: profile.ood_artifact_digest,
+        risk_rule_digest: intuition_risk_rule_digest_v1(profile.risk_rule),
+        rng_owner_digest: None,
+    };
+    let host = AgentdIntuitionPolicyHostV1::new_product(
+        agent_id.clone(),
+        SPAWN_GENERATION,
+        verifier.clone(),
+        pins.clone(),
+        learning.clone(),
+    )
+    .expect("host");
+    let completeness = sign_evidence(
+        &verifier,
+        &principals[0],
+        &keys[0],
+        LearningEvidenceRoleV1::Generator,
+        "evidence:commit-boundary:completeness",
+        &canonical_completeness_evidence_payload_v1(&request).expect("completeness"),
+    )?;
+    let profile_evidence = sign_evidence(
+        &verifier,
+        &principals[1],
+        &keys[1],
+        LearningEvidenceRoleV1::Evaluator,
+        "evidence:commit-boundary:profile",
+        &canonical_profile_qualification_payload_v1(&profile).expect("profile"),
+    )?;
+    let runtime_evidence = sign_evidence(
+        &verifier,
+        &principals[2],
+        &keys[2],
+        LearningEvidenceRoleV1::Observer,
+        "evidence:commit-boundary:runtime",
+        &canonical_runtime_commitment_payload_v2(&request, &profile, &scoring, &assignment)
+            .expect("runtime"),
+    )?;
+    let prepared = host
+        .prepare_v3(
+            &agent_id,
+            SPAWN_GENERATION,
+            request,
+            profile,
+            scoring,
+            assignment,
+            IntuitionQualificationEvidenceV2 {
+                completeness: &completeness,
+                profile_qualification: &profile_evidence,
+                runtime: &runtime_evidence,
+            },
+            id("episode:commit-boundary")?,
+            digest("snapshot:commit-boundary"),
+            NOW,
+        )
+        .expect("prepared");
+    let payload = prepared
+        .decision_signing_payload()
+        .expect("payload")
+        .expect("selected");
+    let decision_evidence = sign_evidence(
+        &verifier,
+        &principals[0],
+        &keys[0],
+        LearningEvidenceRoleV1::Generator,
+        "evidence:commit-boundary:decision",
+        &payload,
+    )?;
+
+    let original = NativeTerminalDecisionV1 {
+        predecessor: Digest32::ZERO,
+        decision: prepared
+            .production_decision()
+            .ok_or_else(|| anyhow::anyhow!("missing Decision"))?
+            .clone(),
+        evidence: decision_evidence.clone(),
+    };
+    let operation = digest("journal:host:request");
+    let file = directory.path().join("attempt");
+    let create = |name: &str| {
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .open(directory.path().join(name))
+    };
+    let commit = |head, evidence| {
+        host.commit_v3(
+            &agent_id,
+            SPAWN_GENERATION,
+            prepared.clone(),
+            head,
+            Some(evidence),
+            NOW,
+        )
+    };
+    assert!(matches!(
+        commit(Digest32::ZERO, decision_evidence.clone()),
+        Err(AgentdIntuitionPolicyError::DecisionJournal)
+    ));
+    let abandoned = journal.reserve(create("cancel")?, &parent, operation, &original)?;
+    assert!(
+        journal
+            .cancel(&original.decision.record_id, digest("other"))
+            .is_err()
+    );
+    journal.cancel(&original.decision.record_id, abandoned)?;
+    let pin = journal.reserve(create("attempt")?, &parent, operation, &original)?;
+    assert_eq!(abandoned, pin);
+    assert!(
+        journal
+            .reserve(create("duplicate")?, &parent, operation, &original)
+            .is_err()
+    );
+    assert!(OrdinaryDecisionFileV1::reopen(open_rw(&file)?, binding, operation, pin).is_err());
+    let mut changed = decision_evidence.clone();
+    changed.signature[0] ^= 1;
+    assert!(matches!(
+        commit(Digest32::ZERO, changed),
+        Err(AgentdIntuitionPolicyError::DecisionJournal)
+    ));
+    assert!(matches!(
+        commit(digest("other"), decision_evidence.clone()),
+        Err(AgentdIntuitionPolicyError::DecisionJournal)
+    ));
+    let committed = commit(Digest32::ZERO, decision_evidence.clone())?;
+    let appended = committed
+        .learning
+        .as_ref()
+        .ok_or_else(|| anyhow::anyhow!("missing receipt"))?;
+    assert_eq!(appended.disposition, AppendDisposition::Appended);
+    assert!(matches!(
+        commit(Digest32::ZERO, decision_evidence),
+        Err(AgentdIntuitionPolicyError::DecisionJournal)
+    ));
+    assert!(journal.cancel(&original.decision.record_id, pin).is_err());
+    let anchor = LedgerAnchor {
+        sequence: appended.sequence.get(),
+        chain_digest: appended.chain_digest,
+    };
+    drop(host);
+    drop(learning);
+    drop(journal);
+    let ledger = DurableLedger::recover(
+        open_rw(&ledger_path)?,
+        binding,
+        64,
+        LedgerRecovery::Acknowledged(anchor),
+    )?;
+    let witness = LedgerWitnessStore::recover(open_rw(&witness_path)?, binding)?;
+    let (trust, _, _, _) = trust_material()?;
+    let cold = LedgerWriter::from_durable(ledger, witness, trust, &parent, &parent)?;
+    let current = std::fs::read(&file)?;
+    assert!(
+        OrdinaryDecisionFileV1::reopen(open_rw(&file)?, binding, digest("other"), pin).is_err()
+    );
+    assert!(
+        OrdinaryDecisionFileV1::reopen(open_rw(&file)?, digest("other"), operation, pin).is_err()
+    );
+    assert!(
+        OrdinaryDecisionFileV1::reopen(open_rw(&file)?, binding, operation, digest("other"))
+            .is_err()
+    );
+    let ack = OrdinaryDecisionFileV1::reopen(open_rw(&file)?, binding, operation, pin)?;
+    assert!(!ack.storage_uncertain());
+    let fact = ack
+        .inspect_owner(&cold)?
+        .ok_or_else(|| anyhow::anyhow!("missing history"))?;
+    assert_eq!(fact.state, HistoricalAppendStateV1::WitnessAcknowledged);
+    assert_eq!(fact.append.event_digest, appended.event_digest);
+    assert_eq!(fact.append.chain_digest, appended.chain_digest);
+    assert_eq!(fact.append.sequence, appended.sequence);
+    assert_eq!(std::fs::read(&file)?, current);
+    let before = std::fs::read(directory.path().join("cancel"))?;
+    assert!(current.starts_with(&before) && current.len() > before.len());
+    for cut in [before.len(), before.len() + 1, current.len() - 1] {
+        std::fs::write(&file, &current[..cut])?;
+        let recovered = OrdinaryDecisionFileV1::reopen(open_rw(&file)?, binding, operation, pin)?;
+        assert_eq!(recovered.storage_uncertain(), cut > before.len());
+        assert_eq!(recovered.inspect_owner(&cold)?, Some(fact.clone()));
+    }
+    let mut bad = current;
+    bad[10] ^= 1;
+    std::fs::write(&file, bad)?;
+    assert!(OrdinaryDecisionFileV1::reopen(open_rw(&file)?, binding, operation, pin).is_err());
+    assert_eq!(cold.records()?.len(), 1);
+    Ok(())
+}
