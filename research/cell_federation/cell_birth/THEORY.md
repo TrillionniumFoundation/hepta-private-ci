@@ -31,7 +31,7 @@ This embeds the old system without changing its active trajectories.
 For r separately read state vectors z=(z^1,...,z^r) in K^r, give the input space
 the maximum of the r weighted norms. Let U_i and V_i be frozen old and proposed
 endpoint maps. Require both endpoint operators to map K^r into K and to have
-the same joint gain alpha < 1:
+the same joint gain 0 <= alpha < 1:
 
 \[
  \|\Phi^a(z)-\Phi^a(w)\|_p
@@ -114,9 +114,11 @@ A completed transition k starts from x^k. Every updated coordinate may read
 independently aged coordinates from times in [k-D,k] and one complete parameter
 version Phi_{k-a}, 0 <= a <= P. Each performed block differs from that old ideal
 map by at most epsilon in weighted norm. Publication is atomic for that
-transition. Every nonconstant active block is updated at least once in each H
-completed transitions. A new block starts at its anchor, and this coverage
-obligation starts as soon as its effective row becomes nonconstant.
+transition. Every active block is updated at least once in each H completed
+transitions. This includes a retiring block until its final anchor state has
+actually been published. A new block starts at its anchor, and coverage starts
+as soon as its effective row becomes nonconstant. Dormancy requires both a
+constant anchor map and the stored anchor state, as specified below.
 
 A dormant anchor can be treated mathematically as exact no-op updates under
 its constant map. This permits the last prebirth anchor value in the argument.
@@ -221,6 +223,22 @@ two kinds of interpolation.
 Retirement uses an admitted endpoint that removes the affected dependencies
 from other rows and makes the retired row constant at its anchor. Reversing
 only the retired Cell's own gate does not remove incoming references elsewhere.
+
+Reaching a constant-map endpoint does not itself reset stored state. Retain
+the retiring block's H-coverage obligation until a recorded, successful final
+publication places it at the exact anchor. That update must use the current
+constant version, or an explicitly admitted reset with the same owner/version
+fence. An old delayed parameter version may still produce a nonanchor output.
+Only after the actual anchor publication may subsequent dormant updates be
+treated as virtual no-ops. The final update has real execution and retention
+cost; it cannot be credited merely because the gate reached its endpoint.
+
+For example, a single Cell can have old map U(x)=x/2, stored x=1/2, and proposed
+constant map V(x)=0. Switching the map to V while dropping the Cell from coverage
+leaves stored x=1/2 forever, although the new fixed point is zero. The last-update
+premise of (1) then fails. One actual current-map update gives x=0; an old-map
+update gives x=1/4 and does not complete retirement. This example separates
+function-version publication, state publication and physical reclamation.
 
 Retain identity tombstones, needed histories and old version storage until
 all readers and in-flight operations have quiesced under actual owner/version
