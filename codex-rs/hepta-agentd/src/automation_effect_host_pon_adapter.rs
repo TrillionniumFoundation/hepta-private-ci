@@ -381,6 +381,14 @@ impl ProviderEffectAdapter for PonLocalProviderEffectAdapter {
     ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
         Box::pin(async { ProviderEffectLookup::Unknown })
     }
+
+    fn lookup_for_reconciliation<'a>(
+        &'a self,
+        intent: &'a ProviderEffectIntent,
+        wire_payload: Option<&'a [u8]>,
+    ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
+        Self::lookup_for_reconciliation(self, intent, wire_payload)
+    }
 }
 
 impl PonLocalProviderEffectAdapter {

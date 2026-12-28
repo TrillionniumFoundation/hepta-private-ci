@@ -1249,6 +1249,24 @@ pub trait ProviderEffectAdapter: Send + Sync {
     ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
         self.lookup(&intent.key)
     }
+
+    /// Reconcile one durable occurrence with the exact wire bytes retained by
+    /// the caller's outbox/attempt owner.
+    ///
+    /// Existing adapters keep their intent-bound lookup unchanged. Adapters
+    /// whose remote identity is derived from the original wire representation
+    /// (for example, a content-addressed packet) may override this method and
+    /// recompute that identity without persisting a second operation ledger.
+    /// `None` is reserved for legacy durable rows that predate payload retention;
+    /// an adapter that requires exact bytes must fail closed as Unknown rather
+    /// than redispatching.
+    fn lookup_for_reconciliation<'a>(
+        &'a self,
+        intent: &'a ProviderEffectIntent,
+        _wire_payload: Option<&'a [u8]>,
+    ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
+        self.lookup_for_intent(intent)
+    }
 }
 
 /// Error returned by the local dispatch/reconcile coordinator.
@@ -1585,6 +1603,10 @@ fn digest_parts<'a>(parts: impl IntoIterator<Item = &'a str>) -> String {
     }
     format!("{:x}", hasher.finalize())
 }
+
+#[cfg(test)]
+#[path = "provider_effect_reconciliation_tests.rs"]
+mod reconciliation_tests;
 
 #[cfg(test)]
 mod tests {
