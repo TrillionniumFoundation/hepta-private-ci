@@ -1,0 +1,75 @@
+hia-asm.v1 hepta.hia.program.v8 cell_signed_arithmetic_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  size:usize = const() {"value":24}
+  k:usize = buffer.len(output)
+  width:usize = const() {"value":8}
+  full:bool = compare.eq(n,size)
+  space:bool = compare.ge(k,width)
+  right:bool = bool.and(full,space)
+  branch right decode(input,output) shape()
+block shape()
+  status1:u32 = const() {"value":1}
+  ret(status1)
+block decode(src:readbuf,dst:mutbuf)
+  a:u64 = const() {"value":0}
+  b:u64 = const() {"value":8}
+  c:u64 = const() {"value":16}
+  op:u64 = call(src,a) {"function":"fp64_read"}
+  x:u64 = call(src,b) {"function":"fp64_read"}
+  y:u64 = call(src,c) {"function":"fp64_read"}
+  maximum:u64 = const() {"value":3}
+  code:bool = compare.le(op,maximum)
+  magnitude:u64 = const() {"value":9223372036854775807}
+  abs_y:u64 = bit.and(y,magnitude)
+  denominator:bool = compare.eq(abs_y,a)
+  ratio:bool = compare.eq(op,maximum)
+  invalid:bool = bool.and(denominator,ratio)
+  branch invalid reject() check(dst,op,x,y,code)
+block check(buf:mutbuf,code1:u64,l:u64,r:u64,known:bool)
+  infinity:u64 = const() {"value":9218868437227405312}
+  aexp:u64 = bit.and(l,infinity)
+  bexp:u64 = bit.and(r,infinity)
+  finite_a:bool = compare.ne(aexp,infinity)
+  finite_b:bool = compare.ne(bexp,infinity)
+  pair:bool = bool.and(finite_a,finite_b)
+  valid:bool = bool.and(pair,known)
+  branch valid route(buf,code1,l,r) reject()
+block reject()
+  status2:u32 = const() {"value":2}
+  ret(status2)
+block route(result:mutbuf,cmd:u64,first:u64,second:u64)
+  boundary:u64 = const() {"value":2}
+  sum:bool = compare.lt(cmd,boundary)
+  branch sum linear(result,cmd,first,second) scale(result,cmd,first,second)
+block linear(ld:mutbuf,kind:u64,left:u64,right1:u64)
+  signbit:u64 = const() {"value":63}
+  flip:u64 = int.shl.checked(kind,signbit)
+  rhs:u64 = bit.xor(right1,flip)
+  s:u64 = call(left,rhs) {"function":"signed_sum"}
+  jump emit(ld,s)
+block scale(sd:mutbuf,kind2:u64,w:u64,z:u64)
+  prod:u64 = const() {"value":2}
+  multiply:bool = compare.eq(kind2,prod)
+  branch multiply times(sd,w,z) over(sd,w,z)
+block times(md:mutbuf,m1:u64,m2:u64)
+  product:u64 = call(m1,m2) {"function":"fp64_mul"}
+  jump emit(md,product)
+block over(dd:mutbuf,d1:u64,d2:u64)
+  quotient:u64 = call(d1,d2) {"function":"fp64_div"}
+  jump emit(dd,quotient)
+block emit(target:mutbuf,value:u64)
+  inf:u64 = const() {"value":9218868437227405312}
+  expo:u64 = bit.and(value,inf)
+  finite:bool = compare.ne(expo,inf)
+  branch finite write(target,value) overflow()
+block overflow()
+  status3:u32 = const() {"value":3}
+  ret(status3)
+block write(dest:mutbuf,word:u64)
+  idx:u64 = const() {"value":0}
+  stored:u64 = call(dest,idx,word) {"function":"fp64_put"}
+  ok:u32 = int.cast(stored) {"mode":"wrap"}
+  ret(ok)
+end

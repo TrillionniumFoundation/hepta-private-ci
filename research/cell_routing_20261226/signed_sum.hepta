@@ -1,0 +1,56 @@
+fn signed_sum(x:u64,y:u64) -> (u64) effects(read,write,trap) entry(start)
+block start(x:u64,y:u64)
+  top:u64 = const() {"value":9223372036854775808}
+  pos:u64 = const() {"value":9223372036854775807}
+  first:u64 = bit.and(x,pos)
+  second:u64 = bit.and(y,pos)
+  sx:u64 = bit.and(x,top)
+  sy:u64 = bit.and(y,top)
+  same:bool = compare.eq(sx,sy)
+  branch same add(first,second,sx) order(first,second,sx,sy)
+block add(a:u64,b:u64,sign:u64)
+  sum:u64 = call(a,b) {"function":"fp64_add"}
+  signed:u64 = bit.or(sum,sign)
+  ret(signed)
+block order(m1:u64,m2:u64,s1:u64,s2:u64)
+  equal:bool = compare.eq(m1,m2)
+  greater:bool = compare.gt(m1,m2)
+  hi:u64 = select(greater,m1,m2)
+  lo:u64 = select(greater,m2,m1)
+  polarity:u64 = select(greater,s1,s2)
+  branch equal cancel() test(hi,lo,polarity)
+block cancel()
+  z:u64 = const() {"value":0}
+  ret(z)
+block test(larger:u64,smaller:u64,pol:u64)
+  zero:u64 = const() {"value":0}
+  trivial:bool = compare.eq(smaller,zero)
+  branch trivial identity(larger,pol) subtract(larger,smaller,pol)
+block identity(mag:u64,id_sign:u64)
+  word:u64 = bit.or(mag,id_sign)
+  ret(word)
+block subtract(fst:u64,snd:u64,result_sign:u64)
+  ea:u64 = call(fst) {"function":"fp64_exponent"}
+  eb:u64 = call(snd) {"function":"fp64_exponent"}
+  ma:u64 = call(fst) {"function":"fp64_mantissa"}
+  mb:u64 = call(snd) {"function":"fp64_mantissa"}
+  gap:u64 = int.sub.wrap(ea,eb)
+  guard:u64 = const() {"value":3}
+  major:u64 = int.shl.checked(ma,guard)
+  minor:u64 = int.shl.checked(mb,guard)
+  small:u64 = call(minor,gap) {"function":"fp64_jam"}
+  diff:u64 = int.sub.wrap(major,small)
+  jump normalize(diff,ea,result_sign)
+block normalize(frac:u64,exp:u64,rs:u64)
+  lead:u64 = const() {"value":36028797018963968}
+  short:bool = compare.lt(frac,lead)
+  branch short expand(frac,exp,rs) round(frac,exp,rs)
+block expand(f:u64,e:u64,r:u64)
+  step:u64 = const() {"value":1}
+  value:u64 = int.shl.checked(f,step)
+  next:u64 = int.sub.wrap(e,step)
+  jump normalize(value,next,r)
+block round(m:u64,p:u64,s:u64)
+  rounded:u64 = call(s,p,m) {"function":"fp64_pack"}
+  ret(rounded)
+end
