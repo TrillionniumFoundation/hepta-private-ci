@@ -275,8 +275,12 @@ async fn c03_cold_recovery_original_query() {
         predecessor_authority.lease_expires_at_unix_seconds
     );
     assert_ne!(
-        successor_authority.fencing_token_digest().expect("successor fence"),
-        predecessor_authority.fencing_token_digest().expect("predecessor fence")
+        successor_authority
+            .fencing_token_digest()
+            .expect("successor fence"),
+        predecessor_authority
+            .fencing_token_digest()
+            .expect("predecessor fence")
     );
     let expected_authority = successor_authority.clone();
     let live = Arc::clone(&fixture.authority_live);
