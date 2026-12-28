@@ -1,0 +1,159 @@
+{
+  "status": "post-resolver admission regression fixed and bounded native shared-parameter composition verified",
+  "source_commit": "9a18b76d9caba56a7baf7e54293d34056bfc41b5",
+  "base_commit": "cd907563bf9e39bf101debc3f252d74c16c22768",
+  "source_bindings": "source-bindings.json",
+  "change": {
+    "files": 5,
+    "insertions": 637,
+    "deletions": 40,
+    "description": "Separate read-only owner resolution from authenticated proposal append. The shared owner rechecks readiness/cancellation, its exact witnessed head, native clock, and the intersection of the original owner receipt validity intervals after all external resolver calls return. The existing product verifier checks the unchanged signatures at that final admission time.",
+    "dedicated_compatibility": "The dedicated API retains its caller-supplied time contract and existing proposal checks.",
+    "no_new_authority": "No signing, evidence refresh, model installation, selection, reward, runtime qualification or authority grant is added."
+  },
+  "reproduction": {
+    "compile_attempt": {
+      "job_id": "1a2ba6f1595-49c7-2aa3",
+      "exit_code": 101,
+      "reason": "Fixture called expect on mark_fenced, whose existing return type is unit; corrected only that fixture call."
+    },
+    "behavioral_attempt": {
+      "job_id": "1a2ba704ba4-49c7-2ad5",
+      "exit_code": 100,
+      "passed": 1,
+      "failed": 4,
+      "filter_skipped": 274,
+      "seconds": 6.314,
+      "failed_cases": [
+        "plasticity_runtime::lifetime_tests::shared_parameter_tests::fence_during_actual_resolution_rejects_before_parameter_append",
+        "plasticity_runtime::lifetime_tests::shared_parameter_tests::cancellation_during_actual_resolution_rejects_before_parameter_append",
+        "plasticity_runtime::lifetime_tests::shared_parameter_tests::owner_receipt_expiry_during_actual_resolution_rejects_before_parameter_append",
+        "plasticity_runtime::lifetime_tests::shared_parameter_tests::signature_expiry_during_actual_resolution_rejects_before_parameter_append"
+      ],
+      "observation": "All four negative cases returned an Inserted NoAdmissibleUpdate receipt with a committed anchor after the actual resolver had paused. The positive actual shared-parameter case passed.",
+      "retry_policy": "Repository local nextest retry count unchanged; raw logs retain both failed attempts per negative case."
+    },
+    "raw_logs": [
+      "compile-failure.stderr.log.gz",
+      "behavioral-reproduction.stderr.log.gz"
+    ],
+    "junit": "attempt-2.junit.xml.gz"
+  },
+  "gate": {
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd"
+    ],
+    "job_id": "1a2ba71c68c-49c7-2b1c",
+    "exit_code": 0,
+    "passed": 334,
+    "skipped": 6,
+    "seconds": 55.917,
+    "raw_summary": [
+      "     Summary [  55.917s] 334 tests run: 334 passed, 6 skipped"
+    ],
+    "junit": "standard-tests.junit.xml.gz",
+    "source_before_execution": "attempt-3.sources.json.gz",
+    "source_patch_before_execution": "attempt-3.sources.patch.gz"
+  },
+  "meaningful_execution": {
+    "inputs": "Actual signed ProductionDecisionV2 and independently signed Observer Outcome are appended to the sole shared product writer. An Evaluator-signed freeze derives two source record digests and the actual current frontier from that ledger.",
+    "resolver": "The same concrete Dataset/Policy and live NDU/SparseJournal resolver used by the lifetime fixture returns original receipts. A bounded wrapper pauses after the first actual receipt returns; initial readiness and learning mutex acquisition have already completed.",
+    "positive": "Two concurrent state-held producer submissions produce exactly one Inserted and one Unchanged receipt, sequence 1, with independently attested NoAdmissibleUpdate preserved. Only parameter registry and its independent anchor bytes change.",
+    "negative": "Fencing, cancellation, owner-receipt expiry and original-signature expiry during the actual resolver pause now reject before changing any of the four proposal/anchor files or the shared learning ledger/witness.",
+    "cases": "executed-resolver-cases.json"
+  },
+  "linearization": {
+    "before_admission": "External owner resolution is read-only and does not authorize a later append using the pre-resolution time sample.",
+    "final_admission": "Current lifecycle/cancellation and original evidence validity are sampled after owner resolution, under the sole shared learning writer lock, before the existing authenticated append/anchor transaction.",
+    "after_admission": "Once that transaction begins, its existing receipt, poison and indeterminate behavior is preserved; later cancellation does not invent a no-write result.",
+    "limits": "This is an admission boundary, not an atomic transaction across Fleet state, every external source store, cancellation token, proposal registry and anchor. No claim is made that authority or lifecycle is resampled at every subsequent machine instruction or that an already-started append is rolled back.",
+    "normative_sources": [
+      "docs/modules/README.md: Shared implementation requirements",
+      "docs/modules/learning.plasticity/CURRENT_IMPLEMENTATION.md",
+      "qualification/module-execution-dossiers/detail/learning.plasticity.md"
+    ]
+  },
+  "formatting": {
+    "fix": {
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd"
+      ],
+      "job_id": "1a2ba75bade-49c7-2b9b",
+      "exit_code": 0
+    },
+    "fmt": {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "job_id": "1a2ba773a58-49c7-2bd3",
+      "exit_code": 0
+    },
+    "tests_rerun_after_fix_fmt": false,
+    "reviewed_post_test_patch": "post-test-style.patch.gz",
+    "reviewed_patch_lines": 405,
+    "reviewed_patch_bytes": 18005,
+    "changes": "Formatting only. The known two unrelated compaction_checkpoint_host.rs method-reference auto-fixes were restored with an exact retained patch."
+  },
+  "runtime": {
+    "host": "mac",
+    "tmpdir": "/private/tmp/hpr-f83",
+    "cargo_build_jobs": 4,
+    "nextest_profile": "local",
+    "thresholds_relaxed": false,
+    "cli_provenance": "reused-cli-provenance.json",
+    "cli_limit": "Native driver fixtures reuse the previously built ABC app-server binary recorded by E; no F-head CLI rebuild or new pre-execution CLI hash measurement is claimed."
+  },
+  "ignored": [
+    {
+      "suite": "codex-hepta-agentd::cognitive_product_e2e",
+      "name": "real_agentd_external_gpt53_spark_read_only_smoke",
+      "passed": false,
+      "reason": "#[ignore = \"set HEPTA_EXTERNAL_CODEX_AUTH_JSON to run the bounded GPT-5.3 Spark provider smoke\"]"
+    },
+    {
+      "suite": "codex-hepta-agentd::cognitive_product_e2e",
+      "name": "real_agentd_loopback_provider_read_only_smoke",
+      "passed": false,
+      "reason": "#[ignore = \"set HEPTA_LOCAL_PROVIDER_BASE_URL and HEPTA_LOCAL_PROVIDER_MODEL for a loopback model smoke\"]"
+    },
+    {
+      "suite": "codex-hepta-agentd::cognitive_product_e2e",
+      "name": "real_agentd_remember_recall_correct_and_forget_revalidate_physical_sends",
+      "passed": false,
+      "reason": "ignore = \"requires the explicit qualification-cognitive-write profile; local-development keeps remember/correct/forget disabled\""
+    },
+    {
+      "suite": "codex-hepta-agentd::cognitive_product_e2e",
+      "name": "two_real_agentd_app_servers_never_cross_recall",
+      "passed": false,
+      "reason": "ignore = \"requires the explicit qualification-cognitive-write profile; default/local binary keeps cognitive writes disabled\""
+    },
+    {
+      "suite": "codex-hepta-agentd::optional_module_restart",
+      "name": "optional_module_process_entrypoint",
+      "passed": false,
+      "reason": "#[ignore = \"subprocess entrypoint; invoked by the parent regression with exact arguments\"]"
+    },
+    {
+      "suite": "codex-hepta-agentd::terminal_cell_owner",
+      "name": "durable_owner_history_and_concurrent_training_profile",
+      "passed": false,
+      "reason": "#[ignore = \"explicit local-host history/concurrent training profile, not an SLO\"]"
+    }
+  ],
+  "skip_provenance": "skip-provenance.json.gz",
+  "skip_interpretation": "Six unchanged Agentd ignored cases are not passes. The behavioral reproduction additionally excluded 274 library cases by its explicit filter. The full-gate JUnit records 334 executed cases; zero skipped nodes in that JUnit does not erase the six excluded cases.",
+  "remaining_limits": [
+    "Default descriptor still selects the dedicated owner unless an explicit shared bootstrap is composed.",
+    "Canonical ObjectiveStart/provider receipt delivery, production FinalUse issuance, positive model-parameter adoption, new-user next-task gains and full useful-work economics remain separate gaps.",
+    "No global cross-store atomicity, independent rollback domain measurement, live service launch, release qualification or production usefulness is asserted."
+  ],
+  "process_receipts": "process-receipts.json.gz"
+}
