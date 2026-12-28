@@ -175,16 +175,32 @@ async fn pre_boundary_proof_upgrade_preserves_the_existing_owner_witness() -> Te
     // Remove only the later fixture schema additions before recreating the
     // original version23 input. No proof or earlier migration bytes are changed.
     // This fixture is not a production recovery fallback.
+    let mut transaction = fixture
+        .writer
+        .store
+        .pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await?;
+    let federation_events: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM memory_federation_events")
+        .fetch_one(&mut *transaction)
+        .await?;
+    assert_eq!(federation_events, 0, "this proof fixture has no federation history");
     sqlx::raw_sql(
-        "BEGIN IMMEDIATE;
-         DROP TRIGGER cognitive_operation_pre_boundary_rejections_no_replace;
+        "DROP TRIGGER cognitive_operation_pre_boundary_rejections_no_replace;
          DROP TRIGGER cognitive_operation_destination_terminal_no_reinsert;
          DROP TABLE replay_grant_effect_v1;
-         DELETE FROM _sqlx_migrations WHERE version IN (24, 25, 26);
-         COMMIT;",
+         DROP TABLE memory_federation_heads;
+         DROP TABLE memory_federation_events;
+         DELETE FROM _sqlx_migrations WHERE version IN (24, 25, 26, 27);",
     )
-    .execute(&fixture.writer.store.pool)
+    .execute(&mut *transaction)
     .await?;
+    // Migration 27 also changed the federation DDL. Restore its original,
+    // empty migration-2 tables so this remains an actual version-23 schema.
+    sqlx::raw_sql(include_str!("../migrations/0002_memory_federation.sql"))
+        .execute(&mut *transaction)
+        .await?;
+    transaction.commit().await?;
     let legacy: Vec<(i64, String, bool, Vec<u8>)> = sqlx::query_as(
         "SELECT version, description, success, checksum FROM _sqlx_migrations ORDER BY version",
     )
@@ -209,7 +225,7 @@ async fn pre_boundary_proof_upgrade_preserves_the_existing_owner_witness() -> Te
     .await?;
     assert_eq!(
         migrated.iter().map(|row| row.0).collect::<Vec<_>>(),
-        (1..=26).collect::<Vec<_>>()
+        (1..=27).collect::<Vec<_>>()
     );
     assert_eq!(&migrated[..23], legacy.as_slice());
     reopened.wait_eligible(&claim).await?;

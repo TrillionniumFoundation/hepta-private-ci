@@ -12,7 +12,7 @@ static REPLAY_HISTORY: Migrator = sqlx::migrate!("./historical_migrations/replay
 
 pub(super) fn replay_migrator() -> Result<Migrator, CognitiveStoreError> {
     let mut migrations = MIGRATOR.iter().cloned().collect::<Vec<_>>();
-    if migrations.len() != 26
+    if migrations.len() != 27
         || migrations
             .iter()
             .enumerate()

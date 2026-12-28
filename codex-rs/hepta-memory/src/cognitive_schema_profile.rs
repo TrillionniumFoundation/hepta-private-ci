@@ -482,13 +482,13 @@ pub(super) fn historical(
 
 pub(super) fn current() -> Result<SchemaProfile, CognitiveRecoveryError> {
     // Future migrations require an explicit upgrade-policy review.
-    if MIGRATOR.iter().last().map(|migration| migration.version) != Some(26) {
+    if MIGRATOR.iter().last().map(|migration| migration.version) != Some(27) {
         return Err(CognitiveRecoveryError::Invalid(
             "compiled upgrade target is not approved".into(),
         ));
     }
     Ok(SchemaProfile {
-        version: 26,
+        version: 27,
         oracle: REQUIRED_SCHEMA_ORACLE_SHA256,
         objects: REQUIRED_SCHEMA_OBJECTS.to_vec(),
         legacy_fork: false,
@@ -509,7 +509,7 @@ fn ledger_entries(profile: &SchemaProfile) -> Result<Vec<Migration>, CognitiveRe
         profile.version
     };
     let mut entries: Vec<Migration> = if profile.replay_fork {
-        let migrator = if profile.version == 26 {
+        let migrator = if profile.version == 27 {
             migration_lineage::replay_migrator()
         } else {
             migration_lineage::historical_replay_migrator(profile.version)
@@ -611,9 +611,9 @@ async fn verify_ledger(
     connection: &mut SqliteConnection,
     profile: &SchemaProfile,
 ) -> Result<(), CognitiveRecoveryError> {
-    // Read one row beyond the explicitly approved 26-migration target so an
+    // Read one row beyond the explicitly approved 27-migration target so an
     // unapproved suffix cannot be hidden by the bounded query.
-    let rows = sqlx::query("SELECT version, description, success, checksum FROM _sqlx_migrations ORDER BY version LIMIT 27")
+    let rows = sqlx::query("SELECT version, description, success, checksum FROM _sqlx_migrations ORDER BY version LIMIT 28")
         .fetch_all(&mut *connection).await.map_err(indeterminate)?;
     let compiled = ledger_entries(profile)?;
     if rows.len() != compiled.len() {

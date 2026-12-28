@@ -46,7 +46,7 @@ async fn replay_0018_through0024_upgrade_and_cold_read_preserve_every_original_l
         let mut prepared = prepare(&f).await;
         let transition = prepared.transition().clone();
         assert_eq!(transition.old_anchor(), &f.old);
-        assert_eq!(transition.target_version, 26);
+        assert_eq!(transition.target_version, 27);
         let store = prepared
             .activate(&f.host, &f.authority, &f.verifier)
             .await
@@ -54,7 +54,7 @@ async fn replay_0018_through0024_upgrade_and_cold_read_preserve_every_original_l
         let current_ledger = ledger(&store.pool).await;
         assert_eq!(
             current_ledger.iter().map(|row| row.0).collect::<Vec<_>>(),
-            (1..=26).collect::<Vec<_>>()
+            (1..=27).collect::<Vec<_>>()
         );
         for original in original_ledger {
             let mut expected = original;
@@ -202,7 +202,7 @@ async fn completed_replay_lineage_rejects_a_mixed_checksum_an_extra_row_or_weake
                     .unwrap();
             }
             "extra-row" => {
-                sqlx::query("INSERT INTO _sqlx_migrations (version, description, installed_on, success, checksum, execution_time) SELECT 27, description, installed_on, success, checksum, execution_time FROM _sqlx_migrations WHERE version = 26")
+                sqlx::query("INSERT INTO _sqlx_migrations (version, description, installed_on, success, checksum, execution_time) SELECT 28, description, installed_on, success, checksum, execution_time FROM _sqlx_migrations WHERE version = 27")
                     .execute(&pool).await.unwrap();
             }
             "schema" => {
