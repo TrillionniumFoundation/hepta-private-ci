@@ -5,6 +5,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import ctypes
 import itertools
+import hashlib
 import json
 from pathlib import Path
 import random
@@ -217,11 +218,16 @@ def current_sources(report):
             "current resource budget source inventory differs")
     bound = {str(source): sha(source), str(contract_path): sha(contract_path)}
     for row in rows:
-        require(set(row) == {"path", "bytes", "sha256"}, "source binding fields differ")
+        require(type(row) is dict and set(row) in ({"path", "bytes", "sha256"}, {"path", "bytes", "sha256", "git_blob"})
+                and type(row["bytes"]) is int, "qualification source fields differ")
         path = ROOT / row["path"]
-        require(path.is_file() and not path.is_symlink()
-                and path.stat().st_size == row["bytes"] and sha(path) == row["sha256"],
+        require(path.is_file() and not path.is_symlink(), "qualification source must be regular")
+        raw = path.read_bytes()
+        require(len(raw) == row["bytes"] and hashlib.sha256(raw).hexdigest() == row["sha256"],
                 "current resource budget input changed: " + row["path"])
+        if "git_blob" in row:
+            blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            require(blob == row["git_blob"], "qualification Git blob differs: " + row["path"])
         bound[str(path)] = row["sha256"]
     report["current_qualification_sources"] = rows
     return bound

@@ -169,6 +169,42 @@ class QualificationRefreshTests(unittest.TestCase):
             refresh.refresh(self.root, write=True)
         self.assertEqual(before, self.contract_bytes())
 
+    def test_refresh_preserves_and_recomputes_declared_git_blob_identity(self):
+        for module in refresh.MODULES:
+            contract = json.loads(self.contract_path(module).read_bytes())
+            for row in contract["qualification_sources"]:
+                raw = (self.root / row["path"]).read_bytes()
+                row["git_blob"] = hashlib.sha1(
+                    b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            self.save_contract(module, contract)
+        self.set_lock(NEW_REVISION, NEW_IMAGE)
+        refresh.refresh(self.root, write=True)
+        for module in refresh.MODULES:
+            contract = json.loads(self.contract_path(module).read_bytes())
+            for row in contract["qualification_sources"]:
+                raw = (self.root / row["path"]).read_bytes()
+                self.assertEqual(set(row), {"path", "bytes", "sha256", "git_blob"})
+                self.assertEqual(row["git_blob"], hashlib.sha1(
+                    b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest())
+        with mock.patch.object(budget, "ROOT", self.root):
+            budget.current_sources(self.report())
+
+    def test_refresh_rejects_unknown_and_ill_typed_identity_fields(self):
+        baseline = self.contract_bytes()
+        for key, value in (("unknown", True), ("bytes", True), ("bytes", -1),
+                           ("sha256", "not-a-digest"), ("git_blob", False),
+                           ("git_blob", "0" * 39), ("git_blob", "G" * 40)):
+            with self.subTest(field=key, value=value):
+                for module, raw in baseline.items():
+                    self.contract_path(module).write_bytes(raw)
+                contract = json.loads(baseline[budget.MODULE])
+                contract["qualification_sources"][0][key] = value
+                self.save_contract(budget.MODULE, contract)
+                before = self.contract_bytes()
+                with self.assertRaisesRegex(ValueError, "fields differ"):
+                    refresh.refresh(self.root, write=True)
+                self.assertEqual(before, self.contract_bytes())
+
 
 if __name__ == "__main__":
     unittest.main()

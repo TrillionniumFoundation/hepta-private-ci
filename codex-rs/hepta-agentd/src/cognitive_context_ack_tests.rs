@@ -663,13 +663,18 @@ async fn failed_append_cannot_remove_a_replacement_registration_with_same_key() 
 
 #[tokio::test]
 async fn expired_or_evicted_unacknowledged_reads_do_not_create_negative_samples() {
-    let fixture = AcknowledgmentFixture::new(161, 128).await;
+    let mut fixture = AcknowledgmentFixture::new(161, 128).await;
+    fixture.plans = Arc::new(ContextPlanningHostV1::with_manual_clock_for_test());
     let expired = fixture.read("lemon", 41).await;
-    for registered in fixture.plans.leases.lock().unwrap().values_mut() {
-        registered.lease.expires_at = Instant::now();
-    }
+    fixture
+        .plans
+        .clock
+        .advance(crate::cognitive_context::CONTEXT_PLAN_LEASE_DURATION);
     assert!(fixture.acknowledge(&expired).await.is_err());
     let evicted = fixture.read("lemon", 42).await;
+    // Keep expiry separate from capacity eviction even when native cleanup
+    // takes longer than the production lease. Later entries are strictly newer.
+    fixture.plans.clock.advance(Duration::from_nanos(1));
     // Exercise the bounded registry with unrelated, non-learning publications;
     // no synthetic lease is ever submitted to the owner as a valid ACK.
     let base_lease = fixture
@@ -691,7 +696,8 @@ async fn expired_or_evicted_unacknowledged_reads_do_not_create_negative_samples(
         lease.wire_receipt_digest = receipt.clone();
         lease.authenticated_receipt_digest = receipt.parse().unwrap();
         lease.publication_id = Digest32::of_bytes(&index.to_be_bytes());
-        lease.expires_at = Instant::now() + crate::cognitive_context::CONTEXT_PLAN_LEASE_DURATION;
+        lease.expires_at =
+            fixture.plans.clock.now() + crate::cognitive_context::CONTEXT_PLAN_LEASE_DURATION;
         crate::cognitive_context::register_plan_lease(
             &fixture.plans,
             &fixture.owner,

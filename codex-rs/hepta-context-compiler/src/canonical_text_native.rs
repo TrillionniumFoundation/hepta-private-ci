@@ -56,7 +56,8 @@ fn validate_utf8(content: &[u8]) -> Result<(), ProviderRequestProofErrorV2> {
     let [version, kind, valid_up_to, error_len] = words.as_slice() else {
         return Err(boundary("invalid native Context UTF-8 field count"));
     };
-    let length = u64::try_from(content.len()).map_err(|_| ProviderRequestProofErrorV2::Arithmetic)?;
+    let length =
+        u64::try_from(content.len()).map_err(|_| ProviderRequestProofErrorV2::Arithmetic)?;
     if *version != 1 {
         return Err(boundary("invalid native Context UTF-8 version"));
     }
@@ -64,7 +65,9 @@ fn validate_utf8(content: &[u8]) -> Result<(), ProviderRequestProofErrorV2> {
         0 if *valid_up_to == length && *error_len == 0 => Ok(()),
         1 if *valid_up_to < length
             && (1..=3).contains(error_len)
-            && valid_up_to.checked_add(*error_len).is_some_and(|end| end <= length) =>
+            && valid_up_to
+                .checked_add(*error_len)
+                .is_some_and(|end| end <= length) =>
         {
             Err(ProviderRequestProofErrorV2::InvalidText("context_item"))
         }
@@ -78,7 +81,8 @@ fn validate_utf8(content: &[u8]) -> Result<(), ProviderRequestProofErrorV2> {
 pub(super) fn build_text_bundle(
     realizations: &[ContextRealizedItemV2],
 ) -> Result<(Vec<u8>, Vec<CanonicalContextSegmentV2>), ProviderRequestProofErrorV2> {
-    let count = u64::try_from(realizations.len()).map_err(|_| ProviderRequestProofErrorV2::Arithmetic)?;
+    let count =
+        u64::try_from(realizations.len()).map_err(|_| ProviderRequestProofErrorV2::Arithmetic)?;
     let header = frame(/*operation*/ 0, count, /*content_bytes*/ 0, &[])?;
     let mut payload = Vec::new();
     let mut segments = Vec::new();
@@ -91,7 +95,9 @@ pub(super) fn build_text_bundle(
     )?;
     for item in realizations {
         if item.content.len() > MAX_CONTEXT_ITEM_BYTES_V2 {
-            return Err(ContextCompilerV2Error::RealizedContentTooLarge(item.item_id.to_string()).into());
+            return Err(
+                ContextCompilerV2Error::RealizedContentTooLarge(item.item_id.to_string()).into(),
+            );
         }
         if item.content.is_empty() {
             return Err(ProviderRequestProofErrorV2::InvalidSegment);
@@ -104,8 +110,15 @@ pub(super) fn build_text_bundle(
         };
         let content_bytes = u64::try_from(item.content.len())
             .map_err(|_| ProviderRequestProofErrorV2::Arithmetic)?;
-        let item_header = frame(/*operation*/ 1, role, content_bytes, item.item_id.as_str().as_bytes())?;
-        let end = payload.len().checked_add(item_header.len())
+        let item_header = frame(
+            /*operation*/ 1,
+            role,
+            content_bytes,
+            item.item_id.as_str().as_bytes(),
+        )?;
+        let end = payload
+            .len()
+            .checked_add(item_header.len())
             .and_then(|length| length.checked_add(item.content.len()))
             .ok_or(ProviderRequestProofErrorV2::Arithmetic)?;
         if end > MAX_SERIALIZED_PAYLOAD_BYTES_V2 {
@@ -118,7 +131,8 @@ pub(super) fn build_text_bundle(
                 .map_err(|_| ProviderRequestProofErrorV2::InvalidSegment)?,
             |bytes| bytes.extend_from_slice(&item_header),
         )?;
-        let offset = u64::try_from(payload.len()).map_err(|_| ProviderRequestProofErrorV2::Arithmetic)?;
+        let offset =
+            u64::try_from(payload.len()).map_err(|_| ProviderRequestProofErrorV2::Arithmetic)?;
         payload.extend_from_slice(&item.content);
         let content_digest = Digest32::of_bytes(&item.content);
         segments.push(CanonicalContextSegmentV2 {
