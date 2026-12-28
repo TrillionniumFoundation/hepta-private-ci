@@ -373,3 +373,7 @@ mod tests {
         assert!(validate_plasticity_runtime_capacity(MAX_PLASTICITY_RUNTIME_QUEUE + 1).is_err());
     }
 }
+
+#[cfg(test)]
+#[path = "plasticity_shared_runtime_tests.rs"]
+mod shared_learning_tests;
