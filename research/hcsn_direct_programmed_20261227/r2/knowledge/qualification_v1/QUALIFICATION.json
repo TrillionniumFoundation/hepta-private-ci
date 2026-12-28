@@ -1,0 +1,1307 @@
+{
+  "protocol": {
+    "schema": "hepta.hcsn.typed-knowledge.qualification.v1",
+    "seed": 20261227,
+    "conversion_cases": 1400,
+    "operator_cases_per_skill": 96,
+    "composition_cases": 512,
+    "normalized_error_limit": 2e-12,
+    "edit_sequence_length": 128,
+    "construction_samples": 0,
+    "optimizer_steps": 0,
+    "gpu_weight_updates": 0,
+    "comparison": "explicit typed algebra and exact dictionary formulas, no language benchmark"
+  },
+  "passed": true,
+  "entries": 65,
+  "stored_scalars": 260,
+  "nonzero_scalars": 105,
+  "raw_weight_bytes": 2080,
+  "normalized_max_errors": {
+    "conversion": 1.2434350455402783e-14,
+    "operators": 3.862655984475572e-15,
+    "composition": 2.8987423153976184e-14,
+    "edited_composition": 2.8987423153976184e-14
+  },
+  "comparison_counts": {
+    "conversion": 1400,
+    "operators": 1824,
+    "composition": 2048,
+    "edited_composition": 2048
+  },
+  "edit_sequence": [
+    {
+      "edit": 0,
+      "key": "sensor_tick",
+      "generation": 3,
+      "parent_identity": "df1266aceb1f12d1bd040661b7743a21e927a801c113ce6d80f1414d8d5844d1",
+      "model_identity": "27cf468f185cd8eb54630368ba6875938d26bebc878c61128481cd24e1fa2c67",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 1,
+      "key": "sensor_length",
+      "generation": 4,
+      "parent_identity": "27cf468f185cd8eb54630368ba6875938d26bebc878c61128481cd24e1fa2c67",
+      "model_identity": "7f7a52bf30336cab22cddccccee4e2fea88a1f09e45e34911ab3eb7b4dd1015b",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 2,
+      "key": "execution_cost",
+      "generation": 5,
+      "parent_identity": "7f7a52bf30336cab22cddccccee4e2fea88a1f09e45e34911ab3eb7b4dd1015b",
+      "model_identity": "c154d9c8d4652567ac40aba5f6c8dc5d8b0ca905a395f4cdbc0ad350adc0c29c",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 3,
+      "key": "discounted_value",
+      "generation": 6,
+      "parent_identity": "c154d9c8d4652567ac40aba5f6c8dc5d8b0ca905a395f4cdbc0ad350adc0c29c",
+      "model_identity": "4c09715f56fc053b8254f7da017532a1b0d0b14e2f3e932f1b2d53b10bac91a9",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 4,
+      "key": "sensor_tick",
+      "generation": 7,
+      "parent_identity": "4c09715f56fc053b8254f7da017532a1b0d0b14e2f3e932f1b2d53b10bac91a9",
+      "model_identity": "2c9ab4bbc1859741d3e48fe81903c8e24707a7c9701d81ffc4926716b258e326",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 5,
+      "key": "sensor_length",
+      "generation": 8,
+      "parent_identity": "2c9ab4bbc1859741d3e48fe81903c8e24707a7c9701d81ffc4926716b258e326",
+      "model_identity": "5db00b23d0aec6579a6706f97ec34f5ab721cf12ea93ca5ea2ac15a1b5f0206e",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 6,
+      "key": "execution_cost",
+      "generation": 9,
+      "parent_identity": "5db00b23d0aec6579a6706f97ec34f5ab721cf12ea93ca5ea2ac15a1b5f0206e",
+      "model_identity": "8d7a0a80a6cbb98d968a5854227ca2aadb7765d282a4406dd6b53845c5e87980",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 7,
+      "key": "discounted_value",
+      "generation": 10,
+      "parent_identity": "8d7a0a80a6cbb98d968a5854227ca2aadb7765d282a4406dd6b53845c5e87980",
+      "model_identity": "b74d84daa56796b47005431a79fe9006d62209f0b709829aee8f82e33bccbf3b",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 8,
+      "key": "sensor_tick",
+      "generation": 11,
+      "parent_identity": "b74d84daa56796b47005431a79fe9006d62209f0b709829aee8f82e33bccbf3b",
+      "model_identity": "158ddf0b6c2e9a813cda6a6aa91b185696f275e9eb41634ce20d068560a92ef3",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 9,
+      "key": "sensor_length",
+      "generation": 12,
+      "parent_identity": "158ddf0b6c2e9a813cda6a6aa91b185696f275e9eb41634ce20d068560a92ef3",
+      "model_identity": "4dbbeab4dd571284a6095b0fc57cd2231e03dffbba352b11fa6159df9bfda5ae",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 10,
+      "key": "execution_cost",
+      "generation": 13,
+      "parent_identity": "4dbbeab4dd571284a6095b0fc57cd2231e03dffbba352b11fa6159df9bfda5ae",
+      "model_identity": "54eab0b6f8953306da259ea26fac8764dfe19f848cf493d9d01f67c8a8970adc",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 11,
+      "key": "discounted_value",
+      "generation": 14,
+      "parent_identity": "54eab0b6f8953306da259ea26fac8764dfe19f848cf493d9d01f67c8a8970adc",
+      "model_identity": "bc99614dc04c0786b5f8692cbc4f740255310b0f1bec699ef62e421fd1ed5ad9",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 12,
+      "key": "sensor_tick",
+      "generation": 15,
+      "parent_identity": "bc99614dc04c0786b5f8692cbc4f740255310b0f1bec699ef62e421fd1ed5ad9",
+      "model_identity": "49bcb25dcfa15370334547d2452c930ebab88b8ba59a7996841dccaf98d264e2",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 13,
+      "key": "sensor_length",
+      "generation": 16,
+      "parent_identity": "49bcb25dcfa15370334547d2452c930ebab88b8ba59a7996841dccaf98d264e2",
+      "model_identity": "d0b3f720201292cfaeec569e0a3c4cff9a8f3ab943d7b680eb351d4d05b76ac5",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 14,
+      "key": "execution_cost",
+      "generation": 17,
+      "parent_identity": "d0b3f720201292cfaeec569e0a3c4cff9a8f3ab943d7b680eb351d4d05b76ac5",
+      "model_identity": "6da7a3123b6edf16a5e4b719b3f96305e3612a11ed8cc965d0934cd7e6b377bc",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 15,
+      "key": "discounted_value",
+      "generation": 18,
+      "parent_identity": "6da7a3123b6edf16a5e4b719b3f96305e3612a11ed8cc965d0934cd7e6b377bc",
+      "model_identity": "8d21c9fdeed84ef7b9c10e5be70468ca0762f98e629e7bae2640d4c1a37d5fdd",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 16,
+      "key": "sensor_tick",
+      "generation": 19,
+      "parent_identity": "8d21c9fdeed84ef7b9c10e5be70468ca0762f98e629e7bae2640d4c1a37d5fdd",
+      "model_identity": "5ee2cd41fe31ad50504abf694e78af61880590e429f33102609038736ad848aa",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 17,
+      "key": "sensor_length",
+      "generation": 20,
+      "parent_identity": "5ee2cd41fe31ad50504abf694e78af61880590e429f33102609038736ad848aa",
+      "model_identity": "a3e1fdbb46bbf94be9850752257d8d6f3739aaf2ec6465c55be01a3560f96580",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 18,
+      "key": "execution_cost",
+      "generation": 21,
+      "parent_identity": "a3e1fdbb46bbf94be9850752257d8d6f3739aaf2ec6465c55be01a3560f96580",
+      "model_identity": "70c18764e51e93caf0a01a4e9039c4b949a3909340123b631e86638a77432bb1",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 19,
+      "key": "discounted_value",
+      "generation": 22,
+      "parent_identity": "70c18764e51e93caf0a01a4e9039c4b949a3909340123b631e86638a77432bb1",
+      "model_identity": "08f9f0f45e17cd9924c57603f72ffb95be3677d5f13dd66afac3606a68760f67",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 20,
+      "key": "sensor_tick",
+      "generation": 23,
+      "parent_identity": "08f9f0f45e17cd9924c57603f72ffb95be3677d5f13dd66afac3606a68760f67",
+      "model_identity": "28f168713acd0cdb577b557cc5bad4ee148a29c8c8c668d01275234eee8154b4",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 21,
+      "key": "sensor_length",
+      "generation": 24,
+      "parent_identity": "28f168713acd0cdb577b557cc5bad4ee148a29c8c8c668d01275234eee8154b4",
+      "model_identity": "0ab7f7253e407c0f746d7a6499e599b5c1a28b560239e7ef235359de9839471d",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 22,
+      "key": "execution_cost",
+      "generation": 25,
+      "parent_identity": "0ab7f7253e407c0f746d7a6499e599b5c1a28b560239e7ef235359de9839471d",
+      "model_identity": "8c0a3efb9f53a0336e881b512327f216edc860d887bf18a0236824b57d2bdc58",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 23,
+      "key": "discounted_value",
+      "generation": 26,
+      "parent_identity": "8c0a3efb9f53a0336e881b512327f216edc860d887bf18a0236824b57d2bdc58",
+      "model_identity": "e3c6ab0bbed8242d674f94d3da1f8186d96178fae1c213680447ca8b47a4bcac",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 24,
+      "key": "sensor_tick",
+      "generation": 27,
+      "parent_identity": "e3c6ab0bbed8242d674f94d3da1f8186d96178fae1c213680447ca8b47a4bcac",
+      "model_identity": "50e1b6d89b8f68eb5dc4c4be0591a45f2ba118340a5ec5c2dc3ef02874b0755a",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 25,
+      "key": "sensor_length",
+      "generation": 28,
+      "parent_identity": "50e1b6d89b8f68eb5dc4c4be0591a45f2ba118340a5ec5c2dc3ef02874b0755a",
+      "model_identity": "24294dcb4197f025c00d1d23a1d81c0d1600cff7339abf260d26e3a1f478ccd6",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 26,
+      "key": "execution_cost",
+      "generation": 29,
+      "parent_identity": "24294dcb4197f025c00d1d23a1d81c0d1600cff7339abf260d26e3a1f478ccd6",
+      "model_identity": "9bfab294f0f92deb0249539e145d73fee47e5bf1357071da5c0f84d027c64f39",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 27,
+      "key": "discounted_value",
+      "generation": 30,
+      "parent_identity": "9bfab294f0f92deb0249539e145d73fee47e5bf1357071da5c0f84d027c64f39",
+      "model_identity": "6d5587302c89b0f8ee5191449ffa53697c9aabfbbc7f8e35ba6b0da3ad9f392a",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 28,
+      "key": "sensor_tick",
+      "generation": 31,
+      "parent_identity": "6d5587302c89b0f8ee5191449ffa53697c9aabfbbc7f8e35ba6b0da3ad9f392a",
+      "model_identity": "ab0f1c8a307f454592b0b52e29f478d5e34ee0033e53929b881f1ca7c9271708",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 29,
+      "key": "sensor_length",
+      "generation": 32,
+      "parent_identity": "ab0f1c8a307f454592b0b52e29f478d5e34ee0033e53929b881f1ca7c9271708",
+      "model_identity": "c4403c70518f4d5e2aba6a6625f7249ad3f91d7013c64247992e90d30f30b75d",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 30,
+      "key": "execution_cost",
+      "generation": 33,
+      "parent_identity": "c4403c70518f4d5e2aba6a6625f7249ad3f91d7013c64247992e90d30f30b75d",
+      "model_identity": "3c4cb12dd7e466016ee75e9bb55a825da2ffacee669b298872519e96c283e935",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 31,
+      "key": "discounted_value",
+      "generation": 34,
+      "parent_identity": "3c4cb12dd7e466016ee75e9bb55a825da2ffacee669b298872519e96c283e935",
+      "model_identity": "c43041cb2836a270b80bedb7691182d6bb48fafca0bd01edd656012f7f0afd74",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 32,
+      "key": "sensor_tick",
+      "generation": 35,
+      "parent_identity": "c43041cb2836a270b80bedb7691182d6bb48fafca0bd01edd656012f7f0afd74",
+      "model_identity": "5dbcf69ef974f3bd02d98b4569dfac227645130e6e1b9a56a6e89db38a06e7c0",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 33,
+      "key": "sensor_length",
+      "generation": 36,
+      "parent_identity": "5dbcf69ef974f3bd02d98b4569dfac227645130e6e1b9a56a6e89db38a06e7c0",
+      "model_identity": "14ebf0e993807edee39da80102fa5e6629a3defb873e0f535a48f11eb70934ed",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 34,
+      "key": "execution_cost",
+      "generation": 37,
+      "parent_identity": "14ebf0e993807edee39da80102fa5e6629a3defb873e0f535a48f11eb70934ed",
+      "model_identity": "6674b11a95332ba5564a11a605181517db22bcaf19ddf18cebf147dab360adf8",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 35,
+      "key": "discounted_value",
+      "generation": 38,
+      "parent_identity": "6674b11a95332ba5564a11a605181517db22bcaf19ddf18cebf147dab360adf8",
+      "model_identity": "bcaa2e95451db1686fd5ed70da160fdb5ec9065511c8b0a38a60eacb0f76063c",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 36,
+      "key": "sensor_tick",
+      "generation": 39,
+      "parent_identity": "bcaa2e95451db1686fd5ed70da160fdb5ec9065511c8b0a38a60eacb0f76063c",
+      "model_identity": "f32c5547b66b5aebc4136c24720f4b0e04ff556bee0b7caf1f3c6d211deefba7",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 37,
+      "key": "sensor_length",
+      "generation": 40,
+      "parent_identity": "f32c5547b66b5aebc4136c24720f4b0e04ff556bee0b7caf1f3c6d211deefba7",
+      "model_identity": "dcfe234a71c9f07528d0a7bb75706a2e32c4c9e6cbdf56f06ef0470bd0b1ae60",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 38,
+      "key": "execution_cost",
+      "generation": 41,
+      "parent_identity": "dcfe234a71c9f07528d0a7bb75706a2e32c4c9e6cbdf56f06ef0470bd0b1ae60",
+      "model_identity": "51454c219283e2be51bb60aa88b40f8e91f56927cd363066bd7ed326781f88c5",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 39,
+      "key": "discounted_value",
+      "generation": 42,
+      "parent_identity": "51454c219283e2be51bb60aa88b40f8e91f56927cd363066bd7ed326781f88c5",
+      "model_identity": "4d59c85c6cc0a1cfbbc77818344c1f18eb366a2abea75bd025f0f87150a754ae",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 40,
+      "key": "sensor_tick",
+      "generation": 43,
+      "parent_identity": "4d59c85c6cc0a1cfbbc77818344c1f18eb366a2abea75bd025f0f87150a754ae",
+      "model_identity": "a30aa614637d887ed34f3b2a9f9f058212319b8bb84a751e2e8f1edb7190f6bc",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 41,
+      "key": "sensor_length",
+      "generation": 44,
+      "parent_identity": "a30aa614637d887ed34f3b2a9f9f058212319b8bb84a751e2e8f1edb7190f6bc",
+      "model_identity": "e0342744582848f1bb663c1d8bf7230ec4cc67412c0008c519be2f8dd4845b46",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 42,
+      "key": "execution_cost",
+      "generation": 45,
+      "parent_identity": "e0342744582848f1bb663c1d8bf7230ec4cc67412c0008c519be2f8dd4845b46",
+      "model_identity": "7dbd80b29794718bf748085e30a2714cca71a4f2d4a65151a663ce209c8e8720",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 43,
+      "key": "discounted_value",
+      "generation": 46,
+      "parent_identity": "7dbd80b29794718bf748085e30a2714cca71a4f2d4a65151a663ce209c8e8720",
+      "model_identity": "30073f196571b8b5543900992021bfb24976422125ff51cf63080e879d32dac3",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 44,
+      "key": "sensor_tick",
+      "generation": 47,
+      "parent_identity": "30073f196571b8b5543900992021bfb24976422125ff51cf63080e879d32dac3",
+      "model_identity": "de772cef3ec8763ab4d0a3e930d52f946a831add171bd2789a4009ce979f11be",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 45,
+      "key": "sensor_length",
+      "generation": 48,
+      "parent_identity": "de772cef3ec8763ab4d0a3e930d52f946a831add171bd2789a4009ce979f11be",
+      "model_identity": "29d5e0a43e9b3404966e4d689c23b7a3d293204bd05a958875bf7e84f225f0be",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 46,
+      "key": "execution_cost",
+      "generation": 49,
+      "parent_identity": "29d5e0a43e9b3404966e4d689c23b7a3d293204bd05a958875bf7e84f225f0be",
+      "model_identity": "33f60f2c283d596419ce224172586462a2a7f10522342ac400bfca4a60c2a2ec",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 47,
+      "key": "discounted_value",
+      "generation": 50,
+      "parent_identity": "33f60f2c283d596419ce224172586462a2a7f10522342ac400bfca4a60c2a2ec",
+      "model_identity": "cebccd5d5f25cf9cc75b900dc134903d835865bf7a61d25f8001b2d5e768bac1",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 48,
+      "key": "sensor_tick",
+      "generation": 51,
+      "parent_identity": "cebccd5d5f25cf9cc75b900dc134903d835865bf7a61d25f8001b2d5e768bac1",
+      "model_identity": "a56719687570d630e3000d3bf6a433e424d729237acffbbd95e7a98eebb99d81",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 49,
+      "key": "sensor_length",
+      "generation": 52,
+      "parent_identity": "a56719687570d630e3000d3bf6a433e424d729237acffbbd95e7a98eebb99d81",
+      "model_identity": "3e039b59c9dc86db320ce910f0d5cdc53886a54596d192d03c0dba0065db0eb7",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 50,
+      "key": "execution_cost",
+      "generation": 53,
+      "parent_identity": "3e039b59c9dc86db320ce910f0d5cdc53886a54596d192d03c0dba0065db0eb7",
+      "model_identity": "9a26483d9660190a6129e6a715dddd6fe8a1884303df450edd61d455056c8e66",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 51,
+      "key": "discounted_value",
+      "generation": 54,
+      "parent_identity": "9a26483d9660190a6129e6a715dddd6fe8a1884303df450edd61d455056c8e66",
+      "model_identity": "aff1216c03157242885da27950fc97fb68682a3371b32e30bc665cd06b6da509",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 52,
+      "key": "sensor_tick",
+      "generation": 55,
+      "parent_identity": "aff1216c03157242885da27950fc97fb68682a3371b32e30bc665cd06b6da509",
+      "model_identity": "45f2adc4516b2731ac7ac7beeeb9b0523a3996a848b76c77a52a7fb6d2065882",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 53,
+      "key": "sensor_length",
+      "generation": 56,
+      "parent_identity": "45f2adc4516b2731ac7ac7beeeb9b0523a3996a848b76c77a52a7fb6d2065882",
+      "model_identity": "db75857a8abc27650d7253b6b5dceeeb0dd8e6dff2ad3d9bf3af91b5c7722538",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 54,
+      "key": "execution_cost",
+      "generation": 57,
+      "parent_identity": "db75857a8abc27650d7253b6b5dceeeb0dd8e6dff2ad3d9bf3af91b5c7722538",
+      "model_identity": "4287cf43148f4ff8af292b433660027202929ae41e073bcf9b7f014f39dd3744",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 55,
+      "key": "discounted_value",
+      "generation": 58,
+      "parent_identity": "4287cf43148f4ff8af292b433660027202929ae41e073bcf9b7f014f39dd3744",
+      "model_identity": "2deb184c17f56bea2896dba453b44c9af1a4d5abb3c87df84817fbb3251bedf3",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 56,
+      "key": "sensor_tick",
+      "generation": 59,
+      "parent_identity": "2deb184c17f56bea2896dba453b44c9af1a4d5abb3c87df84817fbb3251bedf3",
+      "model_identity": "effb1733928f5e49fe88aecc60fd9a968053dda79df6266893f00f8234ff7f89",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 57,
+      "key": "sensor_length",
+      "generation": 60,
+      "parent_identity": "effb1733928f5e49fe88aecc60fd9a968053dda79df6266893f00f8234ff7f89",
+      "model_identity": "e3efa9ffe0f3e34fc49405dab258a3b32bc1b17ea7fbcfe6c2b85ddb31a3709a",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 58,
+      "key": "execution_cost",
+      "generation": 61,
+      "parent_identity": "e3efa9ffe0f3e34fc49405dab258a3b32bc1b17ea7fbcfe6c2b85ddb31a3709a",
+      "model_identity": "7721a5688ad570c625f568a4bc22712531cfe24ada99b2e3de5fc9aa487b47d0",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 59,
+      "key": "discounted_value",
+      "generation": 62,
+      "parent_identity": "7721a5688ad570c625f568a4bc22712531cfe24ada99b2e3de5fc9aa487b47d0",
+      "model_identity": "8590f3d49c58aa91ed439829b57dcdacf48d3efcba7a5d1766e80d9fa270e8d7",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 60,
+      "key": "sensor_tick",
+      "generation": 63,
+      "parent_identity": "8590f3d49c58aa91ed439829b57dcdacf48d3efcba7a5d1766e80d9fa270e8d7",
+      "model_identity": "78637a4c0558d7ec8bf63f18e95941ce42a1c17b80b639c379adb85032ad4e17",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 61,
+      "key": "sensor_length",
+      "generation": 64,
+      "parent_identity": "78637a4c0558d7ec8bf63f18e95941ce42a1c17b80b639c379adb85032ad4e17",
+      "model_identity": "714672e77a809b7ec46e4fb8a8e62305a86f7c968f18da62eadd2d6d951bc49b",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 62,
+      "key": "execution_cost",
+      "generation": 65,
+      "parent_identity": "714672e77a809b7ec46e4fb8a8e62305a86f7c968f18da62eadd2d6d951bc49b",
+      "model_identity": "b703e6e8eef2c435df2a02069c879000dfbee282a6e5586d7d533403e091ce5b",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 63,
+      "key": "discounted_value",
+      "generation": 66,
+      "parent_identity": "b703e6e8eef2c435df2a02069c879000dfbee282a6e5586d7d533403e091ce5b",
+      "model_identity": "6345878ec91552b0cb9aade9ee5d745057cfed83f3c3f9f52a69fcd580a9da30",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 64,
+      "key": "sensor_tick",
+      "generation": 67,
+      "parent_identity": "6345878ec91552b0cb9aade9ee5d745057cfed83f3c3f9f52a69fcd580a9da30",
+      "model_identity": "c349b375d7a7d0e3325ebf41a00b6f868a22b7d0fe7fb77b30cf311ecef5200c",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 65,
+      "key": "sensor_length",
+      "generation": 68,
+      "parent_identity": "c349b375d7a7d0e3325ebf41a00b6f868a22b7d0fe7fb77b30cf311ecef5200c",
+      "model_identity": "e753694234e282a86f8f392e06b68552594c7da452c0b73862147f1454517e0a",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 66,
+      "key": "execution_cost",
+      "generation": 69,
+      "parent_identity": "e753694234e282a86f8f392e06b68552594c7da452c0b73862147f1454517e0a",
+      "model_identity": "c243f68a732436732df0b8636afc4db33983a0593762a63b49453b3f399d07ff",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 67,
+      "key": "discounted_value",
+      "generation": 70,
+      "parent_identity": "c243f68a732436732df0b8636afc4db33983a0593762a63b49453b3f399d07ff",
+      "model_identity": "c13f5cd4e9f5b566f954ffe38b4cdcb19c2e2fd7c9d35669f03d5146f45d7df3",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 68,
+      "key": "sensor_tick",
+      "generation": 71,
+      "parent_identity": "c13f5cd4e9f5b566f954ffe38b4cdcb19c2e2fd7c9d35669f03d5146f45d7df3",
+      "model_identity": "5799e1180b5e0c23c37e7945c03c5f200d5b661d97cc393a201ecb33616fa51c",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 69,
+      "key": "sensor_length",
+      "generation": 72,
+      "parent_identity": "5799e1180b5e0c23c37e7945c03c5f200d5b661d97cc393a201ecb33616fa51c",
+      "model_identity": "527b448e85287ae920646e956e3800fbd7e329abcad8ec2456b4b6912cabd5ae",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 70,
+      "key": "execution_cost",
+      "generation": 73,
+      "parent_identity": "527b448e85287ae920646e956e3800fbd7e329abcad8ec2456b4b6912cabd5ae",
+      "model_identity": "b52e4d213da15890ab1e5af84aaec3733d566d50ed756067052dd6049c281a5a",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 71,
+      "key": "discounted_value",
+      "generation": 74,
+      "parent_identity": "b52e4d213da15890ab1e5af84aaec3733d566d50ed756067052dd6049c281a5a",
+      "model_identity": "241005c8eb2dd5bf254fe45f9a2966c9d63e0054790ac93dcd4ce1dcd7b42790",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 72,
+      "key": "sensor_tick",
+      "generation": 75,
+      "parent_identity": "241005c8eb2dd5bf254fe45f9a2966c9d63e0054790ac93dcd4ce1dcd7b42790",
+      "model_identity": "b8537611fb5efb45c2056c88f4e8e72729964da6c3a6f71e4eee067d4feb665f",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 73,
+      "key": "sensor_length",
+      "generation": 76,
+      "parent_identity": "b8537611fb5efb45c2056c88f4e8e72729964da6c3a6f71e4eee067d4feb665f",
+      "model_identity": "09cd1de9bc614589121a41bcc88e44d19d22f16536586dd0778cf2645e07f885",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 74,
+      "key": "execution_cost",
+      "generation": 77,
+      "parent_identity": "09cd1de9bc614589121a41bcc88e44d19d22f16536586dd0778cf2645e07f885",
+      "model_identity": "fa885c786d1705cb1522b79abb8383bb7b0d41575d97d8a93bf200c2fac1e243",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 75,
+      "key": "discounted_value",
+      "generation": 78,
+      "parent_identity": "fa885c786d1705cb1522b79abb8383bb7b0d41575d97d8a93bf200c2fac1e243",
+      "model_identity": "0a03443a4c27140931cad7d18051121b7863bc12ef1bdaed290dfcc5c053338e",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 76,
+      "key": "sensor_tick",
+      "generation": 79,
+      "parent_identity": "0a03443a4c27140931cad7d18051121b7863bc12ef1bdaed290dfcc5c053338e",
+      "model_identity": "69b7ad7d14b20a854fb495ab8b515b972afd141cdf77f628cae6c91f8fd532a1",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 77,
+      "key": "sensor_length",
+      "generation": 80,
+      "parent_identity": "69b7ad7d14b20a854fb495ab8b515b972afd141cdf77f628cae6c91f8fd532a1",
+      "model_identity": "795848af30936acdfb9698bd1f90ea6413c09631baef3eaeeb214f04e6c85f13",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 78,
+      "key": "execution_cost",
+      "generation": 81,
+      "parent_identity": "795848af30936acdfb9698bd1f90ea6413c09631baef3eaeeb214f04e6c85f13",
+      "model_identity": "5ea277cf4209c69fd74061b102fd75076239d23791c85834591dc31ee75faee1",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 79,
+      "key": "discounted_value",
+      "generation": 82,
+      "parent_identity": "5ea277cf4209c69fd74061b102fd75076239d23791c85834591dc31ee75faee1",
+      "model_identity": "a0b7e6e2bf564c91fb3c88219ec9cceb99d2690283b01d982ff4dc2a9efe9408",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 80,
+      "key": "sensor_tick",
+      "generation": 83,
+      "parent_identity": "a0b7e6e2bf564c91fb3c88219ec9cceb99d2690283b01d982ff4dc2a9efe9408",
+      "model_identity": "74aa7efc0ebbc34cbb49873a322a8754741489dae7921abe19a1bc19de11e438",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 81,
+      "key": "sensor_length",
+      "generation": 84,
+      "parent_identity": "74aa7efc0ebbc34cbb49873a322a8754741489dae7921abe19a1bc19de11e438",
+      "model_identity": "3c85f8e3d78d949f632e95e029962e799e689e35ffca4e078166a394eb99de50",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 82,
+      "key": "execution_cost",
+      "generation": 85,
+      "parent_identity": "3c85f8e3d78d949f632e95e029962e799e689e35ffca4e078166a394eb99de50",
+      "model_identity": "4c09ef78c477b186f6ab25722cc21a5fca6c740c383670f824378f2d315d9c11",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 83,
+      "key": "discounted_value",
+      "generation": 86,
+      "parent_identity": "4c09ef78c477b186f6ab25722cc21a5fca6c740c383670f824378f2d315d9c11",
+      "model_identity": "a01562febc32684b1c9e3ae392361c9f3514c911d5ea87d606eed6b95d809d57",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 84,
+      "key": "sensor_tick",
+      "generation": 87,
+      "parent_identity": "a01562febc32684b1c9e3ae392361c9f3514c911d5ea87d606eed6b95d809d57",
+      "model_identity": "599208971e14a3745f9c2224be97a5bd1b2be36e2333b44f201d8ac3d8e042a6",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 85,
+      "key": "sensor_length",
+      "generation": 88,
+      "parent_identity": "599208971e14a3745f9c2224be97a5bd1b2be36e2333b44f201d8ac3d8e042a6",
+      "model_identity": "6058a9e69664a395156d48f5ed6b2d061d5676bc0a567cf69243635835acf740",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 86,
+      "key": "execution_cost",
+      "generation": 89,
+      "parent_identity": "6058a9e69664a395156d48f5ed6b2d061d5676bc0a567cf69243635835acf740",
+      "model_identity": "82c4c79d8a01a0a6300c2d1d014ccf662c8b360a0c7712b7857ebbecdc45d8bd",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 87,
+      "key": "discounted_value",
+      "generation": 90,
+      "parent_identity": "82c4c79d8a01a0a6300c2d1d014ccf662c8b360a0c7712b7857ebbecdc45d8bd",
+      "model_identity": "356d95a294a8e12044bb55cbf70fe5d5cd2564ac1ba88716e9c83bb5bd834b6b",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 88,
+      "key": "sensor_tick",
+      "generation": 91,
+      "parent_identity": "356d95a294a8e12044bb55cbf70fe5d5cd2564ac1ba88716e9c83bb5bd834b6b",
+      "model_identity": "93e354addd43515470d714008b0dc95bc3c4249ce26df2c7c1345e03f8f5b116",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 89,
+      "key": "sensor_length",
+      "generation": 92,
+      "parent_identity": "93e354addd43515470d714008b0dc95bc3c4249ce26df2c7c1345e03f8f5b116",
+      "model_identity": "098846c9a993e4340234c31568a996394dece57647064965a6f978f3e6e67bcb",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 90,
+      "key": "execution_cost",
+      "generation": 93,
+      "parent_identity": "098846c9a993e4340234c31568a996394dece57647064965a6f978f3e6e67bcb",
+      "model_identity": "b955b1ecbc27a25f106ec53d49cd0eef615d03ef3fa3a6b92afe2e611b9f2e52",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 91,
+      "key": "discounted_value",
+      "generation": 94,
+      "parent_identity": "b955b1ecbc27a25f106ec53d49cd0eef615d03ef3fa3a6b92afe2e611b9f2e52",
+      "model_identity": "d41311af7146839579015adad3bc47476c16ad691b2b4939701495167ccecf20",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 92,
+      "key": "sensor_tick",
+      "generation": 95,
+      "parent_identity": "d41311af7146839579015adad3bc47476c16ad691b2b4939701495167ccecf20",
+      "model_identity": "9c5fb05725ada5c0030cc874f7dd4811497a1be85bb8be6afbce324dec8ff9d5",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 93,
+      "key": "sensor_length",
+      "generation": 96,
+      "parent_identity": "9c5fb05725ada5c0030cc874f7dd4811497a1be85bb8be6afbce324dec8ff9d5",
+      "model_identity": "2fa4d5cdec9b65203b5383ed03d10fff0f63e8b7776746a5b5c92b454d68abe4",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 94,
+      "key": "execution_cost",
+      "generation": 97,
+      "parent_identity": "2fa4d5cdec9b65203b5383ed03d10fff0f63e8b7776746a5b5c92b454d68abe4",
+      "model_identity": "30f73ef0bc135428ccdfdc25baec96110fab73658b42e099b1411ce7e20c62f8",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 95,
+      "key": "discounted_value",
+      "generation": 98,
+      "parent_identity": "30f73ef0bc135428ccdfdc25baec96110fab73658b42e099b1411ce7e20c62f8",
+      "model_identity": "f7b3f78684aea0a9de63a46318705596b142df77270eeffbe0deedbd0fb9ddc0",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 96,
+      "key": "sensor_tick",
+      "generation": 99,
+      "parent_identity": "f7b3f78684aea0a9de63a46318705596b142df77270eeffbe0deedbd0fb9ddc0",
+      "model_identity": "790a12694b9126257c5975a2b47bb81fda7eb3c66389872d435c22f2720724b7",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 97,
+      "key": "sensor_length",
+      "generation": 100,
+      "parent_identity": "790a12694b9126257c5975a2b47bb81fda7eb3c66389872d435c22f2720724b7",
+      "model_identity": "0616c60f4492368eb8b51e02d5d32917d350a33b7c53db8a9f220d42a571d33e",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 98,
+      "key": "execution_cost",
+      "generation": 101,
+      "parent_identity": "0616c60f4492368eb8b51e02d5d32917d350a33b7c53db8a9f220d42a571d33e",
+      "model_identity": "04ce4e9123ae5a49c12e2836d4f5185a4a1aa46bede534dad59d04ee23edc491",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 99,
+      "key": "discounted_value",
+      "generation": 102,
+      "parent_identity": "04ce4e9123ae5a49c12e2836d4f5185a4a1aa46bede534dad59d04ee23edc491",
+      "model_identity": "4e178ff3e80a68d1ad06e5882c1a4d42114ca15b0d45328b0169650aec633d7e",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 100,
+      "key": "sensor_tick",
+      "generation": 103,
+      "parent_identity": "4e178ff3e80a68d1ad06e5882c1a4d42114ca15b0d45328b0169650aec633d7e",
+      "model_identity": "acb967cfc4765787d723f1ebe383f623d4514d8254b692d157ab72a070d8055d",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 101,
+      "key": "sensor_length",
+      "generation": 104,
+      "parent_identity": "acb967cfc4765787d723f1ebe383f623d4514d8254b692d157ab72a070d8055d",
+      "model_identity": "a5ca7fb2f46afcfd81c75bd8bce025c54b07ad9f082ce0fae12f2cb3f34a7c2a",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 102,
+      "key": "execution_cost",
+      "generation": 105,
+      "parent_identity": "a5ca7fb2f46afcfd81c75bd8bce025c54b07ad9f082ce0fae12f2cb3f34a7c2a",
+      "model_identity": "9abc757a767b2c3eaf106165f4ad2f7ccc0bb7f0731e0044ced195dd7e180667",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 103,
+      "key": "discounted_value",
+      "generation": 106,
+      "parent_identity": "9abc757a767b2c3eaf106165f4ad2f7ccc0bb7f0731e0044ced195dd7e180667",
+      "model_identity": "d18dc4d2d1b089e2ad634874033fda3c6fcb7557f8c85443fe209b6fee782992",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 104,
+      "key": "sensor_tick",
+      "generation": 107,
+      "parent_identity": "d18dc4d2d1b089e2ad634874033fda3c6fcb7557f8c85443fe209b6fee782992",
+      "model_identity": "cd48a7991efaf343c38742e92bfbd389d0f825a6b8349043e7d7a66f4f9ba06b",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 105,
+      "key": "sensor_length",
+      "generation": 108,
+      "parent_identity": "cd48a7991efaf343c38742e92bfbd389d0f825a6b8349043e7d7a66f4f9ba06b",
+      "model_identity": "febfedc412635c3f6220c35a665ec4132a09640b708462eef5356221f920e00a",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 106,
+      "key": "execution_cost",
+      "generation": 109,
+      "parent_identity": "febfedc412635c3f6220c35a665ec4132a09640b708462eef5356221f920e00a",
+      "model_identity": "7a72acc2e091d2b75076ff69509a64a8872578a9598534b6daee270e4f89c4e9",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 107,
+      "key": "discounted_value",
+      "generation": 110,
+      "parent_identity": "7a72acc2e091d2b75076ff69509a64a8872578a9598534b6daee270e4f89c4e9",
+      "model_identity": "2409436d1f2242aa45d0be498848b87f3b75b544ac03fcce0d28bebd363bf0bd",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 108,
+      "key": "sensor_tick",
+      "generation": 111,
+      "parent_identity": "2409436d1f2242aa45d0be498848b87f3b75b544ac03fcce0d28bebd363bf0bd",
+      "model_identity": "97275552e34e0a3948d4a33947a305f4234872dabf49b040fe5cd98c9e4bc442",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 109,
+      "key": "sensor_length",
+      "generation": 112,
+      "parent_identity": "97275552e34e0a3948d4a33947a305f4234872dabf49b040fe5cd98c9e4bc442",
+      "model_identity": "3937615ccc76794788977388d642925d6508f410c8ca8561a499d95e007fde1d",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 110,
+      "key": "execution_cost",
+      "generation": 113,
+      "parent_identity": "3937615ccc76794788977388d642925d6508f410c8ca8561a499d95e007fde1d",
+      "model_identity": "7ada12e31aedf4c15ecf18a855a41fb52b867dd09ab14e445dd3fb5cfc0c82ac",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 111,
+      "key": "discounted_value",
+      "generation": 114,
+      "parent_identity": "7ada12e31aedf4c15ecf18a855a41fb52b867dd09ab14e445dd3fb5cfc0c82ac",
+      "model_identity": "c013ea601edb58db308f6b8076a6117cbaa44be4e627a61da489d70047269c8d",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 112,
+      "key": "sensor_tick",
+      "generation": 115,
+      "parent_identity": "c013ea601edb58db308f6b8076a6117cbaa44be4e627a61da489d70047269c8d",
+      "model_identity": "fe292858852da86f3261094fbd5d3cfa07263211d79f13431f411bb5224669e5",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 113,
+      "key": "sensor_length",
+      "generation": 116,
+      "parent_identity": "fe292858852da86f3261094fbd5d3cfa07263211d79f13431f411bb5224669e5",
+      "model_identity": "e4ecbefd531012444062b1a69f9be8fe38fc410d41d883c5e7cb8741cf626473",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 114,
+      "key": "execution_cost",
+      "generation": 117,
+      "parent_identity": "e4ecbefd531012444062b1a69f9be8fe38fc410d41d883c5e7cb8741cf626473",
+      "model_identity": "5be389e04d483632aa4ef4f31724fa068d4cea894227398788906d2dfcd5410a",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 115,
+      "key": "discounted_value",
+      "generation": 118,
+      "parent_identity": "5be389e04d483632aa4ef4f31724fa068d4cea894227398788906d2dfcd5410a",
+      "model_identity": "a16504e87d032d90274ef55e993f982443d8de259c76844958541b1d7d25a83e",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 116,
+      "key": "sensor_tick",
+      "generation": 119,
+      "parent_identity": "a16504e87d032d90274ef55e993f982443d8de259c76844958541b1d7d25a83e",
+      "model_identity": "b6599e59c1bee1ec8b85e35ce06b23877d9218fbfba9018d7160771982fabb01",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 117,
+      "key": "sensor_length",
+      "generation": 120,
+      "parent_identity": "b6599e59c1bee1ec8b85e35ce06b23877d9218fbfba9018d7160771982fabb01",
+      "model_identity": "d05e569a93ca4f7b10a08b6bf81036d97c4742bd24e6b6ef98784d330d404eac",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 118,
+      "key": "execution_cost",
+      "generation": 121,
+      "parent_identity": "d05e569a93ca4f7b10a08b6bf81036d97c4742bd24e6b6ef98784d330d404eac",
+      "model_identity": "b2fedbee86aceb2204d28e1036ff49a0f0b678f9deed0cd51ed25709e0ff5626",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 119,
+      "key": "discounted_value",
+      "generation": 122,
+      "parent_identity": "b2fedbee86aceb2204d28e1036ff49a0f0b678f9deed0cd51ed25709e0ff5626",
+      "model_identity": "28f6bf5a025e5c577b36c471e1dd6cebd612deb9eeadc6b5f811940f53d1a64f",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 120,
+      "key": "sensor_tick",
+      "generation": 123,
+      "parent_identity": "28f6bf5a025e5c577b36c471e1dd6cebd612deb9eeadc6b5f811940f53d1a64f",
+      "model_identity": "2e8d52b2fd3ef717842f58d96a8187d4d6723ac8a0e856770b67bfa2700961b1",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 121,
+      "key": "sensor_length",
+      "generation": 124,
+      "parent_identity": "2e8d52b2fd3ef717842f58d96a8187d4d6723ac8a0e856770b67bfa2700961b1",
+      "model_identity": "7094e4ebf7be91172cdc6b7a604d5ad00d40dcf52e2ce2a493d62335f167b87b",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 122,
+      "key": "execution_cost",
+      "generation": 125,
+      "parent_identity": "7094e4ebf7be91172cdc6b7a604d5ad00d40dcf52e2ce2a493d62335f167b87b",
+      "model_identity": "5c7d5e00a0ce5770a902ada7273b50a7ad6b4b23758e30b3d484cac58eed62c1",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 123,
+      "key": "discounted_value",
+      "generation": 126,
+      "parent_identity": "5c7d5e00a0ce5770a902ada7273b50a7ad6b4b23758e30b3d484cac58eed62c1",
+      "model_identity": "89ea8794308d22c5d07453b94b01557166bcd45924bf713b6b22d60096500c25",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 124,
+      "key": "sensor_tick",
+      "generation": 127,
+      "parent_identity": "89ea8794308d22c5d07453b94b01557166bcd45924bf713b6b22d60096500c25",
+      "model_identity": "c2984b6cb94b0c0ea05416c1f404a113261d04ee1c504c63cd05714a5b6e46f6",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 125,
+      "key": "sensor_length",
+      "generation": 128,
+      "parent_identity": "c2984b6cb94b0c0ea05416c1f404a113261d04ee1c504c63cd05714a5b6e46f6",
+      "model_identity": "f00a99394a7e236e80b3b3b7f62aed1b9ff1ac7b4fef33bdddf30da8a29fdda9",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 126,
+      "key": "execution_cost",
+      "generation": 129,
+      "parent_identity": "f00a99394a7e236e80b3b3b7f62aed1b9ff1ac7b4fef33bdddf30da8a29fdda9",
+      "model_identity": "92de290687a3b3ea37e074312e0d6ba7a54dff5b4a85d53e41e7b9522d31f883",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    },
+    {
+      "edit": 127,
+      "key": "discounted_value",
+      "generation": 130,
+      "parent_identity": "92de290687a3b3ea37e074312e0d6ba7a54dff5b4a85d53e41e7b9522d31f883",
+      "model_identity": "dce73bb548d3c1445f0150da9d1b1fb18546d00f874ab722cb732f552c07065a",
+      "changed_scalars": 1,
+      "untouched_columns_bitwise_equal": true
+    }
+  ],
+  "disjoint_edit_orders": 24,
+  "pft_cases": [
+    {
+      "case": "coupled_keys_minimum_norm",
+      "protected_rank": 3,
+      "available_dimension": 2,
+      "new_rank": 2,
+      "rank_cutoff": 2.220446049250313e-15,
+      "incompatibility": 0.0,
+      "acceptance_limit": 3e-11,
+      "rule": "R = R X^dagger X at declared numerical rank",
+      "accepted": true,
+      "protected_max_error": 0.0,
+      "target_max_error": 1.7763568394002505e-15,
+      "reason": "accepted_with_fp64_tolerance"
+    },
+    {
+      "case": "duplicate_inconsistent",
+      "protected_rank": 1,
+      "available_dimension": 4,
+      "new_rank": 1,
+      "rank_cutoff": 1.5700924586837751e-15,
+      "incompatibility": 0.5000000000000002,
+      "acceptance_limit": 2.6e-11,
+      "rule": "R = R X^dagger X at declared numerical rank",
+      "accepted": false,
+      "reason": "incompatible_constraints"
+    },
+    {
+      "case": "duplicate_consistent",
+      "protected_rank": 1,
+      "available_dimension": 4,
+      "new_rank": 1,
+      "rank_cutoff": 1.5700924586837751e-15,
+      "incompatibility": 4.440892098500626e-16,
+      "acceptance_limit": 2.6e-11,
+      "rule": "R = R X^dagger X at declared numerical rank",
+      "accepted": true,
+      "protected_max_error": 0.0,
+      "target_max_error": 8.881784197001252e-16,
+      "reason": "accepted_with_fp64_tolerance"
+    },
+    {
+      "case": "full_protection",
+      "protected_rank": 5,
+      "available_dimension": 0,
+      "new_rank": 0,
+      "rank_cutoff": 1.1102230246251565e-15,
+      "incompatibility": 2.0,
+      "acceptance_limit": 2.3999999999999998e-11,
+      "rule": "R = R X^dagger X at declared numerical rank",
+      "accepted": false,
+      "reason": "incompatible_constraints"
+    },
+    {
+      "case": "below_rank_resolution",
+      "protected_rank": 1,
+      "available_dimension": 4,
+      "new_rank": 0,
+      "rank_cutoff": 1.1102230246251565e-15,
+      "incompatibility": 2.0,
+      "acceptance_limit": 2.3999999999999998e-11,
+      "rule": "R = R X^dagger X at declared numerical rank",
+      "accepted": false,
+      "reason": "incompatible_constraints"
+    },
+    {
+      "case": "resolved_small_direction",
+      "protected_rank": 1,
+      "available_dimension": 4,
+      "new_rank": 1,
+      "rank_cutoff": 1.1102230301762717e-15,
+      "incompatibility": 0.0,
+      "acceptance_limit": 2.3999999999999998e-11,
+      "rule": "R = R X^dagger X at declared numerical rank",
+      "accepted": true,
+      "protected_max_error": 0.0,
+      "target_max_error": 0.0,
+      "reason": "accepted_with_fp64_tolerance"
+    },
+    {
+      "case": "named_key_exact_conflict",
+      "reason": "exact_named_key_conflict",
+      "keys": [
+        "execution_cost"
+      ]
+    }
+  ],
+  "rejected_operations": [
+    "boolean_quantity",
+    "nonfinite_quantity",
+    "unknown_unit",
+    "dimension_conversion",
+    "boolean_dimension",
+    "zero_division",
+    "negative_cost_duration",
+    "wrong_skill_dimensions",
+    "cyclic_plan",
+    "immutable_fact_edit",
+    "boolean_coefficients",
+    "invalid_price",
+    "snapshot_generation",
+    "snapshot_snapshot_sha256",
+    "snapshot_dimension_names",
+    "boolean_adoption_generation",
+    "stale_adoption",
+    "altered_candidate"
+  ],
+  "cold_subprocess_snapshot_equal": true,
+  "rollback_weights_bitwise_equal": true,
+  "construction_and_evaluation_torch_imported": false,
+  "role_scope": "typed numeric skills shared by callers; no canonical CellOwner integration claimed here",
+  "exact_baseline": "Fraction arithmetic for unit conversions/operators and direct composed formulas; equivalent numeric answers, no speed or broad-knowledge superiority claimed",
+  "source_hashes": {
+    "qualify_knowledge.py": "0253d0ed1b34c3fdc73284e347e1b6d09a7c4bffa869cc1a61bb081dba0116ec",
+    "catalog.py": "70ccda12b6f03326d4c68e740cff9be751eb260899e448d0d4bd70805032ef2a",
+    "typed_knowledge.py": "3942ab570c950ea36cafcbd6e692cbb20f927f00ab322787802f061a5949b6b5",
+    "pft_constraints.py": "7e503d4751ec57034c852ef6c43d1cfd643d642081af37c3088a879011f76cfd"
+  },
+  "numpy_version": "2.3.5",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+}

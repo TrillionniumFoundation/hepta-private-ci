@@ -1,0 +1,47 @@
+{
+  "schema": "hcsn.r2.typed-knowledge.execution.v1",
+  "host": "pocket4",
+  "job_id": "1a2ba0e585f-49c7-1fb6",
+  "idempotency_key": "hcsn-r2-knowledge-qualification-v1-7ccdb09f",
+  "source_commit_parent": "5217eee706192fe3dae828854058d94f8be70d78",
+  "latest_main_review": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "status": {
+    "at_unix_ms": 1798417833468,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2ba0e585f-49c7-1fb6",
+    "launch_nonce": "f1c27e04b041c8b5a2b69bbb190096df",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1970,
+        "stored": 1970
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\n  \"protocol\": {\n    \"schema\": \"hepta.hcsn.typed-knowledge.qualification.v1\",\n    \"seed\": 20261227,\n    \"conversion_cases\": 1400,\n    \"operator_cases_per_skill\": 96,\n    \"composition_cases\": 512,\n    \"normalized_error_limit\": 2e-12,\n    \"edit_sequence_length\": 128,\n    \"construction_samples\": 0,\n    \"optimizer_steps\": 0,\n    \"gpu_weight_updates\": 0,\n    \"comparison\": \"explicit typed algebra and exact dictionary formulas, no language benchmark\"\n  },\n  \"passed\": true,\n  \"entries\": 65,\n  \"stored_scalars\": 260,\n  \"nonzero_scalars\": 105,\n  \"raw_weight_bytes\": 2080,\n  \"normalized_max_errors\": {\n    \"conversion\": 1.2434350455402783e-14,\n    \"operators\": 3.862655984475572e-15,\n    \"composition\": 2.8987423153976184e-14,\n    \"edited_composition\": 2.8987423153976184e-14\n  },\n  \"comparison_counts\": {\n    \"conversion\": 1400,\n    \"operators\": 1824,\n    \"composition\": 2048,\n    \"edited_composition\": 2048\n  },\n  \"disjoint_edit_orders\": 24,\n  \"rejected_operations\": [\n    \"boolean_quantity\",\n    \"nonfinite_quantity\",\n    \"unknown_unit\",\n    \"dimension_conversion\",\n    \"boolean_dimension\",\n    \"zero_division\",\n    \"negative_cost_duration\",\n    \"wrong_skill_dimensions\",\n    \"cyclic_plan\",\n    \"immutable_fact_edit\",\n    \"boolean_coefficients\",\n    \"invalid_price\",\n    \"snapshot_generation\",\n    \"snapshot_snapshot_sha256\",\n    \"snapshot_dimension_names\",\n    \"boolean_adoption_generation\",\n    \"stale_adoption\",\n    \"altered_candidate\"\n  ],\n  \"cold_subprocess_snapshot_equal\": true,\n  \"rollback_weights_bitwise_equal\": true,\n  \"construction_and_evaluation_torch_imported\": false,\n  \"role_scope\": \"typed numeric skills shared by callers; no canonical CellOwner integration claimed here\",\n  \"exact_baseline\": \"Fraction arithmetic for unit conversions/operators and direct composed formulas; equivalent numeric answers, no speed or broad-knowledge superiority claimed\",\n  \"numpy_version\": \"2.3.5\",\n  \"python_version\": \"3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]\"\n}\n",
+  "stderr": ""
+}
