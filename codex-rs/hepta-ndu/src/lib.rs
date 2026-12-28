@@ -9,8 +9,7 @@
 
 #![forbid(unsafe_code)]
 
-// Unit tests and the modality-portfolio binary both include the same test
-// module; alias the library so those tests can import crate items by name.
+// Shared protocol tests import the library by its public crate name.
 extern crate self as codex_hepta_ndu;
 
 mod coefficient_profile;

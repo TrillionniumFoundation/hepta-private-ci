@@ -194,8 +194,7 @@ pub fn select_output_portfolio_v2(
             &weights,
             &scores,
             &covariance,
-            budget.risk_aversion,
-            budget.switch_penalty,
+            budget,
             candidates[index].protocol.requires_whole_candidate(),
         )?;
         weights[index] = weight;

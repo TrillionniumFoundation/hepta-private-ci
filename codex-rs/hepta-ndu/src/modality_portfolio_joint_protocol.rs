@@ -51,7 +51,14 @@ pub(super) enum JointProtocolError {
 
 impl fmt::Display for JointProtocolError {
     fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(output, "JointV1:{self:?}")
+        match self {
+            Self::Protocol(value) => write!(output, "JointV1:Protocol({value:?})"),
+            Self::Owner(value) => write!(output, "JointV1:Owner({value:?})"),
+            Self::Model(value) => write!(output, "JointV1:Model({value:?})"),
+            Self::Target(value) => write!(output, "JointV1:Target({value:?})"),
+            Self::Table(value) => write!(output, "JointV1:Table({value:?})"),
+            Self::Control(value) => write!(output, "JointV1:Control({value:?})"),
+        }
     }
 }
 
