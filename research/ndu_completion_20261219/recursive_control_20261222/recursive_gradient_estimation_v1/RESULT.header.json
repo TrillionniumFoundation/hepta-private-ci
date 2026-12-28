@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.ndu.recursive-gradient.exact-reference.v1",
+  "complete": true,
+  "checks": null,
+  "passed": 1200,
+  "failed": 0,
+  "configurations": [
+    {
+      "theta": "1/4",
+      "E": "23/16",
+      "mean": "-19/8",
+      "gradient": "230144/138675",
+      "omitted_law_gradient": "41728/138675",
+      "gradient_second_moment": "513730304/18448215",
+      "variance": "593485931171811584/23651540958830625",
+      "sample_bound": "77/8"
+    },
+    {
+      "theta": "1/3",
+      "E": "35/24",
+      "mean": "-20/9",
+      "gradient": "101880/73441",
+      "omitted_law_gradient": "11160/73441",
+      "gradient_second_moment": "2428081/85849",
+      "variance": "12204977639181361/463033490713369",
+      "sample_bound": "199/24"
+    },
+    {
+      "theta": "1/2",
+      "E": "3/2",
+      "mean": "-2/1",
+      "gradient": "4/5",
+      "omitted_law_gradient": "-4/25",
+      "gradient_second_moment": "947332/30625",
+      "variance": "927732/30625",
+      "sample_bound": "10/1"
+    },
+    {
+      "theta": "2/3",
+      "E": "37/24",
+      "mean": "-17/9",
+      "gradient": "4032/24025",
+      "omitted_law_gradient": "-569664/1177225",
+      "gradient_second_moment": "33406144/919681",
+      "variance": "19267095919550656/530840448000625",
+      "sample_bound": "40/3"
+    },
+    {
+      "theta": "3/4",
+      "E": "25/16",
+      "mean": "-15/8",
+      "gradient": "-65280/418609",
+      "omitted_law_gradient": "-270080/418609",
+      "gradient_second_moment": "4099195648/98946147",
+      "variance": "717894722731821753088/17338679143819173507",
+      "sample_bound": "133/8"
+    }
+  ],
+  "graphs": [
+    {
+      "theta": "1/4",
+      "value": "-2555820/852691",
+      "gradient": "244777888384/727081941481",
+      "gradient_second_moment": "35417841618170337999898538094680064/841640118708403286330558782830625",
+      "expected_value_node_calls": "1011/256",
+      "expected_gradient_node_calls": "1917/128",
+      "calculation": "exact moment induction on independent conditional subtree copies; no sampled target graph"
+    },
+    {
+      "theta": "1/2",
+      "value": "-1212/419",
+      "gradient": "211184/526683",
+      "gradient_second_moment": "52451352661131176114176/1113532512635914215507",
+      "expected_value_node_calls": "143/32",
+      "expected_gradient_node_calls": "127/8",
+      "calculation": "exact moment induction on independent conditional subtree copies; no sampled target graph"
+    },
+    {
+      "theta": "3/4",
+      "value": "-1296876/455603",
+      "gradient": "-27393446272/207574093609",
+      "gradient_second_moment": "31083530305781865508301844886918144/351221151188811121949414687906809",
+      "expected_value_node_calls": "1313/256",
+      "expected_gradient_node_calls": "2219/128",
+      "calculation": "exact moment induction on independent conditional subtree copies; no sampled target graph"
+    }
+  ],
+  "finite_joint_leaves": 1240,
+  "rational_operations": 63651,
+  "gcd_steps": 993579,
+  "raw_elapsed_ms": 114,
+  "target_calls": 0,
+  "H_calls": 0,
+  "RNG_calls": 0,
+  "model_calls": 0,
+  "physical_training_speedup_measured": false,
+  "scope": "Finite exact rational enumeration plus analytic NB tails and recursive moments; no infinite random-tree execution."
+}
