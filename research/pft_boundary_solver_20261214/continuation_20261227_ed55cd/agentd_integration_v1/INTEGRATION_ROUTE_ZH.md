@@ -81,11 +81,10 @@ hidden 记录必须由配置的真实模型 owner 在对应调用内产生。只
 | hidden 产物 | 恰为 128 个有限 F32；来自当前获准加载模型的这一次 forward；内部保留上行请求身份；不能把调用者自填摘要当作执行证明 | 当前 PFT hidden width 与同输入摘要检查；真实模型 producer 仍缺 |
 | 数值 profile | 明确输入与权重的 F32 字节来源，以及当前 base 的有序 F64 累加口径；不声称与 Torch F32 logits 逐位相等 | 已发布 head producer 的数值定义与此前 96 行资格 |
 | 宽词表结果 | 恰为 50,304 项有限 F64；base 与 corrected 必须是一次组合结果的私有字段，只读导出 | 当前 same-hidden result 及本轮外部 E0451 检查 |
-| 内存 | 仅两份 F64 logits 已占 806,864 字节，另有 512 字节 hidden；还须加 head、correction、features、临时张量及 worker 固定开销，不能把这个下界当作总峰值 | 既有 resource reservation/admission；新路径需补足真实预算 |
+| 内存 | 仅两份 F64 logits 已占 804,864 字节，另有 512 字节 hidden；还须加 head、correction、features、临时张量及 worker 固定开销，不能把这个下界当作总峰值 | 既有 resource reservation/admission；新路径需补足真实预算 |
 | 取消与换代 | 在取得模型/lease 时准入，执行后再次核对 generation、取消和模型身份；失效时不返回可用结果 | 既有 shared owner 与 inference worker 的终态检查 |
 | 权限 | 初期结果为只读 advice；不改变 CURRENT、registry、学习或发布权 | 当前 PFT correction 的 DENY_ALL 保证 |
 
 实现时需要同时给出跨 crate 的实际构造路线：opaque hidden 类型由持有真实模型的受信 owner 构造，或者通过携带现有准入能力的受检入口构造。不能先公开一个接受任意 Vec 和自填身份的构造器，再把类型名称当成来源证明。若模型 worker 本身不可信，摘要匹配也不能证明该 worker 诚实执行了 forward；那是另一项尚未建立的信任条件。
 
 本表不改变现有 Q24 V1/V2 的 512 上界，也不新建绕过 grant、资源或生命周期检查的旁路。具体执行代码仍待实现，不能据此将生产集成 blocker 标记为已闭合。
-
