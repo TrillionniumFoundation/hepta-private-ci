@@ -282,10 +282,24 @@
     },
     {
       "id": "r4_temporary_storage_gate",
-      "status": "environment_failure_recorded_rerun_in_progress",
-      "evidence": "continuation_r3_f8053/BLOCKERS_UPDATE_R3.md",
-      "result_or_exit": "First R4 compile exited 101 with /tmp assembler Disk quota exceeded; original log retained. R4 v2 uses task-owned mode-0700 /home/qian-qi/h8053-r4tmp on a different filesystem; same source/lock/gate arguments, durable job 1a2ba81698f-49c7-2d5a.",
-      "scope": "Temporary storage workaround only; no files from other tasks deleted, no quota or access-control changes. Later actual gate result required."
+      "status": "r4_v2_failed_fixture_temp_path_and_other_failures_under_diagnosis",
+      "evidence": "continuation_r3_f8053/credit_geometry_v1/R4_FAILED_GATE_ROOT_REVIEW.json",
+      "result_or_exit": "R4 v2 original Agentd JUnit independently parsed: 370 executed, 362 passed, four failures and four timeouts; six default skips are outside JUnit pass count. Three failures explicitly report OS122 QuotaExceeded. Dedicated socket fixture override approved; other failures remain under diagnosis.",
+      "scope": "Actual failed run retained. Source/lock unchanged reported by builder. No new source gate pass or all-blockers closure.",
+      "previous_record": {
+        "id": "r4_temporary_storage_gate",
+        "status": "environment_failure_recorded_rerun_in_progress",
+        "evidence": "continuation_r3_f8053/BLOCKERS_UPDATE_R3.md",
+        "result_or_exit": "First R4 compile exited 101 with /tmp assembler Disk quota exceeded; original log retained. R4 v2 uses task-owned mode-0700 /home/qian-qi/h8053-r4tmp on a different filesystem; same source/lock/gate arguments, durable job 1a2ba81698f-49c7-2d5a.",
+        "scope": "Temporary storage workaround only; no files from other tasks deleted, no quota or access-control changes. Later actual gate result required."
+      }
+    },
+    {
+      "id": "ordinary_credit_direction_alignment",
+      "status": "mathematical_conditions_derived_empirical_alignment_open",
+      "evidence": "continuation_r3_f8053/credit_geometry_v1/NDU_CREDIT_GEOMETRY.md",
+      "result_or_exit": "Derived fixed-observation update subspace, conditional descent and quantization bound; exact 2D counterexample shows genuine scalar utility alone need not improve a frozen broadcast subspace. Full/native and local/NDU credit need semantic binding and matched-cost empirical calibration.",
+      "scope": "Theorems hold under stated smoothness, linear mapping and error assumptions. No new learning experiment, seven trained cognitive modules, universal convergence or RSI result."
     }
   ],
   "date": "2026-12-27",
@@ -309,5 +323,12 @@
     "source_archive_sha256": "23507c0daff4169879536e2b60437e3b34bdedb6225657ae3c48bf051bc043ce",
     "unchanged_crate_carry_forward": "continuation_r3_f8053/rust_currentness_r3/gates-v4/CARRIED_GATES.json",
     "all_repository_tests": false
+  },
+  "continuation_credit_geometry_v1": {
+    "predecessor_commit": "22314480f689a5a986ea2bcd7c6f73f85e4c487c",
+    "source_ledger_blob": "ec02d24ec44c2732e95e2b493cbff8843e23da87",
+    "r4_failed_junit_sha256": "532b72f8afa4ba617066192df05358be25b771f27d4240894beeeb4c024c4d46",
+    "r4_read_only_review_job": "1a2baa3474b-49c7-32c0",
+    "full_credit_science_result_received": false
   }
 }
