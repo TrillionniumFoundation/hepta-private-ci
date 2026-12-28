@@ -3,6 +3,7 @@ use crate::cell_test_support::checked;
 use crate::cell_test_support::definition;
 use crate::cell_test_support::id;
 use pretty_assertions::assert_eq;
+use std::sync::Mutex;
 
 #[derive(Clone, Copy)]
 enum Fault {
@@ -13,10 +14,12 @@ enum Fault {
     Width,
 }
 
+type RecordedDriverRequest = Arc<Mutex<Option<SharedEncoderRequestV1>>>;
+
 struct ProbeDriver {
     artifact_digest: Digest32,
     fault: Fault,
-    last_request: Option<SharedEncoderRequestV1>,
+    last_request: RecordedDriverRequest,
 }
 
 impl SharedEncoderDriver for ProbeDriver {
@@ -24,7 +27,7 @@ impl SharedEncoderDriver for ProbeDriver {
         &mut self,
         request: &SharedEncoderRequestV1,
     ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
-        self.last_request = Some(request.clone());
+        *self.last_request.lock().expect("driver observation") = Some(request.clone());
         if request.encoder_digest != self.artifact_digest {
             return Err(SharedEncoderDriverError::Rejected);
         }
@@ -52,14 +55,21 @@ impl SharedEncoderDriver for ProbeDriver {
     }
 }
 
-fn setup(fault: Fault) -> (SharedEncoderOwnerV1<ProbeDriver>, SharedEncoderRequestV1) {
+fn setup(
+    fault: Fault,
+) -> (
+    SharedEncoderOwnerV1<ProbeDriver>,
+    SharedEncoderRequestV1,
+    RecordedDriverRequest,
+) {
     let definition = definition();
+    let last_request = Arc::new(Mutex::new(None));
     let owner = checked(SharedEncoderOwnerV1::from_runtime_config(
         &definition.runtime,
         ProbeDriver {
             artifact_digest: definition.runtime.encoder_digest,
             fault,
-            last_request: None,
+            last_request: Arc::clone(&last_request),
         },
     ));
     assert_ne!(owner.encoder_digest(), definition.runtime.encoder_digest);
@@ -71,19 +81,22 @@ fn setup(fault: Fault) -> (SharedEncoderOwnerV1<ProbeDriver>, SharedEncoderReque
         input_digest: canonical_shared_encoder_input_digest_v1(&values),
         input_features_q24: values,
     };
-    (owner, request)
+    (owner, request, last_request)
 }
 
 #[test]
 fn runtime_feature_identity_preserves_request_and_generation_through_driver() {
-    let (mut owner, request) = setup(Fault::None);
+    let (mut owner, request, last_request) = setup(Fault::None);
     let driver_request = SharedEncoderRequestV1 {
-        encoder_digest: owner.driver.artifact_digest,
+        encoder_digest: definition().runtime.encoder_digest,
         ..request.clone()
     };
     let cells = [id("cell:runtime-a"), id("cell:runtime-b")];
     let batch = checked(owner.encode_for_cells(&request, &cells));
-    assert_eq!(owner.driver.last_request, Some(driver_request));
+    assert_eq!(
+        *last_request.lock().expect("actual driver request"),
+        Some(driver_request),
+    );
     assert_eq!(batch.request_id(), &request.request_id);
     assert_eq!(batch.generation(), request.generation);
     assert_eq!(batch.encoder_digest(), request.encoder_digest);
@@ -105,7 +118,7 @@ fn runtime_feature_identity_rejects_misbound_driver_outputs_before_sharing() {
             },
         ),
     ] {
-        let (mut owner, request) = setup(fault);
+        let (mut owner, request, _last_request) = setup(fault);
         assert_eq!(
             owner.encode_for_cells(&request, &[id("cell:runtime-a"), id("cell:runtime-b")]),
             Err(expected)
@@ -116,7 +129,7 @@ fn runtime_feature_identity_rejects_misbound_driver_outputs_before_sharing() {
 #[test]
 fn runtime_feature_context_rejects_changed_coordinates_before_driver_execution() {
     let original = definition();
-    let (owner, request) = setup(Fault::None);
+    let (owner, request, _last_request) = setup(Fault::None);
     assert_eq!(
         owner.encoder_digest(),
         checked(canonical_shared_encoder_space_digest_v1(&original.runtime)),
@@ -154,12 +167,13 @@ fn runtime_feature_context_rejects_changed_coordinates_before_driver_execution()
             original.runtime.encoder_digest,
         );
         assert_eq!(changed.runtime.generation, original.runtime.generation);
+        let last_request = Arc::new(Mutex::new(None));
         let mut changed_owner = checked(SharedEncoderOwnerV1::from_runtime_config(
             &changed.runtime,
             ProbeDriver {
                 artifact_digest: changed.runtime.encoder_digest,
                 fault: Fault::None,
-                last_request: None,
+                last_request: Arc::clone(&last_request),
             },
         ));
         assert_ne!(changed_owner.encoder_digest(), owner.encoder_digest());
@@ -167,14 +181,14 @@ fn runtime_feature_context_rejects_changed_coordinates_before_driver_execution()
             changed_owner.encode_for_cells(&request, &[id("cell:runtime-a")]),
             Err(SharedEncoderError::EncoderBindingMismatch),
         );
-        assert!(changed_owner.driver.last_request.is_none());
+        assert!(last_request.lock().expect("no driver dispatch").is_none());
     }
 }
 
 #[test]
 fn runtime_feature_context_accepts_distinct_private_cell_state() {
     let original = definition();
-    let (_, request) = setup(Fault::None);
+    let (_, request, _last_request) = setup(Fault::None);
     let mut changed = original.clone();
     changed.cell_id = id("other-runtime-cell");
     changed.runtime.config_id = id("other-runtime-config");
@@ -189,12 +203,13 @@ fn runtime_feature_context_accepts_distinct_private_cell_state() {
         Digest32::of_bytes(b"other-private-calibration");
     checked(original.semantic_digest());
     checked(changed.semantic_digest());
+    let last_request = Arc::new(Mutex::new(None));
     let mut owner = checked(SharedEncoderOwnerV1::from_runtime_config(
         &changed.runtime,
         ProbeDriver {
             artifact_digest: changed.runtime.encoder_digest,
             fault: Fault::None,
-            last_request: None,
+            last_request: Arc::clone(&last_request),
         },
     ));
     assert_eq!(owner.encoder_digest(), request.encoder_digest);
@@ -204,7 +219,10 @@ fn runtime_feature_context_accepts_distinct_private_cell_state() {
         encoder_digest: original.runtime.encoder_digest,
         ..request.clone()
     };
-    assert_eq!(owner.driver.last_request, Some(expected_driver_request));
+    assert_eq!(
+        *last_request.lock().expect("actual driver request"),
+        Some(expected_driver_request),
+    );
     assert_eq!(batch.encoder_digest(), request.encoder_digest);
     assert_eq!(batch.generation(), request.generation);
     assert_eq!(batch.feature_vector_q24(), request.input_features_q24);
