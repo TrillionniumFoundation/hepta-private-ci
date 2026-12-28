@@ -63,11 +63,22 @@ pub fn select_output_portfolio_v1(
     let mut weights = vec![FixedQ32::ZERO; count];
     let mut remaining = FixedQ32::ONE;
     let mut selected = 0_usize;
+    // One advisory allocation can only describe one output protocol. A
+    // shared FeatureSnapshot does not make logits, flow velocities, audio,
+    // video, and discrete unmask plans composable with one another.
+    let mut selected_protocol: Option<OutputProtocolV1> = None;
+    let mut selected_domain: Option<Digest32> = None;
     for index in order {
         if selected >= budget.max_selected || remaining == FixedQ32::ZERO {
             break;
         }
         if scores[index] <= FixedQ32::ZERO {
+            continue;
+        }
+        if selected_protocol.is_some_and(|protocol| protocol != candidates[index].protocol)
+            || selected_domain
+                .is_some_and(|domain| domain != candidates[index].composition_domain_digest)
+        {
             continue;
         }
         if candidates[index].protocol.requires_whole_candidate()
@@ -100,6 +111,8 @@ pub fn select_output_portfolio_v1(
             .checked_sub(weight)
             .map_err(|_| NduError::Arithmetic)?;
         selected += 1;
+        selected_protocol = Some(candidates[index].protocol);
+        selected_domain = Some(candidates[index].composition_domain_digest);
         if candidates[index].protocol.requires_whole_candidate() {
             break;
         }
@@ -208,6 +221,9 @@ fn canonical_candidates(
         {
             return Err(NduError::StateDigestMismatch);
         }
+        if !candidate.is_no_change && candidate.composition_domain_digest.is_zero() {
+            return Err(NduError::InvalidSolverReceipt("composition domain digest"));
+        }
         if candidate.weight_cap < FixedQ32::ZERO || candidate.weight_cap > FixedQ32::ONE {
             return Err(NduError::InvalidSolverReceipt("portfolio weight cap"));
         }
@@ -232,6 +248,7 @@ fn canonical_candidates(
             if candidate.utility_delta != FixedQ32::ZERO
                 || candidate.resource_cost != FixedQ32::ZERO
                 || candidate.latency_cost != FixedQ32::ZERO
+                || !candidate.composition_domain_digest.is_zero()
                 || candidate.risk != zero_risk(context.future_window_digest)
             {
                 return Err(NduError::InvalidSolverReceipt("invalid no-change asset"));
