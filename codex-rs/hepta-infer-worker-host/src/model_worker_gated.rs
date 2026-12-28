@@ -1356,7 +1356,7 @@ mod tests {
                 .insert(1, identity, 100_000, Arc::from([Q24 / 2, -Q24 / 4]))
                 .expect("one physical feature pair");
             let mut latency_us = Vec::with_capacity(cells / 32);
-            for (batch_index, batch) in head_digests.chunks_exact(32).enumerate() {
+            for (batch_index, batch) in head_digests.as_chunks::<32>().0.iter().enumerate() {
                 let offset = batch_index * 32;
                 let requests = batch
                     .iter()

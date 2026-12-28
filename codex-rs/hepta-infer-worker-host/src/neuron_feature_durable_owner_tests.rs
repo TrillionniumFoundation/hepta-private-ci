@@ -277,7 +277,9 @@ impl MeteredStemFeatureBackendV2 for Backend {
             return Err(NeuronMicrobatchErrorV1::BackendRejected);
         }
         let drive_q24 = WEIGHTS
-            .chunks_exact(/*chunk_size*/ 2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .map(|row| {
                 row.iter()
                     .zip(&request.feature_vector_q24)

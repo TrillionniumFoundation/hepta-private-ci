@@ -114,7 +114,10 @@ impl GenerationCellObservationV1 {
             || receipt.semantic_request_digest != semantic
             || receipt.source_frontier != state.source_frontier
             || receipt.bundle_digest != definition.bundle_digest
-            || state.checkpoint.as_ref().map(|value| value.digest())
+            || state
+                .checkpoint
+                .as_ref()
+                .map(codex_hepta_neuron::SparseCheckpoint::digest)
                 != Some(receipt.checkpoint_after)
             || receipt.authority != AuthorityPosture::DENY_ALL
         {

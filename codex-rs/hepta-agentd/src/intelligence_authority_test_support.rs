@@ -59,7 +59,7 @@ pub(crate) fn fixture_floor(
 ) -> anyhow::Result<Arc<IntelligenceAuthorityRollbackGuardV1>> {
     static NEXT_FLOOR: AtomicU64 = AtomicU64::new(/*v*/ 0);
     let sequence = NEXT_FLOOR
-        .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| {
+        .try_update(Ordering::Relaxed, Ordering::Relaxed, |value| {
             value.checked_add(1)
         })
         .map_err(|_| anyhow::anyhow!("fixture floor sequence exhausted"))?;

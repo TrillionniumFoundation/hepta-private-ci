@@ -61,7 +61,7 @@ impl NativeMetrics {
         let live = self
             .live
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner());
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let mut unknown = 0;
         let mut missing_usage = 0;
         let mut oldest = None;
@@ -99,7 +99,7 @@ impl NativeMetrics {
         let mut live = self
             .live
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner());
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         if terminal && usage_known {
             live.remove(request_id);
             return;
@@ -199,7 +199,7 @@ impl Drop for ReconciliationAttempt {
 }
 
 fn increment(counter: &AtomicU64) {
-    let _ = counter.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |current| {
+    let _ = counter.try_update(Ordering::Relaxed, Ordering::Relaxed, |current| {
         Some(current.saturating_add(1))
     });
 }

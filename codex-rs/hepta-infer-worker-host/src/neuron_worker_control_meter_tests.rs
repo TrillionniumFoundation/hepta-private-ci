@@ -241,7 +241,9 @@ impl MeterFixture {
             "feature.effect.grant",
             /*nonce*/ 4,
         )?;
-        let token = self.authority.claim(&grant, assignment.final_use_binding())?;
+        let token = self
+            .authority
+            .claim(&grant, assignment.final_use_binding())?;
         Ok(WorkerNeuronControlPort::from_current_assignment(
             &mut self.owner,
             &mut self.worker,
@@ -280,8 +282,14 @@ fn native_worker_single_use_port_executes_exact_neuron_model_port() -> FixtureRe
     assert_eq!(actual.drive_q24, vec![Q; 5]);
     assert_eq!(actual.prediction_q24, vec![0; 5]);
     assert_eq!(actual.runtime_receipt.weights_digest, typed.weights_digest);
-    assert_eq!(actual.runtime_receipt.tokenizer_digest, fixture_digest(/*value*/ 0x44));
-    assert_eq!(actual.runtime_receipt.runtime_digest, fixture_digest(/*value*/ 0x77));
+    assert_eq!(
+        actual.runtime_receipt.tokenizer_digest,
+        fixture_digest(/*value*/ 0x44)
+    );
+    assert_eq!(
+        actual.runtime_receipt.runtime_digest,
+        fixture_digest(/*value*/ 0x77)
+    );
     assert!(!actual.output_digest.is_zero());
     assert_eq!(actual.runtime_receipt.resident_bytes, 4_096);
     assert_eq!(calls.load(Ordering::SeqCst), 1);
