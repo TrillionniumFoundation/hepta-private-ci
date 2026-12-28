@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path; import json,os,shutil,sys; rows=Path('/proc/meminfo').read_text().splitlines(); m={a.split(':',1)[0]:a.split(':',1)[1].strip() for a in rows}; print(json.dumps({'mem_available_kib':int(m['MemAvailable'].split()[0]),'mem_total_kib':int(m['MemTotal'].split()[0]),'disk_free_bytes':shutil.disk_usage('/home/qian-qi/work').free,'affinity':sorted(os.sched_getaffinity(0)),'python':sys.version,'scope':'readonly current local resource observation'}))\"\n    ],\n    \"created_unix_ms\": 1798431766855,\n    \"cwd\": \"/home/qian-qi/work\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bae2f947-49c7-3b4b\",\n    \"idempotency_key\": \"ndu-next-controls-local-resource-29c21622-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bae2f947-49c7-3b4b\",\n    \"request_digest\": \"afc42fbeb855a8680294aa90024fed8adcc80d2e2ef679ab2f04a181f2de1e94\",\n    \"request_fingerprint\": 12665300548255590504,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bae2f947-49c7-3b4b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bae2f947-49c7-3b4b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

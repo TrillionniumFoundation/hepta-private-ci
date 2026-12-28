@@ -1,0 +1,16 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "from pathlib import Path; import json,os,shutil,sys; rows=Path('/proc/meminfo').read_text().splitlines(); m={a.split(':',1)[0]:a.split(':',1)[1].strip() for a in rows}; print(json.dumps({'mem_available_kib':int(m['MemAvailable'].split()[0]),'mem_total_kib':int(m['MemTotal'].split()[0]),'disk_free_bytes':shutil.disk_usage('/home/qian-qi/work').free,'affinity':sorted(os.sched_getaffinity(0)),'python':sys.version,'scope':'readonly current local resource observation'}))"
+  ],
+  "cwd": "/home/qian-qi/work",
+  "idempotency_key": "ndu-next-controls-local-resource-29c21622-v1",
+  "timeout_seconds": 30,
+  "memory_max_bytes": 134217728,
+  "cpu_quota_percent": 100,
+  "nice": 15
+}
