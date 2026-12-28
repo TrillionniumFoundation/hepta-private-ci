@@ -136,7 +136,9 @@ pub(super) fn load(
     let trust_digest = current.trust_digest();
     let storage_binding = current.receipt().binding;
     let mut cache = RevalidatingCandidate::new(loaded);
-    cache.with_current(current, now, |_| ()).map_err(Error::Pin)?;
+    cache
+        .with_current(current, now, |_| ())
+        .map_err(Error::Pin)?;
     Ok(LoadedCellRidgeReadoutArtifactV3 {
         pin: pin.clone(),
         head,
