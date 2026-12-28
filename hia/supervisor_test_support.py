@@ -26,7 +26,7 @@ SOURCE_HASHES = {
     "codex-rs/utils/cargo-bin/src/lib.rs":
         "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395",
     "codex-rs/hepta-supervisor/Cargo.toml":
-        "8cd5de1f1abc86552000cfe79623baacfabbae8c9b62e2ec9d70e97461a60587",
+        "e500391d04df0189b946ffd9c4c65a5049d753b1fa277640fdc71bd633b070ff",
     "codex-rs/hepta-supervisor/src/main.rs":
         "faa5a3a03334606862aa947b290ae9600d09527d17041bc2730e05d67d56fea7",
     "codex-rs/.config/nextest.toml":
