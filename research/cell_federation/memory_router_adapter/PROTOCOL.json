@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.memory-router-adapter.plan.v1",
+  "status": "prospective specification; no native execution authorized",
+  "frozen_hcsn_base": "b4ca1c9e57f4f3547b0f41ac976f907d1f94b07e",
+  "memory_api_commit": "02690b6b74aa445ff540759b8cbbbbdf504adf5b",
+  "proof_commits": ["8a588e2f57bfffae9504ffe9be1405194fa7ea62","739089813cacdff81daf8edebd4f8d60caba6f9b"],
+  "current_phase": {"allowed":"source-bound proof, exact rational arithmetic, counterexample verification","cell_calls":0,"hia_calls":0,"memory_calls":0,"native_calls":0,"old_trajectory_replays":0},
+  "family": {"alpha":"27/32","batch_nu":"3276775/8589934592","cells":4,"epsilon":"5/67108864","features":"existing prepared features unchanged","input_profile":"identity-i16le-q12.v1","kappa":"3/64","local_coefficients":"existing prepared profiles unchanged","maximum_origins_per_future_owner":16,"maximum_real_heads":32,"maximum_transitions_per_future_owner":16,"minimum_real_heads":4,"q12":4096,"q24":16777216,"raw_query_maximum_bytes":1024,"selected_real_heads":[0,1,2,3],"serial_nu":"3276775/12884901888","supports":"existing ordered supports unchanged","temperature":"1"},
+  "comparison_modes": ["uniform_same_query","fixed_drive_pair"],
+  "arithmetic_cases": [
+    {"batch_B":136532,"batch_head_l1":33,"claim":"exact tracking fractions and sufficient raw/head integer thresholds","id":"A01","serial_B":91021,"serial_head_l1":22},
+    {"claim":"serial pending-relative increments evade aggregate budget","expected":"first and pending-relative second pass; active-relative second rejects","head_bias_words":[0,22,44],"id":"A02"},
+    {"claim":"batch pending-relative increments evade aggregate budget","expected":"first and pending-relative second pass; active-relative second rejects","head_bias_words":[0,33,66],"id":"A03"},
+    {"claim":"zero head bound cannot admit changed query","dimensions":[1,1,4],"expected":"four drives change from -1 to +1; witness lower bound exceeds both budgets","first_layer":[4096,0],"head_bias_row":[0,0,0,0],"head_hidden_row":[4096,4096,4096,4096],"id":"A04","input_pair":[-4096,4096],"same_artifact_B":0},
+    {"claim":"saturation changes artifact while leaving router function unchanged","expected":"raw logits 2Q and 3Q; all four clipped drives equal +1","head_bias_pair":[8192,12288],"head_hidden_row":[0,0,0,0],"id":"A05"},
+    {"claim":"exact normalized-gap aliases","expected":"same canonical rational tuple","id":"A06","representations":["literal copy","both biases plus 1/8","both features/biases and temperature times 2"]},
+    {"claim":"equal peer states erase sample-level routing effect","expected":"ideal novelty does not imply an observed physical output change","id":"A07","symbolic_identity":"p*x + (Q-p)*x = Q*x"},
+    {"claim":"nondegenerate actual prepared second-coordinate coefficients","da":[11930877,11733238,11502410,11235433],"expected":"all strictly positive and at most 3Q/4","id":"A08"},
+    {"claim":"actual head-bound unit and maximum do not overflow i64","expected_max_raw_bound":275142144000,"id":"A09","max_abs_i16_difference":65535,"max_hidden":1024}
+  ],
+  "future_bridge_cases": [
+    {"condition":"valid >=4 real heads, exact same query, actual owned head API","expected":"full fields verified; positive within-budget candidate may stage","id":"B01"},
+    {"condition":"output_bits <4 even though output_width>=5","expected":"reject before treating padding as heads","id":"B02"},
+    {"condition":"different dimensions or changed first-layer word/bias","expected":"preserve DimensionsDiffer or FeatureMapChanged","id":"B03"},
+    {"condition":"wrong artifact/head/profile/manifest/selected/input binding","expected":"reject; never trust an externally fabricated public bound struct","id":"B04"},
+    {"condition":"changed raw query or encoded input in uniform mode","expected":"reject, including reused opaque input digest","id":"B05"},
+    {"condition":"changed query requested explicitly as fixed_drive_pair","expected":"gate actual frozen-drive distance; report finite scope only","id":"B06"},
+    {"condition":"saturated or unselected-head-only change","expected":"no_functional_change; preserve original origin and pending","id":"B07"},
+    {"condition":"active output reused from original record","expected":"zero active reevaluation; one candidate call after build prechecks","id":"B08"},
+    {"condition":"legacy/manual-bias owner lacks actual initial origin","expected":"no implicit migration or fabricated provenance","id":"B09"}
+  ],
+  "future_owner_cases": [
+    {"condition":"active-equivalent proposal while nonzero pending exists","expected":"refuse and retain exact live/pending objects","id":"O01"},
+    {"condition":"exact pending proposal replay with fresh CAS snapshot","expected":"already_staged; same origin/identity; active-relative positive bound","id":"O02"},
+    {"condition":"pending-equivalent function with changed origin or representation","expected":"pending_function_alias; no metadata rebind","id":"O03"},
+    {"condition":"stale or poisoned expected snapshot, even for replay","expected":"guard failure before idempotence","id":"O04"},
+    {"condition":"two pending replacements compared to active","expected":"aggregate over-budget rejection","id":"O05"},
+    {"condition":"parameter_age selects an older complete version","expected":"use and journal that version's origin, inputs and current authority","id":"O06"},
+    {"condition":"old selected source revoked while current active source valid","expected":"deny and poison opened advance; no fallback or half publication","id":"O07"},
+    {"condition":"used state-lineage source revoked after leaving P-window","expected":"deny further operation; do not claim erasure","id":"O08"},
+    {"condition":"local synchronized authority revision races final publication","expected":"defined before/after linearization, no unguarded gap","id":"O09"},
+    {"condition":"partial backend return or provenance mismatch","expected":"retain prefixes, exact old state/clock/active/pending/history plus poison","id":"O10"},
+    {"condition":"origin/transition retention cap reached","expected":"refuse without dropping provenance","id":"O11"}
+  ],
+  "later_execution_gate": {"automatic_native_authorization":false,"call_budget_must_be_frozen_before_run":true,"full_diff_review_required":true,"implementation_required":true,"production_authority_provider_implemented":false,"source_manifest_required":true},
+  "prohibited_relabeling": ["old 518 native calls as new Memory adapter evidence","fixed-drive query change as uniform same-query head training","positive functional drift as task utility","port padding as real heads","P-window expiration as source erasure"]
