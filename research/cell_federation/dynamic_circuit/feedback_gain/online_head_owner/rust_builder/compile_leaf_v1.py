@@ -14,7 +14,16 @@ API_COMMIT = "08e013ee3bb077a906c60fa9c4798ada5dadbebc"
 WRAPPER_COMMIT = "02f076b5e348c1974af9ed8ee6f29d9100a7917d"
 HELPER_SHA = "e9fde91a1b129cf45d5f24b7202ef7c8c9f089fc82711bc2e080cb7bec611a75"
 HELPER_COMMIT = "36c67d771996091d5a9f3251a7ed8774c0dc7408"
-CARGO = "/Users/qianqi/.cargo/bin/cargo"
+CARGO = "/opt/homebrew/opt/rustup/bin/cargo"
+RUSTC = "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustc"
+TOOL_PINS = (
+    (CARGO, "/opt/homebrew/Cellar/rustup/1.28.2/bin/rustup-init", 11188704,
+     "a825b51cc6dbe52a1d1feed44491a04ac122a002fd833a1bf70f7dbd1dfe4b72"),
+    ("/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo",
+     "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo", 31817288,
+     "fec239e6b74df873f54ef52912bfcfcc8d8414bc14a7ae1e0be80460bae72841"),
+    (RUSTC, RUSTC, 412504, "c5922366bfe3d6d028a65d626f4e629b3adad066995cf0b60c8a4b617bba5ffe"),
+)
 BINARY_NAME = "hepta-editable-feedback-builder"
 MAX_CONTROL, MAX_BINARY = 1048576, 16777216
 
@@ -40,6 +49,17 @@ def read(path, maximum):
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def tool_snapshot():
+    result = []
+    for configured, resolved, size, expected in TOOL_PINS:
+        require(os.path.realpath(configured) == resolved, "actual_compiler_tool_resolution")
+        raw = read(Path(resolved), 67108864)
+        require(len(raw) == size and sha(raw) == expected, "actual_compiler_tool_bytes")
+        result.append(dict(configured_path=configured, resolved_path=resolved,
+                           bytes=len(raw), sha256=sha(raw)))
+    return result
 
 
 def load_helper(prepared):
@@ -106,21 +126,26 @@ def main():
     args.out.mkdir()
     before, after, command, binary, error = None, None, None, None, None
     cargo_requested = False
-    after_error = None
+    after_error = tool_after_error = None
+    tools_before = tools_after = None
     try:
         before, before_failures = snapshot(manifest, args.prepared)
         helper.write_json_new(args.out/"SOURCE_BEFORE.json", dict(records=before, failures=before_failures))
         require(not before_failures, "frozen_source_before_not_valid")
+        tools_before = tool_snapshot()
+        helper.write_json_new(args.out/"TOOLS_BEFORE.json", tools_before)
         leaf = Path(manifest["leaf"])/"codex-rs"
         toolchain = tomllib.loads(read(leaf/"rust-toolchain.toml", MAX_CONTROL).decode())
+        require(toolchain["toolchain"]["channel"] == "1.96.0", "actual_pinned_toolchain")
         argv = [CARGO, "build", "--offline", "--locked", "--release",
                 "-p", "codex-hepta-neuron", "--bin", BINARY_NAME]
-        environment = dict(PATH="/Users/qianqi/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin",
+        environment = dict(PATH="/opt/homebrew/opt/rustup/bin:/opt/homebrew/bin:/usr/bin:/bin",
             PYTHONOPTIMIZE="0", PYTHONDONTWRITEBYTECODE="1",
             CARGO_TARGET_DIR=str(args.out/"target"), CARGO_NET_OFFLINE="true",
             CARGO_INCREMENTAL="0", CARGO_BUILD_JOBS="2", RUSTFLAGS="",
             CARGO_ENCODED_RUSTFLAGS="", RUSTC_WRAPPER="", RUSTC_WORKSPACE_WRAPPER="",
-            RUSTUP_TOOLCHAIN=toolchain["toolchain"]["channel"])
+            RUSTUP_TOOLCHAIN=toolchain["toolchain"]["channel"],
+            RUSTUP_HOME="/Users/qianqi/.rustup", RUSTC=RUSTC)
         cargo_requested = True
         command = helper.run_owned(argv, leaf, environment, args.out/"cargo", 600)
         require(command["terminal_confirmed"] and command["terminal_receipt_saved"]
@@ -141,13 +166,22 @@ def main():
         except BaseException as exc:
             after_error = dict(type=type(exc).__name__, message=str(exc),
                               traceback="".join(traceback.format_exception(exc)))
+        try:
+            tools_after = tool_snapshot()
+            helper.write_json_new(args.out/"TOOLS_AFTER.json", tools_after)
+        except BaseException as exc:
+            tool_after_error = dict(type=type(exc).__name__, message=str(exc),
+                                    traceback="".join(traceback.format_exception(exc)))
     unchanged = before is not None and after is not None and before == after and after_error is None
     receipt = dict(schema="hepta.editable-feedback.rust-build.v1",
         api_commit=API_COMMIT, wrapper_commit=WRAPPER_COMMIT,
         source_manifest_path=str(source_path), source_manifest_sha256=sha(raw),
         build=command, binary=binary, source_before=before, source_after=after,
         source_and_locks_unchanged=unchanged, error=error, source_after_error=after_error,
-        status="passed" if error is None and unchanged and binary is not None else "failed",
+        tool_before=tools_before, tool_after=tools_after, tool_after_error=tool_after_error,
+        tool_bytes_unchanged=tools_before is not None and tools_before == tools_after,
+        status="passed" if error is None and unchanged and binary is not None
+            and tools_before is not None and tools_before == tools_after and tool_after_error is None else "failed",
         cargo_command_requests=int(cargo_requested),
         wrapper_work_through_receipt_preparation_wall_ns=time.monotonic_ns()-started,
         wrapper_process_cpu_ns_excluding_children=time.process_time_ns()-cpu,

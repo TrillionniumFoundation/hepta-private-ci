@@ -17,6 +17,7 @@ HELPER_SHA = "ac2b299de802267b02acdeeba4992e8cc764946d9694ec8879b15955956c3512"
 FILES = ("rust_builder/prepare_leaf_v1.py", "rust_builder/compile_leaf_v1.py",
          "run_build_v1.py", "freeze_build_v1.py", "COMPILE_PROTOCOL_V1.md",
          "COMPILE_PROTOCOL_V2.md", "COMPILE_NATURAL_WAIT_AMENDMENT_V1.md",
+         "COMPILE_CARGO_PATH_AMENDMENT_V1.md",
          "natural_compile_execution_v1.py", "host_natural_guard_v1.py")
 
 
@@ -72,7 +73,33 @@ def main():
     spec = importlib.util.spec_from_file_location("editable_prepare_execution", helper_path)
     helper = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(helper)
+    tool_record_path = Path("/Users/qianqi/hepta-f83-continuation-20261227/integration-compile-evidence-v1/TOOLCHAIN.json")
+    tool_record_raw = tool_record_path.read_bytes()
+    require(sha(tool_record_raw) == "5dcb8685f422a07056b7e528d42d0c39e66676cc730dd9a7770cd07e7bf48c8f",
+            "prior_actual_toolchain_original")
+    helper.write_bytes_new(args.out/"PRIOR_ACTUAL_TOOLCHAIN.json", tool_record_raw)
     helper.write_json_new(args.out/"RUNNER_SOURCES.json", sources)
+    previous = Path("/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/editable-native-compile-run-v2")
+    prior_rows = []
+    for relative in ("FINISH.json", "compiled/BUILD.json", "wrapper/command.start.json",
+                     "wrapper/command.finish.json", "wrapper/stdout.log", "wrapper/stderr.log",
+                     "compiled/cargo/command.start.json", "compiled/cargo/command.finish.json",
+                     "compiled/cargo/stdout.log", "compiled/cargo/stderr.log",
+                     "ACTUAL_HOST_RUNNER.py", "ACTUAL_HOST_REQUEST.json", "ACTUAL_HOST_CHILD.json",
+                     "ACTUAL_HOST_TIMEOUT_READBACK.json"):
+        original = previous/relative
+        row = helper.file_record(original)
+        destination = args.out/"previous_failure"/relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        helper.write_bytes_new(destination, helper.checked_file(original, row))
+        prior_rows.append(row)
+    require(json.loads((previous/"FINISH.json").read_bytes())["status"] == "failed",
+            "original_first_attempt_remains_failed")
+    helper.write_json_new(args.out/"PREVIOUS_FAILURE_BINDING.json", dict(
+        original_job="1a2be8a9227-49c7-cfab", original_status="failed", files=prior_rows,
+        original_source_archive=helper.file_record(Path(
+            "/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/editable-native-compile-plan-v2/SOURCES.zip")),
+        source_models_or_tests_replayed=0))
     prepared = args.out/"prepared"
     argv = ["/opt/homebrew/bin/python3", "-B",
         str(args.work/(PREFIX+"rust_builder/prepare_leaf_v1.py")), str(args.work),
@@ -111,7 +138,7 @@ def main():
             "shell_paths_have_no_spaces")
     start = dict(host="mac", cwd=str(args.work), command=command,
         env={"PYTHONOPTIMIZE":"0", "PYTHONDONTWRITEBYTECODE":"1"},
-        idempotency_key="f83-editable-feedback-native-compile-v2")
+        idempotency_key="f83-editable-feedback-native-compile-v3")
     helper.write_json_new(args.out/"START_COMMAND.json", start)
     for row in sources:
         source_path = Path(row["path"])
