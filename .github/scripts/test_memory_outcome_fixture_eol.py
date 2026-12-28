@@ -100,8 +100,19 @@ class MemoryOutcomeFixtureEolTests(unittest.TestCase):
             for line in self.attributes.splitlines(keepends=True)
             if not any(line.startswith(path.encode() + b" ") for path in FIXTURES)
         )
-        _, checked = self.checkout(attributes=attributes)
+        # Broad frozen-oracle rules were added after the original failure. Clear
+        # their inherited values too, so this negative fixture restores Git's
+        # actual Unspecified state for only the two historical input paths.
+        attributes += b"".join(path.encode() + b" !text !eol\n" for path in FIXTURES)
+        root, checked = self.checkout(attributes=attributes)
         for path in FIXTURES:
+            for attribute in ("text", "eol"):
+                self.assertEqual(
+                    self.git(root, "check-attr", attribute, "--", path)
+                    .decode()
+                    .strip(),
+                    f"{path}: {attribute}: unspecified",
+                )
             self.assertEqual(checked[path], self.sources[path].replace(b"\n", b"\r\n"))
         self.assertEqual(
             hashlib.sha256(checked[SOURCE]).hexdigest(),
