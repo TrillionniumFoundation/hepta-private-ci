@@ -105,7 +105,11 @@ pub(super) async fn consume(
         )
     };
     let parent = frozen.request.selected_bundle.digest().unwrap();
-    let estimate = if case == Case::UseParent {
+    let take_parent = selection == parent.as_array();
+    if !matches!(case, Case::Sample(_)) {
+        assert_eq!(take_parent, case == Case::UseParent);
+    }
+    let estimate = if take_parent {
         assert_eq!(selection, parent.as_array());
         assert!(predict(Some(b"unexpected"), training).is_err());
         predict(None, training).unwrap()
@@ -122,12 +126,16 @@ pub(super) async fn consume(
     let prior = retained.prepared.selected_forecast_reference().unwrap().1;
     assert_eq!(estimate.run_id, run);
     assert_eq!(estimate.action_id, id("action.read"));
-    assert_eq!(estimate.retained, case == Case::UseParent);
+    assert_eq!(estimate.retained, take_parent);
     assert_eq!(estimate.bundle.as_array().as_slice(), selection);
     assert!(prior > 0 && prior < 1u64 << 32);
     assert_eq!(
         estimate.prediction_q32,
-        if estimate.retained { prior } else { 1u64 << 32 }
+        if estimate.retained {
+            prior
+        } else {
+            u64::try_from(case.training_value().raw()).unwrap()
+        }
     );
     let mut altered = input();
     altered.predecessor = digest("wrong.predecessor");
@@ -145,6 +153,18 @@ pub(super) async fn consume(
     } else {
         None
     };
+    let label = if let Case::Sample(sample) = case {
+        sample.outcome(
+            "C",
+            run.as_str(),
+            checkpoint_digest,
+            estimate.prediction_q32,
+            prior,
+            take_parent,
+        )
+    } else {
+        FixedQ32::ONE
+    };
     let result = super::observe(
         &fixture.state,
         &sink,
@@ -152,7 +172,7 @@ pub(super) async fn consume(
         status,
         event,
         case,
-        (FixedQ32::ONE, Some(checkpoint_digest)),
+        (label, Some(checkpoint_digest)),
     )
     .await;
     assert_eq!(
@@ -202,7 +222,13 @@ pub(super) async fn consume(
     (answer, chain)
 }
 
-pub(super) fn recover(root: &Path, finished: &Snapshot, keep: bool) {
+pub(super) fn recover(
+    root: &Path,
+    finished: &Snapshot,
+    keep: bool,
+    sample: bool,
+    source: FixedQ32,
+) {
     let state = Coordinator::from_snapshot(finished.clone()).unwrap();
     assert_eq!(state.next_stage(), None);
     let selected = state.next_task_bundle().unwrap().digest().unwrap();
@@ -217,7 +243,14 @@ pub(super) fn recover(root: &Path, finished: &Snapshot, keep: bool) {
     let predicted = u64::from_be_bytes(raw[64..72].try_into().unwrap());
     let reference = u64::from_be_bytes(raw[72..80].try_into().unwrap());
     assert!(reference > 0 && reference < 1u64 << 32);
-    assert_eq!(predicted, if keep { reference } else { 1u64 << 32 });
+    assert_eq!(
+        predicted,
+        if keep {
+            reference
+        } else {
+            u64::try_from(source.raw()).unwrap()
+        }
+    );
     let last = finished.receipts.last().unwrap();
     let (partition, checkpoint, selection, receipt) = match &last.observation {
         Obs::NextUse {
@@ -298,5 +331,17 @@ pub(super) fn recover(root: &Path, finished: &Snapshot, keep: bool) {
     assert_eq!(decision.episode_id, partition.run_id);
     assert_eq!(outcome.episode_id, partition.run_id);
     assert_ne!(partition.run_id, finished.request.source_run_id);
-    assert_eq!(outcome.value, Some(FixedQ32::ONE));
+    if sample {
+        let actual = outcome.value.unwrap();
+        assert!(actual == FixedQ32::ONE || actual == FixedQ32::ZERO);
+        println!(
+            "FROZEN {} {} {} {checkpoint} {predicted} {reference} {} {keep}",
+            finished.request.source_run_id.as_str(),
+            source.raw(),
+            partition.run_id.as_str(),
+            actual.raw()
+        );
+    } else {
+        assert_eq!(outcome.value, Some(FixedQ32::ONE));
+    }
 }

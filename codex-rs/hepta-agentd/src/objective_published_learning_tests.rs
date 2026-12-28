@@ -132,7 +132,7 @@ impl Training {
             assert_eq!(cell.action_id, id("action.read"));
             assert_eq!(cell.sensor_id, self.profile.sensor_id);
             assert_eq!(cell.sample_count, 1);
-            assert_eq!(cell.mean_target, FixedQ32::ONE);
+            assert_eq!(cell.mean_target, self.case.training_value());
             let data = encode_tabular_payload_v1(artifact)?;
             let path = self.storage.join("candidate");
             let mut file = File::create_new(&path)?;
@@ -226,7 +226,7 @@ impl AgentdLearningPortsV1 for Training {
                 .await
             }
 
-            Stage::Proposal if self.case == Case::UseCandidate => {
+            Stage::Proposal if matches!(self.case, Case::UseCandidate | Case::Sample(_)) => {
                 super::consumption::propose(snapshot)
             }
             Stage::Selection if self.case.consume() => {
@@ -502,7 +502,18 @@ pub(super) async fn exercise(
                 Stage::Training,
                 Stage::Evaluation,
             ];
-            if case == Case::UseCandidate {
+            let accepted = matches!(
+                completed.receipts[3].observation,
+                Obs::Evaluation {
+                    disposition:
+                        codex_hepta_learning_artifacts::LearningEvaluationDispositionV1::Qualified,
+                    ..
+                }
+            );
+            if !matches!(case, Case::Sample(_)) {
+                assert_eq!(accepted, case == Case::UseCandidate);
+            }
+            if accepted {
                 expected.push(Stage::Proposal);
             }
             expected.extend([Stage::Selection, Stage::NextUse]);
@@ -550,6 +561,8 @@ pub(super) async fn exercise(
     let evaluation = match case {
         Case::UseCandidate => "used",
         Case::UseParent => "kept",
+        Case::Sample(_) if ports.starts.contains(&Stage::Proposal) => "used",
+        Case::Sample(_) => "kept",
         Case::Improve => "win",
         Case::Retain => "retain",
         _ => "none",
@@ -565,7 +578,14 @@ pub(super) async fn exercise(
     )
 }
 
-pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censored: bool) {
+pub(super) fn recover(
+    storage: &Path,
+    run: StableId,
+    completed: Digest32,
+    censored: bool,
+    source_value: Option<FixedQ32>,
+) {
+    let sample = run.as_str().starts_with("sample.");
     let expected = std::env::var("HEPTA_PUBLISHED_TEST_TRAINING").unwrap();
     let fields = expected.split_ascii_whitespace().collect::<Vec<_>>();
     assert_eq!(fields.len(), 9);
@@ -669,7 +689,7 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
             head.predict(&profile.sensor_id, &id("action.read"))
                 .unwrap()
                 .value,
-            FixedQ32::ONE
+            source_value.unwrap()
         );
         assert!(head.predict(&profile.sensor_id, &id("abstain")).is_err());
         if source.compare {
@@ -706,7 +726,13 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
         Stage::Training
     };
     if consumed {
-        super::consumption::recover(storage, journal, fields[8] == "kept");
+        super::consumption::recover(
+            storage,
+            journal,
+            fields[8] == "kept",
+            sample,
+            source_value.unwrap(),
+        );
         assert_eq!(
             recovered.reserve(now_ms().unwrap() / 1000).unwrap(),
             crate::AgentdLearningActionV1::Complete

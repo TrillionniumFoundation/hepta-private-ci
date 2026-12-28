@@ -143,8 +143,11 @@ async fn compare(
     let trial = AgentdForecastTrialV1::open(frozen, profile, fit, &retained.prepared, &sink)
         .expect("before output");
     let (proposed, parent) = trial.forecasts();
-    assert_eq!(proposed, 1u64 << 32);
-    assert!(parent > 0 && parent < proposed, "confidence {parent}");
+    assert_eq!(
+        proposed,
+        u64::try_from(case.training_value().raw()).unwrap()
+    );
+    assert!(parent > 0 && parent < (1u64 << 32), "confidence {parent}");
     let path = storage.join("before-observation");
     let mut file = std::fs::File::create_new(&path).unwrap();
     std::io::Write::write_all(&mut file, trial.commitment().as_array()).unwrap();
@@ -154,6 +157,22 @@ async fn compare(
     let (label, expected) = match case {
         super::Case::Improve | super::Case::UseCandidate => (FixedQ32::ONE, Disposition::Qualified),
         super::Case::Retain | super::Case::UseParent => (FixedQ32::ZERO, Disposition::NoUpdate),
+        super::Case::Sample(sample) => {
+            let label = sample.outcome(
+                "B",
+                run.as_str(),
+                trial.commitment(),
+                proposed,
+                parent,
+                false,
+            );
+            let result = if label == case.training_value() {
+                Disposition::Qualified
+            } else {
+                Disposition::NoUpdate
+            };
+            (label, result)
+        }
         _ => panic!("unexpected independent trial"),
     };
     let observed = observe(
@@ -513,7 +532,7 @@ pub(super) async fn finish(
         attached,
         event,
         case,
-        (FixedQ32::ONE, None),
+        (case.training_value(), None),
     )
     .await;
     let training = learning::exercise(
@@ -567,7 +586,13 @@ pub(super) fn inspect_child() -> bool {
     };
     assert_eq!(decision.episode_id, id(&expected));
     assert_eq!(decision.episode_id, result.episode_id);
-    assert_eq!(result.value, (!censored).then_some(FixedQ32::ONE));
+    if expected.starts_with("sample.") {
+        assert!(!censored);
+        let a = result.value.unwrap();
+        assert!(a == FixedQ32::ONE || a == FixedQ32::ZERO);
+    } else {
+        assert_eq!(result.value, (!censored).then_some(FixedQ32::ONE));
+    }
     assert_eq!(result.observed_at.is_none(), censored);
     assert_eq!(result.censoring_reason.is_some(), censored);
     learning::recover(
@@ -575,6 +600,7 @@ pub(super) fn inspect_child() -> bool {
         id(&expected),
         records[1].event_digest,
         censored,
+        result.value,
     );
     println!("witnessed terminal read {head}");
     true
@@ -643,5 +669,14 @@ pub(super) fn check_child(
     assert!(
         String::from_utf8_lossy(&child.stdout).contains(&format!("witnessed terminal read {head}"))
     );
+    if run.starts_with("sample.") {
+        let stdout = String::from_utf8(child.stdout).unwrap();
+        let lines = stdout
+            .lines()
+            .filter(|s| s.starts_with("FROZEN "))
+            .collect::<Vec<_>>();
+        assert_eq!(lines.len(), 1);
+        println!("{}", lines[0]);
+    }
     assert_eq!(before(), original);
 }

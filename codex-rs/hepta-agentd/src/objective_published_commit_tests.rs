@@ -6,6 +6,8 @@ use crate::intelligence_run_binding::InvocationSource;
 use codex_hepta_objective::ObjectiveSourceAuthenticationV1;
 use codex_hepta_objective::admit_and_compile_objective_v1;
 
+#[path = "objective_published_sample_tests.rs"]
+mod sample;
 #[path = "objective_published_terminal_tests.rs"]
 mod terminal;
 
@@ -18,6 +20,7 @@ enum Case {
     Retain,
     UseCandidate,
     UseParent,
+    Sample(sample::Sample),
     Censored,
     Substituted,
     Unverified,
@@ -28,7 +31,7 @@ impl Case {
         matches!(self, Self::Improve | Self::Retain) || self.consume()
     }
     fn consume(self) -> bool {
-        matches!(self, Self::UseCandidate | Self::UseParent)
+        matches!(self, Self::UseCandidate | Self::UseParent | Self::Sample(_))
     }
     fn forecast(self) -> bool {
         self == Self::Forecast || self.compare()
@@ -54,6 +57,8 @@ async fn begin(case: Case, assigned: Option<&StableId>) -> Option<Active> {
     submission.body.authority_epoch = 11;
     if let Some(run) = assigned {
         submission.body.run_id = run.to_string();
+    } else if let Case::Sample(sample) = case {
+        submission.body.run_id = format!("sample.{}", sample.ticket);
     }
     let mut source: serde_json::Value =
         serde_json::from_str(&submission.body.source_envelope_json).unwrap();
@@ -198,6 +203,7 @@ async fn begin(case: Case, assigned: Option<&StableId>) -> Option<Active> {
                 | Case::Retain
                 | Case::UseCandidate
                 | Case::UseParent
+                | Case::Sample(_)
         ) {
             let ObjectiveStartOutcome::Admitted { receipt } = result.expect("admission") else {
                 panic!("expected a durable canonical admission");
@@ -256,7 +262,9 @@ async fn exercise(case: Case) {
         drop(client);
         drop(owner);
         drop(fixture.state);
-        let name = if case == Case::Censored {
+        let name = if matches!(case, Case::Sample(_)) {
+            "published_terminal_scored_sample_survives_restart"
+        } else if case == Case::Censored {
             "published_terminal_missing_label_survives_restart"
         } else if case == Case::UseCandidate {
             "published_terminal_uses_selected_forecast_after_selection"
@@ -280,6 +288,18 @@ async fn exercise(case: Case) {
             case == Case::Censored,
             &format!("{path}::{name}"),
         );
+        if let Case::Sample(data) = case {
+            println!(
+                "RECOVERED {} {head} {}",
+                data.ticket,
+                training.split_ascii_whitespace().last().unwrap()
+            );
+        }
+    } else {
+        assert!(matches!(
+            case,
+            Case::Good | Case::Substituted | Case::Unverified
+        ));
     }
 }
 
@@ -344,5 +364,14 @@ async fn published_terminal_uses_selected_forecast_after_selection() {
 async fn published_terminal_uses_original_confidence_after_no_update() {
     if !terminal::inspect_child() {
         exercise(Case::UseParent).await;
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn published_terminal_scored_sample_survives_restart() {
+    if !terminal::inspect_child() {
+        for data in sample::Sample::inputs() {
+            exercise(Case::Sample(data)).await;
+        }
     }
 }
