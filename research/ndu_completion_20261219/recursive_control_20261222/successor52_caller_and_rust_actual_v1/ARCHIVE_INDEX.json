@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.ndu.successor52.caller-rust-archive.v1",
+  "client_date": "2026-12-22 America/New_York",
+  "reconstruction": "Concatenate each asset's parts in listed order without adding separators; verify exact whole bytes and SHA256. Split members are byte chunks, not individual JSON documents.",
+  "assets": [
+    {
+      "role": "caller_source",
+      "original_blob": "15b1f651c176aaae4da6250fc742ee91a2ca953c",
+      "bytes": 1073620,
+      "sha256": "b714a86433a8f852a98776c71307293f15a503e0d47baec3d1bb6cd8a967571d",
+      "parts": [
+        {
+          "file": "CALLER_SOURCE.json.part00",
+          "offset": 0,
+          "bytes": 480000,
+          "sha256": "339ff2229c3b4117cc70787058f3ae881879dcf24d490995211f4b3feec23ce6"
+        },
+        {
+          "file": "CALLER_SOURCE.json.part01",
+          "offset": 480000,
+          "bytes": 480000,
+          "sha256": "c86b228ce0775304b8da512234f43b8e46eebfdd1069a0e2d388c1303ecf04ef"
+        },
+        {
+          "file": "CALLER_SOURCE.json.part02",
+          "offset": 960000,
+          "bytes": 113620,
+          "sha256": "f86e89ded3c17000147653861116f4abff05373301c330768a2c3bdccd0d6ab6"
+        }
+      ]
+    },
+    {
+      "role": "caller_actual",
+      "original_blob": "25b0f4084e213b685645db39465ab6f44964ffcb",
+      "bytes": 557326,
+      "sha256": "6aa73175c9d871eb5376c02d49d1255d058c2b1d25204404b98b7e4b6a8052a3",
+      "parts": [
+        {
+          "file": "CALLER_ACTUAL.json.part00",
+          "offset": 0,
+          "bytes": 480000,
+          "sha256": "36b8130f87ddd430dc356a471f49c6cab89a52080b96ad266f1e2ac325ab5e5a"
+        },
+        {
+          "file": "CALLER_ACTUAL.json.part01",
+          "offset": 480000,
+          "bytes": 77326,
+          "sha256": "4e82bea7203fa9fbd2a262943a8886213e79053828c62e4e67c3f027bbfd2790"
+        }
+      ]
+    },
+    {
+      "role": "test_actual",
+      "original_blob": "70977860e6936d5f607e977d6dbe6c08de073b7e",
+      "bytes": 1193237,
+      "sha256": "f850731dd27e938500139bc67b5987087ae2460fae81542f3685f2bb25c3471a",
+      "parts": [
+        {
+          "file": "RUST_TEST_ACTUAL.json.part00",
+          "offset": 0,
+          "bytes": 480000,
+          "sha256": "4a4a7f8a99c4caec78f1ee137185533a0568aab0857e4b69fe416c27eee13e79"
+        },
+        {
+          "file": "RUST_TEST_ACTUAL.json.part01",
+          "offset": 480000,
+          "bytes": 480000,
+          "sha256": "8ea1a2579aef0160a450cb24342ca2c3027fcc33a5ed40a67ac46fbceb2893f4"
+        },
+        {
+          "file": "RUST_TEST_ACTUAL.json.part02",
+          "offset": 960000,
+          "bytes": 233237,
+          "sha256": "de8044f1900b71c79453f3d8028da3c899d1158241b373220db3164a209a798d"
+        }
+      ]
+    },
+    {
+      "role": "fix_fmt_actual",
+      "original_blob": "7ad96a79c13d60f6fa157ec3209a63e3d69adf26",
+      "bytes": 64307,
+      "sha256": "b933899c50b5447c8dbb796b43fbf78bcbc087dc0c21c675fe2562a4029159b2",
+      "parts": [
+        {
+          "file": "FIX_FMT_ACTUAL.json",
+          "offset": 0,
+          "bytes": 64307,
+          "sha256": "b933899c50b5447c8dbb796b43fbf78bcbc087dc0c21c675fe2562a4029159b2"
+        }
+      ]
+    }
+  ]
+}
