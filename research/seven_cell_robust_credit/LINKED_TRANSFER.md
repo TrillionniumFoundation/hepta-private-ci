@@ -54,3 +54,20 @@ CPU 实现用矩阵乘法还原各中心的三种差值和三批损失，按六�
 set -eo pipefail
 python3 -B chain_certificate.py lineage_access.json | cmp - chain_certificate.json
 ~~~
+
+## 设备交叉验证
+
+[HeptaRuntime 回执摘录](chain_receipt.json) · [Colab 完整计算结果](chain_device.json) · [CUDA 程序](chain_sweep.py) · [保护所有旧预测的更严格上界](IDENTITY_RETENTION.md)
+
+初次计划因账号已被占用而未派发。沿同一请求核对后再次计划，实际只提交一次。获得 Tesla T4，计算能力 7.5，PyTorch 2.14.1+cu130，CUDA 13.0。程序枚举 3×462³ = 295833384 个三站组合。上界用三种两站和的最小值直接计算，与 CPU 的分组及减最大值算法不同。包含同步的计算区间为 1.258139108 秒，PyTorch 峰值已分配显存 213505536 字节。这个区间不含设备分配。汇总文件为 504 字节，核对了源码、实际执行摘要、产物名、长度、内容、计算结束和资源释放，未缺件。Kaggle 的三项设备评估返回 HTTP_ERROR，没有计入计算。
+
+将 GPU 结果加入输入后，两台 CPU 各再次复算，所得证书与此前完全一致。下列第一行将统计量拼入源程序供独立 T4 环境使用，第二行只读已有文件，不请求设备。回执为隐去账号和工作路径的核对记录，仓库文件能离线复核数学与内容一致性，平台身份需另凭原始服务账本核实。
+
+~~~bash
+set -eo pipefail
+python3 -B lineage_bind.py chain_sweep.py lineage_access.json > "$NEW_SOURCE"
+python3 -B chain_certificate.py lineage_access.json chain_device.json | cmp - chain_certificate.json
+sha256sum "$NEW_SOURCE" chain_device.json
+~~~
+
+两项预期值依次为 `4694560d8ffdc69b90491af886d467b421f1f273dafb8c018a268a97f69aee9c`、`217693d183c44929c4c08fb86cba6ea3f92962f698fa128508226051eaa5d9cd`。
