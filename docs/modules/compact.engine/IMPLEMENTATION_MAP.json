@@ -86,6 +86,37 @@
         "hia/tests/fixtures/compact_capacity/manifest.json"
       ],
       "sourceSemantics": "The hia-native CompactionCapacityUsageV2::validate path delegates the six ordered capacity decisions to HIA. Semantic payload, source metadata, receipts/proof, archive, durable transaction and transient memory retain their independent 64/128/128/64/320/448 MiB limits, equality acceptance, complete usize domain and original first-error order and text. The default Rust implementation remains the reference, with frozen original authority at 4d3be07f7b4241dbcc3347780c021406c9c520c5. Typed Rust admits exact reply framing and source echo without semantic fallback. Reservation, memory, SQLite transactions, archive/publication and all mutations remain with their existing Rust owners. This capacity slice does not establish whole compact-engine ownership, product execution, independent acceptance, activation or release."
+    },
+    {
+      "operation": "allocate_durable_compaction_retention_v2",
+      "designOperation": "build_qualified_candidate",
+      "nativeSymbol": "pub(super) fn select",
+      "sourcePath": "codex-rs/hepta-compact-engine/src/durable_v2/retention.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "symbol": "select",
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/retention_native.rs"
+        },
+        {
+          "symbol": "compact_retention",
+          "path": "codex-rs/utils/hia-native/src/compact_retention.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/compact_retention.hepta"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-compact-engine/src/durable_v2/retention_tests.rs",
+        "codex-rs/hepta-compact-engine/src/durable_v2/product_e2e_tests.rs",
+        "hia/tests/test_compact_retention_abi.py",
+        "hia/tests/fixtures/compact_retention/manifest.json"
+      ],
+      "sourceSemantics": "The existing source call chain publication.rs::verify -> trust.rs::build_qualified_candidate -> durable_v2/qualified.rs::build_qualified_candidate reaches retention.rs::select after the original validation and canonical sorting. With hia-native, HIA owns the complete ordered record/byte/token retention loop: checked source totals precede fit decisions, a non-fitting protected record fails immediately, and an omitted ordinary record does not prevent later fitting records from being retained. The full original 65,536-input and u64-cost/u64-budget domains are preserved without increasing the original 1 MiB per-buffer ABI cap: source holds bytes/protected rows, read-only workspace holds the policy header and token costs, and output holds counters and ordered dispositions. Typed Rust admits exact framing/header echo, canonical status and disposition values, unchanged workspace, disposition counts, and the echoed policy's three budget bounds, then moves the original complete input objects; it has no allocation-algorithm fallback. The original default Rust loop remains, and the exact loop plus checked_add helper are frozen from revision 47663e70cf1763a0d4e6d70abdaf4b3bbcac2637, Git blob 9b316ad9e10807819544411a41ae54f67d9fc0ac. Trust, input validation, canonical sorting, digests, resource ownership, storage and publication remain with the existing Rust owners. This production source wiring and locally exercised consumer slice do not establish whole compact-engine ownership, target deployment, independent product acceptance, activation or release."
     }
   ],
   "repositoryControlledGaps": [
