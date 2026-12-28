@@ -1,5 +1,9 @@
 use sqlx::Row;
 
+#[path = "durable_authorized_commit.rs"]
+mod authorized_commit;
+pub(crate) use authorized_commit::PreparedFleetCommit;
+
 use crate::AllocationGrant;
 use crate::DurableFleetAuthorityPortV2 as FleetAuthorityPort;
 use crate::DurableFleetError;
@@ -76,11 +80,6 @@ impl DurableFleetStore {
         if retired {
             return Err(DurableFleetError::Conflict(grant.allocation_id));
         }
-        let witness = authority.verify_issue_witness(
-            authority_lease_id,
-            expected_authority_revision,
-            &grant,
-        )?;
         let host = select_host_tx(&mut tx, &grant.host_id)
             .await?
             .ok_or_else(|| DurableFleetError::Missing(grant.host_id.clone()))?;
@@ -111,26 +110,54 @@ impl DurableFleetStore {
         if !next.fits(host.capacity) {
             return Err(DurableFleetError::Capacity);
         }
-        insert_grant_tx(&mut tx, &grant, &encode_json(&witness)?, now_ms).await?;
-        write_total_tx(&mut tx, &grant.host_id, next, now_ms).await?;
-        let receipt = FleetOperationReceiptV1 {
-            operation_id,
-            kind: FleetMutationKindV1::Issue,
+        let prepared = PreparedFleetCommit {
+            transaction: tx,
+            binding: FleetAuthorityPort::binding_for_issue(&grant)?,
+            operation_id: operation_id.clone(),
             subject_id: grant.allocation_id.clone(),
-            outcome: FleetMutationOutcomeV1::Inserted,
-            semantic_digest: grant.semantic_digest.clone(),
-            authority_witness: Some(witness),
-            committed_at_ms: now_ms,
         };
-        insert_receipt_tx(&mut tx, &receipt).await?;
-        increment_counter_tx(&mut tx, "issue", "success").await?;
-        match tx.commit().await {
-            Ok(()) => Ok(DurableGrantReceiptV1 {
-                grant,
-                operation: receipt,
-            }),
-            Err(_) => Err(self.indeterminate(receipt.operation_id, receipt.subject_id)),
-        }
+        self.commit_authorized(
+            authority,
+            authority_lease_id,
+            expected_authority_revision,
+            prepared,
+            move |owner, mut tx, witness| async move {
+                // Authority admission can wait after SQLite preparation. Sample
+                // the owner clock again inside the actual dispatch callback.
+                let now_ms = owner.owner_now_ms()?;
+                Self::advance_clock_tx(&mut tx, now_ms).await?;
+                if now_ms < host.observed_at_ms
+                    || now_ms >= host.valid_until_ms
+                    || host.generation != grant.host_generation
+                    || host.failure_domain_id != grant.failure_domain_id
+                    || grant.expires_at_ms <= now_ms
+                    || grant.expires_at_ms > host.valid_until_ms
+                {
+                    return Err(DurableFleetError::Stale);
+                }
+                insert_grant_tx(&mut tx, &grant, &encode_json(&witness)?, now_ms).await?;
+                write_total_tx(&mut tx, &grant.host_id, next, now_ms).await?;
+                let receipt = FleetOperationReceiptV1 {
+                    operation_id,
+                    kind: FleetMutationKindV1::Issue,
+                    subject_id: grant.allocation_id.clone(),
+                    outcome: FleetMutationOutcomeV1::Inserted,
+                    semantic_digest: grant.semantic_digest.clone(),
+                    authority_witness: Some(witness),
+                    committed_at_ms: now_ms,
+                };
+                insert_receipt_tx(&mut tx, &receipt).await?;
+                increment_counter_tx(&mut tx, "issue", "success").await?;
+                match tx.commit().await {
+                    Ok(()) => Ok(DurableGrantReceiptV1 {
+                        grant,
+                        operation: receipt,
+                    }),
+                    Err(_) => Err(owner.indeterminate(receipt.operation_id, receipt.subject_id)),
+                }
+            },
+        )
+        .await
     }
 
     /// Mutate the allocation identified by the observed grant, comparing its
@@ -146,7 +173,6 @@ impl DurableFleetStore {
     ) -> Result<FleetOperationReceiptV1, DurableFleetError> {
         let allocation_id = expected_grant.allocation_id.as_str();
         let expected_lease_generation = expected_grant.lease_generation;
-        let authority_epoch = expected_grant.authority_epoch;
         let semantic_digest = expected_grant.semantic_digest.as_str();
         validate_identity(allocation_id, "allocation")?;
         validate_digest(semantic_digest)?;
@@ -173,62 +199,63 @@ impl DurableFleetStore {
         let current = select_grant_tx(&mut tx, allocation_id)
             .await?
             .ok_or(DurableFleetError::Stale)?;
-        if current.lease_generation != expected_lease_generation
-            || current.authority_epoch != authority_epoch
-            || current.semantic_digest != semantic_digest
-        {
+        if current != *expected_grant {
             return Err(DurableFleetError::Stale);
         }
-        let (kind, outcome, witness) = match disposition {
+        let binding = match &disposition {
             DurableLeaseDispositionV1::Renew { expires_at_ms } => {
-                let witness = renew_grant_tx(
-                    &mut tx,
-                    authority,
-                    authority_lease_id,
-                    expected_authority_revision,
-                    &current,
-                    expires_at_ms,
-                    now_ms,
-                )
-                .await?;
-                (
-                    FleetMutationKindV1::Renew,
-                    FleetMutationOutcomeV1::Updated,
-                    witness,
-                )
+                FleetAuthorityPort::binding_for_renew(&current, *expires_at_ms)?
             }
-            DurableLeaseDispositionV1::Revoke => {
-                let witness = authority.verify_revoke_witness(
-                    authority_lease_id,
-                    expected_authority_revision,
-                    &current,
-                )?;
-                let mut terminal = current.clone();
-                terminal.lease_generation = next_generation;
-                terminal.revoked = true;
-                retire_grant_tx(&mut tx, &terminal, "revoked", now_ms).await?;
-                (
-                    FleetMutationKindV1::Revoke,
-                    FleetMutationOutcomeV1::Revoked,
-                    witness,
-                )
-            }
+            DurableLeaseDispositionV1::Revoke => FleetAuthorityPort::binding_for_revoke(&current)?,
         };
-        let receipt = FleetOperationReceiptV1 {
-            operation_id,
-            kind,
+        let prepared = PreparedFleetCommit {
+            transaction: tx,
+            binding,
+            operation_id: operation_id.clone(),
             subject_id: allocation_id.to_string(),
-            outcome,
-            semantic_digest: semantic_digest.to_string(),
-            authority_witness: Some(witness),
-            committed_at_ms: now_ms,
         };
-        insert_receipt_tx(&mut tx, &receipt).await?;
-        increment_counter_tx(&mut tx, operation, "success").await?;
-        match tx.commit().await {
-            Ok(()) => Ok(receipt),
-            Err(_) => Err(self.indeterminate(receipt.operation_id, receipt.subject_id)),
-        }
+        self.commit_authorized(
+            authority,
+            authority_lease_id,
+            expected_authority_revision,
+            prepared,
+            move |owner, mut tx, witness| async move {
+                let now_ms = owner.owner_now_ms()?;
+                Self::advance_clock_tx(&mut tx, now_ms).await?;
+                if current.expires_at_ms <= now_ms {
+                    return Err(DurableFleetError::Stale);
+                }
+                let (kind, outcome) = match disposition {
+                    DurableLeaseDispositionV1::Renew { expires_at_ms } => {
+                        renew_grant_tx(&mut tx, &current, expires_at_ms, now_ms, &witness).await?;
+                        (FleetMutationKindV1::Renew, FleetMutationOutcomeV1::Updated)
+                    }
+                    DurableLeaseDispositionV1::Revoke => {
+                        let mut terminal = current.clone();
+                        terminal.lease_generation = next_generation;
+                        terminal.revoked = true;
+                        retire_grant_tx(&mut tx, &terminal, "revoked", now_ms).await?;
+                        (FleetMutationKindV1::Revoke, FleetMutationOutcomeV1::Revoked)
+                    }
+                };
+                let receipt = FleetOperationReceiptV1 {
+                    operation_id,
+                    kind,
+                    subject_id: current.allocation_id,
+                    outcome,
+                    semantic_digest: current.semantic_digest,
+                    authority_witness: Some(witness),
+                    committed_at_ms: now_ms,
+                };
+                insert_receipt_tx(&mut tx, &receipt).await?;
+                increment_counter_tx(&mut tx, operation, "success").await?;
+                match tx.commit().await {
+                    Ok(()) => Ok(receipt),
+                    Err(_) => Err(owner.indeterminate(receipt.operation_id, receipt.subject_id)),
+                }
+            },
+        )
+        .await
     }
 
     pub async fn collect_expired(&self) -> Result<usize, DurableFleetError> {
@@ -433,13 +460,11 @@ pub(crate) fn same_grant(left: &AllocationGrant, right: &AllocationGrant) -> boo
 
 pub(crate) async fn renew_grant_tx(
     tx: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
-    authority: &FleetAuthorityPort,
-    authority_lease_id: &str,
-    expected_authority_revision: u64,
     current: &AllocationGrant,
     expires_at_ms: u64,
     now_ms: u64,
-) -> Result<codex_hepta_contracts::VerifiedUseTokenWitnessV1, DurableFleetError> {
+    witness: &codex_hepta_contracts::VerifiedUseTokenWitnessV1,
+) -> Result<(), DurableFleetError> {
     let next_generation = current
         .lease_generation
         .checked_add(1)
@@ -447,32 +472,31 @@ pub(crate) async fn renew_grant_tx(
     let host = select_host_tx(tx, &current.host_id)
         .await?
         .ok_or_else(|| DurableFleetError::Missing(current.host_id.clone()))?;
-    if now_ms >= host.valid_until_ms
+    if now_ms < host.observed_at_ms
+        || now_ms >= host.valid_until_ms
         || host.generation != current.host_generation
+        || current.expires_at_ms <= now_ms
         || expires_at_ms <= now_ms
         || expires_at_ms > host.valid_until_ms
     {
         return Err(DurableFleetError::Stale);
     }
-    let witness = authority.verify_renew_witness(
-        authority_lease_id,
-        expected_authority_revision,
-        current,
-        expires_at_ms,
-    )?;
-    sqlx::query(
+    let updated = sqlx::query(
         "UPDATE fleet_grants SET lease_generation = ?, expires_at_ms = ?,
          authority_witness_json = ?, updated_at_ms = ?
          WHERE allocation_id = ? AND lease_generation = ?",
     )
     .bind(to_i64(next_generation)?)
     .bind(to_i64(expires_at_ms)?)
-    .bind(encode_json(&witness)?)
+    .bind(encode_json(witness)?)
     .bind(to_i64(now_ms)?)
     .bind(&current.allocation_id)
     .bind(to_i64(current.lease_generation)?)
     .execute(&mut **tx)
     .await
     .map_err(sqlx_error)?;
-    Ok(witness)
+    if updated.rows_affected() != 1 {
+        return Err(DurableFleetError::Stale);
+    }
+    Ok(())
 }
