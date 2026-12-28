@@ -122,6 +122,7 @@ impl LearningArtifactReadViewV1 {
         if !recovery_view::recovery_required_operations(&self.root, MAX_HEAD_RECORDS)?.is_empty() {
             return Err(ArtifactOwnerHostError::Indeterminate);
         }
+        dataset_revocation_records::require_settled(&self.root)?;
         let (registry, before) = view.current_registry_view(now)?;
         let after = view
             .discover_current_head(now)?
@@ -133,6 +134,7 @@ impl LearningArtifactReadViewV1 {
             return Err(ArtifactOwnerHostError::Indeterminate);
         }
         self.require_directories()?;
+        dataset_revocation_records::require_settled(&self.root)?;
         state.floor = after.signed;
         state.observed_at = now;
         state.fenced = false;

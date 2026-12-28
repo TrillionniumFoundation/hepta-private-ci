@@ -151,7 +151,7 @@ fn decode_compacted_prefix(
         return Err(RunStartStoreError::Corrupt);
     }
     let mut reader = SummaryReader(payload);
-    if reader.bytes(8)? != COMPACTED_MAGIC {
+    if reader.bytes(/*count*/ 8)? != COMPACTED_MAGIC {
         return Err(RunStartStoreError::Corrupt);
     }
     if reader.digest()? != binding {

@@ -69,6 +69,7 @@ use operator_action_sample::NativeActionMemoryIngressV1;
 use operator_action_sample::NativeCalibratedDatasetV1;
 use operator_action_sample::OperatorResult;
 use operator_action_sample::OperatorSampleUseV1;
+use operator_action_sample::PreparedCalibratedTaskInputV1;
 use operator_action_sample::PreparedCalibratedTaskV1;
 use operator_memory_training::OperatorLearningTargetV1;
 use operator_memory_training::OperatorTrainingAttemptV1;
@@ -159,15 +160,16 @@ async fn native_operator_private_pairs_enter_real_memory_and_model_consumers_the
         )?;
         let (parent, binding, plan) = fixture::parent()?;
         let make_task = |index, utility, usage| {
-            PreparedCalibratedTaskV1::new(
-                &config,
-                &fixture::request(index, utility)?,
-                fixture::profile_spec()?,
-                fixture::options()?,
-                fixture::INSTRUCTION.into(),
-                fixture::SCORE_SEMANTICS,
+            PreparedCalibratedTaskV1::new(PreparedCalibratedTaskInputV1 {
+                config: &config,
+                request: &fixture::request(index, utility)?,
+                profile_spec: fixture::profile_spec()?,
+                ordered_candidates: fixture::options()?,
+                instruction: fixture::INSTRUCTION.into(),
+                score_semantics: fixture::SCORE_SEMANTICS,
                 usage,
-            )
+                operator_context: "",
+            })
         };
         let training = make_task(
             /*index*/ 0,

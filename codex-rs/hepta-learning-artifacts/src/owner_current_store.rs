@@ -41,7 +41,15 @@ impl CurrentArtifactStoreV1<'_> {
                 None => matched = Some(registry_receipt),
             }
         }
-        matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)
+        dataset_revocation_records::merge_receipts(
+            matched,
+            dataset_revocation_records::registry_receipt(
+                self.root,
+                current.signed.witness.head_digest,
+                Some(current),
+            )?,
+        )?
+        .ok_or(ArtifactOwnerHostError::CheckpointMissing)
     }
 
     pub(super) fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {

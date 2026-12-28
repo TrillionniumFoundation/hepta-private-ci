@@ -104,7 +104,13 @@ impl Fixture {
                 .await?;
             connections.push(connection);
         }
-        drop(connections);
+        // PoolConnection::drop schedules its return on the current runtime.
+        // Finish every return before this fixture can enter a synchronous
+        // consumer that blocks that runtime while a separate thread acquires.
+        for mut connection in connections {
+            connection.return_to_pool().await;
+        }
+        assert_eq!(store.pool.num_idle(), 5);
         Ok(store)
     }
 }

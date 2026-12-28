@@ -16,6 +16,7 @@ use serde::Serialize;
 
 use super::operator_action_sample::OperatorResult;
 use super::operator_action_sample::OperatorSampleUseV1;
+use super::operator_action_sample::PreparedCalibratedTaskInputV1;
 use super::operator_action_sample::PreparedCalibratedTaskV1;
 use super::operator_action_sample::operator_score_semantics_digest_v1;
 
@@ -179,16 +180,16 @@ impl OperatorConfigV1 {
                 OperatorSplitV1::Retention => (OperatorSampleUseV1::Retention, 1),
             };
             splits[slot] += 1;
-            let prepared = PreparedCalibratedTaskV1::new_with_operator_context(
-                native,
-                &request,
-                profile.clone(),
-                self.options()?,
-                self.instruction.clone(),
-                &self.score_semantics,
+            let prepared = PreparedCalibratedTaskV1::new(PreparedCalibratedTaskInputV1 {
+                config: native,
+                request: &request,
+                profile_spec: profile.clone(),
+                ordered_candidates: self.options()?,
+                instruction: self.instruction.clone(),
+                score_semantics: &self.score_semantics,
                 usage,
-                &task.task_context,
-            )?;
+                operator_context: &task.task_context,
+            })?;
             if !inputs.insert(prepared.input_digest()) {
                 return Err("duplicate frozen Q24 input before teacher dispatch".into());
             }

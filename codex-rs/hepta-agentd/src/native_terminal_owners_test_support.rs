@@ -205,6 +205,14 @@ pub(crate) fn learning_with_witness_file(
 }
 
 pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
+    let config = new_artifact_config(path, now)?;
+    Ok(LearningArtifactOwnerService::open(config)?)
+}
+
+pub(crate) fn new_artifact_config(
+    path: &Path,
+    now: u64,
+) -> TestResult<LearningArtifactOwnerServiceConfigV1> {
     std::fs::create_dir(path)?;
     let key = SigningKey::from_bytes(&[9; 32]);
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(DatasetWithdrawalScopeV1 {
@@ -245,17 +253,15 @@ pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifa
         signature: [0; 64],
     };
     writer_lease.signature = key.sign(&writer_lease.signing_bytes()).to_bytes();
-    Ok(LearningArtifactOwnerService::open(
-        LearningArtifactOwnerServiceConfigV1 {
-            root: path.to_path_buf(),
-            trust,
-            writer_lease,
-            required_current_head: None,
-            withdrawal_registry: withdrawals,
-            storage_binding: digest("native-artifact-binding"),
-            now,
-        },
-    )?)
+    Ok(LearningArtifactOwnerServiceConfigV1 {
+        root: path.to_path_buf(),
+        trust,
+        writer_lease,
+        required_current_head: None,
+        withdrawal_registry: withdrawals,
+        storage_binding: digest("native-artifact-binding"),
+        now,
+    })
 }
 
 pub(crate) fn decision(name: &str) -> TestResult<ProductionDecisionV2> {

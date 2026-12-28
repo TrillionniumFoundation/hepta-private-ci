@@ -130,8 +130,8 @@ fn durable_drain_survives_restart_and_remains_idempotent() {
 #[test]
 fn every_truncated_drain_record_rejects_startup() {
     let directory = artifact_test_dir();
-    let mut service =
-        LearningArtifactOwnerService::open(configuration(&directory)).fixture("open service");
+    let config = configuration(&directory);
+    let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("open service");
     service.begin_drain_durable().fixture("durable stop");
     drop(service);
     let path = directory.path().join("writer/DRAIN.v1");
@@ -139,16 +139,15 @@ fn every_truncated_drain_record_rejects_startup() {
     for end in 0..bytes.len() {
         fs::write(&path, &bytes[..end]).fixture("truncate stop");
         assert!(
-            LearningArtifactOwnerService::open(configuration(&directory)).is_err(),
+            LearningArtifactOwnerService::open(config.clone()).is_err(),
             "truncation at {end} reopened admission"
         );
     }
     fs::write(&path, &bytes).fixture("restore exact test fixture");
-    let mut foreign = configuration(&directory);
+    let mut foreign = config.clone();
     foreign.storage_binding = digest("another binding");
     assert!(LearningArtifactOwnerService::open(foreign).is_err());
-    let service = LearningArtifactOwnerService::open(configuration(&directory))
-        .fixture("reopen canonical stop");
+    let service = LearningArtifactOwnerService::open(config).fixture("reopen canonical stop");
     assert!(service.is_drained());
 }
 

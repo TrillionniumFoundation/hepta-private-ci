@@ -346,11 +346,17 @@ async fn run_command(
         .stdin
         .take()
         .ok_or_else(|| internal_error("failed to open fs sandbox helper stdin".to_string()))?;
-    stdin.write_all(&request_json).await.map_err(io_error)?;
-    stdin.shutdown().await.map_err(io_error)?;
+    let write_result = async {
+        stdin.write_all(&request_json).await?;
+        stdin.shutdown().await
+    }
+    .await;
     drop(stdin);
 
+    // A sandbox wrapper can refuse the request before reading stdin. Preserve
+    // its exit status and stderr instead of replacing them with a broken pipe.
     let output = wait_for_helper_output(child).await?;
+    write_result.map_err(io_error)?;
     let response: FsHelperResponse = serde_json::from_slice(&output.stdout).map_err(json_error)?;
     match response {
         FsHelperResponse::Ok(payload) => Ok(payload),
@@ -812,3 +818,7 @@ mod tests {
         }
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "fs_sandbox_io_tests.rs"]
+mod io_tests;

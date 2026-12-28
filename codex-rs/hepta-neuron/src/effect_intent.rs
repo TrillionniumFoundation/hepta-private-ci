@@ -325,7 +325,7 @@ impl DurableNeuronEffectIntentV1 {
             return Err(error);
         }
         self.can_prepare(tick_digest)?;
-        self.append(b'P', tick_digest, previous_checkpoint)?;
+        self.append(/*kind*/ b'P', tick_digest, previous_checkpoint)?;
         self.attempted.insert(tick_digest);
         self.pending = Some((tick_digest, previous_checkpoint));
         Ok(())
@@ -353,7 +353,7 @@ impl DurableNeuronEffectIntentV1 {
         }) {
             return Err(NeuronEffectIntentErrorV1::Mismatch);
         }
-        self.append(b'R', tick_digest, committed_checkpoint)?;
+        self.append(/*kind*/ b'R', tick_digest, committed_checkpoint)?;
         self.pending = None;
         Ok(())
     }

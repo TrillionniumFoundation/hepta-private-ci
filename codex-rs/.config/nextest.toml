@@ -11,6 +11,14 @@ retries = 1
 filter = 'package(=codex-hepta-matrix-store) & binary(=durable_core) & test(=ten_thousand_deltas_are_bounded_and_final_is_exact)'
 threads-required = "num-test-threads"
 
+[[profile.default.overrides]]
+# These Windows capacity cases retain full authenticated history validation and
+# real SQLite recovery. Reserve the nextest pool to avoid concurrent test load;
+# keep the original test bodies, default 60-second timeout, and retry policy.
+platform = 'cfg(windows)'
+filter = '(package(=codex-hepta-evidence) & test(=qualification_tests::claim_query_rejects_more_than_512_references)) | (package(=codex-hepta-memory) & test(=logical_turn_registry::capacity_tests::full_registry_refuses_two_row_takeover_but_keeps_physical_terminal_path))'
+threads-required = "num-test-threads"
+
 [profile.default.junit]
 path = "junit.xml"
 

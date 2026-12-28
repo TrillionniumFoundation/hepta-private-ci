@@ -86,6 +86,10 @@ impl LearningArtifactOwnerHost {
     ) -> Result<(ArtifactOwnerPublicationCheckpointV1, ArtifactRegistry), ArtifactOwnerHostError>
     {
         let writer = self.require_current_writer(request.now)?;
+        self.require_no_pending_dataset_revocation()?;
+        if self.dataset_revocation_checkpoint_exists(&request.operation_id)? {
+            return Err(ArtifactOwnerHostError::IdentityConflict);
+        }
         let signed = &request.signed_current_head;
         let prior = self.recover_publication(&request.operation_id)?;
         let mut staged = predecessor.clone();

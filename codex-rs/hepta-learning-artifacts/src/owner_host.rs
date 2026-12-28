@@ -100,6 +100,12 @@ mod artifact_revalidation;
 mod checkpoint_codec;
 #[path = "owner_checkpoint_durability.rs"]
 mod checkpoint_durability;
+#[path = "owner_dataset_revocation_current.rs"]
+mod dataset_revocation_current;
+#[path = "owner_dataset_revocation_host.rs"]
+mod dataset_revocation_host;
+#[path = "owner_dataset_revocation_records.rs"]
+mod dataset_revocation_records;
 #[path = "owner_durability.rs"]
 mod durability;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
@@ -111,6 +117,7 @@ mod owner_observation;
 mod revocation;
 #[path = "owner_revocation_current.rs"]
 mod revocation_current;
+pub use dataset_revocation_records::DatasetRevocationPublicationReceiptV1;
 #[path = "owner_revocation_persistence.rs"]
 mod revocation_persistence;
 use checkpoint_codec::decode_checkpoint;
@@ -592,6 +599,9 @@ impl LearningArtifactOwnerHost {
     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
         self.require_settled_revocations()?;
+        if self.dataset_revocation_checkpoint_exists(&operation_id)? {
+            return Err(ArtifactOwnerHostError::IdentityConflict);
+        }
         if admission.validated_manifest.manifest.producer_id != writer.producer_id
             || admission.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
             || withdrawal_registry.scope_digest()
@@ -1008,6 +1018,14 @@ impl LearningArtifactOwnerHost {
                 None => matched = Some(receipt),
             }
         }
+        let matched = dataset_revocation_records::merge_receipts(
+            matched,
+            dataset_revocation_records::registry_receipt(
+                &self.root,
+                head_digest,
+                /*current*/ None,
+            )?,
+        )?;
         let receipt = matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
         self.read_durable_registry(receipt)
     }
@@ -1030,7 +1048,10 @@ impl LearningArtifactOwnerHost {
         &self,
         now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
-        Ok(self.store_reader().current_registry_view(now)?.0)
+        dataset_revocation_records::require_settled(&self.root)?;
+        let view = self.store_reader().current_registry_view(now)?.0;
+        dataset_revocation_records::require_settled(&self.root)?;
+        Ok(view)
     }
 
     /// Recheck an opaque view's retained authority against this live owner's
@@ -1565,6 +1586,9 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[derive(Debug)]
 pub enum ArtifactOwnerHostError {
     DatasetRevocation(crate::DatasetRevocationError),
+    DatasetRevocationRecoveryRequired(StableId),
+    DatasetRevocationNoticeMismatch,
+    DatasetRevocationNoChange,
     ManifestProvenanceMissing,
     ManifestProvenanceMismatch,
     UnsupportedObservationPlatform,

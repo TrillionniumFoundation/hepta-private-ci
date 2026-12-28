@@ -905,3 +905,7 @@ fn unresolved_feature_intent_preserves_legacy_indeterminate_settlement_on_reopen
     );
     assert_eq!(owned_journal_bytes(&mut reopened), bytes);
 }
+
+#[cfg(test)]
+#[path = "neuron_feature_journal_cursor_tests.rs"]
+mod cursor_tests;

@@ -56,10 +56,11 @@ codex_rust_crate(
     crate_name = "codex_hepta_agentd",
     extra_binaries_non_windows = ["//codex-rs/cli:codex"],
     # The crate macro includes tests/** for all integration targets.
-    integration_compile_data_extra = [
+    integration_compile_data_extra = _HCSN_PEN_FIXTURES + [
         "src/bin/hepta-agentd-browser.rs",
         "src/browser_servo_product_stream.rs",
         "src/browser_servo_product_stream_tests.rs",
+        "src/hcsn_pen_runtime_test_support.rs",
         "src/native_terminal_owners_test_support.rs",
     ],
     integration_test_timeout = "long",

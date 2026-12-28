@@ -896,7 +896,7 @@ impl AgentdState {
                     }
                     let mut runs = self.runs.lock().map_err(poisoned_state)?;
                     let receipt = runs.decide_codex_effect(
-                        now_ms()?, binding, crate::CodexEffectDecision::Entered, None,
+                        now_ms()?, binding, crate::CodexEffectDecision::Entered, /*reason*/ None,
                     ).map_err(run_error)?;
                     if let Some(current) = runs.run(&receipt.binding.run_id) {
                         self.observe_intelligence_receipt(&current);

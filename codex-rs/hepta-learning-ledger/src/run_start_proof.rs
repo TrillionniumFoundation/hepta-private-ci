@@ -56,27 +56,27 @@ impl RunStartAdmissionProofV1 {
 
     #[must_use]
     pub fn source_envelope_digest(&self) -> Digest32 {
-        self.identity(0)
+        self.identity(/*index*/ 0)
     }
 
     #[must_use]
     pub fn profile_digest(&self) -> Digest32 {
-        self.identity(1)
+        self.identity(/*index*/ 1)
     }
 
     #[must_use]
     pub fn authentication_context_digest(&self) -> Digest32 {
-        self.identity(2)
+        self.identity(/*index*/ 2)
     }
 
     #[must_use]
     pub fn compiler_contract_digest(&self) -> Digest32 {
-        self.identity(3)
+        self.identity(/*index*/ 3)
     }
 
     #[must_use]
     pub fn admitted_source_digest(&self) -> Digest32 {
-        self.identity(4)
+        self.identity(/*index*/ 4)
     }
 
     pub(super) fn validate_binding(

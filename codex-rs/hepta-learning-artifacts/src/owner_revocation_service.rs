@@ -75,6 +75,15 @@ impl LearningArtifactOwnerService {
                 blocked.clone(),
             ));
         }
+        // Dataset revocation owns its operation ID through acknowledgement;
+        // neither an ordinary publication nor a scalar Revoke may reuse it.
+        self.host.require_no_pending_dataset_revocation()?;
+        if self
+            .host
+            .dataset_revocation_checkpoint_exists(&request.operation_id)?
+        {
+            return Err(ArtifactOwnerHostError::IdentityConflict.into());
+        }
         self.ensure_observation_guard()?;
         let operation_id = request.operation_id.clone();
         let fenced_retry = self.recovery_required.as_ref() == Some(&operation_id);

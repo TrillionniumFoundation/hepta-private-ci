@@ -90,7 +90,23 @@ impl ArtifactOwnerCurrentReaderV1 {
             .sync_all()
             .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
         }
+        for checkpoint in super::super::dataset_revocation_records::latest(&self.root)? {
+            if checkpoint.phase != super::super::dataset_revocation_records::Phase::Acknowledged {
+                return Err(ArtifactOwnerHostError::CurrentObservationUnsettled);
+            }
+            if store
+                .recover_publication(&checkpoint.request.operation_id)?
+                .is_some()
+            {
+                return Err(ArtifactOwnerHostError::IdentityConflict);
+            }
+            super::super::dataset_revocation_records::reconcile_acknowledged(
+                &self.root,
+                &checkpoint,
+            )?;
+        }
         let result = store.current_registry_view(now)?;
+        super::super::dataset_revocation_records::require_settled(&self.root)?;
         owner_observation::validate_pinned(&self.root, observation_fence)?;
         Ok(result)
     }

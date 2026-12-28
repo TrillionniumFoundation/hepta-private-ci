@@ -172,8 +172,8 @@ where
     let keys: [VerifyingKey; 4] = parsed_keys
         .try_into()
         .map_err(|_| "exactly four pinned owner keys are required".to_string())?;
-    let trust = CellSplitOwnerTrustV1::new(&config.plan, keys.clone())
-        .map_err(|error| error.to_string())?;
+    let trust =
+        CellSplitOwnerTrustV1::new(&config.plan, keys).map_err(|error| error.to_string())?;
     let port = CellSplitUnixEffectPortV1::new(
         config.owner_socket_paths,
         keys,

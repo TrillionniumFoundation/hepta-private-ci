@@ -1,0 +1,226 @@
+{
+  "alpha_per_candidate": "1/80",
+  "automatic_upgrade": false,
+  "book_sha": "75e2bd5122f94c9b83bcb72ae47bcf49c6cfa110a05033e6d5fd0ec7d9721867",
+  "by_candidate": {
+    "23fb11e4faad420e": {
+      "blocked": [],
+      "count_threshold_met": true,
+      "iid_lower_bps": 6940,
+      "late_or_invalid": 0,
+      "mean_net_gain": "20",
+      "min_net_gain": 20,
+      "missing": 0,
+      "nonwins": 0,
+      "null_tail": "1/4096",
+      "pairs": [
+        {
+          "cluster": "4368bf3d3a9abb27",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "410eba1b0d3d5a17",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "17ae551247bae791",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "f812a7f705e05b87",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "da20c3105ab32162",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "d1b2a203466dcf5b",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "5eebfa270582233d",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "acf37f76c51b5f7f",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "406938715850fcc4",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "df4d2c90f2a5d123",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "c6e88e6fc9963228",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "369cb975a152d59c",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        }
+      ],
+      "reason_counts": {},
+      "returned": 12,
+      "screen_pass": true,
+      "timely": 12,
+      "wins": 12
+    },
+    "5ff8d432109d2992": {
+      "blocked": [
+        "sign_test",
+        "incomplete",
+        "cost",
+        "retention"
+      ],
+      "count_threshold_met": false,
+      "iid_lower_bps": 1826,
+      "late_or_invalid": 2,
+      "mean_net_gain": null,
+      "min_net_gain": null,
+      "missing": 1,
+      "nonwins": 6,
+      "null_tail": "1255/2048",
+      "pairs": [
+        {
+          "cluster": "4368bf3d3a9abb27",
+          "net_gain": 20,
+          "reasons": [
+            "retention"
+          ],
+          "win": false
+        },
+        {
+          "cluster": "410eba1b0d3d5a17",
+          "net_gain": 2,
+          "reasons": [
+            "below_or_equal_margin",
+            "cost"
+          ],
+          "win": false
+        },
+        {
+          "cluster": "17ae551247bae791",
+          "net_gain": 5,
+          "reasons": [
+            "below_or_equal_margin"
+          ],
+          "win": false
+        },
+        {
+          "cluster": "f812a7f705e05b87",
+          "net_gain": null,
+          "reasons": [
+            "unacknowledged"
+          ],
+          "win": false
+        },
+        {
+          "cluster": "da20c3105ab32162",
+          "net_gain": null,
+          "reasons": [
+            "late"
+          ],
+          "win": false
+        },
+        {
+          "cluster": "d1b2a203466dcf5b",
+          "net_gain": null,
+          "reasons": [
+            "missing"
+          ],
+          "win": false
+        },
+        {
+          "cluster": "5eebfa270582233d",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "acf37f76c51b5f7f",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "406938715850fcc4",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "df4d2c90f2a5d123",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "c6e88e6fc9963228",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        },
+        {
+          "cluster": "369cb975a152d59c",
+          "net_gain": 20,
+          "reasons": [],
+          "win": true
+        }
+      ],
+      "reason_counts": {
+        "below_or_equal_margin": 2,
+        "cost": 1,
+        "late": 1,
+        "missing": 1,
+        "retention": 1,
+        "unacknowledged": 1
+      },
+      "returned": 11,
+      "screen_pass": false,
+      "timely": 9,
+      "wins": 6
+    }
+  },
+  "candidates": 2,
+  "closed_at": 1030,
+  "clusters": 12,
+  "generation": 1,
+  "observed_cost_by_slot": {
+    "160332a26048de42": 48,
+    "23fb11e4faad420e": 48,
+    "53b5dcb0466b9778": 48,
+    "5ff8d432109d2992": 53,
+    "6ac2e414c5a74c93": 48,
+    "eeb4045916d94e0b": 48
+  },
+  "pin": "d479af6929a8d4f2d6f8ef347c133d1f8890852cca6a7acfd751eb814f714a20",
+  "required_wins": 11
+}

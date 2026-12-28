@@ -196,7 +196,7 @@ impl CellSplitOwnerTrustV1 {
     ) -> Result<Self, CellSplitExecutionErrorV1> {
         plan.validate()?;
         let mut seen = BTreeSet::new();
-        if keys.iter().any(|key| key.is_weak()) {
+        if keys.iter().any(VerifyingKey::is_weak) {
             return Err(CellSplitExecutionErrorV1::Invalid(
                 "effect owner has a weak signing key",
             ));
@@ -576,12 +576,12 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
         let mut cursor = 0;
         let mut pending = false;
         let mut previous_receipt_digest = plan_digest.clone();
-        for index in 0..STEP_COUNT {
+        for (index, frame_snapshot) in frame_snapshots.iter().enumerate() {
             let step = CellSplitExecutionStepV1::at(index)
                 .ok_or(CellSplitExecutionErrorV1::Invalid("step index"))?;
             let intent = make_intent(&plan, &plan_digest, step, &previous_receipt_digest);
             let expected = canonical_json(&intent)?;
-            let (prepared, committed) = frame_snapshots[index].clone();
+            let (prepared, committed) = frame_snapshot.clone();
             match (prepared, committed) {
                 (None, None) => {
                     if has_successor_frame(&root, index + 1)? {

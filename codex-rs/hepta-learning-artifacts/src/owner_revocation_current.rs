@@ -1,15 +1,17 @@
 //! Strict current-authority revocation checks over the existing V2 journal.
-//! These checks do not publish, repair, or introduce a second journal.
+//! The V2 journal retains its format; dataset records are checked separately.
+//! These checks do not publish or repair either record family.
 use super::*;
 
 const MAX_CHECKPOINT_ENTRIES: usize = MAX_HEAD_RECORDS * 5;
 
-struct CurrentRevocationProof {
-    current: VerifiedCurrentArtifactHeadV1,
-    registry: ArtifactRegistry,
-    heads: BTreeMap<Digest32, SignedCurrentArtifactHeadV1>,
-    receipts: BTreeMap<Digest32, (RegistrySnapshotReceipt, StableId)>,
-    chains: BTreeMap<StableId, Vec<ArtifactOwnerPublicationCheckpointV1>>,
+pub(super) struct CurrentRevocationProof {
+    pub(super) current: VerifiedCurrentArtifactHeadV1,
+    pub(super) registry: ArtifactRegistry,
+    pub(super) heads: BTreeMap<Digest32, SignedCurrentArtifactHeadV1>,
+    pub(super) receipts: BTreeMap<Digest32, (RegistrySnapshotReceipt, StableId)>,
+    pub(super) chains: BTreeMap<StableId, Vec<ArtifactOwnerPublicationCheckpointV1>>,
+    pub(super) dataset: Vec<super::dataset_revocation_records::Checkpoint>,
 }
 
 struct DerivedRevocation {
@@ -116,7 +118,7 @@ fn canonical_heads(
     Ok(heads)
 }
 
-fn read_registry(
+pub(super) fn read_registry(
     store: &ArtifactOwnerStoreReader<'_>,
     receipts: &BTreeMap<Digest32, (RegistrySnapshotReceipt, StableId)>,
     head: Digest32,
@@ -130,7 +132,7 @@ fn read_registry(
     )?)
 }
 
-fn exact_requirement(
+pub(super) fn exact_requirement(
     store: &ArtifactOwnerStoreReader<'_>,
     proof: &CurrentRevocationProof,
     signed: &SignedCurrentArtifactHeadV1,
@@ -348,9 +350,10 @@ fn validate_chain(
     Ok(())
 }
 
-fn inspect(
+pub(super) fn inspect(
     store: &ArtifactOwnerStoreReader<'_>,
     request: Option<&crate::LearningArtifactRevokeRequestV1>,
+    dataset_operation: Option<&StableId>,
     now: u64,
 ) -> Result<CurrentRevocationProof, ArtifactOwnerHostError> {
     for directory in ["transactions", "registries", "heads", "witnesses"] {
@@ -369,6 +372,7 @@ fn inspect(
         return Err(ArtifactOwnerHostError::CurrentHeadConflict);
     }
     let chains = checkpoint_chains(store.root)?;
+    let dataset = super::dataset_revocation_records::latest(store.root)?;
     let mut receipts = BTreeMap::new();
     for (operation, chain) in &chains {
         let latest = chain
@@ -400,12 +404,35 @@ fn inspect(
             }
         }
     }
+    for checkpoint in &dataset {
+        let operation = &checkpoint.request.operation_id;
+        if chains.contains_key(operation) {
+            return Err(ArtifactOwnerHostError::IdentityConflict);
+        }
+        if checkpoint.phase != super::dataset_revocation_records::Phase::Acknowledged
+            && dataset_operation != Some(operation)
+        {
+            return Err(ArtifactOwnerHostError::CurrentObservationUnsettled);
+        }
+        if let Some(receipt) = checkpoint.registry_receipt {
+            match receipts.get(&receipt.head_digest) {
+                Some(existing) if existing != &(receipt, operation.clone()) => {
+                    return Err(ArtifactOwnerHostError::IdentityConflict);
+                }
+                Some(_) => {}
+                None => {
+                    receipts.insert(receipt.head_digest, (receipt, operation.clone()));
+                }
+            }
+        }
+    }
     let proof = CurrentRevocationProof {
         current,
         registry,
         heads,
         receipts,
         chains,
+        dataset,
     };
     for chain in proof.chains.values() {
         if chain
@@ -415,6 +442,7 @@ fn inspect(
             validate_chain(store, &proof, chain, request, now)?;
         }
     }
+    super::dataset_revocation_current::validate_coverage(store, &proof, now)?;
     Ok(proof)
 }
 
@@ -431,7 +459,12 @@ impl LearningArtifactOwnerHost {
             maximum_directory_entries: MAX_CHECKPOINT_ENTRIES,
             ..self.store_reader()
         };
-        let proof = inspect(&store, Some(request), request.now)?;
+        let proof = inspect(
+            &store,
+            Some(request),
+            /*dataset_operation*/ None,
+            request.now,
+        )?;
         if request.operation_id != request.change.event_id
             || request.expected_registry_predecessor_head
                 != request.signed_current_head.witness.predecessor_head_digest
@@ -498,7 +531,9 @@ pub(super) fn validate_reader_store(
     store: &ArtifactOwnerStoreReader<'_>,
     now: u64,
 ) -> Result<SignedCurrentArtifactHeadV1, ArtifactOwnerHostError> {
-    let proof = inspect(store, None, now)?;
+    let proof = inspect(
+        store, /*request*/ None, /*dataset_operation*/ None, now,
+    )?;
     // As in the original observed reader, readable ACK bytes are not a
     // substitute for the existing platform-qualified durability barrier.
     for chain in proof.chains.values() {
@@ -515,6 +550,9 @@ pub(super) fn validate_reader_store(
         durability::sync_parent(&path)?;
         verify_owner_file(&file, &path)?;
     }
+    for checkpoint in &proof.dataset {
+        super::dataset_revocation_records::reconcile_acknowledged(store.root, checkpoint)?;
+    }
     Ok(proof.current.signed)
 }
 
@@ -522,6 +560,7 @@ impl LearningArtifactOwnerHost {
     /// Check the same physical V2 journal before an ordinary publication can
     /// stage work or return a terminal receipt. No cache supplies this fence.
     pub(crate) fn require_settled_revocations(&self) -> Result<(), ArtifactOwnerHostError> {
+        self.require_no_pending_dataset_revocation()?;
         for chain in checkpoint_chains(&self.root)?.values() {
             let latest = chain
                 .last()

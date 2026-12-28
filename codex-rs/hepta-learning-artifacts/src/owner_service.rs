@@ -93,6 +93,8 @@ mod provenance_restore;
 mod controls;
 #[path = "owner_service_durable_withdrawals.rs"]
 mod durable_withdrawals;
+#[path = "owner_service_withdrawal_anchor.rs"]
+mod withdrawal_anchor;
 
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
@@ -165,14 +167,15 @@ impl LearningArtifactOwnerService {
     pub fn open(
         config: LearningArtifactOwnerServiceConfigV1,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
-        Self::open_inner(config, /*require_durable_withdrawals*/ false)
+        Self::open_inner(config, withdrawal_anchor::WithdrawalOpenMode::Compatibility)
     }
 
     fn open_inner(
         config: LearningArtifactOwnerServiceConfigV1,
-        require_durable_withdrawals: bool,
+        mode: withdrawal_anchor::WithdrawalOpenMode,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
-        controls::require_platform_durability(require_durable_withdrawals)?;
+        let mode = withdrawal_anchor::resolve_open_mode(&config.root, mode)?;
+        controls::require_platform_durability(mode.requires_floor())?;
         if config.storage_binding.is_zero()
             || config.withdrawal_registry.scope_digest()
                 != Some(config.trust.withdrawal_scope_digest)
@@ -197,25 +200,41 @@ impl LearningArtifactOwnerService {
             )?,
         };
         let observation_guard = host.acquire_current_observation_exclusive()?;
-        // Reestablish readable ACK durability under the original observation
-        // fence before startup exposes this owner to any reader or writer.
-        host.reconcile_readable_acknowledgements()?;
-        let registry = host.recover_current_registry(config.now)?;
-        let recovery = host.recovery_required_operations()?;
-        if recovery.len() > 1 {
-            return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
-        }
-        let recovery_required = recovery
-            .first()
-            .map(|checkpoint| checkpoint.operation_id.clone());
-        let controls = controls::OwnerDurableControls::open(
+        // Recheck after acquiring both original fences. An already enabled
+        // store cannot reopen through a compatibility path to discard its anchor.
+        let mode = withdrawal_anchor::resolve_open_mode(&config.root, mode)?;
+        let anchor = withdrawal_anchor::WithdrawalAnchor::open(
             &host,
             &config.root,
             &trust,
             config.storage_binding,
             &config.withdrawal_registry,
-            require_durable_withdrawals,
+            mode,
         )?;
+        // Reestablish readable ACK durability under the original observation
+        // fence before startup exposes this owner to any reader or writer.
+        host.reconcile_readable_acknowledgements()?;
+        let registry = host.recover_current_registry(config.now)?;
+        let recovery = host.recovery_required_operations()?;
+        let dataset_recovery = host.pending_dataset_revocations()?;
+        if recovery.len().saturating_add(dataset_recovery.len()) > 1 {
+            return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
+        }
+        // Each family retains its real checkpoint representation. Even a shared
+        // operation ID cannot make two unfinished transactions one recovery.
+        let recovery_required = recovery
+            .first()
+            .map(|checkpoint| checkpoint.operation_id.clone())
+            .or_else(|| dataset_recovery.first().cloned());
+        let mut controls = controls::OwnerDurableControls::open(
+            &host,
+            &config.root,
+            &trust,
+            config.storage_binding,
+            &config.withdrawal_registry,
+            mode.requires_floor(),
+        )?;
+        controls.anchor = anchor;
         let draining = controls.initial_draining;
         // The existing independent floor was validated without advancing it.
         // Fence physical readers before any modern floor write; recover a
@@ -232,6 +251,7 @@ impl LearningArtifactOwnerService {
             // frontier required by the modern durable floor.
             return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
         }
+        let keep_observation = recovery_required.is_some() || controls.anchor.is_some();
         let mut service = Self {
             host,
             controls,
@@ -239,7 +259,7 @@ impl LearningArtifactOwnerService {
             withdrawal_registry,
             registry,
             storage_binding: config.storage_binding,
-            observation_guard: recovery_required.as_ref().map(|_| observation_guard),
+            observation_guard: keep_observation.then_some(observation_guard),
             recovery_required,
             trust,
             lease,
@@ -256,6 +276,12 @@ impl LearningArtifactOwnerService {
         // floor before this owner is exposed to any caller.
         service.persist_withdrawal_frontier()?;
         service.persist_original_withdrawal_frontier()?;
+        if let Some(anchor) = &mut service.controls.anchor {
+            anchor.finish(&service.host, &service.withdrawal_registry)?;
+            if service.recovery_required.is_none() {
+                service.observation_guard = None;
+            }
+        }
         Ok(service)
     }
 
@@ -386,6 +412,11 @@ impl LearningArtifactOwnerService {
         }
         self.withdrawal_registry = next;
         self.original_withdrawal_pending = true;
+        if let Some(anchor) = &self.controls.anchor {
+            // Preserve the newer memory frontier and the uncertainty fence on
+            // rejection, but never stage bytes over a damaged committed floor.
+            anchor.validate(&self.host, &self.withdrawal_registry)?;
+        }
         let prepared = self.host.prepare_original_withdrawal_frontier(
             &self.withdrawal_registry,
             self.storage_binding,
@@ -448,6 +479,15 @@ impl LearningArtifactOwnerService {
             return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
                 blocked.clone(),
             ));
+        }
+        // Dataset revocation owns its operation ID through acknowledgement;
+        // neither an ordinary publication nor a scalar Revoke may reuse it.
+        self.host.require_no_pending_dataset_revocation()?;
+        if self
+            .host
+            .dataset_revocation_checkpoint_exists(&request.operation_id)?
+        {
+            return Err(ArtifactOwnerHostError::IdentityConflict.into());
         }
         self.ensure_observation_guard()?;
         let operation_id = request.operation_id.clone();

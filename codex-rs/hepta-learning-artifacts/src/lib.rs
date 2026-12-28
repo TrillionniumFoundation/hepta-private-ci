@@ -123,6 +123,7 @@ mod durable_snapshots;
 mod error;
 mod hcsn_candidate;
 mod hcsn_hybrid;
+mod hcsn_stream;
 #[cfg(test)]
 mod invariant_tests;
 mod iteration;
@@ -248,6 +249,11 @@ pub use hcsn_hybrid::HcsnHybridErrorV2;
 pub use hcsn_hybrid::HcsnHybridEvidenceV2;
 pub use hcsn_hybrid::HcsnHybridValidationV2;
 pub use hcsn_hybrid::validate_hcsn_hybrid_v2;
+pub use hcsn_stream::HcsnStreamCountsV2;
+pub use hcsn_stream::HcsnStreamPinsV2;
+pub use hcsn_stream::HcsnStreamReadbackV2;
+pub use hcsn_stream::verify_hcsn_sequence_v2;
+pub use hcsn_stream::verify_hcsn_stream_v2;
 pub use iteration::IterationCandidateStateV1;
 pub use iteration::IterationCandidateV1;
 pub use iteration::IterationEnvelopeV1;
@@ -316,6 +322,7 @@ pub use owner_host::ArtifactOwnerRecoveryV1;
 pub use owner_host::ArtifactOwnerTrustV1;
 pub use owner_host::ArtifactOwnerVerifierV1;
 pub use owner_host::ArtifactRevocationBindingV2;
+pub use owner_host::DatasetRevocationPublicationReceiptV1;
 pub use owner_host::LearningArtifactOwnerHost;
 #[cfg(target_os = "linux")]
 pub use owner_host::LearningArtifactReadViewV1;

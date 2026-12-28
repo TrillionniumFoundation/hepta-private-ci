@@ -51,7 +51,7 @@ impl CodexEffectFile {
             name: name.to_string(),
             maximum,
         };
-        result.validate(None)?;
+        result.validate(/*expected_bytes*/ None)?;
         Ok(result)
     }
 
@@ -78,7 +78,7 @@ impl CodexEffectFile {
     }
 
     pub(crate) fn reader(&self) -> Result<File, AgentRunError> {
-        self.validate(None)?;
+        self.validate(/*expected_bytes*/ None)?;
         let mut file = self.file.try_clone().map_err(unavailable)?;
         file.seek(SeekFrom::Start(/*offset*/ 0))
             .map_err(unavailable)?;

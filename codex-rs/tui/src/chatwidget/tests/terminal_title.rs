@@ -78,7 +78,9 @@ async fn terminal_title_action_required_respects_spinner_setting() {
 async fn terminal_title_action_required_blinks_when_animations_are_enabled() {
     let (mut chat, _rx, _op_rx) = make_chatwidget_manual(/*model_override*/ None).await;
     chat.bottom_pane.set_task_running(/*running*/ true);
-    chat.terminal_title_animation_origin = Instant::now() - std::time::Duration::from_millis(1500);
+    let now = Instant::now();
+    chat.terminal_title_animation_origin =
+        now - std::time::Duration::from_millis(/*millis*/ 1500);
     chat.refresh_terminal_title();
 
     let request = ExecApprovalRequestEvent {
@@ -97,7 +99,7 @@ async fn terminal_title_action_required_blinks_when_animations_are_enabled() {
     };
     handle_exec_approval_request(&mut chat, "sub-blink", request);
 
-    chat.pre_draw_tick();
+    chat.pre_draw_tick_with_terminal_title_clock(|| now);
 
     assert_eq!(
         chat.last_terminal_title,

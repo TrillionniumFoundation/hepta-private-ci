@@ -386,6 +386,21 @@ async fn conpty_ctrl_c_interrupts_powershell_foreground_child() -> anyhow::Resul
     let Some(program) = find_powershell() else {
         return Ok(());
     };
+    use winapi::shared::minwindef::FALSE;
+    use winapi::um::consoleapi::SetConsoleCtrlHandler;
+
+    // This fixture requires normal Ctrl-C handling in the PowerShell child.
+    // Clear the test process's inheritable ignore-Ctrl-C flag before spawning
+    // it. Registered handlers remain installed. This fixture setup does not
+    // change the production spawn implementation's signal policy.
+    let enabled = unsafe {
+        SetConsoleCtrlHandler(/*HandlerRoutine*/ None, /*Add*/ FALSE)
+    };
+    anyhow::ensure!(
+        enabled != 0,
+        "failed to enable Ctrl-C for the PowerShell fixture: {}",
+        std::io::Error::last_os_error(),
+    );
     let args = vec!["-NoLogo".to_string(), "-NoProfile".to_string()];
     let env: HashMap<String, String> = std::env::vars().collect();
     let spawned = spawn_pty_process(

@@ -20,6 +20,7 @@ use codex_hepta_types::Digest32;
 
 pub(super) struct OwnerDurableControls {
     withdrawals: Option<DurableWithdrawalFloor>,
+    pub(super) anchor: Option<super::withdrawal_anchor::WithdrawalAnchor>,
     pub(super) initial_draining: bool,
     drain_durable: bool,
     drain_uncertain: bool,
@@ -106,6 +107,7 @@ impl OwnerDurableControls {
         let withdrawal_uncertain = withdrawals.is_some();
         Ok(Self {
             withdrawals,
+            anchor: None,
             initial_draining,
             drain_durable: initial_draining,
             drain_uncertain: false,
@@ -119,10 +121,12 @@ impl LearningArtifactOwnerService {
     /// authenticated owner service. Unsupported platforms fail before opening
     /// or creating the store. The host still supplies authenticated frontiers,
     /// current time and an independent floor when restoring a whole-store backup.
+    /// This retains the compatibility initialization policy. Use explicit anchor
+    /// enablement and `open_with_anchored_withdrawals` to require an existing floor.
     pub fn open_with_durable_withdrawals(
         config: LearningArtifactOwnerServiceConfigV1,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
-        Self::open_inner(config, /*require_durable_withdrawals*/ true)
+        Self::open_inner(config, super::withdrawal_anchor::WithdrawalOpenMode::Floor)
     }
 
     /// Close publication admission for this process without releasing its lock.
@@ -184,6 +188,9 @@ impl LearningArtifactOwnerService {
     ) -> Result<(), LearningArtifactOwnerServiceError> {
         if !self.withdrawals_settled() {
             return Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown);
+        }
+        if let Some(anchor) = &self.controls.anchor {
+            anchor.validate(&self.host, &self.withdrawal_registry)?;
         }
         self.host.require_original_withdrawal_frontier(
             &self.withdrawal_registry,

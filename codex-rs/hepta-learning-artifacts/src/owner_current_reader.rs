@@ -95,6 +95,7 @@ impl ArtifactOwnerCurrentReaderV1 {
         &self,
         now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
+        super::dataset_revocation_records::require_settled(&self.root)?;
         if self.observation_fence.is_some() {
             return self.observed_current_registry_view(now);
         }
@@ -103,6 +104,7 @@ impl ArtifactOwnerCurrentReaderV1 {
             let (view, before) = store.current_registry_view(now)?;
             let after = store.discover_current_head(now)?;
             if after.as_ref() == Some(&before) {
+                super::dataset_revocation_records::require_settled(&self.root)?;
                 return Ok(view);
             }
         }
@@ -167,6 +169,14 @@ impl ArtifactOwnerStoreReader<'_> {
                 None => matched = Some(registry_receipt),
             }
         }
+        matched = super::dataset_revocation_records::merge_receipts(
+            matched,
+            super::dataset_revocation_records::registry_receipt(
+                self.root,
+                current.signed.witness.head_digest,
+                Some(current),
+            )?,
+        )?;
         matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)
     }
 

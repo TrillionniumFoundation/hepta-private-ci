@@ -81,6 +81,15 @@ fn classify_host_error(error: &ArtifactOwnerHostError) -> ArtifactOwnerFailureCl
         ArtifactOwnerHostError::DatasetRevocation(error) => {
             classify_dataset_revocation_error(error)
         }
+        ArtifactOwnerHostError::DatasetRevocationRecoveryRequired(_) => {
+            ArtifactOwnerFailureClassV1::RecoveryRequired
+        }
+        ArtifactOwnerHostError::DatasetRevocationNoticeMismatch => {
+            ArtifactOwnerFailureClassV1::WithdrawalFrontier
+        }
+        ArtifactOwnerHostError::DatasetRevocationNoChange => {
+            ArtifactOwnerFailureClassV1::PublicationRejected
+        }
         ArtifactOwnerHostError::ManifestProvenanceMissing => {
             ArtifactOwnerFailureClassV1::RecoveryRequired
         }

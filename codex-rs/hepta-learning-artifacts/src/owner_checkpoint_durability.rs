@@ -79,6 +79,17 @@ impl LearningArtifactOwnerHost {
                 self.reconcile_acknowledged_publication(&checkpoint)?;
             }
         }
+        for checkpoint in dataset_revocation_records::latest(&self.root)? {
+            if self
+                .recover_publication(&checkpoint.request.operation_id)?
+                .is_some()
+            {
+                return Err(ArtifactOwnerHostError::IdentityConflict);
+            }
+            if checkpoint.phase == dataset_revocation_records::Phase::Acknowledged {
+                dataset_revocation_records::reconcile_acknowledged(&self.root, &checkpoint)?;
+            }
+        }
         Ok(())
     }
 

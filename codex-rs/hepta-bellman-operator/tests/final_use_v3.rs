@@ -810,3 +810,6 @@ fn v3_admission_rejects_empty_input_before_membership_work() -> FixtureResult<()
     ));
     Ok(())
 }
+
+#[path = "cases/owner_training.rs"]
+mod owner_training;

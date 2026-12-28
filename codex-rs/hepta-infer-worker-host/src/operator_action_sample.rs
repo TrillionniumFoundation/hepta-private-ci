@@ -37,6 +37,19 @@ impl OperatorSampleUseV1 {
     }
 }
 
+/// Explicit material for one binary-private prepared task. Constructing this
+/// input does not grant capture, Memory, ModelUpdate, or score authority.
+pub(crate) struct PreparedCalibratedTaskInputV1<'a> {
+    pub config: &'a NativeWorkerConfig,
+    pub request: &'a CalibratedDecisionRequestV1,
+    pub profile_spec: CalibratedCellProfileSpecV1,
+    pub ordered_candidates: [NativeActionOptionV1; 2],
+    pub instruction: String,
+    pub score_semantics: &'a str,
+    pub usage: OperatorSampleUseV1,
+    pub operator_context: &'a str,
+}
+
 pub(crate) struct PreparedCalibratedTaskV1 {
     task: FrozenNativeActionTaskV1,
     profile: CalibratedCellActivationProfileV1,
@@ -91,16 +104,10 @@ pub(crate) fn operator_score_semantics_digest_v1(text: &str) -> OperatorResult<D
 }
 
 impl PreparedCalibratedTaskV1 {
-    pub(crate) fn new(
-        config: &NativeWorkerConfig,
-        request: &CalibratedDecisionRequestV1,
-        profile_spec: CalibratedCellProfileSpecV1,
-        ordered_candidates: [NativeActionOptionV1; 2],
-        instruction: String,
-        score_semantics: &str,
-        usage: OperatorSampleUseV1,
-    ) -> OperatorResult<Self> {
-        Self::new_with_operator_context(
+    /// Additional task material is part of the actual complete input. It is
+    /// never represented only by a digest or interpreted after the choice.
+    pub(crate) fn new(input: PreparedCalibratedTaskInputV1<'_>) -> OperatorResult<Self> {
+        let PreparedCalibratedTaskInputV1 {
             config,
             request,
             profile_spec,
@@ -108,22 +115,8 @@ impl PreparedCalibratedTaskV1 {
             instruction,
             score_semantics,
             usage,
-            "",
-        )
-    }
-
-    /// Additional task material is part of the actual complete input. It is
-    /// never represented only by a digest or interpreted after the choice.
-    pub(crate) fn new_with_operator_context(
-        config: &NativeWorkerConfig,
-        request: &CalibratedDecisionRequestV1,
-        profile_spec: CalibratedCellProfileSpecV1,
-        ordered_candidates: [NativeActionOptionV1; 2],
-        instruction: String,
-        score_semantics: &str,
-        usage: OperatorSampleUseV1,
-        operator_context: &str,
-    ) -> OperatorResult<Self> {
+            operator_context,
+        } = input;
         if operator_context.len() > 8192 || operator_context.as_bytes().contains(&0) {
             return Err("operator task context exceeds its explicit bound".into());
         }

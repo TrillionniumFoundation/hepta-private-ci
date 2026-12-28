@@ -178,6 +178,57 @@ pub(super) fn read_original(
 }
 
 impl LearningArtifactOwnerHost {
+    /// Inspect the existing publication protocol without completing staging.
+    /// An anchored caller must independently supply CURRENT or an extension;
+    /// an already-renamed pending target must first be recovered exactly.
+    pub(crate) fn inspect_withdrawal_frontier_for_anchor(
+        &self,
+        configured: &DatasetWithdrawalRegistry,
+        binding: Digest32,
+    ) -> Result<Option<DatasetWithdrawalRegistry>, ArtifactOwnerHostError> {
+        if configured.scope_digest() != Some(self.verifier.trust.withdrawal_scope_digest) {
+            return Err(ArtifactOwnerHostError::CurrentHeadContext);
+        }
+        let current = optional(&self.root, CURRENT)?;
+        let retained = current
+            .as_ref()
+            .map(|bytes| decode(bytes, binding))
+            .transpose()?;
+        if let Some(actual) = &retained {
+            require_extension(actual, configured)?;
+        }
+        let target = encode(configured, binding)?;
+        let pending = optional(&self.root, PENDING)?;
+        let next = optional(&self.root, NEXT)?;
+        if let Some(bytes) = &pending {
+            if let Ok((_, target_digest)) = parse_intent(bytes, binding)
+                && current
+                    .as_ref()
+                    .is_some_and(|actual| Digest32::of_bytes(actual) == target_digest)
+            {
+                if current.as_deref() != Some(target.as_slice()) {
+                    return Err(ArtifactOwnerHostError::CurrentHeadRollback);
+                }
+            } else if !intent(binding, current.as_deref(), &target).starts_with(bytes) {
+                return Err(ArtifactOwnerHostError::CheckpointMismatch);
+            }
+            if let Some(bytes) = &next
+                && !target.starts_with(bytes)
+            {
+                return Err(ArtifactOwnerHostError::CheckpointMismatch);
+            }
+        } else if next.is_some() {
+            return Err(ArtifactOwnerHostError::CheckpointMismatch);
+        }
+        if optional(&self.root, CURRENT)? != current
+            || optional(&self.root, PENDING)? != pending
+            || optional(&self.root, NEXT)? != next
+        {
+            return Err(ArtifactOwnerHostError::Indeterminate);
+        }
+        Ok(retained)
+    }
+
     /// Fence independent readers before the modern floor can advance. The
     /// same retained writer completes CURRENT only after that floor is synced.
     pub(crate) fn prepare_original_withdrawal_frontier(

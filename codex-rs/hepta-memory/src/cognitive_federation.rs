@@ -589,7 +589,7 @@ impl FederatedMemoryReader {
             now_unix_seconds,
             owner_root,
             database_path,
-            true,
+            /*require_current*/ true,
         )
         .await
     }

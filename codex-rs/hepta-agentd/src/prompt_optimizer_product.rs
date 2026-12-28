@@ -219,7 +219,8 @@ pub fn optimize_compile_and_stage_prompt_v2(
     request: AgentdPromptOptimizationRequestV2,
 ) -> Result<AgentdPromptProductReceiptV2, AgentdPromptProductErrorV2> {
     optimize_compile_and_stage_prompt_with_policy_binding_v2(
-        pipeline, verifier, target, request, None, None,
+        pipeline, verifier, target, request, /*policy*/ None,
+        /*pricing_bound_pairs*/ None,
     )
     .map(|(receipt, _)| receipt)
 }
@@ -409,7 +410,7 @@ pub fn append_prompt_terminal_to_learning_v2(
         attempt_id,
         expected_portfolio_receipt_digest,
         lineage,
-        None,
+        /*expected_compilation_id*/ None,
     )
 }
 

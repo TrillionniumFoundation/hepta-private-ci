@@ -86,7 +86,7 @@ impl CodexEffectJournal {
             maximum_incarnation: 0,
             failed: false,
         };
-        result.file.validate(None)?;
+        result.file.validate(/*expected_bytes*/ None)?;
         let mut reader = BufReader::new(result.file.reader()?);
         loop {
             let mut bytes = Vec::new();

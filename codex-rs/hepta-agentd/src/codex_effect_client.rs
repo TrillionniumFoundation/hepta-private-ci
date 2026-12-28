@@ -133,7 +133,7 @@ impl AgentdClient {
         &self,
         binding: CodexEffectBinding,
     ) -> Result<CodexEffectReceipt, AgentdError> {
-        self.codex_effect(binding, None).await
+        self.codex_effect(binding, /*reason*/ None).await
     }
 
     pub async fn run_abort_before_effect(

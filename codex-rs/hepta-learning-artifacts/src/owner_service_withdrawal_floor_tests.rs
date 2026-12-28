@@ -248,3 +248,137 @@ fn sigkill_each_floor_boundary_reopens_only_exact_complete_records() {
         }
     }
 }
+
+fn writer_control_bytes(root: &Path) -> std::collections::BTreeMap<PathBuf, Vec<u8>> {
+    let mut directories = vec![root.join("writer")];
+    let mut files = std::collections::BTreeMap::new();
+    while let Some(directory) = directories.pop() {
+        for entry in fs::read_dir(directory).fixture("enumerate writer controls") {
+            let path = entry.fixture("writer control entry").path();
+            if fs::symlink_metadata(&path)
+                .fixture("control metadata")
+                .is_dir()
+            {
+                directories.push(path);
+            } else {
+                files.insert(
+                    path.strip_prefix(root)
+                        .fixture("relative control path")
+                        .to_owned(),
+                    fs::read(path).fixture("retained control bytes"),
+                );
+            }
+        }
+    }
+    for name in [
+        "withdrawal.CURRENT",
+        "withdrawal.pending",
+        "withdrawal.next",
+    ] {
+        let path = root.join(name);
+        if path.exists() {
+            files.insert(
+                PathBuf::from(name),
+                fs::read(path).fixture("original frontier bytes"),
+            );
+        }
+    }
+    files
+}
+
+#[test]
+fn linked_frontier_records_fail_reopen_without_readopting_the_source() {
+    use std::os::unix::fs::PermissionsExt;
+
+    enum UnsafeFloor {
+        Symlink,
+        HardLink,
+        SharedPermissions,
+    }
+
+    for mutation in [
+        UnsafeFloor::Symlink,
+        UnsafeFloor::HardLink,
+        UnsafeFloor::SharedPermissions,
+    ] {
+        let directory = crate::test_support::artifact_test_dir();
+        let outside = crate::test_support::artifact_test_dir();
+        let config = super::super::tests::configuration(&directory);
+        let service =
+            crate::LearningArtifactOwnerService::open_with_durable_withdrawals(config.clone())
+                .fixture("authenticated durable owner");
+        drop(service);
+        let path = directory.path().join("writer/withdrawal-floor-v1/0000.v1");
+        let external = outside.path().join("retained-floor");
+        let bytes = fs::read(&path).fixture("actual private floor bytes");
+        match mutation {
+            UnsafeFloor::Symlink => {
+                fs::rename(&path, &external).fixture("move exact floor outside owner");
+                std::os::unix::fs::symlink(&external, &path).fixture("substitute symlink");
+            }
+            UnsafeFloor::HardLink => {
+                fs::hard_link(&path, &external).fixture("alias exact floor outside owner");
+            }
+            UnsafeFloor::SharedPermissions => {
+                fs::set_permissions(&path, fs::Permissions::from_mode(/*mode*/ 0o640))
+                    .fixture("expose floor to another principal");
+            }
+        }
+        let before = writer_control_bytes(directory.path());
+        assert!(matches!(
+            crate::LearningArtifactOwnerService::open_with_durable_withdrawals(config.clone()),
+            Err(crate::LearningArtifactOwnerServiceError::ControlIo(error))
+                if error.kind() == io::ErrorKind::InvalidData
+        ));
+        assert_eq!(writer_control_bytes(directory.path()), before);
+        assert!(matches!(
+            crate::LearningArtifactOwnerService::open(config),
+            Err(crate::LearningArtifactOwnerServiceError::ControlIo(error))
+                if error.kind() == io::ErrorKind::InvalidData
+        ));
+        assert_eq!(writer_control_bytes(directory.path()), before);
+        assert_eq!(
+            fs::read(&path).fixture("rejected floor is unchanged"),
+            bytes
+        );
+        if external.exists() {
+            assert_eq!(
+                fs::read(external).fixture("outside bytes are unchanged"),
+                bytes
+            );
+        }
+    }
+}
+
+#[test]
+fn replaced_path_cannot_validate_an_old_floor_handle_with_identical_bytes() {
+    let directory = TestDir::new();
+    let floor = floor(&directory.0);
+    floor
+        .persist(&frontier(0, "a"))
+        .fixture("initial private floor");
+    let path = floor.directory.join("0000.v1");
+    let before = fs::symlink_metadata(&path).fixture("original path identity");
+    let bytes = fs::read(&path).fixture("original exact floor bytes");
+    let handle = floor
+        .validated_file(0, &bytes)
+        .fixture("original validated handle");
+    let retained = directory.0.join("retained-original");
+    fs::rename(&path, &retained).fixture("retain the opened inode elsewhere");
+    let mut replacement = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&path)
+        .fixture("new private inode at original path");
+    replacement
+        .write_all(&bytes)
+        .fixture("identical replacement bytes");
+    replacement.sync_all().fixture("sync replacement fixture");
+    assert!(matches!(
+        DurableWithdrawalFloor::verify_private_file(&handle, &path, &before),
+        Err(error) if error.kind() == io::ErrorKind::InvalidData
+    ));
+    assert_eq!(fs::read(&path).fixture("replacement unchanged"), bytes);
+    assert_eq!(fs::read(retained).fixture("opened inode unchanged"), bytes);
+}

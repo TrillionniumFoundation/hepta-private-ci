@@ -70,41 +70,50 @@ impl LearningArtifactOwnerHost {
         expected_head: Digest32,
         request: &DatasetRevocationRequest,
     ) -> Result<PreparedDatasetRevocation, ArtifactOwnerHostError> {
-        if registry.snapshot().head_digest != expected_head {
-            return Err(ArtifactOwnerHostError::RegistryPredecessorMismatch);
-        }
-        let mut targets = Vec::new();
-        for record in registry.records() {
-            if let ArtifactEvent::Register { manifest, .. } = &record.event {
-                let relative =
-                    PathBuf::from(DIRECTORY).join(format!("{}.manifest", manifest.support_digest));
-                let path = crate::storage::resolve_beneath_trusted_root(&self.root, relative)
-                    .map_err(|error| match error {
+        prepare_from_registry(&self.root, registry, expected_head, request)
+    }
+}
+
+pub(super) fn prepare_from_registry(
+    root: &Path,
+    registry: &ArtifactRegistry,
+    expected_head: Digest32,
+    request: &DatasetRevocationRequest,
+) -> Result<PreparedDatasetRevocation, ArtifactOwnerHostError> {
+    if registry.snapshot().head_digest != expected_head {
+        return Err(ArtifactOwnerHostError::RegistryPredecessorMismatch);
+    }
+    let mut targets = Vec::new();
+    for record in registry.records() {
+        if let ArtifactEvent::Register { manifest, .. } = &record.event {
+            let relative =
+                PathBuf::from(DIRECTORY).join(format!("{}.manifest", manifest.support_digest));
+            let path =
+                crate::storage::resolve_beneath_trusted_root(root, relative).map_err(|error| {
+                    match error {
                         crate::ArtifactStorageError::Io(std::io::ErrorKind::NotFound) => {
                             ArtifactOwnerHostError::ManifestProvenanceMissing
                         }
                         _ => error.into(),
-                    })?;
-                let bytes =
-                    read_small_record(&path, MAX_PROVENANCE_BYTES).map_err(
-                        |error| match error {
-                            ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound) => {
-                                ArtifactOwnerHostError::ManifestProvenanceMissing
-                            }
-                            _ => error,
-                        },
-                    )?;
-                let provenance = decode(&bytes, manifest)?;
-                if provenance
-                    .manifest
-                    .source_dataset_digests
-                    .contains(&request.dataset_digest)
-                {
-                    targets.push(manifest.artifact_id.clone());
-                }
+                    }
+                })?;
+            let bytes =
+                read_small_record(&path, MAX_PROVENANCE_BYTES).map_err(|error| match error {
+                    ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound) => {
+                        ArtifactOwnerHostError::ManifestProvenanceMissing
+                    }
+                    _ => error,
+                })?;
+            let provenance = decode(&bytes, manifest)?;
+            if provenance
+                .manifest
+                .source_dataset_digests
+                .contains(&request.dataset_digest)
+            {
+                targets.push(manifest.artifact_id.clone());
             }
         }
-        prepare_dataset_revocation_for_targets(registry, expected_head, request, targets)
-            .map_err(ArtifactOwnerHostError::DatasetRevocation)
     }
+    prepare_dataset_revocation_for_targets(registry, expected_head, request, targets)
+        .map_err(ArtifactOwnerHostError::DatasetRevocation)
 }

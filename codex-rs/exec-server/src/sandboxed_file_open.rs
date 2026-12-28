@@ -82,9 +82,8 @@ async fn open_platform(
         .take()
         .ok_or_else(|| internal_error("missing fs sandbox helper stdout".to_string()))?;
     request.push(b'\n');
-    stdin.write_all(&request).await.map_err(io_error)?;
-
     let result = async {
+        stdin.write_all(&request).await.map_err(io_error)?;
         let mut response = Vec::new();
         tokio::io::BufReader::new(stdout)
             .read_until(b'\n', &mut response)

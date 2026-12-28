@@ -53,11 +53,11 @@ impl Publication {
 }
 
 pub(super) async fn load(
-    fixture: &Fixture,
+    fixture: &impl AsRef<crate::SharedTerminalRuntimeHandleV1>,
     publication: &Publication,
 ) -> SharedTerminalRuntimeModelV1 {
     let Reply::Loaded(model) = fixture
-        .handle
+        .as_ref()
         .call(publication.request())
         .await
         .expect("native cold load")
@@ -229,11 +229,12 @@ pub(super) async fn publish(
             operation_id,
             admission,
             payload: payload.to_vec(),
-            signed_current_head,
+            signed_current_head: signed_current_head.clone(),
             expected_registry_predecessor_head: predecessor,
             now,
         })
         .expect("real durable signed publication");
+    fixture.artifact_config.required_current_head = Some(signed_current_head);
     let root = fixture.root.path().join("artifacts");
     let snapshot = std::fs::read_dir(root.join("registries"))
         .expect("registry directory")

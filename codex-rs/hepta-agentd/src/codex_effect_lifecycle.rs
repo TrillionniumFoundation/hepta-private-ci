@@ -167,11 +167,18 @@ impl CodexEffectJournal {
             Some((phase, observed))
                 if valid_observation(phase, observed)
                     && saved.record.phase == phase
-                    && saved.record.effect_receipt(true).terminal_observed == observed => {}
+                    && saved
+                        .record
+                        .effect_receipt(/*idempotent*/ true)
+                        .terminal_observed
+                        == observed => {}
             None if matches!(
                 saved.record.phase,
                 RunPhase::Cancelling | RunPhase::Indeterminate
-            ) && !saved.record.effect_receipt(true).terminal_observed => {}
+            ) && !saved
+                .record
+                .effect_receipt(/*idempotent*/ true)
+                .terminal_observed => {}
             _ => return Err(invalid()),
         }
         Ok(())

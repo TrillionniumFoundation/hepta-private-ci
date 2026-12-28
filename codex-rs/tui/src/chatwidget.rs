@@ -1188,6 +1188,10 @@ impl ChatWidget {
     }
 
     pub(crate) fn pre_draw_tick(&mut self) {
+        self.pre_draw_tick_with_terminal_title_clock(Instant::now);
+    }
+
+    fn pre_draw_tick_with_terminal_title_clock(&mut self, now: impl Fn() -> Instant) {
         self.update_due_hook_visibility();
         self.schedule_hook_timer_if_needed();
         if self.bottom_pane.has_active_view() {
@@ -1199,12 +1203,12 @@ impl ChatWidget {
         }
         self.refresh_goal_status_indicator_for_time_tick();
         if self.terminal_title_shows_action_required() != self.last_terminal_title_requires_action {
-            self.refresh_terminal_title();
+            self.refresh_terminal_title_with_clock(&now);
         }
         if self.should_animate_terminal_title_spinner()
             || self.should_animate_terminal_title_action_required()
         {
-            self.refresh_terminal_title();
+            self.refresh_terminal_title_with_clock(&now);
         }
         self.refresh_status_line_if_workspace_headline_due();
         self.refresh_thread_usage_if_settlement_due();

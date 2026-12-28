@@ -17,6 +17,8 @@ use std::io::Write;
 #[cfg(unix)]
 use std::os::unix::fs::DirBuilderExt;
 #[cfg(unix)]
+use std::os::unix::fs::MetadataExt;
+#[cfg(unix)]
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::path::PathBuf;
@@ -90,18 +92,46 @@ impl DurableWithdrawalFloor {
     }
 
     #[cfg(unix)]
-    fn validated_file(&self, sequence: usize, expected: &[u8]) -> io::Result<File> {
-        let path = self.directory.join(format!("{sequence:04}.v1"));
-        let metadata = fs::symlink_metadata(&path)?;
-        if !metadata.is_file() || metadata.len() > MAX_RECORD_BYTES {
+    pub(super) fn private_file_metadata(path: &Path) -> io::Result<fs::Metadata> {
+        let metadata = fs::symlink_metadata(path)?;
+        if !metadata.is_file()
+            || metadata.len() > MAX_RECORD_BYTES
+            || metadata.nlink() != 1
+            || metadata.mode() & 0o077 != 0
+        {
             return Err(invalid("invalid withdrawal floor file"));
         }
+        Ok(metadata)
+    }
+
+    #[cfg(unix)]
+    pub(super) fn verify_private_file(
+        file: &File,
+        path: &Path,
+        before: &fs::Metadata,
+    ) -> io::Result<()> {
+        let located = Self::private_file_metadata(path)?;
+        let opened = file.metadata()?;
+        if !opened.is_file()
+            || opened.len() > MAX_RECORD_BYTES
+            || opened.nlink() != 1
+            || opened.mode() & 0o077 != 0
+            || (opened.dev(), opened.ino()) != (before.dev(), before.ino())
+            || (opened.dev(), opened.ino()) != (located.dev(), located.ino())
+        {
+            return Err(invalid("withdrawal floor handle is not the private path"));
+        }
+        Ok(())
+    }
+
+    #[cfg(unix)]
+    fn validated_file(&self, sequence: usize, expected: &[u8]) -> io::Result<File> {
+        let path = self.directory.join(format!("{sequence:04}.v1"));
+        let metadata = Self::private_file_metadata(&path)?;
         // No bytes are written through this reconciliation handle. Synchronize
         // this exact validated handle, not a second path lookup.
-        let mut file = OpenOptions::new().read(true).write(true).open(path)?;
-        if !file.metadata()?.is_file() {
-            return Err(invalid("withdrawal floor is not a regular file"));
-        }
+        let mut file = OpenOptions::new().read(true).write(true).open(&path)?;
+        Self::verify_private_file(&file, &path, &metadata)?;
         let mut bytes = Vec::new();
         (&mut file)
             .take(MAX_RECORD_BYTES + 1)
@@ -109,6 +139,7 @@ impl DurableWithdrawalFloor {
         if bytes != expected {
             return Err(invalid("withdrawal floor is corrupt, forked or foreign"));
         }
+        Self::verify_private_file(&file, &path, &metadata)?;
         Ok(file)
     }
 
@@ -163,6 +194,39 @@ impl DurableWithdrawalFloor {
                 Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(()),
                 Err(error) => Err(error),
             }
+        }
+    }
+
+    /// An enabled anchor requires every record already named by actual
+    /// CURRENT. Only a contiguous exact suffix toward the supplied target may
+    /// still be absent. This check never creates a namespace or repairs bytes.
+    pub(super) fn validate_committed_prefix(
+        &self,
+        committed: &DatasetWithdrawalRegistry,
+        supplied: &DatasetWithdrawalRegistry,
+    ) -> io::Result<()> {
+        let committed = self.expected(committed)?;
+        let supplied = self.expected(supplied)?;
+        if !supplied.starts_with(&committed) {
+            return Err(invalid("supplied withdrawal frontier is behind CURRENT"));
+        }
+        #[cfg(not(unix))]
+        {
+            Err(io::Error::new(
+                io::ErrorKind::Unsupported,
+                "anchored withdrawal floors require directory synchronization",
+            ))
+        }
+        #[cfg(unix)]
+        {
+            if !fs::symlink_metadata(&self.directory)?.is_dir() {
+                return Err(invalid("missing or invalid anchored withdrawal floor"));
+            }
+            self.validate_prefix(&supplied)?;
+            for (sequence, bytes) in committed.iter().enumerate() {
+                self.validated_file(sequence, bytes)?;
+            }
+            Ok(())
         }
     }
 
