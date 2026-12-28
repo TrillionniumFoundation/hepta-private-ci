@@ -1,0 +1,106 @@
+{
+  "schema": "agentd_neuron_lifecycle_patch_handoff_v1",
+  "status": "SOURCE_ONLY_READY_FOR_ROOT_REVIEW_AND_BEHAVIOR_TESTS",
+  "source_root": "/workspace/library-files/hepta_private_ci_29c21622_work/repo_audit/agentd_neuron_lifecycle_patch_v1",
+  "canonical_root": "/workspace/scratch/29c21622cfa1/repo_audit_agentd_neuron_lifecycle_patch_v1",
+  "base_commit": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "base_tree": "fd057bde6e18e0f4f7029708367744ac927b849a",
+  "archive": {
+    "path": "/workspace/library-files/hepta_private_ci_29c21622_work/repo_audit/agentd_neuron_lifecycle_patch_v1_delivery/PATCH_PACKAGE.original.zip",
+    "bytes": 562159,
+    "sha256": "be823683d488c509567f890097e4075c4dd207b662e662c76d0fafcd845bffc8",
+    "members": 117
+  },
+  "files": [
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 22690,
+      "sha256": "a1ce67b5785f86980ba6081f9a55df29872275e0d4ab98e95c17cf7cee17c92f"
+    },
+    {
+      "path": "DESIGN_AND_REVIEW_ZH.md",
+      "bytes": 13514,
+      "sha256": "16183ba263363dfb542b56cc0d7e95fbe3df8c02042df3d04f598e3fd14ba18d"
+    },
+    {
+      "path": "MINIMAL.patch",
+      "bytes": 59133,
+      "sha256": "797a451822219abe3ebd4f3ff333b91d3195634e7d81614e40593088d2f8747c"
+    },
+    {
+      "path": "01_runtime_owner_api.patch",
+      "bytes": 5736,
+      "sha256": "28230d02b5e40f310f9d6b44d1c86c2bb4b67adf720e6ace8051e67b4c23f5f9"
+    },
+    {
+      "path": "02_product_lifecycle.patch",
+      "bytes": 24758,
+      "sha256": "c3d7b6efcd8ac0d3d9aa958d061af2f6c430b44704b65931d691a0a94b4004dd"
+    },
+    {
+      "path": "03_serving_receipts.patch",
+      "bytes": 6267,
+      "sha256": "50a95db01e43927851d3f11678be29f039ed4b9cf5cd0efe6ab20346b6bb7a7d"
+    },
+    {
+      "path": "04_behavior_tests.patch",
+      "bytes": 22372,
+      "sha256": "a45baa690555915951b1e1a9f064aea9b60e6ba475a369f5f7dd5d80f4e14122"
+    },
+    {
+      "path": "CHANGE_INVENTORY.json",
+      "bytes": 6997,
+      "sha256": "b2b5755a24a091b192887eddb3eb25830cf11fc969dc94aa8d47a8facd5705dc"
+    },
+    {
+      "path": "BASE_SOURCE_PINS.json",
+      "bytes": 2592,
+      "sha256": "a09bf6dc697ca1eda910b95e52707aab78048b51a34a3c845a611d41337a62c4"
+    },
+    {
+      "path": "SOURCE_STATIC_CHECKS.json",
+      "bytes": 9955,
+      "sha256": "d04e223017bf72f8c295bcb3829efdc2d265f0df80cb3101d1cd0808b2a1739f"
+    },
+    {
+      "path": "TEST_PLAN.json",
+      "bytes": 947,
+      "sha256": "21b47ac724dbe16435f73c6a3be20d71e7fe001efef22da5142587f3f32ec18f"
+    },
+    {
+      "path": "READ_SCOPE.json",
+      "bytes": 18206,
+      "sha256": "70a7ee3a5198869f672c082e958a59866444d60eb146101a368803c77ea6f338"
+    },
+    {
+      "path": "COMPATIBILITY.json",
+      "bytes": 1252,
+      "sha256": "aa0820628f09901535c2d90adacf29bb31638814d62404264fe054bca48dc32a"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 977,
+      "sha256": "b25a85781c2d3a45fb5249074d41b111a66d77539db6a858dd9c7c57cf1c372d"
+    }
+  ],
+  "modified_existing": 10,
+  "new_modules": 3,
+  "behavior_tests_source": 7,
+  "static_checks": 70,
+  "root_commands_from_codex_rs": [
+    "just fmt",
+    "just test -p codex-hepta-neuron runtime::tests::prepared_tests",
+    "just test -p codex-hepta-agentd intelligence_product::tests::neuron_owner_tests",
+    "just test -p codex-hepta-agentd"
+  ],
+  "actual": {
+    "compile": null,
+    "rustfmt": null,
+    "tests": null,
+    "clippy": null,
+    "production_activation": null
+  },
+  "remaining": "Root review/build/test and explicit host backend/feature/journal/witness initialization; no automatic CLI activation or trained/multimodal quality claim.",
+  "peer": "runtime_hia did not review this patch; author source review only.",
+  "scope": "No H/science/native/Rust/ref/index writes. Isolated source patch plus retained exact fixed-main originals."
+}
