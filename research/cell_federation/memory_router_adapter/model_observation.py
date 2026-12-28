@@ -55,7 +55,7 @@ def tally_builds(builder, directory):
     """Read originals once; copied truncation/tamper fixtures are never counted."""
     totals = {api: dict(requests=0, returns=0, successes=0) for api in APIS}
     initial_predictions = candidate_predictions = 0
-    known_pids, uncertain, rows = [], [], []
+    known_pids, uncertain, unknown_children, rows = [], [], [], []
     attempts = builder.attempts()
     require(len(attempts) <= 64, "attempt_observation_bound")
     for number, raw in enumerate(attempts):
@@ -64,9 +64,17 @@ def tally_builds(builder, directory):
         folder = Path(attempt["directory"])
         require(folder.parent == builder._root, "actual_attempt_directory")
         child = attempt.get("child")
+        child_file = folder/"CHILD_FINISH.json"
+        if child is None and child_file.is_file():
+            observed = decoded(read_bounded(child_file, MAX_CONTROL))
+            require(observed["schema"] == "hepta.memory-router.rust-child.v2"
+                    and observed["execution_id"] == attempt["execution_id"],
+                    "original_child_finish_identity")
+            child = observed
         if child is not None and type(child.get("pid")) is int:
             known_pids.append(child["pid"])
         elif attempt.get("dispatch_started"):
+            unknown_children.append(number)
             uncertain.append(dict(attempt=number, actual_child_count=None))
         row = dict(attempt=number, directory=str(folder), execution_id=attempt["execution_id"],
                    locally_issued=attempt["status"] == "locally_issued" if "status" in attempt else False)
@@ -93,7 +101,8 @@ def tally_builds(builder, directory):
         rows.append(row)
     require(len({row["execution_id"] for row in rows}) == len(rows), "reused_execution_identity")
     result = dict(attempt_count=len(attempts), known_rust_pids=known_pids,
-        actual_rust_children=len(known_pids) if not uncertain else None,
+        actual_rust_children=len(known_pids) if not unknown_children else None,
+        known_rust_children=len(known_pids), unknown_child_attempts=unknown_children,
         counters_from_complete_original_journals=totals,
         initial_predictions=initial_predictions, candidate_predictions=candidate_predictions,
         uncertain=uncertain, rows=rows, active_reevaluations=0,

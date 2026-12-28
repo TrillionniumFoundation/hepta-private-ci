@@ -78,6 +78,7 @@ class Control:
         self._log = (self.directory/"EVENTS.jsonl").open("xb")
         self._lock, self._budget_lock = Lock(), Lock()
         self._records = self._bytes = self.dispatch_entries = 0
+        self.concurrent_unresolved = ()
         self._workers, self._owners = [], []
         self._host_entries = dict(bound=0, legacy=0, pair=0)
         self.case, self.scheduler = plan["id"], plan["scheduler"]
@@ -196,6 +197,19 @@ class Control:
         return result
 
     def finish(self):
+        if self.concurrent_unresolved:
+            # Never acquire a possibly held owner/builder/registry lock or claim
+            # a sealed cost prefix after a finite join failed. No later case runs.
+            self._patch.stop()
+            result = dict(case=self.case, concurrent_unresolved=self.concurrent_unresolved,
+                accounting=None, counts=None, workers=None, cleanup_errors=[
+                    dict(phase="threads", error="governed_use_completion_unknown")],
+                actual_child_or_call_remainder=None, authority_state="unknown_or_held; not reset",
+                journal_sealed=False, wall_ns=time.monotonic_ns()-self.began,
+                parent_cpu_ns=time.process_time_ns()-self.cpu, hia_native_cell_scalar_calls=0,
+                scope="partial failure observation; do not infer zero actual calls")
+            publish_json(self.directory/"COST_AND_FINAL.json", result)
+            return result
         errors, accounting = [], None
         def save(phase, function):
             try:
