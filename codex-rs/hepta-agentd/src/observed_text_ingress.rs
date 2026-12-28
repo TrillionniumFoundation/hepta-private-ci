@@ -230,3 +230,16 @@ impl PreparedObservedTextIngressV1 {
             .await?)
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "observed_text_ingress_refusal_tests.rs"]
+mod refusal_tests;
+#[cfg(all(test, unix))]
+#[path = "observed_text_ingress_socket_test_support.rs"]
+mod socket_test_support;
+#[cfg(all(test, unix))]
+#[path = "observed_text_ingress_test_support.rs"]
+mod test_support;
+#[cfg(all(test, unix))]
+#[path = "observed_text_ingress_tests.rs"]
+mod tests;
