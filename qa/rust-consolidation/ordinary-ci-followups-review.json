@@ -245,6 +245,196 @@
         }
       },
       "scope": "Two final fallback URLs under unchanged architecture/package/hash bindings. Current annotation and Windows linker patches are preserved. No Rust tests or complete Bazel build are claimed."
+    },
+    {
+      "head": "a216f3f3c39514f6e1e77bad2bab49a383899568",
+      "left": "ce205a8ed4ab608f9eacdfb0ba8762f3ac34ec3a",
+      "natural_merge_bases": [
+        "5c13ec192924468d2a58220d61967602a88fbb08"
+      ],
+      "normal_merge_exit": 1,
+      "conflict_path": ".github/workflows/v8-canary.yml",
+      "conflict_count": 1,
+      "original_delta": "Increase the former global build job budget from 30 to 90 minutes for cold compilation.",
+      "resolution": "Keep the existing explicit owner policy: 360 minutes for this repository, 30 elsewhere. The dedicated build-step and Windows budgets, unchanged 30-minute smoke limits, complete matrix, metadata range selection, gates and all steps remain byte-identical.",
+      "conflict_ours": "    # Native cold builds need compilation time in addition to the smoke gate.\n    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 360 || 30 }}\n",
+      "conflict_donor": "    # The full source-build matrix exceeded the old 30-minute job budget\n    # while Bazel was still compiling. Keep a finite budget for cold runners.\n    timeout-minutes: 90\n",
+      "resolved_file_sha256": "6662d78e0665d48c6d815861e254df43c100da1cb294b87466a9fc4e1b06f270",
+      "entire_current_workflow_byte_identical": true,
+      "full_current_job_coverage": {
+        "metadata": {
+          "timeout_minutes": "30",
+          "if": null,
+          "strategy": null,
+          "step_count": 6
+        },
+        "build": {
+          "timeout_minutes": "${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 360 || 30 }}",
+          "if": "${{ needs.metadata.outputs.canary_required == 'true' }}",
+          "strategy": {
+            "fail-fast": "false",
+            "matrix": {
+              "include": [
+                {
+                  "runner": "ubuntu-24.04",
+                  "bazel_config": "ci-v8",
+                  "platform": "linux_amd64",
+                  "sandbox": "false",
+                  "target": "x86_64-unknown-linux-gnu",
+                  "v8_cpu": "x64",
+                  "variant": "release"
+                },
+                {
+                  "runner": "ubuntu-24.04",
+                  "bazel_config": "ci-v8",
+                  "platform": "linux_amd64",
+                  "sandbox": "true",
+                  "target": "x86_64-unknown-linux-gnu",
+                  "v8_cpu": "x64",
+                  "variant": "ptrcomp-sandbox"
+                },
+                {
+                  "runner": "ubuntu-24.04-arm",
+                  "bazel_config": "ci-v8",
+                  "platform": "linux_arm64",
+                  "sandbox": "false",
+                  "target": "aarch64-unknown-linux-gnu",
+                  "v8_cpu": "arm64",
+                  "variant": "release"
+                },
+                {
+                  "runner": "ubuntu-24.04-arm",
+                  "bazel_config": "ci-v8",
+                  "platform": "linux_arm64",
+                  "sandbox": "true",
+                  "target": "aarch64-unknown-linux-gnu",
+                  "v8_cpu": "arm64",
+                  "variant": "ptrcomp-sandbox"
+                },
+                {
+                  "runner": "macos-15-intel",
+                  "bazel_config": "ci-macos",
+                  "platform": "macos_amd64",
+                  "sandbox": "false",
+                  "target": "x86_64-apple-darwin",
+                  "v8_cpu": "x64",
+                  "variant": "release"
+                },
+                {
+                  "runner": "macos-15-intel",
+                  "bazel_config": "ci-macos",
+                  "platform": "macos_amd64",
+                  "sandbox": "true",
+                  "target": "x86_64-apple-darwin",
+                  "v8_cpu": "x64",
+                  "variant": "ptrcomp-sandbox"
+                },
+                {
+                  "runner": "macos-15",
+                  "bazel_config": "ci-macos",
+                  "platform": "macos_arm64",
+                  "sandbox": "false",
+                  "target": "aarch64-apple-darwin",
+                  "v8_cpu": "arm64",
+                  "variant": "release"
+                },
+                {
+                  "runner": "macos-15",
+                  "bazel_config": "ci-macos",
+                  "platform": "macos_arm64",
+                  "sandbox": "true",
+                  "target": "aarch64-apple-darwin",
+                  "v8_cpu": "arm64",
+                  "variant": "ptrcomp-sandbox"
+                },
+                {
+                  "runner": "ubuntu-24.04",
+                  "bazel_config": "ci-v8",
+                  "platform": "linux_amd64_musl",
+                  "sandbox": "false",
+                  "target": "x86_64-unknown-linux-musl",
+                  "v8_cpu": "x64",
+                  "variant": "release"
+                },
+                {
+                  "runner": "ubuntu-24.04",
+                  "bazel_config": "ci-v8",
+                  "platform": "linux_amd64_musl",
+                  "sandbox": "true",
+                  "target": "x86_64-unknown-linux-musl",
+                  "v8_cpu": "x64",
+                  "variant": "ptrcomp-sandbox"
+                },
+                {
+                  "runner": "ubuntu-24.04-arm",
+                  "bazel_config": "ci-v8",
+                  "platform": "linux_arm64_musl",
+                  "sandbox": "false",
+                  "target": "aarch64-unknown-linux-musl",
+                  "v8_cpu": "arm64",
+                  "variant": "release"
+                },
+                {
+                  "runner": "ubuntu-24.04-arm",
+                  "bazel_config": "ci-v8",
+                  "platform": "linux_arm64_musl",
+                  "sandbox": "true",
+                  "target": "aarch64-unknown-linux-musl",
+                  "v8_cpu": "arm64",
+                  "variant": "ptrcomp-sandbox"
+                }
+              ]
+            }
+          },
+          "step_count": 12
+        },
+        "build-windows-source": {
+          "timeout_minutes": "${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 240 || matrix.target == 'aarch64-pc-windows-msvc' && 90 || 30 }}",
+          "if": "${{ needs.metadata.outputs.windows_source_required == 'true' }}",
+          "strategy": {
+            "fail-fast": "false",
+            "matrix": {
+              "include": [
+                {
+                  "runner": "windows-2025",
+                  "target": "x86_64-pc-windows-msvc"
+                },
+                {
+                  "runner": "windows-2025",
+                  "target": "aarch64-pc-windows-msvc"
+                }
+              ]
+            }
+          },
+          "step_count": 17
+        }
+      },
+      "original_tests": {
+        "path": ".github/scripts/test_v8_canary_changes.py",
+        "source_sha256": "b71e91ab1e13cfbf2924987dc18a12bb17f16c5bb25adfd631dde3016eb7c3d2",
+        "original_test_names": [
+          "test_resolved_v8_version",
+          "test_unrelated_cargo_manifest_change_does_not_require_source_build",
+          "test_v8_version_change_requires_source_build",
+          "test_module_helper_change_requires_source_build",
+          "test_shared_ci_setup_changes_require_canary_and_source_build",
+          "test_v8_poc_changes_require_canary",
+          "test_v8_poc_bazel_sandbox_feature_change_requires_both_matrices",
+          "test_manual_dispatch_requires_source_build",
+          "test_changed_files_excludes_changes_made_only_on_base_branch",
+          "test_unusable_historical_lock_requires_both_matrices",
+          "test_invalid_head_lock_fails_without_workflow_outputs"
+        ],
+        "test_count": 11,
+        "exit": 0,
+        "stdout": "",
+        "stderr": "test_changed_files_excludes_changes_made_only_on_base_branch (__main__.V8CanaryChangesTest.test_changed_files_excludes_changes_made_only_on_base_branch) ... ok\ntest_invalid_head_lock_fails_without_workflow_outputs (__main__.V8CanaryChangesTest.test_invalid_head_lock_fails_without_workflow_outputs) ... ok\ntest_manual_dispatch_requires_source_build (__main__.V8CanaryChangesTest.test_manual_dispatch_requires_source_build) ... ok\ntest_module_helper_change_requires_source_build (__main__.V8CanaryChangesTest.test_module_helper_change_requires_source_build) ... ok\ntest_resolved_v8_version (__main__.V8CanaryChangesTest.test_resolved_v8_version) ... ok\ntest_shared_ci_setup_changes_require_canary_and_source_build (__main__.V8CanaryChangesTest.test_shared_ci_setup_changes_require_canary_and_source_build) ... ok\ntest_unrelated_cargo_manifest_change_does_not_require_source_build (__main__.V8CanaryChangesTest.test_unrelated_cargo_manifest_change_does_not_require_source_build) ... ok\ntest_unusable_historical_lock_requires_both_matrices (__main__.V8CanaryChangesTest.test_unusable_historical_lock_requires_both_matrices) ... ok\ntest_v8_poc_bazel_sandbox_feature_change_requires_both_matrices (__main__.V8CanaryChangesTest.test_v8_poc_bazel_sandbox_feature_change_requires_both_matrices) ... ok\ntest_v8_poc_changes_require_canary (__main__.V8CanaryChangesTest.test_v8_poc_changes_require_canary) ... ok\ntest_v8_version_change_requires_source_build (__main__.V8CanaryChangesTest.test_v8_version_change_requires_source_build) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 1.647s\n\nOK\n",
+        "elapsed_seconds": 2.0100677013397217,
+        "log_sha256": "2c9ab4dc44f6c8818b9dfab984f4c750f827a990936a18a5ee7ed88011a935ea",
+        "source_bytes_after_unchanged": true
+      },
+      "new_test_bodies": 0,
+      "source_changes": 0
     }
   ],
   "remaining_native_validation": [
