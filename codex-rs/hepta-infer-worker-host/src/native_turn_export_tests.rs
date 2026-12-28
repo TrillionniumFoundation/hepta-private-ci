@@ -5,9 +5,10 @@ use std::os::unix::fs::PermissionsExt;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_infer_worker_host::native_app_server::NativeTurnCaptureCapacityV1;
 
-fn owner() -> NativeTurnObservationOwnerV1 {
+fn owner() -> Result<NativeTurnObservationOwnerV1> {
     NativeTurnObservationOwnerV1::new(
-        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap(),
+        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")
+            .map_err(|error| format!("observation fixture agent: {error:?}"))?,
         /*generation*/ 1,
         "fixture-model".to_string(),
         NativeTurnCaptureCapacityV1 {
@@ -15,7 +16,7 @@ fn owner() -> NativeTurnObservationOwnerV1 {
             maximum_payload_bytes: 1024,
         },
     )
-    .unwrap()
+    .map_err(|error| format!("observation fixture owner: {error:?}").into())
 }
 
 #[test]
@@ -29,7 +30,7 @@ fn unavailable_capture_is_explicit_private_and_does_not_decode_existing_state() 
         0o600
     );
     assert_eq!(
-        output.finish(&owner()),
+        output.finish(&owner()?),
         json!({
             "schema": "hepta.native.observed-turn-export-status.v1",
             "request_id": "request-1",
@@ -87,7 +88,7 @@ fn replaced_output_reports_failure_without_overwriting_the_replacement() -> Resu
     let retained = root.join("original.json");
     std::fs::rename(&path, &retained)?;
     std::fs::write(&path, b"replacement must survive")?;
-    assert_eq!(output.finish(&owner())["status"], "failed");
+    assert_eq!(output.finish(&owner()?)["status"], "failed");
     assert_eq!(std::fs::read(&path)?, b"replacement must survive");
     assert_eq!(std::fs::read(&retained)?, original);
     Ok(())

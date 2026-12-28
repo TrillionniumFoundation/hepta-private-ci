@@ -24,6 +24,8 @@ Reads one prompt from stdin; an independent final-use authority must sign the ex
 --capture-native-turn-record is plain-input only and publishes a bounded private record in an existing canonical mode 0700 owner directory. File export grants no Memory, Replay or training permission. --remember-native-turn-with-dev-owner makes one explicit private Provisional write through a separately configured owner; an unknown result must never be retried automatically.
 Output generation executes a fixed text/JSON structure contract and cannot be combined with --context-query, --intelligence-*, or native turn observation/capture/persistence options.
 Profile schema 1 generates on Emit; schema 2 explicitly seals the last observed native candidate locally without another model call.
+Native process capture is an explicit intelligence-only opt-in: --native-capture-config ABSOLUTE_JSON --native-capture-config-digest HEX. It requires the existing capture owner, Replay source, original Generator Decision and independent Observer. In this mode stdout wraps the original physical output with a separate capture status; a capture receipt grants no new model use.
+Linux explicit Generator intent: hepta-infer-worker capture-decision --operation admit|history --config ABSOLUTE_JSON --config-digest HEX. This separate command never dispatches a provider or creates a Generator signature; retain the original configuration for history after any unknown reply.
 ");
     Ok(())
 }

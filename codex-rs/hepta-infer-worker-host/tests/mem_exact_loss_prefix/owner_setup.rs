@@ -116,12 +116,12 @@ pub fn open(root: &Path, clock: Clock, libraries: CellMemCreditLibrariesV1) -> R
                 scope_digest: digest(&format!("vertical-{name}")),
                 objective_digest: digest("literal-mem-credit-function-check"),
             },
-            generation(1),
+            generation(1)?,
             256,
         ))
     };
     let profile = checked(CellMemCreditProfileV1::new(
-        scope("persistent-memory"),
+        scope("persistent-memory")?,
         clock.digest,
         libraries,
         (super::Q / 2) as u32,

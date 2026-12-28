@@ -1,4 +1,5 @@
 //! Explicitly ignored real-library integration. No call occurs in ordinary gates.
+#![cfg(test)]
 #![cfg(target_os = "linux")]
 #[path = "mem_credit_native/artifacts.rs"]
 mod artifacts;

@@ -5,11 +5,10 @@ use codex_hepta_types::Digest32;
 use pretty_assertions::assert_eq;
 use std::process::Command;
 
-fn receiver() -> Command {
-    let mut command =
-        Command::new(codex_utils_cargo_bin::cargo_bin("hepta-neural-agentd").unwrap());
+fn receiver() -> Result<Command, codex_utils_cargo_bin::CargoBinError> {
+    let mut command = Command::new(codex_utils_cargo_bin::cargo_bin("hepta-neural-agentd")?);
     command.env_clear();
-    command
+    Ok(command)
 }
 
 fn cell_host_arguments() -> Vec<String> {
@@ -24,19 +23,22 @@ fn cell_host_arguments() -> Vec<String> {
 }
 
 #[test]
-fn chain_three_host_arguments_cannot_create_recovery_authority() {
-    let output = receiver().args(cell_host_arguments()).output().unwrap();
+fn chain_three_host_arguments_cannot_create_recovery_authority()
+-> Result<(), Box<dyn std::error::Error>> {
+    let output = receiver()?.args(cell_host_arguments()).output()?;
     assert!(!output.status.success());
     assert!(
         String::from_utf8_lossy(&output.stderr)
             .contains("both evidence recovery frontier and signer trust are required")
     );
     assert!(output.stdout.is_empty());
+    Ok(())
 }
 
 #[test]
-fn explicit_recovery_inputs_reach_the_original_registry_environment_gate() {
-    let output = receiver()
+fn explicit_recovery_inputs_reach_the_original_registry_environment_gate()
+-> Result<(), Box<dyn std::error::Error>> {
+    let output = receiver()?
         .args(cell_host_arguments())
         .args([
             "--evidence-recovery-frontier-file",
@@ -44,22 +46,23 @@ fn explicit_recovery_inputs_reach_the_original_registry_environment_gate() {
             "--evidence-recovery-frontier-trust-file",
             "/trusted/trust.json",
         ])
-        .output()
-        .unwrap();
+        .output()?;
     assert!(!output.status.success());
     assert!(
         String::from_utf8_lossy(&output.stderr).contains(codex_hepta_paths::HEPTA_FLEET_ROOT_ENV)
     );
     assert!(output.stdout.is_empty());
+    Ok(())
 }
 
 #[test]
-fn original_apply_patch_helper_precedes_every_daemon_requirement() {
+fn original_apply_patch_helper_precedes_every_daemon_requirement()
+-> Result<(), Box<dyn std::error::Error>> {
     let directory = tempfile::tempdir().unwrap();
-    let output = receiver().current_dir(directory.path()).args([
+    let output = receiver()?.current_dir(directory.path()).args([
         "--codex-run-as-apply-patch",
         "*** Begin Patch\n*** Add File: helper_result.txt\n+original helper ran\n*** End Patch\n",
-    ]).output().unwrap();
+    ]).output()?;
     assert!(
         output.status.success(),
         "{}",
@@ -69,10 +72,12 @@ fn original_apply_patch_helper_precedes_every_daemon_requirement() {
         std::fs::read_to_string(directory.path().join("helper_result.txt")).unwrap(),
         "original helper ran\n"
     );
+    Ok(())
 }
 
 #[test]
-fn real_registry_identity_reaches_recovery_preflight_before_host_decoding() {
+fn real_registry_identity_reaches_recovery_preflight_before_host_decoding()
+-> Result<(), Box<dyn std::error::Error>> {
     use codex_hepta_contracts::AgentId;
     use codex_hepta_fleet::AgentLifecycle;
     use codex_hepta_fleet::AgentManifest;
@@ -114,7 +119,7 @@ fn real_registry_identity_reaches_recovery_preflight_before_host_decoding() {
         std::fs::write(path, b"{}").unwrap();
         std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600)).unwrap();
     }
-    let output = receiver()
+    let output = receiver()?
         .current_dir(&workspace)
         .env(codex_hepta_paths::HEPTA_FLEET_ROOT_ENV, fleet.as_path())
         .env("HEPTA_AGENT_ID", agent.as_str())
@@ -130,8 +135,7 @@ fn real_registry_identity_reaches_recovery_preflight_before_host_decoding() {
         .arg(frontier)
         .arg("--evidence-recovery-frontier-trust-file")
         .arg(trust)
-        .output()
-        .unwrap();
+        .output()?;
     assert!(!output.status.success());
     let stderr = String::from_utf8_lossy(&output.stderr);
     assert!(
@@ -144,17 +148,19 @@ fn real_registry_identity_reaches_recovery_preflight_before_host_decoding() {
     );
     assert!(!record.layout.agentd_control_socket().exists());
     assert!(!record.layout.app_server_socket().exists());
+    Ok(())
 }
 
 #[test]
-fn explicit_help_is_a_metadata_exit_before_every_owner_requirement() {
+fn explicit_help_is_a_metadata_exit_before_every_owner_requirement()
+-> Result<(), Box<dyn std::error::Error>> {
     for arguments in [
         vec!["--help"],
         vec!["--host-format", "owner-v1", "--help"],
         vec!["--host-format", "owner-v2", "--help"],
         vec!["--host-format", "cell-v2", "--help"],
     ] {
-        let output = receiver().args(arguments).output().unwrap();
+        let output = receiver()?.args(arguments).output()?;
         assert!(
             output.status.success(),
             "{}",
@@ -180,21 +186,22 @@ fn explicit_help_is_a_metadata_exit_before_every_owner_requirement() {
         vec!["--help", "--help"],
         vec!["--root-production-profile", "notes-organ-v1", "--help"],
     ] {
-        let output = receiver().args(arguments).output().unwrap();
+        let output = receiver()?.args(arguments).output()?;
         assert!(!output.status.success());
         assert!(output.stdout.is_empty());
     }
+    Ok(())
 }
 
 #[test]
-fn original_apply_patch_alias_rejects_extra_arguments_before_daemon_parsing() {
+fn original_apply_patch_alias_rejects_extra_arguments_before_daemon_parsing()
+-> Result<(), Box<dyn std::error::Error>> {
     use std::os::unix::process::CommandExt;
 
-    let output = receiver()
+    let output = receiver()?
         .arg0("apply_patch")
         .args(["--host-format", "cell-v2"])
-        .output()
-        .unwrap();
+        .output()?;
     assert_eq!(output.status.code(), Some(2));
     let diagnostic = format!(
         "{}{}",
@@ -209,4 +216,5 @@ fn original_apply_patch_alias_rejects_extra_arguments_before_daemon_parsing() {
         !diagnostic.contains("requires a reopenable native image"),
         "{diagnostic}"
     );
+    Ok(())
 }

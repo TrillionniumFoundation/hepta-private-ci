@@ -29,22 +29,22 @@ const OLD_CHECK: &str = "9de247d1f42749455c02e94f73979005d2a050d90456699d3ef4cb7
 fn checked<T, E: std::fmt::Debug>(value: std::result::Result<T, E>) -> Result<T> {
     value.map_err(|e| format!("original API rejected: {e:?}").into())
 }
-fn id(value: &str) -> StableId {
-    StableId::new(value).expect("fixed original ID")
+fn id(value: &str) -> Result<StableId> {
+    checked(StableId::new(value))
 }
-fn generation(value: u64) -> Generation {
-    Generation::new(value).expect("fixed generation")
+fn generation(value: u64) -> Result<Generation> {
+    checked(Generation::new(value))
 }
 fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
-fn scope(cell: &str) -> CellScopeV1 {
-    CellScopeV1 {
-        agent_id: id("mem-credit-native-fixture"),
-        cell_id: id(cell),
-        run_id: id("two-original-parents"),
+fn scope(cell: &str) -> Result<CellScopeV1> {
+    Ok(CellScopeV1 {
+        agent_id: id("mem-credit-native-fixture")?,
+        cell_id: id(cell)?,
+        run_id: id("two-original-parents")?,
         principal_digest: digest("fixture-principal"),
-    }
+    })
 }
 fn original(config: &Value, role: &str) -> Result<Vec<u8>> {
     files::pinned(&config["originals"][role], 262144)
@@ -182,7 +182,7 @@ fn consume(
     port: &mut port::Port,
     clock: &owner_setup::Clock,
 ) -> Result<Value> {
-    let prefix = checked(owner.capture_accepted_prefix(&id("read-first-a")))?;
+    let prefix = checked(owner.capture_accepted_prefix(&id("read-first-a")?))?;
     let candidate = prefix.candidate();
     let credit = original_json(config, "credit")?;
     let read = original_json(config, "read")?;
@@ -238,7 +238,7 @@ fn consume(
         "workspace_before":raw.workspace_before,"workspace_after":raw.workspace_after}),
     )?;
     checked(owner.require_accepted_prefix_current(input.prefix()))?;
-    let after = checked(owner.capture_accepted_prefix(&id("read-first-a")))?;
+    let after = checked(owner.capture_accepted_prefix(&id("read-first-a")?))?;
     if &after != input.prefix() {
         return Err("owner prefix changed across one dispatch".into());
     }
@@ -371,7 +371,7 @@ fn mem_exact_loss_one_retained_accepted_prefix() -> Result<()> {
             return Err("post-attempt original/copied source frontier differs".into());
         }
         let held = owner.as_ref().ok_or("no actual owner observation")?;
-        let prefix = checked(held.capture_accepted_prefix(&id("read-first-a")))?;
+        let prefix = checked(held.capture_accepted_prefix(&id("read-first-a")?))?;
         checked(held.require_accepted_prefix_current(&prefix))?;
         let usage = evidence::usage(held)?;
         if usage["native_lower"] != 21 || usage["native_upper"] != 21 || usage["pending"] != false {
