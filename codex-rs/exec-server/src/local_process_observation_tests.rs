@@ -132,7 +132,7 @@ async fn blocked_stdin_reservation_wakes_for_retained_outcome() {
 async fn actual_exit_fact_survives_cancelled_map_publication() {
     let backend = LocalProcess::default();
     let mut process = spawn_test_process(&backend, "cancelled-exit-publication").await;
-    let (custody, accepted_stdin_write_ids) = {
+    let (custody, accepted_stdin_write_ids, mut events) = {
         let mut processes = backend.inner.processes.lock().await;
         let Some(ProcessEntry::Running(running)) = processes.get_mut(&process.process_id) else {
             panic!("fixture process must be running");
@@ -141,6 +141,7 @@ async fn actual_exit_fact_survives_cancelled_map_publication() {
         (
             Arc::clone(&running.custody),
             Arc::clone(&running.accepted_stdin_write_ids),
+            running.events.subscribe(),
         )
     };
     accepted_stdin_write_ids
@@ -204,6 +205,52 @@ async fn actual_exit_fact_survives_cancelled_map_publication() {
         .reserve(Arc::clone(&backend.inner))
         .expect("the same observed owner has released its reservation");
     drop(next);
+
+    // The original observer cannot publish anymore. EOF must forward its real
+    // retained exit before closing output, so live consumers see both facts.
+    drop(process.stdout_tx);
+    drop(process.stderr_tx);
+    let terminal_events = timeout(Duration::from_secs(/*secs*/ 1), async {
+        [
+            events.recv().await.expect("retained native exit event"),
+            events.recv().await.expect("output closed event"),
+        ]
+    })
+    .await
+    .expect("original output closure observation budget");
+    assert_eq!(
+        terminal_events,
+        [
+            ExecProcessEvent::Exited {
+                seq: 1,
+                exit_code: 47,
+                sandbox_denied: Some(false),
+            },
+            ExecProcessEvent::Closed { seq: 2 },
+        ]
+    );
+    let closed = backend
+        .exec_read(ReadParams {
+            process_id: process.process_id.clone(),
+            after_seq: None,
+            max_bytes: None,
+            wait_ms: Some(0),
+        })
+        .await
+        .expect("retained exit and closure share one observation");
+    assert_eq!(
+        closed,
+        ReadResponse {
+            chunks: Vec::new(),
+            next_seq: 3,
+            exited: true,
+            exit_code: Some(47),
+            closed: true,
+            failure: None,
+            indeterminate: None,
+            sandbox_denied: false,
+        }
+    );
     backend.shutdown().await;
 }
 

@@ -1114,21 +1114,9 @@ async fn watch_exit(
         }
     };
     let sandboxed = {
-        let mut processes = inner.processes.lock().await;
-        match processes.get_mut(&process_id) {
-            Some(ProcessEntry::Running(process)) => {
-                let sandboxed = process.sandbox != SandboxType::None;
-                if let Some(metrics) = process.metrics.take() {
-                    metrics.finish(if process.termination_requested {
-                        "terminated"
-                    } else if exit_code == 0 {
-                        "success"
-                    } else {
-                        "error"
-                    });
-                }
-                sandboxed
-            }
+        let processes = inner.processes.lock().await;
+        match processes.get(&process_id) {
+            Some(ProcessEntry::Running(process)) => process.sandbox != SandboxType::None,
             Some(ProcessEntry::Starting(_)) | None => false,
         }
     };
@@ -1138,48 +1126,7 @@ async fn watch_exit(
     let notification = {
         let mut processes = inner.processes.lock().await;
         if let Some(ProcessEntry::Running(process)) = processes.get_mut(&process_id) {
-            let seq = process.next_seq;
-            process.next_seq += 1;
-            process.exit_code = Some(exit_code);
-            process.indeterminate = None;
-            if process.sandbox != SandboxType::None {
-                let mut stdout = Vec::new();
-                let mut stderr = Vec::new();
-                let mut aggregated = Vec::new();
-                for chunk in &process.output {
-                    match chunk.stream {
-                        ExecOutputStream::Stdout | ExecOutputStream::Pty => {
-                            stdout.extend_from_slice(&chunk.chunk);
-                        }
-                        ExecOutputStream::Stderr => stderr.extend_from_slice(&chunk.chunk),
-                    }
-                    aggregated.extend_from_slice(&chunk.chunk);
-                }
-                let exec_output = ExecToolCallOutput {
-                    exit_code,
-                    stdout: StreamOutput::new(String::from_utf8_lossy(&stdout).into_owned()),
-                    stderr: StreamOutput::new(String::from_utf8_lossy(&stderr).into_owned()),
-                    aggregated_output: StreamOutput::new(
-                        String::from_utf8_lossy(&aggregated).into_owned(),
-                    ),
-                    ..Default::default()
-                };
-                // Transport the classification to the caller; recording there
-                // attaches audit context once and avoids duplicate events.
-                process.sandbox_denied = is_likely_sandbox_denied(process.sandbox, &exec_output);
-            }
-            let _ = process.wake_tx.send(seq);
-            process.events.publish(ExecProcessEvent::Exited {
-                seq,
-                exit_code,
-                sandbox_denied: Some(process.sandbox_denied),
-            });
-            Some(ExecExitedNotification {
-                process_id: process_id.clone(),
-                seq,
-                exit_code,
-                sandbox_denied: Some(process.sandbox_denied),
-            })
+            publish_observed_exit(&process_id, process, exit_code)
         } else {
             None
         }
@@ -1194,6 +1141,66 @@ async fn watch_exit(
     }
 
     maybe_emit_closed(process_id, Arc::clone(&inner)).await;
+}
+
+fn publish_observed_exit(
+    process_id: &ProcessId,
+    process: &mut RunningProcess,
+    exit_code: i32,
+) -> Option<ExecExitedNotification> {
+    if process.exit_code.is_some() {
+        return None;
+    }
+
+    if let Some(metrics) = process.metrics.take() {
+        metrics.finish(if process.termination_requested {
+            "terminated"
+        } else if exit_code == 0 {
+            "success"
+        } else {
+            "error"
+        });
+    }
+    let seq = process.next_seq;
+    process.next_seq += 1;
+    process.exit_code = Some(exit_code);
+    process.indeterminate = None;
+    if process.sandbox != SandboxType::None {
+        let mut stdout = Vec::new();
+        let mut stderr = Vec::new();
+        let mut aggregated = Vec::new();
+        for chunk in &process.output {
+            match chunk.stream {
+                ExecOutputStream::Stdout | ExecOutputStream::Pty => {
+                    stdout.extend_from_slice(&chunk.chunk);
+                }
+                ExecOutputStream::Stderr => stderr.extend_from_slice(&chunk.chunk),
+            }
+            aggregated.extend_from_slice(&chunk.chunk);
+        }
+        let exec_output = ExecToolCallOutput {
+            exit_code,
+            stdout: StreamOutput::new(String::from_utf8_lossy(&stdout).into_owned()),
+            stderr: StreamOutput::new(String::from_utf8_lossy(&stderr).into_owned()),
+            aggregated_output: StreamOutput::new(String::from_utf8_lossy(&aggregated).into_owned()),
+            ..Default::default()
+        };
+        // Transport the classification to the caller; recording there
+        // attaches audit context once and avoids duplicate events.
+        process.sandbox_denied = is_likely_sandbox_denied(process.sandbox, &exec_output);
+    }
+    let _ = process.wake_tx.send(seq);
+    process.events.publish(ExecProcessEvent::Exited {
+        seq,
+        exit_code,
+        sandbox_denied: Some(process.sandbox_denied),
+    });
+    Some(ExecExitedNotification {
+        process_id: process_id.clone(),
+        seq,
+        exit_code,
+        sandbox_denied: Some(process.sandbox_denied),
+    })
 }
 
 async fn publish_indeterminate(
@@ -1250,19 +1257,23 @@ async fn finish_output_stream(process_id: ProcessId, inner: Arc<Inner>) {
 }
 
 async fn maybe_emit_closed(process_id: ProcessId, inner: Arc<Inner>) {
-    let (notification, output_notify, network_proxy_handle) = {
+    let (exit_notification, notification, output_notify, network_proxy_handle) = {
         let mut processes = inner.processes.lock().await;
         let Some(ProcessEntry::Running(process)) = processes.get_mut(&process_id) else {
             return;
         };
 
-        let exit_code = process.exit_code.or(process.custody.observed_exit_code());
-        if process.closed || process.open_streams != 0 || exit_code.is_none() {
+        if process.closed || process.open_streams != 0 {
             return;
         }
+        let Some(exit_code) = process.exit_code.or(process.custody.observed_exit_code()) else {
+            return;
+        };
 
-        process.exit_code = exit_code;
-        process.indeterminate = None;
+        // EOF may acquire the map lock before the native-exit publisher. Keep
+        // its retained observation, but publish Exited before Closed under this
+        // same lock even if the original publisher was cancelled.
+        let exit_notification = publish_observed_exit(&process_id, process, exit_code);
         process.closed = true;
         if let Some(network_policy_shutdown) = process.network_policy_shutdown.take() {
             network_policy_shutdown.cancel();
@@ -1272,6 +1283,7 @@ async fn maybe_emit_closed(process_id: ProcessId, inner: Arc<Inner>) {
         let _ = process.wake_tx.send(seq);
         process.events.publish(ExecProcessEvent::Closed { seq });
         (
+            exit_notification,
             ExecClosedNotification {
                 process_id: process_id.clone(),
                 seq,
@@ -1304,6 +1316,11 @@ async fn maybe_emit_closed(process_id: ProcessId, inner: Arc<Inner>) {
     });
 
     if let Some(notifications) = notification_sender(&inner) {
+        if let Some(exit_notification) = exit_notification {
+            let _ = notifications
+                .notify(crate::protocol::EXEC_EXITED_METHOD, &exit_notification)
+                .await;
+        }
         let _ = notifications
             .notify(EXEC_CLOSED_METHOD, &notification)
             .await;
