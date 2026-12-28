@@ -3,11 +3,15 @@ use super::super::InferenceRequest;
 use super::super::Reservation;
 use super::*;
 use crate::NeuronFeatureTerminalStatusV1;
+use crate::fixture::FixtureValue;
 use crate::verify_neuron_feature_receipt_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use std::fs;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
@@ -17,6 +21,18 @@ const Q: i64 = 1 << 24;
 
 fn checked<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     result.unwrap_or_else(|error| panic!("{error:?}"))
+}
+
+// Read through the file that owns the exclusive lock and restore its cursor.
+// Windows can reject a read through a second handle while the owner is live.
+fn snapshot(mut file: &fs::File) -> std::io::Result<Vec<u8>> {
+    let position = file.stream_position()?;
+    file.rewind()?;
+    let mut bytes = Vec::new();
+    let read = file.read_to_end(&mut bytes);
+    file.seek(SeekFrom::Start(position))?;
+    read?;
+    Ok(bytes)
 }
 
 fn d(value: &str) -> Digest32 {
@@ -45,7 +61,7 @@ impl Fixture {
 
 impl Drop for Fixture {
     fn drop(&mut self) {
-        let _ = fs::remove_dir_all(self.0.parent().expect("fixture parent"));
+        let _ = fs::remove_dir_all(self.0.parent().fixture_value("fixture parent"));
     }
 }
 
@@ -146,12 +162,12 @@ fn existing_journal_reopens_exact_full_numeric_receipt_without_changing_reservat
         checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req)));
     checked(verify_neuron_feature_receipt_v1(&req, &receipt));
     assert_eq!(receipt.drive_q24, vec![Q / 2, Q / 4]);
-    let bytes = checked(fs::read(&fixture.0));
+    let bytes = checked(snapshot(&control.file));
     assert_eq!(
         checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req))),
         receipt
     );
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    assert_eq!(checked(snapshot(&control.file)), bytes);
     drop(control);
     let control = fixture.open();
     assert_eq!(
@@ -163,7 +179,7 @@ fn existing_journal_reopens_exact_full_numeric_receipt_without_changing_reservat
         })
     );
     assert_eq!(control.get("run").cloned(), legacy);
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    assert_eq!(checked(snapshot(&control.file)), bytes);
 }
 
 #[test]
@@ -176,7 +192,7 @@ fn pending_reopen_and_changed_identity_cannot_create_a_second_intent() {
     assert!(DurableInferenceControl::open(&fixture.0, /*capacity*/ 2048).is_err());
     drop(control);
     let mut control = fixture.open();
-    let bytes = checked(fs::read(&fixture.0));
+    let bytes = checked(snapshot(&control.file));
     assert_eq!(
         control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()),
         Err(Error::Conflict)
@@ -195,11 +211,11 @@ fn pending_reopen_and_changed_identity_cannot_create_a_second_intent() {
     );
     assert_eq!(
         checked(control.neuron_feature_record(&req))
-            .expect("pending")
+            .fixture_value("pending")
             .receipt,
         None
     );
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    assert_eq!(checked(snapshot(&control.file)), bytes);
 }
 
 #[test]
@@ -208,16 +224,16 @@ fn mismatched_binding_or_actual_output_fails_before_append() {
     let req = request("bound");
     let mut control = fixture.open();
     checked(assign(&mut control, &req));
-    let bytes = checked(fs::read(&fixture.0));
+    let bytes = checked(snapshot(&control.file));
     let mut changed = req.clone();
     changed.feature_vector_q24[0] += 1;
     assert_eq!(
         control.begin_neuron_feature(/*now_ms*/ 10, changed, runtime()),
         Err(Error::Conflict)
     );
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    assert_eq!(checked(snapshot(&control.file)), bytes);
     checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
-    let bytes = checked(fs::read(&fixture.0));
+    let bytes = checked(snapshot(&control.file));
     let mut wrong_runtime = runtime();
     wrong_runtime.device_digest = d("different-device");
     assert_eq!(
@@ -231,7 +247,7 @@ fn mismatched_binding_or_actual_output_fails_before_append() {
             .record_neuron_feature_observation(&req, runtime(), invalid)
             .is_err()
     );
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    assert_eq!(checked(snapshot(&control.file)), bytes);
 }
 
 #[test]
@@ -273,7 +289,7 @@ fn pending_receipt_budget_is_protected_from_other_appends_and_released_by_result
         }
     }
     assert!(pending > 0 && pending < 2048);
-    let bytes = checked(fs::read(&fixture.0));
+    let bytes = checked(snapshot(&control.file));
     // Blank lines are valid legacy journal content. The common append path must
     // reject their growth while complete pending receipts own this space.
     let remaining = super::super::MAX_JOURNAL_BYTES
@@ -281,7 +297,7 @@ fn pending_receipt_budget_is_protected_from_other_appends_and_released_by_result
         - control.neuron.pending_receipt_bytes();
     let growth = "\n".repeat(remaining as usize + 1);
     assert_eq!(control.append(&growth), Err(Error::CapacityExceeded));
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    assert_eq!(checked(snapshot(&control.file)), bytes);
     let req = request("budget:0");
     checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req)));
     checked(control.append(&growth));
@@ -289,7 +305,7 @@ fn pending_receipt_budget_is_protected_from_other_appends_and_released_by_result
     let reopened = fixture.open();
     assert!(
         checked(reopened.neuron_feature_record(&req))
-            .expect("record")
+            .fixture_value("record")
             .receipt
             .is_some()
     );
@@ -318,8 +334,54 @@ fn failed_real_file_write_poison_fences_readback_until_reopen() {
     let reopened = fixture.open();
     assert_eq!(
         checked(reopened.neuron_feature_record(&req))
-            .expect("pending")
+            .fixture_value("pending")
             .receipt,
         None
+    );
+}
+
+#[test]
+fn live_receipt_snapshots_preserve_partial_reads_across_completion() {
+    fn check_cursor(control: &DurableInferenceControl) -> Vec<u8> {
+        let mut file = &control.file;
+        checked(file.rewind());
+        let mut expected = Vec::new();
+        checked(file.read_to_end(&mut expected));
+        assert!(expected.len() > 1);
+        for offset in [0, expected.len() / 2, expected.len()] {
+            let position = checked(u64::try_from(offset));
+            checked(file.seek(SeekFrom::Start(position)));
+            assert_eq!(checked(snapshot(file)), expected);
+            assert_eq!(checked(file.stream_position()), position);
+            let mut suffix = Vec::new();
+            checked(file.read_to_end(&mut suffix));
+            assert_eq!(suffix.as_slice(), &expected[offset..]);
+        }
+        expected
+    }
+
+    let fixture = Fixture::new();
+    let req = request("snapshot-cursor");
+    let mut control = fixture.open();
+    checked(assign(&mut control, &req));
+    checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
+    let pending = check_cursor(&control);
+    let receipt =
+        checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req)));
+    checked(verify_neuron_feature_receipt_v1(&req, &receipt));
+    let completed = check_cursor(&control);
+    assert!(completed.len() > pending.len());
+    assert!(completed.starts_with(&pending));
+    drop(control);
+    assert_eq!(checked(fs::read(&fixture.0)), completed);
+    let restored = fixture.open();
+    assert_eq!(check_cursor(&restored), completed);
+    assert_eq!(
+        checked(restored.neuron_feature_record(&req)),
+        Some(&NeuronFeatureJournalRecordV1 {
+            request: req,
+            runtime: runtime(),
+            receipt: Some(receipt),
+        })
     );
 }

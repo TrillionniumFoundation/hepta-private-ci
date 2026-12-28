@@ -387,13 +387,14 @@ pub fn feature_content_digest_v2(features_q24: &[i64]) -> Digest32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::fixture::FixtureValue;
 
     fn identity(principal: &str, purpose: &str, epoch: u64) -> SharedFeatureIdentityV2 {
         SharedFeatureIdentityV2 {
-            principal_id: StableId::new(principal.to_string()).expect("principal"),
-            purpose_id: StableId::new(purpose.to_string()).expect("purpose"),
-            scope_id: StableId::new("scope.decision").expect("scope"),
-            generation: Generation::new(5).expect("generation"),
+            principal_id: StableId::new(principal.to_string()).fixture_value("principal"),
+            purpose_id: StableId::new(purpose.to_string()).fixture_value("purpose"),
+            scope_id: StableId::new("scope.decision").fixture_value("scope"),
+            generation: Generation::new(5).fixture_value("generation"),
             authority_epoch: epoch,
             encoder_digest: Digest32::of_bytes(b"encoder"),
             tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -407,47 +408,50 @@ mod tests {
 
     #[test]
     fn shared_immutable_buffer_is_reused_without_scope_alias() {
-        let mut cache = SharedFeatureCacheV2::new(2, 128).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(2, 128).fixture_value("cache");
         let id = identity("principal.a", "purpose.read", 2);
         let frame = cache
             .insert(10, id.clone(), 100, Arc::from([1_i64, 2, 3]))
-            .expect("insert");
-        let hit = cache.get(20, &id).expect("lookup").expect("present");
+            .fixture_value("insert");
+        let hit = cache
+            .get(20, &id)
+            .fixture_value("lookup")
+            .fixture_value("present");
         assert!(Arc::ptr_eq(&frame, &hit));
         assert_eq!(cache.resident_bytes(), 24);
         assert!(
             cache
                 .get(20, &identity("principal.b", "purpose.read", 2))
-                .expect("lookup")
+                .fixture_value("lookup")
                 .is_none()
         );
         assert!(
             cache
                 .get(20, &identity("principal.a", "purpose.write", 2))
-                .expect("lookup")
+                .fixture_value("lookup")
                 .is_none()
         );
         assert!(
             cache
                 .get(20, &identity("principal.a", "purpose.read", 3))
-                .expect("lookup")
+                .fixture_value("lookup")
                 .is_none()
         );
-        assert!(cache.get(100, &id).expect("lookup").is_none());
+        assert!(cache.get(100, &id).fixture_value("lookup").is_none());
     }
 
     #[test]
     fn never_replace_cached_identity_with_different_bytes_or_expiry() {
-        let mut cache = SharedFeatureCacheV2::new(2, 128).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(2, 128).fixture_value("cache");
         let id = identity("p", "q", 2);
         let existing = cache
             .insert(10, id.clone(), 100, Arc::from([2_i64, 4]))
-            .expect("insert");
+            .fixture_value("insert");
         assert!(Arc::ptr_eq(
             &existing,
             &cache
                 .insert(10, id.clone(), 100, Arc::from([2_i64, 4]))
-                .expect("idempotent")
+                .fixture_value("idempotent")
         ));
         assert_eq!(
             cache.insert(10, id.clone(), 100, Arc::from([2_i64, 5])),
@@ -461,14 +465,14 @@ mod tests {
 
     #[test]
     fn capacity_bounds_and_q24_validation_fail_closed() {
-        let mut cache = SharedFeatureCacheV2::new(1, 16).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(1, 16).fixture_value("cache");
         assert_eq!(
             cache.insert(10, identity("p", "q", 2), 11, Arc::from([9_i64 << 24])),
             Err(SharedFeatureErrorV2::InvalidFeature)
         );
         cache
             .insert(10, identity("p", "q", 2), 20, Arc::from([1_i64, 2]))
-            .expect("insert");
+            .fixture_value("insert");
         assert_eq!(
             cache.insert(10, identity("p2", "q", 2), 20, Arc::from([1_i64])),
             Err(SharedFeatureErrorV2::CapacityExceeded)
@@ -482,15 +486,15 @@ mod tests {
 
     #[test]
     fn expired_capacity_is_reclaimed_without_evicting_live_entries() {
-        let mut cache = SharedFeatureCacheV2::new(2, 24).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(2, 24).fixture_value("cache");
         let old_id = identity("old", "purpose", 2);
         let old_snapshot = cache
             .insert(10, old_id.clone(), 20, Arc::from([1_i64]))
-            .expect("old snapshot");
+            .fixture_value("old snapshot");
         let live_id = identity("live", "purpose", 2);
         let live_snapshot = cache
             .insert(10, live_id.clone(), 40, Arc::from([2_i64]))
-            .expect("live snapshot");
+            .fixture_value("live snapshot");
         let new_id = identity("new", "purpose", 2);
         assert_eq!(
             cache.insert(19, new_id.clone(), 40, Arc::from([3_i64])),
@@ -511,32 +515,37 @@ mod tests {
         drop(old_snapshot);
         cache
             .insert(20, new_id.clone(), 40, Arc::from([3_i64]))
-            .expect("released expired capacity may be reused");
+            .fixture_value("released expired capacity may be reused");
         assert_eq!(cache.len(), 2);
         assert_eq!(cache.resident_bytes(), 16);
-        assert!(cache.get(20, &old_id).expect("expired lookup").is_none());
-        assert!(cache.get(20, &new_id).expect("new lookup").is_some());
+        assert!(
+            cache
+                .get(20, &old_id)
+                .fixture_value("expired lookup")
+                .is_none()
+        );
+        assert!(cache.get(20, &new_id).fixture_value("new lookup").is_some());
         let live_hit = cache
             .get(20, &live_id)
-            .expect("live lookup")
-            .expect("present");
+            .fixture_value("live lookup")
+            .fixture_value("present");
         assert!(Arc::ptr_eq(&live_snapshot, &live_hit));
     }
 
     #[test]
     fn expired_identity_can_be_readmitted_without_mutating_old_readers() {
-        let mut cache = SharedFeatureCacheV2::new(2, 32).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(2, 32).fixture_value("cache");
         let id = identity("p", "q", 2);
         let original = cache
             .insert(10, id.clone(), 20, Arc::from([1_i64, 2]))
-            .expect("original");
+            .fixture_value("original");
         assert_eq!(
             cache.insert(19, id.clone(), 30, Arc::from([3_i64, 4])),
             Err(SharedFeatureErrorV2::ConflictingSnapshot)
         );
         let replacement = cache
             .insert(20, id, 30, Arc::from([3_i64, 4]))
-            .expect("expired identity may be readmitted");
+            .fixture_value("expired identity may be readmitted");
         assert_ne!(original.content_digest, replacement.content_digest);
         assert_eq!(original.features_q24.as_ref(), &[1, 2]);
         assert_eq!(replacement.features_q24.as_ref(), &[3, 4]);
@@ -549,11 +558,11 @@ mod tests {
 
     #[test]
     fn revoked_feature_buffer_remains_charged_until_the_last_reader_drops() {
-        let mut cache = SharedFeatureCacheV2::new(2, 16).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(2, 16).fixture_value("cache");
         let old_id = identity("p", "purpose", 2);
         let snapshot = cache
             .insert(10, old_id.clone(), 40, Arc::from([1_i64, 2]))
-            .expect("old snapshot");
+            .fixture_value("old snapshot");
         let retained = Arc::clone(&snapshot.features_q24);
         drop(snapshot);
 
@@ -562,7 +571,7 @@ mod tests {
             1
         );
         assert!(cache.is_empty());
-        assert!(cache.get(11, &old_id).expect("old lookup").is_none());
+        assert!(cache.get(11, &old_id).fixture_value("old lookup").is_none());
         assert_eq!(cache.resident_bytes(), 16);
         let new_id = identity("p", "purpose", 3);
         assert_eq!(
@@ -574,13 +583,13 @@ mod tests {
 
         cache
             .insert(11, new_id, 40, Arc::from([3_i64]))
-            .expect("released buffer capacity may be reused");
+            .fixture_value("released buffer capacity may be reused");
         assert_eq!(cache.resident_bytes(), 8);
     }
 
     #[test]
     fn generation_and_epoch_fences_invalidate_only_target_scope() {
-        let mut cache = SharedFeatureCacheV2::new(4, 256).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(4, 256).fixture_value("cache");
         for (principal, epoch) in [("p", 2), ("p", 3), ("other", 2)] {
             cache
                 .insert(
@@ -589,34 +598,34 @@ mod tests {
                     100,
                     Arc::from([1_i64]),
                 )
-                .expect("insert");
+                .fixture_value("insert");
         }
-        let p = StableId::new("p".to_string()).expect("p");
-        let purpose = StableId::new("purpose".to_string()).expect("purpose");
+        let p = StableId::new("p".to_string()).fixture_value("p");
+        let purpose = StableId::new("purpose".to_string()).fixture_value("purpose");
         assert_eq!(cache.revoke_before_epoch(&p, &purpose, 3), 1);
         assert!(
             cache
                 .get(6, &identity("p", "purpose", 2))
-                .expect("lookup")
+                .fixture_value("lookup")
                 .is_none()
         );
         assert!(
             cache
                 .get(6, &identity("p", "purpose", 3))
-                .expect("lookup")
+                .fixture_value("lookup")
                 .is_some()
         );
         assert!(
             cache
                 .get(6, &identity("other", "purpose", 2))
-                .expect("lookup")
+                .fixture_value("lookup")
                 .is_some()
         );
         assert_eq!(
             cache.invalidate_other_generations(
                 &p,
                 &purpose,
-                Generation::new(8).expect("generation")
+                Generation::new(8).fixture_value("generation")
             ),
             1
         );
@@ -625,21 +634,21 @@ mod tests {
 
     #[test]
     fn late_producer_cannot_reinsert_a_revoked_epoch() {
-        let mut cache = SharedFeatureCacheV2::new(3, 128).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(3, 128).fixture_value("cache");
         let stale = identity("p", "purpose", 2);
         let current = identity("p", "purpose", 3);
         let unrelated = identity("other", "purpose", 2);
         let frame = cache
             .insert(1, stale.clone(), 100, Arc::from([1_i64]))
-            .expect("stale initial");
-        let principal = StableId::new("p".to_string()).expect("principal");
-        let purpose = StableId::new("purpose".to_string()).expect("purpose");
+            .fixture_value("stale initial");
+        let principal = StableId::new("p".to_string()).fixture_value("principal");
+        let purpose = StableId::new("purpose".to_string()).fixture_value("purpose");
         assert_eq!(cache.revoke_before_epoch(&principal, &purpose, 3), 1);
         assert_eq!(
             cache.insert(2, stale.clone(), 100, Arc::from([1_i64])),
             Err(SharedFeatureErrorV2::Fenced)
         );
-        assert!(cache.get(2, &stale).expect("stale lookup").is_none());
+        assert!(cache.get(2, &stale).fixture_value("stale lookup").is_none());
         assert_eq!(cache.revoke_before_epoch(&principal, &purpose, 2), 0);
         assert_eq!(
             cache.insert(2, stale, 100, Arc::from([1_i64])),
@@ -647,25 +656,25 @@ mod tests {
         );
         cache
             .insert(2, current.clone(), 100, Arc::from([2_i64]))
-            .expect("new epoch");
+            .fixture_value("new epoch");
         cache
             .insert(2, unrelated, 100, Arc::from([3_i64]))
-            .expect("unrelated scope");
-        assert!(cache.get(3, &current).expect("new lookup").is_some());
+            .fixture_value("unrelated scope");
+        assert!(cache.get(3, &current).fixture_value("new lookup").is_some());
         assert_eq!(frame.features_q24.as_ref(), &[1]);
     }
 
     #[test]
     fn late_producer_cannot_rollback_a_generation_fence() {
-        let mut cache = SharedFeatureCacheV2::new(3, 128).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(3, 128).fixture_value("cache");
         let old = identity("p", "purpose", 2);
         let mut current = old.clone();
-        current.generation = Generation::new(8).expect("new generation");
+        current.generation = Generation::new(8).fixture_value("new generation");
         cache
             .insert(1, old.clone(), 100, Arc::from([1_i64]))
-            .expect("old frame");
-        let principal = StableId::new("p".to_string()).expect("principal");
-        let purpose = StableId::new("purpose".to_string()).expect("purpose");
+            .fixture_value("old frame");
+        let principal = StableId::new("p".to_string()).fixture_value("principal");
+        let purpose = StableId::new("purpose".to_string()).fixture_value("purpose");
         assert_eq!(
             cache.invalidate_other_generations(&principal, &purpose, current.generation),
             1
@@ -676,29 +685,34 @@ mod tests {
         );
         cache
             .insert(2, current.clone(), 100, Arc::from([2_i64]))
-            .expect("new generation");
+            .fixture_value("new generation");
         assert_eq!(
             cache.invalidate_other_generations(
                 &principal,
                 &purpose,
-                Generation::new(5).expect("old generation")
+                Generation::new(5).fixture_value("old generation")
             ),
             0
         );
-        assert!(cache.get(3, &old).expect("old lookup").is_none());
-        assert!(cache.get(3, &current).expect("current lookup").is_some());
+        assert!(cache.get(3, &old).fixture_value("old lookup").is_none());
+        assert!(
+            cache
+                .get(3, &current)
+                .fixture_value("current lookup")
+                .is_some()
+        );
     }
 
     #[test]
     fn exhausted_fence_capacity_seals_future_cache_access() {
-        let mut cache = SharedFeatureCacheV2::new(1, 64).expect("cache");
-        let principal_a = StableId::new("a".to_string()).expect("a");
-        let principal_b = StableId::new("b".to_string()).expect("b");
-        let purpose = StableId::new("purpose".to_string()).expect("purpose");
+        let mut cache = SharedFeatureCacheV2::new(1, 64).fixture_value("cache");
+        let principal_a = StableId::new("a".to_string()).fixture_value("a");
+        let principal_b = StableId::new("b".to_string()).fixture_value("b");
+        let purpose = StableId::new("purpose".to_string()).fixture_value("purpose");
         let identity_a = identity("a", "purpose", 3);
         cache
             .insert(1, identity_a.clone(), 100, Arc::from([2_i64]))
-            .expect("initial frame");
+            .fixture_value("initial frame");
         assert_eq!(cache.revoke_before_epoch(&principal_a, &purpose, 3), 0);
         assert_eq!(cache.revoke_before_epoch(&principal_b, &purpose, 4), 0);
         assert_eq!(
@@ -708,7 +722,7 @@ mod tests {
         assert!(
             cache
                 .get(2, &identity_a)
-                .expect("fallback lookup")
+                .fixture_value("fallback lookup")
                 .is_none()
         );
     }
@@ -726,23 +740,23 @@ mod tests {
         let a = identity("p", "q", 2);
         let mut b = a.clone();
         b.input_digest = Digest32::of_bytes(b"new candidate set");
-        assert_ne!(a.digest().expect("a"), b.digest().expect("b"));
+        assert_ne!(a.digest().fixture_value("a"), b.digest().fixture_value("b"));
     }
 
     #[test]
     fn four_thousand_ninety_six_logical_readers_share_one_feature_allocation() {
         let key = identity("principal", "purpose", 2);
-        let mut cache = SharedFeatureCacheV2::new(1, MAX_DIMENSION * 8).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(1, MAX_DIMENSION * 8).fixture_value("cache");
         let original = cache
             .insert(1, key.clone(), 1000, Arc::from(vec![0_i64; MAX_DIMENSION]))
-            .expect("insert");
+            .fixture_value("insert");
         let mut readers = Vec::with_capacity(4096);
         for _ in 0..4096 {
             readers.push(
                 cache
                     .get(2, &key)
-                    .expect("lookup")
-                    .expect("resident snapshot"),
+                    .fixture_value("lookup")
+                    .fixture_value("resident snapshot"),
             );
         }
         assert_eq!(cache.len(), 1);
@@ -757,32 +771,32 @@ mod tests {
     #[test]
     fn isolation_preprocessing_and_source_frontier_each_change_cache_identity() {
         let source = identity("principal", "purpose", 3);
-        let mut cache = SharedFeatureCacheV2::new(4, 128).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(4, 128).fixture_value("cache");
         cache
             .insert(1, source.clone(), 100, Arc::from([1_i64 << 24]))
-            .expect("insert");
+            .fixture_value("insert");
         let mut changed = source.clone();
-        changed.scope_id = StableId::new("scope.other").expect("scope");
+        changed.scope_id = StableId::new("scope.other").fixture_value("scope");
         assert_ne!(
-            source.digest().expect("source"),
-            changed.digest().expect("changed")
+            source.digest().fixture_value("source"),
+            changed.digest().fixture_value("changed")
         );
-        assert!(cache.get(2, &changed).expect("lookup").is_none());
+        assert!(cache.get(2, &changed).fixture_value("lookup").is_none());
         changed = source.clone();
         changed.preprocessor_digest = Digest32::of_bytes(b"different preprocessing");
         assert_ne!(
-            source.digest().expect("source"),
-            changed.digest().expect("changed")
+            source.digest().fixture_value("source"),
+            changed.digest().fixture_value("changed")
         );
-        assert!(cache.get(2, &changed).expect("lookup").is_none());
+        assert!(cache.get(2, &changed).fixture_value("lookup").is_none());
         changed = source.clone();
         changed.source_frontier_digest = Digest32::of_bytes(b"new source revision");
         assert_ne!(
-            source.digest().expect("source"),
-            changed.digest().expect("changed")
+            source.digest().fixture_value("source"),
+            changed.digest().fixture_value("changed")
         );
-        assert!(cache.get(2, &changed).expect("lookup").is_none());
-        assert!(cache.get(2, &source).expect("lookup").is_some());
+        assert!(cache.get(2, &changed).fixture_value("lookup").is_none());
+        assert!(cache.get(2, &source).fixture_value("lookup").is_some());
         changed = source.clone();
         changed.preprocessor_digest = Digest32::ZERO;
         assert_eq!(changed.digest(), Err(SharedFeatureErrorV2::InvalidIdentity));
