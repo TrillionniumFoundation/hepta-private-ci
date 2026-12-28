@@ -1,0 +1,33 @@
+hia-asm.v1 hepta.hia.program.v8 memqmargin
+exports(memqmargin)
+fn memqmargin(first:u64,other:u64,uncertainty:u64) -> (u64) effects(trap) entry(entry)
+block entry(first:u64,other:u64,uncertainty:u64)
+  lo:u64 = const() {"value":16888498602639360}
+  hi:u64 = const() {"value":19140298416324608}
+  bound:u64 = const() {"value":17179869184}
+  flo:bool = compare.le(lo,first)
+  fhi:bool = compare.le(first,hi)
+  olo:bool = compare.le(lo,other)
+  ohi:bool = compare.le(other,hi)
+  e:bool = compare.le(uncertainty,bound)
+  a:bool = bool.and(flo,fhi)
+  b:bool = bool.and(olo,ohi)
+  both:bool = bool.and(a,b)
+  ok:bool = bool.and(both,e)
+  branch ok threshold(first,other,uncertainty) reject()
+block threshold(x:u64,y:u64,d:u64)
+  min:u64 = const() {"value":67108864}
+  two:u64 = const() {"value":2}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  u:u64 = int.mul.checked(x,two)
+  v:u64 = int.mul.checked(y,two)
+  bar:u64 = int.add.checked(v,min)
+  need:u64 = int.add.checked(bar,d)
+  accept:bool = compare.le(need,u)
+  result:u64 = select(accept,one,zero)
+  ret(result)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
