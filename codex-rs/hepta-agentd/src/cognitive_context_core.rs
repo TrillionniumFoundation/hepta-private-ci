@@ -86,33 +86,6 @@ pub(crate) async fn read(
     .map(|(response, _cut)| response)
 }
 
-#[cfg(test)]
-pub(crate) async fn read_with_retrieval_context(
-    store: &CognitiveStore,
-    owner: &AgentId,
-    body_generation: u64,
-    query: &str,
-    limit: u16,
-    ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
-    current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
-) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
-    read_with_retrieval_context_and_learning(
-        store,
-        ReadRequest {
-            owner,
-            body_generation,
-            query,
-            limit,
-            ranker,
-            current_retrieval,
-            learning_sink: None,
-            request_id: None,
-        },
-    )
-    .await
-    .map(|(response, _cut)| response)
-}
-
 pub(super) async fn read_with_retrieval_context_and_learning(
     store: &CognitiveStore,
     request: ReadRequest<'_>,

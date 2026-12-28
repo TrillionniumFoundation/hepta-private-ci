@@ -321,6 +321,9 @@ pub use shared_terminal_source_binding::SignedDecisionReplayBindingV1;
 pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
 pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
 
+#[cfg(test)]
+mod native_terminal_owners_test_support;
+
 mod native_shadow_execution;
 mod shadow_execution;
 pub use native_shadow_execution::ShadowExecutionCandidateV1;
