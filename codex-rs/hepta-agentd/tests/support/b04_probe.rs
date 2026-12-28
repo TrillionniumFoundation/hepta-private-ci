@@ -506,9 +506,22 @@ async fn cold_rebuild() -> TestResult<()> {
 
 // Independent client of the existing local test issuer. This contains only
 // verifier configuration, never a grant, a signer or a prior prediction.
+#[derive(Clone, Copy, Default, Deserialize, Serialize, Eq, PartialEq)]
+pub(super) enum ResponsePhase {
+    #[default]
+    Normal,
+    DiscardAfterTerminal,
+    ReadTerminal,
+}
+
+// Used only by this test's own disposable caller after the worker has exited.
+const NO_CONSUMER_RECEIPT: i32 = 73;
+
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct RenewedRequest {
+    #[serde(default)]
+    pub phase: ResponsePhase,
     pub public_route: bool,
     #[serde(default)]
     pub successor: bool,
@@ -535,17 +548,14 @@ pub(super) fn renewed_prompt(value: i64, suffix: &str) -> String {
 }
 
 impl ColdPins {
-    pub async fn consume(
-        &self,
-        probe: &Probe,
-        request: RenewedRequest,
-    ) -> TestResult<RenewedResult> {
+    async fn invoke_caller(&self, probe: &Probe, request: &RenewedRequest) -> TestResult<u32> {
+        let lost_receipt = request.phase == ResponsePhase::DiscardAfterTerminal;
         let entry = if request.worker_pin.is_some() {
             "reopen::cold_host_delivery"
         } else {
             "reopen::cold_delivery"
         };
-        let bytes = serde_json::to_vec(&(probe, self, &request))?;
+        let bytes = serde_json::to_vec(&(probe, self, request))?;
         assert!(bytes.len() < 16 * 1024);
         let pid = tokio::task::spawn_blocking(move || -> TestResult<u32> {
             let mut child = Command::new(std::env::current_exe()?)
@@ -561,10 +571,70 @@ impl ColdPins {
             drop(input);
             let status = child.wait()?;
             sent?;
-            assert!(status.success(), "independent renewed client failed");
+            if lost_receipt {
+                assert_eq!(status.code(), Some(NO_CONSUMER_RECEIPT));
+            } else {
+                assert!(status.success(), "independent renewed client failed");
+            }
             Ok(pid)
         })
         .await??;
+        Ok(pid)
+    }
+
+    pub async fn consume(
+        &self,
+        probe: &Probe,
+        recovery: Option<&super::route::Recovered>,
+        mut request: RenewedRequest,
+    ) -> TestResult<RenewedResult> {
+        assert!(request.phase == ResponsePhase::Normal);
+        let pid = if let Some(route) = recovery {
+            assert!(request.worker_pin.is_some() && request.successor && request.public_route);
+            request.phase = ResponsePhase::DiscardAfterTerminal;
+            let interrupted = self.invoke_caller(probe, &request).await?;
+            let receipt = probe.root.join(format!("renewed-{interrupted}.json"));
+            assert!(!receipt.try_exists()?);
+            let journal = probe.root.join("ordinary.journal");
+            let prior = {
+                let persisted =
+                    super::DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
+                assert!(persisted.native_record(super::STOP).is_none());
+                let record = persisted
+                    .native_record(RENEWED)
+                    .ok_or("no persisted worker completion")?;
+                assert_eq!(record.request.worker_generation, request.generation);
+                assert!(
+                    record
+                        .observation
+                        .as_ref()
+                        .is_some_and(|result| result.terminal_observed && result.succeeded())
+                );
+                record.clone()
+            };
+            let state = route.terminal_checkpoint()?;
+            eprintln!(
+                "B04_RECOVER dropped=true caller_exit=73 terminal=true client_receipt=false calls=8 frames=3 journal={state}"
+            );
+            // Pass the same request and disk inputs, never the prior result.
+            request.phase = ResponsePhase::ReadTerminal;
+            let resumed = self.invoke_caller(probe, &request).await?;
+            assert_ne!(interrupted, resumed);
+            assert!(!receipt.try_exists()?);
+            let reopened = super::DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
+            assert!(reopened.native_record(super::STOP).is_none());
+            assert!(
+                reopened.native_record(RENEWED) == Some(&prior),
+                "terminal request changed"
+            );
+            assert_eq!(route.terminal_checkpoint()?, state);
+            eprintln!(
+                "B04_RECOVER fresh_caller=true terminal_unchanged=true calls=8 frames=3 journal={state}"
+            );
+            resumed
+        } else {
+            self.invoke_caller(probe, &request).await?
+        };
         let path = probe.root.join(format!("renewed-{pid}.json"));
         let result: RenewedResult = serde_json::from_reader(File::open(path)?.take(4096))?;
         assert_eq!(result.pid, pid);
@@ -614,7 +684,23 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
         &probe.root.join("ordinary.journal"),
         /*capacity*/ 32,
     )?;
-    assert!(journal.native_record(RENEWED).is_none());
+    if request.phase != ResponsePhase::Normal {
+        assert!(through_cli && request.public_route && request.successor);
+    }
+    if request.phase == ResponsePhase::ReadTerminal {
+        let saved = journal
+            .native_record(RENEWED)
+            .ok_or("lost durable result")?;
+        assert_eq!(saved.request.worker_generation, request.generation);
+        assert!(
+            saved
+                .observation
+                .as_ref()
+                .is_some_and(|out| out.terminal_observed && out.succeeded())
+        );
+    } else {
+        assert!(journal.native_record(RENEWED).is_none());
+    }
     assert!(journal.native_record(super::STOP).is_none());
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000031")
         .map_err(|error| error.to_string())?;
@@ -649,6 +735,11 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
         source.revalidate_shared_experience(&replay).await?;
         pin.run(&request, &probe, &prompt)?;
         source.revalidate_shared_experience(&replay).await?;
+        if request.phase == ResponsePhase::DiscardAfterTerminal {
+            // Exit this test subprocess before the caller receipt is created.
+            // The worker has exited and its journal has been reopened already.
+            std::process::exit(NO_CONSUMER_RECEIPT);
+        }
     } else {
         let verifier = UnixFinalUseAuthorizer::from_config(request.verifier)?;
         let driver = super::AppServerModelDriver::new(super::NativeWorkerConfig {
@@ -802,7 +893,11 @@ impl WorkerPin {
             .args(["--timeout-ms", "20000", "--final-use-authority-config"])
             .arg(&config)
             .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
+            .stdout(if request.phase == ResponsePhase::DiscardAfterTerminal {
+                Stdio::null()
+            } else {
+                Stdio::piped()
+            })
             .stderr(Stdio::null())
             .spawn()?;
         assert_ne!(worker.id(), std::process::id());
@@ -814,13 +909,17 @@ impl WorkerPin {
         sent?;
         assert!(output.status.success(), "host command failed");
         self.recheck()?;
-        let host_output: serde_json::Value = serde_json::from_slice(&output.stdout)?;
         let opened = super::DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
         let record = opened.native_record(RENEWED).ok_or("missing host record")?;
         assert_eq!(record.request.worker_generation, request.generation);
         let saved = record.observation.as_ref().ok_or("missing host output")?;
         assert!(saved.succeeded());
-        assert_eq!(host_output, serde_json::to_value(saved)?);
+        if request.phase == ResponsePhase::DiscardAfterTerminal {
+            assert!(output.stdout.is_empty() && saved.terminal_observed);
+        } else {
+            let host_output: serde_json::Value = serde_json::from_slice(&output.stdout)?;
+            assert_eq!(host_output, serde_json::to_value(saved)?);
+        }
         assert!(opened.native_record(super::STOP).is_none());
         Ok(())
     }

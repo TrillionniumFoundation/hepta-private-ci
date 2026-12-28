@@ -59,6 +59,21 @@ impl Native {
         Ok(())
     }
 
+    pub fn terminal_checkpoint(&self) -> TestResult<String> {
+        assert!(self.grouped);
+        assert_eq!(self.calls.load(Ordering::SeqCst), 8);
+        assert_eq!(
+            self.receipts
+                .lock()
+                .map_err(|_| "native receipt state")?
+                .len(),
+            3
+        );
+        let durable = std::fs::read(self.temp.path().join("population.jsonl"))?;
+        assert_eq!(durable.iter().filter(|x| **x == b'\n').count(), 3);
+        Ok(digest(&durable))
+    }
+
     pub fn checkpoint(&self, phase: &str) -> TestResult<String> {
         assert!(self.grouped);
         assert_eq!(self.calls.load(Ordering::SeqCst), 5);

@@ -494,6 +494,25 @@ async fn ordinary_turn_routes_grouped_successor_through_worker_cli() -> TestResu
     .await
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the grouped population binary and recovered public weight file, pinned local host and disposable exchange"]
+async fn ordinary_turn_recovers_lost_worker_reply_after_restart() -> TestResult<()> {
+    let pin = reopen::WorkerPin::verify_build()?;
+    let recovered = route::Recovered::with_recovery()?;
+    let exchange = local_task::Exchange::open()?;
+    run_routed(
+        true,
+        Some(exchange),
+        true,
+        true,
+        true,
+        Some(pin),
+        true,
+        Some(recovered),
+    )
+    .await
+}
+
 async fn run_routed(
     stage_reference: bool,
     exchange: Option<local_task::Exchange>,
@@ -1383,7 +1402,9 @@ async fn run_routed(
             let result = pins
                 .consume(
                     &probe,
+                    grouped.filter(|source| source.recover),
                     reopen::RenewedRequest {
+                        phase: reopen::ResponsePhase::Normal,
                         public_route,
                         successor,
                         control_socket: agent.layout.agentd_control_socket().to_path_buf(),

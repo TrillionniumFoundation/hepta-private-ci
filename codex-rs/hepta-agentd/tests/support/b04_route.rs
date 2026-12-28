@@ -38,6 +38,7 @@ const RECOVERED: &str = "72c6294cd28a71254f3581e96c72a06c1085f54d4b5a2aa6f124d8d
 pub(super) struct Recovered {
     root: std::path::PathBuf,
     native: Option<std::sync::Arc<population::Native>>,
+    pub recover: bool,
     replies: std::sync::Arc<std::sync::Mutex<Vec<&'static str>>>,
 }
 
@@ -51,6 +52,7 @@ impl Recovered {
         Ok(Self {
             root,
             native: None,
+            recover: false,
             replies: std::sync::Arc::new(std::sync::Mutex::new(Vec::new())),
         })
     }
@@ -65,6 +67,20 @@ impl Recovered {
         let mut value = Self::open()?;
         value.native = Some(std::sync::Arc::new(population::Native::new(true)?));
         Ok(value)
+    }
+
+    pub fn with_recovery() -> TestResult<Self> {
+        let mut value = Self::with_group()?;
+        value.recover = true;
+        Ok(value)
+    }
+
+    pub fn terminal_checkpoint(&self) -> TestResult<String> {
+        assert!(self.recover);
+        self.native
+            .as_ref()
+            .ok_or("missing population")?
+            .terminal_checkpoint()
     }
 
     pub fn grouped(&self) -> bool {
