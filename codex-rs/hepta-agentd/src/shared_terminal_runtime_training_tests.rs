@@ -265,6 +265,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         action_ids: vec![id("read"), id("abstain")],
         minimum_samples_per_action: 1,
     };
+    super::subset::verify_profiles(&fixture, &dataset, &profile);
     assert!(matches!(
         fixture
             .handle
