@@ -6,6 +6,7 @@ import tempfile
 import textwrap
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -191,6 +192,271 @@ class CallerProofTests(unittest.TestCase):
         )
         with self.assertRaises(MODULE.VerificationFailure):
             MODULE.verify(root, manifest)
+
+
+    def make_typed_pair_fixture(self) -> Path:
+        root = self.make_fixture(method_pattern=True)
+        owner = root / "codex-rs/owner/src/lib.rs"
+        owner.write_text(
+            "pub struct Gate; impl Gate { "
+            "pub fn enter(&self) {} pub fn enter_next(&self) {} }\n",
+            encoding="utf-8",
+        )
+        (root / "codex-rs/caller/src/lib.rs").write_text(
+            "fn use_gate(gate: &Gate) { gate.enter(); gate.enter_next(); }\n",
+            encoding="utf-8",
+        )
+        manifest = root / "CALLERS.toml"
+        text = "\n".join(
+            line
+            for line in manifest.read_text(encoding="utf-8").splitlines()
+            if not line.strip().startswith("call_pattern =")
+        )
+        text = text.replace(
+            'required_boundary_ids = ["gate"]',
+            'required_boundary_ids = ["gate", "gate_next"]',
+        ).replace(
+            'symbol = "Gate::enter"',
+            'symbol = "Gate::enter"\nreceiver_type = "Gate"',
+        )
+        manifest.write_text(
+            text
+            + '\n[[boundary]]\nid = "gate_next"\nsymbol = "Gate::enter_next"\n'
+            + 'receiver_type = "Gate"\n'
+            + 'definition_path = "codex-rs/owner/src/lib.rs"\n'
+            + 'definition_markers = ["pub struct Gate", "pub fn enter_next"]\n'
+            + 'product_callers = ["codex-rs/caller/src/lib.rs"]\n'
+            + 'caller_markers = ["gate.enter_next"]\n',
+            encoding="utf-8",
+        )
+        return root
+
+    def test_typed_index_is_reused_even_when_empty_and_stays_read_only(self) -> None:
+        for use_field in (False, True):
+            with self.subTest(use_field=use_field):
+                root = self.make_typed_pair_fixture()
+                if use_field:
+                    (root / "codex-rs/caller/src/lib.rs").write_text(
+                        "struct Holder { gate: Gate }\n"
+                        "impl Holder { fn use_gate(&self) { "
+                        "self.gate.enter(); self.gate.enter_next(); } }\n",
+                        encoding="utf-8",
+                    )
+                original = MODULE.authority_fields
+                recorded = []
+
+                def build(source_index, target):
+                    fields = original(source_index, target)
+                    recorded.append((fields, dict(fields), fields.aliases))
+                    return fields
+
+                with mock.patch.object(MODULE, "authority_fields", side_effect=build) as index:
+                    receipt = MODULE.verify(root)
+                self.assertEqual(index.call_count, 1)
+                self.assertEqual(len(receipt["boundaries"]), 2)
+                for row in receipt["boundaries"]:
+                    self.assertEqual(
+                        row["productCallers"], ["codex-rs/caller/src/lib.rs"]
+                    )
+                fields, snapshot, aliases = recorded[0]
+                self.assertEqual(bool(fields), use_field)
+                self.assertEqual(dict(fields), snapshot)
+                self.assertEqual(fields.aliases, aliases)
+
+    def test_typed_index_keys_distinct_receiver_types_separately(self) -> None:
+        root = self.make_typed_pair_fixture()
+        (root / "codex-rs/owner/src/lib.rs").write_text(
+            "pub struct Gate; impl Gate { pub fn enter(&self) {} }\n"
+            "pub struct OtherGate; impl OtherGate { pub fn enter_next(&self) {} }\n",
+            encoding="utf-8",
+        )
+        (root / "codex-rs/caller/src/lib.rs").write_text(
+            "fn use_gate(gate: &Gate, other: &OtherGate) { "
+            "gate.enter(); other.enter_next(); }\n",
+            encoding="utf-8",
+        )
+        manifest = root / "CALLERS.toml"
+        text = manifest.read_text(encoding="utf-8")
+        first, second = text.split('[[boundary]]\nid = "gate_next"', 1)
+        second = second.replace("Gate::enter_next", "OtherGate::enter_next")
+        second = second.replace('receiver_type = "Gate"', 'receiver_type = "OtherGate"')
+        second = second.replace('"pub struct Gate"', '"pub struct OtherGate"')
+        second = second.replace("gate.enter_next", "other.enter_next")
+        manifest.write_text(
+            first + '[[boundary]]\nid = "gate_next"' + second, encoding="utf-8"
+        )
+        with mock.patch.object(
+            MODULE, "authority_fields", wraps=MODULE.authority_fields
+        ) as index:
+            receipt = MODULE.verify(root)
+        self.assertEqual(
+            [call.args[1] for call in index.call_args_list], ["Gate", "OtherGate"]
+        )
+        self.assertEqual(len(receipt["boundaries"]), 2)
+
+    def test_next_verify_rebuilds_fields_and_rejects_new_split_field_caller(self) -> None:
+        root = self.make_typed_pair_fixture()
+        with mock.patch.object(
+            MODULE, "authority_fields", wraps=MODULE.authority_fields
+        ) as index:
+            MODULE.verify(root)
+            extra = root / "codex-rs/extra/src"
+            extra.mkdir(parents=True)
+            (extra / "lib.rs").write_text(
+                "struct Wrapper { private_gate: Gate }\n", encoding="utf-8"
+            )
+            (extra / "child.rs").write_text(
+                "impl Wrapper { fn bypass(&self) { "
+                "self.private_gate.enter_next(); } }\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(
+                MODULE.VerificationFailure, "gate_next: caller set mismatch;.*unexpected"
+            ):
+                MODULE.verify(root)
+        self.assertEqual(index.call_count, 2)
+
+    def test_cached_fields_do_not_hide_later_unresolved_receiver(self) -> None:
+        root = self.make_typed_pair_fixture()
+        extra = root / "codex-rs/extra/src"
+        extra.mkdir(parents=True)
+        (extra / "lib.rs").write_text(
+            "fn bypass(gate: &Gate) { let mystery = unknown(); "
+            "mystery.enter_next(); }\n",
+            encoding="utf-8",
+        )
+        with mock.patch.object(
+            MODULE, "authority_fields", wraps=MODULE.authority_fields
+        ) as index:
+            with self.assertRaisesRegex(
+                MODULE.VerificationFailure, "gate_next: .*unresolved possible Gate"
+            ):
+                MODULE.verify(root)
+        self.assertEqual(index.call_count, 1)
+
+    def test_index_failure_keeps_first_boundary_and_is_not_reused(self) -> None:
+        root = self.make_typed_pair_fixture()
+        extra = root / "codex-rs/extra/src"
+        extra.mkdir(parents=True)
+        (extra / "lib.rs").write_text(
+            "struct Broken { gate: Gate\n", encoding="utf-8"
+        )
+        with mock.patch.object(
+            MODULE, "authority_fields", wraps=MODULE.authority_fields
+        ) as index:
+            for _ in range(2):
+                with self.assertRaisesRegex(
+                    MODULE.VerificationFailure, "^gate: unbalanced Rust authority context$"
+                ):
+                    MODULE.verify(root)
+        self.assertEqual(index.call_count, 2)
+
+    def test_definition_failure_still_precedes_first_index_build(self) -> None:
+        root = self.make_typed_pair_fixture()
+        owner = root / "codex-rs/owner/src/lib.rs"
+        owner.write_text(
+            owner.read_text(encoding="utf-8").replace("pub fn enter", "fn enter"),
+            encoding="utf-8",
+        )
+        with mock.patch.object(
+            MODULE, "authority_fields", wraps=MODULE.authority_fields
+        ) as index:
+            with self.assertRaisesRegex(
+                MODULE.VerificationFailure, "^gate: missing definition marker"
+            ):
+                MODULE.verify(root)
+        self.assertEqual(index.call_count, 0)
+
+
+    def test_literal_prefilter_keeps_word_boundaries(self) -> None:
+        fields = MODULE.authority_fields({}, "Gate")
+        for near_name in (
+            "Gatehouse", "OuterGate", "_Gate", "Gate_", "éGate", "Gateé", "gate"
+        ):
+            with self.subTest(near_name=near_name):
+                code = f"fn use_gate(item: &{near_name}) {{ item.enter(); }}"
+                self.assertFalse(
+                    MODULE.has_authority_call(code, "Gate", "enter", fields)
+                )
+        self.assertTrue(
+            MODULE.has_authority_call(
+                "fn use_gate(item: &Gate) { item.enter(); }",
+                "Gate", "enter", fields,
+            )
+        )
+
+    def test_literal_prefilter_keeps_unicode_alias_normalization(self) -> None:
+        declaration = "pub struct Gate; pub type Clé = Gate;"
+        code = "fn use_gate(item: &Clé) { item.enter(); }"
+        fields = MODULE.authority_fields(
+            {"definition.rs": declaration, "caller.rs": code}, "Gate"
+        )
+        self.assertEqual(fields.aliases, frozenset({"Clé"}))
+        self.assertNotIn("Gate", code)
+        self.assertTrue(
+            MODULE.has_authority_call(code, "Gate", "enter", fields)
+        )
+        self.assertFalse(
+            MODULE.has_authority_call(
+                "fn unrelated(item: &CléSuffix) { item.enter(); }",
+                "Gate", "enter", fields,
+            )
+        )
+
+    def test_literal_prefilter_keeps_indexed_owner_resolution(self) -> None:
+        fields = MODULE.authority_fields(
+            {"definition.rs": "pub struct Envelope { permit: Gate, }"}, "Gate"
+        )
+        code = "fn use_gate(holder: &Envelope) { holder.permit.enter(); }"
+        before_fields = dict(fields)
+        self.assertEqual(fields[("Envelope", "permit")], "Gate")
+        self.assertNotIn("Gate", code)
+        self.assertTrue(
+            MODULE.has_authority_call(code, "Gate", "enter", fields)
+        )
+        self.assertFalse(
+            MODULE.has_authority_call(
+                "fn unrelated(holder: &Envelopes) { holder.permit.enter(); }",
+                "Gate", "enter", fields,
+            )
+        )
+        self.assertEqual(dict(fields), before_fields)
+
+    def test_literal_prefilter_keeps_unknown_receiver_error(self) -> None:
+        fields = MODULE.authority_fields(
+            {"definition.rs": "pub struct Envelope { permit: Gate, }"}, "Gate"
+        )
+        for code in (
+            "fn use_gate(known: &Gate) { unknown.enter(); }",
+            "fn use_gate(holder: &Envelope) { unknown.enter(); }",
+        ):
+            with self.subTest(code=code):
+                with self.assertRaisesRegex(
+                    MODULE.UnresolvedTypedReceiver,
+                    "^unresolved possible Gate::enter receiver$",
+                ):
+                    MODULE.has_authority_call(code, "Gate", "enter", fields)
+
+    def test_literal_prefilter_skips_only_absent_name_regex(self) -> None:
+        fields = MODULE.authority_fields({}, "Gate")
+        with mock.patch(
+            "hepta_typed_callers.re.search", wraps=MODULE.re.search
+        ) as search:
+            self.assertFalse(
+                MODULE.has_authority_call(
+                    "fn unrelated(value: u32) { consume(value); }",
+                    "Gate", "enter", fields,
+                )
+            )
+        search.assert_not_called()
+        code = "fn unrelated(item: &Gatehouse) { item.enter(); }"
+        with mock.patch(
+            "hepta_typed_callers.re.search", wraps=MODULE.re.search
+        ) as search:
+            self.assertFalse(
+                MODULE.has_authority_call(code, "Gate", "enter", fields)
+            )
+        search.assert_called_once_with(r"\bGate\b", code)
 
 
 if __name__ == "__main__":
