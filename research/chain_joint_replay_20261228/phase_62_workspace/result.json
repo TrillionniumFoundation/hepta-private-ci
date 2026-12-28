@@ -1,0 +1,102 @@
+{
+  "chain_361cd6de": {
+    "failed_programs": 7,
+    "groups": {
+      "core": [
+        250,
+        2745,
+        0,
+        14
+      ],
+      "node": [
+        106,
+        2286,
+        9,
+        78
+      ],
+      "recovery": [
+        23,
+        1142,
+        0,
+        16
+      ]
+    },
+    "programs_passed_failed_ignored": [
+      379,
+      6173,
+      9,
+      108
+    ]
+  },
+  "chain_878b8f9b": {
+    "failed_programs": 7,
+    "groups": {
+      "core": [
+        250,
+        2745,
+        0,
+        14
+      ],
+      "node": [
+        106,
+        2286,
+        9,
+        78
+      ],
+      "recovery": [
+        23,
+        1147,
+        0,
+        16
+      ]
+    },
+    "programs_passed_failed_ignored": [
+      379,
+      6178,
+      9,
+      108
+    ]
+  },
+  "equal_executables": 259,
+  "equal_selector_lists": 386,
+  "failed_selectors": [
+    [
+      "architecture_delivery_compare",
+      "signed_dag_delivery_comparison_uses_same_native_business_and_confirmation_contract"
+    ],
+    [
+      "evaluation_sync_observation",
+      "actual_public_full_sync_query_partial_refusals_reorg_and_retirement"
+    ],
+    [
+      "mining_service_budget",
+      "mining_runtime_ends_before_service_and_fresh_native_follower_confirms_last_chain"
+    ],
+    [
+      "native_node",
+      "test_authenticated_cli_push_and_sync_share_one_durable_outbox_owner"
+    ],
+    [
+      "public_cli",
+      "actual_public_cli_pins_server_denials_fail_and_sync_verifies_native_history"
+    ],
+    [
+      "public_intake_v2",
+      "one_packet_history_preserves_partial_progress_and_independent_validation"
+    ],
+    [
+      "public_intake_v2",
+      "unknown_caller_cannot_override_ledger_and_full_sync_independently_verifies_actual_work"
+    ],
+    [
+      "public_pool_cli",
+      "actual_pinned_peer_cli_follows_native_blocks_and_closes_shared_owner"
+    ],
+    [
+      "public_pool_cli",
+      "actual_v3_cli_unknown_guest_funding_and_atomic_renewal_reach_native_receiver"
+    ]
+  ],
+  "production": false,
+  "tests_added": 5
+}
