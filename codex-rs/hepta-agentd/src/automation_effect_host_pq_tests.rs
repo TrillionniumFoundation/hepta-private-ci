@@ -529,7 +529,8 @@ async fn ordinary_dispatch_and_new_generation_recovery_keep_one_stable_operation
             fixture.now + 10
         )
         .await?,
-        AgentdAutomationEffectReconcileOutcome::Observed(_) | AgentdAutomationEffectReconcileOutcome::ObservedWithChain(_)
+        AgentdAutomationEffectReconcileOutcome::Observed(_)
+            | AgentdAutomationEffectReconcileOutcome::ObservedWithChain(_)
     ));
     let settled = fixture
         .owner
@@ -796,7 +797,10 @@ async fn pon_schema4_binds_native_binary_and_original_limits_without_running_a_n
     fixture.config = valid;
     fixture.sign_config()?;
     let host = fixture.open()?;
-    assert!(matches!(host.adapter, EffectProvider::Adapter(AgentdProviderEffectAdapter::Pon(_))));
+    assert!(matches!(
+        host.adapter,
+        EffectProvider::Adapter(AgentdProviderEffectAdapter::Pon(_))
+    ));
     assert_eq!(
         host.authority.authentication_profile(),
         FinalUseAuthenticationProfile::MlDsa65V2

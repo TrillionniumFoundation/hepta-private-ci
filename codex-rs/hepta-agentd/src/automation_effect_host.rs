@@ -375,9 +375,13 @@ impl AgentdAutomationEffectHost {
 
     fn uses_original_recovery(&self) -> bool {
         #[cfg(target_os = "linux")]
-        { self.pq.is_some() }
+        {
+            self.pq.is_some()
+        }
         #[cfg(not(target_os = "linux"))]
-        { false }
+        {
+            false
+        }
     }
 
     #[cfg(all(test, unix))]
@@ -410,7 +414,9 @@ impl AgentdAutomationEffectHost {
     ) -> Result<TaskFlowStepReceipt, AgentdError> {
         #[cfg(not(test))]
         if self.uses_original_recovery() {
-            return Err(AgentdError::Invalid("ordinary PQ execution requires its live Agentd owner".into()));
+            return Err(AgentdError::Invalid(
+                "ordinary PQ execution requires its live Agentd owner".into(),
+            ));
         }
         self.execute_at_boundary(
             EffectHostInput {
@@ -439,9 +445,15 @@ impl AgentdAutomationEffectHost {
             self.require_live_state(state)?;
             #[cfg(target_os = "linux")]
             if let Some(runtime) = &self.pq {
-                let lease = runtime.authenticate_grant(&self.authority, &self.revocations_file, signed_grant)?;
+                let lease = runtime.authenticate_grant(
+                    &self.authority,
+                    &self.revocations_file,
+                    signed_grant,
+                )?;
                 self.require_live_state(state)?;
-                return lease.check().map_err(|error| AgentdError::GenerationFenced(error.to_string()));
+                return lease
+                    .check()
+                    .map_err(|error| AgentdError::GenerationFenced(error.to_string()));
             }
             self.refresh_revocations()?;
             self.require_live_state(state)
@@ -462,8 +474,14 @@ impl AgentdAutomationEffectHost {
 
     fn require_live_state(&self, state: &crate::AgentdState) -> Result<(), AgentdError> {
         #[cfg(target_os = "linux")]
-        if self.pq.as_ref().is_some_and(|runtime| runtime.spawn_generation != state.identity().spawn_generation) {
-            return Err(AgentdError::GenerationFenced("PQ effect signed generation differs from the live Agentd owner".into()));
+        if self
+            .pq
+            .as_ref()
+            .is_some_and(|runtime| runtime.spawn_generation != state.identity().spawn_generation)
+        {
+            return Err(AgentdError::GenerationFenced(
+                "PQ effect signed generation differs from the live Agentd owner".into(),
+            ));
         }
         if state.identity().agent_id != self.agent_id || !state.automation_admission_ready()? {
             return Err(AgentdError::GenerationFenced(
@@ -478,7 +496,8 @@ impl AgentdAutomationEffectHost {
         input: EffectHostInput<'_>,
         before_dispatch: &(dyn Fn() -> Result<(), AgentdError> + Sync),
     ) -> Result<TaskFlowStepReceipt, AgentdError> {
-        self.execute_at_boundary_with_profile(input, before_dispatch, self.uses_original_recovery()).await
+        self.execute_at_boundary_with_profile(input, before_dispatch, self.uses_original_recovery())
+            .await
     }
 
     #[cfg(test)]
@@ -492,9 +511,18 @@ impl AgentdAutomationEffectHost {
         now_ms: u64,
     ) -> Result<TaskFlowStepReceipt, AgentdError> {
         self.execute_at_boundary_with_profile(
-            EffectHostInput { store, intent, wire_payload, signed_grant, command_id, now_ms },
-            &|| self.refresh_revocations(), false,
-        ).await
+            EffectHostInput {
+                store,
+                intent,
+                wire_payload,
+                signed_grant,
+                command_id,
+                now_ms,
+            },
+            &|| self.refresh_revocations(),
+            false,
+        )
+        .await
     }
 
     async fn execute_at_boundary_with_profile(
@@ -512,7 +540,9 @@ impl AgentdAutomationEffectHost {
             now_ms,
         } = input;
         if store.owner_agent_id() != &self.agent_id {
-            return Err(AgentdError::GenerationFenced("automation effect store is owned by a different Agent".into()));
+            return Err(AgentdError::GenerationFenced(
+                "automation effect store is owned by a different Agent".into(),
+            ));
         }
         self.validate_intent(intent, wire_payload)?;
         before_dispatch()?;
@@ -587,9 +617,13 @@ impl AgentdAutomationEffectHost {
             crate::automation_predispatch_export::observe(store, intent, &fence, now_ms).await;
         }
         #[cfg(target_os = "linux")]
-        let pq_lease = self.pq.as_ref().map(|runtime| {
-            runtime.authenticate_grant(&self.authority, &self.revocations_file, signed_grant)
-        }).transpose()?;
+        let pq_lease = self
+            .pq
+            .as_ref()
+            .map(|runtime| {
+                runtime.authenticate_grant(&self.authority, &self.revocations_file, signed_grant)
+            })
+            .transpose()?;
         let mut driver = AgentdAuthorizedEffectDriver {
             #[cfg(target_os = "linux")]
             pq_lease,
@@ -606,12 +640,24 @@ impl AgentdAutomationEffectHost {
             now_ms,
         };
         if exact_recovery {
-            return store.execute_original_authorized_taskflow_effect(
-                &self.authority, &mut driver, AuthorizedEffectExecutionInput {
-                    intent, wire_payload, fence: &fence, signed_grant, expected_binding: &binding,
-                    command_id, now_ms,
-                },
-            ).await.map_err(|error| AgentdError::Protocol(format!("automation authorized effect dispatch: {error}")));
+            return store
+                .execute_original_authorized_taskflow_effect(
+                    &self.authority,
+                    &mut driver,
+                    AuthorizedEffectExecutionInput {
+                        intent,
+                        wire_payload,
+                        fence: &fence,
+                        signed_grant,
+                        expected_binding: &binding,
+                        command_id,
+                        now_ms,
+                    },
+                )
+                .await
+                .map_err(|error| {
+                    AgentdError::Protocol(format!("automation authorized effect dispatch: {error}"))
+                });
         }
         let result = match &adapter {
             AgentdProviderEffectAdapter::Http(_) => {
@@ -652,7 +698,9 @@ impl AgentdAutomationEffectHost {
     ) -> Result<AgentdAutomationEffectReconcileOutcome, AgentdError> {
         #[cfg(not(test))]
         if self.uses_original_recovery() {
-            return Err(AgentdError::Invalid("ordinary PQ reconciliation requires its live Agentd owner".into()));
+            return Err(AgentdError::Invalid(
+                "ordinary PQ reconciliation requires its live Agentd owner".into(),
+            ));
         }
         self.reconcile_at_boundary(store, run_id, step_id, attempt, now_ms, &|| Ok(()))
             .await
@@ -686,7 +734,9 @@ impl AgentdAutomationEffectHost {
         before_contact: &(dyn Fn() -> Result<(), AgentdError> + Sync),
     ) -> Result<AgentdAutomationEffectReconcileOutcome, AgentdError> {
         if store.owner_agent_id() != &self.agent_id {
-            return Err(AgentdError::GenerationFenced("automation effect store is owned by a different Agent".into()));
+            return Err(AgentdError::GenerationFenced(
+                "automation effect store is owned by a different Agent".into(),
+            ));
         }
         let pending = store
             .authorized_taskflow_effect_attempt(run_id, step_id, attempt)
@@ -697,13 +747,16 @@ impl AgentdAutomationEffectHost {
             .ok_or_else(|| {
                 AgentdError::Invalid("authorized effect is not pending reconciliation".to_string())
             })?;
-        if pending.owner_agent_id != self.agent_id || pending.destination_id != self.destination_id {
+        if pending.owner_agent_id != self.agent_id || pending.destination_id != self.destination_id
+        {
             return Err(AgentdError::GenerationFenced(
                 "pending effect destination differs from the configured provider".to_string(),
             ));
         }
         if pending.exact_recovery {
-            return self.reconcile_original_at_boundary(store, &pending, now_ms, before_contact).await;
+            return self
+                .reconcile_original_at_boundary(store, &pending, now_ms, before_contact)
+                .await;
         }
         let run = store
             .taskflow_run(run_id)
@@ -750,9 +803,13 @@ impl AgentdAutomationEffectHost {
                     if receipt.final_outcome.is_some()
                         || receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
                 {
-                    let chain = self.observe_chain_with_wire_at_boundary(
-                        &pending, retained_wire.as_deref(), before_contact,
-                    ).await;
+                    let chain = self
+                        .observe_chain_with_wire_at_boundary(
+                            &pending,
+                            retained_wire.as_deref(),
+                            before_contact,
+                        )
+                        .await;
                     return Ok(AgentdAutomationEffectReconcileOutcome::observed(
                         receipt, chain,
                     ));
@@ -850,9 +907,13 @@ impl AgentdAutomationEffectHost {
                         ))
                     })? {
                     AuthorizedEffectRecoveryResult::Observed(receipt) => {
-                        let chain = self.observe_chain_with_wire_at_boundary(
-                            &pending, retained_wire.as_deref(), before_contact,
-                        ).await;
+                        let chain = self
+                            .observe_chain_with_wire_at_boundary(
+                                &pending,
+                                retained_wire.as_deref(),
+                                before_contact,
+                            )
+                            .await;
                         Ok(AgentdAutomationEffectReconcileOutcome::observed(
                             receipt, chain,
                         ))
@@ -1115,14 +1176,24 @@ impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver<'_> {
         let legacy = self.provider_effect_key(request.intent)?;
         let exact = if request.exact_recovery {
             Some(self.recovery_key(request.owner_agent_id, request.intent)?)
-        } else { None };
-        let key = request.provider_effect_key.filter(|key| {
-            Some(*key) == legacy.as_ref() || exact.as_ref().is_some_and(|expected| *key == expected)
-        }).cloned().ok_or(AuthorizedEffectDriverError::BeforeProviderContact)?;
+        } else {
+            None
+        };
+        let key = request
+            .provider_effect_key
+            .filter(|key| {
+                Some(*key) == legacy.as_ref()
+                    || exact.as_ref().is_some_and(|expected| *key == expected)
+            })
+            .cloned()
+            .ok_or(AuthorizedEffectDriverError::BeforeProviderContact)?;
         #[cfg(target_os = "linux")]
-        let admitted = self.pq_lease.clone().map(|lease| {
-            lease.check_claim_head(request.claimed_revocation_head_sha256())
-        }).transpose().map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)?;
+        let admitted = self
+            .pq_lease
+            .clone()
+            .map(|lease| lease.check_claim_head(request.claimed_revocation_head_sha256()))
+            .transpose()
+            .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)?;
         let provider_intent = ProviderEffectIntent::new(key, request.intent.payload_digest.clone());
         let adapter = self.adapter.clone();
         let wire_payload = request.wire_payload.to_vec();
@@ -1146,7 +1217,9 @@ impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver<'_> {
                         || {
                             #[cfg(target_os = "linux")]
                             if let Some(lease) = &admitted {
-                                lease.check().map_err(|error| AgentdError::GenerationFenced(error.to_string()))?;
+                                lease.check().map_err(|error| {
+                                    AgentdError::GenerationFenced(error.to_string())
+                                })?;
                             }
                             before_dispatch()
                         },
@@ -1163,13 +1236,11 @@ impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver<'_> {
                 Ok(ProviderThreadOutcome::Dispatch(ProviderEffectDispatch::NotDispatched {
                     ..
                 })) => Err(AuthorizedEffectDriverError::BeforeProviderContact),
-                Ok(ProviderThreadOutcome::Dispatch(dispatch)) => {
-                    Ok(if exact_recovery {
-                        receipt_from_original_dispatch(&receipt_intent, &dispatch)
-                    } else {
-                        receipt_from_dispatch(&dispatch)
-                    })
-                }
+                Ok(ProviderThreadOutcome::Dispatch(dispatch)) => Ok(if exact_recovery {
+                    receipt_from_original_dispatch(&receipt_intent, &dispatch)
+                } else {
+                    receipt_from_dispatch(&dispatch)
+                }),
                 Err(_) => Ok(AuthorizedEffectProviderReceipt {
                     provider_ack: None,
                     outcome: AuthorizedEffectOutcome::Indeterminate,
@@ -1535,10 +1606,13 @@ mod tests {
 
     impl Fixture {
         pub(super) async fn new() -> anyhow::Result<Self> {
-            Self::for_agent(codex_hepta_contracts::AgentId::parse(AGENT_ID).context("agent id")?).await
+            Self::for_agent(codex_hepta_contracts::AgentId::parse(AGENT_ID).context("agent id")?)
+                .await
         }
 
-        pub(super) async fn for_agent(agent_id: codex_hepta_contracts::AgentId) -> anyhow::Result<Self> {
+        pub(super) async fn for_agent(
+            agent_id: codex_hepta_contracts::AgentId,
+        ) -> anyhow::Result<Self> {
             let temp = tempfile::tempdir().context("temp root")?;
             let root = temp.path().canonicalize().context("canonical temp root")?;
             let fleet_path = root.join("fleet");
@@ -1793,9 +1867,8 @@ mod tests {
         fs::set_permissions(&host_file, fs::Permissions::from_mode(0o600))
             .context("host file permissions")?;
 
-        let host =
-            AgentdAutomationEffectHost::open(&fixture.identity, &host_file)
-                .context("effect host")?;
+        let host = AgentdAutomationEffectHost::open(&fixture.identity, &host_file)
+            .context("effect host")?;
         Ok((host, final_use_signer, revocations_file))
     }
 
