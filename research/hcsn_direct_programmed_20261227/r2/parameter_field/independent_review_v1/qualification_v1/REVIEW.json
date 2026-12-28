@@ -1,0 +1,278 @@
+{
+  "cases": [
+    {
+      "actual_materialized_norm_decimal": "9.99988867182682894122804771180992950257883197410585193183818E-171",
+      "actual_materialized_norm_squared_exact": {
+        "denominator": "666107660458521541243215380951301474471376783825069107540423190425830915819095059072783324270868747829914983293073984498648548239892701754120954022763348528827144288600910102129483734378341347230269402915052147917548395337443102647485600088604048658670870328659914293026458661441808358698638389241018803318212366221000993345708699871278909313848195255663115961645742125475565002798661632",
+        "numerator": "66609282923128385348200622579813156300961936225"
+      },
+      "case": "quadratic_norm_underflow",
+      "finding_present": true,
+      "input": {
+        "shard": {
+          "boundary": [
+            [
+              1.0
+            ]
+          ],
+          "coordinate_contract": "8ecdc5a3af04d3686ab854fb5bdef10df8446e10baf3936e6a06d2d10cfeea4d",
+          "coordinates": [
+            0
+          ],
+          "metric": [
+            [
+              1e-300
+            ]
+          ],
+          "owner": "single",
+          "prior": [
+            [
+              0.0
+            ]
+          ]
+        },
+        "target": [
+          [
+            1e-20
+          ]
+        ],
+        "trust_radius": 1e-180
+      },
+      "norm_to_radius_squared_ratio": 9.999777344893054e+19,
+      "radius_squared_exact": {
+        "denominator": "341047122154763029116526275047066354929344913318435383060696673498025428899376670245265062026684798888916471446053880063308056698825063298109928459654834446759497875763665972290295672001710769781897934292506699733784778412770868555512627245365272913239485608273876118029546834658205879653702855291401627298924731505152508593002854334094801568690275970899515372362619968243489281432914755584",
+        "numerator": "341047122154763043148613920881"
+      },
+      "returned_weights": [
+        [
+          9.999888671826829e-21
+        ]
+      ],
+      "solver_report": {
+        "accepted": true,
+        "boundary_rank": 1,
+        "boundary_rows": 1,
+        "construction": "explicit CPU quadratic constraints",
+        "dual": [
+          1e-320
+        ],
+        "endpoint_incompatibility": 1.113281731706356e-25,
+        "endpoint_max_error": 1.113281731706356e-25,
+        "inferred_unseen_semantics": false,
+        "input_identity": "2937781efeb1da0c54e2a10fa15407a19e05fc8dc78b0acb2d915a921fe65b71",
+        "metric_norm": 0.0,
+        "model_gradient_evaluations": 0,
+        "network_protocol_implemented": false,
+        "optimizer_steps": 0,
+        "owners": [
+          "single"
+        ],
+        "rank_cutoff": 2.220446049250313e+284,
+        "reason": "accepted_with_declared_fp64_tolerance",
+        "residual_limit": 2e-11,
+        "schema": "hepta.hcsn.parameter-field-graph-edit.v1",
+        "stationarity_max_error": 0.0,
+        "total_parameters": 1,
+        "weight_sha256": "1bc5c43654c7db4842f2b089046cec9398ecd16f84b7766be958a1db4ab565d6"
+      }
+    },
+    {
+      "actual_materialized_norm_decimal": "1.66600046865626401931730931157713848012731847138071486672081E-8",
+      "actual_materialized_norm_squared_exact": {
+        "denominator": "18014398509481984",
+        "numerator": "5"
+      },
+      "case": "trust_radius_checked_before_weight_materialization",
+      "finding_present": true,
+      "input": {
+        "shard": {
+          "boundary": [
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "coordinate_contract": "8ecdc5a3af04d3686ab854fb5bdef10df8446e10baf3936e6a06d2d10cfeea4d",
+          "coordinates": [
+            0,
+            1
+          ],
+          "metric": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "owner": "single",
+          "prior": [
+            [
+              99999999.99999999
+            ],
+            [
+              0.0
+            ]
+          ]
+        },
+        "target": [
+          [
+            100000000.0
+          ]
+        ],
+        "trust_radius": 1.2e-08
+      },
+      "norm_to_radius_squared_ratio": 1.927470528863119,
+      "radius_squared_exact": {
+        "denominator": "365375409332725729550921208179070754913983135744",
+        "numerator": "52614058943912504355552384450625"
+      },
+      "returned_weights": [
+        [
+          100000000.0
+        ],
+        [
+          7.450580596923828e-09
+        ]
+      ],
+      "solver_report": {
+        "accepted": true,
+        "boundary_rank": 1,
+        "boundary_rows": 1,
+        "construction": "explicit CPU quadratic constraints",
+        "dual": [
+          7.450580596923828e-09
+        ],
+        "endpoint_incompatibility": 0.0,
+        "endpoint_max_error": 0.0,
+        "inferred_unseen_semantics": false,
+        "input_identity": "c13653c528e53a34380d32e2ff7f693aed25d31c1ef861bfdde0443015f49a67",
+        "metric_norm": 1.0536712127723509e-08,
+        "model_gradient_evaluations": 0,
+        "network_protocol_implemented": false,
+        "optimizer_steps": 0,
+        "owners": [
+          "single"
+        ],
+        "rank_cutoff": 8.881784197001252e-16,
+        "reason": "accepted_with_declared_fp64_tolerance",
+        "residual_limit": 0.00020000001999999998,
+        "schema": "hepta.hcsn.parameter-field-graph-edit.v1",
+        "stationarity_max_error": 0.0,
+        "total_parameters": 2,
+        "weight_sha256": "42097a2eebcf57d8211ee579722532ed865bc978950f31e0ed9cf677ef656742"
+      }
+    },
+    {
+      "case": "absolute_rank_floor_rejects_well_conditioned_feasible_constraint",
+      "equivalent_rescaled_response": {
+        "accepted": true,
+        "boundary_rank": 1,
+        "boundary_rows": 1,
+        "construction": "explicit CPU quadratic constraints",
+        "dual": [
+          1.0
+        ],
+        "endpoint_incompatibility": 0.0,
+        "endpoint_max_error": 0.0,
+        "inferred_unseen_semantics": false,
+        "input_identity": "b89605b9f2f1c1ab0f6f9d291b836e03ce005c1ed219e9c251b6567920e77818",
+        "metric_norm": 1.0,
+        "model_gradient_evaluations": 0,
+        "network_protocol_implemented": false,
+        "optimizer_steps": 0,
+        "owners": [
+          "single"
+        ],
+        "rank_cutoff": 2.220446049250313e-16,
+        "reason": "accepted_with_declared_fp64_tolerance",
+        "residual_limit": 2.1999999999999998e-11,
+        "schema": "hepta.hcsn.parameter-field-graph-edit.v1",
+        "stationarity_max_error": 0.0,
+        "total_parameters": 1,
+        "weight_sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712"
+      },
+      "equivalent_rescaled_weights": [
+        [
+          1.0
+        ]
+      ],
+      "exact_candidate_endpoint_error": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "exact_candidate_metric_norm_squared": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "exact_feasible_candidate": [
+        [
+          1.0
+        ]
+      ],
+      "finding_present": true,
+      "input": {
+        "shard": {
+          "boundary": [
+            [
+              1e-08
+            ]
+          ],
+          "coordinate_contract": "8ecdc5a3af04d3686ab854fb5bdef10df8446e10baf3936e6a06d2d10cfeea4d",
+          "coordinates": [
+            0
+          ],
+          "metric": [
+            [
+              1.0
+            ]
+          ],
+          "owner": "single",
+          "prior": [
+            [
+              0.0
+            ]
+          ]
+        },
+        "target": [
+          [
+            1e-08
+          ]
+        ],
+        "trust_radius": 2.0
+      },
+      "metric_condition_number": 1.0,
+      "returned_weights": null,
+      "scalar_schur_condition_number": 1.0,
+      "solver_report": {
+        "accepted": false,
+        "boundary_rank": 0,
+        "boundary_rows": 1,
+        "construction": "explicit CPU quadratic constraints",
+        "endpoint_incompatibility": 1e-08,
+        "input_identity": "500f138b451e02bbee5c160ebdf1f529560901d9628a6ad3471f084f19d174d4",
+        "model_gradient_evaluations": 0,
+        "optimizer_steps": 0,
+        "owners": [
+          "single"
+        ],
+        "rank_cutoff": 2.220446049250313e-16,
+        "reason": "incompatible_boundary_constraints",
+        "residual_limit": 2.0000000019999998e-11,
+        "schema": "hepta.hcsn.parameter-field-graph-edit.v1",
+        "total_parameters": 1
+      }
+    }
+  ],
+  "finding_count": 3,
+  "method": "Compare actual returned weights against exact Fraction quadratic norms and an explicit exact feasible scalar solution; no Schur or KKT implementation is reused for the oracle.",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "review_completed": true,
+  "review_script_sha256": "94064932e9f3854840de5f0881aeb693776c1a33ba5c02ee1e09a39b611e8fa2",
+  "reviewed_source_sha256": "0b314e259d08d7b6a659e2e625e890c7c22869fafd589f578697761abfc90585",
+  "schema": "hepta.hcsn.parameter-field.independent-review.v1",
+  "scope": "Diagnostic input cases, not authored model weights; no published source or provider database was changed. Local CPU execution only."
+}
