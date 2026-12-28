@@ -173,7 +173,7 @@ pub(super) fn load(
     let storage_binding = current.receipt().binding;
     let mut cache = RevalidatingCandidate::new(loaded);
     cache
-        .with_current(current, |_| ())
+        .with_current(current, now, |_| ())
         .map_err(CellRidgeArtifactErrorV1::Pin)?;
     Ok(LoadedCellRidgeArtifactV1 {
         pin: pin.clone(),
@@ -233,7 +233,7 @@ impl LoadedCellRidgeArtifactV1 {
             .revalidate_current_registry_view(&current, now)
             .map_err(CellRidgeArtifactErrorV1::Owner)?;
         let value = cache
-            .with_current(current, |_| consume(&self.head))
+            .with_current(current, now, |_| consume(&self.head))
             .map_err(CellRidgeArtifactErrorV1::Pin)?;
         self.cache = Some(cache);
         Ok(value)

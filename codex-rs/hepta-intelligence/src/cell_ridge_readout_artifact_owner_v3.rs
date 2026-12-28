@@ -136,7 +136,7 @@ pub(super) fn load(
     let trust_digest = current.trust_digest();
     let storage_binding = current.receipt().binding;
     let mut cache = RevalidatingCandidate::new(loaded);
-    cache.with_current(current, |_| ()).map_err(Error::Pin)?;
+    cache.with_current(current, now, |_| ()).map_err(Error::Pin)?;
     Ok(LoadedCellRidgeReadoutArtifactV3 {
         pin: pin.clone(),
         head,
@@ -200,7 +200,7 @@ impl LoadedCellRidgeReadoutArtifactV3 {
             .revalidate_current_registry_view(&current, now)
             .map_err(Error::Owner)?;
         let value = cache
-            .with_current(current, |_| consume(&self.head))
+            .with_current(current, now, |_| consume(&self.head))
             .map_err(Error::Pin)?;
         self.cache = Some(cache);
         Ok(value)
