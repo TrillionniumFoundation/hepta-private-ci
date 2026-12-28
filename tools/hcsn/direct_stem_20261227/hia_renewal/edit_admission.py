@@ -162,6 +162,8 @@ class RenewalEditSession:
                                for i in range(2))
                 if any(abs(e) > self.contract.epsilon for e in errors):
                     raise ArithmeticError("backend_rounding_error_budget")
+                if result != tuple((n+Q//2)//Q for n in numerators):
+                    raise ArithmeticError("backend_rounding_rule")
                 step = Transition(k, logical, executed, parameter_transition, indices,
                                   self._states[k], reads, result, errors)
                 # The complete result is validated before publishing either state or map.

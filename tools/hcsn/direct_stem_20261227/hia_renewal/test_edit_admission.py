@@ -20,6 +20,10 @@ class IntegerReference:
         self.calls.append((state, coefficients, location))
         if self.failure == "raise":
             raise OSError("injected backend failure")
+        if self.failure == "half_down":
+            b, a = state
+            db, g, rb, da, ra = coefficients
+            return ((db*b+g*a+rb*Q+Q//2-1)//Q, (da*a+ra*Q+Q//2-1)//Q)
         if self.failure == "bad_domain":
             return (Q+1, 0)
         if self.failure == "bad_rounding":
@@ -149,6 +153,17 @@ class AdmissionIntegration(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "session_poisoned"):
                 owner.advance(state_ages=(0, 0), parameter_age=0, expected=owner.snapshot())
             self.assertEqual(len(backend.calls), 1)
+
+    def test_half_down_at_error_tolerance_boundary_is_rejected(self):
+        backend = IntegerReference("half_down")
+        owner = RenewalEditSession(backend, initial=(0, Q//2))
+        before = owner.snapshot()
+        db, g, rb, da, ra = before.active.coefficients
+        self.assertEqual(((g*(Q//2)+rb*Q) % Q, (da*(Q//2)+ra*Q) % Q), (Q//2, Q//2))
+        with self.assertRaisesRegex(ArithmeticError, "backend_rounding_rule"):
+            owner.advance(state_ages=(0, 0), parameter_age=0, expected=before)
+        self.assertEqual(owner.snapshot(), replace(before, poisoned=True))
+        self.assertEqual(len(backend.calls), 1)
 
     def test_real_q24_halfway_rounding_uses_full_epsilon(self):
         owner = RenewalEditSession(IntegerReference(), initial=(0, Q//2))
