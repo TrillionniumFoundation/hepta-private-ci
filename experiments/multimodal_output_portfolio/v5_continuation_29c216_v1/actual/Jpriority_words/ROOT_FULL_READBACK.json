@@ -1,0 +1,117 @@
+{
+  "schema": "ndu.word-kernel.root-full-original-readback.v1",
+  "passed": true,
+  "source_manifest_sha256": "d7991b6dcdc1f6ae1648d425530e880dac0f4960015200881d89f844554e4d63",
+  "archive": {
+    "bytes": 47763,
+    "sha256": "06845698869d6ffe53b2acf8dbf0ee27a661cf39ea5a24895c6111e98964456c"
+  },
+  "members": 7,
+  "records": 46,
+  "counts": {
+    "qualification.request": 11,
+    "qualification.return": 7,
+    "qualification.check": 18,
+    "word_gram.block": 1,
+    "word_slopes.block": 3,
+    "qualification.exception": 4,
+    "qualification.injected_ack.return": 1,
+    "qualification.complete": 1
+  },
+  "checks": [
+    {
+      "case": "W01",
+      "name": "normal scale",
+      "passed": true
+    },
+    {
+      "case": "W01",
+      "name": "ties to even and signed zeros",
+      "passed": true
+    },
+    {
+      "case": "W02",
+      "name": "subnormal exponent",
+      "passed": true
+    },
+    {
+      "case": "W02",
+      "name": "subnormal scaled words",
+      "passed": true
+    },
+    {
+      "case": "W03",
+      "name": "power may exceed finite F64 scalar",
+      "passed": true
+    },
+    {
+      "case": "W03",
+      "name": "max finite proxy",
+      "passed": true
+    },
+    {
+      "case": "W04",
+      "name": "complete independently specified Gram",
+      "passed": true
+    },
+    {
+      "case": "W04",
+      "name": "one block and 30 integer products",
+      "passed": true
+    },
+    {
+      "case": "W05",
+      "name": "original-word signs after F32 rounding",
+      "passed": true
+    },
+    {
+      "case": "W05",
+      "name": "changed candidate refused",
+      "passed": true
+    },
+    {
+      "case": "W06.positive",
+      "name": "subnormal actual differences retained exactly",
+      "passed": true
+    },
+    {
+      "case": "W06.positive",
+      "name": "conditional filter only",
+      "passed": true
+    },
+    {
+      "case": "W06.null",
+      "name": "zero actual slopes",
+      "passed": true
+    },
+    {
+      "case": "W06.null",
+      "name": "no word change refused",
+      "passed": true
+    },
+    {
+      "case": "W07.infinity",
+      "name": "refusal recorded",
+      "passed": true
+    },
+    {
+      "case": "W07.range",
+      "name": "refusal recorded",
+      "passed": true
+    },
+    {
+      "case": "W07.count",
+      "name": "refusal recorded",
+      "passed": true
+    },
+    {
+      "case": "W07.ack",
+      "name": "refusal recorded",
+      "passed": true
+    }
+  ],
+  "actual_elapsed_seconds": 20.223023622995242,
+  "qualification_reruns_by_reader": 0,
+  "complete_candidate_model_endpoint_claimed": false,
+  "original_failed_F_completion_claimed": false
+}
