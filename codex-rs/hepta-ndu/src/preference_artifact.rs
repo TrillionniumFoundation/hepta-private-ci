@@ -157,7 +157,7 @@ pub struct NduPreferenceReadFailureV1 {
     pub cause: NduHardeningError,
 }
 
-/// Implementors use an existing host read capability and bounded I/O. They must
+/// Implementers use an existing host read capability and bounded I/O. They must
 /// report the actual returned prefix even on failure, honor control, and report
 /// the genuine accounted completion point. No default success implementation.
 pub trait NduPreferenceReadPortV1: NduProjectionArtifactPort {
