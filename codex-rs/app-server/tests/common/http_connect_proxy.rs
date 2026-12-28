@@ -20,7 +20,7 @@ pub struct HttpConnectProxy {
     connect_targets: Arc<Mutex<Vec<SocketAddr>>>,
     forwarded_requests: Arc<AtomicUsize>,
     errors: Arc<Mutex<Vec<String>>>,
-    task: JoinHandle<()>,
+    task: JoinHandle<io::Result<()>>,
 }
 
 impl HttpConnectProxy {
@@ -46,7 +46,7 @@ impl HttpConnectProxy {
                             let (mut downstream, _) = match accepted {
                                 Ok(accepted) => accepted,
                                 Err(error) => {
-                                    errors.lock().unwrap().push(error.to_string());
+                                    errors.lock().map_err(|error| io::Error::other(error.to_string()))?.push(error.to_string());
                                     break;
                                 }
                             };
@@ -85,7 +85,7 @@ impl HttpConnectProxy {
                                     }
                                     upstream = TcpStream::connect(selected).await?;
                                     downstream.write_all(b"HTTP/1.1 200 Connection Established\r\n\r\n").await?;
-                                    connect_targets.lock().unwrap().push(selected);
+                                    connect_targets.lock().map_err(|error| io::Error::other(error.to_string()))?.push(selected);
                                 } else {
                                     // Ordinary MCP traffic still uses an absolute-form HTTP
                                     // proxy request. Map its named fixture only to this origin.
@@ -136,12 +136,13 @@ impl HttpConnectProxy {
                         completed = connections.join_next(), if !connections.is_empty() => {
                             match completed {
                                 Some(Ok(Ok(()))) | None => {}
-                                Some(Ok(Err(error))) => errors.lock().unwrap().push(error.to_string()),
-                                Some(Err(error)) => errors.lock().unwrap().push(error.to_string()),
+                                Some(Ok(Err(error))) => errors.lock().map_err(|error| io::Error::other(error.to_string()))?.push(error.to_string()),
+                                Some(Err(error)) => errors.lock().map_err(|error| io::Error::other(error.to_string()))?.push(error.to_string()),
                             }
                         }
                     }
                 }
+                Ok(())
             })
         };
         Ok(Self {
@@ -157,12 +158,12 @@ impl HttpConnectProxy {
         &self.uri
     }
 
-    pub fn observations(&self) -> (Vec<SocketAddr>, usize, Vec<String>) {
-        (
-            self.connect_targets.lock().unwrap().clone(),
+    pub fn observations(&self) -> io::Result<(Vec<SocketAddr>, usize, Vec<String>)> {
+        Ok((
+            self.connect_targets.lock().map_err(|error| io::Error::other(error.to_string()))?.clone(),
             self.forwarded_requests.load(Ordering::SeqCst),
-            self.errors.lock().unwrap().clone(),
-        )
+            self.errors.lock().map_err(|error| io::Error::other(error.to_string()))?.clone(),
+        ))
     }
 }
 
