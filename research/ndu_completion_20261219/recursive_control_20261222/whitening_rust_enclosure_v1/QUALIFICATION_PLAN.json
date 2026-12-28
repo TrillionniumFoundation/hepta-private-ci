@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.whitening-enclosure-rust-qualification-plan.v1",
+  "state": "source_candidate_not_executed",
+  "root_and_rust_peer_review_required": true,
+  "base_commit": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "new_test_functions": 7,
+  "planned_new_entry_calls_in_new_tests": 15,
+  "planned_legacy_conversion_calls_in_new_tests": 1,
+  "planned_private_underflow_probe_calls": 1,
+  "backend_requirements": [
+    "Standard scalar IEEE binary64 normal arithmetic; no fast-math reassociation or unqualified foreign floating environment.",
+    "No FPU-control-register mutation, unsafe code, new dependencies, environment-variable mutation or shared installation.",
+    "Input bit gates and conservative subnormal/zero/finite-neighbor rejection remain exact source.",
+    "No assertion that a finite regression set qualifies arbitrary FFI changes to floating behavior."
+  ],
+  "future_normal_gate_order": [
+    {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "scope": "The crate normal test recipe, including unchanged old tests and seven new sibling tests; exact runtime/target selected and frozen by Root later."
+    },
+    {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-ndu"
+      ]
+    },
+    {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "note": "Preserve resulting diff; do not rerun tests after fix/fmt by default."
+    }
+  ],
+  "checkout": null,
+  "target_directory": null,
+  "h_request": null,
+  "rules": [
+    "Use a new isolated checkout/target; do not touch the current Riccati or MiniLM namespaces.",
+    "Keep every first failure, complete stdout/stderr, source hashes and formatting delta.",
+    "No changes to scientific inputs, original z domain, quantizer or seven cases to make a run pass.",
+    "A successful unresolved outcome is not an exact -341 answer, and not a production deployment.",
+    "No normal refs or automatic owner adoption are performed by this source bundle."
+  ],
+  "production_actions": 0
+}
