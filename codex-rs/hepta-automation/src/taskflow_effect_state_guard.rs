@@ -154,7 +154,7 @@ pub(super) async fn validate_step_observation(
     kind: EffectDispatchObservationKind,
 ) -> Result<(), TaskFlowError> {
     let Some(admitted) = load_effect_dispatch_attempt(
-        &mut **tx,
+        tx,
         store.taskflow_owner_agent_id().as_str(),
         run_id,
         step_id,
@@ -195,7 +195,7 @@ async fn load_attempts(
             .map_err(|_| corrupt())?;
         attempts.push(
             load_effect_dispatch_attempt(
-                &mut **tx,
+                tx,
                 store.taskflow_owner_agent_id().as_str(),
                 run_id,
                 &step,

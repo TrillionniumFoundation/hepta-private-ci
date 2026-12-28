@@ -374,7 +374,9 @@ mod bounded_lineage;
 mod delivery;
 #[tokio::test]
 async fn historical_owner_migration_only_persists_on_success() {
-    let (pool, _home) = historical_pool(/*displaced*/ true).await;
+    let (pool, _home) = historical_pool(/*displaced*/ true)
+        .await
+        .expect("historical SQLite fixture");
     let read_journal = || {
         sqlx::query_as::<_, (i64, Vec<u8>)>(
             "SELECT version, checksum FROM _sqlx_migrations ORDER BY version",
