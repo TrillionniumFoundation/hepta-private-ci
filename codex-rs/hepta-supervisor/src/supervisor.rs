@@ -778,9 +778,8 @@ impl<D: ProcessDriver> Supervisor<D> {
             // publication. It does not consume a control revision or authorize
             // replacing the unknown history. The writer still rechecks the
             // journal, and every error after entering it retains the fence below.
-            let _ = read_intent(record.layout.run_root()).map_err(|_| {
-                SupervisorError::SignedMutationIndeterminate(agent_id.clone())
-            })?;
+            let _ = read_intent(record.layout.run_root())
+                .map_err(|_| SupervisorError::SignedMutationIndeterminate(agent_id.clone()))?;
             // A writer error may follow publication. Consume the checked
             // revision before this attempt so a stale control token cannot
             // re-enter an uncertain durable boundary.
