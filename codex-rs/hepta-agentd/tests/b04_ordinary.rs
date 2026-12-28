@@ -423,6 +423,48 @@ async fn run_fixture(
     worker_pin: Option<reopen::WorkerPin>,
     public_route: bool,
 ) -> TestResult<()> {
+    run_routed(
+        stage_reference,
+        exchange,
+        restart_after_revoke,
+        cold_rebuild,
+        consume_renewed,
+        worker_pin,
+        public_route,
+        None,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the recovered public weight file, pinned local host and disposable exchange"]
+async fn ordinary_turn_routes_recovered_weights_through_worker_cli() -> TestResult<()> {
+    let pin = reopen::WorkerPin::verify_build()?;
+    let recovered = route::Recovered::open()?;
+    let exchange = local_task::Exchange::open()?;
+    run_routed(
+        true,
+        Some(exchange),
+        true,
+        true,
+        true,
+        Some(pin),
+        true,
+        Some(recovered),
+    )
+    .await
+}
+
+async fn run_routed(
+    stage_reference: bool,
+    exchange: Option<local_task::Exchange>,
+    restart_after_revoke: bool,
+    cold_rebuild: bool,
+    consume_renewed: bool,
+    worker_pin: Option<reopen::WorkerPin>,
+    public_route: bool,
+    recovered: Option<route::Recovered>,
+) -> TestResult<()> {
     const PLAIN: &str = "b04-independent";
     use std::os::unix::net::SocketAddr;
 
@@ -455,7 +497,7 @@ async fn run_fixture(
     let observed = if public_route {
         assert!(worker_pin.is_some() && consume_renewed && cold_rebuild && restart_after_revoke);
         assert_eq!(expected_claims, 4);
-        route::observe(&provider).await
+        route::observe(&provider, recovered.clone()).await
     } else {
         responses::mount_sse_sequence(&provider, replies).await
     };
@@ -1322,7 +1364,24 @@ async fn run_fixture(
                     .as_ref()
                     .is_some_and(|output| output.succeeded())
             );
-            if public_route {
+            if let Some(source) = recovered.as_ref() {
+                let answers = source.observed()?;
+                for (item, expected) in [&saved, &second, &record, last].into_iter().zip(answers) {
+                    let result = item
+                        .observation
+                        .as_ref()
+                        .ok_or("missing recovered route result")?;
+                    assert!(result.succeeded());
+                    assert!(
+                        result.output == expected,
+                        "recovered route journal mismatch"
+                    );
+                }
+                eprintln!(
+                    "B04_ROUTE persisted=true first={} next={} plain={} renewed={} stop=false",
+                    answers[0], answers[1], answers[2], answers[3]
+                );
+            } else if public_route {
                 for (item, expected) in [
                     (&saved, "M10"),
                     (&second, "M04"),

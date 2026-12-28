@@ -18,6 +18,62 @@ const PREFIX: &str = " [public-route-v1=";
 const N: usize = 257;
 const BYTES: usize = 2 * 3 * N;
 
+// The external option is only enabled by the dedicated integration case.
+// It never accepts a command, a variable filename, a label or a target class.
+const RECOVERED: &str = "72c6294cd28a71254f3581e96c72a06c1085f54d4b5a2aa6f124d8d1ad921dfe";
+
+#[derive(Clone)]
+pub(super) struct Recovered {
+    root: std::path::PathBuf,
+    replies: std::sync::Arc<std::sync::Mutex<Vec<&'static str>>>,
+}
+
+impl Recovered {
+    pub fn open() -> TestResult<Self> {
+        let root = std::path::PathBuf::from(
+            std::env::var_os("HEPTA_B04_WEIGHT_ROOT").ok_or("missing public distribution")?,
+        );
+        assert!(root.is_absolute() && root.ends_with("step18-weight"));
+        assert!(root.is_dir() && root.canonicalize()? == root);
+        Ok(Self {
+            root,
+            replies: std::sync::Arc::new(std::sync::Mutex::new(Vec::new())),
+        })
+    }
+
+    fn read(&self, phase: &str) -> TestResult<Vec<u8>> {
+        use std::os::unix::fs::MetadataExt;
+
+        let path = self.root.join("current.i16le");
+        assert!(path.canonicalize()? == path);
+        let before = std::fs::symlink_metadata(&path)?;
+        assert!(before.is_file() && before.len() == BYTES as u64);
+        let mut file = std::fs::File::open(&path)?;
+        let current = file.metadata()?;
+        assert!(
+            current.is_file() && current.dev() == before.dev() && current.ino() == before.ino()
+        );
+        let mut bytes = Vec::new();
+        std::io::Read::by_ref(&mut file)
+            .take((BYTES + 1) as u64)
+            .read_to_end(&mut bytes)?;
+        let after = file.metadata()?;
+        assert_eq!(after.len(), BYTES as u64);
+        assert_eq!(bytes.len(), BYTES);
+        assert_eq!(digest(&bytes), RECOVERED);
+        eprintln!("B04_ROUTE loaded={phase} bytes={BYTES} sha256={RECOVERED}");
+        Ok(bytes)
+    }
+
+    pub fn observed(&self) -> TestResult<[&'static str; 4]> {
+        let guard = self.replies.lock().map_err(|_| "public reply state")?;
+        let answers: [&'static str; 4] = guard.as_slice().try_into()?;
+        assert_eq!(answers[2], "observed");
+        assert_eq!(answers[1], answers[3]);
+        Ok(answers)
+    }
+}
+
 fn digest(data: &[u8]) -> String {
     super::Digest32::from_array(sha2::Sha256::digest(data).into()).to_string()
 }
@@ -52,7 +108,7 @@ fn classify() -> TestResult<()> {
     assert_eq!(digest(vector), VECTOR);
     let fit = match digest(matrix).as_str() {
         BASE => false,
-        FIT => true,
+        FIT | RECOVERED => true,
         _ => return Err("unexpected public matrix".into()),
     };
     let mut logits = [0_i64; 3];
@@ -76,6 +132,7 @@ fn invoke(case: &str, matrix: &[u8], vector: &[u8]) -> TestResult<&'static str> 
     let role = match digest(matrix).as_str() {
         BASE => "parent",
         FIT => "candidate",
+        RECOVERED => "recovered",
         _ => return Err("matrix outside fixture".into()),
     };
     let temp = tempfile::tempdir()?;
@@ -115,7 +172,11 @@ fn invoke(case: &str, matrix: &[u8], vector: &[u8]) -> TestResult<&'static str> 
     Ok(answer)
 }
 
-fn stream(index: usize, request: &responses::ResponsesRequest) -> TestResult<String> {
+fn stream(
+    index: usize,
+    request: &responses::ResponsesRequest,
+    recovered: Option<&Recovered>,
+) -> TestResult<String> {
     let inputs = request.message_input_texts("user");
     let mut values = inputs.iter().flat_map(|s| s.split(PREFIX).skip(1));
     let id = [
@@ -146,22 +207,49 @@ fn stream(index: usize, request: &responses::ResponsesRequest) -> TestResult<Str
         assert!(values.next().is_none());
         assert_eq!(hex.len(), N * 2);
         let x = decode(hex);
-        let bytes = decode(PUBLIC);
-        let (a, tail) = bytes.split_at(BYTES);
-        let (b, reference) = tail.split_at(BYTES);
-        assert_eq!(x.as_slice(), reference);
-        match index {
-            0 => invoke("first", a, &x)?,
-            1 => {
-                let paired = invoke("next", a, &x)?;
-                let active = invoke("next", b, &x)?;
-                assert_ne!(paired, active);
-                active
+        if let Some(distributed) = recovered {
+            // Decode only the original parent and fixed public feature row here.
+            let a = decode(&PUBLIC[..2 * BYTES]);
+            assert_eq!(digest(&x), VECTOR);
+            match index {
+                0 => invoke("first", &a, &x)?,
+                1 => {
+                    let _paired = invoke("next", &a, &x)?;
+                    let current = distributed.read("next")?;
+                    invoke("next", &current, &x)?
+                }
+                3 => {
+                    let current = distributed.read("renewed")?;
+                    invoke("renewed", &current, &x)?
+                }
+                _ => return Err("unknown recovered route request".into()),
             }
-            3 => invoke("renewed", b, &x)?,
-            _ => return Err("unknown fixture request".into()),
+        } else {
+            let bytes = decode(PUBLIC);
+            let (a, tail) = bytes.split_at(BYTES);
+            let (b, reference) = tail.split_at(BYTES);
+            assert_eq!(x.as_slice(), reference);
+            match index {
+                0 => invoke("first", a, &x)?,
+                1 => {
+                    let paired = invoke("next", a, &x)?;
+                    let active = invoke("next", b, &x)?;
+                    assert_ne!(paired, active);
+                    active
+                }
+                3 => invoke("renewed", b, &x)?,
+                _ => return Err("unknown fixture request".into()),
+            }
         }
     };
+    if let Some(distributed) = recovered {
+        let mut seen = distributed
+            .replies
+            .lock()
+            .map_err(|_| "public reply state")?;
+        assert_eq!(seen.len(), index);
+        seen.push(answer);
+    }
     Ok(responses::sse(vec![
         responses::ev_message_item_added(id, ""),
         responses::ev_output_text_delta(answer),
@@ -170,11 +258,18 @@ fn stream(index: usize, request: &responses::ResponsesRequest) -> TestResult<Str
     ]))
 }
 
-pub(super) async fn observe(provider: &wiremock::MockServer) -> responses::ResponseMock {
+pub(super) async fn observe(
+    provider: &wiremock::MockServer,
+    recovered: Option<Recovered>,
+) -> responses::ResponseMock {
     let index = AtomicUsize::new(0);
     responses::mount_generated_sse(provider, 4, move |request| {
-        stream(index.fetch_add(1, Ordering::SeqCst), request)
-            .expect("fixed local numerical response")
+        stream(
+            index.fetch_add(1, Ordering::SeqCst),
+            request,
+            recovered.as_ref(),
+        )
+        .expect("fixed local numerical response")
     })
     .await
 }
