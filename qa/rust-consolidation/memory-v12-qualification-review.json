@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "branch": "audit/memory-v12-fed-artifact-root-e747-20261031",
+  "left": "e689408a4c42d25bc6d4454df5e20aad358811ca",
+  "right": "6aa1b9e9f8d8d82ff4c07fcf521818ca9f530393",
+  "natural_merge_bases": [
+    "e747efb9ab24334d3c429475f415c281ec20bacd"
+  ],
+  "source_head_under_audit": "a515eb5bc0e6a9b18911cba5c0c80891b984b1ed",
+  "protection_review": [
+    {
+      "file": "branch-audit-after-988070.json",
+      "sha256": "a2d14d4048aaafc200e2dfc673e0a9f500962fd4c59ba6ab76d8c4eae7b38216",
+      "ordinary_head_absent_from_protected_records": true
+    },
+    {
+      "file": "branch-audit-protection-summary.json",
+      "sha256": "29abb3628ae9812ef5119a1e9926c757780acedfe7013e26914d21758a98aa98",
+      "ordinary_head_absent_from_protected_records": true
+    }
+  ],
+  "normal_merge": {
+    "exit": 1,
+    "kind": "standard git merge --no-commit --no-ff; one modify/delete conflict",
+    "conflict": ".github/workflows/memory-cell-v12-federation.yml",
+    "decision": "Restore the exact incoming workflow and its complete five-file runtime/input dependency closure. No unrelated former qualification sources or evidence packs are made active."
+  },
+  "historical_gap": {
+    "last_present_parent": "31880a58db10fbaed9a9e4077c1f81640fe02c97",
+    "first_missing_child": "10b8e5953ab559c012cffe0a637199494169d885",
+    "deletion_review": "The old 13-parent history-only merge did not establish an intentional retirement or substitute qualification.",
+    "tree_scan": {
+      "head": "a515eb5bc0e6a9b18911cba5c0c80891b984b1ed",
+      "tracked_entries": 68388,
+      "tree_listing_sha256": "a31dad12ca0121e34698e825f3430b4930c0ac0c27a61d3f0fbe8fb1a62641e8",
+      "original_required_blob_ids": [
+        "0fbc463b6de638d84d14c77ddede1853d1aba26e",
+        "3d9ba43462e4f17a0a2759118528a4b8cc4186a3",
+        "58c18e76f98a8e8dc75b73ce0c0fd778ef293253",
+        "8c175ded26b0c1152baae11849fe2a9f56f38e53",
+        "d684ef7331c9581e4b555ddb0a59429dbc20393e"
+      ],
+      "same_blob_matches": [],
+      "path_name_matches": []
+    },
+    "scan_limit": "Opaque compressed payloads were not exhaustively unpacked; they do not supply the missing active workflow/import/input paths."
+  },
+  "current_rust_comparison": {
+    "workflow": ".github/workflows/memory-federation-v2-final-verify.yml",
+    "job_names": [
+      "source-head",
+      "merge-candidate"
+    ],
+    "same_python_protocol_invoked": false,
+    "decision": "The existing Rust contract/product checks are retained. They are not equivalent evidence for this separate learned-checkpoint cross-runner artifact relay and single-controller release experiment.",
+    "reference_paths": [
+      "qa/rust-consolidation/federation-wire-integration-review.md",
+      "qualification/memory-federation/FINAL_V2_VERIFICATION.md"
+    ]
+  },
+  "restored_exact_files": [
+    {
+      "path": ".github/workflows/memory-cell-v12-federation.yml",
+      "blob": "f7b7decbd929caca19856e3ed4c02dffacd8b412",
+      "sha256": "b9d9b468cc0b47ee5e1eab6275a8275d583b666ccb826a05bd175e10cc9bc3dc",
+      "bytes": 8776,
+      "exact_donor_bytes": true
+    },
+    {
+      "path": "qualification/memory-cell-v12/federation.py",
+      "blob": "58c18e76f98a8e8dc75b73ce0c0fd778ef293253",
+      "sha256": "021fef3357b2a3151ea189afec63299e4ba58586701d77d8121f97a8242b4e96",
+      "bytes": 19726,
+      "exact_donor_bytes": true
+    },
+    {
+      "path": "qualification/memory-cell-v12/federation_experiment.py",
+      "blob": "8c175ded26b0c1152baae11849fe2a9f56f38e53",
+      "sha256": "95b53e5706cd5ba0dee97a57b48ebb8644fd3e853e245a2d792cefc7c2166b86",
+      "bytes": 15284,
+      "exact_donor_bytes": true
+    },
+    {
+      "path": "qualification/memory-cell-v12/federation_tests.py",
+      "blob": "d684ef7331c9581e4b555ddb0a59429dbc20393e",
+      "sha256": "ecc5434bee20d56a469e2534ab4a2c7667646791553e00b8ca61382218f19140",
+      "bytes": 9093,
+      "exact_donor_bytes": true
+    },
+    {
+      "path": "qualification/memory-cell-v12/evidence/content/model.json",
+      "blob": "0fbc463b6de638d84d14c77ddede1853d1aba26e",
+      "sha256": "ead9abe3bfa39654e27e61b883cb3014791b140d1f19c063615b09dda569f361",
+      "bytes": 138370,
+      "exact_donor_bytes": true
+    },
+    {
+      "path": "qualification/memory-cell-v12/evidence/content/probes.json",
+      "blob": "3d9ba43462e4f17a0a2759118528a4b8cc4186a3",
+      "sha256": "0824f44e7bdba2a861aeced3a1c3f81ecb6af6c8f1bd4cf8feb650cb3d044839",
+      "bytes": 17888,
+      "exact_donor_bytes": true
+    }
+  ],
+  "dependency_imports": {
+    "federation.py": [
+      "contextlib",
+      "hashlib",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "secrets",
+      "shutil",
+      "sqlite3",
+      "stat",
+      "struct"
+    ],
+    "federation_experiment.py": [
+      "argparse",
+      "copy",
+      "federation",
+      "hashlib",
+      "os",
+      "pathlib",
+      "platform",
+      "secrets",
+      "select",
+      "shutil",
+      "signal",
+      "subprocess",
+      "sys",
+      "time"
+    ],
+    "federation_tests.py": [
+      "copy",
+      "federation",
+      "federation_experiment",
+      "hashlib",
+      "pathlib",
+      "shutil",
+      "sqlite3",
+      "struct",
+      "tempfile",
+      "unittest"
+    ]
+  },
+  "dependency_snapshot_match": {
+    "right": "6aa1b9e9f8d8d82ff4c07fcf521818ca9f530393",
+    "last_present_parent": "31880a58db10fbaed9a9e4077c1f81640fe02c97",
+    "all_five_dependencies_identical_at_both": true
+  },
+  "pinned_action_review": {
+    "repository": "actions/download-artifact",
+    "commit": "d3f86a106a0bac45b974a628896c90dbdf5c8093",
+    "verified_sources": [
+      {
+        "path": "src/download-artifact.ts",
+        "blob": "5cc6b1704fb5ef0d4487ed63d910d4f8a9f2fbd2",
+        "sha256": "1c67eb1bb4f77a462522341189f433422c4d35a6999d0dea2a1846e6edfedd80",
+        "url": "https://github.com/actions/download-artifact/blob/d3f86a106a0bac45b974a628896c90dbdf5c8093/src/download-artifact.ts"
+      },
+      {
+        "path": "README.md",
+        "blob": "aa71e839b25e781fee4222931e5751b65c9f0449",
+        "sha256": "c088294825e648f9f1baf71deefd0a401984d97f0fc43d5c5be9a4ed64211639",
+        "url": "https://github.com/actions/download-artifact/blob/d3f86a106a0bac45b974a628896c90dbdf5c8093/README.md"
+      }
+    ],
+    "path_expression": "isSingleArtifactDownload || inputs.mergeMultiple ? resolvedPath : path.join(resolvedPath, artifact.name)",
+    "name_selection": "isSingleArtifactDownload is derived from inputs.name; name uses artifactClient.getArtifact. Both old artifact-ids plus merge-multiple=true and the donor explicit name select resolvedPath in this pinned source.",
+    "conclusion": "The incoming delta pins names to the workflow run and attempt, while preserving direct destination extraction. This review does not claim to reproduce a nesting failure in the previous ID-plus-merge-multiple form.",
+    "web_fallback": "Pinned GitHub pages were unavailable through web open; exact primary source was read through the GitHub connector and blob identities were verified. Current official action/docs search also describes single-name downloads, but it is not used as evidence of the pinned revision."
+  },
+  "validation": {
+    "original_protocol_suite": {
+      "tests": 10,
+      "test_names": [
+        "test_real_tensor_decode_and_bundle_binding",
+        "test_tensor_identity_cannot_be_replaced_by_a_manifest_claim",
+        "test_migration_fences_old_owner_and_inflight_result",
+        "test_unacknowledged_preparation_has_no_migration_authority",
+        "test_output_tampering_grant_mutation_and_replay",
+        "test_revocation_fences_computed_outputs_and_future_grants",
+        "test_snapshot_rollback_and_event_corruption",
+        "test_reopen_rejects_revocation_projection_resurrection_without_external_anchor",
+        "test_reopen_rejects_consumed_grant_reset_without_external_anchor",
+        "test_actual_sigkill_before_and_after_commit"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.573052167892456,
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "raw_test_log_sha256": "2ca85f134671bc31a5afb240b81f78f7d2d132f07f66e3437fe9707eee67c17a",
+      "stdout": "",
+      "stderr": "test_actual_sigkill_before_and_after_commit (__main__.FederationTests.test_actual_sigkill_before_and_after_commit) ... ok\ntest_migration_fences_old_owner_and_inflight_result (__main__.FederationTests.test_migration_fences_old_owner_and_inflight_result) ... ok\ntest_output_tampering_grant_mutation_and_replay (__main__.FederationTests.test_output_tampering_grant_mutation_and_replay) ... ok\ntest_real_tensor_decode_and_bundle_binding (__main__.FederationTests.test_real_tensor_decode_and_bundle_binding) ... ok\ntest_reopen_rejects_consumed_grant_reset_without_external_anchor (__main__.FederationTests.test_reopen_rejects_consumed_grant_reset_without_external_anchor) ... ok\ntest_reopen_rejects_revocation_projection_resurrection_without_external_anchor (__main__.FederationTests.test_reopen_rejects_revocation_projection_resurrection_without_external_anchor) ... ok\ntest_revocation_fences_computed_outputs_and_future_grants (__main__.FederationTests.test_revocation_fences_computed_outputs_and_future_grants) ... ok\ntest_snapshot_rollback_and_event_corruption (__main__.FederationTests.test_snapshot_rollback_and_event_corruption) ... ok\ntest_tensor_identity_cannot_be_replaced_by_a_manifest_claim (__main__.FederationTests.test_tensor_identity_cannot_be_replaced_by_a_manifest_claim) ... ok\ntest_unacknowledged_preparation_has_no_migration_authority (__main__.FederationTests.test_unacknowledged_preparation_has_no_migration_authority) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.338s\n\nOK\n",
+      "actual_sigkill_before_and_after_commit": true
+    },
+    "smoke": {
+      "source_model_blob": "0fbc463b6de638d84d14c77ddede1853d1aba26e",
+      "source_probe_blob": "3d9ba43462e4f17a0a2759118528a4b8cc4186a3",
+      "probe_count": 8,
+      "output_widths": [
+        10
+      ],
+      "parameter_sha256": "7a8d467e9e9cfa36d1afa1e9773708717e47670fefebf2c8c81526fe78c5bc3e",
+      "query_sha256": "59ef9242feef84dfc41295f229e3d2adbaa10eb741ab9177d2320f09f75a712b",
+      "max_abs_error": 0.0,
+      "original_tolerance": {
+        "atol": 1e-05,
+        "rtol": 1e-05
+      },
+      "elapsed_seconds": 0.0332796573638916,
+      "parameter_values": 17098,
+      "new_training_performed": false,
+      "historical_training_receipt_consistency": true,
+      "github_actions_environment_emulated": false,
+      "cross_runner_execution": false,
+      "local_non_actions_entry_refused": "this experiment requires actual GitHub Actions jobs; use federation_tests.py for local tests"
+    },
+    "workflow": {
+      "parsed": true,
+      "job_templates": 5,
+      "expanded_jobs": 7,
+      "job_instances": {
+        "source": 1,
+        "replicas": 2,
+        "controller": 1,
+        "readback": 2,
+        "final": 1
+      },
+      "expanded_uploads": 7,
+      "expanded_downloads": 11,
+      "every_exact_name_matches_same_attempt_producer": true,
+      "permissions": {
+        "contents": "read"
+      },
+      "timeout_minutes_each": 10,
+      "retention_days": 30,
+      "non_actions_local_entry_cannot_claim_cross_runner": true,
+      "scripts_exist": true,
+      "model_and_probes_exist": true,
+      "original_source_bytes_preserved": true,
+      "workflow_dispatch_available": true,
+      "main_auto_trigger_added": false
+    },
+    "scope": "Local Python execution plus source/configuration checks. No GitHub Actions runner, model retraining, Rust integration, production activation or transport proof is claimed.",
+    "git_diff_check_exit": 0,
+    "new_test_bodies": 0,
+    "changed_original_test_bodies": 0
+  },
+  "preserved_boundaries": [
+    "same repository, source SHA, workflow ref, run ID and attempt binding",
+    "seven distinct hosted-runner identities are required by the original workflow and checks",
+    "exact original checkpoint inventory, parameter identities, probe data and numerical tolerances",
+    "one trusted release authority with SQLite BEGIN IMMEDIATE transactions and FULL synchronous commits",
+    "migration requires a released preparation; current owner, epoch, checkpoint and query remain bound",
+    "actual before-commit rollback and after-commit-before-acknowledgment SIGKILL recovery",
+    "revoked, reused, tampered, stale and wrong-owner results remain rejected",
+    "all jobs retain ten-minute limits, read-only contents permission and thirty-day artifact retention"
+  ],
+  "remaining_qualification": [
+    "The restored workflow must run on real GitHub-hosted runners at an actual published source head; this local review does not establish seven-runner success.",
+    "The original experiment explicitly excludes native Rust owner authority integration, live peer-network transport, physical-host failure, consensus and production activation.",
+    "The historical model training receipt is retained and checked for internal consistency; no new training or model-quality acceptance was performed."
+  ],
+  "rust_source_changes": 0,
+  "cargo_or_bazel_changes": 0,
+  "remote_ref_changes": 0
+}

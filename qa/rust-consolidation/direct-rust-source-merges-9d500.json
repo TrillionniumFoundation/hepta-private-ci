@@ -1,0 +1,99 @@
+{
+  "scope": "Reviewed ordinary Rust support branches; HIA branch references remain untouched. No remote branch deletion or main merge is recorded here.",
+  "workflow_merges": [
+    {
+      "ref": "codex/policy-evidence-20261021",
+      "source": "3c210354052ddc8405d59ad54ae5ad24deaefb55",
+      "base": "98b40cb04a23a36a07212ef7d826024f37536057",
+      "previous": "077f82f5409feed34afe2906b5889f9d8728db8c",
+      "merge": "a3d13dcefdcefce25a32217e03ddb9120c37b0e4",
+      "paths": [
+        ".github/workflows/hepta-policy-evidence-20261021.yml"
+      ],
+      "original_blob_preserved": true
+    },
+    {
+      "ref": "diagnostic/bm25-module-lock-20261225-dot",
+      "source": "7d212dc6a4ec4a6a7c7d0825fc75ee4d00181e03",
+      "base": "5d6ea7e1fa4254f9120eb42c83c50aefe5650cc0",
+      "previous": "a3d13dcefdcefce25a32217e03ddb9120c37b0e4",
+      "merge": "a268755ad346aa4df7ab72ea7eac01bc3fc0aa9c",
+      "paths": [
+        ".github/workflows/bm25-lock-regeneration-diagnostic.yml"
+      ],
+      "original_blob_preserved": true
+    },
+    {
+      "ref": "diagnostic/cargo-deny-categories-20261226-dot",
+      "source": "8cb494ee26a23e2b313faeaada835d69526c5919",
+      "base": "68c602b090e11bcac14fb1861e1a5d76a0431e57",
+      "previous": "a268755ad346aa4df7ab72ea7eac01bc3fc0aa9c",
+      "merge": "719eda9f20c8e6577a9a4724f46e9712e6705992",
+      "paths": [
+        ".github/workflows/cargo-deny-category-diagnostic.yml"
+      ],
+      "original_blob_preserved": true
+    },
+    {
+      "ref": "diagnostic/windows-target-status-20261226-dot",
+      "source": "ba0f4d780629b8bda25d90503e41cad9ed2dfba0",
+      "base": "dd2a8a8e24682cf2e67eb206fb339e4975db2fe2",
+      "previous": "719eda9f20c8e6577a9a4724f46e9712e6705992",
+      "merge": "2f13e6e8a5927c81a46fe8e78c2a1a6a79bcd7a5",
+      "paths": [
+        ".github/workflows/windows-target-status-diagnostic.yml"
+      ],
+      "original_blob_preserved": true
+    }
+  ],
+  "exec_recovery_merge": {
+    "merge": "166bf7e4bf6a7b940c250d685afb0f236873a9bd",
+    "parents": [
+      "2f13e6e8a5927c81a46fe8e78c2a1a6a79bcd7a5",
+      "096be5ca2e980aa4e5e1f7c3abbc38dedd757f97"
+    ],
+    "tree": "9880efb32b8ddbbb17aa69b555c623dc1bd0afc6",
+    "tree_identical_to_previous": true,
+    "source": "096be5ca2e980aa4e5e1f7c3abbc38dedd757f97",
+    "natural_base": "f27c14641753e0b03ceaa0e76031c6d19b1efbfb",
+    "source_blob": "f15dfd2baeaeb2ed178e4a6585f6c2c3c14449e4",
+    "resolved_blob": "6b1ad0cea3dfd68ea249ab2f4f149725589f5716",
+    "resolution": "The sole conflict is line wrapping of active_client.discover_capability_roots(params.clone()).await. Both sides retain resolving client.get() inside each replay attempt and checking that active client for sandbox support. Retained current formatted call and all current proxy-factory and error-kind tests."
+  },
+  "workflow_review": {
+    "new_workflows_only": true,
+    "triggers_restricted_to_original_diagnostic_refs": true,
+    "original_failure_outcomes_preserved": true,
+    "rust_source_or_test_gate_changes": false
+  },
+  "verified_remote_integration_before_these_merges": "90fce843312dc058929941223be3792ea2cb12d5",
+  "remote_verification": "Independent successful GitHub ref GET confirms 90fce843312dc058929941223be3792ea2cb12d5. Native push itself exited 0; its later ls-remote failed with a connection reset and remains recorded as a failed transport verification.",
+  "native_macos": {
+    "source": "98e382c60ac01da3dda01a3551021f7156a7f9ef",
+    "learning_owner": {
+      "run": 9,
+      "passed": 9,
+      "retries": 0
+    },
+    "automation_effect_host": {
+      "run": 34,
+      "passed": 34
+    },
+    "b04_ordinary": {
+      "run": 1,
+      "failed": 1,
+      "skipped": 1,
+      "first_failure_not_yet_known": true,
+      "reported": "Wiremock Drop expected 2 requests; observed 0."
+    },
+    "archive_sha256": "1a62b4b5d4375ea84c5ae1fd9bf86cbbd9916c3c118a004be88f16903baff474"
+  },
+  "later_clippy": {
+    "source": "7cf0ff1d03b765a20eba273f34282f0e4e3ca65f",
+    "status": "failed",
+    "first_blocker": "Six unwrap diagnostics in shared app-server HTTP CONNECT proxy test fixture; fixes are pending native validation.",
+    "archive_sha256": "5ef26e49b4e9f50cbab0f346369d4833fd319e6c73d5eedf8e51f4317d9241cd"
+  },
+  "main_status": "not_merged",
+  "ordinary_branch_retirement": "not_started"
+}

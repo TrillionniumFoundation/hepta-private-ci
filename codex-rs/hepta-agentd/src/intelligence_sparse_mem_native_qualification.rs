@@ -1,6 +1,7 @@
 //! Four original producers and eight independent cold consumer processes.
 //! Native work exists only in the producer branch, with frozen f0 transport.
 use super::*;
+use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
 use std::fs::OpenOptions;

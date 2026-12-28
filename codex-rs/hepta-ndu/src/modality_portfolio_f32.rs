@@ -279,6 +279,43 @@ impl F32PortfolioSessionV1 {
             .map_err(F32PortfolioError::Joint)
     }
 
+    /// Explicit Riccati profile, separate from the fixed-eta joint-law wire.
+    /// Caller-owned clock/terminal-cost records must describe this exact snapshot.
+    /// A projected completion ledger does not acknowledge physical completion.
+    pub fn choose_riccati_common_clock(
+        &mut self,
+        expected: SnapshotV1,
+        table: &crate::RiccatiActionTableV1,
+    ) -> Result<crate::RiccatiChoiceReceiptV1, crate::RiccatiChoiceErrorV1> {
+        crate::modality_portfolio_riccati::choose_riccati_common_clock_v1(
+            &mut self.owner,
+            expected,
+            table,
+        )
+    }
+
+    /// Complete counted-law alternative; errors retain the caller's work prefix.
+    /// This data-only surface does not settle fees or advance a physical clock.
+    pub fn choose_counted_riccati(
+        &mut self,
+        expected: SnapshotV1,
+        model: &codex_hepta_bellman_core::JointWorldModelV1,
+        action_map: &crate::CountedPortfolioActionMapV1,
+        table: &crate::CountedPortfolioTableV1,
+        control: &codex_hepta_bellman_core::WorkControlV1,
+        work: &mut crate::CountedPortfolioWorkV1,
+    ) -> Result<crate::CountedPortfolioChoiceV1, crate::CountedPortfolioErrorV1> {
+        crate::modality_portfolio_counted::choose_counted_portfolio_v1(
+            &mut self.owner,
+            expected,
+            model,
+            action_map,
+            table,
+            control,
+            work,
+        )
+    }
+
     /// Run one admitted forward only while the original owner awaits refinement.
     /// Commit just the selected block; keep the other three values/provenance.
     /// A failed call keeps the paid pending state and requires explicit recovery.

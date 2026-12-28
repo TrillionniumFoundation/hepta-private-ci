@@ -3,6 +3,7 @@
 use super::*;
 use crate::AgentdForecastReadIntentV1 as Intent;
 use crate::AgentdForecastStorageErrorV1 as Fault;
+use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
 

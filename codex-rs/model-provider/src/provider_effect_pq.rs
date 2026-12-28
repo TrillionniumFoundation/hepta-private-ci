@@ -71,8 +71,4 @@ impl HttpProviderEffectContractAttestation {
             authentication_profile: FinalUseAuthenticationProfile::MlDsa65V2,
         })
     }
-
-    pub fn authentication_profile(&self) -> FinalUseAuthenticationProfile {
-        self.authentication_profile
-    }
 }

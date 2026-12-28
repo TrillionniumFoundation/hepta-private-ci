@@ -68,3 +68,31 @@ fn host_schema_routing_preserves_typed_duplicate_field_rejection() -> anyhow::Re
     }
     Ok(())
 }
+
+#[tokio::test]
+async fn ordinary_entry_refuses_classical_schema_before_legacy_field_decoding() -> anyhow::Result<()>
+{
+    let fixture = super::tests::Fixture::new().await?;
+    let directory = tempfile::tempdir()?;
+    let path = directory.path().canonicalize()?.join("host.json");
+    let authority_root = fixture
+        .identity
+        .layout
+        .automation_root()
+        .join("final-use-authority");
+    assert!(!authority_root.exists());
+    for schema in [1_u32, 3_u32] {
+        fs::write(
+            &path,
+            serde_json::to_vec(&json!({"schema_version": schema}))?,
+        )?;
+        fs::set_permissions(&path, fs::Permissions::from_mode(/*mode*/ 0o600))?;
+        assert!(matches!(
+            super::AgentdAutomationEffectHost::open(&fixture.identity, &path),
+            Err(super::AgentdError::Invalid(message))
+                if message.contains("explicit PQ host schema 4")
+        ));
+        assert!(!authority_root.exists());
+    }
+    Ok(())
+}

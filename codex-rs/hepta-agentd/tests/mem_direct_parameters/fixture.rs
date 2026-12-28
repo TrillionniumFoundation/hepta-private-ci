@@ -81,7 +81,8 @@ impl Fixture {
 
     pub(super) fn new(document: Value) -> anyhow::Result<Self> {
         let [base, adapter] = external_payloads();
-        let head_bytes = serde_json::to_vec_pretty(&document).fixture_result("fixture parent JSON")?;
+        let head_bytes =
+            serde_json::to_vec_pretty(&document).fixture_result("fixture parent JSON")?;
         let published = artifacts::Published::new([&base, &adapter, &head_bytes])?;
         let loaded = LoadedSequenceHeadV1::load(
             published.file(/*index*/ 2)?,
@@ -125,7 +126,9 @@ impl Fixture {
                 runtime_digest: digest("fixture-runtime"),
                 device_digest: digest("fixture-device"),
                 normalization_digest: native.normalization_digest,
-                native_config_digest: native.digest().fixture_result("fixture native definition")?,
+                native_config_digest: native
+                    .digest()
+                    .fixture_result("fixture native definition")?,
                 input_feature_dimension: 4,
                 state_width: 5,
                 modulator_dimension: 1,
@@ -162,13 +165,15 @@ impl Fixture {
                 ("abstain", 4, CellCandidateKindV1::Abstain),
             ]
             .into_iter()
-            .map(|(name, activation_index, kind)| -> anyhow::Result<CellCandidateV1> {
-                Ok(CellCandidateV1 {
-                candidate_id: id(name)?,
-                activation_index,
-                kind,
-                })
-            })
+            .map(
+                |(name, activation_index, kind)| -> anyhow::Result<CellCandidateV1> {
+                    Ok(CellCandidateV1 {
+                        candidate_id: id(name)?,
+                        activation_index,
+                        kind,
+                    })
+                },
+            )
             .collect::<anyhow::Result<Vec<_>>>()?,
             max_input_bytes: 8_192,
             max_queue_age_micros: 100_000,
@@ -221,12 +226,17 @@ impl Fixture {
                 numeric_profile: digest("fixture-q24"),
                 output_schema,
                 state_schema: definition.state_schema_digest,
-                state_semantics: definition.native.digest().fixture_result("literal state policy")?,
+                state_semantics: definition
+                    .native
+                    .digest()
+                    .fixture_result("literal state policy")?,
             },
             training_lineage: None,
             rollback_predecessor: None,
         };
-        definition.bundle_digest = compatibility.digest().fixture_result("full compatibility binding")?;
+        definition.bundle_digest = compatibility
+            .digest()
+            .fixture_result("full compatibility binding")?;
         definition
             .semantic_digest()
             .fixture_result("valid complete definition")?;

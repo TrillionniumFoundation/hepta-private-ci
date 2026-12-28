@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.rust-consolidation.ci-tail246-review.v1",
+  "left": "f273e725efca240320b41e7658fc8eb3f3cd7708",
+  "right": "246fb4dc524ebe93594680399b9390b5e553a04f",
+  "natural_merge_bases": [
+    "08ce512b379a088839a76fd419671b6fae3ee4b9"
+  ],
+  "standard_merge": true,
+  "conflict_paths": [
+    "codex-rs/core/tests/suite/unified_exec_zsh_fork_approvals.rs"
+  ],
+  "decisions": [
+    "Preserve the current checked absolute-path constructor in the literal deny fixture; do not regress to the incoming unchecked constructor or back to a glob. Use the incoming AbsolutePathBuf import for the unchanged checked conversion.",
+    "Preserve all five original tests and every denied-read, nonzero-exit, secret-absence, no-further-approval assertion. Add explicit canonical cat executable, exact parent call_id, child argv and distinct child approval identity assertions from the donor.",
+    "No production policy, sandbox, timeout, credential, or runtime helper behavior changes."
+  ],
+  "original_test_names": [
+    "unified_exec_zsh_fork_parent_approval_preserves_denied_reads",
+    "unified_exec_zsh_fork_parent_approval_escalates_intercepted_exec",
+    "unified_exec_zsh_fork_parent_approval_keeps_explicit_prompt_rule",
+    "unified_exec_zsh_fork_guardian_reviews_intercepted_execve",
+    "unified_exec_zsh_fork_guardian_reviews_persistent_terminal_in_current_turn"
+  ],
+  "source_sha256": "3469478cc327b46331a62a4248003e44664d3f06c3a7070b4187b1c6eeefe05b",
+  "format": {
+    "exit": 0,
+    "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+    "diff": "--- before-format\n+++ after-format\n@@ -698,8 +698,7 @@\n                     value: FileSystemSpecialPath::project_roots(/*subpath*/ None),\n                 },\n                 _ if *access == FileSystemAccessMode::Deny => {\n-                    AbsolutePathBuf::from_absolute_path_checked(path)?\n-                        .into()\n+                    AbsolutePathBuf::from_absolute_path_checked(path)?.into()\n                 }\n                 _ => anyhow::bail!(\"unexpected filesystem entry in test profile: {path}\"),\n             };\n"
+  },
+  "validation_status": "Rust compilation and actual just test for the five-test zsh approval module remain pending on the parent native candidate. Historical donor-message 1/1 and 5/5 claims are not treated as this merged-head qualification.",
+  "raw_evidence": "merge-review-ci-08ce/tail246-conflict-review.json"
+}

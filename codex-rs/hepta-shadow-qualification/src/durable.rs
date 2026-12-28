@@ -206,3 +206,7 @@ fn invalid(message: impl Into<String>) -> QualificationError {
 #[cfg(all(test, windows))]
 #[path = "durable_windows_tests.rs"]
 mod windows_directory_sync_tests;
+
+#[cfg(all(test, windows))]
+#[path = "durable_windows_directory_sync_tests.rs"]
+mod windows_root_directory_sync_tests;

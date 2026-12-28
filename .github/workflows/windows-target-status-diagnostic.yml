@@ -1,0 +1,123 @@
+name: Windows target status diagnostic (non-merging)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [fix/rust-codespell-context-20261225-dot]
+permissions:
+  contents: read
+jobs:
+  windows-target-status:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.sha == 'dd2a8a8e24682cf2e67eb206fb339e4975db2fe2' &&
+      github.event.pull_request.head.ref == 'diagnostic/windows-target-status-20261226-dot' &&
+      github.event.pull_request.draft == true
+    runs-on: windows-latest
+    timeout-minutes: 90
+    environment:
+      name: bazel
+      deployment: false
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Bind exact diagnostic parent and unchanged tested source
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=dd2a8a8e24682cf2e67eb206fb339e4975db2fe2
+          test "$(git rev-parse HEAD^)" = "$expected"
+          test "$(git rev-list --parents -n 1 HEAD | awk '{print NF}')" = 2
+          test "$(git diff --name-status "$expected" HEAD)" = $'A\t.github/workflows/windows-target-status-diagnostic.yml'
+          git checkout --detach "$expected"
+          test "$(git rev-parse HEAD)" = "$expected"
+          test "$(git rev-parse HEAD^{tree})" = 5f6b00d05f92149474c8c4f5e1c49432dd661440
+          test -z "$(git status --porcelain)"
+      - name: Prepare Bazel CI
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-pc-windows-msvc
+          cache-scope: bazel-test
+      - name: Test only four previously failed Bazel targets
+        id: test
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./.github/scripts/run-bazel-ci.sh \
+            --windows-msvc-host-platform \
+            --remote-download-toplevel \
+            -- \
+            test \
+            --platforms=//:windows_x86_64_msvc \
+            --skip_incompatible_explicit_targets \
+            --test_tag_filters=-argument-comment-lint \
+            --test_verbose_timeout_warnings \
+            --build_metadata=COMMIT_SHA=dd2a8a8e24682cf2e67eb206fb339e4975db2fe2 \
+            --build_metadata=TAG_windows_test_shard=diagnostic \
+            --test_output=summary \
+            --test_summary=detailed \
+            --nocache_test_results \
+            --keep_going \
+            -- \
+            //codex-rs/hepta-infer-worker-host:hepta-infer-worker-host-unit-tests \
+            //codex-rs/hepta-infer-core:hepta-infer-core-unit-tests \
+            //codex-rs/hepta-neuron:hepta-neuron-unit-tests \
+            //codex-rs/exec-server:exec-server-unit-tests
+      - name: Report bounded testcase names and status only
+        if: always() && steps.test.outcome != 'skipped'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,re,sys
+          from pathlib import Path
+          from xml.etree import ElementTree
+          items = {
+              "hepta-infer-worker-host": "hepta-infer-worker-host-unit-tests",
+              "hepta-infer-core": "hepta-infer-core-unit-tests",
+              "hepta-neuron": "hepta-neuron-unit-tests",
+              "exec-server": "exec-server-unit-tests",
+          }
+          name = re.compile(r"[A-Za-z0-9_:.\-+/<> ()\[\]]{1,512}\Z")
+          result = {}
+          for crate, target in items.items():
+              path = Path("bazel-testlogs") / "codex-rs" / crate / target / "test.xml"
+              if not path.is_file():
+                  result[crate] = {"status":"MISSING_XML", "failures":[]}
+                  continue
+              if path.stat().st_size > 32 * 1024 * 1024:
+                  raise ValueError("oversized test status XML")
+              tree = ElementTree.parse(path)
+              cases = tree.findall(".//testcase")
+              if tree.getroot().tag == "testcase":
+                  cases.insert(0, tree.getroot())
+              failures = []
+              for case in cases:
+                  failed = case.find("failure") is not None
+                  error = case.find("error") is not None
+                  if not (failed or error):
+                      continue
+                  fields = [case.get("classname", ""), case.get("name", "")]
+                  fields = [x if name.fullmatch(x) else "<redacted>" for x in fields]
+                  failures.append({"class":fields[0], "name":fields[1], "status":"ERROR" if error else "FAIL"})
+              suites = list(tree.iter("testsuite"))
+              suite_failed = any(int(s.get("failures", "0")) or int(s.get("errors", "0")) for s in suites)
+              status = "FAILED" if failures or suite_failed else "PASSED" if cases else "EMPTY_XML"
+              result[crate] = {"status":status, "testcases":len(cases), "failures":failures}
+          print(json.dumps(result, sort_keys=True))
+          # Never output raw logs, failure messages, stdout, stderr, command arguments, or environment.
+          # The original test step's failure remains a workflow failure.
+          if any(x["status"] != "PASSED" for x in result.values()):
+              sys.exit(1)
+          PY
+      - name: Check unchanged exact source
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = dd2a8a8e24682cf2e67eb206fb339e4975db2fe2
+          test -z "$(git status --porcelain)"

@@ -468,3 +468,9 @@ fn admitted_layout_macs_and_pending_phase_are_not_bypassed() {
     assert_eq!(session, before);
     assert_eq!(calls.load(Ordering::SeqCst), 1);
 }
+
+#[path = "modality_portfolio_f32_riccati_tests.rs"]
+mod riccati_tests;
+
+#[path = "modality_portfolio_ledger_tests.rs"]
+mod ledger;

@@ -5,7 +5,9 @@ use codex_hepta_learning_artifacts::*;
 use std::fs::File;
 use std::path::Path;
 
-// Keep fixture setup failures separate from the typed rejection under test.
+/// Propagate fixture setup failures with their original context, separately from
+/// the typed rejection under test. Implementations retain missing values and
+/// underlying errors as failures.
 pub(super) trait FixtureResult<T> {
     fn fixture_result(self, context: &str) -> anyhow::Result<T>;
 }
@@ -154,7 +156,10 @@ fn publish(
         .fixture_result("independent fixture preview")?;
     let key = artifact_key();
     let mut current = SignedCurrentArtifactHeadV1 {
-        withdrawal_scope_digest: owner.withdrawal_registry().scope_digest().fixture_result("scope")?,
+        withdrawal_scope_digest: owner
+            .withdrawal_registry()
+            .scope_digest()
+            .fixture_result("scope")?,
         binding: digest("fixture-storage-binding"),
         witness: RegistryHeadWitnessV1 {
             registry_id: fixture_id("fixture-artifacts")?,
@@ -192,8 +197,8 @@ pub(super) struct Published {
 impl Published {
     pub(super) fn new(bytes: [&[u8]; 3]) -> anyhow::Result<Self> {
         let directory = tempfile::tempdir().fixture_result("artifact store")?;
-        let mut owner =
-            LearningArtifactOwnerService::open(owner_config(directory.path())?).fixture_result("owner")?;
+        let mut owner = LearningArtifactOwnerService::open(owner_config(directory.path())?)
+            .fixture_result("owner")?;
         let manifests = [
             publish(&mut owner, "base", bytes[0], /*head_generation*/ 1)?,
             publish(&mut owner, "adapter", bytes[1], /*head_generation*/ 2)?,
@@ -247,13 +252,13 @@ impl Published {
     )> {
         let reference = |m: &LearningArtifactManifestV2| -> anyhow::Result<CasArtifactRefV1> {
             Ok(CasArtifactRefV1 {
-            artifact_id: m.artifact_id.clone(),
-            content_digest: m.bytes_digest,
-            manifest_digest: validate_artifact_manifest_v2(m.clone(), /*now*/ 20)
-                .fixture_result("manifest")?
-                .manifest_digest,
-            compatibility_digest: m.compatibility_digest,
-            encoded_size_bytes: m.encoded_size_bytes,
+                artifact_id: m.artifact_id.clone(),
+                content_digest: m.bytes_digest,
+                manifest_digest: validate_artifact_manifest_v2(m.clone(), /*now*/ 20)
+                    .fixture_result("manifest")?
+                    .manifest_digest,
+                compatibility_digest: m.compatibility_digest,
+                encoded_size_bytes: m.encoded_size_bytes,
             })
         };
         let refs = [
@@ -261,8 +266,8 @@ impl Published {
             reference(&self.manifests[1])?,
             reference(&self.manifests[2])?,
         ];
-        let mut owner =
-            CellParameterBundleOwnerV1::new(scope.digest()).fixture_result("original parameter owner")?;
+        let mut owner = CellParameterBundleOwnerV1::new(scope.digest())
+            .fixture_result("original parameter owner")?;
         let mut last = None;
         assert!((1..=16).contains(&d.runtime.generation.get()));
         for n in 1..=d.runtime.generation.get() {
@@ -274,15 +279,15 @@ impl Published {
             });
             let component = |index: usize| -> anyhow::Result<CellComponentRefV1> {
                 Ok(CellComponentRefV1 {
-                component_id: fixture_id(if index == 1 { "adapter" } else { "head" })?,
-                mode: if n == 1 {
-                    CellComponentModeV1::Reinitialized
-                } else {
-                    CellComponentModeV1::Cloned
-                },
-                artifact: refs[index].clone(),
-                source_artifact_digest: (n != 1).then_some(refs[index].content_digest),
-                compatibility_digest: refs[index].compatibility_digest,
+                    component_id: fixture_id(if index == 1 { "adapter" } else { "head" })?,
+                    mode: if n == 1 {
+                        CellComponentModeV1::Reinitialized
+                    } else {
+                        CellComponentModeV1::Cloned
+                    },
+                    artifact: refs[index].clone(),
+                    source_artifact_digest: (n != 1).then_some(refs[index].content_digest),
+                    compatibility_digest: refs[index].compatibility_digest,
                 })
             };
             let mut bundle = CellParameterBundleV1 {
@@ -315,13 +320,18 @@ impl Published {
                     .fixture_result("real sequential owner append")?,
             );
         }
-        Ok((Arc::new(Mutex::new(owner)), last.fixture_result("current receipt")?))
+        Ok((
+            Arc::new(Mutex::new(owner)),
+            last.fixture_result("current receipt")?,
+        ))
     }
 }
 
-pub(super) fn advance_owner_current(owner: &Arc<Mutex<LearningArtifactOwnerService>>) -> anyhow::Result<()> {
+pub(super) fn advance_owner_current(
+    owner: &Arc<Mutex<LearningArtifactOwnerService>>,
+) -> anyhow::Result<()> {
     publish(
-        &mut owner.lock().fixture_result("original owner")?,
+        &mut *owner.lock().fixture_result("original owner")?,
         "unrelated",
         &[1, 2, 3],
         /*head_generation*/ 4,

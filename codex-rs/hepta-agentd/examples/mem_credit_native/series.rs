@@ -198,10 +198,12 @@ pub(super) fn run(root: &Path, port: Port<'_>, running: bool) -> anyhow::Result<
     );
     assert!(!shadow.has_pending().expect("shadow cold closure"));
     assert_eq!(port.index.get(), if running { 210 } else { 0 });
-    Ok(json!({"signed_parent":parent.to_string(),"uses":64,"target_sum_q24":sum,"v1_bias_q24":old,
+    Ok(
+        json!({"signed_parent":parent.to_string(),"uses":64,"target_sum_q24":sum,"v1_bias_q24":old,
         "next_read_q24":slots[0].value_q24,"calls":200,"shadow_calls":10,
         "journal_bytes":usage.journal_bytes(),"material_bytes":usage.material_bytes(),
         "shadow_journal_bytes":shadow_usage.journal_bytes(),"shadow_material_bytes":shadow_usage.material_bytes(),
         "transport_ns":usage.returned_transport_wall_nanos()+shadow_usage.returned_transport_wall_nanos(),
-        "production_adoption":false}))
+        "production_adoption":false}),
+    )
 }

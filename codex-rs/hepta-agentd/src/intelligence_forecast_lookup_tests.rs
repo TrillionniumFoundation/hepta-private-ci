@@ -3,6 +3,7 @@
 use super::*;
 use crate::AgentdForecastBindingV1 as Binding;
 use crate::AgentdForecastOwnerV1 as Owner;
+use pretty_assertions::assert_eq;
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::fs::read;

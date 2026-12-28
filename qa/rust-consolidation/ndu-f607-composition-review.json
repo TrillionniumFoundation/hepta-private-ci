@@ -1,0 +1,996 @@
+{
+  "conflicts": [
+    "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+    "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+    "scripts/hepta_codespell_guard.py",
+    "scripts/tests/test_hepta_codespell_guard.py"
+  ],
+  "current_original_cost_journal_source": {
+    "git_blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+    "original_observation_and_reservation_gates_retained": true,
+    "path": "codex-rs/hepta-ndu/src/information_action.rs",
+    "unknown_is_not_zero": true
+  },
+  "current_original_fitter_source": {
+    "compatibility_sample_ceiling": 100000,
+    "git_blob": "bb88e96d2c4917a06f7d61f57bf81d857ca46d9c",
+    "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+    "qualified_sample_ceiling": 1000000
+  },
+  "decisions": [
+    "Preserve the current bounded learned fitter delegation and error helper. The current original fitter checks cancellation first, applies its sample ceiling before sample processing, and rejects duplicate evidence in its original bounded loop. Keep the incoming public strict error conversion and both complete cancellation/oversize regressions. This implementation is registered in hepta-bellman-operator; there is no parallel learned implementation in Bellman-core.",
+    "Union the current numeric projection mutation/shape rejection test and the incoming double-coordinate-transform rejection test. Keep the existing profile provenance, dimensions, expiry, authority, payload integrity and output digest checks. Standalone admitted whitening conversion remains supported.",
+    "Keep the additive conservative coordinate enclosure separate from the original conversion API. Exact original-coordinate words remain exact singletons; uncertain transform arithmetic, domain overlap or quantization never produces an authoritative raw matrix or silently completes missing coordinates.",
+    "Preserve all original integer model counts and the full eligible action menu. Bind each action to one common context, retain cumulative attempted/completed work on failure, require strict interval separation, and mutate the original owner only after the full successful choice. Receipts remain DENY_ALL.",
+    "Keep evaluation reservation, actual reported payment, numerical work, evaluation clock acknowledgement, task payment, actual F32 call/output bytes and service acknowledgement as separate ledger phases. Unknown costs, mismatched clocks, changed fees and failed effects retain their paid prefix and fence the ledger. No reset/refund path or synthetic zero-cost recovery was introduced.",
+    "Use the same current Bellman-core JointWorldModel/WorkControl types and encoder-core SharedEncoder types used by the existing F32 owner. No dependency or lock change is needed; no core implementation was duplicated.",
+    "Preserve the decoder join's full session/version/state/request/conditioning/backend/layout bindings, observed terminal success, exact output and wire bytes/digests, total/per-modality bounds, and original owner transition. Invoke the caller's retention port before semantic completion and reject fresh or conflicting custody on replay.",
+    "Incoming Python changes are formatting only relative to their original base. The composed guard and tests have the exact current AST, including pinned encoding warning path/bytes/count, failure handling, 900-second scanner bound and all twenty-two existing guard tests."
+  ],
+  "original_commit_identity": {
+    "commits": [
+      "8bbd9dd85910b4412d69f6f142e044c4f76002d7",
+      "edb64edfcefbeff7e50c5b44bdc7e51058439d1b",
+      "e99b5a12442e8ad9e71fd48719d78ceccdfcc86d",
+      "93332998b29f510073f192bd0dc56cf19eb73856",
+      "479e2bc915b359c5ed14b2754f6a8118085e203d",
+      "ac38eee6a945f4d0c92b80c66f94b9a2370feb02",
+      "0f451c8d891245bf51998d174ad213c483dcb6fe",
+      "d11b50c349f89559958f221bf369ac061eff4193",
+      "53eb5f8a83e831a5f842118a0d8a30814a9acc9c",
+      "ae1d054fbd78f4a9a4d1a568d24a1a73002211ec",
+      "5496bc825389b7f1c2779b0e2f2d4a0e8f24f9e0",
+      "8100bf2298d5d5c54b3d5fd2bbc5e0adb6555af0",
+      "f607f1d8464fac190aa1aae909edffc96a949dfd"
+    ],
+    "no_ref_or_worktree_change": true,
+    "strict_single_parent_chain_from": "ae965579f5998c2a8ca4fdea5cfbffa393da6b1b",
+    "verified_commit_count": 13
+  },
+  "original_object_identity": {
+    "blobs": [
+      {
+        "bytes": 7362,
+        "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+        "sha": "c47fac7254716803f5da2f74bae8b3e10199fb83"
+      },
+      {
+        "bytes": 425,
+        "path": "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+        "sha": "db2c21f5b91a8c83fac62a6f0dbbbf5ae86a51a8"
+      },
+      {
+        "bytes": 8182,
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+        "sha": "24a13c024afd74ca5a437054eb47921f4ba5fe1a"
+      },
+      {
+        "bytes": 6263,
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+        "sha": "3a4a47e7af80a8e2c2efeefb6e2179fc3072b0d5"
+      },
+      {
+        "bytes": 14267,
+        "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1.rs",
+        "sha": "c0fc6eb63205f3002f35484a3bffe374a9d15bbc"
+      },
+      {
+        "bytes": 13708,
+        "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+        "sha": "3fd60ecdb099c4d03cea09d7b679c3923c4962c9"
+      },
+      {
+        "bytes": 3674,
+        "path": "codex-rs/hepta-ndu/src/decoder_completion_layout_v1.rs",
+        "sha": "9b2dbd816d772504e42d40b949a770b905011fc5"
+      },
+      {
+        "bytes": 12136,
+        "path": "codex-rs/hepta-ndu/src/decoder_completion_owner_v1_tests.rs",
+        "sha": "221d80d0f8e1631e8f604dc6686371ed5622be6e"
+      },
+      {
+        "bytes": 12735,
+        "path": "codex-rs/hepta-ndu/src/lib.rs",
+        "sha": "91ea28270640451f395ac6338abfdace52904a93"
+      },
+      {
+        "bytes": 11618,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted.rs",
+        "sha": "0a1336bb5407cddc5e28d54873fff196ae4e5010"
+      },
+      {
+        "bytes": 13275,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted_tests.rs",
+        "sha": "2c39b5cd6b7e0b2b41cdba29ca9878409955179d"
+      },
+      {
+        "bytes": 15159,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32.rs",
+        "sha": "133f38ccbd18a9b79138b8cb3701cb521a3ca63f"
+      },
+      {
+        "bytes": 15275,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs",
+        "sha": "644b06eeddb2ed9e6ebb14a854fbba495b72859e"
+      },
+      {
+        "bytes": 13125,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger.rs",
+        "sha": "0a98941bc77eb18d5d2500b8ee9022ab20ce30ee"
+      },
+      {
+        "bytes": 16964,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_state.rs",
+        "sha": "c2aec0f36fd37a31edf6ff97c51faa69eb6bcd43"
+      },
+      {
+        "bytes": 15422,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs",
+        "sha": "a86ba08f2cc7561e0ab0d24e3297ec28428abf0e"
+      },
+      {
+        "bytes": 12663,
+        "path": "codex-rs/hepta-ndu/src/z_conversion.rs",
+        "sha": "b81741c7e1c44e6bc924d8e397719b8819a5746f"
+      },
+      {
+        "bytes": 15297,
+        "path": "codex-rs/hepta-ndu/src/z_conversion_enclosure.rs",
+        "sha": "58759c4db63e9c684914ea3064579db26bfabded"
+      },
+      {
+        "bytes": 9037,
+        "path": "codex-rs/hepta-ndu/src/z_conversion_enclosure_tests.rs",
+        "sha": "a9837ef4d22e0b4d99ec39e8779449f7ae5a000a"
+      },
+      {
+        "bytes": 11411,
+        "path": "scripts/hepta_codespell_guard.py",
+        "sha": "7856845304b12a46fccce34cfe491a2af010ee2c"
+      },
+      {
+        "bytes": 10672,
+        "path": "scripts/tests/test_hepta_codespell_guard.py",
+        "sha": "8b75a2b4ac54cf40c9f391a142ffe1880c2d785e"
+      }
+    ],
+    "head": "f607f1d8464fac190aa1aae909edffc96a949dfd",
+    "imported_objects": 30,
+    "natural_bases": [
+      "ae965579f5998c2a8ca4fdea5cfbffa393da6b1b"
+    ],
+    "trees": {
+      "": "df9fe5f7ef162f4b3d95e5ca7797e83ba8c31263",
+      "codex-rs": "bf16c62e59472610d80c210d2a7747995ae8706c",
+      "codex-rs/hepta-bellman-operator": "ad060cc7f47f78ee13421539d543dfd3636c1da0",
+      "codex-rs/hepta-bellman-operator/src": "e98a3a4d20e69d2a8b52701233ed2c25e5fa8b0f",
+      "codex-rs/hepta-ndu": "216f89cb679beea54d8c58a7c3e4ecbd8e0579a3",
+      "codex-rs/hepta-ndu/src": "efd358ec9bbda34ba45f7694bce8990e589c2b93",
+      "codex-rs/hepta-ndu/src/bin": "00d2112ec88916f6676e6601f9ad1df8cc5906e2",
+      "scripts": "6adcf6349a34b3a61573f2d27336efb64b9ceb9e",
+      "scripts/tests": "9bd6fdbf095b31e38d1a0bea020c5868241c2319"
+    }
+  },
+  "required_native_validation": [
+    "Run codex-hepta-ndu library tests through the repository's just test workflow, including the original Riccati tests and new counted/ledger/enclosure/coefficient regressions.",
+    "Run the ndu-modality-portfolio binary test target, including decoder_completion_join_v1::tests and decoder_completion_join_v1::owner_tests; these thirty decoder tests are not library-only tests.",
+    "Run codex-hepta-bellman-operator learned_strict tests, including the two incoming original cancellation/oversize regressions.",
+    "Run the actual workspace nightly formatter and scoped strict Clippy. Stable rustfmt parsing is not a Rust compile or Clippy result; all original workspace lint levels remain unchanged.",
+    "Retain the full current repository Codespell 2.4.1 CI scan. The local modified-source 2.4.3 result is only scoped evidence."
+  ],
+  "resolution": {
+    "decisions": [
+      {
+        "decision": "Retain current bounded fitter delegation/error helper; preserve donor duplicate-evidence From mapping and both full new preflight regressions. The implementation is registered in the operator crate.",
+        "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs"
+      },
+      {
+        "decision": "Union the full numeric-mutation/shape rejection regression and the full original-coordinate versus standalone-whitened conversion regression; preserve all prior fixtures and assertions.",
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs"
+      },
+      {
+        "decision": "Adopt incoming formatting while preserving the complete current AST, including exact encoding warning pins/counts and all twenty-two guard tests. Donor AST equals its original base.",
+        "path": "scripts/hepta_codespell_guard.py"
+      },
+      {
+        "decision": "Adopt incoming formatting while preserving the complete current AST, including exact encoding warning pins/counts and all twenty-two guard tests. Donor AST equals its original base.",
+        "path": "scripts/tests/test_hepta_codespell_guard.py"
+      },
+      {
+        "decision": "Use identical current Bellman-core and encoder-core public types; preserve original source body and tests.",
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted.rs"
+      },
+      {
+        "decision": "Use identical current Bellman-core and encoder-core public types; preserve original source body and tests.",
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted_tests.rs"
+      },
+      {
+        "decision": "Use identical current Bellman-core and encoder-core public types; preserve original source body and tests.",
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32.rs"
+      },
+      {
+        "decision": "Use identical current Bellman-core and encoder-core public types; preserve original source body and tests.",
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger.rs"
+      },
+      {
+        "decision": "Use identical current Bellman-core and encoder-core public types; preserve original source body and tests.",
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs"
+      }
+    ],
+    "files": [
+      {
+        "after_sha256": "d3a17589022b3975c84e4f99d8934c6b538f6c95bac986ead325f384b73fe986",
+        "before_sha256": "b5a0a6c79af9617db8edc66315600ddae8767adf16b93e2d2f291271b2317393",
+        "bytes": 7943,
+        "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs"
+      },
+      {
+        "after_sha256": "fb54f689596e15b599305723b3a89a04b9b3a079cc17a6d647250d7215854b81",
+        "before_sha256": "80e8c2c4addc062bfbcf99cb9dfe217315131f1488bd3fb5c4ced5bd7e5c2e6f",
+        "bytes": 7733,
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs"
+      },
+      {
+        "after_sha256": "8a74b259beef463e72767b105f093c80c102d99a32adffb18ba238f99f3afcf2",
+        "before_sha256": "864dc6d42a3e49e99f543d5c52e6b5168029ce131da04f42035fdc452ae3c532",
+        "bytes": 12528,
+        "path": "scripts/hepta_codespell_guard.py"
+      },
+      {
+        "after_sha256": "c7b5c6f163289cc0873bd078c203c0b95c0cb8fc52d4d4b08319df47b1a6a148",
+        "before_sha256": "4e8af4fd21507345c11606fd8e6fdd98e517d715cd109933516c9a169196592d",
+        "bytes": 12824,
+        "path": "scripts/tests/test_hepta_codespell_guard.py"
+      },
+      {
+        "after_sha256": "7bdf95475180a5d593ad065ddac92a3f041f9f62fc7671c973a21e017d5e3b6e",
+        "before_sha256": "1efdf9fa1696ea75a2a84c97720f394cfc6f69e7d50eeb8a08a7238835993a27",
+        "bytes": 11606,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted.rs"
+      },
+      {
+        "after_sha256": "0c3933ae8ec210610a4ad4e20353cc84d1aa9871131b9d0c88e94dc9d1c30a60",
+        "before_sha256": "c5c8922809423ac81f192cc8e98cbd30280ef7a561947f1d522dacfb8a850625",
+        "bytes": 13263,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted_tests.rs"
+      },
+      {
+        "after_sha256": "4455eec94c798c378d0065fc4b2b3e64c13a122268301860c1d55aeb2729ea5c",
+        "before_sha256": "9d361297489d6a6fee7b85e7a320df98bc8a06261252db4190db392cfda20cf7",
+        "bytes": 15187,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32.rs"
+      },
+      {
+        "after_sha256": "d64899fd99840dd08784305bd7a09bff2a5582b81bd91925f5e32d0b255ce18a",
+        "before_sha256": "5e14643a94a20992361c12ea202dc8e0c86c8a9ce35a615f927010289b188883",
+        "bytes": 13129,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger.rs"
+      },
+      {
+        "after_sha256": "bb684c7bbf94b5a5353bf07096c39d5997a34a542d9c0aca7d3d69be6172653c",
+        "before_sha256": "f8858d41aaa56fca8dbec77bd832706e4cc13947d68a27224a06f9655b238783",
+        "bytes": 15414,
+        "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs"
+      }
+    ],
+    "python_ast_current_preserved": true,
+    "source_namespace_adaptations_only": true
+  },
+  "schema": "hepta.rust-consolidation.ndu-f607-review.v1",
+  "scope": {
+    "declared_paths": 21,
+    "left": "743a8b198c379afabd0ca04264a7105c8cf76f4a",
+    "lineage": "Thirteen exact original unsigned commit objects were verified against their Git object identities and form a strict single-parent chain from the reviewed base. No protected ref, remote ref, shared native source/index, or shared target was changed.",
+    "method": "Standard git merge --no-ff --no-commit using the actual single common base; normal two-parent merge after conflict review.",
+    "natural_base": "ae965579f5998c2a8ca4fdea5cfbffa393da6b1b",
+    "right": "f607f1d8464fac190aa1aae909edffc96a949dfd"
+  },
+  "scope_limits": [
+    "The decoder join is compiled/registered under the existing ndu-modality-portfolio research binary and its tests. The binary main still invokes the original protocol. This change supplies neither a production provider invocation nor a durable artifact store, and is not recorded as production decoder closure.",
+    "The public counted/ledger APIs remain explicitly in-memory and rely on the caller's existing authentication of model semantics, payments, observable completions and clock mapping. Hash agreement is not provider attestation or independent dispatch authority.",
+    "The ledger's existing F32 output-byte acknowledgement and the research decoder join are separate interfaces. No claim is made that the ledger now provides the join's external decoder/retention adapter.",
+    "The coordinate enclosure describes the exact supplied floating words under its documented scalar IEEE arithmetic premise. It does not certify arbitrary foreign floating environments or physical coefficient provenance."
+  ],
+  "test_evidence_method": "All 11 new Rust source files equal the original donor bytes after the exact existing core namespace substitutions. For modified test files, current original tests and incoming newly added tests were compared as complete function token streams, ignoring only whitespace/comments and those namespace substitutions. No original assertion, literal limit, error case, or test registration was removed.",
+  "validation": {
+    "new_rust_tests_registered": {
+      "ndu_library": 24,
+      "ndu_research_binary": 30,
+      "operator": 2
+    },
+    "preservation": {
+      "current_existing_tests_preserved": 12,
+      "manifest_and_locks_unchanged": true,
+      "new_donor_tests_preserved": 56,
+      "new_rust_files": {
+        "codex-rs/hepta-ndu/src/decoder_completion_join_v1.rs": {
+          "git_blob": "c0fc6eb63205f3002f35484a3bffe374a9d15bbc",
+          "identical_after_exact_core_namespace_mapping": true
+        },
+        "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs": {
+          "git_blob": "3fd60ecdb099c4d03cea09d7b679c3923c4962c9",
+          "identical_after_exact_core_namespace_mapping": true
+        },
+        "codex-rs/hepta-ndu/src/decoder_completion_layout_v1.rs": {
+          "git_blob": "9b2dbd816d772504e42d40b949a770b905011fc5",
+          "identical_after_exact_core_namespace_mapping": true
+        },
+        "codex-rs/hepta-ndu/src/decoder_completion_owner_v1_tests.rs": {
+          "git_blob": "221d80d0f8e1631e8f604dc6686371ed5622be6e",
+          "identical_after_exact_core_namespace_mapping": true
+        },
+        "codex-rs/hepta-ndu/src/modality_portfolio_counted.rs": {
+          "git_blob": "0a1336bb5407cddc5e28d54873fff196ae4e5010",
+          "identical_after_exact_core_namespace_mapping": true
+        },
+        "codex-rs/hepta-ndu/src/modality_portfolio_counted_tests.rs": {
+          "git_blob": "2c39b5cd6b7e0b2b41cdba29ca9878409955179d",
+          "identical_after_exact_core_namespace_mapping": true
+        },
+        "codex-rs/hepta-ndu/src/modality_portfolio_ledger.rs": {
+          "git_blob": "0a98941bc77eb18d5d2500b8ee9022ab20ce30ee",
+          "identical_after_exact_core_namespace_mapping": true
+        },
+        "codex-rs/hepta-ndu/src/modality_portfolio_ledger_state.rs": {
+          "git_blob": "c2aec0f36fd37a31edf6ff97c51faa69eb6bcd43",
+          "identical_after_exact_core_namespace_mapping": true
+        },
+        "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs": {
+          "git_blob": "a86ba08f2cc7561e0ab0d24e3297ec28428abf0e",
+          "identical_after_exact_core_namespace_mapping": true
+        },
+        "codex-rs/hepta-ndu/src/z_conversion_enclosure.rs": {
+          "git_blob": "58759c4db63e9c684914ea3064579db26bfabded",
+          "identical_after_exact_core_namespace_mapping": true
+        },
+        "codex-rs/hepta-ndu/src/z_conversion_enclosure_tests.rs": {
+          "git_blob": "a9837ef4d22e0b4d99ec39e8779449f7ae5a000a",
+          "identical_after_exact_core_namespace_mapping": true
+        }
+      },
+      "preserved_tests": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+          "source": "current",
+          "test": "op_05_strict_fit_rejects_relabelled_duplicate_evidence"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+          "source": "current",
+          "test": "op_05_controlled_fit_honors_cancellation"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+          "source": "current",
+          "test": "op_05_indexed_prediction_uses_canonical_grid"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+          "source": "new donor",
+          "test": "op_05_cancelled_duplicate_plan_stops_at_the_original_control_boundary"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+          "source": "new donor",
+          "test": "op_05_oversized_duplicate_plan_stops_at_the_original_sample_limit"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+          "source": "current",
+          "test": "coefficient_profile_binds_covariance_conversion_units_and_dimensions"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+          "source": "current",
+          "test": "q24_projection_requires_exact_covariance_provenance"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+          "source": "current",
+          "test": "expired_coefficient_profile_rejects_projection"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+          "source": "current",
+          "test": "projection_numeric_mutation_rejects_even_with_original_metadata"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+          "source": "new donor",
+          "test": "original_covariance_z_cannot_be_reinterpreted_as_whitened_coefficients"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "joins_named_outputs_in_mp1_order_from_permuted_observations"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_missing_completion_without_manufacturing_an_output"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_duplicate_modality_even_with_four_returned_records"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_stale_session_and_pending_version"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_changed_complete_state_or_request"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_changed_conditioning_tensor_binding"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_changed_model_runtime_and_conditioning_adapter"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_failed_cancelled_indeterminate_and_unobserved_terminality"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_invalid_utf8_even_with_matching_digest"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_wrong_pcm_sample_count_even_with_matching_digest"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_wrong_modality_layout_and_zero_video_rate"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_output_bytes_that_disagree_with_returned_digest"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "enforces_per_modality_and_total_byte_limits"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_zero_identities_and_noncanonical_plan_order"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "failure_leaves_caller_plan_and_observation_bytes_unchanged"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "hosted_identity_does_not_fabricate_unobservable_weights"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "rejects_refinement_pending_as_four_output_completion"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "validates_wire_completion_digest_and_both_wire_caps"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "checked_raw_lengths_reject_overflow_instead_of_wrapping"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "bounded_audio_and_video_use_actual_returned_frame_counts"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "source": "new donor",
+          "test": "complete_empty_wire_is_not_a_returned_artifact"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_owner_v1_tests.rs",
+          "source": "new donor",
+          "test": "binds_only_actual_await_outputs_and_first_emit_is_version_one"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_owner_v1_tests.rs",
+          "source": "new donor",
+          "test": "original_owner_commit_and_exact_recovery_do_not_recharge"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_owner_v1_tests.rs",
+          "source": "new donor",
+          "test": "same_snapshot_with_different_original_configuration_is_rejected"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_owner_v1_tests.rs",
+          "source": "new donor",
+          "test": "failed_attempt_retains_wire_and_canonical_prefix_without_sealing"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_owner_v1_tests.rs",
+          "source": "new donor",
+          "test": "retention_failure_preserves_owner_and_does_not_claim_commit"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_owner_v1_tests.rs",
+          "source": "new donor",
+          "test": "partial_set_is_retained_before_incomplete_set_failure"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_owner_v1_tests.rs",
+          "source": "new donor",
+          "test": "recovery_rejects_conflicting_wire_even_when_canonical_outputs_match"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_owner_v1_tests.rs",
+          "source": "new donor",
+          "test": "one_pending_freezes_the_entire_expected_record_before_outputs"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_owner_v1_tests.rs",
+          "source": "new donor",
+          "test": "fresh_custody_cannot_self_attest_a_request_from_a_sealed_owner"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted_tests.rs",
+          "source": "new donor",
+          "test": "complete_five_menu_preserves_original_65_atom_counts_and_selected_macs"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted_tests.rs",
+          "source": "new donor",
+          "test": "missing_menu_mapping_or_common_context_reject_before_prediction"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted_tests.rs",
+          "source": "new donor",
+          "test": "overlap_is_unresolved_with_owner_unchanged_and_work_retained"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted_tests.rs",
+          "source": "new donor",
+          "test": "failed_late_row_retains_shared_counter_and_prior_receipts"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted_tests.rs",
+          "source": "new donor",
+          "test": "cancellation_and_copy_budget_stop_without_owner_change"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted_tests.rs",
+          "source": "new donor",
+          "test": "clean_menu_requires_only_emit_and_rejects_extra_rows"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted_tests.rs",
+          "source": "new donor",
+          "test": "paid_cost_in_terminal_values_can_reverse_strict_winner"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs",
+          "source": "current",
+          "test": "actual_encoder_initializes_canonical_latents_and_owner_permutation"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs",
+          "source": "current",
+          "test": "joint_choice_real_forward_ack_and_computed_output_ack_are_distinct"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs",
+          "source": "current",
+          "test": "stale_and_incomplete_joint_law_leave_owner_and_latents_unchanged"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs",
+          "source": "current",
+          "test": "invalid_input_never_calls_driver_and_wrong_return_width_counts_one_call"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs",
+          "source": "current",
+          "test": "admitted_layout_macs_and_pending_phase_are_not_bypassed"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs",
+          "source": "new donor",
+          "test": "actual_f32_refinement_and_output_ack_advance_clock_only_after_completion"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs",
+          "source": "new donor",
+          "test": "old_cost_table_cannot_be_used_after_payment_and_does_not_commit_owner"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs",
+          "source": "new donor",
+          "test": "actual_evaluation_clock_mismatch_retains_fee_work_and_uncommitted_owner"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs",
+          "source": "new donor",
+          "test": "unknown_payment_is_not_zero_or_replayable"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs",
+          "source": "new donor",
+          "test": "failed_copy_budget_retains_prepaid_fee_and_structural_prefix"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs",
+          "source": "new donor",
+          "test": "changed_actual_task_fee_is_retained_and_fences_stale_point_choice"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs",
+          "source": "new donor",
+          "test": "failed_actual_encoder_call_is_not_retried_or_given_a_free_ready_state"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs",
+          "source": "new donor",
+          "test": "unknown_decoder_effect_keeps_paid_pending_state_and_original_intent"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs",
+          "source": "new donor",
+          "test": "wrong_public_completion_cannot_expose_ready_or_reset_cost_clock"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/z_conversion_enclosure_tests.rs",
+          "source": "new donor",
+          "test": "cancellation_is_unresolved_instead_of_returning_the_shadow_zero"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/z_conversion_enclosure_tests.rs",
+          "source": "new donor",
+          "test": "non_dyadic_internal_solution_keeps_signed_half_boundaries_unresolved"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/z_conversion_enclosure_tests.rs",
+          "source": "new donor",
+          "test": "original_words_preserve_identity_signed_ties_zeros_and_subnormals"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/z_conversion_enclosure_tests.rs",
+          "source": "new donor",
+          "test": "partial_and_whole_domain_violations_are_distinct_and_never_clipped"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/z_conversion_enclosure_tests.rs",
+          "source": "new donor",
+          "test": "large_zero_and_tiny_diagonals_keep_original_domain_and_partial_work"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/z_conversion_enclosure_tests.rs",
+          "source": "new donor",
+          "test": "normal_overflow_and_underflow_are_unresolved_with_no_environment_changes"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/z_conversion_enclosure_tests.rs",
+          "source": "new donor",
+          "test": "new_entry_preserves_shape_finiteness_source_bound_and_identity_rejections"
+        }
+      ],
+      "production_decoder_dispatch_provided": false,
+      "python_complete_ast_preserved": true,
+      "research_decoder_binary_module_registered": true,
+      "research_protocol_dispatch_unchanged": true,
+      "spelling": {
+        "exit_code": 0,
+        "full_repository": false,
+        "stderr": "0\n",
+        "stdout": "",
+        "version": "2.4.3"
+      }
+    },
+    "python_actual_test_count": 25,
+    "rust_tests_executed": false,
+    "snapshot_actual_retry": {
+      "exact_head_files_materialized": [
+        "scripts/check_riccati_codespell_snapshot.py",
+        "scripts/tests/test_riccati_codespell_snapshot.py",
+        "scripts/fixtures/codespell_80c6/frozen_inputs.json"
+      ],
+      "exit_code": 0,
+      "initial_result": {
+        "exit_code": 5,
+        "reason": "New prior-merge snapshot test and wrapper paths were absent from the sparse checkout; no tests ran."
+      },
+      "merge_files_unchanged": true,
+      "sparse_stderr": "warning: The following paths are unmerged and were left despite sparse patterns:\n\tcodex-rs/hepta-bellman-operator/src/learned_strict.rs\n\tcodex-rs/hepta-ndu/src/coefficient_profile_tests.rs\n\tscripts/hepta_codespell_guard.py\n\tscripts/tests/test_hepta_codespell_guard.py\n\nAfter fixing the above paths, you may want to run `git sparse-checkout reapply`.\n",
+      "stderr": "test_changed_original_bytes_reject_before_any_native_command (test_riccati_codespell_snapshot.FrozenReviewTests.test_changed_original_bytes_reject_before_any_native_command) ... ok\ntest_original_input_is_executed_without_replacing_current_report (test_riccati_codespell_snapshot.FrozenReviewTests.test_original_input_is_executed_without_replacing_current_report) ... ok\ntest_source_mutation_after_real_scan_does_not_report_completion (test_riccati_codespell_snapshot.FrozenReviewTests.test_source_mutation_after_real_scan_does_not_report_completion) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.417s\n\nOK\n",
+      "stderr_sha256": "448dd1de0a6341bb06fea21c201396305b22e8c695abd830fc3ee2929d9a2980",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "static_and_python_initial": {
+      "formatted_paths": [],
+      "nightly_import_format_gate_run": false,
+      "original_owner_has_no_slot_method_collision": true,
+      "python": [
+        {
+          "exit_code": 0,
+          "name": "guard",
+          "stderr": "test_changed_bytes_after_native_return_reject (test_hepta_codespell_guard.ReviewedSpellingTests.test_changed_bytes_after_native_return_reject) ... ok\ntest_changed_bytes_reject_before_any_command (test_hepta_codespell_guard.ReviewedSpellingTests.test_changed_bytes_reject_before_any_command) ... ok\ntest_count_and_exit_must_agree (test_hepta_codespell_guard.ReviewedSpellingTests.test_count_and_exit_must_agree) ... ok\ntest_duplicate_encoding_warning_pin_is_rejected (test_hepta_codespell_guard.ReviewedSpellingTests.test_duplicate_encoding_warning_pin_is_rejected) ... ok\ntest_encoding_fallback_is_exactly_recognized_and_retained (test_hepta_codespell_guard.ReviewedSpellingTests.test_encoding_fallback_is_exactly_recognized_and_retained) ... ok\ntest_encoding_warning_bytes_are_checked_before_native_command (test_hepta_codespell_guard.ReviewedSpellingTests.test_encoding_warning_bytes_are_checked_before_native_command) ... ok\ntest_encoding_warning_multiplicity_cannot_change (test_hepta_codespell_guard.ReviewedSpellingTests.test_encoding_warning_multiplicity_cannot_change) ... ok\ntest_extra_duplicate_count_rejects (test_hepta_codespell_guard.ReviewedSpellingTests.test_extra_duplicate_count_rejects) ... ok\ntest_invalid_manifest_multiplicity_rejects (test_hepta_codespell_guard.ReviewedSpellingTests.test_invalid_manifest_multiplicity_rejects) ... ok\ntest_manifest_changed_during_scan_reject (test_hepta_codespell_guard.ReviewedSpellingTests.test_manifest_changed_during_scan_reject) ... ok\ntest_missing_duplicate_count_rejects (test_hepta_codespell_guard.ReviewedSpellingTests.test_missing_duplicate_count_rejects) ... ok\ntest_new_automatic_configuration_requires_review (test_hepta_codespell_guard.ReviewedSpellingTests.test_new_automatic_configuration_requires_review) ... ok\ntest_official_cli_new_word_is_rejected (test_hepta_codespell_guard.ReviewedSpellingTests.test_official_cli_new_word_is_rejected) ... ok\ntest_official_cli_retains_two_reviewed_occurrences (test_hepta_codespell_guard.ReviewedSpellingTests.test_official_cli_retains_two_reviewed_occurrences) ... ok\ntest_official_cli_same_line_in_another_path_is_rejected (test_hepta_codespell_guard.ReviewedSpellingTests.test_official_cli_same_line_in_another_path_is_rejected) ... ok\ntest_symlink_and_output_limit_reject (test_hepta_codespell_guard.ReviewedSpellingTests.test_symlink_and_output_limit_reject) ... ok\ntest_timeout_keeps_raw_partial_and_no_complete_result (test_hepta_codespell_guard.ReviewedSpellingTests.test_timeout_keeps_raw_partial_and_no_complete_result) ... ok\ntest_tool_failure_cannot_be_converted_to_success (test_hepta_codespell_guard.ReviewedSpellingTests.test_tool_failure_cannot_be_converted_to_success) ... ok\ntest_unknown_format_rejects (test_hepta_codespell_guard.ReviewedSpellingTests.test_unknown_format_rejects) ... ok\ntest_unknown_warning_or_partial_encoding_pair_reject (test_hepta_codespell_guard.ReviewedSpellingTests.test_unknown_warning_or_partial_encoding_pair_reject) ... ok\ntest_unlisted_encoding_fallback_is_rejected (test_hepta_codespell_guard.ReviewedSpellingTests.test_unlisted_encoding_fallback_is_rejected) ... ok\ntest_version_mismatch_stops_before_scan (test_hepta_codespell_guard.ReviewedSpellingTests.test_version_mismatch_stops_before_scan) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 0.557s\n\nOK\n",
+          "stderr_sha256": "5f6be0631b30133d641bae6c42510108c14320a4670fb4cd70f0c4a2d44bc79a",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit_code": 5,
+          "name": "snapshot",
+          "stderr": "\n----------------------------------------------------------------------\nRan 0 tests in 0.000s\n\nNO TESTS RAN\n",
+          "stderr_sha256": "e70fec2825d9bf206d27463a792768195039599cb39bcca66339f47283f84cce",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "rust": [
+        {
+          "after_sha256": "d3a17589022b3975c84e4f99d8934c6b538f6c95bac986ead325f384b73fe986",
+          "before_sha256": "d3a17589022b3975c84e4f99d8934c6b538f6c95bac986ead325f384b73fe986",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "op_05_strict_fit_rejects_relabelled_duplicate_evidence",
+            "op_05_controlled_fit_honors_cancellation",
+            "op_05_cancelled_duplicate_plan_stops_at_the_original_control_boundary",
+            "op_05_oversized_duplicate_plan_stops_at_the_original_sample_limit",
+            "op_05_indexed_prediction_uses_canonical_grid"
+          ]
+        },
+        {
+          "after_sha256": "fa790885b7db91a7fe83e22a70c371e40948f2d8bf2a01930f6e25bf8e8c6558",
+          "before_sha256": "fa790885b7db91a7fe83e22a70c371e40948f2d8bf2a01930f6e25bf8e8c6558",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": []
+        },
+        {
+          "after_sha256": "12c5bedf89a8d0244de625755444a62c886f5ccaee6bb53bd225ab1b06dd9f5e",
+          "before_sha256": "12c5bedf89a8d0244de625755444a62c886f5ccaee6bb53bd225ab1b06dd9f5e",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": []
+        },
+        {
+          "after_sha256": "fb54f689596e15b599305723b3a89a04b9b3a079cc17a6d647250d7215854b81",
+          "before_sha256": "fb54f689596e15b599305723b3a89a04b9b3a079cc17a6d647250d7215854b81",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "coefficient_profile_binds_covariance_conversion_units_and_dimensions",
+            "q24_projection_requires_exact_covariance_provenance",
+            "expired_coefficient_profile_rejects_projection",
+            "projection_numeric_mutation_rejects_even_with_original_metadata",
+            "original_covariance_z_cannot_be_reinterpreted_as_whitened_coefficients"
+          ]
+        },
+        {
+          "after_sha256": "c3522287a037e5976bb8c3878481c4ff02e07766c0f000564b5eaa59700765cd",
+          "before_sha256": "c3522287a037e5976bb8c3878481c4ff02e07766c0f000564b5eaa59700765cd",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": []
+        },
+        {
+          "after_sha256": "cc5e12a5f5aac3335c6eab4995b74c24008b03f6bd607f7df4ceae784e0b5332",
+          "before_sha256": "cc5e12a5f5aac3335c6eab4995b74c24008b03f6bd607f7df4ceae784e0b5332",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_join_v1_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "joins_named_outputs_in_mp1_order_from_permuted_observations",
+            "rejects_missing_completion_without_manufacturing_an_output",
+            "rejects_duplicate_modality_even_with_four_returned_records",
+            "rejects_stale_session_and_pending_version",
+            "rejects_changed_complete_state_or_request",
+            "rejects_changed_conditioning_tensor_binding",
+            "rejects_changed_model_runtime_and_conditioning_adapter",
+            "rejects_failed_cancelled_indeterminate_and_unobserved_terminality",
+            "rejects_invalid_utf8_even_with_matching_digest",
+            "rejects_wrong_pcm_sample_count_even_with_matching_digest",
+            "rejects_wrong_modality_layout_and_zero_video_rate",
+            "rejects_output_bytes_that_disagree_with_returned_digest",
+            "enforces_per_modality_and_total_byte_limits",
+            "rejects_zero_identities_and_noncanonical_plan_order",
+            "failure_leaves_caller_plan_and_observation_bytes_unchanged",
+            "hosted_identity_does_not_fabricate_unobservable_weights",
+            "rejects_refinement_pending_as_four_output_completion",
+            "validates_wire_completion_digest_and_both_wire_caps",
+            "checked_raw_lengths_reject_overflow_instead_of_wrapping",
+            "bounded_audio_and_video_use_actual_returned_frame_counts",
+            "complete_empty_wire_is_not_a_returned_artifact"
+          ]
+        },
+        {
+          "after_sha256": "606f5889d286ba12086a333e71e0dfff0c2f18e67e3732addc8cff9557758e79",
+          "before_sha256": "606f5889d286ba12086a333e71e0dfff0c2f18e67e3732addc8cff9557758e79",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_layout_v1.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": []
+        },
+        {
+          "after_sha256": "528a59d2f3fe46b776e4cefcf825b17584448fbcc2f1a6a7da77d30b45e95811",
+          "before_sha256": "528a59d2f3fe46b776e4cefcf825b17584448fbcc2f1a6a7da77d30b45e95811",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/decoder_completion_owner_v1_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "binds_only_actual_await_outputs_and_first_emit_is_version_one",
+            "original_owner_commit_and_exact_recovery_do_not_recharge",
+            "same_snapshot_with_different_original_configuration_is_rejected",
+            "failed_attempt_retains_wire_and_canonical_prefix_without_sealing",
+            "retention_failure_preserves_owner_and_does_not_claim_commit",
+            "partial_set_is_retained_before_incomplete_set_failure",
+            "recovery_rejects_conflicting_wire_even_when_canonical_outputs_match",
+            "one_pending_freezes_the_entire_expected_record_before_outputs",
+            "fresh_custody_cannot_self_attest_a_request_from_a_sealed_owner"
+          ]
+        },
+        {
+          "after_sha256": "f5289586130bc50ebc66d8cdf537295ff2a0c95ad75f700d3264e496c7cb4498",
+          "before_sha256": "f5289586130bc50ebc66d8cdf537295ff2a0c95ad75f700d3264e496c7cb4498",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/lib.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": []
+        },
+        {
+          "after_sha256": "7bdf95475180a5d593ad065ddac92a3f041f9f62fc7671c973a21e017d5e3b6e",
+          "before_sha256": "7bdf95475180a5d593ad065ddac92a3f041f9f62fc7671c973a21e017d5e3b6e",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": []
+        },
+        {
+          "after_sha256": "0c3933ae8ec210610a4ad4e20353cc84d1aa9871131b9d0c88e94dc9d1c30a60",
+          "before_sha256": "0c3933ae8ec210610a4ad4e20353cc84d1aa9871131b9d0c88e94dc9d1c30a60",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_counted_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "complete_five_menu_preserves_original_65_atom_counts_and_selected_macs",
+            "missing_menu_mapping_or_common_context_reject_before_prediction",
+            "overlap_is_unresolved_with_owner_unchanged_and_work_retained",
+            "failed_late_row_retains_shared_counter_and_prior_receipts",
+            "cancellation_and_copy_budget_stop_without_owner_change",
+            "clean_menu_requires_only_emit_and_rejects_extra_rows",
+            "paid_cost_in_terminal_values_can_reverse_strict_winner"
+          ]
+        },
+        {
+          "after_sha256": "4455eec94c798c378d0065fc4b2b3e64c13a122268301860c1d55aeb2729ea5c",
+          "before_sha256": "4455eec94c798c378d0065fc4b2b3e64c13a122268301860c1d55aeb2729ea5c",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": []
+        },
+        {
+          "after_sha256": "cec7f6c4c708f7144483743dae816ce966885d23b581c6a534975148eb7b57e8",
+          "before_sha256": "cec7f6c4c708f7144483743dae816ce966885d23b581c6a534975148eb7b57e8",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_f32_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "actual_encoder_initializes_canonical_latents_and_owner_permutation",
+            "joint_choice_real_forward_ack_and_computed_output_ack_are_distinct",
+            "stale_and_incomplete_joint_law_leave_owner_and_latents_unchanged",
+            "invalid_input_never_calls_driver_and_wrong_return_width_counts_one_call",
+            "admitted_layout_macs_and_pending_phase_are_not_bypassed"
+          ]
+        },
+        {
+          "after_sha256": "d64899fd99840dd08784305bd7a09bff2a5582b81bd91925f5e32d0b255ce18a",
+          "before_sha256": "d64899fd99840dd08784305bd7a09bff2a5582b81bd91925f5e32d0b255ce18a",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": []
+        },
+        {
+          "after_sha256": "aab6f366d397342b8cca1b462df34f1d8a76f3cc2f233c3cacfd94dff156363d",
+          "before_sha256": "aab6f366d397342b8cca1b462df34f1d8a76f3cc2f233c3cacfd94dff156363d",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_state.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": []
+        },
+        {
+          "after_sha256": "bb684c7bbf94b5a5353bf07096c39d5997a34a542d9c0aca7d3d69be6172653c",
+          "before_sha256": "bb684c7bbf94b5a5353bf07096c39d5997a34a542d9c0aca7d3d69be6172653c",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/modality_portfolio_ledger_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "actual_f32_refinement_and_output_ack_advance_clock_only_after_completion",
+            "old_cost_table_cannot_be_used_after_payment_and_does_not_commit_owner",
+            "actual_evaluation_clock_mismatch_retains_fee_work_and_uncommitted_owner",
+            "unknown_payment_is_not_zero_or_replayable",
+            "failed_copy_budget_retains_prepaid_fee_and_structural_prefix",
+            "changed_actual_task_fee_is_retained_and_fences_stale_point_choice",
+            "failed_actual_encoder_call_is_not_retried_or_given_a_free_ready_state",
+            "unknown_decoder_effect_keeps_paid_pending_state_and_original_intent",
+            "wrong_public_completion_cannot_expose_ready_or_reset_cost_clock"
+          ]
+        },
+        {
+          "after_sha256": "6203b3f44ff45fcf32c690188ca2dc41518aa65a878f2122fce277878a8db333",
+          "before_sha256": "6203b3f44ff45fcf32c690188ca2dc41518aa65a878f2122fce277878a8db333",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/z_conversion.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": []
+        },
+        {
+          "after_sha256": "a1c405c2d48555c8c5167bcbcba6eea283daf328216bbb58282a1e1768282187",
+          "before_sha256": "a1c405c2d48555c8c5167bcbcba6eea283daf328216bbb58282a1e1768282187",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/z_conversion_enclosure.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": []
+        },
+        {
+          "after_sha256": "b7bf2bc7ce1ad7a31cdc82092f2be61e6c9b102acf47370732664482423fd738",
+          "before_sha256": "b7bf2bc7ce1ad7a31cdc82092f2be61e6c9b102acf47370732664482423fd738",
+          "changed": false,
+          "exit_code": 0,
+          "path": "codex-rs/hepta-ndu/src/z_conversion_enclosure_tests.rs",
+          "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n",
+          "test_names": [
+            "cancellation_is_unresolved_instead_of_returning_the_shadow_zero",
+            "non_dyadic_internal_solution_keeps_signed_half_boundaries_unresolved",
+            "original_words_preserve_identity_signed_ties_zeros_and_subnormals",
+            "partial_and_whole_domain_violations_are_distinct_and_never_clipped",
+            "large_zero_and_tiny_diagonals_keep_original_domain_and_partial_work",
+            "normal_overflow_and_underflow_are_unresolved_with_no_environment_changes",
+            "new_entry_preserves_shape_finiteness_source_bound_and_identity_rejections"
+          ]
+        }
+      ]
+    }
+  }
+}
