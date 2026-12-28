@@ -36,6 +36,9 @@ use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
 use crate::AgentdSignedEvaluationV1;
 
+#[path = "intelligence_ingress_authoritative.rs"]
+mod authoritative;
+
 type RequestOwnerV1 = dyn Fn(&AgentdIdentity, &RunStartRecordV1) -> Result<CanonicalIntelligenceRunRequestV1, AgentdError>
     + Send
     + Sync;
@@ -226,21 +229,8 @@ impl AgentdIntelligenceInvocationV1 {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<(), AgentdError> {
+        validate_request_identity(&self.request, identity, record)?;
         let snapshot = &record.snapshot;
-        if self.request.run_id != snapshot.run_id
-            || self.request.snapshot.objective_digest() != snapshot.objective_digest
-            || self.request.snapshot.authority_epoch() != snapshot.authority_epoch
-            || self.request.snapshot.body_generation().get() != snapshot.generation
-            || self.request.legal_candidates.state_digest != snapshot.objective_digest
-            || identity.spawn_generation.checked_add(1) != Some(snapshot.generation)
-            || snapshot.fence_digest.to_string()
-                != crate::state::objective_run_fence(identity, snapshot.generation)
-        {
-            return Err(AgentdError::Invalid(
-                "canonical intelligence invocation does not match the durable RunStart identity"
-                    .to_string(),
-            ));
-        }
 
         if let Some(product) = &self.intuition_product {
             let request = &self.inputs.intuition_request;
@@ -283,6 +273,29 @@ impl AgentdIntelligenceInvocationV1 {
         }
         Ok(())
     }
+}
+
+fn validate_request_identity(
+    request: &CanonicalIntelligenceRunRequestV1,
+    identity: &AgentdIdentity,
+    record: &RunStartRecordV1,
+) -> Result<(), AgentdError> {
+    let snapshot = &record.snapshot;
+    if request.run_id != snapshot.run_id
+        || request.snapshot.objective_digest() != snapshot.objective_digest
+        || request.snapshot.authority_epoch() != snapshot.authority_epoch
+        || request.snapshot.body_generation().get() != snapshot.generation
+        || request.legal_candidates.state_digest != snapshot.objective_digest
+        || identity.spawn_generation.checked_add(1) != Some(snapshot.generation)
+        || snapshot.fence_digest.to_string()
+            != crate::state::objective_run_fence(identity, snapshot.generation)
+    {
+        return Err(AgentdError::Invalid(
+            "canonical intelligence invocation does not match the durable RunStart identity"
+                .to_string(),
+        ));
+    }
+    Ok(())
 }
 
 struct AuthoritativeInvocationProviderV1 {

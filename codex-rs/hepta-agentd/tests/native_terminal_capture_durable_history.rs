@@ -145,12 +145,10 @@ async fn run_fixture() -> TestResult<()> {
         endpoint::ReplyMode::Immediate,
     )
     .await?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let recovery = NativeDurableCaptureRecoveryV1::new(
         host.handle.clone(),
-        host.policy.clone(),
-        host.original.clone(),
         client,
-        Duration::from_secs(5),
+        Duration::from_secs(/*secs*/ 5),
     )?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     // The deliberately narrow variant preserves the true historical Outcome
@@ -158,7 +156,7 @@ async fn run_fixture() -> TestResult<()> {
     let NativeDurableCaptureV1::HistoricalOutcomeReceipt {
         attempt_id,
         recovery,
-    } = learning
+    } = recovery
         .reconcile_capture(&mut control, &request_id, &CancellationToken::new())
         .await
     else {

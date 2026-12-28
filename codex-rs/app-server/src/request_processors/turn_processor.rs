@@ -1613,7 +1613,7 @@ impl TurnRequestProcessor {
         // Capture Core's idle/interrupted generation before reading history.
         // Any intervening real turn changes the epoch, so the final Core
         // reservation fails closed instead of sampling a stale logical tail.
-        let expected_epoch = thread.recovery_epoch_if_idle(&turn_id).await;
+        let expected_epoch = thread.recovery_epoch_after_interruption(&turn_id).await;
 
         let active_turn = self
             .thread_state_manager

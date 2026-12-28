@@ -30,7 +30,9 @@ async fn hook_metadata_reaches_prepared_client_without_overriding_thread_identit
         .respond_with(|request: &Request| {
             let request = match serde_json::from_slice::<Value>(&request.body) {
                 Ok(request) => request,
-                Err(error) => return ResponseTemplate::new(/*s*/ 400).set_body_string(error.to_string()),
+                Err(error) => {
+                    return ResponseTemplate::new(/*s*/ 400).set_body_string(error.to_string());
+                }
             };
             let result = match request["method"].as_str() {
                 Some("initialize") => json!({
@@ -46,7 +48,10 @@ async fn hook_metadata_reaches_prepared_client_without_overriding_thread_identit
                 Some("tools/call") => json!({
                     "content": [{ "type": "text", "text": "recorded" }],
                 }),
-                _ => return ResponseTemplate::new(/*s*/ 400).set_body_string("unexpected MCP method"),
+                _ => {
+                    return ResponseTemplate::new(/*s*/ 400)
+                        .set_body_string("unexpected MCP method");
+                }
             };
             ResponseTemplate::new(/*s*/ 200).set_body_json(json!({
                 "jsonrpc": "2.0",
