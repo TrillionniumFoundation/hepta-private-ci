@@ -106,12 +106,14 @@ def prepare(args,work,report):
         assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==row["git_blob"]
     assert {"hia/tests/control_ndu_binding_repo.py","hia/tests/test_control_ndu_binding_abi.py",
             "hia/tests/control_ndu_binding_cases.py","hia/tests/control_ndu_binding_protocol.py",
+            "hia/tests/borrowed_over_capacity_probe.py",
             "codex-rs/hepta-control-plane/src/ndu_binding_native.rs",
             "codex-rs/utils/hia-native/src/control_ndu_binding.rs"}<=seen
     for name in ("control_ndu_binding_repo.py","control_ndu_binding_cases.py",
                  "control_ndu_binding_protocol.py","test_control_ndu_binding_abi.py",
                  "prompt_portfolio_selection_repo.py","prompt_portfolio_selection_compile_originals.py",
                  "test_prompt_portfolio_selection_abi.py","test_network_host_abi.py",
+                 "borrowed_over_capacity_probe.py",
                  "prompt_local_shadow_encoding_dependencies.py",
                  "prompt_local_shadow_encoding_dependency_custody.py",
                  "intuition_request_admission_dependencies.py","intuition_request_admission_oracle.py",
