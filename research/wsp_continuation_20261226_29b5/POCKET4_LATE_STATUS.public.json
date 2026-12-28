@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.wsp.pocket4-late-status-refresh.v1",
+  "independent_status_reads_not_atomic": true,
+  "control": {
+    "at_ms": 1798343720535,
+    "at_america_new_york": "2026-12-26T22:55:20.535000-05:00",
+    "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+    "reason": "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT",
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "current_blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE",
+      "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+    ],
+    "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "automatic_trading": false,
+    "broker_orders_sent": 0,
+    "canonical_agentd_owner_connected": false,
+    "next_training_at_ms": 1798409700000
+  },
+  "input": {
+    "at_ms": 1798343744257,
+    "at_america_new_york": "2026-12-26T22:55:44.257000-05:00",
+    "process_state": "RUNNING",
+    "data_health": {
+      "data_state": "CAPTURE_UNAVAILABLE",
+      "current_segment_counts": {
+        "FAILURE": 44,
+        "QUOTE": 0
+      },
+      "quote_fresh_now": false,
+      "last_valid_quote": null,
+      "outage_history_assessment": "KNOWN_OPEN_FAILURE_UNRECOVERED",
+      "prior_regular_session_outage_unrecovered": true,
+      "failure_reasons": {
+        "SOCKET_CONNECT_FAILED": 44
+      },
+      "calendar_classification": "OUTSIDE_REGULAR_FX_WEEKLY_SESSION",
+      "calendar_is_source_admission": false
+    }
+  },
+  "evaluation": {
+    "at_ms": 1798343743746,
+    "at_america_new_york": "2026-12-26T22:55:43.746000-05:00",
+    "active_prediction_workers": 0,
+    "promotion_performed": false,
+    "counts": {
+      "REJECTED": 71
+    },
+    "observed": 1005,
+    "censored": 3431,
+    "automatic_trading": false,
+    "broker_orders_sent": 0,
+    "canonical_owner_connected": false
+  }
+}

@@ -1,0 +1,288 @@
+diff --git a/codex-rs/hepta-agentd/src/state.rs b/codex-rs/hepta-agentd/src/state.rs
+index 712075f4ca73ca674904388245fe8018164dd611..c994b7e11aaa1a51bf7e572f791e4e343114f6df 100644
+--- a/codex-rs/hepta-agentd/src/state.rs
++++ b/codex-rs/hepta-agentd/src/state.rs
+@@ -623,15 +623,11 @@
+             && !runtime.fenced)
+     }
+ 
+-    /// Plasticity proposal admission is available only on the live Running
+-    /// generation after App Server readiness. This fences the long-lived
+-    /// proposal owner with the same lifecycle boundary as other Agentd work.
++    /// Plasticity shares the complete runtime admission boundary with other
++    /// Agentd work, including critical stores, revocation, required ports and
++    /// the global admission flag. App Server readiness alone is insufficient.
+     pub(crate) fn plasticity_admission_ready(&self) -> Result<bool, AgentdError> {
+-        self.refresh_generation()?;
+-        let runtime = self.runtime.lock().map_err(poisoned_state)?;
+-        Ok(runtime.lifecycle == AgentLifecycle::Running
+-            && runtime.app_server_ready
+-            && !runtime.fenced)
++        self.automation_admission_ready()
+     }
+ 
+     pub(crate) fn canonical_intelligence_enabled(&self) -> bool {
+@@ -963,3 +959,7 @@
+ #[cfg(test)]
+ #[path = "state_isolation_tests.rs"]
+ mod isolation_tests;
++
++#[cfg(test)]
++#[path = "state_plasticity_admission_test_support.rs"]
++pub(crate) mod plasticity_admission_test_support;
+diff --git a/codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs b/codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs
+index 6f0cf1eb973dbca69ba191aa282f802f0063ef54..7824b35d97a3b7ae8eb829cf05cdfe36078a9c63 100644
+--- a/codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs
++++ b/codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs
+@@ -7,6 +7,7 @@
+ use std::sync::Mutex;
+ use std::sync::RwLock;
+ 
++use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
+ use codex_hepta_contracts::AgentId;
+ use codex_hepta_fleet::AgentLifecycle;
+ use codex_hepta_fleet::AgentManifest;
+@@ -247,11 +248,21 @@
+         }
+     }
+ 
+-    fn state(&self) -> Arc<AgentdState> {
++    async fn state(&self) -> Arc<AgentdState> {
+         let state =
+             AgentdState::new(self.identity.clone(), self.registry.clone(), 16).expect("state");
+         state.refresh_generation().expect("refresh running");
++        let cognitive = CognitiveStore::open(&self.identity.layout)
++            .await
++            .expect("actual cognitive store");
++        state
++            .attach_cognitive_store(Arc::new(cognitive))
++            .expect("attach critical store");
++        state
++            .mark_runtime_prerequisites_ready()
++            .expect("freeze runtime prerequisites");
+         state.mark_app_server_ready().expect("app ready");
++        assert!(state.automation_admission_ready().expect("runtime ready"));
+         Arc::new(state)
+     }
+ }
+@@ -975,7 +986,7 @@
+         topology_anchor_store,
+     )
+     .expect("runtime bootstrap");
+-    let state = daemon.state();
++    let state = daemon.state().await;
+     let owner = crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, Some(bootstrap))
+         .expect("compose daemon plasticity owner");
+     let cancellation = CancellationToken::new();
+@@ -1035,7 +1046,7 @@
+     )
+     .expect("reopen acknowledged topology writer");
+ 
+-    let restarted_state = daemon.state();
++    let restarted_state = daemon.state().await;
+     let restarted_bootstrap = PlasticityRuntimeBootstrapV1::new(
+         8,
+         sources.artifacts.clone(),
+@@ -1109,3 +1120,6 @@
+         Some(first.committed_registry_anchor)
+     );
+ }
++
++#[path = "plasticity_runtime_admission_tests.rs"]
++mod admission_tests;
+diff --git a/codex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs b/codex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d2b4ffcd546fc06b6d9ff11dc524a58b33a5362
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs
+@@ -0,0 +1,26 @@
++//! Fault injection confined to tests of the actual runtime-owned admission state.
++
++use super::AgentdState;
++
++#[derive(Clone, Copy, Debug)]
++pub(crate) enum MissingRuntimePrerequisite {
++    CriticalStores,
++    Revocation,
++    RequiredPorts,
++    AdmissionOpen,
++}
++
++pub(crate) fn close_runtime_prerequisite(
++    state: &AgentdState,
++    missing: MissingRuntimePrerequisite,
++) {
++    let mut runtime = state.runtime.lock().expect("runtime state");
++    let prerequisite = match missing {
++        MissingRuntimePrerequisite::CriticalStores => &mut runtime.critical_stores_ready,
++        MissingRuntimePrerequisite::Revocation => &mut runtime.revocation_ready,
++        MissingRuntimePrerequisite::RequiredPorts => &mut runtime.required_ports_ready,
++        MissingRuntimePrerequisite::AdmissionOpen => &mut runtime.admission_open,
++    };
++    assert!(*prerequisite, "the real startup path must open {missing:?}");
++    *prerequisite = false;
++}
+diff --git a/codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs b/codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1a7b32b7add91963f02cb807ef5090712f5a7a91
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs
+@@ -0,0 +1,158 @@
++//! Exercise both actual proposal owners through the queued Agentd producer.
++
++use std::time::Duration;
++
++use tokio::task::AbortHandle;
++
++use super::*;
++use crate::PlasticityRuntimeCallErrorV1;
++use crate::state::plasticity_admission_test_support::MissingRuntimePrerequisite;
++use crate::state::plasticity_admission_test_support::close_runtime_prerequisite;
++
++const OWNER_TIMEOUT: Duration = Duration::from_secs(/*secs*/ 5);
++
++struct StopOwnerOnDrop {
++    cancellation: CancellationToken,
++    abort: AbortHandle,
++}
++
++impl Drop for StopOwnerOnDrop {
++    fn drop(&mut self) {
++        self.cancellation.cancel();
++        self.abort.abort();
++    }
++}
++
++fn proposal_file_bytes(files: &RuntimeFiles) -> Vec<(PathBuf, Vec<u8>)> {
++    [
++        &files.ledger,
++        &files.parameter_registry,
++        &files.parameter_anchor,
++        &files.topology_registry,
++        &files.topology_anchor,
++    ]
++    .into_iter()
++    .map(|path| {
++        (
++            path.clone(),
++            fs::read(path).unwrap_or_else(|error| panic!("read {}: {error}", path.display())),
++        )
++    })
++    .collect()
++}
++
++#[tokio::test]
++async fn plasticity_owner_rejects_each_closed_prerequisite_without_durable_writes() {
++    for missing in [
++        MissingRuntimePrerequisite::CriticalStores,
++        MissingRuntimePrerequisite::Revocation,
++        MissingRuntimePrerequisite::RequiredPorts,
++        MissingRuntimePrerequisite::AdmissionOpen,
++    ] {
++        let daemon = AgentdFixture::new();
++        let state = daemon.state().await;
++        let runtime_root = tempfile::tempdir().expect("runtime root");
++        let files = runtime_files(runtime_root.path());
++        let mut ledger = DurableLedger::create(
++            new_file(&files.ledger),
++            digest("ledger:admission-binding"),
++            /*max_records*/ 32,
++        )
++        .expect("actual durable ledger");
++        ledger
++            .append_qualification(
++                Digest32::ZERO,
++                ledger_decision(digest("plasticity-objective")),
++            )
++            .expect("ledger fixture decision");
++        let sources = build_owner_sources(
++            runtime_root.path(),
++            &ledger,
++            digest("plasticity-objective"),
++            digest("selected-artifact:admission"),
++        );
++        let signing = SigningFixture::new();
++        let verifier = signing.verifier(sources.objective_digest);
++        let request = signed_request(&sources, &ledger, &signing, &verifier);
++        let topology_request = signed_topology_request(&sources, &ledger, &signing, &verifier);
++        let (parameter_writer, parameter_anchor_store) = bootstrap_agentd_plasticity_writer_v1(
++            new_file(&files.parameter_registry),
++            new_file(&files.parameter_anchor),
++            digest("parameter-registry:admission"),
++            /*maximum_records*/ 32,
++        )
++        .expect("actual parameter owner");
++        let (topology_writer, topology_anchor_store) = bootstrap_agentd_topology_writer_v1(
++            new_file(&files.topology_registry),
++            new_file(&files.topology_anchor),
++            digest("topology-registry:admission"),
++            /*maximum_records*/ 32,
++        )
++        .expect("actual topology owner");
++        let bootstrap = PlasticityRuntimeBootstrapV1::new(
++            /*capacity*/ 2,
++            sources.artifacts.clone(),
++            ledger,
++            Box::new(resolver(&sources)),
++            sources.owner_policy.clone(),
++            verifier,
++            parameter_writer,
++            parameter_anchor_store,
++            topology_writer,
++            topology_anchor_store,
++        )
++        .expect("runtime bootstrap");
++        let owner = crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, Some(bootstrap))
++            .expect("compose actual producer and owner");
++        let before = proposal_file_bytes(&files);
++        close_runtime_prerequisite(&state, missing);
++        let cancellation = CancellationToken::new();
++        let owner_task = crate::plasticity_runtime::spawn_plasticity_runtime_v1(
++            Arc::clone(&state),
++            owner,
++            cancellation.clone(),
++        );
++        let _stop_on_drop = StopOwnerOnDrop {
++            cancellation: cancellation.clone(),
++            abort: owner_task.abort_handle(),
++        };
++
++        let parameter_result = tokio::time::timeout(
++            OWNER_TIMEOUT,
++            state.submit_parameter_plasticity_v1(request, /*now*/ 50),
++        )
++        .await
++        .expect("parameter admission must respond");
++        assert!(
++            matches!(
++                &parameter_result,
++                Err(PlasticityRuntimeCallErrorV1::Unavailable)
++            ),
++            "parameter request was not refused for {missing:?}: {parameter_result:?}",
++        );
++        assert_eq!(proposal_file_bytes(&files), before);
++
++        let topology_result = tokio::time::timeout(
++            OWNER_TIMEOUT,
++            state.submit_topology_plasticity_v1(topology_request, /*now*/ 50),
++        )
++        .await
++        .expect("topology admission must respond");
++        assert!(
++            matches!(
++                &topology_result,
++                Err(PlasticityRuntimeCallErrorV1::Unavailable)
++            ),
++            "topology request was not refused for {missing:?}: {topology_result:?}",
++        );
++        assert_eq!(proposal_file_bytes(&files), before);
++
++        cancellation.cancel();
++        tokio::time::timeout(OWNER_TIMEOUT, owner_task)
++            .await
++            .expect("owner must stop")
++            .expect("owner task join")
++            .expect("owner shutdown");
++        assert_eq!(proposal_file_bytes(&files), before);
++    }
++}

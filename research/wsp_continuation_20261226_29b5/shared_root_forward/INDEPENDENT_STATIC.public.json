@@ -1,0 +1,77 @@
+{
+  "checks": {
+    "AST_hard_pin_and_normalization": true,
+    "FullMLP_shares_representation_only": true,
+    "complete_50_unique_F64_outputs": true,
+    "full_requires_same_request_qualification_and_outer_success": true,
+    "nonnetwork_and_actual_core_table_identity_checked": true,
+    "original_4x48_head_retained": true,
+    "outer_returncode_timeout_budget_completed_gate": true,
+    "parent_first_and_scope_false_skip_candidates": true,
+    "parent_source_expression_order_retained": true,
+    "per_prediction_FENV_and_input_checks_both_modes": true,
+    "query_local_cache": true,
+    "saved_endpoint_read_after_policy_return": true,
+    "shared_encoder_word_identity_checked": true,
+    "source_model_FENV_exit_checks": true
+  },
+  "conclusion": "bounded_static_pass_no_new_execution",
+  "cost_scope": {
+    "block": "includes repeated graph and output validation",
+    "counts_source_bound_not_hardware_trace": true,
+    "fixed_ABBA_not_random_hardware_trial": true,
+    "function": "original arithmetic/output body including parent capture",
+    "graph": "includes FENV/input/cache checks",
+    "nested_times_not_additive": true,
+    "outer": "imports through exit, hard CPU and wall limits"
+  },
+  "limitations": [
+    "Static review does not assert actual equality or performance.",
+    "Finite saved inputs cannot prove universal BLAS or arbitrary-state equivalence.",
+    "Bound local process receipts assume a trusted controller and cooperating filesystem, not hostile same-owner metadata authentication.",
+    "Numeric-profile mismatch must reject; no adaptive approximate success.",
+    "No new model capability, data, quality alpha or pure-weight claim."
+  ],
+  "request": {
+    "bytes": 3422,
+    "sha256": "f81f0c52ebf39e6b439343155201468079dcb6d2f6c1a2dd1b745be03667c72f"
+  },
+  "review_activity": {
+    "endpoint_calls": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "new_worlds": 0,
+    "producer_imports": 0,
+    "training": 0
+  },
+  "schema": "hepta.shared-root.independent-static-review.v1",
+  "sources": {
+    "SHARED_REPLAY_PROTOCOL.zh.md": {
+      "bytes": 4951,
+      "sha256": "5e62b40b4016d03fcb1e0015ac65576e49801c868861acd317c728ed917e4c5e"
+    },
+    "run_bounded_replay.py": {
+      "bytes": 3706,
+      "sha256": "9209aee4b9eb81bf3b0069ddb4d3141d85284a53c2f48992ddbd7f5e332a2239"
+    },
+    "run_shared_replay.py": {
+      "bytes": 13081,
+      "sha256": "7262287993b08afc1d998c6bea34c6b93100937e6f78cfaf71f47ce786c1bd9c"
+    },
+    "shared_root_forward.py": {
+      "bytes": 9121,
+      "sha256": "6f8d0149a73da1b5c83efa3a1cd51b8a74ec58987b9cc312f09c4af824199853"
+    }
+  },
+  "workload": {
+    "ABBA_queries": 5120,
+    "expected_encoders": 56142,
+    "expected_full_outputs": 126264,
+    "expected_heads": 126264,
+    "expected_representations": 32768,
+    "full_saved_worlds": 32768,
+    "qualification_OOD": 64,
+    "queries_per_mode": 2560,
+    "separate_old_IID": 16
+  }
+}

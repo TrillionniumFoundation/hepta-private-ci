@@ -1,0 +1,81 @@
+{
+  "schema": "hepta-paired-ndu-bound-qualification-v1",
+  "artificial_only": true,
+  "checkpoints_read": 0,
+  "Actor_calls": 0,
+  "training_worlds_generated": 0,
+  "test_worlds_generated": 0,
+  "fit_calls": 0,
+  "native_calls": 0,
+  "grid_bound_distributions": 151,
+  "tight_grid_error": "19/80",
+  "separable_matrix_examples": 729,
+  "variance_examples": 256,
+  "outward_sqrt_examples": 64,
+  "log_upper": {
+    "k": 8,
+    "partial": "1676937614733193312751075462979292367321921109481593715412132883092173507565396431281802594795701742837505544164862916906343/562549899066966983055916869541296595490810809770032714976495134058003290698904140969381114780558818723199367523193359375",
+    "required": 2000
+  },
+  "rare_switch_examples": [
+    {
+      "switch_probability": "0",
+      "delta_J": "0",
+      "coupling_bound": "0"
+    },
+    {
+      "switch_probability": "1/1000",
+      "delta_J": "-1203/50000",
+      "coupling_bound": "1203/50000"
+    },
+    {
+      "switch_probability": "1/100",
+      "delta_J": "-1203/5000",
+      "coupling_bound": "1203/5000"
+    },
+    {
+      "switch_probability": "1/20",
+      "delta_J": "-1203/1000",
+      "coupling_bound": "1203/1000"
+    },
+    {
+      "switch_probability": "1/10",
+      "delta_J": "-703/500",
+      "coupling_bound": "1203/500"
+    },
+    {
+      "switch_probability": "1",
+      "delta_J": "-253/50",
+      "coupling_bound": "1203/50"
+    }
+  ],
+  "same_observed_outcomes_interval": {
+    "lo": "-2119/400",
+    "hi": "2119/400",
+    "grid_error_each_maximum": "19/80",
+    "evidence": {
+      "worlds": 4,
+      "family_coordinates": 25,
+      "family_error": "1/20",
+      "log_upper_integer": 8,
+      "exp_partial_lower": "1676937614733193312751075462979292367321921109481593715412132883092173507565396431281802594795701742837505544164862916906343/562549899066966983055916869541296595490810809770032714976495134058003290698904140969381114780558818723199367523193359375",
+      "required_exp_threshold": "2000"
+    },
+    "scope": "conditional on fixed training; simultaneous for declared finite family",
+    "same_observed_outcomes_imply_population_identity": false
+  },
+  "finite_sampling_fixture": {
+    "samples_enumerated": 16,
+    "true_delta_J": "-403/200",
+    "exact_failure_probability": "0",
+    "interpretation": "functional example only, not proof of universal coverage"
+  },
+  "invalid_inputs_rejected": 6,
+  "source_sha256": {
+    "paired_ndu_bounds.py": "82003bf018ff7f642ade536f0bf6cc1991bf528842dfcb244b96f3a1aa85bae4",
+    "qualify_paired_ndu_bounds.py": "3aa49610b400a5b43551f3b845e5ddf0ed57952a5e0af4eb2146ac0a7dae31e2"
+  },
+  "CPU_seconds": 0.22186280799999997,
+  "wall_seconds": 0.2241320100001758,
+  "maxrss_KiB": 11904
+}

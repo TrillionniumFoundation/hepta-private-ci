@@ -1,0 +1,1062 @@
+diff --git a/codex-rs/hepta-agentd/src/intelligence_ingress.rs b/codex-rs/hepta-agentd/src/intelligence_ingress.rs
+index df37726a2fc286171df9a1805d0da04d3082ad24..7d6de060975172709a912608db2490bd64ed8213 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_ingress.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_ingress.rs
+@@ -128,6 +128,8 @@ impl AgentdIntelligenceInvocationV1 {
+ /// signer evidence, or learning-ledger predecessor inputs.
+ /// The borrowed objective is supplied only by the real authenticated publication
+ /// path; implementations must preserve its three objective inputs exactly.
++/// Build runs on a bounded blocking worker and may finish after caller timeout;
++/// a late value is discarded. Building inputs grants no run or dispatch authority.
+ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
+     fn build(
+         &self,
+diff --git a/codex-rs/hepta-agentd/src/intelligence_invocation_budget.rs b/codex-rs/hepta-agentd/src/intelligence_invocation_budget.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..e7c28aa6a6e389fe95dcf37aae14c3401ec0ad47
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/intelligence_invocation_budget.rs
+@@ -0,0 +1,235 @@
++//! One worker permit and one clock across provider and owner preparation.
++
++use std::sync::Arc;
++use std::time::Duration;
++use std::time::SystemTime;
++use std::time::UNIX_EPOCH;
++
++use codex_hepta_learning_ledger::RunStartRecordV1;
++use tokio::sync::OwnedSemaphorePermit;
++use tokio::task::JoinHandle;
++use tokio::time::Instant;
++use tokio::time::timeout_at;
++
++use super::AgentdIntelligenceProductError;
++use super::AgentdIntelligenceProductRunnerV1;
++use crate::objective_deadline::PreparationDeadline;
++
++enum InvocationLimit {
++    Published {
++        objective_micros: u64,
++        authentication_millis: u64,
++    },
++    Preparation {
++        total_micros: u64,
++        deadline: PreparationDeadline,
++    },
++}
++
++/// Non-clone ownership of the admission slot and its original time bounds.
++pub(crate) struct AgentdInvocationBudgetV1 {
++    _permit: OwnedSemaphorePermit,
++    started: Instant,
++    started_unix_micros: u64,
++    deadline: Instant,
++    deadline_unix_micros: u64,
++}
++
++impl AgentdInvocationBudgetV1 {
++    pub(crate) fn reserve_published(
++        runner: &AgentdIntelligenceProductRunnerV1,
++        record: &RunStartRecordV1,
++    ) -> Result<Self, AgentdIntelligenceProductError> {
++        Self::reserve(
++            runner,
++            InvocationLimit::Published {
++                objective_micros: record.admission.deadline_unix_micros,
++                authentication_millis: record.authentication.expires_at_ms,
++            },
++        )
++    }
++
++    pub(super) fn reserve_preparation(
++        runner: &AgentdIntelligenceProductRunnerV1,
++        total_micros: u64,
++        deadline: PreparationDeadline,
++    ) -> Result<Self, AgentdIntelligenceProductError> {
++        Self::reserve(
++            runner,
++            InvocationLimit::Preparation {
++                total_micros,
++                deadline,
++            },
++        )
++    }
++
++    fn reserve(
++        runner: &AgentdIntelligenceProductRunnerV1,
++        limit: InvocationLimit,
++    ) -> Result<Self, AgentdIntelligenceProductError> {
++        let started = Instant::now();
++        let started_unix_micros = wall_clock_micros()?;
++        let deadline_unix_micros = match limit {
++            InvocationLimit::Published {
++                objective_micros,
++                authentication_millis,
++            } => objective_micros.min(
++                authentication_millis
++                    .checked_mul(1_000)
++                    .ok_or(AgentdIntelligenceProductError::Clock)?,
++            ),
++            InvocationLimit::Preparation {
++                total_micros,
++                deadline,
++            } => {
++                let legacy_cap = deadline
++                    .cap(started_unix_micros / 1_000, total_micros)?
++                    .checked_mul(1_000)
++                    .ok_or(AgentdIntelligenceProductError::Clock)?;
++                started_unix_micros
++                    .checked_add(total_micros)
++                    .ok_or(AgentdIntelligenceProductError::Clock)?
++                    .min(legacy_cap)
++            }
++        };
++        let remaining = deadline_unix_micros
++            .checked_sub(started_unix_micros)
++            .filter(|value| *value > 0)
++            .ok_or(AgentdIntelligenceProductError::TimedOut)?;
++        let deadline = started
++            .checked_add(Duration::from_micros(remaining))
++            .ok_or(AgentdIntelligenceProductError::Clock)?;
++        let permit = Arc::clone(&runner.worker_slots)
++            .try_acquire_owned()
++            .map_err(|_| AgentdIntelligenceProductError::Busy)?;
++        let budget = Self {
++            _permit: permit,
++            started,
++            started_unix_micros,
++            deadline,
++            deadline_unix_micros,
++        };
++        budget.require_live()?;
++        Ok(budget)
++    }
++
++    /// The provider's total is unavailable before it returns. Once known, it
++    /// limits the original start, including provider time; no clock restarts.
++    pub(super) fn cap_total(
++        &mut self,
++        total_micros: u64,
++    ) -> Result<(), AgentdIntelligenceProductError> {
++        let duration = Duration::from_micros(total_micros);
++        let total_deadline = self
++            .started
++            .checked_add(duration)
++            .ok_or(AgentdIntelligenceProductError::Clock)?;
++        let total_wall = self
++            .started_unix_micros
++            .checked_add(total_micros)
++            .ok_or(AgentdIntelligenceProductError::Clock)?;
++        self.deadline = self.deadline.min(total_deadline);
++        self.deadline_unix_micros = self.deadline_unix_micros.min(total_wall);
++        self.require_live()
++    }
++
++    pub(super) fn require_live(&self) -> Result<(), AgentdIntelligenceProductError> {
++        if Instant::now() >= self.deadline || wall_clock_micros()? >= self.deadline_unix_micros {
++            return Err(AgentdIntelligenceProductError::TimedOut);
++        }
++        Ok(())
++    }
++
++    pub(super) fn deadline(&self) -> Instant {
++        self.deadline
++    }
++
++    pub(super) fn runtime_deadline_ms(&self) -> Result<u64, AgentdIntelligenceProductError> {
++        self.require_live()?;
++        // A millisecond runtime deadline is rounded down, never beyond its cap.
++        let deadline_ms = self.deadline_unix_micros / 1_000;
++        if super::wall_clock_ms()? >= deadline_ms {
++            return Err(AgentdIntelligenceProductError::TimedOut);
++        }
++        Ok(deadline_ms)
++    }
++
++    pub(super) async fn run<F, T>(
++        self,
++        work: F,
++    ) -> Result<(T, Self), AgentdIntelligenceProductError>
++    where
++        F: FnOnce() -> Result<T, AgentdIntelligenceProductError> + Send + 'static,
++        T: Send + 'static,
++    {
++        self.require_live()?;
++        let deadline = self.deadline;
++        let worker = tokio::task::spawn_blocking(move || {
++            self.require_live()?;
++            let output = work()?;
++            self.require_live()?;
++            Ok((output, self))
++        });
++        await_owner_work(worker, deadline).await?
++    }
++}
++
++pub(super) async fn await_owner_work<T>(
++    mut worker: JoinHandle<T>,
++    deadline: Instant,
++) -> Result<T, AgentdIntelligenceProductError> {
++    if Instant::now() >= deadline {
++        worker.abort();
++        return Err(AgentdIntelligenceProductError::TimedOut);
++    }
++    let output = timeout_at(deadline, &mut worker)
++        .await
++        .map_err(|_| {
++            worker.abort();
++            AgentdIntelligenceProductError::TimedOut
++        })?
++        .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?;
++    // timeout_at may poll a ready worker before its ready timer.
++    if Instant::now() >= deadline {
++        return Err(AgentdIntelligenceProductError::TimedOut);
++    }
++    Ok(output)
++}
++
++impl AgentdIntelligenceProductRunnerV1 {
++    pub(crate) async fn build_invocation_from_published(
++        &self,
++        identity: &crate::AgentdIdentity,
++        record: &RunStartRecordV1,
++        objective: &crate::AgentdCanonicalObjectiveMaterialV1<'_>,
++        provider: Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
++    ) -> Result<(crate::AgentdIntelligenceInvocationV1, AgentdInvocationBudgetV1), crate::AgentdError>
++    {
++        objective.require_record(record)?;
++        let budget = AgentdInvocationBudgetV1::reserve_published(self, record).map_err(|error| {
++            crate::AgentdError::Protocol(format!("canonical invocation failed: {error}"))
++        })?;
++        let owned = objective.to_owned_work();
++        let identity = identity.clone();
++        let (invocation, budget) = budget
++            .run(move || Ok(provider.build(&identity, owned.record(), &owned.view())))
++            .await
++            .map_err(|error| {
++                crate::AgentdError::Protocol(format!("canonical invocation failed: {error}"))
++            })?;
++        Ok((invocation?, budget))
++    }
++}
++
++fn wall_clock_micros() -> Result<u64, AgentdIntelligenceProductError> {
++    SystemTime::now()
++        .duration_since(UNIX_EPOCH)
++        .map_err(|_| AgentdIntelligenceProductError::Clock)?
++        .as_micros()
++        .try_into()
++        .map_err(|_| AgentdIntelligenceProductError::Clock)
++}
++
++#[cfg(test)]
++#[path = "intelligence_invocation_budget_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-agentd/src/intelligence_invocation_budget_tests.rs b/codex-rs/hepta-agentd/src/intelligence_invocation_budget_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1ed875e30b47d01204814844defebfd5be0cb309
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/intelligence_invocation_budget_tests.rs
+@@ -0,0 +1,172 @@
++use super::*;
++use std::future::Future;
++use std::future::poll_fn;
++use std::sync::mpsc;
++use std::task::Poll;
++
++use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
++use ed25519_dalek::SigningKey;
++
++struct ReleaseOnDrop(Option<mpsc::SyncSender<()>>);
++
++impl Drop for ReleaseOnDrop {
++    fn drop(&mut self) {
++        if let Some(sender) = self.0.take() {
++            let _ = sender.send(());
++        }
++    }
++}
++
++fn fixture() -> (tempfile::TempDir, AgentdIntelligenceProductRunnerV1, RunStartRecordV1) {
++    let root = tempfile::tempdir().expect("private authority root");
++    let signing = SigningKey::from_bytes(&[19; 32]);
++    let runner = AgentdIntelligenceProductRunnerV1::new(
++        root.path().join("unprovisioned.json"),
++        crate::IntelligenceAuthorityVerifierV1 {
++            signer_id: "budget-test-host".to_string(),
++            verifying_key: signing.verifying_key().to_bytes(),
++        },
++    ).expect("bounded runner");
++    let mut record = crate::objective_runtime::test_run_start_record(
++        "run:budget-test",
++        /*sequence*/ 1,
++        RunStartObjectiveDispositionV1::Compiled,
++    );
++    let now = super::super::wall_clock_ms().expect("clock");
++    record.admission.deadline_unix_micros = (now + 30_000) * 1_000;
++    record.authentication.expires_at_ms = now + 20_000;
++    (root, runner, record)
++}
++
++#[tokio::test]
++async fn published_budget_caps_both_signed_limits_and_never_restarts_elapsed_time() {
++    let (_root, runner, mut record) = fixture();
++    let mut budget = AgentdInvocationBudgetV1::reserve_published(&runner, &record).unwrap();
++    assert_eq!(budget.runtime_deadline_ms().unwrap(), record.authentication.expires_at_ms);
++    let original = budget.started;
++    tokio::time::sleep(Duration::from_millis(5)).await;
++    budget.cap_total(50_000).unwrap();
++    assert_eq!(budget.deadline(), original + Duration::from_micros(50_000));
++    tokio::time::sleep_until(budget.deadline()).await;
++    assert!(matches!(budget.require_live(), Err(AgentdIntelligenceProductError::TimedOut)));
++    drop(budget);
++    record.admission.deadline_unix_micros = (super::super::wall_clock_ms().unwrap() + 10_000) * 1_000;
++    let budget = AgentdInvocationBudgetV1::reserve_published(&runner, &record).unwrap();
++    assert_eq!(budget.runtime_deadline_ms().unwrap(), record.admission.deadline_unix_micros / 1_000);
++    drop(budget);
++    record.authentication.expires_at_ms = u64::MAX;
++    assert!(matches!(
++        AgentdInvocationBudgetV1::reserve_published(&runner, &record),
++        Err(AgentdIntelligenceProductError::Clock)
++    ));
++}
++
++#[tokio::test]
++async fn inherited_budget_reaches_real_owner_checks_without_a_second_permit() {
++    let (_root, runner, record) = fixture();
++    let invocation = crate::intelligence_product::unprepared_invocation_fixture();
++    let budget = AgentdInvocationBudgetV1::reserve_published(&runner, &record).unwrap();
++    let held = Arc::clone(&runner.worker_slots)
++        .try_acquire_many_owned(3)
++        .expect("occupy every other slot");
++    let result = runner.prepare_published_for_run_start(
++        &record,
++        invocation.request,
++        invocation.inputs,
++        budget,
++    ).await;
++    assert!(matches!(result, Err(AgentdIntelligenceProductError::Canonical(_))));
++    assert_eq!(runner.worker_slots.available_permits(), 1);
++    drop(held);
++    assert_eq!(runner.worker_slots.available_permits(), 4);
++}
++
++#[tokio::test]
++async fn timed_out_and_dropped_invocation_workers_hold_all_slots_until_actual_completion() {
++    let (_root, runner, record) = fixture();
++    let mut releases = Vec::new();
++    let mut waiting = Vec::new();
++    for index in 0..4 {
++        let mut budget = AgentdInvocationBudgetV1::reserve_published(&runner, &record).unwrap();
++        budget.cap_total(2_000_000).unwrap();
++        let (release_tx, release_rx) = mpsc::sync_channel(1);
++        releases.push(ReleaseOnDrop(Some(release_tx)));
++        let (entered_tx, entered_rx) = tokio::sync::oneshot::channel();
++        waiting.push(tokio::spawn(budget.run(move || {
++            entered_tx.send(()).expect("observe actual blocking worker");
++            release_rx.recv_timeout(Duration::from_secs(5)).expect("release on all test exits");
++            Ok(index)
++        })));
++        tokio::time::timeout(Duration::from_secs(1), entered_rx).await.unwrap().unwrap();
++    }
++    let cancelled = waiting.pop().unwrap();
++    cancelled.abort();
++    assert!(matches!(cancelled.await, Err(error) if error.is_cancelled()));
++    for waiter in waiting {
++        assert!(matches!(waiter.await.unwrap(), Err(AgentdIntelligenceProductError::TimedOut)));
++    }
++    assert_eq!(runner.worker_slots.available_permits(), 0);
++    assert!(matches!(
++        AgentdInvocationBudgetV1::reserve_published(&runner, &record),
++        Err(AgentdIntelligenceProductError::Busy)
++    ));
++    drop(releases);
++    tokio::time::timeout(Duration::from_secs(2), async {
++        while runner.worker_slots.available_permits() != 4 {
++            tokio::task::yield_now().await;
++        }
++    }).await.expect("all released workers really finish");
++}
++
++#[tokio::test]
++async fn expired_completed_work_and_panicking_work_cannot_return_prepared_success() {
++    let completed = tokio::task::spawn_blocking(|| 17);
++    let observed = completed.abort_handle();
++    tokio::time::timeout(Duration::from_secs(2), async {
++        while !observed.is_finished() {
++            tokio::task::yield_now().await;
++        }
++    }).await.unwrap();
++    assert!(matches!(
++        await_owner_work(completed, Instant::now()).await,
++        Err(AgentdIntelligenceProductError::TimedOut)
++    ));
++    let (_root, runner, record) = fixture();
++    let budget = AgentdInvocationBudgetV1::reserve_published(&runner, &record).unwrap();
++    let result = budget.run::<_, ()>(|| panic!("bounded test worker panic")).await;
++    assert!(matches!(result, Err(AgentdIntelligenceProductError::WorkerCrashed)));
++    assert_eq!(runner.worker_slots.available_permits(), 4);
++}
++
++#[tokio::test]
++async fn pending_owner_wait_rechecks_deadline_when_completion_and_timer_are_both_ready() {
++    let (release_tx, release_rx) = mpsc::sync_channel(1);
++    let release = ReleaseOnDrop(Some(release_tx));
++    let worker = tokio::task::spawn_blocking(move || {
++        release_rx.recv_timeout(Duration::from_secs(5)).expect("test always releases its worker");
++        17
++    });
++    let observed = worker.abort_handle();
++    let deadline = Instant::now() + Duration::from_millis(100);
++    let mut waiting = Box::pin(await_owner_work(worker, deadline));
++    poll_fn(|cx| {
++        assert!(matches!(waiting.as_mut().poll(cx), Poll::Pending));
++        Poll::Ready(())
++    }).await;
++    // Do not poll the tested future while the original timer expires and its
++    // actual worker finishes. Its entry check has already run exactly once.
++    tokio::time::sleep_until(deadline).await;
++    drop(release);
++    tokio::time::timeout(Duration::from_secs(2), async {
++        while !observed.is_finished() {
++            tokio::task::yield_now().await;
++        }
++    }).await.expect("real worker completion");
++    poll_fn(|cx| {
++        let Poll::Ready(result) = waiting.as_mut().poll(cx) else {
++            panic!("both the worker and original timer are ready");
++        };
++        assert!(matches!(result, Err(AgentdIntelligenceProductError::TimedOut)));
++        Poll::Ready(())
++    }).await;
++}
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product.rs b/codex-rs/hepta-agentd/src/intelligence_product.rs
+index d6dcedb04e1d51f78c2ac0f33c91eaa943d29334..1f11d55ce6d41d1e8cacc28d4fc098e86184d024 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_product.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product.rs
+@@ -39,6 +39,7 @@ use std::error::Error as StdError;
+ use std::fmt;
+ use std::path::PathBuf;
+ use std::str::FromStr;
++#[cfg(test)]
+ use std::time::Duration;
+ use std::time::Instant;
+ use std::time::SystemTime;
+@@ -97,6 +98,7 @@ use ed25519_dalek::Verifier;
+ use ed25519_dalek::VerifyingKey;
+ use serde::Deserialize;
+ use serde::Serialize;
++#[cfg(test)]
+ use tokio::time::timeout;
+ 
+ #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+@@ -566,9 +568,19 @@ pub struct PreparedAgentdIntelligenceRunV1 {
+     candidate_ids: Vec<StableId>,
+     run_snapshot: crate::AgentRunSnapshot,
+     context_attachment: crate::AgentContextAttachment,
++    preparation_deadline: tokio::time::Instant,
+ }
+ 
+ impl PreparedAgentdIntelligenceRunV1 {
++    pub(crate) fn require_live_budget(&self) -> Result<(), AgentdIntelligenceProductError> {
++        if tokio::time::Instant::now() >= self.preparation_deadline
++            || wall_clock_ms()? >= self.run_snapshot.deadline_ms
++        {
++            return Err(AgentdIntelligenceProductError::TimedOut);
++        }
++        Ok(())
++    }
++
+     #[must_use]
+     pub fn run_snapshot(&self) -> crate::AgentRunSnapshot {
+         self.run_snapshot.clone()
+@@ -630,6 +642,10 @@ pub struct AgentdIntelligenceProductRunnerV1 {
+ #[path = "intelligence_product_runner.rs"]
+ mod runner;
+ 
++#[path = "intelligence_invocation_budget.rs"]
++mod invocation_budget;
++pub(crate) use invocation_budget::AgentdInvocationBudgetV1;
++
+ fn authority_signing_payload(
+     file: &IntelligenceAuthorityFileV1,
+ ) -> Result<Vec<u8>, serde_json::Error> {
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product_runner.rs b/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
+index e7a638a099e7aea327f27df85f22489527d31b9d..86fc43b6e99fb66550460a98e9911475f8096603 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
+@@ -2,6 +2,7 @@
+ 
+ use super::*;
+ use crate::objective_deadline::PreparationDeadline;
++#[cfg(test)]
+ use crate::objective_deadline::require_live_objective_deadline;
+ 
+ impl AgentdIntelligenceProductRunnerV1 {
+@@ -43,6 +44,7 @@ impl AgentdIntelligenceProductRunnerV1 {
+     // The permit belongs to the worker, not the request future. Aborting a
+     // running spawn_blocking task cannot stop its computation; releasing its
+     // permit on request timeout would allow unbounded abandoned work.
++    #[cfg(test)]
+     pub(super) fn spawn_owner_work<F, T>(
+         &self,
+         work: F,
+@@ -85,18 +87,24 @@ impl AgentdIntelligenceProductRunnerV1 {
+         fence_bytes.extend_from_slice(&generation.to_be_bytes());
+         fence_bytes.extend_from_slice(&generation.to_be_bytes());
+         let fence = Digest32::of_bytes(&fence_bytes).to_string();
++        let budget = AgentdInvocationBudgetV1::reserve_preparation(
++            self,
++            request.budget.total_micros,
++            PreparationDeadline::BudgetOnly,
++        )?;
+         self.prepare_with_run_fence(
+             request,
+             inputs,
+             generation,
+             fence,
+-            PreparationDeadline::BudgetOnly,
++            budget,
+         )
+         .await
+     }
+ 
+     /// The signed ObjectiveStart path supplies the previously revalidated durable
+     /// RunStart. Its Running epoch may differ from the daemon's process spawn.
++    #[cfg(test)]
+     pub(crate) async fn prepare_for_run_start(
+         &self,
+         record: &codex_hepta_learning_ledger::RunStartRecordV1,
+@@ -105,12 +113,34 @@ impl AgentdIntelligenceProductRunnerV1 {
+     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+         let deadline_ms = require_live_objective_deadline(record, wall_clock_ms()?)
+             .map_err(|_| AgentdIntelligenceProductError::TimedOut)?;
++        let budget = AgentdInvocationBudgetV1::reserve_preparation(
++            self,
++            request.budget.total_micros,
++            PreparationDeadline::DurableObjective { deadline_ms },
++        )?;
+         self.prepare_with_run_fence(
+             request,
+             inputs,
+             record.snapshot.generation,
+             record.snapshot.fence_digest.to_string(),
+-            PreparationDeadline::DurableObjective { deadline_ms },
++            budget,
++        )
++        .await
++    }
++
++    pub(crate) async fn prepare_published_for_run_start(
++        &self,
++        record: &codex_hepta_learning_ledger::RunStartRecordV1,
++        request: CanonicalIntelligenceRunRequestV1,
++        inputs: AgentdIntelligenceOwnerInputsV1,
++        budget: AgentdInvocationBudgetV1,
++    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
++        self.prepare_with_run_fence(
++            request,
++            inputs,
++            record.snapshot.generation,
++            record.snapshot.fence_digest.to_string(),
++            budget,
+         )
+         .await
+     }
+@@ -121,8 +151,9 @@ impl AgentdIntelligenceProductRunnerV1 {
+         mut inputs: AgentdIntelligenceOwnerInputsV1,
+         generation: u64,
+         fence_digest: String,
+-        deadline: PreparationDeadline,
++        mut budget: AgentdInvocationBudgetV1,
+     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
++        budget.cap_total(request.budget.total_micros)?;
+         let candidate_ids = request
+             .legal_candidates
+             .candidates
+@@ -140,67 +171,59 @@ impl AgentdIntelligenceProductRunnerV1 {
+         }
+ 
+         let snapshot = request.snapshot.clone();
+-        let timeout_micros = request.budget.total_micros;
+-        let started_ms = wall_clock_ms()?;
+-        let deadline_ms = deadline.cap(started_ms, timeout_micros)?;
+         let authority_file = self.authority_file.clone();
+         let authority_verifier = self.authority_verifier.clone();
+-        let evaluation_session = match inputs.signed_evaluation.take() {
+-            None => None,
+-            Some(signed) => {
+-                let trust = self
+-                    .evaluation_trust
+-                    .as_ref()
+-                    .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
+-                let mut oracle = FileBackedFreshnessOracleV1::new(
+-                    authority_file.clone(),
+-                    authority_verifier.clone(),
+-                );
+-                let owner_id = StableId::new("learning.eval")
+-                    .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
+-                let current_owner = oracle
+-                    .current(&owner_id)
+-                    .map_err(AgentdIntelligenceProductError::Canonical)?;
+-                Some(AgentdEvaluationSessionV1 {
+-                    run_id: request.run_id.clone(),
+-                    current_owner,
+-                    trust: std::sync::Arc::clone(trust),
+-                    signed,
+-                })
+-            }
+-        };
+-        let remaining_ms = deadline_ms
+-            .checked_sub(wall_clock_ms()?)
+-            .filter(|remaining| *remaining > 0)
+-            .ok_or(AgentdIntelligenceProductError::TimedOut)?;
+-        let owner_timeout =
+-            Duration::from_micros(timeout_micros).min(Duration::from_millis(remaining_ms));
+-        let mut worker = self.spawn_owner_work(move || {
+-            let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
+-            let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
+-            prepare_intelligence_run(request, &mut ports, &mut oracle)
+-        })?;
+-        let outcome = timeout(owner_timeout, &mut worker)
+-            .await
+-            .map_err(|_| {
+-                worker.abort();
+-                AgentdIntelligenceProductError::TimedOut
+-            })?
+-            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?
+-            .map_err(AgentdIntelligenceProductError::Canonical)?;
+-
+-        if wall_clock_ms()? >= deadline_ms {
+-            return Err(AgentdIntelligenceProductError::TimedOut);
+-        }
++        let evaluation_trust = self.evaluation_trust.clone();
++        let (outcome, budget) = budget
++            .run(move || {
++                let evaluation_session = match inputs.signed_evaluation.take() {
++                    None => None,
++                    Some(signed) => {
++                        let trust = evaluation_trust
++                            .as_ref()
++                            .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
++                        let mut oracle = FileBackedFreshnessOracleV1::new(
++                            authority_file.clone(),
++                            authority_verifier.clone(),
++                        );
++                        let owner_id = StableId::new("learning.eval")
++                            .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
++                        let current_owner = oracle
++                            .current(&owner_id)
++                            .map_err(AgentdIntelligenceProductError::Canonical)?;
++                        Some(AgentdEvaluationSessionV1 {
++                            run_id: request.run_id.clone(),
++                            current_owner,
++                            trust: std::sync::Arc::clone(trust),
++                            signed,
++                        })
++                    }
++                };
++                let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
++                let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
++                prepare_intelligence_run(request, &mut ports, &mut oracle)
++                    .map_err(AgentdIntelligenceProductError::Canonical)
++            })
++            .await?;
++        budget.require_live()?;
+ 
+         match outcome {
+             CanonicalRunOutcomeV1::Ready(envelope) => {
+-                let mut oracle = FileBackedFreshnessOracleV1::new(
+-                    self.authority_file.clone(),
+-                    self.authority_verifier.clone(),
+-                );
+-                validate_current_snapshot(&snapshot, &mut oracle)
+-                    .map_err(AgentdIntelligenceProductError::Canonical)?;
++                let authority_file = self.authority_file.clone();
++                let authority_verifier = self.authority_verifier.clone();
++                let freshness_snapshot = snapshot.clone();
++                let ((), budget) = budget
++                    .run(move || {
++                        let mut oracle = FileBackedFreshnessOracleV1::new(
++                            authority_file,
++                            authority_verifier,
++                        );
++                        validate_current_snapshot(&freshness_snapshot, &mut oracle)
++                            .map_err(AgentdIntelligenceProductError::Canonical)
++                    })
++                    .await?;
++                let deadline_ms = budget.runtime_deadline_ms()?;
++                let preparation_deadline = budget.deadline();
+                 let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v1\0".to_vec();
+                 bytes.extend_from_slice(envelope.envelope_digest.as_array());
+                 bytes.extend_from_slice(snapshot.revocation_frontier_digest().as_array());
+@@ -233,9 +256,7 @@ impl AgentdIntelligenceProductRunnerV1 {
+                     context_digest: envelope.context_receipt_digest.to_string(),
+                     compilation_receipt_digest: envelope.envelope_digest.to_string(),
+                 };
+-                if wall_clock_ms()? >= deadline_ms {
+-                    return Err(AgentdIntelligenceProductError::TimedOut);
+-                }
++                budget.require_live()?;
+                 Ok(AgentdIntelligenceProductOutcomeV1::Ready(
+                     PreparedAgentdIntelligenceRunV1 {
+                         envelope,
+@@ -244,6 +265,7 @@ impl AgentdIntelligenceProductRunnerV1 {
+                         candidate_ids,
+                         run_snapshot,
+                         context_attachment,
++                        preparation_deadline,
+                     },
+                 ))
+             }
+@@ -267,6 +289,7 @@ impl AgentdIntelligenceProductRunnerV1 {
+         match self.prepare(coordinator, request, inputs).await? {
+             AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
+                 let snapshot = prepared.run_snapshot();
++                prepared.require_live_budget()?;
+                 let admitted = coordinator
+                     .start_run(
+                         wall_clock_ms()?,
+@@ -284,6 +307,7 @@ impl AgentdIntelligenceProductRunnerV1 {
+                     )
+                     .map_err(AgentdIntelligenceProductError::Run)?;
+                 let attachment = prepared.context_attachment();
++                prepared.require_live_budget()?;
+                 let run_receipt = coordinator
+                     .attach_context(
+                         wall_clock_ms()?,
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+index 5646e4d1bf372ed1f0d5b251246cff52098da83d..ab03132bfda2d3aa43e4435c1aa547b71299c247 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+@@ -1112,10 +1112,17 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
+     );
+     let deadline_ms = wall_clock_ms().expect("clock") + 5_000;
+     record.admission.deadline_unix_micros = deadline_ms * 1_000;
++    record.authentication.expires_at_ms = deadline_ms;
++    let budget = AgentdInvocationBudgetV1::reserve_published(&runner, &record)
++        .expect("original invocation budget");
++    let held = std::sync::Arc::clone(&runner.worker_slots)
++        .try_acquire_many_owned(3)
++        .expect("occupy the other slots through both actual owner phases");
+     let outcome = runner
+-        .prepare_for_run_start(&record, invocation.request, invocation.inputs)
++        .prepare_published_for_run_start(&record, invocation.request, invocation.inputs, budget)
+         .await
+         .expect("owner preparation");
++    drop(held);
+     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
+         panic!("expected ready fixture");
+     };
+@@ -1130,4 +1137,13 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
+         ),
+         (deadline_ms, deadline_ms)
+     );
++    prepared
++        .require_live_budget()
++        .expect("the actual seven-owner result is current");
++    let mut exhausted = prepared;
++    exhausted.preparation_deadline = tokio::time::Instant::now();
++    assert!(matches!(
++        exhausted.require_live_budget(),
++        Err(AgentdIntelligenceProductError::TimedOut)
++    ));
+ }
+diff --git a/codex-rs/hepta-agentd/src/intuition_policy_admission_tests.rs b/codex-rs/hepta-agentd/src/intuition_policy_admission_tests.rs
+index 9700c83b2b45d4d75e0d0c5fd338f2ccd5c72e2c..00029936cf922ec03fb50fbd25d7bd5e86198fbb 100644
+--- a/codex-rs/hepta-agentd/src/intuition_policy_admission_tests.rs
++++ b/codex-rs/hepta-agentd/src/intuition_policy_admission_tests.rs
+@@ -122,6 +122,10 @@ fn intuition_policy_admission_each_downstream_failure_keeps_the_original_receipt
+         AgentdError::GenerationFenced("freshness changed".to_string()),
+         AgentdError::Protocol("run start rejected".to_string()),
+         AgentdError::Io(std::io::Error::other("context attachment unavailable")),
++        AgentdError::Protocol(format!(
++            "canonical intelligence preparation failed: {}",
++            crate::AgentdIntelligenceProductError::TimedOut
++        )),
+     ];
+     for source in failures {
+         let before = source.to_string();
+diff --git a/codex-rs/hepta-agentd/src/objective_canonical_input.rs b/codex-rs/hepta-agentd/src/objective_canonical_input.rs
+index e298a3fbd19fd0995bbb117d1a14f0da3f4f261a..de7ab822ee1ced60a613791a551d365616299b05 100644
+--- a/codex-rs/hepta-agentd/src/objective_canonical_input.rs
++++ b/codex-rs/hepta-agentd/src/objective_canonical_input.rs
+@@ -36,7 +36,45 @@ pub struct AgentdCanonicalObjectiveMaterialV1<'a> {
+     prompt: Arc<AgentdPromptPipelineOwner>,
+ }
+ 
++/// Worker-owned copies of the admitted inputs, with the same live Prompt owner.
++pub(crate) struct AgentdCanonicalObjectiveWorkV1 {
++    envelope: ObjectiveSourceEnvelopeV1,
++    profile: ObjectiveAdmissionProfileV1,
++    context: ObjectiveAdmissionContextV1,
++    published: PublishedObjectiveRunV1,
++    record: RunStartRecordV1,
++    prompt: Arc<AgentdPromptPipelineOwner>,
++}
++
++impl AgentdCanonicalObjectiveWorkV1 {
++    pub(crate) fn record(&self) -> &RunStartRecordV1 {
++        &self.record
++    }
++
++    pub(crate) fn view(&self) -> AgentdCanonicalObjectiveMaterialV1<'_> {
++        AgentdCanonicalObjectiveMaterialV1 {
++            envelope: &self.envelope,
++            profile: &self.profile,
++            context: &self.context,
++            published: &self.published,
++            record: &self.record,
++            prompt: Arc::clone(&self.prompt),
++        }
++    }
++}
++
+ impl<'a> AgentdCanonicalObjectiveMaterialV1<'a> {
++    pub(crate) fn to_owned_work(&self) -> AgentdCanonicalObjectiveWorkV1 {
++        AgentdCanonicalObjectiveWorkV1 {
++            envelope: self.envelope.clone(),
++            profile: self.profile.clone(),
++            context: self.context.clone(),
++            published: self.published.clone(),
++            record: self.record.clone(),
++            prompt: Arc::clone(&self.prompt),
++        }
++    }
++
+     pub(super) fn new(
+         envelope: &'a ObjectiveSourceEnvelopeV1,
+         profile: &'a ObjectiveAdmissionProfileV1,
+diff --git a/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs b/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs
+index bf1d1d9703144900dadb577be71267f11b27dd45..219bbcece3f5053c3faaeef8101cb96553530205 100644
+--- a/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs
++++ b/codex-rs/hepta-agentd/src/objective_canonical_input_tests.rs
+@@ -2,6 +2,9 @@
+ #[path = "objective_prompt_registry_tests.rs"]
+ mod prompt_registry;
+ 
++#[path = "objective_provider_budget_tests.rs"]
++mod provider_budget;
++
+ use super::*;
+ use std::sync::Mutex;
+ 
+diff --git a/codex-rs/hepta-agentd/src/objective_deadline.rs b/codex-rs/hepta-agentd/src/objective_deadline.rs
+index f667cd18ca4eafe9f59da08641d75d6033432169..3f1bc1504342080d2bb296b19a41f89ead4da7c1 100644
+--- a/codex-rs/hepta-agentd/src/objective_deadline.rs
++++ b/codex-rs/hepta-agentd/src/objective_deadline.rs
+@@ -21,6 +21,7 @@ pub(crate) fn require_live_objective_deadline(
+ 
+ pub(crate) enum PreparationDeadline {
+     BudgetOnly,
++    #[cfg(test)]
+     DurableObjective { deadline_ms: u64 },
+ }
+ 
+@@ -35,6 +36,7 @@ impl PreparationDeadline {
+             .ok_or(AgentdIntelligenceProductError::Clock)?;
+         let deadline_ms = match self {
+             Self::BudgetOnly => budget_deadline_ms,
++            #[cfg(test)]
+             Self::DurableObjective { deadline_ms } => deadline_ms.min(budget_deadline_ms),
+         };
+         if deadline_ms <= started_ms {
+diff --git a/codex-rs/hepta-agentd/src/objective_provider_budget_tests.rs b/codex-rs/hepta-agentd/src/objective_provider_budget_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..e378d407ef39cbb7cf2c6f1a052aba933df26563
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_provider_budget_tests.rs
+@@ -0,0 +1,140 @@
++//! Real signed ingress stays responsive while its single provider call blocks.
++
++use super::*;
++use std::sync::atomic::AtomicUsize;
++use std::sync::atomic::Ordering;
++use std::sync::mpsc;
++use std::thread::ThreadId;
++use std::time::Duration;
++
++struct ReleaseOnDrop(Option<mpsc::Sender<()>>);
++impl Drop for ReleaseOnDrop {
++    fn drop(&mut self) {
++        if let Some(release) = self.0.take() {
++            let _ = release.send(());
++        }
++    }
++}
++
++struct BlockedProvider {
++    entered: Mutex<Option<tokio::sync::oneshot::Sender<ThreadId>>>,
++    release: Mutex<mpsc::Receiver<()>>,
++    finished: Mutex<Option<tokio::sync::oneshot::Sender<()>>>,
++    calls: AtomicUsize,
++}
++
++impl AgentdIntelligenceInvocationProviderV1 for BlockedProvider {
++    fn build(
++        &self,
++        _identity: &AgentdIdentity,
++        record: &RunStartRecordV1,
++        objective: &AgentdCanonicalObjectiveMaterialV1<'_>,
++    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
++        objective.require_record(record)?;
++        self.calls.fetch_add(1, Ordering::SeqCst);
++        self.entered
++            .lock()
++            .unwrap()
++            .take()
++            .unwrap()
++            .send(std::thread::current().id())
++            .expect("host observes actual provider entry");
++        let result = self
++            .release
++            .lock()
++            .unwrap()
++            .recv_timeout(Duration::from_secs(6));
++        if let Some(finished) = self.finished.lock().unwrap().take() {
++            let _ = finished.send(());
++        }
++        result.expect("test releases its actual worker even on failure");
++        Err(AgentdError::Protocol(
++            "late provider remains unready".to_string(),
++        ))
++    }
++}
++
++#[tokio::test(flavor = "current_thread")]
++async fn signed_objective_provider_timeout_retains_publication_without_admitting_late_work() {
++    let fixture = Fixture::with_profile(ServingProfile::Development).await;
++    let owner = input_owner(&fixture);
++    attach_runner(&fixture);
++    let (entered_tx, entered_rx) = tokio::sync::oneshot::channel();
++    let (finished_tx, finished_rx) = tokio::sync::oneshot::channel();
++    let (release_tx, release_rx) = mpsc::channel();
++    let release = ReleaseOnDrop(Some(release_tx));
++    let provider = Arc::new(BlockedProvider {
++        entered: Mutex::new(Some(entered_tx)),
++        release: Mutex::new(release_rx),
++        finished: Mutex::new(Some(finished_tx)),
++        calls: AtomicUsize::new(0),
++    });
++    assert!(
++        fixture
++            .state
++            .intelligence_invocation
++            .set(provider.clone())
++            .is_ok()
++    );
++    let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
++    let mut submission = request(&fixture, /*sequence*/ 1, &["read"]);
++    submission.expires_at_ms = now_ms().unwrap() + 2_000;
++    sign_request(&fixture, &mut submission);
++    let host_thread = std::thread::current().id();
++    {
++        let start = client.objective_start(submission.clone());
++        tokio::pin!(start);
++        let provider_thread = tokio::select! {
++            result = &mut start => panic!("provider completed before release: {result:?}"),
++            entered = tokio::time::timeout(Duration::from_secs(3), entered_rx) =>
++                entered.expect("provider enters").expect("actual thread observed"),
++        };
++        assert_ne!(provider_thread, host_thread);
++        let error = tokio::time::timeout(Duration::from_secs(4), &mut start)
++            .await
++            .expect("signed expiry remains effective on a current-thread host")
++            .expect_err("blocked provider cannot admit")
++            .to_string();
++        assert!(error.contains("TimedOut"), "{error}");
++    }
++    assert_eq!(provider.calls.load(Ordering::SeqCst), 1);
++    let observed = owner.get(&id(&submission.body.run_id)).unwrap().unwrap();
++    assert_eq!(
++        observed.record().authentication.expires_at_ms,
++        submission.expires_at_ms
++    );
++    assert!(
++        client
++            .run_status(submission.body.run_id.clone())
++            .await
++            .unwrap()
++            .is_none()
++    );
++    drop(release);
++    tokio::time::timeout(Duration::from_secs(2), finished_rx)
++        .await
++        .unwrap()
++        .unwrap();
++    assert_eq!(provider.calls.load(Ordering::SeqCst), 1);
++    assert!(
++        client
++            .run_status(submission.body.run_id.clone())
++            .await
++            .unwrap()
++            .is_none()
++    );
++    assert_eq!(
++        owner.get(&id(&submission.body.run_id)).unwrap(),
++        Some(observed)
++    );
++    assert!(
++        !fixture
++            .state
++            .identity()
++            .home_root
++            .join("unprovisioned-canonical-authority.json")
++            .exists()
++    );
++    cancellation.cancel();
++    task.await.unwrap().unwrap();
++}
+diff --git a/codex-rs/hepta-agentd/src/state.rs b/codex-rs/hepta-agentd/src/state.rs
+index 712075f4ca73ca674904388245fe8018164dd611..6abafea7cd01659f835daad72239d38ea903aa06 100644
+--- a/codex-rs/hepta-agentd/src/state.rs
++++ b/codex-rs/hepta-agentd/src/state.rs
+@@ -679,7 +679,14 @@ impl AgentdState {
+         // checks at the host-owned provider boundary before any owner work.
+         self.require_current_run_start(record)?;
+         objective.require_record(record)?;
+-        let invocation = provider.build(&self.identity, record, objective)?;
++        let (invocation, budget) = runner
++            .build_invocation_from_published(
++                &self.identity,
++                record,
++                objective,
++                Arc::clone(provider),
++            )
++            .await?;
+         objective.require_inputs(
+             &invocation.inputs.objective_envelope,
+             &invocation.inputs.objective_profile,
+@@ -698,7 +705,7 @@ impl AgentdState {
+         // Carry the current, authenticated durable generation and fence into both
+         // the prepared run snapshot and its context attachment.
+         let outcome = runner
+-            .prepare_for_run_start(record, request, inputs)
++            .prepare_published_for_run_start(record, request, inputs, budget)
+             .await
+             .map_err(|error| {
+                 AgentdError::Protocol(format!(
+@@ -729,6 +736,11 @@ impl AgentdState {
+                 let snapshot = prepared.run_snapshot();
+                 let attachment = prepared.context_attachment();
+                 let mut runs = self.runs.lock().map_err(poisoned_state)?;
++                prepared.require_live_budget().map_err(|error| {
++                    AgentdError::Protocol(format!(
++                        "canonical intelligence preparation failed: {error}"
++                    ))
++                })?;
+                 // Lock acquisition may outlive either earlier freshness check.
+                 // Read only the clock under this lock, avoiding lock inversion.
+                 let now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);
+@@ -764,6 +776,11 @@ impl AgentdState {
+                     )
+                     .map_err(run_error)?;
+                 let context_now_ms = now_ms.max(crate::authbus_ingress::now_ms()?);
++                prepared.require_live_budget().map_err(|error| {
++                    AgentdError::Protocol(format!(
++                        "canonical intelligence preparation failed: {error}"
++                    ))
++                })?;
+                 if attachment.deadline_ms <= context_now_ms {
+                     return Err(AgentdError::Invalid(
+                         "canonical preparation deadline has expired".to_string(),

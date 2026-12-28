@@ -84,6 +84,20 @@ contexts; it stays in the task-private x230 capture, while
 receipts/COST_LEDGER_TASK.json retains this context's exact entries, complete
 scope limitations and source-artifact identity. Unknown costs are not zero.
 
+## Public receipt projections (2026-12-27)
+
+Five published path-redacted receipts differ from their original manifest hashes.
+The [byte review](../../../research/hcsn_audit_20261227/runtime/Q30_RETAINED_BYTE_REVIEW.json)
+records all 41 files. The [build projection](../../../research/hcsn_audit_20261227/runtime/Q30_BUILD_PUBLIC_PROJECTION.json)
+verifies that exactly six path strings changed and every other field is identical.
+The [capture and cost projections](../../../research/hcsn_audit_20261227/runtime/q30_remaining/README.zh.md)
+also match complete original byte identities and prove one observed path-token
+replacement each. Format and supplemental wrapper originals remain unavailable;
+their whole-object projections are not established by retained success logs.
+Original MANIFEST and NATIVE_BINDING identities remain unchanged. The public-only
+package therefore does not satisfy the original build-receipt byte check; use
+the retained original receipt or establish a new independently bound qualification.
+
 ## Reproduce within the stated boundary
 
 The portable integer oracle and coefficient/workload preparation are in

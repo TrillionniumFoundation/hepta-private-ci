@@ -1,0 +1,27 @@
+{
+  "Rust_executions": 0,
+  "author_candidate_modified": false,
+  "author_identity": {
+    "bytes": 4257,
+    "git_blob_sha": "779ce6f0f0875b028a0758f37d4ce9c364e1dcd3",
+    "sha256": "2564976ed4de0007f33e154f055cbecbef6c2dab70f490f91a59e13d99800ec1"
+  },
+  "network_calls": 0,
+  "patch": {
+    "bytes": 26856,
+    "git_blob_sha": "c2d251299c2eb7c89132f640fff5c6a9e833295c",
+    "sha256": "f2361dc43d55860468092afbfe2bd09052292850a72630fb8832382182c17681"
+  },
+  "report": {
+    "bytes": 5624,
+    "git_blob_sha": "2d0a90702dacd40d407c9d175c6bf6dbbece2471",
+    "sha256": "382bc582bb3a65b61a7a12c2a531f928ca8319aa70271e239ae7029e5807e8b0"
+  },
+  "result": "no blocking source finding in context-admission cleanup scope; native validation pending",
+  "schema": "hepta.final-admission.v5-independent-source-review.v1",
+  "scope_limits": [
+    "AgentdState cleanup-error branch retains original diagnostic text, not original typed AgentdError variant.",
+    "Actual coordinator and budget regressions are not full production-caller failure executions.",
+    "No rollback after successfully attached context or forced termination of blocking owners is claimed."
+  ]
+}

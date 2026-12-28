@@ -1,0 +1,104 @@
+{
+  "canonical_core": {
+    "bytes": 8659,
+    "matches_saved_machine_validation_subject": true,
+    "sha256": "9eb4268c9bf8192ae92f437b714a1ac7e33abb994787b527c434a8ebcee5618a"
+  },
+  "checks": [
+    "The loader hashes actual ELF bytes, copies those bytes into a sealed memfd and binds a six-c_uint64 to c_uint64 symbol. Exact Python integers in the full unsigned 64-bit range are required.",
+    "Invalid phase, parent and root precedence matches the Core control flow; inactive states return the parent before interpreting price or scores.",
+    "Finite price scope, phase0 request code, phase1 finite scores and parent-preserving signed-zero ties match the float reference.",
+    "All 1194 stored boundary cases are six exact u64 words.",
+    "Saved parent actions are independently reconstructed by the original legal-action tie ordering from little-endian six-F64 q bytes. Candidate terminal words and saved side labels are compared on each selected call.",
+    "The saved-root state, public price support, arm menu, sequential indices and 128 chunks of 256 rows are explicitly bound.",
+    "The runner gates five machine obligations, 20 saved IEEE checks, the native image digest, raw Core digest, source paths, saved file identities and fixed final counts.",
+    "The raw Core canonical serialization digest independently matches the saved machine-validation subject.",
+    "All expected successful calls are recorded as six inputs plus expected and actual outputs in a 64-byte little-endian record."
+  ],
+  "direct_inputs_count": 11,
+  "expected_workload": {
+    "binary_record_bytes": 64,
+    "boundary_native_calls": 1194,
+    "expected_binary_payload_bytes": 8157312,
+    "parent_non_submit_worlds": 9394,
+    "parent_submit_worlds": 23374,
+    "saved_phase0_native_calls": 32768,
+    "saved_phase1_native_calls": 93496,
+    "saved_worlds_read": 32768,
+    "total_native_calls": 127458
+  },
+  "inputs_read_and_hashed": {
+    "build_receipt": {
+      "bytes": 27843,
+      "sha256": "bad1620ab0ea64ff74958467db4803a4bb7c924e144a1340da9985f4b1087fa7"
+    },
+    "build_source_freeze": {
+      "bytes": 49218,
+      "sha256": "886d36505379d9955ef20539c0d0751c3580994f21b0e0ec10b294a9ea8e9b5b"
+    },
+    "core": {
+      "bytes": 8660,
+      "sha256": "2dcf15a9b4266bfac47bc577a0b3c7b45a883526210cc7175b07634401ec33a8"
+    },
+    "driver": {
+      "bytes": 2827,
+      "sha256": "d2a1c36c6560ece0c7b9bf0eaa32dc1a18e9435ee76116031f56f9a53fe5c40c"
+    },
+    "edges": {
+      "bytes": 83036,
+      "sha256": "00175ce3d6149ac46b6cc4258d1c3c82afc7fc705d326b2cc4d6a29589ebb323"
+    },
+    "ieee_result": {
+      "bytes": 9745,
+      "sha256": "9738e69364e72bbb298e1e2c00f42cd0a8110c7940f4609134e8348d66677fc4"
+    },
+    "loader": {
+      "bytes": 2447,
+      "sha256": "d293a8802c4083eb23eb46ed8d26e965fba97c7af896a99481654f3cbfe2f367"
+    },
+    "native_image": {
+      "bytes": 13736,
+      "sha256": "b37c9d69ee5f46d0a844ff87b855f3561b68c81518c1f7b943a3e158c572068c"
+    },
+    "protocol": {
+      "bytes": 2243,
+      "sha256": "9beca6f4bf0e6f4306a5a0a35d10caf9c9a786be2a97c140f8708a771a9ccb86"
+    },
+    "runner": {
+      "bytes": 12454,
+      "sha256": "3ecaae6e6fb68052645605702fa8b1af9a1d7dbc3b393d9c0ff3b2d103a84b9d"
+    },
+    "saved_manifest": {
+      "bytes": 33385,
+      "sha256": "421c9d2794f8766c8e4def80dc9f80cdb84ae84fb41d5d2302f93c2f95918227"
+    }
+  },
+  "new_endpoint_calls": 0,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_random_draws": 0,
+  "new_solver_queries": 0,
+  "new_worlds": 0,
+  "quality_alpha": 0,
+  "request": {
+    "bytes": 2842,
+    "sha256": "6dc83e361cde79f4dfa73b840be5b7a69fcd8961936f3905d0dd558a06317760"
+  },
+  "required_outer_completion_gate": {
+    "disposition": "Keep the frozen source and raw result. Require exit_code=0, no forced kill, complete worker result, CPU_total_seconds<=120 and wall_seconds<=300 before claiming full bounded qualification success.",
+    "issue": "The frozen run_bounded.py returns success on child exit zero and no timeout kill. It does not itself reject measured CPU or wall time beyond the declared numeric budget. RLIMIT_CPU and wait(timeout) are not a substitute for that final numeric gate.",
+    "root_notified": true
+  },
+  "review_type": "Independent static source and saved receipt review; no execution of the qualifier",
+  "schema": "hepta.wsp.root-terminal-native-qualification-static-review.v1",
+  "scope": [
+    "A static review is not the actual 127458-call result.",
+    "The sealed memfd binds the image bytes, not the full hardware ISA or hostile dynamic-loader environment.",
+    "The independent Python/Core/x86 models, Z3 and loader assumptions remain as declared by the original proof. No solver was rerun by this review.",
+    "The root flag, state provenance, model generation and candidate dependencies remain host obligations.",
+    "Saved observations are already observed data. No new model quality, sample, population or deployment claim follows.",
+    "Successful file writes and fsync are needed for retained failure diagnostics; fatal termination or storage failure cannot guarantee a complete result file.",
+    "The native call counter is incremented immediately before invocation; on abnormal native termination only completed recorded calls support a completed-call claim."
+  ],
+  "status": "No blocking functional or ABI issue identified in the frozen sources; measured outer budget gate required"
+}
