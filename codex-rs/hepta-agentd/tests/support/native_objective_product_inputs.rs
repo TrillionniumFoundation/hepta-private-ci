@@ -54,16 +54,16 @@ use super::objective_source::ObjectiveSource;
 const Q24: i64 = 1 << 24;
 
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("fixture id")
+    StableId::new(value).unwrap_or_else(|error| panic!("fixture id: {error:?}"))
 }
 fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 fn generation(value: u64) -> Generation {
-    Generation::new(value).expect("actual generation")
+    Generation::new(value).unwrap_or_else(|error| panic!("actual generation: {error:?}"))
 }
 fn probability(value: u64) -> ProbabilityQ32 {
-    ProbabilityQ32::from_raw(value).expect("fixture probability")
+    ProbabilityQ32::from_raw(value).unwrap_or_else(|error| panic!("fixture probability: {error:?}"))
 }
 
 #[derive(Clone)]
@@ -183,7 +183,7 @@ pub(super) fn build(
         utility_scalarization.clone(),
         utility_policy.clone(),
     )
-    .expect("NDU");
+    .unwrap_or_else(|error| panic!("NDU: {error:?}"));
 
     let model_digest = record.snapshot.model_tuple_digest;
     let neural_config = SparseConfig {
@@ -213,7 +213,8 @@ pub(super) fn build(
         drive_q24: vec![Q24, Q24 / 2, 0, 0, 0],
         prediction_q24: vec![0; 5],
     };
-    let (_, neural_receipt) = sparse_tick(&neural_config, &neural_tick, None).expect("neural tick");
+    let (_, neural_receipt) = sparse_tick(&neural_config, &neural_tick, None)
+        .unwrap_or_else(|error| panic!("neural tick: {error:?}"));
 
     let prompt_registry = record.snapshot.prompt_registry_digest;
     let prompt_request = OptimizationRequest {
@@ -245,10 +246,10 @@ pub(super) fn build(
         assignment_probability: ProbabilityQ32::ZERO,
         support_digest: memory.support_digest,
     }];
-    let intuition_candidate_digest =
-        canonical_candidate_set_digest_v1(&intuition_candidates).expect("candidate digest");
-    let intuition_order_digest =
-        canonical_candidate_order_digest_v1(&intuition_candidates).expect("order digest");
+    let intuition_candidate_digest = canonical_candidate_set_digest_v1(&intuition_candidates)
+        .unwrap_or_else(|error| panic!("candidate digest: {error:?}"));
+    let intuition_order_digest = canonical_candidate_order_digest_v1(&intuition_candidates)
+        .unwrap_or_else(|error| panic!("order digest: {error:?}"));
     let policy_digest = digest("intuition-policy");
     let objective_class_digest = digest("objective-class");
     let intuition_request = CalibratedDecisionRequestV1 {
@@ -307,7 +308,7 @@ pub(super) fn build(
         revocation_frontier_digest: digest("revocation-frontier"),
         owner_bindings: owners.to_vec(),
     })
-    .expect("canonical snapshot");
+    .unwrap_or_else(|error| panic!("canonical snapshot: {error:?}"));
 
     let context_request = CompilationRequest {
         compilation_id: id("context.agentd"),

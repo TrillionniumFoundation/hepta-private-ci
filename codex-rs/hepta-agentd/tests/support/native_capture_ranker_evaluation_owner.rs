@@ -12,7 +12,7 @@ use std::path::Path;
 use std::sync::Arc;
 
 pub(super) fn id(value: &str) -> StableId {
-    StableId::new(value).expect("qualification ID")
+    StableId::new(value).unwrap_or_else(|error| panic!("qualification ID: {error:?}"))
 }
 pub(super) fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
@@ -78,7 +78,7 @@ pub(super) fn open_directory(path: &Path) -> File {
     }
     #[cfg(not(windows))]
     {
-        File::open(path).expect("directory")
+        File::open(path).unwrap_or_else(|error| panic!("directory: {error:?}"))
     }
 }
 
@@ -149,10 +149,14 @@ pub(super) fn signing(now: u64, unit: u64) -> (ActivatedLearningTrustV1, Signing
         signature: [0; 64],
     };
     distribution.signature = root_key
-        .sign(&distribution.signing_bytes().expect("distribution"))
+        .sign(
+            &distribution
+                .signing_bytes()
+                .unwrap_or_else(|error| panic!("distribution: {error:?}")),
+        )
         .to_bytes();
-    let activated =
-        activate_learning_trust(&root, distribution.clone(), None, now).expect("activated trust");
+    let activated = activate_learning_trust(&root, distribution.clone(), None, now)
+        .unwrap_or_else(|error| panic!("activated trust: {error:?}"));
     let verifier = Arc::new(activated.verifier().clone());
     (
         activated,
@@ -169,7 +173,7 @@ pub(super) fn signing(now: u64, unit: u64) -> (ActivatedLearningTrustV1, Signing
 }
 
 pub(super) fn learning(path: &Path, now: u64, unit: u64) -> (LedgerWriter, Signing) {
-    std::fs::create_dir(path).expect("ledger directory");
+    std::fs::create_dir(path).unwrap_or_else(|error| panic!("ledger directory: {error:?}"));
     let (activated, signing) = signing(now, unit);
     let create = |name: &str| {
         OpenOptions::new()
@@ -177,15 +181,17 @@ pub(super) fn learning(path: &Path, now: u64, unit: u64) -> (LedgerWriter, Signi
             .read(true)
             .write(true)
             .open(path.join(name))
-            .expect("owned file")
+            .unwrap_or_else(|error| panic!("owned file: {error:?}"))
     };
     let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger"), binding, 64).expect("ledger");
-    let writable = LedgerWitnessStore::create(create("witness"), binding).expect("witness");
+    let ledger = DurableLedger::create(create("ledger"), binding, 64)
+        .unwrap_or_else(|error| panic!("ledger: {error:?}"));
+    let writable = LedgerWitnessStore::create(create("witness"), binding)
+        .unwrap_or_else(|error| panic!("witness: {error:?}"));
     let witness = writable;
     let parent = open_directory(path);
     let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)
-        .expect("sole writer");
+        .unwrap_or_else(|error| panic!("sole writer: {error:?}"));
     (writer, signing)
 }
 

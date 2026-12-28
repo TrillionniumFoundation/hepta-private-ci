@@ -174,7 +174,7 @@ pub(crate) fn learning_with_objective(
         }
     };
     let parent = open_directory(path)?;
-    let writer = LedgerWriter::from_durable(ledger, witness, activated.clone(), &parent, &parent)?;
+    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
     Ok((writer, signing))
 }
 

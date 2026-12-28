@@ -45,16 +45,19 @@ fn row(v: &[f64]) -> FrozenFlowRow {
 }
 
 fn with_head(bias: f64, weights: [f64; 7]) -> (HcsnShadowReadoutV1, FeatureOrigin) {
-    let mut artifact: Value = serde_json::from_slice(ARTIFACT).unwrap();
+    let mut artifact: Value = serde_json::from_slice(ARTIFACT)
+        .unwrap_or_else(|error| panic!("invalid frozen readout artifact: {error:?}"));
     artifact["readout"]["bias"]["bits"] = serde_json::json!([bias.to_bits()]);
     artifact["readout"]["weight"]["bits"] = serde_json::json!(weights.map(f64::to_bits));
-    let bytes = serde_json::to_vec(&artifact).unwrap();
+    let bytes = serde_json::to_vec(&artifact)
+        .unwrap_or_else(|error| panic!("could not encode readout fixture: {error:?}"));
     let s = ReadoutScope {
         artifact: Digest32::of_bytes(&bytes),
         ..scope()
     };
     (
-        HcsnShadowReadoutV1::load(&bytes, CONTRACT, s).unwrap(),
+        HcsnShadowReadoutV1::load(&bytes, CONTRACT, s)
+            .unwrap_or_else(|error| panic!("could not load modified readout fixture: {error:?}")),
         s.origin,
     )
 }
@@ -70,7 +73,14 @@ fn original_fold(bias: f64, weights: [f64; 7], values: [f64; 7]) -> f64 {
 fn compare(head: &HcsnShadowReadoutV1, origin: FeatureOrigin, values: [f64; 7], expected: f64) {
     let actual = head.predict(origin, row(&values));
     if expected.is_finite() {
-        assert_eq!(actual.unwrap().to_bits(), expected.to_bits());
+        assert_eq!(
+            actual
+                .unwrap_or_else(|error| panic!(
+                    "finite reference prediction was rejected: {error:?}"
+                ))
+                .to_bits(),
+            expected.to_bits(),
+        );
     } else {
         assert_eq!(actual, Err(ReadoutError::NonFinite));
     }
