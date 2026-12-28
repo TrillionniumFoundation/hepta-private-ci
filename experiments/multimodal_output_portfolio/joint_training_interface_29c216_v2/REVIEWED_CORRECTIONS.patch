@@ -1,0 +1,75 @@
+--- v1/JOINT_TRAINING_INTERFACE_ZH.md
++++ v2/JOINT_TRAINING_INTERFACE_ZH.md
+@@ -302,11 +302,12 @@
+  \bar c\!+\!=-\lambda,\quad
+  \bar s\!+\!=-(\lambda/F_y)F_s,\quad
+  \bar u\!+\!=-(\lambda/F_y)F_u,\quad
+- \bar\nu\!+\!=-(\lambda/F_y)D_\nu F .
++ \bar\nu\!+\!=-(\lambda/F_y)D_\nu F,\quad
++ \bar h\!+\!=\lambda(r-F_h)/F_y .
+  \tag{17}
+ \]
+ 
+-其余输入通过 dC、dr、dc 的真实计算图继续反传。后置费的**直接系数是 −1**，不是 −1/F_y。若 c 同时影响状态/可行集/其他输入，则总导数还含那些独立路径；“直接系数 1”不是忽略其他成本作用。
++这里 h 的直接 bar 固定其余显式输入；C、r、c、s、u、偏好若也依赖 h，再沿各自实际图累加，不在 F_h 中重复计账。其余输入通过 dC、dr、dc 的真实计算图继续反传。后置费的**直接系数是 −1**，不是 −1/F_y。若 c 同时影响状态/可行集/其他输入，则总导数还含那些独立路径；“直接系数 1”不是忽略其他成本作用。
+ 
+ 已付 prefix cash 应留在其发生位置；不能穿过后续 cubic inverse 或逐层重复扣。根外 preparation、child-side price、event/reset cash、critic/actor fee、终端 emit 各自需要唯一账目和父子引用。H2 当前明确的 placement 是 child_W−P、C0−refine−entry0、CE−critic、root−preparation，它是一个特定 profile，并非所有连续模型的自动离散化。[E4]
+ 
+@@ -338,11 +339,13 @@
+ 
+ \[
+  dQ_{na}=Q_Y\,dY_{na}+Q_s\,ds_n+Q_{s'}\,ds_{na}
+-          +Q_\theta\,d\theta+Q_\nu\,d\nu+Q_k\,dk_{na},
++          +Q_a\,da+Q_\theta\,d\theta+Q_\nu\,d\nu+Q_k\,dk_{na},
+  \quad
+  ds_{na}=T_s\,ds_n+T_\theta\,d\theta+T_a\,da+T_\xi\,d\xi .
+  \tag{20}
+ \]
++
++式(20)的 Q_a 固定其余显式输入；固定枚举动作可令 da=0。若聚合器另显含 t 或 h，分别补 Q_t dt、Q_h dh；后继、费用及偏好路径不可重复计入 Q_a。
+ 
+ 完整 generator 梯度既有“当前输出直接影响 terminal”的路径，也有“当前状态改变下一层 feature、law、actor、偏好、后续输出和费用”的路径。把 child Q 当成常数，只得到局部 policy-only 梯度，不是联合梯度。将未消费的 owner block 枚举出来并给零数组，也不证明整图 VJP 已发生；必须记录实际参数使用集合。
+ 
+--- v1/DERIVATIONS_ZH.md
++++ v2/DERIVATIONS_ZH.md
+@@ -66,10 +66,37 @@
+ 对一维近似误差 e_n(x)=sin(nx)/n，有 sup|e_n|≤1/n→0，但 e_n'(0)=1；若取sin(n²x)/n，导数甚至为n。
+ 这说明 value residual/均方误差小本身不控制所需 derivative。例子是纯解析构造，未执行任何函数。Critic 可以帮助proposal，实际接受需真实同目标返回或相应认证界。
+ 
+-## D10. 状态充分性的最小反向见证
++## D10. 状态别名的最优性冲突：不相交的最优动作集合
+ 
+-若两个可达历史映射到相同编码，但一个行动a在历史1收益优于b，历史2则b优于a，且二者可行、费用相同，则仅依编码的确定策略不能同时选对。随机化也只能给共同同一分布，除退化平局外不能同时达到两个逐历史最优。
+-该逻辑只在这样的“可达且同观测”对真实存在时适用，不能任意制造不可达raw来宣布现有encoder不足。现有Portable的alias是特定自有输入/前缀证据，不能替代自然数据的任务充分性证明。
++原 D10 仅由两个动作 a、b 在两历史上的严格排序翻转，就推出同观测策略不能同时逐历史最优。这在还有其他可行动作时不充分。
++
++同费用、两历史的纯手算反例为
++
++\[
++ q_1(a,b,c)=(3/4,1/4,1),\qquad
++ q_2(a,b,c)=(1/4,3/4,1).
++\]
++
++a/b 的严格顺序翻转，但固定选择 c 在两历史都最优。本例仅是有理常量的逻辑反例，没有调用求解器。
++
++可采用的最小正确条件为下列任一项：
++
++1. 两历史的共同可行动作集合恰为 {a,b}，并且 q_1(a)>q_1(b)、q_2(b)>q_2(a)；
++2. 更一般地，两历史的最优动作集合 A_1^*=argmax q_1 和 A_2^*=argmax q_2 不相交。各自唯一最优分别为 a、b 是其充分特例。
++
++仅按相同观测行动的确定性策略必须在两历史选择相同动作；当 A_1^* 与 A_2^* 不相交时，它无法在两处同时最优。
++
++有限 eta>0 的归一化 CE 也有相同结论。令 M=max_a q(a)，
++
++\[
++ C_\pi(q)
++ =M-\frac1\eta\log\sum_a\pi_a\exp[\eta(M-q(a))]\le M .
++\]
++
++每项指数至少为 1，故等号成立当且仅当 pi 的支持包含于 argmax q。共同随机策略在两历史同时等于逐历史最大值，要求其非空支持包含于 A_1^* 与 A_2^* 的交集；交集为空时不可能。此处比较的是同一共同可行集、同费用及相同 eta 下的无其他随机化约束参照；受限 full-support 网络需另行定义可实现的参照类。
++
++可达且同观测的两历史必须真实存在。原 portable 的已保存 alias 见证有独立输入、可达前缀和最优性原件，本更正既不重算该证据，也不以这段一般论证替代其验收。自然任务的 encoder 充分性仍未由 synthetic alias 推出。
++
+ 
+ ## 交叉核对范围
+ 
