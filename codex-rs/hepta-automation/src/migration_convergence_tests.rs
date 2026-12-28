@@ -333,6 +333,74 @@ async fn circuit_v20_owner_reopens_without_rewriting_either_checksum() {
         .await
         .expect("canonical provider identity column");
         assert_eq!(provider_columns, 1);
+        let recovery_columns: i64 = sqlx::query_scalar(
+            "SELECT count(*) FROM pragma_table_info('taskflow_effect_dispatch_attempts') WHERE name = 'pon_packet_recovery_v1' AND type = 'BLOB'",
+        ).fetch_one(&store.pool).await.expect("versioned recovery column");
+        assert_eq!(recovery_columns, 1);
+        let schema: i64 = sqlx::query_scalar("SELECT schema_version FROM automation_meta")
+            .fetch_one(&store.pool)
+            .await
+            .expect("current schema");
+        assert_eq!(schema, i64::from(AUTOMATION_SCHEMA_VERSION));
         store.close().await;
     }
+}
+
+async fn reopen_canonical_recovery_cut(version: i64) {
+    let root = tempfile::tempdir().expect("isolated historical root");
+    let path = root.path().canonicalize().expect("canonical root");
+    let sqlite_home = AbsolutePathBuf::try_from(path.clone()).expect("absolute root");
+    let pool = SqliteConfig::new_for_testing(sqlite_home)
+        .open_durable_evidence_pool(&path.join(AUTOMATION_DB_FILENAME))
+        .await
+        .expect("historical SQLx pool");
+    MIGRATOR
+        .run_to(version, &pool)
+        .await
+        .expect("exact historical migration cut");
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("owner");
+    sqlx::query("INSERT INTO automation_meta VALUES (1, ?, ?)")
+        .bind(version)
+        .bind(owner.as_str())
+        .execute(&pool)
+        .await
+        .expect("historical metadata");
+    let before: Vec<(i64, Vec<u8>)> =
+        sqlx::query_as("SELECT version, checksum FROM _sqlx_migrations ORDER BY version")
+            .fetch_all(&pool)
+            .await
+            .expect("original migration checksums");
+    pool.close().await;
+    for _ in 0..2 {
+        let store = AutomationStore::open_root(path.clone(), owner.clone())
+            .await
+            .expect("public reopen");
+        let after: Vec<(i64, Vec<u8>)> =
+            sqlx::query_as("SELECT version, checksum FROM _sqlx_migrations ORDER BY version")
+                .fetch_all(&store.pool)
+                .await
+                .expect("current migration checksums");
+        assert!(before.iter().all(|entry| after.contains(entry)));
+        assert_eq!(after.len(), MIGRATOR.iter().count());
+        let schema: i64 = sqlx::query_scalar("SELECT schema_version FROM automation_meta")
+            .fetch_one(&store.pool)
+            .await
+            .expect("reopened schema");
+        assert_eq!(schema, i64::from(AUTOMATION_SCHEMA_VERSION));
+        let recovery_columns: i64 = sqlx::query_scalar(
+            "SELECT count(*) FROM pragma_table_info('taskflow_effect_dispatch_attempts') WHERE name = 'pon_packet_recovery_v1' AND type = 'BLOB'",
+        ).fetch_one(&store.pool).await.expect("recovery schema");
+        assert_eq!(recovery_columns, 1);
+        store.close().await;
+    }
+}
+
+#[tokio::test]
+async fn canonical_provider_v20_reopens_with_bounded_recovery_schema() {
+    reopen_canonical_recovery_cut(/*version*/ 20).await;
+}
+
+#[tokio::test]
+async fn current_v22_reopens_with_bounded_recovery_schema() {
+    reopen_canonical_recovery_cut(/*version*/ 22).await;
 }

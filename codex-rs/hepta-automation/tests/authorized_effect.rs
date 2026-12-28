@@ -1477,3 +1477,6 @@ async fn indeterminate_absence_reconciliation_allows_only_new_fence_after_cold_o
     assert_eq!(driver.calls, 1);
     cold.close().await;
 }
+
+#[path = "authorized_effect/pon_recovery_tests.rs"]
+mod pon_recovery_tests;
