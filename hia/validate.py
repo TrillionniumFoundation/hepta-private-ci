@@ -238,6 +238,30 @@ def git_oracles(repo):
             rows.append({"revision": revision, "tree": tree, "path": authority["original_path"],
                          "sha256": authority["sha256"], "bytes": authority["bytes"],
                          "git_blob": authority["git_blob"], "ancestor": True})
+    federation = repo / "hia/tests/fixtures/federation_terminal_plan/manifest.json"
+    if federation.is_file():
+        manifest = json.loads(federation.read_text())
+        require(manifest.get("schema") == "codex.hia.federation-terminal-plan-original.v1",
+                "original federation source manifest schema differs")
+        revision, tree = manifest["revision"], manifest["tree"]
+        require(re.fullmatch(r"[0-9a-f]{40}", revision)
+                and re.fullmatch(r"[0-9a-f]{40}", tree),
+                "original federation requires exact commit and tree identities")
+        require(manifest["source_path"] == "codex-rs/hepta-memory-federation/src/v2.rs"
+                and manifest["original_tests"]["path"] == "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+                "original federation requires both complete source and tests")
+        for path, authority in (
+                (manifest["source_path"], manifest["source"]),
+                (manifest["original_tests"]["path"], manifest["original_tests"])):
+            require(path in ("codex-rs/hepta-memory-federation/src/v2.rs",
+                             "codex-rs/hepta-memory-federation/src/v2_tests.rs")
+                    and type(authority["bytes"]) is int and authority["bytes"] > 0
+                    and re.fullmatch(r"[0-9a-f]{64}", authority["sha256"])
+                    and re.fullmatch(r"[0-9a-f]{40}", authority["git_blob"]),
+                    "original federation requires exact source and test identities")
+            rows.append({"revision": revision, "tree": tree, "path": path,
+                         "sha256": authority["sha256"], "bytes": authority["bytes"],
+                         "git_blob": authority["git_blob"], "ancestor": True})
     return rows
 
 
@@ -1165,6 +1189,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_inference_journal_budget_abi.py",
                           "test_compact_capacity_abi.py",
                           "test_compact_retention_abi.py",
+                          "test_federation_terminal_plan_abi.py",
                           "test_memory_engram_expansion_abi.py",
                           "test_memory_engram_sparse_select_abi.py",
                           "test_memory_engram_confidence_abi.py",
