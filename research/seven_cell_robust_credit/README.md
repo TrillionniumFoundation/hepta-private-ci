@@ -4,6 +4,16 @@
 
 **建议保留 V8 的宿主和权责边界，把细胞内部的计算、状态与改变自己的方式拆开。** 一个有状态、可追溯后果、可拒绝更新的 DecisionCell 可以作为共同基本单位。先保留七种功能职责，允许同一职责产生多种时间尺度和专业化实例。本次在一个 Rust 候选树中接通了类型化时间状态、持久记忆信用、分裂与学习阶段恢复，在研究程序中跑通了七个 HIA 数值职责。现有证据不支持一般性递归自我改进或全面胜过已有 Agent。
 
+## 12 月 28 日 00:43 UTC
+
+[七类职责与重构决定](CELL_STATUS.md) · [全分支核验](DEC27_AUDIT.md) · [HIA V9 两种构建](JOINT_MATH.md) · [原 Rust 接口重放](JOINT_RUST.md)
+
+[训练覆盖判据](SUPPORT_RUN.md) · [选中动作的预测](FORECAST_RUN.md) · [比较](FORECAST_TRIAL_RUN.md) · [使用与恢复](FORECAST_USE_RUN.md) · [外部结果入口](FORECAST_SAMPLE_RUN.md)
+
+[日历锁定](SAMPLE_DESIGN.md) · [分机交接](SAMPLE_RELAY.md) · [HIA 损失限制](SAMPLE_GUARD.md) · [缺站界](SAMPLE_MISSING.md) · [真实首轮结果与失败原因](SAMPLE_RESULTS.md) · [下一轮更新器互换](LINEAGE_DESIGN.md)
+
+[四站迁移](SPRING_RESULTS.md) · [前缀差与成本](SPRING_PREFIX.md) · [HCSN 数值检查](RENEWAL_RUN.md) · [递推界](RENEWAL_BOUND.md)
+
 ## 12 月 27 日 22:18 UTC
 
 [七类 Cell 的进度与取舍](CELL_STATUS.md) · [同一份签名输入](SIGNED_RUN.md) · [签名终态与训练阻塞](TERMINAL_RUN.md) · [原标准门失败](STANDARD_GATE.md)
