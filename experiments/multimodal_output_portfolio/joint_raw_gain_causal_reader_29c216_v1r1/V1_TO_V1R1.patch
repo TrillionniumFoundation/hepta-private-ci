@@ -1,0 +1,180 @@
+--- causal-v1/source/verify_saved.py
++++ causal-v1r1/source/verify_saved.py
+@@ -6,10 +6,11 @@
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ import gain_io as io
+ import gain_contract as C
++import gain_dense as dense
+ from gain_admission import configure
+ 
+-SCHEMA='ndu.joint-raw-gain.saved-readback-causal.v1'
+-PRODUCER_SOURCE='9159d14f07ed49e988f6ae9b8c3a684fe4da53c3e07be16b95aae18858f6d5ff'
++SCHEMA='ndu.joint-raw-gain.saved-readback-causal.v1r1'
++PRODUCER_SOURCE='a293a7dc5233ed8d21eb196d7de9b07366ed5496bf2db4ea1b9c602701f055e4'
+ EXTERNAL='__joint_gain_stencil_reference_v1__'
+ 
+ 
+@@ -45,17 +46,73 @@
+     return found
+ 
+ 
++
++def canonical_normal_identity(start, request, proof, job_id, root, source_sha, rb, rbind, out):
++    """Bind the saved canonical job object; never synthesize a normal identity."""
++    if type(job_id) is not str or not job_id:
++        raise ValueError('An actual normal job identifier is required')
++    expected_args=['-I','-B','-u',str(Path(root)/'source/run_once.py'),'--root',str(root),
++        '--source-sha',source_sha,'--binding',rb['path'],'--binding-sha',rb['sha256'],'--output',str(out)]
++    expected_request={'host':'rog','executable':'/usr/bin/python3.14','args':expected_args,
++        'cwd':str(Path(root).parent),'idempotency_key':C.KEY,'cpu_quota_percent':100,
++        'memory_max_bytes':C.ADDRESS_SPACE,'timeout_seconds':600,'nice':15}
++    if (type(request) is not dict or io.json_bytes(request)!=io.json_bytes(expected_request)
++        or rbind.get('schema')!='ndu.joint-raw-gain.root-binding.v1' or rbind.get('profile')!=C.PROFILE
++        or rbind.get('output_root')!=str(out) or rbind.get('source_manifest_sha256')!=source_sha
++        or rbind.get('normal_key')!=C.KEY or rbind.get('no_retry') is not True
++        or rbind.get('automatic_adoption') is not False
++        or io.json_bytes(rbind.get('resource_limits'))!=io.json_bytes(C.resource_contract())):
++        raise ValueError('Exact original source/argv/key/host/cwd/resources and admitted root contract')
++    if (type(start) is not dict or type(start.get('job')) is not dict
++        or type(start.get('reused')) is not bool or start.get('audit_recorded') is not True):
++        raise ValueError('Actual canonical START job object and retained disposition')
++    job=start['job']
++    if (type(job.get('id')) is not str or job['id']!=job_id
++        or proof['job_id']!=job_id or proof['status']['job_id']!=job_id):
++        raise ValueError('Same canonical START job.id and complete successful normal job')
++    fields=('host','executable','args','cwd','idempotency_key')
++    for name in fields:
++        if io.json_bytes(job.get(name))!=io.json_bytes(expected_request[name]):
++            raise ValueError('Actual START job/request field mismatch: '+name)
++    if job.get('env_keys')!=[]:
++        raise ValueError('Original fixed request has no environment overrides')
++    resource_fields=('cpu_quota_percent','memory_max_bytes','timeout_seconds','nice')
++    echoed=[]
++    for name in resource_fields:
++        if name in job:
++            if io.json_bytes(job[name])!=io.json_bytes(expected_request[name]):
++                raise ValueError('Actual START resource echo differs: '+name)
++            echoed.append(name)
++    for origin in (start,job):
++        if 'launch_nonce' in origin and origin['launch_nonce']!=proof['status'].get('launch_nonce'):
++            raise ValueError('Same actually reported normal launch nonce')
++    digest=job.get('request_digest')
++    if (type(digest) is not str or len(digest)!=64
++        or any(c not in '0123456789abcdef' for c in digest)):
++        raise ValueError('Preserve the real official request digest, not an invented identity')
++    if 'request_digest' in proof['status'] and proof['status']['request_digest']!=digest:
++        raise ValueError('Same official digest when present in normal status')
++    return {'schema':'ndu.joint-raw-gain.canonical-normal-identity.v1r1','passed':True,
++        'job_id':job_id,'start_job':job,'start_reused':start['reused'],
++        'start_launch':start.get('launch'),'status_launch_nonce':proof['status'].get('launch_nonce'),
++        'exact_request_fields':list(expected_request),'job_echo_fields_checked':list(fields),
++        'resource_request_values':{k:expected_request[k] for k in resource_fields},
++        'resource_job_echo_fields_checked':echoed,
++        'resource_enforcement_measurement_claimed':False,
++        'official_request_digest_preserved_not_recomputed':digest,
++        'binding_basis':'Original canonical job fields plus the same full normal status/logs; no body-hash replacement'}
++
++
+ def readback(root,source_sha,binding,writer):
+-    if source_sha!=PRODUCER_SOURCE: raise ValueError('Unchanged frozen JointStep producer source')
+-    source=io.source_inventory(root,source_sha,C.SOURCE_CAP)
++    if source_sha!=PRODUCER_SOURCE: raise ValueError('Frozen R1 producer identity')
+     import gain_saved_causal as causal
+-    configure(root)
++    source=io.source_inventory(root,source_sha,C.SOURCE_CAP);configure(root)
+     from hl_admission import normal
+     from hl_io import unwrap_tool
+     from hl_retention import RetainedView
+     from mm4_typed import GraphView
+     if (set(binding)!={'schema','source_manifest_sha256','normal','output_root','run_binding','receipt','archive_report','archive'}
+-        or binding['schema']!='ndu.joint-raw-gain.saved-input.v1' or binding['source_manifest_sha256']!=source_sha):
++        or binding['schema']!='ndu.joint-raw-gain.saved-input.v1r1' or binding['source_manifest_sha256']!=source_sha):
+         raise ValueError('Complete actual readback input; null templates cannot pass')
+     def original(label,pin,cap):
+         if type(pin) is not dict or set(pin)!={'path','bytes','sha256'} or not Path(pin['path']).is_absolute():
+@@ -70,18 +127,10 @@
+     elif n['start_representation']!='flat-json': raise ValueError('Explicit START original representation')
+     status=original('NORMAL_STATUS',n['status'],C.META_CAP);logs=original('NORMAL_LOGS',n['logs'],C.META_CAP)
+     proof=normal(status,logs,n['job_id'],representation=n['representation'])
+-    if type(start) is not dict or start.get('job_id')!=n['job_id']: raise ValueError('Same actual START job')
+-    if 'launch_nonce' in start and start['launch_nonce']!=proof['status']['launch_nonce']: raise ValueError('Same actual normal launch nonce')
+     out=Path(binding['output_root'])
+-    rb=binding['run_binding'];rbraw=io.read_file(rb['path'],C.META_CAP,rb);rbind=json.loads(rbraw)
+-    writer.raw('ROOT_RUN_BINDING.original.json',rbraw)
+-    expected_args=['-I','-B','-u',str(Path(root)/'source/run_once.py'),'--root',str(root),
+-        '--source-sha',source_sha,'--binding',rb['path'],'--binding-sha',rb['sha256'],'--output',str(out)]
+-    if (request.get('host')!='rog' or request.get('executable')!='/usr/bin/python3.14'
+-        or request.get('idempotency_key')!=C.KEY or request.get('args')!=expected_args
+-        or request.get('cpu_quota_percent')!=100 or request.get('memory_max_bytes')!=C.ADDRESS_SPACE
+-        or request.get('timeout_seconds')!=600 or rbind['output_root']!=str(out)
+-        or rbind['source_manifest_sha256']!=source_sha): raise ValueError('Exact original science invocation and source')
++    rb=binding['run_binding'];rbraw=original('ROOT_RUN_BINDING',rb,C.META_CAP);rbind=json.loads(rbraw)
++    normal_identity=canonical_normal_identity(start,request,proof,n['job_id'],root,source_sha,rb,rbind,out)
++    writer.json('NORMAL_IDENTITY_READBACK.json',normal_identity)
+     for name in ('stdout','stderr'): writer.raw('NORMAL_'+name+'.original',proof['streams'][name]['raw'])
+     stdout=json.loads(proof['streams']['stdout']['raw'])
+     if (stdout!={'schema':'ndu.joint-raw-gain.receipt.v1','passed':True,'receipt':str(out/'RECEIPT.json')}
+@@ -112,7 +161,8 @@
+                     if size>C.FILE_CAP: raise ValueError('Bounded full member')
+             if {'bytes':size,'sha256':h.hexdigest()}!=pin: raise ValueError('Every member EOF/CRC/SHA')
+     run=out/'run';idx=io.read_json(run/'evidence/INDEX.json',C.FILE_CAP)
+-    if idx['run_identity']!=rb['sha256'] or idx['failed'] or idx['complete_readback'].get('passed') is not True:
++    if (idx['schema']!='ndu.mm4.lossless-stencil-and-dense-tuple.v1r1'
++        or idx['run_identity']!=rb['sha256'] or idx['failed'] or idx['complete_readback'].get('passed') is not True):
+         raise ValueError('Complete retained source identity and closure')
+     view=RetainedView(run/'evidence',idx['blobs']);typed=[]
+     # Read EVERY stored blob even when unused after a failure or duplicate graph.
+@@ -121,6 +171,11 @@
+     for digest,pin in idx['blobs'].items():
+         if digest!=pin['sha256']: raise ValueError('CAS key identity')
+         view.raw(pin)
++    for key,item in idx['dense_tuples'].items():
++        value=dense.load_item(key,item,view.raw)
++        typed.append({'dense_tuple':key,'kind':item['kind'],'count':len(value),
++            'complete_original_word_readback':True})
++        del value
+     for key,item in idx['stencils'].items():
+         graph=dict(item['graph']);graph['parts']=tuple(graph['parts'])
+         gv=GraphView(graph,view.load_part)
+@@ -134,7 +189,9 @@
+         if e['sequence']!=pos or e['name']!='%06d.json'%pos: raise ValueError('Complete contiguous actual entries')
+         record,gv=view.graph(e)
+         try:
+-            validation=gv.validate();value=gv.materialize();found=_refs(value)
++            validation=gv.validate();value=gv.materialize()
++            value,dense_report=dense.expand_inert(value,idx['dense_tuples'],view.raw,record['dense_instances'])
++            found=_refs(value)
+         finally: gv.close()
+         expected={x['instance']:x['key'] for x in record['stencil_instances']}
+         if (found!=expected or set(found)!=set(range(len(found))) or any(k not in idx['stencils'] for k in found.values())
+@@ -142,7 +199,10 @@
+             raise ValueError('Lossless external-instance graph closure')
+         cp=comparisons[pos]
+         check=io.read_json(run/'evidence/comparisons'/('%06d.json'%pos),C.FILE_CAP,cp['pin'])
+-        if check['entry']!=e or check.get('passed') is not True: raise ValueError('Every original full comparison passed')
++        if (check['entry']!=e or check.get('passed') is not True
++            or check.get('dense_tuple_original_words_compared_before_ACK') is not True
++            or check.get('dense_tuple_instances')!=len(record['dense_instances'])):
++            raise ValueError('Every original full typed and dense-word comparison passed')
+         reuse=record['reused_candidate_entry']
+         if reuse is not None:
+             if type(reuse) is not int or not 1<=reuse<pos or entries[reuse]['graph']!=record['graph']:
+@@ -154,7 +214,8 @@
+         if (e['label'] in selected or e['label'].startswith('gain.fixed_fd.') and e['label'].endswith('.return')
+             or causal.retain_for_join(e['label'],e['phase'])):
+             objects[pos]=value
+-        typed.append({'sequence':pos,'typed':validation,'external_instances':len(found)})
++        typed.append({'sequence':pos,'typed':validation,'external_instances':len(found),
++            'dense_tuple_expansion':dense_report})
+     def values(label): return [(i,objects[i]) for i,r in entries.items() if r['label']==label]
+     def one(label):
+         pairs=values(label)
+@@ -223,7 +284,7 @@
+         'run_identity':rb['sha256'],'archive':arc,'full_archive_members':len(actual),
+         'complete_typed_graph_readback':typed,'named_labels':dict(labels),'actual_operator_counts':result['actual_operator_counts'],
+         'scientific_or_numerical_replay_calls':0,'new_target_reads':0,'no_new_gradient_accuracy_claim':True,
+-        'independent_causal_join':causal_report}
++        'normal_identity':normal_identity,'independent_causal_join':causal_report}
+     writer.json('READBACK_FULL_RETURN.json',complete)
+     return complete
+ 

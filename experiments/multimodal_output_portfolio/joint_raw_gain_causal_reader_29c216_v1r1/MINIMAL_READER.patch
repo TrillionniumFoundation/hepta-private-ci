@@ -1,0 +1,157 @@
+--- R1-producer/source/verify_saved.py
++++ causal-v1r1/source/verify_saved.py
+@@ -9,7 +9,8 @@
+ import gain_dense as dense
+ from gain_admission import configure
+ 
+-SCHEMA='ndu.joint-raw-gain.saved-readback.v1r1'
++SCHEMA='ndu.joint-raw-gain.saved-readback-causal.v1r1'
++PRODUCER_SOURCE='a293a7dc5233ed8d21eb196d7de9b07366ed5496bf2db4ea1b9c602701f055e4'
+ EXTERNAL='__joint_gain_stencil_reference_v1__'
+ 
+ 
+@@ -45,7 +46,66 @@
+     return found
+ 
+ 
++
++def canonical_normal_identity(start, request, proof, job_id, root, source_sha, rb, rbind, out):
++    """Bind the saved canonical job object; never synthesize a normal identity."""
++    if type(job_id) is not str or not job_id:
++        raise ValueError('An actual normal job identifier is required')
++    expected_args=['-I','-B','-u',str(Path(root)/'source/run_once.py'),'--root',str(root),
++        '--source-sha',source_sha,'--binding',rb['path'],'--binding-sha',rb['sha256'],'--output',str(out)]
++    expected_request={'host':'rog','executable':'/usr/bin/python3.14','args':expected_args,
++        'cwd':str(Path(root).parent),'idempotency_key':C.KEY,'cpu_quota_percent':100,
++        'memory_max_bytes':C.ADDRESS_SPACE,'timeout_seconds':600,'nice':15}
++    if (type(request) is not dict or io.json_bytes(request)!=io.json_bytes(expected_request)
++        or rbind.get('schema')!='ndu.joint-raw-gain.root-binding.v1' or rbind.get('profile')!=C.PROFILE
++        or rbind.get('output_root')!=str(out) or rbind.get('source_manifest_sha256')!=source_sha
++        or rbind.get('normal_key')!=C.KEY or rbind.get('no_retry') is not True
++        or rbind.get('automatic_adoption') is not False
++        or io.json_bytes(rbind.get('resource_limits'))!=io.json_bytes(C.resource_contract())):
++        raise ValueError('Exact original source/argv/key/host/cwd/resources and admitted root contract')
++    if (type(start) is not dict or type(start.get('job')) is not dict
++        or type(start.get('reused')) is not bool or start.get('audit_recorded') is not True):
++        raise ValueError('Actual canonical START job object and retained disposition')
++    job=start['job']
++    if (type(job.get('id')) is not str or job['id']!=job_id
++        or proof['job_id']!=job_id or proof['status']['job_id']!=job_id):
++        raise ValueError('Same canonical START job.id and complete successful normal job')
++    fields=('host','executable','args','cwd','idempotency_key')
++    for name in fields:
++        if io.json_bytes(job.get(name))!=io.json_bytes(expected_request[name]):
++            raise ValueError('Actual START job/request field mismatch: '+name)
++    if job.get('env_keys')!=[]:
++        raise ValueError('Original fixed request has no environment overrides')
++    resource_fields=('cpu_quota_percent','memory_max_bytes','timeout_seconds','nice')
++    echoed=[]
++    for name in resource_fields:
++        if name in job:
++            if io.json_bytes(job[name])!=io.json_bytes(expected_request[name]):
++                raise ValueError('Actual START resource echo differs: '+name)
++            echoed.append(name)
++    for origin in (start,job):
++        if 'launch_nonce' in origin and origin['launch_nonce']!=proof['status'].get('launch_nonce'):
++            raise ValueError('Same actually reported normal launch nonce')
++    digest=job.get('request_digest')
++    if (type(digest) is not str or len(digest)!=64
++        or any(c not in '0123456789abcdef' for c in digest)):
++        raise ValueError('Preserve the real official request digest, not an invented identity')
++    if 'request_digest' in proof['status'] and proof['status']['request_digest']!=digest:
++        raise ValueError('Same official digest when present in normal status')
++    return {'schema':'ndu.joint-raw-gain.canonical-normal-identity.v1r1','passed':True,
++        'job_id':job_id,'start_job':job,'start_reused':start['reused'],
++        'start_launch':start.get('launch'),'status_launch_nonce':proof['status'].get('launch_nonce'),
++        'exact_request_fields':list(expected_request),'job_echo_fields_checked':list(fields),
++        'resource_request_values':{k:expected_request[k] for k in resource_fields},
++        'resource_job_echo_fields_checked':echoed,
++        'resource_enforcement_measurement_claimed':False,
++        'official_request_digest_preserved_not_recomputed':digest,
++        'binding_basis':'Original canonical job fields plus the same full normal status/logs; no body-hash replacement'}
++
++
+ def readback(root,source_sha,binding,writer):
++    if source_sha!=PRODUCER_SOURCE: raise ValueError('Frozen R1 producer identity')
++    import gain_saved_causal as causal
+     source=io.source_inventory(root,source_sha,C.SOURCE_CAP);configure(root)
+     from hl_admission import normal
+     from hl_io import unwrap_tool
+@@ -67,18 +127,10 @@
+     elif n['start_representation']!='flat-json': raise ValueError('Explicit START original representation')
+     status=original('NORMAL_STATUS',n['status'],C.META_CAP);logs=original('NORMAL_LOGS',n['logs'],C.META_CAP)
+     proof=normal(status,logs,n['job_id'],representation=n['representation'])
+-    if type(start) is not dict or start.get('job_id')!=n['job_id']: raise ValueError('Same actual START job')
+-    if 'launch_nonce' in start and start['launch_nonce']!=proof['status']['launch_nonce']: raise ValueError('Same actual normal launch nonce')
+     out=Path(binding['output_root'])
+-    rb=binding['run_binding'];rbraw=io.read_file(rb['path'],C.META_CAP,rb);rbind=json.loads(rbraw)
+-    writer.raw('ROOT_RUN_BINDING.original.json',rbraw)
+-    expected_args=['-I','-B','-u',str(Path(root)/'source/run_once.py'),'--root',str(root),
+-        '--source-sha',source_sha,'--binding',rb['path'],'--binding-sha',rb['sha256'],'--output',str(out)]
+-    if (request.get('host')!='rog' or request.get('executable')!='/usr/bin/python3.14'
+-        or request.get('idempotency_key')!=C.KEY or request.get('args')!=expected_args
+-        or request.get('cpu_quota_percent')!=100 or request.get('memory_max_bytes')!=C.ADDRESS_SPACE
+-        or request.get('timeout_seconds')!=600 or rbind['output_root']!=str(out)
+-        or rbind['source_manifest_sha256']!=source_sha): raise ValueError('Exact original science invocation and source')
++    rb=binding['run_binding'];rbraw=original('ROOT_RUN_BINDING',rb,C.META_CAP);rbind=json.loads(rbraw)
++    normal_identity=canonical_normal_identity(start,request,proof,n['job_id'],root,source_sha,rb,rbind,out)
++    writer.json('NORMAL_IDENTITY_READBACK.json',normal_identity)
+     for name in ('stdout','stderr'): writer.raw('NORMAL_'+name+'.original',proof['streams'][name]['raw'])
+     stdout=json.loads(proof['streams']['stdout']['raw'])
+     if (stdout!={'schema':'ndu.joint-raw-gain.receipt.v1','passed':True,'receipt':str(out/'RECEIPT.json')}
+@@ -159,7 +211,8 @@
+         if e['label'] in {'gain.candidate.%d.return'%m for m in range(4)}:
+             candidate_origins[pos]={'identity':value['identity'],'mode':value['modality'],
+                 'owner_identity':value['owner']['identity'],'cache_identity':value['source_composed_identity']}
+-        if e['label'] in selected or e['label'].startswith('gain.fixed_fd.') and e['label'].endswith('.return'):
++        if (e['label'] in selected or e['label'].startswith('gain.fixed_fd.') and e['label'].endswith('.return')
++            or causal.retain_for_join(e['label'],e['phase'])):
+             objects[pos]=value
+         typed.append({'sequence':pos,'typed':validation,'external_instances':len(found),
+             'dense_tuple_expansion':dense_report})
+@@ -226,17 +279,19 @@
+     if (len(idx['entries'])>C.MAX_ENTRIES or len(actual)>C.MAX_FILES+64
+         or receipt['wall_seconds']>C.TOTAL_WALL or receipt['closing_seconds']>C.CLOSE_WALL):
+         raise ValueError('Declared finite actual caps')
++    causal_report=causal.verify(idx,entries,objects,result,writer)
+     complete={'schema':SCHEMA,'passed':True,'normal_job':n['job_id'],'source_manifest_sha256':source_sha,
+         'run_identity':rb['sha256'],'archive':arc,'full_archive_members':len(actual),
+         'complete_typed_graph_readback':typed,'named_labels':dict(labels),'actual_operator_counts':result['actual_operator_counts'],
+-        'scientific_or_numerical_replay_calls':0,'new_target_reads':0,'no_new_gradient_accuracy_claim':True}
++        'scientific_or_numerical_replay_calls':0,'new_target_reads':0,'no_new_gradient_accuracy_claim':True,
++        'normal_identity':normal_identity,'independent_causal_join':causal_report}
+     writer.json('READBACK_FULL_RETURN.json',complete)
+     return complete
+ 
+ 
+ def main():
+     p=argparse.ArgumentParser()
+-    for name in ('root','source-sha','binding','binding-sha','output'):p.add_argument('--'+name,required=True)
++    for name in ('root','source-sha','reader-source-sha','binding','binding-sha','output'):p.add_argument('--'+name,required=True)
+     a=p.parse_args();began=time.monotonic();out=io.directory(a.output,exclusive=True)
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0));resource.setrlimit(resource.RLIMIT_CPU,(240,270))
+     resource.setrlimit(resource.RLIMIT_AS,(C.ADDRESS_SPACE,C.ADDRESS_SPACE))
+@@ -244,14 +299,22 @@
+     signal.signal(signal.SIGALRM,hard_exit);signal.signal(signal.SIGXCPU,hard_exit);signal.alarm(300)
+     writer=io.Writer(out,file_cap=8<<20,count_cap=32,total_cap=16<<20);result=None;error=None
+     try:
++        reader_root=Path(__file__).resolve().parent.parent
++        before=io.source_inventory(reader_root,a.reader_source_sha,C.SOURCE_CAP)
++        writer.json('READER_SOURCE_BEFORE.json',before)
++        writer.raw('READER_SOURCE_MANIFEST.original.json',io.read_file(reader_root/'SOURCE_MANIFEST.json',C.SOURCE_CAP))
+         raw=io.read_file(a.binding,C.META_CAP)
+         if io.sha(raw)!=a.binding_sha:raise ValueError('Actual root reader binding')
+         writer.raw('READER_BINDING.original.json',raw)
+         result=readback(Path(a.root).resolve(strict=True),a.source_sha,json.loads(raw),writer)
++        after=io.source_inventory(reader_root,a.reader_source_sha,C.SOURCE_CAP)
++        writer.json('READER_SOURCE_AFTER.json',after)
++        if before!=after: raise ValueError('Independent consumer source changed during readback')
+     except BaseException as exc:
+         error={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+     summary={'schema':SCHEMA,'passed':error is None and result is not None,'error':error,
+-        'wall_seconds':time.monotonic()-began,'new_scientific_calls':0,'automatic_retry':False}
++        'wall_seconds':time.monotonic()-began,'new_scientific_calls':0,'automatic_retry':False,
++        'reader_source_manifest_sha256':a.reader_source_sha,'producer_source_manifest_sha256':a.source_sha}
+     writer.json('RESULT.json',summary);print(json.dumps(summary,sort_keys=True),flush=True)
+     os._exit(0 if summary['passed'] else 1)
+ 
