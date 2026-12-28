@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.hia.peer-mixer4-q24.plan.v1",
+  "status": "registered-before-native-build-and-run",
+  "purpose": "Replace only the four-peer integer mixing calculation with a separately verified HIA scalar kernel",
+  "Q": 16777216,
+  "abi": {
+    "function": "mix4_q24",
+    "inputs": [
+      "weights01: u64",
+      "weights23: u64",
+      "states01: u64",
+      "states23: u64"
+    ],
+    "packing": "low unsigned 32-bit lane is even index; high unsigned 32-bit lane is odd index",
+    "output": "one u64 Q24 state"
+  },
+  "requirements": [
+    "Every unpacked weight and state is <=Q; weights sum exactly Q",
+    "All guards are checked unsigned integer operations before weighted accumulation",
+    "Return floor((sum_j weight_j*state_j+Q/2)/Q), including exact half-up ties",
+    "All malformed-domain inputs abort; no clipping or coercion",
+    "Pure scalar operation; no runtime slot adoption or ledger authority"
+  ],
+  "workload": {
+    "valid_corners": "all 16 zero/Q state vertices at each of four one-hot rows and the uniform row",
+    "exact_ties": 2,
+    "random_valid": 128,
+    "seed": 3971,
+    "invalid_domain_cases": 18,
+    "repetitions": 3,
+    "warmup_iterations": 1
+  },
+  "validation": {
+    "backend": "hia-direct",
+    "profile": "hia-validation-v1",
+    "native_refinement": "exact supplied shared ELF against exact Core",
+    "scope": "one unsigned acyclic scalar function, all typed inputs; explicit caller/loader/solver assumptions",
+    "native_target": "x86_64-unknown-linux-gnu"
+  },
+  "comparison": {
+    "tool_baseline": "same isolated HIA candidate for functional readback only if evaluation requires a pair",
+    "speedup_claim": false,
+    "future_python_comparison": "separate protocol with packing, checking, invocation and journal costs included"
+  },
+  "original_four_cell_protocol_changed": false,
+  "scalable_protocol_changed": false,
+  "training_time_advantage_established": false,
+  "foundation_model_trained": false,
+  "production_activation": false
+}
