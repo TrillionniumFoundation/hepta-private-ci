@@ -23,6 +23,7 @@ use crate::SharedTerminalRuntimeRecoveryV1 as Recovery;
 use crate::SharedTerminalRuntimeReplyV1 as Reply;
 use crate::SharedTerminalRuntimeRequestV1 as Request;
 use crate::ordinary_decision::retain;
+use crate::ordinary_decision::retain_terminal;
 use crate::ordinary_decision::start;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
@@ -226,5 +227,185 @@ async fn local_suffix_error_preserves_the_acknowledged_owner_receipt() -> Result
     assert_eq!(prior, std::fs::read(path)?);
     f.cancellation.cancel();
     task.await??;
+    Ok(())
+}
+
+/// Exercise the installed journal through the actual queue. No manual retention.
+async fn assert_live_reservation(writable: bool) -> Result<()> {
+    let mode = if writable {
+        WitnessMode::Writable
+    } else {
+        WitnessMode::ReadOnly
+    };
+    let (root, issued, record, bytes, expected, original) = {
+        let mut f = Fixture::journaled(mode).await?;
+        let original = original(&f)?;
+        let ledger = f.learning.with_writer(|w| w.ledger_binding_digest())?;
+        let op = digest("shared-live");
+        let dir = open_directory(f.root.path())?;
+        let path = f.root.path().join("shared");
+        let pin = f
+            .learning
+            .decision_journal()
+            .ok_or("absent journal")?
+            .reserve(new(&path)?, &dir, op, &original)?;
+        let prefix = std::fs::metadata(&path)?.len();
+        let task = f.start();
+        // Readiness failure does not consume the reservation.
+        assert!(matches!(
+            f.handle.call(request(&original)).await,
+            Err(Runtime::NotReady)
+        ));
+        assert_eq!(std::fs::metadata(&path)?.len(), prefix);
+        f.state.mark_app_server_ready()?;
+        let result = f.handle.call(request(&original)).await;
+        let expected = if writable {
+            let Reply::Append(receipt) = result? else {
+                return Err("missing append".into());
+            };
+            *receipt
+        } else {
+            let Err(error @ Runtime::Ledger(_)) = result else {
+                return Err("unexpected commit result".into());
+            };
+            let Some(Recovery::LedgerCommittedUnacknowledged(known)) = error.recovery() else {
+                return Err("lost witness failure".into());
+            };
+            known
+        };
+        let bytes = std::fs::read(&path)?;
+        let offset = usize::try_from(prefix)?;
+        assert_eq!(bytes.len(), offset + 105);
+        assert_eq!(bytes[offset], u8::from(writable));
+        assert_eq!(
+            &bytes[offset + 1..offset + 9],
+            &expected.sequence.get().to_be_bytes()
+        );
+        assert_eq!(
+            &bytes[offset + 9..offset + 41],
+            expected.event_digest.as_array()
+        );
+        assert_eq!(
+            &bytes[offset + 41..offset + 73],
+            expected.chain_digest.as_array()
+        );
+        let record = Record::reopen(File::open(&path)?, ledger, op, pin)?;
+        assert!(!record.storage_uncertain());
+        if writable {
+            let (i, h) = record.confirmed_for_capture(&f.handle).await?;
+            assert_eq!(i, original);
+            assert_eq!(h.append.chain_digest, expected.chain_digest);
+            assert!(matches!(
+                f.handle.call(request(&original)).await,
+                Err(Runtime::LearningOwner(PolicyError::DecisionJournal))
+            ));
+        } else {
+            assert!(record.for_capture(&f.handle).await.is_err());
+        }
+        f.cancellation.cancel();
+        task.await??;
+        (f.root, f.signing.now, record, bytes, expected, original)
+    };
+    let path_learning = root.path().join("learning");
+    let mut cold = Fixture::recovered(&path_learning, issued, WitnessMode::Writable).await;
+    cold.state.mark_app_server_ready()?;
+    let task = cold.start();
+    let h = record
+        .inspect(&cold.handle)
+        .await?
+        .ok_or("missing history")?;
+    assert_eq!(h.append.chain_digest, expected.chain_digest);
+    assert_eq!(h.append.event_digest, expected.event_digest);
+    if writable {
+        assert_eq!(h.state, State::WitnessAcknowledged);
+        assert_eq!(record.for_capture(&cold.handle).await?, original);
+    } else {
+        assert_eq!(h.state, State::LedgerCommittedUnacknowledged);
+        assert!(matches!(
+            record.for_capture(&cold.handle).await,
+            Err(Error::Unconfirmed)
+        ));
+    }
+    cold.cancellation.cancel();
+    task.await??;
+    assert_eq!(bytes, std::fs::read(root.path().join("shared"))?);
+    Ok(())
+}
+
+#[tokio::test]
+async fn shared_runtime_writes_the_installed_acknowledgement_once() -> Result<()> {
+    assert_live_reservation(true).await
+}
+
+#[tokio::test]
+async fn shared_runtime_keeps_the_actual_failed_witness_receipt() -> Result<()> {
+    assert_live_reservation(false).await
+}
+
+#[tokio::test]
+async fn torn_private_file_preserves_both_terminal_error_kinds() -> Result<()> {
+    for writable in [true, false] {
+        let mode = if writable {
+            WitnessMode::Writable
+        } else {
+            WitnessMode::ReadOnly
+        };
+        let mut f = Fixture::new(mode).await;
+        f.state.mark_app_server_ready()?;
+        let task = f.start();
+        let original = original(&f)?;
+        let ledger = f.learning.with_writer(|w| w.ledger_binding_digest())?;
+        let book = Book::new(ledger, 1)?;
+        let op = digest("terminal-torn");
+        let path = f.root.path().join("torn");
+        let pin = book.reserve(new(&path)?, &open_directory(f.root.path())?, op, &original)?;
+        let mut active = start(
+            Some(&book),
+            original.predecessor,
+            Some(&original.decision),
+            Some(&original.evidence),
+        )?;
+        let result = match f.handle.call(request(&original)).await {
+            Ok(Reply::Append(receipt)) => Ok(*receipt),
+            Ok(_) => return Err("unexpected reply".into()),
+            Err(error) => Err(error),
+        };
+        let known = match &result {
+            Ok(receipt) if writable => receipt.clone(),
+            Err(error) if !writable => {
+                let Some(Recovery::LedgerCommittedUnacknowledged(r)) = error.recovery() else {
+                    return Err("missing witness loss".into());
+                };
+                r
+            }
+            _ => return Err("wrong mode".into()),
+        };
+        active.as_mut().ok_or("missing slot")?.partial_reply()?;
+        let Err(error) = retain_terminal(active, result) else {
+            return Err("lost local suffix error".into());
+        };
+        let after = match (&error, error.recovery()) {
+            (
+                Runtime::LearningOwner(PolicyError::DecisionJournalAfterCommit { .. }),
+                Some(Recovery::LedgerAcknowledged(r)),
+            ) if writable => r,
+            (Runtime::Ledger(_), Some(Recovery::LedgerCommittedUnacknowledged(r))) if !writable => {
+                r
+            }
+            _ => return Err("incorrect recovery class".into()),
+        };
+        assert_eq!(known.sequence, after.sequence);
+        assert_eq!(known.event_digest, after.event_digest);
+        assert_eq!(known.chain_digest, after.chain_digest);
+        let record = Record::reopen(File::open(path)?, ledger, op, pin)?;
+        assert!(record.storage_uncertain());
+        if writable {
+            assert_eq!(record.for_capture(&f.handle).await?, original);
+        } else {
+            assert!(record.for_capture(&f.handle).await.is_err());
+        }
+        f.cancellation.cancel();
+        task.await??;
+    }
     Ok(())
 }

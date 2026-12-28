@@ -161,6 +161,26 @@ impl Fixture {
     async fn with_learning(
         prepare: impl FnOnce(&Path, u64) -> (Arc<IntuitionPolicyLearningSink>, Signing),
     ) -> Self {
+        match Self::try_with_learning::<std::convert::Infallible>(|p, t| Ok(prepare(p, t))).await {
+            Ok(fixture) => fixture,
+            Err(impossible) => match impossible {},
+        }
+    }
+
+    pub(super) async fn journaled(mode: WitnessMode) -> owners::TestResult<Self> {
+        Self::try_with_learning(|path, now| {
+            let (writer, signing) = owners::learning(path, mode, now)?;
+            let journal = crate::OrdinaryDecisionJournalV1::new(writer.ledger_binding_digest(), 1)?;
+            let sink =
+                IntuitionPolicyLearningSink::with_decision_journal(writer, Arc::new(journal))?;
+            Ok((Arc::new(sink), Signing(signing)))
+        })
+        .await
+    }
+
+    async fn try_with_learning<E>(
+        prepare: impl FnOnce(&Path, u64) -> Result<(Arc<IntuitionPolicyLearningSink>, Signing), E>,
+    ) -> Result<Self, E> {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -194,7 +214,7 @@ impl Fixture {
         .expect("real config");
         let identity = config.identity().clone();
         let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
-        let (learning, signing) = prepare(&canonical.join("learning"), now);
+        let (learning, signing) = prepare(&canonical.join("learning"), now)?;
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
             policy_digest: digest("native-policy"),
@@ -276,7 +296,7 @@ impl Fixture {
             .compare_and_transition(&identity.agent_id, 1, AgentLifecycle::Running)
             .expect("running");
         state.refresh_generation().expect("current generation");
-        Self {
+        Ok(Self {
             root,
             registry,
             identity,
@@ -288,7 +308,7 @@ impl Fixture {
             handle,
             cancellation: CancellationToken::new(),
             owner: Some(owner),
-        }
+        })
     }
 
     pub fn start(&mut self) -> JoinHandle<Result<(), crate::AgentdError>> {
