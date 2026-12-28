@@ -17,6 +17,7 @@
 #[cfg(feature = "hia-native")]
 mod context_selection_native;
 mod delivery_evidence;
+mod error_debug;
 mod preparation_archive;
 
 #[cfg(not(feature = "hia-native"))]
@@ -2363,7 +2364,7 @@ fn value_per_token_order(left: &ContextCandidateV2, right: &ContextCandidateV2) 
         .then_with(|| left.item_id.cmp(&right.item_id))
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub enum ContextCompilerV2Error {
     EmptyDigest(&'static str),
     DigestMismatch(&'static str),
