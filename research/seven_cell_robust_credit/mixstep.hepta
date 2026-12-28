@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v8 mixstep
+exports(mixstep)
+fn mixstep(a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64)
+  bound:u64 = const() {"value":10442184603992064}
+  curve:bool = compare.le(a,bound)
+  descent:bool = compare.le(b,bound)
+  valid:bool = bool.and(curve,descent)
+  branch valid test(a,b) reject()
+block test(curv:u64,slope:u64)
+  zero:u64 = const() {"value":0}
+  none:bool = compare.le(slope,zero)
+  branch none stay() positive(curv,slope)
+block stay()
+  keep:u64 = const() {"value":0}
+  ret(keep)
+block positive(cx:u64,bx:u64)
+  one:u64 = const() {"value":1}
+  fits:bool = compare.le(one,cx)
+  branch fits range(cx,bx) reject()
+block range(den:u64,num:u64)
+  end:bool = compare.le(den,num)
+  branch end maximum() interior(den,num)
+block maximum()
+  full:u64 = const() {"value":1024}
+  ret(full)
+block interior(x:u64,y:u64)
+  scale:u64 = const() {"value":1024}
+  two:u64 = const() {"value":2}
+  half:u64 = int.div.checked(x,two)
+  first:u64 = int.mul.checked(scale,y)
+  rounded:u64 = int.add.checked(first,half)
+  step:u64 = int.div.checked(rounded,x)
+  ret(step)
+block reject()
+  failure:u64 = const() {"value":18446744073709551615}
+  ret(failure)
+end
