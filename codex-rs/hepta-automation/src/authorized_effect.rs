@@ -202,6 +202,8 @@ impl AuthorizedEffectIntent {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AuthorizedEffectPending {
+    /// Versioned PoN packet length only; fetch its body with the owner read API.
+    pub pon_packet_recovery_bytes_v1: Option<u32>,
     /// Provider occurrence bound before dispatch, if the driver supplies one.
     pub provider_effect_key: Option<ProviderEffectKey>,
     pub run_id: String,
@@ -219,6 +221,7 @@ pub struct AuthorizedEffectPending {
 impl From<EffectDispatchAttempt> for AuthorizedEffectPending {
     fn from(value: EffectDispatchAttempt) -> Self {
         Self {
+            pon_packet_recovery_bytes_v1: value.pon_packet_recovery_bytes_v1,
             run_id: value.run_id,
             step_id: value.step_id,
             attempt: value.attempt,
@@ -295,6 +298,17 @@ pub struct AuthorizedEffectRequest<'a> {
 /// their own bounded I/O deadline and return `Indeterminate` after ambiguous
 /// provider contact.
 pub trait AuthorizedEffectDriver {
+    /// Opt in only for an immutable public PoN packet. The automation owner
+    /// compares it with the exact authorized wire bytes before consuming a grant.
+    /// Ordinary HTTP drivers retain the default digest-only behavior.
+    fn pon_packet_recovery(
+        &self,
+        _intent: &AuthorizedEffectIntent,
+        _wire_payload: &[u8],
+    ) -> Result<Option<crate::PonPacketRecoveryV1>, AuthorizedEffectDriverError> {
+        Ok(None)
+    }
+
     /// Return the provider occurrence key to pin before consuming final use.
     /// Internal drivers without a provider status owner can leave it absent.
     fn provider_effect_key(
@@ -331,6 +345,17 @@ pub type AuthorizedEffectFuture<'a> = Pin<
 /// boundary synchronously. The caller supplies no provider key: automation
 /// derives the key and payload binding from the durable TaskFlow intent.
 pub trait AsyncAuthorizedEffectDriver {
+    /// Opt in only for an immutable public PoN packet. The automation owner
+    /// compares it with the exact authorized wire bytes before consuming a grant.
+    /// Ordinary HTTP drivers retain the default digest-only behavior.
+    fn pon_packet_recovery(
+        &self,
+        _intent: &AuthorizedEffectIntent,
+        _wire_payload: &[u8],
+    ) -> Result<Option<crate::PonPacketRecoveryV1>, AuthorizedEffectDriverError> {
+        Ok(None)
+    }
+
     fn dispatch<'a>(
         &'a mut self,
         request: AuthorizedProviderEffectRequest<'a>,
@@ -800,6 +825,19 @@ impl AutomationStore {
         }
 
         let provider_effect_key = driver.provider_effect_key(intent)?;
+        let recovery = driver.pon_packet_recovery(intent, wire_payload)?;
+        if recovery
+            .as_ref()
+            .is_some_and(|packet| packet.as_bytes() != wire_payload)
+        {
+            return Err(AuthorizedEffectError::BindingMismatch);
+        }
+        if recovery.is_some() && provider_effect_key.is_none() {
+            return Err(TaskFlowError::Invalid(
+                "PoN recovery requires provider identity".to_string(),
+            )
+            .into());
+        }
         let token = authority
             .claim(signed_grant, expected_binding)
             .map_err(AuthorizedEffectError::FinalUse)?;
@@ -812,6 +850,7 @@ impl AutomationStore {
                 &intent_digest,
                 payload_digest,
                 provider_effect_key.as_ref(),
+                recovery.as_ref(),
                 &binding_digest,
                 &expected_binding.destination_id,
                 signed_grant.grant.authority_epoch,
@@ -1019,6 +1058,13 @@ impl AutomationStore {
             };
         }
 
+        let recovery = driver.pon_packet_recovery(intent, wire_payload)?;
+        if recovery
+            .as_ref()
+            .is_some_and(|packet| packet.as_bytes() != wire_payload)
+        {
+            return Err(AuthorizedEffectError::BindingMismatch);
+        }
         let token = authority
             .claim(signed_grant, expected_binding)
             .map_err(AuthorizedEffectError::FinalUse)?;
@@ -1031,6 +1077,7 @@ impl AutomationStore {
                 &intent_digest,
                 payload_digest,
                 Some(&provider_intent.key),
+                recovery.as_ref(),
                 &binding_digest,
                 &expected_binding.destination_id,
                 signed_grant.grant.authority_epoch,

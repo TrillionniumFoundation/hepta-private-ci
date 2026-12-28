@@ -11,6 +11,8 @@ use codex_hepta_contracts::Sha256Digest;
 use sqlx::Row;
 
 use crate::AutomationStore;
+use crate::MAX_PON_PACKET_RECOVERY_BYTES;
+use crate::PonPacketRecoveryV1;
 use crate::TaskFlowError;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -53,6 +55,7 @@ pub(crate) struct EffectDispatchObservation {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub(crate) struct EffectDispatchAttempt {
+    pub(crate) pon_packet_recovery_bytes_v1: Option<u32>,
     pub(crate) run_id: String,
     pub(crate) step_id: String,
     pub(crate) attempt: u32,
@@ -85,6 +88,7 @@ impl AutomationStore {
         intent_digest: &Sha256Digest,
         payload_digest: &Sha256Digest,
         provider_effect_key: Option<&ProviderEffectKey>,
+        recovery: Option<&PonPacketRecoveryV1>,
         binding_digest: &Sha256Digest,
         destination_id: &str,
         authority_epoch: u64,
@@ -93,13 +97,21 @@ impl AutomationStore {
         record_command_id: &str,
         started_at_ms: u64,
     ) -> Result<EffectDispatchStart, TaskFlowError> {
+        if recovery.is_some_and(|packet| {
+            provider_effect_key.is_none()
+                || Sha256Digest::for_bytes(packet.as_bytes()) != *payload_digest
+        }) {
+            return Err(TaskFlowError::Invalid(
+                "PoN recovery packet binding".to_string(),
+            ));
+        }
         let inserted = sqlx::query(
             "INSERT INTO taskflow_effect_dispatch_attempts (
                 owner_agent_id, run_id, step_id, attempt, intent_digest,
                 payload_digest, binding_digest, destination_id, authority_epoch,
                 grant_id, grant_nonce_digest, record_command_id, started_at_ms,
-                provider_effect_key
-             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                provider_effect_key, pon_packet_recovery_v1
+             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         )
         .bind(self.taskflow_owner_agent_id().as_str())
         .bind(run_id)
@@ -115,6 +127,7 @@ impl AutomationStore {
         .bind(record_command_id)
         .bind(to_i64(started_at_ms)?)
         .bind(provider_effect_key.map(ProviderEffectKey::as_str))
+        .bind(recovery.map(PonPacketRecoveryV1::as_bytes))
         .execute(self.taskflow_pool())
         .await;
 
@@ -142,6 +155,8 @@ impl AutomationStore {
                 if existing.intent_digest != *intent_digest
                     || existing.payload_digest != *payload_digest
                     || existing.provider_effect_key.as_ref() != provider_effect_key
+                    || existing.pon_packet_recovery_bytes_v1
+                        != recovery.map(|packet| packet.as_bytes().len() as u32)
                     || existing.binding_digest != *binding_digest
                     || existing.destination_id != destination_id
                     || existing.record_command_id != record_command_id
@@ -162,8 +177,27 @@ impl AutomationStore {
         step_id: &str,
         attempt: u32,
     ) -> Result<Option<EffectDispatchAttempt>, TaskFlowError> {
+        self.read_effect_dispatch_attempt(self.taskflow_pool(), run_id, step_id, attempt)
+            .await
+    }
+
+    pub(crate) async fn read_effect_dispatch_attempt<'e, E>(
+        &self,
+        executor: E,
+        run_id: &str,
+        step_id: &str,
+        attempt: u32,
+    ) -> Result<Option<EffectDispatchAttempt>, TaskFlowError>
+    where
+        E: sqlx::Executor<'e, Database = sqlx::Sqlite>,
+    {
         let row = sqlx::query(
-            "SELECT a.*,
+            "SELECT a.run_id, a.step_id, a.attempt, a.intent_digest, a.payload_digest,
+                    a.provider_effect_key, a.binding_digest, a.destination_id,
+                    a.authority_epoch, a.grant_id, a.grant_nonce_digest,
+                    a.record_command_id, a.started_at_ms,
+                    length(a.pon_packet_recovery_v1) AS pon_packet_recovery_bytes_v1,
+                    typeof(a.pon_packet_recovery_v1) AS pon_packet_recovery_type_v1,
                     COALESCE(r.observation, o.observation) AS observation,
                     COALESCE(r.evidence_digest, o.evidence_digest) AS evidence_digest,
                     COALESCE(r.observed_at_ms, o.observed_at_ms) AS observed_at_ms
@@ -185,7 +219,7 @@ impl AutomationStore {
         .bind(run_id)
         .bind(step_id)
         .bind(i64::from(attempt))
-        .fetch_optional(self.taskflow_pool())
+        .fetch_optional(executor)
         .await
         .map_err(|_| TaskFlowError::Unavailable)?;
         row.map(effect_attempt_from_row).transpose()
@@ -201,7 +235,12 @@ impl AutomationStore {
             ));
         }
         let rows = sqlx::query(
-            "SELECT a.*,
+            "SELECT a.run_id, a.step_id, a.attempt, a.intent_digest, a.payload_digest,
+                    a.provider_effect_key, a.binding_digest, a.destination_id,
+                    a.authority_epoch, a.grant_id, a.grant_nonce_digest,
+                    a.record_command_id, a.started_at_ms,
+                    length(a.pon_packet_recovery_v1) AS pon_packet_recovery_bytes_v1,
+                    typeof(a.pon_packet_recovery_v1) AS pon_packet_recovery_type_v1,
                     COALESCE(r.observation, o.observation) AS observation,
                     COALESCE(r.evidence_digest, o.evidence_digest) AS evidence_digest,
                     COALESCE(r.observed_at_ms, o.observed_at_ms) AS observed_at_ms
@@ -381,7 +420,24 @@ fn effect_attempt_from_row(
         .map(ProviderEffectKey::parse)
         .transpose()
         .map_err(|_| TaskFlowError::Corrupt("effect provider identity".to_string()))?;
+    let recovery_len: Option<i64> = row
+        .try_get("pon_packet_recovery_bytes_v1")
+        .map_err(|_| TaskFlowError::Corrupt("PoN recovery length column".to_string()))?;
+    let recovery_type: String = row
+        .try_get("pon_packet_recovery_type_v1")
+        .map_err(|_| TaskFlowError::Corrupt("PoN recovery type column".to_string()))?;
+    let pon_packet_recovery_bytes_v1 = match (recovery_type.as_str(), recovery_len) {
+        ("null", None) => None,
+        ("blob", Some(length))
+            if (1..=MAX_PON_PACKET_RECOVERY_BYTES as i64).contains(&length)
+                && provider_effect_key.is_some() =>
+        {
+            Some(length as u32)
+        }
+        _ => return Err(TaskFlowError::Corrupt("PoN recovery metadata".to_string())),
+    };
     Ok(EffectDispatchAttempt {
+        pon_packet_recovery_bytes_v1,
         provider_effect_key,
         run_id: row
             .try_get("run_id")
@@ -556,6 +612,7 @@ mod tests {
                 &intent,
                 &payload,
                 Some(&provider_effect_key),
+                /*recovery*/ None,
                 &binding,
                 "provider:test",
                 7,

@@ -103,6 +103,7 @@ fn dispatch(
 
 fn pending(intent: &AuthorizedEffectIntent) -> AuthorizedEffectPending {
     AuthorizedEffectPending {
+        pon_packet_recovery_bytes_v1: None,
         provider_effect_key: None,
         run_id: intent.run_id.clone(),
         step_id: intent.step_id.clone(),
