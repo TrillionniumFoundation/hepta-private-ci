@@ -1,0 +1,68 @@
+[
+  {
+    "size": "0p1B",
+    "command": [
+      "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/dense_integration/qualify_dense.py",
+      "--parent",
+      "/home/alex/hcsn_direct_7ccdb09f/campaign_v1/models/0p1B",
+      "--readout",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/research/hcsn_direct_programmed_20261227/r2/dynamics/dense_integration/campaign_v1/readouts/0p1B",
+      "--fixture",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/research/hcsn_direct_programmed_20261227/r2/dynamics/dense_integration/fixture_v1.json",
+      "--output",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/research/hcsn_direct_programmed_20261227/r2/dynamics/dense_integration/campaign_v1/evaluations/0p1B",
+      "--source-root",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/tools/hcsn/direct_programmed_stem_20261227"
+    ],
+    "returncode": 0,
+    "stdout": "{\"passed\": true, \"parent_preset\": \"0.1B\", \"original_dense_parameters\": 100807692, \"cases\": 96, \"errors\": {\"full_vs_source\": 3.0994415283203125e-06, \"lane_vs_source\": 3.0994415283203125e-06, \"exact_feature_copy\": 0.0, \"full_vs_lane\": 4.172325134277344e-06, \"altered_body_state_semantic\": 4.76837158203125e-06, \"stream_semantic\": 4.76837158203125e-07, \"full_probe_max_abs\": 0.05273762717843056, \"lane_probe_max_abs\": 6.294881416124554e-08, \"body_state_probe_effect\": 0.01550621259957552, \"stream_probe\": 3.725290298461914e-08}, \"full_decision_mismatches\": 0, \"lane_decision_mismatches\": 0, \"median_full_forward_seconds\": 0.09500103100435808, \"median_lane_only_seconds\": 0.0004651039926102385, \"peak_gpu_allocated_bytes\": 506464256}\n",
+    "stderr": "\u001b[1;91mE-001h rocSHMEM\u001b[0m Could not open libnuma. Returning\t\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\u001b[0m\n",
+    "timed_out": false,
+    "elapsed_seconds": 3.7935695170017425
+  },
+  {
+    "size": "0p5B",
+    "command": [
+      "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/dense_integration/qualify_dense.py",
+      "--parent",
+      "/home/alex/hcsn_direct_7ccdb09f/campaign_v1/models/0p5B",
+      "--readout",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/research/hcsn_direct_programmed_20261227/r2/dynamics/dense_integration/campaign_v1/readouts/0p5B",
+      "--fixture",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/research/hcsn_direct_programmed_20261227/r2/dynamics/dense_integration/fixture_v1.json",
+      "--output",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/research/hcsn_direct_programmed_20261227/r2/dynamics/dense_integration/campaign_v1/evaluations/0p5B",
+      "--source-root",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/tools/hcsn/direct_programmed_stem_20261227"
+    ],
+    "returncode": 0,
+    "stdout": "{\"passed\": true, \"parent_preset\": \"0.5B\", \"original_dense_parameters\": 503654412, \"cases\": 96, \"errors\": {\"full_vs_source\": 4.291534423828125e-06, \"lane_vs_source\": 5.245208740234375e-06, \"exact_feature_copy\": 0.0, \"full_vs_lane\": 7.3909759521484375e-06, \"altered_body_state_semantic\": 6.079673767089844e-06, \"stream_semantic\": 4.76837158203125e-07, \"full_probe_max_abs\": 0.06524542719125748, \"lane_probe_max_abs\": 1.1369995434051816e-07, \"body_state_probe_effect\": 0.012253765016794205, \"stream_probe\": 4.470348358154297e-08}, \"full_decision_mismatches\": 0, \"lane_decision_mismatches\": 0, \"median_full_forward_seconds\": 0.3760525480029173, \"median_lane_only_seconds\": 0.0008510070038028061, \"peak_gpu_allocated_bytes\": 2216982528}\n",
+    "stderr": "\u001b[1;91mE-001h rocSHMEM\u001b[0m Could not open libnuma. Returning\t\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\u001b[0m\n",
+    "timed_out": false,
+    "elapsed_seconds": 11.14401874000032
+  },
+  {
+    "size": "1B",
+    "command": [
+      "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/dense_integration/qualify_dense.py",
+      "--parent",
+      "/home/alex/hcsn_direct_7ccdb09f/campaign_v1/models/1B",
+      "--readout",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/research/hcsn_direct_programmed_20261227/r2/dynamics/dense_integration/campaign_v1/readouts/1B",
+      "--fixture",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/research/hcsn_direct_programmed_20261227/r2/dynamics/dense_integration/fixture_v1.json",
+      "--output",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/research/hcsn_direct_programmed_20261227/r2/dynamics/dense_integration/campaign_v1/evaluations/1B",
+      "--source-root",
+      "/home/alex/hcsn_direct_7ccdb09f/format_checkout/tools/hcsn/direct_programmed_stem_20261227"
+    ],
+    "returncode": 0,
+    "stdout": "{\"passed\": true, \"parent_preset\": \"1B\", \"original_dense_parameters\": 996651532, \"cases\": 96, \"errors\": {\"full_vs_source\": 4.5299530029296875e-06, \"lane_vs_source\": 4.76837158203125e-06, \"exact_feature_copy\": 0.0, \"full_vs_lane\": 8.463859558105469e-06, \"altered_body_state_semantic\": 9.775161743164062e-06, \"stream_semantic\": 2.980232238769531e-07, \"full_probe_max_abs\": 0.04585063457489014, \"lane_probe_max_abs\": 1.0080001544565675e-07, \"body_state_probe_effect\": 0.012765565887093544, \"stream_probe\": 5.029141902923584e-08}, \"full_decision_mismatches\": 0, \"lane_decision_mismatches\": 0, \"median_full_forward_seconds\": 0.6436268190009287, \"median_lane_only_seconds\": 0.0009339849930256605, \"peak_gpu_allocated_bytes\": 4439699456}\n",
+    "stderr": "\u001b[1;91mE-001h rocSHMEM\u001b[0m Could not open libnuma. Returning\t\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\u001b[0m\n",
+    "timed_out": false,
+    "elapsed_seconds": 16.38789893600915
+  }
+]
