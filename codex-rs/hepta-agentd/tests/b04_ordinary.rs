@@ -513,6 +513,25 @@ async fn ordinary_turn_recovers_lost_worker_reply_after_restart() -> TestResult<
     .await
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the grouped population binary and recovered public weight file, pinned local host and disposable exchange"]
+async fn ordinary_turn_checks_reconciliation_from_live_dispatch_copy() -> TestResult<()> {
+    let pin = reopen::WorkerPin::verify_build()?;
+    let recovered = route::Recovered::with_snapshot()?;
+    let exchange = local_task::Exchange::open()?;
+    run_routed(
+        true,
+        Some(exchange),
+        true,
+        true,
+        true,
+        Some(pin),
+        true,
+        Some(recovered),
+    )
+    .await
+}
+
 async fn run_routed(
     stage_reference: bool,
     exchange: Option<local_task::Exchange>,
@@ -797,6 +816,9 @@ async fn run_routed(
     };
     let first_driver = make_driver(1)?;
     let journal = root.path().join("ordinary.journal");
+    if let Some(recovery) = grouped {
+        recovery.arm_dispatch(&journal)?;
+    }
     let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
     let first = input
         .submit(

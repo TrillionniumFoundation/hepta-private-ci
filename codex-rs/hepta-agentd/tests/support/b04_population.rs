@@ -22,6 +22,41 @@ use std::sync::atomic::Ordering;
 const CLI: &str = "hepta-cell-population";
 const SCHEMA: &str = "hepta.native-module-route.v1";
 
+// Used only by the explicit local dispatch-copy case. Retain a complete
+// journal as observed in the fourth callback. Never edit the live file.
+#[derive(Default)]
+pub(super) struct DispatchCopy {
+    path: std::sync::OnceLock<PathBuf>,
+    bytes: std::sync::OnceLock<Vec<u8>>,
+}
+
+impl DispatchCopy {
+    pub fn arm(&self, journal: &Path) -> TestResult<()> {
+        assert!(journal.ends_with("ordinary.journal"));
+        self.path
+            .set(journal.to_owned())
+            .map_err(|_| "second journal")?;
+        Ok(())
+    }
+
+    pub fn capture(&self) -> TestResult<()> {
+        let path = self.path.get().ok_or("dispatch journal not armed")?;
+        let bytes = std::fs::read(path)?;
+        assert!(bytes.ends_with(b"\n"));
+        assert!(self.bytes.set(bytes).is_ok());
+        eprintln!("B04_SNAPSHOT provider=4 response_sent=false complete_lines=true calls=8");
+        Ok(())
+    }
+
+    pub fn bytes(&self) -> TestResult<&[u8]> {
+        Ok(self
+            .bytes
+            .get()
+            .ok_or("missing observed dispatch")?
+            .as_slice())
+    }
+}
+
 pub(super) struct Native {
     temp: tempfile::TempDir,
     executable: PathBuf,

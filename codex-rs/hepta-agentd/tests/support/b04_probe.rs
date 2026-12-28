@@ -512,6 +512,7 @@ pub(super) enum ResponsePhase {
     Normal,
     DiscardAfterTerminal,
     ReadTerminal,
+    ReadDispatchCopy,
 }
 
 // Used only by this test's own disposable caller after the worker has exited.
@@ -529,6 +530,17 @@ pub(super) struct RenewedRequest {
     pub control_socket: PathBuf,
     pub generation: u64,
     pub verifier: codex_hepta_infer_worker_host::final_use_authorizer::FinalUseAuthorizerConfig,
+}
+
+impl RenewedRequest {
+    fn journal_path(&self, probe: &Probe) -> PathBuf {
+        let name = if self.phase == ResponsePhase::ReadDispatchCopy {
+            "dispatch-copy.journal"
+        } else {
+            "ordinary.journal"
+        };
+        probe.root.join(name)
+    }
 }
 
 #[derive(Serialize, Deserialize)]
@@ -631,6 +643,101 @@ impl ColdPins {
             eprintln!(
                 "B04_RECOVER fresh_caller=true terminal_unchanged=true calls=8 frames=3 journal={state}"
             );
+            drop(reopened);
+            if let Some(bytes) = route.dispatch_copy()? {
+                use std::os::unix::fs::OpenOptionsExt;
+
+                // The outstanding operation already ran to completion on the
+                // original. Check an exact copy of the earlier callback state.
+                let original = std::fs::read(&journal)?;
+                assert!(bytes.len() < original.len() && original.starts_with(bytes));
+                request.phase = ResponsePhase::ReadDispatchCopy;
+                let replica = request.journal_path(probe);
+                assert!(replica != journal);
+                let mut file = File::options()
+                    .write(true)
+                    .create_new(true)
+                    .mode(0o600)
+                    .open(&replica)?;
+                file.write_all(bytes)?;
+                file.sync_all()?;
+                drop(file);
+                let pending = {
+                    let copied =
+                        super::DurableInferenceControl::open(&replica, /*capacity*/ 32)?;
+                    let item = copied
+                        .native_record(RENEWED)
+                        .ok_or("missing dispatched request")?;
+                    assert!(item.request == prior.request);
+                    assert!(item.dispatch.is_some() && item.dispatch == prior.dispatch);
+                    assert!(item.observation.is_none());
+                    assert!(copied.native_record(super::STOP).is_none());
+                    item.clone()
+                };
+                assert!(std::fs::read(&replica)? == bytes);
+                eprintln!(
+                    "B04_SNAPSHOT prefix=true dispatched=true observation=false isolated=true"
+                );
+                let inspected = self.invoke_caller(probe, &request).await?;
+                assert!(inspected != interrupted && inspected != resumed);
+                assert!(
+                    !probe
+                        .root
+                        .join(format!("renewed-{inspected}.json"))
+                        .try_exists()?
+                );
+                let after = super::DurableInferenceControl::open(&replica, /*capacity*/ 32)?;
+                assert!(after.native_record(super::STOP).is_none());
+                let final_record = after.native_record(RENEWED).ok_or("missing check record")?;
+                assert!(
+                    final_record.request == pending.request
+                        && final_record.dispatch == pending.dispatch
+                );
+                let result = final_record
+                    .observation
+                    .as_ref()
+                    .ok_or("no check observation")?;
+                let reference = prior.observation.as_ref().ok_or("no host observation")?;
+                assert!(result.thread_id == reference.thread_id && result.model == reference.model);
+                assert!(result.model_provider == reference.model_provider);
+                if result.terminal_observed {
+                    assert!(result.succeeded() && result.output == reference.output);
+                    assert!(!result.turn_id.is_empty() && result.turn_id == reference.turn_id);
+                    assert!(
+                        result
+                            .codex_terminal_correlation_digest
+                            .as_ref()
+                            .is_some_and(|id| !id.is_empty())
+                    );
+                    eprintln!(
+                        "B04_SNAPSHOT terminal=true correlated=true same_output=true worker_exit=0"
+                    );
+                } else {
+                    assert!(held_without_evidence(result));
+                    eprintln!(
+                        "B04_SNAPSHOT terminal=false correlated=false reservation_held=true worker_exit=1"
+                    );
+                }
+                let updated = std::fs::read(&replica)?;
+                assert!(updated.len() > bytes.len() && updated.starts_with(bytes));
+                assert!(std::fs::read(&journal)? == original);
+                assert_eq!(route.terminal_checkpoint()?, state);
+                drop(after);
+                tokio::time::timeout(
+                    std::time::Duration::from_secs(10),
+                    read_existing_thread(
+                        probe,
+                        &request,
+                        pending.dispatch.as_ref().ok_or("no dispatch")?,
+                        reference,
+                    ),
+                )
+                .await??;
+                std::fs::remove_file(&replica)?;
+                eprintln!(
+                    "B04_SNAPSHOT primary_unchanged=true new_receipt=false calls=8 frames=3 journal={state}"
+                );
+            }
             resumed
         } else {
             self.invoke_caller(probe, &request).await?
@@ -680,14 +787,18 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
         assert_eq!(meta.uid(), uid);
     }
     assert_eq!(through_cli, request.worker_pin.is_some());
-    let mut journal = super::DurableInferenceControl::open(
-        &probe.root.join("ordinary.journal"),
-        /*capacity*/ 32,
-    )?;
+    let mut journal =
+        super::DurableInferenceControl::open(&request.journal_path(&probe), /*capacity*/ 32)?;
     if request.phase != ResponsePhase::Normal {
         assert!(through_cli && request.public_route && request.successor);
     }
-    if request.phase == ResponsePhase::ReadTerminal {
+    if request.phase == ResponsePhase::ReadDispatchCopy {
+        let pending = journal
+            .native_record(RENEWED)
+            .ok_or("absent pending dispatch")?;
+        assert!(pending.request.worker_generation == request.generation);
+        assert!(pending.dispatch.is_some() && pending.observation.is_none());
+    } else if request.phase == ResponsePhase::ReadTerminal {
         let saved = journal
             .native_record(RENEWED)
             .ok_or("lost durable result")?;
@@ -735,6 +846,10 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
         source.revalidate_shared_experience(&replay).await?;
         pin.run(&request, &probe, &prompt)?;
         source.revalidate_shared_experience(&replay).await?;
+        if request.phase == ResponsePhase::ReadDispatchCopy {
+            // This check is not an additional consumption.
+            return Ok(());
+        }
         if request.phase == ResponsePhase::DiscardAfterTerminal {
             // Exit this test subprocess before the caller receipt is created.
             // The worker has exited and its journal has been reopened already.
@@ -875,7 +990,7 @@ impl WorkerPin {
         serde_json::to_writer(&mut file, &request.verifier)?;
         file.sync_all()?;
         drop(file);
-        let journal = probe.root.join("ordinary.journal");
+        let journal = request.journal_path(probe);
         let mut worker = Command::new(&path)
             .env_clear()
             .env("HOME", &probe.root)
@@ -907,12 +1022,24 @@ impl WorkerPin {
         let output = worker.wait_with_output()?;
         std::fs::remove_file(&config)?;
         sent?;
-        assert!(output.status.success(), "host command failed");
+        if request.phase != ResponsePhase::ReadDispatchCopy {
+            assert!(output.status.success(), "host command failed");
+        }
         self.recheck()?;
         let opened = super::DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
         let record = opened.native_record(RENEWED).ok_or("missing host record")?;
         assert_eq!(record.request.worker_generation, request.generation);
         let saved = record.observation.as_ref().ok_or("missing host output")?;
+        if request.phase == ResponsePhase::ReadDispatchCopy {
+            let host_output: serde_json::Value = serde_json::from_slice(&output.stdout)?;
+            assert!(host_output == serde_json::to_value(saved)?);
+            if saved.terminal_observed {
+                assert!(output.status.success() && saved.succeeded());
+            } else {
+                assert!(output.status.code() == Some(1) && held_without_evidence(saved));
+            }
+            return Ok(());
+        }
         assert!(saved.succeeded());
         if request.phase == ResponsePhase::DiscardAfterTerminal {
             assert!(output.stdout.is_empty() && saved.terminal_observed);
@@ -923,4 +1050,119 @@ impl WorkerPin {
         assert!(opened.native_record(super::STOP).is_none());
         Ok(())
     }
+}
+
+// An explicit hold is not a successful reconciliation.
+fn held_without_evidence(
+    result: &codex_hepta_infer_core::durable_control::native::NativeRunOutput,
+) -> bool {
+    use codex_hepta_infer_core::durable_control::native::NativeBoundaryStatus;
+    use codex_hepta_infer_core::durable_control::native::NativeRunStatus;
+
+    !result.terminal_observed
+        && !result.succeeded()
+        && result.output.is_empty()
+        && result.status == NativeRunStatus::Indeterminate
+        && result.boundary_status == NativeBoundaryStatus::Indeterminate
+        && result.codex_terminal_correlation_digest.is_none()
+        && result.stop_reason.as_deref()
+            == Some(
+                "reopened after possible dispatch; thread/read found no exact terminal evidence; reservation held, no replay",
+            )
+}
+
+async fn read_existing_thread(
+    probe: &Probe,
+    request: &RenewedRequest,
+    dispatch: &codex_hepta_infer_core::durable_control::native::NativeDispatch,
+    reference: &codex_hepta_infer_core::durable_control::native::NativeRunOutput,
+) -> TestResult<()> {
+    use codex_app_server_client::RemoteAppServerClient;
+    use codex_app_server_client::RemoteAppServerConnectArgs;
+    use codex_app_server_client::RemoteAppServerEndpoint;
+    use codex_app_server_client::RemoteObservedTypedRequestError;
+    use codex_app_server_protocol::ClientRequest;
+    use codex_app_server_protocol::RequestId;
+    use codex_app_server_protocol::ThreadItem;
+    use codex_app_server_protocol::ThreadReadParams;
+    use codex_app_server_protocol::ThreadReadResponse;
+    use codex_utils_absolute_path::AbsolutePathBuf;
+
+    // Independent test observation after checking the worker result. No
+    // turn/start, user content, identifiers or server messages are emitted.
+    assert!(request.phase == ResponsePhase::ReadDispatchCopy);
+    assert!(reference.thread_id == dispatch.thread_id);
+    let owner = codex_hepta_agentd::AgentdClient::new(
+        request.control_socket.clone(),
+        AgentId::parse(&probe.consumer).map_err(|error| error.to_string())?,
+        request.generation,
+    )?;
+    let health = owner.health().await?;
+    assert!(health.ready && !health.fenced);
+    let ingress = owner.session_ingress().await?;
+    let socket_path = AbsolutePathBuf::from_absolute_path(ingress.socket_path)?;
+    let client = RemoteAppServerClient::connect_with_bounded_events(
+        RemoteAppServerConnectArgs {
+            endpoint: RemoteAppServerEndpoint::UnixSocket { socket_path },
+            client_name: "hepta-local-test-reader".to_owned(),
+            client_version: env!("CARGO_PKG_VERSION").to_string(),
+            experimental_api: true,
+            mcp_server_openai_form_elicitation: false,
+            opt_out_notification_methods: Vec::new(),
+            channel_capacity: 32,
+        },
+        64,
+    )
+    .await?;
+    let observed_home = client.codex_home().ok_or("missing local home")?.to_string();
+    assert!(Some(observed_home.as_str()) == health.home_root.to_str());
+    assert!(dispatch.app_server_version.is_some());
+    assert!(client.server_version() == dispatch.app_server_version.as_deref());
+    let result = client
+        .request_typed_observed_response::<ThreadReadResponse>(ClientRequest::ThreadRead {
+            request_id: RequestId::Integer(27),
+            params: ThreadReadParams {
+                thread_id: dispatch.thread_id.clone(),
+                include_turns: true,
+            },
+        })
+        .await;
+    match result {
+        Ok(view) => {
+            let thread = &view.response().thread;
+            assert!(thread.id == dispatch.thread_id);
+            assert!(thread.model_provider == dispatch.model_provider);
+            if let Some(turn) = thread
+                .turns
+                .iter()
+                .find(|turn| turn.id == reference.turn_id)
+            {
+                let mut text = String::new();
+                for item in &turn.items {
+                    if let ThreadItem::AgentMessage { text: part, .. } = item {
+                        text.push_str(part);
+                    }
+                }
+                assert!(text == reference.output);
+                eprintln!("B04_THREAD ready=true identity=true status=read turn=true output=true");
+            } else {
+                eprintln!(
+                    "B04_THREAD ready=true identity=true status=read turn=false output=false"
+                );
+            }
+        }
+        Err(RemoteObservedTypedRequestError::Server { observed }) => {
+            let mentions_ephemeral = observed
+                .error()
+                .message
+                .to_ascii_lowercase()
+                .contains("ephemeral");
+            eprintln!(
+                "B04_THREAD ready=true identity=true status=server_error mentions_ephemeral={mentions_ephemeral}"
+            );
+        }
+        Err(_) => return Err("thread/read did not receive an observed response".into()),
+    }
+    let _ = client.shutdown().await;
+    Ok(())
 }

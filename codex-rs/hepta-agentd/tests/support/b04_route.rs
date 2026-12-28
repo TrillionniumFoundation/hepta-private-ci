@@ -39,6 +39,7 @@ pub(super) struct Recovered {
     root: std::path::PathBuf,
     native: Option<std::sync::Arc<population::Native>>,
     pub recover: bool,
+    snapshot: Option<std::sync::Arc<population::DispatchCopy>>,
     replies: std::sync::Arc<std::sync::Mutex<Vec<&'static str>>>,
 }
 
@@ -53,6 +54,7 @@ impl Recovered {
             root,
             native: None,
             recover: false,
+            snapshot: None,
             replies: std::sync::Arc::new(std::sync::Mutex::new(Vec::new())),
         })
     }
@@ -73,6 +75,23 @@ impl Recovered {
         let mut value = Self::with_group()?;
         value.recover = true;
         Ok(value)
+    }
+
+    pub fn with_snapshot() -> TestResult<Self> {
+        let mut value = Self::with_recovery()?;
+        value.snapshot = Some(std::sync::Arc::new(population::DispatchCopy::default()));
+        Ok(value)
+    }
+
+    pub fn arm_dispatch(&self, journal: &std::path::Path) -> TestResult<()> {
+        if let Some(copy) = &self.snapshot {
+            copy.arm(journal)?;
+        }
+        Ok(())
+    }
+
+    pub fn dispatch_copy(&self) -> TestResult<Option<&[u8]>> {
+        self.snapshot.as_ref().map(|copy| copy.bytes()).transpose()
     }
 
     pub fn terminal_checkpoint(&self) -> TestResult<String> {
@@ -276,7 +295,14 @@ fn stream(
                 }
             );
             if let Some(native) = &distributed.native {
-                native.observe(index, &distributed.root, &a, &x)?
+                let label = native.observe(index, &distributed.root, &a, &x)?;
+                if index == 3
+                    && let Some(copy) = &distributed.snapshot
+                {
+                    // No response has left this loopback callback yet.
+                    copy.capture()?;
+                }
+                label
             } else {
                 match index {
                     0 => invoke("first", &a, &x)?,
