@@ -1,8 +1,10 @@
 //! Strict admission wrapper for the simplest-sufficient tabular operator.
 //!
 //! The original V1 functions remain available. This additive surface rejects
-//! duplicate underlying evidence even when callers relabel samples, and uses
-//! the artifact's canonical cell ordering for binary lookup after bounded
+//! duplicate underlying evidence even when callers relabel samples. Fitting uses
+//! the original learner's admission and cancellation checks before sample work.
+//! Prediction uses the artifact's canonical cell ordering for binary lookup after
+//! bounded
 //! structural validation on every call. Use LoadedTabularOperatorV1 for once-validated
 //! persisted candidates and O(log n) repeated lookups.
 
@@ -91,7 +93,10 @@ impl StdError for StrictLearnedOperatorError {
 
 impl From<LearnedOperatorError> for StrictLearnedOperatorError {
     fn from(value: LearnedOperatorError) -> Self {
-        Self::Learned(value)
+        match value {
+            LearnedOperatorError::DuplicateEvidence => Self::DuplicateEvidence,
+            other => Self::Learned(other),
+        }
     }
 }
 
@@ -172,6 +177,33 @@ mod tests {
                 LearnedOperatorError::WorkControl(crate::WorkControlError::Cancelled)
             ))
         ));
+    }
+
+    #[test]
+    fn op_05_cancelled_duplicate_plan_stops_at_the_original_control_boundary() {
+        let mut duplicate = plan();
+        duplicate.samples[1].evidence_digest = duplicate.samples[0].evidence_digest;
+        let (control, cancellation) = crate::WorkControlV1::new(1_000, 100).unwrap();
+        cancellation.cancel();
+        assert_eq!(
+            fit_tabular_operator_strict_controlled_v3(duplicate, &control),
+            Err(StrictLearnedOperatorError::Learned(
+                LearnedOperatorError::WorkControl(crate::WorkControlError::Cancelled)
+            ))
+        );
+    }
+
+    #[test]
+    fn op_05_oversized_duplicate_plan_stops_at_the_original_sample_limit() {
+        let mut oversized = plan();
+        oversized.samples =
+            vec![oversized.samples[0].clone(); crate::learned::MAX_COMPATIBILITY_SAMPLES + 1];
+        assert_eq!(
+            fit_tabular_operator_strict_v2(oversized),
+            Err(StrictLearnedOperatorError::Learned(
+                LearnedOperatorError::SampleLimit
+            ))
+        );
     }
 
     #[test]

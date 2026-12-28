@@ -4,6 +4,14 @@ use std::fmt;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 
+#[path = "z_conversion_enclosure.rs"]
+mod enclosure;
+
+pub use enclosure::ZEnclosureDispositionV1;
+pub use enclosure::ZQ24EnclosureV1;
+pub use enclosure::ZTransformIntervalV1;
+pub use enclosure::enclose_z_to_original_q24;
+
 const Q24_SCALE: f64 = 16_777_216.0;
 const Q24_HALF_ULP: f64 = 0.5 / Q24_SCALE;
 /// Keep `value * 2^24` within the exact-integer range of binary64 so midpoint
