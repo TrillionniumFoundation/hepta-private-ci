@@ -1,0 +1,105 @@
+{
+  "all_pair_admission_checks": {
+    "Direct_controls_frozen": true,
+    "all128_before_static_payload_bytes_same": true,
+    "fixed_mask15": true,
+    "fixed_step": true,
+    "same_actual_fee_contracts": true,
+    "same_before_owner_control": true,
+    "same_before_static15_CE_word": true,
+    "same_cohort": true,
+    "same_complete_before_words": true,
+    "same_lower_definition": true,
+    "same_run": true,
+    "same_source": true,
+    "same_target_law": true
+  },
+  "arms": {
+    "direct": {
+      "after_lower": 0.7369651979474998,
+      "before_lower": 0.7361543844615598,
+      "fixed_successful_path": true,
+      "hard_after": {
+        "best_static_development_diagnostic": 11,
+        "best_static_not_used_as_training_objective": true,
+        "best_static_value": 0.817634377480329,
+        "fixed_static15_value": 0.8171344010044232
+      },
+      "hard_before": {
+        "best_static_development_diagnostic": 9,
+        "best_static_not_used_as_training_objective": true,
+        "best_static_value": 0.8164151459538317,
+        "fixed_static15_value": 0.8158459994477358
+      },
+      "hard_metrics": {
+        "after_fixed_static15": 0.8171344010044232,
+        "hard_fixed_static15_CE_gain": 0.001288401556687413
+      },
+      "lower_gain": 0.0008108134859400318
+    },
+    "joint": {
+      "after_lower": 0.6780078190150132,
+      "before_lower": 0.6723243624628412,
+      "fixed_successful_path": true,
+      "hard_after": {
+        "CE_minus_best_static": -0.0078119267773837375,
+        "NDU_minus_best_static": -0.06529906280085929,
+        "best_static_development_diagnostic": 11,
+        "external_CE": 0.8098351156902157,
+        "hard_SSE_numeric_and_actual_edit_distance_text": true,
+        "recursive_NDU": 0.7523479796667402,
+        "strongest_static_is_posthoc_development_diagnostic_not_router": true
+      },
+      "hard_before": {
+        "CE_minus_best_static": -0.01423910849296306,
+        "NDU_minus_best_static": -0.07624784365995385,
+        "best_static_development_diagnostic": 9,
+        "external_CE": 0.8021760374608686,
+        "hard_SSE_numeric_and_actual_edit_distance_text": true,
+        "recursive_NDU": 0.7401673022938778,
+        "strongest_static_is_posthoc_development_diagnostic_not_router": true
+      },
+      "hard_metrics": {
+        "after_fixed_static15": 0.8171470629345364,
+        "hard_external_CE_gain": 0.007659078229347083,
+        "hard_recursive_NDU_gain": 0.012180677372862325
+      },
+      "lower_gain": 0.0056834565521719504
+    }
+  },
+  "control_archive": {
+    "bytes": 2639403,
+    "path": "/home/qian-qi/work/ndu-hard-lower-paired-29c21622-20261227-v2/first_paired_v1/CONTROL.original.zip",
+    "sha256": "f4426396c69cba022613ba689aa7e9369a313da849288eeae190c411abb518e1"
+  },
+  "control_archive_members": 223,
+  "independent_complete_scientific_archive_audit_passed": false,
+  "job_id": "1a2b9edeecc-49c7-1bbb",
+  "run_identity": "db784932479fdf313a662c68cb30c6114c38f9f06b9989fbea4f117f86718f2a",
+  "same_external_CE_joint_minus_Direct_static15": -0.007299285314207538,
+  "same_static15_joint_minus_Direct_static15": 1.2661930113178066e-05,
+  "schema": "ndu.paired-v2.root-control-readback.v1",
+  "scientific_archives_remain_on_ROG": {
+    "direct": {
+      "completed_arm_admission": true,
+      "reported_archive": {
+        "bytes": 134623594,
+        "path": "/home/qian-qi/work/ndu-hard-lower-paired-29c21622-20261227-v2/first_paired_v1/direct_readback/direct.original.zip",
+        "sha256": "19820cbc436662f72eb98ba463afd0000370ffc3ea10b07c868be5a9687b342b"
+      }
+    },
+    "joint": {
+      "completed_arm_admission": true,
+      "reported_archive": {
+        "bytes": 328893097,
+        "path": "/home/qian-qi/work/ndu-hard-lower-paired-29c21622-20261227-v2/first_paired_v1/joint_readback/joint.original.zip",
+        "sha256": "cadb0fb079e7babef9677a148de371f3a73884b41a8e0c8a80cdec18ef064f54"
+      }
+    }
+  },
+  "scope": "two previously exposed development rows; same BEFORE, law, targets, fees, fixed 1/16 step; no foundation or heldout claim",
+  "source_manifest_sha256": "aed075ee31475f603c4fad3d3669e054fc97183d0a8dca43ef5ba4021ab2dbbe",
+  "source_payload_files": 186,
+  "status": "PASS_COMPLETE_CONTROL_ARCHIVE_AND_SOURCE_ONLY_SCIENTIFIC_ARCHIVE_PEER_PENDING",
+  "wall_seconds": 617.6149722661357
+}

@@ -1,0 +1,17 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "from pathlib import Path\nimport gzip,hashlib,json,os,resource,shutil,time\nROOT=Path(\"/home/qian-qi/work/ndu-hard-lower-paired-29c21622-20261227-v2/first_paired_v1\")\nOUTPUT=ROOT/\"transport_gzip_v1\"\nINPUTS=[(\"CONTROL.original.zip\",2639403,\"f4426396c69cba022613ba689aa7e9369a313da849288eeae190c411abb518e1\"),(\"joint_readback/joint.original.zip\",328893097,\"cadb0fb079e7babef9677a148de371f3a73884b41a8e0c8a80cdec18ef064f54\"),(\"direct_readback/direct.original.zip\",134623594,\"19820cbc436662f72eb98ba463afd0000370ffc3ea10b07c868be5a9687b342b\")]\nresource.setrlimit(resource.RLIMIT_AS,(1073741824,1073741824))\nresource.setrlimit(resource.RLIMIT_CPU,(180,200))\nresource.setrlimit(resource.RLIMIT_FSIZE,(536870912,536870912))\nresource.setrlimit(resource.RLIMIT_CORE,(0,0))\nassert shutil.disk_usage(ROOT).free>=1073741824\nOUTPUT.mkdir(mode=0o700)\nstarted=time.monotonic(); rows=[]\nfor name,size,sha in INPUTS:\n p=ROOT/name; stat_before=p.stat(); assert stat_before.st_size==size\n out=OUTPUT/(p.name+\".gz\"); h=hashlib.sha256(); n=0\n with p.open(\"rb\") as f,out.open(\"xb\") as g:\n  with gzip.GzipFile(filename=\"\",mode=\"wb\",fileobj=g,compresslevel=6,mtime=0) as z:\n   while True:\n    b=f.read(1048576)\n    if not b:break\n    n+=len(b);h.update(b);z.write(b)\n  g.flush();os.fsync(g.fileno())\n assert n==size and h.hexdigest()==sha\n s=p.stat(); assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(stat_before.st_dev,stat_before.st_ino,stat_before.st_size,stat_before.st_mtime_ns,stat_before.st_ctime_ns)\n h=hashlib.sha256();n=0\n with gzip.open(out,\"rb\") as f:\n  while True:\n   b=f.read(1048576)\n   if not b:break\n   n+=len(b);h.update(b)\n assert n==size and h.hexdigest()==sha\n gh=hashlib.sha256()\n with out.open(\"rb\") as f:\n  while True:\n   b=f.read(1048576)\n   if not b:break\n   gh.update(b)\n rows.append({\"original\":{\"path\":str(p),\"bytes\":size,\"sha256\":sha},\"gzip\":{\"path\":str(out),\"bytes\":out.stat().st_size,\"sha256\":gh.hexdigest()},\"decompressed_original_sha_verified\":True})\nreport={\"schema\":\"ndu.lossless-transport.v1\",\"new_science_calls\":0,\"originals_mutated\":False,\"files\":rows,\"wall_seconds\":time.monotonic()-started}\nwith (OUTPUT/\"TRANSPORT_RECEIPT.json\").open(\"x\") as f:json.dump(report,f,sort_keys=True);f.write(\"\\n\");f.flush();os.fsync(f.fileno())\nfd=os.open(OUTPUT,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)\nfd=os.open(ROOT,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)\nprint(json.dumps(report,sort_keys=True),flush=True)\n"
+  ],
+  "cwd": "/home/qian-qi/work/ndu-hard-lower-paired-29c21622-20261227-v2",
+  "idempotency_key": "ndu-hard-lower-paired-lossless-transport-29c21622-v1",
+  "timeout_seconds": 240,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 1073741824,
+  "nice": 15
+}
