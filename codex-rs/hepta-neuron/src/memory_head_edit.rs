@@ -121,6 +121,64 @@ pub fn compile_memory_cell_weight_edit_v1(
     artifact: &MemoryCellArtifactV1,
     request: &MemoryCellEditRequestV1,
 ) -> Result<CompiledMemoryCellEditV1, MemoryCellWeightEditErrorV1> {
+    let prepared = prepare_memory_cell_edit(artifact, request)?;
+    let float_proposal = compile_affine_weight_edit_v1(
+        &prepared.head,
+        &prepared.affine_rows,
+        request.maximum_delta_l2,
+    )
+    .map_err(MemoryCellWeightEditErrorV1::Affine)?;
+    let finished = finalize_memory_cell_edit(
+        artifact,
+        request,
+        prepared,
+        &float_proposal.parameters,
+        |_| {},
+    )?;
+    Ok(CompiledMemoryCellEditV1 {
+        request_digest: finished.request_digest,
+        edit_profile_digest: finished.edit_profile_digest,
+        candidate_artifact: finished.candidate_artifact,
+        float_proposal,
+        quantized_delta_l2: finished.quantized_delta_l2,
+        head_bound: finished.head_bound,
+        integer_constraints: finished.integer_constraints,
+        maximum_integer_residual_q24: finished.maximum_integer_residual_q24,
+    })
+}
+
+type IntegerEditRow = (
+    Digest32,
+    Vec<i64>,
+    super::MemoryCellReadoutV1,
+    Vec<i64>,
+    i64,
+);
+
+/// Private immutable preparation shared with the finite experiment. No permit.
+pub(super) struct PreparedMemoryCellEditV1 {
+    pub(super) head: FrozenAffineHeadV1,
+    pub(super) affine_rows: Vec<AffineEditConstraintV1>,
+    integer_rows: Vec<IntegerEditRow>,
+    request_bytes: Vec<u8>,
+    edit_profile_digest: Digest32,
+}
+
+/// Integer validation result, deliberately separate from a QR proposal.
+pub(super) struct FinalizedMemoryCellEditV1 {
+    pub(super) request_digest: Digest32,
+    pub(super) edit_profile_digest: Digest32,
+    pub(super) candidate_artifact: Vec<u8>,
+    pub(super) quantized_delta_l2: f64,
+    pub(super) head_bound: MemoryCellHeadEditBoundV1,
+    pub(super) integer_constraints: Vec<MemoryCellIntegerConstraintV1>,
+    pub(super) maximum_integer_residual_q24: i64,
+}
+
+pub(super) fn prepare_memory_cell_edit(
+    artifact: &MemoryCellArtifactV1,
+    request: &MemoryCellEditRequestV1,
+) -> Result<PreparedMemoryCellEditV1, MemoryCellWeightEditErrorV1> {
     use MemoryCellWeightEditErrorV1 as E;
     let hidden = artifact.hidden_width;
     let bits = artifact.output_bits;
@@ -269,12 +327,48 @@ pub fn compile_memory_cell_weight_edit_v1(
             tolerance,
         ));
     }
-    let float_proposal =
-        compile_affine_weight_edit_v1(&head, &affine_rows, request.maximum_delta_l2)
-            .map_err(E::Affine)?;
+    Ok(PreparedMemoryCellEditV1 {
+        head,
+        affine_rows,
+        integer_rows,
+        request_bytes,
+        edit_profile_digest,
+    })
+}
+
+/// Borrowed observations of work actually completed by integer finalization.
+/// Production uses a no-op observer; the finite experiment retains failures.
+pub(super) enum FinalizationEvent<'a> {
+    CandidateBytes(&'a [u8]),
+    HeadBound(&'a MemoryCellHeadEditBoundV1),
+    IntegerRow(&'a MemoryCellIntegerConstraintV1),
+}
+
+/// Caller supplies its already validated float proposal. This function enforces
+/// the complete original integer artifact, trust-region, head and row gates.
+pub(super) fn finalize_memory_cell_edit(
+    artifact: &MemoryCellArtifactV1,
+    request: &MemoryCellEditRequestV1,
+    prepared: PreparedMemoryCellEditV1,
+    parameters: &[f64],
+    mut observe: impl for<'a> FnMut(FinalizationEvent<'a>),
+) -> Result<FinalizedMemoryCellEditV1, MemoryCellWeightEditErrorV1> {
+    use MemoryCellWeightEditErrorV1 as E;
+    let hidden = artifact.hidden_width;
+    let bits = artifact.output_bits;
+    let second = (artifact.input_dimension + 1) * hidden;
+    // Private callers cannot silently omit an output row or supply extra words.
+    if parameters.len() != (hidden + 1) * bits {
+        return Err(E::InvalidRequest);
+    }
+    let PreparedMemoryCellEditV1 {
+        integer_rows,
+        request_bytes,
+        edit_profile_digest,
+        ..
+    } = prepared;
     let mut words = artifact.weights.clone();
-    for (bit, row) in float_proposal
-        .parameters
+    for (bit, row) in parameters
         .chunks_exact(hidden + 1)
         .enumerate()
     {
@@ -306,8 +400,10 @@ pub fn compile_memory_cell_weight_edit_v1(
     for value in words {
         candidate_artifact.extend_from_slice(&value.to_le_bytes());
     }
+    observe(FinalizationEvent::CandidateBytes(&candidate_artifact));
     let candidate = MemoryCellArtifactV1::from_bytes(&candidate_artifact).map_err(E::Candidate)?;
     let head_bound = artifact.head_edit_bound(&candidate).map_err(E::HeadBound)?;
+    observe(FinalizationEvent::HeadBound(&head_bound));
     if head_bound
         .raw_logit_delta_bound_q24
         .iter()
@@ -328,11 +424,7 @@ pub fn compile_memory_cell_weight_edit_v1(
             .map(|(a, b)| (a - b).abs())
             .max()
             .unwrap_or(0);
-        if residual > tolerance {
-            return Err(E::IntegerResidual);
-        }
-        maximum_integer_residual_q24 = maximum_integer_residual_q24.max(residual);
-        integer_constraints.push(MemoryCellIntegerConstraintV1 {
+        let row = MemoryCellIntegerConstraintV1 {
             input_digest,
             source_logits_q24: original.logits_q24,
             target_logits_q24: target,
@@ -340,13 +432,18 @@ pub fn compile_memory_cell_weight_edit_v1(
             source_value: original.value,
             candidate_value: actual.value,
             maximum_absolute_residual_q24: residual,
-        });
+        };
+        observe(FinalizationEvent::IntegerRow(&row));
+        if residual > tolerance {
+            return Err(E::IntegerResidual);
+        }
+        maximum_integer_residual_q24 = maximum_integer_residual_q24.max(residual);
+        integer_constraints.push(row);
     }
-    Ok(CompiledMemoryCellEditV1 {
+    Ok(FinalizedMemoryCellEditV1 {
         request_digest: Digest32::of_bytes(&request_bytes),
         edit_profile_digest,
         candidate_artifact,
-        float_proposal,
         quantized_delta_l2,
         head_bound,
         integer_constraints,

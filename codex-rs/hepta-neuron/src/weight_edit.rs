@@ -285,28 +285,8 @@ pub fn compile_affine_weight_edit_v1(
         .zip(&delta)
         .map(|(w, d)| if *d == 0.0 { *w } else { w + d })
         .collect();
-    finite(&parameters)?;
-    // Measure the represented parameter edit, including rounding on addition.
-    let actual_delta: Vec<_> = parameters
-        .iter()
-        .zip(&head.parameters)
-        .map(|(new, old)| new - old)
-        .collect();
-    let delta_l2 = norm(&actual_delta);
-    finite(&[delta_l2])?;
-    if delta_l2 > maximum_delta_l2 {
-        return Err(E::TrustRegion);
-    }
-    let mut maximum_output_residual = 0.0_f64;
-    for (row, target) in rows {
-        for (weights, expected) in parameters.chunks_exact(width).zip(target) {
-            let error = (dot(weights, &row) - expected).abs();
-            if !error.is_finite() || error > RESIDUAL_LIMIT * (1.0 + expected.abs()) {
-                return Err(E::NumericallyUnresolved);
-            }
-            maximum_output_residual = maximum_output_residual.max(error);
-        }
-    }
+    let (delta_l2, maximum_output_residual) =
+        validate_affine_parameters(head, &parameters, &rows, maximum_delta_l2)?;
     let request_digest = Digest32::of_bytes(&request);
     let mut candidate = b"hepta.compiled-affine-edit.v1\0".to_vec();
     candidate.extend_from_slice(request_digest.as_array());
@@ -323,7 +303,56 @@ pub fn compile_affine_weight_edit_v1(
     })
 }
 
-fn validate_group(group: &WeightOutputGroupV1) -> Result<(), WeightEditErrorV1> {
+/// Reuse the actual represented-parameter and complete-row gates. This private
+/// helper grants no optimizer identity or authority to its caller.
+pub(crate) fn validate_affine_parameters(
+    head: &FrozenAffineHeadV1,
+    parameters: &[f64],
+    rows: &[(Vec<f64>, Vec<f64>)],
+    maximum_delta_l2: f64,
+) -> Result<(f64, f64), WeightEditErrorV1> {
+    use WeightEditErrorV1 as E;
+    let width = head.feature_width.checked_add(1).ok_or(E::Shape)?;
+    if parameters.len() != head.parameters.len()
+        || parameters.is_empty()
+        || parameters.len() % width != 0
+        || rows.is_empty()
+        || rows.iter().any(|(row, target)| {
+            row.len() != width || target.len() != parameters.len() / width
+        })
+    {
+        return Err(E::Shape);
+    }
+    finite(parameters)?;
+    finite(&[maximum_delta_l2])?;
+    if maximum_delta_l2 < 0.0 {
+        return Err(E::TrustRegion);
+    }
+    // Measure the represented parameter edit, including rounding on addition.
+    let actual_delta: Vec<_> = parameters
+        .iter()
+        .zip(&head.parameters)
+        .map(|(new, old)| new - old)
+        .collect();
+    let delta_l2 = norm(&actual_delta);
+    finite(&[delta_l2])?;
+    if delta_l2 > maximum_delta_l2 {
+        return Err(E::TrustRegion);
+    }
+    let mut maximum_output_residual = 0.0_f64;
+    for (row, target) in rows {
+        for (weights, expected) in parameters.chunks_exact(width).zip(target) {
+            let error = (dot(weights, row) - expected).abs();
+            if !error.is_finite() || error > RESIDUAL_LIMIT * (1.0 + expected.abs()) {
+                return Err(E::NumericallyUnresolved);
+            }
+            maximum_output_residual = maximum_output_residual.max(error);
+        }
+    }
+    Ok((delta_l2, maximum_output_residual))
+}
+
+pub(crate) fn validate_group(group: &WeightOutputGroupV1) -> Result<(), WeightEditErrorV1> {
     use WeightDecoderV1 as D;
     use WeightTargetV1 as T;
     let valid = match (group.target, group.decoder, group.width) {
@@ -344,11 +373,11 @@ fn validate_group(group: &WeightOutputGroupV1) -> Result<(), WeightEditErrorV1> 
     }
 }
 
-fn dot(a: &[f64], b: &[f64]) -> f64 {
+pub(crate) fn dot(a: &[f64], b: &[f64]) -> f64 {
     a.iter().zip(b).fold(0.0, |sum, (x, y)| sum + x * y)
 }
 
-fn norm(values: &[f64]) -> f64 {
+pub(crate) fn norm(values: &[f64]) -> f64 {
     values
         .iter()
         .fold(0.0_f64, |length, value| length.hypot(*value))
