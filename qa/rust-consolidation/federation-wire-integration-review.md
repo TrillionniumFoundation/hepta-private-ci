@@ -189,3 +189,39 @@ compilation or deployment result. Native tests and Clippy remain pending; the
 local executor has no Rust/just toolchain. The retained capacity executable is
 still a separate unfinished target-wiring increment. Authorized credential
 restart provisioning and the selected secure transport remain host duties.
+
+## Stage four: restore the capacity executable to an intentional target
+
+The retained `rollup-rescue/src/bin/memory_federation_capacity_probe.rs` is moved
+with Git history to `src/bin/memory_federation_capacity_probe.rs` and explicitly
+registered as the `memory_federation_capacity_probe` Cargo binary. This location
+also belongs to the existing Bazel macro's `src/**/*.rs` inputs; its binary list
+comes from Cargo metadata. No shared Bazel rule or dependency is changed.
+
+The two missing `ReplayCacheV1::admit_key` calls now pass the existing
+`ReplayAdmissionV1` record with identical peer/key/generation/nonce, expiry and
+observation values. Constants and metrics definitions are byte-identical, as is
+the entire cleanup, durable-capacity, cancellation, snapshot and restore tail.
+All original capacity refusal and bounded-cleanup checks remain.
+
+Native target compilation and actual measurement are pending. The executable
+continues to label its durations as diagnostics, not release thresholds, and
+requires external real-transport/two-host qualification. It produces no
+credentials and confers no new deployment authority. The remaining gates are:
+
+```text
+# Repository root
+just bazel-lock-update
+bazel build //codex-rs/hepta-memory-federation-wire:memory_federation_capacity_probe
+
+# codex-rs
+just test -p codex-hepta-memory-federation-wire
+cargo run --locked -p codex-hepta-memory-federation-wire --bin memory_federation_capacity_probe -- /tmp/federation-capacity.json
+just fix -p codex-hepta-memory-federation-wire
+just fmt
+```
+
+The local executor cannot run these gates because it has no Rust/just/Bazel
+toolchain. Static verification confirms the declared target path, all imported
+wire API exports, preserved measurement/check bodies, balanced delimiters and
+valid TOML/JSON. These checks do not replace native execution.

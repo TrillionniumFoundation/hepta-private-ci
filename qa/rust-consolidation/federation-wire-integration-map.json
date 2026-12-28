@@ -1646,5 +1646,16 @@
     "security_boundary": "same directional generation/time checks, frame MAC, durable replay/attempt ACK, pending completion revalidation, expiry and correlation gates; no implicit trust migration",
     "validation": "static module paths, original public verify/MAC and V1 credential implementation/test equality, delimiter and diff checks; native pending",
     "remaining": "retained capacity probe is not yet a build target; target-host secure transport and authority provisioning are not claimed"
+  },
+  "phase_four": {
+    "retained_source": "codex-rs/hepta-memory-federation-wire/rollup-rescue/src/bin/memory_federation_capacity_probe.rs",
+    "active_source": "codex-rs/hepta-memory-federation-wire/src/bin/memory_federation_capacity_probe.rs",
+    "change": "history-preserving rename into src/bin plus two ReplayAdmissionV1 call adaptations",
+    "cargo_target": "memory_federation_capacity_probe",
+    "bazel_target": "//codex-rs/hepta-memory-federation-wire:memory_federation_capacity_probe",
+    "bazel_source_rule": "existing codex_rust_crate consumes manifest-derived binaries and src/**/*.rs; no shared macro change",
+    "preserved": "metrics/constants and entire cleanup, durable capacity, cancellation, snapshot and restore tail byte-identical",
+    "native_status": "target compilation and actual probe measurements pending",
+    "claim_limit": "single-process logical-host diagnostic; no transport, production SLO, or authorized deployment qualification"
   }
 }

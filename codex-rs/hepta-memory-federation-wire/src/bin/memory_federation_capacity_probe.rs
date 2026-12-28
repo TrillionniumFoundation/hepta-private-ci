@@ -13,6 +13,7 @@ use codex_hepta_memory_federation_wire::FederationCancelMessageV1;
 use codex_hepta_memory_federation_wire::FederationCancellationReasonV1;
 use codex_hepta_memory_federation_wire::FederationRecoveryError;
 use codex_hepta_memory_federation_wire::FederationRecoveryLimitsV1;
+use codex_hepta_memory_federation_wire::ReplayAdmissionV1;
 use codex_hepta_memory_federation_wire::ReplayCacheV1;
 use codex_hepta_memory_federation_wire::ReplayError;
 use codex_hepta_types::Digest32;
@@ -68,34 +69,30 @@ fn main() -> Result<(), Box<dyn Error>> {
         let peer_id = sid(&format!("live-peer-{peer}"))?;
         let key_id = sid(&format!("live-key-{peer}"))?;
         for slot in 0..REPLAY_PER_PEER {
-            live.admit_key(
-                FederationReplayKeyV1 {
-                    sender_peer_id: &peer_id,
-                    receiver_peer_id: &local,
-                    key_id: &key_id,
-                    generation: 1,
-                    nonce: &nonce(peer, slot),
-                },
-                EXPIRES,
-                NOW,
-            )?;
+            live.admit(ReplayAdmissionV1 {
+                sender_peer_id: &peer_id,
+                receiver_peer_id: &local,
+                key_id: &key_id,
+                generation: 1,
+                nonce: &nonce(peer, slot),
+                expires_unix_ms: EXPIRES,
+                now_unix_ms: NOW,
+            })?;
         }
     }
     let live_fill_nanos = nanos(started.elapsed());
     let live_replay_entries = live.len();
     let mut live_partition_rejections = 0;
     for peer in 0..PEERS {
-        match live.admit_key(
-            FederationReplayKeyV1 {
-                sender_peer_id: &sid(&format!("live-peer-{peer}"))?,
-                receiver_peer_id: &local,
-                key_id: &sid(&format!("live-key-{peer}"))?,
-                generation: 1,
-                nonce: &nonce(peer, REPLAY_PER_PEER),
-            },
-            EXPIRES,
-            NOW,
-        ) {
+        match live.admit(ReplayAdmissionV1 {
+            sender_peer_id: &sid(&format!("live-peer-{peer}"))?,
+            receiver_peer_id: &local,
+            key_id: &sid(&format!("live-key-{peer}"))?,
+            generation: 1,
+            nonce: &nonce(peer, REPLAY_PER_PEER),
+            expires_unix_ms: EXPIRES,
+            now_unix_ms: NOW,
+        }) {
             Err(ReplayError::CapacityExhausted | ReplayError::CredentialCapacityExhausted) => {
                 live_partition_rejections += 1;
             }
