@@ -23,17 +23,17 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> Self {
-        let directory = tempfile::tempdir().expect("temporary authority directory");
+        let directory = tempfile::tempdir().unwrap_or_else(|error| panic!("temporary authority directory: {error:?}"));
         let root = directory
             .path()
             .canonicalize()
-            .expect("canonical directory");
+            .unwrap_or_else(|error| panic!("canonical directory: {error:?}"));
         fs::set_permissions(&root, fs::Permissions::from_mode(0o700))
-            .expect("private authority directory");
+            .unwrap_or_else(|error| panic!("private authority directory: {error:?}"));
         let agent_id = agent_id();
         let now = SystemTime::now()
             .duration_since(UNIX_EPOCH)
-            .expect("wall clock")
+            .unwrap_or_else(|error| panic!("wall clock: {error:?}"))
             .as_secs();
         let owner = OwnerBinding {
             agent_id: agent_id.clone(),
@@ -52,7 +52,7 @@ impl Fixture {
             lease_generation: 2,
             authority_epoch: 11,
             owner_epoch: 13,
-            lease_expires_at_unix_seconds: now.checked_add(3_600).expect("expiry"),
+            lease_expires_at_unix_seconds: now.checked_add(3_600).unwrap_or_else(|| panic!("expiry")),
             opaque_token: b"external-test-opaque-token".to_vec(),
             expected_cut: CognitiveRecoveryAnchor {
                 profile: "hepta:cognitive:exact-current-cut:v1".to_string(),
@@ -86,47 +86,47 @@ impl Fixture {
 
     fn source(&self) -> FileProductionAuthority {
         FileProductionAuthority::new(self.path.clone(), self.trust(), self.owner.clone())
-            .expect("pinned external authority reader")
+            .unwrap_or_else(|error| panic!("pinned external authority reader: {error:?}"))
     }
 
     fn publish(&self, claims: &ProductionWriterBootstrapV1) {
         self.publish_bytes(
-            &serde_json::to_vec(&self.sign(claims)).expect("signed publication JSON"),
+            &serde_json::to_vec(&self.sign(claims)).unwrap_or_else(|error| panic!("signed publication JSON: {error:?}")),
         );
     }
 
     fn publish_bytes(&self, bytes: &[u8]) {
         let mut pending =
-            tempfile::NamedTempFile::new_in(&self.root).expect("private temporary publication");
+            tempfile::NamedTempFile::new_in(&self.root).unwrap_or_else(|error| panic!("private temporary publication: {error:?}"));
         pending
             .as_file()
             .set_permissions(fs::Permissions::from_mode(0o600))
-            .expect("private publication permissions");
-        pending.write_all(bytes).expect("complete publication");
-        pending.as_file().sync_all().expect("publication fsync");
+            .unwrap_or_else(|error| panic!("private publication permissions: {error:?}"));
+        pending.write_all(bytes).unwrap_or_else(|error| panic!("complete publication: {error:?}"));
+        pending.as_file().sync_all().unwrap_or_else(|error| panic!("publication fsync: {error:?}"));
         pending
             .persist(&self.path)
-            .expect("atomic publication replacement");
+            .unwrap_or_else(|error| panic!("atomic publication replacement: {error:?}"));
         fs::File::open(&self.root)
-            .expect("publication directory")
+            .unwrap_or_else(|error| panic!("publication directory: {error:?}"))
             .sync_all()
-            .expect("publication directory fsync");
+            .unwrap_or_else(|error| panic!("publication directory fsync: {error:?}"));
     }
 }
 
 fn agent_id() -> AgentId {
-    AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("fixture AgentId")
+    AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap_or_else(|error| panic!("fixture AgentId: {error:?}"))
 }
 
 fn foreign_agent_id() -> AgentId {
-    AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13").expect("foreign AgentId")
+    AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13").unwrap_or_else(|error| panic!("foreign AgentId: {error:?}"))
 }
 
 fn sign(
     key: &SigningKey,
     claims: &ProductionWriterBootstrapV1,
 ) -> SignedProductionWriterBootstrapV1 {
-    let payload = production_writer_bootstrap_payload_v1(claims).expect("canonical signing input");
+    let payload = production_writer_bootstrap_payload_v1(claims).unwrap_or_else(|error| panic!("canonical signing input: {error:?}"));
     SignedProductionWriterBootstrapV1 {
         claims: claims.clone(),
         signature: key.sign(&payload).to_bytes().to_vec(),
@@ -138,7 +138,7 @@ fn assert_fenced(source: &FileProductionAuthority) {
         source
             .observation
             .lock()
-            .expect("reader observation")
+            .unwrap_or_else(|error| panic!("reader observation: {error:?}"))
             .failed,
         "a refused live publication must permanently fence this reader"
     );

@@ -274,5 +274,5 @@ fn profile_json() -> Vec<u8> {
         },
         "risk": risk
     }))
-    .expect("profile json")
+    .unwrap_or_else(|error| panic!("profile json: {error:?}"))
 }
