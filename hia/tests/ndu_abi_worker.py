@@ -3,6 +3,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import ctypes
 from dataclasses import asdict
+import hashlib
 import json
 from pathlib import Path
 import struct
@@ -104,9 +105,15 @@ def current_sources(module, paths, report):
                 and len(set(expected)) == len(expected), 'NDU qualification input scope differs')
     bound = {str(source): source_info, str(contract_path): runtime.identity(contract_path)}
     for row in rows:
-        abi.require(set(row) == {'path', 'bytes', 'sha256'}, 'qualification row fields differ')
+        abi.require(type(row) is dict and set(row) in ({"path", "bytes", "sha256"}, {"path", "bytes", "sha256", "git_blob"})
+                    and type(row["bytes"]) is int, "qualification row fields differ")
         info = runtime.identity(ROOT / row['path'])
         abi.require(originals.info_equal(row, info), 'current qualification input differs: ' + row['path'])
+        if "git_blob" in row:
+            raw = (ROOT / row["path"]).read_bytes()
+            blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            abi.require(hashlib.sha256(raw).hexdigest() == row["sha256"] and blob == row["git_blob"],
+                        "qualification Git blob differs: " + row["path"])
         bound[info['path']] = info
     abi.require(json.loads((ROOT / 'hia/toolchain.json').read_bytes())['revision'] == contract['hepta_revision']
                 == 'dc7c2d68440cc030426054e19665b6f20a85290a'

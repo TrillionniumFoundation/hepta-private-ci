@@ -100,8 +100,14 @@ def prepare(root, modules):
                 "HIA source changed; review its ABI contract before rebinding")
         rows = contract.get("qualification_sources")
         require(isinstance(rows, list) and rows
-                and all(isinstance(row, dict)
-                        and set(row) == {"path", "bytes", "sha256"} for row in rows),
+                and all(type(row) is dict and set(row) in ({"path", "bytes", "sha256"}, {"path", "bytes", "sha256", "git_blob"})
+                        and type(row["bytes"]) is int and row["bytes"] >= 0
+                        and isinstance(row["sha256"], str) and len(row["sha256"]) == 64
+                        and all(value in "0123456789abcdef" for value in row["sha256"])
+                        and ("git_blob" not in row or (isinstance(row["git_blob"], str)
+                             and len(row["git_blob"]) == 40
+                             and all(value in "0123456789abcdef" for value in row["git_blob"])))
+                        for row in rows),
                 "qualification inventory fields differ")
         paths = [row["path"] for row in rows]
         require(all(isinstance(path, str) for path in paths)
@@ -109,9 +115,14 @@ def prepare(root, modules):
                 and {source_path, gate, "hia/toolchain.json"}.issubset(paths),
                 "qualification inventory is incomplete or duplicated")
         current = []
-        for path in paths:
+        for row in rows:
+            path = row["path"]
             raw = read_source(root, path, observed)
-            current.append({"path": path, "bytes": len(raw), "sha256": digest(raw)})
+            refreshed = {"path": path, "bytes": len(raw), "sha256": digest(raw)}
+            if "git_blob" in row:
+                refreshed["git_blob"] = hashlib.sha1(
+                    b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            current.append(refreshed)
         candidate = dict(contract)
         candidate["hepta_revision"] = revision
         candidate["qualification_sources"] = current

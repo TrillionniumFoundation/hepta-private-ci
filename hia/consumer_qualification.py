@@ -365,7 +365,7 @@ TIMESTAMP_ORIGINAL_FIXTURES = {
         "hia/tests/fixtures/objective_timestamp_abi_original.py.txt",
 }
 TIMESTAMP_CURRENT_ABI = (
-    10152, "e5a1d56ba9edd7501306aeb70b9e8d36dc706c169fca3af9ab938ff8cbf2a5ff",
+    10501, "21a7a6954218135abadebf7bb9d6b7a98f39da16873861f21c63456efaf83f23",
 )
 
 
@@ -661,7 +661,7 @@ def _admit_learned_order_sources(repo, directory, value, record):
                 str(contract_path)}
     seen = set()
     for row in rows:
-        C.require(isinstance(row, dict) and set(row) == {"path", "bytes", "sha256"},
+        C.require(type(row) is dict and set(row) in ({"path", "bytes", "sha256"}, {"path", "bytes", "sha256", "git_blob"}),
                   "learned-order caller binding fields differ")
         relative = Path(row["path"])
         C.require(not relative.is_absolute() and ".." not in relative.parts
@@ -672,6 +672,12 @@ def _admit_learned_order_sources(repo, directory, value, record):
         C.require(type(row["bytes"]) is int and path.stat().st_size == row["bytes"]
                   and sources.get(str(path)) == row["sha256"],
                   "learned-order caller source binding differs")
+        raw = path.read_bytes()
+        C.require(len(raw) == row["bytes"] and hashlib.sha256(raw).hexdigest() == row["sha256"],
+                  "learned-order caller bytes differ")
+        if "git_blob" in row:
+            blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            C.require(blob == row["git_blob"], "learned-order caller Git blob differs")
         expected.add(str(path))
     C.require(set(sources) == expected, "learned-order source and library inventory differs")
     for name, digest in sources.items():

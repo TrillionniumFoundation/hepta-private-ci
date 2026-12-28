@@ -105,6 +105,8 @@ QUALIFICATION_PATHS = (
 
 
 def qualification_sources(contract, report):
+    import hashlib
+
     rows = contract.get("qualification_sources")
     require(isinstance(rows, list)
             and all(isinstance(row, dict) for row in rows)
@@ -112,12 +114,16 @@ def qualification_sources(contract, report):
             "current timestamp qualification source inventory differs")
     files = []
     for row in rows:
-        require(set(row) == {"path", "bytes", "sha256"}, "qualification source fields differ")
+        require(type(row) is dict and set(row) in ({"path", "bytes", "sha256"}, {"path", "bytes", "sha256", "git_blob"})
+                and type(row["bytes"]) is int, "qualification source fields differ")
         path = ROOT / row["path"]
         require(path.is_file() and not path.is_symlink(), "qualification source must be regular")
         raw = path.read_bytes()
         require(len(raw) == row["bytes"] and sha(raw) == row["sha256"],
                 "current timestamp qualification source changed: " + row["path"])
+        if "git_blob" in row:
+            blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            require(blob == row["git_blob"], "qualification Git blob differs: " + row["path"])
         files.append(path)
     require(json.loads((ROOT / "hia/toolchain.json").read_bytes())["revision"]
             == contract["hepta_revision"] == "dc7c2d68440cc030426054e19665b6f20a85290a"

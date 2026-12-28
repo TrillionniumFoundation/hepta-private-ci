@@ -144,8 +144,12 @@ def admit_sources(report):
             "exact ordered context qualification source inventory required")
     kernel = None
     for row in rows:
-        require(set(row) == {"path", "bytes", "sha256"}, "source binding fields differ")
+        require(type(row) is dict and set(row) in ({"path", "bytes", "sha256"}, {"path", "bytes", "sha256", "git_blob"})
+                and type(row["bytes"]) is int, "source binding fields differ")
         raw = bind(report, ROOT / row["path"], row)
+        if "git_blob" in row:
+            blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            require(blob == row["git_blob"], "qualification Git blob differs: " + row["path"])
         if row["path"] == "hia/agent_run_context.hepta":
             kernel = raw
     require(kernel is not None and digest(kernel) == contract["source_sha256"],

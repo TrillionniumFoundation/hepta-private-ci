@@ -34,6 +34,8 @@ def qualification_inputs(root, contract, report):
     seen = set()
     admitted = []
     for expected in rows:
+        assert type(expected) is dict and set(expected) in ({"path", "bytes", "sha256"}, {"path", "bytes", "sha256", "git_blob"}), "qualification input fields differ"
+        assert type(expected["bytes"]) is int, "qualification byte count must be an integer"
         relative = Path(expected["path"])
         assert (not relative.is_absolute() and relative.parts
                 and ".." not in relative.parts
