@@ -76,6 +76,7 @@ impl Error for NativeAbiError {}
     feature = "intuition-assignment",
     feature = "prompt-portfolio-selection",
     feature = "prompt-request-admission",
+    feature = "prompt-local-shadow",
     feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
@@ -474,6 +475,11 @@ pub use prompt_request_admission::prompt_request_admission;
 mod prompt_portfolio_selection;
 #[cfg(feature = "prompt-portfolio-selection")]
 pub use prompt_portfolio_selection::prompt_portfolio_selection;
+
+#[cfg(feature = "prompt-local-shadow")]
+mod prompt_local_shadow;
+#[cfg(feature = "prompt-local-shadow")]
+pub use prompt_local_shadow::prompt_local_shadow;
 
 #[cfg(feature = "intuition-selection")]
 mod intuition_selection;

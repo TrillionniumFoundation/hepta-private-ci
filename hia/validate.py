@@ -238,6 +238,40 @@ def git_oracles(repo):
             rows.append({"revision": revision, "tree": tree, "path": authority["original_path"],
                          "sha256": authority["sha256"], "bytes": authority["bytes"],
                          "git_blob": authority["git_blob"], "ancestor": True})
+    shadow = repo / "hia/tests/fixtures/prompt_local_shadow/manifest.json"
+    if shadow.is_file():
+        manifest = json.loads(shadow.read_text())
+        require(manifest.get("schema") == "codex.hia.prompt-local-shadow-original.v1"
+                and manifest.get("revision") == "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4"
+                and manifest.get("tree") == "17bea794b8fe9e3c3551036877563f9312558910",
+                "original LocalShadow source authority differs")
+        expected_paths = {
+            "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs",
+            "codex-rs/hepta-prompt-optimizer/src/local_shadow_validation.rs",
+            "codex-rs/hepta-prompt-optimizer/src/local_shadow_digest.rs",
+            "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs",
+            "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+            "codex-rs/hepta-types/src/bounded.rs",
+            "codex-rs/hepta-types/src/fixed.rs",
+            "codex-rs/hepta-types/src/identity.rs",
+            "codex-rs/hepta-types/src/digest.rs",
+            "codex-rs/Cargo.lock",
+            "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs",
+        }
+        retained = list(manifest["files"].values())
+        require(len(retained) == len(expected_paths)
+                and {row["source_path"] for row in retained} == expected_paths,
+                "original LocalShadow requires complete source, type, lock and test identities")
+        for authority in retained:
+            require(type(authority["bytes"]) is int and authority["bytes"] > 0
+                    and re.fullmatch(r"[0-9a-f]{64}", authority["sha256"])
+                    and re.fullmatch(r"[0-9a-f]{40}", authority["source_git_blob"])
+                    and authority["git_blob"] == authority["source_git_blob"],
+                    "original LocalShadow requires exact complete-file identities")
+            rows.append({"revision": manifest["revision"], "tree": manifest["tree"],
+                         "path": authority["source_path"], "sha256": authority["sha256"],
+                         "bytes": authority["bytes"], "git_blob": authority["source_git_blob"],
+                         "ancestor": True})
     return rows
 
 
@@ -1174,6 +1208,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_knowledge_query_rules_abi.py",
                           "test_prompt_request_admission_abi.py",
                           "test_prompt_portfolio_selection_abi.py",
+                          "test_prompt_local_shadow_abi.py",
                           "test_intuition_selection_abi.py",
                           "test_intuition_assignment_abi.py",
                           "test_intuition_distribution_abi.py",

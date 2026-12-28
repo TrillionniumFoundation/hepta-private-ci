@@ -413,3 +413,13 @@ filegroup(
     srcs = ["tests/fixtures/memory_engram_expansion/original_indexed_snapshot.rs.txt"],
     visibility = ["//codex-rs/hepta-memory-retrieval:__pkg__"],
 )
+
+filegroup(
+    name = "prompt_local_shadow_original_fixture",
+    srcs = [
+        "tests/fixtures/prompt_local_shadow/original_calculate.rs.txt",
+        "tests/fixtures/prompt_local_shadow/original_helpers.rs.txt",
+        "tests/fixtures/prompt_local_shadow/original_validation.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-prompt-optimizer:__pkg__"],
+)

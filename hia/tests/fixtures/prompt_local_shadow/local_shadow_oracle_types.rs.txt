@@ -1,0 +1,10 @@
+#![forbid(unsafe_code)]
+// Complete, byte-frozen bf2a type modules; no native feature is enabled here.
+mod bounded;
+mod fixed;
+mod identity;
+mod digest;
+pub use bounded::*;
+pub use fixed::*;
+pub use identity::*;
+pub use digest::*;
