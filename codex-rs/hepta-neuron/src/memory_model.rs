@@ -34,14 +34,14 @@ mod ridge;
 mod ridge_trace;
 
 pub use ridge::MEMORY_CELL_RIDGE_EXPANSION_PROFILE_V1;
-pub use ridge::MemoryCellRidgeExpansionErrorV1;
-pub use ridge::MemoryCellRidgeExpansionReceiptV1;
-pub use ridge::MemoryCellRidgeExpansionRequestV1;
-pub use ridge::MemoryCellRidgeExpansionV1;
 pub use ridge::MEMORY_CELL_RIDGE_PROFILE_V1;
 pub use ridge::MEMORY_CELL_RIDGE_SOLVER_PROFILE_V1;
 pub use ridge::MemoryCellRidgeEpochV1;
 pub use ridge::MemoryCellRidgeErrorV1;
+pub use ridge::MemoryCellRidgeExpansionErrorV1;
+pub use ridge::MemoryCellRidgeExpansionReceiptV1;
+pub use ridge::MemoryCellRidgeExpansionRequestV1;
+pub use ridge::MemoryCellRidgeExpansionV1;
 pub use ridge::MemoryCellRidgeMutationV1;
 pub use ridge::MemoryCellRidgeObjectiveV1;
 pub use ridge::MemoryCellRidgeObservationV1;

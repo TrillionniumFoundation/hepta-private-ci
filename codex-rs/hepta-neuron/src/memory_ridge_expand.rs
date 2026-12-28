@@ -157,7 +157,11 @@ fn imported_digest(state: &MemoryCellRidgeStateV1) -> Digest32 {
 }
 
 fn mapped_index(old_index: usize, old_hidden: usize, new_hidden: usize) -> usize {
-    if old_index == old_hidden { new_hidden } else { old_index }
+    if old_index == old_hidden {
+        new_hidden
+    } else {
+        old_index
+    }
 }
 
 impl MemoryCellRidgeStateV1 {
@@ -177,13 +181,22 @@ impl MemoryCellRidgeStateV1 {
         let started = Instant::now();
         self.require_current(request.expected_epoch, request.expected_revision)
             .map_err(E::State)?;
-        let revision = self.revision.checked_add(1)
+        let revision = self
+            .revision
+            .checked_add(1)
             .ok_or(E::State(MemoryCellRidgeErrorV1::ArithmeticOverflow))?;
-        let (d, h, k) = (self.anchor.input_dimension, self.anchor.hidden_width, self.anchor.output_bits);
+        let (d, h, k) = (
+            self.anchor.input_dimension,
+            self.anchor.hidden_width,
+            self.anchor.output_bits,
+        );
         let additional = request.additional_hidden_width;
         let expanded = h.checked_add(additional).ok_or(E::InvalidRequest)?;
-        if request.new_epoch.is_zero() || request.new_epoch == self.epoch.epoch
-            || request.active_generation == 0 || additional == 0 || expanded > 256
+        if request.new_epoch.is_zero()
+            || request.new_epoch == self.epoch.epoch
+            || request.active_generation == 0
+            || additional == 0
+            || expanded > 256
             || (d + 1).checked_mul(additional) != Some(request.first_layer_columns.len())
         {
             return Err(E::InvalidRequest);
@@ -192,7 +205,8 @@ impl MemoryCellRidgeStateV1 {
             return Err(E::ActiveBinding);
         }
         self.anchor.head_edit_bound(active).map_err(E::FeatureMap)?;
-        if self.statistics.width != h + 1 || self.statistics.outputs != k
+        if self.statistics.width != h + 1
+            || self.statistics.outputs != k
             || self.statistics.s.len() != (h + 1) * (h + 2) / 2
             || self.statistics.b.len() != (h + 1) * k
             || self.identities.len() > self.epoch.identity_capacity
@@ -200,10 +214,10 @@ impl MemoryCellRidgeStateV1 {
             return Err(E::State(MemoryCellRidgeErrorV1::InvalidStatistics));
         }
         let source = self.snapshot();
-        let (padded_anchor_artifact, anchor) = padded_artifact(
-            &self.anchor, additional, &request.first_layer_columns)?;
-        let (padded_active_artifact, padded_active) = padded_artifact(
-            active, additional, &request.first_layer_columns)?;
+        let (padded_anchor_artifact, anchor) =
+            padded_artifact(&self.anchor, additional, &request.first_layer_columns)?;
+        let (padded_active_artifact, padded_active) =
+            padded_artifact(active, additional, &request.first_layer_columns)?;
         let mut epoch = self.epoch.clone();
         epoch.epoch = request.new_epoch;
         let mut next = Self::new(&anchor, epoch).map_err(E::State)?;
@@ -216,11 +230,14 @@ impl MemoryCellRidgeStateV1 {
                     }
                     next.observe(next.epoch_binding, next.revision, row.observation.clone())
                         .map_err(E::State)?;
-                    let Some(IdentityRecord::Active(migrated)) = next.identities.get(identity) else {
+                    let Some(IdentityRecord::Active(migrated)) = next.identities.get(identity)
+                    else {
                         return Err(E::State(MemoryCellRidgeErrorV1::InvalidStatistics));
                     };
                     for index in 0..=h {
-                        if row.hidden_q12[index] != migrated.hidden_q12[mapped_index(index, h, expanded)] {
+                        if row.hidden_q12[index]
+                            != migrated.hidden_q12[mapped_index(index, h, expanded)]
+                        {
                             return Err(E::RetainedFeaturesChanged);
                         }
                     }
@@ -240,13 +257,17 @@ impl MemoryCellRidgeStateV1 {
             let new_column = mapped_index(column, h, expanded);
             for row in 0..=column {
                 if self.statistics.at(row, column)
-                    != next.statistics.at(mapped_index(row, h, expanded), new_column)
+                    != next
+                        .statistics
+                        .at(mapped_index(row, h, expanded), new_column)
                 {
                     return Err(E::StatisticsBlockChanged);
                 }
             }
             for output in 0..k {
-                if self.statistics.b[column * k + output] != next.statistics.b[new_column * k + output] {
+                if self.statistics.b[column * k + output]
+                    != next.statistics.b[new_column * k + output]
+                {
                     return Err(E::StatisticsBlockChanged);
                 }
             }
@@ -264,32 +285,50 @@ impl MemoryCellRidgeStateV1 {
         let historical_imports_digest = imported_digest(self);
         let mut request_digest = Digest32Builder::default();
         request_digest.update(MEMORY_CELL_RIDGE_EXPANSION_PROFILE_V1);
-        for digest in [source.epoch_binding, source.contribution_set, active.digest,
-            request.new_epoch, appended_columns_digest, historical_imports_digest]
-        {
+        for digest in [
+            source.epoch_binding,
+            source.contribution_set,
+            active.digest,
+            request.new_epoch,
+            appended_columns_digest,
+            historical_imports_digest,
+        ] {
             request_digest.update(digest.as_array());
         }
         request_digest.update(&request.expected_revision.to_le_bytes());
         request_digest.update(&request.active_generation.to_le_bytes());
         let receipt = MemoryCellRidgeExpansionReceiptV1 {
-            request_digest: request_digest.finish(), source,
-            expanded: next.snapshot(), source_anchor_digest: self.anchor.digest,
-            source_active_digest: active.digest, active_generation: request.active_generation,
-            expanded_anchor_digest: anchor.digest, expanded_active_digest: padded_active.digest,
-            appended_columns_digest, source_statistics_digest: statistics_digest(self),
+            request_digest: request_digest.finish(),
+            source,
+            expanded: next.snapshot(),
+            source_anchor_digest: self.anchor.digest,
+            source_active_digest: active.digest,
+            active_generation: request.active_generation,
+            expanded_anchor_digest: anchor.digest,
+            expanded_active_digest: padded_active.digest,
+            appended_columns_digest,
+            source_statistics_digest: statistics_digest(self),
             expanded_statistics_digest: statistics_digest(&next),
             historical_imports_digest,
             historical_import_count: self.imported.len(),
-            reextracted_active_rows: reextracted, retained_zero_weight_rows: zero_weight,
-            retained_removed_identities: removed, old_hidden_width: h, expanded_hidden_width: expanded,
+            reextracted_active_rows: reextracted,
+            retained_zero_weight_rows: zero_weight,
+            retained_removed_identities: removed,
+            old_hidden_width: h,
+            expanded_hidden_width: expanded,
             added_parameter_words: additional * (d + 1 + k),
             initial_raw_logit_delta_bound_q24: vec![0; k],
             total_wall_nanos: started.elapsed().as_nanos(),
-            source_authority_revalidated: false, serving_adoption_authorized: false,
-            feature_novelty_established: false, useful_work_established: false,
+            source_authority_revalidated: false,
+            serving_adoption_authorized: false,
+            feature_novelty_established: false,
+            useful_work_established: false,
         };
         Ok(MemoryCellRidgeExpansionV1 {
-            state: next, padded_anchor_artifact, padded_active_artifact, receipt,
+            state: next,
+            padded_anchor_artifact,
+            padded_active_artifact,
+            receipt,
         })
     }
 }
