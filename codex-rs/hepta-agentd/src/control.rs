@@ -6,10 +6,7 @@ use std::time::Duration;
 
 use codex_uds::UnixListener;
 use codex_uds::UnixStream;
-use tokio::io::AsyncBufReadExt;
-use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
-use tokio::io::BufReader;
 use tokio::sync::Semaphore;
 use tokio::time::timeout;
 use tokio_util::sync::CancellationToken;
@@ -62,6 +59,7 @@ impl AgentdControlServer {
                 _ = self.cancellation.cancelled() => return Ok(()),
                 accepted = self.listener.accept() => accepted?,
             };
+            pon_qualification_phase!("control.accepted");
             // Socket path permissions protect rendezvous, but same-UID peers
             // still need a kernel-authenticated identity check before they can
             // consume a connection slot or submit any control frame.
@@ -82,7 +80,13 @@ impl AgentdControlServer {
             let state = Arc::clone(&self.state);
             tokio::spawn(async move {
                 let _permit = permit;
-                let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
+                pon_qualification_phase!("control.serve.begin");
+                let _outcome = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
+                pon_qualification_phase!(
+                    "control.serve.end timed_out={} inner_ok={}",
+                    _outcome.is_err(),
+                    _outcome.as_ref().is_ok_and(std::result::Result::is_ok)
+                );
             });
         }
     }
@@ -103,15 +107,24 @@ impl Drop for AgentdControlServer {
 
 async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result<(), AgentdError> {
     let (reader, mut writer) = tokio::io::split(stream);
-    let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
-    let mut frame = Vec::new();
-    let count = reader.read_until(b'\n', &mut frame).await?;
-    if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !frame.ends_with(b"\n") {
+    let maximum = state
+        .automation_effect_host()
+        .map_or(MAX_CONTROL_FRAME_BYTES, |host| {
+            host.control_frame_max_bytes()
+        });
+    let frame = crate::control_frame::read_frame(reader, maximum).await?;
+    pon_qualification_phase!("control.frame.read bytes={}", frame.len());
+    let request: AgentdRequest = serde_json::from_slice(&frame)?;
+    if frame.len() as u64 > MAX_CONTROL_FRAME_BYTES
+        && !matches!(
+            &request.method,
+            crate::AgentdMethod::AutomationExecuteEffect { .. }
+        )
+    {
         return Err(AgentdError::Protocol(
-            "agentd control request must be one bounded newline JSON frame".to_string(),
+            "extended PoN frame applies only to effect packet dispatch".to_string(),
         ));
     }
-    let request: AgentdRequest = serde_json::from_slice(&frame)?;
     let response = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION {
         error_response(
             &state,
@@ -121,6 +134,7 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             "unsupported agentd control schema",
         )
     } else {
+        pon_qualification_phase!("control.response.begin id={}", request.request_id);
         match state
             .response(request.request_id, request.spawn_generation, request.method)
             .await
@@ -135,6 +149,7 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             ),
         }
     };
+    pon_qualification_phase!("control.response.ready id={}", response.request_id);
     let mut bytes = serde_json::to_vec(&response)?;
     bytes.push(b'\n');
     if bytes.len() as u64 > MAX_CONTROL_FRAME_BYTES {
@@ -143,7 +158,9 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
         ));
     }
     writer.write_all(&bytes).await?;
+    pon_qualification_phase!("control.response.written bytes={}", bytes.len());
     writer.shutdown().await?;
+    pon_qualification_phase!("control.response.shutdown");
     Ok(())
 }
 

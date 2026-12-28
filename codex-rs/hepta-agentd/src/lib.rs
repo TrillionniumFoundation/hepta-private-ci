@@ -4,6 +4,18 @@
 //! Server execution path, and exposes a small local lifecycle/control socket.
 //! It does not implement a second runtime kernel or a fleet-wide message bus.
 
+// Qualification diagnostics emit only explicit phase names and scalar state.
+// Ordinary libraries/binaries contain no diagnostic calls or request bodies.
+macro_rules! pon_qualification_phase {
+    ($($argument:tt)*) => {
+        #[cfg(all(test, target_os = "linux", feature = "qualification-pon-native-cli"))]
+        crate::pon_qualification_diagnostics::event(format_args!($($argument)*));
+    };
+}
+
+#[cfg(all(test, target_os = "linux", feature = "qualification-pon-native-cli"))]
+mod pon_qualification_diagnostics;
+
 mod app_runtime;
 mod authbus_checkpoint;
 mod authbus_dispatch;
@@ -11,6 +23,10 @@ mod authbus_ingress;
 mod authbus_trust;
 mod automation;
 mod automation_effect_host;
+#[cfg(target_os = "linux")]
+mod automation_effect_pon;
+#[cfg(target_os = "linux")]
+mod automation_effect_pon_live;
 mod automation_recovery;
 mod browser_servo;
 pub mod cell_split_owner;
@@ -22,6 +38,7 @@ mod cognitive_retrieval_learning;
 pub mod compaction_checkpoint_host;
 mod config;
 mod control;
+mod control_frame;
 mod cross_owner_terminal;
 mod cross_owner_terminal_relation;
 mod error;
@@ -116,6 +133,8 @@ pub use client::AgentdClient;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_CANONICAL_INTELLIGENCE_V1;
+pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_PON_CLOSED_LOCAL_V1;
+pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_PON_NATIVE_LIVE_V1;
 pub use codex_hepta_agent_protocol::AGENTD_CONTROL_OVERLOAD_FRAME;
 pub use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
 pub use codex_hepta_agent_protocol::AGENTD_OVERLOAD_RETRY_AFTER_MS;
@@ -164,12 +183,23 @@ pub use codex_hepta_agent_protocol::MAX_COGNITIVE_CONTEXT_BYTES;
 pub use codex_hepta_agent_protocol::MAX_CONTROL_FRAME_BYTES;
 pub use codex_hepta_agent_protocol::MAX_EVENT_BATCH;
 pub use codex_hepta_agent_protocol::MAX_FEDERATION_CONTROL_LIST;
+pub use codex_hepta_agent_protocol::MAX_PON_CLOSED_LOCAL_CONTROL_FRAME_BYTES;
+pub use codex_hepta_agent_protocol::MAX_PON_CLOSED_LOCAL_PACKET_BYTES;
 pub use codex_hepta_agent_protocol::MemoryFederationCapabilityId;
 pub use codex_hepta_agent_protocol::MemoryFederationCapabilitySnapshot;
 pub use codex_hepta_agent_protocol::MemoryFederationCapabilityState;
 pub use codex_hepta_agent_protocol::MemoryFederationScopeKind;
 pub use codex_hepta_agent_protocol::ObjectiveRunAdmission;
 pub use codex_hepta_agent_protocol::ObjectiveStartOutcome;
+pub use codex_hepta_agent_protocol::PonAcceptedTaskObservationV1;
+pub use codex_hepta_agent_protocol::PonLiveEndpointV1;
+pub use codex_hepta_agent_protocol::PonLiveProfileV1;
+pub use codex_hepta_agent_protocol::PonLiveReconcileSnapshotV1;
+pub use codex_hepta_agent_protocol::PonLocalCurrentStateV1;
+pub use codex_hepta_agent_protocol::PonLocalProfileV1;
+pub use codex_hepta_agent_protocol::PonLocalReconcileSnapshotV1;
+pub use codex_hepta_agent_protocol::PonLocalSettlementModeV1;
+pub use codex_hepta_agent_protocol::PonNativeObservationV3;
 pub use codex_hepta_agent_protocol::ReadinessSnapshot;
 pub use codex_hepta_agent_protocol::SessionIngress;
 pub use codex_hepta_agent_protocol::SessionTransport;

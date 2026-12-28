@@ -45,6 +45,9 @@ use crate::MemoryFederationScopeKind;
 use crate::ObjectiveStartOutcome;
 use crate::SessionIngress;
 
+#[path = "client_pon.rs"]
+mod pon;
+
 pub struct AgentdClient {
     socket_path: PathBuf,
     expected_agent_id: AgentId,
@@ -716,26 +719,39 @@ impl AgentdClient {
     }
 
     async fn send(&self, request: AgentdRequest) -> Result<AgentdResponse, AgentdError> {
+        self.send_with_bound(request, MAX_CONTROL_FRAME_BYTES).await
+    }
+
+    async fn send_with_bound(
+        &self,
+        request: AgentdRequest,
+        maximum: u64,
+    ) -> Result<AgentdResponse, AgentdError> {
+        let bytes = crate::control_frame::encode_frame(&request, maximum)?;
         let expected_request_id = request.request_id;
+        pon_qualification_phase!("client.connect.begin id={expected_request_id}");
         let stream = timeout(self.timeout, UnixStream::connect(&self.socket_path))
             .await
             .map_err(|_| AgentdError::Protocol("agentd control connect timed out".to_string()))??;
+        pon_qualification_phase!("client.connect.end id={expected_request_id}");
         let (reader, mut writer) = tokio::io::split(stream);
-        let mut bytes = serde_json::to_vec(&request)?;
-        bytes.push(b'\n');
-        if bytes.len() as u64 > MAX_CONTROL_FRAME_BYTES {
-            return Err(AgentdError::Protocol(
-                "agentd request exceeded frame bound".to_string(),
-            ));
-        }
         timeout(self.timeout, writer.write_all(&bytes))
             .await
             .map_err(|_| AgentdError::Protocol("agentd control write timed out".to_string()))??;
+        pon_qualification_phase!(
+            "client.write.end id={expected_request_id} bytes={}",
+            bytes.len()
+        );
         let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
         let mut response_bytes = Vec::new();
+        pon_qualification_phase!("client.read.begin id={expected_request_id}");
         let count = timeout(self.timeout, reader.read_until(b'\n', &mut response_bytes))
             .await
-            .map_err(|_| AgentdError::Protocol("agentd control read timed out".to_string()))??;
+            .map_err(|_| {
+                pon_qualification_phase!("client.read.timeout id={expected_request_id}");
+                AgentdError::Protocol("agentd control read timed out".to_string())
+            })??;
+        pon_qualification_phase!("client.read.end id={expected_request_id} bytes={count}");
         if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !response_bytes.ends_with(b"\n")
         {
             return Err(AgentdError::Protocol(

@@ -51,6 +51,22 @@ use serde::Deserialize;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 
+#[cfg(target_os = "linux")]
+#[path = "automation_effect_host_pon.rs"]
+mod pon_host;
+
+#[cfg(target_os = "linux")]
+#[path = "automation_effect_host_pon_live.rs"]
+mod pon_live_host;
+
+#[cfg(target_os = "linux")]
+#[path = "automation_effect_host_native.rs"]
+mod native_host;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "automation_effect_host_pon_tests.rs"]
+mod pon_tests;
+
 const AUTOMATION_EFFECT_HOST_SCHEMA_VERSION: u32 = 1;
 const MAX_AUTOMATION_EFFECT_HOST_FILE_BYTES: u64 = 64 * 1024;
 const MAX_AUTOMATION_EFFECT_REVOCATIONS_FILE_BYTES: u64 = 4 * 1024 * 1024;
@@ -61,6 +77,10 @@ pub(crate) enum AgentdAutomationEffectReconcileOutcome {
     Observed(Box<TaskFlowStepReceipt>),
     Indeterminate,
     ProvenAbsent,
+    #[cfg(target_os = "linux")]
+    PonLocal(Box<crate::automation_effect_pon::PonReconcileOutcome>),
+    #[cfg(target_os = "linux")]
+    PonLive(Box<crate::automation_effect_pon_live::PonLiveReconcileOutcome>),
 }
 
 #[cfg(test)]
@@ -80,7 +100,7 @@ pub(crate) struct AgentdAutomationEffectHost {
     revocations_file: PathBuf,
     // Serialize refreshes; the durable authority owns the trusted head.
     revocation_refresh: Arc<Mutex<()>>,
-    adapter: HttpProviderEffectAdapter,
+    backend: EffectBackend,
 }
 
 impl std::fmt::Debug for AgentdAutomationEffectHost {
@@ -91,9 +111,22 @@ impl std::fmt::Debug for AgentdAutomationEffectHost {
             .field("provider_scope", &self.provider_scope)
             .field("destination_id", &self.destination_id)
             .field("final_use_scope_digest", &self.final_use_scope_digest)
-            .field("adapter", &self.adapter)
             .finish_non_exhaustive()
     }
+}
+
+#[derive(Clone)]
+enum EffectBackend {
+    Http(Box<HttpProviderEffectAdapter>),
+    #[cfg(target_os = "linux")]
+    Pon(Arc<crate::automation_effect_pon::NativeProfile>),
+    #[cfg(target_os = "linux")]
+    PonLive(Arc<crate::automation_effect_pon_live::LiveNativeProfile>),
+}
+
+#[derive(Deserialize)]
+struct HostSchema {
+    schema_version: u32,
 }
 
 #[derive(Debug, Deserialize)]
@@ -120,7 +153,25 @@ struct AutomationEffectHostFileV1 {
 
 impl AgentdAutomationEffectHost {
     pub(crate) fn open(identity: &AgentdIdentity, path: &Path) -> Result<Self, AgentdError> {
-        let config = read_host_file(path)?;
+        let bytes = read_host_file(path)?;
+        let version: HostSchema = serde_json::from_slice(&bytes)?;
+        if version.schema_version == 2 {
+            #[cfg(target_os = "linux")]
+            return Self::open_pon(identity, &bytes);
+            #[cfg(not(target_os = "linux"))]
+            return Err(AgentdError::Invalid(
+                "closed-local PoN host requires Linux".to_string(),
+            ));
+        }
+        if version.schema_version == 3 {
+            #[cfg(target_os = "linux")]
+            return Self::open_pon_live(identity, &bytes);
+            #[cfg(not(target_os = "linux"))]
+            return Err(AgentdError::Invalid(
+                "native live PoN host requires Linux".to_string(),
+            ));
+        }
+        let config: AutomationEffectHostFileV1 = serde_json::from_slice(&bytes)?;
         if config.schema_version != AUTOMATION_EFFECT_HOST_SCHEMA_VERSION {
             return Err(AgentdError::Invalid(
                 "unsupported automation effect host schema".to_string(),
@@ -221,7 +272,7 @@ impl AgentdAutomationEffectHost {
             authority,
             revocations_file: config.final_use_revocations_file,
             revocation_refresh: Arc::new(Mutex::new(())),
-            adapter,
+            backend: EffectBackend::Http(Box::new(adapter)),
         })
     }
 
@@ -234,8 +285,12 @@ impl AgentdAutomationEffectHost {
         command_id: &str,
         now_ms: u64,
     ) -> Result<TaskFlowStepReceipt, AgentdError> {
+        #[cfg(target_os = "linux")]
+        let invocation_started = std::time::Instant::now();
+        pon_qualification_phase!("host.execute.entry");
         self.validate_intent(intent, wire_payload)?;
         self.refresh_revocations()?;
+        pon_qualification_phase!("host.execute.revocations.ready");
         if let Some(receipt) = store
             .read_authorized_taskflow_effect_receipt(intent, command_id)
             .await
@@ -243,8 +298,10 @@ impl AgentdAutomationEffectHost {
                 AgentdError::Protocol(format!("read terminal effect receipt: {error}"))
             })?
         {
+            pon_qualification_phase!("host.execute.existing_receipt");
             return Ok(receipt);
         }
+        pon_qualification_phase!("host.execute.receipt_read.end");
         let run = store
             .taskflow_run(&intent.run_id)
             .await
@@ -252,31 +309,52 @@ impl AgentdAutomationEffectHost {
             .ok_or_else(|| {
                 AgentdError::Invalid("effect TaskFlow run does not exist".to_string())
             })?;
+        pon_qualification_phase!("host.execute.run_read.end");
         let fence = self.current_fence(&run, now_ms)?;
+        pon_qualification_phase!("host.execute.initial_fence.ready");
         let binding = intent
             .final_use_binding()
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
-        let mut driver = HttpAuthorizedEffectDriver {
-            adapter: self.adapter.clone(),
-            provider_scope: self.provider_scope.clone(),
-            destination_id: self.destination_id.clone(),
+        let result = match &self.backend {
+            EffectBackend::Http(adapter) => {
+                let mut driver = HttpAuthorizedEffectDriver {
+                    adapter: adapter.as_ref().clone(),
+                    provider_scope: self.provider_scope.clone(),
+                    destination_id: self.destination_id.clone(),
+                };
+                store
+                    .execute_authorized_taskflow_effect(
+                        &self.authority,
+                        &mut driver,
+                        intent,
+                        wire_payload,
+                        &fence,
+                        signed_grant,
+                        &binding,
+                        command_id,
+                        now_ms,
+                    )
+                    .await
+            }
+            #[cfg(target_os = "linux")]
+            EffectBackend::Pon(_) | EffectBackend::PonLive(_) => {
+                return self
+                    .execute_native(
+                        store,
+                        intent,
+                        wire_payload,
+                        signed_grant,
+                        command_id,
+                        now_ms,
+                        invocation_started,
+                    )
+                    .await;
+            }
         };
-        store
-            .execute_authorized_taskflow_effect(
-                &self.authority,
-                &mut driver,
-                intent,
-                wire_payload,
-                &fence,
-                signed_grant,
-                &binding,
-                command_id,
-                now_ms,
-            )
-            .await
-            .map_err(|error| {
-                AgentdError::Protocol(format!("automation authorized effect dispatch: {error}"))
-            })
+        pon_qualification_phase!("host.execute.owner.end ok={}", result.is_ok());
+        result.map_err(|error| {
+            AgentdError::Protocol(format!("automation authorized effect dispatch: {error}"))
+        })
     }
 
     pub(crate) async fn reconcile(
@@ -287,6 +365,9 @@ impl AgentdAutomationEffectHost {
         attempt: u32,
         now_ms: u64,
     ) -> Result<AgentdAutomationEffectReconcileOutcome, AgentdError> {
+        #[cfg(target_os = "linux")]
+        let invocation_started = std::time::Instant::now();
+        pon_qualification_phase!("host.reconcile.entry");
         let pending = store
             .authorized_taskflow_effect_attempt(run_id, step_id, attempt)
             .await
@@ -296,6 +377,7 @@ impl AgentdAutomationEffectHost {
             .ok_or_else(|| {
                 AgentdError::Invalid("authorized effect is not pending reconciliation".to_string())
             })?;
+        pon_qualification_phase!("host.reconcile.attempt_read.end");
         if pending.destination_id != self.destination_id {
             return Err(AgentdError::GenerationFenced(
                 "pending effect destination differs from the configured provider".to_string(),
@@ -308,6 +390,15 @@ impl AgentdAutomationEffectHost {
             .ok_or_else(|| {
                 AgentdError::Invalid("effect TaskFlow run does not exist".to_string())
             })?;
+        #[cfg(target_os = "linux")]
+        if matches!(
+            &self.backend,
+            EffectBackend::Pon(_) | EffectBackend::PonLive(_)
+        ) {
+            return self
+                .reconcile_native(store, &pending, &run, now_ms, invocation_started)
+                .await;
+        }
         // This is an owner-local result from verified historical evidence.
         // New reconciliation and any provider contact still require a live fence.
         if run.owner_agent_id == self.agent_id
@@ -344,7 +435,16 @@ impl AgentdAutomationEffectHost {
             }
         }
         let provider_intent = self.provider_intent(&pending)?;
-        match self.adapter.lookup_for_intent(&provider_intent).await {
+        let adapter = match &self.backend {
+            EffectBackend::Http(adapter) => adapter,
+            #[cfg(target_os = "linux")]
+            EffectBackend::Pon(_) | EffectBackend::PonLive(_) => {
+                return Err(AgentdError::Protocol(
+                    "PoN recovery must use original packet observation".to_string(),
+                ));
+            }
+        };
+        match adapter.lookup_for_intent(&provider_intent).await {
             ProviderEffectLookup::Ack(ack) => {
                 let Some(receipt) = terminal_receipt_from_ack(&ack) else {
                     return Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate);
@@ -377,6 +477,46 @@ impl AgentdAutomationEffectHost {
             )),
             ProviderEffectLookup::NotFound | ProviderEffectLookup::Unknown => {
                 Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate)
+            }
+        }
+    }
+
+    pub(crate) fn native_pon_capability(&self) -> Option<&'static str> {
+        match &self.backend {
+            EffectBackend::Http(_) => None,
+            #[cfg(target_os = "linux")]
+            EffectBackend::Pon(_) => {
+                Some(codex_hepta_agent_protocol::AGENTD_CAPABILITY_PON_CLOSED_LOCAL_V1)
+            }
+            #[cfg(target_os = "linux")]
+            EffectBackend::PonLive(_) => {
+                Some(codex_hepta_agent_protocol::AGENTD_CAPABILITY_PON_NATIVE_LIVE_V1)
+            }
+        }
+    }
+
+    pub(crate) fn wire_payload_max_bytes(&self) -> usize {
+        match &self.backend {
+            EffectBackend::Http(_) => crate::MAX_AUTOMATION_EFFECT_WIRE_BYTES,
+            #[cfg(target_os = "linux")]
+            EffectBackend::Pon(_) => codex_hepta_agent_protocol::MAX_PON_CLOSED_LOCAL_PACKET_BYTES,
+            #[cfg(target_os = "linux")]
+            EffectBackend::PonLive(_) => {
+                codex_hepta_agent_protocol::MAX_PON_NATIVE_LIVE_PACKET_BYTES
+            }
+        }
+    }
+
+    pub(crate) fn control_frame_max_bytes(&self) -> u64 {
+        match &self.backend {
+            EffectBackend::Http(_) => crate::MAX_CONTROL_FRAME_BYTES,
+            #[cfg(target_os = "linux")]
+            EffectBackend::Pon(_) => {
+                codex_hepta_agent_protocol::MAX_PON_CLOSED_LOCAL_CONTROL_FRAME_BYTES
+            }
+            #[cfg(target_os = "linux")]
+            EffectBackend::PonLive(_) => {
+                codex_hepta_agent_protocol::MAX_PON_NATIVE_LIVE_CONTROL_FRAME_BYTES
             }
         }
     }
@@ -414,7 +554,7 @@ impl AgentdAutomationEffectHost {
         intent: &AuthorizedEffectIntent,
         wire_payload: &[u8],
     ) -> Result<(), AgentdError> {
-        if wire_payload.is_empty() || wire_payload.len() > crate::MAX_AUTOMATION_EFFECT_WIRE_BYTES {
+        if wire_payload.is_empty() || wire_payload.len() > self.wire_payload_max_bytes() {
             return Err(AgentdError::Invalid(
                 "automation effect wire payload is empty or too large".to_string(),
             ));
@@ -614,13 +754,12 @@ fn serialized_observation_digest(domain: &[u8], value: &impl serde::Serialize) -
     Sha256Digest::for_bytes(&bytes)
 }
 
-fn read_host_file(path: &Path) -> Result<AutomationEffectHostFileV1, AgentdError> {
-    let bytes = read_protected_file(
+fn read_host_file(path: &Path) -> Result<Vec<u8>, AgentdError> {
+    read_protected_file(
         path,
         MAX_AUTOMATION_EFFECT_HOST_FILE_BYTES,
         "automation effect host file",
-    )?;
-    Ok(serde_json::from_slice(&bytes)?)
+    )
 }
 
 fn read_revocations_file(path: &Path) -> Result<FinalUseRevocations, AgentdError> {
@@ -828,20 +967,23 @@ mod tests {
     const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c52";
     const WIRE: &[u8] = b"{\"effect\":\"deliver\"}";
 
-    struct Fixture {
-        _temp: tempfile::TempDir,
-        identity: AgentdIdentity,
-        store: AutomationStore,
+    pub(super) struct Fixture {
+        pub(super) _temp: tempfile::TempDir,
+        pub(super) identity: AgentdIdentity,
+        pub(super) store: AutomationStore,
+        pub(super) registry: FleetRegistry,
     }
 
     impl Fixture {
-        async fn new() -> anyhow::Result<Self> {
+        pub(super) async fn new() -> anyhow::Result<Self> {
+            pon_qualification_phase!("fixture.begin");
             let temp = tempfile::tempdir().context("temp root")?;
             let root = temp.path().canonicalize().context("canonical temp root")?;
             let fleet_path = root.join("fleet");
             let fleet_root = HeptaFleetRoot::parse(fleet_path.clone()).context("fleet root")?;
             let registry =
                 FleetRegistry::initialize(fleet_root.clone()).context("fleet registry")?;
+            pon_qualification_phase!("fixture.fleet.initialized");
             let workspace = root.join("workspace");
             fs::create_dir(&workspace).context("workspace")?;
             let workspace = workspace.canonicalize().context("canonical workspace")?;
@@ -858,6 +1000,7 @@ mod tests {
                 .register(manifest)
                 .context("register agent")?
                 .layout;
+            pon_qualification_phase!("fixture.agent.registered");
             let identity = AgentdIdentity {
                 agent_id: agent_id.clone(),
                 layout: layout.clone(),
@@ -873,10 +1016,12 @@ mod tests {
             let store = AutomationStore::open(&layout)
                 .await
                 .context("automation store")?;
+            pon_qualification_phase!("fixture.automation.opened");
             Ok(Self {
                 _temp: temp,
                 identity,
                 store,
+                registry,
             })
         }
     }
@@ -901,7 +1046,7 @@ mod tests {
         .context("definition")
     }
 
-    fn effect_intent(scope: &Sha256Digest) -> AuthorizedEffectIntent {
+    pub(super) fn effect_intent(scope: &Sha256Digest) -> AuthorizedEffectIntent {
         AuthorizedEffectIntent {
             run_id: "agentd-product-effect-run".to_string(),
             step_id: "effect".to_string(),
@@ -918,11 +1063,21 @@ mod tests {
         }
     }
 
-    async fn prepare_effect(
+    pub(super) async fn prepare_effect(
         fixture: &Fixture,
         now_ms: u64,
         intent: &AuthorizedEffectIntent,
     ) -> anyhow::Result<TaskFlowFence> {
+        prepare_effect_with_lease(fixture, now_ms, intent, 60_000).await
+    }
+
+    pub(super) async fn prepare_effect_with_lease(
+        fixture: &Fixture,
+        now_ms: u64,
+        intent: &AuthorizedEffectIntent,
+        lease_duration_ms: u64,
+    ) -> anyhow::Result<TaskFlowFence> {
+        pon_qualification_phase!("fixture.effect.prepare.begin lease_ms={lease_duration_ms}");
         let definition = definition()?;
         let fence = TaskFlowFence::new(
             fixture.identity.agent_id.clone(),
@@ -937,6 +1092,7 @@ mod tests {
             .register_taskflow_definition(&definition, &fence, now_ms)
             .await
             .context("register definition")?;
+        pon_qualification_phase!("fixture.effect.definition.registered");
         fixture
             .store
             .create_taskflow_run(
@@ -949,11 +1105,13 @@ mod tests {
             )
             .await
             .context("create run")?;
+        pon_qualification_phase!("fixture.effect.run.created");
         let claimed = fixture
             .store
-            .claim_taskflow_run(&intent.run_id, &fence, now_ms + 1, 60_000)
+            .claim_taskflow_run(&intent.run_id, &fence, now_ms + 1, lease_duration_ms)
             .await
             .context("claim run")?;
+        pon_qualification_phase!("fixture.effect.run.claimed");
         fixture
             .store
             .apply_taskflow_command(
@@ -969,6 +1127,7 @@ mod tests {
             )
             .await
             .context("start run")?;
+        pon_qualification_phase!("fixture.effect.run.started");
         let digest = intent.digest().context("intent digest")?;
         fixture
             .store
@@ -984,6 +1143,7 @@ mod tests {
             )
             .await
             .context("prepare step")?;
+        pon_qualification_phase!("fixture.effect.step.prepared");
         fixture
             .store
             .claim_taskflow_step(
@@ -998,6 +1158,7 @@ mod tests {
             )
             .await
             .context("claim step")?;
+        pon_qualification_phase!("fixture.effect.step.claimed");
         Ok(fence)
     }
 
@@ -1012,7 +1173,7 @@ mod tests {
         }
     }
 
-    fn signed_final_use(
+    pub(super) fn signed_final_use(
         intent: &AuthorizedEffectIntent,
         now_ms: u64,
         signing_key: &SigningKey,
@@ -1039,7 +1200,7 @@ mod tests {
         decode_hex_array::<32>(digest.as_str(), "digest").context("digest bytes")
     }
 
-    fn hex(bytes: &[u8]) -> String {
+    pub(super) fn hex(bytes: &[u8]) -> String {
         const HEX: &[u8; 16] = b"0123456789abcdef";
         let mut output = String::with_capacity(bytes.len() * 2);
         for byte in bytes {

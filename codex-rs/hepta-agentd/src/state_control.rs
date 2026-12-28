@@ -103,6 +103,15 @@ impl AgentdState {
                         .map_err(AgentdError::Protocol)?,
                     );
                 }
+                if let Some(capability) = self
+                    .automation_effect_host()
+                    .and_then(|host| host.native_pon_capability())
+                {
+                    capabilities.push(
+                        crate::AgentdCapability::new(capability, 1, 0)
+                            .map_err(AgentdError::Protocol)?,
+                    );
+                }
                 if self.evidence.get().is_some() {
                     capabilities.push(
                         crate::AgentdCapability::new("kernel.evidence", 1, 0)
@@ -617,7 +626,8 @@ impl AgentdState {
                         automation_effect_unavailable(),
                     );
                 };
-                let wire_payload = decode_effect_wire_hex(&wire_payload_hex)?;
+                let wire_payload =
+                    decode_effect_wire_hex(&wire_payload_hex, host.wire_payload_max_bytes())?;
                 let receipt = host
                     .execute(
                         store,
@@ -669,17 +679,47 @@ impl AgentdState {
                     ) => crate::AutomationEffectReconcileSnapshot {
                         state: crate::AutomationEffectReconcileState::Terminal,
                         effect: Some(effect_snapshot(*receipt)?),
+                        pon_local: None,
+                        pon_live: None,
                     },
                     crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Indeterminate => {
                         crate::AutomationEffectReconcileSnapshot {
                             state: crate::AutomationEffectReconcileState::Indeterminate,
                             effect: None,
+                            pon_local: None,
+                            pon_live: None,
                         }
                     }
                     crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::ProvenAbsent => {
                         crate::AutomationEffectReconcileSnapshot {
                             state: crate::AutomationEffectReconcileState::ProvenAbsent,
                             effect: None,
+                            pon_local: None,
+                            pon_live: None,
+                        }
+                    }
+                    #[cfg(target_os = "linux")]
+                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::PonLocal(value) => {
+                        let effect = value.historical_delivery.map(|receipt| effect_snapshot(*receipt)).transpose()?;
+                        let terminal = effect.as_ref().is_some_and(|receipt| matches!(receipt.observation,
+                            crate::AutomationEffectObservation::Succeeded | crate::AutomationEffectObservation::Failed));
+                        crate::AutomationEffectReconcileSnapshot {
+                            state: if terminal { crate::AutomationEffectReconcileState::Terminal }
+                                else { crate::AutomationEffectReconcileState::Indeterminate },
+                            effect,
+                            pon_local: Some(Box::new(value.current)),
+                            pon_live: None,
+                        }
+                    }
+                    #[cfg(target_os = "linux")]
+                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::PonLive(value) => {
+                        let effect = value.historical_delivery.map(|receipt| effect_snapshot(*receipt)).transpose()?;
+                        let terminal = effect.as_ref().is_some_and(|receipt| matches!(receipt.observation,
+                            crate::AutomationEffectObservation::Succeeded | crate::AutomationEffectObservation::Failed));
+                        crate::AutomationEffectReconcileSnapshot {
+                            state: if terminal { crate::AutomationEffectReconcileState::Terminal }
+                                else { crate::AutomationEffectReconcileState::Indeterminate },
+                            effect, pon_local: None, pon_live: Some(Box::new(value.current)),
                         }
                     }
                 };
@@ -1099,10 +1139,8 @@ fn effect_snapshot(
     })
 }
 
-fn decode_effect_wire_hex(value: &str) -> Result<Vec<u8>, AgentdError> {
-    if value.is_empty()
-        || value.len() > crate::MAX_AUTOMATION_EFFECT_WIRE_BYTES.saturating_mul(2)
-        || !value.len().is_multiple_of(2)
+fn decode_effect_wire_hex(value: &str, maximum: usize) -> Result<Vec<u8>, AgentdError> {
+    if value.is_empty() || value.len() > maximum.saturating_mul(2) || !value.len().is_multiple_of(2)
     {
         return Err(AgentdError::Invalid(
             "automation effect wire payload hex is empty, odd, or too large".to_string(),
