@@ -1,0 +1,63 @@
+hia-asm.v1 hepta.hia.program.v8 actionlevel
+exports(actionlevel)
+fn actionlevel(code:u64,a:u64,b:u64,c:u64,d:u64) -> (u64) effects(trap) entry(entry)
+block entry(code:u64,a:u64,b:u64,c:u64,d:u64)
+  maxkey:u64 = const() {"value":33554433}
+  maxrival:u64 = const() {"value":16777217}
+  c0:bool = compare.le(code,maxkey)
+  c1:bool = compare.le(a,maxrival)
+  c2:bool = compare.le(b,a)
+  c3:bool = compare.le(c,b)
+  c4:bool = compare.le(d,c)
+  first:bool = bool.and(c0,c1)
+  next:bool = bool.and(c2,c3)
+  both:bool = bool.and(first,next)
+  valid:bool = bool.and(both,c4)
+  branch valid level(code,a,b,c,d) reject()
+block level(word:u64,x2:u64,x3:u64,x4:u64,x5:u64)
+  two:u64 = const() {"value":2}
+  unit:u64 = const() {"value":16777216}
+  sum1:u64 = int.div.checked(word,two)
+  even:u64 = int.mul.checked(sum1,two)
+  lower:u64 = int.sub.checked(word,even)
+  under:bool = compare.le(sum1,lower)
+  best1:u64 = select(under,lower,sum1)
+  sum2:u64 = int.add.checked(sum1,x2)
+  bias2:u64 = const() {"value":1}
+  denom2:u64 = const() {"value":4}
+  twice2:u64 = int.mul.checked(sum2,two)
+  top2:u64 = int.add.checked(twice2,bias2)
+  mean2:u64 = int.div.checked(top2,denom2)
+  higher2:bool = compare.le(best1,mean2)
+  best2:u64 = select(higher2,mean2,best1)
+  sum3:u64 = int.add.checked(sum2,x3)
+  bias3:u64 = const() {"value":2}
+  denom3:u64 = const() {"value":6}
+  twice3:u64 = int.mul.checked(sum3,two)
+  top3:u64 = int.add.checked(twice3,bias3)
+  mean3:u64 = int.div.checked(top3,denom3)
+  higher3:bool = compare.le(best2,mean3)
+  best3:u64 = select(higher3,mean3,best2)
+  sum4:u64 = int.add.checked(sum3,x4)
+  bias4:u64 = const() {"value":3}
+  denom4:u64 = const() {"value":8}
+  twice4:u64 = int.mul.checked(sum4,two)
+  top4:u64 = int.add.checked(twice4,bias4)
+  mean4:u64 = int.div.checked(top4,denom4)
+  higher4:bool = compare.le(best3,mean4)
+  best4:u64 = select(higher4,mean4,best3)
+  sum5:u64 = int.add.checked(sum4,x5)
+  bias5:u64 = const() {"value":4}
+  denom5:u64 = const() {"value":10}
+  twice5:u64 = int.mul.checked(sum5,two)
+  top5:u64 = int.add.checked(twice5,bias5)
+  mean5:u64 = int.div.checked(top5,denom5)
+  higher5:bool = compare.le(best4,mean5)
+  best5:u64 = select(higher5,mean5,best4)
+  within:bool = compare.le(best5,unit)
+  answer:u64 = select(within,best5,unit)
+  ret(answer)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
