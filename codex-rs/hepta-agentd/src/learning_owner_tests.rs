@@ -1,5 +1,8 @@
 //! In-process interruption tests using the learning-artifacts iteration fixture
 //! adapted here so its private constructors stay out of the production API.
+#[path = "learning_owner_codec_v2_tests.rs"]
+mod codec_v2;
+
 use super::AgentdLearningActionV1 as Action;
 use super::AgentdLearningBindingV1 as Binding;
 use super::AgentdLearningErrorV1 as Error;
