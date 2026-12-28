@@ -1,0 +1,9 @@
+# 联合完成事件与 cohort 的生产接缝
+
+本目录保存下一生产阶段的具体接口契约和独立源码审阅，当前为 source-only。此前585项数学参考检查另在 survival_cohort_reference_v1 保存；这里没有运行新参考、Rust或H。
+
+旧JointWorldModelV1缺少duration/mark/cost/status，旧图每个行动只允许共同duration/fee。下一实现采用NDU crate内独立immutable event/cohort模块，沿同一私有WorkMeter预费。首版完成单一冻结初始公共信息与已承诺行动的增广来源、来源集合级守恒、公开Done分组和借用条件视图。private next-state与公开next-state分型；隐藏outcome/evidence不拆公共决策节点。缺失、删失、未知完成状态和不合法duration显式拒绝。
+
+完整同行报告引用7件Rust源并列出18类必要测试。来源阶段不授予owner、自然law或随机完成费结算资格；旧V1不变。当前38/47正常门独立推进，新模块不混入尚未结束的候选。
+
+该peer也全文复核了线性工作量基线V2两段修订：实际公开过滤下的剩余指数law，以及共同初始信息与共同仿射表示。两项理论省略已修复；实际系统满足这些前件仍需应用证据。精确两块替换另保存于 linear_work_completion_baseline_v1/V2_FILTRATION_PEER_DELTA.json。

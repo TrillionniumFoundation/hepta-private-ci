@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.linear-work-filtration-two-block-delta.v1",
+  "changes": [
+    {
+      "name": "conditional residual law under actual public filtration",
+      "before": "作为特例，若每个过程按累计工作量具有独立指数阈值，\n\\(C_i\\sim\\operatorname{Exp}(\\mu_i)\\)，则未完成时适应分配 \\(w_i\\) 对应完成强度 \\(\\mu_iw_i\\)。\n",
+      "after": "作为特例，若 \\(C_i\\sim\\operatorname{Exp}(\\mu_i)\\) 是独立指数工作阈值，\n分配 \\(w_i\\) 对实际公开过滤可预测，且在该过滤下每个未完成过程的剩余工作\n\\(C_i-A_i(t)\\) 仍具有参数 \\(\\mu_i\\) 的指数条件 law，则日历时间完成强度为 \\(\\mu_iw_i(t)\\)。\n例如，控制器只观察完成事件，其他公开内容和外生信号不额外泄露未完成工作阈值的构造可满足此前件。\n独立指数阈值本身不够：已完成内容若揭示另一个过程的确切剩余工作，强度断言就不再成立。\n主等式 \\(\\tau=\\sum_i C_i\\) 不需要指数或过滤前件，仍逐世界成立。\n"
+    },
+    {
+      "name": "common initial information and identical y-affine representation",
+      "before": "固定共同 horizon 上的仿射递归效用，在共同的外生 driver、折扣及终端回报下也相同：\n其条件表示只依赖这些共同量，改变观察过滤不能制造新的物理回报。\n\n",
+      "after": "固定共同 horizon、共同初始信息下，考虑同一外生的 \\(y\\)-仿射 driver\n\\(f(t,u)=a_tu+b_t\\)。若同一 \\(a,b\\) 对两种比较过滤都适应、终端回报 \\(G\\) 相同，\n且可积性使线性表示成立，则初始递归效用同为\n\\[\nU_0=\\mathbb E\\!\\left[e^{\\int_0^T a_sds}G+\n\\int_0^T e^{\\int_0^t a_sds}b_tdt\\ \\middle|\\ {\\cal F}_0\\right].\n\\]\n若系数取了不同的条件投影、由调度控制或初始信息已不同，就不满足这一比较前件。\n此处不凭“仿射”一词自动覆盖具有不同测度变换的 \\(Z\\)-仿射 driver。\n\n"
+    }
+  ],
+  "forward_exact": true,
+  "all_other_bytes_unchanged": true
+}
