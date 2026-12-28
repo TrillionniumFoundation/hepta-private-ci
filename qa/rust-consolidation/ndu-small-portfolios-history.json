@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "frozen_review_head": "a515eb5bc0e6a9b18911cba5c0c80891b984b1ed",
+  "scope": "Normal ancestry merges of two ordinary NDU branches after exact source and registration review. No remote refs or HIA branches are modified.",
+  "normalization": "Rust token comparison removes comments and whitespace and optional trailing commas before closing delimiters; version mappings apply only to identifier tokens; strings, numeric literals, assertion operators and bodies remain compared. Function extraction starts at fn, excluding module visibility.",
+  "completed_merges": [
+    {
+      "branch": "codex/cell-q32-nochange-residual-20261022",
+      "right": "b9e22262500a265b40f3c9f2472ec686f4b1f43e",
+      "left": "a515eb5bc0e6a9b18911cba5c0c80891b984b1ed",
+      "natural_merge_bases": [
+        "d37b25407a60adfe6ba61df389cbf91ad9d27346"
+      ],
+      "normal_merge_exit": 1,
+      "conflict_paths": [
+        "codex-rs/hepta-ndu/src/output_portfolio_tests.rs"
+      ],
+      "incoming_changed_paths": [
+        "codex-rs/hepta-ndu/src/output_portfolio_tests.rs"
+      ],
+      "decision": "Retain the current registered Q32 test: all donor assertions and literals are already present. The one conflict also pulls in unchanged old V1 composition-domain test context; that domain-aware family is already registered under V2 and is not a new delta of this head. The current V1 API and V2 gates stay unchanged.",
+      "proof": [
+        {
+          "name": "fractional_portfolio_counts_the_no_change_residual_against_max_selected",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_tests.rs",
+          "identifier_mapping": null,
+          "equal": true,
+          "donor_token_sha256": "086eaac08dae83aa24560b16dd63ae3f67d9b38ff56d708bb24738849aa376a4",
+          "current_token_sha256": "086eaac08dae83aa24560b16dd63ae3f67d9b38ff56d708bb24738849aa376a4",
+          "token_count": 285
+        },
+        {
+          "name": "fractional_portfolio_counts_the_no_change_residual_against_max_selected",
+          "target": "codex-rs/hepta-ndu/src/output_portfolio_v2_tests.rs",
+          "identifier_mapping": "V1->V2 and _v1->_v2",
+          "equal": true,
+          "donor_token_sha256": "51ef4f679b843eda629c6d005fc4bd3d33c7e885a6872519dea7c4ed378b9d78",
+          "current_token_sha256": "51ef4f679b843eda629c6d005fc4bd3d33c7e885a6872519dea7c4ed378b9d78",
+          "token_count": 285
+        }
+      ],
+      "source_diff_after_resolution": [],
+      "rust_test_names": [
+        "output_portfolio::tests::fractional_portfolio_counts_the_no_change_residual_against_max_selected",
+        "output_portfolio_v2::tests::fractional_portfolio_counts_the_no_change_residual_against_max_selected"
+      ]
+    }
+  ],
+  "validation": {
+    "static_equivalence": "PASS, exact full function tokens with explicitly described normalization",
+    "source_execution_semantics": "unchanged",
+    "rust_execution": "not run in this cloud worktree; parent owns native qualification",
+    "repository_wide_claim": "none"
+  }
+}
