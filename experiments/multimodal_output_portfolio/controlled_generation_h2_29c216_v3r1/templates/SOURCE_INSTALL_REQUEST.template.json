@@ -1,0 +1,28 @@
+{
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "/home/qian-qi/work/ndu-controlled-generation-h2-29c21622-v3r1/incoming/prepare_install.py",
+    "--archive",
+    "/home/qian-qi/work/ndu-controlled-generation-h2-29c21622-v3r1/incoming/SOURCE_ONLY.zip",
+    "--archive-sha",
+    "<SOURCE_ONLY_ZIP_SHA256>",
+    "--archive-bytes",
+    "<SOURCE_ONLY_ZIP_BYTES>",
+    "--source-sha",
+    "<SOURCE_MANIFEST_SHA256>",
+    "--destination",
+    "/home/qian-qi/work/ndu-controlled-generation-h2-29c21622-v3r1/source_package",
+    "--report-dir",
+    "/home/qian-qi/work/ndu-controlled-generation-h2-29c21622-v3r1/source_install_once_v3r1"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/work",
+  "executable": "/usr/bin/python3.14",
+  "host": "rog",
+  "idempotency_key": "ndu-h2-source-only-install-29c21622-v3r1",
+  "memory_max_bytes": 268435456,
+  "nice": 15,
+  "timeout_seconds": 90
+}

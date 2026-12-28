@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-c",
+    "import sys,os,json\nsys.path.insert(0,sys.argv[1])\nimport h2_supervisor\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nr=h2_supervisor.run([sys.executable,'-I','-B','-c',sys.argv[3]],cwd=sys.argv[2],output=sys.argv[2],label='case',wall=float(sys.argv[4]),cpu=(2,3),address_space=268435456,log_cap=16384,env=dict(os.environ))\nprint(json.dumps(r,sort_keys=True))\n",
+    "/workspace/scratch/29c21622cfa1/ndu_controlled_generation_h2_recovered_v3r1/source",
+    "/workspace/scratch/29c21622cfa1/root_h2_v3r1_supervisor_regression/fixed_normal",
+    "print('normal complete',flush=True)",
+    "1.0"
+  ],
+  "timeout": 12
+}

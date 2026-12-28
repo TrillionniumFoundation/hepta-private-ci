@@ -1,0 +1,31 @@
+{
+  "owned_pgid": 10,
+  "pid": 10,
+  "request": {
+    "address_space": 268435456,
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-I",
+      "-B",
+      "-c",
+      "import os,time; p=os.fork(); os._exit(0) if p else None; print('owned descendant pipe',flush=True); time.sleep(2)"
+    ],
+    "automatic_retry": false,
+    "cleanup_within_existing_outer_wall": true,
+    "cpu_soft_hard": [
+      2,
+      3
+    ],
+    "cwd": "/workspace/scratch/29c21622cfa1/root_h2_v3r1_supervisor_regression/fixed_v3r1",
+    "new_session": true,
+    "post_stop_leader_join_seconds": 5.0,
+    "post_stop_pipe_drain_seconds": 5.0,
+    "stdout_stderr_cap_each": 16384,
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "wall_limit": 0.2
+  }
+}

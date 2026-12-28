@@ -1,0 +1,125 @@
+{
+  "actual": null,
+  "automatic_retry": false,
+  "automatic_training_or_adoption": false,
+  "cases": [
+    "center",
+    "generator_plus",
+    "generator_minus",
+    "control_plus",
+    "control_minus"
+  ],
+  "expected_success_counts": {
+    "all_recorder_named": 18644,
+    "candidate_raw_reverse": 152,
+    "checkpoint_named": 61,
+    "development_rows": 2,
+    "full_N2_forwards": 5,
+    "full_N2_reverses": 1,
+    "generator_named": 18518,
+    "hard_bundles": 146,
+    "hard_payloads": 584,
+    "initial_reverse": 2,
+    "input_named": 65,
+    "input_reverse": 2,
+    "native_LINEARIZE": 360,
+    "native_VJP": 72,
+    "native_callbacks": 1735,
+    "native_commands": 434,
+    "normalized_CE_nodes": 96,
+    "paid_edges": 720,
+    "paid_trace_reverse": 144,
+    "physical_states": 730,
+    "q_steps": 11520,
+    "raw_CE_calls": 192,
+    "readout_reverse": 146,
+    "recorder_request_return": 37288,
+    "terminal_provider_returns": 730
+  },
+  "finite_difference": {
+    "atol_hex": "0x1.0000000000000p-20",
+    "center_word_only_box_interior_mask": true,
+    "change_after_results": false,
+    "control_scale": "1/16",
+    "generator_scale": "1/64",
+    "minimum_signal_hex": "0x1.0000000000000p-36",
+    "rtol_hex": "0x1.0000000000000p-10",
+    "step_hex": "0x1.0000000000000p-12"
+  },
+  "hard_quality_or_generalization_claim": false,
+  "normal_key": "ndu-h2-full-vector-first-29c21622-v3r1",
+  "previous_source_manifest_sha256": "e788b9c846ae69808a8b42668d1eaa2cd98842ad2e25a81e20903c2e760daeab",
+  "profile": "ndu.mm4.H2.full-vector.fixed-two-directions.recovered-v3",
+  "resources": {
+    "compression_ratio_assumed": false,
+    "disk": {
+      "blob_max": 33554432,
+      "entry_max": 60000,
+      "file_max": 134217728,
+      "math_file_max": 240000,
+      "math_tree_max": 12884901888,
+      "preflight_free": 30064771072,
+      "raw_sum_max": 51539607552,
+      "zip_stored_max": 13421772800
+    },
+    "limits_are_unmeasured_caps": true,
+    "math": {
+      "address_space": 8589934592,
+      "close_wall": 30,
+      "cpu_soft_hard": [
+        5200,
+        5300
+      ],
+      "wall": 5400
+    },
+    "native_per_process": {
+      "address_space": 134217728,
+      "command_seconds": 5,
+      "cpu_soft_hard": [
+        20,
+        25
+      ],
+      "io_seconds": 60
+    },
+    "no_claim_cpu600_art96_profile": true,
+    "normal": {
+      "cpus": 1,
+      "max_seconds": 7500,
+      "memory_mib": 9216,
+      "nice": 15
+    },
+    "outer": {
+      "address_space": 536870912,
+      "cpu_soft_hard": [
+        60,
+        90
+      ],
+      "wall": 7400
+    },
+    "profile": "ndu.mm4.H2.full-vector.fixed-two-directions.recovered-v3",
+    "readback": {
+      "address_space": 2147483648,
+      "cpu_soft_hard": [
+        1700,
+        1750
+      ],
+      "wall": 1800
+    }
+  },
+  "root_is_sole_scientific_starter": true,
+  "schema": "ndu.H2.fixed-source-only-protocol.v3",
+  "source_identity_policy": "new complete manifest; exact187 dependency members plus9 recovered original core with sole B01 get revision; V3R1 changes only supervisor cleanup and explicit revision/normal identities",
+  "source_only": true,
+  "source_revision": "v3r1-supervisor-owned-group-and-EOF-only",
+  "supervisor_cleanup": {
+    "new_fixture_executions": 0,
+    "non_EOF_cannot_pass": true,
+    "normal_EOF_leader_join_seconds": 5,
+    "owned_group_stop_independent_of_leader_return": true,
+    "post_stop_drain_and_join_share_deadline": true,
+    "post_stop_drain_seconds": 5,
+    "post_stop_join_seconds": 5,
+    "within_existing_outer_wall": true
+  },
+  "target_free": true
+}
