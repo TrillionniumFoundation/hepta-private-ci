@@ -1,0 +1,72 @@
+{
+  "schema": "pft.same-hidden.execution-receipt.v2",
+  "source_freeze_sha256": "2134ce3efba6e255522765a8097febfb4e414c591a88c3a98079a09344e6d33d",
+  "input_freeze_sha256": "8a5012e8d22db3d61b63b6bc09417a5cca48289d453fbe614ce1ac5cebd86c79",
+  "external_boundary_sha256": "e98a25cb306ce0f21fdeb4df8a9f1ac78450191ae49de1aa8af204a695b4634a",
+  "operations": [
+    {
+      "label": "native",
+      "exit_code": 0,
+      "wall_seconds": 1.8378893060144037,
+      "children_cpu_seconds_delta": 1.8370980000000001,
+      "maximum_child_rss_kib_to_date": 139300
+    },
+    {
+      "label": "independent",
+      "exit_code": 0,
+      "wall_seconds": 3.042253887047991,
+      "children_cpu_seconds_delta": 2.9666879999999995,
+      "maximum_child_rss_kib_to_date": 526492
+    }
+  ],
+  "pre_receipt_wall_seconds": 5.101250906009227,
+  "input_copy_and_verification_seconds": 0.12677548080682755,
+  "same_96_rows_as_v1": true,
+  "output_bytes_identical_to_v1": {
+    "rust_base.f64le.bin": {
+      "v1": {
+        "bytes": 38633472,
+        "sha256": "2f5a03be5d97e44b4f4b1fd52c1aef2cc41b8832b2ab9a2b3dbcabf683c9d4f9"
+      },
+      "v2": {
+        "bytes": 38633472,
+        "sha256": "2f5a03be5d97e44b4f4b1fd52c1aef2cc41b8832b2ab9a2b3dbcabf683c9d4f9"
+      }
+    },
+    "rust_fixture_phi.f64le.bin": {
+      "v1": {
+        "bytes": 216,
+        "sha256": "8f49300b4a765fab98c764cc9cd43ea8bce2282e5764b4a052c8425aa66c77cb"
+      },
+      "v2": {
+        "bytes": 216,
+        "sha256": "8f49300b4a765fab98c764cc9cd43ea8bce2282e5764b4a052c8425aa66c77cb"
+      }
+    },
+    "rust_hidden_logits.f64le.bin": {
+      "v1": {
+        "bytes": 38633472,
+        "sha256": "ec10e87fa44e1a725fc5a0db3665120677f9028c2d90a4a82ebb452eedc02a1c"
+      },
+      "v2": {
+        "bytes": 38633472,
+        "sha256": "ec10e87fa44e1a725fc5a0db3665120677f9028c2d90a4a82ebb452eedc02a1c"
+      }
+    },
+    "rust_phi.f64le.bin": {
+      "v1": {
+        "bytes": 6912,
+        "sha256": "253b2110053f7c1274ccd71da8a476bafdc32b4b154073d6d503389baaed455c"
+      },
+      "v2": {
+        "bytes": 6912,
+        "sha256": "253b2110053f7c1274ccd71da8a476bafdc32b4b154073d6d503389baaed455c"
+      }
+    }
+  },
+  "completed_native_executions": 1,
+  "earlier_incomplete_native_invocations": 1,
+  "new_training": false,
+  "new_validation_data": false,
+  "full_agentd_crate_build": false
+}

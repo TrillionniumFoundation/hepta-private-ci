@@ -1,0 +1,298 @@
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/pft_vocabulary_head.rs
+@@ -0,0 +1,141 @@
++//! The admitted Pythia-14M head evaluated from one supplied hidden row.
++//!
++//! This explicit F64 scalar profile over the exact F32 head does not claim
++//! bitwise equality to PyTorch/BLAS F32 matmul. The owner binds the tensor to
++//! the checkpoint before `load`; no backbone or activation right is created.
++
++use crate::PFT_HIDDEN_WIDTH_V1;
++use crate::PFT_VOCABULARY_V1;
++use codex_hepta_types::Digest32;
++
++pub const PFT_HEAD_PARAMETERS_V1: usize = PFT_VOCABULARY_V1 * PFT_HIDDEN_WIDTH_V1;
++pub const PFT_HEAD_BYTES_V1: usize = PFT_HEAD_PARAMETERS_V1 * 4;
++
++/// Independently admitted checkpoint, vocabulary and raw F32 LE head identity.
++/// Layout is row-major [50304, 128], without bias.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct PftVocabularyHeadPinV1 {
++    pub base_checkpoint_digest: Digest32,
++    pub vocabulary_digest: Digest32,
++    pub head_tensor_digest: Digest32,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum PftVocabularyHeadErrorV1 {
++    Binding,
++    Length,
++    PayloadDigest,
++    NonFinite,
++    Capacity,
++    Arithmetic,
++}
++
++impl std::fmt::Display for PftVocabularyHeadErrorV1 {
++    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        write!(formatter, "PFT base head rejected: {self:?}")
++    }
++}
++impl std::error::Error for PftVocabularyHeadErrorV1 {}
++
++/// Immutable result; no public field or deserializer can substitute logits.
++#[derive(Debug)]
++pub struct PftProducedVocabularyBaseV1 {
++    logits: Vec<f64>,
++    hidden_digest: Digest32,
++    head_tensor_digest: Digest32,
++}
++impl PftProducedVocabularyBaseV1 {
++    pub fn logits(&self) -> &[f64] {
++        &self.logits
++    }
++    pub fn hidden_digest(&self) -> Digest32 {
++        self.hidden_digest
++    }
++    pub fn head_tensor_digest(&self) -> Digest32 {
++        self.head_tensor_digest
++    }
++}
++
++/// A finite decoded head whose bytes match the independently admitted pin.
++pub struct PftVocabularyHeadProducerV1 {
++    pin: PftVocabularyHeadPinV1,
++    weights: Vec<f32>,
++}
++impl PftVocabularyHeadProducerV1 {
++    pub fn schema_digest() -> Digest32 {
++        Digest32::of_bytes(
++            b"hepta.pft.base-head.v1.raw-f32le.50304x128.no-bias.f64-left-to-right-separate-mul-add",
++        )
++    }
++    pub fn load(
++        raw_head: &[u8],
++        pin: &PftVocabularyHeadPinV1,
++    ) -> Result<Self, PftVocabularyHeadErrorV1> {
++        if [
++            pin.base_checkpoint_digest,
++            pin.vocabulary_digest,
++            pin.head_tensor_digest,
++        ]
++        .iter()
++        .any(|digest| digest.is_zero())
++        {
++            return Err(PftVocabularyHeadErrorV1::Binding);
++        }
++        if raw_head.len() != PFT_HEAD_BYTES_V1 {
++            return Err(PftVocabularyHeadErrorV1::Length);
++        }
++        if Digest32::of_bytes(raw_head) != pin.head_tensor_digest {
++            return Err(PftVocabularyHeadErrorV1::PayloadDigest);
++        }
++        let mut weights = Vec::new();
++        weights
++            .try_reserve_exact(PFT_HEAD_PARAMETERS_V1)
++            .map_err(|_| PftVocabularyHeadErrorV1::Capacity)?;
++        for bytes in raw_head.chunks_exact(4) {
++            let value = f32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]);
++            if !value.is_finite() {
++                return Err(PftVocabularyHeadErrorV1::NonFinite);
++            }
++            weights.push(value);
++        }
++        Ok(Self {
++            pin: pin.clone(),
++            weights,
++        })
++    }
++    /// F32 products are formed in F64; the 128-term sum is ordered.
++    pub fn produce(
++        &self,
++        hidden: &[f32],
++    ) -> Result<PftProducedVocabularyBaseV1, PftVocabularyHeadErrorV1> {
++        if hidden.len() != PFT_HIDDEN_WIDTH_V1 {
++            return Err(PftVocabularyHeadErrorV1::Length);
++        }
++        if !hidden.iter().all(|value| value.is_finite()) {
++            return Err(PftVocabularyHeadErrorV1::NonFinite);
++        }
++        let mut hidden_bytes = [0_u8; PFT_HIDDEN_WIDTH_V1 * 4];
++        for (value, bytes) in hidden.iter().zip(hidden_bytes.chunks_exact_mut(4)) {
++            bytes.copy_from_slice(&value.to_le_bytes());
++        }
++        let mut logits = Vec::new();
++        logits
++            .try_reserve_exact(PFT_VOCABULARY_V1)
++            .map_err(|_| PftVocabularyHeadErrorV1::Capacity)?;
++        for row in self.weights.chunks_exact(PFT_HIDDEN_WIDTH_V1) {
++            let mut sum = 0.0_f64;
++            for (weight, value) in row.iter().zip(hidden) {
++                sum += f64::from(*weight) * f64::from(*value);
++            }
++            if !sum.is_finite() {
++                return Err(PftVocabularyHeadErrorV1::Arithmetic);
++            }
++            logits.push(sum);
++        }
++        Ok(PftProducedVocabularyBaseV1 {
++            logits,
++            hidden_digest: Digest32::of_bytes(&hidden_bytes),
++            head_tensor_digest: self.pin.head_tensor_digest,
++        })
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/pft_vocabulary_same_hidden_adapter.rs
+@@ -0,0 +1,106 @@
++//! Compute the base head and correction features from one immutable hidden row.
++//!
++//! No caller-supplied base logits are accepted. This does not attest that a
++//! Transformer produced `hidden`, acquire CURRENT, or install a product actor.
++
++use crate::pft_vocabulary_feature_adapter::PftVocabularyFeatureAdapterErrorV1;
++use crate::pft_vocabulary_feature_adapter::PftVocabularyFeatureFilesV1;
++use crate::pft_vocabulary_feature_adapter::PftVocabularyFeaturePredictionV1;
++use crate::pft_vocabulary_feature_adapter::PftVocabularyWithFeaturesV1;
++use crate::pft_vocabulary_feature_adapter::load_pft_vocabulary_with_features_v1;
++use codex_hepta_learning_artifacts::PftBoundaryBindingV1;
++use codex_hepta_learning_artifacts::PftParameterShardRetentionReceiptV1;
++use codex_hepta_neuron::PFT_HEAD_BYTES_V1;
++use codex_hepta_neuron::PftProducedVocabularyBaseV1;
++use codex_hepta_neuron::PftVocabularyCorrectionPinV1;
++use codex_hepta_neuron::PftVocabularyHeadErrorV1;
++use codex_hepta_neuron::PftVocabularyHeadPinV1;
++use codex_hepta_neuron::PftVocabularyHeadProducerV1;
++use std::fs::File;
++use std::io::Read;
++
++#[derive(Debug, thiserror::Error)]
++pub enum PftVocabularySameHiddenErrorV1 {
++    #[error("PFT base head checkpoint/vocabulary differs from the correction")]
++    Binding,
++    #[error("PFT base head file I/O: {0}")]
++    Io(#[from] std::io::Error),
++    #[error("PFT base head must be an exact bounded regular file")]
++    FileBound,
++    #[error("PFT base head: {0}")]
++    Head(#[from] PftVocabularyHeadErrorV1),
++    #[error("PFT features and correction: {0}")]
++    Features(#[from] PftVocabularyFeatureAdapterErrorV1),
++}
++
++/// The owner admits the relationship between the checkpoint and its head.
++pub struct PftVocabularySameHiddenFilesV1 {
++    pub features: PftVocabularyFeatureFilesV1,
++    pub base_head: File,
++}
++pub struct PftVocabularySameHiddenV1 {
++    base: PftVocabularyHeadProducerV1,
++    correction: PftVocabularyWithFeaturesV1,
++}
++/// The base, features and corrected logits share the exact supplied input.
++pub struct PftVocabularySameHiddenPredictionV1 {
++    pub base: PftProducedVocabularyBaseV1,
++    pub corrected: PftVocabularyFeaturePredictionV1,
++}
++
++pub fn load_pft_vocabulary_same_hidden_v1(
++    expected: &PftBoundaryBindingV1,
++    correction_pin: &PftVocabularyCorrectionPinV1,
++    head_pin: &PftVocabularyHeadPinV1,
++    manifest: &[u8],
++    receipt: &PftParameterShardRetentionReceiptV1,
++    sources: Vec<File>,
++    files: PftVocabularySameHiddenFilesV1,
++) -> Result<PftVocabularySameHiddenV1, PftVocabularySameHiddenErrorV1> {
++    if head_pin.base_checkpoint_digest != correction_pin.base_checkpoint_digest
++        || head_pin.vocabulary_digest != correction_pin.vocabulary_digest
++    {
++        return Err(PftVocabularySameHiddenErrorV1::Binding);
++    }
++    let metadata = files.base_head.metadata()?;
++    if !metadata.is_file() || metadata.len() != PFT_HEAD_BYTES_V1 as u64 {
++        return Err(PftVocabularySameHiddenErrorV1::FileBound);
++    }
++    let mut bytes = Vec::new();
++    bytes
++        .try_reserve_exact(PFT_HEAD_BYTES_V1 + 1)
++        .map_err(|_| PftVocabularyHeadErrorV1::Capacity)?;
++    files
++        .base_head
++        .take(PFT_HEAD_BYTES_V1 as u64 + 1)
++        .read_to_end(&mut bytes)?;
++    if bytes.len() != PFT_HEAD_BYTES_V1 {
++        return Err(PftVocabularySameHiddenErrorV1::FileBound);
++    }
++    let base = PftVocabularyHeadProducerV1::load(&bytes, head_pin)?;
++    drop(bytes);
++    let correction = load_pft_vocabulary_with_features_v1(
++        expected,
++        correction_pin,
++        manifest,
++        receipt,
++        sources,
++        files.features,
++    )?;
++    Ok(PftVocabularySameHiddenV1 { base, correction })
++}
++
++impl PftVocabularySameHiddenV1 {
++    /// The only numerical input is one immutable hidden row.
++    pub fn forward_hidden(
++        &self,
++        hidden: &[f32],
++    ) -> Result<PftVocabularySameHiddenPredictionV1, PftVocabularySameHiddenErrorV1> {
++        let base = self.base.produce(hidden)?;
++        let corrected = self.correction.forward_hidden(base.logits(), hidden)?;
++        if base.hidden_digest() != corrected.features.hidden_digest() {
++            return Err(PftVocabularySameHiddenErrorV1::Binding);
++        }
++        Ok(PftVocabularySameHiddenPredictionV1 { base, corrected })
++    }
++}
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -51,6 +51,7 @@
+ mod multimodal_stem;
+ mod pft_vocabulary_correction;
+ mod pft_vocabulary_features;
++mod pft_vocabulary_head;
+ mod plasticity;
+ mod population_v2;
+ mod protocol;
+@@ -225,6 +226,12 @@
+ pub use pft_vocabulary_features::PftProducedVocabularyFeaturesV1;
+ pub use pft_vocabulary_features::PftVocabularyFeatureErrorV1;
+ pub use pft_vocabulary_features::PftVocabularyFeatureProducerV1;
++pub use pft_vocabulary_head::PFT_HEAD_BYTES_V1;
++pub use pft_vocabulary_head::PFT_HEAD_PARAMETERS_V1;
++pub use pft_vocabulary_head::PftProducedVocabularyBaseV1;
++pub use pft_vocabulary_head::PftVocabularyHeadErrorV1;
++pub use pft_vocabulary_head::PftVocabularyHeadPinV1;
++pub use pft_vocabulary_head::PftVocabularyHeadProducerV1;
+ pub use plasticity::EligibilityTraceSampleV1;
+ pub use plasticity::FrozenTemporalCreditProposalV1;
+ pub use plasticity::IndependentModulatorV1;
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -42,6 +42,7 @@
+ mod objective_input_replay;
+ mod objective_runtime;
+ mod pft_vocabulary_feature_adapter;
++mod pft_vocabulary_same_hidden_adapter;
+ mod pft_vocabulary_shard_adapter;
+ mod plasticity_anchor_journal;
+ mod plasticity_host;
+@@ -77,6 +78,11 @@
+ pub use pft_vocabulary_feature_adapter::PftVocabularyFeaturePredictionV1;
+ pub use pft_vocabulary_feature_adapter::PftVocabularyWithFeaturesV1;
+ pub use pft_vocabulary_feature_adapter::load_pft_vocabulary_with_features_v1;
++pub use pft_vocabulary_same_hidden_adapter::PftVocabularySameHiddenErrorV1;
++pub use pft_vocabulary_same_hidden_adapter::PftVocabularySameHiddenFilesV1;
++pub use pft_vocabulary_same_hidden_adapter::PftVocabularySameHiddenPredictionV1;
++pub use pft_vocabulary_same_hidden_adapter::PftVocabularySameHiddenV1;
++pub use pft_vocabulary_same_hidden_adapter::load_pft_vocabulary_same_hidden_v1;
+ pub use pft_vocabulary_shard_adapter::PftVocabularyShardAdapterErrorV1;
+ pub use pft_vocabulary_shard_adapter::load_pft_vocabulary_from_authorized_files_v1;
+ pub use shared_terminal_cell::AgentdSharedReplayHostV1;

@@ -1,0 +1,13 @@
+{
+  "schema": "pft.same-hidden.recovery-observations.v2",
+  "preflight": {
+    "job_id": "1a2ba11e19e-49c7-2033",
+    "status": "Failed before native qualification; Cargo 1.100 artifact layout was not target/release/deps.",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import pathlib,sys,runpy; p=pathlib.Path('/tmp/pft_ed55cd_same_hidden_v2/run_v2.py'); p.write_text(sys.stdin.read()); runpy.run_path(str(p),run_name='__main__')\n                                                                                                                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/pft_ed55cd_same_hidden_v2/run_v2.py\", line 160, in <module>\n    main()\n    ~~~~^^\n  File \"/tmp/pft_ed55cd_same_hidden_v2/run_v2.py\", line 47, in main\n    assert len(matches) == 1, (name, matches)\n           ^^^^^^^^^^^^^^^^^\nAssertionError: ('codex_hepta_neuron', [])\n",
+    "science_started": false
+  },
+  "incomplete_native_job_id": "1a2ba12f903-49c7-2058",
+  "completed_native_job_id": "1a2ba140a54-49c7-2088",
+  "artifact_gzip_sha256": "0b6f468cd566d00c49440dcefd2e01aa0c559bd57c7ce263484d3eb120a6f134",
+  "artifact_gzip_bytes": 49951
+}

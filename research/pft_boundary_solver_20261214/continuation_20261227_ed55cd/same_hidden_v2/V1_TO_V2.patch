@@ -1,0 +1,25 @@
+--- a/codex-rs/hepta-agentd/src/pft_vocabulary_same_hidden_adapter.rs
++++ b/codex-rs/hepta-agentd/src/pft_vocabulary_same_hidden_adapter.rs
+@@ -44,8 +44,20 @@
+ }
+ /// The base, features and corrected logits share the exact supplied input.
+ pub struct PftVocabularySameHiddenPredictionV1 {
+-    pub base: PftProducedVocabularyBaseV1,
+-    pub corrected: PftVocabularyFeaturePredictionV1,
++    base: PftProducedVocabularyBaseV1,
++    corrected: PftVocabularyFeaturePredictionV1,
++}
++
++impl PftVocabularySameHiddenPredictionV1 {
++    /// Read-only base logits from this exact combined evaluation.
++    pub fn base(&self) -> &PftProducedVocabularyBaseV1 {
++        &self.base
++    }
++
++    /// Read-only features and correction from this exact combined evaluation.
++    pub fn corrected(&self) -> &PftVocabularyFeaturePredictionV1 {
++        &self.corrected
++    }
+ }
+ 
+ pub fn load_pft_vocabulary_same_hidden_v1(
