@@ -1,0 +1,49 @@
+{
+  "schema": "trnm-multicontrol-usefulness-verification-v1",
+  "source_base": "1537e4bf38af4a87c8039b297b7e465dbbd2f37c",
+  "source_hashes": {
+    "scripts/dev_clustered_usefulness.py": "264d9268b13783e9ee3ad4e3d66ed309f84121b4a954988ed2692e001d4db40c",
+    "scripts/dev_multicontrol_usefulness.py": "65d9663e3210a0fa97f467baa5fe26370ca909df13789dfbe375a919d64c2c79",
+    "scripts/study_multicontrol_usefulness.py": "aaec784cfd000d43df18e9526c498edefd7941c5d09990bbed97b3bff53e7f3b",
+    "scripts/test_dev_multicontrol_usefulness.py": "3274a7c72e63605674c3d5d15911f11741e46515c252e2c6211f2eb6bb9f3f9a",
+    "trillionnium/Cargo.toml": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a",
+    "trillionnium/Cargo.lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc"
+  },
+  "tests": [
+    {
+      "command": "python3 -m unittest discover -s scripts -p test_dev_multicontrol_usefulness.py -v",
+      "count": 13,
+      "exit_code": 0,
+      "log": "new-tests.txt"
+    },
+    {
+      "command": "python3 -m unittest discover -s scripts -p 'test_dev_clustered_usefulness*.py' -v",
+      "count": 27,
+      "exit_code": 0,
+      "log": "clustered-regressions.txt"
+    },
+    {
+      "command": "python3 -m unittest discover -s scripts/ci -p test_ci_source_integrity.py -v",
+      "count": 43,
+      "exit_code": 0,
+      "log": "source-integrity.txt"
+    },
+    {
+      "command": "python3 -m unittest discover -s scripts/ci -p test_project_boundary.py -v",
+      "count": 55,
+      "exit_code": 0,
+      "log": "project-boundary.txt"
+    }
+  ],
+  "checks": {
+    "project_preflight_dev": "PASS",
+    "existing_current_implementation_projection": "PASS",
+    "changed_document_relative_links": 11,
+    "git_diff_check": "PASS",
+    "whole_tree_native_test_suite_executed": false,
+    "cargo_and_rustfmt_available_in_execution_environment": false,
+    "project_preflight_staged": "REFUSED: current metadata commit is not direct reviewed source child"
+  },
+  "scope": "local Python research accounting with synthetic observations; no native implementation change, live model training, permission or settlement",
+  "publication": "No commit or push: existing staged publication gate refusal is retained in PUBLICATION_BLOCKER.json."
+}

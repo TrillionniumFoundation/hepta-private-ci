@@ -1,0 +1,252 @@
+{
+  "intent": {
+    "schema": "trnm-multicontrol-usefulness-exposed-study-v1",
+    "source_git_head": "1537e4bf38af4a87c8039b297b7e465dbbd2f37c",
+    "sources_sha256": {
+      "dev_clustered_usefulness.py": "264d9268b13783e9ee3ad4e3d66ed309f84121b4a954988ed2692e001d4db40c",
+      "dev_multicontrol_usefulness.py": "65d9663e3210a0fa97f467baa5fe26370ca909df13789dfbe375a919d64c2c79",
+      "test_dev_multicontrol_usefulness.py": "3274a7c72e63605674c3d5d15911f11741e46515c252e2c6211f2eb6bb9f3f9a",
+      "study_multicontrol_usefulness.py": "aaec784cfd000d43df18e9526c498edefd7941c5d09990bbed97b3bff53e7f3b"
+    },
+    "horizon": 160,
+    "minimum_clusters": 20,
+    "alpha_total": {
+      "numerator": 1,
+      "denominator": 20
+    },
+    "data_kind": "disclosed-deterministic-synthetic-controls",
+    "model_fits": 0,
+    "model_forwards": 0,
+    "actual_independent_users": 0
+  },
+  "cases": {
+    "weak_parent_trap": {
+      "parent_only": {
+        "status": "crossed",
+        "clusters": 26,
+        "exact_wealth": [
+          "17e2481697c81dffa26f1b199c12e426715e78292fc73a42d451a01",
+          "80000000000000000000000000000000000000000000000000000"
+        ],
+        "alpha": [
+          "1",
+          "28"
+        ],
+        "comparisons": [],
+        "cold_reopen_equal": true,
+        "allocated_candidates": 1,
+        "adoption_authorized": false,
+        "settlement_authorized": false
+      },
+      "all_controls": {
+        "status": "exhausted",
+        "clusters": 160,
+        "exact_wealth": [
+          "1e80cad16a7ed4da612f785be60808b27b8c776a62ac3fb2f9f4faadb0b52ec5937e1172e0292db12d5e17acabfaacc6417f6ce81628d3bd51afe7683218c1211e2116474498fc40d5c318f78314f51f29c1abb97ae7a6a55f91bf526d947d28b82f7a022cb49de50163942e04d0ecaa918964992a4d32477e9052a1e34260b5dd6ef5649770a369d2dd8d3e652be8f36a823339e2a2b666320900e1f51af6001",
+          "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "alpha": [
+          "1",
+          "28"
+        ],
+        "comparisons": [
+          {
+            "system_sha256": "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+            "exact_wealth": [
+              "b616a23ef1d028b1a3d6dc07340d420b74a86cd9c631c90a27366b4abb1217a8bc8c498929e849d8115bc63b2ab6dbf50ea49e03c9f12f9ed23a20b3e3813b253e2372a41e654c48f84b2550f2954c3fd4081c021a32c07a0c13c8e15da7363f98115f23db122e8b7cb7cf671437493623dab8f2d861f55e890dd7413ba4fc8cea04741fea1fdd34e0fe0dd077d055cdb2bb5e136c266e98196ad09d52c23acb2629111b0a001",
+              "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          },
+          {
+            "system_sha256": "eda15ce4834ac303532bc6973df5ff8a5deb75d7dfceb9fc2cdf1bb450a01cf5",
+            "exact_wealth": [
+              "1e80cad16a7ed4da612f785be60808b27b8c776a62ac3fb2f9f4faadb0b52ec5937e1172e0292db12d5e17acabfaacc6417f6ce81628d3bd51afe7683218c1211e2116474498fc40d5c318f78314f51f29c1abb97ae7a6a55f91bf526d947d28b82f7a022cb49de50163942e04d0ecaa918964992a4d32477e9052a1e34260b5dd6ef5649770a369d2dd8d3e652be8f36a823339e2a2b666320900e1f51af6001",
+              "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          }
+        ],
+        "cold_reopen_equal": true,
+        "allocated_candidates": 1,
+        "adoption_authorized": false,
+        "settlement_authorized": false
+      }
+    },
+    "positive_against_all": {
+      "parent_only": {
+        "status": "crossed",
+        "clusters": 20,
+        "exact_wealth": [
+          "160f1ebd6210e25eaff48abea69f46daebf8a01",
+          "800000000000000000000000000000000000"
+        ],
+        "alpha": [
+          "1",
+          "28"
+        ],
+        "comparisons": [],
+        "cold_reopen_equal": true,
+        "allocated_candidates": 1,
+        "adoption_authorized": false,
+        "settlement_authorized": false
+      },
+      "all_controls": {
+        "status": "crossed",
+        "clusters": 20,
+        "exact_wealth": [
+          "2d260f67de966bbf66cd44b73b8d63929021fad185b65391",
+          "8000000000000000000000000000000000000000000000"
+        ],
+        "alpha": [
+          "1",
+          "28"
+        ],
+        "comparisons": [
+          {
+            "system_sha256": "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+            "exact_wealth": [
+              "160f1ebd6210e25eaff48abea69f46daebf8a01",
+              "800000000000000000000000000000000000"
+            ]
+          },
+          {
+            "system_sha256": "eda15ce4834ac303532bc6973df5ff8a5deb75d7dfceb9fc2cdf1bb450a01cf5",
+            "exact_wealth": [
+              "2d260f67de966bbf66cd44b73b8d63929021fad185b65391",
+              "8000000000000000000000000000000000000000000000"
+            ]
+          }
+        ],
+        "cold_reopen_equal": true,
+        "allocated_candidates": 1,
+        "adoption_authorized": false,
+        "settlement_authorized": false
+      }
+    },
+    "complete_cost_reversal": {
+      "parent_only": {
+        "status": "exhausted",
+        "clusters": 160,
+        "exact_wealth": [
+          "1",
+          "1"
+        ],
+        "alpha": [
+          "1",
+          "28"
+        ],
+        "comparisons": [],
+        "cold_reopen_equal": true,
+        "allocated_candidates": 1,
+        "adoption_authorized": false,
+        "settlement_authorized": false
+      },
+      "all_controls": {
+        "status": "exhausted",
+        "clusters": 160,
+        "exact_wealth": [
+          "37e3cd22112d0a515fc3091fc788a890a48d247d3de14548f100b2d30c3f5cde91280f5641cc4b98535e9fc194b944af4ac39aff37522a484035ec81b5ace0f0fb3ab1d59593350167fc379cca000dfd8a0fe4832db0c9621cf72eeb38c6577ad1f24c794e50fdcac41da9e51916739c430cdee644181535a8ee938d879db7e44945d9bd553126e892078c648c8853fa837ec1481c73b93dfb7604587aded4cfdcb3be8261eaf67b26ccd508d472e0e156ab3b73f768a7952f7dc7d0f7852daba4cb5c9cb1afd8001",
+          "80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "alpha": [
+          "1",
+          "28"
+        ],
+        "comparisons": [
+          {
+            "system_sha256": "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+            "exact_wealth": [
+              "1",
+              "1"
+            ]
+          },
+          {
+            "system_sha256": "eda15ce4834ac303532bc6973df5ff8a5deb75d7dfceb9fc2cdf1bb450a01cf5",
+            "exact_wealth": [
+              "37e3cd22112d0a515fc3091fc788a890a48d247d3de14548f100b2d30c3f5cde91280f5641cc4b98535e9fc194b944af4ac39aff37522a484035ec81b5ace0f0fb3ab1d59593350167fc379cca000dfd8a0fe4832db0c9621cf72eeb38c6577ad1f24c794e50fdcac41da9e51916739c430cdee644181535a8ee938d879db7e44945d9bd553126e892078c648c8853fa837ec1481c73b93dfb7604587aded4cfdcb3be8261eaf67b26ccd508d472e0e156ab3b73f768a7952f7dc7d0f7852daba4cb5c9cb1afd8001",
+              "80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          }
+        ],
+        "cold_reopen_equal": true,
+        "allocated_candidates": 1,
+        "adoption_authorized": false,
+        "settlement_authorized": false
+      }
+    },
+    "complementary_controls": {
+      "parent_only": {
+        "status": "crossed",
+        "clusters": 62,
+        "exact_wealth": [
+          "58052d225eeaa3e915974d4064b69de597b40d8deae6129d3474e665a4b5cd43944dce3130a58d35a8a42b48b19d3849930fa3792a8ed23f999f1d1474dedc53e24a19208631d5",
+          "200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "alpha": [
+          "1",
+          "28"
+        ],
+        "comparisons": [],
+        "cold_reopen_equal": true,
+        "allocated_candidates": 1,
+        "adoption_authorized": false,
+        "settlement_authorized": false
+      },
+      "all_controls": {
+        "status": "crossed",
+        "clusters": 62,
+        "exact_wealth": [
+          "58052d225eeaa3e915974d4064b69de597b40d8deae6129d3474e665a4b5cd43944dce3130a58d35a8a42b48b19d3849930fa3792a8ed23f999f1d1474dedc53e24a19208631d5",
+          "200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "alpha": [
+          "1",
+          "28"
+        ],
+        "comparisons": [
+          {
+            "system_sha256": "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+            "exact_wealth": [
+              "58052d225eeaa3e915974d4064b69de597b40d8deae6129d3474e665a4b5cd43944dce3130a58d35a8a42b48b19d3849930fa3792a8ed23f999f1d1474dedc53e24a19208631d5",
+              "200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          },
+          {
+            "system_sha256": "eda15ce4834ac303532bc6973df5ff8a5deb75d7dfceb9fc2cdf1bb450a01cf5",
+            "exact_wealth": [
+              "58824e8d0ed24233208b9cb3b02ff9090c1d857fee72fadb2a32a699e86657646c85cb7b2d730cb4d17b053867bd3849930fa3792a8ed23f999f1d1474dedc53e24a19208631d5",
+              "200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          }
+        ],
+        "cold_reopen_equal": true,
+        "allocated_candidates": 1,
+        "adoption_authorized": false,
+        "settlement_authorized": false
+      }
+    }
+  },
+  "exact_composite_null": {
+    "horizon": 12,
+    "elementary_paths": 4096,
+    "null": "one fair +/-1 comparator; other comparator always +1",
+    "crossing_probability": {
+      "numerator": 25,
+      "denominator": 2048,
+      "decimal": 0.01220703125
+    },
+    "alpha": {
+      "numerator": 1,
+      "denominator": 5
+    },
+    "alpha_divided_by_control_count": false
+  },
+  "complementary_per_task_oracle_net_gain": {
+    "numerator": -1,
+    "denominator": 4
+  },
+  "wall_seconds": 2.0387832619999244,
+  "native_chain_connected": false,
+  "independent_model_improvement_measured": false,
+  "physical_costs_verified": false,
+  "public_reward_qualified": false
+}

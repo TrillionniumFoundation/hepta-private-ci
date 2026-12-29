@@ -1,0 +1,20 @@
+{
+  "schema": "trnm-source-publication-refusal-observation-v1",
+  "source_base": "1537e4bf38af4a87c8039b297b7e465dbbd2f37c",
+  "unchanged_baseline_staged_check": {
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "project boundary failed: PQ source preflight: current metadata commit is not direct reviewed source child\n"
+  },
+  "changed_staged_check": {
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "project boundary failed: PQ source preflight: current metadata commit is not direct reviewed source child\n"
+  },
+  "pre_commit_hook": "exec bash scripts/project-preflight.sh --staged",
+  "pre_push_hook": "exec bash scripts/project-preflight.sh --push \"$1\" \"$2\"",
+  "hook_policy_altered": false,
+  "commit_created": false,
+  "pushed": false,
+  "next_requirement": "Current-source publication owner must supply a reviewed successor consistent with the existing exact source/metadata ancestry contract."
+}
