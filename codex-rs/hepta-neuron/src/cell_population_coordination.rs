@@ -242,3 +242,105 @@ impl<'a, SW: AnchorWitnessStore, S: CellKernelV1, CW: AnchorWitnessStore, C: Cel
             .map(Some)
     }
 }
+
+/// Result for one explicitly requested first-step operation on a new cohort.
+/// No variant grants permission for an ordinary continuation or an effect.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum CellInitializationProgressV1 {
+    /// Ineligible owner state or a declined selection. No new step.
+    Hold,
+    /// One previously empty member has now committed its first step.
+    Committed {
+        index: usize,
+        receipt: Box<CellDecisionReceiptV1>,
+    },
+    /// Every slot already holds its exact first commit. No step was executed.
+    Complete,
+}
+
+impl<'a, SW: AnchorWitnessStore, S: CellKernelV1, CW: AnchorWitnessStore, C: CellKernelV1>
+    CellFrontierLinkV1<'a, SW, S, CW, C>
+{
+    /// Start or resume a newly selected cohort, at most one first step per
+    /// call. The host must pin and resupply the entire authenticated ordered
+    /// plan and both original, exclusive owners. The journal binds committed
+    /// inputs only. It cannot attest an unsubmitted suffix or confer selection.
+    ///
+    /// Supply all consumer slots, in the same order as the dependent pins.
+    /// Only a witnessed prefix of exact first commits followed by untouched
+    /// revision-zero slots can advance. A pending inference requires existing
+    /// readback and is never dispatched here. Recover uncertain journals first.
+    /// A declined selection, partial retirement or later step does not initialize
+    /// another slot. Ordinary continuation and retirement behavior is unchanged.
+    /// The control port must still validate all live leases and deadlines.
+    pub fn initialize_one_if_selected(
+        &mut self,
+        initial: &[CellStepInputV1],
+        encoder: &impl CellInputEncoderV1<C>,
+        control: &mut impl NeuronInferenceControlPort,
+        clock_micros: impl FnMut() -> u64,
+        check_selection: impl FnOnce(
+            &CellPopulationRunV1<SW, S>,
+            &CellPopulationRunV1<CW, C>,
+            &[CellStepInputV1],
+            usize,
+        ) -> Result<bool, CellExecutionError>,
+    ) -> Result<CellInitializationProgressV1, CellExecutionError> {
+        use CellInitializationProgressV1 as Progress;
+
+        if initial.len() != self.dependents.len() || initial.len() != self.consumer.specs.len() {
+            return Err(CellExecutionError::InvalidInput);
+        }
+        let source = observe(self.source, self.producers, self.active, self.retired)?;
+        if !source.iter().all(|s| *s == Slot::Current) {
+            return Ok(Progress::Hold);
+        }
+        let mut prefix = 0;
+        for (index, (pin, input)) in self.dependents.iter().zip(initial).enumerate() {
+            if pin.scope != input.scope {
+                return Err(CellExecutionError::ScopeMismatch);
+            }
+            if input.source_frontier != self.active {
+                return Err(CellExecutionError::StaleSource);
+            }
+            if self
+                .consumer
+                .journal
+                .pending_inference(&pin.scope)?
+                .is_some()
+            {
+                return Err(CellExecutionError::InferencePending);
+            }
+            let state = self.consumer.snapshot(&pin.scope)?;
+            if state.source_frontier != self.active
+                || state.writer_epoch != pin.writer_epoch
+                || state.definition_digest != pin.definition_digest
+            {
+                return Ok(Progress::Hold);
+            }
+            match (state.revision, state.checkpoint.is_some()) {
+                (0, false) => {}
+                (1, true) if index == prefix => {
+                    self.consumer.witnessed_step(input)?;
+                    prefix += 1;
+                }
+                _ => return Ok(Progress::Hold),
+            }
+        }
+        self.consumer.journal.check_frontier_anchor()?;
+        self.source.journal.check_frontier_anchor()?;
+        let Some(next) = initial.get(prefix) else {
+            return Ok(Progress::Complete);
+        };
+        if !check_selection(self.source, self.consumer, initial, prefix)? {
+            return Ok(Progress::Hold);
+        }
+        let receipt = self
+            .consumer
+            .step(encoder, control, next.clone(), clock_micros)?;
+        Ok(Progress::Committed {
+            index: prefix,
+            receipt: Box::new(receipt),
+        })
+    }
+}

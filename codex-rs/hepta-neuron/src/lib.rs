@@ -103,6 +103,7 @@ pub use cell_population::CellDispatchTimingV1;
 pub use cell_population::CellFrontierLinkV1;
 pub use cell_population::CellFrontierProgressV1;
 pub use cell_population::CellFrontierSlotV1;
+pub use cell_population::CellInitializationProgressV1;
 pub use cell_population::CellPendingDispatchV1;
 pub use cell_population::CellPopulationRunV1;
 pub use cell_population::CellPreparedDispatchV1;

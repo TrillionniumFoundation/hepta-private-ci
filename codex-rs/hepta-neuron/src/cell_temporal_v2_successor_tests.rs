@@ -670,3 +670,6 @@ fn typed_successor_consumes_fraction_then_retires_with_sparse_and_preserves_hist
     }
     assert_eq!(observed.len(), 9);
 }
+
+#[path = "cell_temporal_v2_initialization_tests.rs"]
+mod initialization;
