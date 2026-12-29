@@ -1,0 +1,187 @@
+{
+  "H_calls": 0,
+  "actual_py_ast_count": 33,
+  "candidate_calls": 0,
+  "changed_active": {
+    "BUILD_BINDING.py": {
+      "after": {
+        "bytes": 5189,
+        "sha256": "2b44862daca340d401d71179f2ddf0c68633a263d9d8071dc0012b29878583c2"
+      },
+      "before": {
+        "bytes": 5185,
+        "sha256": "71df054cb076fdda8eb1b52336203dde9ea940ce252b1a8fd848d9aab5c3aa2c"
+      }
+    },
+    "ENTRY.py": {
+      "after": {
+        "bytes": 13686,
+        "sha256": "0a9bf2d4707ebe6e16515f7c540b8f32c33f0b54c99aab68d12206e4787ac337"
+      },
+      "before": {
+        "bytes": 13540,
+        "sha256": "c7d90326486f9e2352fa22baf1891a6d5e02fc4c2dc2d0d0dc55e5e519a4b4e2"
+      }
+    },
+    "source/ld_contract.py": {
+      "after": {
+        "bytes": 2284,
+        "sha256": "97394f9962410be77d1b6fe7ea4cf8f22affabce590ec7c88b430591ee9043f9"
+      },
+      "before": {
+        "bytes": 1983,
+        "sha256": "df89e5da448e5bfa7af21d5b02dac50776dcb4d0ec15edcb7f296c878117a7a0"
+      }
+    },
+    "source/ld_identity.py": {
+      "after": {
+        "bytes": 1108,
+        "sha256": "85f04364f6a05afe5cfdd841d7a9525231324ee766856c95ff98bc11dc9565c3"
+      },
+      "before": null
+    },
+    "source/ld_origin.py": {
+      "after": {
+        "bytes": 5081,
+        "sha256": "248bad33c3ea1fbf9529d9c3a34d57f36789646e3ffa726e1f3687ebdceeb053"
+      },
+      "before": {
+        "bytes": 4796,
+        "sha256": "739e9c919ac28a023bba8a00c5de536ddde6b3092881fa6161d7ada16a3bc5fb"
+      }
+    },
+    "source/ld_sources.py": {
+      "after": {
+        "bytes": 4366,
+        "sha256": "d6f1d4b70f1116952454c52762e8e986d45ebe2491affed6f1daab458dfa82da"
+      },
+      "before": {
+        "bytes": 4303,
+        "sha256": "4fb2125231b1bfdcb35510ea40aa89252090a141e1adac81ab06485fb9e1364a"
+      }
+    },
+    "source/ld_step.py": {
+      "after": {
+        "bytes": 17564,
+        "sha256": "e7d858ce61878c48edfe330560178a943981242499285a4225f5bb6d826eed9c"
+      },
+      "before": {
+        "bytes": 17577,
+        "sha256": "4f686e463f9d659c78228c448fe1cfcaac455cbf9dbc68d8fcf41fbe768c8400"
+      }
+    }
+  },
+  "checks": [
+    "exact frozen N1 parent",
+    "all step code except one ABI operand and import byte-identical",
+    "original ld_budget.py unchanged",
+    "original ld_io.py unchanged",
+    "original ld_retention.py unchanged",
+    "unchanged literal resource/numeric contract SAME_POINT_SHA",
+    "unchanged literal resource/numeric contract SAMPLER_SHA",
+    "unchanged literal resource/numeric contract UNITS",
+    "unchanged literal resource/numeric contract PACKETS",
+    "unchanged literal resource/numeric contract NORMAL_WALL",
+    "unchanged literal resource/numeric contract CPU",
+    "unchanged literal resource/numeric contract EXACT_CORE_CALLS",
+    "unchanged literal resource/numeric contract EXACT_CODEC_CALLS",
+    "unchanged literal resource/numeric contract EXACT_SAMPLER_RECORDS",
+    "only two explicitly pinned provider sources",
+    "fresh source bytes match19 gate source/ep_bootstrap.py",
+    "V5 manifest references same19 gate source/ep_bootstrap.py",
+    "fresh source bytes match19 gate source/ep_boundary.py",
+    "V5 manifest references same19 gate source/ep_boundary.py",
+    "fresh source bytes match19 gate source/ep_projection.py",
+    "V5 manifest references same19 gate source/ep_projection.py",
+    "fresh source bytes match19 gate source/ep_readback.py",
+    "V5 manifest references same19 gate source/ep_readback.py",
+    "fresh source bytes match19 gate source/ep_recording.py",
+    "V5 manifest references same19 gate source/ep_recording.py",
+    "fresh source bytes match19 gate source/ep_replay.py",
+    "V5 manifest references same19 gate source/ep_replay.py",
+    "fresh source bytes match19 gate source/ep_replay_readback.py",
+    "V5 manifest references same19 gate source/ep_replay_readback.py",
+    "fresh source bytes match19 gate dependencies/encoder/n4_fraction.py",
+    "V5 manifest references same19 gate dependencies/encoder/n4_fraction.py",
+    "fresh source bytes match19 gate dependencies/encoder/n4_return_pack.py",
+    "V5 manifest references same19 gate dependencies/encoder/n4_return_pack.py",
+    "fresh source bytes match19 gate dependencies/encoder/n4_retention.py",
+    "V5 manifest references same19 gate dependencies/encoder/n4_retention.py",
+    "fresh source bytes match19 gate dependencies/encoder/n4_return_reader.py",
+    "V5 manifest references same19 gate dependencies/encoder/n4_return_reader.py",
+    "fresh source bytes match19 gate dependencies/encoder/erp_words.py",
+    "V5 manifest references same19 gate dependencies/encoder/erp_words.py",
+    "fresh source bytes match19 gate dependencies/encoder/fresh_tensor_words.py",
+    "V5 manifest references same19 gate dependencies/encoder/fresh_tensor_words.py",
+    "fresh source bytes match19 gate dependencies/encoder/fresh_model_admission.py",
+    "V5 manifest references same19 gate dependencies/encoder/fresh_model_admission.py",
+    "fresh source bytes match19 gate dependencies/encoder/neural_media_codecs.py",
+    "V5 manifest references same19 gate dependencies/encoder/neural_media_codecs.py",
+    "fresh source bytes match19 gate dependencies/encoder/prior_encode_epic64.py",
+    "V5 manifest references same19 gate dependencies/encoder/prior_encode_epic64.py",
+    "fresh source bytes match19 gate NDU_BOUNDARY_SOURCE_PINS.json",
+    "V5 manifest references same19 gate NDU_BOUNDARY_SOURCE_PINS.json",
+    "fresh source bytes match19 gate source/ep_environment.py",
+    "V5 manifest references same19 gate source/ep_environment.py",
+    "fresh source bytes match19 gate source/ep_entry.py",
+    "V5 manifest references same19 gate source/ep_entry.py",
+    "complete19 gate",
+    "actual failed receipt remains failed",
+    "exact failed archive locator from original receipt",
+    "AST/compile no warnings BUILD_BINDING.py",
+    "AST/compile no warnings ENTRY.py",
+    "AST/compile no warnings provenance/STATE_ABI_learned_mass_readout.py.original",
+    "AST/compile no warnings provenance/STATE_ABI_natural400_common.py.original",
+    "AST/compile no warnings provenance/STATE_ABI_natural400_readout.py.original",
+    "AST/compile no warnings provenance/STATE_ABI_qvi_batch.py.original",
+    "AST/compile no warnings provenance/am_contract.original.py",
+    "AST/compile no warnings provenance/am_step.original.py",
+    "AST/compile no warnings provenance/eg_public_checkpoint.original.py",
+    "AST/compile no warnings provenance/eg_sources.original.py",
+    "AST/compile no warnings provenance/ep_boundary_reference.original.py",
+    "AST/compile no warnings provenance/ep_readback_reference.original.py",
+    "AST/compile no warnings provenance/gc_budget.original.py",
+    "AST/compile no warnings provenance/gc_contract.original.py",
+    "AST/compile no warnings provenance/gc_forward.original.py",
+    "AST/compile no warnings provenance/gh_io.original.py",
+    "AST/compile no warnings provenance/gh_retention.original.py",
+    "AST/compile no warnings provenance/mm4_fees.original.py",
+    "AST/compile no warnings provenance/modal_execution.original.py",
+    "AST/compile no warnings provenance/modal_path_budget.original.py",
+    "AST/compile no warnings provenance/modal_recording.original.py",
+    "AST/compile no warnings provenance/natural400_kernel.original.py",
+    "AST/compile no warnings provenance/sampler_contract.original.py",
+    "AST/compile no warnings provenance/sampler_law.original.py",
+    "AST/compile no warnings provenance/sampler_prepare.original.py",
+    "AST/compile no warnings provenance/v5_desktop_admission.original.py",
+    "AST/compile no warnings provenance/v5_desktop_contract.original.py",
+    "AST/compile no warnings provenance/v5_desktop_normal.original.py",
+    "AST/compile no warnings provenance/visible_modal_critic.original.py",
+    "AST/compile no warnings source/ld_budget.py",
+    "AST/compile no warnings source/ld_contract.py",
+    "AST/compile no warnings source/ld_identity.py",
+    "AST/compile no warnings source/ld_io.py",
+    "AST/compile no warnings source/ld_origin.py",
+    "AST/compile no warnings source/ld_retention.py",
+    "AST/compile no warnings source/ld_sources.py",
+    "AST/compile no warnings source/ld_step.py",
+    "typed helper no coercion/copy constructor",
+    "named fields and exact StateWords validation",
+    "no stale provider identity ld_budget.py",
+    "no stale provider identity ld_origin.py",
+    "no stale provider identity ld_retention.py",
+    "no stale provider identity ld_contract.py",
+    "no stale provider identity ld_identity.py",
+    "no stale provider identity ld_sources.py",
+    "no stale provider identity ld_io.py",
+    "no stale provider identity ld_step.py",
+    "no stale provider identity ENTRY.py",
+    "no stale provider identity BUILD_BINDING.py"
+  ],
+  "checks_count": 105,
+  "numeric_step_delta": "one original getter tuple helper plus import",
+  "original_failed_archive_not_reread_by_author": true,
+  "qualification_runs": 0,
+  "schema": "ndu.lazy-N1.typed-state.R1.static-only",
+  "state_ABI_originals_additional_AST": 4
+}
