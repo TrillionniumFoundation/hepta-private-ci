@@ -1259,6 +1259,25 @@ is an algebraic verification rather than a sampled calibration experiment.
 Floating implementations need outward rounding. Changed clocks, disclosure
 chronology, model error and encoder abstraction still require their own bounds.
 
+### Nonexpansive odds coordinates
+
+The [odds-coordinate analysis](../../experiments/multimodal_output_portfolio/ODDS_COORDINATE_ENCLOSURES.md)
+shows that the finite Riccati flow is translation in log odds. Probability
+mixtures and the complete-action Bellman maximum are nonexpansive in the
+corresponding sup distance when the transition rows, menus and clocks agree.
+Calibrated residuals therefore accumulate additively in that distance,
+without the primal maximum-clock Lipschitz factor.
+
+The resulting value endpoints can be intersected with the signed enclosures
+on the same simultaneous event. The exact reference checks 648 models,
+10,368 policies and both interior and closed-endpoint relations; all
+1,577,333 checks passed. It uses known finite laws and oracle-containing
+intervals, with no transition sampling or neural model execution.
+Endpoint mismatch or exceeded precision limits requires the primal fallback.
+The error transforms have their own numeric domain and cannot bypass the
+physical kernel's factor checks. Model/encoder error and the conditioning
+of a parameterized optimizer remain separate questions.
+
 ### Circuit-level controls and continuation semantics
 
 In the augmented control model, include activation/routing, resource allocation,
