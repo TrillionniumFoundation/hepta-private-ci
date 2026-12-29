@@ -353,6 +353,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_CONTROL_PLANNER_JOURNAL").is_some() {
         link_native("control_planner_journal");
     }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_JOURNAL_ANCHOR").is_some() {
+        link_native("control_journal_anchor");
+    }
     if std::env::var_os("CARGO_FEATURE_PROMPT_LIFECYCLE_REVISION").is_some() {
         link_native("prompt_lifecycle_revision");
     }

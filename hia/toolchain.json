@@ -1,10 +1,16 @@
 {
-  "schema": "codex.hia.toolchain.v1",
-  "repository": "https://github.com/TrillionniumFoundation/Hepta",
-  "revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
-  "codex_baseline": "732e934ba496d90fbe042b8d41d479ef901643e5",
-  "target": "x86_64-unknown-linux-gnu",
+  "bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
   "borrowed_buffer_capacity": 1048576,
+  "codex_baseline": "732e934ba496d90fbe042b8d41d479ef901643e5",
+  "entry_profiles": {
+    "prefix_admission": "u64-pair-to-u64-v1",
+    "token_budget": "u64-pair-to-u64-v1"
+  },
+  "fd_sync_profile": "inherited-fd-sync-v1",
+  "fd_transfer_profile": "inherited-fd-transfer-v1",
+  "memory_profiles": {
+    "control_candidate_digest": "candidate-owned-slice-extents-v1"
+  },
   "modules": [
     "seek_sequence",
     "utf8_boundaries",
@@ -168,20 +174,15 @@
     "control_snapshot_digest",
     "control_plan_receipt_digest",
     "control_candidate_digest",
-    "control_planner_journal"
+    "control_planner_journal",
+    "control_journal_anchor"
   ],
-  "entry_profiles": {
-    "token_budget": "u64-pair-to-u64-v1",
-    "prefix_admission": "u64-pair-to-u64-v1"
-  },
-  "bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
   "platform_components": [
     "fd_transfer",
     "fd_sync"
   ],
-  "fd_transfer_profile": "inherited-fd-transfer-v1",
-  "fd_sync_profile": "inherited-fd-sync-v1",
-  "memory_profiles": {
-    "control_candidate_digest": "candidate-owned-slice-extents-v1"
-  }
+  "repository": "https://github.com/TrillionniumFoundation/Hepta",
+  "revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "schema": "codex.hia.toolchain.v1",
+  "target": "x86_64-unknown-linux-gnu"
 }

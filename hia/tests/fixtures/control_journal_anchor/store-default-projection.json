@@ -1,0 +1,68 @@
+{
+  "current_sha256": "d448978b946776c8bf81ca9f6735b08a616b74b0458df4191b7403269919df2f",
+  "edits": [
+    {
+      "current_end": 18,
+      "current_start": 17,
+      "current_text": "#[cfg(not(feature = \"hia-native\"))]\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 24,
+      "current_start": 20,
+      "current_text": "\n#[cfg(feature = \"hia-native\")]\n#[path = \"journal_anchor_native.rs\"]\nmod anchor_native;\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 52,
+      "current_start": 50,
+      "current_text": "    #[cfg(feature = \"hia-native\")]\n    NativeBoundary,\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 154,
+      "current_start": 150,
+      "current_text": "        #[cfg(feature = \"hia-native\")]\n        {\n            self.head = anchor_native::compare_and_advance(self.head, expected, next)?;\n            Ok(())\n",
+      "original_text": "        if self.head != expected {\n            return Err(PlannerJournalStoreError::Conflict {\n                expected,\n                actual: self.head,\n            });\n"
+    },
+    {
+      "current_end": 167,
+      "current_start": 155,
+      "current_text": "        #[cfg(not(feature = \"hia-native\"))]\n        {\n            if self.head != expected {\n                return Err(PlannerJournalStoreError::Conflict {\n                    expected,\n                    actual: self.head,\n                });\n            }\n            validate_anchor_advance(self.head, next)?;\n            self.head = next;\n            Ok(())\n        }\n",
+      "original_text": "        validate_anchor_advance(self.head, next)?;\n        self.head = next;\n        Ok(())\n"
+    },
+    {
+      "current_end": 304,
+      "current_start": 300,
+      "current_text": "        #[cfg(feature = \"hia-native\")]\n        let encoded_anchor = encode_anchor(next)?;\n        #[cfg(not(feature = \"hia-native\"))]\n        let encoded_anchor = encode_anchor(next);\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 308,
+      "current_start": 307,
+      "current_text": "            &encoded_anchor,\n",
+      "original_text": "            &encode_anchor(next),\n"
+    },
+    {
+      "current_end": 466,
+      "current_start": 457,
+      "current_text": "#[cfg(feature = \"hia-native\")]\nfn validate_anchor_advance(\n    current: PlannerJournalHeadV1,\n    proposed: PlannerJournalHeadV1,\n) -> Result<(), PlannerJournalStoreError> {\n    anchor_native::validate(current, proposed)\n}\n\n#[cfg(not(feature = \"hia-native\"))]\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 493,
+      "current_start": 487,
+      "current_text": "#[cfg(feature = \"hia-native\")]\nfn encode_anchor(head: PlannerJournalHeadV1) -> Result<[u8; ANCHOR_BYTES], PlannerJournalStoreError> {\n    anchor_native::encode(head)\n}\n\n#[cfg(not(feature = \"hia-native\"))]\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 507,
+      "current_start": 501,
+      "current_text": "#[cfg(feature = \"hia-native\")]\nfn decode_anchor(bytes: &[u8]) -> Result<PlannerJournalHeadV1, PlannerJournalStoreError> {\n    anchor_native::decode(bytes)\n}\n\n#[cfg(not(feature = \"hia-native\"))]\n",
+      "original_text": ""
+    }
+  ],
+  "original_sha256": "ab0c191b0abe7ea789f9bd2d2f034ed27fc7410299c9a8e72963fd53f7ec7211",
+  "schema": "codex.hia.control-journal-anchor-default-projection.v1",
+  "source_path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs"
+}
