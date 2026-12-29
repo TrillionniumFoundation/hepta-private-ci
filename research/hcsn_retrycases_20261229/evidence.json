@@ -1,0 +1,899 @@
+{
+  "meta": {
+    "compiled": {
+      "coefficients_bytes": 1088,
+      "coefficients_sha256": "3c9639efa33ff9fe5b5cec66eb412ad597b7f02f06197e7284d3f4e7e6b9be89",
+      "conditional_retry": {
+        "artifact_sha256": "4461794d14796ace7074097f0e7dbe85cfca8462ae08a0eb39db2fa56c4f6e8c",
+        "core_sha256": "56b4db98ed0ac4c9380813468c460af40ac94149005f4ad9c38b8e6e20693dd9",
+        "exports": [
+          "conditional_retry"
+        ],
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "machine_text_bytes": 8105,
+        "source_sha256": "19472be9eda00190f6f5d185da041e5134bfdf3784ee96e66d6a08c3d2ed93ca",
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "json_sha256": "794af08e9d15aa96e668662bb224525d4f2d054c762e847fc0d7b46076ffa35d",
+      "ordered_counts": {
+        "artifact_sha256": "3d76bede3d4387c653137a7b48882e996b89387d8225453d64dfa6ee4c65cb94",
+        "core_sha256": "982805a94084a1f7a29426ad096289e55285daa0a7e73fdf3ef54b9f72194517",
+        "exports": [
+          "ordered_counts"
+        ],
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "machine_text_bytes": 7924,
+        "source_sha256": "0f25366e3bb474df2e206700b9bec8cbed1e6867b1a0b8b4327340fbb40f0587",
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "role_vectors": {
+        "artifact_sha256": "ebfc97f0bb93f36c5e8438bb414c88c031463187a9bcf69ea1753f85a8ff9903",
+        "core_sha256": "3847cc999b6114d9c8ed2e996cae6dba0931c741221259ac4e1b750ca19d353e",
+        "exports": [
+          "role_vectors"
+        ],
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "machine_text_bytes": 12495,
+        "source_sha256": "4419d04633a49d5e451e145c8e4b051af04dc29ecb11dfaf34e25ac51e49f162",
+        "target": "x86_64-unknown-linux-gnu"
+      }
+    },
+    "controller_sources": {
+      "research/hcsn_intent_check_20261228/field_check.py": "50999aec22ad086723275895ae0031b59f6fa39b8a22f68c2be499caf32afb9f",
+      "research/hcsn_rolehia_20261229/conditional_retry.hepta": "19472be9eda00190f6f5d185da041e5134bfdf3784ee96e66d6a08c3d2ed93ca",
+      "research/hcsn_rolehia_20261229/native.py": "25f5e7cdf6f51635ccfb0a3c4d7a2f2af6549fa0739273117405947d915fac07",
+      "research/hcsn_rolehia_20261229/ordered_counts.hepta": "0f25366e3bb474df2e206700b9bec8cbed1e6867b1a0b8b4327340fbb40f0587",
+      "research/hcsn_rolehia_20261229/role_vectors.hepta": "4419d04633a49d5e451e145c8e4b051af04dc29ecb11dfaf34e25ac51e49f162"
+    },
+    "dual_checks": 9164,
+    "execution": {
+      "0.1B": {
+        "grid_verified_words": 3492104,
+        "physical_reads": 11338
+      },
+      "0.5B": {
+        "grid_verified_words": 494340,
+        "physical_reads": 1605
+      },
+      "1B": {
+        "grid_verified_words": 2839452,
+        "physical_reads": 9219
+      }
+    },
+    "history_counts": [
+      [
+        528,
+        289,
+        239,
+        0
+      ],
+      [
+        239,
+        49,
+        190,
+        0
+      ],
+      [
+        190,
+        24,
+        166,
+        0
+      ]
+    ],
+    "history_sha256": "a14df1e5be2ca016934fbdc0ef18bea1784ca15dc45acd3a4cd2cff8d79996f9",
+    "native_role_rows": 41017,
+    "protocol_sha256": "8f156e271ff74645b4df9bcb210d4dff15e073b45119c96d9deb16209a68266d",
+    "public_blobs": {
+      "categories.json": "cdd2a5c77a4079a455f8fb7e751d1ecee0e2a5a4",
+      "test.csv": "799687a8367359432985b8b13d85a2baf73f92dd"
+    },
+    "scope_sha256": "f7a9947446867bbe61e97e9d756d11cfa6149554254222ca2ec2b4085b7e9c90",
+    "split": {
+      "assignment_sha256": "671875ff92d10d399e53f70df5b66c9ceaf77d33d999f1867a077402118c3655",
+      "evaluation": 2272,
+      "evaluation_masks": 1299,
+      "history": 808,
+      "history_masks": 441,
+      "mask_overlap": 0,
+      "normalized_text_overlap": 0
+    },
+    "worker_sources": {
+      "0.1B/drive.f32": "15d784c8193690ca2aa0dd1e3bbb2e22e65fcc8457257983065e00c6c070aa66",
+      "0.1B/time.f32": "6937925532a5ee2591b170adbc19f445c2c2aa5933e54f136594e6330a3e756e",
+      "0.5B/drive.f32": "805c6f9c3d20b3a7314cd3b7498d3897f8207a1dc542397e8940e88253a7018a",
+      "0.5B/time.f32": "374576b5a4f36558aac90f00ab885710e1e85c37dd006895a989af9cc6278156",
+      "1B/drive.f32": "9212a4b5a11e3efc682d934d286c0e635de18901952e7efa49b0fa68fa7dd52a",
+      "1B/time.f32": "597bf6f98d851d3f4cbee49bed7e296db74ce0a1c37fad6555908faf83cae122",
+      "installed.json": "39bb90c22f492cebbeb1739e70aad29f3c3566f96fd6e8f7e035d5f4987ff33c",
+      "program.tsv": "d7ec1d30b0ccc9e0c0bc6831a46d0abffe087917b3e481e199d606fac13a8a50",
+      "vocabulary.tsv": "3699ca30b7abc5e946ba5e916f0223b4f17688c4c6bb5d1767a1b8f88e066c17"
+    }
+  },
+  "paired": {
+    "ordered_13 vs A_once_13": {
+      "completed_delta": 740,
+      "left_only": 740,
+      "matched_submissions": 2272,
+      "right_only": 0,
+      "ticks_delta": 2846
+    },
+    "ordered_13 vs B_once_13": {
+      "completed_delta": 154,
+      "left_only": 154,
+      "matched_submissions": 0,
+      "right_only": 0,
+      "ticks_delta": 574
+    },
+    "ordered_13 vs always_13": {
+      "completed_delta": -263,
+      "left_only": 0,
+      "matched_submissions": 3695,
+      "right_only": 263,
+      "ticks_delta": -5199
+    },
+    "ordered_4 vs A_once_13": {
+      "completed_delta": 740,
+      "left_only": 740,
+      "matched_submissions": 2272,
+      "right_only": 0,
+      "ticks_delta": 2846
+    },
+    "ordered_4 vs B_once_13": {
+      "completed_delta": 154,
+      "left_only": 154,
+      "matched_submissions": 0,
+      "right_only": 0,
+      "ticks_delta": 574
+    },
+    "ordered_4 vs always_4": {
+      "completed_delta": 0,
+      "left_only": 0,
+      "matched_submissions": 3695,
+      "right_only": 0,
+      "ticks_delta": 0
+    },
+    "ordered_7 vs A_once_13": {
+      "completed_delta": 740,
+      "left_only": 740,
+      "matched_submissions": 2272,
+      "right_only": 0,
+      "ticks_delta": 2846
+    },
+    "ordered_7 vs B_once_13": {
+      "completed_delta": 154,
+      "left_only": 154,
+      "matched_submissions": 0,
+      "right_only": 0,
+      "ticks_delta": 574
+    },
+    "ordered_7 vs always_7": {
+      "completed_delta": -158,
+      "left_only": 0,
+      "matched_submissions": 3695,
+      "right_only": 158,
+      "ticks_delta": -2049
+    }
+  },
+  "reports": {
+    "A_once_13": {
+      "budget": 13,
+      "calls": 2272,
+      "certainty_equivalent": 0.2069631081,
+      "completed": 849,
+      "completion_rate": 0.3736795775,
+      "max_ticks": 1,
+      "mean_net": 0.3111795775,
+      "mean_ticks": 1.0,
+      "physical_inputs": {
+        "0.1B": 0,
+        "0.5B": 0,
+        "1B": 0
+      },
+      "policy": "A_once",
+      "receipt_chain": "c3574ab4c075727ffd7576f6bad57e71282b066d01c4e75409f9d29aca504f17",
+      "routing": [
+        {
+          "conditional": null,
+          "considered": 2272,
+          "decision": 1,
+          "stage": "A"
+        }
+      ],
+      "scheduled_rows": 2272,
+      "steps": [
+        {
+          "entered": 2272,
+          "failed": 1423,
+          "rate": 0.3736795775,
+          "stage": "A",
+          "success": 849
+        }
+      ],
+      "tasks": 2272,
+      "ticks": 2272,
+      "violations": 0
+    },
+    "B_once_13": {
+      "budget": 13,
+      "calls": 2272,
+      "certainty_equivalent": 0.3845742078,
+      "completed": 1435,
+      "completion_rate": 0.6316021127,
+      "max_ticks": 2,
+      "mean_net": 0.5066021127,
+      "mean_ticks": 2.0,
+      "physical_inputs": {
+        "0.1B": 2272,
+        "0.5B": 0,
+        "1B": 0
+      },
+      "policy": "B_once",
+      "receipt_chain": "04ea40121c666ba2540febe68d2750439fbc726efcc25b9328fbe5fa9609b1bc",
+      "routing": [
+        {
+          "conditional": null,
+          "considered": 2272,
+          "decision": 2,
+          "stage": "B"
+        }
+      ],
+      "scheduled_rows": 2272,
+      "steps": [
+        {
+          "entered": 2272,
+          "failed": 837,
+          "rate": 0.6316021127,
+          "stage": "B",
+          "success": 1435
+        }
+      ],
+      "tasks": 2272,
+      "ticks": 4544,
+      "violations": 0
+    },
+    "always_13": {
+      "budget": 13,
+      "calls": 4903,
+      "certainty_equivalent": 0.2804712892,
+      "completed": 1852,
+      "completion_rate": 0.8151408451,
+      "max_ticks": 12,
+      "mean_net": 0.5313325264,
+      "mean_ticks": 4.5409330986,
+      "physical_inputs": {
+        "0.1B": 1423,
+        "0.5B": 683,
+        "1B": 6760
+      },
+      "policy": "always",
+      "receipt_chain": "058faab87ed9c526f3f6d93e8c99d1b9062b85b23a5a0545ca967bd89fb90124",
+      "routing": [
+        {
+          "conditional": null,
+          "considered": 2272,
+          "decision": 1,
+          "stage": "A"
+        },
+        {
+          "conditional": null,
+          "considered": 1423,
+          "decision": 2,
+          "stage": "B"
+        },
+        {
+          "conditional": null,
+          "considered": 683,
+          "decision": 3,
+          "stage": "C"
+        },
+        {
+          "conditional": null,
+          "considered": 525,
+          "decision": 4,
+          "stage": "D"
+        }
+      ],
+      "scheduled_rows": 4903,
+      "steps": [
+        {
+          "entered": 2272,
+          "failed": 1423,
+          "rate": 0.3736795775,
+          "stage": "A",
+          "success": 849
+        },
+        {
+          "entered": 1423,
+          "failed": 683,
+          "rate": 0.5200281096,
+          "stage": "B",
+          "success": 740
+        },
+        {
+          "entered": 683,
+          "failed": 525,
+          "rate": 0.2313323572,
+          "stage": "C",
+          "success": 158
+        },
+        {
+          "entered": 525,
+          "failed": 420,
+          "rate": 0.2,
+          "stage": "D",
+          "success": 105
+        }
+      ],
+      "tasks": 2272,
+      "ticks": 10317,
+      "violations": 0
+    },
+    "always_4": {
+      "budget": 4,
+      "calls": 3695,
+      "certainty_equivalent": 0.4254467947,
+      "completed": 1589,
+      "completion_rate": 0.6993838028,
+      "max_ticks": 3,
+      "mean_net": 0.55859375,
+      "mean_ticks": 2.2526408451,
+      "physical_inputs": {
+        "0.1B": 1423,
+        "0.5B": 0,
+        "1B": 0
+      },
+      "policy": "always",
+      "receipt_chain": "d44707569abc264aab81b367c0aba13ddbfd523af7c89c0d498d0588923bcda3",
+      "routing": [
+        {
+          "conditional": null,
+          "considered": 2272,
+          "decision": 1,
+          "stage": "A"
+        },
+        {
+          "conditional": null,
+          "considered": 1423,
+          "decision": 2,
+          "stage": "B"
+        },
+        {
+          "conditional": null,
+          "considered": 683,
+          "decision": 0,
+          "stage": "C"
+        }
+      ],
+      "scheduled_rows": 4378,
+      "steps": [
+        {
+          "entered": 2272,
+          "failed": 1423,
+          "rate": 0.3736795775,
+          "stage": "A",
+          "success": 849
+        },
+        {
+          "entered": 1423,
+          "failed": 683,
+          "rate": 0.5200281096,
+          "stage": "B",
+          "success": 740
+        }
+      ],
+      "tasks": 2272,
+      "ticks": 5118,
+      "violations": 0
+    },
+    "always_7": {
+      "budget": 7,
+      "calls": 4378,
+      "certainty_equivalent": 0.4090224944,
+      "completed": 1747,
+      "completion_rate": 0.7689260563,
+      "max_ticks": 6,
+      "mean_net": 0.5717704665,
+      "mean_ticks": 3.1544894366,
+      "physical_inputs": {
+        "0.1B": 1423,
+        "0.5B": 683,
+        "1B": 0
+      },
+      "policy": "always",
+      "receipt_chain": "94a24423c5e89fc46ab6420ed6b1ca33040d6d6d64d83294224d2dea469b8d8b",
+      "routing": [
+        {
+          "conditional": null,
+          "considered": 2272,
+          "decision": 1,
+          "stage": "A"
+        },
+        {
+          "conditional": null,
+          "considered": 1423,
+          "decision": 2,
+          "stage": "B"
+        },
+        {
+          "conditional": null,
+          "considered": 683,
+          "decision": 3,
+          "stage": "C"
+        },
+        {
+          "conditional": null,
+          "considered": 525,
+          "decision": 0,
+          "stage": "D"
+        }
+      ],
+      "scheduled_rows": 4903,
+      "steps": [
+        {
+          "entered": 2272,
+          "failed": 1423,
+          "rate": 0.3736795775,
+          "stage": "A",
+          "success": 849
+        },
+        {
+          "entered": 1423,
+          "failed": 683,
+          "rate": 0.5200281096,
+          "stage": "B",
+          "success": 740
+        },
+        {
+          "entered": 683,
+          "failed": 525,
+          "rate": 0.2313323572,
+          "stage": "C",
+          "success": 158
+        }
+      ],
+      "tasks": 2272,
+      "ticks": 7167,
+      "violations": 0
+    },
+    "history": {
+      "budget": 13,
+      "calls": 1765,
+      "certainty_equivalent": 0.2421447498,
+      "completed": 642,
+      "completion_rate": 0.7945544554,
+      "max_ticks": 12,
+      "mean_net": 0.5067295792,
+      "mean_ticks": 4.6051980198,
+      "physical_inputs": {
+        "0.1B": 528,
+        "0.5B": 239,
+        "1B": 2459
+      },
+      "policy": "collect",
+      "receipt_chain": "888d27e08d2e98d8e111bb3843b01edc06868cbcd93c55d7c42d7c776d0566da",
+      "routing": [
+        {
+          "conditional": null,
+          "considered": 808,
+          "decision": 1,
+          "stage": "A"
+        },
+        {
+          "conditional": null,
+          "considered": 528,
+          "decision": 2,
+          "stage": "B"
+        },
+        {
+          "conditional": null,
+          "considered": 239,
+          "decision": 3,
+          "stage": "C"
+        },
+        {
+          "conditional": null,
+          "considered": 190,
+          "decision": 4,
+          "stage": "D"
+        }
+      ],
+      "scheduled_rows": 1765,
+      "steps": [
+        {
+          "entered": 808,
+          "failed": 528,
+          "rate": 0.3465346535,
+          "stage": "A",
+          "success": 280
+        },
+        {
+          "entered": 528,
+          "failed": 239,
+          "rate": 0.5473484848,
+          "stage": "B",
+          "success": 289
+        },
+        {
+          "entered": 239,
+          "failed": 190,
+          "rate": 0.2050209205,
+          "stage": "C",
+          "success": 49
+        },
+        {
+          "entered": 190,
+          "failed": 166,
+          "rate": 0.1263157895,
+          "stage": "D",
+          "success": 24
+        }
+      ],
+      "tasks": 808,
+      "ticks": 3721,
+      "violations": 0
+    },
+    "missing_13": {
+      "budget": 13,
+      "calls": 2272,
+      "certainty_equivalent": 0.2069631081,
+      "completed": 849,
+      "completion_rate": 0.3736795775,
+      "max_ticks": 1,
+      "mean_net": 0.3111795775,
+      "mean_ticks": 1.0,
+      "physical_inputs": {
+        "0.1B": 0,
+        "0.5B": 0,
+        "1B": 0
+      },
+      "policy": "missing",
+      "receipt_chain": "cb18348767f2b53cacb84e6cab1fe37be0c0b02132e9acae734bf1fdb9b10789",
+      "routing": [
+        {
+          "conditional": null,
+          "considered": 2272,
+          "decision": 1,
+          "stage": "A"
+        },
+        {
+          "conditional": {
+            "code": -1,
+            "history": [
+              528,
+              0,
+              0,
+              528
+            ],
+            "joint_equal_rows": 1423,
+            "lower": -1646657760,
+            "offer": 0,
+            "source": 1,
+            "upper": 7211712816
+          },
+          "considered": 1423,
+          "decision": 0,
+          "stage": "B"
+        }
+      ],
+      "scheduled_rows": 3695,
+      "steps": [
+        {
+          "entered": 2272,
+          "failed": 1423,
+          "rate": 0.3736795775,
+          "stage": "A",
+          "success": 849
+        }
+      ],
+      "tasks": 2272,
+      "ticks": 2272,
+      "violations": 0
+    },
+    "ordered_13": {
+      "budget": 13,
+      "calls": 3695,
+      "certainty_equivalent": 0.4254467947,
+      "completed": 1589,
+      "completion_rate": 0.6993838028,
+      "max_ticks": 3,
+      "mean_net": 0.55859375,
+      "mean_ticks": 2.2526408451,
+      "physical_inputs": {
+        "0.1B": 1423,
+        "0.5B": 0,
+        "1B": 0
+      },
+      "policy": "ordered",
+      "receipt_chain": "43827d65ca85ce5aec457c3a16f8182c0ab5cc16d9eba13337204b6f02e1d4d0",
+      "routing": [
+        {
+          "conditional": null,
+          "considered": 2272,
+          "decision": 1,
+          "stage": "A"
+        },
+        {
+          "conditional": {
+            "code": 1,
+            "history": [
+              528,
+              289,
+              239,
+              0
+            ],
+            "joint_equal_rows": 1423,
+            "lower": 3201957664,
+            "offer": 1,
+            "source": 1,
+            "upper": 3201958192
+          },
+          "considered": 1423,
+          "decision": 2,
+          "stage": "B"
+        },
+        {
+          "conditional": {
+            "code": 0,
+            "history": [
+              239,
+              49,
+              190,
+              0
+            ],
+            "joint_equal_rows": 683,
+            "lower": -262442729,
+            "offer": 0,
+            "source": 1,
+            "upper": -262442490
+          },
+          "considered": 683,
+          "decision": 0,
+          "stage": "C"
+        }
+      ],
+      "scheduled_rows": 4378,
+      "steps": [
+        {
+          "entered": 2272,
+          "failed": 1423,
+          "rate": 0.3736795775,
+          "stage": "A",
+          "success": 849
+        },
+        {
+          "entered": 1423,
+          "failed": 683,
+          "rate": 0.5200281096,
+          "stage": "B",
+          "success": 740
+        }
+      ],
+      "tasks": 2272,
+      "ticks": 5118,
+      "violations": 0
+    },
+    "ordered_4": {
+      "budget": 4,
+      "calls": 3695,
+      "certainty_equivalent": 0.4254467947,
+      "completed": 1589,
+      "completion_rate": 0.6993838028,
+      "max_ticks": 3,
+      "mean_net": 0.55859375,
+      "mean_ticks": 2.2526408451,
+      "physical_inputs": {
+        "0.1B": 1423,
+        "0.5B": 0,
+        "1B": 0
+      },
+      "policy": "ordered",
+      "receipt_chain": "107b7885b4e073c23c97faf7457cf70b45abd4521ac77665b4e853c24c9cb588",
+      "routing": [
+        {
+          "conditional": null,
+          "considered": 2272,
+          "decision": 1,
+          "stage": "A"
+        },
+        {
+          "conditional": {
+            "code": 1,
+            "history": [
+              528,
+              289,
+              239,
+              0
+            ],
+            "joint_equal_rows": 1423,
+            "lower": 3201957664,
+            "offer": 1,
+            "source": 1,
+            "upper": 3201958192
+          },
+          "considered": 1423,
+          "decision": 2,
+          "stage": "B"
+        },
+        {
+          "conditional": {
+            "code": -2,
+            "history": [
+              239,
+              49,
+              190,
+              0
+            ],
+            "joint_equal_rows": 683,
+            "lower": -262442729,
+            "offer": 0,
+            "source": 1,
+            "upper": -262442490
+          },
+          "considered": 683,
+          "decision": 0,
+          "stage": "C"
+        }
+      ],
+      "scheduled_rows": 4378,
+      "steps": [
+        {
+          "entered": 2272,
+          "failed": 1423,
+          "rate": 0.3736795775,
+          "stage": "A",
+          "success": 849
+        },
+        {
+          "entered": 1423,
+          "failed": 683,
+          "rate": 0.5200281096,
+          "stage": "B",
+          "success": 740
+        }
+      ],
+      "tasks": 2272,
+      "ticks": 5118,
+      "violations": 0
+    },
+    "ordered_7": {
+      "budget": 7,
+      "calls": 3695,
+      "certainty_equivalent": 0.4254467947,
+      "completed": 1589,
+      "completion_rate": 0.6993838028,
+      "max_ticks": 3,
+      "mean_net": 0.55859375,
+      "mean_ticks": 2.2526408451,
+      "physical_inputs": {
+        "0.1B": 1423,
+        "0.5B": 0,
+        "1B": 0
+      },
+      "policy": "ordered",
+      "receipt_chain": "eda8b553ca6804163966e2a2a3b537e0361e995338f40513e6241216fdc77abf",
+      "routing": [
+        {
+          "conditional": null,
+          "considered": 2272,
+          "decision": 1,
+          "stage": "A"
+        },
+        {
+          "conditional": {
+            "code": 1,
+            "history": [
+              528,
+              289,
+              239,
+              0
+            ],
+            "joint_equal_rows": 1423,
+            "lower": 3201957664,
+            "offer": 1,
+            "source": 1,
+            "upper": 3201958192
+          },
+          "considered": 1423,
+          "decision": 2,
+          "stage": "B"
+        },
+        {
+          "conditional": {
+            "code": 0,
+            "history": [
+              239,
+              49,
+              190,
+              0
+            ],
+            "joint_equal_rows": 683,
+            "lower": -262442729,
+            "offer": 0,
+            "source": 1,
+            "upper": -262442490
+          },
+          "considered": 683,
+          "decision": 0,
+          "stage": "C"
+        }
+      ],
+      "scheduled_rows": 4378,
+      "steps": [
+        {
+          "entered": 2272,
+          "failed": 1423,
+          "rate": 0.3736795775,
+          "stage": "A",
+          "success": 849
+        },
+        {
+          "entered": 1423,
+          "failed": 683,
+          "rate": 0.5200281096,
+          "stage": "B",
+          "success": 740
+        }
+      ],
+      "tasks": 2272,
+      "ticks": 5118,
+      "violations": 0
+    },
+    "unbound_13": {
+      "budget": 13,
+      "calls": 2272,
+      "certainty_equivalent": 0.2069631081,
+      "completed": 849,
+      "completion_rate": 0.3736795775,
+      "max_ticks": 1,
+      "mean_net": 0.3111795775,
+      "mean_ticks": 1.0,
+      "physical_inputs": {
+        "0.1B": 0,
+        "0.5B": 0,
+        "1B": 0
+      },
+      "policy": "unbound",
+      "receipt_chain": "36b96ff4b39656e1b9778ffde55bb5df5f6761f3b032bd25728d97e5d3ac360e",
+      "routing": [
+        {
+          "conditional": null,
+          "considered": 2272,
+          "decision": 1,
+          "stage": "A"
+        },
+        {
+          "conditional": {
+            "code": 1,
+            "history": [
+              528,
+              289,
+              239,
+              0
+            ],
+            "joint_equal_rows": 1423,
+            "lower": 3201957664,
+            "offer": 0,
+            "source": 0,
+            "upper": 3201958192
+          },
+          "considered": 1423,
+          "decision": 0,
+          "stage": "B"
+        }
+      ],
+      "scheduled_rows": 3695,
+      "steps": [
+        {
+          "entered": 2272,
+          "failed": 1423,
+          "rate": 0.3736795775,
+          "stage": "A",
+          "success": 849
+        }
+      ],
+      "tasks": 2272,
+      "ticks": 2272,
+      "violations": 0
+    }
+  }
+}
