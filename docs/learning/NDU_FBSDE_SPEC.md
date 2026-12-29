@@ -1425,6 +1425,43 @@ separately to hidden worlds, or maximizing before conditioning, generally
 defines a different objective. The natural extension must specify that order.
 Policy input cannot contain hidden targets, row IDs or train/evaluation labels.
 
+#### Executed public-information reference and terminal refinement improvement
+
+The [observability derivation](../../experiments/multimodal_output_portfolio/observability_control_v1/PROOF_ZH.md)
+and [original execution](../../data_audit/qualification/ndu_observability_control_282018_r335/README_ZH.md)
+bind a fixed two-world public cohort. Its one original reference entry passed
+21 exact-rational checks; Root independently checked 36 saved-result identities
+and rational values. The Jensen gap is 16/105, bounded by 1/16 and 1/2.
+Conditioning before action selection gives public optimum -2 rather than
+the hidden oracle's -1. Full probability/clock directional credit is -4/135;
+omitting the probability term gives -34/135, and omitting the clock term gives
++4/15. This finite reference has no model, natural-law or native-work execution.
+
+A separate [terminal-refinement theorem](../../experiments/multimodal_output_portfolio/observability_control_v1/TERMINAL_REFINEMENT_DOMINANCE_ZH.md)
+with an [independent mathematical review](../../experiments/multimodal_output_portfolio/observability_control_v1/TERMINAL_REFINEMENT_PEER_ZH.md)
+uses the exact InitialState hidden-three objective
+\(L(r)=\|r\|^2/(3+\|r\|^2)\). Its sharp global Lipschitz constant is 3/8.
+At the final decision, refining the observed modality leaves every hidden
+readout unchanged, adds positive fee \(c\), and is strictly dominated by STOP
+for the declared nonnegative clock. Moving that action's probability to STOP
+preserves all other probabilities and uses only the public modality index.
+With unchanged root policy and a common root clock,
+\[
+ \widetilde V_{\rm root}-V_{\rm root}
+ \ge c e^{-\kappa}\Pr(\text{last refinement targets observed modality}).
+\]
+Earlier refinements cannot be deleted by this argument because later rates
+read joint state. The statement is tied to hidden-three quality, independent
+per-modality readouts, the fixed target law and declared fee/clock chronology.
+It does not extend automatically to quality that also scores the observed output.
+
+This public fold is differentiable through the original softmax probabilities.
+Shared-parameter derivatives still include child values, prior action laws and
+any learned clock. A per-request support reduction from 21 to 17 paths does
+not prove fewer batched Linear calls: a mixed-observed batch may still make
+118 calls with fewer rows. Saved-result folding cannot reduce work already run.
+It is a separate follow-up to the frozen natural-input experiment.
+
 #### InitialState media bridge
 
 The [separate media bridge run](../../data_audit/qualification/ndu_initial_state_media_282018_r333/README.md)
