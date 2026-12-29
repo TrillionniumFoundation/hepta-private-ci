@@ -6,6 +6,10 @@
 
 完整选择与执行记录见 [typed_integration/CANDIDATE.md](typed_integration/CANDIDATE.md)、[typed_integration/TEST_RESULT.json](typed_integration/TEST_RESULT.json)。正文中“没有新增 patch”“没有运行这些 Rust 测试”是首次审计子任务的历史范围；不得据此忽略后续根任务已经完成的集成，也不得把后续348项推广为 robust 分支全部模块通过。
 
+阶段 C 又完成版本化 TemporalTrace V2：361项 neuron 回归通过，Sparse/V1/V2 mixed、role-bound 和真实持久 owner 能保留完整低位状态。V1仍是原数值合同，精确MEM寄存器仍是另一个原语。数值证明、Colab独立实验和执行身份见 [temporal_v2/NUMERICS.md](temporal_v2/NUMERICS.md) 与 [temporal_v2/VALIDATION.md](temporal_v2/VALIDATION.md)。
+
+后续研究也已补审：GROW 中受限学习程序真实改变过拟合和动作，但独立继承收益未通过，见 [RESEARCH_BRANCH_UPDATE.md](validation/RESEARCH_BRANCH_UPDATE.md)。并发 main 的 HCSN 长时长修复已有49项限定 Torch CPU检查，固定 theta 读出已有预锁定候选的新合成留出结果，见 [CURRENT_MAIN_RESEARCH_DELTA.md](validation/CURRENT_MAIN_RESEARCH_DELTA.md)；这些是对应上游已执行证据，不是七族自然任务能力或本 root 新运行的结果。
+
 ## 1. 范围、版本与结论
 
 本报告审计七族 PERC、MEM、PRED、CTRL、VERIFY、ACT、LEARN 到 11 个 role、实际 kernel、状态 owner 和学习接口的连接。精读范围是 `hepta-types/src/cell_role.rs`、`hepta-neuron` 的定义、编码、状态、population、runtime binding、head learning 及相关 Agentd 消费边界；不将路径清单可见等同于全仓逐行语义审阅。
