@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.conditional-comparison-execution.v1",
+  "started_at": "2026-12-29T11:05:16.499876+00:00",
+  "provider": "ROG isolated CPU",
+  "scientific_command_started": true,
+  "execution_complete": true,
+  "source_ref": "8062c188d558b116635b6491d886f3ea558ce719",
+  "published_replay_ref": "fb4bb534f9fbb6f133a0f092e74ce516e75b2cb7",
+  "training_steps": 0,
+  "actor_parameters_updated": 0,
+  "new_replay_calls": 0,
+  "new_qualification_runs": 0,
+  "new_dp_searches": 0,
+  "pre_run_sha256": "2d277b86c4eebda614b2973e4d677f3a0f62a2405d7aeefb74dc43f394579614",
+  "command": [
+    "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+    "-B",
+    "-m",
+    "experiments.multimodal_output_portfolio.conditional_ndu_control_20261229.compare",
+    "--artifact-root",
+    "/home/qian-qi/hepta-conditional-compare-v1-82bfb0d6061d/research/cell_system_review_20261229/conditional_replay_v1/work/inputs/actor",
+    "--replay-report",
+    "/home/qian-qi/hepta-conditional-compare-v1-82bfb0d6061d/research/cell_system_review_20261229/conditional_replay_v1/work/inputs/REPLAY_QUALIFICATION.json",
+    "--qualification-report",
+    "/home/qian-qi/hepta-conditional-compare-v1-82bfb0d6061d/research/cell_system_review_20261229/conditional_replay_v1/work/inputs/QUALIFICATION.json",
+    "--output-dir",
+    "/home/qian-qi/hepta-conditional-compare-v1-82bfb0d6061d/research/cell_system_review_20261229/conditional_replay_v1/run1/comparison"
+  ],
+  "cwd": "/home/qian-qi/hepta-conditional-compare-v1-82bfb0d6061d/research/cell_system_review_20261229/conditional_replay_v1/work/science_repo",
+  "package_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  },
+  "package_origins": {
+    "numpy": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/__init__.py",
+    "scipy": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/scipy-overlay-v2/scipy/__init__.py"
+  },
+  "resource_budget": {
+    "cpu_threads": 1,
+    "memory_bytes": 536870912,
+    "timeout_seconds": 60
+  },
+  "enforced_cpu_affinity": [
+    0
+  ],
+  "enforced_address_space_bytes": [
+    536870912,
+    536870912
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "scientific_process_seconds": 2.422920044999046,
+  "peak_child_rss_kib": 84996,
+  "comparison_report": {
+    "bytes": 1051260,
+    "sha256": "561d54ce2835218f14a6082516a291b3c25b18cc5e75f9ab762ec7991a3ec280"
+  },
+  "comparison_flags": {
+    "execution_complete": true,
+    "conditional_target_passed": true,
+    "slsqp_target_passed": true,
+    "diagnostic_identities_passed": true,
+    "train_value_replay_passed": true,
+    "grid_bounds_passed": true
+  },
+  "process_passed": true,
+  "elapsed_seconds": 2.476773639995372,
+  "finished_at": "2026-12-29T11:05:18.976672+00:00",
+  "originals_unchanged": true,
+  "original_identity_failures": [],
+  "staged_sources_and_inputs_unchanged": true,
+  "staged_identity_failures": []
+}
