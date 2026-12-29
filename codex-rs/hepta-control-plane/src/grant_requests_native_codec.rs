@@ -16,8 +16,14 @@ pub(super) const REQUEST_STRIDE: usize = 440;
 
 pub(super) fn word(bytes: &[u8], at: usize) -> u64 {
     u64::from_le_bytes([
-        bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3],
-        bytes[at + 4], bytes[at + 5], bytes[at + 6], bytes[at + 7],
+        bytes[at],
+        bytes[at + 1],
+        bytes[at + 2],
+        bytes[at + 3],
+        bytes[at + 4],
+        bytes[at + 5],
+        bytes[at + 6],
+        bytes[at + 7],
     ])
 }
 pub(super) fn put(bytes: &mut [u8], at: usize, value: u64) {
@@ -38,37 +44,59 @@ pub(super) fn encode(
     now_micros: u64,
 ) -> Result<Vec<u8>, &'static str> {
     if prepared.feasible_candidates.len() > 128
-        || prepared.feasible_candidates.iter().any(|candidate| candidate.final_payload_digests.len() > 64)
+        || prepared
+            .feasible_candidates
+            .iter()
+            .any(|candidate| candidate.final_payload_digests.len() > 64)
     {
         return Err("original sealed candidate/payload domain");
     }
     let mut bytes = vec![0; SOURCE];
     for (at, value) in [
-        (0, 1), (8, prepared.feasible_candidates.len() as u64), (16, now_micros),
-        (24, snapshot.collected_at_micros), (32, snapshot.expires_at_micros),
-        (40, receipt.expires_at_micros), (48, snapshot.missing_owner_ids.len() as u64),
-        (56, snapshot.stale_owner_ids.len() as u64), (64, snapshot.unavailable_owner_ids.len() as u64),
+        (0, 1),
+        (8, prepared.feasible_candidates.len() as u64),
+        (16, now_micros),
+        (24, snapshot.collected_at_micros),
+        (32, snapshot.expires_at_micros),
+        (40, receipt.expires_at_micros),
+        (48, snapshot.missing_owner_ids.len() as u64),
+        (56, snapshot.stale_owner_ids.len() as u64),
+        (64, snapshot.unavailable_owner_ids.len() as u64),
         (72, u64::from(receipt.authority.grants_any())),
         (80, u64::from(prepared.authority.grants_any())),
         (88, u64::from(receipt.chosen_candidate_id.is_some())),
         (96, u64::from(receipt.chosen_plan_digest.is_some())),
-        (104, snapshot.body_generation.get()), (112, receipt.body_generation.get()),
+        (104, snapshot.body_generation.get()),
+        (112, receipt.body_generation.get()),
     ] {
         put(&mut bytes, at, value);
     }
     for (at, value) in [
-        (128, super::super::digest_snapshot(snapshot)), (160, snapshot.snapshot_digest),
-        (192, super::super::digest_plan_receipt(receipt)), (224, receipt.receipt_digest),
-        (256, super::super::digest_prepared_plan(prepared)), (288, prepared.prepared_digest),
-        (320, super::super::digest_candidates(&prepared.feasible_candidates)),
+        (128, super::super::digest_snapshot(snapshot)),
+        (160, snapshot.snapshot_digest),
+        (192, super::super::digest_plan_receipt(receipt)),
+        (224, receipt.receipt_digest),
+        (256, super::super::digest_prepared_plan(prepared)),
+        (288, prepared.prepared_digest),
+        (
+            320,
+            super::super::digest_candidates(&prepared.feasible_candidates),
+        ),
         (352, prepared.candidate_set_digest),
-        (384, receipt.snapshot_digest), (416, prepared.snapshot_digest),
-        (448, receipt.candidate_set_digest), (480, receipt.prepared_digest),
-        (512, receipt.resource_profile_digest), (544, prepared.resource_profile_digest),
-        (576, receipt.evaluation_policy_digest), (608, prepared.evaluation_policy_digest),
-        (640, receipt.objective_digest), (672, snapshot.objective_digest),
-        (704, receipt.configuration_digest), (736, snapshot.configuration_digest),
-        (768, receipt.revocation_frontier_digest), (800, snapshot.revocation_frontier_digest),
+        (384, receipt.snapshot_digest),
+        (416, prepared.snapshot_digest),
+        (448, receipt.candidate_set_digest),
+        (480, receipt.prepared_digest),
+        (512, receipt.resource_profile_digest),
+        (544, prepared.resource_profile_digest),
+        (576, receipt.evaluation_policy_digest),
+        (608, prepared.evaluation_policy_digest),
+        (640, receipt.objective_digest),
+        (672, snapshot.objective_digest),
+        (704, receipt.configuration_digest),
+        (736, snapshot.configuration_digest),
+        (768, receipt.revocation_frontier_digest),
+        (800, snapshot.revocation_frontier_digest),
     ] {
         digest(&mut bytes, at, value);
     }
@@ -83,7 +111,11 @@ pub(super) fn encode(
         id(&mut bytes, at, &candidate.candidate_id);
         id(&mut bytes, at + 136, &candidate.operation_id);
         digest(&mut bytes, at + 272, candidate.plan_digest);
-        put(&mut bytes, at + 304, candidate.final_payload_digests.len() as u64);
+        put(
+            &mut bytes,
+            at + 304,
+            candidate.final_payload_digests.len() as u64,
+        );
         for (payload, value) in candidate.final_payload_digests.iter().enumerate() {
             digest(&mut bytes, at + 312 + payload * 32, *value);
         }

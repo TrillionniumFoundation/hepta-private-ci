@@ -42,8 +42,7 @@ fn condition(source: &[u8], stage: u64) -> bool {
 }
 fn candidate_matches(source: &[u8], index: usize) -> bool {
     let at = codec::CANDIDATES + index * codec::CANDIDATE_STRIDE;
-    source[at..at + 136] == source[832..968]
-        && equal_digest(source, at + 272, 968)
+    source[at..at + 136] == source[832..968] && equal_digest(source, at + 272, 968)
 }
 fn status_for_error(stage: u64) -> u64 {
     match stage {
@@ -65,7 +64,11 @@ fn planner_error(stage: u64) -> PlannerError {
 }
 fn id(reply: &[u8], at: usize) -> Result<StableId, &'static str> {
     let length = usize::try_from(codec::word(reply, at)).map_err(|_| "grant identifier length")?;
-    if !(1..=128).contains(&length) || reply[at + 8 + length..at + 136].iter().any(|value| *value != 0) {
+    if !(1..=128).contains(&length)
+        || reply[at + 8 + length..at + 136]
+            .iter()
+            .any(|value| *value != 0)
+    {
         return Err("grant identifier shape");
     }
     let value = std::str::from_utf8(&reply[at + 8..at + 8 + length])
@@ -84,7 +87,8 @@ pub(super) fn decode(
     if source.len() != codec::SOURCE || reply.len() != codec::REPLY {
         return Err("grant reply frame");
     }
-    if codec::word(reply, 0) != 1 || reply[40..64].iter().any(|value| *value != 0)
+    if codec::word(reply, 0) != 1
+        || reply[40..64].iter().any(|value| *value != 0)
         || reply[64..codec::REQUESTS] != *source
     {
         return Err("grant header, authority or complete input echo");
@@ -96,8 +100,10 @@ pub(super) fn decode(
     let status = codec::word(reply, 8);
     let stage = codec::word(reply, 16);
     if status != 0 {
-        if !(1..=25).contains(&stage) || status != status_for_error(stage)
-            || codec::word(reply, 24) != 0 || codec::word(reply, 32) != 0
+        if !(1..=25).contains(&stage)
+            || status != status_for_error(stage)
+            || codec::word(reply, 24) != 0
+            || codec::word(reply, 32) != 0
             || reply[codec::REQUESTS..].iter().any(|value| *value != 0)
             || !(1..stage).all(|prior| condition(source, prior))
         {
@@ -116,7 +122,9 @@ pub(super) fn decode(
         return Err("grant success predecessors");
     }
     let selected = usize::try_from(codec::word(reply, 24)).map_err(|_| "grant selected row")?;
-    if selected == 0 || selected > count || !candidate_matches(source, selected - 1)
+    if selected == 0
+        || selected > count
+        || !candidate_matches(source, selected - 1)
         || (0..selected - 1).any(|index| candidate_matches(source, index))
     {
         return Err("grant first matching original candidate");
@@ -130,17 +138,24 @@ pub(super) fn decode(
         let row = codec::REQUESTS + index * codec::REQUEST_STRIDE;
         let payload = at + 312 + index * 32;
         for (from, to, length) in [
-            (at + 136, row, 136), (at, row + 136, 136),
-            (at + 272, row + 272, 32), (payload, row + 304, 32),
-            (640, row + 336, 32), (384, row + 368, 32),
-            (768, row + 400, 32), (40, row + 432, 8),
+            (at + 136, row, 136),
+            (at, row + 136, 136),
+            (at + 272, row + 272, 32),
+            (payload, row + 304, 32),
+            (640, row + 336, 32),
+            (384, row + 368, 32),
+            (768, row + 400, 32),
+            (40, row + 432, 8),
         ] {
             if reply[to..to + length] != source[from..from + length] {
                 return Err("grant projected field differs from original candidate or receipt");
             }
         }
     }
-    if reply[codec::REQUESTS + requests * codec::REQUEST_STRIDE..].iter().any(|value| *value != 0) {
+    if reply[codec::REQUESTS + requests * codec::REQUEST_STRIDE..]
+        .iter()
+        .any(|value| *value != 0)
+    {
         return Err("grant inactive request rows");
     }
     // No object is returned before every row and all preceding constraints
