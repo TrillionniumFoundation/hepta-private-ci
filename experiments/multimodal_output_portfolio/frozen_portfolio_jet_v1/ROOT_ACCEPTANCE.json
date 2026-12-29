@@ -1,0 +1,117 @@
+{
+  "schema": "ndu.frozen-portfolio-jet.root-acceptance.v1",
+  "accepted": true,
+  "accepted_by": "/root",
+  "source_freeze_sha256": "52e7cf85cc1ed588b14a67fbdece59b3dd65e42f699b97722b71a068c3d78932",
+  "scientific_source": {
+    "blob": "15b5c310e3e410f97a735c73911f91b772d0c62c",
+    "bytes": 354165,
+    "sha256": "e746f18199e43c030398f7b8319f54141675a013b0168bc4a45d83c9d7964bee",
+    "members": 44
+  },
+  "owner_source": {
+    "blob": "3507612ec799f7548cda3518dd980ce73093dff2",
+    "bytes": 1809166,
+    "sha256": "10f5a21122b57069d1e547a7795f3831ca0bb5df4e9057f03fa1147d992b0b8d",
+    "members": 33
+  },
+  "original_v1_preserved": {
+    "blob": "81bde5d987104d8ca034ce33e5eb88f2a2589751",
+    "bytes": 353317,
+    "sha256": "84374092f3e8d6c5fe3d840697546a249109a3630bf8875d2d649bc6809f38c2"
+  },
+  "root_read_scope": {
+    "complete_new_scientific_modules": 12,
+    "complete_evidence_io": true,
+    "complete_new_owner_template": true,
+    "complete_launcher": true,
+    "complete_config": true,
+    "complete_binder": true,
+    "complete_constructor_tests": true,
+    "scientific_member_identities": 44,
+    "owner_member_identities": 33,
+    "unchanged_v1_members": 40,
+    "source_freeze_runtime_and_parent_members": 25,
+    "deployed_files_including_freeze": 26,
+    "local_deployed_files_after_metadata_test_exact": 26,
+    "local_owner_launcher_binder_test_exact": 4,
+    "parent_NativeLeaves_reread": true,
+    "math_menu_and_physical_scope_read": true,
+    "changed_scientific_members": [
+      "SOURCE_FREEZE.json",
+      "source/frozen_jet/owner.py",
+      "MATH_JOIN_ZH.md",
+      "AST_ONLY.json"
+    ]
+  },
+  "root_findings_resolved": [
+    {
+      "issue": "V1 constructor errors after charging could leave the original account reusable unless an outer caller rejected it.",
+      "change": "V2 wraps construct/binding/retain and construction in one exception guard; the same meter is rejected, already charged work remains, and reject cleanup does not replace the primary exception.",
+      "two_targeted_metadata_regressions": {
+        "chunk_id": "98e3cf",
+        "wall_time_seconds": 0.000038398,
+        "exit_code": 0,
+        "original_token_count": 143,
+        "output": "test_binding_refusal_poison_and_primary_survives_cleanup (__main__.ConstructorMetadata.test_binding_refusal_poison_and_primary_survives_cleanup) ... ok\n{\"model_forward_backward\": 0, \"native_calls\": 0, \"scope\": \"constructor metadata with explicit stub ports\", \"solver_or_reference_entries\": 0, \"success\": true, \"tests_run\": 2, \"torch_imported\": false}\ntest_retain_refusal_poison_and_no_refund (__main__.ConstructorMetadata.test_retain_refusal_poison_and_no_refund) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.014s\n\nOK\n"
+      },
+      "candidate_imports": "actual V2 constructor modules only",
+      "native_calls": 0,
+      "model_calls": 0,
+      "solver_entries": 0
+    }
+  ],
+  "mathematical_acceptance": [
+    "The declared fixed input is a 2-state, 2-noise, 2-control affine jet on the exact triangular feasible set.",
+    "Exact Fraction assembly retains all diffusion cross terms and offset terms; convexity requires the exact R=K-M PSD test.",
+    "Beta-zero QP candidates cover vertices, edges and the positive-definite interior; degenerate and flat fixtures do not claim uniqueness.",
+    "Positive-beta away-step proposals are only proposals; acceptance depends on an independent P160 original objective/gradient and all three feasible vertices.",
+    "The signed support gap is intersected with its proved nonnegative domain; upper bound must be <=1e-8 without threshold relaxation.",
+    "The optional distance bound uses the same positive proved curvature lower bound; no bound is invented in singular cases.",
+    "Shared-noise cancellation and the deliberately wrong diagonal countermodel remain distinct physical models with distinct optima.",
+    "Actual HIA calls are residual/division leaves; full covariance, matrix algebra, norm optimization and interval arithmetic remain host computations."
+  ],
+  "execution_contract": {
+    "root": "/home/qian-qi/ndu-frozen-portfolio-jet-282018-v1",
+    "key": "ndu-frozen-portfolio-jet-282018-v1",
+    "host": "rog",
+    "python": "/usr/bin/python3.14",
+    "python_version": "3.14.4",
+    "H_seconds": 600,
+    "science_seconds": 480,
+    "case_seconds": 45,
+    "cpu_percent": 100,
+    "memory_bytes": 2147483648,
+    "fresh_child_processes": 1,
+    "scientific_runpy_entries": 1,
+    "positive_cases": 8,
+    "expected_rejection_cases": 7,
+    "actual_native_returns_expected": 16,
+    "original_node_forwards": 0,
+    "original_node_backwards": 0,
+    "encoder_forwards": 0,
+    "training_steps": 0,
+    "compilations": 0,
+    "downloads": 0,
+    "native_images": "five existing exact qualified ELF bytes, verified read-only and copied to unique single-link files",
+    "setup_and_work": "same existing caller work object; precharges retained; 200000000 aggregate cap and original fixed phase quotes",
+    "output_contract": "20 fixed scientific files, complete source and image identity checks, exact semantic joins, fixed allowlist archive and whole-member roundtrip",
+    "failure_contract": "first error, subsequent errors, refusal prefixes and existing artifacts retained; no scientific retry, alternate image or increased cap is authorized",
+    "child_supervision": "inherits original H process group; parent remains responsible through terminal state or original H600 hard boundary",
+    "root_binding": "only the two explicit CFG acceptance fields and corresponding owner literal may change when the reviewed binder creates the exact request"
+  },
+  "limits": [
+    "This admission authorizes one new fixed request after exact Root review binding; it does not predeclare execution success.",
+    "The declared fixture context is bound as data, not authenticated as a physical environment law.",
+    "No real encoder tape, calibrated output quality, production caller or complete global PDE verification is established.",
+    "The existing NodeOwner shares the work object but executes zero original F/B; this is not a Rust production EpisodeCounter or a complete native optimizer.",
+    "Twenty hours of continuous elapsed work and closure of every project blocker are not asserted."
+  ],
+  "resource_choice": {
+    "host": "rog",
+    "reason": "The exact existing x86-64 ELF and MXCSR byte/metadata bindings and strict Python profile live on this host; this finite ABI/control qualification uses that unchanged route.",
+    "cloud_availability_claimed": false
+  },
+  "author_static_joins_reported": 195,
+  "root_scientific_dispatches_before_this_acceptance": 0
+}
