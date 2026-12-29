@@ -1193,6 +1193,11 @@ frozen words remain bitwise equal. A saved-byte audit reconstructs every
 proposal word from the retained 10,249 gradient intervals, midpoint rule and
 fixed step 1/32. The actual squared L2 change is approximately 1.462450301729235e-7,
 inside the original outward interval; no clipping was applied.
+Of the changed coordinates, 1,982 are tiny nonzero rounding residuals in
+ideally cancelling text/image/bias terms, rather than independent useful
+learned features. Four positive-match validation pairs have worse Brier loss
+and four negative pairs improve. The unchanged class-error count and paired
+image groups remain essential to interpreting the small aggregate gain.
 
 The heldout NDU Q32 intervals are [-570346605,-570346604] for the baseline
 and [-570340925,-570340923] for the candidate. Their conservative difference
@@ -1207,9 +1212,10 @@ The original account spent 174,683,467 structural units, below its predeclared
 predictions plus eight original prediction/tape replays inside the pullbacks;
 encoder invocations in this native run are zero. Work units and recorded
 wall-clock provenance do not establish measured end-to-end performance.
-Whole-encoder training still requires a same-forward parameter/tape/JVP/VJP
-interface. Multiaction control and independent future efficacy remain separate
-empirical gates.
+Whole-encoder integration into this native NDU path still requires a same-forward
+parameter/tape/JVP/VJP interface. A separate existing HCSN body already supports
+first-order BP, as described below. Multiaction control and independent future
+efficacy remain separate empirical gates.
 
 The [real-capture estimand analysis](../../experiments/multimodal_output_portfolio/REAL_CAPTURE_ESTIMAND.md)
 fixes the interpretation of the first captured-feature pilot. With one action,
@@ -1252,6 +1258,43 @@ The latter also needs the original Plan prefix, complete controlled kernels,
 the original pending owner and actual public delivery. These are explicit
 implementation requirements; the published proof/design package executes no
 new reference or production Rust entry.
+
+A separate [executed exact reference](../../experiments/multimodal_output_portfolio/public_history_prepay_reference/README.md)
+now checks the frozen example and invalid-input boundaries. Its single entry
+completed 29 checks using 2,270 exact-fraction operations, 108 tree nodes and
+124 original-row membership references. All seven declared invalid inputs
+were rejected. The original result is Git blob
+a1f037ffbeeeb7c8d81171590c8883f3e38df28a; its complete source, failure-aware
+wrapper, peer review and original intent are retained. The reference runs no
+encoder, native solver, physical payment or output provider. The earlier
+source-only proof/design package retains its original execution status.
+
+#### Reuse of the existing HCSN body
+
+Main commit dcf21de7635ae7f295f87748bee040bc49f62bd5 contains a complete
+Python HCSN training path in
+[models.py](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dcf21de7635ae7f295f87748bee040bc49f62bd5/tools/hcsn/event_encoder_task_20261228/models.py)
+and [fit.py](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dcf21de7635ae7f295f87748bee040bc49f62bd5/tools/hcsn/event_encoder_task_20261228/fit.py).
+The unfrozen HCSN arm differentiates its task loss through both body and head.
+The reused [linear-work scan](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dcf21de7635ae7f295f87748bee040bc49f62bd5/tools/hcsn/linear_work_scan_20261228/scan.py)
+implements an explicit first-order reverse adjoint, marked once_differentiable.
+It is a BP implementation with input-conditioned coefficients; it does not
+support a claim that ordinary BP or all layer-state feedback has been removed.
+
+The existing [EventStemDriver](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dcf21de7635ae7f295f87748bee040bc49f62bd5/tools/hcsn/editing_continuation_20261228/native_bridge/rust/lib.rs)
+consumes pinned, already-produced float frames and calls the original native
+projection/cache/SharedEncoder interfaces. It does not execute the HCSN body
+or preserve that producer's reverse graph. Its accompanying echo/negate Cell
+heads are numeric interface fixtures, rather than a learned output policy.
+
+The integration task can therefore reuse the existing body and scan. It must
+retain the actual forward graph, parameter/source/profile/random-state binding,
+and the contribution from every shared use before applying the global NDU
+cotangent. A parameter-independent conditional law, fee and clock must be
+explicitly declared, or their direct derivative terms must be included.
+A floating research backward is a separate profile from the native interval
+owner, original EpisodeCounter and Q24/Q32 deployment arithmetic. Converting
+saved frame identities into a same-forward body tape is not a valid shortcut.
 
 ### Encoder-state error and deployment regret
 
