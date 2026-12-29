@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.cell.audit.typed-fix.v1",
+  "job_id": "1a2c0a2fb6d-49c7-12f49",
+  "host": "rog",
+  "status": {
+    "at_unix_ms": 1798528247905,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c0a2fb6d-49c7-12f49",
+    "launch_nonce": "7ec1173e064be1f4fc220541e3adfa26",
+    "log_bytes": {
+      "stderr": {
+        "seen": 1185,
+        "stored": 1185
+      },
+      "stdout": {
+        "seen": 1561,
+        "stored": 1561
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "steps": [
+    {
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "phase": "typed_scoped_fix",
+      "started_utc": "2026-12-29T07:10:37.229778+00:00",
+      "wall_seconds": 10.008624972000689
+    },
+    {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "phase": "required_format",
+      "started_utc": "2026-12-29T07:10:47.242245+00:00",
+      "wall_seconds": 0.5792142870013777
+    }
+  ],
+  "streams": {
+    "stdout": {
+      "raw_bytes": 1561,
+      "raw_sha256": "4e6c7c0757623a5b0b29ace0fc11f6ec04626779d053204ff53f867c01d72671",
+      "published_bytes": 1561,
+      "published_sha256": "4e6c7c0757623a5b0b29ace0fc11f6ec04626779d053204ff53f867c01d72671",
+      "gzip_path": "typed_fix_stdout.log.gz",
+      "gzip_bytes": 572,
+      "gzip_sha256": "f9dc8509d167e7a6fa2246972dfa0fb536d52d5aff9d3abb071daf743dbf26d9",
+      "complete": true,
+      "overlap_bytes_checked": true
+    },
+    "stderr": {
+      "raw_bytes": 1185,
+      "raw_sha256": "b103d4383dfa1b5304d982f951c1df1e6826dd68fd825894572b3070c1648f33",
+      "published_bytes": 1101,
+      "published_sha256": "d361f2d57ecc6278d6177f92effab64fc6dc54ba05e657c6771e6cb4013adfaf",
+      "gzip_path": "typed_fix_stderr.log.gz",
+      "gzip_bytes": 538,
+      "gzip_sha256": "d5ce9a63455f25c8dda29a837523442c288fc825ebb38d2847ad8deceb926def",
+      "complete": true,
+      "overlap_bytes_checked": true
+    }
+  },
+  "redactions": [
+    "isolated remote test root -> <TEST_ROOT>",
+    "remote HOME -> <REMOTE_HOME>"
+  ],
+  "changed_since_test": {
+    "codex-rs/hepta-neuron/src/cell_journal.rs": {
+      "after_sha256": "7704a9cd8a10f9323880ab08e10f72750651284e2a3e7554a2032550b7b7dfe2",
+      "before_sha256": "4f47dff90070d7ef0e474e589562fddc877df2dbacb839437f542e2cfecbc6e3"
+    }
+  },
+  "source_set_after": "5c6155de47c6d442316755b6a75a1760670e3b943a08dcf3e6d7fe33e6a98b28",
+  "source_set_before": "56ce2e399f13941ca47ffff6e015f4b9b29827bc45b87eb1eb9cbaee00d41bd0",
+  "tests_after_fix_fmt": false,
+  "reviewed_difference": "Only rustfmt line wrapping of generic header function signature in cell_journal.rs; no token-level or behavioral change. No tests after fix/fmt."
+}

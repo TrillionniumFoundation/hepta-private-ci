@@ -1,0 +1,112 @@
+# Hepta Cell 系统与 RSI：2026-12-29 源码审计及集成交付
+
+## 结论
+
+Hepta 已有构建有状态、可分化、可学习 Cell 系统的具体基础。本轮先交付历史 credit／readiness 修复，随后将 typed/mixed Cell 内核、role 绑定和 CJ03 持久 owner 实际整合到共同源码树；新候选348项测试全部通过，三个直接消费者的全部目标编译通过。当前架构方向是保留 V8 的所有权、持久恢复、Codex App Server 执行主干与 next-snapshot 学习机制，继续接通真实学习事务。现有证据尚不能证明一般 RSI，也不能证明全面超越现存 Agent。
+
+干细胞建议采用一个共同生命周期接口、两类可学习候选内核和单独的精确记忆状态。保留 PERC、MEM、PRED、CTRL、VERIFY、ACT、LEARN 七个功能族；不要把七族、11 roles、17 个允许绑定、模型参数量和实际语义能力混为一谈。完整论证与最新原始研究见 [ARCHITECTURE_AND_RSI.md](ARCHITECTURE_AND_RSI.md)，逐族源码矩阵见 [SEVEN_CELLS.md](SEVEN_CELLS.md)。
+
+本目录是固定版本的研究与执行记录，不替代 `docs/DEVELOPMENT.md` 的唯一全局计划，也不建立新的 runtime owner、采用权限或全局状态源。
+
+## 1. 审计覆盖范围
+
+|对象|实际完成的工作|解释边界|
+|---|---|---|
+|固定主线 `b46b15eb8009597e4dda0f06fd6603537869bed5`|22,747 个 tracked entries 的全量路径、对象、大小与指纹清点；22,038 个不含 NUL、至多4 MiB的文本文件内容扫描，匹配2,777个相关文件。|709个二进制／大文件保留清单身份；文本检索不等于22,038份文件都经过人工式逐行语义审阅。|
+|远端 heads|一次完整 `ls-remote` 返回6,112个 heads，保留压缩原件及摘要。|不是6,112个分支的全量语义审计，不以浮动分支名代替固定提交。|
+|40个 canonical modules|将58个规范源码根与全量清单连接，映射2,037个文件。|文件数、测试文件名和根目录存在，不表示生产实现或执行通过。|
+|七族核心及相关消费者|精读定义、kernel、role、checkpoint、journal、population、MEM/PRED学习、Agentd接线和已有训练入口。|明确区分 main、robust 与 RSI 分支，未把旧通过数移记到当前树。|
+|robust `f564ad396e3142fa306b6a40305c6c24b33f539d`|检查 typed/mixed Cell、角色绑定、记忆信用、预测与REG系列研究；精确回移三份 ledger 生产文件。|全部分支变更没有整体合入。|
+|RSI `4c70ce172c273b4acd582653c9253a76ae28609f`|检查原子 bootstrap、HIA 组件、记忆／活动界与改进器评价协议；精确回移七份 Agentd 文件。|真实 invocation provider 和七族完整学习闭环不能由 bootstrap 测试推定。|
+|审计期间新增主线|补查 `26b5b860…` 的45份研究／证据改动、`130160620…` 新增四份 parameter-field 文件，及提交前 `b075c7ea…` 新增三份 QR readout 文件。|三次增量均未改变本轮 Rust 源码、scripts、docs、工作流和 justfile 对象；它们各自的历史测试没有转记为本轮执行。|
+
+计数详情见 [inventory/SUMMARY.json](inventory/SUMMARY.json)、[inventory/MODULE_SURFACE.json](inventory/MODULE_SURFACE.json)。完整 tracked inventory 为同一 gzip 字节流的四个顺序分片，摘要和拼接说明见 [inventory/TRACKED_FILES.parts.json](inventory/TRACKED_FILES.parts.json)。分片仅用于遵守单个新 Git blob 的大小限制，没有删减清单行。
+
+## 2. 项目发展方向与实际进度
+
+现有40模块已将目标编译、NDU、神经元运行、认知存储、学习账本、评价、学习制品、可塑性、Agentd／Codex／推理与外部适配器分开。现有 CNS 就是 Nervous System；TaskFlow 到 Neural Circuit 的演进也已有规范归属。需要连通已有 owner，而不是再建立一个同时掌握执行、记忆、学习、权限与评价的总控制器。
+
+|层次|已有基础|距离目标的主要缺口|
+|---|---|---|
+|执行与持久事实|single owner、journal/witness、操作去重、重开、真实多 Agent 生命周期与恢复测试。|完整 provider、独立 outcome 与学习 adapter 在普通宿主中的接线。|
+|Cell 表征与运行|本轮已整合 sealed kernel、role seal、Sparse/Temporal mixed partitions；默认 Sparse 调用保持；共享特征域 HCSN 训练另有实际记录。|真实消费者安装 typed 策略、自然模态表示、异质历史查询、所有被接纳 kernel 的学习／后继覆盖。|
+|Cell 学习|Gram/RHS、eligibility、受约束 readout、局部编辑、MEM credit 和下一代候选机制。|深层局部信用与全局 NDU 在真实任务上的一致性，以及未来任务净收益。|
+|递归改进|已有候选—评价—采用／保持的研究链和四格可识别评价协议。|继承改进器须实际改变决策，并在同父代、同信息、同预算的新 episode 上改善后代。|
+|HIA|有真实原生数值组件与历史执行记录；live manifest 暴露有界 backend/profile。|完整学习图、普通宿主 owner 接入、同构数值界和实际部署资格。|
+|性能|REG96 已记录端到端加速。|候选均值约9.318秒，原16路／4秒要求未过；REG130在所审HEAD仍是预注册方案。|
+
+原始目标保留。实现路线按可验证依赖推进，不以减少任务、删除强对照、隐藏失败、改变四秒门或延长运行时长来宣告闭合。
+
+## 3. 本轮实际源码改动
+
+### 3.1 精确历史 credit 查询
+
+已从 robust 固定提交回移 `causal_v2.rs`、`credit_canonical.rs` 和 `historical_append.rs`，补入七项独立 durable-file 回归。
+
+原问题是：某次 credit 已持久写入，ACK 在通信中丢失，之后 allocator 过期或撤销；重做新写入的资格检查不能回答“原来到底写入了什么”。新历史查询只验证原始 batch、predecessor、原 evidence、守恒和当前已验证的历史边界，返回既有事实。它不再申请新写入，不修改 ledger/witness，不把未确认的提交升级为已确认，也不赋予新的权限。
+
+回归覆盖过期后重开、原件不存在／错事件、规范顺序、身份／结构／守恒漂移、即使能重新签名也不允许替换原 evidence、未确认提交、撤销后读旧事实与拒绝新写入、损坏或倒退 witness。范围是既有账本的功能与互操作正确性。
+
+### 3.2 Agentd 新工作统一完整 readiness
+
+已从 RSI 固定提交回移七份文件。plasticity 与 RunStart／AttachContext／MarkDispatched 共用已有 `automation_admission_ready()`，将 critical stores、revocation、required ports、admission-open 等必要状态纳入新工作入口。旧实现只检查 Running／App Server／fence 等局部条件。
+
+查询、取消和协调通路仍能在 admission 关闭后运行；测试使用真实认知存储和前置状态。该修复没有把尚未安装的 provider 当作已安装，没有改 authority、效果授权或目标阈值。
+
+### 3.3 已有 module 的 Cargo 登记
+
+为 `codex-rs/hepta-intuition/fuzz` 补上已有 `intuition.policy` 归属。包位于现有 exclusive root 下，manifest 和 fuzz targets 使用父包；这是登记缺失的修复，不是新增 module。
+
+`hepta-compiled-use` 的 owner 仍未确定，严格 registry 保留失败。它目前是 proposal-only 的固定 ABI transport，尚无产品 caller；不能凭名字将其随意塞入 browser、automation 或 runtime。
+
+### 3.4 类型化 Cell、七族角色和混合持久执行
+
+在已发布阶段 A `4da9b93f48fae5ded3c5ff7b4f44aa4b63fca3a5` 之上，实际整合25份 neuron 源文件。`K::Checkpoint` 贯穿编码、admission、proposal、owner 与重放；新增 sealed kernel、17个允许的 family-role 绑定、TemporalTrace 及按分区固定的 Sparse/Temporal mixed dispatch。原 CJ03 生命周期保持，在线提交在 append 前重算并比较完整 checkpoint，冷恢复使用同一纯转换。
+
+来源选择、七个依赖裁剪文件和阶段体量见 [CANDIDATE.md](typed_integration/CANDIDATE.md) 与 [SOURCE_SELECTION.json](typed_integration/SOURCE_SELECTION.json)。验证以 [TEST_RESULT.json](typed_integration/TEST_RESULT.json) 为准；最终集合及格式化差异见 [FIX_FMT_RESULT.json](typed_integration/FIX_FMT_RESULT.json)。默认 Sparse 的合法历史兼容性、mixed 状态边界与本轮新发现的 V1 量化停滞反例见 [ARGUMENTS.md](typed_integration/ARGUMENTS.md)。
+
+这次没有整体合并 robust 分支：MEM 专用 owner、split/CJ04/profile、decision-input、Agentd typed 策略接线不在该25文件集合中；历史查询和通用更新入口也未全部泛型化。七族身份与恢复测试通过，不等于七族已经拥有自然任务能力。
+
+## 4. 本轮实际验证
+
+|检查|结果|记录|
+|---|---|---|
+|Workspace manifest 检查|209个本地 manifests，0 errors。|[STATIC_GATES.json](validation/STATIC_GATES.json)，早期阶段快照。|
+|Module 派生投影检查|通过，无生成差异。|同上。|
+|严格 module registry|补 fuzz binding 前51/53，补后52/53；仅 compiled-use 未登记。|[MODULE_REGISTRY_AFTER_BINDING.json](validation/MODULE_REGISTRY_AFTER_BINDING.json)。|
+|Development 文档检查|失败：既有 `QUALIFICATION_STATUS.json` 路径与禁止历史状态路径规则冲突。|原日志保留；详见 GOV-02。|
+|首次两个 Rust crate 回归|469通过、3失败、7跳过。三项均在寻找缺失的 `target/debug/codex` 时退出。|[RUST_TEST_INITIAL.json](validation/RUST_TEST_INITIAL.json)。|
+|同源码构建 CLI 后重跑|**472通过、0失败、7跳过**，24个测试二进制；新增七项 credit 回归全部通过。|[RUST_TEST_PASSED.json](validation/RUST_TEST_PASSED.json)。|
+|目标 crate Clippy 修复与格式化|`just fix -p codex-hepta-learning-ledger -p codex-hepta-agentd --locked` 和 `just fmt` 均 exit 0；已有警告保留。|[RUST_FIX_FMT.json](validation/RUST_FIX_FMT.json)。|
+|阶段 B 新 typed/mixed Cell 回归|**348通过、0失败、0跳过**；包括冻结 Sparse 字节、17个绑定、真实文件/witness、Temporal 和 mixed 重开。|[TEST_RESULT.json](typed_integration/TEST_RESULT.json)。|
+|阶段 B 直接消费者编译|`cargo check` Agentd、infer-worker-host、intelligence 的 `--all-targets --locked`，exit 0。|同上；是编译，不是再运行阶段 A 的测试。|
+|阶段 B fix/fmt|`just fix -p codex-hepta-neuron --locked`、`just fmt` 均 exit 0；24文件逐字节不变，只有 journal 泛型函数签名换行。|[FIX_FMT_RESULT.json](typed_integration/FIX_FMT_RESULT.json)。|
+
+Rust 执行在 HeptaRuntime 管理的 ROG 独立工作目录中进行，基准 Git tree 与本地固定主线一致，12份候选源码在运行前逐项验证 SHA-256。命令为 `just test -p codex-hepta-learning-ledger -p codex-hepta-agentd --locked --retries 0`；缺失的 CLI 使用同源码 `cargo build -p codex-cli --bin codex --locked` 构建。没有运行整个 workspace 测试。
+
+两个测试进程的 stdout/stderr 均按字节偏移完整回收，重叠部分一致性检查通过。发布日志仅替换远端临时目录／HOME 前缀，保存原始与发布版摘要；初次失败没有被后次通过覆盖。测试前源码指纹见 [TESTED_SOURCE_BEFORE.json](validation/TESTED_SOURCE_BEFORE.json)，精确 backport 原件见 [BACKPORT_SOURCES.json](validation/BACKPORT_SOURCES.json)。最终12份源码中11份与测试时逐字节相同；新增测试文件仅有格式化和一次末次使用时冗余 clone 的移除，断言与生产行为不变。十份 backport 原件仍完全相同。Clippy 对无关 compaction 文件的两处闭包简化没有纳入交付，保留原测试基线。遵循仓库要求，fix／fmt 后不重跑这批测试。
+
+阶段 A 的472项和阶段 B 的348项属于不同固定源码阶段，不能相加宣称同一个最终树跑过820项。阶段 B 的25文件运行前独立核对，完整日志、原始／发布版摘要和命令时间均在 typed_integration 中；其独立审查没有确认的 P0/P1/P2 缺陷。fix/fmt 后没有重跑同一批测试。上述通过数支持目标 crate 的工程回归；不等于新训练、HIA kernel 执行、七族学习闭环或 RSI 目标通过。
+
+## 5. 云端与 HIA 实际观测
+
+已优先使用 HeptaRuntime 的原生资源查询。Colab 两个账户在查询时返回 CPU 可运行条件和绑定准备通过；一个账户已有 runtime，要求显式绑定。查询未申请新 runtime，不能把 ready 当成已经分配 GPU／CPU。Kaggle 三个账户返回 `HTTP_ERROR`，查询过程 exit 0 仅表示评估命令正常返回，不表示账户可运行。[云端原始结果与回收记录](validation/cloud_evaluate_existing_82bfb0d6061d/COLLECTION_RECEIPT.json)。
+
+随后只读定位到 Kaggle router 的诊断丢失：provider 的 HTTP 错误保留了安全的 `http_status` 字段，而 router 仅传递另一类错误的嵌套 `failure_diagnostic`。原回执里的 `authenticated:false` 是探测失败后留下的默认值，不能据此判定凭据失效。本轮没有取得三个上游 HTTP 状态，也没有刷新凭据、改账号或修改已安装 runtime。[源码摘录与诊断边界](validation/CLOUD_DIAGNOSTIC.md)。
+
+live HIA manifest 声明 compiler owner 为 `hosted-python`，`whole_worker_self_hosted=false`、`whole_native_delivery_qualified=false`，同时提供有界 x86-64 backend/profile。该记录是能力发现，不是本轮加载或执行了某个新 HIA kernel。[HIA_MANIFEST_OBSERVATION.json](validation/HIA_MANIFEST_OBSERVATION.json)。
+
+## 6. 仍需闭合的实质问题
+
+完整明细与逐项完成标准见 [BLOCKERS.md](BLOCKERS.md)，真实 provider／执行交接的源码断点见 [INTEGRATION_PATH.md](INTEGRATION_PATH.md)。当前关键依赖顺序是：
+
+1. typed/mixed kernel、role 与 journal 的共同树整合及首次测试已完成；下一依赖是实际消费者安装与完整学习覆盖，而不是重复跑旧计数。
+2. 接通真实 invocation provider、独立 outcome 和学习 adapter，完成普通入口到后继消费与冷恢复。
+3. 将专用 MEM/PRED 学习和通用 next-snapshot 合同接起来，明确每种内核的覆盖范围。
+4. 改变无效的外层候选决策能力，执行独立未来任务与强同信息对照；用四格评价识别改进器贡献。
+5. 完整计入学习、评价、持久化、云端排队和恢复成本，按原性能要求验收。
+6. 在这些语义边界内逐核推进 HIA，并对完整组合验证误差与真实任务效果。
+
+GOV-02 的原始 job 回执被纯路径规则误当作历史开发状态文稿，现行 gate 仍失败。后续应按实现契约保护要求修正通用分类，或显式迁移证据解析；两条路线均须保留原始字节、执行身份和旧验证的适用范围。不能仅改名、改 pin 或增加路径白名单来宣称关闭。
+
+本轮未创建任何按小时续研任务，没有用长计算作业充当连续研究，没有将旧实验改标为新增实验，也没有声明20小时工作时长或所有 RSI blocker 已闭合。当前消息／提交不建立无人值守后续运行的承诺。
