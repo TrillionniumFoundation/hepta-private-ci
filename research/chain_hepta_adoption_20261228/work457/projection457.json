@@ -1,0 +1,404 @@
+{
+  "builds": [
+    {
+      "artifact": 17919531726,
+      "binary_bytes": 13034240,
+      "binary_sha256": "2629221df4fb8ba72b67bd0c81f76be1e04d47cc8406f02567099d233c01b85d",
+      "compiled_only": true,
+      "exit": 0,
+      "package": "trnm-pon-node",
+      "release": true,
+      "test": "public_v3_from_zero",
+      "zip_sha256": "f5e8e07659fe23f331be6f2637eaa32bc2a0ff3b203a0ea3615701f54d3f1921"
+    },
+    {
+      "artifact": 17922745514,
+      "binary_bytes": 13033624,
+      "binary_sha256": "a71bcd09a369f832af86f1ba050ad2734eec5295a123dc2c546428a8db3a2bf9",
+      "compiled_only": true,
+      "exit": 0,
+      "package": "trnm-pon-node",
+      "release": true,
+      "test": "public_v3_from_zero",
+      "zip_sha256": "cd9773d963952b88fc9298e0f3b45a6df15049da0df40b29d64452fb9b4b87de"
+    }
+  ],
+  "ci_modules": [
+    {
+      "commands": [
+        {
+          "exit": 0,
+          "feature": null,
+          "filtered": 221,
+          "label_sha256": [
+            "f1ae6bdc4f2ba8198a50bbc93b9f01039cacb7ca5edf13d5d69e0981144e8201",
+            "33d85f08ab1ccf18b59a74f4b85fb30ae9204b47f25ed8b0d49c2f887eb6ff82",
+            "ba8020b704120bdca7ca8a496c4bfba91a5b730b5b5ed2153e947503029c2661",
+            "d9b68063dfaf610cd2f406de7a6feb4dfd04b63a55e1645acae97b7a0c107e08",
+            "045864e372bcd0aae88b9c8d1fc9f9aa52c982dda1ae698b680470da40471041",
+            "d277b0764811609fc65a8c9d981c56ed8dc92db7bf8eddf638312e11da43d352",
+            "7e3d270c91e1ae8e427a8fa1708177c52d6111b66daecbf0c5c6d73de67e0f55",
+            "cddb577fcef56ff980a5d03340d991aea57e0633852c471ec433dd057a95c55b",
+            "144834d390ac20918b9e143f816ed5dc7c870ccb58e68c7a2d56d56af69e7dd7",
+            "84b2e1def70e767c16ff52f78c8d4fd89a7fcdd71660f68c3318c460b02c2697"
+          ],
+          "log_sha256": "3285c4221f8ac8ac8919560218394f837d9b8bd089d439b5ba592ee920968fb7",
+          "name": "crypto-structure",
+          "package": "trnm-crypto-primitives",
+          "passed": 10,
+          "release": false,
+          "target": "lib"
+        },
+        {
+          "exit": 0,
+          "feature": "pq-native-openssl",
+          "filtered": 0,
+          "label_sha256": [
+            "a510c8e1024b80f7a8c3a235e50bb3ca82a92ec9d8d8c4ea0442af3dcf45f2a1",
+            "5a987517bfe8d88e4b47eecb311b525eb0ec4fbe0bae33c21090cf692bc4254a",
+            "351aeecdf3b0b50254959bddb6b377a7e1fc0571ed9320166375a88a19d9953c",
+            "e233750f5940b256d9a38b5bbd8a02342bc1be6ab3f8423913e22b43d19e1c98",
+            "d7bc610d250ded23bc4768e19bbfd65163259137d7ffe62d8d6c7c07621db274",
+            "ed925663f4feb4aa787fefac6e47815faa2a9ec6100971ad0c169885a72346df",
+            "1e39b5c6b173b1fd710401eb7752a6da28b0ecf500dc67f5e20199e22e5cadcf",
+            "6f2da126d74bb1569a8a8f4b6c48017b771ed8914b2e67cafd2249b4e7abf1cf",
+            "9c55309cd2ade662770279f1ffe4e6fce26d202135051232ef0e0d7cf9826829"
+          ],
+          "log_sha256": "aa41a52e5859845630e43061436c5957f50f3c111dcaa700a590f43eb59cf8a2",
+          "name": "crypto-native",
+          "package": "trnm-crypto-primitives",
+          "passed": 9,
+          "release": false,
+          "target": "pq_root_v3_native"
+        },
+        {
+          "exit": 0,
+          "feature": "pq-native-openssl",
+          "filtered": 231,
+          "label_sha256": [
+            "d01126d14b4c3ed5990e78cf454974e2b5d0bd72c718f2f34769cb8791731ee0",
+            "1791ed0de2adb058fddb4422e764db32859b039234bf74a2056d5166a8069cff",
+            "4f0959c832e6ac49ad64a4dbffdd2433a9d881d8eb6787e114b0f1c7059bdc49"
+          ],
+          "log_sha256": "89437029c36844b7c3daa9850e568678ba42255ff4510a2cc1bfd7ca425d29ec",
+          "name": "crypto-cached-keys",
+          "package": "trnm-crypto-primitives",
+          "passed": 3,
+          "release": false,
+          "target": "lib"
+        },
+        {
+          "exit": 0,
+          "feature": "pq-root-v3",
+          "filtered": 55,
+          "label_sha256": [
+            "e0726c4211c8ca02d9136b18131b01e1da798a1a6db3b14cf624ad8b5f851f66",
+            "902250cabf03634d25dbdd0a4c98e648520c5fd30ae45276bbbdf2c49f277bab",
+            "a736c13d2fb3827a590ff3e431c44ee42fcd754d30d0cda854cd229d8cde4578",
+            "ee5e6432a0df4ecbd66a2f0ec747058b85df9d9e9037cea3b1d228e925466c2e",
+            "b335310922533109c977e2e633184775ece7d26294c0d1c95a23721e0dd58fd0",
+            "f3c14988cd24fe7f4428d9a859243a7bc230ab23d6ba2cec3399137234b526d2",
+            "85701babb5e675f4c41d31e877c4a3fdc1cc2631bcb437bd3945a2ade214b686",
+            "885c1a3641ef46809b8185025b6111a420467aa0bc11abd9801c0e222a7d156a",
+            "be16734fa2747f1ff900b60885cef6cddb3ea514f268140a5293da7089923a89",
+            "a889a6643df158691ae4445e5fa820092fc97b78d87bc7095660b1cd8afcaffa",
+            "84fa2a84ac34ddefd114000ae619a2b6d04a4d84cee86c82dd564adaa3504979",
+            "1cb7c24ce4c3c71edcd3e3e99f94cc74483da3b739c077a9b2a587a444267039"
+          ],
+          "log_sha256": "40701cfddf371d4145509e7dda34643937e54119a80cfe231c5ffa22d512f56b",
+          "name": "root-kernel",
+          "package": "trnm-release-bundle",
+          "passed": 12,
+          "release": false,
+          "target": "lib"
+        },
+        {
+          "exit": 0,
+          "feature": "pq-root-v3",
+          "filtered": 0,
+          "label_sha256": [
+            "79472e5748facf85471538b17d99bb43c9d7fb882a2632fea4bb6bcae56036db",
+            "742171d88a38a4f985aafc9905b2a8d4dfae51cb5d08eaebfa548892495cdadf",
+            "f977948defb84e35ec98f3a9ed296d6fbcd2f0c62e1fe663322ae0446cb2a522",
+            "4f84646138366fb991d2d061470e166cbf3f6457ba1e3d918e120a15c746988b",
+            "e2a496ea3bf075ca0afe94c80cd6185d74099f6dc9edcee046a035e467c25c5e",
+            "3e7f8c4fcc9477af5d70ad088e55d8ea053a4f69556fa666912ab420b5b7967c",
+            "d3603415864ec1bbdfe8029b7a8c48f09827ccc55017b5d094ab4a63671c46b9",
+            "dfaf2a2e6386401871a6080a5346038a376b0a05bd6d60832ca65eb5b20da250",
+            "658dd35e1802b778cd347482bdaffd928bcb2cb0e2aa0b0203528888c7dd5a68",
+            "8ff23900a92cd626c766b8f4a7f72655e44529644e6b7fadfc8f7f13d96c49f6",
+            "5b5f5e4647b7078af670acca0d88bb6b28af32adbce180e54fb9cf82e8e21f81",
+            "4f36dd0e16c3d43c6c66d418cb891bdb42e13c806c608ea6d368de7aaa9a69c0",
+            "f57f9a4f05e32b71db0748b37ac774641bb56b702ebad7b05bea3cfd0886f53e",
+            "5af2583174bc927f26e98ff4c2703b1d07012b9b9bb09b0fbd0fb3134fabae75",
+            "b5a9572201a7b6179bebb631b89bf0694c852e1526dc206c78c1cb42fc062d1f",
+            "a21d90a0bbc48a5b6624dc6b66f8dc005cba5b658c4665d6f2f84f0379b029e4",
+            "faa616d00a6fb7f9d7c1d3a08df882ce639676d562249d62a1d97ff9a929bf77",
+            "e7cb162bae67ec8df3e18c386a76a5477d2ab148cc8b4e6d742c63dbfbfcc944",
+            "1cfc4755f15b5867acc48d8485dcbf8bdee532098391ef6839bdf4b93f9fd0e5",
+            "955774b5b3018ed630433d1b633d4975169b4facae36c2c19dce57773314d8d8"
+          ],
+          "log_sha256": "efd9614bedfefba08709f9186282df71eed2266b4ad1afc6a760e3eff722dfd8",
+          "name": "root-owner",
+          "package": "trnm-pon-node",
+          "passed": 20,
+          "release": false,
+          "target": "root_recovery_v3_native"
+        }
+      ],
+      "component_execution_passed": true,
+      "name": "root-native-v3",
+      "production_activation": false,
+      "sha256": "5bf8ec52a0a06c5f55d6091f3398bdd919c3637e84a66d38720b4aca7578b134",
+      "status": "HOLD"
+    },
+    {
+      "commands": [
+        {
+          "exit": 0,
+          "feature": "pq-root-v3",
+          "filtered": 0,
+          "label_sha256": [
+            "388af73bff6541e526c6c028bc729ff3671ac523148c0f83e64e8858c4a032a5",
+            "ca8fee62abc950f77bb2ababe2d3438d3d5771d08e09132fdb7b9f5c84511122",
+            "a2f4a0cf2ca46b5f23871f0f18078c18a9286cbe67ec45cc0ade3773f529785f",
+            "4b23b84b010e040825e0a1cca61d47033c5f7a5a79eb6bd6e7df4809f6fbb231",
+            "f412bdf1a95408b2b4aa1750a020c680f604bf31f26b8a5d540a3a8a19bfd5ab",
+            "41087a30d742238da013b6ead69f9198ab7fe673c9ff59127e40c1b49f8e080f",
+            "3b2eb26911f7048c84b526c84bdb30c93c3584e48235a17e1e078c8f0acca57f",
+            "90a2a6acd2cc1ed7f93440879188b85adca52b49f211cffab14f54aaffb3a0b9",
+            "19d700103aade15f34aeb72cd20f652f2490f9a20b3f243710249a0399a960fe"
+          ],
+          "log_sha256": "bac34f8b11849c010df1e098538992f8346df153243c1ecb206897b47b7e3513",
+          "name": "recovery-floor",
+          "package": "trnm-pon-node",
+          "passed": 9,
+          "release": false,
+          "target": "recovery_floor_v4_native"
+        },
+        {
+          "exit": 0,
+          "feature": "pq-root-v3",
+          "filtered": 0,
+          "label_sha256": [
+            "dfa7d8686520dc1a22e6861cfb47f75fae2fc359afdf915744bab68960b3e06a",
+            "882d103597cc471d50a65b1b4acc904b93717ce2bda0947d7eae48a02268579b",
+            "a4dfae97b1bfa97d201692a5816269399d1094ec54faad1967b4af9f0f848ec9",
+            "3d074560f6809b250e28e097292fe7583b5128bed59a5a2efd0294798a3ba01d",
+            "9db95759f8505d8dd452cc92f160f89ec44d1c4881ed1efb7437eba6418279d7",
+            "ee36a64b8b621ee7ebf96322786195fc5269614993939e8828754b2a09acb643",
+            "2be0b7055b9ef3dbc198b8b26914dac8501e812a2317f60a2b8a5548e2305ee5",
+            "2bf44b970aa38d2d832d4e111fe63940d6bbd8c07ac03eb4023c9c78df4c7464",
+            "bb23c9d0534d77320e7d026ce1612bf4276aacc0a053ab8a80afcaab761a1683",
+            "4b917fe40cb537be0afe0aae13da27b5448696bf1eb49631dda620799e4d6318",
+            "2583b149b5194a70932852aaf8b962e65a993fad2305ac13833c4d9723db2feb",
+            "7861d82ef6c27fe0ffc0116ca211a8fa3cf45e97062386d18d697ff254db0fc7",
+            "551a981a13effff0c83154d2fdfba664344fe33659b2b3f95c212e8d2882b4b4",
+            "220907e8f3c8bb998c1bf94aba2b148f3eaefcf3d4d4e9550fa6c81443b7014f"
+          ],
+          "log_sha256": "9781b9a28f3782dc5f1e05ade4f33fa3576a761580e7228834656b75016cb95b",
+          "name": "provider-readback",
+          "package": "trnm-pon-node",
+          "passed": 14,
+          "release": false,
+          "target": "root_effect_readback_v4_native"
+        },
+        {
+          "exit": 0,
+          "feature": "pq-root-v3",
+          "filtered": 0,
+          "label_sha256": [
+            "1171630fd6a48f1e5e2a910cc95065f2699eaeb0226b294e240e5a2ecffd6247",
+            "3f94215f9ed8f81b8dc30c467bcc3c27fe5b791c0dcd3ace5122060986467c3e",
+            "3673dfdfb737df2bd39c288ff3e70fbc275f7e83bf0bab7a85dea1021e6b66ef",
+            "ba430fdd458652702930dda22d2ca81e999921e708f65fd83fabc447ad1120a3",
+            "e5a6955da1a1e1ac4cd1200bdb096f7fc406c7190800595ebb99288908dbd9bd",
+            "d339e9371da22ac67f5bd5209a6c4ffc3345a48f9e4a2a9754423557b36d30a2"
+          ],
+          "log_sha256": "b3874c91e4c099d212883fd5e81cb615e960f82b7a1acb1b1bacf9af7d995d54",
+          "name": "callback-budget",
+          "package": "trnm-pon-node",
+          "passed": 6,
+          "release": false,
+          "target": "root_budget_v4_native"
+        }
+      ],
+      "component_execution_passed": true,
+      "migration_authorized": false,
+      "name": "root-continuation-v4",
+      "native_m15_production_integration_complete": false,
+      "production_activation": false,
+      "sha256": "f4e4fbc68fc2629d947c7f6b2e4b3e9725ff79e00c62e87dd3984fe223c8c680",
+      "status": "HOLD"
+    },
+    {
+      "commands": [
+        {
+          "exit": 0,
+          "feature": "pq-root-v3",
+          "filtered": 0,
+          "label_sha256": [
+            "10baa4262cd2d14548d68b53f25d2eceb7aaffb72566c690eb25d0eae0b561c0",
+            "ea42a563849ee5883093f4ab0253bc7de847ad88dca03ff8a2da2d94175d1280",
+            "67d8c68b8d882f9adc16c94056d5fc86e4ab1497335b7f11f8d14e912b87a040",
+            "c2d5283059bd74421e362eee6f7af559585f2e04c223b0a4e71eba1163c0aaff",
+            "69d64d88efe8256c348769fafb8118e104467c8bff867a5888114e216d196cd8",
+            "91ced0ead81604eafe848f01f356d1ea99f03fa4a48089f130caf64c30738d3c",
+            "1eba031273ba90e26e0afeeeaf732b0bb5156a87d40e596119908556b5ca04b9",
+            "828b2698e85ed6fd12de30d1e91d5c24ab759f079a894f33ef45203bde8f6d2c",
+            "19bcedcf102de946966b3c5a5983745987614176b09b00e08228a182606e45d4",
+            "df0a3c743f0f96dbf76ac5f3416f0bb5adf50756de1b5fc21ba45d1d7e7b3f4a",
+            "3390e1dc5c9113cb5c76f32ca05a801a77fb451700aea2491dd9f8cae1eb8b06",
+            "9c196773c8d3dd295666a14a51dff1af3beecf041f8efd6585bf76e8a66c2619",
+            "8ea9d38877b5081a576a0611e8151ca21b970d0358ff16c722ad5ba59b0daef5",
+            "d352c87f0a5250553471d3d785b7b66df0e57f15829800edac3ff856e23bc682",
+            "22230c820a180176a19d1276508675539eca1b9da1689769d4d84b86f6f721bf",
+            "a56ac4298cf4b7c8bb8be4bcbdc499304b02975ad6ce86fafe75cf24bfaa7b32",
+            "a0aabf993c16ba4d75f7b079c201dc5312a930ffaf6d4807cbb6758c34b55ae7"
+          ],
+          "log_sha256": "20f23836f393e50300b0239482ae767bfdc7aaf1e0c060e463aef5d1ce08e833",
+          "name": "fresh-witness",
+          "package": "trnm-pon-node",
+          "passed": 17,
+          "release": false,
+          "target": "root_witness_v5_native"
+        },
+        {
+          "exit": 0,
+          "feature": "pq-root-v3",
+          "filtered": 0,
+          "label_sha256": [
+            "039b40f8e6c51a55260a3d0ba1751e31d81cd419107dd9cbbf6b5f6b5376e667",
+            "d09554b1b3d5095b3ed60e5068f28c20ff9483c1ec7d1d3ec398ac30e5cf22f1",
+            "a42e70a1411713de1dd134a99e175dcf6ee80fb2c58dc8de6f9983b99bdfdd09",
+            "cce83cbd8a6f0b508f39a56d806adef8ed9c938387f58d79dd3a370eca23dc22",
+            "bdaf342a5d9ab3f2fc216341a3f8a7990bf2a908e970931bcca732927365d84e",
+            "94b08e01f08696a802f27a8fd892f2a73293f4d510ab551da7fbbfb175729aa4",
+            "ec7d623a640fe4fab42648b695dabd2c855d8872feeb034655b04507a3e5a174",
+            "8817e61c3c73b35415f4e71cad855eafd238f73019702804d79a05562a65693f",
+            "d15b2def7023f9d9465928fbf6f32eaf517166393770da31acba274f756cf419",
+            "89136281433bc63c57d01e085831d21c19b9a76164094b1c61744769ceb60de8",
+            "dd15a9c1786c68fdd0fd8ce41d41909a81c6145911838185389b12ab1a6185c0",
+            "a1258bcfdf38291e371c81f69b8ddc29b8685c99d970639a665288df71dd6854"
+          ],
+          "log_sha256": "c7789027d66e877da48e5579f185b9cbcc867688ccdab12383ab7a8c8fd3a776",
+          "name": "durable-witness",
+          "package": "trnm-pon-node",
+          "passed": 12,
+          "release": false,
+          "target": "root_witness_v5_durable_native"
+        },
+        {
+          "exit": 0,
+          "feature": "pq-root-v3",
+          "filtered": 0,
+          "label_sha256": [
+            "dde2e82e1ce52b2e25ab99fd10668064d23c71b216f68f31e6dd05eb2974fd70",
+            "67d556edaa3586ce726b801d59174545087c5ea41e5c6e4377c66ead031d4891",
+            "d8209de79ebca032a22052ecd7a2c1368962edfb69551aa91d3f05e80d150edc",
+            "bf1dd9cb4ec199a8d05a20effec747425f13d80539dc76c0b8db9d6703226c19",
+            "9b64e60434ba86b2f937b875c37b6361e6b645c546d14f5fe4bf30e2c82b4dd8",
+            "c9bc724049095ddeae1be1ea75937a1bca81099465ec8833a966c44c3740f7f4",
+            "cc25b142504b3278c124347b33b7c29c6218b2f6fd60d5546b61f92175cef5cf",
+            "168c8c704ae91333a61dc66cf506c2f77db7a489d54bf45c4d44de9305059fcc",
+            "e74e4058b7bc0f9c7240c5b087314b338528eb72e1a05e990d0a95b47d76ca8e",
+            "3c45d806b442a5472a01e89ac2f0a5e96f11132092ffed0170e0e129e16fddca",
+            "4239a9afe59b377a3c9d0c1ef284d93dca66c4902be6795e3d0c0ac2aaa719cb",
+            "d7d2f73ff7205fce2c514d4cf6337c1bb9090102da82e9be4f40e48e7285ecab",
+            "ba13d5990c6442f7ed8484bc5d5f33b5576d5f1ad2ed9733c619d1a8b596bb9a",
+            "da514ee671e1bd9eff032190dcca5b12051605d2e0bae49bddc23b76994195e1"
+          ],
+          "log_sha256": "7d835ff9f221e2f91fc33b4b7c36ac1ecb1742722e2eedbe906a9e77371da7dc",
+          "name": "provider-readback",
+          "package": "trnm-pon-node",
+          "passed": 14,
+          "release": false,
+          "target": "root_witness_provider_v5_native"
+        },
+        {
+          "exit": 0,
+          "feature": "pq-root-v3",
+          "filtered": 0,
+          "label_sha256": [
+            "dabb1168699e9c76ac108643a9b0c15a973023000c2191725546a110c159ff78",
+            "7708bd09f44f94dffb99c45a64852433699eea5a2df82975da93aa41a5f1af9a",
+            "7c63164264b6c3a6339bd08fa46ed47f7ca306634a44b2128402df45f966d052",
+            "033cb8b61900af3814147c92b5ae9e5591931cdbfe5914a0b77e2cee539d789e",
+            "ddce7ff4ba030749f31fe47823b411a7b3abc49c9f0754b46dbb1c85a690a9d0",
+            "eeea4753671d1c6684fc4a1ca9f4f3202d9ed797d90432803bee0f18209734f0",
+            "c6c3b9db8adbac1653a27cfd456eb373ab8b22639b8db60cb32f3a1659b15485"
+          ],
+          "log_sha256": "bb74b8e0afd7ed55096124c8aded8e654a888b826746e91ad30cb80168079184",
+          "name": "retained-receipts",
+          "package": "trnm-pon-node",
+          "passed": 7,
+          "release": false,
+          "target": "root_witness_v6_receipts_native"
+        }
+      ],
+      "component_execution_passed": true,
+      "migration_authorized": false,
+      "name": "root-witness-v5",
+      "native_m15_production_integration_complete": false,
+      "production_activation": false,
+      "sha256": "1b620e4a58bd1ad93fa38f3e83a0a852c320c455c3adfef0f0f2d138419a2a76",
+      "status": "HOLD"
+    }
+  ],
+  "commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "flags": {
+    "production_candidate": false,
+    "production_consensus_activation": false,
+    "public_testnet_ready": false,
+    "release_ready": false
+  },
+  "prior_positive": {
+    "chain_empty_context_65": 77,
+    "ed25519_rfc8032": 2,
+    "nist_positive_openssl": {
+      "ML-DSA-65": 3,
+      "ML-DSA-87": 3,
+      "SLH-DSA-SHA2-256s": 2
+    },
+    "nist_positive_rustcrypto": 6,
+    "original_rust_tests": 4,
+    "production_qualification": false,
+    "tuf_fixed_signature_openssl": 1,
+    "tuf_tap21": 2,
+    "wycheproof_valid_65": 79
+  },
+  "spec": {
+    "ledger_schema": "pon-ledger-codec-v1",
+    "legacy": "CPR2",
+    "publisher": {
+      "algorithm": "ML-DSA-65",
+      "algorithm_tag": "0x65",
+      "field_bytes": [
+        8,
+        64,
+        64,
+        32,
+        32
+      ],
+      "magic": "CPV3",
+      "signature_bytes": 3309,
+      "statement_bytes": 200,
+      "version": 3
+    },
+    "reference_lines": {
+      "cell": [
+        32,
+        72
+      ],
+      "plan": [
+        10002,
+        12243,
+        12548,
+        12587
+      ]
+    },
+    "scope": "experimental-only-no-production-authority",
+    "separate_content": "TCV2/CPV4"
+  },
+  "tree": "2cf04cbc100c84c59eb8c834532816dcbf116673"
+}
