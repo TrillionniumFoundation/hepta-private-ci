@@ -1,0 +1,83 @@
+{
+  "aggregate": {
+    "baseline_mse": "0.02664195492682316",
+    "golden_bytes": 2553488,
+    "golden_cases": 7,
+    "golden_max": "8.881784197001252E-15",
+    "golden_sequences": 10,
+    "golden_steps": 704,
+    "pen_max": "0",
+    "pen_rows": 8,
+    "qvi": {
+      "trained_anchored_folded": {
+        "argmax_disagreements": 0,
+        "examples": 1495,
+        "max_logit_error": "0.0001210438408669745",
+        "maximum_mass_error": "3.3306690738754696E-15",
+        "native_correct": 1357,
+        "precision": "native-f64-versus-retained-torch-f32",
+        "rms_logit_error": "0.000023288104643926707",
+        "torch_correct": 1357
+      },
+      "trained_raw": {
+        "argmax_disagreements": 0,
+        "examples": 1495,
+        "max_logit_error": "0.000020798746762640263",
+        "maximum_mass_error": "3.3306690738754696E-15",
+        "native_correct": 1135,
+        "precision": "native-f64-versus-retained-torch-f32",
+        "rms_logit_error": "0.000003003749288207244",
+        "torch_correct": 1135
+      }
+    },
+    "shadow_max": "2.22044604925031308e-16",
+    "shadow_mse": "0.04361951209877474",
+    "shadow_mse_minus_baseline": "0.01697755717195158",
+    "shadow_rows": 48,
+    "trace_and_output_scalars": 315652
+  },
+  "aggregate_exact_except_timing": {
+    "hcsn_pen_phase": true,
+    "hcsn_qvi_golden": true,
+    "hcsn_qvi_trained_predictions": true,
+    "hcsn_shadow_readout": true
+  },
+  "available_integrations": 19,
+  "combined": {
+    "distinct_passes": 111,
+    "integration_passed": 6,
+    "library_passed": 105,
+    "not_run": 252,
+    "registered": 363
+  },
+  "commit": "3d15d49fd56e5d20957f05c3a8882fa4881605c2",
+  "compiled_integrations": 16,
+  "metric_summary_unchanged": true,
+  "native_receipt": "0bc307e41113cb5ee7cac3c1581465feb11d22465a6c8b7c20cb9f71301a4554",
+  "new_receipt": "cc25d8307fd13f93211a1a220550794186489a5565b5eec860cd6795d9a45b21",
+  "not_run_integrations": 13,
+  "previous_development_receipt": "913104b94233dfb1cba58e7ef777abefe0166c68894a26bd0c8bbd5c51a8232a",
+  "production_inputs": 54,
+  "retained_six": 6,
+  "rlib": [
+    15812912,
+    "039bd62c819e8ab843e59b9ad1cc5f1b77da99447ae053c039cf724ea3d8ce60"
+  ],
+  "selected": {
+    "hcsn_pen_phase": [
+      "constant_drive_matches_independent_analytic_hit_and_reset_solution",
+      "evaluates_real_raw_traces_against_frozen_scalar_outputs"
+    ],
+    "hcsn_qvi_golden": [
+      "exact_full_law_golden_parity",
+      "reset_uses_new_frame_and_age_is_full_fifo"
+    ],
+    "hcsn_qvi_trained_predictions": [
+      "frozen_actual_training_predictions_are_measured_after_native_export"
+    ],
+    "hcsn_shadow_readout": [
+      "scores_48_real_frozen_rows_against_cold_pytorch"
+    ]
+  },
+  "tree": "0ca9bb58f76c68bac74128ca8c524cce7d6a21fb"
+}

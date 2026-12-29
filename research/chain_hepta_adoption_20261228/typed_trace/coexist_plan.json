@@ -1,0 +1,39 @@
+{
+  "base": "0ca9bb58f76c68bac74128ca8c524cce7d6a21fb",
+  "inserted": {
+    "relaxation": "86cd52c65e18618ec2c629a1b2231f92581df56308fab8db0eb5ba754e8c4428",
+    "temporal_trace_anchored": "5fad5731611366823a1406c27543a63f71237747d7d30aee506ad24f26aeae5b",
+    "temporal_trace_coexist": "b3ad45de13ca41265c31c8d01c89191dc30bc5865585cb99a74f5f00815614c2"
+  },
+  "lib": "cae9ec84becef74faaf0caad98762633135fb312",
+  "listing_bytes": 32032,
+  "registered": 350,
+  "registration": "4bd43bb3e631d47cd8bd586c7789f689c18d72f4356e2c20371e788bfab0713d",
+  "selected": {
+    "anchored": [
+      "temporal_trace_anchored::tests::spectrum_151_exact",
+      "temporal_trace_anchored::tests::arbitrary_partitions",
+      "temporal_trace_anchored::tests::coordinate_changes_and_full_width",
+      "temporal_trace_anchored::tests::owner_reopens_and_replays"
+    ],
+    "coexist": [
+      "temporal_trace_coexist::same_inputs_independent_checkpoints",
+      "temporal_trace_coexist::typed_histories_after_reopen"
+    ],
+    "history": [
+      "cell_journal::tests::temporal::v2::mixed::history::mixed_history_keeps_sparse_v1_and_v2_kinds_after_later_commits_and_reopen",
+      "cell_journal::tests::temporal::v2::mixed::history::v2_history_retains_fractional_state_across_updates_reset_pending_and_reopen"
+    ],
+    "temporal": [
+      "cell_journal::tests::temporal::v2::cold_reopen_keeps_sub_q24_state_and_matches_an_uninterrupted_owner",
+      "cell_journal::tests::temporal::v2::mixed::sparse_v1_and_v2_reopen_in_one_journal_without_changing_checkpoint_kinds",
+      "cell_journal::tests::temporal::v2::role_bound_v2_checkpoint_retains_its_fractional_state_on_reopen",
+      "temporal_trace_v2::tests::maximum_width_uses_full_precision_accounting_and_extreme_clock_stays_bounded",
+      "temporal_trace_v2::tests::oracle::signed_rounding_and_extreme_clocks_match_direct_bigint_oracle_vectors",
+      "temporal_trace_v2::tests::remaining_lsb_dead_zone_has_more_than_one_fixed_state",
+      "temporal_trace_v2::tests::v1_stays_zero_while_v2_accumulates_and_projects_positive_after_8192_steps",
+      "temporal_trace_v2::tests::versioned_full_i128_checkpoint_matches_independent_canonical_bytes"
+    ]
+  },
+  "tree": "53461549d7c3461571d050f3215e6de130d42bce"
+}
