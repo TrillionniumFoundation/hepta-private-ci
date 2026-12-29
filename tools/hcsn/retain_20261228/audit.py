@@ -76,7 +76,7 @@ def negative(cell,model):
     wrong[13] = q[12]
     r = owners[0][0]
     requests = [(0,1,owners[1][0],q,'put',5),(0,0,r-1,q,'put',5),
-                (0,0,r,q,'undo',None),(0,0,r,q,'put',10),(0,0,r,wrong,'put',1),
+                (0,0,r,query(1,model.lexicon),'undo',None),(0,0,r,q,'put',10),(0,0,r,wrong,'put',1),
                 (0,0,r,q,'put',16),(False,0,r,q,'delete',None)]
     for a in requests:
         try:

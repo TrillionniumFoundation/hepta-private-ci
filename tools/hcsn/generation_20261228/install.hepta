@@ -1,0 +1,82 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_generation
+fn quantize(value:i64) -> (u64) effects(trap) entry(entry)
+block entry(value:i64)
+  zero:i64 = const() {"value":0}
+  signbit:u64 = const() {"value":2147483648}
+  first:u64 = const() {"value":0}
+  negative:bool = compare.lt(value,zero)
+  neg:i64 = int.sub.checked(zero,value)
+  mag:i64 = select(negative,neg,value)
+  x:u64 = int.cast(mag) {"mode":"checked"}
+  sign:u64 = select(negative,signbit,first)
+  trivial:bool = compare.eq(x,first)
+  branch trivial done(first) normalize(x,x,sign,first)
+block normalize(full:u64,piece:u64,high:u64,count:u64)
+  limit:u64 = const() {"value":16777216}
+  fits:bool = compare.lt(piece,limit)
+  branch fits retain(full,piece,high,count) shrink(full,piece,high,count)
+block shrink(wide:u64,current:u64,polarity:u64,shift:u64)
+  step:u64 = const() {"value":1}
+  half:u64 = int.shr.checked(current,step)
+  more:u64 = int.add.checked(shift,step)
+  jump normalize(wide,half,polarity,more)
+block retain(allbits:u64,kept:u64,upper:u64,drop:u64)
+  nil:u64 = const() {"value":0}
+  exact:bool = compare.eq(drop,nil)
+  branch exact pack(kept,upper,drop) round(allbits,kept,upper,drop)
+block round(a:u64,b:u64,c:u64,d:u64)
+  one:u64 = const() {"value":1}
+  odd:u64 = bit.and(b,one)
+  prior:u64 = int.sub.checked(d,one)
+  halfway:u64 = int.shl.checked(one,prior)
+  down:u64 = int.sub.checked(halfway,one)
+  adjust:u64 = int.add.checked(down,odd)
+  bumped:u64 = int.add.checked(a,adjust)
+  nearest:u64 = int.shr.checked(bumped,d)
+  jump pack(nearest,c,d)
+block pack(mantissa:u64,pol:u64,offset:u64)
+  base:u64 = const() {"value":82}
+  width:u64 = const() {"value":23}
+  power:u64 = int.add.checked(base,offset)
+  encoded:u64 = int.shl.checked(power,width)
+  unsigned:u64 = int.add.checked(encoded,mantissa)
+  word:u64 = bit.or(unsigned,pol)
+  jump done(word)
+block done(result:u64)
+  ret(result)
+end
+fn install(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf)
+  start:usize = const() {"value":0}
+  stride:usize = const() {"value":8}
+  leading:usize = const() {"value":16}
+  raw_f:u64 = buffer.load.u64.le(src,start)
+  raw_m:u64 = buffer.load.u64.le(src,stride)
+  f:i64 = int.cast(raw_f) {"mode":"wrap"}
+  m:i64 = int.cast(raw_m) {"mode":"wrap"}
+  jump loop(src,dst,f,m,leading,start)
+block loop(input:readbuf,output:mutbuf,fast:i64,both:i64,i:usize,j:usize)
+  size:usize = const() {"value":8}
+  ii:usize = int.add.checked(i,size)
+  iii:usize = int.add.checked(ii,size)
+  next:usize = int.add.checked(iii,size)
+  old_raw:u64 = buffer.load.u64.le(input,i)
+  learn_raw:u64 = buffer.load.u64.le(input,ii)
+  mem_raw:u64 = buffer.load.u64.le(input,iii)
+  old:i64 = int.cast(old_raw) {"mode":"wrap"}
+  learn:i64 = int.cast(learn_raw) {"mode":"wrap"}
+  mem:i64 = int.cast(mem_raw) {"mode":"wrap"}
+  first:i64 = int.mul.checked(learn,fast)
+  second:i64 = int.mul.checked(mem,both)
+  delta:i64 = int.add.checked(first,second)
+  exact:i64 = int.add.checked(old,delta)
+  physical:u64 = call(exact) {"function":"quantize"}
+  _ = buffer.store.u64.le(output,j,physical)
+  after:usize = int.add.checked(j,size)
+  length:usize = buffer.len(input)
+  stop:bool = compare.eq(next,length)
+  branch stop finish() loop(input,output,fast,both,next,after)
+block finish()
+  status:u32 = const() {"value":0}
+  ret(status)
+end
