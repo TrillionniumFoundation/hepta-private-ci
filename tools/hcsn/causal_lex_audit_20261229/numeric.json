@@ -1,0 +1,68 @@
+{
+  "kernel": {
+    "core_sha256": "30b6d107caff0759bbbb191db8d7497d408179024433f99c2831ab5f854e0c68",
+    "artifact_sha256": "33def78ff05a93a89b8c6191aa8f125f5ac5fa507ad185641cf603cb33088f31",
+    "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437"
+  },
+  "positive": {
+    "cases": 6657,
+    "entries": 1704192,
+    "peak_numerator": 1224979098643660800,
+    "max_probability_error": 9.091428355619289e-13,
+    "digest": "7836d0f8eef041b56cec624316c8430993649fa8f8eb36e8e123e2afb3a75b74"
+  },
+  "rejections": {
+    "raw": {
+      "gain": 3,
+      "total": 5,
+      "non_increasing_prior": 256,
+      "decreasing_count": 255,
+      "prior_end": 3
+    },
+    "raw_total": 522,
+    "python_numpy": 22,
+    "python_native": 22
+  },
+  "weights": {
+    "negative": [
+      "missing_suffix",
+      "wrong_byte",
+      "siblings_overflow",
+      "duplicate_value",
+      "duplicate_key",
+      "order",
+      "bad_steps",
+      "excess_order",
+      "zero_mass"
+    ],
+    "round_trips": [
+      [
+        0,
+        0,
+        16
+      ],
+      [
+        0,
+        0,
+        16
+      ],
+      [
+        4096,
+        5,
+        61
+      ],
+      [
+        4096,
+        16507,
+        167891
+      ],
+      [
+        4096,
+        5,
+        3886
+      ]
+    ],
+    "transition_errors": 5
+  },
+  "checked_calls": 6657
+}
