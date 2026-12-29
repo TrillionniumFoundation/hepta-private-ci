@@ -1,0 +1,311 @@
+{
+  "schema": "hepta.calls4-actual-independent-review.v1",
+  "status": "passed_for_frozen_calls4_tail_recovery_profile",
+  "reviewer": "natural_inputs_decoder",
+  "scientific_reruns": 0,
+  "model_calls_during_review": 0,
+  "native_calls_during_review": 0,
+  "private_tensor_deserialization_during_review": false,
+  "source_freeze": {
+    "sha256": "a576d2ce9adf34d2b9163000f6be0262c7cc5df5e675b3aaa7cb9b327cb9fb7a",
+    "scientific_files": 57,
+    "packet_files": 72
+  },
+  "actual_originals": {
+    "root": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/four_modal_ndu_tail_calls4_actual_rog_v1/public_review",
+    "job_id": "1a2c3bc6d48-49c7-1a480",
+    "authoritative_state": "succeeded",
+    "exit_code": 0,
+    "qualification": {
+      "bytes": 546956,
+      "sha256": "86adc51487b948eee636cee2ad12053339f031125aa6141802f3d32133a6155d"
+    },
+    "run_receipt": {
+      "bytes": 26725,
+      "sha256": "5e3b16f4a00ec6388a3a84c07317d7b7dfaecfb438fa7d27c85faa979bdb1bf9"
+    },
+    "rog_receipt": {
+      "bytes": 2813,
+      "sha256": "2b8debab6d618a61a4cf916fda047b3a836d36852875cb584f4f6b62a2efc597"
+    },
+    "artifact_review": {
+      "bytes": 24614,
+      "sha256": "81f04e70da97d8acab5fd5f256f84fea1426795cd0515aa5cf0aa26df7881b84"
+    }
+  },
+  "independent_audit": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/four_modal_ndu_tail_calls4_actual_review_v1/ACTUAL_PUBLIC_AUDIT_V1_1.json",
+    "bytes": 252651,
+    "sha256": "d67766bfd48f5153409f239e505cdcac0901261c77fcfe857e9c8b058646f8f0",
+    "checks": 2688,
+    "all_passed": true,
+    "job_id": "1a2c3ccbd97-49c7-1a710",
+    "state": "succeeded",
+    "exit_code": 0
+  },
+  "findings": {
+    "actual_affinity": [
+      0,
+      1
+    ],
+    "actual_graph_counts": {
+      "edges": 320,
+      "layer_widths": [
+        1,
+        4,
+        10,
+        18,
+        27,
+        18,
+        10,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "physical_progress_states": 93,
+      "services": 200,
+      "states": 121,
+      "tails": 120,
+      "unreachable_format_padding": 28
+    },
+    "actual_tensor_bitwise_comparison_is_frozen_scientific_evidence": true,
+    "all_old_full_budget_results_unchanged": true,
+    "cgroup_bytes": 2147483648,
+    "charged_failed_native": 1,
+    "crash_operations": 10,
+    "declared_setup_fee_ticks": 10656779,
+    "each_wait_fee_ticks": 9618104,
+    "failed_W_and_U_unknown": true,
+    "first_wait_exit75": true,
+    "five_epoch_fencing": true,
+    "fresh_model_calls": 0,
+    "fresh_native_calls": 0,
+    "fresh_raw_reads": 0,
+    "generation_gap": 4.152234112098086e-14,
+    "generation_interval": [
+      -0.6147862308082216,
+      -0.6147862308081801
+    ],
+    "native_total": 3,
+    "new_pid_resume": true,
+    "normal_completed_modalities": [
+      "image",
+      "speech"
+    ],
+    "normal_owner_operations": 45,
+    "normal_physical_work": {
+      "dense_macs": 1238528,
+      "events": 92,
+      "neural_calls": 4,
+      "output_bytes": 19520
+    },
+    "normal_progress": [
+      0,
+      2,
+      2,
+      0
+    ],
+    "normal_selected_modalities": [
+      "image",
+      "speech"
+    ],
+    "normal_waits": 32,
+    "old_full_budget_tail_coverage_not_reclassified": true,
+    "private_tensor_payloads_not_deserialized_by_reviewer": true,
+    "profile": "hepta.four-modal-ndu-tail-calls4.v1",
+    "raw_native_plan_sha256": "a5b0e9f34b919fcae9d8f574de8bfa34d767dde16edb335b494b10c7abc7ccb6",
+    "remaining_wait_fees_ticks": 298161224,
+    "resumed_operations": 35,
+    "resumed_waits": 31,
+    "scientific_seconds": 6.288363517989637,
+    "successful_full_setup_value_not_audited": true,
+    "successful_native": 2,
+    "transport_seconds": 6.6673385449976195,
+    "work_each_success": 656779
+  },
+  "actual_selected_prefix": [
+    "speech.initialize",
+    "speech.readout",
+    "image.initialize",
+    "image.readout"
+  ],
+  "crash_boundary": {
+    "model_services_committed": 4,
+    "first_wait_slot": 4,
+    "database_committed_slot": 5,
+    "committed_tail_mode": true,
+    "remaining_waits": 31,
+    "local_controller_slot_before_return": 4,
+    "local_pending": true,
+    "local_tail_mode": false,
+    "exit_code": 75,
+    "original_complete_batch_returned_before_crash_hook": true,
+    "bridge_return_not_reached": true,
+    "committed_controller_blob_matches_submitted_bytes": true,
+    "standalone_tensor_snapshot_used": false,
+    "owner_operations": 10
+  },
+  "restoration": {
+    "new_os_pid": true,
+    "all_five_epoch_zero_to_one": true,
+    "committed_plan_reused_without_solver": true,
+    "initial_progress": [
+      0,
+      2,
+      2,
+      0
+    ],
+    "all_five_raw_files_actually_absent": true,
+    "raw_attempts": 0,
+    "native_launches": 0,
+    "model_roots": 0,
+    "remaining_waits": 31,
+    "each_wait_actual_owner_admit_and_commit": true,
+    "waits_preserve_model_frontiers_and_hard_balances": true,
+    "waits_still_charge_declared_utility": true,
+    "cleanup_operations": 3,
+    "close_operations": 1,
+    "total_after_restore_operations": 35,
+    "final_owner_operations": 45,
+    "normal_and_resumed_semantic_controller_equal": true,
+    "four_payloads_and_emissions_bitwise_equal_in_frozen_actual_qualification": true,
+    "model_state_digests_equal_in_independent_public_review": true
+  },
+  "numerical_contract": {
+    "conditional_variance": 0,
+    "native_profile_f64_words": [
+      "3ff0000000000000",
+      "3f947ae147ae147b",
+      "3f747ae147ae147b",
+      "3fb999999999999a",
+      "4010000000000000",
+      "3f947ae147ae147b"
+    ],
+    "binary_sha256": "cd732feaf4d8dc832e2da074b73c6af3ab1149eabea8a23882e2dfc8e47768c4",
+    "binary_bytes": 23773000,
+    "old_finite_binary_not_substituted": true,
+    "actual_table_selects_tail_without_patching": true,
+    "table_pin_and_same_input_bytes_across_normal_crash": true,
+    "native_success_work_each": 656779,
+    "native_launches": 3,
+    "successful": 2,
+    "charged_failed": 1,
+    "failed_work": null,
+    "failed_successful_utility": null,
+    "failed_owner_reserved_operation": 1,
+    "same_instance_retry_and_fresh_failed_owner_restore_rejected": true,
+    "physical_progress_states": 93,
+    "unreachable_format_padding_states": 28,
+    "all_numeric_states": 121,
+    "services": 200,
+    "tail_edges": 120,
+    "total_edges": 320,
+    "layers": 37,
+    "padding_never_used_by_physical_controller": true,
+    "all_numeric_padding_work_still_charged": true
+  },
+  "rejections": {
+    "total": 20,
+    "unchanged_original_rejections": 19,
+    "decoder_mutants": 16,
+    "stale_frontier": 1,
+    "failed_retry_and_failed_restore": 2,
+    "new_wrong_objective_restore": 1,
+    "mutants_do_not_add_native_or_model_calls": true,
+    "pre_fence_wrong_objective_preserves_owner": true,
+    "all_partial_rows_match_final_evidence": true
+  },
+  "costs": {
+    "one_complete_model_path": {
+      "dense_macs": 1238528,
+      "neural_calls": 4,
+      "events": 92,
+      "output_bytes": 19520
+    },
+    "two_complete_model_paths": {
+      "dense_macs": 2477056,
+      "neural_calls": 8,
+      "events": 184,
+      "output_bytes": 39040
+    },
+    "setup_fee_ticks": 10656779,
+    "generation_slot_fee_ticks": 490231530,
+    "remaining_wait_fee_ticks": 298161224,
+    "terminal_loss_and_cleanup_ticks": 11003000000,
+    "hard_resource_limit": {
+      "dense_macs": 4726272,
+      "neural_calls": 4,
+      "events": 619,
+      "output_bytes": 68688
+    },
+    "remaining_hard_budget": {
+      "dense_macs": 3487744,
+      "neural_calls": 0,
+      "events": 527,
+      "output_bytes": 49168
+    },
+    "physical_resource_not_charged_twice": true,
+    "setup_failure_unknown_W_not_filled_with_zero": true,
+    "full_setup_value_evaluation_performed": false
+  },
+  "privacy": {
+    "public_original_members": 119,
+    "safe_sidecars": 2,
+    "private_tensor_zip_members": 6,
+    "private_state_zip_members": 62,
+    "model_inputs": 15,
+    "actual_prerequisites": 7,
+    "all_original_identities_match": true,
+    "private_zip_hash_and_central_directory_checked": true,
+    "private_zip_crc_in_exact_operator_receipt": true,
+    "private_payloads_not_exported": true,
+    "raw_inputs_weights_tensors_databases_remain_private": true
+  },
+  "limits": {
+    "four_registered_capabilities_but_only_image_and_speech_executed": true,
+    "no_claim_all_four_modalities_completed": true,
+    "no_common_semantic_context": true,
+    "no_new_quality_claim": true,
+    "no_new_training": true,
+    "external_delivery_acknowledgement_not_proved": true,
+    "post_commit_process_crash_scope_only": true,
+    "arbitrary_pending_execution_recovery_not_proved": true,
+    "original_full_budget_H36_tail_false_unchanged": true,
+    "old_complete_setup_23_wins_3_losses_unchanged": true
+  },
+  "review_history": {
+    "invalid_preflight_draft_retained": true,
+    "preflight_only_syntax_correction": "A closing parenthesis was omitted; AST rejected before execution.",
+    "first_readonly_audit_retained": true,
+    "first_readonly_audit_schema_error": "hard_limits is a fixed ordered list, not an axis-keyed dict.",
+    "corrected_helper_compares_original_list_order": true,
+    "original_scientific_sources_or_results_changed": false
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "all_passed": false,
+  "check_count": 5,
+  "checks": [
+    {
+      "name": "original/results/QUALIFICATION.json",
+      "passed": true
+    },
+    {
+      "name": "original/RUN_RECEIPT.json",
+      "passed": true
+    },
+    {
+      "name": "original/ROG_RUN_RECEIPT.json",
+      "passed": true
+    },
+    {
+      "name": "original/ARTIFACT_REVIEW.json",
+      "passed": true
+    },
+    {
+      "name": "scope/actual",
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 0.004618289996869862,
+  "error": {
+    "message": "list indices must be integers or slices, not str",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/four_modal_ndu_tail_calls4_actual_review_v1/audit_actual_v1.py\", line 278, in main\n    try:main_audit()\n        ~~~~~~~~~~^^\n  File \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/four_modal_ndu_tail_calls4_actual_review_v1/audit_actual_v1.py\", line 128, in main_audit\n    check(\"scope/limits\",vec(q[\"hard_limits\"])==LIMITS and q[\"profile\"]==\"hepta.four-modal-ndu-tail-calls4.v1\"\n                         ~~~^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/four_modal_ndu_tail_calls4_actual_review_v1/audit_fees_v1.py\", line 13, in vec\n    def vec(d):return tuple(d[k] for k in AXES)\n                      ^^^^^\n  File \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/four_modal_ndu_tail_calls4_actual_review_v1/audit_fees_v1.py\", line 13, in <genexpr>\n    def vec(d):return tuple(d[k] for k in AXES)\n                            ~^^^\nTypeError: list indices must be integers or slices, not str\n",
+    "type": "TypeError"
+  },
+  "helper_identity": {
+    "bytes": 2648,
+    "sha256": "147b2f154371b0fed1ab980e6b3d54946c681fa4a410b41cce4dd3d83ad276bb"
+  },
+  "model_calls": 0,
+  "native_calls": 0,
+  "original_artifacts_modified": false,
+  "private_tensor_deserialization": false,
+  "read_public_identities": {
+    "ARTIFACT_REVIEW.json": {
+      "bytes": 24614,
+      "sha256": "81f04e70da97d8acab5fd5f256f84fea1426795cd0515aa5cf0aa26df7881b84"
+    },
+    "ROG_RUN_RECEIPT.json": {
+      "bytes": 2813,
+      "sha256": "2b8debab6d618a61a4cf916fda047b3a836d36852875cb584f4f6b62a2efc597"
+    },
+    "RUN_RECEIPT.json": {
+      "bytes": 26725,
+      "sha256": "5e3b16f4a00ec6388a3a84c07317d7b7dfaecfb438fa7d27c85faa979bdb1bf9"
+    },
+    "results/QUALIFICATION.json": {
+      "bytes": 546956,
+      "sha256": "86adc51487b948eee636cee2ad12053339f031125aa6141802f3d32133a6155d"
+    }
+  },
+  "schema": "hepta.calls4-actual-independent-readonly-audit.v1",
+  "source_identity": {
+    "bytes": 21809,
+    "sha256": "2782def2a0c49788a177d7bcc4d367c590ed2dd6ff8fa3caaae8601e4973258b"
+  },
+  "summary": {},
+  "training_updates": 0
+}
