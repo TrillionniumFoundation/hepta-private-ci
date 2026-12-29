@@ -1,0 +1,125 @@
+hia-asm.v1 hepta.hia.program.v9 eight_channel_memory
+fn materialize(coef:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(coef:readbuf,dst:mutbuf)
+  expect_in:usize = const() {"value":56}
+  expect_out:usize = const() {"value":64}
+  size_in:usize = buffer.len(coef)
+  size_out:usize = buffer.len(dst)
+  ok_in:bool = compare.eq(size_in,expect_in)
+  ok_out:bool = compare.eq(size_out,expect_out)
+  valid:bool = bool.and(ok_in,ok_out)
+  start:usize = const() {"value":0}
+  total:u64 = const() {"value":4503599627370496}
+  branch valid take(coef,dst,start,total) bad()
+block take(src:readbuf,row:mutbuf,i:usize,rest:u64)
+  v:u64 = buffer.load.u64.le(src,i)
+  q:u64 = const() {"value":134217728}
+  domain:bool = compare.lt(v,q)
+  branch domain split(src,row,i,rest,v) bad()
+block split(a:readbuf,b:mutbuf,j:usize,r:u64,u:u64)
+  mask:u64 = const() {"value":134217727}
+  shift:u64 = const() {"value":27}
+  half:u64 = const() {"value":67108864}
+  lo:u64 = bit.and(r,mask)
+  hi:u64 = int.shr.checked(r,shift)
+  h:u64 = int.mul.checked(hi,u)
+  l:u64 = int.mul.checked(lo,u)
+  near:u64 = int.add.checked(l,half)
+  bump:u64 = int.shr.checked(near,shift)
+  chunk:u64 = int.add.checked(h,bump)
+  remaining:u64 = int.sub.checked(r,chunk)
+  _ = buffer.store.u64.le(b,j,chunk)
+  stride:usize = const() {"value":8}
+  next:usize = int.add.checked(j,stride)
+  last:usize = const() {"value":56}
+  done:bool = compare.eq(next,last)
+  branch done finish(b,next,remaining) take(a,b,next,remaining)
+block finish(z:mutbuf,endpos:usize,base:u64)
+  bound:u64 = const() {"value":256}
+  enough:bool = compare.ge(base,bound)
+  branch enough write(z,endpos,base) bad()
+block write(o:mutbuf,ptr:usize,rem:u64)
+  _ = buffer.store.u64.le(o,ptr,rem)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block bad()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+end
+fn read_mass(weights:readbuf,rows:readbuf,result:mutbuf,tag:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(weights:readbuf,rows:readbuf,result:mutbuf,tag:u64)
+  a:usize = buffer.len(weights)
+  b:usize = buffer.len(rows)
+  c:usize = buffer.len(result)
+  fixed_a:usize = const() {"value":64}
+  fixed_b:usize = const() {"value":16448}
+  fixed_c:usize = const() {"value":2056}
+  tag_max:u64 = const() {"value":2}
+  ok_a:bool = compare.eq(a,fixed_a)
+  ok_b:bool = compare.eq(b,fixed_b)
+  ok_c:bool = compare.eq(c,fixed_c)
+  ok_tag:bool = compare.le(tag,tag_max)
+  ok1:bool = bool.and(ok_a,ok_b)
+  ok2:bool = bool.and(ok_c,ok_tag)
+  ok:bool = bool.and(ok1,ok2)
+  start:usize = const() {"value":0}
+  z:u64 = const() {"value":0}
+  branch ok first(weights,rows,result,tag,start,z,z) bad()
+block first(w:readbuf,p:readbuf,y:mutbuf,h:u64,pos:usize,before:u64,sum:u64)
+  i0:usize = const() {"value":0}
+  v0:u64 = const() {"value":0}
+  jump channel(w,p,y,h,pos,before,sum,i0,v0)
+block channel(wa:readbuf,pa:readbuf,ya:mutbuf,ha:u64,ix:usize,prev:u64,used:u64,ch:usize,acc:u64)
+  stride:usize = const() {"value":64}
+  eight:usize = const() {"value":8}
+  one:u64 = const() {"value":1}
+  ix0:usize = int.mul.checked(ix,eight)
+  base:usize = int.add.checked(ix0,stride)
+  ptr:usize = int.add.checked(base,ch)
+  wd:u64 = buffer.load.u64.le(wa,ch)
+  n:u64 = buffer.load.u64.le(pa,ch)
+  num:u64 = buffer.load.u64.le(pa,ptr)
+  product:u64 = int.mul.checked(wd,num)
+  half:u64 = int.shr.checked(n,one)
+  shifted:u64 = int.add.checked(product,half)
+  mass:u64 = int.div.checked(shifted,n)
+  val:u64 = int.add.checked(acc,mass)
+  nxt:usize = int.add.checked(ch,eight)
+  done:bool = compare.eq(nxt,stride)
+  branch done byte(wa,pa,ya,ha,ix,prev,used,val) channel(wa,pa,ya,ha,ix,prev,used,nxt,val)
+block byte(wb:readbuf,pb:readbuf,yb:mutbuf,hb:u64,idx:usize,prior:u64,total:u64,cdf:u64)
+  lower:usize = const() {"value":1024}
+  upper:usize = const() {"value":1536}
+  high:bool = compare.ge(idx,lower)
+  low:bool = compare.lt(idx,upper)
+  continuation:bool = bool.and(high,low)
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  unknown:u64 = const() {"value":2}
+  strong:u64 = const() {"value":1024}
+  typecode:u64 = select(continuation,yes,no)
+  any:bool = compare.eq(hb,unknown)
+  matches:bool = compare.eq(hb,typecode)
+  keep:bool = bool.or(any,matches)
+  factor:u64 = select(keep,strong,yes)
+  raw:u64 = int.sub.checked(cdf,prior)
+  amount:u64 = int.mul.checked(raw,factor)
+  new_total:u64 = int.add.checked(total,amount)
+  _ = buffer.store.u64.le(yb,idx,amount)
+  offset:usize = const() {"value":8}
+  end:usize = const() {"value":2048}
+  next:usize = int.add.checked(idx,offset)
+  complete:bool = compare.eq(next,end)
+  branch complete finish(yb,next,new_total,cdf) first(wb,pb,yb,hb,next,cdf,new_total)
+block finish(out:mutbuf,here:usize,denominator:u64,value:u64)
+  exact:u64 = const() {"value":4503599627370496}
+  good:bool = compare.eq(value,exact)
+  branch good last(out,here,denominator) bad()
+block last(o:mutbuf,at:usize,d:u64)
+  _ = buffer.store.u64.le(o,at,d)
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+end
