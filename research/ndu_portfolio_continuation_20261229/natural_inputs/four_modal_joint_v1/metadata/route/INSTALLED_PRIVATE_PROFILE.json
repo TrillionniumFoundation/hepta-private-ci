@@ -1,0 +1,16 @@
+{
+  "bytes": 16064,
+  "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/colab_private_cpu600.py",
+  "scope": "Current installed CPU600 private manifest and process profile; no provider allocation or science.",
+  "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+  "snippets": [
+    {
+      "start_line": 19,
+      "text": "PROCESS_PROFILE = {\n    'name': 'private-cpu-process-600-as16g-v1', 'wall_seconds': 600,\n    'cpu_soft_seconds': 550, 'cpu_hard_seconds': 560,\n    'address_space_bytes': 16 << 30, 'file_bytes': 4 << 20,\n    'nofile': 64, 'core_bytes': 0, 'nice': 15, 'affinity_count': 1,\n    'scope': 'scientific-child-process', 'cgroup_enforced': False,\n    'aggregate_memory_or_CPU_quota_claimed': False,\n}"
+    },
+    {
+      "start_line": 84,
+      "text": "def declaration(raw, task_id):\n    value = unique_json(raw)\n    require(isinstance(value, dict) and set(value) ==\n            {'schema', 'owning_task', 'is_private', 'license_name', 'total_bytes', 'files'},\n            'PRIVATE_MANIFEST_FIELDS')\n    require(value['schema'] == 'hepta-private-input-manifest-v1'\n            and value['owning_task'] == task_id and value['is_private'] is True,\n            'PRIVATE_MANIFEST_OWNER_OR_SCHEMA')\n    require(isinstance(value['license_name'], str)\n            and re.fullmatch(r'[A-Za-z0-9_.-]{1,80}', value['license_name']), 'PRIVATE_LICENSE_FIELD')\n    files = value['files']\n    require(isinstance(files, list) and 1 <= len(files) <= MAX_FILES, 'PRIVATE_FILE_COUNT')\n    names, inventory = set(), []\n    for row in files:\n        require(isinstance(row, dict) and set(row) == {'name', 'path', 'bytes', 'sha256'},\n                'PRIVATE_FILE_FIELDS')\n        name = row['name']\n        require(isinstance(name, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,119}', name)\n                and name not in names and name not in {'manifest.json', ATTESTATION, RESOURCE_ATTESTATION},\n                'PRIVATE_FILE_NAME')\n        require(type(row['bytes']) is int and 0 < row['bytes'] <= MAX_FILE\n                and isinstance(row['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', row['sha256'])\n                and isinstance(row['path'], str) and Path(row['path']).is_absolute(),\n                'PRIVATE_FILE_IDENTITY')\n        names.add(name)\n        inventory.append({k: row[k] for k in ('name', 'bytes', 'sha256')})\n    total = sum(row['bytes'] for row in inventory)\n    require(type(value['total_bytes']) is int and value['total_bytes'] == total <= MAX_TOTAL,\n            'PRIVATE_TOTAL_SIZE')\n    return value, inventory"
+    }
+  ]
+}
