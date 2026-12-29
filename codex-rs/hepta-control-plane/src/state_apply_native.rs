@@ -33,14 +33,11 @@ pub(super) fn apply(
     let source = encode(state, &intent);
     let mut output = [0; OUTPUT_BYTES];
     let mut workspace = [0; WORKSPACE_BYTES];
-    let written = match codex_utils_hia_native::control_state_apply(
-        &source,
-        &mut output,
-        &mut workspace,
-    ) {
-        Ok(value) => value,
-        Err(error) => panic!("Control state native boundary failed: {error:?}"),
-    };
+    let written =
+        match codex_utils_hia_native::control_state_apply(&source, &mut output, &mut workspace) {
+            Ok(value) => value,
+            Err(error) => panic!("Control state native boundary failed: {error:?}"),
+        };
     match decode(state, intent, &source, &output, written) {
         Ok(value) => value,
         Err(error) => panic!("Control state native reply rejected: {error:?}"),
@@ -162,23 +159,27 @@ fn decode(
     };
     let admitted_transition = matches!(
         (state.mode, intent.action, next_mode),
-        (ControlMode::Ready, ControlAction::Quarantine, ControlMode::Quarantined)
-            | (
-                ControlMode::Quarantined,
-                ControlAction::BeginRecovery,
-                ControlMode::Recovering
-            )
-            | (ControlMode::Recovering, ControlAction::MarkReady, ControlMode::Ready)
-            | (
-                ControlMode::Quarantined,
-                ControlAction::RequestRollback,
-                ControlMode::RollbackRequested
-            )
-            | (
-                ControlMode::Recovering,
-                ControlAction::RequestRollback,
-                ControlMode::RollbackRequested
-            )
+        (
+            ControlMode::Ready,
+            ControlAction::Quarantine,
+            ControlMode::Quarantined
+        ) | (
+            ControlMode::Quarantined,
+            ControlAction::BeginRecovery,
+            ControlMode::Recovering
+        ) | (
+            ControlMode::Recovering,
+            ControlAction::MarkReady,
+            ControlMode::Ready
+        ) | (
+            ControlMode::Quarantined,
+            ControlAction::RequestRollback,
+            ControlMode::RollbackRequested
+        ) | (
+            ControlMode::Recovering,
+            ControlAction::RequestRollback,
+            ControlMode::RollbackRequested
+        )
     );
     let next_value = word(reply, 16);
     if !admitted_transition
