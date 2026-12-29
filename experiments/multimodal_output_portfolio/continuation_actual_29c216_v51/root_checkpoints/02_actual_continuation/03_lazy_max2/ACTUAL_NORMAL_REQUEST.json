@@ -1,0 +1,31 @@
+{
+  "args": [
+    "-I",
+    "-B",
+    "-S",
+    "-c",
+    "import os, sys, json\ncore = int(sys.argv[1])\navailable = os.sched_getaffinity(0)\nif core not in available:\n    raise RuntimeError(\"Requested independent reader CPU unavailable\")\nos.sched_setaffinity(0, {core})\nif os.sched_getaffinity(0) != {core}:\n    raise RuntimeError(\"Reader CPU placement did not persist\")\nprint(json.dumps({\"schema\": \"ndu.reader.preexec-placement.v1\", \"cpu\": core, \"pid\": os.getpid(), \"available_count\": len(available)}, sort_keys=True), flush=True)\nos.execv(sys.argv[2], sys.argv[2:])\n",
+    "24",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+    "-I",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-lazy-full400-max2-29c21622-v1/source_package/ENTRY.py",
+    "--source-sha",
+    "c5ec6c8741a09ecb79db276d9344ae145ced2d6983ccb75c7d24955452c908ae",
+    "--binding",
+    "/data/HeptaRuntimeTasks/ndu-lazy-full400-max2-29c21622-v1-metadata-first/BINDING.json",
+    "--binding-sha",
+    "d0039db3be059aacb93d406ac247a183ba1d2273fe35a0fc2ef5ae5cd9858a2f",
+    "--output",
+    "/data/HeptaRuntimeTasks/ndu-lazy-full400-max2-29c21622-v1-actual-first"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/data/HeptaRuntimeTasks/ndu-lazy-full400-max2-29c21622-v1-metadata-first",
+  "executable": "/usr/bin/python3",
+  "host": "desktop",
+  "idempotency_key": "ndu-lazy-full400-max2-29c21622-v1-originalF02-Vminus-Vminus-cpu24-data-first",
+  "memory_max_bytes": 3221225472,
+  "nice": 15,
+  "timeout_seconds": 1140
+}
