@@ -1,0 +1,107 @@
+{
+  "actual_neural_calls": 0,
+  "cases": [
+    {
+      "checks": {
+        "bounded_cleanup": true,
+        "declared_outcome": true,
+        "file_identity_stable_after_cleanup": true,
+        "group_empty_after_cleanup": true,
+        "one_inherited_session": true,
+        "own_writer_was_live_before_cleanup": true
+      },
+      "cleanup": {
+        "group_id": 1463341,
+        "leader_exit_code": 17,
+        "live_after": [],
+        "live_before": [
+          1463342
+        ],
+        "scope": "owned cgroup and inherited scientific session",
+        "zombie_entries_are_nonexecuting": true
+      },
+      "initial_leader_exit_code": 17,
+      "mode": "early_exit",
+      "passed": true,
+      "seconds": 0.08540976400399813,
+      "timed_out": false,
+      "writer_identity": {
+        "bytes": 4096,
+        "sha256": "a2e659dacb4691e887ac0139f8893d04764ee197d70fb73d3190d56113d18e3e"
+      }
+    },
+    {
+      "checks": {
+        "bounded_cleanup": true,
+        "declared_outcome": true,
+        "file_identity_stable_after_cleanup": true,
+        "group_empty_after_cleanup": true,
+        "one_inherited_session": true,
+        "own_writer_was_live_before_cleanup": true
+      },
+      "cleanup": {
+        "group_id": 1463348,
+        "leader_exit_code": -9,
+        "live_after": [],
+        "live_before": [
+          1463348,
+          1463350
+        ],
+        "scope": "owned cgroup and inherited scientific session",
+        "zombie_entries_are_nonexecuting": true
+      },
+      "initial_leader_exit_code": null,
+      "mode": "timeout",
+      "passed": true,
+      "seconds": 0.20452397099870723,
+      "timed_out": true,
+      "writer_identity": {
+        "bytes": 24576,
+        "sha256": "9ab50e8c4b1deb044f03c271562e113d4b260729051134258096ae972467f931"
+      }
+    }
+  ],
+  "cgroup_after": {
+    "fields": {
+      "cgroup.procs": "1463334\n1463338",
+      "cpu.max": "200000 100000",
+      "memory.current": "22093824",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "2147483648",
+      "memory.peak": "32837632"
+    },
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2c234cc3c-49c7-16f2b.service"
+  },
+  "cgroup_before": {
+    "fields": {
+      "cgroup.procs": "1463334\n1463338",
+      "cpu.max": "200000 100000",
+      "memory.current": "22003712",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "2147483648",
+      "memory.peak": "22003712"
+    },
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2c234cc3c-49c7-16f2b.service"
+  },
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "exact_supervisor": {
+    "bytes": 10971,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_real_forward_candidate_v1/RUN_ROG_V3.py",
+    "sha256": "fc90951f5fb60b9c5e331effa8b3c906cc4bf03d26039180e598baa119919dec"
+  },
+  "passed": true,
+  "routing": {
+    "bytes": 2069,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_real_forward_transport_v3/ROUTING_DECISION.json",
+    "sha256": "b0f6e94684e5b615b5ae87e6640de220fa5aaf43fa14fd86275bdf63bb9ea29b"
+  },
+  "schema": "hepta.durable-supervisor-stdlib-qualification.v3",
+  "scientific_launches": 0,
+  "scope": "Two real OS supervision fixtures using only standard-library writer processes",
+  "source_unchanged": true,
+  "torch_imported": false,
+  "wall_seconds": 0.3091656980031985
+}
