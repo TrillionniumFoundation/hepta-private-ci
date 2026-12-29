@@ -80,6 +80,28 @@ Rust消费者来自固定主线的三个完整原版crate，在隔离构建中�
 
 ## 4. 本轮修复的问题
 
+### 现有 artifact owner 的实际发布与冷消费
+
+两份实际构造的 Population payload 已通过现存 `DatasetIndependent` admission、
+真实 artifact owner/publisher 发布，并在退出发布进程后，按独立保留的签名收据
+冷加载。真实 Population 消费者安装的是 loader 返回的权重字节，108 行、648 项
+整数输出全部一致，110 次使用前 registry 校验通过。篡改的 payload 和签名副本
+分别在消费前被拒绝，消费者调用均为零。
+
+这是同一套冻结案例经过另一条完整接入路径的验证，不能与上一节相加，声称新增
+了 108 个独立任务。隔离探针采用新建的测试 authority，没有改变生产 policy 或
+live selection；未伪造 dataset、optimizer 或训练步数。当前 HCSN 状态推进仍在
+宿主，完整 stateful CellKernel、十一角色 typed adoption 与 Agentd next-use
+仍需独立接通。
+
+来源：[实际发布与冷消费报告](constructed_artifact/REPORT.md)、
+[结果](constructed_artifact/RESULT.json)、
+[按明确清单打包的复现材料](constructed_artifact/qualified_public_package.zip)。
+包内仅包含清单列出的源码、公开验证材料与数值证据，不包含私钥、seed 或原始
+owner store。
+
+### 已修复的实现与验收问题
+
 独立审查发现并修复了角色只改标签、候选同权重但身份错绑、采用后的候选对象
 别名、源摘要采样过晚、父模型基线未进入采用条件、NaN/空迹线可能错误通过
 比较门等问题。最终回归覆盖了这些真实失败模式。
