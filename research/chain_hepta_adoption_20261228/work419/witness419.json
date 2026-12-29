@@ -1,0 +1,1127 @@
+{
+  "events": [
+    [
+      "stage1",
+      "start",
+      "stage",
+      1
+    ],
+    [
+      "stage1",
+      "staged",
+      {
+        "old": 0,
+        "pending": 1
+      }
+    ],
+    [
+      "stage1",
+      "exit",
+      0
+    ],
+    [
+      "cold_stage1",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_stage1",
+      "once",
+      {
+        "view": 0
+      }
+    ],
+    [
+      "cold_stage1",
+      "exit",
+      0
+    ],
+    [
+      "before_pointer1",
+      "start",
+      "before_pointer",
+      1
+    ],
+    [
+      "before_pointer1",
+      "closed_before_pointer",
+      {
+        "old": 0
+      }
+    ],
+    [
+      "before_pointer1",
+      "exit",
+      0
+    ],
+    [
+      "cold_before_pointer1",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_before_pointer1",
+      "once",
+      {
+        "view": 0
+      }
+    ],
+    [
+      "cold_before_pointer1",
+      "exit",
+      0
+    ],
+    [
+      "before_commit1",
+      "start",
+      "before_commit",
+      1
+    ],
+    [
+      "before_commit1",
+      "closed_before_commit",
+      {
+        "old": 0
+      }
+    ],
+    [
+      "before_commit1",
+      "exit",
+      0
+    ],
+    [
+      "cold_before_commit1",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_before_commit1",
+      "once",
+      {
+        "view": 0
+      }
+    ],
+    [
+      "cold_before_commit1",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "A",
+      "open",
+      {
+        "view": 0
+      }
+    ],
+    [
+      "publish1",
+      "start",
+      "publish",
+      1
+    ],
+    [
+      "publish1",
+      "history_uncommitted",
+      {
+        "old": 0
+      }
+    ],
+    [
+      "B1",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "B1",
+      "once",
+      {
+        "view": 0
+      }
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 0
+      }
+    ],
+    [
+      "publish1",
+      "head_uncommitted",
+      {
+        "pending": 1
+      }
+    ],
+    [
+      "B1",
+      "open",
+      {
+        "view": 0
+      }
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 0
+      }
+    ],
+    [
+      "publish1",
+      "published",
+      {
+        "pending": 1
+      }
+    ],
+    [
+      "publish1",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 0
+      }
+    ],
+    [
+      "B1",
+      "repeat",
+      {
+        "view": 0
+      }
+    ],
+    [
+      "B1",
+      "renew",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "B1",
+      "exit",
+      0
+    ],
+    [
+      "cold_publish1",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_publish1",
+      "once",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "cold_publish1",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "renew",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "stage2",
+      "start",
+      "stage",
+      2
+    ],
+    [
+      "stage2",
+      "staged",
+      {
+        "old": 1,
+        "pending": 2
+      }
+    ],
+    [
+      "stage2",
+      "exit",
+      0
+    ],
+    [
+      "cold_stage2",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_stage2",
+      "once",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "cold_stage2",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "before_pointer2",
+      "start",
+      "before_pointer",
+      2
+    ],
+    [
+      "before_pointer2",
+      "closed_before_pointer",
+      {
+        "old": 1
+      }
+    ],
+    [
+      "before_pointer2",
+      "exit",
+      0
+    ],
+    [
+      "cold_before_pointer2",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_before_pointer2",
+      "once",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "cold_before_pointer2",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "before_commit2",
+      "start",
+      "before_commit",
+      2
+    ],
+    [
+      "before_commit2",
+      "closed_before_commit",
+      {
+        "old": 1
+      }
+    ],
+    [
+      "before_commit2",
+      "exit",
+      0
+    ],
+    [
+      "cold_before_commit2",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_before_commit2",
+      "once",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "cold_before_commit2",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "publish2",
+      "start",
+      "publish",
+      2
+    ],
+    [
+      "publish2",
+      "history_uncommitted",
+      {
+        "old": 1
+      }
+    ],
+    [
+      "B2",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "B2",
+      "once",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "publish2",
+      "head_uncommitted",
+      {
+        "pending": 2
+      }
+    ],
+    [
+      "B2",
+      "open",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "publish2",
+      "published",
+      {
+        "pending": 2
+      }
+    ],
+    [
+      "publish2",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "B2",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "B2",
+      "renew",
+      {
+        "view": 2
+      }
+    ],
+    [
+      "B2",
+      "exit",
+      0
+    ],
+    [
+      "cold_publish2",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_publish2",
+      "once",
+      {
+        "view": 2
+      }
+    ],
+    [
+      "cold_publish2",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "stage3",
+      "start",
+      "stage",
+      3
+    ],
+    [
+      "stage3",
+      "staged",
+      {
+        "old": 2,
+        "pending": 3
+      }
+    ],
+    [
+      "stage3",
+      "exit",
+      0
+    ],
+    [
+      "cold_stage3",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_stage3",
+      "once",
+      {
+        "view": 2
+      }
+    ],
+    [
+      "cold_stage3",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "before_pointer3",
+      "start",
+      "before_pointer",
+      3
+    ],
+    [
+      "before_pointer3",
+      "closed_before_pointer",
+      {
+        "old": 2
+      }
+    ],
+    [
+      "before_pointer3",
+      "exit",
+      0
+    ],
+    [
+      "cold_before_pointer3",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_before_pointer3",
+      "once",
+      {
+        "view": 2
+      }
+    ],
+    [
+      "cold_before_pointer3",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "before_commit3",
+      "start",
+      "before_commit",
+      3
+    ],
+    [
+      "before_commit3",
+      "closed_before_commit",
+      {
+        "old": 2
+      }
+    ],
+    [
+      "before_commit3",
+      "exit",
+      0
+    ],
+    [
+      "cold_before_commit3",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_before_commit3",
+      "once",
+      {
+        "view": 2
+      }
+    ],
+    [
+      "cold_before_commit3",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "publish3",
+      "start",
+      "publish",
+      3
+    ],
+    [
+      "publish3",
+      "history_uncommitted",
+      {
+        "old": 2
+      }
+    ],
+    [
+      "B3",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "B3",
+      "once",
+      {
+        "view": 2
+      }
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "publish3",
+      "head_uncommitted",
+      {
+        "pending": 3
+      }
+    ],
+    [
+      "B3",
+      "open",
+      {
+        "view": 2
+      }
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "publish3",
+      "published",
+      {
+        "pending": 3
+      }
+    ],
+    [
+      "publish3",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "B3",
+      "repeat",
+      {
+        "view": 2
+      }
+    ],
+    [
+      "B3",
+      "renew",
+      {
+        "view": 3
+      }
+    ],
+    [
+      "B3",
+      "exit",
+      0
+    ],
+    [
+      "cold_publish3",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_publish3",
+      "once",
+      {
+        "view": 3
+      }
+    ],
+    [
+      "cold_publish3",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "stage4",
+      "start",
+      "stage",
+      4
+    ],
+    [
+      "stage4",
+      "staged",
+      {
+        "old": 3,
+        "pending": 4
+      }
+    ],
+    [
+      "stage4",
+      "exit",
+      0
+    ],
+    [
+      "cold_stage4",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_stage4",
+      "once",
+      {
+        "view": 3
+      }
+    ],
+    [
+      "cold_stage4",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "before_pointer4",
+      "start",
+      "before_pointer",
+      4
+    ],
+    [
+      "before_pointer4",
+      "closed_before_pointer",
+      {
+        "old": 3
+      }
+    ],
+    [
+      "before_pointer4",
+      "exit",
+      0
+    ],
+    [
+      "cold_before_pointer4",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_before_pointer4",
+      "once",
+      {
+        "view": 3
+      }
+    ],
+    [
+      "cold_before_pointer4",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "before_commit4",
+      "start",
+      "before_commit",
+      4
+    ],
+    [
+      "before_commit4",
+      "closed_before_commit",
+      {
+        "old": 3
+      }
+    ],
+    [
+      "before_commit4",
+      "exit",
+      0
+    ],
+    [
+      "cold_before_commit4",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_before_commit4",
+      "once",
+      {
+        "view": 3
+      }
+    ],
+    [
+      "cold_before_commit4",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "publish4",
+      "start",
+      "publish",
+      4
+    ],
+    [
+      "publish4",
+      "history_uncommitted",
+      {
+        "old": 3
+      }
+    ],
+    [
+      "B4",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "B4",
+      "once",
+      {
+        "view": 3
+      }
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "publish4",
+      "head_uncommitted",
+      {
+        "pending": 4
+      }
+    ],
+    [
+      "B4",
+      "open",
+      {
+        "view": 3
+      }
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "publish4",
+      "published",
+      {
+        "pending": 4
+      }
+    ],
+    [
+      "publish4",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "B4",
+      "repeat",
+      {
+        "view": 3
+      }
+    ],
+    [
+      "B4",
+      "renew",
+      {
+        "view": 4
+      }
+    ],
+    [
+      "B4",
+      "exit",
+      0
+    ],
+    [
+      "cold_publish4",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_publish4",
+      "once",
+      {
+        "view": 4
+      }
+    ],
+    [
+      "cold_publish4",
+      "exit",
+      0
+    ],
+    [
+      "A",
+      "repeat",
+      {
+        "view": 1
+      }
+    ],
+    [
+      "A",
+      "renew",
+      {
+        "view": 4
+      }
+    ],
+    [
+      "A",
+      "exit",
+      0
+    ],
+    [
+      "cold_final",
+      "start",
+      "read",
+      0
+    ],
+    [
+      "cold_final",
+      "once",
+      {
+        "view": 4
+      }
+    ],
+    [
+      "cold_final",
+      "exit",
+      0
+    ]
+  ],
+  "input": "1e07b9307ebda22bef4f94b068976a6f74f79f3dbd9dca47cccf2e19bba6425a",
+  "modules": {
+    "reader408.py": "26b0528b560bd1003ce43ac921d56942700528bafe9ce16ba0f1fbb5f753cb2d",
+    "stripe412.py": "95fed0f50719885964493bbb2c373f80a9ab7f525cf0e425fdc97b5b762867d9",
+    "worker419.py": "2f54b6777030926486e19c338123c84c4b5c82dc4de378df513543470bbfb519"
+  },
+  "observed_sizes": [
+    {
+      "active_sessions": [
+        "A",
+        "B1"
+      ],
+      "logical_sizes_B": {
+        "db": 28672,
+        "shm": 32768,
+        "wal": 12392
+      },
+      "when": "committed1"
+    },
+    {
+      "active_sessions": [
+        "A",
+        "B2"
+      ],
+      "logical_sizes_B": {
+        "db": 28672,
+        "shm": 32768,
+        "wal": 32992
+      },
+      "when": "committed2"
+    },
+    {
+      "active_sessions": [
+        "A",
+        "B3"
+      ],
+      "logical_sizes_B": {
+        "db": 28672,
+        "shm": 32768,
+        "wal": 53592
+      },
+      "when": "committed3"
+    },
+    {
+      "active_sessions": [
+        "A",
+        "B4"
+      ],
+      "logical_sizes_B": {
+        "db": 28672,
+        "shm": 32768,
+        "wal": 74192
+      },
+      "when": "committed4"
+    },
+    {
+      "active_sessions": [],
+      "logical_sizes_B": {
+        "db": 28672,
+        "shm": 32768,
+        "wal": 74192
+      },
+      "when": "all_handles_closed"
+    },
+    {
+      "active_sessions": [],
+      "logical_sizes_B": {
+        "db": 28672,
+        "shm": 32768,
+        "wal": 74192
+      },
+      "when": "after_final_reader"
+    }
+  ],
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "views": {
+    "0": {
+      "frames": 0,
+      "id": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 0,
+      "transcript": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "transferred": 0
+    },
+    "1": {
+      "frames": 1,
+      "id": "233ac35e03d04c455ca1ac6689e6fdb38a9ffc54f471f9f101de17707480dfa3",
+      "seq": 1,
+      "transcript": "4e8e2fcf4b2e7fbd3667f48ba989af5584f4502b16d5cc7493f501d35a6d4065",
+      "transferred": 1630
+    },
+    "2": {
+      "frames": 2,
+      "id": "e68fda3304fff571abdf29f839796663fc88dfe4e8d49e13c7eae05e0efc9c38",
+      "seq": 2,
+      "transcript": "e23ce102535900ce814fbd2bd4196e3851e870af43a6e2c7ceed85401147f235",
+      "transferred": 2184
+    },
+    "3": {
+      "frames": 3,
+      "id": "90b6d73047d7854caad23873d570800151555225e0fd50ad3717b85a9cc6e427",
+      "seq": 3,
+      "transcript": "7c3cab2a9be2024415dc1874986865004f36d1b1eaf8804977ac3ab74d52c7e5",
+      "transferred": 2666
+    },
+    "4": {
+      "frames": 4,
+      "id": "3a4064d59b3946c5f5fbff0c19786393211d71cf677b60ef4c09523b13ae98f6",
+      "seq": 4,
+      "transcript": "a228e34d6afe26468525522f11a0e570c12c27617d54733948e6b4c8d0f9df01",
+      "transferred": 3640
+    }
+  }
+}
