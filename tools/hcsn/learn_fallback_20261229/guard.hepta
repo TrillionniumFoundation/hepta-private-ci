@@ -1,0 +1,81 @@
+hia-asm.v1 hepta.hia.program.v8 prefix_budget
+fn project(a:u64,p:u64,lo:u64,hi:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,p:u64,lo:u64,hi:u64)
+  begin:u64 = const() {"value":144115188075855872}
+  endp:u64 = const() {"value":2161727821137838080}
+  unit:u64 = const() {"value":4611686018427387904}
+  ceiling:u64 = const() {"value":1152921504606846976}
+  zero:u64 = const() {"value":0}
+  al:bool = compare.le(begin,a)
+  au:bool = compare.le(a,endp)
+  pl:bool = compare.le(begin,p)
+  pu:bool = compare.le(p,endp)
+  bl:bool = compare.lt(lo,unit)
+  bh:bool = compare.lt(hi,ceiling)
+  at:bool = compare.eq(hi,ceiling)
+  clean:bool = compare.eq(lo,zero)
+  full:bool = bool.and(at,clean)
+  highok:bool = bool.or(bh,full)
+  budgetok:bool = bool.and(bl,highok)
+  aok:bool = bool.and(al,au)
+  pok:bool = bool.and(pl,pu)
+  valuesok:bool = bool.and(aok,pok)
+  ok:bool = bool.and(valuesok,budgetok)
+  branch ok fold(a,p,lo,hi) invalid()
+block fold(aa:u64,pp:u64,lowpart:u64,highpart:u64)
+  scale:u64 = const() {"value":2305843009213693952}
+  one:u64 = const() {"value":1}
+  down:bool = compare.lt(pp,aa)
+  reversea:u64 = int.sub.checked(scale,aa)
+  reversep:u64 = int.sub.checked(scale,pp)
+  base:u64 = select(down,reversea,aa)
+  goal:u64 = select(down,reversep,pp)
+  cutoff:u64 = int.add.checked(goal,one)
+  jump bisect(base,base,cutoff,lowpart,highpart,down)
+block bisect(anchor:u64,left:u64,right:u64,bottom:u64,top:u64,mirror:bool)
+  joint:u64 = int.add.checked(left,right)
+  bit:u64 = const() {"value":1}
+  mid:u64 = int.shr.checked(joint,bit)
+  done:bool = compare.eq(mid,left)
+  branch done finish(left,mirror) product(anchor,left,right,mid,bottom,top,mirror)
+block product(b:u64,l:u64,r:u64,x:u64,z0:u64,z1:u64,reflected:bool)
+  delta:u64 = int.sub.checked(x,b)
+  sum:u64 = int.add.checked(x,b)
+  shift:u64 = const() {"value":31}
+  wide:u64 = const() {"value":62}
+  smallmask:u64 = const() {"value":2147483647}
+  largemask:u64 = const() {"value":4611686018427387903}
+  d0:u64 = bit.and(delta,smallmask)
+  d1:u64 = int.shr.checked(delta,shift)
+  s0:u64 = bit.and(sum,smallmask)
+  s1:u64 = int.shr.checked(sum,shift)
+  q0:u64 = int.mul.checked(d0,s0)
+  q1a:u64 = int.mul.checked(d0,s1)
+  q1b:u64 = int.mul.checked(d1,s0)
+  q2:u64 = int.mul.checked(d1,s1)
+  cross:u64 = int.add.checked(q1a,q1b)
+  lowcross:u64 = bit.and(cross,smallmask)
+  shcross:u64 = int.shl.checked(lowcross,shift)
+  highcross:u64 = int.shr.checked(cross,shift)
+  below:u64 = int.add.checked(q0,shcross)
+  lowword:u64 = bit.and(below,largemask)
+  carry:u64 = int.shr.checked(below,wide)
+  above:u64 = int.add.checked(q2,highcross)
+  highword:u64 = int.add.checked(above,carry)
+  smaller:bool = compare.lt(highword,z1)
+  same:bool = compare.eq(highword,z1)
+  inside:bool = compare.le(lowword,z0)
+  tie:bool = bool.and(same,inside)
+  safe:bool = bool.or(smaller,tie)
+  leftnext:u64 = select(safe,x,l)
+  rightnext:u64 = select(safe,r,x)
+  jump bisect(b,leftnext,rightnext,z0,z1,reflected)
+block finish(value:u64,reverse:bool)
+  grid:u64 = const() {"value":2305843009213693952}
+  opposite:u64 = int.sub.checked(grid,value)
+  answer:u64 = select(reverse,opposite,value)
+  ret(answer)
+block invalid()
+  error:u64 = const() {"value":2305843009213693952}
+  ret(error)
+end
