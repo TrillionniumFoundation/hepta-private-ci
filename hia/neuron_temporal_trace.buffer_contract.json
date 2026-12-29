@@ -1,0 +1,302 @@
+{
+  "schema": "codex.hia.neuron-temporal-trace-buffer-contract.v1",
+  "module": "neuron_temporal_trace",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "semantic_reference": "f7d5b6812f6352d71eb7e9fb9420356a25bba6ca:codex-rs/hepta-neuron/src/temporal_trace.rs::CellKernelV1::step",
+  "source_bytes": 22604,
+  "source_sha256": "72751a640e76d5a5f25469ed3e63efa373dc181557bbded1b6ae39e8615b1c07",
+  "source_git_blob": "3e8ba990d4e0ad8d8410daa3c2874ec17f966668",
+  "workspace_bytes": 0,
+  "workspace_semantics": "Not read or written; arbitrary supplied workspace length remains unchanged.",
+  "reply_header_bytes": 64,
+  "maximum_width": 256,
+  "maximum_prior_interval": 18446744073709551615,
+  "original_command_limits": {
+    "compile_seconds": 300,
+    "execute_seconds": 60,
+    "cleanup_seconds": 3
+  },
+  "request": {
+    "header_bytes": 64,
+    "endian": "little",
+    "words": [
+      "schema=1",
+      "has_previous:0|1",
+      "width:1..256",
+      "tau:1..86400000000",
+      "dt:0 for first, otherwise 1..u64::MAX",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "vectors": [
+      "old:i64[width], all zero for first",
+      "drive:i64[width]",
+      "prediction:i64[width]"
+    ],
+    "inclusive_component_bound": 134217728,
+    "maximum_bytes": 6208
+  },
+  "reply": {
+    "header_bytes": 64,
+    "words": [
+      "schema=1",
+      "echo has_previous",
+      "echo width",
+      "echo tau",
+      "echo dt",
+      "active_fraction_ppm:u64",
+      "mean_absolute_error_q24:u64",
+      "reserved=0"
+    ],
+    "vectors": [
+      "echo old",
+      "echo drive",
+      "echo prediction",
+      "trace:i64[width]"
+    ],
+    "maximum_bytes": 8256
+  },
+  "abi_rejection": {
+    "4294967295": "invalid exact shape, header or numeric domain",
+    "4294967294": "valid request with insufficient output capacity",
+    "output_unchanged": true
+  },
+  "error_order": [
+    "original config/frontier and complete input checks remain in the caller",
+    "complete raw request validation before output-capacity rejection",
+    "native response and typed admission must succeed before checkpoint construction"
+  ],
+  "qualification_sources": [
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23649,
+      "sha256": "5533a8acc4e2f2fd43b69c476f5a3f0e384c906a96b1e89c5f04c6be1546d0a2",
+      "git_blob": "a52b4ceaebe12f5b681e9d1b78cef7840b691aef"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 423933,
+      "sha256": "a7f6879e54ff81d671f1993de529f8155a3b48db175815ffc9a7ae172a039757",
+      "git_blob": "ca7c53ea560ef5b820718c190c4dbfa0b766ebd3"
+    },
+    {
+      "path": "codex-rs/hepta-types/Cargo.toml",
+      "bytes": 882,
+      "sha256": "f5a2f5d85751585b6b7bcd15ea43ff1a25ee8ad3ad033ad524a9f8751a64bd79",
+      "git_blob": "3950f02ac7451ba56c3a867de0884f6c56e7123b"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/lib.rs",
+      "bytes": 7797,
+      "sha256": "e0c8d189ffc5d4ab92ec2422bdbfb8134265b6c4b0be24a754a5edef219580b8",
+      "git_blob": "8948c46b9c746e2f84cde5f80808fadca108c589"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/Cargo.toml",
+      "bytes": 492,
+      "sha256": "66a7c2e9432c53666d04699f051c847a32be62c7534471c706fbcc1c688efd02",
+      "git_blob": "5e417987284a04fb795a337c3e70d8530a193b9d"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
+      "bytes": 9448,
+      "sha256": "e6152ba8db66275baca27489e828c22fe196ee92549a5e2a2afd9b88febec22e",
+      "git_blob": "545209bcfcacc41a2646088bcac16e2e8697dfc8"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/Cargo.toml",
+      "bytes": 890,
+      "sha256": "7dd304314157fefeb871fbf797d08bf2033e72566de7485b8e04ae3fc4e4c019",
+      "git_blob": "7f29e7b6601bc65f1b8fd283a24a202235b332bd"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/lib.rs",
+      "bytes": 9406,
+      "sha256": "b0aa5f0af9f73b7ab4cca27b4dad17be9082fa09ed4ba469407dbd02a314a40b",
+      "git_blob": "2d5036446a6bc926436d626d63365e03908310dd"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "bytes": 1523,
+      "sha256": "4818a263413796037347ea6d916b3611ea9e9e5c9cdbf1a9a7eb98ff5fc56f80",
+      "git_blob": "30f8c0392bab902f732c3ca77b0e7fc8b1f5b842"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/BUILD.bazel",
+      "bytes": 1243,
+      "sha256": "4ed70f55960bdf64a0e2342e65876b3c0b396ad17bdf64e19606e58c0fb8ee1b",
+      "git_blob": "9447c01b772b7aabaac36ce565ade4ad5e927291"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 17837,
+      "sha256": "c9fd60498cd6ed1b587a2e1cbaa1290201794f26f58baa523f7357f7017e8d3e",
+      "git_blob": "ea09929b24d4d29e2c76d94339659446b0b1f2b6"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace.rs",
+      "bytes": 9145,
+      "sha256": "f0db22d89c7cc35241dcf35ae962875a7ddeb6a137b0911f60b00d4a47c1e135",
+      "git_blob": "6e3d8ebe839a84d198d7fc3502c83239e69fc433"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_tests.rs",
+      "bytes": 4773,
+      "sha256": "fc7efb2a8db9fa0fc3ed78fb9e0056e4c1161da884ea9491f0a16f4be40a7090",
+      "git_blob": "92038cde4394df9d5509a38db322eb1797ae0686"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_native.rs",
+      "bytes": 6401,
+      "sha256": "785aa0164a9cb30dbccdab45b2b70ee5c3caba1547bff609391436ac800a28f6",
+      "git_blob": "b20a4df0457463acdf78003695175f4a6dfa1e22"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_native_tests.rs",
+      "bytes": 8755,
+      "sha256": "1cf57b7e23a1f2290ab19e4eb971b35fe7127fa22f7fd30d594e19e3e0c1f405",
+      "git_blob": "b7e942f9b9b554eb3c968c3d66ed97cc8f1188d8"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 4946,
+      "sha256": "2c5bd1033145d01bf46b1f506c6e4cb8b68ec15960f565dab1d137caaaaf975c",
+      "git_blob": "e967c2c50619c345bed4e72237031eacf71826b4"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 15199,
+      "sha256": "3d6041359c0bcca40f3317f7153e7a0f36c8f5223edc64e620347e6b26e80726",
+      "git_blob": "705c742b5966a2633052477b1ac86fa5da5db0d5"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 25906,
+      "sha256": "714079fd0267894229841dd42368b89f9a495147c231717dd61a43a20bcd047d",
+      "git_blob": "3ac6cd4d42eee5115d7d914d9ab0a8edac383b7f"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228",
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/neuron_temporal_trace.rs",
+      "bytes": 572,
+      "sha256": "d09f45948cf3e881774f00c69220dd7070061b2360ad21b6a8766e83d8681163",
+      "git_blob": "6747d776c497d70f6b2e69b26c0b1fb601809295"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 5126,
+      "sha256": "124c3878e2ed6eb67f244ce1d44b9a38e20d9c3600b877c3eeea3f7163c9ee1c",
+      "git_blob": "90b14f2b1931d51d4837c2bbda550eed96323df1"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 251441,
+      "sha256": "894e20526894350987a1108161a9dde5b069619ad4d7c10e5ff3bd00a366d53f",
+      "git_blob": "f08850ecbbf42116f8aa28dce20d14faa78b7dc9"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 105225,
+      "sha256": "54df5a337c18559bd77a3b0710fa74683855b7d80e5a5bf253091a74ad503e75",
+      "git_blob": "f7e855269a19d0f94cfbf3c44f07d09d115e04a2"
+    },
+    {
+      "path": "hia/BUILD.bazel",
+      "bytes": 21657,
+      "sha256": "814ab20dcbdbc9e3787c1f7eeff7db9d53b544a623e9b8da178e5b8c71da9f82",
+      "git_blob": "34bf26ec9e93b9735167b53c282337c7068db41e"
+    },
+    {
+      "path": "hia/tests/test_neuron_temporal_trace_abi.py",
+      "bytes": 9172,
+      "sha256": "069b1c08b32b993a0cd81144010fab32d92210fc52e3d780b3d3385fdea724ab",
+      "git_blob": "84635befb9ec58ecf96bf95e68628f5aa5936a4c"
+    },
+    {
+      "path": "hia/tests/neuron_temporal_trace_oracle.py",
+      "bytes": 14368,
+      "sha256": "c4fabdfec55452906f192fab2a80228ad12b165e7f903c8ab3ec022f7efaaf21",
+      "git_blob": "0e0e7a6289691ff97bc715cbb45c9e763a82629f"
+    },
+    {
+      "path": "hia/tests/neuron_temporal_trace_execution.py",
+      "bytes": 4083,
+      "sha256": "c2b10413ea74280ef98ff2e37638f88f074766874d39f0bc56253d55caff9546",
+      "git_blob": "dd1577e00645b39c9a955d06ee4e68fb8190b916"
+    },
+    {
+      "path": "hia/tests/neuron_temporal_trace_dependencies.py",
+      "bytes": 14050,
+      "sha256": "adcfea6f1d11b42938afeaeb015bf1a9c0e90ef4a2792652d9c1aea099a45129",
+      "git_blob": "e56bf8aeb2c88a7fbd318454006ea60cac82ec95"
+    },
+    {
+      "path": "hia/tests/neuron_temporal_trace_driver.rs.txt",
+      "bytes": 12377,
+      "sha256": "d5694c14656954fe34df91a61fe6845c1e544173b6761e929954de5b2668a0d3",
+      "git_blob": "fceaae305b3336da71bfc7ee5afde2bcefa50fd8"
+    },
+    {
+      "path": "hia/tests/neuron_temporal_trace_root.rs.txt",
+      "bytes": 196,
+      "sha256": "322456705d6ab1227b68f45d46e33b34f086badda63f3b2e71b2af067d289d32",
+      "git_blob": "11cf2c3947b1e9410b05ca4ebdaaa749a40d3fc8"
+    },
+    {
+      "path": "hia/tests/neuron_temporal_trace_main.rs.txt",
+      "bytes": 274,
+      "sha256": "4f9e45ee7f90b258e0c48a4d9657596348dd0704eab5e64d01bef0795d77adb5",
+      "git_blob": "66fea635aac10261faf00cb1d429ac28cb7e3ad7"
+    },
+    {
+      "path": "hia/tests/neuron_temporal_trace_cases.py",
+      "bytes": 10929,
+      "sha256": "405063500453316bd06392c7116a262fa8381a95078a88388ed8cd8cb572aca0",
+      "git_blob": "21b6cf1d880dd615cc7fc206be0f55834c479a6d"
+    },
+    {
+      "path": "hia/tests/neuron_temporal_trace_codec.py",
+      "bytes": 3468,
+      "sha256": "800907723bf34c6b5c1f61c880a4e8fd770526dbc4788deef6b951e557ccbe7b",
+      "git_blob": "55bebe4537060b7701c1872b783f7d29ade16542"
+    },
+    {
+      "path": "hia/tests/neuron_temporal_trace_raw.py",
+      "bytes": 8747,
+      "sha256": "923a0fa6308d8f5bbd4e5a969a8b38ba0196554a7f50b6612dc6764e9762abfa",
+      "git_blob": "b4acea52483a7546b3a701d2935e1e6cd333267d"
+    },
+    {
+      "path": "hia/tests/test_automation_interval_math_abi.py",
+      "bytes": 10344,
+      "sha256": "016239fe3c300c0825090803d58502e78cca3a9d12791db6829ea0a05d9fee87",
+      "git_blob": "f42ff9dbab1d8d1cca29bf0571664cba46025c1a"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_oracle.py",
+      "bytes": 7288,
+      "sha256": "86c128a5e024f62f8df3b4772f0553adecd0acac822405817c65fc0e17408cb0",
+      "git_blob": "df71d6935a051a3803703ccc03d0d35c336e321d"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_cases.py",
+      "bytes": 2598,
+      "sha256": "b1e26ef2bcee6223d12f16d4937da9c5b6c42b64683c5271e9d55c8761088337",
+      "git_blob": "00785eebdfcaff0ed01a526453baa979f35879bf"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30316,
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257",
+      "git_blob": "2254bc916700a8dc05b00a21443c531c8178a9ca"
+    }
+  ],
+  "whole_owner_complete": false,
+  "scope": "Only the existing bounded vector arithmetic. Full original/current default/native complete-object byte comparison is mandatory; raw ABI probes do not replace whole-owner tests."
+}

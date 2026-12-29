@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "e4876c5ad147236dbea5db02c5963e113e316292",
-    "tree": "1d19842e2c96ecb673d828b8824c8ce6671a6c3c"
+    "commit": "869a946af4833511ef1e2d3bb3508b5be53d2a58",
+    "tree": "c60e169220a521f381ee1801b9b44b7de0d041f0"
   },
   "laneId": "LANE-F-ADAPTIVE-POLICY",
   "module": "neuron.runtime",
@@ -589,7 +589,7 @@
       "sourcePath": "codex-rs/hepta-neuron/src/temporal_trace.rs",
       "sourcePathExists": true,
       "mappingClass": "owner_native",
-      "state": "source_implemented_rust_not_hia_migrated_not_product_qualified",
+      "state": "source_implemented_partial_hia_opt_in_existing_typed_callers",
       "authority": "none",
       "delegatedCallees": [
         {
@@ -599,13 +599,27 @@
         {
           "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
           "symbol": "fn validate_kernel_binding("
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/temporal_trace_native.rs",
+          "symbol": "pub(super) fn step("
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/neuron_temporal_trace.rs",
+          "symbol": "neuron_temporal_trace"
+        },
+        {
+          "path": "hia/neuron_temporal_trace.hepta",
+          "symbol": "f0"
         }
       ],
       "tests": [
         "codex-rs/hepta-neuron/src/temporal_trace_tests.rs",
-        "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs"
+        "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/temporal_trace_native_tests.rs",
+        "hia/tests/test_neuron_temporal_trace_abi.py"
       ],
-      "sourceSemantics": "The temporal Cell kernel binds configuration and complete checkpoint lineage, retains original width/time-constant bounds, strictly increasing clocks, sequence continuity, Q24 ranges and canonical digest rechecks. Its i128 implicit-Euler update preserves full u64 time intervals and division toward zero, followed by original prediction-error and active-fraction calculations. The original temporal and durable replay tests remain registered, including sparse/temporal mismatch rejection and pending recovery. The transition, lineage encoding and reductions are implemented in Rust; reference comparisons in tests are not a production HIA routing claim."
+      "sourceSemantics": "The existing temporal CellKernelV1::step retains original configuration, binding, checkpoint lineage, strictly increasing clocks, sequence continuity, Q24 ranges and canonical digest checks. With hia-native, the implicit-Euler vector update and prediction-error/active-fraction reductions use the HIA Temporal kernel, including full u64 intervals, original i128 range and signed division toward zero. Typed admission checks the complete reply echo, shape, ranges, aggregates and an independent integer quotient bracket before any checkpoint publication; native failure returns NativeBoundary without a host numerical fallback. The default path retains the original Rust arithmetic. The complete original/current-default/current-native object differential in two Rust profiles and both raw exports is mandatory; this source mapping is not execution, whole-owner, persistence or product-host qualification."
     },
     {
       "operation": "role_bound_cell_kernel_and_evidence_v1",
@@ -642,7 +656,7 @@
     "Keep the standalone native Q24 affine reference CLI separate from the witnessed Cell owner: its operator-declared context, local cohort journal and repeatable pure evaluation do not provide authenticated runtime selection, independent witness, model/effect authority or production activation.",
     "Stack/rebase the compiled AgentdNeuronOwner onto the daemon-owned runtime.agentd run lifecycle and bind a concrete current inference.control feature port plus selected-artifact/witness lifecycle; a compiled owner boundary is not daemon activation.",
     "Qualify the complete Memory Cell typed inference port through the actual Agentd Memory retrieval/ranking consumer at the final combined source and merge candidate; raw ABI and both complete Neuron feature profiles do not establish this product-host result.",
-    "Migrate and qualify the new sealed generic, mixed, temporal and role-bound Cell paths on the integrated source. Preserve original sparse/HIA routing, byte-compatible journals, clock and checkpoint rules, role evidence and all incoming mixed/temporal/role tests; generic Rust dispatch and reference-only HIA comparisons are not a complete HIA owner."
+    "Qualify the final integrated sealed generic, mixed, temporal and role-bound Cell paths. The temporal vector arithmetic and reductions now have an opt-in HIA production route; generic dispatch, canonical checkpoint/lineage digests, journals, persistence and role evidence remain with their original Rust owners. Preserve every incoming mixed/temporal/role test and original sparse routing. The Temporal complete-object/raw gates do not establish a complete HIA owner or daemon activation."
   ],
   "externalEvidenceGates": [
     "target-host product execution with authenticated selected model/runtime/device evidence",
@@ -702,7 +716,7 @@
     },
     {
       "path": "codex-rs/hepta-neuron",
-      "object": "f3ed0e2d7be03a90a69056c6e017028ae7072043"
+      "object": "8b8d0e563d38e7f0ffeace09160930ac6b3d1d40"
     },
     {
       "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs",
@@ -898,7 +912,15 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/temporal_trace.rs",
-      "object": "36041f73c19df78922bb83c31390e1e862c898c6"
+      "object": "6e3d8ebe839a84d198d7fc3502c83239e69fc433"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_native.rs",
+      "object": "b20a4df0457463acdf78003695175f4a6dfa1e22"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_native_tests.rs",
+      "object": "b7e942f9b9b554eb3c968c3d66ed97cc8f1188d8"
     },
     {
       "path": "codex-rs/hepta-neuron/src/temporal_trace_tests.rs",
@@ -914,15 +936,15 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "d16574de5b53ff44644f7a466b240373306462d9"
+      "object": "e967c2c50619c345bed4e72237031eacf71826b4"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "c0bb171caae2e2a6e31eeb54e59add5b6268878f"
+      "object": "705c742b5966a2633052477b1ac86fa5da5db0d5"
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "439546fd60f09ea5cd455d40f65af01858ada9a3"
+      "object": "3ac6cd4d42eee5115d7d914d9ab0a8edac383b7f"
     },
     {
       "path": "codex-rs/utils/hia-native/src/memory_cell_q12.rs",
@@ -933,12 +955,16 @@
       "object": "b02e1223bab9a3607b742652b4dcab26c67e2399"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/neuron_temporal_trace.rs",
+      "object": "6747d776c497d70f6b2e69b26c0b1fb601809295"
+    },
+    {
       "path": "docs/modules/neuron.runtime/TECHNICAL.md",
       "object": "ef8d7e3b577137b50f5846fa83862bac216dafe9"
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "af29f24be1b942f37dafc9c0d8a23dc460e5a195"
+      "object": "f08850ecbbf42116f8aa28dce20d14faa78b7dc9"
     },
     {
       "path": "hia/memory_cell_q12.hepta",
@@ -947,6 +973,10 @@
     {
       "path": "hia/neuron_sparse.hepta",
       "object": "ba9607bbfd602a985e4afa94c40c58e1536664c9"
+    },
+    {
+      "path": "hia/neuron_temporal_trace.hepta",
+      "object": "3e8ba990d4e0ad8d8410daa3c2874ec17f966668"
     },
     {
       "path": "hia/tests/fixtures/memory_cell_q12",
@@ -989,8 +1019,12 @@
       "object": "1fdbfbb7e9c6512c9ea1014c0e30d8ad1bc79406"
     },
     {
+      "path": "hia/tests/test_neuron_temporal_trace_abi.py",
+      "object": "84635befb9ec58ecf96bf95e68628f5aa5936a4c"
+    },
+    {
       "path": "hia/toolchain.json",
-      "object": "8e8d1d8a351203feca4799f30f590bfa6be5e60e"
+      "object": "90b14f2b1931d51d4837c2bbda550eed96323df1"
     },
     {
       "path": "scripts/test_hepta_cell_population.py",

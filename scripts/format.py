@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import os
 import shlex
+import stat
 import subprocess
 import sys
 import json
@@ -80,12 +81,15 @@ def buildifier_formatter_group(
             cwd=REPO_ROOT,
         ).split(b"\0")
     )
+    retained = retained_temporal_reference_paths(
+        {os.fsdecode(path) for path in repository_files if path}
+    )
     buildifier_files: list[str] = []
     for encoded_path in repository_files:
         if not encoded_path:
             continue
         path = Path(os.fsdecode(encoded_path))
-        if is_bazel_source(path):
+        if path.as_posix() not in retained and is_bazel_source(path):
             buildifier_files.append(path.as_posix())
     buildifier_files.sort()
 
@@ -564,6 +568,99 @@ def retained_intuition_rust_reference_paths(paths: set[str]) -> set[str]:
     return selected
 
 
+def retained_temporal_reference_paths(paths: set[str]) -> set[str]:
+    """Admit the complete pinned original before preserving its selected bytes."""
+    directory = Path("hia/tests/fixtures/neuron_temporal_trace")
+    originals = directory / "originals"
+    if not any(Path(path).is_relative_to(originals) for path in paths):
+        return set()
+
+    manifest = REPO_ROOT / directory / "manifest.json"
+    try:
+        raw = manifest.read_bytes()
+        if (
+            hashlib.sha256(raw).hexdigest()
+            != "5f0ce80bbe23d139ebc4b7084b90e33859a8fed97e5e601de070b74549dda69f"
+        ):
+            raise ValueError("retained Temporal reference manifest changed")
+        document = json.loads(raw)
+        if (
+            document.get("schema") != "codex.hia.neuron-temporal-trace-original.v1"
+            or document.get("revision") != "f7d5b6812f6352d71eb7e9fb9420356a25bba6ca"
+            or document.get("tree") != "8aa7c99c9796573bbdc9956a82708999cf3f8d33"
+            or document.get("file_count") != 303
+            or not isinstance(document.get("files"), dict)
+            or len(document["files"]) != 303
+        ):
+            raise ValueError("invalid retained Temporal reference manifest")
+        retained = set()
+        for relative, row in document["files"].items():
+            original = Path(relative)
+            if original.is_absolute() or ".." in original.parts:
+                raise ValueError("invalid retained Temporal reference path")
+            expected = (originals / original).as_posix()
+            fields = {"bytes", "fixture_path", "git_blob", "git_mode", "sha256"}
+            if not relative.startswith("codex-rs/third_party/getrandom-0.2.17/"):
+                fields |= {"source_path", "mode"}
+            if (
+                set(row) != fields
+                or row.get("source_path", relative) != relative
+                or row.get("fixture_path") != expected
+            ):
+                raise ValueError("unexpected retained Temporal reference entry")
+            source = REPO_ROOT / expected
+            if (
+                source.is_symlink()
+                or any(
+                    parent.is_symlink()
+                    for parent in source.parents
+                    if parent.is_relative_to(REPO_ROOT)
+                )
+                or not source.resolve().is_relative_to(REPO_ROOT.resolve())
+            ):
+                raise ValueError(f"retained Temporal reference symlink: {expected}")
+            before = source.stat()
+            if (
+                not stat.S_ISREG(before.st_mode)
+                or before.st_nlink != 1
+                or row.get("git_mode") not in ("100644", "100755")
+                or stat.S_IMODE(before.st_mode) != (int(row["git_mode"], 8) & 0o777)
+                or ("mode" in row and row["mode"] != stat.S_IMODE(before.st_mode))
+            ):
+                raise ValueError(f"retained Temporal reference mode: {expected}")
+            data = source.read_bytes()
+            after = source.stat()
+            fields = (
+                "st_dev",
+                "st_ino",
+                "st_mode",
+                "st_nlink",
+                "st_size",
+                "st_mtime_ns",
+                "st_ctime_ns",
+            )
+            if any(getattr(before, name) != getattr(after, name) for name in fields):
+                raise ValueError(
+                    f"retained Temporal reference changed while read: {expected}"
+                )
+            git_blob = hashlib.sha1(
+                b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+            ).hexdigest()
+            if (
+                type(row.get("bytes")) is not int
+                or len(data) != row["bytes"]
+                or hashlib.sha256(data).hexdigest() != row.get("sha256")
+                or git_blob != row.get("git_blob")
+            ):
+                raise ValueError(f"retained Temporal reference drift: {expected}")
+            retained.add(expected)
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(
+            f"cannot read retained Temporal reference: {manifest}"
+        ) from error
+    return paths & retained
+
+
 def rust_configuration_scope(paths: list[str]) -> list[str]:
     """Expand changed Rust configuration to its subtree, never unrelated crates.
 
@@ -598,12 +695,15 @@ def rust_configuration_scope(paths: list[str]) -> list[str]:
         selected
         - retained_rust_reference_paths(selected)
         - retained_intuition_rust_reference_paths(selected)
+        - retained_temporal_reference_paths(selected)
     )
 
 
 def scoped_formatter_groups(
     paths: list[str], *, check: bool, base: str | None = None
 ) -> tuple[FormatterGroup, ...]:
+    retained = retained_temporal_reference_paths(set(paths))
+    paths = [path for path in paths if path not in retained]
     groups = []
     if "justfile" in paths:
         groups.append(just_formatter_group(check=check))
