@@ -1,0 +1,60 @@
+{
+  "H_calls": 0,
+  "base_source_manifest": "c8866425f2054efbffb28bf24b0323d0676179761971f218e00167802b558188",
+  "identity_Phi0_rule": "D0=m0=1; no fictitious time step",
+  "implicit_Phi0_rule": "D0>=m0=1+h0*(rho0-lambda0)>0",
+  "initial_boundary": {
+    "direct_parameter_term": "a0=(N^T*g-grad(c0))/D0",
+    "full_support_law_g": "v_i-beta0*(v_i-mean)^2/(2*sigma)",
+    "general_positive_base_law_g": "(1-(q_i/nu_i)^2)/(2*t), t>0",
+    "probability_tangent": "sum_i N_i,d = 0 exactly",
+    "value_seed": "b0=q/D0",
+    "zero_beta_case": "q=nu, g=v; never divide by t=0"
+  },
+  "new_actual": null,
+  "new_normal": null,
+  "new_objective": "Phi0(U)=Gplus(nu,h0,beta0,V_K)-c0",
+  "new_source": null,
+  "not_admitted": [
+    "real encoder state sufficiency",
+    "real-world law identification",
+    "neural Jacobian error from an unproved FD",
+    "hard argmax differentiability",
+    "moving latent path without value/state derivatives",
+    "lambda0>0 machine interval kernel without new transcendental bounds",
+    "original paid J improvement from new U alone"
+  ],
+  "numeric_function_calls": 0,
+  "old_acceptance_modified": false,
+  "old_source_modified": false,
+  "paper_instance": {
+    "N_conservative_row1_sum": "3/8",
+    "Phi0": "identity",
+    "V_box": [
+      "-27/25",
+      "0"
+    ],
+    "beta0": "1/4",
+    "c0": "0",
+    "gamma": "2/3",
+    "h0": "1/2",
+    "nu_min": "5/32",
+    "proved_q_min": "73/640"
+  },
+  "ref_changes": 0,
+  "required_saved_fields": [
+    "actual input/reference and ordered state identity",
+    "nu and its exact Jacobian or validated Jacobian intervals",
+    "own fixed policy and original continuation value enclosures",
+    "initial h0,beta0,rho0,lambda0,c0 and their fixed/learned declaration",
+    "initial Gplus value and q/g/KKT or proved complete-support intervals",
+    "D0 interval with positive lower bound",
+    "bhat0,ahat0,delta_b0,epsilon_a0",
+    "all original A/B/R and transposed RHS/residuals",
+    "updated E_z including delta_b0 at every rank",
+    "updated gradient error and same-point forward-adjoint identity",
+    "old J and new U separately named endpoint acceptance"
+  ],
+  "schema": "repo-audit.initial-gplus-extension-contract.v1",
+  "status": "PROOF_AND_INTERFACE_ONLY_NOT_IMPLEMENTED_OR_EXECUTED"
+}
