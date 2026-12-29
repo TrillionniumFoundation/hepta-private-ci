@@ -86,7 +86,7 @@ pub(crate) fn enclose(
         return Err(MomentNduError::InvalidLaw);
     }
     let total = Interval::point(count_sum as f64);
-    let mut mean = Interval::point(0.0);
+    let mut mean = Interval::point(/*x*/ 0.0);
     for atom in atoms {
         tick(control, completed)?;
         if atom.count != 0 {
@@ -99,7 +99,7 @@ pub(crate) fn enclose(
         hi: mean.hi.min(0.0),
     }
     .checked()?;
-    let mut variance = Interval::point(0.0);
+    let mut variance = Interval::point(/*x*/ 0.0);
     for atom in atoms {
         tick(control, completed)?;
         if atom.count != 0 {
@@ -109,7 +109,7 @@ pub(crate) fn enclose(
     }
     let variance_limit = Interval::point(p.bound)
         .square()
-        .mul(Interval::point(0.25))
+        .mul(Interval::point(/*x*/ 0.25))
         .hi;
     variance = Interval {
         lo: variance.lo.max(0.0),
@@ -117,7 +117,7 @@ pub(crate) fn enclose(
     }
     .checked()?;
     let delta = Interval::point(p.delta);
-    let one = Interval::point(1.0);
+    let one = Interval::point(/*x*/ 1.0);
     let denominator = one
         .add(variance.div(delta))
         .sqrt_nonnegative()
