@@ -437,14 +437,17 @@ Replay batches are bounded by rows, bytes, objective classes and age. Consolidat
 
 ### Bounded cell adapter contract for implementation
 
-The target internal interface separates prepare, inference, policy and commit:
+The exported `codex-hepta-neuron` interfaces separate prepare, inference, policy and commit:
 `prepare_cell_step` validates a frozen definition and owner inputs without writes;
-`infer_cell` consumes an admitted inference reservation and returns tensors with
-runtime identity; `decide_cell` returns a complete legal behavior policy and state
+`infer_cell` persists admission before dispatch through inference.control and returns
+output bound to runtime identity; `decide_cell` returns a complete legal behavior policy and state
 proposal; `commit_cell_step` CAS-publishes state/receipt through the existing owner.
-`propose_cell_update` consumes an immutable dataset, fixed value/credit profile,
-trainable-parameter mask and budget and returns only a candidate artifact.
-These names describe implementation work, not existing exported Rust symbols.
+`propose_cell_update` validates an immutable dataset identity, fixed credit profile,
+trainable-parameter mask and budget before calling the supplied learner; it returns
+NoUpdate or a bounded candidate artifact reference. These symbols are implemented
+and exported by `codex-rs/hepta-neuron/src/lib.rs`. Installing the concrete inference
+and learning owners in ordinary Agentd execution, independently evaluating a candidate,
+and adopting it for a subsequent real request remain separate integration work.
 
 Use existing exact stable IDs/digests/generations for identity fields and monotonic
 logical deadlines for ordering. Bound observations by the admitted tokenizer/input
