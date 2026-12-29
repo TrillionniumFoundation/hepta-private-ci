@@ -1,0 +1,202 @@
+{
+  "authority": "DENY_ALL",
+  "control_source": "45027869e43c9cf717c579819fcfea0ee5581b8177784869506ff6ddc1515309",
+  "external_actions": 0,
+  "files": {
+    "store.py": "98da7255bdb57aa645d74d33efc2303749abd9319ae2c45dd5baa83a76e879b1",
+    "test_store.py": "3801c0732a2787ddf13de657c5ad02756b959eec93b07696247f645159cba879"
+  },
+  "fixture": "90177c8a746ea3fc07b8201c9e3155d355d5a084a89d976e7e1c56c155964854",
+  "kernel": {
+    "artifact_bytes": 38360,
+    "artifact_sha256": "064ad19d20d7da3877bf388c29b632c60c7591b1d49629ff0bea420045ea6d47",
+    "core_sha256": "9b680a274b1ee351953083806c149f7b5d31d870fddce4594228ae0054dd560e",
+    "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+    "machine_text_bytes": 27056,
+    "source_sha256": "30386d91e179140e31c3e67388295b10f8f023d3e833b0fe4214cbae0bd3a048",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "observer": "local:commit-prefix-v1",
+  "runs": {
+    "0.1B": {
+      "adversarial": {
+        "dirty_read": false,
+        "distinct_id_retry_rejected": true,
+        "exact_retry_digest_only": true,
+        "exit_after_commit": 72,
+        "exit_before_commit": 71,
+        "lost_ack_receipt": "833c73cffde9a4e3203399190a2787e5c16d18266cef852cbb8ce60dd792779b",
+        "new_generation_consumed": true,
+        "rejected_corrupt_ticket": true,
+        "rejected_wrong_catalog": true,
+        "revoked_source_rejected": true,
+        "stale_generation_rejected": true,
+        "stale_step_rejected": true,
+        "statuses": {
+          "advanced": 1,
+          "revoked": 2,
+          "settled": 3,
+          "upgraded": 1
+        },
+        "unknown_source_and_observer_rejected": true,
+        "writer_conflict": "SQLITE_BUSY"
+      },
+      "catalog_sha256": "2a05c2d4baa06a49d203b316cdab003f207f2379500d8f18d866c168f5389b28",
+      "readout": {
+        "artifact_sha256": "41a1f988953754720d77910e2867b4b9714dd1d911816a6e2a97f039f8f4cc89",
+        "calls": 390,
+        "checked_scores": 10920,
+        "core_sha256": "5abbdf8fffe4a6a329dfdd7c0c02f2f3d1219cf7a07620ed2564f1d42ee9b3dc",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "source_sha256": "9b4b2096c438dd1b0db7351ade34ce0b1cc042f05b066de8272021c5e73e42c2"
+      },
+      "recurrence": {
+        "artifact_bytes": 13720,
+        "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+        "calls": 432,
+        "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+        "pairs": 6389760,
+        "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+      },
+      "replay": {
+        "distinct_id_rejected": 142,
+        "exact_retries": 402,
+        "frames": 260,
+        "hia_routes": 260,
+        "hia_settles": 142,
+        "host_effects": 0,
+        "matched_prefix": 64,
+        "observations": 142,
+        "operations": 402,
+        "streams": 130,
+        "third_party_observations": 0,
+        "tickets": {
+          "abstain": 118,
+          "settled": 142
+        }
+      },
+      "terminal": "ca955ab576f8c568b44c6c33e824ed45f421bb1f9a54ba780757fff933e16ef7"
+    },
+    "0.5B": {
+      "catalog_sha256": "8eb60a0813b609a901f26b9b5cf2f5035a7b4a5a865c7dfbe2a97b4786e83951",
+      "readout": {
+        "artifact_sha256": "41a1f988953754720d77910e2867b4b9714dd1d911816a6e2a97f039f8f4cc89",
+        "calls": 390,
+        "checked_scores": 10920,
+        "core_sha256": "5abbdf8fffe4a6a329dfdd7c0c02f2f3d1219cf7a07620ed2564f1d42ee9b3dc",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "source_sha256": "9b4b2096c438dd1b0db7351ade34ce0b1cc042f05b066de8272021c5e73e42c2"
+      },
+      "recurrence": {
+        "artifact_bytes": 13720,
+        "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+        "calls": 1020,
+        "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+        "pairs": 15974400,
+        "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+      },
+      "replay": {
+        "distinct_id_rejected": 142,
+        "exact_retries": 402,
+        "frames": 260,
+        "hia_routes": 260,
+        "hia_settles": 142,
+        "host_effects": 0,
+        "matched_prefix": 64,
+        "observations": 142,
+        "operations": 402,
+        "streams": 130,
+        "third_party_observations": 0,
+        "tickets": {
+          "abstain": 118,
+          "settled": 142
+        }
+      },
+      "terminal": "0cdf4a2d3ec16e6704d833f411fec5df13e6bb3a66b826b42598f1b657fa1d53"
+    },
+    "1B": {
+      "catalog_sha256": "58bf09ec6ad3af933510d4a7b45ca885d5f64254daaefbbb93b8e7c997278bb0",
+      "readout": {
+        "artifact_sha256": "41a1f988953754720d77910e2867b4b9714dd1d911816a6e2a97f039f8f4cc89",
+        "calls": 390,
+        "checked_scores": 10920,
+        "core_sha256": "5abbdf8fffe4a6a329dfdd7c0c02f2f3d1219cf7a07620ed2564f1d42ee9b3dc",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "source_sha256": "9b4b2096c438dd1b0db7351ade34ce0b1cc042f05b066de8272021c5e73e42c2"
+      },
+      "recurrence": {
+        "artifact_bytes": 13720,
+        "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+        "calls": 1596,
+        "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+        "pairs": 25292800,
+        "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+      },
+      "replay": {
+        "distinct_id_rejected": 142,
+        "exact_retries": 402,
+        "frames": 260,
+        "hia_routes": 260,
+        "hia_settles": 142,
+        "host_effects": 0,
+        "matched_prefix": 64,
+        "observations": 142,
+        "operations": 402,
+        "streams": 130,
+        "third_party_observations": 0,
+        "tickets": {
+          "abstain": 118,
+          "settled": 142
+        }
+      },
+      "terminal": "958685b941482b94bfb3fcea89585f3d38341b6cc6d6ceebff9dbbba15dcdb89"
+    },
+    "compact": {
+      "catalog_sha256": "c7bbcc36ddb2e2b23d394eede3d341139df6a8198ca5e5c6d18d2f4372a2c768",
+      "readout": {
+        "artifact_sha256": "41a1f988953754720d77910e2867b4b9714dd1d911816a6e2a97f039f8f4cc89",
+        "calls": 390,
+        "checked_scores": 10920,
+        "core_sha256": "5abbdf8fffe4a6a329dfdd7c0c02f2f3d1219cf7a07620ed2564f1d42ee9b3dc",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "source_sha256": "9b4b2096c438dd1b0db7351ade34ce0b1cc042f05b066de8272021c5e73e42c2"
+      },
+      "recurrence": {
+        "artifact_bytes": 13720,
+        "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+        "calls": 24,
+        "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+        "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+        "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+        "pairs": 299520,
+        "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+      },
+      "replay": {
+        "distinct_id_rejected": 142,
+        "exact_retries": 402,
+        "frames": 260,
+        "hia_routes": 260,
+        "hia_settles": 142,
+        "host_effects": 0,
+        "matched_prefix": 64,
+        "observations": 142,
+        "operations": 402,
+        "streams": 130,
+        "third_party_observations": 0,
+        "tickets": {
+          "abstain": 118,
+          "settled": 142
+        }
+      },
+      "terminal": "ade69719f8ffb652698d4935ec3d9257967a5e65230ff7441df6d48e02a07d0e"
+    }
+  },
+  "sqlite": "3.55.0",
+  "third_party_observations": 0
+}
