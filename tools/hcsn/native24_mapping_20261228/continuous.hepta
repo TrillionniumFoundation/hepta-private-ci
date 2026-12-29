@@ -1,0 +1,97 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_continuous
+fn multiply32(a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64)
+  mask:u64 = const() {"value":2147483647}
+  polarity:u64 = const() {"value":2147483648}
+  zero:u64 = const() {"value":0}
+  sign:u64 = bit.xor(a,b)
+  high:u64 = bit.and(sign,polarity)
+  x:u64 = bit.and(a,mask)
+  y:u64 = bit.and(b,mask)
+  empty:bool = compare.eq(x,zero)
+  branch empty done(high) check(x,y,high)
+block check(left:u64,right:u64,sgn:u64)
+  n:u64 = const() {"value":0}
+  null:bool = compare.eq(right,n)
+  branch null done(sgn) multiply(left,right,sgn)
+block multiply(lhs:u64,rhs:u64,pol:u64)
+  frac:u64 = const() {"value":8388607}
+  hidden:u64 = const() {"value":8388608}
+  w:u64 = const() {"value":23}
+  large:u64 = const() {"value":140737488355328}
+  wide:u64 = const() {"value":24}
+  biased:u64 = const() {"value":128}
+  inc:u64 = const() {"value":1}
+  nil:u64 = const() {"value":0}
+  ex:u64 = int.shr.checked(lhs,w)
+  ey:u64 = int.shr.checked(rhs,w)
+  mx:u64 = bit.and(lhs,frac)
+  my:u64 = bit.and(rhs,frac)
+  fx:u64 = bit.or(mx,hidden)
+  fy:u64 = bit.or(my,hidden)
+  product:u64 = int.mul.checked(fx,fy)
+  big:bool = compare.ge(product,large)
+  shift:u64 = select(big,wide,w)
+  extra:u64 = select(big,inc,nil)
+  degrees:u64 = int.add.checked(ex,ey)
+  offset:u64 = int.sub.checked(degrees,biased)
+  power:u64 = int.add.checked(offset,extra)
+  leading:u64 = int.shl.checked(power,w)
+  kept:u64 = int.shr.checked(product,shift)
+  odd:u64 = bit.and(kept,inc)
+  prior:u64 = int.sub.checked(shift,inc)
+  half:u64 = int.shl.checked(inc,prior)
+  below:u64 = int.sub.checked(half,inc)
+  correct:u64 = int.add.checked(below,odd)
+  adjusted:u64 = int.add.checked(product,correct)
+  part:u64 = int.shr.checked(adjusted,shift)
+  packed:u64 = int.add.checked(leading,part)
+  word:u64 = bit.or(packed,pol)
+  jump done(word)
+block done(value:u64)
+  ret(value)
+end
+fn continuous(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf)
+  first:usize = const() {"value":0}
+  jump row(src,dst,first,first)
+block row(input:readbuf,output:mutbuf,i:usize,j:usize)
+  step:usize = const() {"value":8}
+  top:u64 = const() {"value":1065353216}
+  empty:u64 = const() {"value":0}
+  threshold:u64 = const() {"value":2147483648}
+  ib:usize = int.add.checked(i,step)
+  ic:usize = int.add.checked(ib,step)
+  ix:usize = int.add.checked(ic,step)
+  iy:usize = int.add.checked(ix,step)
+  next:usize = int.add.checked(iy,step)
+  a:u64 = buffer.load.u64.le(input,i)
+  b:u64 = buffer.load.u64.le(input,ib)
+  c:u64 = buffer.load.u64.le(input,ic)
+  x:u64 = buffer.load.u64.le(input,ix)
+  y:u64 = buffer.load.u64.le(input,iy)
+  ax:u64 = call(a,x) {"function":"multiply32"}
+  by:u64 = call(b,y) {"function":"multiply32"}
+  partial:u64 = call(ax,by) {"function":"add32"}
+  raw:u64 = call(partial,c) {"function":"add32"}
+  negative:bool = compare.ge(raw,threshold)
+  above:bool = compare.gt(raw,top)
+  capped:u64 = select(above,top,raw)
+  clipped:u64 = select(negative,empty,capped)
+  jb:usize = int.add.checked(j,step)
+  jp:usize = int.add.checked(jb,step)
+  jr:usize = int.add.checked(jp,step)
+  jo:usize = int.add.checked(jr,step)
+  after:usize = int.add.checked(jo,step)
+  _ = buffer.store.u64.le(output,j,ax)
+  _ = buffer.store.u64.le(output,jb,by)
+  _ = buffer.store.u64.le(output,jp,partial)
+  _ = buffer.store.u64.le(output,jr,raw)
+  _ = buffer.store.u64.le(output,jo,clipped)
+  length:usize = buffer.len(input)
+  stop:bool = compare.eq(next,length)
+  branch stop finish() row(input,output,next,after)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
