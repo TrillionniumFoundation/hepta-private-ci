@@ -1,0 +1,20 @@
+--- dependencies/accepted_parent/dependencies/same_point/dependencies/hard_gc/source/gh_codec.py
++++ source/iw_codec.py
+@@ -70,7 +70,8 @@
+         C.keep(capture.snapshot, 'gh.pre_target_codec_ledger', before)
+         # Complete original typed/byte validation before even the first legacy export body.
+         readback = store.readback_all()
+-        readback_receipt = C.keep(capture.snapshot, 'gh.pre_target_full_readback', readback)
++        from iw_readback_pages import publish
++        readback_receipt = publish(readback, endpoint=endpoint, capture=capture, store=store)
+         value = {'schema': 'ndu.gc-hard.72-payload-generation.v1', 'profile': R.PROFILE,
+             'endpoint': endpoint, 'source_manifest_sha256': source_sha,
+             'run_identity': store.run_identity, 'cohort_identity': public['cohort_identity'],
+--- provenance/readback_page_origin/tl_readback_pages.py
++++ source/iw_readback_pages.py
+@@ -76,4 +76,4 @@
+     # No page enters the ordinary entry list, so the prefix and final ACK
+     # count are identical to the old one-return call site.
+     if len(store.entries) != cutoff: raise ValueError('Metadata pages cannot create science captures')
+-    return C.keep(capture.snapshot,'tl.pre_target_full_readback',summary)
++    return C.keep(capture.snapshot,'iw.pre_target_full_readback',summary)
