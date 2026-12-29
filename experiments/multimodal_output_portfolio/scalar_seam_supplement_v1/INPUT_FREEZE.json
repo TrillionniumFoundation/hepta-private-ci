@@ -1,0 +1,108 @@
+{
+  "schema": "ndu.scalar-envelope.seam-input-freeze.v1",
+  "status": "OBSERVED_ORIGINAL_IMMUTABLE",
+  "files": [
+    {
+      "path": "inputs/ORIGINAL_RESULT.json",
+      "bytes": 53860,
+      "sha256": "065d4fbce38d56c857dd3e7b6567e854972bd7980e6d466d8121ef14cc52816f",
+      "git_blob": "32722fe35a582f50d94daf6be2b304ef8dc5c3a9"
+    }
+  ],
+  "original_source_freeze": {
+    "blob": "15fda58ad7134d70c4ddb0acf3421056e442c432",
+    "bytes": 3645,
+    "sha256": "23cbbc8de16370a55cdbee3ebd4cb395b403171973c552bb13a2a40f470bba97"
+  },
+  "original_source_identities": [
+    {
+      "path": "source/scalar_envelope/__init__.py",
+      "bytes": 57,
+      "sha256": "357f91fcde433c837788be346b6f7b7f3f5700888a3da7d1cea8c75e178dcdaa"
+    },
+    {
+      "path": "source/scalar_envelope/cases.py",
+      "bytes": 11200,
+      "sha256": "b12db30c703915a282f6e85871a47effd1c92eb8497d25a788d4e65b31fc5f21"
+    },
+    {
+      "path": "source/scalar_envelope/config.py",
+      "bytes": 1927,
+      "sha256": "9d582485aa6568894d155396a6d179a7532218c32f27c210363b91a777258c13"
+    },
+    {
+      "path": "source/scalar_envelope/envelope.py",
+      "bytes": 4752,
+      "sha256": "480465381055d9f2ed9d4f740cc136917e14921c55c49844852c865086651be3"
+    },
+    {
+      "path": "source/scalar_envelope/evidence.py",
+      "bytes": 7245,
+      "sha256": "714dcf152c099fa906318d35591c0a115fecbad49026127f46b0b65ddcc0ecf5"
+    },
+    {
+      "path": "source/scalar_envelope/qualify.py",
+      "bytes": 6411,
+      "sha256": "9e85561302f517f190d13f0f5844bcc5471172cf539b428f0c2f5ff7347a6d60"
+    },
+    {
+      "path": "source/scalar_envelope/scalar_control.py",
+      "bytes": 11850,
+      "sha256": "1275ec18a835694e23a1108ae8acc595fad50be01bc327fb7f4b4f0ce3884d34"
+    },
+    {
+      "path": "source/scalar_envelope/torch_value.py",
+      "bytes": 2977,
+      "sha256": "5272a89f125a7d30266f3cc43cfee949ca6f916807e02ae5e6abd6bc81f4c0ac"
+    },
+    {
+      "path": "PROTOCOL_ZH.md",
+      "bytes": 9716,
+      "sha256": "0a48ed21bf53d508e86a8cbe42b170be62b9d33ac0f32478f92e0db9870d395f"
+    },
+    {
+      "path": "RESOURCE_PLAN.json",
+      "bytes": 1684,
+      "sha256": "d1373166ef9c26745707960e45b26adbd7ef70f6316b0d41df9e17f1932506a2"
+    }
+  ],
+  "original_expected_counts": {
+    "autograd_calls": 4,
+    "core_solve_begin": 102,
+    "core_solve_complete": 102,
+    "encoder_backward": 2,
+    "encoder_fd_coordinates": 3,
+    "encoder_fd_perturbations": 6,
+    "encoder_fd_profile_solves": 18,
+    "encoder_linear_forward": 1,
+    "envelope_begin": 14,
+    "envelope_complete": 14,
+    "fixture_builds": 1,
+    "fixture_curve_evals": 2,
+    "optimizer_updates": 0,
+    "profile_fd_coordinates": 35,
+    "profile_fd_perturbations": 70,
+    "rng_calls": 0,
+    "scientific_entry_attempts": 1,
+    "torch_import_requests": 1,
+    "torch_value_backward_begin": 3,
+    "torch_value_backward_complete": 3,
+    "torch_value_forward_begin": 3,
+    "torch_value_forward_complete": 3,
+    "torch_value_row": 9
+  },
+  "original_expected_check_count": 102,
+  "original_expected_all_passed": false,
+  "original_expected_failed_name": "optimal_carry_seam:service_cost:reoptimized_value_fd",
+  "original_baseline_envelope_index": 4,
+  "original_repeated_seam_envelope_index": 9,
+  "predeclared_cross_fields": [
+    "budget",
+    "deadline_probability",
+    "dt",
+    "discount",
+    "service_cost"
+  ],
+  "new_numeric_work": "No new values computed; half-step supplement is SOURCE_ONLY.",
+  "scope": "Only this saved RESULT is input. Historical PLAN/TRACE bodies are not reread or reconstructed."
+}
