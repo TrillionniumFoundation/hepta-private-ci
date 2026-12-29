@@ -1,0 +1,49 @@
+hia-asm.v1 hepta.hia.program.v8 role_support
+fn update(previous:u64,hits:u64,continuation:u64,span:u64) -> (u64) effects(trap) entry(entry)
+block entry(previous:u64,hits:u64,continuation:u64,span:u64)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  six:u64 = const() {"value":6}
+  prior:u64 = const() {"value":67108864}
+  q:u64 = const() {"value":134217728}
+  bits:u64 = const() {"value":28}
+  active:bool = compare.gt(hits,zero)
+  tail:bool = compare.eq(continuation,one)
+  salient:bool = compare.gt(hits,four)
+  offset:u64 = select(salient,hits,four)
+  count:u64 = int.sub.checked(offset,four)
+  deep:u64 = int.mul.checked(count,three)
+  used:u64 = select(tail,deep,hits)
+  drive:u64 = int.mul.checked(used,q)
+  shifted:u64 = int.add.checked(drive,three)
+  impulse:u64 = int.div.checked(shifted,six)
+  mask:u64 = select(active,prior,zero)
+  past:u64 = int.sub.checked(span,one)
+  retained:u64 = int.mul.checked(past,previous)
+  num:u64 = int.add.checked(retained,mask)
+  half:u64 = int.shr.checked(span,one)
+  rounded:u64 = int.add.checked(num,half)
+  inhibit:u64 = int.div.checked(rounded,span)
+  high:u64 = int.shl.checked(impulse,bits)
+  packed:u64 = int.add.checked(high,inhibit)
+  ret(packed)
+end
+fn background(n:u64,kinds:u64,tail:u64) -> (u64) effects(trap) entry(entry)
+block entry(n:u64,kinds:u64,tail:u64)
+  q:u64 = const() {"value":134217728}
+  one:u64 = const() {"value":1}
+  six:u64 = const() {"value":6}
+  eight:u64 = const() {"value":8}
+  special:bool = compare.eq(tail,one)
+  coef:u64 = select(special,one,six)
+  observed:u64 = int.mul.checked(n,coef)
+  prior:u64 = int.mul.checked(kinds,eight)
+  den:u64 = int.add.checked(observed,prior)
+  half:u64 = int.shr.checked(den,one)
+  raw:u64 = int.mul.checked(observed,q)
+  num:u64 = int.add.checked(raw,half)
+  result:u64 = int.div.checked(num,den)
+  ret(result)
+end
