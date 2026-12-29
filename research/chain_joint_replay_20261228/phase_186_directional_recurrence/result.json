@@ -1,0 +1,34 @@
+{
+  "held_out_tasks": 0,
+  "metrics": {
+    "torch.float32": {
+      "cases": 29,
+      "identical_arrays": 1,
+      "maximum_abs_loss_gradient_hvp": [
+        2.2575993704665483e-07,
+        1.8518260720458905e-06,
+        1.5366934672561713e-06
+      ],
+      "scalar_checks": 3775,
+      "tolerance": 4e-05
+    },
+    "torch.float64": {
+      "cases": 29,
+      "identical_arrays": 4,
+      "maximum_abs_loss_gradient_hvp": [
+        1.8559601099034674e-15,
+        4.475815200543314e-15,
+        1.530326987987114e-15
+      ],
+      "scalar_checks": 3775,
+      "tolerance": 2e-12
+    }
+  },
+  "original_tests": 3,
+  "production": false,
+  "training_updates": 0,
+  "versions": [
+    "2.14.1+cpu",
+    "2.6.0+cpu"
+  ]
+}
