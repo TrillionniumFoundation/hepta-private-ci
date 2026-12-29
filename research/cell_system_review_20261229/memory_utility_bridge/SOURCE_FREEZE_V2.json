@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.memory-utility-tv-source-freeze.v2",
+  "frozen_utc": "2026-12-29T10:55:23.291233+00:00",
+  "files": {
+    "THEORY_V2_ZH.md": {
+      "sha256": "8d18da752bb51894381d42b07dfe3eb391966f0016811c90c6e1dc6edab4b6ab",
+      "bytes": 5727
+    },
+    "check_variance_bound_v2.py": {
+      "sha256": "fa9951c48332363fef77b7ca7a97e6dc687a6cbaef3c6339512621acfa46c8ae",
+      "bytes": 3843
+    }
+  },
+  "entries": [
+    [
+      "python3",
+      "-B",
+      "check_variance_bound_v2.py"
+    ],
+    [
+      "python3",
+      "-O",
+      "-B",
+      "check_variance_bound_v2.py"
+    ]
+  ],
+  "purpose": "Resolve P2-M01 asymptotic contribution and P2-E01 optimized-assert evidence; old V1 source/results retained",
+  "protocol": {
+    "grid_denominator": 12,
+    "profiles": [
+      "0,1/2,1",
+      "-2,-1,0",
+      "-10,-3,-1"
+    ],
+    "all_ordered_law_pairs": true,
+    "sharpness_epsilon": "1/2^54",
+    "explicit_checks_survive_optimization": true
+  },
+  "scientific_solver_executions": 0,
+  "training_steps": 0,
+  "executed_before_freeze": false
+}
