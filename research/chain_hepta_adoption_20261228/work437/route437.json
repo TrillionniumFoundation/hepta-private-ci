@@ -1,0 +1,114 @@
+{
+ "script_sha256": "a8a801d855aa2dbb0056b32c6941e7b32e12ac4394d329dfec35d3b8f47c793c",
+ "checks": [
+  {
+   "rc": 0,
+   "provider": "kaggle",
+   "utc": "2026-12-29T09:43:30.363397+00:00",
+   "succeeded": true,
+   "keys": [
+    "ok",
+    "result"
+   ],
+   "flags": [
+    [
+     "ready",
+     false
+    ],
+    [
+     "ready",
+     false
+    ],
+    [
+     "ready",
+     false
+    ]
+   ]
+  },
+  {
+   "rc": 0,
+   "provider": "colab",
+   "utc": "2026-12-29T09:43:55.052433+00:00",
+   "succeeded": true,
+   "keys": [
+    "ok",
+    "result"
+   ],
+   "flags": [
+    [
+     "ready",
+     true
+    ],
+    [
+     "eligible",
+     true
+    ],
+    [
+     "ready",
+     true
+    ],
+    [
+     "eligible",
+     true
+    ],
+    [
+     "ready",
+     true
+    ],
+    [
+     "eligible",
+     true
+    ]
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "command": "plan",
+   "utc": "2026-12-29T09:46:20.858985+00:00",
+   "exit": 0,
+   "state": "PLANNED",
+   "provider": "colab",
+   "digest": "efef366617687d13bfd2cc8cfaa38041be855c04a6004fce1634d2b80ed040e8"
+  },
+  {
+   "command": "execute",
+   "utc": "2026-12-29T09:48:48.915071+00:00",
+   "exit": 0,
+   "state": "REMOTE_TERMINAL",
+   "provider": "colab",
+   "digest": "efef366617687d13bfd2cc8cfaa38041be855c04a6004fce1634d2b80ed040e8",
+   "artifact": {
+    "sha256": "dce5cda807cf03b970d650bf5c64b75a40e2fa6915bfcb8c87191e7ab5762491",
+    "size": 21460
+   },
+   "success": true
+  },
+  {
+   "command": "collect",
+   "utc": "2026-12-29T09:49:13.648787+00:00",
+   "exit": 0,
+   "state": "COLLECTED",
+   "provider": "colab",
+   "digest": "efef366617687d13bfd2cc8cfaa38041be855c04a6004fce1634d2b80ed040e8",
+   "artifact": {
+    "sha256": "dce5cda807cf03b970d650bf5c64b75a40e2fa6915bfcb8c87191e7ab5762491",
+    "size": 21460
+   },
+   "success": true
+  },
+  {
+   "command": "inspect",
+   "utc": "2026-12-29T09:49:24.783133+00:00",
+   "exit": 0,
+   "state": "COLLECTED",
+   "provider": "colab",
+   "digest": "efef366617687d13bfd2cc8cfaa38041be855c04a6004fce1634d2b80ed040e8",
+   "artifact": {
+    "sha256": "dce5cda807cf03b970d650bf5c64b75a40e2fa6915bfcb8c87191e7ab5762491",
+    "size": 21460
+   },
+   "success": true
+  }
+ ]
+}
