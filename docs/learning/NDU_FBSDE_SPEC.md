@@ -1462,6 +1462,92 @@ not prove fewer batched Linear calls: a mixed-observed batch may still make
 118 calls with fewer rows. Saved-result folding cannot reduce work already run.
 It is a separate follow-up to the frozen natural-input experiment.
 
+#### Executed natural and public-cohort training
+
+The [fixed natural run](../../data_audit/qualification/ndu_natural_fixed_c7fa_282018_r337/README_ZH.md)
+completed its original 1120 forwards, 1024 backwards and 256 updates across
+two seeds and four arms. Its original scientific elapsed time was
+60.2559749 seconds. The input is the fixed C7FA feature snapshot, with eight
+historical training and eight historical development worlds; it is not a
+fresh holdout. Evaluation NDU was -0.3084306880803501 and
+-0.3031079149534322. Both remain below fixed STOP (-0.2798380716 and
+-0.2782784827) and train-mean STOP (-0.1001494329571866). The full 1433-file
+physical index is retained; complete archive transfer is a distinct recovery
+step and does not rerun the experiment.
+
+The [separate public-cohort run](../../data_audit/qualification/ndu_public_cohort_c7fa_282018_r338/README.md)
+completed 6 initializations, 200 forwards, 192 backwards and 192 updates.
+The encoder sees a fixed template and four mode cues. Original observed
+features are discarded; eight hidden worlds enter only the assessor.
+The same public graph serves both splits and all worlds, so the conditioned
+world mean is taken before each Riccati flow. Original scientific elapsed
+time was 17.855181213002652 seconds. Root recovered the original RUN, OUTER
+and physical index with stable identities and passed 605 saved-result checks.
+
+All three arms are compared under correct cohort NDU. Evaluation values of
+the cohort-NDU arm were -0.308272614397156 and -0.30299791735269743, improving
+on the risk-neutral arm by 0.02446200578754959 and 0.023066293546968486.
+They remain below row-first by 4.399391232978722e-7 and
+2.3684601979656605e-7, and below train-mean STOP by 0.20812318143996938 and
+0.20284848439551084. These negative comparisons are retained. Small observed
+Jensen gaps do not make conditional and row-first objectives equivalent.
+This coarsened task is distinct from the full-feature natural task and does
+not establish a population conditional law or global parameter optimality.
+
+#### Executed terminal fold and fixed-generator public control
+
+The [original saved-result fold](../../data_audit/qualification/ndu_terminal_fold_282018_r338/README_ZH.md)
+used six snapshots, 384 requests and 96 groups, with zero model, backward or
+training entries. Root checked 13300 identities and rational/numeric values.
+All 384 fold gains were positive in the saved domain. For the two NDU models,
+historical evaluation improved from -0.3084306880803501 to
+-0.30270933509315756 and from -0.3031079149534322 to
+-0.2982997031912615. The fixed-STOP and train-mean-STOP baselines still win.
+This confirms the declared final-action fold for the saved results; it does
+not save work already executed or establish a sparse-runtime speedup.
+
+The [reviewed public-tree proof](../../experiments/multimodal_output_portfolio/public_tree_control_v1/PUBLIC_TREE_OPTIMUM_v2_ZH.md)
+shows that without new external feedback, fixed-generator control over the
+full public simplex reduces to the maximum of 21 deterministic path values.
+Each path conditions hidden worlds before its sequential flows. Finite
+softmax parameters need not attain a deterministic boundary policy.
+The stochastic actor value is bounded above by its path-score average and
+by the best deterministic public path; neither bound is a parameter-global
+optimality claim. The generator gap relative to mean STOP remains signed.
+
+A separately frozen saved-data analyzer will select each path only on the
+training law and evaluate that same path on the historical evaluation law.
+Its evaluation argmax is only a post-hoc upper bound. Primary binary64
+scores preserve one flow per original edge; the real semigroup identity
+does not imply bitwise identity with a single exp(depth*kappa) flow.
+
+#### Executed shared-state decoder cache
+
+The [cache qualification](../../data_audit/qualification/ndu_decoder_cache_282018_r338/README.md)
+retains the original failed import, its stdlib-only diagnosis, a distinct
+corrected owner and the original successful execution. All six scientific
+bodies, seeds, tolerances and work counts were unchanged by the import fix.
+The successful run completed 4 initializations, 12 forwards and 12 backwards,
+with zero updates and 307 passing original assertions. Root passed 1384
+independent saved-domain, identity, schedule and arithmetic checks.
+
+All six prediction, path, logit and value comparisons were bitwise equal.
+The maximum recorded parameter-gradient error was 5.204170427930421e-18;
+maximum input-gradient error was 3.049318610115481e-20. Reusing decoder outputs
+for identical carried modality states reduces readouts from 84 to 24,
+Linear calls from 118 to 58 and forward weight MACs from 12909608 to 4062248
+in the declared B=8, D=768 profile (68.53314213723608%). The full state graph,
+21 paths, actor and gradient accumulation remain present. Recorded ordered
+case timings are not a randomized latency benchmark. The causal inference
+path already decodes once at termination; this result concerns enumeration.
+
+The [affine continuity plan](../../experiments/multimodal_output_portfolio/public_tree_control_v1/AFFINE_COEFFICIENTS_CONTINUITY_PLAN_ZH.md)
+identifies a tiny real jump where the original small-argument cubic switches
+to the exact affine coefficient. Fixed-forward control results remain valid;
+a global all-point classical or Clarke derivative claim does not follow.
+The proposed smooth polynomial profile, its rounding bounds and same-body
+VJP require a separately frozen qualification; no such execution is claimed.
+
 #### InitialState media bridge
 
 The [separate media bridge run](../../data_audit/qualification/ndu_initial_state_media_282018_r333/README.md)
