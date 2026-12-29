@@ -16,7 +16,7 @@ def run_process(binary,d,n,folder,digest,q,start,stop,anchor,generation=1,expect
     q[:stop].tofile(folder/'events.i64')
     before=monotonic()
     p=subprocess.run([str(binary),str(d),str(n),str(folder),digest,str(start),str(stop),
-                      anchor,str(generation),*seeds],capture_output=True,text=True,timeout=540)
+                      anchor,str(generation),*seeds],capture_output=True,text=True,timeout=1800)
     duration=monotonic()-before
     if expected_error is not None:
         if not p.returncode or expected_error not in p.stderr or 'compute' in p.stdout:

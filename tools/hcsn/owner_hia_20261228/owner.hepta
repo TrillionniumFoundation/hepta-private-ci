@@ -1,0 +1,148 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_owner_hia
+fn bounds(prediction:i64,label:i64) -> (u64,u64,u64) effects(trap) entry(entry)
+block entry(prediction:i64,label:i64)
+  zero:i64 = const() {"value":0}
+  unit:i64 = const() {"value":16777216}
+  negative:bool = compare.lt(prediction,zero)
+  over:bool = compare.gt(prediction,unit)
+  positive:i64 = select(negative,zero,prediction)
+  value:i64 = select(over,unit,positive)
+  outcome:i64 = int.mul.checked(unit,label)
+  difference:i64 = int.sub.checked(value,outcome)
+  sq:i64 = int.mul.checked(difference,difference)
+  loss:u64 = int.cast(sq) {"mode":"checked"}
+  n0:u64 = const() {"value":18}
+  scale:u64 = const() {"value":1073741824}
+  add:u64 = const() {"value":262143}
+  shift:u64 = const() {"value":18}
+  inc:u64 = int.add.checked(loss,add)
+  lo:u64 = int.shr.checked(loss,shift)
+  hi:u64 = int.shr.checked(inc,shift)
+  l:u64 = int.add.checked(lo,lo)
+  h:u64 = int.add.checked(hi,hi)
+  jump horner(loss,l,h,scale,scale,n0)
+block horner(y:u64,xlo:u64,xhi:u64,lower:u64,upper:u64,k:u64)
+  q:u64 = const() {"value":1073741824}
+  one:u64 = const() {"value":1}
+  last:bool = compare.eq(k,one)
+  divisor:u64 = int.mul.checked(k,q)
+  bias:u64 = int.sub.checked(divisor,one)
+  a:u64 = int.mul.checked(xlo,lower)
+  b:u64 = int.mul.checked(xhi,upper)
+  ceil:u64 = int.add.checked(b,bias)
+  al:u64 = int.div.checked(a,divisor)
+  bu:u64 = int.div.checked(ceil,divisor)
+  next_l:u64 = int.add.checked(al,q)
+  next_h:u64 = int.add.checked(bu,q)
+  n:u64 = int.sub.checked(k,one)
+  branch last done(y,next_l,next_h) horner(y,xlo,xhi,next_l,next_h,n)
+block done(actual:u64,bottom:u64,top:u64)
+  epsilon:u64 = const() {"value":1}
+  adjusted:u64 = int.add.checked(top,epsilon)
+  ret(actual,bottom,adjusted)
+end
+fn owner_gate(rows:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(rows:readbuf,output:mutbuf)
+  start:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  jump step(rows,output,start,zero,zero,zero,zero,zero,zero)
+block step(input:readbuf,sink:mutbuf,pos:usize,p0:u64,c0:u64,lp0:u64,hp0:u64,lc0:u64,hc0:u64)
+  stride:usize = const() {"value":8}
+  yidx:usize = int.add.checked(pos,stride)
+  zidx:usize = int.add.checked(yidx,stride)
+  next:usize = int.add.checked(zidx,stride)
+  width:usize = buffer.len(input)
+  finished:bool = compare.eq(next,width)
+  pword:u64 = buffer.load.u64.le(input,pos)
+  cword:u64 = buffer.load.u64.le(input,yidx)
+  yword:u64 = buffer.load.u64.le(input,zidx)
+  pred:i64 = int.cast(pword) {"mode":"wrap"}
+  cand:i64 = int.cast(cword) {"mode":"wrap"}
+  label:i64 = int.cast(yword) {"mode":"checked"}
+  p1:u64,lp1:u64,hp1:u64 = call(pred,label) {"function":"bounds"}
+  c1:u64,lc1:u64,hc1:u64 = call(cand,label) {"function":"bounds"}
+  p2:u64 = int.add.checked(p0,p1)
+  c2:u64 = int.add.checked(c0,c1)
+  lp2:u64 = int.add.checked(lp0,lp1)
+  hp2:u64 = int.add.checked(hp0,hp1)
+  lc2:u64 = int.add.checked(lc0,lc1)
+  hc2:u64 = int.add.checked(hc0,hc1)
+  branch finished grade(sink,p2,c2,lp2,hp2,lc2,hc2) step(input,sink,next,p2,c2,lp2,hp2,lc2,hc2)
+block grade(result:mutbuf,parent:u64,child:u64,pl:u64,ph:u64,cl:u64,ch:u64)
+  allow:u64 = const() {"value":1}
+  deny:u64 = const() {"value":0}
+  unsure:u64 = const() {"value":2}
+  win:bool = compare.lt(child,parent)
+  lower_risk:bool = compare.lt(ch,pl)
+  higher_risk:bool = compare.ge(cl,ph)
+  possible:u64 = select(higher_risk,deny,unsure)
+  risk:u64 = select(lower_risk,allow,possible)
+  decision:u64 = select(win,risk,deny)
+  i0:usize = const() {"value":0}
+  i1:usize = const() {"value":8}
+  i2:usize = const() {"value":16}
+  i3:usize = const() {"value":24}
+  i4:usize = const() {"value":32}
+  i5:usize = const() {"value":40}
+  i6:usize = const() {"value":48}
+  _ = buffer.store.u64.le(result,i0,decision)
+  _ = buffer.store.u64.le(result,i1,parent)
+  _ = buffer.store.u64.le(result,i2,child)
+  _ = buffer.store.u64.le(result,i3,pl)
+  _ = buffer.store.u64.le(result,i4,ph)
+  _ = buffer.store.u64.le(result,i5,cl)
+  _ = buffer.store.u64.le(result,i6,ch)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+fn owner_previous(rows:readbuf,carry:mutbuf,readout:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(rows:readbuf,carry:mutbuf,readout:mutbuf)
+  origin:usize = const() {"value":0}
+  jump cycle(rows,carry,readout,origin,origin)
+block cycle(data:readbuf,state:mutbuf,out:mutbuf,at:usize,lane:usize)
+  zero:usize = const() {"value":0}
+  step:usize = const() {"value":8}
+  split:usize = const() {"value":32}
+  limit:usize = const() {"value":64}
+  q:i64 = const() {"value":16777216}
+  old:u64 = buffer.load.u64.le(state,lane)
+  update:u64 = buffer.load.u64.le(data,at)
+  score:i64 = int.cast(update) {"mode":"wrap"}
+  twice:i64 = int.add.checked(score,score)
+  centered:i64 = int.sub.checked(twice,q)
+  actual:u64 = int.cast(centered) {"mode":"wrap"}
+  first:bool = compare.lt(lane,split)
+  new:u64 = select(first,actual,update)
+  _ = buffer.store.u64.le(out,at,old)
+  _ = buffer.store.u64.le(state,lane,new)
+  ni:usize = int.add.checked(at,step)
+  j:usize = int.add.checked(lane,step)
+  edge:bool = compare.eq(j,limit)
+  nj:usize = select(edge,zero,j)
+  extent:usize = buffer.len(data)
+  last:bool = compare.eq(ni,extent)
+  branch last finish() cycle(data,state,out,ni,nj)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+fn owner_quant(accum:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(accum:readbuf,out:mutbuf)
+  first:usize = const() {"value":0}
+  jump scale(accum,out,first)
+block scale(src:readbuf,dst:mutbuf,idx:usize)
+  step:usize = const() {"value":8}
+  q:i64 = const() {"value":16777216}
+  u:u64 = buffer.load.u64.le(src,idx)
+  x:i64 = int.cast(u) {"mode":"wrap"}
+  y:i64 = int.div.checked(x,q)
+  v:u64 = int.cast(y) {"mode":"wrap"}
+  _ = buffer.store.u64.le(dst,idx,v)
+  next:usize = int.add.checked(idx,step)
+  n:usize = buffer.len(src)
+  last:bool = compare.eq(next,n)
+  branch last endround() scale(src,dst,next)
+block endround()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end

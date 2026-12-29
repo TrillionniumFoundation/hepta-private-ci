@@ -1,0 +1,970 @@
+{
+  "head_order": [
+    "PERC",
+    "MEM",
+    "PRED",
+    "CTRL",
+    "VERIFY",
+    "ACT",
+    "LEARN"
+  ],
+  "originals": {
+    "clock_20261228/q29_stream.hepta": "e6de36e6317f668e8da7323ec493d32a40d965ded8dfc696e508ac8c08f28435",
+    "device_readout_20261228/device.py": "938ecc51a606fe135747295d00eb47f898f33f9e1107bd7595740111d6729a81",
+    "owner_tick_20261228/control.rs": "aba406052f14fd932641386dcbc6aa2df51360d3448416a073f1f83e0bb21809",
+    "owner_tick_20261228/edit.hepta": "2516803bca81ee3c27740418f7f560679cdd2c6a844c45f69c43fdf6229a5d49",
+    "owner_tick_20261228/successor.py": "1eb34286ff6af5e873831e03141dc1f8928244fb5247ce4c78a1c2fd4fba98d3",
+    "renewal_evidence_20261228/q24_gemv.hepta": "8ba9af8001591d6a7bde9411e2f6b07f49ebfe9144e086c1bf9edd1faf036f69",
+    "renewal_evidence_20261228/q27_layers.hepta": "1eac11a39a849c491d94520b3ab616dc22fe227d10d6d8de1fac56d8715be023",
+    "rust_consume_20261228/model.rs": "ddd9516fab87176e6e6d0999279870043476b8f11fcb2ddc51dd32f84e4b3178"
+  },
+  "protocol": {
+    "FREEZE.md": "4280d3229db633befe6426a69d6c77327c7c4b74ef07abdf290010c7655f0c9a",
+    "native.json": "8ac8cccb7a887bba321080165fdfd02577a3146add1bca9b994ebbe5849d367b",
+    "panel.json": "949923c50c96d23fbca57347405a540e350f7c66589a70d3e0b6508e3604e67b"
+  },
+  "script": "d8b4c6d93afb41cda5d069cb4cf57de3d508e1a9debb1c1c868ae2422e9327c8",
+  "source_model": "d3968a3fe59cae347683c3e441c0467b9b0d0de8e66408de8850ff232b1c2a66",
+  "stages": [
+    {
+      "body_sha256": "625ae5b890715878a9e7c1c2df545638aebc272aaee3dbe0e118a82d1477e32e",
+      "builds": {
+        "affine": {
+          "artifact_bytes": 13712,
+          "artifact_sha256": "fbebdadef63f3f360fe6aac18d277030479383e3cf8192e86414e0fa57402433",
+          "core_sha256": "0698536302de4ae4945418952452891b0527ef1d13e1d54c3467c2ee1d327411",
+          "exports": [
+            "q24_gemv"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 2970,
+          "object_sha256": "5c927cce0e18a858c7d738f82e30d7378a2eca38f979d99e8416b45df1c97866",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "8ba9af8001591d6a7bde9411e2f6b07f49ebfe9144e086c1bf9edd1faf036f69",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "layers": {
+          "artifact_bytes": 18040,
+          "artifact_sha256": "2382635477970924fc054a9ae2257b22ba9b97d4844b91ea549b2801752a7592",
+          "core_sha256": "42fcba9338d09f738248ea9fc08d7a23bfe7bfc89cede5c0ff1d9c2600a20527",
+          "exports": [
+            "isqrt54",
+            "q27_residual",
+            "q27_rms",
+            "q29_mix"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 6333,
+          "object_sha256": "4b42d53a7e3bb0e8ddc1ae629808d93f60002573045d47b912a7ddc5e25889f9",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "1eac11a39a849c491d94520b3ab616dc22fe227d10d6d8de1fac56d8715be023",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "stream": {
+          "artifact_bytes": 22280,
+          "artifact_sha256": "88b5fe87c609dd1a1e90505974d9732f421f0d923761a00a397326d69b5e5af5",
+          "compile_ns": 136961079,
+          "core_sha256": "78532160d187c76af29437f81f643e7d0845e66320117928a09d86c7c6971531",
+          "exports": [
+            "expneg29",
+            "mul29",
+            "phi19",
+            "phi29",
+            "q29_stream",
+            "sigmoid29"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 10443,
+          "object_sha256": "39fd06c2ce13a351f49051e5d24aec6033ce090ecd690d8bbf4d3f7e3333d9e7",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "second_core": "78532160d187c76af29437f81f643e7d0845e66320117928a09d86c7c6971531",
+          "source_sha256": "e6de36e6317f668e8da7323ec493d32a40d965ded8dfc696e508ac8c08f28435",
+          "target": "x86_64-unknown-linux-gnu"
+        }
+      },
+      "commit": "4e9577eef9e9dd255a2fa5350e0242c2acad740bb76c69d1173330e4b2bd22d8",
+      "drive_install": "e61422e3eba29f1780dbddf0890522f90811d876a803ded4efe75cf68edf7861",
+      "elapsed_ns": 66207203314,
+      "end": 4,
+      "extrema": [
+        0.7353712320327759,
+        6.570520401000977,
+        0.43274450302124023
+      ],
+      "frame_hashes": [
+        [
+          "9464a4c69ba79d9dd83dcb847b1928879d443075f796ef5bdfb76a0fc5927f07",
+          "61f4635658f65d4d5673ea41a968fab7985a52f41f44557f1ace7f26600ac40f",
+          "76fdc23420a924c247168720e33995179a5c8c90da8b4e3c28751697e8b7ca31",
+          "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635"
+        ],
+        [
+          "9464a4c69ba79d9dd83dcb847b1928879d443075f796ef5bdfb76a0fc5927f07",
+          "61f4635658f65d4d5673ea41a968fab7985a52f41f44557f1ace7f26600ac40f",
+          "76fdc23420a924c247168720e33995179a5c8c90da8b4e3c28751697e8b7ca31",
+          "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635"
+        ],
+        [
+          "9464a4c69ba79d9dd83dcb847b1928879d443075f796ef5bdfb76a0fc5927f07",
+          "61f4635658f65d4d5673ea41a968fab7985a52f41f44557f1ace7f26600ac40f",
+          "76fdc23420a924c247168720e33995179a5c8c90da8b4e3c28751697e8b7ca31",
+          "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635"
+        ],
+        [
+          "9464a4c69ba79d9dd83dcb847b1928879d443075f796ef5bdfb76a0fc5927f07",
+          "1a583c6594e82d57a9dbf88a2de81bc2466e9d03c4511f4e92db4b1052343330",
+          "f619dc3ffa65120f32629294d9632a6e840cbebcd99572a19ad51f927c16c09a",
+          "6848cf50743fdbd58cd0b989fb824229b70ff828a3f14e4cd4d03d19cb3737de"
+        ],
+        [
+          "9464a4c69ba79d9dd83dcb847b1928879d443075f796ef5bdfb76a0fc5927f07",
+          "61f4635658f65d4d5673ea41a968fab7985a52f41f44557f1ace7f26600ac40f",
+          "76fdc23420a924c247168720e33995179a5c8c90da8b4e3c28751697e8b7ca31",
+          "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635"
+        ],
+        [
+          "9464a4c69ba79d9dd83dcb847b1928879d443075f796ef5bdfb76a0fc5927f07",
+          "61f4635658f65d4d5673ea41a968fab7985a52f41f44557f1ace7f26600ac40f",
+          "76fdc23420a924c247168720e33995179a5c8c90da8b4e3c28751697e8b7ca31",
+          "3d61c3898ab2e1c5b506b1d7bc74e20cb233be3fe92627276301f4887f3115b6"
+        ],
+        [
+          "9464a4c69ba79d9dd83dcb847b1928879d443075f796ef5bdfb76a0fc5927f07",
+          "61f4635658f65d4d5673ea41a968fab7985a52f41f44557f1ace7f26600ac40f",
+          "76fdc23420a924c247168720e33995179a5c8c90da8b4e3c28751697e8b7ca31",
+          "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635"
+        ],
+        [
+          "9464a4c69ba79d9dd83dcb847b1928879d443075f796ef5bdfb76a0fc5927f07",
+          "61f4635658f65d4d5673ea41a968fab7985a52f41f44557f1ace7f26600ac40f",
+          "76fdc23420a924c247168720e33995179a5c8c90da8b4e3c28751697e8b7ca31",
+          "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635"
+        ],
+        [
+          "9464a4c69ba79d9dd83dcb847b1928879d443075f796ef5bdfb76a0fc5927f07",
+          "61f4635658f65d4d5673ea41a968fab7985a52f41f44557f1ace7f26600ac40f",
+          "76fdc23420a924c247168720e33995179a5c8c90da8b4e3c28751697e8b7ca31",
+          "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635"
+        ],
+        [
+          "9464a4c69ba79d9dd83dcb847b1928879d443075f796ef5bdfb76a0fc5927f07",
+          "61f4635658f65d4d5673ea41a968fab7985a52f41f44557f1ace7f26600ac40f",
+          "76fdc23420a924c247168720e33995179a5c8c90da8b4e3c28751697e8b7ca31",
+          "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635"
+        ],
+        [
+          "9464a4c69ba79d9dd83dcb847b1928879d443075f796ef5bdfb76a0fc5927f07",
+          "61f4635658f65d4d5673ea41a968fab7985a52f41f44557f1ace7f26600ac40f",
+          "76fdc23420a924c247168720e33995179a5c8c90da8b4e3c28751697e8b7ca31",
+          "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635"
+        ]
+      ],
+      "gate_script": "ddaece3354812f96b07923de6805c5cdb088d14dfe22ff7181d25a37fd594ccf",
+      "generation": 1,
+      "head_builds": {
+        "edit": {
+          "artifact_bytes": 13720,
+          "artifact_sha256": "6e459b615ece4c0ed545641a92e0b3c047f1894804c2b70508808a0e56adcc48",
+          "core_sha256": "5dcdc277c3d3a22ab5c4bbd99513f4724d2e0a86c834471bca60e69878a90bdf",
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 2021,
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "2516803bca81ee3c27740418f7f560679cdd2c6a844c45f69c43fdf6229a5d49",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "heads": {
+          "artifact_bytes": 13712,
+          "artifact_sha256": "fbebdadef63f3f360fe6aac18d277030479383e3cf8192e86414e0fa57402433",
+          "core_sha256": "0698536302de4ae4945418952452891b0527ef1d13e1d54c3467c2ee1d327411",
+          "exports": [
+            "q24_gemv"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 2970,
+          "object_sha256": "5c927cce0e18a858c7d738f82e30d7378a2eca38f979d99e8416b45df1c97866",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "8ba9af8001591d6a7bde9411e2f6b07f49ebfe9144e086c1bf9edd1faf036f69",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "owner": {
+          "artifact_sha256": "db7e66d3749821be5c840dd79d3799025de28441a9c90dbf806eee116a057819",
+          "core_sha256": "590dd697be83e861401bfd4acf9eaf4e0a9b06aac6d518823d28f1b458e5c75d",
+          "exports": [
+            "owner_gate",
+            "owner_previous",
+            "owner_quant"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 7812,
+          "object_sha256": "8a236b3c66d2c0ac8f015cbfe33a21691312a90012fc6478ee8f1fc2663d0983",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "second_core": "590dd697be83e861401bfd4acf9eaf4e0a9b06aac6d518823d28f1b458e5c75d",
+          "source_sha256": "4a9033fcca65ee195879ff3aa79edbc1a989ec72dceb02a234f6ed880032302d",
+          "target": "x86_64-unknown-linux-gnu"
+        }
+      },
+      "heads": "9363a79a3c69710e82ccc8a6dd3b4e2dc6f4306c52d20ed70fb259e10ff755d6",
+      "heads_script": "a252f1217b46f22f6397839f09a5d6a28edcefe32851ddf7ea90f5de0337fd9e",
+      "hidden": "06283a20fb734d59a7b1d2f1da1f59029daab5363a9a5a091aa7b5a8f1113995",
+      "initial_commit": null,
+      "inputs": "2363c83253ab2c2e7d07ae758efa9ff6e4a0fa14d72c4e8d9c76f8cd065fa04c",
+      "max_rss_kib": 51796,
+      "parent": "d3968a3fe59cae347683c3e441c0467b9b0d0de8e66408de8850ff232b1c2a66",
+      "parent_manifest": "bb307e26b71aea479d9a191ad026d41e551d2d4a878eb94d1ebcfff2562636ae",
+      "positions": [
+        1,
+        4
+      ],
+      "previous_state_sha256": [
+        "5dbcd6d0b0233b89e967c53f67e9319cf4e6b439ec8845532b5fedd34e6a5226",
+        "5dbcd6d0b0233b89e967c53f67e9319cf4e6b439ec8845532b5fedd34e6a5226",
+        "5dbcd6d0b0233b89e967c53f67e9319cf4e6b439ec8845532b5fedd34e6a5226",
+        "5dbcd6d0b0233b89e967c53f67e9319cf4e6b439ec8845532b5fedd34e6a5226",
+        "5dbcd6d0b0233b89e967c53f67e9319cf4e6b439ec8845532b5fedd34e6a5226",
+        "5dbcd6d0b0233b89e967c53f67e9319cf4e6b439ec8845532b5fedd34e6a5226",
+        "5dbcd6d0b0233b89e967c53f67e9319cf4e6b439ec8845532b5fedd34e6a5226",
+        "5dbcd6d0b0233b89e967c53f67e9319cf4e6b439ec8845532b5fedd34e6a5226",
+        "5dbcd6d0b0233b89e967c53f67e9319cf4e6b439ec8845532b5fedd34e6a5226",
+        "5dbcd6d0b0233b89e967c53f67e9319cf4e6b439ec8845532b5fedd34e6a5226",
+        "5dbcd6d0b0233b89e967c53f67e9319cf4e6b439ec8845532b5fedd34e6a5226"
+      ],
+      "q24_macs": 4430626816,
+      "q24_rows": 4370432,
+      "repo_order": [
+        "rails/rails",
+        "kubernetes/kubernetes",
+        "nodejs/node",
+        "denoland/deno",
+        "vitejs/vite",
+        "vuejs/core",
+        "facebook/react",
+        "redis/redis",
+        "neovim/neovim",
+        "home-assistant/core",
+        "llvm/llvm-project"
+      ],
+      "script": "ea2080f0db0265f4d9787af6421baa504882025080192f0e008692b3cf17cf29",
+      "state_file": "a4bbd8b334d3a79f2ed5b75bd8e14ae7aaa3a5d46a21302bdc299c6836d00ab4",
+      "state_pairs": 1081344,
+      "state_sha256": [
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "6848cf50743fdbd58cd0b989fb824229b70ff828a3f14e4cd4d03d19cb3737de",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "3d61c3898ab2e1c5b506b1d7bc74e20cb233be3fe92627276301f4887f3115b6",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635"
+      ],
+      "stream_calls": 264
+    },
+    {
+      "body_sha256": "625ae5b890715878a9e7c1c2df545638aebc272aaee3dbe0e118a82d1477e32e",
+      "builds": {
+        "affine": {
+          "artifact_bytes": 13712,
+          "artifact_sha256": "fbebdadef63f3f360fe6aac18d277030479383e3cf8192e86414e0fa57402433",
+          "core_sha256": "0698536302de4ae4945418952452891b0527ef1d13e1d54c3467c2ee1d327411",
+          "exports": [
+            "q24_gemv"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 2970,
+          "object_sha256": "5c927cce0e18a858c7d738f82e30d7378a2eca38f979d99e8416b45df1c97866",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "8ba9af8001591d6a7bde9411e2f6b07f49ebfe9144e086c1bf9edd1faf036f69",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "layers": {
+          "artifact_bytes": 18040,
+          "artifact_sha256": "2382635477970924fc054a9ae2257b22ba9b97d4844b91ea549b2801752a7592",
+          "core_sha256": "42fcba9338d09f738248ea9fc08d7a23bfe7bfc89cede5c0ff1d9c2600a20527",
+          "exports": [
+            "isqrt54",
+            "q27_residual",
+            "q27_rms",
+            "q29_mix"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 6333,
+          "object_sha256": "4b42d53a7e3bb0e8ddc1ae629808d93f60002573045d47b912a7ddc5e25889f9",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "1eac11a39a849c491d94520b3ab616dc22fe227d10d6d8de1fac56d8715be023",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "stream": {
+          "artifact_bytes": 22280,
+          "artifact_sha256": "88b5fe87c609dd1a1e90505974d9732f421f0d923761a00a397326d69b5e5af5",
+          "compile_ns": 147241630,
+          "core_sha256": "78532160d187c76af29437f81f643e7d0845e66320117928a09d86c7c6971531",
+          "exports": [
+            "expneg29",
+            "mul29",
+            "phi19",
+            "phi29",
+            "q29_stream",
+            "sigmoid29"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 10443,
+          "object_sha256": "39fd06c2ce13a351f49051e5d24aec6033ce090ecd690d8bbf4d3f7e3333d9e7",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "second_core": "78532160d187c76af29437f81f643e7d0845e66320117928a09d86c7c6971531",
+          "source_sha256": "e6de36e6317f668e8da7323ec493d32a40d965ded8dfc696e508ac8c08f28435",
+          "target": "x86_64-unknown-linux-gnu"
+        }
+      },
+      "commit": "d3ea12cca100abae98ef7459e91954ef1fcbd8293e70d7ee6645f505b03386d9",
+      "drive_install": "e61422e3eba29f1780dbddf0890522f90811d876a803ded4efe75cf68edf7861",
+      "elapsed_ns": 53572992889,
+      "end": 8,
+      "extrema": [
+        0.6777808666229248,
+        6.610686779022217,
+        0.3496379554271698
+      ],
+      "frame_hashes": [
+        [
+          "e74e1594b625fea9c9e43c6455c7c57d9766382520825e655bcf2fcb3ee0f449",
+          "2f8b269fb1c361eb64b917b840016b16310420eda7f5c4b13103515e08c166f9",
+          "83becef923eea3069b73ba19b4e6a5faa514925faae3b47f87a5e363dfcfe391",
+          "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd"
+        ],
+        [
+          "e74e1594b625fea9c9e43c6455c7c57d9766382520825e655bcf2fcb3ee0f449",
+          "2f8b269fb1c361eb64b917b840016b16310420eda7f5c4b13103515e08c166f9",
+          "83becef923eea3069b73ba19b4e6a5faa514925faae3b47f87a5e363dfcfe391",
+          "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd"
+        ],
+        [
+          "e74e1594b625fea9c9e43c6455c7c57d9766382520825e655bcf2fcb3ee0f449",
+          "2f8b269fb1c361eb64b917b840016b16310420eda7f5c4b13103515e08c166f9",
+          "83becef923eea3069b73ba19b4e6a5faa514925faae3b47f87a5e363dfcfe391",
+          "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd"
+        ],
+        [
+          "8b5598aea8d0429d0434a47bf0a374a19b001c68c6563f9d2f7a0591117c68b9",
+          "eddb242590c289f83109f809d03b2af918d1a2f480e7638c616f391f05dda99e",
+          "67fa0eab5d2e0dda1e9a76fd6aaed98687dd59c21017aa5820feb9285a0569d5",
+          "b700727ff206f2c13dfdc21a09cc1a032489c33b3c7ea5dee3f11e1fea370b30"
+        ],
+        [
+          "e74e1594b625fea9c9e43c6455c7c57d9766382520825e655bcf2fcb3ee0f449",
+          "2f8b269fb1c361eb64b917b840016b16310420eda7f5c4b13103515e08c166f9",
+          "83becef923eea3069b73ba19b4e6a5faa514925faae3b47f87a5e363dfcfe391",
+          "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd"
+        ],
+        [
+          "98022f3fe51c63a3683dbfe14d81696b0a0927d19ea41991ac786211d8532e86",
+          "12bd16f07c837c99d8f151e34a7353c5028030c9ad68b1bce46e4783be83f5cb",
+          "aa812b863d23a2b4e225764f07a0795ca8df0e92904ab88baf892c6a3275816a",
+          "e2e5e8d730ba8735438e181722d266e301ec11fa711ce2b4fcffc669eaeb46f7"
+        ],
+        [
+          "e74e1594b625fea9c9e43c6455c7c57d9766382520825e655bcf2fcb3ee0f449",
+          "2f8b269fb1c361eb64b917b840016b16310420eda7f5c4b13103515e08c166f9",
+          "6571da286339f78c1aef3e2b696b7da2cad7e5069555ffe4dd9b277379c34b26",
+          "76985e93ac8661052005931bbdffead9fea670be209c135cbb505c5ebad458e6"
+        ],
+        [
+          "e74e1594b625fea9c9e43c6455c7c57d9766382520825e655bcf2fcb3ee0f449",
+          "2f8b269fb1c361eb64b917b840016b16310420eda7f5c4b13103515e08c166f9",
+          "83becef923eea3069b73ba19b4e6a5faa514925faae3b47f87a5e363dfcfe391",
+          "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd"
+        ],
+        [
+          "e74e1594b625fea9c9e43c6455c7c57d9766382520825e655bcf2fcb3ee0f449",
+          "2f8b269fb1c361eb64b917b840016b16310420eda7f5c4b13103515e08c166f9",
+          "83becef923eea3069b73ba19b4e6a5faa514925faae3b47f87a5e363dfcfe391",
+          "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd"
+        ],
+        [
+          "e74e1594b625fea9c9e43c6455c7c57d9766382520825e655bcf2fcb3ee0f449",
+          "2f8b269fb1c361eb64b917b840016b16310420eda7f5c4b13103515e08c166f9",
+          "83becef923eea3069b73ba19b4e6a5faa514925faae3b47f87a5e363dfcfe391",
+          "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd"
+        ],
+        [
+          "e74e1594b625fea9c9e43c6455c7c57d9766382520825e655bcf2fcb3ee0f449",
+          "2f8b269fb1c361eb64b917b840016b16310420eda7f5c4b13103515e08c166f9",
+          "83becef923eea3069b73ba19b4e6a5faa514925faae3b47f87a5e363dfcfe391",
+          "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd"
+        ]
+      ],
+      "gate_script": "ddaece3354812f96b07923de6805c5cdb088d14dfe22ff7181d25a37fd594ccf",
+      "generation": 1,
+      "head_builds": {
+        "edit": {
+          "artifact_bytes": 13720,
+          "artifact_sha256": "6e459b615ece4c0ed545641a92e0b3c047f1894804c2b70508808a0e56adcc48",
+          "core_sha256": "5dcdc277c3d3a22ab5c4bbd99513f4724d2e0a86c834471bca60e69878a90bdf",
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 2021,
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "2516803bca81ee3c27740418f7f560679cdd2c6a844c45f69c43fdf6229a5d49",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "heads": {
+          "artifact_bytes": 13712,
+          "artifact_sha256": "fbebdadef63f3f360fe6aac18d277030479383e3cf8192e86414e0fa57402433",
+          "core_sha256": "0698536302de4ae4945418952452891b0527ef1d13e1d54c3467c2ee1d327411",
+          "exports": [
+            "q24_gemv"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 2970,
+          "object_sha256": "5c927cce0e18a858c7d738f82e30d7378a2eca38f979d99e8416b45df1c97866",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "8ba9af8001591d6a7bde9411e2f6b07f49ebfe9144e086c1bf9edd1faf036f69",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "owner": {
+          "artifact_sha256": "db7e66d3749821be5c840dd79d3799025de28441a9c90dbf806eee116a057819",
+          "core_sha256": "590dd697be83e861401bfd4acf9eaf4e0a9b06aac6d518823d28f1b458e5c75d",
+          "exports": [
+            "owner_gate",
+            "owner_previous",
+            "owner_quant"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 7812,
+          "object_sha256": "8a236b3c66d2c0ac8f015cbfe33a21691312a90012fc6478ee8f1fc2663d0983",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "second_core": "590dd697be83e861401bfd4acf9eaf4e0a9b06aac6d518823d28f1b458e5c75d",
+          "source_sha256": "4a9033fcca65ee195879ff3aa79edbc1a989ec72dceb02a234f6ed880032302d",
+          "target": "x86_64-unknown-linux-gnu"
+        }
+      },
+      "heads": "9363a79a3c69710e82ccc8a6dd3b4e2dc6f4306c52d20ed70fb259e10ff755d6",
+      "heads_script": "a252f1217b46f22f6397839f09a5d6a28edcefe32851ddf7ea90f5de0337fd9e",
+      "hidden": "965a200a8ec655afe0c7bb19fe0beea9a49c6e418c405efeff5cbcf1578b382e",
+      "initial_commit": "4e9577eef9e9dd255a2fa5350e0242c2acad740bb76c69d1173330e4b2bd22d8",
+      "inputs": "2f43ce33c303324131d835cabe065245aabb083f8bf8dfa1ee068e65965ee487",
+      "max_rss_kib": 51524,
+      "parent": "d3968a3fe59cae347683c3e441c0467b9b0d0de8e66408de8850ff232b1c2a66",
+      "parent_manifest": "bb307e26b71aea479d9a191ad026d41e551d2d4a878eb94d1ebcfff2562636ae",
+      "positions": [
+        5,
+        8
+      ],
+      "previous_state_sha256": [
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "6848cf50743fdbd58cd0b989fb824229b70ff828a3f14e4cd4d03d19cb3737de",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "3d61c3898ab2e1c5b506b1d7bc74e20cb233be3fe92627276301f4887f3115b6",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635",
+        "13b49dc7ae4912c4343fb12fc03aed5230fa3b3e0f371b140f3267037a5f8635"
+      ],
+      "q24_macs": 4430626816,
+      "q24_rows": 4370432,
+      "repo_order": [
+        "rails/rails",
+        "kubernetes/kubernetes",
+        "nodejs/node",
+        "denoland/deno",
+        "vitejs/vite",
+        "vuejs/core",
+        "facebook/react",
+        "redis/redis",
+        "neovim/neovim",
+        "home-assistant/core",
+        "llvm/llvm-project"
+      ],
+      "script": "ea2080f0db0265f4d9787af6421baa504882025080192f0e008692b3cf17cf29",
+      "state_file": "7520cdc7ef81a7b3a73052744fd688ba30272ed5cf3c24200a6f73bd7dfccd19",
+      "state_pairs": 1081344,
+      "state_sha256": [
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "b700727ff206f2c13dfdc21a09cc1a032489c33b3c7ea5dee3f11e1fea370b30",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "e2e5e8d730ba8735438e181722d266e301ec11fa711ce2b4fcffc669eaeb46f7",
+        "76985e93ac8661052005931bbdffead9fea670be209c135cbb505c5ebad458e6",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd"
+      ],
+      "stream_calls": 264
+    },
+    {
+      "body_sha256": "625ae5b890715878a9e7c1c2df545638aebc272aaee3dbe0e118a82d1477e32e",
+      "builds": {
+        "affine": {
+          "artifact_bytes": 13712,
+          "artifact_sha256": "fbebdadef63f3f360fe6aac18d277030479383e3cf8192e86414e0fa57402433",
+          "core_sha256": "0698536302de4ae4945418952452891b0527ef1d13e1d54c3467c2ee1d327411",
+          "exports": [
+            "q24_gemv"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 2970,
+          "object_sha256": "5c927cce0e18a858c7d738f82e30d7378a2eca38f979d99e8416b45df1c97866",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "8ba9af8001591d6a7bde9411e2f6b07f49ebfe9144e086c1bf9edd1faf036f69",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "layers": {
+          "artifact_bytes": 18040,
+          "artifact_sha256": "2382635477970924fc054a9ae2257b22ba9b97d4844b91ea549b2801752a7592",
+          "core_sha256": "42fcba9338d09f738248ea9fc08d7a23bfe7bfc89cede5c0ff1d9c2600a20527",
+          "exports": [
+            "isqrt54",
+            "q27_residual",
+            "q27_rms",
+            "q29_mix"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 6333,
+          "object_sha256": "4b42d53a7e3bb0e8ddc1ae629808d93f60002573045d47b912a7ddc5e25889f9",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "1eac11a39a849c491d94520b3ab616dc22fe227d10d6d8de1fac56d8715be023",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "stream": {
+          "artifact_bytes": 22280,
+          "artifact_sha256": "88b5fe87c609dd1a1e90505974d9732f421f0d923761a00a397326d69b5e5af5",
+          "compile_ns": 108725304,
+          "core_sha256": "78532160d187c76af29437f81f643e7d0845e66320117928a09d86c7c6971531",
+          "exports": [
+            "expneg29",
+            "mul29",
+            "phi19",
+            "phi29",
+            "q29_stream",
+            "sigmoid29"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 10443,
+          "object_sha256": "39fd06c2ce13a351f49051e5d24aec6033ce090ecd690d8bbf4d3f7e3333d9e7",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "second_core": "78532160d187c76af29437f81f643e7d0845e66320117928a09d86c7c6971531",
+          "source_sha256": "e6de36e6317f668e8da7323ec493d32a40d965ded8dfc696e508ac8c08f28435",
+          "target": "x86_64-unknown-linux-gnu"
+        }
+      },
+      "commit": "485cff9b75b57d8d196dbfb88132f036381c68fe6a1e27402c005b4478aa0434",
+      "drive_install": "e61422e3eba29f1780dbddf0890522f90811d876a803ded4efe75cf68edf7861",
+      "elapsed_ns": 49077326441,
+      "end": 12,
+      "extrema": [
+        0.6677306890487671,
+        6.549630165100098,
+        0.3838180601596832
+      ],
+      "frame_hashes": [
+        [
+          "c63faf6b06883ac072748e9e64c05f0bcd8d62c07b92d92dc7fda368d915cea4",
+          "a43e1ad42bc2f21ca812db6bdbc7bab9a50dfee7527d7adaa09986e135e10f4c",
+          "713ac7dbe6615a579a29433c1654092f4cbbf8980883e03a1299f651a9450bcb",
+          "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5"
+        ],
+        [
+          "c63faf6b06883ac072748e9e64c05f0bcd8d62c07b92d92dc7fda368d915cea4",
+          "a43e1ad42bc2f21ca812db6bdbc7bab9a50dfee7527d7adaa09986e135e10f4c",
+          "713ac7dbe6615a579a29433c1654092f4cbbf8980883e03a1299f651a9450bcb",
+          "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5"
+        ],
+        [
+          "c63faf6b06883ac072748e9e64c05f0bcd8d62c07b92d92dc7fda368d915cea4",
+          "a43e1ad42bc2f21ca812db6bdbc7bab9a50dfee7527d7adaa09986e135e10f4c",
+          "713ac7dbe6615a579a29433c1654092f4cbbf8980883e03a1299f651a9450bcb",
+          "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5"
+        ],
+        [
+          "6beb247c16a7e9ba03030be953026db21143510726e528425ba541141ca69e1b",
+          "f989c653bc68fb392e9973ce417ad86e9bd2b79ecd12f2ecce809f08328495dd",
+          "5a875d11645d8a057a1463a972debd4af54eadae798553dd5eb2d6dc0de8590b",
+          "42f1853f2ed19584d1656a5a3e63862b74590a6ab1a1152e41c7efd38059c15c"
+        ],
+        [
+          "c63faf6b06883ac072748e9e64c05f0bcd8d62c07b92d92dc7fda368d915cea4",
+          "a43e1ad42bc2f21ca812db6bdbc7bab9a50dfee7527d7adaa09986e135e10f4c",
+          "713ac7dbe6615a579a29433c1654092f4cbbf8980883e03a1299f651a9450bcb",
+          "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5"
+        ],
+        [
+          "b8b84d6169b8ed51aefdc03f506b2e8cc6b04f4b12a09190ca7007a7d62b3ed0",
+          "2c7301386756329191c2d7e04e1bc6ebe28742148a32d6f560a20df5e5b46862",
+          "c8a1bc9ee2ec12021748d598b0b664e7298f0461bb00415e6a2f9433562ca448",
+          "c2b9b6a4da54f15055fae5c6fae15c8bf8cb17ba6bd2dea5411b1cefe9472bf3"
+        ],
+        [
+          "e24cecc71b42358c25f6dcb4fa074312a34897d9576532a2697b5a5c4feab6d8",
+          "4939059f4392ca13e2227500f07ca5681b9404380c418d8902012eb6d05e184c",
+          "5e748e93962b66a3c9013f10691bb91e0d9f59467fc934b67400957d6e890729",
+          "b6a742ad9101dfc80e812ab1588f1111ff13a921ecda902134d8c8bb44149731"
+        ],
+        [
+          "c63faf6b06883ac072748e9e64c05f0bcd8d62c07b92d92dc7fda368d915cea4",
+          "a43e1ad42bc2f21ca812db6bdbc7bab9a50dfee7527d7adaa09986e135e10f4c",
+          "713ac7dbe6615a579a29433c1654092f4cbbf8980883e03a1299f651a9450bcb",
+          "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5"
+        ],
+        [
+          "c63faf6b06883ac072748e9e64c05f0bcd8d62c07b92d92dc7fda368d915cea4",
+          "a43e1ad42bc2f21ca812db6bdbc7bab9a50dfee7527d7adaa09986e135e10f4c",
+          "713ac7dbe6615a579a29433c1654092f4cbbf8980883e03a1299f651a9450bcb",
+          "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5"
+        ],
+        [
+          "c63faf6b06883ac072748e9e64c05f0bcd8d62c07b92d92dc7fda368d915cea4",
+          "a43e1ad42bc2f21ca812db6bdbc7bab9a50dfee7527d7adaa09986e135e10f4c",
+          "713ac7dbe6615a579a29433c1654092f4cbbf8980883e03a1299f651a9450bcb",
+          "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5"
+        ],
+        [
+          "c63faf6b06883ac072748e9e64c05f0bcd8d62c07b92d92dc7fda368d915cea4",
+          "a43e1ad42bc2f21ca812db6bdbc7bab9a50dfee7527d7adaa09986e135e10f4c",
+          "713ac7dbe6615a579a29433c1654092f4cbbf8980883e03a1299f651a9450bcb",
+          "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5"
+        ]
+      ],
+      "gate_script": "ddaece3354812f96b07923de6805c5cdb088d14dfe22ff7181d25a37fd594ccf",
+      "generation": 2,
+      "head_builds": {
+        "edit": {
+          "artifact_bytes": 13720,
+          "artifact_sha256": "6e459b615ece4c0ed545641a92e0b3c047f1894804c2b70508808a0e56adcc48",
+          "core_sha256": "5dcdc277c3d3a22ab5c4bbd99513f4724d2e0a86c834471bca60e69878a90bdf",
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 2021,
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "2516803bca81ee3c27740418f7f560679cdd2c6a844c45f69c43fdf6229a5d49",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "heads": {
+          "artifact_bytes": 13712,
+          "artifact_sha256": "fbebdadef63f3f360fe6aac18d277030479383e3cf8192e86414e0fa57402433",
+          "core_sha256": "0698536302de4ae4945418952452891b0527ef1d13e1d54c3467c2ee1d327411",
+          "exports": [
+            "q24_gemv"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 2970,
+          "object_sha256": "5c927cce0e18a858c7d738f82e30d7378a2eca38f979d99e8416b45df1c97866",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "8ba9af8001591d6a7bde9411e2f6b07f49ebfe9144e086c1bf9edd1faf036f69",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "owner": {
+          "artifact_sha256": "db7e66d3749821be5c840dd79d3799025de28441a9c90dbf806eee116a057819",
+          "core_sha256": "590dd697be83e861401bfd4acf9eaf4e0a9b06aac6d518823d28f1b458e5c75d",
+          "exports": [
+            "owner_gate",
+            "owner_previous",
+            "owner_quant"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 7812,
+          "object_sha256": "8a236b3c66d2c0ac8f015cbfe33a21691312a90012fc6478ee8f1fc2663d0983",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "second_core": "590dd697be83e861401bfd4acf9eaf4e0a9b06aac6d518823d28f1b458e5c75d",
+          "source_sha256": "4a9033fcca65ee195879ff3aa79edbc1a989ec72dceb02a234f6ed880032302d",
+          "target": "x86_64-unknown-linux-gnu"
+        }
+      },
+      "heads": "9363a79a3c69710e82ccc8a6dd3b4e2dc6f4306c52d20ed70fb259e10ff755d6",
+      "heads_script": "a252f1217b46f22f6397839f09a5d6a28edcefe32851ddf7ea90f5de0337fd9e",
+      "hidden": "d3097a7a7afb8da0852f08d9944269b2ab71e19ae0f750313c4f85d58d25d677",
+      "initial_commit": "d3ea12cca100abae98ef7459e91954ef1fcbd8293e70d7ee6645f505b03386d9",
+      "inputs": "ae16858e26421a55acd7ca0d89a9f48badd94cfea745c1fafca0e34e2a2c86bb",
+      "max_rss_kib": 51284,
+      "parent": "d3968a3fe59cae347683c3e441c0467b9b0d0de8e66408de8850ff232b1c2a66",
+      "parent_manifest": "bb307e26b71aea479d9a191ad026d41e551d2d4a878eb94d1ebcfff2562636ae",
+      "positions": [
+        9,
+        12
+      ],
+      "previous_state_sha256": [
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "b700727ff206f2c13dfdc21a09cc1a032489c33b3c7ea5dee3f11e1fea370b30",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "e2e5e8d730ba8735438e181722d266e301ec11fa711ce2b4fcffc669eaeb46f7",
+        "76985e93ac8661052005931bbdffead9fea670be209c135cbb505c5ebad458e6",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd",
+        "f7f33bbc39841a46258ce3810a9999aa4cd469b2b1df49f15fd71cd9cac787fd"
+      ],
+      "q24_macs": 4430626816,
+      "q24_rows": 4370432,
+      "repo_order": [
+        "rails/rails",
+        "kubernetes/kubernetes",
+        "nodejs/node",
+        "denoland/deno",
+        "vitejs/vite",
+        "vuejs/core",
+        "facebook/react",
+        "redis/redis",
+        "neovim/neovim",
+        "home-assistant/core",
+        "llvm/llvm-project"
+      ],
+      "script": "ea2080f0db0265f4d9787af6421baa504882025080192f0e008692b3cf17cf29",
+      "state_file": "f0255a6847043b394aaccbb8e15c7321537b18b1570c20a495b5d4d952828ec3",
+      "state_pairs": 1081344,
+      "state_sha256": [
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "42f1853f2ed19584d1656a5a3e63862b74590a6ab1a1152e41c7efd38059c15c",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "c2b9b6a4da54f15055fae5c6fae15c8bf8cb17ba6bd2dea5411b1cefe9472bf3",
+        "b6a742ad9101dfc80e812ab1588f1111ff13a921ecda902134d8c8bb44149731",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5"
+      ],
+      "stream_calls": 264
+    },
+    {
+      "body_sha256": "625ae5b890715878a9e7c1c2df545638aebc272aaee3dbe0e118a82d1477e32e",
+      "builds": {
+        "affine": {
+          "artifact_bytes": 13712,
+          "artifact_sha256": "fbebdadef63f3f360fe6aac18d277030479383e3cf8192e86414e0fa57402433",
+          "core_sha256": "0698536302de4ae4945418952452891b0527ef1d13e1d54c3467c2ee1d327411",
+          "exports": [
+            "q24_gemv"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 2970,
+          "object_sha256": "5c927cce0e18a858c7d738f82e30d7378a2eca38f979d99e8416b45df1c97866",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "8ba9af8001591d6a7bde9411e2f6b07f49ebfe9144e086c1bf9edd1faf036f69",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "layers": {
+          "artifact_bytes": 18040,
+          "artifact_sha256": "2382635477970924fc054a9ae2257b22ba9b97d4844b91ea549b2801752a7592",
+          "core_sha256": "42fcba9338d09f738248ea9fc08d7a23bfe7bfc89cede5c0ff1d9c2600a20527",
+          "exports": [
+            "isqrt54",
+            "q27_residual",
+            "q27_rms",
+            "q29_mix"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 6333,
+          "object_sha256": "4b42d53a7e3bb0e8ddc1ae629808d93f60002573045d47b912a7ddc5e25889f9",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "1eac11a39a849c491d94520b3ab616dc22fe227d10d6d8de1fac56d8715be023",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "stream": {
+          "artifact_bytes": 22280,
+          "artifact_sha256": "88b5fe87c609dd1a1e90505974d9732f421f0d923761a00a397326d69b5e5af5",
+          "compile_ns": 100227986,
+          "core_sha256": "78532160d187c76af29437f81f643e7d0845e66320117928a09d86c7c6971531",
+          "exports": [
+            "expneg29",
+            "mul29",
+            "phi19",
+            "phi29",
+            "q29_stream",
+            "sigmoid29"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 10443,
+          "object_sha256": "39fd06c2ce13a351f49051e5d24aec6033ce090ecd690d8bbf4d3f7e3333d9e7",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "second_core": "78532160d187c76af29437f81f643e7d0845e66320117928a09d86c7c6971531",
+          "source_sha256": "e6de36e6317f668e8da7323ec493d32a40d965ded8dfc696e508ac8c08f28435",
+          "target": "x86_64-unknown-linux-gnu"
+        }
+      },
+      "commit": "91a2567b7ddceea4430dff7845f81122cdf6819fda89352667ca2cc651113567",
+      "drive_install": "e61422e3eba29f1780dbddf0890522f90811d876a803ded4efe75cf68edf7861",
+      "elapsed_ns": 63959760183,
+      "end": 16,
+      "extrema": [
+        0.7255461812019348,
+        6.608076095581055,
+        0.4087827503681183
+      ],
+      "frame_hashes": [
+        [
+          "5444b70fd2d993975a3c8064bc523b9f114da4e5438a945cc7391d7e324c92d6",
+          "a531c26aef9ff6f47ac46ad90348ed1b995f3a864aa12a79df189bc35cbc219a",
+          "9685442b3822fc717610a10dbc0a3a394d0928849400b0124862eed479db1a07",
+          "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8"
+        ],
+        [
+          "5444b70fd2d993975a3c8064bc523b9f114da4e5438a945cc7391d7e324c92d6",
+          "a531c26aef9ff6f47ac46ad90348ed1b995f3a864aa12a79df189bc35cbc219a",
+          "9685442b3822fc717610a10dbc0a3a394d0928849400b0124862eed479db1a07",
+          "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8"
+        ],
+        [
+          "5444b70fd2d993975a3c8064bc523b9f114da4e5438a945cc7391d7e324c92d6",
+          "a531c26aef9ff6f47ac46ad90348ed1b995f3a864aa12a79df189bc35cbc219a",
+          "9685442b3822fc717610a10dbc0a3a394d0928849400b0124862eed479db1a07",
+          "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8"
+        ],
+        [
+          "23e79a210a38a05e548254bec16c18df47f5a5d0a6ceabf246212f5b09b330fe",
+          "bfa0f9572653587159ffd40e17f1dcc5ddb3bd50b20087d349829db297193051",
+          "b3cb48bc6998b4a92026fbcd7c2f58ba0fba3efa302523d2da50d09feb98a446",
+          "9f069f29b24407fe9d9f31cfaa968831e708fe7e073628cc328982ac93bf1225"
+        ],
+        [
+          "5444b70fd2d993975a3c8064bc523b9f114da4e5438a945cc7391d7e324c92d6",
+          "a531c26aef9ff6f47ac46ad90348ed1b995f3a864aa12a79df189bc35cbc219a",
+          "9685442b3822fc717610a10dbc0a3a394d0928849400b0124862eed479db1a07",
+          "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8"
+        ],
+        [
+          "a93875fed1d3dd1d699ee259e0ad22c2316ca3c333b6bb7d3887a0fd35fa839c",
+          "138d6c66c6a31eb74b6928affaff8a86684efa8667236caf88360f61f4d5b111",
+          "bdac9cb522eb0198eb612ab1dd9ed09d1b22ad08f3d235624e9a181207d51aad",
+          "7eaf2a495f665d152367bca021bb3a848d4c9733d9025b1102160d5f18517d3e"
+        ],
+        [
+          "522dbd8856ab40348b64cd8076f8d7c0c7fea83dcdfab9837ef6863805208f89",
+          "91bc69cd88776fa5cc852e7b2a7ff34e96bf38eaec73dbe112f0d92266231442",
+          "c1118f426a7f101af72b464506315aa0853eb41a8e2dafe8f76832a94d7a8bed",
+          "01521a9094ac0897f5c67c0f664d423e197cb7b2b46e154bac9b00d17eebbe93"
+        ],
+        [
+          "5444b70fd2d993975a3c8064bc523b9f114da4e5438a945cc7391d7e324c92d6",
+          "a531c26aef9ff6f47ac46ad90348ed1b995f3a864aa12a79df189bc35cbc219a",
+          "9685442b3822fc717610a10dbc0a3a394d0928849400b0124862eed479db1a07",
+          "d2785836f9df1a5040f3b18e72bde23d2d62007fa2970f41fb25406c379ba7ea"
+        ],
+        [
+          "5444b70fd2d993975a3c8064bc523b9f114da4e5438a945cc7391d7e324c92d6",
+          "a531c26aef9ff6f47ac46ad90348ed1b995f3a864aa12a79df189bc35cbc219a",
+          "9685442b3822fc717610a10dbc0a3a394d0928849400b0124862eed479db1a07",
+          "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8"
+        ],
+        [
+          "5444b70fd2d993975a3c8064bc523b9f114da4e5438a945cc7391d7e324c92d6",
+          "a531c26aef9ff6f47ac46ad90348ed1b995f3a864aa12a79df189bc35cbc219a",
+          "9685442b3822fc717610a10dbc0a3a394d0928849400b0124862eed479db1a07",
+          "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8"
+        ],
+        [
+          "5444b70fd2d993975a3c8064bc523b9f114da4e5438a945cc7391d7e324c92d6",
+          "a531c26aef9ff6f47ac46ad90348ed1b995f3a864aa12a79df189bc35cbc219a",
+          "9685442b3822fc717610a10dbc0a3a394d0928849400b0124862eed479db1a07",
+          "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8"
+        ]
+      ],
+      "gate_script": "ddaece3354812f96b07923de6805c5cdb088d14dfe22ff7181d25a37fd594ccf",
+      "generation": 2,
+      "head_builds": {
+        "edit": {
+          "artifact_bytes": 13720,
+          "artifact_sha256": "6e459b615ece4c0ed545641a92e0b3c047f1894804c2b70508808a0e56adcc48",
+          "core_sha256": "5dcdc277c3d3a22ab5c4bbd99513f4724d2e0a86c834471bca60e69878a90bdf",
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 2021,
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "2516803bca81ee3c27740418f7f560679cdd2c6a844c45f69c43fdf6229a5d49",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "heads": {
+          "artifact_bytes": 13712,
+          "artifact_sha256": "fbebdadef63f3f360fe6aac18d277030479383e3cf8192e86414e0fa57402433",
+          "core_sha256": "0698536302de4ae4945418952452891b0527ef1d13e1d54c3467c2ee1d327411",
+          "exports": [
+            "q24_gemv"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 2970,
+          "object_sha256": "5c927cce0e18a858c7d738f82e30d7378a2eca38f979d99e8416b45df1c97866",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "source_sha256": "8ba9af8001591d6a7bde9411e2f6b07f49ebfe9144e086c1bf9edd1faf036f69",
+          "target": "x86_64-unknown-linux-gnu"
+        },
+        "owner": {
+          "artifact_sha256": "db7e66d3749821be5c840dd79d3799025de28441a9c90dbf806eee116a057819",
+          "core_sha256": "590dd697be83e861401bfd4acf9eaf4e0a9b06aac6d518823d28f1b458e5c75d",
+          "exports": [
+            "owner_gate",
+            "owner_previous",
+            "owner_quant"
+          ],
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "machine_text_bytes": 7812,
+          "object_sha256": "8a236b3c66d2c0ac8f015cbfe33a21691312a90012fc6478ee8f1fc2663d0983",
+          "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+          "second_core": "590dd697be83e861401bfd4acf9eaf4e0a9b06aac6d518823d28f1b458e5c75d",
+          "source_sha256": "4a9033fcca65ee195879ff3aa79edbc1a989ec72dceb02a234f6ed880032302d",
+          "target": "x86_64-unknown-linux-gnu"
+        }
+      },
+      "heads": "9363a79a3c69710e82ccc8a6dd3b4e2dc6f4306c52d20ed70fb259e10ff755d6",
+      "heads_script": "a252f1217b46f22f6397839f09a5d6a28edcefe32851ddf7ea90f5de0337fd9e",
+      "hidden": "02eaf5168d50c68f5ca69f3995f3999efa893bfaf3db3f2a39a048b627970607",
+      "initial_commit": "485cff9b75b57d8d196dbfb88132f036381c68fe6a1e27402c005b4478aa0434",
+      "inputs": "570ba7e72f0a14c1ce5a4ade5799ea36d048fd8077b24b0da04ceb4efe4d35be",
+      "max_rss_kib": 51492,
+      "parent": "d3968a3fe59cae347683c3e441c0467b9b0d0de8e66408de8850ff232b1c2a66",
+      "parent_manifest": "bb307e26b71aea479d9a191ad026d41e551d2d4a878eb94d1ebcfff2562636ae",
+      "positions": [
+        13,
+        16
+      ],
+      "previous_state_sha256": [
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "42f1853f2ed19584d1656a5a3e63862b74590a6ab1a1152e41c7efd38059c15c",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "c2b9b6a4da54f15055fae5c6fae15c8bf8cb17ba6bd2dea5411b1cefe9472bf3",
+        "b6a742ad9101dfc80e812ab1588f1111ff13a921ecda902134d8c8bb44149731",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5",
+        "a2015e124ef5a53d0217bdaf0422e1d494a41e185690025c01680b1dcafaccf5"
+      ],
+      "q24_macs": 4430626816,
+      "q24_rows": 4370432,
+      "repo_order": [
+        "rails/rails",
+        "kubernetes/kubernetes",
+        "nodejs/node",
+        "denoland/deno",
+        "vitejs/vite",
+        "vuejs/core",
+        "facebook/react",
+        "redis/redis",
+        "neovim/neovim",
+        "home-assistant/core",
+        "llvm/llvm-project"
+      ],
+      "script": "ea2080f0db0265f4d9787af6421baa504882025080192f0e008692b3cf17cf29",
+      "state_file": "c0c26fe6828b3701668c5178fc25d1c32ac007247fdd48d091196d251406c235",
+      "state_pairs": 1081344,
+      "state_sha256": [
+        "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8",
+        "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8",
+        "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8",
+        "9f069f29b24407fe9d9f31cfaa968831e708fe7e073628cc328982ac93bf1225",
+        "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8",
+        "7eaf2a495f665d152367bca021bb3a848d4c9733d9025b1102160d5f18517d3e",
+        "01521a9094ac0897f5c67c0f664d423e197cb7b2b46e154bac9b00d17eebbe93",
+        "d2785836f9df1a5040f3b18e72bde23d2d62007fa2970f41fb25406c379ba7ea",
+        "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8",
+        "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8",
+        "f2bb3f40f1999ba111d81369b8598ca62802b576925229535d880c7e54bd29d8"
+      ],
+      "stream_calls": 264
+    }
+  ]
+}

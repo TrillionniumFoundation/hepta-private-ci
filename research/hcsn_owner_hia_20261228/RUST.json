@@ -1,0 +1,2388 @@
+{
+  "compared": 11,
+  "expected": 11,
+  "agreed": {
+    "inputs": 11,
+    "take": 11,
+    "prior": 11,
+    "active": 11,
+    "candidate": 11,
+    "hidden": 0,
+    "logits": 0
+  },
+  "visible_max": {
+    "selected_readouts_q24": 6,
+    "estimate": 1.1920928955078125e-07,
+    "metric": 7.220456060830216e-08,
+    "qualification": 1.2361124715476457e-07
+  },
+  "matched_reconstructions": {
+    "host": 0,
+    "reduced": 11
+  },
+  "dual_hash_verified": 11,
+  "full_vector": {
+    "hidden": {
+      "count": 180224,
+      "different": 173578,
+      "over_tolerance": 0,
+      "max_q24": 227,
+      "max_real": 1.3530254364013672e-05
+    },
+    "parent": {
+      "count": 4928,
+      "different": 4406,
+      "over_tolerance": 0,
+      "max_q24": 33,
+      "max_real": 1.9669532775878906e-06
+    },
+    "candidate": {
+      "count": 143,
+      "different": 104,
+      "over_tolerance": 0,
+      "max_q24": 2,
+      "max_real": 1.1920928955078125e-07
+    },
+    "logits": {
+      "count": 4928,
+      "different": 4394,
+      "over_tolerance": 0,
+      "max_q24": 33,
+      "max_real": 1.9669532775878906e-06
+    },
+    "previous": {
+      "count": 1408,
+      "different": 1118,
+      "over_tolerance": 0,
+      "max_q24": 10,
+      "max_real": 5.960464477539062e-07
+    }
+  },
+  "robust_box_count": 11,
+  "tolerance": 0.0001,
+  "max_qualification_q24": 4,
+  "complete_pass": true,
+  "records": [
+    {
+      "repo": "rails/rails",
+      "source_sha256": "3045451b25ba59487a0efcacccaa32354387cdb57ca384aaa47e5b7ba15c2706",
+      "visible": {
+        "same": {
+          "inputs": true,
+          "take": true,
+          "prior": true,
+          "active": true,
+          "candidate": true,
+          "hidden": false,
+          "logits": false
+        },
+        "difference_q24": {
+          "first_active_q24": -2,
+          "first_parent_q24": -2,
+          "first_prediction_q24": -6,
+          "last_parent_q24": -3
+        },
+        "qualification_max": 6.135592927822286e-08,
+        "estimate_max": {
+          "admit": 1.1920928955078125e-07,
+          "never": 1.1920928955078125e-07,
+          "always": 5.960464477539063e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 5.960464477539063e-08,
+          "last": 0.0
+        },
+        "score_max": {
+          "admit": 1.4206622037625516e-08,
+          "never": 1.4206622037625516e-08,
+          "always": 1.104191916026509e-08,
+          "constant": 1.0755285551056204e-16,
+          "laplace": 8.673617379884035e-19,
+          "readonly": 9.946552758516303e-09,
+          "last": 0.0
+        }
+      },
+      "mirrors": {
+        "host": {
+          "hidden_sha256": "11d412079d50bf0f604198e9207db57d8d5a3ef8c0265a66be66d83a36f69347",
+          "logits_sha256": "e3afd85b0d5efea52ba8aa490544f59d0fd08ad5a5c5525849e8ecd3e551863a",
+          "hidden_match": false,
+          "logits_match": false,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        },
+        "reduced": {
+          "hidden_sha256": "01d548e5ec14b23cf44338fab0ce1e57192530147753f2072e41332b38adfb83",
+          "logits_sha256": "68bfe448bfa1f92ac5bc714d51bf3127639b1801a1f07d18ee81f9f14b371251",
+          "hidden_match": true,
+          "logits_match": true,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        }
+      },
+      "matched": {
+        "fields": {
+          "hidden": {
+            "count": 16384,
+            "different": 15792,
+            "max_q24": 227,
+            "over_tolerance": 0,
+            "max_each_step": [
+              185,
+              168,
+              227,
+              168,
+              194,
+              141,
+              140,
+              97,
+              128,
+              86,
+              106,
+              88,
+              100,
+              86,
+              101,
+              102
+            ]
+          },
+          "parent": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "candidate": {
+            "count": 13,
+            "different": 10,
+            "max_q24": 2,
+            "over_tolerance": 0,
+            "max_each_step": [
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "logits": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "previous": {
+            "count": 128,
+            "different": 103,
+            "max_q24": 10,
+            "over_tolerance": 0,
+            "max_each_step": [
+              0,
+              10,
+              8,
+              8,
+              6,
+              8,
+              6,
+              8,
+              6,
+              6,
+              4,
+              6,
+              4,
+              4,
+              2,
+              4
+            ]
+          }
+        },
+        "qualification_q24": 4,
+        "inside_box": true,
+        "exact_rust_qualification": {
+          "words": [
+            0,
+            28426952377444,
+            29710446255883,
+            4517805474,
+            4517805490,
+            4527829100,
+            4527829116
+          ],
+          "decision": false,
+          "degree": 32,
+          "qualify": [
+            [
+              0.02524820563948893,
+              0.025291210752943896
+            ],
+            [
+              0.026388177204135665,
+              0.02639932878620877
+            ]
+          ],
+          "float_decision": false,
+          "exact_sse_advantage": -1283493878439,
+          "risk_sum_lower_advantage": -0.009335229828179414,
+          "risk_sum_upper_advantage": -0.009335229828179414
+        }
+      }
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "source_sha256": "55e5fd1b264b6b857e9242b7383c13ca13c8110ef6fdc166d0c10ae31a163854",
+      "visible": {
+        "same": {
+          "inputs": true,
+          "take": true,
+          "prior": true,
+          "active": true,
+          "candidate": true,
+          "hidden": false,
+          "logits": false
+        },
+        "difference_q24": {
+          "first_active_q24": -2,
+          "first_parent_q24": -2,
+          "first_prediction_q24": -6,
+          "last_parent_q24": -3
+        },
+        "qualification_max": 6.135592927822286e-08,
+        "estimate_max": {
+          "admit": 1.1920928955078125e-07,
+          "never": 1.1920928955078125e-07,
+          "always": 5.960464477539063e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 5.960464477539063e-08,
+          "last": 0.0
+        },
+        "score_max": {
+          "admit": 1.4206622037625516e-08,
+          "never": 1.4206622037625516e-08,
+          "always": 1.104191916026509e-08,
+          "constant": 1.0755285551056204e-16,
+          "laplace": 8.673617379884035e-19,
+          "readonly": 9.946552758516303e-09,
+          "last": 0.0
+        }
+      },
+      "mirrors": {
+        "host": {
+          "hidden_sha256": "11d412079d50bf0f604198e9207db57d8d5a3ef8c0265a66be66d83a36f69347",
+          "logits_sha256": "e3afd85b0d5efea52ba8aa490544f59d0fd08ad5a5c5525849e8ecd3e551863a",
+          "hidden_match": false,
+          "logits_match": false,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        },
+        "reduced": {
+          "hidden_sha256": "01d548e5ec14b23cf44338fab0ce1e57192530147753f2072e41332b38adfb83",
+          "logits_sha256": "68bfe448bfa1f92ac5bc714d51bf3127639b1801a1f07d18ee81f9f14b371251",
+          "hidden_match": true,
+          "logits_match": true,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        }
+      },
+      "matched": {
+        "fields": {
+          "hidden": {
+            "count": 16384,
+            "different": 15792,
+            "max_q24": 227,
+            "over_tolerance": 0,
+            "max_each_step": [
+              185,
+              168,
+              227,
+              168,
+              194,
+              141,
+              140,
+              97,
+              128,
+              86,
+              106,
+              88,
+              100,
+              86,
+              101,
+              102
+            ]
+          },
+          "parent": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "candidate": {
+            "count": 13,
+            "different": 10,
+            "max_q24": 2,
+            "over_tolerance": 0,
+            "max_each_step": [
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "logits": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "previous": {
+            "count": 128,
+            "different": 103,
+            "max_q24": 10,
+            "over_tolerance": 0,
+            "max_each_step": [
+              0,
+              10,
+              8,
+              8,
+              6,
+              8,
+              6,
+              8,
+              6,
+              6,
+              4,
+              6,
+              4,
+              4,
+              2,
+              4
+            ]
+          }
+        },
+        "qualification_q24": 4,
+        "inside_box": true,
+        "exact_rust_qualification": {
+          "words": [
+            0,
+            28426952377444,
+            29710446255883,
+            4517805474,
+            4517805490,
+            4527829100,
+            4527829116
+          ],
+          "decision": false,
+          "degree": 32,
+          "qualify": [
+            [
+              0.02524820563948893,
+              0.025291210752943896
+            ],
+            [
+              0.026388177204135665,
+              0.02639932878620877
+            ]
+          ],
+          "float_decision": false,
+          "exact_sse_advantage": -1283493878439,
+          "risk_sum_lower_advantage": -0.009335229828179414,
+          "risk_sum_upper_advantage": -0.009335229828179414
+        }
+      }
+    },
+    {
+      "repo": "nodejs/node",
+      "source_sha256": "5b0203184f975dd072deec7fc330fd513565d822b3bfff60756f7b4b3eaa70ae",
+      "visible": {
+        "same": {
+          "inputs": true,
+          "take": true,
+          "prior": true,
+          "active": true,
+          "candidate": true,
+          "hidden": false,
+          "logits": false
+        },
+        "difference_q24": {
+          "first_active_q24": -2,
+          "first_parent_q24": -2,
+          "first_prediction_q24": -6,
+          "last_parent_q24": -3
+        },
+        "qualification_max": 6.135592927822286e-08,
+        "estimate_max": {
+          "admit": 1.1920928955078125e-07,
+          "never": 1.1920928955078125e-07,
+          "always": 5.960464477539063e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 5.960464477539063e-08,
+          "last": 0.0
+        },
+        "score_max": {
+          "admit": 1.4206622037625516e-08,
+          "never": 1.4206622037625516e-08,
+          "always": 1.104191916026509e-08,
+          "constant": 1.0755285551056204e-16,
+          "laplace": 8.673617379884035e-19,
+          "readonly": 9.946552758516303e-09,
+          "last": 0.0
+        }
+      },
+      "mirrors": {
+        "host": {
+          "hidden_sha256": "11d412079d50bf0f604198e9207db57d8d5a3ef8c0265a66be66d83a36f69347",
+          "logits_sha256": "e3afd85b0d5efea52ba8aa490544f59d0fd08ad5a5c5525849e8ecd3e551863a",
+          "hidden_match": false,
+          "logits_match": false,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        },
+        "reduced": {
+          "hidden_sha256": "01d548e5ec14b23cf44338fab0ce1e57192530147753f2072e41332b38adfb83",
+          "logits_sha256": "68bfe448bfa1f92ac5bc714d51bf3127639b1801a1f07d18ee81f9f14b371251",
+          "hidden_match": true,
+          "logits_match": true,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        }
+      },
+      "matched": {
+        "fields": {
+          "hidden": {
+            "count": 16384,
+            "different": 15792,
+            "max_q24": 227,
+            "over_tolerance": 0,
+            "max_each_step": [
+              185,
+              168,
+              227,
+              168,
+              194,
+              141,
+              140,
+              97,
+              128,
+              86,
+              106,
+              88,
+              100,
+              86,
+              101,
+              102
+            ]
+          },
+          "parent": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "candidate": {
+            "count": 13,
+            "different": 10,
+            "max_q24": 2,
+            "over_tolerance": 0,
+            "max_each_step": [
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "logits": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "previous": {
+            "count": 128,
+            "different": 103,
+            "max_q24": 10,
+            "over_tolerance": 0,
+            "max_each_step": [
+              0,
+              10,
+              8,
+              8,
+              6,
+              8,
+              6,
+              8,
+              6,
+              6,
+              4,
+              6,
+              4,
+              4,
+              2,
+              4
+            ]
+          }
+        },
+        "qualification_q24": 4,
+        "inside_box": true,
+        "exact_rust_qualification": {
+          "words": [
+            0,
+            28426952377444,
+            29710446255883,
+            4517805474,
+            4517805490,
+            4527829100,
+            4527829116
+          ],
+          "decision": false,
+          "degree": 32,
+          "qualify": [
+            [
+              0.02524820563948893,
+              0.025291210752943896
+            ],
+            [
+              0.026388177204135665,
+              0.02639932878620877
+            ]
+          ],
+          "float_decision": false,
+          "exact_sse_advantage": -1283493878439,
+          "risk_sum_lower_advantage": -0.009335229828179414,
+          "risk_sum_upper_advantage": -0.009335229828179414
+        }
+      }
+    },
+    {
+      "repo": "denoland/deno",
+      "source_sha256": "ae96976dbaf544fb5a21a00d2cc3f478f3953044918b90dd18b12e2290723eaf",
+      "visible": {
+        "same": {
+          "inputs": true,
+          "take": true,
+          "prior": true,
+          "active": true,
+          "candidate": true,
+          "hidden": false,
+          "logits": false
+        },
+        "difference_q24": {
+          "first_active_q24": -1,
+          "first_parent_q24": -2,
+          "first_prediction_q24": -4,
+          "last_parent_q24": -2
+        },
+        "qualification_max": 1.018215896597674e-07,
+        "estimate_max": {
+          "admit": 5.960464477539063e-08,
+          "never": 1.1920928955078125e-07,
+          "always": 5.960464477539063e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 5.960464477539063e-08,
+          "last": 0.0
+        },
+        "score_max": {
+          "admit": 6.206980068812484e-09,
+          "never": 7.220456060830216e-08,
+          "always": 6.206980068812484e-09,
+          "constant": 5.551115123125783e-17,
+          "laplace": 5.551115123125783e-17,
+          "readonly": 1.0323214200136377e-08,
+          "last": 0.0
+        }
+      },
+      "mirrors": {
+        "host": {
+          "hidden_sha256": "d6bdb6a789027d2e5a099125a154fc03e4fbea80c0c11619b80982997238ae3b",
+          "logits_sha256": "b64bdbfa8414f1d3052cc051e8c7a4a0d43d11d9f312d2ba99f0ee6da736b968",
+          "hidden_match": false,
+          "logits_match": false,
+          "qualification_max": 0.0,
+          "displayed_max_q24": 0
+        },
+        "reduced": {
+          "hidden_sha256": "c35e5bc56fc13a2564c64ad3efa93aa53191c5b19cbc489ff261580b4fbc7565",
+          "logits_sha256": "8aa7cfc97fae2cd031269f14e1388fae52dee5043e3ccf9db15f2d96237fa10d",
+          "hidden_match": true,
+          "logits_match": true,
+          "qualification_max": 0.0,
+          "displayed_max_q24": 0
+        }
+      },
+      "matched": {
+        "fields": {
+          "hidden": {
+            "count": 16384,
+            "different": 15738,
+            "max_q24": 190,
+            "over_tolerance": 0,
+            "max_each_step": [
+              185,
+              141,
+              190,
+              138,
+              184,
+              143,
+              125,
+              97,
+              140,
+              77,
+              99,
+              90,
+              109,
+              104,
+              116,
+              123
+            ]
+          },
+          "parent": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 30,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              10,
+              24,
+              21,
+              14,
+              16,
+              16,
+              15,
+              19,
+              13,
+              19,
+              16,
+              22,
+              24,
+              14,
+              30
+            ]
+          },
+          "candidate": {
+            "count": 13,
+            "different": 7,
+            "max_q24": 2,
+            "over_tolerance": 0,
+            "max_each_step": [
+              null,
+              null,
+              null,
+              2,
+              2,
+              2,
+              2,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "logits": {
+            "count": 448,
+            "different": 396,
+            "max_q24": 30,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              10,
+              24,
+              21,
+              14,
+              16,
+              16,
+              15,
+              19,
+              13,
+              19,
+              16,
+              22,
+              24,
+              14,
+              30
+            ]
+          },
+          "previous": {
+            "count": 128,
+            "different": 95,
+            "max_q24": 10,
+            "over_tolerance": 0,
+            "max_each_step": [
+              0,
+              10,
+              6,
+              8,
+              8,
+              8,
+              6,
+              6,
+              4,
+              6,
+              4,
+              6,
+              4,
+              6,
+              4,
+              3
+            ]
+          }
+        },
+        "qualification_q24": 3,
+        "inside_box": true,
+        "exact_rust_qualification": {
+          "words": [
+            1,
+            437813338392483,
+            411970033346274,
+            9621212233,
+            9621212264,
+            9090133624,
+            9090133653
+          ],
+          "decision": true,
+          "degree": 32,
+          "qualify": [
+            [
+              0.3888563590170717,
+              0.4032631646021755
+            ],
+            [
+              0.36590289318130154,
+              0.37487283423593126
+            ]
+          ],
+          "float_decision": true,
+          "exact_sse_advantage": 25843305046209,
+          "risk_sum_lower_advantage": 0.4946055020072557,
+          "risk_sum_upper_advantage": 0.4946055020072557
+        }
+      }
+    },
+    {
+      "repo": "vitejs/vite",
+      "source_sha256": "af44f0ab13d09566f4838c0930e64b227e11ca6dadc324f776eee51e83cbee19",
+      "visible": {
+        "same": {
+          "inputs": true,
+          "take": true,
+          "prior": true,
+          "active": true,
+          "candidate": true,
+          "hidden": false,
+          "logits": false
+        },
+        "difference_q24": {
+          "first_active_q24": -2,
+          "first_parent_q24": -2,
+          "first_prediction_q24": -6,
+          "last_parent_q24": -3
+        },
+        "qualification_max": 6.135592927822286e-08,
+        "estimate_max": {
+          "admit": 1.1920928955078125e-07,
+          "never": 1.1920928955078125e-07,
+          "always": 5.960464477539063e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 5.960464477539063e-08,
+          "last": 0.0
+        },
+        "score_max": {
+          "admit": 1.4206622037625516e-08,
+          "never": 1.4206622037625516e-08,
+          "always": 1.104191916026509e-08,
+          "constant": 1.0755285551056204e-16,
+          "laplace": 8.673617379884035e-19,
+          "readonly": 9.946552758516303e-09,
+          "last": 0.0
+        }
+      },
+      "mirrors": {
+        "host": {
+          "hidden_sha256": "11d412079d50bf0f604198e9207db57d8d5a3ef8c0265a66be66d83a36f69347",
+          "logits_sha256": "e3afd85b0d5efea52ba8aa490544f59d0fd08ad5a5c5525849e8ecd3e551863a",
+          "hidden_match": false,
+          "logits_match": false,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        },
+        "reduced": {
+          "hidden_sha256": "01d548e5ec14b23cf44338fab0ce1e57192530147753f2072e41332b38adfb83",
+          "logits_sha256": "68bfe448bfa1f92ac5bc714d51bf3127639b1801a1f07d18ee81f9f14b371251",
+          "hidden_match": true,
+          "logits_match": true,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        }
+      },
+      "matched": {
+        "fields": {
+          "hidden": {
+            "count": 16384,
+            "different": 15792,
+            "max_q24": 227,
+            "over_tolerance": 0,
+            "max_each_step": [
+              185,
+              168,
+              227,
+              168,
+              194,
+              141,
+              140,
+              97,
+              128,
+              86,
+              106,
+              88,
+              100,
+              86,
+              101,
+              102
+            ]
+          },
+          "parent": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "candidate": {
+            "count": 13,
+            "different": 10,
+            "max_q24": 2,
+            "over_tolerance": 0,
+            "max_each_step": [
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "logits": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "previous": {
+            "count": 128,
+            "different": 103,
+            "max_q24": 10,
+            "over_tolerance": 0,
+            "max_each_step": [
+              0,
+              10,
+              8,
+              8,
+              6,
+              8,
+              6,
+              8,
+              6,
+              6,
+              4,
+              6,
+              4,
+              4,
+              2,
+              4
+            ]
+          }
+        },
+        "qualification_q24": 4,
+        "inside_box": true,
+        "exact_rust_qualification": {
+          "words": [
+            0,
+            28426952377444,
+            29710446255883,
+            4517805474,
+            4517805490,
+            4527829100,
+            4527829116
+          ],
+          "decision": false,
+          "degree": 32,
+          "qualify": [
+            [
+              0.02524820563948893,
+              0.025291210752943896
+            ],
+            [
+              0.026388177204135665,
+              0.02639932878620877
+            ]
+          ],
+          "float_decision": false,
+          "exact_sse_advantage": -1283493878439,
+          "risk_sum_lower_advantage": -0.009335229828179414,
+          "risk_sum_upper_advantage": -0.009335229828179414
+        }
+      }
+    },
+    {
+      "repo": "vuejs/core",
+      "source_sha256": "c5c364628d766af794d2c4577b5c633bb0894abc2220efab617bc7ac61eeb4ff",
+      "visible": {
+        "same": {
+          "inputs": true,
+          "take": true,
+          "prior": true,
+          "active": true,
+          "candidate": true,
+          "hidden": false,
+          "logits": false
+        },
+        "difference_q24": {
+          "first_active_q24": -1,
+          "first_parent_q24": -2,
+          "first_prediction_q24": -4,
+          "last_parent_q24": -2
+        },
+        "qualification_max": 1.2361124715476457e-07,
+        "estimate_max": {
+          "admit": 5.960464477539063e-08,
+          "never": 1.1920928955078125e-07,
+          "always": 5.960464477539063e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 5.960464477539063e-08,
+          "last": 0.0
+        },
+        "score_max": {
+          "admit": 1.5385413332236197e-08,
+          "never": 4.1594849897741426e-08,
+          "always": 1.5385413332236197e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 8.56795004389177e-09,
+          "last": 0.0
+        }
+      },
+      "mirrors": {
+        "host": {
+          "hidden_sha256": "7584d0c758a1ecf678fdc510c3bf564a54f69bc319957379b36f497b40041969",
+          "logits_sha256": "fb68ca351ccd4d99a5769943e073ffb62b9e90b7dfde2c931d01f7d236d2cda1",
+          "hidden_match": false,
+          "logits_match": false,
+          "qualification_max": 0.0,
+          "displayed_max_q24": 0
+        },
+        "reduced": {
+          "hidden_sha256": "4e265335d2d19adb7f6ef87beeb8032ccbe2c79e85feadf2b2b048c76e8f068a",
+          "logits_sha256": "5baecbce474e51f6dfac54c34b5f34a3dee7970b1ad04b741dddd454de61d6f0",
+          "hidden_match": true,
+          "logits_match": true,
+          "qualification_max": 0.0,
+          "displayed_max_q24": 0
+        }
+      },
+      "matched": {
+        "fields": {
+          "hidden": {
+            "count": 16384,
+            "different": 15771,
+            "max_q24": 227,
+            "over_tolerance": 0,
+            "max_each_step": [
+              185,
+              168,
+              227,
+              141,
+              183,
+              138,
+              141,
+              100,
+              133,
+              84,
+              104,
+              84,
+              97,
+              84,
+              99,
+              138
+            ]
+          },
+          "parent": {
+            "count": 448,
+            "different": 401,
+            "max_q24": 33,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              17,
+              15,
+              18,
+              17,
+              17,
+              20,
+              16,
+              20,
+              16,
+              17,
+              17,
+              17,
+              33
+            ]
+          },
+          "candidate": {
+            "count": 13,
+            "different": 8,
+            "max_q24": 2,
+            "over_tolerance": 0,
+            "max_each_step": [
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              2,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          "logits": {
+            "count": 448,
+            "different": 397,
+            "max_q24": 33,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              17,
+              15,
+              18,
+              17,
+              17,
+              20,
+              16,
+              20,
+              16,
+              17,
+              17,
+              17,
+              33
+            ]
+          },
+          "previous": {
+            "count": 128,
+            "different": 101,
+            "max_q24": 10,
+            "over_tolerance": 0,
+            "max_each_step": [
+              0,
+              10,
+              8,
+              8,
+              8,
+              8,
+              6,
+              8,
+              4,
+              6,
+              4,
+              6,
+              4,
+              6,
+              4,
+              4
+            ]
+          }
+        },
+        "qualification_q24": 4,
+        "inside_box": true,
+        "exact_rust_qualification": {
+          "words": [
+            1,
+            125278058389547,
+            121607060927538,
+            5433300726,
+            5433300745,
+            5346195086,
+            5346195106
+          ],
+          "decision": true,
+          "degree": 32,
+          "qualify": [
+            [
+              0.11126926792352787,
+              0.11755143933002125
+            ],
+            [
+              0.10800876719899755,
+              0.10947058495451437
+            ]
+          ],
+          "float_decision": true,
+          "exact_sse_advantage": 3670997462009,
+          "risk_sum_lower_advantage": 0.0811234489673126,
+          "risk_sum_upper_advantage": 0.0811234489673126
+        }
+      }
+    },
+    {
+      "repo": "facebook/react",
+      "source_sha256": "ff4220f1c3360bf29a6e2e598f2622e8583be73059f75553874509e4efb754d7",
+      "visible": {
+        "same": {
+          "inputs": true,
+          "take": true,
+          "prior": true,
+          "active": true,
+          "candidate": true,
+          "hidden": false,
+          "logits": false
+        },
+        "difference_q24": {
+          "first_active_q24": -1,
+          "first_parent_q24": -2,
+          "first_prediction_q24": -4,
+          "last_parent_q24": -2
+        },
+        "qualification_max": 1.179947964335959e-07,
+        "estimate_max": {
+          "admit": 5.960464477539063e-08,
+          "never": 1.1920928955078125e-07,
+          "always": 5.960464477539063e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 5.960464477539063e-08,
+          "last": 0.0
+        },
+        "score_max": {
+          "admit": 1.0336940376581838e-08,
+          "never": 2.4415568841001933e-08,
+          "always": 1.0336940376581838e-08,
+          "constant": 1.0755285551056204e-16,
+          "laplace": 1.0408340855860843e-16,
+          "readonly": 1.318679583237059e-08,
+          "last": 0.0
+        }
+      },
+      "mirrors": {
+        "host": {
+          "hidden_sha256": "1c751ea64f49e0469db44ef53bbcdcaead4d7e33ae1501f3a5972cfdd9dab972",
+          "logits_sha256": "9fc0c77b2878a157cf19af5ded280b1366576c5c13ef37548a793ca2b8403d9f",
+          "hidden_match": false,
+          "logits_match": false,
+          "qualification_max": 5.551115123125783e-17,
+          "displayed_max_q24": 0
+        },
+        "reduced": {
+          "hidden_sha256": "e112d18e9055698925c74327f0974984adf64869ba31ac233f96a85ec8c7ad81",
+          "logits_sha256": "13521a75222f61e06f0ade2498be6e0b0c0743d133911257bea243b1470218f9",
+          "hidden_match": true,
+          "logits_match": true,
+          "qualification_max": 5.551115123125783e-17,
+          "displayed_max_q24": 0
+        }
+      },
+      "matched": {
+        "fields": {
+          "hidden": {
+            "count": 16384,
+            "different": 15756,
+            "max_q24": 227,
+            "over_tolerance": 0,
+            "max_each_step": [
+              185,
+              168,
+              227,
+              168,
+              194,
+              141,
+              135,
+              94,
+              126,
+              80,
+              99,
+              82,
+              94,
+              85,
+              99,
+              98
+            ]
+          },
+          "parent": {
+            "count": 448,
+            "different": 404,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              19,
+              17,
+              23,
+              17,
+              19,
+              13,
+              20,
+              16,
+              16,
+              22
+            ]
+          },
+          "candidate": {
+            "count": 13,
+            "different": 9,
+            "max_q24": 2,
+            "over_tolerance": 0,
+            "max_each_step": [
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              1,
+              2,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          "logits": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              19,
+              17,
+              23,
+              17,
+              19,
+              13,
+              20,
+              16,
+              16,
+              22
+            ]
+          },
+          "previous": {
+            "count": 128,
+            "different": 98,
+            "max_q24": 10,
+            "over_tolerance": 0,
+            "max_each_step": [
+              0,
+              10,
+              8,
+              8,
+              6,
+              8,
+              6,
+              8,
+              4,
+              4,
+              4,
+              6,
+              4,
+              6,
+              4,
+              4
+            ]
+          }
+        },
+        "qualification_q24": 4,
+        "inside_box": true,
+        "exact_rust_qualification": {
+          "words": [
+            1,
+            275356182745596,
+            242065496795707,
+            8456141365,
+            8456141391,
+            8016230913,
+            8016230939
+          ],
+          "decision": true,
+          "degree": 32,
+          "qualify": [
+            [
+              0.24456541924564235,
+              0.3387245130955955
+            ],
+            [
+              0.21499735040793677,
+              0.3120122053733957
+            ]
+          ],
+          "float_decision": true,
+          "exact_sse_advantage": 33290685949889,
+          "risk_sum_lower_advantage": 0.40969853323769845,
+          "risk_sum_upper_advantage": 0.40969853323769845
+        }
+      }
+    },
+    {
+      "repo": "redis/redis",
+      "source_sha256": "7e1722d5331e5c49605967bf9d4b805203c2e9a324cc6ba6ad27a4aaaeaace4f",
+      "visible": {
+        "same": {
+          "inputs": true,
+          "take": true,
+          "prior": true,
+          "active": true,
+          "candidate": true,
+          "hidden": false,
+          "logits": false
+        },
+        "difference_q24": {
+          "first_active_q24": -2,
+          "first_parent_q24": -2,
+          "first_prediction_q24": -6,
+          "last_parent_q24": -3
+        },
+        "qualification_max": 6.135592927822286e-08,
+        "estimate_max": {
+          "admit": 1.1920928955078125e-07,
+          "never": 1.1920928955078125e-07,
+          "always": 5.960464477539063e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 5.960464477539063e-08,
+          "last": 0.0
+        },
+        "score_max": {
+          "admit": 1.416273928689371e-08,
+          "never": 1.416273928689371e-08,
+          "always": 1.1021226847818255e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 9.926896749057335e-09,
+          "last": 0.0
+        }
+      },
+      "mirrors": {
+        "host": {
+          "hidden_sha256": "78c8758b57fdec3bb5d747ca2dd2278680e2851580cdfb1abc9dbaadf6d41de6",
+          "logits_sha256": "c1f8e47c1bca4e5497d6aed322777c480b506fabf730f00bb26756f97cd6bda9",
+          "hidden_match": false,
+          "logits_match": false,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        },
+        "reduced": {
+          "hidden_sha256": "89cde0dca72c4416b0b5934d0e716c4d5b99c8c0b8b36f94d5ad481c3aca3cfd",
+          "logits_sha256": "5b951e824acedefaada247ba99e9f0c4ba1357033e2b95907b02c19d033bd589",
+          "hidden_match": true,
+          "logits_match": true,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        }
+      },
+      "matched": {
+        "fields": {
+          "hidden": {
+            "count": 16384,
+            "different": 15769,
+            "max_q24": 227,
+            "over_tolerance": 0,
+            "max_each_step": [
+              185,
+              168,
+              227,
+              168,
+              194,
+              141,
+              140,
+              97,
+              128,
+              86,
+              106,
+              88,
+              100,
+              86,
+              101,
+              144
+            ]
+          },
+          "parent": {
+            "count": 448,
+            "different": 401,
+            "max_q24": 30,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              30
+            ]
+          },
+          "candidate": {
+            "count": 13,
+            "different": 10,
+            "max_q24": 2,
+            "over_tolerance": 0,
+            "max_each_step": [
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "logits": {
+            "count": 448,
+            "different": 401,
+            "max_q24": 30,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              30
+            ]
+          },
+          "previous": {
+            "count": 128,
+            "different": 103,
+            "max_q24": 10,
+            "over_tolerance": 0,
+            "max_each_step": [
+              0,
+              10,
+              8,
+              8,
+              6,
+              8,
+              6,
+              8,
+              6,
+              6,
+              4,
+              6,
+              4,
+              4,
+              2,
+              4
+            ]
+          }
+        },
+        "qualification_q24": 4,
+        "inside_box": true,
+        "exact_rust_qualification": {
+          "words": [
+            0,
+            28426952377444,
+            29710446255883,
+            4517805474,
+            4517805490,
+            4527829100,
+            4527829116
+          ],
+          "decision": false,
+          "degree": 32,
+          "qualify": [
+            [
+              0.02524820563948893,
+              0.025291210752943896
+            ],
+            [
+              0.026388177204135665,
+              0.02639932878620877
+            ]
+          ],
+          "float_decision": false,
+          "exact_sse_advantage": -1283493878439,
+          "risk_sum_lower_advantage": -0.009335229828179414,
+          "risk_sum_upper_advantage": -0.009335229828179414
+        }
+      }
+    },
+    {
+      "repo": "neovim/neovim",
+      "source_sha256": "b95d251616702717b6344a29c586371a1666cb8b3e0e1aeb0152f04a45df666d",
+      "visible": {
+        "same": {
+          "inputs": true,
+          "take": true,
+          "prior": true,
+          "active": true,
+          "candidate": true,
+          "hidden": false,
+          "logits": false
+        },
+        "difference_q24": {
+          "first_active_q24": -2,
+          "first_parent_q24": -2,
+          "first_prediction_q24": -6,
+          "last_parent_q24": -3
+        },
+        "qualification_max": 6.135592927822286e-08,
+        "estimate_max": {
+          "admit": 1.1920928955078125e-07,
+          "never": 1.1920928955078125e-07,
+          "always": 5.960464477539063e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 5.960464477539063e-08,
+          "last": 0.0
+        },
+        "score_max": {
+          "admit": 1.4206622037625516e-08,
+          "never": 1.4206622037625516e-08,
+          "always": 1.104191916026509e-08,
+          "constant": 1.0755285551056204e-16,
+          "laplace": 8.673617379884035e-19,
+          "readonly": 9.946552758516303e-09,
+          "last": 0.0
+        }
+      },
+      "mirrors": {
+        "host": {
+          "hidden_sha256": "11d412079d50bf0f604198e9207db57d8d5a3ef8c0265a66be66d83a36f69347",
+          "logits_sha256": "e3afd85b0d5efea52ba8aa490544f59d0fd08ad5a5c5525849e8ecd3e551863a",
+          "hidden_match": false,
+          "logits_match": false,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        },
+        "reduced": {
+          "hidden_sha256": "01d548e5ec14b23cf44338fab0ce1e57192530147753f2072e41332b38adfb83",
+          "logits_sha256": "68bfe448bfa1f92ac5bc714d51bf3127639b1801a1f07d18ee81f9f14b371251",
+          "hidden_match": true,
+          "logits_match": true,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        }
+      },
+      "matched": {
+        "fields": {
+          "hidden": {
+            "count": 16384,
+            "different": 15792,
+            "max_q24": 227,
+            "over_tolerance": 0,
+            "max_each_step": [
+              185,
+              168,
+              227,
+              168,
+              194,
+              141,
+              140,
+              97,
+              128,
+              86,
+              106,
+              88,
+              100,
+              86,
+              101,
+              102
+            ]
+          },
+          "parent": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "candidate": {
+            "count": 13,
+            "different": 10,
+            "max_q24": 2,
+            "over_tolerance": 0,
+            "max_each_step": [
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "logits": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "previous": {
+            "count": 128,
+            "different": 103,
+            "max_q24": 10,
+            "over_tolerance": 0,
+            "max_each_step": [
+              0,
+              10,
+              8,
+              8,
+              6,
+              8,
+              6,
+              8,
+              6,
+              6,
+              4,
+              6,
+              4,
+              4,
+              2,
+              4
+            ]
+          }
+        },
+        "qualification_q24": 4,
+        "inside_box": true,
+        "exact_rust_qualification": {
+          "words": [
+            0,
+            28426952377444,
+            29710446255883,
+            4517805474,
+            4517805490,
+            4527829100,
+            4527829116
+          ],
+          "decision": false,
+          "degree": 32,
+          "qualify": [
+            [
+              0.02524820563948893,
+              0.025291210752943896
+            ],
+            [
+              0.026388177204135665,
+              0.02639932878620877
+            ]
+          ],
+          "float_decision": false,
+          "exact_sse_advantage": -1283493878439,
+          "risk_sum_lower_advantage": -0.009335229828179414,
+          "risk_sum_upper_advantage": -0.009335229828179414
+        }
+      }
+    },
+    {
+      "repo": "home-assistant/core",
+      "source_sha256": "bede874c3defbb6e622a958055cce39c0f894e4e756a384116073427ad2bf1de",
+      "visible": {
+        "same": {
+          "inputs": true,
+          "take": true,
+          "prior": true,
+          "active": true,
+          "candidate": true,
+          "hidden": false,
+          "logits": false
+        },
+        "difference_q24": {
+          "first_active_q24": -2,
+          "first_parent_q24": -2,
+          "first_prediction_q24": -6,
+          "last_parent_q24": -3
+        },
+        "qualification_max": 6.135592927822286e-08,
+        "estimate_max": {
+          "admit": 1.1920928955078125e-07,
+          "never": 1.1920928955078125e-07,
+          "always": 5.960464477539063e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 5.960464477539063e-08,
+          "last": 0.0
+        },
+        "score_max": {
+          "admit": 1.4206622037625516e-08,
+          "never": 1.4206622037625516e-08,
+          "always": 1.104191916026509e-08,
+          "constant": 1.0755285551056204e-16,
+          "laplace": 8.673617379884035e-19,
+          "readonly": 9.946552758516303e-09,
+          "last": 0.0
+        }
+      },
+      "mirrors": {
+        "host": {
+          "hidden_sha256": "11d412079d50bf0f604198e9207db57d8d5a3ef8c0265a66be66d83a36f69347",
+          "logits_sha256": "e3afd85b0d5efea52ba8aa490544f59d0fd08ad5a5c5525849e8ecd3e551863a",
+          "hidden_match": false,
+          "logits_match": false,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        },
+        "reduced": {
+          "hidden_sha256": "01d548e5ec14b23cf44338fab0ce1e57192530147753f2072e41332b38adfb83",
+          "logits_sha256": "68bfe448bfa1f92ac5bc714d51bf3127639b1801a1f07d18ee81f9f14b371251",
+          "hidden_match": true,
+          "logits_match": true,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        }
+      },
+      "matched": {
+        "fields": {
+          "hidden": {
+            "count": 16384,
+            "different": 15792,
+            "max_q24": 227,
+            "over_tolerance": 0,
+            "max_each_step": [
+              185,
+              168,
+              227,
+              168,
+              194,
+              141,
+              140,
+              97,
+              128,
+              86,
+              106,
+              88,
+              100,
+              86,
+              101,
+              102
+            ]
+          },
+          "parent": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "candidate": {
+            "count": 13,
+            "different": 10,
+            "max_q24": 2,
+            "over_tolerance": 0,
+            "max_each_step": [
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "logits": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "previous": {
+            "count": 128,
+            "different": 103,
+            "max_q24": 10,
+            "over_tolerance": 0,
+            "max_each_step": [
+              0,
+              10,
+              8,
+              8,
+              6,
+              8,
+              6,
+              8,
+              6,
+              6,
+              4,
+              6,
+              4,
+              4,
+              2,
+              4
+            ]
+          }
+        },
+        "qualification_q24": 4,
+        "inside_box": true,
+        "exact_rust_qualification": {
+          "words": [
+            0,
+            28426952377444,
+            29710446255883,
+            4517805474,
+            4517805490,
+            4527829100,
+            4527829116
+          ],
+          "decision": false,
+          "degree": 32,
+          "qualify": [
+            [
+              0.02524820563948893,
+              0.025291210752943896
+            ],
+            [
+              0.026388177204135665,
+              0.02639932878620877
+            ]
+          ],
+          "float_decision": false,
+          "exact_sse_advantage": -1283493878439,
+          "risk_sum_lower_advantage": -0.009335229828179414,
+          "risk_sum_upper_advantage": -0.009335229828179414
+        }
+      }
+    },
+    {
+      "repo": "llvm/llvm-project",
+      "source_sha256": "4d0ca7b8df218cee9167be8454f3f3f24960fb3758a4b890399ec01558972bce",
+      "visible": {
+        "same": {
+          "inputs": true,
+          "take": true,
+          "prior": true,
+          "active": true,
+          "candidate": true,
+          "hidden": false,
+          "logits": false
+        },
+        "difference_q24": {
+          "first_active_q24": -2,
+          "first_parent_q24": -2,
+          "first_prediction_q24": -6,
+          "last_parent_q24": -3
+        },
+        "qualification_max": 6.135592927822286e-08,
+        "estimate_max": {
+          "admit": 1.1920928955078125e-07,
+          "never": 1.1920928955078125e-07,
+          "always": 5.960464477539063e-08,
+          "constant": 0.0,
+          "laplace": 0.0,
+          "readonly": 5.960464477539063e-08,
+          "last": 0.0
+        },
+        "score_max": {
+          "admit": 1.4206622037625516e-08,
+          "never": 1.4206622037625516e-08,
+          "always": 1.104191916026509e-08,
+          "constant": 1.0755285551056204e-16,
+          "laplace": 8.673617379884035e-19,
+          "readonly": 9.946552758516303e-09,
+          "last": 0.0
+        }
+      },
+      "mirrors": {
+        "host": {
+          "hidden_sha256": "11d412079d50bf0f604198e9207db57d8d5a3ef8c0265a66be66d83a36f69347",
+          "logits_sha256": "e3afd85b0d5efea52ba8aa490544f59d0fd08ad5a5c5525849e8ecd3e551863a",
+          "hidden_match": false,
+          "logits_match": false,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        },
+        "reduced": {
+          "hidden_sha256": "01d548e5ec14b23cf44338fab0ce1e57192530147753f2072e41332b38adfb83",
+          "logits_sha256": "68bfe448bfa1f92ac5bc714d51bf3127639b1801a1f07d18ee81f9f14b371251",
+          "hidden_match": true,
+          "logits_match": true,
+          "qualification_max": 1.0408340855860843e-16,
+          "displayed_max_q24": 0
+        }
+      },
+      "matched": {
+        "fields": {
+          "hidden": {
+            "count": 16384,
+            "different": 15792,
+            "max_q24": 227,
+            "over_tolerance": 0,
+            "max_each_step": [
+              185,
+              168,
+              227,
+              168,
+              194,
+              141,
+              140,
+              97,
+              128,
+              86,
+              106,
+              88,
+              100,
+              86,
+              101,
+              102
+            ]
+          },
+          "parent": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "candidate": {
+            "count": 13,
+            "different": 10,
+            "max_q24": 2,
+            "over_tolerance": 0,
+            "max_each_step": [
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "logits": {
+            "count": 448,
+            "different": 400,
+            "max_q24": 29,
+            "over_tolerance": 0,
+            "max_each_step": [
+              18,
+              16,
+              29,
+              14,
+              18,
+              20,
+              18,
+              16,
+              22,
+              16,
+              19,
+              18,
+              21,
+              16,
+              17,
+              22
+            ]
+          },
+          "previous": {
+            "count": 128,
+            "different": 103,
+            "max_q24": 10,
+            "over_tolerance": 0,
+            "max_each_step": [
+              0,
+              10,
+              8,
+              8,
+              6,
+              8,
+              6,
+              8,
+              6,
+              6,
+              4,
+              6,
+              4,
+              4,
+              2,
+              4
+            ]
+          }
+        },
+        "qualification_q24": 4,
+        "inside_box": true,
+        "exact_rust_qualification": {
+          "words": [
+            0,
+            28426952377444,
+            29710446255883,
+            4517805474,
+            4517805490,
+            4527829100,
+            4527829116
+          ],
+          "decision": false,
+          "degree": 32,
+          "qualify": [
+            [
+              0.02524820563948893,
+              0.025291210752943896
+            ],
+            [
+              0.026388177204135665,
+              0.02639932878620877
+            ]
+          ],
+          "float_decision": false,
+          "exact_sse_advantage": -1283493878439,
+          "risk_sum_lower_advantage": -0.009335229828179414,
+          "risk_sum_upper_advantage": -0.009335229828179414
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "repositories": 11,
+  "targets": 77,
+  "failures": 7,
+  "all_success_streams": 7,
+  "accepted": 3,
+  "first_changed": 3,
+  "changed_forecasts": 21,
+  "max_readonly_difference": 3.476937612267861e-07,
+  "reports": {
+    "admit": {
+      "brier": 0.047012519212879675,
+      "risk": 0.06434978452686167,
+      "better": 1,
+      "equal": 8,
+      "worse": 2,
+      "failure_brier": 0.3309346865513234,
+      "success_brier": 0.01862030247903529,
+      "missed_at_half": 3,
+      "false_alarm_at_half": 0
+    },
+    "never": {
+      "brier": 0.047879894728826256,
+      "risk": 0.07500423647924594,
+      "better": 0,
+      "equal": 11,
+      "worse": 0,
+      "failure_brier": 0.4176882501211873,
+      "success_brier": 0.01089905918959013,
+      "missed_at_half": 4,
+      "false_alarm_at_half": 0
+    },
+    "always": {
+      "brier": 0.051826631420542335,
+      "risk": 0.06624999528960446,
+      "better": 2,
+      "equal": 0,
+      "worse": 9,
+      "failure_brier": 0.3177027515315203,
+      "success_brier": 0.025239019409444553,
+      "missed_at_half": 3,
+      "false_alarm_at_half": 0
+    },
+    "constant": {
+      "brier": 0.06457431457431458,
+      "risk": 0.07485812933971475,
+      "better": 1,
+      "equal": 0,
+      "worse": 10,
+      "failure_brier": 0.2420634920634921,
+      "success_brier": 0.04682539682539682,
+      "missed_at_half": 2,
+      "false_alarm_at_half": 2
+    },
+    "laplace": {
+      "brier": 0.053208210803656515,
+      "risk": 0.07473436496748022,
+      "better": 9,
+      "equal": 0,
+      "worse": 2,
+      "failure_brier": 0.44649806147576293,
+      "success_brier": 0.013879225736445875,
+      "missed_at_half": 6,
+      "false_alarm_at_half": 0
+    },
+    "readonly": {
+      "brier": 0.051826638916407604,
+      "risk": 0.06625002208068725,
+      "better": 2,
+      "equal": 0,
+      "worse": 9,
+      "failure_brier": 0.31770279732856166,
+      "success_brier": 0.025239023075192185,
+      "missed_at_half": 3,
+      "false_alarm_at_half": 0
+    },
+    "last": {
+      "brier": 0.03896103896103896,
+      "risk": 0.08843557025154623,
+      "better": 9,
+      "equal": 0,
+      "worse": 2,
+      "failure_brier": 0.42857142857142855,
+      "success_brier": 0.0,
+      "missed_at_half": 3,
+      "false_alarm_at_half": 0
+    }
+  },
+  "decisions": [
+    [
+      "rails/rails",
+      false,
+      false
+    ],
+    [
+      "kubernetes/kubernetes",
+      false,
+      false
+    ],
+    [
+      "nodejs/node",
+      false,
+      false
+    ],
+    [
+      "denoland/deno",
+      true,
+      true
+    ],
+    [
+      "vitejs/vite",
+      false,
+      false
+    ],
+    [
+      "vuejs/core",
+      true,
+      true
+    ],
+    [
+      "facebook/react",
+      true,
+      true
+    ],
+    [
+      "redis/redis",
+      false,
+      false
+    ],
+    [
+      "neovim/neovim",
+      false,
+      false
+    ],
+    [
+      "home-assistant/core",
+      false,
+      false
+    ],
+    [
+      "llvm/llvm-project",
+      false,
+      false
+    ]
+  ],
+  "total_seconds": {
+    "physical_copy_and_check": 769.1470057950064,
+    "three_process_runs": 402.7602253850491
+  }
+}

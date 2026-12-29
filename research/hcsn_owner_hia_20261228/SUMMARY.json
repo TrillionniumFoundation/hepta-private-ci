@@ -1,0 +1,94 @@
+{
+  "repositories": 11,
+  "trajectory_rows": 176,
+  "unique_inputs": 5,
+  "targets": 77,
+  "failures": 7,
+  "total": {
+    "q24_macs": 17722507264,
+    "q24_rows": 17481728,
+    "stream_calls": 1056,
+    "state_pairs": 4325376,
+    "elapsed_ns": 232817282827
+  },
+  "body_max_rss_kib": 51796,
+  "adopted": [
+    "denoland/deno",
+    "vuejs/core",
+    "facebook/react"
+  ],
+  "adopted_brier_and_risk_change": {
+    "denoland/deno": [
+      -0.013936929073713494,
+      -0.05433252687289558
+    ],
+    "vuejs/core": [
+      0.00045376788113266064,
+      -0.0667104917688785
+    ],
+    "facebook/react": [
+      0.003942075827319109,
+      0.003844162902645592
+    ]
+  },
+  "native_gate_certain": 11,
+  "float_consensus": 11,
+  "box_robust": 11,
+  "max_mix_delta": 3.774960836144814e-07,
+  "methods": {
+    "admit": {
+      "brier": 0.047012532411980626,
+      "risk": 0.06434979673786895,
+      "improved": 1,
+      "tied": 8,
+      "worse": 2
+    },
+    "never": {
+      "brier": 0.04787990380882261,
+      "risk": 0.0750042381686988,
+      "improved": 0,
+      "tied": 11,
+      "worse": 0
+    },
+    "always": {
+      "brier": 0.051826642334906976,
+      "risk": 0.06625000537292025,
+      "improved": 2,
+      "tied": 0,
+      "worse": 9
+    },
+    "constant": {
+      "brier": 0.06457431457431456,
+      "risk": 0.07485812933971475,
+      "improved": 1,
+      "tied": 0,
+      "worse": 10
+    },
+    "laplace": {
+      "brier": 0.053208210803656515,
+      "risk": 0.07473436496748023,
+      "improved": 9,
+      "tied": 0,
+      "worse": 2
+    },
+    "readonly": {
+      "brier": 0.05182664725008267,
+      "risk": 0.06625002883740402,
+      "improved": 2,
+      "tied": 0,
+      "worse": 9
+    },
+    "last": {
+      "brier": 0.03896103896103896,
+      "risk": 0.08843557025154623,
+      "improved": 9,
+      "tied": 0,
+      "worse": 2
+    }
+  },
+  "files": {
+    "SCORES.jsonl": "dd7d9831c8218faf2b3061f99f846fb256b8e7b5e7d7669896f29088fcb0d6b3",
+    "TRAJECTORY.jsonl": "f00fb4c561149f841af7bb8ab740e085be35860b27184e0ea50ebd2af8a53528",
+    "STAGES.json": "2095f154c07dac03b8f240fcfb4542d645e8c40c45ab3911e077325ecd990659"
+  }
+}
