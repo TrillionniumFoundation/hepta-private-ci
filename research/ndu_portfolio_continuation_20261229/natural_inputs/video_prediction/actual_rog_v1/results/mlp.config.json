@@ -1,0 +1,38 @@
+{
+  "architecture": {
+    "channels": 3,
+    "context_frames": 4,
+    "decoder_width": 64,
+    "dt_max": 1.0,
+    "dt_min": 0.05,
+    "dtype": "float32",
+    "future_frames": 4,
+    "generation": "four free-running outputs; no teacher forcing",
+    "hcsn_layers": 2,
+    "hcsn_width": 32,
+    "height": 32,
+    "mlp_width": 14,
+    "row_input_dim": 96,
+    "width": 32
+  },
+  "checkpoint": {
+    "bytes": 876005,
+    "file": "mlp.pt",
+    "sha256": "fcc0e897272f264f0c418e8f0c44a22361577d71abc2aacbdfdf9c72d0aecb33"
+  },
+  "decoder_input": "14-dimensional actual MLP recurrent latent only",
+  "evolution": "same tanh body advances latent between outputs; original context is not retained externally",
+  "initial_state": "upstream default .5 boundary/.5 ready for context; actual context state initializes prediction",
+  "kind": "mlp",
+  "seed": 2973,
+  "selected_by": "minimum validation free-running RGB MSE; earlier step on ties",
+  "selected_step": 50,
+  "steps_executed": 100,
+  "subset_sha256": "411fb60aefa6047801adea783b5a24bdb56980abf57eb8b4e32898b04c2e1cdb",
+  "training": {
+    "batch": 8,
+    "eval_every": 50,
+    "lr": 0.001,
+    "steps": 100
+  }
+}
