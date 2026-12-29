@@ -1190,3 +1190,6 @@ mod neural_owner;
 #[cfg(target_os = "linux")]
 #[path = "intelligence_neural_worker_tests.rs"]
 mod neural_worker;
+
+#[path = "intelligence_bootstrap_tests.rs"]
+mod bootstrap_tests;

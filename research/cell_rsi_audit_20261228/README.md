@@ -2,7 +2,7 @@
 
 研究日期按 America/New_York 计。固定主线 `6f9c1d5adba582098378573a56cee66a112c15ec`；重点研究分支 `research/seven-cell-robust-credit-f6484b50` 固定到 `f564ad396e3142fa306b6a40305c6c24b33f539d`。新增交付分支 `research/cell-rsi-20261228-6b832395`。
 
-交付期间 main 持续推进，当前已审阅到 `89d163d27b29ea433cd22a4e784b2340d008d18f`。新增主线按四次增量分别审阅 59、38、30、31 个文件，合入时保留原始 Git blobs 和 mode；首批见 [UPSTREAM_DELTA.json](validation/UPSTREAM_DELTA.json)，后续精确范围与结果见本文对应章节。原全文清单描述固定科学基线，增量审阅不冒称对每个新树重新完成了全量扫描。
+交付期间 main 持续推进，当前已审阅到 `d58520d330c6fe5e2c3a0eb58db904da898f3b6e`。新增主线按五次增量分别审阅 59、38、30、31、22 个文件，合入时保留原始 Git blobs 和 mode；首批见 [UPSTREAM_DELTA.json](validation/UPSTREAM_DELTA.json)，后续精确范围与结果见本文对应章节。原全文清单描述固定科学基线，增量审阅不冒称对每个新树重新完成了全量扫描。
 
 ## 对三个核心问题的回答
 
@@ -107,7 +107,7 @@ Q30 输出包含真值的区间；全输入算法证明给出 φ 宽度至多 10
 
 ### 共同源码的标准 Rust 门与实际 CLI 绑定
 
-合入新增联合 NDU 控制器后的共同源码 `e5015a496f2f9a67975d40cd446439ed45cc4730`，使用未修改的 `just test -p codex-hepta-agentd -p codex-hepta-ndu -p codex-hepta-bellman-operator --locked`，得到 **555 个不同测试通过、0 失败、6 个原 profile skip**：Agentd 331、NDU 159、Bellman 65。源码树和 gate 配置前后相同；文档／证据增量可在相关输入不变时复用此结果，之后新增 bootstrap 源码须使用其自己的新 gate。
+合入新增联合 NDU 控制器后的共同源码 `e5015a496f2f9a67975d40cd446439ed45cc4730`，使用未修改的 `just test -p codex-hepta-agentd -p codex-hepta-ndu -p codex-hepta-bellman-operator --locked`，得到 **555 个不同测试通过、0 失败、6 个原 profile skip**：Agentd 331、NDU 159、Bellman 65。源码树和 gate 配置前后相同；文档／证据增量可在相关输入不变时复用此结果，后续 bootstrap 的新源码已另跑自己的 339 项 gate，不能用旧 555 项结果替代。
 
 原证据收集器误读复用 target 内旧 JUnit，因 stale 检查返回 1；实际标准命令已经返回 0，新 JUnit 位于本工作区 Nextest 目录。原失败保留，后续只读找到并核验实际 555 条结果，没有为了收集回执再执行测试。标准命令共 604.723 秒，包含等待其他 owner 的 Cargo cache lock 和编译；实际 Nextest 执行 19.675 秒，两者分别报告。
 
@@ -117,7 +117,7 @@ Q30 输出包含真值的区间；全输入算法证明给出 φ 宽度至多 10
 
 ### 普通入口的实际宿主组合出口
 
-进一步精读 17 份研究分支源码与 4 份 main owner 基础实现，确认固定研究快照已有 `with_published_committed_intelligence_v1(runner, open)`，由宿主按原 RunStart 打开 `{request, inputs, cell, evaluation}`，再组合产品策略、共享 terminal 和 panel learning host。该研究构造内部已经安装 runner，不能在 CLI 的 runner 安装之后再重复调用。后续对共同主线 `e5015a49` 的读取确认，它尚无研究快照的 `intelligence_run_binding.rs`、RunOpen／CommittedRun API；主线可用的是 `with_intelligence_product_runner` 与 `with_intelligence_invocation_provider`。研究接线方案与主线现有 API 必须分开，主线 bootstrap 正基于真实已有类型实现。当前 CLI 的 authority 三参数和 `--evidence-trust-file` 也不等于向 runner 注入 `ActivatedLearningTrustV1`。
+进一步精读 17 份研究分支源码与 4 份 main owner 基础实现，确认固定研究快照已有 `with_published_committed_intelligence_v1(runner, open)`，由宿主按原 RunStart 打开 `{request, inputs, cell, evaluation}`，再组合产品策略、共享 terminal 和 panel learning host。该研究构造内部已经安装 runner，不能在 CLI 的 runner 安装之后再重复调用。后续对共同主线 `e5015a49` 的读取确认，它尚无研究快照的 `intelligence_run_binding.rs`、RunOpen／CommittedRun API；主线可用的是 `with_intelligence_product_runner` 与 `with_intelligence_invocation_provider`。研究接线方案与主线现有 API 必须分开，本轮新增的主线 bootstrap 已基于真实已有类型实现并单独测试，见后文。当前 CLI 的 authority 三参数和 `--evidence-trust-file` 也不等于向 runner 注入 `ActivatedLearningTrustV1`。
 
 尚未绑定的材料包括真实独立评价端、当前 root 签发的信任分发、Replay 许可、artifact writer lease、唯一 ledger／witness 及六个实际学习阶段适配器。它们同时涉及适配代码与宿主资源，补一个 provider 调用不能替代这些材料。这里只断言此次所审阅普通入口未绑定，不断言所有外部部署均不存在资源。未用 fixture 或自行签发信任构造表面闭环。
 
@@ -314,7 +314,7 @@ HOLD 的增益为 1 并不妨碍上述结论；关键是记忆方向不逐步累
 
 |顺序|具体工程／研究工作|通过标准及当前状态|
 |---|---|---|
-|1. 普通宿主闭环|在共同树整合 typed kernel、role seal、真实 committed provider、独立评价端、信任材料和唯一 ledger／witness；复用完整就绪准入。|准入修复和新增主线 Rust 的共同树标准 gate 已得到 555 pass，并以实际重建 CLI 复查终端捕获；正在新增的 bootstrap 使用单独冻结与 gate，旧结果不覆盖它。真实普通请求需跑通 outcome→credit→候选→独立比较→采用／保持→下一次使用→冷恢复；宿主组合材料和适配仍未齐全。|
+|1. 普通宿主闭环|在共同树整合 typed kernel、role seal、真实 committed provider、独立评价端、信任材料和唯一 ledger／witness；复用完整就绪准入。|准入修复和新增主线 Rust 的共同树标准 gate 已得到 555 pass，并以实际重建 CLI 复查终端捕获；新增 bootstrap 的 5 文件冻结已得到 339 pass／0 fail／6 原配置 skip，旧结果不覆盖它。真实普通请求需跑通 outcome→credit→候选→独立比较→采用／保持→下一次使用→冷恢复；宿主组合材料和适配仍未齐全。|
 |2. 分离活动状态、精确事实与 belief|将 HCSN 的收缩活动核、HOLD 恒等记忆和不确定性更新分别绑定到同一生命周期 ABI。|数值步与 HOLD 已有原生证据。研究级适配器和七参数标记任务通过相应范围；需接生产 owner、实际任务的写入依据、重启／撤销与错误修正。|
 |3. 可学习表征与预测|真实模态 encoder→来源明确的 Cell frame→语义／时序基座→校准预测。HIA 实现投影、状态更新、损失、eligibility 和有限参数增量。|现有七个四维 head 不等于七类通用能力。训练共享基座、真实模态质量、深层信用与完整 HIA 学习图仍开放；将同信息线性、树、精确索引及成熟 Agent 纳入对照。|
 |4. 可识别局部学习|记录行为／目标概率、合法历史、延迟、支持域与总成本；把全局 NDU 和局部 teaching signal 分开。|600 个精确有限案例验证了声明公式及反例。生产日志仍需满足这些条件，截断比例、改变目标和未观测反事实不能默认为无偏。|
@@ -329,5 +329,42 @@ HOLD 的增益为 1 并不妨碍上述结论；关键是记忆方向不逐步累
 
 [HOST_DEPLOYMENT_OBSERVATIONS.md](validation/HOST_DEPLOYMENT_OBSERVATIONS.md) 和其原始结构化记录汇总本轮实际只读部署检查。Mac 的 HeptaRuntime controller、x230 的 runtime operator、桌面机的推理 UDS 服务确实在运行；pocket4 的学习来源健康服务在运行，而所检查的 neuron-learning unit 未运行。配置引用的 x230 两处 release 路径已到实际目标机确认存在，不能用 controller 本机的文件不存在来推断远端部署缺失。
 
-现有 HIA acquire／invoke／release 接口可承载数值核，但本轮观察未确认它们已成为普通 Agentd 的 committed invocation provider。十项普通学习接线——身份、当前 owner authority、activated trust、run factory、cell scorer、独立选择评价者、唯一 ledger／witness、Replay、writer lease、六阶段 adapter——尚无完整绑定证据。现有 domain 配置和推理服务提供了可复用材料，其 principal、scope、模型质量和评价独立性需要在实际接口上核验。应增加明确的部署绑定与 bootstrap，复用当前生命周期和权限约束；不能用测试 fixture 或临时自签信任填补生产缺口。
+现有 HIA acquire／invoke／release 接口可承载数值核，但本轮观察未确认它们已成为普通 Agentd 的 committed invocation provider。十项普通学习接线——身份、当前 owner authority、activated trust、run factory、cell scorer、独立选择评价者、唯一 ledger／witness、Replay、writer lease、六阶段 adapter——尚无完整绑定证据。现有 domain 配置和推理服务提供了可复用材料，其 principal、scope、模型质量和评价独立性需要在实际接口上核验。本轮已增加明确的 bootstrap 组合入口；实际部署绑定继续复用当前生命周期和权限约束；不能用测试 fixture 或临时自签信任填补生产缺口。
 
+
+
+## 改进器可识别性、采用界与训练指标接线
+
+新增 [improver_identifiability](improver_identifiability/README.md)：两父代 × 两改进器的四格协议，以及可实际运行的 JSON 记录消费者 `admission.py`。它按真实收益和成本支持推导每个预声明 contrast 的范围，按候选编号和预定 family 权重分配全局 alpha，明确区分独立改进 episode 与固定后代上的多题评价。它不认证输入字符串的运行来源，不替 owner 授予采用权；生成更强 A1、独立未来评价与真实下一代消费仍是实际系统实验的开放出口。
+
+精确有限推导保留四类会使 RSI 结论失效的情形：只有两个对角观察可对应相反的改进器效果；单位收益的四格交互范围为 [-2,2]，在八个独立 ±2 块上错误按宽度 2 采用会把假阳性变成 37/256，而正确宽度得到 1/256；一个随机后代的 64 个完全相关问题不能按 64 个改进 episode 计；把已见评价反馈用于挑选候选无法由之后套用固定候选界修复。收益/成本的条件、固定样本量及全局错误预算均保留，未把既有架构中已正确声明的条件改写成旧实现缺陷。
+
+新增的两点风险例进一步说明评价量必须正确：eta=2，父代恒成本 3/5，候选成本公平取 0 或 1；候选的真实 root cost 更差，但内部一个样本的日志平均显示收益 +1/10。证明使用有限有理 Taylor 上下界，零随机采样。训练的 surrogate 或有限 batch root-cost 日志可以用于优化记录，最终采用若指向总体风险，必须先控制各臂指数矩／风险估计误差。新的 HCSN `train_step` 和 REG125 `learn` 均已按精确源码读取，未否认仓库已有实际训练能力，也未重跑旧任务冒充新盲测。
+
+实际检查为 8 组有限构造、96 个线性顶点、255 个条件均值节点、12 个拒绝契约，耗时约 0.0211 秒。普通 Python 与 `-O` 的合法格式／未知成本拒绝共四次 CLI 调用均记录；零新训练、模型、native 或科学任务样本。公开清单 SHA-256 `40f39359e0c85ca65da2a0a040f4cc9503b34a4993db400108ac6345ee354351` 包含 56 个文件，清单自身另列，最大文件 52,641 字节。根审阅已核对全部公开文件及原始来源身份，并检查新增 root-cost 反例；见 [IMPROVER_ROOT_REVIEW.json](validation/IMPROVER_ROOT_REVIEW.json)。逐族研发入口已同步更新 [SEVEN_CELLS.md](SEVEN_CELLS.md)。
+
+
+## 新增主线：一般标量 NDU 敏感度与二阶 HCSN
+
+继续审阅主线 `89d163d…d58520d` 的 4 个提交、22 个新增文件，共 155,946 字节，无 Rust 改动。本节保留上游执行归属；root 阅读证明、全部源码和公开结果，并运行只读身份／结果复核，没有重跑其资格实验。
+
+一般 NDU 新出口使用固定原始输入 law、固定 Brownian 参考和有限时域；前向不依赖待解 U/Z，系数满足局部一致 C1、全局 Lipschitz 及八阶矩条件。证明得到四阶解空间的 Fréchet 参数导数，标量伴随乘子同时含 f_U 漂移与 f_Z 随机项。root 核对了切向余项、乘积鞅的平方可积性、正负号和原始输入聚合的链式。该乘子通常不归一化，不能直接当作投资组合概率；固定反馈敏感度也不是最优策略包络。
+
+仿射例对 `(w,b,sigma,alpha,beta,r,g)` 七坐标使用已知解析 U/Z，54 个配置 × 2 输入 = 756 个坐标检查。本地和 Colab 保存的最大伴随积分误差约 6.66e−16，五点差分误差约 1.30418e−12；删除 f_Z 随机伴随因子的负控制误差约 0.4131125。资格内部本地约 1.18546 秒、Colab 约 1.05416 秒；公开 plan/execute/collect 总成本 98.64330 秒。root 重新比较了全部公开结果，25 个科学数值字段有差异，最大 1.48e−13，均符合上游预定容差。没有验证未知非线性 BSDE 求解、自然媒体质量或统一机器误差界。
+
+同时读入 `SecondOrderStem` 与可二次微分的三角更新，保留旧一阶 profile、完整模型状态布局、F32/F64 比较和分块状态回归定义。反向递推与系数梯度在实数三角模型下匹配；浮点重关联仍不保证与串行逐位相同。经典 Hessian 限于光滑分支，hit 接点 C1 但二阶导数跳跃。上游指向 hepta-papers 的 51 项原始资格在 root 本次所读 main 路径返回 404，未取得该原件，故本文不将该数字记作 root 验证通过。现有三个包测试是已读取的可执行定义，未在本轮额外运行。
+
+根只读复核约 0.00889 秒，核对 22 个新增 Git 对象及一份扫描依赖、上游 SHA-256 清单、完整本地／云端差异表和计数勘误。原公共回执的 `kernel_submit_attempts=0` 属 allocate 阶段；追加记录中 bind/release 为 1，原字节保留，不能把早期计数误作最终未提交。见 [UPSTREAM_89D163D_D58520D_REVIEW.json](validation/UPSTREAM_89D163D_D58520D_REVIEW.json) 和可运行只读复核脚本。
+
+
+## Agentd 显式启动组合：已实现并验证失败原子性
+
+新增 `bootstrap_agentd_intelligence_v1(&mut AgentdConfig, AgentdIntelligenceBootstrapV1)`，实际代码接受现有 deployment authority/verifier、已激活的学习信任、真实 invocation-provider Arc、policy pins、原有学习 sink 和 shared-terminal bootstrap。完整校验后一次安装 runner／provider／policy／terminal 四个 owner；失败不消耗调用方 config，也不替换已存在的 owner。最终 ledger trust digest 与 activated distribution digest 在同一 writer 锁下核对，避免只看相同 verifier 而漏掉不同已激活分发。嵌套的 `require_learning_sink` 经根逐字核对仅做 Arc 身份比较，不重入 writer 锁。
+
+本次修改 5 个 Rust 文件、792 行新增，包含 8 项新测试：正向已有签名准备、相等信任下不同 owner 拒绝、agent/generation 错配、信任错配、晚期构造失败、重复安装、取消等待与释放、相同 verifier 下不同分发拒绝。正式 `just test -p codex-hepta-agentd` 最终 **339 pass／0 fail／6 个默认 skip**，测试段 49.711 秒，含构建的命令总耗时 412.135 秒。第一次尝试 338 项中 332 pass／6 fail 的源码与日志完整保留；修复新测试源 agent 的 Fleet 注册及稳定错误码断言，并改用借用 config 的原子安装。
+
+规定的 `just fix`／`just fmt`／恢复范围后的 `just fmt` 分别 exit 0，耗时约 186.959／0.348／0.220 秒。fix 自动改动的一份无关旧源码已保留完整 diff 与修后原件，并恢复固定 e501 原字节；最终只有 5 个预定文件变化、7 个既有准入文件完全未变。5 文件与通过测试时逐字相同，未因整理证据再次运行旧测试。两次测试和三项质量命令的可观测总成本为 960.720 秒，不包含未测的全部审阅时间。
+
+根审阅另解压两个公开测试日志，按目标和测试名去重，确认第一次 332 pass／6 个失败测试、最终 339 pass／0 fail，并明确核出 8 个新增测试。初次日志解析未覆盖 `TRY n FAIL` 与 binary target 名称，已在发表前修正，源测试未重跑。全部公开日志保留与原始私有日志的不同 hash。当前合入前的整个 `codex-rs` tree 与测试基线 e501 相同，均为 `4db7b2bd534e1a5a1591beccd3c041e89b391c20`；这一 Git 子树核对消除了 compare API 300 文件上限导致的漏看风险。
+
+入口只组合既有 owner，不启动服务、调用 provider、签发新信任、授予 Replay 或 publication。研究分支的 CommittedRun／OpenRun API 没有被冒充已移植；普通部署的实际 provider 和六阶段适配仍需接入。见 [启动组合实现与全部证据](agentd_intelligence_bootstrap/README.md)、[PUBLIC_FILES.json](agentd_intelligence_bootstrap/PUBLIC_FILES.json) 与 [BOOTSTRAP_ROOT_REVIEW.json](validation/BOOTSTRAP_ROOT_REVIEW.json)。
