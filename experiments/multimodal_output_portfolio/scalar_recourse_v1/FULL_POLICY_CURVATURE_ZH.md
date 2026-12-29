@@ -208,7 +208,7 @@ $$
 
 若partial-θ自身数值误差≤eθ，右端再加eθ。这里对q作stop-gradient；并非通过近似argmax程序再求总导数。后者还有∇qV·dq/dθ，小Γ不控制dq/dθ；小幅但任意高频的非最优控制即可有很大的总导数误差。
 
-在同一个局部凸参数域、统一μ和mixed bounds下，变分不等式给q*(θ)的Lipschitz常数≤Lθq/μ，envelope gradient的Lipschitz常数可取L_E=Lθθ+Lθq²/μ。对方向h、近似梯度g_tilde、ε_g=Lθq sqrt(G/μ)+eθ，
+在同一个局部凸参数域、统一μ和mixed bounds下，变分不等式给q*(θ)的Lipschitz常数≤Lθq/μ，envelope gradient的Lipschitz常数可取L_E=Lθθ+Lθq²/μ。对非负步长τ≥0、方向h、近似梯度g_tilde、ε_g=Lθq sqrt(G/μ)+eθ，
 
 $$
 \mathcal E(\theta+\tau h)-\mathcal E(\theta)

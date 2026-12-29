@@ -1,0 +1,79 @@
+{
+  "schema": "ndu.scalar-profile-menu-curvature-binding.v1",
+  "source_config": {
+    "path": "source/scalar_qualification/config.py",
+    "bytes": 2352,
+    "sha256": "9fef543dd4bbbb27d081e7ba68ac4eb22ba06d28c28262518b5386ed2d65c62a"
+  },
+  "scope": "Source-range and count join only; no solver, numerical mu evaluation, or empirical gradient guarantee.",
+  "profile_domains": [
+    {
+      "name": "published_train",
+      "budgets": [
+        0.5,
+        1.5
+      ],
+      "deadlines": [
+        0.25,
+        0.45,
+        0.65,
+        0.75
+      ],
+      "prices": [
+        0,
+        0.1,
+        0.2
+      ],
+      "count": 24
+    },
+    {
+      "name": "published_development",
+      "budgets": [
+        0.375,
+        0.875,
+        1.25,
+        1.875
+      ],
+      "deadlines": [
+        0.27,
+        0.52,
+        0.73
+      ],
+      "prices": [
+        0.03,
+        0.13,
+        0.28
+      ],
+      "count": 36
+    },
+    {
+      "name": "known_regression",
+      "budget": 1,
+      "deadline": 0.35,
+      "price": 0.15,
+      "count": 1
+    },
+    {
+      "name": "valid_high_price_edge",
+      "budget": 2,
+      "deadline": 0.35,
+      "price": 1,
+      "count": 1
+    }
+  ],
+  "shared_driver": {
+    "dt": 0.5,
+    "discount": 0.4,
+    "utility_curvature": 0.15,
+    "risk_weight": 0.3
+  },
+  "range": {
+    "budget_max": 2,
+    "deadline_min": 0.25,
+    "deadline_max": 0.75
+  },
+  "full_profile_count": 62,
+  "excludes": "Generic helper-only tiny alpha cases; separate VJP profiles with different drivers.",
+  "adopted_proof_sha256": "db4e46476f59ddc936004498aa08b5c66f6481335266364835126c59b2b191c0",
+  "correction": "Equation (9) explicitly restricts tau >= 0; original peer review retained verbatim."
+}
