@@ -1,0 +1,344 @@
+{
+ "initial": [
+  {
+   "case": "ordinary_npq6_receiver_replays_the_entire_application_history_via_cli",
+   "crate": "trnm-pon-node",
+   "executable_sha256": "adcfa2d7d3e9089b1e68790881b438b7ff2941c1e310b446b3ee94a950199e42",
+   "output_sha256": "5ef6f36a6db9c58cbd6f1834b83ce9abe10df6cdd320d5161e76e07d5f908da2",
+   "seconds": "36.41",
+   "target": "pq_application_local_cli"
+  },
+  {
+   "case": "npq6_anchored_claim_preserves_obligations_rotates_and_cold_reopens",
+   "crate": "trnm-pon-node",
+   "executable_sha256": "2f0a80f78a92118e5be2771457b01262589c0a83dd68918fa214a0ca0160b82a",
+   "output_sha256": "da9999f455929b952a3384909437fbb2e2d7a485b09dd62d885ca54e8f12b5a2",
+   "seconds": "7.67",
+   "target": "pq_application_migration_v6"
+  },
+  {
+   "case": "anchored_npq6_history_replays_across_rotation_and_reward_maturity",
+   "crate": "trnm-pon-node",
+   "executable_sha256": "2f0a80f78a92118e5be2771457b01262589c0a83dd68918fa214a0ca0160b82a",
+   "output_sha256": "4f923f8e8128acc7ad344f74028a4f15a9ac80510dca7b83efa49827ac320fc6",
+   "seconds": "24.63",
+   "target": "pq_application_migration_v6"
+  },
+  {
+   "case": "adapter_and_direct_evp_interoperate_on_the_same_native_frame",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "006a0b40b33ca9069ae50a56df9ff9bc06f48f1d4b2a7b2e1707c4a233614b6b",
+   "output_sha256": "7688354bb3da1780723b1671e0bf1702177eb5d080233f67b1e61a71d54946a1",
+   "seconds": "0.05",
+   "target": "pq_openssl_native"
+  },
+  {
+   "case": "official_safetensors_080_tmt1_and_resident_readback",
+   "crate": "trnm-data-availability",
+   "executable_sha256": "81637baaaa4da7f29ab35bab18ea9aecfa27adb29c904e0927989e937b6633f5",
+   "output_sha256": "12bc644808df163f5b767f7298e8049a0ad8b7f099cfcafac2d1d379d92def9e",
+   "seconds": "6.47",
+   "target": "safetensors_080"
+  },
+  {
+   "case": "all_six_purposes_use_actual_native_sign_and_verify",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "006a0b40b33ca9069ae50a56df9ff9bc06f48f1d4b2a7b2e1707c4a233614b6b",
+   "output_sha256": "55c6723c29ab3f4726ec3b2ac5b587e53e0e88b6a9b2b47fea184f44273c7871",
+   "seconds": "0.23",
+   "target": "pq_openssl_native"
+  },
+  {
+   "case": "exact_oid_native_generation_and_cross_backend_ml87_verification_work",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "d371f7bf9a378b01cc3f76cf00b3d8a425fd0d3dd79be95e395aa12604dc76f0",
+   "output_sha256": "ce5880b700115fde65e0220f83b4f0c253a7d16ab02a7f3fa44311c4fb2e0f73",
+   "seconds": "4.85",
+   "target": "pq_root_v3_native"
+  },
+  {
+   "case": "real_node_pq_account_packets_work_forks_reorg_and_cold_replay",
+   "crate": "trnm-pon-node",
+   "executable_sha256": "87c413939ae8439b5c43f8c98e1465987ae5ed74f85f6cdbee11324ed8d0d5fb",
+   "output_sha256": "c82e029db9f6c58ed10090adb2c8aa7496f65825a582681c6883c35d8274259f",
+   "seconds": "19.18",
+   "target": "pq_account_native"
+  },
+  {
+   "case": "transaction",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "51bbe2691ce18374979b43d96aed2ae7a5a6715ae804c6cc76089d3472cab910",
+   "output_sha256": "37420b1716a224e6c8b413f9473f404631dd146bb08c8db8ae7d958335c2db35",
+   "seconds": "0.11",
+   "target": "tpq1_evp_interop"
+  },
+  {
+   "case": "artifact_publication",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "51bbe2691ce18374979b43d96aed2ae7a5a6715ae804c6cc76089d3472cab910",
+   "output_sha256": "e69c703bd7e215848f3fdb8b6aa74ed418b4cc474e77091c69238594a8eed284",
+   "seconds": "0.11",
+   "target": "tpq1_evp_interop"
+  },
+  {
+   "case": "evaluation_receipt",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "51bbe2691ce18374979b43d96aed2ae7a5a6715ae804c6cc76089d3472cab910",
+   "output_sha256": "e2f5f0f3c3cb850c8cfd88d03c14b893696cbc54f334a57a06a9f3bd227e77fb",
+   "seconds": "0.10",
+   "target": "tpq1_evp_interop"
+  },
+  {
+   "case": "model_release",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "51bbe2691ce18374979b43d96aed2ae7a5a6715ae804c6cc76089d3472cab910",
+   "output_sha256": "e97396b123f94a546bc30feb5855dc52ae5bc7be6308ca3abfe6a495c1c5e771",
+   "seconds": "0.11",
+   "target": "tpq1_evp_interop"
+  },
+  {
+   "case": "data_custody",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "51bbe2691ce18374979b43d96aed2ae7a5a6715ae804c6cc76089d3472cab910",
+   "output_sha256": "6237ef3a7ab36fa5c914e6604719a1eda1ae9b686bfb1c2838bdf3f6c782b433",
+   "seconds": "0.10",
+   "target": "tpq1_evp_interop"
+  },
+  {
+   "case": "peer_identity",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "51bbe2691ce18374979b43d96aed2ae7a5a6715ae804c6cc76089d3472cab910",
+   "output_sha256": "09cf6a96ecde50987dead2de01ab0b146cc5e94acb06d4963166358ace3024a7",
+   "seconds": "0.10",
+   "target": "tpq1_evp_interop"
+  }
+ ],
+ "new_in_160": [
+  "account_cases::account_forks_keep_the_original_state_nonce_owner_without_shared_credits"
+ ],
+ "programs": {
+  "cli": {
+   "old": {
+    "bytes": 31090192,
+    "filename": "debug/trnm-pon-node",
+    "sha256": "9d40b11c1f990d61ed2f02650a8fc4ee4577751ceeee0d6114deee71237d740b"
+   },
+   "retained": {
+    "bytes": 31051896,
+    "name": "trnm-pon-node",
+    "sha256": "8b8a4a0f2674bec0e7bb77183ead4a8c32437c95f1d8c1344addc0ec53c04ce8"
+   }
+  },
+  "pq_account_native": {
+   "old": {
+    "bytes": 20867480,
+    "name": "pq_account_native-b84c412ca9c65af6",
+    "sha256": "87c413939ae8439b5c43f8c98e1465987ae5ed74f85f6cdbee11324ed8d0d5fb"
+   },
+   "retained": {
+    "bytes": 20733504,
+    "crate": "trnm-pon-node",
+    "features": [
+     "default",
+     "pq-native-openssl",
+     "pq-root-v3"
+    ],
+    "name": "pq_account_native-9bf7357b61f5a91f",
+    "sha256": "a145db1a88b86b414e85ab94cff3cdc9a3494c63c4e634b60705ad792057ddef"
+   }
+  },
+  "pq_application_local_cli": {
+   "old": {
+    "bytes": 20582824,
+    "name": "pq_application_local_cli-9a08e0cc953c7a0e",
+    "sha256": "adcfa2d7d3e9089b1e68790881b438b7ff2941c1e310b446b3ee94a950199e42"
+   },
+   "retained": {
+    "bytes": 20432088,
+    "crate": "trnm-pon-node",
+    "features": [
+     "default",
+     "pq-native-openssl",
+     "pq-root-v3"
+    ],
+    "name": "pq_application_local_cli-c47d704f43dea689",
+    "sha256": "f0ae2fab95bef4e5f18a86d43200a848829927d60dd47e0809cecc91490308ab"
+   }
+  },
+  "pq_root_v3_native": {
+   "old": {
+    "bytes": 9067192,
+    "name": "pq_root_v3_native-a80015c279bf4d11",
+    "sha256": "d371f7bf9a378b01cc3f76cf00b3d8a425fd0d3dd79be95e395aa12604dc76f0"
+   },
+   "retained": {
+    "bytes": 9057176,
+    "crate": "trnm-crypto-primitives",
+    "features": [
+     "default",
+     "pq-native-openssl"
+    ],
+    "name": "pq_root_v3_native-3eba3c507583dd6c",
+    "sha256": "857d3362270f16ee863d7950339051e8b65b07471f0bd81ed3c28eb11430392e"
+   }
+  }
+ },
+ "repeated_across_builds": [
+  "exact_oid_native_generation_and_cross_backend_ml87_verification_work",
+  "ordinary_npq6_receiver_replays_the_entire_application_history_via_cli",
+  "real_node_pq_account_packets_work_forks_reorg_and_cold_replay"
+ ],
+ "selected152": [
+  {
+   "case": "ordinary_npq6_submit_and_cold_status_execute_current_task_and_evaluator_roles",
+   "crate": "trnm-pon-node",
+   "executable_sha256": "f0ae2fab95bef4e5f18a86d43200a848829927d60dd47e0809cecc91490308ab",
+   "output_sha256": "55ca3954aa6652102f98f00739606dde01be8f8d71243b83df639c349ebc4ce0",
+   "seconds": "10.30",
+   "target": "pq_application_local_cli"
+  },
+  {
+   "case": "complete_maximum_statement_and_all_six_successor_possessions_verify",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "857d3362270f16ee863d7950339051e8b65b07471f0bd81ed3c28eb11430392e",
+   "output_sha256": "8d8b3073767b74e4f5593e2969ae0f8b86ba4035fe3f4bfd490241d2fcaae11d",
+   "seconds": "11.24",
+   "target": "pq_root_v3_native"
+  },
+  {
+   "case": "all_nine_quorum_pairs_verify_one_operation_identity",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "857d3362270f16ee863d7950339051e8b65b07471f0bd81ed3c28eb11430392e",
+   "output_sha256": "28c62de85e869cb37d7a3f5ea16dd897392ae8c5c7b7b4a7a1350067a65919fa",
+   "seconds": "6.64",
+   "target": "pq_root_v3_native"
+  },
+  {
+   "case": "warm_roster_preserves_full_quorum_and_budget_accounting",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "857d3362270f16ee863d7950339051e8b65b07471f0bd81ed3c28eb11430392e",
+   "output_sha256": "121e3c45f9a9cc6b0bd8f4877201416ef0d3b85d203c08fa479cc2e35f6212f2",
+   "seconds": "4.68",
+   "target": "pq_root_v3_native"
+  },
+  {
+   "case": "account_cases::pqg1_native_import_preserves_nonces_all_four_liabilities_and_original_m06_transfers",
+   "crate": "trnm-pon-node",
+   "executable_sha256": "a145db1a88b86b414e85ab94cff3cdc9a3494c63c4e634b60705ad792057ddef",
+   "output_sha256": "aad34483c0abcb50c3d2c63a4e7a7c232c9ade9870791b30e8222434dbe2a919",
+   "seconds": "4.83",
+   "target": "pq_account_native"
+  },
+  {
+   "case": "account_cases::rust_qtx1_matches_original_python_wire_signature_identity_and_exact_fee",
+   "crate": "trnm-pon-node",
+   "executable_sha256": "a145db1a88b86b414e85ab94cff3cdc9a3494c63c4e634b60705ad792057ddef",
+   "output_sha256": "046bd3ed712a3b551e3b7a449e4009bbc3ad5dba371955c2496ae0e926769ad8",
+   "seconds": "0.84",
+   "target": "pq_account_native"
+  },
+  {
+   "case": "real_pq_transport_dispatch_consumes_qtx1_through_w1_and_native_account_owner",
+   "crate": "trnm-pon-node",
+   "executable_sha256": "a145db1a88b86b414e85ab94cff3cdc9a3494c63c4e634b60705ad792057ddef",
+   "output_sha256": "add59f9d325590b932ec30d53c362c8efd8e97df70f748e5a031b543eaac148b",
+   "seconds": "1.41",
+   "target": "pq_account_native"
+  }
+ ],
+ "selected160": [
+  {
+   "case": "account_cases::account_forks_keep_the_original_state_nonce_owner_without_shared_credits",
+   "crate": "trnm-pon-node",
+   "executable_sha256": "a145db1a88b86b414e85ab94cff3cdc9a3494c63c4e634b60705ad792057ddef",
+   "output_sha256": "d3308e29a37f03827ff49291c615baacc6d1f065c16b8b07a98afed0681e3aff",
+   "seconds": "0.96",
+   "target": "pq_account_native"
+  },
+  {
+   "case": "real_node_pq_account_packets_work_forks_reorg_and_cold_replay",
+   "crate": "trnm-pon-node",
+   "executable_sha256": "a145db1a88b86b414e85ab94cff3cdc9a3494c63c4e634b60705ad792057ddef",
+   "output_sha256": "5040496776c0f9ccfc1c12f469689b7ccce6694b190a04c76282df4544eeb3b0",
+   "seconds": "7.01",
+   "target": "pq_account_native"
+  },
+  {
+   "case": "ordinary_npq6_receiver_replays_the_entire_application_history_via_cli",
+   "crate": "trnm-pon-node",
+   "executable_sha256": "f0ae2fab95bef4e5f18a86d43200a848829927d60dd47e0809cecc91490308ab",
+   "output_sha256": "a03124eaf926e0725220385e7efdd7fabc6a99513ab82a578eaa2cf47601bbb6",
+   "seconds": "71.89",
+   "target": "pq_application_local_cli"
+  },
+  {
+   "case": "exact_oid_native_generation_and_cross_backend_ml87_verification_work",
+   "crate": "trnm-crypto-primitives",
+   "executable_sha256": "857d3362270f16ee863d7950339051e8b65b07471f0bd81ed3c28eb11430392e",
+   "output_sha256": "990442f46126108494b7fc3f4c9d5413c83a8848cbf0bc8d879a22d13ecb21f4",
+   "seconds": "4.67",
+   "target": "pq_root_v3_native"
+  }
+ ],
+ "source_targets": {
+  "pq_account_native": {
+   "blob": "99ba8efc995e4c5332de42a588d27989c4152ec5",
+   "crate": "trnm-pon-node",
+   "path": "trillionnium/crates/trnm-pon-node/tests/pq_account_native.rs"
+  },
+  "pq_application_local_cli": {
+   "blob": "3b201b4bf3efa7b1206d5f92525b070444e2fdef",
+   "crate": "trnm-pon-node",
+   "path": "trillionnium/crates/trnm-pon-node/tests/pq_application_local_cli.rs"
+  },
+  "pq_application_migration_v6": {
+   "blob": "ad3a9a4d3ae2c1babf644b7607705232cad0fb11",
+   "crate": "trnm-pon-node",
+   "path": "trillionnium/crates/trnm-pon-node/tests/pq_application_migration_v6.rs"
+  },
+  "pq_openssl_native": {
+   "blob": "b25837b85608c6ef452139c1fe918a0f0553d091",
+   "crate": "trnm-crypto-primitives",
+   "path": "trillionnium/crates/trnm-crypto-primitives/tests/pq_openssl_native.rs"
+  },
+  "pq_root_v3_native": {
+   "blob": "fc95ecac6e9827746b5cf0bebeb25327218fc43a",
+   "crate": "trnm-crypto-primitives",
+   "path": "trillionnium/crates/trnm-crypto-primitives/tests/pq_root_v3_native.rs"
+  },
+  "safetensors_080": {
+   "blob": "813a31293390de31da80348f015f035731c3fb21",
+   "crate": "trnm-data-availability",
+   "path": "trillionnium/crates/trnm-data-availability/tests/safetensors_080.rs"
+  },
+  "tpq1_evp_interop": {
+   "blob": "353c15ca655052adec375c301d3ffaf509e0e8e9",
+   "crate": "trnm-crypto-primitives",
+   "path": "trillionnium/crates/trnm-crypto-primitives/tests/tpq1_evp_interop.rs"
+  }
+ },
+ "summary": {
+  "distinct_retained_selectors": 11,
+  "distinct_selectors": 22,
+  "listing_invocations": 28,
+  "native_invocations": 25,
+  "original": 14,
+  "original_overlap_152": 0,
+  "original_overlap_160": 3,
+  "overlap_152_160": 0,
+  "production_activation": false,
+  "selected152": 7,
+  "selected160": 4,
+  "source": "d3f1e0222d6f905722017bc370ab4c701b379b04",
+  "tree": "27cba21f2ffaff819e9c195f1ddf8b6f4e266fb3"
+ },
+ "unavailable": {
+  "attempted142_calls": 0,
+  "deletion_cause": null,
+  "first_rebuild_individual_hashes_available_here": false,
+  "first_rebuild_metadata_sha256": "45813bb7fe7320267686f114122e2c6141b837704f8194a96dbe0504691eefaf",
+  "first_workspace_harness_paths_missing": 389,
+  "original_extension_calls": 0,
+  "specific_rebuild_harness_paths_missing": 3
+ }
+}
