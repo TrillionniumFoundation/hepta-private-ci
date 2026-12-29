@@ -1,0 +1,1617 @@
+{
+  "actions": 0,
+  "activation_directions": 28,
+  "authority": "DENY_ALL",
+  "control_reference_sha256": "45027869e43c9cf717c579819fcfea0ee5581b8177784869506ff6ddc1515309",
+  "gpu": false,
+  "inputs": {
+    "PLAN_ZH.md": "f6509302ab6c39d2efd3c807b255a9507468617b39dd5e5684f5a9beaa5bd0b2",
+    "capture.py": "0ba697257e40eddb200066387e20e1fcb283bf8fc30c01b4bc5187984bdccc16",
+    "evaluate.py": "c560ee0f7da7d4e5e393cf447a6aecdb0e8af035bb33abed96e5ae07544a1bc9",
+    "guard.py": "6e18c30b722fdc0708b9972217bb3b34386df064e37400639330b64861ee3ff9"
+  },
+  "margin_q24": 671089,
+  "models": {
+    "0.1B": {
+      "archived_synthetic": {
+        "activation_words": {
+          "0": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 122,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 390,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "1": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 122,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 390,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "11": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 122,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 390,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "64": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 122,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 390,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "3356": {
+            "abstain_to_pick": 2,
+            "box_only_extra_abstentions": 8,
+            "box_only_uncertain": 12,
+            "candidate_switch": 0,
+            "certified_proposals": 115,
+            "extra_abstentions": 7,
+            "invariant_abstentions": 388,
+            "pick_to_abstain": 7,
+            "uncertain": 9,
+            "unresolved": 0,
+            "witnessed_changes": 9,
+            "witnessed_proposal_changes": 7
+          },
+          "16778": {
+            "abstain_to_pick": 20,
+            "box_only_extra_abstentions": 23,
+            "box_only_uncertain": 45,
+            "candidate_switch": 0,
+            "certified_proposals": 100,
+            "extra_abstentions": 22,
+            "invariant_abstentions": 370,
+            "pick_to_abstain": 22,
+            "uncertain": 42,
+            "unresolved": 0,
+            "witnessed_changes": 42,
+            "witnessed_proposal_changes": 22
+          }
+        },
+        "apply_verify": false,
+        "availability_only_f32_changes": 0,
+        "exploratory_boundary": {
+          "activation": {
+            "all_stable_through": 335,
+            "first_uncertain": 336,
+            "uncertain_frames": 1,
+            "witness": {
+              "after": 4,
+              "before": 2,
+              "direction": 23,
+              "frame": 368,
+              "mask": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "original": [
+                2066602,
+                -1869125,
+                7626516,
+                1538380,
+                124319,
+                -2734190,
+                802507,
+                -4455615
+              ],
+              "perturbed": [
+                2066628,
+                -1869070,
+                7626473,
+                1538336,
+                127966,
+                -2734343,
+                799049,
+                -4455328
+              ]
+            }
+          },
+          "score": {
+            "all_stable_through": 3549,
+            "first_uncertain": 3550,
+            "uncertain_frames": 1,
+            "witness": {
+              "after": 4,
+              "before": 2,
+              "direction": 0,
+              "frame": 368,
+              "mask": [
+                true,
+                false,
+                true,
+                false
+              ],
+              "original": [
+                2066602,
+                -1869125,
+                7626516,
+                1538380,
+                124319,
+                -2734190,
+                802507,
+                -4455615
+              ],
+              "perturbed": [
+                2070152,
+                -1872675,
+                7622966,
+                1534830,
+                127869,
+                -2737740,
+                798957,
+                -4459165
+              ]
+            }
+          }
+        },
+        "exploratory_rounding": {
+          "coarse_uncertainties": [],
+          "extra_abstentions": 0,
+          "f32_observed_outside": 0,
+          "fixed_head": {
+            "extra_abstentions": 0,
+            "f32_observed_outside": 0,
+            "maximum_word_envelope": 226,
+            "minimum_word_envelope": 107,
+            "uncertified": 0
+          },
+          "maximum_word_envelope": 434,
+          "minimum_word_envelope": 225,
+          "uncertified": 0
+        },
+        "f32_to_q24_max": 1.7136335372924805e-06,
+        "frames": 512,
+        "nominal_sha256": "b9b5df6133c03be1b2896fa70fbfae70fb695a9a570a414bb02608bdc67d695e",
+        "proposals": 122,
+        "raw_f32_decision_changes": 0,
+        "score_words": {
+          "0": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 122,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 390,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "1": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 122,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 390,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "22": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 122,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 390,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "64": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 122,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 390,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "3356": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 122,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 390,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "16778": {
+            "abstain_to_pick": 1,
+            "candidate_switch": 0,
+            "certified_proposals": 120,
+            "extra_abstentions": 2,
+            "invariant_abstentions": 389,
+            "pick_to_abstain": 2,
+            "uncertain": 3,
+            "unresolved": 0,
+            "witnessed_changes": 3,
+            "witnessed_proposal_changes": 2
+          }
+        },
+        "verify_sign_disagreements": 0
+      },
+      "fixture_sha256": "1c192cbddbb7c49b759d98077fc30a72b5c85a68ad269e1b7000368f65ee6dc7",
+      "historical": {
+        "activation_words": {
+          "0": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "1": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "11": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "64": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "3356": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "16778": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          }
+        },
+        "apply_verify": true,
+        "availability_only_f32_changes": 0,
+        "exploratory_boundary": {
+          "activation": {
+            "all_stable_through": 16778
+          },
+          "score": {
+            "all_stable_through": 16778
+          }
+        },
+        "exploratory_rounding": {
+          "coarse_uncertainties": [],
+          "extra_abstentions": 0,
+          "f32_observed_outside": 0,
+          "fixed_head": {
+            "extra_abstentions": 0,
+            "f32_observed_outside": 0,
+            "maximum_word_envelope": 150,
+            "minimum_word_envelope": 45,
+            "uncertified": 0
+          },
+          "maximum_word_envelope": 281,
+          "minimum_word_envelope": 93,
+          "uncertified": 0
+        },
+        "f32_to_q24_max": 1.1026859283447266e-06,
+        "frames": 260,
+        "nominal_sha256": "c098d450876d8f60b01e7872388ed6766f0ee05a773d9c0c217321b26b1b2087",
+        "proposals": 142,
+        "raw_f32_decision_changes": 0,
+        "score_words": {
+          "0": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "1": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "22": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "64": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "3356": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "16778": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          }
+        },
+        "verify_sign_disagreements": 0
+      },
+      "readout_l1": [
+        2.8669288754463196,
+        2.7027370929718018,
+        2.8631239533424377,
+        2.730685830116272,
+        14.984261691570282,
+        15.044481992721558,
+        15.016674757003784,
+        15.022808730602264
+      ],
+      "source": {
+        "archive_frames": 512,
+        "core": {
+          "artifact_bytes": 13720,
+          "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+          "calls": 1200,
+          "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+          "pairs": 18972672,
+          "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+        },
+        "hidden_sha256": "30fdfe6197121d22a9581e64b05a9067e9716be23903750b5b8ce47b954b4efa",
+        "historical_frames": 260,
+        "historical_terminal": "ca955ab576f8c568b44c6c33e824ed45f421bb1f9a54ba780757fff933e16ef7",
+        "max_accumulator_bound": 26958641555066424,
+        "max_hidden_word": 106511712,
+        "old_bitwise_equal": true,
+        "old_replay_max_abs": 0.0,
+        "profile": "0.1B",
+        "readout": {
+          "artifact_sha256": "41a1f988953754720d77910e2867b4b9714dd1d911816a6e2a97f039f8f4cc89",
+          "calls": 772,
+          "checked_scores": 21616,
+          "core_sha256": "5abbdf8fffe4a6a329dfdd7c0c02f2f3d1219cf7a07620ed2564f1d42ee9b3dc",
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "source_sha256": "9b4b2096c438dd1b0db7351ade34ce0b1cc042f05b066de8272021c5e73e42c2"
+        },
+        "scope": "previous outcomes and simulation",
+        "weight_sha256": "a08c3375a94097da687b3cdbf984ca8a4c4ddf14c0fe893fd1597987fb9201b9"
+      }
+    },
+    "0.5B": {
+      "archived_synthetic": {
+        "activation_words": {
+          "0": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 121,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 391,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "1": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 121,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 391,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "11": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 121,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 391,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "64": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 121,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 391,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "3356": {
+            "abstain_to_pick": 5,
+            "box_only_extra_abstentions": 4,
+            "box_only_uncertain": 9,
+            "candidate_switch": 0,
+            "certified_proposals": 119,
+            "extra_abstentions": 2,
+            "invariant_abstentions": 386,
+            "pick_to_abstain": 2,
+            "uncertain": 7,
+            "unresolved": 0,
+            "witnessed_changes": 7,
+            "witnessed_proposal_changes": 2
+          },
+          "16778": {
+            "abstain_to_pick": 23,
+            "box_only_extra_abstentions": 22,
+            "box_only_uncertain": 47,
+            "candidate_switch": 0,
+            "certified_proposals": 99,
+            "extra_abstentions": 22,
+            "invariant_abstentions": 368,
+            "pick_to_abstain": 22,
+            "uncertain": 45,
+            "unresolved": 0,
+            "witnessed_changes": 45,
+            "witnessed_proposal_changes": 22
+          }
+        },
+        "apply_verify": false,
+        "availability_only_f32_changes": 0,
+        "exploratory_boundary": {
+          "activation": {
+            "all_stable_through": 936,
+            "first_uncertain": 937,
+            "uncertain_frames": 1,
+            "witness": {
+              "after": 3,
+              "before": 4,
+              "direction": 7,
+              "frame": 343,
+              "mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "original": [
+                1539945,
+                -1683561,
+                -4748453,
+                9655484,
+                -5944654,
+                -3227002,
+                -3960292,
+                657210
+              ],
+              "perturbed": [
+                1540040,
+                -1683593,
+                -4748499,
+                9655623,
+                -5944470,
+                -3226170,
+                -3960257,
+                671101
+              ]
+            }
+          },
+          "score": {
+            "all_stable_through": 12648,
+            "first_uncertain": 12649,
+            "uncertain_frames": 1,
+            "witness": {
+              "after": 4,
+              "before": 3,
+              "direction": 2,
+              "frame": 249,
+              "mask": [
+                true,
+                true,
+                false,
+                true
+              ],
+              "original": [
+                422537,
+                4611476,
+                5325692,
+                11741150,
+                -2193550,
+                719396,
+                -3074329,
+                1415782
+              ],
+              "perturbed": [
+                409888,
+                4624125,
+                5313043,
+                11728501,
+                -2206199,
+                732045,
+                -3086978,
+                1403133
+              ]
+            }
+          }
+        },
+        "exploratory_rounding": {
+          "coarse_uncertainties": [],
+          "extra_abstentions": 0,
+          "f32_observed_outside": 0,
+          "fixed_head": {
+            "extra_abstentions": 0,
+            "f32_observed_outside": 0,
+            "maximum_word_envelope": 442,
+            "minimum_word_envelope": 221,
+            "uncertified": 0
+          },
+          "maximum_word_envelope": 858,
+          "minimum_word_envelope": 447,
+          "uncertified": 0
+        },
+        "f32_to_q24_max": 2.384185791015625e-06,
+        "frames": 512,
+        "nominal_sha256": "639e0314d572e9bb2ae7514e9b461416187e41e675ffd113203c8eb9a1681436",
+        "proposals": 121,
+        "raw_f32_decision_changes": 0,
+        "score_words": {
+          "0": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 121,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 391,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "1": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 121,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 391,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "22": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 121,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 391,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "64": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 121,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 391,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "3356": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 121,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 391,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "16778": {
+            "abstain_to_pick": 1,
+            "candidate_switch": 0,
+            "certified_proposals": 119,
+            "extra_abstentions": 2,
+            "invariant_abstentions": 390,
+            "pick_to_abstain": 2,
+            "uncertain": 3,
+            "unresolved": 0,
+            "witnessed_changes": 3,
+            "witnessed_proposal_changes": 2
+          }
+        },
+        "verify_sign_disagreements": 0
+      },
+      "fixture_sha256": "4582137fc93e8ad300cc949f98a19c414b2169a86216cc9b508815514188c4c7",
+      "historical": {
+        "activation_words": {
+          "0": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "1": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "11": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "64": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "3356": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "16778": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          }
+        },
+        "apply_verify": true,
+        "availability_only_f32_changes": 0,
+        "exploratory_boundary": {
+          "activation": {
+            "all_stable_through": 16778
+          },
+          "score": {
+            "all_stable_through": 16778
+          }
+        },
+        "exploratory_rounding": {
+          "coarse_uncertainties": [],
+          "extra_abstentions": 0,
+          "f32_observed_outside": 0,
+          "fixed_head": {
+            "extra_abstentions": 0,
+            "f32_observed_outside": 0,
+            "maximum_word_envelope": 282,
+            "minimum_word_envelope": 91,
+            "uncertified": 0
+          },
+          "maximum_word_envelope": 551,
+          "minimum_word_envelope": 182,
+          "uncertified": 0
+        },
+        "f32_to_q24_max": 1.0728836059570312e-06,
+        "frames": 260,
+        "nominal_sha256": "c098d450876d8f60b01e7872388ed6766f0ee05a773d9c0c217321b26b1b2087",
+        "proposals": 142,
+        "raw_f32_decision_changes": 0,
+        "score_words": {
+          "0": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "1": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "22": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "64": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "3356": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "16778": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          }
+        },
+        "verify_sign_disagreements": 0
+      },
+      "readout_l1": [
+        2.8572391271591187,
+        2.6969135999679565,
+        2.851985991001129,
+        2.7122328877449036,
+        14.622275114059448,
+        15.072118937969208,
+        15.002517938613892,
+        14.825439810752869
+      ],
+      "source": {
+        "archive_frames": 512,
+        "core": {
+          "artifact_bytes": 13720,
+          "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+          "calls": 2940,
+          "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+          "pairs": 47431680,
+          "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+        },
+        "hidden_sha256": "dd78feadeaca9c996b9b7957cbe9d43f515b29e8fb9c121b77b4d06a0474d0d0",
+        "historical_frames": 260,
+        "historical_terminal": "0cdf4a2d3ec16e6704d833f411fec5df13e6bb3a66b826b42598f1b657fa1d53",
+        "max_accumulator_bound": 26811923292184574,
+        "max_hidden_word": 105736160,
+        "old_bitwise_equal": true,
+        "old_replay_max_abs": 0.0,
+        "profile": "0.5B",
+        "readout": {
+          "artifact_sha256": "41a1f988953754720d77910e2867b4b9714dd1d911816a6e2a97f039f8f4cc89",
+          "calls": 772,
+          "checked_scores": 21616,
+          "core_sha256": "5abbdf8fffe4a6a329dfdd7c0c02f2f3d1219cf7a07620ed2564f1d42ee9b3dc",
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "source_sha256": "9b4b2096c438dd1b0db7351ade34ce0b1cc042f05b066de8272021c5e73e42c2"
+        },
+        "scope": "previous outcomes and simulation",
+        "weight_sha256": "d3beaf1a1167c6bec1a77c144eac14b94f7d33044bc1e60ebecdad8cedf7397d"
+      }
+    },
+    "1B": {
+      "archived_synthetic": {
+        "activation_words": {
+          "0": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 120,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 392,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "1": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 120,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 392,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "11": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 120,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 392,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "64": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 1,
+            "box_only_uncertain": 1,
+            "candidate_switch": 0,
+            "certified_proposals": 119,
+            "extra_abstentions": 1,
+            "invariant_abstentions": 392,
+            "pick_to_abstain": 1,
+            "uncertain": 1,
+            "unresolved": 0,
+            "witnessed_changes": 1,
+            "witnessed_proposal_changes": 1
+          },
+          "3356": {
+            "abstain_to_pick": 4,
+            "box_only_extra_abstentions": 9,
+            "box_only_uncertain": 13,
+            "candidate_switch": 0,
+            "certified_proposals": 111,
+            "extra_abstentions": 9,
+            "invariant_abstentions": 388,
+            "pick_to_abstain": 9,
+            "uncertain": 13,
+            "unresolved": 0,
+            "witnessed_changes": 13,
+            "witnessed_proposal_changes": 9
+          },
+          "16778": {
+            "abstain_to_pick": 19,
+            "box_only_extra_abstentions": 20,
+            "box_only_uncertain": 40,
+            "candidate_switch": 0,
+            "certified_proposals": 101,
+            "extra_abstentions": 19,
+            "invariant_abstentions": 373,
+            "pick_to_abstain": 19,
+            "uncertain": 38,
+            "unresolved": 0,
+            "witnessed_changes": 38,
+            "witnessed_proposal_changes": 19
+          }
+        },
+        "apply_verify": false,
+        "availability_only_f32_changes": 0,
+        "exploratory_boundary": {
+          "activation": {
+            "all_stable_through": 48,
+            "first_uncertain": 49,
+            "uncertain_frames": 1,
+            "witness": {
+              "after": 4,
+              "before": 2,
+              "direction": 20,
+              "frame": 18,
+              "mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "original": [
+                -5644998,
+                -412536,
+                6478227,
+                -9172760,
+                -5089927,
+                -3955972,
+                671795,
+                -6332459
+              ],
+              "perturbed": [
+                -5644995,
+                -412538,
+                6478222,
+                -9172762,
+                -5089910,
+                -3955964,
+                671081,
+                -6332452
+              ]
+            }
+          },
+          "score": {
+            "all_stable_through": 706,
+            "first_uncertain": 707,
+            "uncertain_frames": 1,
+            "witness": {
+              "after": 4,
+              "before": 2,
+              "direction": 0,
+              "frame": 18,
+              "mask": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "original": [
+                -5644998,
+                -412536,
+                6478227,
+                -9172760,
+                -5089927,
+                -3955972,
+                671795,
+                -6332459
+              ],
+              "perturbed": [
+                -5644291,
+                -413243,
+                6477520,
+                -9173467,
+                -5089220,
+                -3956679,
+                671088,
+                -6333166
+              ]
+            }
+          }
+        },
+        "exploratory_rounding": {
+          "coarse_uncertainties": [
+            {
+              "base": 2,
+              "coarse": [
+                862,
+                862,
+                862,
+                862,
+                868,
+                868,
+                868,
+                868
+              ],
+              "frame": 18,
+              "tight": [
+                447,
+                439,
+                431,
+                444,
+                434,
+                440,
+                439,
+                445
+              ],
+              "tight_verdict": 2
+            }
+          ],
+          "extra_abstentions": 1,
+          "f32_observed_outside": 0,
+          "fixed_head": {
+            "extra_abstentions": 0,
+            "f32_observed_outside": 0,
+            "maximum_word_envelope": 549,
+            "minimum_word_envelope": 276,
+            "uncertified": 0
+          },
+          "maximum_word_envelope": 1071,
+          "minimum_word_envelope": 557,
+          "uncertified": 1
+        },
+        "f32_to_q24_max": 2.2798776626586914e-06,
+        "frames": 512,
+        "nominal_sha256": "ef96bb5a7509a16c14d8ccf0f2230fd2708aef1dad0bbb00d66a43ae33e45769",
+        "proposals": 120,
+        "raw_f32_decision_changes": 0,
+        "score_words": {
+          "0": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 120,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 392,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "1": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 120,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 392,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "22": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 120,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 392,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "64": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 120,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 392,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "3356": {
+            "abstain_to_pick": 1,
+            "candidate_switch": 0,
+            "certified_proposals": 118,
+            "extra_abstentions": 2,
+            "invariant_abstentions": 391,
+            "pick_to_abstain": 2,
+            "uncertain": 3,
+            "unresolved": 0,
+            "witnessed_changes": 3,
+            "witnessed_proposal_changes": 2
+          },
+          "16778": {
+            "abstain_to_pick": 1,
+            "candidate_switch": 0,
+            "certified_proposals": 117,
+            "extra_abstentions": 3,
+            "invariant_abstentions": 391,
+            "pick_to_abstain": 3,
+            "uncertain": 4,
+            "unresolved": 0,
+            "witnessed_changes": 4,
+            "witnessed_proposal_changes": 3
+          }
+        },
+        "verify_sign_disagreements": 0
+      },
+      "fixture_sha256": "a77b88737e905669d753b94978a4766a8a8edf33a7efe6745488c4b8d1621308",
+      "historical": {
+        "activation_words": {
+          "0": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "1": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "11": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "64": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "3356": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "16778": {
+            "abstain_to_pick": 0,
+            "box_only_extra_abstentions": 0,
+            "box_only_uncertain": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          }
+        },
+        "apply_verify": true,
+        "availability_only_f32_changes": 0,
+        "exploratory_boundary": {
+          "activation": {
+            "all_stable_through": 16778
+          },
+          "score": {
+            "all_stable_through": 16778
+          }
+        },
+        "exploratory_rounding": {
+          "coarse_uncertainties": [],
+          "extra_abstentions": 0,
+          "f32_observed_outside": 0,
+          "fixed_head": {
+            "extra_abstentions": 0,
+            "f32_observed_outside": 0,
+            "maximum_word_envelope": 357,
+            "minimum_word_envelope": 113,
+            "uncertified": 0
+          },
+          "maximum_word_envelope": 687,
+          "minimum_word_envelope": 227,
+          "uncertified": 0
+        },
+        "f32_to_q24_max": 1.1920928955078125e-06,
+        "frames": 260,
+        "nominal_sha256": "c098d450876d8f60b01e7872388ed6766f0ee05a773d9c0c217321b26b1b2087",
+        "proposals": 142,
+        "raw_f32_decision_changes": 0,
+        "score_words": {
+          "0": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "1": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "22": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "64": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "3356": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          },
+          "16778": {
+            "abstain_to_pick": 0,
+            "candidate_switch": 0,
+            "certified_proposals": 142,
+            "extra_abstentions": 0,
+            "invariant_abstentions": 118,
+            "pick_to_abstain": 0,
+            "uncertain": 0,
+            "unresolved": 0,
+            "witnessed_changes": 0,
+            "witnessed_proposal_changes": 0
+          }
+        },
+        "verify_sign_disagreements": 0
+      },
+      "readout_l1": [
+        2.8576083183288574,
+        2.692421853542328,
+        2.8462058901786804,
+        2.6980539560317993,
+        15.183145582675934,
+        15.015003502368927,
+        14.553764879703522,
+        14.613912463188171
+      ],
+      "source": {
+        "archive_frames": 512,
+        "core": {
+          "artifact_bytes": 13720,
+          "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+          "calls": 4636,
+          "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+          "pairs": 75100160,
+          "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+        },
+        "hidden_sha256": "1857ce14236a56b2c61051f5d04e945602dae9fa6295c7dfcfd8da2c0b2ad750",
+        "historical_frames": 260,
+        "historical_terminal": "958685b941482b94bfb3fcea89585f3d38341b6cc6d6ceebff9dbbba15dcdb89",
+        "max_accumulator_bound": 27052466103778450,
+        "max_hidden_word": 105907144,
+        "old_bitwise_equal": true,
+        "old_replay_max_abs": 0.0,
+        "profile": "1B",
+        "readout": {
+          "artifact_sha256": "41a1f988953754720d77910e2867b4b9714dd1d911816a6e2a97f039f8f4cc89",
+          "calls": 772,
+          "checked_scores": 21616,
+          "core_sha256": "5abbdf8fffe4a6a329dfdd7c0c02f2f3d1219cf7a07620ed2564f1d42ee9b3dc",
+          "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+          "source_sha256": "9b4b2096c438dd1b0db7351ade34ce0b1cc042f05b066de8272021c5e73e42c2"
+        },
+        "scope": "previous outcomes and simulation",
+        "weight_sha256": "e31eacc9f55bb3358ec379863d2929892447f83eb02421e136095e5177cb1f3b"
+      }
+    }
+  },
+  "new_synthetic_scores": {
+    "proposals": 476,
+    "rows": 1088,
+    "score_words": {
+      "0": {
+        "abstain_to_pick": 0,
+        "candidate_switch": 0,
+        "certified_proposals": 476,
+        "extra_abstentions": 0,
+        "invariant_abstentions": 612,
+        "pick_to_abstain": 0,
+        "uncertain": 0,
+        "unresolved": 0,
+        "witnessed_changes": 0,
+        "witnessed_proposal_changes": 0
+      },
+      "1": {
+        "abstain_to_pick": 28,
+        "candidate_switch": 8,
+        "certified_proposals": 436,
+        "extra_abstentions": 40,
+        "invariant_abstentions": 584,
+        "pick_to_abstain": 32,
+        "uncertain": 68,
+        "unresolved": 0,
+        "witnessed_changes": 68,
+        "witnessed_proposal_changes": 40
+      },
+      "22": {
+        "abstain_to_pick": 204,
+        "candidate_switch": 68,
+        "certified_proposals": 204,
+        "extra_abstentions": 272,
+        "invariant_abstentions": 408,
+        "pick_to_abstain": 204,
+        "uncertain": 476,
+        "unresolved": 0,
+        "witnessed_changes": 476,
+        "witnessed_proposal_changes": 272
+      },
+      "64": {
+        "abstain_to_pick": 204,
+        "candidate_switch": 68,
+        "certified_proposals": 204,
+        "extra_abstentions": 272,
+        "invariant_abstentions": 408,
+        "pick_to_abstain": 204,
+        "uncertain": 476,
+        "unresolved": 0,
+        "witnessed_changes": 476,
+        "witnessed_proposal_changes": 272
+      },
+      "3356": {
+        "abstain_to_pick": 204,
+        "candidate_switch": 68,
+        "certified_proposals": 204,
+        "extra_abstentions": 272,
+        "invariant_abstentions": 408,
+        "pick_to_abstain": 204,
+        "uncertain": 476,
+        "unresolved": 0,
+        "witnessed_changes": 476,
+        "witnessed_proposal_changes": 272
+      },
+      "16778": {
+        "abstain_to_pick": 204,
+        "candidate_switch": 68,
+        "certified_proposals": 204,
+        "extra_abstentions": 272,
+        "invariant_abstentions": 408,
+        "pick_to_abstain": 204,
+        "uncertain": 476,
+        "unresolved": 0,
+        "witnessed_changes": 476,
+        "witnessed_proposal_changes": 272
+      }
+    }
+  },
+  "retrospective": true,
+  "stem_release_sha256": "29a266de424cbe9aee465b47fb329a4e65d176c6bacbdad5d783f313c6fc26d2",
+  "test": "conditional action stability v1"
+}
