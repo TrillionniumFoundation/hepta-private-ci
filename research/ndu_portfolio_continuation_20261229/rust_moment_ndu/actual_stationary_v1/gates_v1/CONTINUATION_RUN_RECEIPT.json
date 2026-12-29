@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.stationary-post-fix-pipeline.v1",
+  "started_unix": 1798542197.0723538,
+  "tests_repeated_after_fix": false,
+  "stages": [
+    {
+      "name": "build",
+      "exit_code": 0,
+      "elapsed_seconds": 0.7368235100002494,
+      "runner": {
+        "bytes": 2022,
+        "sha256": "7771845007e4883c0fdb12fd45a7456f9f33b53c71039f62fa1b9368566e0b9c"
+      }
+    },
+    {
+      "name": "science",
+      "exit_code": 1,
+      "elapsed_seconds": 0.6888301119979587,
+      "runner": {
+        "bytes": 2488,
+        "sha256": "87380d9df09a7932abe4ebb3d99577d1a608e00373b97fa34962cbf200d95e20"
+      }
+    }
+  ],
+  "qualification": {
+    "passed": false,
+    "models": 18,
+    "policies_per_model": 16,
+    "independent_root_solves": 576,
+    "reference_failures": 48,
+    "maxima": {
+      "value": 5.997488616849012e-11,
+      "policy_regret": 1.357386425482332e-13,
+      "bellman": 8.326672684688674e-17,
+      "selected_action_gap": 0.0,
+      "recorded_residual": 0.0,
+      "conditional_value_expression": 0.0,
+      "conditional_policy_expression": 0.0
+    },
+    "executable_sha256": "4afc9784b532f3cf76adb91e8ec29471e34bfaa22d69969d6dfebdf4f08ccc37",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "elapsed_seconds": 0.27064644399797544,
+    "training_steps": 0,
+    "all_roundoff_error_bound": null
+  },
+  "exit_code": 1,
+  "all_passed": false,
+  "finished_unix": 1798542198.5749335
+}
