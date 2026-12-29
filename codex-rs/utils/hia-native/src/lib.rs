@@ -151,6 +151,7 @@ impl Error for NativeAbiError {}
     feature = "neuron-plasticity",
     feature = "neuron-temporal-credit",
     feature = "neuron-temporal-trace",
+    feature = "model-cache-freshness",
     feature = "neuron-interval-plan",
     feature = "neuron-calibration",
     feature = "neuron-runtime-config",
@@ -797,3 +798,8 @@ pub use control_planner_journal::control_planner_journal;
 mod control_journal_anchor;
 #[cfg(feature = "control-journal-anchor")]
 pub use control_journal_anchor::control_journal_anchor;
+
+#[cfg(feature = "model-cache-freshness")]
+mod model_cache_freshness;
+#[cfg(feature = "model-cache-freshness")]
+pub use model_cache_freshness::model_cache_freshness;

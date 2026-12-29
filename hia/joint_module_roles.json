@@ -5399,6 +5399,32 @@
       "source_sha256": "72751a640e76d5a5f25469ed3e63efa373dc181557bbded1b6ae39e8615b1c07",
       "authored_from_revision": "f7d5b6812f6352d71eb7e9fb9420356a25bba6ca",
       "abi_contract": "hia/neuron_temporal_trace.buffer_contract.json"
+    },
+    {
+      "module": "model_cache_freshness",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/model_cache_freshness.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "ModelsCacheEntry::is_fresh with actual current Timestamp: zero/overflow TTL admission before the single host clock read, then signed leap-aware age <= TTL. Original FileModelsCache load/version/refresh/store and ModelInfo ownership remain unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-models-manager",
+          "path": "codex-rs/models-manager",
+          "link_feature": "model-cache-freshness"
+        }
+      ],
+      "raw_abi_gate": "test_model_cache_freshness_abi.py",
+      "abi_contract": "hia/model_cache_freshness.buffer_contract.json",
+      "source_revision": "d5252b04cdd68e73a12151b5bdc2afd4f716d360",
+      "source_git_blob": "c155c83f65889d2a91b6fdd842c93d0b065d6502",
+      "source_sha256": "7f50432a6562cdb2cf487790ae8efb7b1be33f06148909f23610391d2f49d362",
+      "authored_from_revision": "518f21957f4c511126dfc9954b6175aaa822a3ce",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [
