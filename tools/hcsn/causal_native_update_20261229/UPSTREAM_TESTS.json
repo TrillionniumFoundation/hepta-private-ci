@@ -1,0 +1,26 @@
+{
+  "args": [
+    "test",
+    "--offline",
+    "--locked",
+    "-p",
+    "codex-hepta-neuron",
+    "--lib",
+    "mixed::update::",
+    "--",
+    "--test-threads=1"
+  ],
+  "compiler_stderr_sha256": "673cef7c4105b8bbc418a5ba3b52c6fe6f65f5b670e5c43e09ad2b0a8d5eea40",
+  "seconds": 54.101137201010715,
+  "status": 0,
+  "summary": [
+    "running 5 tests",
+    "test cell_journal::tests::temporal::v2::mixed::update::inference_only_mixed_refuses_updates_before_dispatch_and_after_reopen ... ok",
+    "test cell_journal::tests::temporal::v2::mixed::update::inference_only_v2_refuses_updates_before_dispatch_and_after_reopen ... ok",
+    "test cell_journal::tests::temporal::v2::mixed::update::mixed_update_proposals_preserve_every_partition_and_reopen_without_adoption ... ok",
+    "test cell_journal::tests::temporal::v2::mixed::update::role_bound_v2_update_proposals_preserve_seal_generation_and_durable_state ... ok",
+    "test cell_journal::tests::temporal::v2::mixed::update::temporal_v2_update_proposals_preserve_fractional_durable_state ... ok",
+    "",
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 344 filtered out; finished in 3.31s"
+  ]
+}
