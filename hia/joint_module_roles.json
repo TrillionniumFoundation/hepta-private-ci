@@ -4861,6 +4861,60 @@
       "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
       "abi_contract": "hia/control_state_apply.buffer_contract.json",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "control_owner_set_digest",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/control_owner_set_digest.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The complete existing private planner::digest_owner_set is reached by the actual hia-native snapshot collection adapter. The original private helper accepts the complete owner slice, including empty, ordered and duplicate IDs; HIA streams the domain, saturated BE32 list/ID lengths, unchanged raw ID order and complete standard SHA256. Typed Rust transports raw IDs and verifies 88-byte replies against local progress and its private synchronous 640-byte workspace before returning the native digest. It does not construct canonical bytes, hash, sort, deduplicate or provide a fallback. Private workspace consistency is not authentication of arbitrary external state. Five other planning operations retain their existing native modules. Whole owner migration, authority, target deployment, activation and release remain unproved.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_control_owner_set_digest_abi.py",
+      "source_git_blob": "57c44fdc5bf1e38cc04cd35b662df1be4c644e41",
+      "source_sha256": "6ce0379cbcf59917cf63aea5e730ffc9c43d6e47c5acef8dcbda37b92cf8a7e4",
+      "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
+      "abi_contract": "hia/control_owner_set_digest.buffer_contract.json",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

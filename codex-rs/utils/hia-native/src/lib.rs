@@ -100,6 +100,7 @@ impl Error for NativeAbiError {}
     feature = "control-collect-snapshot",
     feature = "control-grant-requests",
     feature = "control-state-apply",
+    feature = "control-owner-set-digest",
     feature = "control-ndu-binding",
     feature = "prompt-lifecycle-revision",
     feature = "prompt-portfolio-step",
@@ -356,6 +357,11 @@ pub use control_grant_requests::control_grant_requests;
 mod control_state_apply;
 #[cfg(feature = "control-state-apply")]
 pub use control_state_apply::control_state_apply;
+
+#[cfg(feature = "control-owner-set-digest")]
+mod control_owner_set_digest;
+#[cfg(feature = "control-owner-set-digest")]
+pub use control_owner_set_digest::control_owner_set_digest;
 
 #[cfg(feature = "prompt-lifecycle-revision")]
 mod prompt_lifecycle_revision;

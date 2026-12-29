@@ -42,7 +42,7 @@ HASH_FUNCTIONS={
     "push_optional_id","push_optional_digest","push_id","push_digest","push_u64","push_len",
 }
 CALLER_MODULES=("control_prepare_plan","control_ndu_binding","control_finalize",
-                "control_collect_snapshot","control_grant_requests")
+                "control_collect_snapshot","control_grant_requests","control_owner_set_digest")
 
 
 def git(kind,spelling):
@@ -219,7 +219,7 @@ def callers(spec,work,report,expected):
     probe_append=(spec["oracle"]/"raw_reply_probe.rs").read_bytes()
     for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("snapshot_native*.rs"))|
                        set(owner.glob("ndu_binding*.rs"))|set(owner.glob("finalize*.rs"))|
-                       set(owner.glob("grant_requests_native*.rs"))):
+                       set(owner.glob("grant_requests_native*.rs"))|set(owner.glob("owner_set_digest_native*.rs"))):
         original=track(report,path);raw=path.read_bytes();append=b""
         if path.name=="planner.rs":
             assert b'#[path = "grant_requests_native.rs"]\nmod grant_requests_native;' in raw
@@ -287,7 +287,7 @@ def callers(spec,work,report,expected):
         "Some(ZERO), first matching candidate and DENY_ALL. "
         "The admission probe is appended below the unchanged copied production native module and uses "
         "the real private decoder; correct replies are accepted and coordinated mutations rejected. "
-        "All five Control native libraries are linked for the complete current planner module closure; "
+        "All six Control native libraries are linked for the complete current planner module closure; "
         "linkage alone does not claim execution coverage for the other four operators. "
         "Four complete primitive type modules remain frozen/default sources. "
         "Full-feature owners and Agentd are separate gates; no such execution is inferred.")

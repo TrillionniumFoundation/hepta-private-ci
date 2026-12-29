@@ -5,10 +5,10 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 from pathlib import Path
 
-from control_owner_set_digest_cases import LENGTH_VALUES, cases
+from control_owner_set_digest_cases import Case, LENGTH_VALUES, cases, pack_case
 from control_owner_set_digest_protocol import record, split_records
 from control_owner_set_digest_raw import Evidence, Probe, accepted, boundaries
-from control_owner_set_digest_repo import run, track
+from control_owner_set_digest_repo import command, run, track
 
 def execute(spec, work, report):
     original = report["owner_set_corpus"]
@@ -33,6 +33,21 @@ def execute(spec, work, report):
                   complete_original_result_bytes=spec["expected"].stat().st_size,
                   complete_original_result_sha256=hashlib.sha256(spec["expected"].read_bytes()).hexdigest(),
                   corpus=corpus)
+    auxiliary = work / "original-boundary-ab-input.bin"
+    auxiliary.write_bytes(record(pack_case(Case("boundary-ab", (b"A", b"B")))))
+    track(report, auxiliary)
+    auxiliary_outputs = {}
+    for name, profile in report["original_profiles"].items():
+        result = command([profile["binary"]["path"], "owners"], work,
+                         "original-boundary-ab-" + name, report, spec["env"], 60,
+                         stdin=auxiliary)
+        output = split_records(result.read_bytes())
+        assert len(output) == 1 and len(output[0]) == 32
+        auxiliary_outputs[name] = output[0]
+    assert auxiliary_outputs["checked"] == auxiliary_outputs["optimized"]
+    report["auxiliary_original_boundary_lists"] = 1
+    report["auxiliary_boundary_original_profiles_equal"] = True
+    report["auxiliary_boundary_is_not_added_to_833_original_corpus"] = True
     evidence = Evidence(work)
     exports = []
     def flow(probe, case, digest, label, fill=0x5A, group="original-whole-owner-set"):
@@ -55,10 +70,9 @@ def execute(spec, work, report):
                     probe, 0, value, 0, 0, bytes([0x3C]) * 640, b"",
                     "original-usize-prefix-" + str(value), group="original-usize-prefix")
                 assert workspace[99:103] == expected
-            # The reviewed ABI boundary fixtures remain separate from original
-            # whole-result expectations. Their tiny A/B setup uses standard
-            # hashlib solely to check the completed boundary fixture stream.
-            boundaries(probe)
+            # The unchanged A/B boundary fixture obtains its expected digest from
+            # the same complete original Rust function in both real profiles.
+            boundaries(probe, auxiliary_outputs["checked"])
             def concurrent(index):
                 chosen = (index * 7) % 133
                 flow(probe, rows[chosen], digests[chosen], "concurrent-" + str(index),
@@ -87,8 +101,8 @@ def execute(spec, work, report):
         "duplicates, all ID widths, empty sets, and 16384-owner streams are retained. "
         "Fifteen full-usize prefix observations are scalar projections only. "
         "Both actual native exports execute every complete original stream. "
-        "The separate ABI boundary setup uses standard hashlib for one tiny fixture; "
-        "it never supplies the original whole-object expected stream. "
+        "The separate tiny A/B boundary fixture also uses the complete original Rust "
+        "function in both profiles; it is recorded outside the original 833-list corpus. "
         "Malformed/short/over-capacity calls preserve every buffer and red zone. "
         "Typed caller and actual-output corruption checks are separate required steps.")
     assert spec["expected"].read_bytes() == b"".join(record(x) for x in digests)

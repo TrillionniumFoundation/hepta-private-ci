@@ -66,15 +66,6 @@ def accepted(probe,op,count,processed,total,work,payload,label,digest=None,group
  assert nextwork[40:64]==bytes(24)
  probe.evidence.checked()
  return nextwork,wanted_processed,wanted_total
-def canonical(owners):
- return DOMAIN+min(len(owners),(1<<32)-1).to_bytes(4,'big')+b''.join(len(x).to_bytes(4,'big')+x for x in owners)
-def flow(probe,owners,label,fill=0x5A,group='owner-list'):
- w,p,t=accepted(probe,0,len(owners),0,0,bytes([fill])*640,b'',label+'-begin',group=group)
- for i,item in enumerate(owners):
-  w,p,t=accepted(probe,1,len(owners),p,t,w,item,label+'-owner-'+str(i),group=group)
- digest=hashlib.sha256(canonical(owners)).digest()
- w,p,t=accepted(probe,2,len(owners),p,t,w,b'',label+'-finish',digest,group)
- return w,p,t
 def reject(probe,src,work,label,expected=INVALID,outlen=101):
  output=bytes([0x6D])*outlen
  got,after,nextwork=probe.invoke(src,output,work,label,'rejection',write_output=0,write_work=0)
@@ -87,7 +78,7 @@ def oversized(probe,source,work,label):
  assert got==INVALID and after==output and nextwork==work
  probe.evidence.checked()
 
-def boundaries(probe):
+def boundaries(probe, original_ab_digest):
  raw=bytes((i*37+11)%256 for i in range(640))
  begin=request(0,2)
  oversized(probe,begin,raw,'oversized-output-begin')
@@ -126,7 +117,7 @@ def boundaries(probe):
  reject(probe,request(1,dp,b'C'),done,'extra-owner')
  for n in range(88):reject(probe,request(2,dp),done,'short-finish-'+str(n),SHORT,n)
  reject(probe,request(2,dp,b'X'),done,'finish-payload')
- final,fp,ft=accepted(probe,2,2,dp,dt,done,b'','boundary-final',hashlib.sha256(canonical([b'A',b'B'])).digest(),'boundary-setup')
+ final,fp,ft=accepted(probe,2,2,dp,dt,done,b'','boundary-final',original_ab_digest,'boundary-setup')
  reject(probe,request(1,fp,b'C'),final,'owner-after-finish')
  reject(probe,request(2,fp),final,'finish-after-finish')
  for count in (0,(1<<32)-1,1<<32,(1<<63)-1,(1<<64)-1):

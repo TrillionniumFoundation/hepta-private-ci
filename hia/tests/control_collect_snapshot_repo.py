@@ -177,7 +177,7 @@ def callers(spec,work,report,expected):
     owner=ROOT/"codex-rs/hepta-control-plane/src"
     for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("snapshot_native*.rs"))
                        |set(owner.glob("ndu_binding*.rs"))|set(owner.glob("finalize*.rs"))
-                       |set(owner.glob("grant_requests_native*.rs"))):
+                       |set(owner.glob("grant_requests_native*.rs"))|set(owner.glob("owner_set_digest_native*.rs"))):
         track(report,path);target=current/path.name;shutil.copyfile(path,target)
         assert target.read_bytes()==path.read_bytes();copied.append(track(report,target))
     for name in ("main.rs","wire.rs"):
@@ -230,7 +230,7 @@ def callers(spec,work,report,expected):
                            complete_stream_sha256=hashlib.sha256(expected).hexdigest())
     report["actual_current_source"]=copied
     report["actual_safe_caller_profiles"]=results
-    report["actual_caller_native_modules"]=["control_prepare_plan","control_ndu_binding","control_finalize","control_collect_snapshot","control_grant_requests"]
+    report["actual_caller_native_modules"]=["control_prepare_plan","control_ndu_binding","control_finalize","control_collect_snapshot","control_grant_requests","control_owner_set_digest"]
     report["caller_scope"]=(
         "Complete current internal and public collect_snapshot through the actual safe FFI bridge; "
         "all five current Control native libraries are linked and two Rust profiles compare full sealed snapshots, "

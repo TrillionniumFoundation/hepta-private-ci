@@ -215,7 +215,7 @@ def callers(spec,work,report,expected):
     probe_append=(spec["oracle"]/"raw_reply_probe.rs").read_bytes()
     for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("finalize*.rs"))
                        |set(owner.glob("ndu_binding*.rs"))|set(owner.glob("snapshot_native*.rs"))
-                       |set(owner.glob("grant_requests_native*.rs"))):
+                       |set(owner.glob("grant_requests_native*.rs"))|set(owner.glob("owner_set_digest_native*.rs"))):
         original=track(report,path);raw=path.read_bytes();append=b""
         if path.name=="planner.rs":
             assert b'#[path = "finalize_native.rs"]\nmod finalize_native;' in raw
@@ -284,7 +284,7 @@ def callers(spec,work,report,expected):
                            admission_output=identity(admission))
     report["actual_current_source"]=copied
     report["actual_safe_caller_profiles"]=results
-    report["actual_caller_native_modules"]=["control_prepare_plan","control_ndu_binding","control_finalize","control_collect_snapshot","control_grant_requests"]
+    report["actual_caller_native_modules"]=["control_prepare_plan","control_ndu_binding","control_finalize","control_collect_snapshot","control_grant_requests","control_owner_set_digest"]
     report["caller_scope"]=(
         "Complete current finalize_plan and unchanged public ingress through the actual safe FFI bridge; "
         "two real Rust profiles compare identical complete object inputs, whole original errors and "

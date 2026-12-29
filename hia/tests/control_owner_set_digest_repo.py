@@ -208,6 +208,10 @@ def callers(spec, work, report, cases, digests):
         metadata_path = work / ("typed-admission-" + name + ".json")
         metadata_path.write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")
         track(report, metadata_path)
+        required = spec["contract"]["typed_admission"]
+        assert metadata["positive"] == required["positive_per_profile"]
+        assert metadata["negative"] == required["negative_per_profile"]
+        assert metadata["selected_actual_frames"] == required["selected_actual_frames"]
         admission = command([binary, "admit"], work, "actual-admission-" + name,
                             report, spec["env"], 60, stdin=mutation_path)
         admitted = split_records(admission.read_bytes())
