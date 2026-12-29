@@ -1,0 +1,366 @@
+{
+  "freeze": "6db4b2ff4202a78b87b4d40409c0e9dd2633bce3",
+  "script_sha256": "1184c3cd56fcb9a85397ea9b0c5b95aaed9242184cd1ba85a430a54ea1a837dd",
+  "lexicon_sha256": "cf632776bbc860cd47a7c5a59ca8b56a170b1fb38891e2d4ac262cfb8c37d91d",
+  "scope": "Independent Python reference. No dense forward. Labels excluded until after feature reconstruction.",
+  "patterns": 781,
+  "unique_inputs_f32_sha256": "cec631832d371aa873b815bfe65f20dd22b7063e59b3479806e9a6b8a4042b6c",
+  "indices_i64_sha256": "ba32ddb77be065c0e3ec82961ac036173683a99ce26f84a27f625f249a1ceb48",
+  "queries": 335500,
+  "terms": 733,
+  "controls": {
+    "sum": {
+      "confusion": [
+        [
+          3243,
+          127,
+          72,
+          100,
+          158
+        ],
+        [
+          29,
+          408,
+          7,
+          2,
+          4
+        ],
+        [
+          44,
+          1,
+          404,
+          0,
+          1
+        ],
+        [
+          48,
+          1,
+          5,
+          389,
+          7
+        ],
+        [
+          59,
+          16,
+          3,
+          3,
+          369
+        ]
+      ],
+      "macro_recall": 0.8730750750750751,
+      "supported": 0.8722222222222222,
+      "other_rejection": 0.8907407407407407,
+      "oos_rejection": 0.838,
+      "exposed_initially_correct": 1486,
+      "retained": 1473,
+      "uninterrupted": 1467,
+      "retention": 0.9912516823687753,
+      "counts_sha256": "9dfd2ca967614d0750f3d4ed5c7498e9e6db7b0a437cc4b75a8057822ccfe1c7"
+    },
+    "sum_weak": {
+      "confusion": [
+        [
+          2951,
+          188,
+          183,
+          158,
+          220
+        ],
+        [
+          20,
+          415,
+          7,
+          2,
+          6
+        ],
+        [
+          22,
+          1,
+          421,
+          0,
+          6
+        ],
+        [
+          36,
+          1,
+          7,
+          398,
+          8
+        ],
+        [
+          38,
+          17,
+          4,
+          3,
+          388
+        ]
+      ],
+      "macro_recall": 0.8804024024024024,
+      "supported": 0.9011111111111111,
+      "other_rejection": 0.8277777777777777,
+      "oos_rejection": 0.716,
+      "exposed_initially_correct": 1566,
+      "retained": 1535,
+      "uninterrupted": 1528,
+      "retention": 0.9802043422733078,
+      "counts_sha256": "f46b1772dd0997d8d019f515399b65a96acf6ec1454dd3c52e4dbea02cf2e31a"
+    },
+    "reject": {
+      "confusion": [
+        [
+          3700,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          450,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          450,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          450,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          450,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "macro_recall": 0.2,
+      "supported": 0.0,
+      "other_rejection": 1.0,
+      "oos_rejection": 1.0,
+      "exposed_initially_correct": 0,
+      "retained": 0,
+      "uninterrupted": 0,
+      "retention": null,
+      "counts_sha256": "3b2bf2fa534b84b92c6441b6e4a4cb41eaa65da3d14d5ce1e13462e3b412eea1"
+    },
+    "compact": {
+      "confusion": [
+        [
+          3241,
+          127,
+          74,
+          100,
+          158
+        ],
+        [
+          33,
+          404,
+          7,
+          2,
+          4
+        ],
+        [
+          41,
+          1,
+          406,
+          0,
+          2
+        ],
+        [
+          47,
+          2,
+          6,
+          388,
+          7
+        ],
+        [
+          67,
+          17,
+          3,
+          3,
+          360
+        ]
+      ],
+      "macro_recall": 0.8676336336336338,
+      "supported": 0.8655555555555555,
+      "other_rejection": 0.89,
+      "oos_rejection": 0.838,
+      "exposed_initially_correct": 1481,
+      "retained": 1458,
+      "uninterrupted": 1457,
+      "retention": 0.9844699527346388,
+      "counts_sha256": "e550f1df3149e4ddc86444b7cab1d1ce669b5910ccf5f32b33e21363c5170a1d"
+    }
+  },
+  "models": {
+    "0.1B": {
+      "confusion": [
+        [
+          3241,
+          127,
+          74,
+          100,
+          158
+        ],
+        [
+          33,
+          404,
+          7,
+          2,
+          4
+        ],
+        [
+          41,
+          1,
+          406,
+          0,
+          2
+        ],
+        [
+          47,
+          2,
+          6,
+          388,
+          7
+        ],
+        [
+          67,
+          17,
+          3,
+          3,
+          360
+        ]
+      ],
+      "macro_recall": 0.8676336336336338,
+      "supported": 0.8655555555555555,
+      "other_rejection": 0.89,
+      "oos_rejection": 0.838,
+      "exposed_initially_correct": 1481,
+      "retained": 1458,
+      "uninterrupted": 1457,
+      "retention": 0.9844699527346388,
+      "counts_sha256": "e550f1df3149e4ddc86444b7cab1d1ce669b5910ccf5f32b33e21363c5170a1d",
+      "all_prefix_compact_differences": 0,
+      "readout_error": 4.6511388317183044e-10,
+      "all_prefix_score_disagreements": 0,
+      "all_prefix_index_disagreements": 0,
+      "npz_sha256": "4f7bdf49c3528dee91a58bf32c1050bae6e50bbdbc9f41f66e7a7cacc9770f91"
+    },
+    "0.5B": {
+      "confusion": [
+        [
+          3241,
+          127,
+          74,
+          100,
+          158
+        ],
+        [
+          33,
+          404,
+          7,
+          2,
+          4
+        ],
+        [
+          41,
+          1,
+          406,
+          0,
+          2
+        ],
+        [
+          47,
+          2,
+          6,
+          388,
+          7
+        ],
+        [
+          67,
+          17,
+          3,
+          3,
+          360
+        ]
+      ],
+      "macro_recall": 0.8676336336336338,
+      "supported": 0.8655555555555555,
+      "other_rejection": 0.89,
+      "oos_rejection": 0.838,
+      "exposed_initially_correct": 1481,
+      "retained": 1458,
+      "uninterrupted": 1457,
+      "retention": 0.9844699527346388,
+      "counts_sha256": "e550f1df3149e4ddc86444b7cab1d1ce669b5910ccf5f32b33e21363c5170a1d",
+      "all_prefix_compact_differences": 0,
+      "readout_error": 2.327402636934095e-10,
+      "all_prefix_score_disagreements": 0,
+      "all_prefix_index_disagreements": 0,
+      "npz_sha256": "3b771c8a7082ce20c4d44ff233e6a11502d8e23384da4774f3f73d7f2b197db6"
+    },
+    "1B": {
+      "confusion": [
+        [
+          3241,
+          127,
+          74,
+          100,
+          158
+        ],
+        [
+          33,
+          404,
+          7,
+          2,
+          4
+        ],
+        [
+          41,
+          1,
+          406,
+          0,
+          2
+        ],
+        [
+          47,
+          2,
+          6,
+          388,
+          7
+        ],
+        [
+          67,
+          17,
+          3,
+          3,
+          360
+        ]
+      ],
+      "macro_recall": 0.8676336336336338,
+      "supported": 0.8655555555555555,
+      "other_rejection": 0.89,
+      "oos_rejection": 0.838,
+      "exposed_initially_correct": 1481,
+      "retained": 1458,
+      "uninterrupted": 1457,
+      "retention": 0.9844699527346388,
+      "counts_sha256": "e550f1df3149e4ddc86444b7cab1d1ce669b5910ccf5f32b33e21363c5170a1d",
+      "all_prefix_compact_differences": 0,
+      "readout_error": 2.3178234331844294e-10,
+      "all_prefix_score_disagreements": 0,
+      "all_prefix_index_disagreements": 0,
+      "npz_sha256": "87b31f1069f29200ce42946b83aaf6e9fdecd7a67e2815389a16119542556d65"
+    }
+  }
+}
