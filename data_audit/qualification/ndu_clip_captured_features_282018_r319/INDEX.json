@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.ndu.clip-captured-features.archive.v1",
+  "source_run": {
+    "host": "rog",
+    "job_id": "1a2bf281ad5-49c7-e5bc",
+    "request_digest": "f1bb4fe5cfc65b9ea047bb137b8340109591097a56a40e9d9721098faf6e6c1c",
+    "request_fingerprint_decimal": "17418603832237513630",
+    "H0_full_durable_double_EOF": true
+  },
+  "scope": {
+    "model_loads": 1,
+    "image_batch_size": 8,
+    "text_batch_size": 2,
+    "image_forwards": 1,
+    "text_forwards": 1,
+    "encoder_updates": 0,
+    "head_entries": 0,
+    "official_test_sample_decodes": 0,
+    "physical_outputs": 18,
+    "physical_transport_requests": 43,
+    "archive_publication_new_model_or_head_calls": 0
+  },
+  "streams": [
+    {
+      "name": "actual",
+      "source_blob": "223abbb6d424fd922d11c67a0a8ab02660706fa3",
+      "bytes": 1710808,
+      "sha256": "957a5fface923cce98957ce940bda7ea1e696cae25cfcb8550bd4b0307436075",
+      "reassemble": "Concatenate listed UTF-8 parts in order without separators or additional newlines.",
+      "parts": [
+        {
+          "path": "actual.part000",
+          "bytes": 240000,
+          "sha256": "4f31abcffee3a55e8c294f8803f84fdd9829988ceb34556f4187f207e4a2f780",
+          "lines": 167
+        },
+        {
+          "path": "actual.part001",
+          "bytes": 240000,
+          "sha256": "757d0970e6c54ceebeed52ca4b67afa751bdfacc4207176ff224d94191632311",
+          "lines": 10
+        },
+        {
+          "path": "actual.part002",
+          "bytes": 240000,
+          "sha256": "0741549db7c53fd140c172f7ed14c8998cb940d149089b43581db1d610421ed1",
+          "lines": 19
+        },
+        {
+          "path": "actual.part003",
+          "bytes": 240000,
+          "sha256": "161403279fa77b9e1b230951064993ce7f4c362d20a677ded8f96c90cf9de17b",
+          "lines": 17
+        },
+        {
+          "path": "actual.part004",
+          "bytes": 240000,
+          "sha256": "0978b1a30380e26582ca2ae4d829dc4c54a0041e8ebce978cb5627f29727bf23",
+          "lines": 1
+        },
+        {
+          "path": "actual.part005",
+          "bytes": 240000,
+          "sha256": "626fa1a351df0a46ef2e813fa48269842046b2d5812fdd5132b51ca816f8264d",
+          "lines": 8
+        },
+        {
+          "path": "actual.part006",
+          "bytes": 240000,
+          "sha256": "477ede19a35ac3d4e1af90fd4ba89a1d28d80497846d18f11a3972364007488a",
+          "lines": 29
+        },
+        {
+          "path": "actual.part007",
+          "bytes": 30808,
+          "sha256": "dc5cb6728d5e31aae03fb1d63c305be580a971f2a41e7533047e63ea92fbc17c",
+          "lines": 6
+        }
+      ]
+    },
+    {
+      "name": "physical_transport",
+      "source_blob": "efdf5d7d1085e5e16fe0ea09566e137b43d10602",
+      "bytes": 1078433,
+      "sha256": "7e29179d41536aa0b2f506c62976c2e7b40dba7beb225ea80e2c87c20bd89276",
+      "reassemble": "Concatenate listed UTF-8 parts in order without separators or additional newlines.",
+      "parts": [
+        {
+          "path": "physical_transport.part000",
+          "bytes": 43604,
+          "sha256": "d8ee54587e4fc9985b9c73ddca3061eb3601f904fe2a7bae92391f28b444a5da",
+          "lines": 400
+        },
+        {
+          "path": "physical_transport.part001",
+          "bytes": 240000,
+          "sha256": "b4745e3fc335c5f2ce24bb1818d27c4ae75cbec85851210f83e6be62f6127853",
+          "lines": 371
+        },
+        {
+          "path": "physical_transport.part002",
+          "bytes": 240000,
+          "sha256": "b49521c2b93bd47cadb8bef60d38d9cc5894a183900912c21964cb8c9c42c70e",
+          "lines": 205
+        },
+        {
+          "path": "physical_transport.part003",
+          "bytes": 240000,
+          "sha256": "76d06a430beb326b5164671107b18d78e285b6b09adfe612a1e12e40b300d214",
+          "lines": 125
+        },
+        {
+          "path": "physical_transport.part004",
+          "bytes": 240000,
+          "sha256": "89134cd77ff4e9c7ba64f88f5fb8422b2ec308db35ccfe5aec48a60d7357c60c",
+          "lines": 85
+        },
+        {
+          "path": "physical_transport.part005",
+          "bytes": 74829,
+          "sha256": "eb2688af04e05dddf37b80caa15f27b9242bbf4281d3631c00bff47c3f3011cb",
+          "lines": 31
+        }
+      ]
+    }
+  ],
+  "native_inputs": [
+    {
+      "filename": "TRAIN_FEATURES.json",
+      "blob": "7e785bda0a545c2afcd04f8cf2137c822fadea70",
+      "bytes": 181392,
+      "sha256": "6ad93c735fa01a75ceece5e4cc3b39ada7c44741666ba017f5c249bfec0de089"
+    },
+    {
+      "filename": "VALIDATION_FEATURES.json",
+      "blob": "072044d882a07046d701d85cbd4594b680a39066",
+      "bytes": 181374,
+      "sha256": "91f3983185820ee161a48fcbca134c95846219b7d7d4c6bc16b161be266275c5"
+    }
+  ],
+  "limits": [
+    "Four image groups and eight image/text pairs per split; no audio/video generation or foundation-model training result.",
+    "Validation is reserved for the fixed one-candidate acceptance decision and is not an independent final test.",
+    "The one-action fixed-law fixed-clock pilot does not alone identify dynamic output-portfolio advantage.",
+    "Publication reruns neither acquisition, encoder nor head; previous failures and resource costs remain in the original evidence chain."
+  ]
+}
