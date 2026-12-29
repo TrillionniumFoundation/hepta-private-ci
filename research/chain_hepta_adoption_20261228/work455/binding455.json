@@ -1,0 +1,184 @@
+{
+ "change": {
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "head": "feature/hepta-qualification-local-checkout-cbdf5b0-20261228",
+  "base": "b048da0da028b9f225c7f896ff72e2ee2caf7837",
+  "parent": "1f512e1bb72564a37a508e0dd18b3516ef8dc5ef",
+  "tree": "bdcce27c293969f433b00e9bfeef7b708928f53a",
+  "refs": [
+   [
+    "tools/hcsn/qualification_20261229/renewal_inputs_tests.py",
+    "102c706c98701a2228f4a66ca69e8168ca78fcde"
+   ]
+  ],
+  "verified": "2026-12-29T10:16:56.437Z"
+ },
+ "heads": [
+  {
+   "repo_full_name": "TrillionniumFoundation/Trillionnium-Chain",
+   "base": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+   "head": "main",
+   "sha": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+   "relation": "identical",
+   "merge": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+   "ahead": 0,
+   "push": [
+    {
+     "id": 51581706300,
+     "name": "CodeQL exact-source analysis and SARIF retention",
+     "status": "completed",
+     "conclusion": "cancelled"
+    },
+    {
+     "id": 51581706042,
+     "name": "trnm-required-baseline",
+     "status": "completed",
+     "conclusion": "failure"
+    }
+   ],
+   "observed": "2026-12-29T10:13:21.103Z",
+   "paths": 0
+  },
+  {
+   "repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+   "base": "a546cf02c065f827c64e78e4f67b74b3a77018a5",
+   "head": "main",
+   "sha": "1f512e1bb72564a37a508e0dd18b3516ef8dc5ef",
+   "relation": "ahead",
+   "merge": "a546cf02c065f827c64e78e4f67b74b3a77018a5",
+   "ahead": 12,
+   "push": [
+    {
+     "id": 52497546128,
+     "name": "postmerge-ci",
+     "status": "queued",
+     "conclusion": null
+    },
+    {
+     "id": 52497546046,
+     "name": "blocking-ci",
+     "status": "queued",
+     "conclusion": null
+    }
+   ],
+   "observed": "2026-12-29T10:13:22.911Z",
+   "paths": 34
+  }
+ ],
+ "actions": [
+  {
+   "commit_sha": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+   "repo_full_name": "TrillionniumFoundation/Trillionnium-Chain",
+   "utc": "2026-12-29T10:12:43.429Z",
+   "runs": [
+    {
+     "id": 51581706300,
+     "name": "CodeQL exact-source analysis and SARIF retention",
+     "status": "completed",
+     "conclusion": "cancelled"
+    },
+    {
+     "id": 51581706042,
+     "name": "trnm-required-baseline",
+     "status": "completed",
+     "conclusion": "failure"
+    }
+   ]
+  },
+  {
+   "commit_sha": "a546cf02c065f827c64e78e4f67b74b3a77018a5",
+   "repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+   "utc": "2026-12-29T10:12:43.563Z",
+   "runs": [
+    {
+     "id": 52496722416,
+     "name": "postmerge-ci",
+     "status": "completed",
+     "conclusion": "cancelled"
+    },
+    {
+     "id": 52496722264,
+     "name": "blocking-ci",
+     "status": "completed",
+     "conclusion": "cancelled"
+    },
+    {
+     "id": 52496722335,
+     "name": "HCSN numerical qualification",
+     "status": "completed",
+     "conclusion": "failure"
+    }
+   ]
+  }
+ ],
+ "job": {
+  "id": 162408115863,
+  "run": 52496722335,
+  "conclusion": "failure",
+  "steps": [
+   [
+    1,
+    "Set up job",
+    "success"
+   ],
+   [
+    2,
+    "Run actions/checkout@v4",
+    "success"
+   ],
+   [
+    3,
+    "Run actions/setup-python@v5",
+    "success"
+   ],
+   [
+    4,
+    "Install pinned numerical dependencies",
+    "success"
+   ],
+   [
+    5,
+    "Check qualification input completeness",
+    "failure"
+   ],
+   [
+    6,
+    "Qualify exact checked-out sources on CPU",
+    "skipped"
+   ],
+   [
+    7,
+    "Run actions/upload-artifact@v4",
+    "success"
+   ],
+   [
+    13,
+    "Post Run actions/setup-python@v5",
+    "skipped"
+   ],
+   [
+    14,
+    "Post Run actions/checkout@v4",
+    "success"
+   ],
+   [
+    15,
+    "Complete job",
+    "success"
+   ]
+  ]
+ },
+ "hostedTest": [
+  "ERROR: test_actual_git_sparse_layout_and_old_omission (renewal_inputs_tests.RenewalInputTests.test_actual_git_sparse_layout_and_old_omission)",
+  "Ran 8 tests in 0.851s",
+  "FAILED (errors=1)"
+ ],
+ "error": {
+  "file": "renewal_inputs_tests.py",
+  "line": 131,
+  "code": 128,
+  "stage": "git clone --shared --no-checkout",
+  "stderr": "not captured in public output"
+ },
+ "artifacts": 0
+}
