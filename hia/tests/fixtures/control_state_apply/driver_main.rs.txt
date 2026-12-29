@@ -1,0 +1,49 @@
+#![forbid(unsafe_code)]
+use std::io::Read;
+use std::io::Write;
+include!("control.rs");
+mod wire;
+#[cfg(feature = "hia-native")]
+mod state_apply_native;
+
+fn main() {
+    let mut input = Vec::new();
+    if let Err(error) = std::io::stdin().read_to_end(&mut input) {
+        panic!("input read failed: {error}");
+    }
+    let mode = std::env::args().nth(1);
+    let mut output = Vec::new();
+    match mode.as_deref() {
+        Some("whole") => {
+            assert_eq!(input.len() % wire::REQUEST_BYTES, 0);
+            for request in input.chunks_exact(wire::REQUEST_BYTES) {
+                let (state, intent) = match wire::decode_request(request) {
+                    Ok(value) => value,
+                    Err(error) => panic!("invalid authored typed request: {error}"),
+                };
+                let result = apply(&state, intent);
+                output.extend_from_slice(&wire::complete_result(request, result));
+            }
+        }
+        #[cfg(feature = "hia-native")]
+        Some("admission") => {
+            let mut cursor = 0_usize;
+            while cursor < input.len() {
+                assert!(input.len() - cursor >= wire::REQUEST_BYTES + 8);
+                let source = &input[cursor..cursor + wire::REQUEST_BYTES];
+                cursor += wire::REQUEST_BYTES;
+                let written = wire::u32_word(&input[cursor..cursor + 4]);
+                let reply_len = wire::u32_word(&input[cursor + 4..cursor + 8]) as usize;
+                cursor += 8;
+                assert!(reply_len <= input.len() - cursor);
+                let reply = &input[cursor..cursor + reply_len];
+                cursor += reply_len;
+                output.push(u8::from(state_apply_native::probe_reply_for_oracle(source, reply, written)));
+            }
+        }
+        _ => panic!("expected whole or admitted native decoder mode"),
+    }
+    if let Err(error) = std::io::stdout().write_all(&output) {
+        panic!("output write failed: {error}");
+    }
+}

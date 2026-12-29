@@ -303,6 +303,60 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true
+    },
+    {
+      "operation": "apply",
+      "nativeSymbol": "codex_hepta_control_plane::apply",
+      "sourcePath": "codex-rs/hepta-control-plane/src/lib.rs",
+      "inputs": [
+        "ControlState",
+        "ControlIntent"
+      ],
+      "outputs": [
+        "Result<(ControlState,ControlReceipt),Error>"
+      ],
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
+      "authority": "deny_all",
+      "nonClaim": "Desired control-state changes issue no capability or external effect. Public native API wiring does not prove a downstream product invocation.",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/lib_tests.rs",
+          "symbol": "quarantine_updates_desired_state_without_effect_authority"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/lib_tests.rs",
+          "symbol": "stale_revision_is_rejected"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/lib_tests.rs",
+          "symbol": "stale_epoch_is_rejected"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/lib_tests.rs",
+          "symbol": "invalid_transition_is_rejected"
+        },
+        "codex-rs/hepta-control-plane/src/state_apply_native_tests.rs",
+        "hia/tests/test_control_state_apply_abi.py",
+        "hia/tests/fixtures/control_state_apply/manifest.json"
+      ],
+      "designOperation": "apply",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "symbol": "apply",
+          "path": "codex-rs/hepta-control-plane/src/state_apply_native.rs"
+        },
+        {
+          "symbol": "control_state_apply",
+          "path": "codex-rs/utils/hia-native/src/control_state_apply.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/control_state_apply.hepta"
+        }
+      ],
+      "sourcePathExists": true,
+      "sourceSemantics": "The existing public apply entry delegates the complete state operation under hia-native. HIA retains the seven original first-error checks, all five permitted mode/action transitions, checked full-u64 revision increment, unchanged epoch/configuration, complete original operation ID, and the entire next state and deny-all receipt. HIA computes the original 103-byte canonical state preimage and its complete standard SHA256 digest with four byte-identical existing HIA helpers. Typed Rust verifies the full request echo, original outcome constraints, returned transition, inverse revision relation, all state/receipt fields and zero authority before publication. An independent existing Digest32 check rejects digest pollution; its value never replaces the native digest. Default apply, transition and digest_state functions and all four original tests remain byte-identical after exact feature-wrapper projection. The frozen original whole types, functions and primitive sources produce every expected differential result. Public desired-state API availability and feature forwarding do not establish a downstream product call, hardware action, authority issuance, durable writer, whole Control migration, activation or release. The five planner native slices and their authentication, clock, journal and publication boundaries remain unchanged."
     }
   ],
   "canonicalDomainContracts": [
@@ -315,7 +369,12 @@
     "NduPlanEvaluationV1",
     "FeasiblePlanReceiptV1",
     "GrantRequestSetV1",
-    "PlannerJournalEntryV1"
+    "PlannerJournalEntryV1",
+    "ControlState",
+    "ControlIntent",
+    "ControlReceipt",
+    "ControlMode",
+    "ControlAction"
   ],
   "completion": {
     "specification": "complete",
@@ -349,13 +408,13 @@
     "implementedOperationMappingComplete": true
   },
   "sourceBase": {
-    "commit": "6628a42a8beb55ba71f7b980277e2001d3db1a0b",
-    "tree": "05d550c96743fce01f53f0b25142297fdfde960d"
+    "commit": "28d236f20fbc47dadf5fcbf07cdf7db621ed6e60",
+    "tree": "7868cc337fdf6869f08542fe2790b4e43e490377"
   },
   "repositoryControlledGaps": [
     "Bind every operation to an authenticated consumer callsite and owner store.",
     "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary.",
-    "Migrate the remaining snapshot authentication, canonical digest and receipt/grant-set encoders, opaque NDU owner computation and journal ownership; snapshot collection, prepare_plan, NDU projection, finalization and grant-request native delegations do not close the control.runtime owner."
+    "Migrate the remaining snapshot authentication, canonical planner digest and receipt/grant-set encoders, opaque NDU owner computation and journal ownership; snapshot collection, prepare_plan, NDU projection, finalization, grant-request and desired-state apply native delegations do not close the control.runtime owner. Public apply availability does not establish downstream product invocation."
   ],
   "externalEvidenceGates": [
     "independent semantic review",

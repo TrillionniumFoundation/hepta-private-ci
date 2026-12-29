@@ -7,6 +7,9 @@
 
 #![forbid(unsafe_code)]
 
+#[cfg(feature = "hia-native")]
+mod state_apply_native;
+
 mod authenticated_context;
 #[path = "embodiment/cart.rs"]
 mod cart;
@@ -349,6 +352,15 @@ impl fmt::Display for Error {
 
 impl StdError for Error {}
 
+#[cfg(feature = "hia-native")]
+pub fn apply(
+    state: &ControlState,
+    intent: ControlIntent,
+) -> Result<(ControlState, ControlReceipt), Error> {
+    state_apply_native::apply(state, intent)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn apply(
     state: &ControlState,
     intent: ControlIntent,
@@ -388,6 +400,7 @@ pub fn apply(
     Ok((next, receipt))
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn transition(mode: ControlMode, action: ControlAction) -> Result<ControlMode, Error> {
     match (mode, action) {
         (ControlMode::Ready, ControlAction::Quarantine) => Ok(ControlMode::Quarantined),
@@ -401,6 +414,7 @@ fn transition(mode: ControlMode, action: ControlAction) -> Result<ControlMode, E
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn digest_state(state: &ControlState, intent: &ControlIntent) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.state.v1");
