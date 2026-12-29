@@ -18,6 +18,25 @@ Development 文档门在补齐 sparse checkout 的原文件后通过，未修改
 [IMPROVER_CONSUMER_REVIEW_ZH.md](IMPROVER_CONSUMER_REVIEW_ZH.md)。
 这些新增结果未证明生产七族网络或一般 RSI 已经完成。
 
+随后新增的 [HIA Q24 持久状态驱动](../../tools/hcsn/native_stem_20261229/README.md)
+直接复用原 phase ELF，保存整数 x/v/b 与完整八字输出，提供检查点、恢复和分叉。
+最终 12 项测试通过；26 个独立 worker 的 4,499 次真实 native 调用验证完整恢复
+轨迹和最终检查点字节相等，SIGKILL 与真实受限写失败也通过。
+发现并修复了损坏内存表须在首次 FFI 前及每次返回后拒绝的故障边界。
+该结果关闭本地单 phase 的持久消费缺口，生产 Cell owner、完整 stem/role heads
+及原 signed/borrowed-buffer/loop profile 的独立 refinement 继续开放。
+原始记录与独立审阅见 [native_stem_integration](native_stem_integration/)。
+
+主线新增 14 个 NDU 文件已另行语义审阅，见
+[NDU_INCREMENT_REVIEW_ZH.md](NDU_INCREMENT_REVIEW_ZH.md)。其直接接线要求是：
+先让模型内容进入联合后继、收益或成本，再讨论内容参数的 NDU 梯度；保留完整
+策略 gap、条件采样前提和失败选择的错误预算。完成调度收益不能自动用作内容
+学习或递归改进收益。32 组原生图的完整轨迹可视化见
+[native_graph_bounds.png](native_graph_integration/figures/native_graph_bounds.png)。
+该增量审阅随后追加至 `ef8be6ca` 的 9 个文件：encoder 精确/近似值保持、
+联合后继误差传播和可部署信息边界已具备条件性理论；当前 encoder 的实际资格、
+改变状态划分后的学习语义及更新后的重新验证继续需要执行证据。
+
 ## 结论
 
 Hepta 已有构建有状态、可分化、可学习 Cell 系统的具体基础。本轮先交付历史 credit／readiness 修复，再整合 typed/mixed Cell、role 和 CJ03 owner，随后完成版本化 TemporalTrace V2、统一量化误差证明、真实持久恢复验证及 typed 历史读取。最新历史读取阶段的363项 neuron 测试全部通过、零跳过，三个直接消费者编译通过；HeptaRuntime 的 Colab 独立数值实验也已执行并完整取回。各阶段源码和通过数分别记录。当前架构方向是保留 V8 的所有权、持久恢复、Codex App Server 执行主干与 next-snapshot 学习机制，继续接通真实学习事务。现有证据尚不能证明一般 RSI，也不能证明全面超越现存 Agent。

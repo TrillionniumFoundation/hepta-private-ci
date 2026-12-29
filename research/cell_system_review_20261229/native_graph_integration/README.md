@@ -5,6 +5,8 @@
 `db05b0042bb855189bcd4ff9ce9895172ac50535`；两者仅新增 14 个独立 NDU
 研究文件，本次依赖的 Rust、脚本、文档、图源码及冻结数值核对象没有变化。
 详见 [UPSTREAM_DRIFT_REVIEW.json](UPSTREAM_DRIFT_REVIEW.json)。
+随后对这 14 个文件的数学与接线语义另作了
+[NDU 增量审阅](../NDU_INCREMENT_REVIEW_ZH.md)，不回写初次路径比较的记录。
 
 ## 本次交付
 
@@ -37,10 +39,10 @@
 
 本地为 Python 3.12.16 / glibc 2.41，Colab 为 Python 3.13.18 / glibc 2.39，
 两者均为 Linux x86-64。Colab 请求为 `cell-rsi-native-1596-v1`，计算实际完成，
-产物收集和摘要核验后运行资源已释放。云端 wrapper 完整源码为
-[cloud_source.py](cloud_source.py)，SHA256 为
+产物收集和摘要核验后运行资源已释放。云端 wrapper 冻结源码以 gzip 原字节归档保存于
+[cloud_source.py.gz](cloud_source.py.gz)，解压后源码的 SHA256 为
 `67320c9dfa5039bdcd8462107006561c1b5f39d0fc1ede0945a456a62fafe21c`。
-原始归档为 417,631 bytes，SHA256 为
+原始结果归档为 417,631 bytes，SHA256 为
 `4aa0780fdfe6b75ac32b38dbd23bb38be62a75fa2db4d9c76abfd8150c8f586d`。
 仓库保存解包后的完整执行记录；[COLAB_RECEIPT.json](COLAB_RECEIPT.json)
 保留任务身份、源码和产物摘要、资源上限及生命周期，省略账户和连接地址。
@@ -50,6 +52,12 @@
 外部模型、研究和发现成本未完整计量，相关字段保留 unknown。
 
 ## 图结果的数学范围
+
+![32 组实际原生轨迹及有限时间界](figures/native_graph_bounds.png)
+
+图中实线为四种子的逐时刻最大值，阴影为种子范围，虚线为对应有限时间界。
+图只读取已冻结轨迹，没有新增 native 调用或训练；来源摘要保存在
+[PLOT_SOURCES.json](figures/PLOT_SOURCES.json)。
 
 这里执行的是七坐标比较系统。共同收缩因子为 `q=3/4`，归一扰动界为 `9`，
 稳态包络半径为 `R=9/(1-q)=36`。异步公平窗口与最大延迟共同决定有限时间界：
