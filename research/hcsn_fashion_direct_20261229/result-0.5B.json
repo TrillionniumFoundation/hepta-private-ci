@@ -1,0 +1,371 @@
+{
+  "size": "0.5B",
+  "manifest": "d28185f4e1324b7e029e47f9ee3a74fb46e6d79cef5dcabaf76d126deca7d527",
+  "width": 2048,
+  "layers": 30,
+  "counts": {
+    "buffer_scalars": 0,
+    "chunks": 496,
+    "materialized_scalars": 503687196,
+    "nonzero_buffer_scalars": 0,
+    "nonzero_parameter_scalars": 503500816,
+    "parameter_scalars": 503687196,
+    "physical_bytes": 2014812272
+  },
+  "readout": {
+    "file": "dual-0.5B.f32",
+    "sha256": "115d1c8ee7a76e825e91bc971b1fd0a7649d7a27562e76f4f110a10e7639856c",
+    "bytes": 131072,
+    "shape": [
+      16,
+      2048
+    ]
+  },
+  "numpy": "2.3.5",
+  "budgets": {
+    "41": {
+      "basis": {
+        "file": "basis-41.f32",
+        "sha256": "1af428e094beb12fd58297aac1dec4f9ebb5bc0408bdf08fb4f4c2b38f2d8045",
+        "bytes": 128576,
+        "shape": [
+          41,
+          784
+        ]
+      },
+      "events": 3,
+      "tensors": 256,
+      "matrix_mac_per_image": {
+        "plain": 64288,
+        "bypass": 359200,
+        "full": 1510480672
+      },
+      "seconds": {
+        "carry": 20.71576420800193,
+        "reset": 19.43499404799877
+      },
+      "panel": [
+        {
+          "metrics": {
+            "plain": {
+              "raw": 0.024392361206706428,
+              "clipped": 0.023413228786177402,
+              "code_linf": 0.0,
+              "code_sha": "b9ce2688eb7ff0321bf4cfd258fb2196c0e1cccdfe28cd0f11ff7f5e719ce0c2"
+            },
+            "bypass": {
+              "raw": 0.02439236120671255,
+              "clipped": 0.023413228733303336,
+              "code_linf": 5.960464477539063e-08,
+              "code_sha": "2d76369faa73dabd7bbaa779f636760e8e7c848f3de771f4218ce051bca1d9c7"
+            },
+            "carry": {
+              "raw": 0.02439776216697384,
+              "clipped": 0.02343539523101966,
+              "code_linf": 0.00047756731510162354,
+              "code_sha": "b3959b95f2b2bc5d9a7ebbce9faa8bc6f76a9ad27d0a9721dd1fe50b13355383"
+            },
+            "reset": {
+              "raw": 0.024399529506616707,
+              "clipped": 0.0234373173763942,
+              "code_linf": 0.00047779642045497894,
+              "code_sha": "c4124b575abff770568d1c21cdfcdcd47ea452434dda9ff834da837d4a666bc1"
+            },
+            "wrong": {
+              "raw": 0.14678386460911205,
+              "clipped": 0.14276268854769136,
+              "code_linf": 0.4743509888648987,
+              "code_sha": "2cb43bf46136488355d21c89b566b23888d74b5b6c27b8ecbeeaa1039328ead4"
+            }
+          },
+          "carry_against": {
+            "plain": {
+              "delta": 2.2166444842253e-05,
+              "lo": 2.074873021251308e-05,
+              "hi": 2.358415947199292e-05,
+              "w": 0,
+              "t": 0,
+              "l": 256
+            },
+            "bypass": {
+              "delta": 2.2166497716323113e-05,
+              "lo": 2.0748759553374127e-05,
+              "hi": 2.3584235879272098e-05,
+              "w": 0,
+              "t": 0,
+              "l": 256
+            },
+            "reset": {
+              "delta": -1.922145374543322e-06,
+              "lo": -2.3906212851262393e-06,
+              "hi": -1.4536694639604045e-06,
+              "w": 183,
+              "t": 0,
+              "l": 73
+            },
+            "wrong": {
+              "delta": -0.11932729331667169,
+              "lo": -0.127771975836035,
+              "hi": -0.11088261079730838,
+              "w": 256,
+              "t": 0,
+              "l": 0
+            }
+          },
+          "loss": "loss-0.5B-41-0.csv",
+          "sha256": "054915eab601ee507995ebd7ce7b6de90408f26eed61be70e41fab7bc9aad188",
+          "support": false
+        },
+        {
+          "metrics": {
+            "plain": {
+              "raw": 0.02325871978104206,
+              "clipped": 0.022296670359241662,
+              "code_linf": 0.0,
+              "code_sha": "6fcb2b4f4f8d6b4b36e85c713900c6423d371abc5f46d130493a6d7f1713c0ee"
+            },
+            "bypass": {
+              "raw": 0.02325871978104859,
+              "clipped": 0.022296670328117232,
+              "code_linf": 6.984919309616089e-08,
+              "code_sha": "90cbdea2c2cd8d8cc4c4c60fb4fee44ac63431cdde178b696267f84d2cfa59f8"
+            },
+            "carry": {
+              "raw": 0.023264102801454887,
+              "clipped": 0.02232046252316275,
+              "code_linf": 0.00047670304775238037,
+              "code_sha": "001551a66fae4f2eca6edf3cd09e57f9f50ac3dc91f3a6b2c1ca76f7f35d6bd8"
+            },
+            "reset": {
+              "raw": 0.023265879417297516,
+              "clipped": 0.022322690185695472,
+              "code_linf": 0.0004777032881975174,
+              "code_sha": "fc1cb09df7e446c6cdbe77386d391ea294e5dfc1957d47c9a2b87e01d555cbf6"
+            },
+            "wrong": {
+              "raw": 0.14488812881820096,
+              "clipped": 0.14079181027245102,
+              "code_linf": 0.4477940797805786,
+              "code_sha": "34f354eb3b30e1850bee24ab7a0796c707dc499484ebe83492d111f7e5cbffae"
+            }
+          },
+          "carry_against": {
+            "plain": {
+              "delta": 2.379216392108687e-05,
+              "lo": 2.2231703838518278e-05,
+              "hi": 2.5352624003655463e-05,
+              "w": 0,
+              "t": 0,
+              "l": 256
+            },
+            "bypass": {
+              "delta": 2.379219504551443e-05,
+              "lo": 2.2231739081290158e-05,
+              "hi": 2.53526510097387e-05,
+              "w": 0,
+              "t": 0,
+              "l": 256
+            },
+            "reset": {
+              "delta": -2.227662532719185e-06,
+              "lo": -2.6989620825673154e-06,
+              "hi": -1.7563629828710548e-06,
+              "w": 191,
+              "t": 0,
+              "l": 65
+            },
+            "wrong": {
+              "delta": -0.11847134774928827,
+              "lo": -0.12624793541764712,
+              "hi": -0.11069476008092945,
+              "w": 256,
+              "t": 0,
+              "l": 0
+            }
+          },
+          "loss": "loss-0.5B-41-1.csv",
+          "sha256": "3a41d3dd9f54baf3a9910a67a63ac7ad4e3c14538dfa8141045f8299ffef1586",
+          "support": false
+        }
+      ],
+      "heads_sha256": {
+        "carry": "4e6bff9927ea4420717a2aafde00f57ffcb9549cd71b4df4a7b4dba32a74d2d3",
+        "reset": "30b3e8dae37a52e9a575a7942a169c4d8b0bd3f6123fc03037a372495b2eb663"
+      },
+      "support": false
+    },
+    "128": {
+      "basis": {
+        "file": "basis-128.f32",
+        "sha256": "81d3f0da1d10942b12506625a68303f91f14c16c790b92828237253cf8b0cff9",
+        "bytes": 401408,
+        "shape": [
+          128,
+          784
+        ]
+      },
+      "events": 8,
+      "tensors": 256,
+      "matrix_mac_per_image": {
+        "plain": 200704,
+        "bypass": 987136,
+        "full": 4027977728
+      },
+      "seconds": {
+        "carry": 61.581833618998644,
+        "reset": 51.48520966000069
+      },
+      "panel": [
+        {
+          "metrics": {
+            "plain": {
+              "raw": 0.011979559691853305,
+              "clipped": 0.011291148366644986,
+              "code_linf": 0.0,
+              "code_sha": "49d1c72edf95ce2f389fb407d018ffcf184aa16ad0dbc4c385c576f80c72db2f"
+            },
+            "bypass": {
+              "raw": 0.011979559691873797,
+              "clipped": 0.011291148348951067,
+              "code_linf": 7.35744833946228e-08,
+              "code_sha": "0b6fed55ccbefb44e5bd4bc879c8bf749e208561368e694a6c3aeac6f34f1b30"
+            },
+            "carry": {
+              "raw": 0.011988995902326145,
+              "clipped": 0.011307333261189986,
+              "code_linf": 0.00047756731510162354,
+              "code_sha": "dffe7a7fa85043b93696f447f9b432e096c494464c21ad14f448da9de386f039"
+            },
+            "reset": {
+              "raw": 0.012002674840409493,
+              "clipped": 0.011319459358955179,
+              "code_linf": 0.00047779642045497894,
+              "code_sha": "a0d66dc43a17a1a04d8ca5b133cec1c1c0b9897a0728ffa6cacee15639f5c38c"
+            },
+            "wrong": {
+              "raw": 0.15835504214045748,
+              "clipped": 0.1541823747241099,
+              "code_linf": 0.4743509888648987,
+              "code_sha": "70e2e35e99d8a7b72f980023fb732e11521f4a5b5daf5c89041737d3bd13f926"
+            }
+          },
+          "carry_against": {
+            "plain": {
+              "delta": 1.6184894544998432e-05,
+              "lo": 1.5496288302406656e-05,
+              "hi": 1.6873500787590208e-05,
+              "w": 0,
+              "t": 0,
+              "l": 256
+            },
+            "bypass": {
+              "delta": 1.6184912238919166e-05,
+              "lo": 1.549629340595331e-05,
+              "hi": 1.687353107188502e-05,
+              "w": 0,
+              "t": 0,
+              "l": 256
+            },
+            "reset": {
+              "delta": -1.2126097765192687e-05,
+              "lo": -1.272940125390533e-05,
+              "hi": -1.1522794276480044e-05,
+              "w": 253,
+              "t": 0,
+              "l": 3
+            },
+            "wrong": {
+              "delta": -0.14287504146291988,
+              "lo": -0.15180109018132953,
+              "hi": -0.13394899274451022,
+              "w": 256,
+              "t": 0,
+              "l": 0
+            }
+          },
+          "loss": "loss-0.5B-128-0.csv",
+          "sha256": "7eb0a371a1659600725d5a8781d577e9d152b13be4e9695d56d302459e0ad9da",
+          "support": false
+        },
+        {
+          "metrics": {
+            "plain": {
+              "raw": 0.011388281227278701,
+              "clipped": 0.010765783780586125,
+              "code_linf": 0.0,
+              "code_sha": "4e1ccd18b4e75f885bee7220dd6ae225d11a3f7664111ba6ac37d1339365aba2"
+            },
+            "bypass": {
+              "raw": 0.011388281227299634,
+              "clipped": 0.010765783757784803,
+              "code_linf": 6.984919309616089e-08,
+              "code_sha": "b2e9e42c41f96ce0c72d07af79f3b564a9b3e660218dc3aea4b7763462daa2be"
+            },
+            "carry": {
+              "raw": 0.011397693689133428,
+              "clipped": 0.01078224833678334,
+              "code_linf": 0.00047670304775238037,
+              "code_sha": "87d6b5f6def5193d50117726ce416b4b7f67fc9c3f970489663ca535aefd934a"
+            },
+            "reset": {
+              "raw": 0.011411384615279373,
+              "clipped": 0.010794002766807443,
+              "code_linf": 0.0004777032881975174,
+              "code_sha": "2814bec0575ac5daa0a0351f4cd2d463fe70cb5fc7046daff4ae11ff4850bb28"
+            },
+            "wrong": {
+              "raw": 0.15492333301569264,
+              "clipped": 0.15105234455622568,
+              "code_linf": 0.4477940797805786,
+              "code_sha": "ba828054eeedbeba7f2734d36cc9b15ae9dedf09020b6fce57bdfc639829fe5b"
+            }
+          },
+          "carry_against": {
+            "plain": {
+              "delta": 1.646455619721668e-05,
+              "lo": 1.572688138413745e-05,
+              "hi": 1.7202231010295913e-05,
+              "w": 0,
+              "t": 0,
+              "l": 256
+            },
+            "bypass": {
+              "delta": 1.646457899853672e-05,
+              "lo": 1.57269013574632e-05,
+              "hi": 1.720225663961024e-05,
+              "w": 0,
+              "t": 0,
+              "l": 256
+            },
+            "reset": {
+              "delta": -1.1754430024103176e-05,
+              "lo": -1.2355515043674823e-05,
+              "hi": -1.1153345004531528e-05,
+              "w": 255,
+              "t": 0,
+              "l": 1
+            },
+            "wrong": {
+              "delta": -0.1402700962194423,
+              "lo": -0.14849350458856322,
+              "hi": -0.1320466878503214,
+              "w": 256,
+              "t": 0,
+              "l": 0
+            }
+          },
+          "loss": "loss-0.5B-128-1.csv",
+          "sha256": "87ab0a1c1df30bf8893cb3cecc082f36fbeac15f31b5f178457a0be91455f555",
+          "support": false
+        }
+      ],
+      "heads_sha256": {
+        "carry": "a3fab8541548f03b4d6915d21010280fa685b302b76a18ea325819c887274fc9",
+        "reset": "7c1c804b54a53c0c6e3f8236f8a4ebb461bc26ae9dfc91db26612a9dcad9ab44"
+      },
+      "support": false
+    }
+  },
+  "wall": 159.3492679359988,
+  "rss_kib": 1118096
+}
