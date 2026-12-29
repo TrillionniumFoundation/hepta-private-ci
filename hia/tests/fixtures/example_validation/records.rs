@@ -5,8 +5,8 @@ use crate::error::Error;
 use crate::error::ErrorLocation;
 use crate::rule::PrefixRule;
 use crate::rule::RuleRef;
-use serde_json::Value;
 use serde_json::json;
+use serde_json::Value;
 use std::any::Any;
 use std::sync::Arc;
 
