@@ -1,0 +1,47 @@
+[
+  {
+    "attempt": "INT-v1",
+    "script_sha256": "d8dd65649153304d2ebb09b0b0e8cceff31f98e7d9dfc2bc20b1653793736395",
+    "status": "rejected_before_compile",
+    "notes": "The workstation lacked the exact Git blob for hepta-neuron/src/lib.rs."
+  },
+  {
+    "attempt": "INT-v2",
+    "script_sha256": "caa4b88e0b2c924173a519feb67bb650451399f126639c26ea8f757a275061e9",
+    "status": "timeout",
+    "notes": "The disk-backed cargo test job hit its 440 second wall budget. A sample showed a journal thread waiting for jbd2 commit. No final suite verdict.",
+    "stderr_sha256": "6f6d7f117b584fe9f6a1e2a3720da7ba44166bccf7d396ff07c0769ce223cbdf"
+  },
+  {
+    "attempt": "INT-v4",
+    "script_sha256": "acc9e445634e4ba55d6a17982f11d5c4dd386bf311d70d2c8d7ba3519ea363b9",
+    "status": "collector_rejected",
+    "notes": "329 outer successes, collector saw 330 titles because a pinned child calls process::exit. Not used for qualification.",
+    "stderr_sha256": "1727329c95815a07383f54a9aee7d1da89610d10ea0d7cd44826f59a1545da7d"
+  },
+  {
+    "attempt": "INT-v5",
+    "script_sha256": "593b908856667857788f157d12d9d9d9892b4d445f7b4bf8d67fa3a94e9562da",
+    "status": "accepted",
+    "notes": "Single named nested prefix is removed. Both expected outer names required."
+  },
+  {
+    "attempt": "LEARN-v5",
+    "script_sha256": "c99083a0720fe484489c7c248236609900be446d40f8d8aac80b6a39b5c77521",
+    "status": "accepted",
+    "notes": "Two new successor tests, unchanged library code."
+  },
+  {
+    "attempt": "COLD-v5",
+    "script_sha256": "1ffd7044b79df0bcf532b115b4d8fa49fd167d8c475f81d350e65f368b36c50f",
+    "status": "compile_failed",
+    "notes": "E0659 for assert_eq imported through glob. Repaired by an explicit macro import.",
+    "stderr_sha256": "b98681c25aa6b88e4d231841722f434f6b7d0645f38e745fa271be401a2a358b"
+  },
+  {
+    "attempt": "COLD-v6",
+    "script_sha256": "6e4b6bcd6587cb871057243dfa33727865e16eb1f0e0e4a76446811f869e4f9d",
+    "status": "accepted",
+    "notes": "Cold test imports the same explicit assertion macro as its parent. All other assertions are unchanged."
+  }
+]
