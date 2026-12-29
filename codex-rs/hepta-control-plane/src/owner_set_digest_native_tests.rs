@@ -123,7 +123,9 @@ fn native_owner_lists_match_the_frozen_original_and_preserve_input() {
         vec![id("owner.b"), id("owner.a"), id("owner.b")],
         vec![id("owner.a"), id("owner.b"), id("owner.b")],
         vec![id(&maximum_id), id("._-:AZaz09")],
-        (0..129).map(|index| id(&format!("owner:{index}"))).collect(),
+        (0..129)
+            .map(|index| id(&format!("owner:{index}")))
+            .collect(),
         vec![id("repeated.owner"); 2049],
     ];
     for owners in lists {
@@ -212,7 +214,13 @@ fn malformed_lengths_are_rejected_before_reading_any_fields() {
         }
         for length in 0..REPLY_BYTES {
             assert!(
-                admit(&row.reply[..length], &row.workspace, row.written, row.expected).is_err()
+                admit(
+                    &row.reply[..length],
+                    &row.workspace,
+                    row.written,
+                    row.expected
+                )
+                .is_err()
             );
         }
         let mut extended = row.reply.to_vec();
@@ -220,7 +228,13 @@ fn malformed_lengths_are_rejected_before_reading_any_fields() {
         assert!(admit(&extended, &row.workspace, row.written, row.expected).is_err());
         for length in [0, 607, 639] {
             assert!(
-                admit(&row.reply, &row.workspace[..length], row.written, row.expected).is_err()
+                admit(
+                    &row.reply,
+                    &row.workspace[..length],
+                    row.written,
+                    row.expected
+                )
+                .is_err()
             );
         }
         let mut extended = row.workspace.to_vec();
