@@ -642,6 +642,7 @@ async fn ordinary_turn_denies_saved_fifth_replay_after_revocation() -> TestResul
             public_route: true,
             recovered: Some(recovered),
             revoke_saved_fifth: true,
+            normal_fourth: false,
         },
     ))
     .await
@@ -650,6 +651,16 @@ async fn ordinary_turn_denies_saved_fifth_replay_after_revocation() -> TestResul
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 #[ignore = "requires the disposable B04 owner, local receiver and pinned stock worker"]
 async fn ordinary_turn_denies_saved_fifth_after_stock_fourth_reopen() -> TestResult<()> {
+    Box::pin(run_stock_case(/*normal_fourth*/ false)).await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the disposable B04 owner, local receiver and pinned stock worker"]
+async fn ordinary_turn_denies_saved_fifth_after_normal_stock_delivery() -> TestResult<()> {
+    Box::pin(run_stock_case(/*normal_fourth*/ true)).await
+}
+
+async fn run_stock_case(normal_fourth: bool) -> TestResult<()> {
     assert!(std::env::var_os("HEPTA_B04_RETAINED_SHA256").is_none());
     let mut pin = reopen::WorkerPin::verify_build()?;
     pin.inspect_after_restart = true;
@@ -670,6 +681,7 @@ async fn ordinary_turn_denies_saved_fifth_after_stock_fourth_reopen() -> TestRes
             public_route: true,
             recovered: Some(recovered),
             revoke_saved_fifth: true,
+            normal_fourth,
         },
     ))
     .await
@@ -815,6 +827,7 @@ fn run_routed(
             public_route,
             recovered,
             revoke_saved_fifth: false,
+            normal_fourth: false,
         },
     )
 }
@@ -824,6 +837,7 @@ struct RouteOptions {
     public_route: bool,
     recovered: Option<route::Recovered>,
     revoke_saved_fifth: bool,
+    normal_fourth: bool,
 }
 
 async fn run_case(
@@ -839,6 +853,7 @@ async fn run_case(
         public_route,
         recovered,
         revoke_saved_fifth,
+        normal_fourth,
     } = route;
     let (stage_reference, mut live) = match case {
         observed_turns::Case::Existing { stage_reference } => (stage_reference, None),
@@ -871,6 +886,7 @@ async fn run_case(
     let stock = worker_pin
         .as_ref()
         .is_some_and(reopen::WorkerPin::stock_reopen);
+    assert!(!normal_fourth || stock);
     if stock {
         assert!(revoke_saved_fifth && public_route && successor);
     }
@@ -1811,9 +1827,10 @@ async fn run_case(
                 verifier: public_config.ok_or("missing verifier")?,
                 worker_pin,
             };
-            let result = pins
-                .consume(&probe, grouped.filter(|s| s.recover), template.clone())
-                .await?;
+            // Keep the same live snapshot observer. Only the new case uses the
+            // ordinary reply path instead of the disposable lost-receipt exercise.
+            let recovery = grouped.filter(|s| s.recover && !normal_fourth);
+            let result = pins.consume(&probe, recovery, template.clone()).await?;
             let mut completion = remaining_issuer;
             if !fifth {
                 completion.take().ok_or("missing fourth claim")?.await??;
@@ -1822,6 +1839,19 @@ async fn run_case(
             assert_eq!(result.revision, 3);
             assert_eq!(result.value, first.value.raw());
             assert_eq!(result.generation, plain_generation);
+            let normal_receipt = if normal_fourth {
+                assert!(through_cli && recovery.is_none());
+                let path = root.path().join(format!("renewed-{}.json", result.pid));
+                let bytes = std::fs::read(&path)?;
+                assert!(!bytes.is_empty());
+                assert!(!root.path().join("dispatch-copy.journal").try_exists()?);
+                eprintln!(
+                    "B04_NORMAL fourth_receipt=true revision=3 lost_reply=false prefix_replayed=false"
+                );
+                Some((path, bytes))
+            } else {
+                None
+            };
             if through_cli {
                 eprintln!("B04_HOST cli_exit=0 terminal_success=true output_equals_journal=true");
             }
@@ -2208,6 +2238,21 @@ async fn run_case(
                         eprintln!(
                             "B04_FIFTH stock=true rebuilt=true revision=5 previous_h2=true new_claim=true computed=true"
                         );
+                        if normal_fourth {
+                            // The fifth request is now the newest record. The fourth
+                            // must still resolve by its original generation and key.
+                            let earlier =
+                                pins.read_stock_fourth(&probe, &template, active, 5).await?;
+                            assert_eq!(earlier.value, result.value);
+                            assert_eq!(earlier.generation, plain_generation);
+                            assert!(earlier.generation < active);
+                            assert_ne!(earlier.pid, result.pid);
+                            assert_ne!(earlier.pid, result5.pid);
+                            assert!(std::fs::read(&journal)? == done);
+                            eprintln!(
+                                "B04_NORMAL fourth_after_fifth=true revision=5 original_generation=true journal_unchanged=true"
+                            );
+                        }
                         let read = pins
                             .fifth(&probe, &template, active, true)
                             .await?
@@ -2268,6 +2313,18 @@ async fn run_case(
                             ));
                             let owner_view = DurableInferenceControl::open(&journal, 32)?;
                             assert_eq!(owner_view.native_record(reopen::FIFTH), Some(&saved5));
+                            if let Some((path, bytes)) = normal_receipt {
+                                assert_eq!(
+                                    owner_view.native_record(reopen::RENEWED),
+                                    Some(&fourth)
+                                );
+                                assert!(std::fs::read(path)? == bytes);
+                                assert!(!root.path().join("dispatch-copy.journal").try_exists()?);
+                                assert!(post > active && !inspect_window(&agent, 3)?.1);
+                                eprintln!(
+                                    "B04_NORMAL post_revoke=true prior_receipt_unchanged=true both_saved=true pending=false"
+                                );
+                            }
                             assert!(owner_view.native_record(STOP).is_none());
                             drop(owner_view);
                             assert!(std::fs::read(&journal)? == done);
