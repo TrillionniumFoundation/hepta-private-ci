@@ -1,0 +1,181 @@
+{
+  "artifacts": {
+    "bounded.hepta": "bb777aa528419b48f3f835806683a3a8967fa97aaf4f4217c0f1f66d849bf818",
+    "bounded.py": "6d4ad40504c47d4a85785f589c39da1b8eee7fd11807de712a398e5a68200c2e",
+    "hia.py": "aebead5fdf90941496c8941b01f9964b6d6afc671373a17f54ac9e2678d5708d",
+    "test_bounded.py": "4a63b6c2b5195affa59a2b7d68b5fe9d3068bdb1ae0af4074c9b1b127d49c983"
+  },
+  "exact_pin": "edce588b8b12f3272699924ba8d9ea6839354d2c1308b28da926a901c15471ca",
+  "external_inputs": false,
+  "grid": {
+    "exact_coordinates": 230400,
+    "exact_ties": 20,
+    "full_vectors": 900,
+    "interpreter_invocations": 58,
+    "interpreter_steps": {
+      "pieces": [
+        77
+      ],
+      "posterior": [
+        3824
+      ]
+    },
+    "swapped_updates": 900
+  },
+  "hia": {
+    "artifact_bytes": 22368,
+    "artifact_sha256": "cfe19a71b0ffe4b16d202d7b990e3a9deef4a80181616abfddb77bb739c746f6",
+    "core_sha256": "17ee784e075d3041b6c80760331517d085fcdac7aeb7acc770010f0fd8bb62f6",
+    "foreign_buffer_exports": [
+      [
+        "emit",
+        4104
+      ],
+      [
+        "update",
+        24
+      ]
+    ],
+    "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+    "machine_text_bytes": 11368,
+    "source_sha256": "bb777aa528419b48f3f835806683a3a8967fa97aaf4f4217c0f1f66d849bf818",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "negatives": {
+    "host_rejected": 17,
+    "native_no_partial_writes": 28
+  },
+  "pending_frame_bytes": 4104,
+  "prefix_count": 7237,
+  "result_bytes": 2048,
+  "seed": 2026122902,
+  "snapshot_bytes": 6,
+  "traces": {
+    "alternating": {
+      "bounded_final_weight": 93824992236942,
+      "bounded_weight_bits": 48,
+      "coordinates": 131072,
+      "differing_emitted_vectors": 511,
+      "exact_a_bits": 12288,
+      "exact_b_bits": 12288,
+      "exact_reduced_pair_bits": 2,
+      "final_minus_exact_quantized_nats_approx": "-0.40546510826398640393029608951873319554722",
+      "final_regret_nats_approx": "-0.40546510826489589863206984009049938670302",
+      "largest_local_forecast_tv_approx": "1.184237893116600184959705426078307E-15",
+      "largest_local_posterior_rounding_in_Q48_units": 0.9999999999990976,
+      "largest_posterior_difference_vs_exact_approx": 0.16666666666646535,
+      "prefixes": 512,
+      "result_sha256": "e73088c00161726380ae9c2d523397c183d1a9681448987cc8efd2111de0ed8d",
+      "snapshot_restores": 4,
+      "upper_nats_approx": "0.6931471810256030440117127994329998"
+    },
+    "coprime": {
+      "bounded_final_weight": 140737488355328,
+      "bounded_weight_bits": 48,
+      "coordinates": 524288,
+      "differing_emitted_vectors": 0,
+      "exact_a_bits": 98304,
+      "exact_b_bits": 98304,
+      "exact_reduced_pair_bits": 196608,
+      "final_minus_exact_quantized_nats_approx": "0E-40",
+      "final_regret_nats_approx": "7.2759576141900304235236715754E-12",
+      "largest_local_forecast_tv_approx": "1.776356839400250464677810668945312E-15",
+      "largest_local_posterior_rounding_in_Q48_units": 0.25000000000022693,
+      "largest_posterior_difference_vs_exact_approx": 1.8189894035475076e-12,
+      "prefixes": 2048,
+      "result_sha256": "a02931e74f529e1c029da0c32a8d0be978f77d1f382d29c2211d478c652f0c8e",
+      "snapshot_restores": 16,
+      "upper_nats_approx": "0.6931471824225869059361912348981230"
+    },
+    "drift": {
+      "bounded_final_weight": 1,
+      "bounded_weight_bits": 48,
+      "coordinates": 524288,
+      "differing_emitted_vectors": 2038,
+      "exact_a_bits": 81921,
+      "exact_b_bits": 98304,
+      "exact_reduced_pair_bits": 180225,
+      "final_minus_exact_quantized_nats_approx": "1.8463062190248726056757116514721E-9",
+      "final_regret_nats_approx": "0.6931471824134991056024501910025644308225",
+      "largest_local_forecast_tv_approx": "9.024031524140693252665984740404452E-13",
+      "largest_local_posterior_rounding_in_Q48_units": 0.9961089491862296,
+      "largest_posterior_difference_vs_exact_approx": 3.552767045184888e-15,
+      "prefixes": 2048,
+      "result_sha256": "c657b63c6956dc7ca9b1333f2d683a5897cf41c019dcc3bc89e28b740f614bfd",
+      "snapshot_restores": 16,
+      "upper_nats_approx": "0.6931471824225869059361912348981230"
+    },
+    "flip": {
+      "bounded_final_weight": 2,
+      "bounded_weight_bits": 48,
+      "coordinates": 1280,
+      "differing_emitted_vectors": 4,
+      "exact_a_bits": 144,
+      "exact_b_bits": 96,
+      "exact_reduced_pair_bits": 49,
+      "final_minus_exact_quantized_nats_approx": "-33.2710646668760106099744815102633443048532363",
+      "final_regret_nats_approx": "-32.5779174863160653005572493887925459622941771",
+      "largest_local_forecast_tv_approx": "2.067951531382569187178521730174907E-25",
+      "largest_local_posterior_rounding_in_Q48_units": 0.9999999999999964,
+      "largest_posterior_difference_vs_exact_approx": 0.9999999999999893,
+      "prefixes": 5,
+      "result_sha256": "0de2fcd087e4856c585d0efdeda9986090c25f7a6414b18be08c7b3bb5581088",
+      "snapshot_restores": 0,
+      "upper_nats_approx": "0.6931471805644892302124220658517385"
+    },
+    "identical": {
+      "bounded_final_weight": 140737488355328,
+      "bounded_weight_bits": 48,
+      "coordinates": 16384,
+      "differing_emitted_vectors": 0,
+      "exact_a_bits": 2509,
+      "exact_b_bits": 2509,
+      "exact_reduced_pair_bits": 2,
+      "final_minus_exact_quantized_nats_approx": "0E-41",
+      "final_regret_nats_approx": "0E-41",
+      "largest_local_forecast_tv_approx": "0",
+      "largest_local_posterior_rounding_in_Q48_units": 0.0,
+      "largest_posterior_difference_vs_exact_approx": 0.0,
+      "prefixes": 64,
+      "result_sha256": "bcf3cf8cb22038cd80b64f682bf1a53d291b3cd0a4ae64d97cd36751c3fa7c5b",
+      "snapshot_restores": 0,
+      "upper_nats_approx": "0.6931471806181494176170732557556722"
+    },
+    "random": {
+      "bounded_final_weight": 397472865893,
+      "bounded_weight_bits": 48,
+      "coordinates": 131072,
+      "differing_emitted_vectors": 512,
+      "exact_a_bits": 19992,
+      "exact_b_bits": 20031,
+      "exact_reduced_pair_bits": 31845,
+      "final_minus_exact_quantized_nats_approx": "-0.0014134720023234994515130705811320570494",
+      "final_regret_nats_approx": "0.6917337070734816550209744330006397377857",
+      "largest_local_forecast_tv_approx": "3.229855840360202168195210640932603E-13",
+      "largest_local_posterior_rounding_in_Q48_units": 0.9921523278293893,
+      "largest_posterior_difference_vs_exact_approx": 0.5400699730928408,
+      "prefixes": 512,
+      "result_sha256": "59e8cb5d22557c11a55587047063662fa02616954c505977e29cfe22e394318c",
+      "snapshot_restores": 4,
+      "upper_nats_approx": "0.6931471810256030440117127994329998"
+    },
+    "reversal": {
+      "bounded_final_weight": 1,
+      "bounded_weight_bits": 48,
+      "coordinates": 524288,
+      "differing_emitted_vectors": 2047,
+      "exact_a_bits": 49152,
+      "exact_b_bits": 49152,
+      "exact_reduced_pair_bits": 2,
+      "final_minus_exact_quantized_nats_approx": "-34035.6060070340600296137041068848999083352707",
+      "final_regret_nats_approx": "-34035.6060070340600296137041068848872865607871",
+      "largest_local_forecast_tv_approx": "2.067951531382569187178521730174907E-25",
+      "largest_local_posterior_rounding_in_Q48_units": 0.9999999999999964,
+      "largest_posterior_difference_vs_exact_approx": 0.9999999999999964,
+      "prefixes": 2048,
+      "result_sha256": "4114b81b2394528d45e650fb6750a6c0e0c27a73d1fad19a5d5b8491a6d749e5",
+      "snapshot_restores": 16,
+      "upper_nats_approx": "0.6931471824225869059361912348981230"
+    }
+  }
+}
