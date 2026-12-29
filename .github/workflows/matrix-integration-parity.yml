@@ -23,6 +23,7 @@ on:
       - ".github/actions/hepta-synthetic-merge/**"
       - ".github/workflows/matrix-sdk-020-qualification.yml"
       - ".github/workflows/matrix-integration-parity.yml"
+      - ".github/scripts/test_matrix_current_main.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -148,6 +149,8 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Exercise current-main fetch and fail-closed merge checks
+        run: python3 -B -m unittest discover -s .github/scripts -p test_matrix_current_main.py
       - name: Authenticate GitHub prospective merge tree and current main
         env:
           GH_TOKEN: ${{ github.token }}
@@ -166,6 +169,15 @@ jobs:
             echo "::notice::PR event base SHA is stale; require a newly verified current-main merge"
           fi
           BASE_SHA="$current_main"
+          # Checkout can finish before a concurrent main push. Fetch the exact
+          # observed commit; a stale local main ref cannot stand in for it.
+          # Scope authentication to this command, without persisting credentials.
+          fetch_auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $fetch_auth" \
+            git fetch --no-tags --no-write-fetch-head origin "$BASE_SHA"
+          unset fetch_auth
           git cat-file -e "$BASE_SHA^{commit}"
           gh_ref="$(gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge")"
           merge_sha="$(jq -er '.object.sha' <<<"$gh_ref")"
