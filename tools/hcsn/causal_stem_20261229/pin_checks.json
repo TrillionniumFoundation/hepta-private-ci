@@ -1,0 +1,109 @@
+{
+  "fixed_base": "caa241095262e045e09579f432bddcd15f311e22",
+  "old_upstream_model_source": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "runtime": "3.12.16",
+  "runs": [
+    {
+      "configuration": "before",
+      "source_sha256": {
+        "__init__.py": "ca75a155f355a7ec3ac6484fc2621089d977007d71f94a23adba49c063a48eeb",
+        "build_scales.py": "ac7ef387704bd585521833f6d20e0e8e987ff6c84c9a3733df606fa4949a0131",
+        "consumer.py": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+        "program.py": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+        "test_program.py": "ddcd69d2fab6f1f3c015e661afec78f85f8fde01613cd6b3b516b18b8788f7e2",
+        "upstream/__init__.py": "b52478f9ea218c2334c2a1ecd29cd6fcb87e18d2888985fc7dcce9f3b01f5bc0",
+        "upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "upstream/model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+      },
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tools.hcsn.direct_stem_20261227.test_program"
+      ],
+      "return_code": 1,
+      "outcomes": [
+        "test_basis_orthogonality_and_head_coordinates (tools.hcsn.direct_stem_20261227.test_program.DirectConstructionTests.test_basis_orthogonality_and_head_coordinates) ... ERROR",
+        "test_physical_checkpoint_roundtrip_and_independent_bound (tools.hcsn.direct_stem_20261227.test_program.DirectConstructionTests.test_physical_checkpoint_roundtrip_and_independent_bound) ... ERROR",
+        "test_slices_match_whole_assignments_without_rng (tools.hcsn.direct_stem_20261227.test_program.DirectConstructionTests.test_slices_match_whole_assignments_without_rng) ... ERROR"
+      ],
+      "error": "ValueError: frozen upstream source changed: model.py"
+    },
+    {
+      "configuration": "fixed",
+      "source_sha256": {
+        "__init__.py": "ca75a155f355a7ec3ac6484fc2621089d977007d71f94a23adba49c063a48eeb",
+        "build_scales.py": "ac7ef387704bd585521833f6d20e0e8e987ff6c84c9a3733df606fa4949a0131",
+        "consumer.py": "8bbb8d301297fa829e21bf3d49c0dc3c08e1905febb05b8b0308187931340fcc",
+        "program.py": "e1d6c6e3126c93ee042069b450dbf4496da74c2f278c3828b6069c91fcfbf8fe",
+        "test_program.py": "ddcd69d2fab6f1f3c015e661afec78f85f8fde01613cd6b3b516b18b8788f7e2",
+        "test_source_profiles.py": "7ec9c00fbf4c6d7fc46bfcf2a668fd5f90a3e99b247befaac2b11bda626ca8f7",
+        "upstream/__init__.py": "b52478f9ea218c2334c2a1ecd29cd6fcb87e18d2888985fc7dcce9f3b01f5bc0",
+        "upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "upstream/model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+      },
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tools.hcsn.direct_stem_20261227.test_program",
+        "tools.hcsn.direct_stem_20261227.test_source_profiles"
+      ],
+      "return_code": 0,
+      "outcomes": [
+        "test_basis_orthogonality_and_head_coordinates (tools.hcsn.direct_stem_20261227.test_program.DirectConstructionTests.test_basis_orthogonality_and_head_coordinates) ... ok",
+        "test_physical_checkpoint_roundtrip_and_independent_bound (tools.hcsn.direct_stem_20261227.test_program.DirectConstructionTests.test_physical_checkpoint_roundtrip_and_independent_bound) ... ok",
+        "test_slices_match_whole_assignments_without_rng (tools.hcsn.direct_stem_20261227.test_program.DirectConstructionTests.test_slices_match_whole_assignments_without_rng) ... ok",
+        "test_historical_receipt_must_match_both_compiler_and_execution_profile (tools.hcsn.direct_stem_20261227.test_source_profiles.SourceProfiles.test_historical_receipt_must_match_both_compiler_and_execution_profile) ... ok",
+        "test_new_checkpoint_binds_actual_sources_and_compiler (tools.hcsn.direct_stem_20261227.test_source_profiles.SourceProfiles.test_new_checkpoint_binds_actual_sources_and_compiler) ... ok",
+        "test_unknown_source_bytes_rejected_before_checkpoint_creation (tools.hcsn.direct_stem_20261227.test_source_profiles.SourceProfiles.test_unknown_source_bytes_rejected_before_checkpoint_creation) ... ok"
+      ],
+      "error": null
+    },
+    {
+      "configuration": "fixed_with_historical_runtime",
+      "source_sha256": {
+        "__init__.py": "ca75a155f355a7ec3ac6484fc2621089d977007d71f94a23adba49c063a48eeb",
+        "build_scales.py": "ac7ef387704bd585521833f6d20e0e8e987ff6c84c9a3733df606fa4949a0131",
+        "consumer.py": "8bbb8d301297fa829e21bf3d49c0dc3c08e1905febb05b8b0308187931340fcc",
+        "program.py": "e1d6c6e3126c93ee042069b450dbf4496da74c2f278c3828b6069c91fcfbf8fe",
+        "test_program.py": "ddcd69d2fab6f1f3c015e661afec78f85f8fde01613cd6b3b516b18b8788f7e2",
+        "test_source_profiles.py": "7ec9c00fbf4c6d7fc46bfcf2a668fd5f90a3e99b247befaac2b11bda626ca8f7",
+        "upstream/__init__.py": "b52478f9ea218c2334c2a1ecd29cd6fcb87e18d2888985fc7dcce9f3b01f5bc0",
+        "upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+      },
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tools.hcsn.direct_stem_20261227.test_program",
+        "tools.hcsn.direct_stem_20261227.test_source_profiles"
+      ],
+      "return_code": 0,
+      "outcomes": [
+        "test_basis_orthogonality_and_head_coordinates (tools.hcsn.direct_stem_20261227.test_program.DirectConstructionTests.test_basis_orthogonality_and_head_coordinates) ... ok",
+        "test_physical_checkpoint_roundtrip_and_independent_bound (tools.hcsn.direct_stem_20261227.test_program.DirectConstructionTests.test_physical_checkpoint_roundtrip_and_independent_bound) ... ok",
+        "test_slices_match_whole_assignments_without_rng (tools.hcsn.direct_stem_20261227.test_program.DirectConstructionTests.test_slices_match_whole_assignments_without_rng) ... ok",
+        "test_historical_receipt_must_match_both_compiler_and_execution_profile (tools.hcsn.direct_stem_20261227.test_source_profiles.SourceProfiles.test_historical_receipt_must_match_both_compiler_and_execution_profile) ... ok",
+        "test_new_checkpoint_binds_actual_sources_and_compiler (tools.hcsn.direct_stem_20261227.test_source_profiles.SourceProfiles.test_new_checkpoint_binds_actual_sources_and_compiler) ... ok",
+        "test_unknown_source_bytes_rejected_before_checkpoint_creation (tools.hcsn.direct_stem_20261227.test_source_profiles.SourceProfiles.test_unknown_source_bytes_rejected_before_checkpoint_creation) ... ok"
+      ],
+      "error": null
+    }
+  ],
+  "smoke": {
+    "new_manifest": "585b36bd61afc4809eec606a80a3c6b0d0aa89c8ab104537ec1d585c1b5db0d2",
+    "historical_manifest": "ef8f1fa4ee8c87f6479f57f08f81271e782bdd2e26fc94de5f8db245b3e601a5",
+    "all_npy_files_identical": true,
+    "numpy_file_count": 32,
+    "scalar_count": 37212
+  },
+  "scope": "CPU source binding, smoke construction, serialization, no Torch forward or HIA requalification."
+}
