@@ -17,5 +17,10 @@ pub fn control_plan_receipt_digest(
     output: &mut [u8],
     workspace: &mut [u8],
 ) -> Result<u32, NativeAbiError> {
-    crate::borrowed::invoke(codex_hia_control_plan_receipt_digest, source, output, workspace)
+    crate::borrowed::invoke(
+        codex_hia_control_plan_receipt_digest,
+        source,
+        output,
+        workspace,
+    )
 }

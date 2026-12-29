@@ -1,31 +1,31 @@
 use pretty_assertions::assert_eq;
 
+use super::super::PlanningEvaluationDispositionV1;
+use super::super::SearchDisclosureV1;
 use super::AdmittedReply;
-use super::ExpectedReply;
 use super::CANONICAL_PREFIX_WITHOUT_ID_BYTES;
+use super::ExpectedReply;
+use super::FeasiblePlanReceiptV1;
 use super::Operation;
 use super::REPLY_BYTES;
 use super::Request;
 use super::WORKSPACE_BYTES;
 use super::admit;
-use super::digest_plan_receipt;
 use super::begin_request;
-use super::identifier_request;
-use super::finish_request;
+use super::digest_plan_receipt;
 use super::finish_added_bytes;
-use super::super::PlanningEvaluationDispositionV1;
-use super::super::SearchDisclosureV1;
+use super::finish_request;
+use super::identifier_request;
 use super::word;
-use super::FeasiblePlanReceiptV1;
 use codex_hepta_types::AuthorityPosture;
-use codex_hepta_types::StableId;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 
 mod original {
+    use super::FeasiblePlanReceiptV1;
     use codex_hepta_types::Digest32;
     use codex_hepta_types::StableId;
-    use super::FeasiblePlanReceiptV1;
 
     include!("../../../hia/tests/fixtures/control_plan_receipt_digest/digest_plan_receipt.rs.txt");
     include!("../../../hia/tests/fixtures/control_plan_receipt_digest/push_digest.rs.txt");
@@ -192,7 +192,10 @@ fn native_receipt_objects_match_frozen_original_and_preserve_input() {
         receipt(1, vec![id("A")]),
         receipt(2, vec![id("B"), id("A"), id("B")]),
         receipt(2, vec![id("A"), id("B"), id("B")]),
-        receipt(31, (0..129).map(|i| id(&format!("candidate:{i}"))).collect()),
+        receipt(
+            31,
+            (0..129).map(|i| id(&format!("candidate:{i}"))).collect(),
+        ),
         receipt(7, vec![id("._-:"); 2049]),
         wide,
     ];
@@ -282,7 +285,13 @@ fn malformed_lengths_are_rejected_before_reading_any_fields() {
         }
         for length in 0..REPLY_BYTES {
             assert!(
-                admit(&row.reply[..length], &row.workspace, row.written, row.expected).is_err()
+                admit(
+                    &row.reply[..length],
+                    &row.workspace,
+                    row.written,
+                    row.expected
+                )
+                .is_err()
             );
         }
         let mut extended = row.reply.to_vec();
@@ -290,7 +299,13 @@ fn malformed_lengths_are_rejected_before_reading_any_fields() {
         assert!(admit(&extended, &row.workspace, row.written, row.expected).is_err());
         for length in [0, 607, 639] {
             assert!(
-                admit(&row.reply, &row.workspace[..length], row.written, row.expected).is_err()
+                admit(
+                    &row.reply,
+                    &row.workspace[..length],
+                    row.written,
+                    row.expected
+                )
+                .is_err()
             );
         }
         let mut extended = row.workspace.to_vec();

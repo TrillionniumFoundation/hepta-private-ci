@@ -104,7 +104,11 @@ fn candidate_request(candidates: &[PlanCandidateV1]) -> Result<Request, RequestE
             .max(candidate.required_owner_ids.len())
             .max(candidate.final_payload_digests.len())
             .max(candidate.resource_costs.len());
-        input_bytes = add_extent(input_bytes, candidate.required_owner_ids.len(), ID_SLOT_BYTES)?;
+        input_bytes = add_extent(
+            input_bytes,
+            candidate.required_owner_ids.len(),
+            ID_SLOT_BYTES,
+        )?;
         input_bytes = add_extent(input_bytes, candidate.final_payload_digests.len(), 32)?;
         input_bytes = add_extent(input_bytes, candidate.resource_costs.len(), AXIS_SLOT_BYTES)?;
         canonical_bytes = add_canonical(canonical_bytes, 52)?;
@@ -117,20 +121,16 @@ fn candidate_request(candidates: &[PlanCandidateV1]) -> Result<Request, RequestE
             word_count(candidate.operation_id.as_str().len())?,
         )?;
         for owner in &candidate.required_owner_ids {
-            canonical_bytes = add_canonical(
-                canonical_bytes,
-                4 + word_count(owner.as_str().len())?,
-            )?;
+            canonical_bytes =
+                add_canonical(canonical_bytes, 4 + word_count(owner.as_str().len())?)?;
         }
         let payload_bytes = word_count(candidate.final_payload_digests.len())?
             .checked_mul(32)
             .ok_or(RequestError::Extent)?;
         canonical_bytes = add_canonical(canonical_bytes, payload_bytes)?;
         for axis in &candidate.resource_costs {
-            canonical_bytes = add_canonical(
-                canonical_bytes,
-                12 + word_count(axis.axis.as_str().len())?,
-            )?;
+            canonical_bytes =
+                add_canonical(canonical_bytes, 12 + word_count(axis.axis.as_str().len())?)?;
         }
     }
     let workspace_bytes = add_extent(
@@ -148,9 +148,21 @@ fn candidate_request(candidates: &[PlanCandidateV1]) -> Result<Request, RequestE
         put_id(&mut bytes, cursor, &candidate.candidate_id);
         put_id(&mut bytes, cursor + 136, &candidate.operation_id);
         bytes[cursor + 272..cursor + 304].copy_from_slice(candidate.plan_digest.as_array());
-        put_word(&mut bytes, cursor + 304, word_count(candidate.required_owner_ids.len())?);
-        put_word(&mut bytes, cursor + 312, word_count(candidate.final_payload_digests.len())?);
-        put_word(&mut bytes, cursor + 320, word_count(candidate.resource_costs.len())?);
+        put_word(
+            &mut bytes,
+            cursor + 304,
+            word_count(candidate.required_owner_ids.len())?,
+        );
+        put_word(
+            &mut bytes,
+            cursor + 312,
+            word_count(candidate.final_payload_digests.len())?,
+        );
+        put_word(
+            &mut bytes,
+            cursor + 320,
+            word_count(candidate.resource_costs.len())?,
+        );
         cursor += CANDIDATE_HEADER_BYTES;
         for owner in &candidate.required_owner_ids {
             put_id(&mut bytes, cursor, owner);
@@ -221,7 +233,8 @@ fn admit(
         || expected.candidates > (table_bytes / 16) as u64
         || expected.canonical_bytes < minimum_canonical_bytes
         || expected.candidates == 0
-            && (expected.workspace_bytes != WORKSPACE_HEADER_BYTES || expected.canonical_bytes != 39)
+            && (expected.workspace_bytes != WORKSPACE_HEADER_BYTES
+                || expected.canonical_bytes != 39)
         || word(reply, 0) != 1
         || word(reply, 8) != expected.candidates
         || word(reply, 16) != expected.canonical_bytes

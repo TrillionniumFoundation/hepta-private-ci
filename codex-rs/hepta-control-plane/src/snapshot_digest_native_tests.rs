@@ -1,32 +1,32 @@
 use pretty_assertions::assert_eq;
 
+use super::super::OwnerReadinessV1;
 use super::AdmittedReply;
-use super::ExpectedReply;
 use super::CANONICAL_PREFIX_BYTES;
+use super::ExpectedReply;
+use super::GlobalStateSnapshotV1;
 use super::Operation;
+use super::OwnerSummaryV1;
 use super::REPLY_BYTES;
 use super::Request;
 use super::WORKSPACE_BYTES;
 use super::admit;
-use super::digest_snapshot;
 use super::begin_request;
-use super::owner_request;
+use super::digest_snapshot;
 use super::identifier_request;
 use super::next_request;
+use super::owner_request;
 use super::request;
 use super::word;
-use super::GlobalStateSnapshotV1;
-use super::OwnerSummaryV1;
-use super::super::OwnerReadinessV1;
-use codex_hepta_types::StableId;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::Revision;
+use codex_hepta_types::StableId;
 
 mod original {
+    use super::GlobalStateSnapshotV1;
     use codex_hepta_types::Digest32;
     use codex_hepta_types::StableId;
-    use super::GlobalStateSnapshotV1;
 
     include!("../../../hia/tests/fixtures/control_snapshot_digest/digest_snapshot.rs.txt");
     include!("../../../hia/tests/fixtures/control_snapshot_digest/push_digest.rs.txt");
@@ -84,7 +84,11 @@ fn owner(index: u8, readiness: OwnerReadinessV1) -> OwnerSummaryV1 {
     }
 }
 
-fn snapshot(index: u8, owners: Vec<OwnerSummaryV1>, vectors: [Vec<StableId>; 3]) -> GlobalStateSnapshotV1 {
+fn snapshot(
+    index: u8,
+    owners: Vec<OwnerSummaryV1>,
+    vectors: [Vec<StableId>; 3],
+) -> GlobalStateSnapshotV1 {
     let [missing_owner_ids, stale_owner_ids, unavailable_owner_ids] = vectors;
     GlobalStateSnapshotV1 {
         objective_digest: Digest32::from_array([index; 32]),
@@ -107,8 +111,16 @@ fn snapshot(index: u8, owners: Vec<OwnerSummaryV1>, vectors: [Vec<StableId>; 3])
 fn sample() -> GlobalStateSnapshotV1 {
     snapshot(
         11,
-        vec![owner(1, OwnerReadinessV1::Ready), owner(2, OwnerReadinessV1::Degraded), owner(1, OwnerReadinessV1::Unavailable)],
-        [vec![id("A"), id("B"), id("A")], vec![id("C")], vec![id("B"), id("A")]],
+        vec![
+            owner(1, OwnerReadinessV1::Ready),
+            owner(2, OwnerReadinessV1::Degraded),
+            owner(1, OwnerReadinessV1::Unavailable),
+        ],
+        [
+            vec![id("A"), id("B"), id("A")],
+            vec![id("C")],
+            vec![id("B"), id("A")],
+        ],
     )
 }
 
@@ -130,7 +142,12 @@ fn actual(
     assert_eq!(input.bytes, before);
     assert_eq!(written, REPLY_BYTES as u32);
     assert!(admit(&reply, workspace, written, expected).is_ok());
-    Stage { reply, workspace: *workspace, written, expected }
+    Stage {
+        reply,
+        workspace: *workspace,
+        written,
+        expected,
+    }
 }
 
 fn stages(snapshot: &GlobalStateSnapshotV1) -> Vec<Stage> {
@@ -142,7 +159,11 @@ fn stages(snapshot: &GlobalStateSnapshotV1) -> Vec<Stage> {
         &begin_request(total, snapshot),
         &mut workspace,
         ExpectedReply {
-            operation: Operation::Begin, total, processed, canonical_bytes, vector_index: 0,
+            operation: Operation::Begin,
+            total,
+            processed,
+            canonical_bytes,
+            vector_index: 0,
         },
     )];
     for summary in &snapshot.owner_summaries {
@@ -153,11 +174,19 @@ fn stages(snapshot: &GlobalStateSnapshotV1) -> Vec<Stage> {
             &input,
             &mut workspace,
             ExpectedReply {
-                operation: Operation::OwnerSummary, total, processed, canonical_bytes, vector_index: 0,
+                operation: Operation::OwnerSummary,
+                total,
+                processed,
+                canonical_bytes,
+                vector_index: 0,
             },
         ));
     }
-    let vectors = [&snapshot.missing_owner_ids, &snapshot.stale_owner_ids, &snapshot.unavailable_owner_ids];
+    let vectors = [
+        &snapshot.missing_owner_ids,
+        &snapshot.stale_owner_ids,
+        &snapshot.unavailable_owner_ids,
+    ];
     for (index, identifiers) in vectors.into_iter().enumerate() {
         let vector_index = index as u64 + 1;
         total = identifiers.len() as u64;
@@ -167,7 +196,11 @@ fn stages(snapshot: &GlobalStateSnapshotV1) -> Vec<Stage> {
             &next_request(total, vector_index),
             &mut workspace,
             ExpectedReply {
-                operation: Operation::NextVector, total, processed, canonical_bytes, vector_index,
+                operation: Operation::NextVector,
+                total,
+                processed,
+                canonical_bytes,
+                vector_index,
             },
         ));
         for identifier in identifiers {
@@ -178,7 +211,11 @@ fn stages(snapshot: &GlobalStateSnapshotV1) -> Vec<Stage> {
                 &input,
                 &mut workspace,
                 ExpectedReply {
-                    operation: Operation::Identifier, total, processed, canonical_bytes, vector_index,
+                    operation: Operation::Identifier,
+                    total,
+                    processed,
+                    canonical_bytes,
+                    vector_index,
                 },
             ));
         }
@@ -187,7 +224,11 @@ fn stages(snapshot: &GlobalStateSnapshotV1) -> Vec<Stage> {
         &request(Operation::Finish, processed, &[]),
         &mut workspace,
         ExpectedReply {
-            operation: Operation::Finish, total, processed, canonical_bytes, vector_index: 3,
+            operation: Operation::Finish,
+            total,
+            processed,
+            canonical_bytes,
+            vector_index: 3,
         },
     ));
     rows
@@ -199,18 +240,34 @@ fn rejected(row: &Stage) {
 
 #[test]
 fn native_snapshots_match_frozen_original_and_preserve_complete_input() {
-    let mut values = vec![snapshot(0, Vec::new(), [Vec::new(), Vec::new(), Vec::new()])];
-    for readiness in [OwnerReadinessV1::Ready, OwnerReadinessV1::Degraded, OwnerReadinessV1::Unavailable] {
+    let mut values = vec![snapshot(
+        0,
+        Vec::new(),
+        [Vec::new(), Vec::new(), Vec::new()],
+    )];
+    for readiness in [
+        OwnerReadinessV1::Ready,
+        OwnerReadinessV1::Degraded,
+        OwnerReadinessV1::Unavailable,
+    ] {
         values.push(snapshot(
             1,
             vec![owner(0, readiness), owner(255, readiness)],
-            [vec![id("B"), id("A"), id("B")], vec![id("C"), id("C")], vec![id("B"), id("A")]],
+            [
+                vec![id("B"), id("A"), id("B")],
+                vec![id("C"), id("C")],
+                vec![id("B"), id("A")],
+            ],
         ));
     }
     for target in 0..3 {
         let mut vectors = [Vec::new(), Vec::new(), Vec::new()];
         vectors[target] = vec![id(&"A".repeat(128)); 8192];
-        let mut wide = snapshot(255, vec![owner(255, OwnerReadinessV1::Unavailable)], vectors);
+        let mut wide = snapshot(
+            255,
+            vec![owner(255, OwnerReadinessV1::Unavailable)],
+            vectors,
+        );
         wide.body_generation = generation(u64::MAX);
         values.push(wide);
     }
@@ -218,7 +275,11 @@ fn native_snapshots_match_frozen_original_and_preserve_complete_input() {
     summary.owner_id = id(&"B".repeat(128));
     summary.body_generation = generation(u64::MAX);
     summary.revision = revision(u64::MAX);
-    values.push(snapshot(255, vec![summary; 4096], [Vec::new(), Vec::new(), Vec::new()]));
+    values.push(snapshot(
+        255,
+        vec![summary; 4096],
+        [Vec::new(), Vec::new(), Vec::new()],
+    ));
     let mut reordered = sample();
     reordered.owner_summaries.rotate_left(1);
     reordered.missing_owner_ids.rotate_left(1);
@@ -280,7 +341,8 @@ fn every_reply_metadata_byte_is_bound_to_local_progress() {
 #[test]
 fn coordinated_reply_and_workspace_progress_changes_are_rejected() {
     for row in stages(&sample()) {
-        for (reply_offset, workspace_offset) in [(16, 608), (24, 616), (32, 16), (40, 8), (80, 632)] {
+        for (reply_offset, workspace_offset) in [(16, 608), (24, 616), (32, 16), (40, 8), (80, 632)]
+        {
             let mut changed = row.clone();
             let forged = word(&changed.reply, reply_offset) + 1;
             changed.reply[reply_offset..reply_offset + 8].copy_from_slice(&forged.to_le_bytes());
@@ -322,13 +384,23 @@ fn open_digest_is_zero_and_finish_digest_matches_same_native_workspace() {
 
 #[test]
 fn malformed_lengths_are_rejected_before_reading_any_fields() {
-    for row in stages(&snapshot(11, Vec::new(), [Vec::new(), Vec::new(), Vec::new()])) {
+    for row in stages(&snapshot(
+        11,
+        Vec::new(),
+        [Vec::new(), Vec::new(), Vec::new()],
+    )) {
         for written in [0, 87, 89, u32::MAX] {
             assert!(admit(&row.reply, &row.workspace, written, row.expected).is_err());
         }
         for length in 0..REPLY_BYTES {
             assert!(
-                admit(&row.reply[..length], &row.workspace, row.written, row.expected).is_err()
+                admit(
+                    &row.reply[..length],
+                    &row.workspace,
+                    row.written,
+                    row.expected
+                )
+                .is_err()
             );
         }
         let mut extended = row.reply.to_vec();
@@ -336,7 +408,13 @@ fn malformed_lengths_are_rejected_before_reading_any_fields() {
         assert!(admit(&extended, &row.workspace, row.written, row.expected).is_err());
         for length in [0, 607, 639] {
             assert!(
-                admit(&row.reply, &row.workspace[..length], row.written, row.expected).is_err()
+                admit(
+                    &row.reply,
+                    &row.workspace[..length],
+                    row.written,
+                    row.expected
+                )
+                .is_err()
             );
         }
         let mut extended = row.workspace.to_vec();

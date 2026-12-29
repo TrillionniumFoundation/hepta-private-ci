@@ -108,10 +108,17 @@ fn actual_source_larger_than_one_mib_reaches_the_fixed_native_symbol() -> TestRe
     assert!(source == original_source, "native changed the source");
     assert_eq!(word(&output, 0)?, 1);
     assert_eq!(word(&output, 8)?, 1);
-    assert_eq!(word(&output, 16)?, 39 + 52 + 1 + 1 + u64::try_from(count)? * 5);
+    assert_eq!(
+        word(&output, 16)?,
+        39 + 52 + 1 + 1 + u64::try_from(count)? * 5
+    );
     assert_eq!(word(&output, 24)?, u64::try_from(required_workspace)?);
     assert!(output[64..].iter().all(|byte| *byte == 0xa5));
-    assert!(workspace[required_workspace..].iter().all(|byte| *byte == 0x5a));
+    assert!(
+        workspace[required_workspace..]
+            .iter()
+            .all(|byte| *byte == 0x5a)
+    );
     assert!(workspace[128..320].iter().all(|byte| *byte == 0x5a));
     Ok(())
 }

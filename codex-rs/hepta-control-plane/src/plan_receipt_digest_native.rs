@@ -1,8 +1,8 @@
 //! Raw plan-receipt fields are streamed to HIA in their original order. Replies and
 //! the private synchronous workspace are checked before returning HIA's digest.
 
-use codex_hepta_types::Digest32;
 use super::FeasiblePlanReceiptV1;
+use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 const REQUEST_HEADER_BYTES: usize = 32;
@@ -137,7 +137,10 @@ fn begin_request(total: u64, receipt: &FeasiblePlanReceiptV1) -> Request {
         receipt.candidate_set_digest,
         receipt.prepared_digest,
         receipt.resource_profile_digest,
-    ].into_iter().enumerate() {
+    ]
+    .into_iter()
+    .enumerate()
+    {
         let offset = 144 + index * 32;
         payload[offset..offset + 32].copy_from_slice(digest.as_array());
     }
@@ -176,7 +179,10 @@ fn finish_request(processed: u64, receipt: &FeasiblePlanReceiptV1) -> Request {
         receipt.ndu_evaluation_digest,
         receipt.ndu_binding_digest,
         receipt.uncertainty_digest,
-    ].into_iter().enumerate() {
+    ]
+    .into_iter()
+    .enumerate()
+    {
         let offset = 208 + index * 32;
         payload[offset..offset + 32].copy_from_slice(digest.as_array());
     }
@@ -184,7 +190,9 @@ fn finish_request(processed: u64, receipt: &FeasiblePlanReceiptV1) -> Request {
 }
 
 fn finish_added_bytes(receipt: &FeasiblePlanReceiptV1) -> u64 {
-    140 + receipt.chosen_candidate_id.as_ref()
+    140 + receipt
+        .chosen_candidate_id
+        .as_ref()
         .map_or(0, |identifier| 4 + identifier.as_str().len() as u64)
         + receipt.chosen_plan_digest.map_or(0, |_| 32)
 }
@@ -207,7 +215,9 @@ fn request(operation: Operation, count: u64, payload: &[u8]) -> Request {
 fn progress(reply: AdmittedReply) {
     match reply {
         AdmittedReply::Progress => {}
-        AdmittedReply::Finished(_) => panic!("Control plan-receipt digest native stream finished early"),
+        AdmittedReply::Finished(_) => {
+            panic!("Control plan-receipt digest native stream finished early")
+        }
     }
 }
 

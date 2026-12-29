@@ -1,10 +1,10 @@
 //! Raw snapshot and owner-summary fields are streamed to HIA in original order.
 //! Each native reply is checked against local progress and a private workspace.
 
-use codex_hepta_types::Digest32;
-use codex_hepta_types::StableId;
 use super::GlobalStateSnapshotV1;
 use super::OwnerSummaryV1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 
 const REQUEST_HEADER_BYTES: usize = 32;
 const REQUEST_BYTES: usize = 336;
@@ -90,10 +90,11 @@ pub(super) fn digest_snapshot(snapshot: &GlobalStateSnapshotV1) -> Digest32 {
             Some(value) => value,
             None => panic!("Control snapshot digest native owner progress overflow"),
         };
-        canonical_bytes = match canonical_bytes.checked_add(165 + summary.owner_id.as_str().len() as u64) {
-            Some(value) => value,
-            None => panic!("Control snapshot digest native owner byte count overflow"),
-        };
+        canonical_bytes =
+            match canonical_bytes.checked_add(165 + summary.owner_id.as_str().len() as u64) {
+                Some(value) => value,
+                None => panic!("Control snapshot digest native owner byte count overflow"),
+            };
         progress(exchange(
             &input,
             &mut workspace,
@@ -137,10 +138,11 @@ pub(super) fn digest_snapshot(snapshot: &GlobalStateSnapshotV1) -> Digest32 {
                 Some(value) => value,
                 None => panic!("Control snapshot digest native ID progress overflow"),
             };
-            canonical_bytes = match canonical_bytes.checked_add(4 + identifier.as_str().len() as u64) {
-                Some(value) => value,
-                None => panic!("Control snapshot digest native ID byte count overflow"),
-            };
+            canonical_bytes =
+                match canonical_bytes.checked_add(4 + identifier.as_str().len() as u64) {
+                    Some(value) => value,
+                    None => panic!("Control snapshot digest native ID byte count overflow"),
+                };
             progress(exchange(
                 &input,
                 &mut workspace,
@@ -177,7 +179,10 @@ fn begin_request(total: u64, snapshot: &GlobalStateSnapshotV1) -> Request {
         snapshot.maximum_owner_age_micros,
         snapshot.collected_at_micros,
         snapshot.expires_at_micros,
-    ].into_iter().enumerate() {
+    ]
+    .into_iter()
+    .enumerate()
+    {
         payload[index * 8..index * 8 + 8].copy_from_slice(&value.to_le_bytes());
     }
     for (index, digest) in [
@@ -186,7 +191,10 @@ fn begin_request(total: u64, snapshot: &GlobalStateSnapshotV1) -> Request {
         snapshot.revocation_frontier_digest,
         snapshot.snapshot_policy_digest,
         snapshot.required_owner_set_digest,
-    ].into_iter().enumerate() {
+    ]
+    .into_iter()
+    .enumerate()
+    {
         let offset = 32 + index * 32;
         payload[offset..offset + 32].copy_from_slice(digest.as_array());
     }
@@ -203,7 +211,10 @@ fn owner_request(processed: u64, summary: &OwnerSummaryV1) -> Request {
         summary.observed_at_micros,
         summary.expires_at_micros,
         u64::from(summary.readiness.tag()),
-    ].into_iter().enumerate() {
+    ]
+    .into_iter()
+    .enumerate()
+    {
         payload[index * 8..index * 8 + 8].copy_from_slice(&value.to_le_bytes());
     }
     payload[48..48 + identifier.len()].copy_from_slice(identifier);
@@ -212,7 +223,10 @@ fn owner_request(processed: u64, summary: &OwnerSummaryV1) -> Request {
         summary.configuration_digest,
         summary.source_frontier_digest,
         summary.support_digest,
-    ].into_iter().enumerate() {
+    ]
+    .into_iter()
+    .enumerate()
+    {
         let offset = 176 + index * 32;
         payload[offset..offset + 32].copy_from_slice(digest.as_array());
     }
@@ -249,7 +263,9 @@ fn request(operation: Operation, count: u64, payload: &[u8]) -> Request {
 fn progress(reply: AdmittedReply) {
     match reply {
         AdmittedReply::Progress => {}
-        AdmittedReply::Finished(_) => panic!("Control snapshot digest native stream finished early"),
+        AdmittedReply::Finished(_) => {
+            panic!("Control snapshot digest native stream finished early")
+        }
     }
 }
 
@@ -316,7 +332,10 @@ fn admit(
     }
 
     let buffered = match expected.operation {
-        Operation::Begin | Operation::OwnerSummary | Operation::Identifier | Operation::NextVector => expected.canonical_bytes % 64,
+        Operation::Begin
+        | Operation::OwnerSummary
+        | Operation::Identifier
+        | Operation::NextVector => expected.canonical_bytes % 64,
         Operation::Finish => 0,
     };
     // The workspace is created by this function and never supplied by a caller.
@@ -338,7 +357,10 @@ fn admit(
     }
 
     match expected.operation {
-        Operation::Begin | Operation::OwnerSummary | Operation::Identifier | Operation::NextVector => {
+        Operation::Begin
+        | Operation::OwnerSummary
+        | Operation::Identifier
+        | Operation::NextVector => {
             if reply[48..80].iter().any(|byte| *byte != 0) {
                 return Err(AdmissionError::Digest);
             }
