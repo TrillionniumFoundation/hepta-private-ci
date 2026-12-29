@@ -326,6 +326,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_CONTROL_GRANT_REQUESTS").is_some() {
         link_native("control_grant_requests");
     }
+    if std::env::var_os("CARGO_FEATURE_CONTROL_STATE_APPLY").is_some() {
+        link_native("control_state_apply");
+    }
     if std::env::var_os("CARGO_FEATURE_PROMPT_LIFECYCLE_REVISION").is_some() {
         link_native("prompt_lifecycle_revision");
     }
