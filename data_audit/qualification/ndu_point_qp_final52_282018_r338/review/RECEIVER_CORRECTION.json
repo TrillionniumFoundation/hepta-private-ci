@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.point-qp.final52.receiver-correction.v1",
+  "scope": "Receiver representation correction only; no target/source/request changes or new H.",
+  "original_review_source": {
+    "bytes": 13440,
+    "sha256": "da8badb4b01cbd24f2033b41eb285ca0623dd115eaea1da702abb7645ae76832"
+  },
+  "original_review_result_pin": {
+    "bytes": 124409,
+    "sha256": "27da5df8fc9015312035cee9d492130037dc464ff58b4770d5510665ac5e6441"
+  },
+  "original_failed_check": [
+    {
+      "id": "manifest cfg binding",
+      "passed": false
+    }
+  ],
+  "reason": "Manifest cfg_pin hashes encode(CFG): compact insertion-order JSON plus LF. V1 incorrectly hashed the pretty CFG.json member bytes.",
+  "original_CFG_member_pin": {
+    "bytes": 56377,
+    "sha256": "daaa7bc37e9f6595267b2842fb79b10ae264cc1469d057e3b9c1ae5794930f62"
+  },
+  "actual_source_rule": "return (json.dumps(value, ensure_ascii=False, separators=(\",\", \":\")) + \"\\n\").encode(\"utf-8\")",
+  "actual_manifest_assignment": "\"cfg_pin\": pin(encode(CFG))",
+  "embedded_CFG_equals_frozen_CFG": true,
+  "corrected_pin": {
+    "bytes": 43023,
+    "sha256": "8abfe716c101d61906d891c9a9fcc1ffb1cfe3f7c67df46d9927a72279d12f8e"
+  },
+  "expected": {
+    "bytes": 43023,
+    "sha256": "8abfe716c101d61906d891c9a9fcc1ffb1cfe3f7c67df46d9927a72279d12f8e"
+  },
+  "passed": true,
+  "exact_replacement": {
+    "before": "ck(\"manifest cfg binding\",same(H.pin(I.cfgText),M.cfg_pin));",
+    "after": "ck(\"manifest cfg binding\",same(H.pin(JSON.stringify(cfg)+\"\\n\"),M.cfg_pin));"
+  },
+  "final_review_source": {
+    "bytes": 13455,
+    "sha256": "4d6a15364892d52f170530e0ebdf36c0ab316a158c39355d2be14fa481dcdad1"
+  },
+  "only_corrected_predicate_evaluated": true,
+  "full_V2_reexecution": false,
+  "new_target_calls": 0
+}
