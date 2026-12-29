@@ -13,7 +13,6 @@ use crate::model_worker::SequenceHeadBindingV3;
 use crate::model_worker::SequenceHeadParametersV3;
 use crate::model_worker::SequenceReadFenceV3;
 use crate::model_worker::evaluate_sequence_heads_v3;
-use crate::tests::FixtureValue as _;
 use codex_hepta_infer_core::sequence_feature_v3::FeatureCoordinatesV3;
 use codex_hepta_infer_core::sequence_feature_v3::FeatureModalityV3;
 use codex_hepta_infer_core::sequence_feature_v3::FeatureSequenceIdentityV3;
