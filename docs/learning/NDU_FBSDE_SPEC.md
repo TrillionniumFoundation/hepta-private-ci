@@ -1388,6 +1388,17 @@ The named source set is accepted; whole-worktree cleanliness remains unknown.
 These cohorts value an already committed request. A fitted real controlled law
 and the full selected-action menu remain separate contracts.
 
+The later [point-service and QP candidate gate](../../data_audit/qualification/ndu_point_qp_final52_282018_r338/README.md)
+completed its original six stages. TEST recorded 964 passes, two skips and
+one original nextest built-in retry, including all 14 point-service and
+eight QP definitions. FIX returned zero while retaining three temporary-fix
+validation E0603 diagnostics. Final capture recovered 52 named source files;
+no post-FMT test was run. The diagnostic's outside-scope file was not part
+of that capture, so its historical final bytes remain unknown. A subsequent
+53-source private-helper split is a new SOURCE_ONLY candidate requiring its
+own applicable normal qualification. Neither the old gate nor a later named
+file observation establishes compatibility with subsequent main changes.
+
 #### InitialState forward graph and recursive policy credit
 
 The [InitialState implementation](../../tools/hcsn/ndu_initial_state_20261228/README.md)
