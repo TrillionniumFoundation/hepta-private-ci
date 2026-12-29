@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.windows-checkout.failure-evidence.v1",
+  "job_id": 162865527292,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "retrieval": "GitHub fetch_workflow_job_logs connector, decoded string encoded directly as UTF-8 with original CRLF",
+  "decoded_utf8_bytes": 24599,
+  "decoded_utf8_sha256": "8045af2cbf5a2c00a1915c80c4ea1b8860101eafe6db7c0b94225df6a164b2be",
+  "actual_checkout_commit": "b01062608996e39350430b7e77e9ce899f8b59a6",
+  "actual_checkout_ref": "refs/remotes/pull/8841/merge",
+  "checkout_exit_code": 128,
+  "filename_too_long_error_count": 5,
+  "lines": [
+    {
+      "line": 34,
+      "text": "2026-12-29T22:50:18.3224604Z Uses: TrillionniumFoundation/hepta-private-ci/.github/workflows/repo-checks.yml@refs/pull/8841/merge (b01062608996e39350430b7e77e9ce899f8b59a6)"
+    },
+    {
+      "line": 87,
+      "text": "2026-12-29T22:50:22.0465420Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b01062608996e39350430b7e77e9ce899f8b59a6:refs/remotes/pull/8841/merge"
+    },
+    {
+      "line": 96,
+      "text": "2026-12-29T22:50:33.4151549Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" checkout --progress --force refs/remotes/pull/8841/merge"
+    },
+    {
+      "line": 146,
+      "text": "2026-12-29T22:50:38.7133522Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_FINAL_GATE_RECEIPT.json: Filename too long"
+    },
+    {
+      "line": 147,
+      "text": "2026-12-29T22:50:38.7144959Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_QUALIFICATION.json: Filename too long"
+    },
+    {
+      "line": 148,
+      "text": "2026-12-29T22:50:38.7149736Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_SOURCE_FREEZE_V1.json: Filename too long"
+    },
+    {
+      "line": 149,
+      "text": "2026-12-29T22:50:38.7154098Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/transport/completion_control_supervisor_v1.py: Filename too long"
+    },
+    {
+      "line": 151,
+      "text": "2026-12-29T22:50:38.7576176Z ##[error]fatal: cannot create directory at 'research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/actual_rog_v1/source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1': Filename too long"
+    },
+    {
+      "line": 180,
+      "text": "2026-12-29T22:50:40.4917437Z ##[error]The process 'C:\\Program Files\\Git\\bin\\git.exe' failed with exit code 128"
+    }
+  ],
+  "not_raw_archive_bytes": true,
+  "not_new_post_fix_ci": true
+}

@@ -1,0 +1,39 @@
+{
+  "base_commit": "31755cf02e0c2bc1097882bb0598ee1f863d1c83",
+  "compilation_or_ci_execution_performed": false,
+  "findings": {
+    "added_lines": 85,
+    "bash_explicit": true,
+    "checkout_ref_matrix_permissions_or_existing_test_changes_in_patch": false,
+    "files": 11,
+    "jobs": 17,
+    "no_blocking_issue_found_in_reviewed_patch": true,
+    "only_expected_five_line_blocks": true,
+    "removed_lines": 0,
+    "temporary_working_directory_explicit": true,
+    "windows_condition_explicit": true
+  },
+  "full_74_workflow_186_job_scan_repeated": false,
+  "inputs": [
+    {
+      "bytes": 8461,
+      "name": "IMPLEMENTATION.patch",
+      "sha256": "403c97794084ca7803947d18bfd432e94c572e924dee6262ce3511e40081d8cf"
+    },
+    {
+      "bytes": 6053,
+      "name": "CHANGE_MANIFEST.json",
+      "sha256": "0585a3d37fc7c5bd2e4ccc7aab8f462e4c379dd4ee4266ea8efbd1595e5cb4e7"
+    }
+  ],
+  "limits": [
+    "This review does not prove repaired Windows execution succeeds.",
+    "Coverage outside the supplied patch remains the author's separate structural scan.",
+    "Long path checkout configuration is not a proof about all later Windows tools."
+  ],
+  "reviewer": "hia_rsi_audit",
+  "schema": "hepta.windows-longpaths.independent-limited-review.v1",
+  "scope": "Complete supplied patch and change manifest only; no independent full workflow inventory scan",
+  "source_files_modified": false,
+  "windows_execution_performed": false
+}

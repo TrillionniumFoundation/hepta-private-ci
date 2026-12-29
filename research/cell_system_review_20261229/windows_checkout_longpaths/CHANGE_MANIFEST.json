@@ -1,0 +1,173 @@
+{
+  "base_commit": "31755cf02e0c2bc1097882bb0598ee1f863d1c83",
+  "jobs": {
+    "bazel.yml": [
+      "test-windows-shard",
+      "test-windows-native-main",
+      "clippy",
+      "verify-release-build"
+    ],
+    "hepta-lane-d-semantic-conformance.yml": [
+      "rust-package-contract"
+    ],
+    "hepta-vnext-qualification.yml": [
+      "portable-product"
+    ],
+    "hepta-windows-scope-lane-wal.yml": [
+      "windows-crash-tail"
+    ],
+    "repo-checks.yml": [
+      "native-paths"
+    ],
+    "rust-ci-full-nextest-platform.yml": [
+      "archive",
+      "shard"
+    ],
+    "rust-ci-full.yml": [
+      "argument_comment_lint_prebuilt",
+      "lint_build"
+    ],
+    "rust-release-argument-comment-lint.yml": [
+      "build"
+    ],
+    "rust-release-windows.yml": [
+      "build-windows-binaries",
+      "build-windows"
+    ],
+    "rusty-v8-release.yml": [
+      "build-windows-source"
+    ],
+    "v8-canary.yml": [
+      "build-windows-source"
+    ]
+  },
+  "files": [
+    {
+      "path": ".github/workflows/bazel.yml",
+      "jobs": [
+        "test-windows-shard",
+        "test-windows-native-main",
+        "clippy",
+        "verify-release-build"
+      ],
+      "base_blob": "da1e9a49afde2bed77b226d65c0d24927e8df1cc",
+      "base_sha256": "4f62b1a90acf2953ba4f668f5709535a5f1d81b7529212d7039c55d79c6f18b0",
+      "new_blob": "e26b2690c79390e3408e05cf5b2c043334322a81",
+      "new_sha256": "8b9b6d877a25081db7febbaee151e6dff21615a9ff920313cb0c88551f078dde",
+      "size": 29133
+    },
+    {
+      "path": ".github/workflows/hepta-lane-d-semantic-conformance.yml",
+      "jobs": [
+        "rust-package-contract"
+      ],
+      "base_blob": "4756be76b745582520ff66d07fa103048fc6ec5c",
+      "base_sha256": "479465eda2593e3e8f58b68a1447748b073f38a5c5feeecb720015c44cce8b2b",
+      "new_blob": "9fc973a9334b5c0bff930b7859c70236d3da5ac4",
+      "new_sha256": "2b9145945cae18e7acf6c5da771da35c2fbff8ea27f958f4d1ee8ac767e63b8c",
+      "size": 4811
+    },
+    {
+      "path": ".github/workflows/hepta-vnext-qualification.yml",
+      "jobs": [
+        "portable-product"
+      ],
+      "base_blob": "14be5067e636184be159b380684a14f65fd78d05",
+      "base_sha256": "e3c67fc35d1d377dd0cd29b1e64aeda2403e4f4815676b37a599c9218ff71654",
+      "new_blob": "30b93317f197818e62a34dcc6c62258981706c4d",
+      "new_sha256": "dbced6d48450a5962af017e02c8acc2946dbd33fe39d451ef4b1e5a9adb6e0b9",
+      "size": 6843
+    },
+    {
+      "path": ".github/workflows/hepta-windows-scope-lane-wal.yml",
+      "jobs": [
+        "windows-crash-tail"
+      ],
+      "base_blob": "788a79c88b483730c93407cb214bf992d327bc68",
+      "base_sha256": "65a4d3f5d939753a86b891a628d1ecae7cc60f1335fa853d9da3724a9c75d9c4",
+      "new_blob": "c6cbeb00b11bf74fcff0f7685d5acf8201f52810",
+      "new_sha256": "6602c802e56bb702f4152352f5944052cd9367e025e9148c7e9dbe188a7821c1",
+      "size": 2345
+    },
+    {
+      "path": ".github/workflows/repo-checks.yml",
+      "jobs": [
+        "native-paths"
+      ],
+      "base_blob": "5bef4cdb1721deb0a2997ba982bba427ca642260",
+      "base_sha256": "8b8aec88b1a0a7017d357dfdf212df2d74782a79bdcb4f28dc3e863db933db33",
+      "new_blob": "3a14d594c9d0a26b9587e3a024d031dc745e3037",
+      "new_sha256": "fff15b0c9f742d44f9753f9a1efd44edc5f79bd0b1ed141e78b59bde61ac2fd9",
+      "size": 4711
+    },
+    {
+      "path": ".github/workflows/rust-ci-full-nextest-platform.yml",
+      "jobs": [
+        "archive",
+        "shard"
+      ],
+      "base_blob": "d00f2278b722a7b0fadc81d5972700e1bbdff830",
+      "base_sha256": "ef902b2544b95743ad2c702e1e113747c614f3c35d599cf3985bd8ae62c38d0d",
+      "new_blob": "9d5d26c267604af2839d7b16d114ba5163c401a7",
+      "new_sha256": "cbebf60fd72ee64c4e13012b647c1b3c2d98bdb8fbe2339c0ffbb343f5b1167d",
+      "size": 19239
+    },
+    {
+      "path": ".github/workflows/rust-ci-full.yml",
+      "jobs": [
+        "argument_comment_lint_prebuilt",
+        "lint_build"
+      ],
+      "base_blob": "eba0ce1e7f04c98d11fc9057805c16349608f505",
+      "base_sha256": "b98fe2e4922751ba0883a13d8fb398b7335906a9ea4c9a8ab028d00ef0c5a94f",
+      "new_blob": "68b255e8a539caa723551077043f85a952ec4870",
+      "new_sha256": "55492878de52132684b971d500bc0209693d9750fdbd075c73e27a596a711cf3",
+      "size": 22471
+    },
+    {
+      "path": ".github/workflows/rust-release-argument-comment-lint.yml",
+      "jobs": [
+        "build"
+      ],
+      "base_blob": "dba949eccf7f29bc222bb861a56a6589688b42c1",
+      "base_sha256": "31831cff49789cd4395cc3988bbaf8fe1b8d186d646bd282c1f0d9dda493aaec",
+      "new_blob": "41196e0b261ea2db6d199727bd1c0f4e729f1ba7",
+      "new_sha256": "19c7cb190da8171f6f6d9b7e979b93e94c9b700c6344fe5dcc1abb962997a2bc",
+      "size": 4923
+    },
+    {
+      "path": ".github/workflows/rust-release-windows.yml",
+      "jobs": [
+        "build-windows-binaries",
+        "build-windows"
+      ],
+      "base_blob": "cd6ad04c8a7c36b5fcc6d8d4e39942a1677f3c8a",
+      "base_sha256": "6b4a5ad902f3932d4261b1ecb05098c43933aebbb8f002207ac42042454f9c12",
+      "new_blob": "67d276c7b8301f58e6d71f022ddc8e1208077a1a",
+      "new_sha256": "60f22c19c3f611127e3aa3204e1c0096baefc8b86bce2fd857d79efbd4efe60b",
+      "size": 17616
+    },
+    {
+      "path": ".github/workflows/rusty-v8-release.yml",
+      "jobs": [
+        "build-windows-source"
+      ],
+      "base_blob": "4e79880fb5a4bb348216bb43d3b36c10e52d42eb",
+      "base_sha256": "ad12448a70d33b9b309d5dafd1a20d23bb8385126a9420c6ef8d6d59b59fd730",
+      "new_blob": "7729d304064f013319721ecbd8e8455c9c1b4b4f",
+      "new_sha256": "a8b0a047c1edb69cfbf4a310af599aee275bd0a0fd56a736c295393593465d97",
+      "size": 16889
+    },
+    {
+      "path": ".github/workflows/v8-canary.yml",
+      "jobs": [
+        "build-windows-source"
+      ],
+      "base_blob": "f6d15a951696607b4a7b03b8dc9e58c74334e2f4",
+      "base_sha256": "1cc0fb599f93aabfd3c5dd48acf7d44d2a0f0be2b11bc19f9b277f65c0cec9ba",
+      "new_blob": "a60f9e12596e6bb0223da3795931101b7fec9c5f",
+      "new_sha256": "057b7980d24aee4f6f7f6d78026c64b73f29c3244edf61e82a10a7e07e78c333",
+      "size": 17917
+    }
+  ]
+}

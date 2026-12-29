@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.windows-checkout.source-basis.v1",
+  "workflow_baseline": "31755cf02e0c2bc1097882bb0598ee1f863d1c83",
+  "root_agents_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+  "workflow_readme_blob": "fc12b78ae36d6b14baecf4b188490f85f3c59bdc",
+  "no_nearer_agents": "Fixed .github and .github/workflows directory listings contained no AGENTS.md",
+  "primary_sources": [
+    {
+      "url": "https://gitforwindows.org/git-cannot-create-a-file-or-directory-with-a-long-path.html",
+      "read": "2026-12-29",
+      "claim": "core.longpaths enables long paths for builtin Git commands; does not establish arbitrary external-tool compatibility."
+    },
+    {
+      "url": "https://github.com/actions/checkout/blob/de0fac2e4500dabe0009e67214ff5f5447ce83dd/src/git-auth-helper.ts#L85-L125",
+      "git_blob": "e67db148a2f47c508d5d072ed410ee7056f1760e",
+      "claim": "configureTempGlobalConfig copies the user's .gitconfig before changing HOME for Git."
+    }
+  ],
+  "modification_scope": "11 workflow YAML files; 17 new conditional steps, no existing step/permission/ref/test changes.",
+  "windows_native_execution": false
+}

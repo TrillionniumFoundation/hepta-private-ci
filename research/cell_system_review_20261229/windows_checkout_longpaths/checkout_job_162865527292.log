@@ -1,0 +1,273 @@
+﻿2026-12-29T22:50:17.4072767Z Current runner version: '2.338.2'
+2026-12-29T22:50:17.4102529Z ##[group]Runner Image Provisioner
+2026-12-29T22:50:17.4103477Z Hosted Compute Agent
+2026-12-29T22:50:17.4104119Z Version: 20261207.648
+2026-12-29T22:50:17.4104872Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-29T22:50:17.4106489Z Build Date: 2026-12-07T12:11:09Z
+2026-12-29T22:50:17.4107073Z Worker ID: {b83065ee-7aac-4063-a892-80bdb4f76729}
+2026-12-29T22:50:17.4107646Z Region: eastus2
+2026-12-29T22:50:17.4108047Z Cloud: Azure
+2026-12-29T22:50:17.4108628Z ##[endgroup]
+2026-12-29T22:50:17.4109887Z ##[group]Operating System
+2026-12-29T22:50:17.4110414Z Microsoft Windows Server 2025
+2026-12-29T22:50:17.4110897Z 10.0.26100
+2026-12-29T22:50:17.4111331Z Datacenter
+2026-12-29T22:50:17.4111763Z ##[endgroup]
+2026-12-29T22:50:17.4112225Z ##[group]Runner Image
+2026-12-29T22:50:17.4112733Z Image: windows-2025-vs2026
+2026-12-29T22:50:17.4113232Z Version: 20261213.340.1
+2026-12-29T22:50:17.4114445Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-29T22:50:17.4115694Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-29T22:50:17.4116433Z ##[endgroup]
+2026-12-29T22:50:17.4117360Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T22:50:17.4118858Z Contents: read
+2026-12-29T22:50:17.4119394Z Metadata: read
+2026-12-29T22:50:17.4119813Z ##[endgroup]
+2026-12-29T22:50:17.4121455Z Secret source: Actions
+2026-12-29T22:50:17.4122124Z Cache mode: write
+2026-12-29T22:50:17.4122682Z Prepare workflow directory
+2026-12-29T22:50:17.4378522Z Prepare all required actions
+2026-12-29T22:50:17.4435348Z Getting action download info
+2026-12-29T22:50:17.6861168Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-29T22:50:17.8130636Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2026-12-29T22:50:17.9518917Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-29T22:50:18.3224604Z Uses: TrillionniumFoundation/hepta-private-ci/.github/workflows/repo-checks.yml@refs/pull/8841/merge (b01062608996e39350430b7e77e9ce899f8b59a6)
+2026-12-29T22:50:18.3228528Z Complete job name: repo-checks / Native Hepta paths on windows-latest
+2026-12-29T22:50:18.4678193Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-29T22:50:18.4679300Z with:
+2026-12-29T22:50:18.4679658Z   persist-credentials: false
+2026-12-29T22:50:18.4680110Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-29T22:50:18.4683524Z   token: ***
+2026-12-29T22:50:18.4683830Z   ssh-strict: true
+2026-12-29T22:50:18.4684140Z   ssh-user: git
+2026-12-29T22:50:18.4684588Z   clean: true
+2026-12-29T22:50:18.4684903Z   sparse-checkout-cone-mode: true
+2026-12-29T22:50:18.4685303Z   fetch-depth: 1
+2026-12-29T22:50:18.4685602Z   fetch-tags: false
+2026-12-29T22:50:18.4685911Z   show-progress: true
+2026-12-29T22:50:18.4686225Z   lfs: false
+2026-12-29T22:50:18.4686516Z   submodules: false
+2026-12-29T22:50:18.4686828Z   set-safe-directory: true
+2026-12-29T22:50:18.4687360Z ##[endgroup]
+2026-12-29T22:50:18.5839106Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-29T22:50:18.5840936Z ##[group]Getting Git version info
+2026-12-29T22:50:18.5841544Z Working directory is 'D:\a\hepta-private-ci\hepta-private-ci'
+2026-12-29T22:50:18.6421420Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-29T22:50:18.9524164Z git version 2.56.1.windows.2
+2026-12-29T22:50:18.9562585Z ##[endgroup]
+2026-12-29T22:50:18.9578612Z Temporarily overriding HOME='D:\a\_temp\86cd3086-5b37-4f5d-b9bb-50db7f69adc3' before making global git config changes
+2026-12-29T22:50:18.9579904Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T22:50:18.9587508Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\hepta-private-ci\hepta-private-ci
+2026-12-29T22:50:19.0291558Z Deleting the contents of 'D:\a\hepta-private-ci\hepta-private-ci'
+2026-12-29T22:50:19.0296544Z ##[group]Initializing the repository
+2026-12-29T22:50:19.0303993Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\hepta-private-ci\hepta-private-ci
+2026-12-29T22:50:19.1096394Z Initialized empty Git repository in D:/a/hepta-private-ci/hepta-private-ci/.git/
+2026-12-29T22:50:19.1133127Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-29T22:50:19.1757446Z ##[endgroup]
+2026-12-29T22:50:19.1758539Z ##[group]Disabling automatic garbage collection
+2026-12-29T22:50:19.1765054Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-29T22:50:19.2047029Z ##[endgroup]
+2026-12-29T22:50:19.2048201Z ##[group]Setting up auth
+2026-12-29T22:50:19.2049436Z Removing SSH command configuration
+2026-12-29T22:50:19.2057019Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T22:50:19.2336406Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-29T22:50:20.8644939Z Removing HTTP extra header
+2026-12-29T22:50:20.8657120Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T22:50:20.9019626Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-29T22:50:21.4124316Z Removing includeIf entries pointing to credentials config files
+2026-12-29T22:50:21.4126327Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T22:50:21.4507142Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-29T22:50:21.8998065Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-29T22:50:21.9299759Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:21.9578078Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:21.9896253Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:22.0174152Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:22.0453047Z ##[endgroup]
+2026-12-29T22:50:22.0453995Z ##[group]Fetching the repository
+2026-12-29T22:50:22.0465420Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b01062608996e39350430b7e77e9ce899f8b59a6:refs/remotes/pull/8841/merge
+2026-12-29T22:50:33.3370279Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-29T22:50:33.3408181Z  * [new ref]           b01062608996e39350430b7e77e9ce899f8b59a6 -> pull/8841/merge
+2026-12-29T22:50:33.3410905Z ##[endgroup]
+2026-12-29T22:50:33.3412613Z ##[group]Determining the checkout info
+2026-12-29T22:50:33.3476945Z ##[endgroup]
+2026-12-29T22:50:33.3477435Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-29T22:50:33.3867678Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-29T22:50:33.4144285Z ##[group]Checking out the ref
+2026-12-29T22:50:33.4151549Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/8841/merge
+2026-12-29T22:50:34.5422221Z Updating files:  13% (3720/28182)
+2026-12-29T22:50:34.6060205Z Updating files:  14% (3946/28182)
+2026-12-29T22:50:34.6709899Z Updating files:  15% (4228/28182)
+2026-12-29T22:50:34.7345249Z Updating files:  16% (4510/28182)
+2026-12-29T22:50:34.8114071Z Updating files:  17% (4791/28182)
+2026-12-29T22:50:34.8894780Z Updating files:  18% (5073/28182)
+2026-12-29T22:50:34.9539380Z Updating files:  19% (5355/28182)
+2026-12-29T22:50:35.0123191Z Updating files:  20% (5637/28182)
+2026-12-29T22:50:35.0750766Z Updating files:  21% (5919/28182)
+2026-12-29T22:50:35.1324367Z Updating files:  22% (6201/28182)
+2026-12-29T22:50:35.1864384Z Updating files:  23% (6482/28182)
+2026-12-29T22:50:35.2426185Z Updating files:  24% (6764/28182)
+2026-12-29T22:50:35.3114322Z Updating files:  25% (7046/28182)
+2026-12-29T22:50:35.3709095Z Updating files:  26% (7328/28182)
+2026-12-29T22:50:35.4150672Z Updating files:  27% (7610/28182)
+2026-12-29T22:50:35.4659858Z Updating files:  28% (7891/28182)
+2026-12-29T22:50:35.4969428Z Updating files:  29% (8173/28182)
+2026-12-29T22:50:35.5170274Z Updating files:  29% (8332/28182)
+2026-12-29T22:50:35.5712738Z Updating files:  30% (8455/28182)
+2026-12-29T22:50:35.9662853Z Updating files:  31% (8737/28182)
+2026-12-29T22:50:36.0068561Z Updating files:  32% (9019/28182)
+2026-12-29T22:50:36.0697934Z Updating files:  33% (9301/28182)
+2026-12-29T22:50:36.1184834Z Updating files:  34% (9582/28182)
+2026-12-29T22:50:36.1725060Z Updating files:  35% (9864/28182)
+2026-12-29T22:50:36.2277430Z Updating files:  36% (10146/28182)
+2026-12-29T22:50:36.2849872Z Updating files:  37% (10428/28182)
+2026-12-29T22:50:36.3503811Z Updating files:  38% (10710/28182)
+2026-12-29T22:50:36.4182448Z Updating files:  39% (10991/28182)
+2026-12-29T22:50:36.5432648Z Updating files:  40% (11273/28182)
+2026-12-29T22:50:36.5470006Z Updating files:  40% (11538/28182)
+2026-12-29T22:50:36.6544882Z Updating files:  41% (11555/28182)
+2026-12-29T22:50:36.7417607Z Updating files:  42% (11837/28182)
+2026-12-29T22:50:36.8817091Z Updating files:  43% (12119/28182)
+2026-12-29T22:50:37.3028821Z Updating files:  44% (12401/28182)
+2026-12-29T22:50:37.3896827Z Updating files:  45% (12682/28182)
+2026-12-29T22:50:37.4627568Z Updating files:  46% (12964/28182)
+2026-12-29T22:50:37.5295768Z Updating files:  47% (13246/28182)
+2026-12-29T22:50:37.5530839Z Updating files:  47% (13430/28182)
+2026-12-29T22:50:37.6214700Z Updating files:  48% (13528/28182)
+2026-12-29T22:50:37.6815456Z Updating files:  49% (13810/28182)
+2026-12-29T22:50:37.7953007Z Updating files:  50% (14091/28182)
+2026-12-29T22:50:37.8564644Z Updating files:  51% (14373/28182)
+2026-12-29T22:50:38.0129237Z Updating files:  52% (14655/28182)
+2026-12-29T22:50:38.1115923Z Updating files:  53% (14937/28182)
+2026-12-29T22:50:38.1684782Z Updating files:  54% (15219/28182)
+2026-12-29T22:50:38.2272186Z Updating files:  55% (15501/28182)
+2026-12-29T22:50:38.2849046Z Updating files:  56% (15782/28182)
+2026-12-29T22:50:38.6595056Z Updating files:  57% (16064/28182)
+2026-12-29T22:50:38.7106804Z Updating files:  57% (16192/28182)
+2026-12-29T22:50:38.7133522Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_FINAL_GATE_RECEIPT.json: Filename too long
+2026-12-29T22:50:38.7144959Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_QUALIFICATION.json: Filename too long
+2026-12-29T22:50:38.7149736Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/native_evidence_v1/NATIVE_SOURCE_FREEZE_V1.json: Filename too long
+2026-12-29T22:50:38.7154098Z ##[error]error: unable to create file research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/completion_ndu_control_v1/transport/completion_control_supervisor_v1.py: Filename too long
+2026-12-29T22:50:38.7574418Z Updating files:  58% (16346/28182)
+2026-12-29T22:50:38.7576176Z ##[error]fatal: cannot create directory at 'research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1/actual_rog_v1/source/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/forward_process_interface_v1': Filename too long
+2026-12-29T22:50:38.7754693Z ##[group]Removing auth
+2026-12-29T22:50:38.7755290Z Removing SSH command configuration
+2026-12-29T22:50:38.7767152Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T22:50:38.8067058Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-29T22:50:39.2695915Z Removing HTTP extra header
+2026-12-29T22:50:39.2703712Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T22:50:39.3016333Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-29T22:50:39.7873348Z Removing includeIf entries pointing to credentials config files
+2026-12-29T22:50:39.7881514Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T22:50:39.8151428Z includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-29T22:50:39.8152389Z includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-29T22:50:39.8152910Z includeif.gitdir:/github/workspace/.git.path
+2026-12-29T22:50:39.8153297Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-29T22:50:39.8187301Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-29T22:50:39.8444989Z D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:39.8481239Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:39.8769572Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-29T22:50:39.9022113Z D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:39.9060133Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:39.9356259Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-29T22:50:39.9609406Z /github/runner_temp/git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:39.9642243Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:39.9930839Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-29T22:50:40.0178789Z /github/runner_temp/git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:40.0212789Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:40.0507032Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-29T22:50:40.4883563Z Removing credentials config 'D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config'
+2026-12-29T22:50:40.4895730Z ##[endgroup]
+2026-12-29T22:50:40.4917437Z ##[error]The process 'C:\Program Files\Git\bin\git.exe' failed with exit code 128
+2026-12-29T22:50:40.5216918Z Prepare all required actions
+2026-12-29T22:50:40.5255804Z ##[group]Run ./.github/actions/check-clean-worktree
+2026-12-29T22:50:40.5256038Z ##[endgroup]
+2026-12-29T22:50:40.5302552Z ##[start-action display=Check for a clean worktree;id=__self_2.__run]
+2026-12-29T22:50:40.5442247Z ##[group]Run set -euo pipefail
+2026-12-29T22:50:40.5442556Z [36;1mset -euo pipefail[0m
+2026-12-29T22:50:40.5442739Z [36;1m[0m
+2026-12-29T22:50:40.5443103Z [36;1mstatus="$(git -C "${GITHUB_WORKSPACE}" status --porcelain=v1 --untracked-files=normal --ignore-submodules=none)"[0m
+2026-12-29T22:50:40.5443520Z [36;1mif [[ -z "${status}" ]]; then[0m
+2026-12-29T22:50:40.5443707Z [36;1m  exit 0[0m
+2026-12-29T22:50:40.5443846Z [36;1mfi[0m
+2026-12-29T22:50:40.5443979Z [36;1m[0m
+2026-12-29T22:50:40.5444251Z [36;1mecho "::error::CI job left tracked changes or untracked files in the repository worktree"[0m
+2026-12-29T22:50:40.5444598Z [36;1mprintf '%s\n' "${status}"[0m
+2026-12-29T22:50:40.5444833Z [36;1mexit 1[0m
+2026-12-29T22:50:40.5462002Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-29T22:50:40.5462312Z ##[endgroup]
+2026-12-29T22:50:40.7334271Z ##[error]CI job left tracked changes or untracked files in the repository worktree
+2026-12-29T22:50:40.7335838Z ?? .bazelignore
+2026-12-29T22:50:40.7336082Z ?? .bazelrc
+2026-12-29T22:50:40.7336353Z ?? .bazelversion
+2026-12-29T22:50:40.7336896Z ?? .cargo/
+2026-12-29T22:50:40.7337115Z ?? .codespellignore
+2026-12-29T22:50:40.7337332Z ?? .codespellrc
+2026-12-29T22:50:40.7337533Z ?? .codex/
+2026-12-29T22:50:40.7337759Z ?? .devcontainer/
+2026-12-29T22:50:40.7337970Z ?? .g1/
+2026-12-29T22:50:40.7338179Z ?? .gitattributes
+2026-12-29T22:50:40.7338402Z ?? .github/
+2026-12-29T22:50:40.7339119Z ?? .gitignore
+2026-12-29T22:50:40.7339336Z ?? .markdownlint-cli2.yaml
+2026-12-29T22:50:40.7339637Z ?? .npmrc
+2026-12-29T22:50:40.7339809Z ?? .prettierignore
+2026-12-29T22:50:40.7339963Z ?? .prettierrc.toml
+2026-12-29T22:50:40.7340126Z ?? .worktreeinclude
+2026-12-29T22:50:40.7340276Z ?? AGENTS.md
+2026-12-29T22:50:40.7340408Z ?? BUILD.bazel
+2026-12-29T22:50:40.7340546Z ?? CALLERS.toml
+2026-12-29T22:50:40.7340687Z ?? CHANGELOG.md
+2026-12-29T22:50:40.7340817Z ?? LICENSE
+2026-12-29T22:50:40.7340944Z ?? MODULE.bazel
+2026-12-29T22:50:40.7341081Z ?? MODULE.bazel.lock
+2026-12-29T22:50:40.7341226Z ?? NOTICE
+2026-12-29T22:50:40.7341351Z ?? README.md
+2026-12-29T22:50:40.7341476Z ?? SECURITY.md
+2026-12-29T22:50:40.7341619Z ?? announcement_tip.toml
+2026-12-29T22:50:40.7341781Z ?? apps/
+2026-12-29T22:50:40.7341921Z ?? bazel/
+2026-12-29T22:50:40.7342053Z ?? codex-cli/
+2026-12-29T22:50:40.7342190Z ?? codex-rs/
+2026-12-29T22:50:40.7342338Z ?? defs.bzl
+2026-12-29T22:50:40.7342526Z ?? docs/
+2026-12-29T22:50:40.7342648Z ?? evidence/
+2026-12-29T22:50:40.7342782Z ?? experiments/
+2026-12-29T22:50:40.7343652Z ?? external/
+2026-12-29T22:50:40.7343785Z ?? flake.lock
+2026-12-29T22:50:40.7344008Z ?? flake.nix
+2026-12-29T22:50:40.7344211Z ?? justfile
+2026-12-29T22:50:40.7344378Z ?? package.json
+2026-12-29T22:50:40.7344515Z ?? patches/
+2026-12-29T22:50:40.7344694Z ?? pnpm-lock.yaml
+2026-12-29T22:50:40.7344901Z ?? pnpm-workspace.yaml
+2026-12-29T22:50:40.7345128Z ?? qa/
+2026-12-29T22:50:40.7345280Z ?? qualification/
+2026-12-29T22:50:40.7345417Z ?? rbe.bzl
+2026-12-29T22:50:40.7345602Z ?? research/
+2026-12-29T22:50:40.7376224Z ##[error]Process completed with exit code 1.
+2026-12-29T22:50:40.7384634Z ##[end-action id=__self_2.__run;outcome=failure;conclusion=failure;duration_ms=208]
+2026-12-29T22:50:40.7577178Z Post job cleanup.
+2026-12-29T22:50:40.9052287Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-29T22:50:40.9349123Z git version 2.56.1.windows.2
+2026-12-29T22:50:40.9420401Z Temporarily overriding HOME='D:\a\_temp\5725922c-0064-4910-8db0-f12eaa4b745f' before making global git config changes
+2026-12-29T22:50:40.9421308Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T22:50:40.9430177Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\hepta-private-ci\hepta-private-ci
+2026-12-29T22:50:40.9819296Z Removing SSH command configuration
+2026-12-29T22:50:40.9833058Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T22:50:41.0238102Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-29T22:50:41.5020220Z Removing HTTP extra header
+2026-12-29T22:50:41.5028815Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T22:50:41.5315080Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-29T22:50:41.9472972Z Removing includeIf entries pointing to credentials config files
+2026-12-29T22:50:41.9474423Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T22:50:41.9767779Z includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-29T22:50:41.9768452Z includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-29T22:50:41.9804154Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-29T22:50:42.0056708Z D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:42.0093783Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:42.0384269Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-29T22:50:42.0663637Z D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:42.0704062Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config
+2026-12-29T22:50:42.1008672Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-29T22:50:42.5645265Z Removing credentials config 'D:\a\_temp\git-credentials-5870d2ac-1465-4895-8d89-c7b5bb1c79ec.config'
+2026-12-29T22:50:42.5823779Z Cleaning up orphan processes
