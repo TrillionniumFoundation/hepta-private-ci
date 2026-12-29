@@ -1,0 +1,109 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_act_threshold
+fn route_check(input:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf)
+  src:usize = buffer.len(input)
+  dst:usize = buffer.len(output)
+  needinput:usize = const() {"value":64}
+  needoutput:usize = const() {"value":32}
+  in_ok:bool = compare.eq(src,needinput)
+  out_ok:bool = compare.eq(dst,needoutput)
+  sizes:bool = bool.and(in_ok,out_ok)
+  branch sizes parse(input,output) error()
+block parse(x:readbuf,y:mutbuf)
+  hi:u64 = const() {"value":134217728}
+  one:u64 = const() {"value":1}
+  p0:usize = const() {"value":0}
+  w0:u64 = buffer.load.u64.le(x,p0)
+  ok0:bool = compare.le(w0,hi)
+  p1:usize = const() {"value":8}
+  w1:u64 = buffer.load.u64.le(x,p1)
+  ok1:bool = compare.le(w1,hi)
+  val1:bool = bool.and(ok0,ok1)
+  p2:usize = const() {"value":16}
+  w2:u64 = buffer.load.u64.le(x,p2)
+  ok2:bool = compare.le(w2,hi)
+  val2:bool = bool.and(val1,ok2)
+  p3:usize = const() {"value":24}
+  w3:u64 = buffer.load.u64.le(x,p3)
+  ok3:bool = compare.le(w3,hi)
+  val3:bool = bool.and(val2,ok3)
+  p4:usize = const() {"value":32}
+  w4:u64 = buffer.load.u64.le(x,p4)
+  ok4:bool = compare.le(w4,one)
+  val4:bool = bool.and(val3,ok4)
+  p5:usize = const() {"value":40}
+  w5:u64 = buffer.load.u64.le(x,p5)
+  ok5:bool = compare.le(w5,one)
+  val5:bool = bool.and(val4,ok5)
+  p6:usize = const() {"value":48}
+  w6:u64 = buffer.load.u64.le(x,p6)
+  ok6:bool = compare.le(w6,one)
+  val6:bool = bool.and(val5,ok6)
+  p7:usize = const() {"value":56}
+  w7:u64 = buffer.load.u64.le(x,p7)
+  ok7:bool = compare.le(w7,one)
+  val7:bool = bool.and(val6,ok7)
+  branch val7 compute(y,w0,w1,w2,w3,w4,w5,w6,w7) error()
+block compute(out:mutbuf,s0:u64,s1:u64,s2:u64,s3:u64,b0:u64,b1:u64,b2:u64,b3:u64)
+  base:u64 = const() {"value":67108864}
+  init:u64 = const() {"value":0}
+  abstain:u64 = const() {"value":4}
+  margin:u64 = const() {"value":671089}
+  unit:u64 = const() {"value":16777216}
+  row0:u64 = const() {"value":0}
+  legal0:bool = compare.gt(b0,init)
+  score0:u64 = select(legal0,s0,base)
+  lead0:bool = compare.gt(score0,base)
+  first0:u64 = select(lead0,score0,base)
+  other0:u64 = select(lead0,base,score0)
+  above0:bool = compare.gt(other0,base)
+  second0:u64 = select(above0,other0,base)
+  index0:u64 = select(lead0,row0,abstain)
+  row1:u64 = const() {"value":1}
+  legal1:bool = compare.gt(b1,init)
+  score1:u64 = select(legal1,s1,base)
+  lead1:bool = compare.gt(score1,first0)
+  first1:u64 = select(lead1,score1,first0)
+  other1:u64 = select(lead1,first0,score1)
+  above1:bool = compare.gt(other1,second0)
+  second1:u64 = select(above1,other1,second0)
+  index1:u64 = select(lead1,row1,index0)
+  row2:u64 = const() {"value":2}
+  legal2:bool = compare.gt(b2,init)
+  score2:u64 = select(legal2,s2,base)
+  lead2:bool = compare.gt(score2,first1)
+  first2:u64 = select(lead2,score2,first1)
+  other2:u64 = select(lead2,first1,score2)
+  above2:bool = compare.gt(other2,second1)
+  second2:u64 = select(above2,other2,second1)
+  index2:u64 = select(lead2,row2,index1)
+  row3:u64 = const() {"value":3}
+  legal3:bool = compare.gt(b3,init)
+  score3:u64 = select(legal3,s3,base)
+  lead3:bool = compare.gt(score3,first2)
+  first3:u64 = select(lead3,score3,first2)
+  other3:u64 = select(lead3,first2,score3)
+  above3:bool = compare.gt(other3,second2)
+  second3:u64 = select(above3,other3,second2)
+  index3:u64 = select(lead3,row3,index2)
+  raw:u64 = int.sub.checked(first3,base)
+  cap:bool = compare.gt(raw,unit)
+  v:u64 = select(cap,unit,raw)
+  u:u64 = int.sub.checked(unit,v)
+  gap:u64 = int.sub.checked(first3,second3)
+  enough:bool = compare.le(margin,gap)
+  proposed:u64 = select(enough,index3,abstain)
+  at0:usize = const() {"value":0}
+  at1:usize = const() {"value":8}
+  at2:usize = const() {"value":16}
+  at3:usize = const() {"value":24}
+  _ = buffer.store.u64.le(out,at0,v)
+  _ = buffer.store.u64.le(out,at1,u)
+  _ = buffer.store.u64.le(out,at2,gap)
+  _ = buffer.store.u64.le(out,at3,proposed)
+  success:u32 = const() {"value":0}
+  ret(success)
+block error()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+end
