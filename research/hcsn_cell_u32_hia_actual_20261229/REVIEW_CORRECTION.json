@@ -1,0 +1,11 @@
+{
+  "corrected_job": "1a2c1c9cb23-49c7-15d0a",
+  "corrected_sha256": "8bcea73a0214aade58d8e6c1be233f6ac8faf597b45064edb84b8edc3c4f84ce",
+  "corrected_vector": "[0,0,0,3,3,0,0,0,0,6]+[0]*10",
+  "initial_job": "1a2c1c8b42d-49c7-15cd7",
+  "initial_sha256": "87f442aa16a797529b2f17b485ecac3b8e448a76706b67dcb1ef2ccead28e978",
+  "initial_vector": "[0,0,0,3]+[0]*16",
+  "reason": "The old over-budget example keeps the four prior late rows. Only the early row is replaced. Restore that expected message verbatim. The prior check can be reconstructed by replacing the corrected vector in review.py with the initial vector.",
+  "result": "Initial rejection at final full-line negative-control comparison. Captured transcript had matched the prior delta 26 SHA256.",
+  "stage": "Independent post-review only. No frozen code, metadata, controls or run traces changed."
+}
