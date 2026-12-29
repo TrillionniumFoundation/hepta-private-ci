@@ -1,0 +1,153 @@
+{
+  "actions": 0,
+  "aggregate_max_error_all_archived_profiles": 8.881784197001252e-16,
+  "archive": "1f86289ec8d93dbbf019380de99a1232e3ec4dab47094ef8b5078ac0d86ae45d",
+  "authority": "DENY_ALL",
+  "build": "d366f38fa75d06cfe162a71cb0cb16701de96c3f3cba6d3bd7b3515632be2a88",
+  "by_arm_error": {
+    "absent": 3.552713678800501e-15,
+    "correct": 1.4210854715202004e-14,
+    "fixed": 4.440892098500626e-15,
+    "fixed_wrong": 3.552713678800501e-15,
+    "frozen": 9.769962616701378e-15,
+    "unit": 3.552713678800501e-15,
+    "wrong": 1.6431300764452317e-14
+  },
+  "dense_check": {
+    "coordinates": 24084480,
+    "edited_targets": 357,
+    "full_distributions": 94080,
+    "max_alternative_loss_error": 1.354472090042691e-13,
+    "max_archive_error": 8.881784197001252e-15,
+    "max_direct_probability_error": 0.0,
+    "max_lazy_loss_error": 1.652011860642233e-13,
+    "max_mass_error": 8.881784197001252e-16,
+    "max_prefix_regret": 0.6931471805603451,
+    "max_scalar_loss_error": 3.090860900556436e-13,
+    "minimum_probability": 1.5616890330027951e-09,
+    "query_steps": 6720
+  },
+  "dense_window": 0,
+  "field": "0a98d5b3635ac61b4b94c6c23cd8de3c0ddcbf846c94506be1d2e09ffc933b2e",
+  "formula_minus_physical": -4.934892278135727e-09,
+  "freeze": "32dc5814cbada8f46a522e4a9a3c87aba3e759ed0b4b3b9c177e31cf81ef46c8",
+  "model": {
+    "body": "41a03b8bef369ba16e43e6dad44727caeef4a1c9032c6af6cbe34ba7c789b58c",
+    "d": 1024,
+    "head": "dd5d1cfba5f5dc285e38d4adaa46994f9fbc45bffcc9e05340db76cc7b60a4a2",
+    "keys": "ca34f9f925cd4eee3503ca61cb2d0a6f9920f51fe79ee356590319f4a9e2a6aa",
+    "layers": 24,
+    "max_logit_error": 1.0392822824556447e-05,
+    "output": "2ba406f1005810b90cf0c2a92e10a396671f01989222480ca1ca3ba8011e0682",
+    "rows": 1025
+  },
+  "mutated_steps": [
+    0,
+    1,
+    4,
+    5,
+    31,
+    32,
+    63,
+    64,
+    95,
+    96,
+    127,
+    128,
+    191,
+    192,
+    255,
+    256,
+    319
+  ],
+  "physical_lag256": {
+    "absent": {
+      "gain": 0.021540681865346894,
+      "losses": 0,
+      "min_excluding_one": 0.01585753950027071,
+      "nll": 2.3064603893777917,
+      "passes": true,
+      "wins": 21
+    },
+    "correct": {
+      "gain": 0.0,
+      "losses": 0,
+      "min_excluding_one": 0.0,
+      "nll": 2.2849197075124446,
+      "passes": false,
+      "wins": 0
+    },
+    "fixed": {
+      "gain": -0.00046824619802584726,
+      "losses": 14,
+      "min_excluding_one": -0.0005402173418547429,
+      "nll": 2.284451461314419,
+      "passes": false,
+      "wins": 7
+    },
+    "fixed_wrong": {
+      "gain": 0.011406498068614612,
+      "losses": 2,
+      "min_excluding_one": 0.009143060517257906,
+      "nll": 2.2963262055810594,
+      "passes": true,
+      "wins": 19
+    },
+    "frozen": {
+      "gain": -0.036620732780134446,
+      "losses": 17,
+      "min_excluding_one": -0.08641802416952302,
+      "nll": 2.24829897473231,
+      "passes": false,
+      "wins": 4
+    },
+    "unit": {
+      "gain": 0.02106028902792805,
+      "losses": 0,
+      "min_excluding_one": 0.0206917013944784,
+      "nll": 2.3059799965403727,
+      "passes": true,
+      "wins": 21
+    },
+    "wrong": {
+      "gain": 0.01150730782354959,
+      "losses": 1,
+      "min_excluding_one": 0.009256205360803137,
+      "nll": 2.2964270153359942,
+      "passes": true,
+      "wins": 20
+    }
+  },
+  "primary": true,
+  "profile": "0.1B",
+  "sample": {
+    "books": 21,
+    "duplicate_after_first": {
+      "adjoining_identical_prefixes": 0,
+      "common": 0,
+      "prefix": 0,
+      "target64_lag0": 0,
+      "target64_lag128": 0,
+      "target64_lag256": 0,
+      "target64_lag32": 0,
+      "window": 0
+    },
+    "interval_overlap": 0,
+    "marker_pairs": 21,
+    "per_book": 128,
+    "pooled": {
+      "duplicate_after_first": 0,
+      "target_copies_selected_prefix": 0,
+      "targets_across_lags": 10752
+    },
+    "prior_ranges": 168,
+    "windows": 2688
+  },
+  "scalar_entries": 150528,
+  "scalar_max_absolute_error": 1.6431300764452317e-14,
+  "scope": "retrospective numerical reproduction",
+  "stronger": true,
+  "summary": "2b4e1acfb83fb65f0acc97697272aa5888d0aac449ec70f11a0d60a647fb2300",
+  "trial": "f9ea669e2df4ab53e51854b11f7cb2938d830fe32594b0bb7686498448bea67a",
+  "verified_wire_streams": 21
+}
