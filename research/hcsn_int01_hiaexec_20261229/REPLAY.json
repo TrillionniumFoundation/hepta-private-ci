@@ -1,0 +1,1868 @@
+{
+  "adapter_core": "e436012aeb7f6673e7e271bd246be54ea0babebdbcbb5123b96408729253a9d7",
+  "claims": {
+    "native_refinement": false,
+    "official_service": false,
+    "universal_interpreter_equivalence": false
+  },
+  "completed": {
+    "aggregate": {
+      "division_rounds": 99320,
+      "invocations": 2804,
+      "operations": 7342732,
+      "stores": 2292,
+      "terminators": 109498,
+      "ticks": 7657838
+    },
+    "archived_unique": 704,
+    "edges": {
+      "bad1->ret": 1680,
+      "bad2->ret": 120,
+      "bad3->ret": 120,
+      "bad4->ret": 90,
+      "bad5->ret": 30,
+      "decode->bad2": 120,
+      "decode->drive": 1004,
+      "divide->divide": 98556,
+      "divide->roundout": 764,
+      "drive->bad3": 120,
+      "drive->tau": 884,
+      "elapsed->bad5": 30,
+      "elapsed->product": 764,
+      "entry->bad1": 1680,
+      "entry->decode": 1124,
+      "product->divide": 764,
+      "roundout->ret": 764,
+      "tau->bad4": 90,
+      "tau->elapsed": 794
+    },
+    "instructions": [
+      {
+        "dynamic": 2804,
+        "line": 4,
+        "op": "buffer.len"
+      },
+      {
+        "dynamic": 2804,
+        "line": 5,
+        "op": "const"
+      },
+      {
+        "dynamic": 2804,
+        "line": 6,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 2804,
+        "line": 7,
+        "op": "buffer.len"
+      },
+      {
+        "dynamic": 2804,
+        "line": 8,
+        "op": "const"
+      },
+      {
+        "dynamic": 2804,
+        "line": 9,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 2804,
+        "line": 10,
+        "op": "bool.and"
+      },
+      {
+        "dynamic": 2804,
+        "line": 11,
+        "op": "branch"
+      },
+      {
+        "dynamic": 1124,
+        "line": 13,
+        "op": "const"
+      },
+      {
+        "dynamic": 1124,
+        "line": 14,
+        "op": "buffer.load.u64.be"
+      },
+      {
+        "dynamic": 1124,
+        "line": 15,
+        "op": "const"
+      },
+      {
+        "dynamic": 1124,
+        "line": 16,
+        "op": "buffer.load.u64.be"
+      },
+      {
+        "dynamic": 1124,
+        "line": 17,
+        "op": "const"
+      },
+      {
+        "dynamic": 1124,
+        "line": 18,
+        "op": "buffer.load.u64.be"
+      },
+      {
+        "dynamic": 1124,
+        "line": 19,
+        "op": "const"
+      },
+      {
+        "dynamic": 1124,
+        "line": 20,
+        "op": "buffer.load.u64.be"
+      },
+      {
+        "dynamic": 1124,
+        "line": 21,
+        "op": "const"
+      },
+      {
+        "dynamic": 1124,
+        "line": 22,
+        "op": "buffer.load.u64.be"
+      },
+      {
+        "dynamic": 1124,
+        "line": 23,
+        "op": "const"
+      },
+      {
+        "dynamic": 1124,
+        "line": 24,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 1124,
+        "line": 25,
+        "op": "bit.not"
+      },
+      {
+        "dynamic": 1124,
+        "line": 26,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 1124,
+        "line": 27,
+        "op": "bool.or"
+      },
+      {
+        "dynamic": 1124,
+        "line": 28,
+        "op": "const"
+      },
+      {
+        "dynamic": 1124,
+        "line": 29,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 1124,
+        "line": 30,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 1124,
+        "line": 31,
+        "op": "bool.and"
+      },
+      {
+        "dynamic": 1124,
+        "line": 32,
+        "op": "bool.or"
+      },
+      {
+        "dynamic": 1124,
+        "line": 33,
+        "op": "branch"
+      },
+      {
+        "dynamic": 1004,
+        "line": 35,
+        "op": "const"
+      },
+      {
+        "dynamic": 1004,
+        "line": 36,
+        "op": "int.add.wrap"
+      },
+      {
+        "dynamic": 1004,
+        "line": 37,
+        "op": "const"
+      },
+      {
+        "dynamic": 1004,
+        "line": 38,
+        "op": "compare.le"
+      },
+      {
+        "dynamic": 1004,
+        "line": 39,
+        "op": "branch"
+      },
+      {
+        "dynamic": 884,
+        "line": 41,
+        "op": "const"
+      },
+      {
+        "dynamic": 884,
+        "line": 42,
+        "op": "compare.ne"
+      },
+      {
+        "dynamic": 884,
+        "line": 43,
+        "op": "const"
+      },
+      {
+        "dynamic": 884,
+        "line": 44,
+        "op": "compare.le"
+      },
+      {
+        "dynamic": 884,
+        "line": 45,
+        "op": "bool.and"
+      },
+      {
+        "dynamic": 884,
+        "line": 46,
+        "op": "branch"
+      },
+      {
+        "dynamic": 794,
+        "line": 48,
+        "op": "const"
+      },
+      {
+        "dynamic": 794,
+        "line": 49,
+        "op": "compare.ne"
+      },
+      {
+        "dynamic": 794,
+        "line": 50,
+        "op": "branch"
+      },
+      {
+        "dynamic": 764,
+        "line": 52,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 53,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 54,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 55,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 56,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 57,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 58,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 59,
+        "op": "int.add.wrap"
+      },
+      {
+        "dynamic": 764,
+        "line": 60,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 61,
+        "op": "int.shl.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 62,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 63,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 64,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 65,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 66,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 67,
+        "op": "int.mul.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 68,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 69,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 70,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 71,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 72,
+        "op": "int.mul.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 73,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 74,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 75,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 76,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 77,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 78,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 79,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 80,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 81,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 82,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 83,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 84,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 85,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 86,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 87,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 88,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 89,
+        "op": "int.mul.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 90,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 91,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 92,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 93,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 94,
+        "op": "int.mul.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 95,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 96,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 97,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 98,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 99,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 100,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 101,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 102,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 103,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 104,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 105,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 106,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 107,
+        "op": "int.mul.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 108,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 109,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 110,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 111,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 112,
+        "op": "int.mul.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 113,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 114,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 115,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 116,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 117,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 118,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 119,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 120,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 121,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 122,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 123,
+        "op": "int.mul.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 124,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 125,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 126,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 127,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 128,
+        "op": "int.mul.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 129,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 130,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 131,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 132,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 133,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 134,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 135,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 136,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 137,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 138,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 139,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 140,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 141,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 142,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 143,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 144,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 145,
+        "op": "int.mul.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 146,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 147,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 148,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 149,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 150,
+        "op": "int.mul.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 151,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 152,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 153,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 154,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 155,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 156,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 157,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 158,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 159,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 160,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 161,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 162,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 163,
+        "op": "int.mul.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 164,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 165,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 166,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 167,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 168,
+        "op": "int.mul.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 169,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 170,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 171,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 172,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 173,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 174,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 175,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 176,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 177,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 178,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 179,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 180,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 181,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 182,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 183,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 184,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 185,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 186,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 187,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 188,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 189,
+        "op": "jump"
+      },
+      {
+        "dynamic": 99320,
+        "line": 191,
+        "op": "const"
+      },
+      {
+        "dynamic": 99320,
+        "line": 192,
+        "op": "const"
+      },
+      {
+        "dynamic": 99320,
+        "line": 193,
+        "op": "const"
+      },
+      {
+        "dynamic": 99320,
+        "line": 194,
+        "op": "const"
+      },
+      {
+        "dynamic": 99320,
+        "line": 195,
+        "op": "const"
+      },
+      {
+        "dynamic": 99320,
+        "line": 196,
+        "op": "int.sub.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 197,
+        "op": "const"
+      },
+      {
+        "dynamic": 99320,
+        "line": 198,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 199,
+        "op": "const"
+      },
+      {
+        "dynamic": 99320,
+        "line": 200,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 99320,
+        "line": 201,
+        "op": "select"
+      },
+      {
+        "dynamic": 99320,
+        "line": 202,
+        "op": "const"
+      },
+      {
+        "dynamic": 99320,
+        "line": 203,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 99320,
+        "line": 204,
+        "op": "select"
+      },
+      {
+        "dynamic": 99320,
+        "line": 205,
+        "op": "const"
+      },
+      {
+        "dynamic": 99320,
+        "line": 206,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 99320,
+        "line": 207,
+        "op": "select"
+      },
+      {
+        "dynamic": 99320,
+        "line": 208,
+        "op": "const"
+      },
+      {
+        "dynamic": 99320,
+        "line": 209,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 99320,
+        "line": 210,
+        "op": "select"
+      },
+      {
+        "dynamic": 99320,
+        "line": 211,
+        "op": "const"
+      },
+      {
+        "dynamic": 99320,
+        "line": 212,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 99320,
+        "line": 213,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 214,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 99320,
+        "line": 215,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 216,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 217,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 99320,
+        "line": 218,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 219,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 220,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 221,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 99320,
+        "line": 222,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 223,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 224,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 225,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 99320,
+        "line": 226,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 227,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 228,
+        "op": "int.sub.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 229,
+        "op": "int.sub.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 230,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 99320,
+        "line": 231,
+        "op": "compare.lt"
+      },
+      {
+        "dynamic": 99320,
+        "line": 232,
+        "op": "select"
+      },
+      {
+        "dynamic": 99320,
+        "line": 233,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 234,
+        "op": "int.sub.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 235,
+        "op": "int.sub.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 236,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 99320,
+        "line": 237,
+        "op": "compare.lt"
+      },
+      {
+        "dynamic": 99320,
+        "line": 238,
+        "op": "select"
+      },
+      {
+        "dynamic": 99320,
+        "line": 239,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 240,
+        "op": "int.sub.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 241,
+        "op": "int.sub.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 242,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 99320,
+        "line": 243,
+        "op": "compare.lt"
+      },
+      {
+        "dynamic": 99320,
+        "line": 244,
+        "op": "select"
+      },
+      {
+        "dynamic": 99320,
+        "line": 245,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 99320,
+        "line": 246,
+        "op": "select"
+      },
+      {
+        "dynamic": 99320,
+        "line": 247,
+        "op": "select"
+      },
+      {
+        "dynamic": 99320,
+        "line": 248,
+        "op": "select"
+      },
+      {
+        "dynamic": 99320,
+        "line": 249,
+        "op": "select"
+      },
+      {
+        "dynamic": 99320,
+        "line": 250,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 251,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 252,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 99320,
+        "line": 253,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 254,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 255,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 256,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 99320,
+        "line": 257,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 258,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 259,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 260,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 99320,
+        "line": 261,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 99320,
+        "line": 262,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 99320,
+        "line": 263,
+        "op": "branch"
+      },
+      {
+        "dynamic": 764,
+        "line": 265,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 266,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 267,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 268,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 269,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 270,
+        "op": "bit.or"
+      },
+      {
+        "dynamic": 764,
+        "line": 271,
+        "op": "bit.or"
+      },
+      {
+        "dynamic": 764,
+        "line": 272,
+        "op": "compare.ne"
+      },
+      {
+        "dynamic": 764,
+        "line": 273,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 764,
+        "line": 274,
+        "op": "bool.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 275,
+        "op": "select"
+      },
+      {
+        "dynamic": 764,
+        "line": 276,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 277,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 278,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 279,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 280,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 281,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 282,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 283,
+        "op": "int.sub.wrap"
+      },
+      {
+        "dynamic": 764,
+        "line": 284,
+        "op": "int.shl.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 285,
+        "op": "bit.or"
+      },
+      {
+        "dynamic": 764,
+        "line": 286,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 287,
+        "op": "bit.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 288,
+        "op": "bit.or"
+      },
+      {
+        "dynamic": 764,
+        "line": 289,
+        "op": "compare.eq"
+      },
+      {
+        "dynamic": 764,
+        "line": 290,
+        "op": "compare.ne"
+      },
+      {
+        "dynamic": 764,
+        "line": 291,
+        "op": "bool.and"
+      },
+      {
+        "dynamic": 764,
+        "line": 292,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 293,
+        "op": "int.shl.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 294,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 295,
+        "op": "int.shr.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 296,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 297,
+        "op": "select"
+      },
+      {
+        "dynamic": 764,
+        "line": 298,
+        "op": "int.add.checked"
+      },
+      {
+        "dynamic": 764,
+        "line": 299,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 300,
+        "op": "int.sub.wrap"
+      },
+      {
+        "dynamic": 764,
+        "line": 301,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 302,
+        "op": "buffer.store.u64.be"
+      },
+      {
+        "dynamic": 764,
+        "line": 303,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 304,
+        "op": "buffer.store.u64.be"
+      },
+      {
+        "dynamic": 764,
+        "line": 305,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 306,
+        "op": "buffer.store.u64.be"
+      },
+      {
+        "dynamic": 764,
+        "line": 307,
+        "op": "const"
+      },
+      {
+        "dynamic": 764,
+        "line": 308,
+        "op": "ret"
+      },
+      {
+        "dynamic": 1680,
+        "line": 310,
+        "op": "const"
+      },
+      {
+        "dynamic": 1680,
+        "line": 311,
+        "op": "ret"
+      },
+      {
+        "dynamic": 120,
+        "line": 313,
+        "op": "const"
+      },
+      {
+        "dynamic": 120,
+        "line": 314,
+        "op": "ret"
+      },
+      {
+        "dynamic": 120,
+        "line": 316,
+        "op": "const"
+      },
+      {
+        "dynamic": 120,
+        "line": 317,
+        "op": "ret"
+      },
+      {
+        "dynamic": 90,
+        "line": 319,
+        "op": "const"
+      },
+      {
+        "dynamic": 90,
+        "line": 320,
+        "op": "ret"
+      },
+      {
+        "dynamic": 30,
+        "line": 322,
+        "op": "const"
+      },
+      {
+        "dynamic": 30,
+        "line": 323,
+        "op": "ret"
+      }
+    ],
+    "invocations": {
+      "lengths": {
+        "1": 1680
+      },
+      "limits": {
+        "0": 60,
+        "2": 120,
+        "3": 120,
+        "4": 90,
+        "5": 30
+      },
+      "native/0.1B": {
+        "0": 480
+      },
+      "native/0.5B": {
+        "0": 64
+      },
+      "native/1B": {
+        "0": 64
+      },
+      "v2/0.1B": {
+        "0": 32
+      },
+      "v2/0.5B": {
+        "0": 32
+      },
+      "v2/1B": {
+        "0": 32
+      }
+    },
+    "max_left_bits": {
+      "v317": 64,
+      "v326": 29,
+      "v75": 34
+    },
+    "store_ticks": [
+      9802,
+      9804,
+      9806
+    ],
+    "stream_sha256": "94600b0faa3230ea7d7e7216a870c99ca034c2a2957d1956075700dd0590c957"
+  },
+  "core": "073c3bb8536f20c5288e2d64fcfd6df801e917d3e35cc499a619d825a3e62f48",
+  "core_bytes": 30325,
+  "host_ticks": {
+    "bytes_host": 161,
+    "length_host": 13
+  },
+  "modules": {
+    "artifact_publication.py": "09e17b2982a990706e8ee2ee23d3c009b1d2753261c5da2cf76927529122360d",
+    "hia_agent_assembly.py": "2c7c2a62ec3a118f7118bc586adc6dd53ce38c9a51f7997548a0f887c9b6f2a7",
+    "hia_bounded_memory.py": "3413e3f7dfb77b7672eba6b99b1a2320cb6bd61c3842f37976ee4507ed1a4a3d",
+    "hia_capability_flow.py": "305b5f747761f72c57dd5ff726ef6ef1350242cbdd5524931b7548eb5d7a5587",
+    "hia_core_admission_native.py": "0a815c2c82bcef64d7e26656cb4499df97e7f3d1edc142d9b8f522d4eb1e8624",
+    "hia_core_lowering_native.py": "1318348b9c435dd8481281f7616ca5f33b498ddcd59f864e8beea1c07d9712d6",
+    "hia_diagnostics.py": "41a95831631ea04d0fc1708567a6271a3f5a37f8e52cb98eaa1a76a3b3becdee",
+    "hia_execution_observation_native.py": "3e0256ce0a4cc80ce8d1331db531894f7b1ab2744a1d7f2b9e831a82f6732858",
+    "hia_execution_observation_selection.py": "6c1d40e0d821b2a7c1205f3b8ef878033b4f398d785c773960920962904f679d",
+    "hia_function_shape_native.py": "c13520b9aa18f0fb52167e0d35f4cf67e5c57cf5b3156c881847141eb32b3bed",
+    "hia_instruction_policy_native.py": "73e771f4819199849f2d6148ec9d6e6c1ad9e90c847e6f95c7f32214e5e30e23",
+    "hia_json_canonical_native.py": "002480a3af657bc6d28668d742a2f94425686db294b724ccbd9fe283b503357d",
+    "hia_json_decode.py": "0f122e34ed779ed7eb1e2ed43e3cba18c0e6ff342c47a2d7c83cab5e8aec2e7e",
+    "hia_json_decode_native.py": "5ed167e86808547e48e0d4cf75b97d678e421dda7f388adb2bdf82b7e7e4dbca",
+    "hia_json_preflight.py": "026841bfdc0729838e739e5943b5571ed2b3f6338747bb543e001b25b5231964",
+    "hia_json_preflight_native.py": "d5c3cefcaf95d90369bb77f1b96bf0cfde2579831ee9c1224e0d695768e50dff",
+    "hia_loaded_source.py": "5a87d223045d7d1f0042b0ccccbd1e38bb5f5619c5fa15115246a01406cc6781",
+    "hia_machine_object_native.py": "3dbde86e89e1fd3202d209cca9cb0e3c07b9fd0e55c43cf0bfc2178e5d742d59",
+    "hia_native_admission_io.py": "0fd10458b236c0732a5ff797bf1d1696b81ff5e45900c7006a38c244192d7f67",
+    "hia_native_helpers.py": "9c70153d11a86b2d1cb9f5c97627fd04a335ed76ae2c8713aecc8099a2f49dc5",
+    "hia_opcodes.py": "89b65445d62f2b2c1476a8b70bb7dddf432aedba9bc021793c66cdcb5e705a75",
+    "hia_producer_scope_state.py": "43e5a2a38bf8f812a9947ab226bb88357b35df3f9d3761ca07f2a8bf827e96f9",
+    "hia_program.py": "be01d89f00518a23ebd229a6fa906fec9fac00607f4b451b501a37c8b61ede11",
+    "hia_program_runtime.py": "db118314608168799a0d2c1210cec04ba38981a329e8da6cf4debcd07b267aa0",
+    "hia_program_shape_native.py": "e69825796cea37b008f585d589f597cd40efa74e42ba4d8ea6dfecb8a1cffb0a",
+    "hia_program_tools.py": "ab6b1916832b3a2e5b3e32f39cb2255a9e9d7616b9ef7880e767975aad0377fd",
+    "hia_schema.py": "5fcd97ac08de8ab618f047a47388e15c543c0ec7ac109cb9666eedae670e067d",
+    "hia_sha256_native.py": "0f7fd574dfcc886e559c594eccb8f2aec163154a3c61080aabe9a93332a02013",
+    "hia_source_map.py": "a1cb584ada1ca3c77984318a835cd6e333df495f4a2f32c0cc385de5c4752a93"
+  },
+  "mutation": {
+    "arm": {
+      "changed_sha256": "2e5d624cba6c9914b29dee4e75af1bdd98cc76a7d49dea54f82f38f6783567ac",
+      "core_admitted": true,
+      "exact_match": false
+    },
+    "endianness": {
+      "changed_sha256": "ae7b786eaa02ff95c94bd5f382cd71570b8e0252844e4a821980a2f870b74762",
+      "core_admitted": true,
+      "exact_match": false
+    },
+    "length": {
+      "changed_sha256": "58b8d2ff6f35383dcfe3d35e17edb0e5db89022b4ee98394c35023c0104d1bb6",
+      "core_admitted": true,
+      "exact_match": false
+    },
+    "loop_values": {
+      "changed_sha256": "a56bc6e11220d3bcf888fa007113c4b961cb3a015223f9199f551016853f012d",
+      "core_admitted": true,
+      "exact_match": false
+    },
+    "packed_word": {
+      "changed_sha256": "aa955387e570d987de2c9c9ffc331cfbc164e7a7ce00f7daeef9619670ba39b7",
+      "core_admitted": true,
+      "exact_match": false
+    },
+    "shift": {
+      "changed_sha256": "1ef6807089f04670df50880d8c59cd53b04aad7ec23c813b60c26ce6eeda7e15",
+      "core_admitted": true,
+      "exact_match": false
+    }
+  },
+  "paths": {
+    "0": {
+      "blocks": 137,
+      "core": 9716,
+      "operations": 9578,
+      "total": 9877
+    },
+    "1": {
+      "blocks": 2,
+      "core": 11,
+      "operations": 8,
+      "total": 24
+    },
+    "2": {
+      "blocks": 3,
+      "core": 32,
+      "operations": 28,
+      "total": 193
+    },
+    "3": {
+      "blocks": 4,
+      "core": 37,
+      "operations": 32,
+      "total": 198
+    },
+    "4": {
+      "blocks": 5,
+      "core": 43,
+      "operations": 37,
+      "total": 204
+    },
+    "5": {
+      "blocks": 6,
+      "core": 46,
+      "operations": 39,
+      "total": 207
+    }
+  },
+  "scalar_rejected": "E_HIA_INPUT",
+  "shape": {
+    "block_arguments": 51,
+    "blocks": 13,
+    "opcodes": {
+      "bit.and": 46,
+      "bit.not": 1,
+      "bit.or": 4,
+      "bool.and": 5,
+      "bool.or": 2,
+      "buffer.len": 2,
+      "buffer.load.u64.be": 5,
+      "buffer.store.u64.be": 3,
+      "compare.eq": 14,
+      "compare.le": 2,
+      "compare.lt": 3,
+      "compare.ne": 4,
+      "const": 51,
+      "int.add.checked": 71,
+      "int.add.wrap": 2,
+      "int.mul.checked": 12,
+      "int.shl.checked": 3,
+      "int.shr.checked": 43,
+      "int.sub.checked": 7,
+      "int.sub.wrap": 2,
+      "select": 13
+    },
+    "operations": 295,
+    "ssa_values": 343,
+    "terminators": 13
+  },
+  "source": "1acda74dd81ec037728239bd0c1b429a43cc6b77773e247c3c82b7990dbbca70",
+  "stopped": {
+    "expected_hex": "ffffffffffffffff00014f62f98cfa41fffffffff8000a7c",
+    "fresh_retry": true,
+    "input_hex": "ffffffffffffffff0000000000000000000000000800000000000000075bcd1500000000000004d2",
+    "interruptions": [
+      {
+        "limits": {
+          "max_steps": 9801
+        },
+        "live_bytes": 64,
+        "live_loans": 2,
+        "observed": "budget_exceeded",
+        "reason": "steps",
+        "stores_completed": 0,
+        "ticks": 9802
+      },
+      {
+        "limits": {
+          "max_steps": 9802
+        },
+        "live_bytes": 64,
+        "live_loans": 2,
+        "observed": "budget_exceeded",
+        "reason": "steps",
+        "stores_completed": 1,
+        "ticks": 9803
+      },
+      {
+        "limits": {
+          "max_steps": 9804
+        },
+        "live_bytes": 64,
+        "live_loans": 2,
+        "observed": "budget_exceeded",
+        "reason": "steps",
+        "stores_completed": 2,
+        "ticks": 9805
+      },
+      {
+        "limits": {
+          "max_steps": 9806
+        },
+        "live_bytes": 64,
+        "live_loans": 2,
+        "observed": "budget_exceeded",
+        "reason": "steps",
+        "stores_completed": 3,
+        "ticks": 9807
+      },
+      {
+        "limits": {
+          "max_steps": 9876
+        },
+        "live_bytes": 0,
+        "live_loans": 0,
+        "observed": "budget_exceeded",
+        "reason": "steps",
+        "stores_completed": 3,
+        "ticks": 9877
+      },
+      {
+        "limits": {
+          "max_call_depth": 1
+        },
+        "live_bytes": 64,
+        "live_loans": 2,
+        "observed": "budget_exceeded",
+        "reason": "calls",
+        "stores_completed": 0,
+        "ticks": 92
+      },
+      {
+        "limits": {
+          "max_heap_bytes": 63
+        },
+        "live_bytes": 40,
+        "live_loans": 0,
+        "observed": "budget_exceeded",
+        "reason": "heap",
+        "stores_completed": 0,
+        "ticks": 5
+      },
+      {
+        "limits": {
+          "allocation_fail_at": 1
+        },
+        "live_bytes": 0,
+        "live_loans": 0,
+        "observed": "trapped",
+        "reason": "allocation",
+        "stores_completed": 0,
+        "ticks": 4
+      },
+      {
+        "limits": {
+          "allocation_fail_at": 2
+        },
+        "live_bytes": 40,
+        "live_loans": 0,
+        "observed": "trapped",
+        "reason": "allocation",
+        "stores_completed": 0,
+        "ticks": 5
+      }
+    ]
+  }
+}
