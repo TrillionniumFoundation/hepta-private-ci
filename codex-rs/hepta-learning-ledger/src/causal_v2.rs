@@ -16,6 +16,10 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
+#[path = "credit_canonical.rs"]
+pub(crate) mod credit_canonical;
+pub(crate) use credit_canonical::historical_credit_digest;
+
 const MAX_CANDIDATES: u32 = 128;
 const MAX_CREDIT_ALLOCATIONS: usize = 256;
 const MAX_DATASET_RECORDS: usize = 1_000_000;
@@ -273,7 +277,7 @@ pub fn finalize_credit_batch(
     now: u64,
 ) -> Result<CreditAllocationReceiptV1, CausalV2Error> {
     batch.allocator.validate(now)?;
-    credit_canonical::canonical_credit_receipt(&batch)
+    credit_canonical::canonical_credit_batch(batch)
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

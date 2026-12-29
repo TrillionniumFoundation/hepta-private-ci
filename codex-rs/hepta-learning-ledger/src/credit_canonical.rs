@@ -14,6 +14,18 @@ use super::push_id;
 use super::push_principal;
 use super::require_digest;
 
+pub(crate) fn historical_credit_digest(
+    batch: &CreditAllocationBatchV1,
+) -> Result<Digest32, CausalV2Error> {
+    Ok(canonical_credit_receipt(batch)?.batch_digest)
+}
+
+pub(super) fn canonical_credit_batch(
+    batch: CreditAllocationBatchV1,
+) -> Result<CreditAllocationReceiptV1, CausalV2Error> {
+    canonical_credit_receipt(&batch)
+}
+
 pub(crate) fn canonical_credit_receipt(
     batch: &CreditAllocationBatchV1,
 ) -> Result<CreditAllocationReceiptV1, CausalV2Error> {

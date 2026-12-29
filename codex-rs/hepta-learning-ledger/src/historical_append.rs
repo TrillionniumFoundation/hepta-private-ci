@@ -23,7 +23,7 @@ use crate::LedgerRecord;
 use crate::LedgerWitnessFrontier;
 use crate::OutcomeTerminalityV1;
 use crate::SignedLearningEvidenceV1;
-use crate::causal_v2::credit_canonical::canonical_credit_receipt;
+use crate::causal_v2::historical_credit_digest;
 
 use super::LedgerWriter;
 use super::ProductionDecisionV2;
@@ -222,10 +222,11 @@ impl LedgerWriter {
         .map(Some)
     }
 
-    /// Look up one exact signed CreditBatchV2 on the existing ledger and witness.
+    /// Recover a previously submitted credit intent without executing a write.
     ///
-    /// This does not retry a write, refresh a signature or advance the witness.
-    /// An existing historical record confers no current authority to learn or use.
+    /// Match the original evidence and predecessor against recovered history.
+    /// Current trust and time apply to new requests only. This result grants
+    /// no permission to allocate again or to advance the witness.
     pub fn historical_credit_receipt(
         &self,
         expected_predecessor: Digest32,
@@ -236,19 +237,23 @@ impl LedgerWriter {
             return Ok(None);
         };
         let LedgerEvent::CreditBatchV2(original) = &record.event else {
-            return Err(ProductionLedgerError::Binding("historical Credit type"));
+            return Err(ProductionLedgerError::Binding("historical credit type"));
         };
-        let canonical = canonical_credit_receipt(batch)?;
-        let payload = credit_batch_signing_payload_v2(batch, canonical.batch_digest);
         if record.predecessor_chain_digest != expected_predecessor
             || evidence.role != LearningEvidenceRoleV1::CreditAllocator
             || evidence.principal_id != original.allocator_id
-            || evidence.payload_digest != Digest32::of_bytes(&payload)
+            || evidence.principal_id != batch.allocator.principal_id
         {
-            return Err(ProductionLedgerError::Binding("historical Credit request"));
+            return Err(ProductionLedgerError::Binding("historical credit request"));
         }
-        // Controller identity belongs to the original verified ledger event.
-        // The common history path normalizes allocation order before matching.
+        let digest = historical_credit_digest(batch)?;
+        let payload = credit_batch_signing_payload_v2(batch, digest);
+        if evidence.payload_digest != Digest32::of_bytes(&payload) {
+            return Err(ProductionLedgerError::Binding("historical credit payload"));
+        }
+        // Only the original verified controller comes from the event. The
+        // allocator, allocations, residual, support and evidence are supplied
+        // by the caller and compared by the existing canonical replay path.
         let expected = CreditAllocationBatchRecordV2 {
             record_id: batch.batch_id.clone(),
             batch_id: batch.batch_id.clone(),

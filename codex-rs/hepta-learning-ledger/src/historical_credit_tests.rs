@@ -186,7 +186,7 @@ fn credit_history_handles_absence_wrong_event_and_canonical_order() {
     different_kind.batch_id = id("outcome-record-2");
     assert!(matches!(
         writer.historical_credit_receipt(intent.predecessor, &different_kind, &intent.evidence),
-        Err(ProductionLedgerError::Binding("historical Credit type"))
+        Err(ProductionLedgerError::Binding("historical credit type"))
     ));
     assert_eq!(persistent_state(&mut writer), before);
     let append = must(intent.write(&mut writer, ADMITTED));
@@ -314,3 +314,6 @@ fn credit_history_requires_the_existing_owner_witness_cut() {
     assert_eq!(must(validate_witness_state(&records, current, current)), 0);
     assert_eq!(persistent_state(&mut writer), before);
 }
+
+#[path = "historical_credit_main_tests.rs"]
+mod current_main;
