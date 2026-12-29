@@ -127,9 +127,14 @@ class RenewalInputTests(unittest.TestCase):
             if line.strip():
                 directories.append(line.strip())
         checkout = self.fixture.parent / "sparse"
-        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-        subprocess.run(["git", "clone", "--shared", "--no-checkout", "--quiet", str(ROOT), str(checkout)],
-                       check=True, capture_output=True, text=True, timeout=60)
+        # A sparse or shallow runner already has the objects needed for this
+        # revision. Borrow them read-only, without cloning refs or fetching history.
+        revision, object_format, objects = subprocess.check_output(
+            ["git", "rev-parse", "HEAD", "--show-object-format", "--path-format=absolute",
+             "--git-path", "objects"], cwd=ROOT, text=True, timeout=60).splitlines()
+        subprocess.run(["git", "init", "--quiet", "--object-format=" + object_format, str(checkout)],
+                       check=True, timeout=60)
+        (checkout / ".git/objects/info/alternates").write_text(objects + "\n")
         for selected in (directories, [p for p in directories if p != STOCHASTIC]):
             subprocess.run(["git", "sparse-checkout", "set", "--cone", "--stdin"], cwd=checkout,
                            input="\n".join(selected) + "\n", check=True, capture_output=True, text=True, timeout=60)
