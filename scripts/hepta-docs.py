@@ -69,6 +69,15 @@ WORKFLOW_REPOSITORY_PREFIX_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Preserve this historical process receipt as data, without making it a plan or
+# granting current qualification. Only its exact path and original bytes qualify.
+PRESERVED_EXECUTION_RECEIPTS = {
+    "research/hcsn_continuation_20261228/editing/results/pocket4_v1/QUALIFICATION_STATUS.json": (
+        732,
+        "341dab5a675954d781987cc0b559a0bf7fdef1184a4ea801dfef487a98337a99",
+    ),
+}
+
 FILES = {
     "current": "docs/CURRENT.json",
     "system": "docs/governance/DOCUMENT_SYSTEM.json",
@@ -890,6 +899,21 @@ def verify_legacy(system, paths):
             continue
         for name, rx in rules:
             if rx.search(path):
+                if (
+                    name == "versioned-development-plan"
+                    and path in PRESERVED_EXECUTION_RECEIPTS
+                ):
+                    try:
+                        with (ROOT / path).open("rb") as stream:
+                            receipt = stream.read(
+                                PRESERVED_EXECUTION_RECEIPTS[path][0] + 1
+                            )
+                    except OSError:
+                        pass
+                    else:
+                        identity = (len(receipt), hashlib.sha256(receipt).hexdigest())
+                        if identity == PRESERVED_EXECUTION_RECEIPTS[path]:
+                            continue
                 hits.append((path, name))
                 break
     need(not hits, "legacy paths " + repr(hits[:20]))

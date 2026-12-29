@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.ndu.general-sensitivity-colab.v1",
+  "request_id": "ndu-portfolio-ca8ebade3ce1-general-ndu-20261228-v1",
+  "provider": "colab",
+  "account_alias": "tomas",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "source_sha256": "535319a7f5414b0301dfdc57bc42bbc9480b043ffdbec3525af91ace3abf8ce0",
+  "source_bytes": 22279,
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "runtime_submit_attempts": 1,
+  "kernel_submit_attempts": 0,
+  "science_submit_attempts": 1,
+  "release_phase": "released",
+  "release_submit_attempts": 1,
+  "missing_expected_artifacts": [],
+  "artifact_manifest": {
+    "bundle_evidence.zip": {
+      "sha256": "8a323a24cf77135a31e47cf9ea23eb53c3b2ad2a7aa1e489e0bdcb523f3bd7f5",
+      "size": 7228
+    },
+    "bundle_receipt.json": {
+      "sha256": "fa4f858a3c5a185912b9ce28fcfdb1d676c4cf755a9f942d0c2bec0ad15c6536",
+      "size": 1419
+    },
+    "general_ndu_sensitivity_results.zip": {
+      "sha256": "a30f2acb5d61e353207f8cf1d866416c4929f008c24360e68a14678f3c2bc00f",
+      "size": 13487
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "760784c1297cb7b7ccbfdd68f89206fa7a0ea08c5eb64b1ca3a90f374cd263ea",
+      "size": 712
+    }
+  },
+  "phase_elapsed_seconds": {
+    "plan": 16.397012512999936,
+    "execute": 67.56152597600158,
+    "collect": 14.684761189999335
+  },
+  "phase_exit_codes": {
+    "plan": 0,
+    "execute": 0,
+    "collect": 0
+  },
+  "private_receipt_sha256": {
+    "plan": "32bd074c230998e39d662ef769af6be80ed9484d05581556141182da6556c303",
+    "execute": "855d129c007e297779fe314c7d41979556a5ebe1c967e402919e598f6c9fe0d6",
+    "collect": "b88b2342fa936e298af150ff0793133e9c49a263ae14492c7f05ad080d331f91"
+  },
+  "scope": "Public analytic linear scalar BSDE sensitivity qualification with known U/Z, quadrature and finite-difference checks; no trained BSDE solver, natural model quality or encoder-graph training claim",
+  "bundle_all_passed": true,
+  "qualification_steps": [
+    {
+      "name": "general_ndu_sensitivity",
+      "entry": "experiments.multimodal_output_portfolio.general_ndu_sensitivity_20261228.qualify",
+      "argv": [],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 180,
+      "elapsed_seconds": 1.274399595999995,
+      "stdout_sha256": "9f60c8ce3434e980fddd92be09a9aea32bd3b3d646b69640f71cc65aa23f57bc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_expected_files": [],
+      "artifact": "general_ndu_sensitivity_results.zip"
+    }
+  ],
+  "scientific_source_sha256": {
+    "science_repo/experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/affine_bsde.py": "788f93e65ae57b3a29063b829303003da8b682d14f770a5350a7079da14dc34e",
+    "science_repo/experiments/multimodal_output_portfolio/general_ndu_sensitivity_20261228/qualify.py": "349f20a42b0f136d4eb9caadb7180e01e6ba61f212c4d1f44c618cd84750f202"
+  },
+  "qualification_elapsed_seconds": 1.2766042970000058,
+  "runtime": {
+    "python": "3.13.18",
+    "platform": "linux"
+  }
+}

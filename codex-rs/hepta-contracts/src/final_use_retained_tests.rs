@@ -219,7 +219,7 @@ fn retained_owner_rejects_an_unsupported_grant_schema_before_authentication() {
     let authority = fixture.open().unwrap();
     let witness = fixture.enter(&authority).unwrap();
     let before = authority.current_external_frontier().unwrap();
-    let mut changed = fixture.signed.clone();
+    let mut changed = fixture.signed;
     changed.grant.schema_version = 2;
     // Schema 2 is encodable, but remains invalid for this V1 retained owner.
     assert!(changed.grant.signing_bytes().is_ok());
@@ -345,7 +345,7 @@ fn retained_owner_rejects_unknown_schema_without_changing_original_state()
     let authority = fixture.open()?;
     let witness = fixture.enter(&authority)?;
     let before = authority.current_external_frontier()?;
-    let mut wrong_profile = fixture.signed.clone();
+    let mut wrong_profile = fixture.signed;
     wrong_profile.grant.schema_version = u32::MAX;
     assert_eq!(
         wrong_profile.grant.signing_bytes(),

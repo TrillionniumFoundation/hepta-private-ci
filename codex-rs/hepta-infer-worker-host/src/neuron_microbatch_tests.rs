@@ -838,3 +838,6 @@ fn full_metrics_wal_rejects_batch_before_backend() {
         started.elapsed()
     );
 }
+
+#[path = "neuron_microbatch_retained_boundaries_tests.rs"]
+mod retained_plan_boundary_tests;

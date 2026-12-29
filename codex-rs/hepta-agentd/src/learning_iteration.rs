@@ -488,7 +488,7 @@ impl LearningIterationRuntimeBootstrapV1 {
         }
         self.require_frozen_scope(&request)?;
         LearningIterationCoordinatorV1::new(request.clone(), self.owners.clone())?;
-        require_ready(state)?;
+        require_reconciliation_ready(state)?;
         let snapshot = self
             .ports
             .restore(&request)
@@ -511,7 +511,7 @@ impl LearningIterationRuntimeBootstrapV1 {
             &clock,
         )
         .await?;
-        require_ready(state)?;
+        require_reconciliation_ready(state)?;
         Ok(restored.snapshot().clone())
     }
 
@@ -563,6 +563,7 @@ impl LearningIterationRuntimeBootstrapV1 {
                 if clock()? >= request.envelope.expiry_unix_seconds {
                     return Err(LearningIterationRuntimeErrorV1::DeadlineExceeded);
                 }
+                self.require_stage_admission(state)?;
                 let head = self
                     .ports
                     .checkpoint(Digest32::ZERO, initial.snapshot())
@@ -602,6 +603,9 @@ impl LearningIterationRuntimeBootstrapV1 {
                 )
                 .await?;
             }
+            // Owner waits and evidence reads cannot preserve admission across
+            // their await boundaries. Recheck immediately before stage work.
+            self.require_stage_admission(state)?;
             let receipt = if stage == LearningIterationStageV1::Proposal {
                 crate::learning_iteration_proposal::submit_iteration_proposal_v1(
                     state,
@@ -646,6 +650,7 @@ impl LearningIterationRuntimeBootstrapV1 {
             }
             let previous = coordinator.snapshot().head_digest;
             coordinator.record(receipt, clock()?)?;
+            self.require_stage_admission(state)?;
             let committed = self
                 .ports
                 .checkpoint(previous, coordinator.snapshot())
@@ -694,6 +699,18 @@ impl LearningIterationRuntimeBootstrapV1 {
         }
         Ok(())
     }
+}
+
+pub(super) fn require_reconciliation_ready(
+    state: &AgentdState,
+) -> Result<(), LearningIterationRuntimeErrorV1> {
+    if !state
+        .plasticity_reconciliation_ready()
+        .map_err(|_| LearningIterationRuntimeErrorV1::Unavailable)?
+    {
+        return Err(LearningIterationRuntimeErrorV1::Unavailable);
+    }
+    Ok(())
 }
 
 pub(super) fn require_ready(state: &AgentdState) -> Result<(), LearningIterationRuntimeErrorV1> {

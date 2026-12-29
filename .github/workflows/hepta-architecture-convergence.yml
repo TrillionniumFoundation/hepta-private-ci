@@ -23,23 +23,19 @@ env:
   CARGO_PROFILE_DEV_DEBUG: "0"
 
 jobs:
-  qualification:
-    name: Architecture convergence (${{ matrix.lane }})
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        lane: ${{ fromJSON(github.event_name == 'pull_request' && '["source-head","base-merge"]' || '["source-head"]') }}
+  qualification_identity:
+    name: Architecture qualification identity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      source_sha: ${{ steps.freeze.outputs.source_sha }}
+      base_sha: ${{ steps.freeze.outputs.base_sha }}
+      merge_sha: ${{ steps.freeze.outputs.merge_sha }}
+      merge_ref_base64: ${{ steps.freeze.outputs.merge_ref_base64 }}
+      merge_ref_stderr_base64: ${{ steps.freeze.outputs.merge_ref_stderr_base64 }}
     steps:
-      - name: Check out exact candidate
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          ref: ${{ env.SOURCE_SHA }}
-          fetch-depth: 1
-          persist-credentials: false
       - name: Pin GitHub prospective merge qualification
-        if: matrix.lane == 'base-merge'
+        if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -96,6 +92,114 @@ jobs:
           # final integration; it never changes this lane's recorded identity.
           printf 'BASE_SHA=%s\nHEPTA_PINNED_GITHUB_MERGE_SHA=%s\n' \
             "${parents[0]}" "$actual_sha" >> "$GITHUB_ENV"
+      - name: Publish one frozen qualification tuple
+        id: freeze
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          source = os.environ["SOURCE_SHA"]
+          if re.fullmatch(r"[0-9a-f]{40}", source) is None:
+              raise ValueError("frozen source must be an exact commit")
+          selection = Path(os.environ["RUNNER_TEMP"]) / "hepta-command-records" / "prospective-selection"
+          selection.mkdir(parents=True, exist_ok=True)
+          base = os.environ.get("BASE_SHA", "")
+          merge = os.environ.get("HEPTA_PINNED_GITHUB_MERGE_SHA", "")
+          ref = b""
+          stderr = b""
+          if os.environ["EVENT_NAME"] == "pull_request":
+              ref = (selection / "ref.json").read_bytes()
+              stderr = (selection / "ref.stderr").read_bytes()
+              identity = json.loads(ref)
+              if identity.get("object", {}).get("type") != "commit" or identity["object"]["sha"] != merge:
+                  raise ValueError("frozen merge ref does not match the selected commit")
+              if any(re.fullmatch(r"[0-9a-f]{40}", value) is None for value in (base, merge)):
+                  raise ValueError("frozen merge identity must contain exact commits")
+          record = {"source_sha": source, "base_sha": base, "merge_sha": merge,
+                    "merge_ref_base64": base64.b64encode(ref).decode("ascii"),
+                    "merge_ref_stderr_base64": base64.b64encode(stderr).decode("ascii")}
+          (selection / "frozen-tuple.json").write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+              for key, value in record.items():
+                  if any(character in value for character in "\r\n"):
+                      raise ValueError("frozen qualification output must be a single line")
+                  stream.write(f"{key}={value}\n")
+          PY
+      - name: Retain the frozen qualification observation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-architecture-identity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-command-records/*
+          if-no-files-found: error
+          retention-days: 30
+
+  qualification:
+    name: Architecture convergence (${{ matrix.lane }}, ${{ matrix.group }})
+    needs: qualification_identity
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(github.event_name == 'pull_request' && '["source-head","base-merge"]' || '["source-head"]') }}
+        group: [libraries, mechanisms, inference, lifecycle, effects-learning]
+    steps:
+      - name: Check out exact candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Restore the common frozen qualification tuple
+        env:
+          LANE: ${{ matrix.lane }}
+          FROZEN_SOURCE_SHA: ${{ needs.qualification_identity.outputs.source_sha }}
+          FROZEN_BASE_SHA: ${{ needs.qualification_identity.outputs.base_sha }}
+          FROZEN_MERGE_SHA: ${{ needs.qualification_identity.outputs.merge_sha }}
+          FROZEN_REF_BASE64: ${{ needs.qualification_identity.outputs.merge_ref_base64 }}
+          FROZEN_REF_STDERR_BASE64: ${{ needs.qualification_identity.outputs.merge_ref_stderr_base64 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          if os.environ["FROZEN_SOURCE_SHA"] != os.environ["SOURCE_SHA"]:
+              raise ValueError("qualification group source differs from the frozen tuple")
+          base = os.environ["FROZEN_BASE_SHA"]
+          if base and re.fullmatch(r"[0-9a-f]{40}", base) is None:
+              raise ValueError("qualification group base must be an exact commit")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              stream.write(f"BASE_SHA={base}\n")
+          if os.environ["LANE"] == "base-merge":
+              merge = os.environ["FROZEN_MERGE_SHA"]
+              if any(re.fullmatch(r"[0-9a-f]{40}", value) is None for value in (base, merge)):
+                  raise ValueError("qualification group requires exact frozen commits")
+              ref = base64.b64decode(os.environ["FROZEN_REF_BASE64"], validate=True)
+              stderr = base64.b64decode(os.environ["FROZEN_REF_STDERR_BASE64"], validate=True)
+              identity = json.loads(ref)
+              if identity.get("object", {}).get("type") != "commit" or identity["object"]["sha"] != merge:
+                  raise ValueError("qualification group merge ref differs from the frozen tuple")
+              selection = Path(os.environ["RUNNER_TEMP"]) / "hepta-command-records" / "prospective-selection"
+              selection.mkdir(parents=True, exist_ok=True)
+              (selection / "ref.json").write_bytes(ref)
+              (selection / "ref.stderr").write_bytes(stderr)
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+                  stream.write(f"HEPTA_PINNED_GITHUB_MERGE_SHA={merge}\n")
+          PY
       - name: Fetch exact qualification history
         env:
           GH_TOKEN: ${{ github.token }}
@@ -312,7 +416,7 @@ jobs:
           fi
           exit "$locked_status"
       - name: Inference owner regressions and streaming digest
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.inference == 'true'
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.inference == 'true' && matrix.group == 'inference'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core -p codex-hepta-types
@@ -324,7 +428,7 @@ jobs:
       - name: Frozen-source CellSplit measurement capture regressions
         run: python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-capture-tests.json" --minimum-tests 1 -- python3 -m unittest discover -s .github/scripts -p 'test_hepta_cell_split_matrix_capture.py' -v
       - name: Build verified runtime binaries for complete serving libraries
-        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true') && matrix.group != 'inference'
         env:
           PYTHONPATH: scripts
         shell: bash
@@ -349,7 +453,7 @@ jobs:
                   stream.write(f"{key}={value}\n")
           PY
       - name: Complete signed serving and CellSplit library regressions
-        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true') && matrix.group == 'libraries'
         shell: bash
         run: |
           set -euo pipefail
@@ -359,7 +463,7 @@ jobs:
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/live-cns-split-kernel-full-library.json" --minimum-tests 1 -- just test --locked -p codex-hepta-runtime --features cell-split-cns-port --lib --retries 0
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/supervisor-real-journal-effect-port-full-library.json" --minimum-tests 1 -- just test --locked -p codex-hepta-supervisor --features cell-split-supervisor-port --lib --retries 0
       - name: Original serving and CellSplit scope minimums
-        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true') && matrix.group == 'mechanisms'
         shell: bash
         run: |
           set -euo pipefail
@@ -395,20 +499,20 @@ jobs:
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/supervisor-real-journal-effect-port.json" --minimum-tests 1 -- just test --locked -p codex-hepta-supervisor --features cell-split-supervisor-port --lib -E 'test(/real_journal_port/)' --retries 0 --no-capture
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-automation.json" --minimum-tests 1 -- just test --locked -p codex-hepta-intelligence-eval --lib -E 'test(/cell_split_automation/)' --retries 0 --no-capture
       - name: Original inference target compilation and safety lints
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.inference == 'true'
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.inference == 'true' && matrix.group == 'inference'
         shell: bash
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-all-targets.json" --minimum-tests 0 -- cargo check --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core -p codex-hepta-infer-worker-host --all-targets
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-safety-clippy.json" --minimum-tests 0 -- cargo clippy --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core -p codex-hepta-infer-worker-host --all-targets -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
       - name: Durable operation and external-effect recovery
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.effects == 'true'
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.effects == 'true' && matrix.group == 'effects-learning'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/operations.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-operations
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/retirement.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-automation --test retirement_recovery
       - name: Module lifecycle generations and migration rollback
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true'
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true' && matrix.group == 'lifecycle'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/stateless-lifecycle.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-control-plane repeated_read_only_add_replace_retire_preserves_dispatch_and_generation_fences
@@ -422,20 +526,20 @@ jobs:
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/topology-contract.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-types topology
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/topology-proposal.json" --minimum-tests 1 -- just test --locked -p codex-hepta-plasticity --lib
       - name: Objective and prompt policy convergence
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.objective == 'true'
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.objective == 'true' && matrix.group == 'lifecycle'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/objective-contract.json" --minimum-tests 1 -- python3 -m unittest -v scripts.test_hepta_objective_contracts
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/objective.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-objective
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/prompt.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-prompt-optimizer
       - name: Converged authority and browser semantics
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.effects == 'true'
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.effects == 'true' && matrix.group == 'effects-learning'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/final-use.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-contracts --test final_use_linearization
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/browser.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-agentd browser_servo
       - name: Selected-artifact adoption and explicit rollback
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.learning == 'true'
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.learning == 'true' && matrix.group == 'effects-learning'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/selected-ranker.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-agentd new_generation_candidate_changes_behavior_and_explicit_predecessor_reload_restores_it
@@ -444,14 +548,14 @@ jobs:
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/selector-role.json" --minimum-tests 1 -- just test --locked -p codex-hepta-intelligence-eval -E 'test(selector_and_rollback_are_opaque_independent_admissions)'
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/ledger.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-learning-ledger
       - name: Compiled service lifecycle and actual process restart
-        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true'
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true' && matrix.group == 'lifecycle'
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/runtime-tasks.json" --minimum-tests 1 -- just test --locked -p codex-hepta-agentd --lib -E 'test(runtime_tasks::tests)'
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/operation-timer-fence.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-automation --test operation_timer_fence
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/optional-process-restart.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-agentd --test optional_module_restart forty_first_service -- --nocapture
       - name: Derived-view drift
-        if: steps.scope.outputs.derived == 'true'
+        if: steps.scope.outputs.derived == 'true' && matrix.group == 'inference'
         run: |
           set -euo pipefail
           # Independent owner lanes remain in force; do not repeat their gates.
@@ -496,14 +600,14 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hepta-architecture-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}
+          name: hepta-architecture-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}-${{ matrix.group }}
           path: ${{ runner.temp }}/hepta-command-records/*
           if-no-files-found: error
           retention-days: 30
 
   required:
     name: Architecture required
-    if: ${{ !cancelled() }}
+    if: ${{ always() }}
     needs: qualification
     runs-on: ubuntu-24.04
     timeout-minutes: 5

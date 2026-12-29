@@ -13,6 +13,7 @@ use crate::AgentdState;
 use crate::LearningIterationOwnerPortsV1;
 use crate::LearningIterationRuntimeErrorV1;
 use crate::learning_iteration::require_ready;
+use crate::learning_iteration::require_reconciliation_ready;
 
 #[path = "learning_iteration_receipt_validation.rs"]
 mod validation;
@@ -32,7 +33,11 @@ pub(super) async fn authenticate_restored_iteration_v1(
     coordinator: &LearningIterationCoordinatorV1,
     clock: &(impl Fn() -> Result<u64, LearningIterationRuntimeErrorV1> + Send + Sync),
 ) -> Result<(), LearningIterationRuntimeErrorV1> {
-    let restored_at = clock()?;
+    let current_time = || {
+        require_reconciliation_ready(state)?;
+        clock()
+    };
+    let restored_at = current_time()?;
     let snapshot = coordinator.snapshot();
     let mut predecessor =
         LearningIterationCoordinatorV1::new(snapshot.request.clone(), snapshot.owners.clone())?;
@@ -43,8 +48,14 @@ pub(super) async fn authenticate_restored_iteration_v1(
             ));
         }
         if receipt.observation.stage() != LearningIterationStageV1::Proposal {
-            authenticate_iteration_receipt_v1(state, ports, verifier, coordinator, receipt, clock)
-                .await?;
+            authenticate_iteration_receipt_at_clock_v1(
+                ports,
+                verifier,
+                coordinator,
+                receipt,
+                &current_time,
+            )
+            .await?;
         }
         // Structural replay uses the original observation time. A completed
         // iteration can be read after its work deadline if current evidence is

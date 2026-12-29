@@ -4,6 +4,9 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
+#[path = "historical_credit_tests.rs"]
+mod historical_credit_tests;
+
 fn historical_credit_inputs(
     writer: &LedgerWriter,
     episode: &Episode,

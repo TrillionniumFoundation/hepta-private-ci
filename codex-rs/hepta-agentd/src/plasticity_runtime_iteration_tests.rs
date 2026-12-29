@@ -26,11 +26,11 @@ struct RunningIteration {
 }
 
 impl RunningIteration {
-    fn start(maximum_records: Option<usize>) -> TestResult<Self> {
-        Self::with_clock(maximum_records, Arc::new(|| Ok(50)))
+    async fn start(maximum_records: Option<usize>) -> TestResult<Self> {
+        Self::with_clock(maximum_records, Arc::new(|| Ok(50))).await
     }
 
-    fn with_clock(
+    async fn with_clock(
         maximum_records: Option<usize>,
         clock: Arc<dyn Fn() -> Result<u64, AgentdError> + Send + Sync>,
     ) -> TestResult<Self> {
@@ -78,7 +78,8 @@ impl RunningIteration {
                 }
                 None => Ok(bootstrap),
             }
-        })?;
+        })
+        .await?;
         let baseline_product = baseline_product
             .ok_or_else(|| std::io::Error::other("bootstrap image was not captured"))?;
         let SchedulerFixture {
@@ -218,7 +219,7 @@ fn envelope(
 
 #[tokio::test]
 async fn missing_journal_rejects_before_product_and_preserves_ordinary_submission() -> TestResult {
-    let fixture = RunningIteration::start(None)?;
+    let fixture = RunningIteration::start(None).await?;
     let before = fixture.initial_product_image();
     let result = fixture
         .state
@@ -236,7 +237,7 @@ async fn missing_journal_rejects_before_product_and_preserves_ordinary_submissio
     ));
     assert!(!fixture.root.path().join("iteration-terminal").exists());
     assert_eq!(fixture.shutdown_image().await?, before);
-    let compatible = RunningIteration::start(None)?;
+    let compatible = RunningIteration::start(None).await?;
     let before = compatible.initial_product_image();
     compatible
         .handle
@@ -248,7 +249,7 @@ async fn missing_journal_rejects_before_product_and_preserves_ordinary_submissio
 
 #[tokio::test]
 async fn outer_metadata_and_full_evaluator_authentication_reject_before_product() -> TestResult {
-    let fixture = RunningIteration::start(Some(8))?;
+    let fixture = RunningIteration::start(Some(8)).await?;
     let before = fixture.initial_product_image();
     let journal_before = fixture.journal_image()?;
     let mut mismatched = fixture.parameter_submission()?;
@@ -312,7 +313,7 @@ async fn outer_metadata_and_full_evaluator_authentication_reject_before_product(
 
 #[tokio::test]
 async fn both_kinds_return_only_after_product_anchor_and_reopenable_terminal() -> TestResult {
-    let fixture = RunningIteration::start(Some(8))?;
+    let fixture = RunningIteration::start(Some(8)).await?;
     let before = fixture.initial_product_image();
     let parameter = fixture
         .state
@@ -361,7 +362,7 @@ async fn both_kinds_return_only_after_product_anchor_and_reopenable_terminal() -
 #[tokio::test]
 async fn capacity_rejects_only_new_identity_and_existing_identity_is_reauthenticated() -> TestResult
 {
-    let control = RunningIteration::start(Some(1))?;
+    let control = RunningIteration::start(Some(1)).await?;
     let submission = control.parameter_submission()?;
     let initial = control.initial_product_image();
     let expected = control
@@ -386,7 +387,7 @@ async fn capacity_rejects_only_new_identity_and_existing_identity_is_reauthentic
     assert_eq!(control.record_count()?, 1);
     let expected_image = control.shutdown_image().await?;
 
-    let fixture = RunningIteration::start(Some(1))?;
+    let fixture = RunningIteration::start(Some(1)).await?;
     assert_eq!(fixture.initial_product_image(), initial);
     assert_eq!(fixture.parameter_submission()?, submission);
     let first = fixture
@@ -441,7 +442,7 @@ async fn capacity_rejects_only_new_identity_and_existing_identity_is_reauthentic
 #[tokio::test]
 async fn real_anchor_failure_after_registry_write_reports_uncertain_product_outcome() -> TestResult
 {
-    let fixture = RunningIteration::start(Some(8))?;
+    let fixture = RunningIteration::start(Some(8)).await?;
     let before = fixture.initial_product_image();
     let journal_before = fixture.journal_image()?;
     {
@@ -486,7 +487,7 @@ async fn real_anchor_failure_after_registry_write_reports_uncertain_product_outc
 
 #[tokio::test]
 async fn actual_terminal_write_failure_after_product_never_returns_success() -> TestResult {
-    let fixture = RunningIteration::start(Some(8))?;
+    let fixture = RunningIteration::start(Some(8)).await?;
     let before = fixture.initial_product_image();
     let journal_before = fixture.journal_image()?;
     {
@@ -546,7 +547,8 @@ async fn fresh_clock_after_authentication_rejects_rollback_and_exact_expiry_befo
                     later
                 })
             }),
-        )?;
+        )
+        .await?;
         let before = fixture.initial_product_image();
         let journal_before = fixture.journal_image()?;
         let result = fixture
@@ -580,7 +582,7 @@ async fn fresh_clock_after_authentication_rejects_rollback_and_exact_expiry_befo
 
 #[tokio::test]
 async fn self_iteration_uses_original_shared_byte_budget() -> TestResult {
-    let fixture = RunningIteration::start(Some(8))?;
+    let fixture = RunningIteration::start(Some(8)).await?;
     let before = fixture.initial_product_image();
     let journal_before = fixture.journal_image()?;
     let permits = Arc::clone(&fixture.handle.byte_budget)
@@ -613,8 +615,8 @@ async fn self_iteration_uses_original_shared_byte_budget() -> TestResult {
     Ok(())
 }
 
-#[test]
-fn journal_configuration_rejects_independent_scope_and_fence() -> TestResult {
+#[tokio::test]
+async fn journal_configuration_rejects_independent_scope_and_fence() -> TestResult {
     for wrong_scope in [true, false] {
         let checked = std::cell::Cell::new(false);
         let fixture = SchedulerFixture::with_bootstrap(|bootstrap, root| {
@@ -646,7 +648,8 @@ fn journal_configuration_rejects_independent_scope_and_fence() -> TestResult {
             assert_eq!(fs::read(&path)?, before);
             checked.set(true);
             Err(std::io::Error::other("expected fixture stop after rejected configuration").into())
-        });
+        })
+        .await;
         assert!(checked.get());
         let error = fixture
             .err()
@@ -663,7 +666,7 @@ fn journal_configuration_rejects_independent_scope_and_fence() -> TestResult {
 async fn caller_cancellation_after_enqueue_is_explicitly_uncertain() -> TestResult {
     // Keep the real receiver alive but do not start an owner. A cancelled
     // caller cannot infer which stage the owner might otherwise have reached.
-    let fixture = SchedulerFixture::new()?;
+    let fixture = SchedulerFixture::new().await?;
     let mut request = fixture.parameter.clone();
     let envelope = envelope(
         "iteration:parameter",
@@ -707,7 +710,7 @@ async fn caller_cancellation_after_enqueue_is_explicitly_uncertain() -> TestResu
 
 #[tokio::test]
 async fn independent_outer_coverage_is_charged_before_enqueue() -> TestResult {
-    let fixture = RunningIteration::start(Some(8))?;
+    let fixture = RunningIteration::start(Some(8)).await?;
     let before = fixture.initial_product_image();
     let journal_before = fixture.journal_image()?;
     let mut handle = fixture.handle.clone();

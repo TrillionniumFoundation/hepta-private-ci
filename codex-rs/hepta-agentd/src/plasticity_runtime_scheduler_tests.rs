@@ -14,11 +14,11 @@ struct SchedulerFixture {
 }
 
 impl SchedulerFixture {
-    fn new() -> TestResult<Self> {
-        Self::with_bootstrap(|bootstrap, _| Ok(bootstrap))
+    async fn new() -> TestResult<Self> {
+        Self::with_bootstrap(|bootstrap, _| Ok(bootstrap)).await
     }
 
-    fn with_bootstrap(
+    async fn with_bootstrap(
         configure: impl FnOnce(
             PlasticityRuntimeBootstrapV1,
             &Path,
@@ -72,7 +72,7 @@ impl SchedulerFixture {
         )?;
         let bootstrap = configure(bootstrap, root.path())?;
         let (handle, owner) = bootstrap.into_channel()?;
-        let state = daemon.state();
+        let state = daemon.state().await;
         Ok(Self {
             owner,
             handle,
@@ -85,15 +85,15 @@ impl SchedulerFixture {
     }
 }
 
-pub(super) fn readiness_owner()
+pub(super) async fn readiness_owner()
 -> TestResult<(PlasticityRuntimeHandleV1, PlasticityRuntimeOwnerV1, TempDir)> {
-    let fixture = SchedulerFixture::new()?;
+    let fixture = SchedulerFixture::new().await?;
     Ok((fixture.handle, fixture.owner, fixture.root))
 }
 
 #[tokio::test]
 async fn both_pending_kinds_receive_alternating_dequeue_turns() -> TestResult {
-    let mut fixture = SchedulerFixture::new()?;
+    let mut fixture = SchedulerFixture::new().await?;
     let deadline = Instant::now() + Duration::from_secs(5);
     let mut parameter_receivers = Vec::new();
     let mut topology_receivers = Vec::new();
@@ -166,7 +166,7 @@ async fn both_pending_kinds_receive_alternating_dequeue_turns() -> TestResult {
 
 #[tokio::test]
 async fn deadline_and_cancellation_before_execution_do_not_append() -> TestResult {
-    let fixture = SchedulerFixture::new()?;
+    let fixture = SchedulerFixture::new().await?;
     let path = fixture.root.path().join("parameter-registry");
     let before = std::fs::metadata(&path)?.len();
     let deadline = Instant::now() + Duration::from_secs(5);
@@ -245,7 +245,7 @@ async fn deadline_and_cancellation_before_execution_do_not_append() -> TestResul
 
 #[tokio::test]
 async fn accounting_includes_profiles_generated_layers_and_coverage_gaps() -> TestResult {
-    let fixture = SchedulerFixture::new()?;
+    let fixture = SchedulerFixture::new().await?;
     let mut request = fixture.parameter;
     let (mut previous, _) = estimate_parameter_request(&request)?;
     request
@@ -289,7 +289,7 @@ async fn accounting_includes_profiles_generated_layers_and_coverage_gaps() -> Te
 
 #[tokio::test]
 async fn owner_shutdown_before_execution_does_not_append_either_kind() -> TestResult {
-    let fixture = SchedulerFixture::new()?;
+    let fixture = SchedulerFixture::new().await?;
     let files = runtime_files(fixture.root.path());
     let before = [
         std::fs::metadata(&files.parameter_registry)?.len(),
@@ -375,7 +375,7 @@ async fn owner_shutdown_before_execution_does_not_append_either_kind() -> TestRe
 
 #[tokio::test]
 async fn last_reserved_sends_drain_both_closed_queues_before_termination() -> TestResult {
-    let mut fixture = SchedulerFixture::new()?;
+    let mut fixture = SchedulerFixture::new().await?;
     fixture.owner.prefer_parameter = false;
     let deadline = Instant::now() + Duration::from_secs(5);
     let parameter_permit = fixture
@@ -470,7 +470,7 @@ async fn last_reserved_sends_drain_both_closed_queues_before_termination() -> Te
 
 #[tokio::test]
 async fn last_reserved_parameter_send_does_not_wait_for_other_queue_to_close() -> TestResult {
-    let mut fixture = SchedulerFixture::new()?;
+    let mut fixture = SchedulerFixture::new().await?;
     let deadline = Instant::now() + Duration::from_secs(5);
     let parameter_permit = fixture
         .handle

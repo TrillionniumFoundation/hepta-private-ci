@@ -156,7 +156,7 @@ fn lifetime(service_clock: RuntimeServiceClockV1) -> RuntimeExecutionLifetimeV1 
 #[tokio::test]
 async fn parameter_signature_window_uses_service_time_under_stores_lock() -> TestResult {
     for service_time in [50, 51] {
-        let mut fixture = SchedulerFixture::new()?;
+        let mut fixture = SchedulerFixture::new().await?;
         let evidence = &mut fixture.parameter.generator_attestation;
         evidence.expires_at = 50;
         evidence.signature = SigningFixture::new().keys[0]
@@ -189,7 +189,7 @@ async fn parameter_signature_window_uses_service_time_under_stores_lock() -> Tes
 #[tokio::test]
 async fn topology_signature_window_uses_service_time_under_stores_lock() -> TestResult {
     for service_time in [50, 51] {
-        let mut fixture = SchedulerFixture::new()?;
+        let mut fixture = SchedulerFixture::new().await?;
         let evidence = &mut fixture.topology.generator_attestation;
         evidence.expires_at = 50;
         evidence.signature = SigningFixture::new().keys[0]
@@ -221,7 +221,7 @@ async fn topology_signature_window_uses_service_time_under_stores_lock() -> Test
 
 #[tokio::test]
 async fn current_owner_evidence_expiry_is_not_frozen_at_enqueue() -> TestResult {
-    let fixture = SchedulerFixture::new()?;
+    let fixture = SchedulerFixture::new().await?;
     let before = snapshot(&fixture)?;
     let (clock, calls) = clock_under_stores_lock(&fixture, || Ok(61));
     let result = execute(&fixture, Kind::Parameter, Times::current(), lifetime(clock)).await?;
@@ -241,7 +241,7 @@ async fn current_owner_evidence_expiry_is_not_frozen_at_enqueue() -> TestResult 
 #[tokio::test]
 async fn absolute_deadline_is_retained_when_monotonic_deadline_is_later() -> TestResult {
     for kind in [Kind::Parameter, Kind::Topology] {
-        let fixture = SchedulerFixture::new()?;
+        let fixture = SchedulerFixture::new().await?;
         let before = snapshot(&fixture)?;
         let times = Times {
             admitted_at: 49,
@@ -264,7 +264,7 @@ async fn absolute_deadline_is_retained_when_monotonic_deadline_is_later() -> Tes
 #[tokio::test]
 async fn monotonic_deadline_is_rechecked_after_service_clock_read() -> TestResult {
     for kind in [Kind::Parameter, Kind::Topology] {
-        let fixture = SchedulerFixture::new()?;
+        let fixture = SchedulerFixture::new().await?;
         let before = snapshot(&fixture)?;
         let times = Times {
             deadline: Instant::now() + Duration::from_secs(2),
@@ -290,7 +290,7 @@ async fn monotonic_deadline_is_rechecked_after_service_clock_read() -> TestResul
 async fn clock_rollback_or_unavailability_preserves_both_durable_owners() -> TestResult {
     for kind in [Kind::Parameter, Kind::Topology] {
         for unavailable in [false, true] {
-            let fixture = SchedulerFixture::new()?;
+            let fixture = SchedulerFixture::new().await?;
             let before = snapshot(&fixture)?;
             let (clock, calls) = clock_under_stores_lock(&fixture, move || {
                 if unavailable {
@@ -318,7 +318,7 @@ async fn clock_rollback_or_unavailability_preserves_both_durable_owners() -> Tes
 #[tokio::test]
 async fn cancellation_during_service_validation_prevents_both_appends() -> TestResult {
     for kind in [Kind::Parameter, Kind::Topology] {
-        let fixture = SchedulerFixture::new()?;
+        let fixture = SchedulerFixture::new().await?;
         let before = snapshot(&fixture)?;
         let cancellation = CancellationToken::new();
         let cancel = cancellation.clone();

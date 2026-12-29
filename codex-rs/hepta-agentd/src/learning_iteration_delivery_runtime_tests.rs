@@ -256,15 +256,14 @@ async fn admitted_state(
     codex_hepta_cognitive_store::DurableCognitiveStore,
 ) {
     // Open admission only after the real cognitive store and retained owner
-    // are ready. ready_state() has already marked the app server ready, so it
-    // intentionally leaves general automation admission closed.
+    // are ready, retaining the store for each caller's explicit close.
     let state = Arc::new(ok(AgentdState::new(
         daemon.identity.clone(),
         daemon.registry.clone(),
         /*event_capacity*/ 16,
     )));
     ok(state.refresh_generation());
-    let (handle, owner, root) = ok(scheduler_tests::readiness_owner());
+    let (handle, owner, root) = ok(scheduler_tests::readiness_owner().await);
     ok(state.attach_plasticity_runtime(handle));
     ok(daemon.readiness_owners.lock()).push((owner, root));
     let cognitive =
@@ -528,8 +527,13 @@ async fn ordinary_delivery_claimed_missing_or_partial_state_only_reads_back() ->
         if partial {
             install_checkpoint(&ports.inner, &initial);
         }
-        let state = daemon.ready_state();
-        assert!(ok(state.plasticity_admission_ready()));
+        let state = daemon.ready_state().await;
+        crate::state::plasticity_admission_test_support::close_runtime_prerequisite(
+            &state,
+            crate::state::plasticity_admission_test_support::MissingRuntimePrerequisite::AdmissionOpen,
+        );
+        assert!(ok(state.plasticity_reconciliation_ready()));
+        assert!(!ok(state.plasticity_admission_ready()));
         assert!(!ok(state.automation_admission_ready()));
         let services = Services::start(&daemon, state, &store, request, &ports)?;
         ports.wait_for_restores(/*count*/ 2).await?;
@@ -578,8 +582,13 @@ async fn ordinary_delivery_app_ready_with_closed_admission_never_claims() -> any
     let (store, request) = completed_circuit(&daemon).await?;
     let pending = ok(store.pending_circuit_learning(/*limit*/ 1).await);
     let ports = CurrentEvidencePorts::new()?;
-    let state = daemon.ready_state();
-    assert!(ok(state.plasticity_admission_ready()));
+    let state = daemon.ready_state().await;
+    crate::state::plasticity_admission_test_support::close_runtime_prerequisite(
+        &state,
+        crate::state::plasticity_admission_test_support::MissingRuntimePrerequisite::AdmissionOpen,
+    );
+    assert!(ok(state.plasticity_reconciliation_ready()));
+    assert!(!ok(state.plasticity_admission_ready()));
     assert!(!ok(state.automation_admission_ready()));
     let services = Services::start(&daemon, state, &store, request, &ports)?;
     tokio::time::sleep(Duration::from_millis(1100)).await;
@@ -750,6 +759,93 @@ async fn root_learning_post_claim_source_refusal_keeps_original_claim_without_st
     );
     drop(handle);
     drop(bootstrap);
+    store.close().await;
+    Ok(())
+}
+
+#[tokio::test]
+async fn admission_closed_during_claimed_readback_prevents_acknowledgement() -> anyhow::Result<()> {
+    let daemon = AgentdFixture::new();
+    let (store, request) = completed_circuit(&daemon).await?;
+    let ports = CurrentEvidencePorts::new()?;
+    let snapshot =
+        completed_snapshot(request.clone(), &ports.inner, Decision::EvaluatedNoUpdate).await?;
+    install_checkpoint(&ports.inner, &snapshot);
+    let initial = ok(LearningIterationCoordinatorV1::new(
+        request.clone(),
+        ports.inner.owners(),
+    ));
+    let row = ok(store
+        .circuit_learning_delivery(request.source_run_id.as_str())
+        .await)
+    .context("original pending delivery")?;
+    assert!(ok(store
+        .claim_circuit_learning(
+            &row.intent,
+            &ok(Sha256Digest::parse(
+                initial.snapshot().head_digest.to_string()
+            )),
+        )
+        .await));
+    let claimed = ok(store.pending_circuit_learning(/*limit*/ 1).await);
+    let (entered, entered_rx) = tokio::sync::oneshot::channel();
+    let (resume, resume_rx) = tokio::sync::oneshot::channel();
+    *ok(ports.inner.attestation_barrier.lock()) = Some(AttestationBarrier {
+        entered,
+        resume: resume_rx,
+    });
+    let (state, cognitive) = admitted_state(&daemon).await;
+    let (handle, bootstrap) = ok(learning_iteration_channel_v1(
+        daemon.identity.agent_id.clone(),
+        /*spawn_generation*/ 1,
+        ports.inner.owners(),
+        ports.clone(),
+        ports.inner.verifier.clone(),
+        /*capacity*/ 1,
+    ));
+    let cancellation = CancellationToken::new();
+    let actor = tokio::spawn(bootstrap.run(Arc::clone(&state), cancellation.clone()));
+    let delivery = crate::circuit_learning_delivery::deliver_circuit_learning_for_runtime_v1(
+        &store,
+        Some(&handle),
+        request,
+        ports.inner.owners(),
+        &state,
+        crate::circuit_learning_delivery::DeliveryMode::Readback,
+        /*source_recheck*/ None,
+    );
+    tokio::pin!(delivery);
+    tokio::select! {
+        result = &mut delivery => panic!("delivery ended before its original owner: {result:?}"),
+        entered = entered_rx => ok(entered),
+    }
+    crate::state::plasticity_admission_test_support::close_runtime_prerequisite(
+        &state,
+        crate::state::plasticity_admission_test_support::MissingRuntimePrerequisite::AdmissionOpen,
+    );
+    assert!(ok(state.plasticity_reconciliation_ready()));
+    assert!(!ok(state.plasticity_admission_ready()));
+    assert!(resume.send(()).is_ok());
+    assert!(matches!(
+        tokio::time::timeout(Duration::from_secs(/*secs*/ 5), delivery)
+            .await
+            .context("completed readback reaches the acknowledgement guard")?,
+        Err(LearningIterationRuntimeErrorV1::Unavailable)
+    ));
+    assert!(ok(ports.inner.attested.lock()).contains(&LearningIterationStageV1::NextUse));
+    assert_eq!(
+        ok(store.pending_circuit_learning(/*limit*/ 1).await),
+        claimed
+    );
+    assert_no_work_or_checkpoint(&ports.inner, &snapshot);
+    cancellation.cancel();
+    ok(ok(tokio::time::timeout(
+        Duration::from_secs(/*secs*/ 5),
+        actor,
+    )
+    .await
+    .context("original worker stop")?));
+    cognitive.close().await;
     store.close().await;
     Ok(())
 }

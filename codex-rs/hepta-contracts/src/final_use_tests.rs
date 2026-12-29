@@ -1626,7 +1626,7 @@ fn batch_effect_holds_one_fence_and_releases_it_on_unwind() {
         .unwrap();
     let claims = tokens
         .into_iter()
-        .zip([first.grant.binding.clone(), second.grant.binding.clone()])
+        .zip([first.grant.binding, second.grant.binding])
         .collect();
     let head = FinalUseRevocations {
         authority_epoch: 9,

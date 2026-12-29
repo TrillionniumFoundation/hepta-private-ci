@@ -1,0 +1,60 @@
+{
+  "baseline": "b46b15eb8009597e4dda0f06fd6603537869bed5",
+  "scope": "Early worktree snapshot, before the seven-file Agentd backport and hepta-intuition/fuzz Cargo binding. At that stage only isolated ledger changes and this research output differed from the frozen main tree. Logs are preserved unchanged; they are static checks of that stage, not final integrated-tree checks or execution of all crate tests.",
+  "results": [
+    {
+      "name": "workspace",
+      "command": [
+        "python3",
+        "scripts/hepta_workspace.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.9584605370000645,
+      "log": "workspace.log.gz",
+      "log_sha256": "302e2579ee8f8428993fe327c17faec5fdfb206e9f3b73deda36a88b3eb00162",
+      "output_bytes": 76
+    },
+    {
+      "name": "module_registry",
+      "command": [
+        "python3",
+        "scripts/hepta_module_registry.py",
+        "--strict"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 0.41521771600309876,
+      "log": "module_registry.log.gz",
+      "log_sha256": "3e703352745934bf0bb0490c3b9d99b8a45975d30ac9705a3827b2f7f305db16",
+      "output_bytes": 874
+    },
+    {
+      "name": "module_projection",
+      "command": [
+        "python3",
+        "scripts/hepta-module-docs.py",
+        "refresh-derived",
+        "--check"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.3450762769971334,
+      "log": "module_projection.log.gz",
+      "log_sha256": "9d24e18778f66c866b03ba882b4dedda503e82e5fef4e124d6243da4d555f345",
+      "output_bytes": 42
+    },
+    {
+      "name": "development_documents",
+      "command": [
+        "python3",
+        "scripts/hepta-docs.py",
+        "verify",
+        "--profile",
+        "development"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 1.302623155002948,
+      "log": "development_documents.log.gz",
+      "log_sha256": "fb5f9de9c046d8e6a90c7607a5d26b57c591b383dbdad53eccb4abe85bf0bc8a",
+      "output_bytes": 170
+    }
+  ]
+}

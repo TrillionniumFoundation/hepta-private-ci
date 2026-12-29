@@ -86,6 +86,13 @@ fn starting_fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, Agent
 }
 
 pub(super) fn fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
+    let fixture = fixture_before_app_server_ready()?;
+    fixture.2.mark_app_server_ready()?;
+    Ok(fixture)
+}
+
+fn fixture_before_app_server_ready()
+-> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
     let (temp, registry, state) = starting_fixture()?;
     registry.compare_and_transition(
         &state.identity.agent_id,
@@ -93,7 +100,6 @@ pub(super) fn fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, Age
         AgentLifecycle::Running,
     )?;
     state.refresh_generation()?;
-    state.mark_app_server_ready()?;
     Ok((temp, registry, state))
 }
 
@@ -232,7 +238,7 @@ fn run_fence(state: &AgentdState, current_generation: u64) -> String {
 
 #[tokio::test]
 async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
-    let (_temp, _registry, state) = fixture().expect("runtime fixture");
+    let (_temp, _registry, state) = run_admission_tests::ready_fixture().await;
 
     let capabilities = state
         .response(
@@ -1090,3 +1096,6 @@ pub(super) fn fixture_with_constructor(
     state.mark_app_server_ready()?;
     Ok((temp, registry, state))
 }
+
+#[path = "state_run_admission_tests.rs"]
+mod run_admission_tests;

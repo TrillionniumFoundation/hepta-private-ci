@@ -1342,7 +1342,12 @@ async fn cold_resume_reresolves_persisted_active_permission_profile() -> Result<
             ..
         } = timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(resume_id)).await??;
 
-        assert!(matches!(sandbox, AppSandboxPolicy::ReadOnly { .. }));
+        assert_eq!(
+            sandbox,
+            AppSandboxPolicy::ReadOnly {
+                network_access: false,
+            }
+        );
         assert_eq!(
             active_permission_profile,
             Some(ActivePermissionProfile {

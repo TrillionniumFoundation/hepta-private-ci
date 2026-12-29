@@ -26,7 +26,7 @@ pub use resident::AgentdRootResidentEnrollmentV3;
 #[cfg(target_os = "linux")]
 pub(crate) use resident::root_resident_learning_delivery_v3;
 
-enum DeliveryMode {
+pub(crate) enum DeliveryMode {
     FirstAttempt,
     Readback,
 }
@@ -49,6 +49,7 @@ pub async fn deliver_circuit_learning_v1(
         owners,
         DeliveryMode::FirstAttempt,
         /*source_recheck*/ None,
+        /*admission*/ None,
     )
     .await
 }
@@ -57,6 +58,7 @@ pub async fn deliver_circuit_learning_v1(
 /// after the durable SQLite claim and before dispatch. A failed recheck leaves
 /// the original claim pending, without invoking the learning worker. This is
 /// fail-closed validation, not an atomic transaction across independent owners.
+#[cfg(test)]
 pub(crate) async fn deliver_circuit_learning_with_post_claim_source_v1(
     store: &AutomationStore,
     backend: Option<&LearningIterationHandleV1>,
@@ -71,6 +73,31 @@ pub(crate) async fn deliver_circuit_learning_with_post_claim_source_v1(
         owners,
         DeliveryMode::FirstAttempt,
         Some(source_recheck),
+        /*admission*/ None,
+    )
+    .await
+}
+
+/// The supervised runtime retains its current readiness authority across
+/// owner I/O. Readback may reconcile closed admission; every business write
+/// still checks the complete admission boundary immediately before that call.
+pub(crate) async fn deliver_circuit_learning_for_runtime_v1(
+    store: &AutomationStore,
+    backend: Option<&LearningIterationHandleV1>,
+    request: LearningIterationRequestV1,
+    owners: LearningIterationOwnersV1,
+    state: &crate::AgentdState,
+    mode: DeliveryMode,
+    source_recheck: Option<PostClaimSourceCheck<'_>>,
+) -> Result<LearningIterationSnapshotV1, Error> {
+    delivery(
+        store,
+        backend,
+        request,
+        owners,
+        mode,
+        source_recheck,
+        Some(state),
     )
     .await
 }
@@ -89,6 +116,7 @@ pub async fn reconcile_circuit_learning_v1(
         owners,
         DeliveryMode::Readback,
         /*source_recheck*/ None,
+        /*admission*/ None,
     )
     .await
 }
@@ -143,6 +171,7 @@ async fn delivery(
     owners: LearningIterationOwnersV1,
     mode: DeliveryMode,
     source_recheck: Option<PostClaimSourceCheck<'_>>,
+    admission: Option<&crate::AgentdState>,
 ) -> Result<LearningIterationSnapshotV1, Error> {
     let backend = backend.ok_or(Error::OwnerUnavailable("learning backend is not installed"))?;
     let row = store
@@ -163,6 +192,7 @@ async fn delivery(
         }
         false
     } else {
+        require_admission(admission)?;
         store
             .claim_circuit_learning(intent, &request_digest)
             .await
@@ -172,8 +202,12 @@ async fn delivery(
         if let Some(recheck) = source_recheck {
             recheck.await?;
         }
+        require_admission(admission)?;
         reservation.submit(request.clone()).await?
     } else {
+        if let Some(state) = admission {
+            crate::learning_iteration::require_reconciliation_ready(state)?;
+        }
         reservation.readback(request.clone()).await?
     };
     if snapshot.request != request || snapshot.owners != owners {
@@ -186,13 +220,22 @@ async fn delivery(
     }
     let head = Sha256Digest::parse(completed.snapshot().head_digest.to_string())
         .map_err(|_| Error::WrongScope)?;
+    require_admission(admission)?;
     store
         .acknowledge_circuit_learning(intent, &request_digest, &head)
         .await
         .map_err(|_| Error::CommitUncertain)?;
+    require_admission(admission)?;
     store
         .retire_acknowledged_circuit_learning(intent, &request_digest, &head)
         .await
         .map_err(|_| Error::CommitUncertain)?;
     Ok(completed.snapshot().clone())
+}
+
+fn require_admission(state: Option<&crate::AgentdState>) -> Result<(), Error> {
+    if let Some(state) = state {
+        crate::learning_iteration::require_ready(state)?;
+    }
+    Ok(())
 }

@@ -260,3 +260,66 @@ async fn ack_cleanup_refuses_changed_request_owners_and_stale_ack_without_mutati
     store.close().await;
     Ok(())
 }
+
+#[tokio::test]
+async fn closed_admission_preserves_acknowledged_delivery_without_retirement() -> anyhow::Result<()>
+{
+    let daemon = AgentdFixture::new();
+    let original = CurrentEvidencePorts::new()?;
+    let (store, request, acknowledged) = acknowledged_before_retirement(&daemon, &original).await?;
+    let inspection = inspect(&store).await?;
+    assert_eq!(retired(&inspection, &request).await, 0);
+    let ports = Arc::new(UnavailableLearningPorts {
+        calls: AtomicUsize::new(/*v*/ 0),
+    });
+    let (state, cognitive) = admitted_state(&daemon).await;
+    crate::state::plasticity_admission_test_support::close_runtime_prerequisite(
+        &state,
+        crate::state::plasticity_admission_test_support::MissingRuntimePrerequisite::AdmissionOpen,
+    );
+    assert!(ok(state.plasticity_reconciliation_ready()));
+    assert!(!ok(state.plasticity_admission_ready()));
+    let (handle, bootstrap) = ok(learning_iteration_channel_v1(
+        daemon.identity.agent_id.clone(),
+        /*spawn_generation*/ 1,
+        original.inner.owners(),
+        ports.clone(),
+        original.inner.verifier.clone(),
+        /*capacity*/ 1,
+    ));
+    let mut bootstrap = ok(bootstrap.with_circuit_learning_delivery(request.clone()));
+    let delivery = bootstrap
+        .take_circuit_delivery()
+        .context("configured delivery")?;
+    drop(handle);
+    let cancellation = CancellationToken::new();
+    let actor = tokio::spawn(bootstrap.run(Arc::clone(&state), cancellation.clone()));
+    let delivery = tokio::spawn(delivery.run(store.clone(), state, cancellation.clone()));
+    tokio::time::sleep(Duration::from_millis(/*millis*/ 1100)).await;
+    assert_eq!(retired(&inspection, &request).await, 0);
+    assert_eq!(
+        ok(store
+            .circuit_learning_delivery(request.source_run_id.as_str())
+            .await),
+        Some(acknowledged)
+    );
+    assert_eq!(ports.calls.load(Ordering::SeqCst), 0);
+    assert!(!delivery.is_finished());
+    cancellation.cancel();
+    ok(ok(tokio::time::timeout(
+        Duration::from_secs(/*secs*/ 5),
+        delivery,
+    )
+    .await
+    .context("original delivery stop")?));
+    ok(ok(tokio::time::timeout(
+        Duration::from_secs(/*secs*/ 5),
+        actor,
+    )
+    .await
+    .context("original actor stop")?));
+    inspection.close().await;
+    cognitive.close().await;
+    store.close().await;
+    Ok(())
+}

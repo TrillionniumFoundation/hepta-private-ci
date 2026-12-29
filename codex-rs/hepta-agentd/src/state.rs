@@ -946,10 +946,19 @@ impl AgentdState {
             && !runtime.fenced)
     }
 
-    /// Plasticity proposal admission is available only on the live Running
-    /// generation after App Server readiness. This fences the long-lived
-    /// proposal owner with the same lifecycle boundary as other Agentd work.
+    /// Plasticity shares the complete runtime admission boundary with other
+    /// Agentd work. Its current proposal owner must also retain both queues;
+    /// App Server readiness or channel liveness alone is insufficient.
     pub(crate) fn plasticity_admission_ready(&self) -> Result<bool, AgentdError> {
+        Ok(self.automation_admission_ready()?
+            && self.plasticity_runtime.get().is_some_and(
+                crate::plasticity_learning_producer::AgentdLearningPlasticityProducerV1::owner_channel_open,
+            ))
+    }
+
+    /// Reconcile already claimed learning under the existing lifecycle and
+    /// live-owner boundary. This does not admit new work or durable updates.
+    pub(crate) fn plasticity_reconciliation_ready(&self) -> Result<bool, AgentdError> {
         self.refresh_generation()?;
         let runtime = self.runtime.lock().map_err(poisoned_state)?;
         Ok(runtime.lifecycle == AgentLifecycle::Running
@@ -1520,3 +1529,7 @@ pub(crate) fn checkpointed_objective_test_fixture()
 #[cfg(unix)]
 #[path = "state_checkpointed_intelligence.rs"]
 mod checkpointed_intelligence;
+
+#[cfg(test)]
+#[path = "state_plasticity_admission_test_support.rs"]
+pub(crate) mod plasticity_admission_test_support;

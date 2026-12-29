@@ -520,6 +520,8 @@ QUALIFICATION_SOURCE_SHA256 = {
         "research/hcsn_continuation_20261228/editing/results/pocket4_v1/"
         "COLLECTION_LOG.json"
     ): "509ec9da0701d14ea623b7c4617e8326769235c18c0187809974d8144b282e47",
+    # Preserve original COCO caption spellings and their per-caption text digests.
+    "qa/stem-bakeoff/coco_caption_sample_v1.json": "bdcd27245d5435820ddd6ef305b42bdeca236e4411839f1d209d314547567b23",
 }
 
 

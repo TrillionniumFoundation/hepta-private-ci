@@ -180,8 +180,8 @@ impl CircuitLearningDeliveryRuntimeV1 {
                 _ = interval.tick() => {}
             }
             // Readback retains the existing learning lifecycle boundary.
-            // Fresh claims below additionally require full ordinary admission.
-            if require_ready(&state).is_err() {
+            // Every business write below still requires full admission.
+            if require_reconciliation_ready(&state).is_err() {
                 continue;
             }
             for (index, request) in self.requests.iter().enumerate() {
@@ -202,6 +202,9 @@ impl CircuitLearningDeliveryRuntimeV1 {
                 // renewed stage signatures merely to release this local slot.
                 // Exact historical ACK cleanup publishes no learning snapshot.
                 if row.acknowledged_head.is_some() {
+                    if require_ready(&state).is_err() {
+                        continue;
+                    }
                     let retirement = crate::circuit_learning_delivery::retire_acknowledged_delivery(
                         &store,
                         request,
@@ -224,7 +227,7 @@ impl CircuitLearningDeliveryRuntimeV1 {
                     continue;
                 }
                 let claimed = row.request_digest.is_some();
-                if !claimed && !state.automation_admission_ready()? {
+                if !claimed && !state.plasticity_admission_ready()? {
                     continue;
                 }
                 if !claimed && self.source.requires_original_objective() {
@@ -233,44 +236,38 @@ impl CircuitLearningDeliveryRuntimeV1 {
                         result = state.require_circuit_learning_source(request) => result?,
                     }
                 }
-                let delivery = async {
-                    if claimed {
-                        crate::reconcile_circuit_learning_v1(
-                            &store,
-                            Some(&self.handle),
-                            request.clone(),
-                            self.owners.clone(),
-                        )
-                        .await
-                    } else if self.source.requires_original_objective() {
-                        // Reauthenticate the same original owners after the durable
-                        // claim, before any stage dispatch. The registered list
-                        // grants no replacement Objective or Circuit authority.
-                        let source_state: Arc<AgentdState> = Arc::clone(&state);
-                        let source_request = request.clone();
-                        crate::circuit_learning_delivery::deliver_circuit_learning_with_post_claim_source_v1(
-                            &store,
-                            Some(&self.handle),
-                            request.clone(),
-                            self.owners.clone(),
-                            Box::pin(async move {
-                                source_state
-                                    .require_circuit_learning_source(&source_request)
-                                    .await
-                                    .map_err(|_| LearningIterationRuntimeErrorV1::WrongScope)
-                            }),
-                        )
-                        .await
-                    } else {
-                        crate::deliver_circuit_learning_v1(
-                            &store,
-                            Some(&self.handle),
-                            request.clone(),
-                            self.owners.clone(),
-                        )
-                        .await
-                    }
+                let source_recheck: Option<
+                    crate::circuit_learning_delivery::PostClaimSourceCheck<'_>,
+                > = if !claimed && self.source.requires_original_objective() {
+                    // Reauthenticate the same original owners after the durable
+                    // claim. The write boundary rechecks full runtime admission
+                    // after this await, before dispatching any stage work.
+                    let source_state = Arc::clone(&state);
+                    let source_request = request.clone();
+                    Some(Box::pin(async move {
+                        source_state
+                            .require_circuit_learning_source(&source_request)
+                            .await
+                            .map_err(|_| LearningIterationRuntimeErrorV1::WrongScope)
+                    }))
+                } else {
+                    None
                 };
+                let mode = if claimed {
+                    crate::circuit_learning_delivery::DeliveryMode::Readback
+                } else {
+                    crate::circuit_learning_delivery::DeliveryMode::FirstAttempt
+                };
+                let delivery =
+                    crate::circuit_learning_delivery::deliver_circuit_learning_for_runtime_v1(
+                        &store,
+                        Some(&self.handle),
+                        request.clone(),
+                        self.owners.clone(),
+                        &state,
+                        mode,
+                        source_recheck,
+                    );
                 let result = tokio::select! {
                     _ = cancellation.cancelled() => return Ok(()),
                     result = delivery => result,

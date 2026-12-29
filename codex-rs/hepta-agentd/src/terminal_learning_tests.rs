@@ -346,7 +346,7 @@ async fn supervised_profile_freezes_fits_and_reads_back_actual_native_candidate(
     .unwrap();
     let cancellation = CancellationToken::new();
     let worker = tokio::spawn(bootstrap.run_with_clock(
-        fixtures.daemon.ready_state(),
+        fixtures.daemon.ready_state().await,
         cancellation.clone(),
         || Ok(50),
     ));

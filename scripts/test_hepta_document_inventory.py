@@ -82,5 +82,90 @@ class DocumentInventoryTests(unittest.TestCase):
             DOCS.verify_document_inventory(system, ["README.md", "docs/DEVELOPMENT.md"])
 
 
+class HistoricalExecutionReceiptTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.receipt_path = (
+            "research/hcsn_continuation_20261228/editing/results/"
+            "pocket4_v1/QUALIFICATION_STATUS.json"
+        )
+        cls.receipt = (DOCS.ROOT / cls.receipt_path).read_bytes()
+
+    def setUp(self):
+        self.system = DOCS.load("docs/governance/DOCUMENT_SYSTEM.json")
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        root_patch = patch.object(DOCS, "ROOT", self.root)
+        root_patch.start()
+        self.addCleanup(root_patch.stop)
+
+    def write(self, path, content):
+        target = self.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+
+    def test_original_execution_receipt_is_preserved(self):
+        self.write(self.receipt_path, self.receipt)
+        DOCS.verify_legacy(self.system, [self.receipt_path])
+
+    def test_changed_receipt_or_replacement_plan_is_rejected(self):
+        for content in (
+            self.receipt + b" ",
+            self.receipt.replace(b'"exit_code": 0', b'"exit_code": 1'),
+            b'{"milestones": ["new development plan"]}',
+        ):
+            with self.subTest(content=content):
+                self.write(self.receipt_path, content)
+                with self.assertRaisesRegex(SystemExit, "versioned-development-plan"):
+                    DOCS.verify_legacy(self.system, [self.receipt_path])
+
+    def test_same_receipt_at_another_path_is_rejected(self):
+        path = self.receipt_path.replace("pocket4_v1", "pocket4_v2")
+        self.write(path, self.receipt)
+        with self.assertRaisesRegex(SystemExit, "versioned-development-plan"):
+            DOCS.verify_legacy(self.system, [path])
+
+    def test_real_versioned_plans_are_rejected(self):
+        for name in (
+            "DEVELOPMENT_PLAN",
+            "MASTER_PLAN",
+            "IMPLEMENTATION_PLAN",
+            "UPGRADE_PLAN",
+            "ROADMAP",
+            "CURRENT_TRUTH",
+            "GAP_LEDGER",
+            "QUALIFICATION_STATUS",
+        ):
+            path = f"research/unregistered/{name}_V9.json"
+            with self.subTest(path=path):
+                self.write(path, b'{"milestones": ["new development plan"]}')
+                with self.assertRaisesRegex(SystemExit, "versioned-development-plan"):
+                    DOCS.verify_legacy(self.system, [path])
+
+    def test_missing_registered_receipt_is_rejected(self):
+        with self.assertRaisesRegex(SystemExit, "versioned-development-plan"):
+            DOCS.verify_legacy(self.system, [self.receipt_path])
+
+    def test_preserved_receipt_still_obeys_other_path_rules(self):
+        self.write(self.receipt_path, self.receipt)
+        self.system["forbiddenLegacyPathRules"].append(
+            {
+                "id": "another-path-rule",
+                "regex": "^research/hcsn_continuation_20261228/",
+            }
+        )
+        with self.assertRaisesRegex(SystemExit, "another-path-rule"):
+            DOCS.verify_legacy(self.system, [self.receipt_path])
+
+    def test_preserved_receipt_still_obeys_reference_rules(self):
+        self.write(self.receipt_path, self.receipt)
+        self.system["forbiddenLegacyReferenceRules"].append(
+            {"id": "another-reference-rule", "regex": "terminal_publication_confirmed"}
+        )
+        with self.assertRaisesRegex(SystemExit, "another-reference-rule"):
+            DOCS.verify_legacy(self.system, [self.receipt_path])
+
+
 if __name__ == "__main__":
     unittest.main()
