@@ -1,0 +1,354 @@
+--- candidate_v1/PROTOCOL_V1_ZH.md
++++ candidate_v2/PROTOCOL_V1_ZH.md
+@@ -118,10 +118,12 @@
+ 冻结资格包括以下实际证据：
+ 
+ 1. 3档27run全部时序、四轴余额、80操作quota、completion及partial历史；source/input/模型参数在前后保持身份一致。真实quote、模块hook counters与返回tensor bytes逐项相等。
+-2. setup和每slot选择前后，global/private RNG、payload、参数、raw input和neural counters不变；计划不执行未来Torch。parse拒绝错误objective、输入digest、截断输出、授权升级与超过10^7的work。这些是明确标识的坏结果探针，不是假装自然生成。
++2. setup和每slot选择前后，global/private RNG、payload、参数、raw input和neural counters不变；计划不执行未来Torch。3个native结果各做错误objective、输入digest、截断输出、授权升级、超过10^7的work等5个拒绝探针，再在第一档增加一个非根STATE的optimal upper<policy lower矛盾探针，共16个。逐STATE拒绝这种矛盾；这些是明确标识的坏结果探针，不是假装自然生成。
+ 3. root policy-gap≤10^-8 CU才可部署。失败策略保留其setup支出、日志、owner状态和原native输出；不提高门，不删除已声明baseline。
+ 4. 所有策略结束后才做source-direct references，比较真实输出与独立原模型调用，计入单列实验开销。完整实验全局neural hooks包括所有部署、reference和故障探针，不能只报告一条成功run的费用。
+-5. 一次预声明真实故障：额外image-first run在首个Linear前向处抛异常。已进入真实模型一次，setup/dispatch/model三次admission已消费，image完整quote不退；model和controller均failed，重试不改变owner且不再执行模型。它属于模型外失败资格，不并入成功NDU质量值。
++5. 一次预声明真实故障：额外image-first run在首个Linear前向处抛异常。已进入真实模型一次，setup/dispatch/model三次admission已消费，image完整quote不退；model和controller均failed，重试前后重新比较owner和GlobalMeter实际计数，确认没有新物理调用。它属于模型外失败资格，不并入成功NDU质量值。
+ 6. 所有有效输出、state和SQLite仅留私有目录。公开图、源码、整数cost、intervals、digests、完整不利比较、routing失败、科学/资源回执。旧三个checkpoint、raw inputs和权重不进Git。
+ 
+ 主结果只能称：已声明三请求服务完成合同下，有界原生NDU有限规划经真实adapter与共享owner落地的功能/数值资格。不能称解决了语义效用校准、同context四模态联合生成、全局训练最优、真实风险、外部交付或全部原目标blocker。
++
++执行前独审修订：保留原候选fa3441…及11文件于source_history/candidate_v1。每个run返回后先私有保存已知真实payload/emission/frontier/physical history，再做cost/reference/fault断言。外层异常处理和finally保存此前或仍在处理的run证据、进度journal、错误trace及部分QUALIFICATION；每个私有snapshot仅尝试写一次，写失败单列，不能伪称完整。source-direct reference也先私有落盘再比较。这些文件是实验取证，带resumable_authority=false，不是任意硬崩溃下的事务snapshot恢复；旧commit与snapshot之间的缺口表述保留。修订未改变数据、模型、收益、动作、预算、原生阈值或训练协议，且发生在首次科学执行之前。
+--- candidate_v1/native_codec.py
++++ candidate_v2/native_codec.py
+@@ -125,6 +125,8 @@
+         choice = None if row[2] == "-" else _integer(row[2])
+         state = dict(id=state_id, layer=node["layer"], choice=choice,
+                      optimal=_interval(row[3:5]), policy=_interval(row[5:7]))
++        if state["optimal"][1] < state["policy"][0]:
++            raise ValueError("native optimal and selected-policy enclosures contradict")
+         states.append(state)
+         current = []
+         for edge in edges:
+--- candidate_v1/preservation.py
++++ candidate_v2/preservation.py
+@@ -0,0 +1,86 @@
++"""Forensic experiment evidence; this is not transactional model-state recovery."""
++from dataclasses import asdict
++import hashlib
++import json
++from pathlib import Path
++import time
++
++
++class RunEvidence:
++    def __init__(self, public_directory):
++        self.public = Path(public_directory)
++        self.attempts = []
++        self.journal = self.public/"PROGRESS.jsonl"
++        with self.journal.open("x"):
++            pass
++
++    def _event(self, event, **fields):
++        row = dict(event=event,monotonic_seconds=time.perf_counter(),**fields)
++        with self.journal.open("a") as stream:
++            stream.write(json.dumps(row,sort_keys=True,allow_nan=False)+"\n")
++            stream.flush()
++
++    def begin(self, execution):
++        if any(row["execution"].run_id == execution.run_id for row in self.attempts):
++            raise ValueError("execution evidence identity reused")
++        item = dict(execution=execution,report=None,validation=None,snapshot=None,snapshot_attempted=False)
++        self.attempts.append(item)
++        self._event("run_registered",run_id=execution.run_id)
++        return item
++
++    def preserve(self, item):
++        """Exactly one save attempt; an I/O failure is retained, never called success."""
++        if item["snapshot_attempted"]:
++            return
++        item["snapshot_attempted"] = True
++        execution = item["execution"]
++        target = execution.private/"STATE_AND_OUTPUTS.pt"
++        try:
++            from qualification_helpers import private_torch_save
++            private_torch_save(target,dict(schema="hepta.control-forensic-state.v1",
++                resumable_authority=False,run_id=execution.run_id,
++                controller_state=execution.control_state,controller_frontier=asdict(execution.frontier),
++                controller_pending_ticket=None if execution.pending is None else asdict(execution.pending),
++                model_payloads={kind:process.payload for kind,process in execution.processes.items()},
++                model_frontiers={kind:asdict(process.frontier) for kind,process in execution.processes.items()},
++                model_physical_history={kind:process.physical_history for kind,process in execution.processes.items()},
++                emissions=execution.emissions))
++            raw = target.read_bytes()
++            item["snapshot"] = dict(file=target.name,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),
++                                    complete_write_returned=True,transactional_crash_recovery=False)
++        except Exception as error:
++            item["snapshot_error"] = dict(type=type(error).__name__,message=str(error)[:512],
++                file_exists=target.exists(),existing_bytes=target.stat().st_size if target.exists() else 0,
++                complete_write_returned=False)
++            raise
++        self._event("private_state_and_emission_saved",run_id=execution.run_id,identity=item["snapshot"])
++
++    def returned(self, item, report):
++        item["report"] = report
++        # Save before any cost, reference, failure-fixture or quality assertion.
++        self.preserve(item)
++        self._event("run_returned",run_id=item["execution"].run_id,passed=report["passed"])
++
++    def validated(self, item, validation):
++        item["validation"] = validation
++        self._event("run_validation_recorded",run_id=item["execution"].run_id,passed=validation["passed"])
++
++    def preserve_pending(self):
++        errors = []
++        for item in self.attempts:
++            if not item["snapshot_attempted"]:
++                try:
++                    self.preserve(item)
++                except Exception as error:
++                    errors.append(dict(run_id=item["execution"].run_id,type=type(error).__name__,message=str(error)[:512]))
++        return errors
++
++    def summary(self):
++        return [dict(run_id=item["execution"].run_id,policy=item["execution"].policy,
++            mac_budget=item["execution"].budget,execution_returned=item["report"] is not None,
++            execution_passed=None if item["report"] is None else item["report"]["passed"],
++            validation=item["validation"],private_snapshot=item["snapshot"],
++            snapshot_error=item.get("snapshot_error"),controller_phase=item["execution"].control_state["phase"],
++            completed_slots=len(item["execution"].slots),
++            known_actual_model_phases={kind:process.payload["phase"] for kind,process in item["execution"].processes.items()})
++            for item in self.attempts]
+--- candidate_v1/qualify_control.py
++++ candidate_v2/qualify_control.py
+@@ -7,6 +7,7 @@
+ import resource
+ import sys
+ import time
++import traceback
+ 
+ sys.dont_write_bytecode = True
+ os.environ["OMP_NUM_THREADS"] = "2"
+@@ -44,16 +45,7 @@
+     return run, source, identities
+ 
+ 
+-def main():
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--repo",required=True)
+-    parser.add_argument("--run-freeze",required=True)
+-    parser.add_argument("--expected-run-freeze-sha256",required=True)
+-    parser.add_argument("--private-inputs",required=True)
+-    parser.add_argument("--native",required=True)
+-    parser.add_argument("--public-output",required=True)
+-    parser.add_argument("--private-output",required=True)
+-    args = parser.parse_args()
++def execute(args, recovery):
+     began = time.perf_counter()
+     repo, freeze_path = Path(args.repo).resolve(), Path(args.run_freeze).resolve()
+     freeze, source, identities = load_freeze(repo,freeze_path,args.expected_run_freeze_sha256)
+@@ -74,6 +66,7 @@
+     from dispatcher import ControllerRun
+     from model_store import ModelStore
+     from native_runner import NativeRunner, write
++    from preservation import RunEvidence
+     from qualification_helpers import GlobalMeter, direct_reference, private_torch_save
+     from real_adapters import CAPABILITIES
+     from runtime_checks import purity_mark, require_pure
+@@ -89,6 +82,10 @@
+     public, private = Path(args.public_output), Path(args.private_output)
+     public.mkdir(mode=0o700,exist_ok=False)
+     private.mkdir(mode=0o700,exist_ok=False)
++    recovery.update(public=public,private=private,run_freeze_sha256=args.expected_run_freeze_sha256,
++                    source_freeze_sha256=freeze["source_manifest"]["sha256"])
++    evidence = RunEvidence(public)
++    recovery["evidence"] = evidence
+     torch.set_num_threads(2)
+     torch.set_num_interop_threads(1)
+     rng_before = torch.get_rng_state().clone()
+@@ -101,6 +98,7 @@
+         raise ValueError("native binary size differs from run freeze")
+     native = NativeRunner(native_path,freeze["native_binary"]["sha256"])
+     meter = GlobalMeter(store.models)
++    recovery["meter"] = meter
+     parameters_before, raw_before = store.parameter_digests(),tree_digest(inputs)
+     runs, comparisons, parser_negatives, failures = [], [], [], []
+     grouped = {}
+@@ -110,15 +108,19 @@
+             run_id = f"b{budget}-{policy}"
+             execution = ControllerRun(store,inputs,meter,budget,policy,run_id,
+                 private/run_id,public/run_id,freeze["source_manifest"]["sha256"],native)
++            attempt = evidence.begin(execution)
+             report = execution.execute()
++            evidence.returned(attempt,report)
+             validation = validate_run(report,execution)
++            evidence.validated(attempt,validation)
+             grouped[budget].append((execution,report,validation))
+             runs.append((execution,report,validation))
+             if not report["passed"]:
+                 failures.append(dict(run_id=run_id,error=report["error"]))
+             if policy == "native_ndu" and report["passed"]:
+                 mark = purity_mark(store,inputs,execution.processes,meter)
+-                parser_negatives.extend(dict(run_id=run_id,**row) for row in rejected_output_cases(execution))
++                parser_negatives.extend(dict(run_id=run_id,**row) for row in
++                    rejected_output_cases(execution,include_contradictory_state=budget==MAC_BUDGETS[0]))
+                 require_pure(mark,store,inputs,execution.processes,meter)
+ 
+     # Planning has ended. The audit never becomes an input to an earlier or later
+@@ -147,6 +149,7 @@
+     reference_began = time.perf_counter()
+     references = direct_reference(store,inputs)
+     reference_seconds = time.perf_counter()-reference_began
++    private_torch_save(private/"SOURCE_DIRECT_REFERENCES.pt",references)
+     reference_cost = {kind:{axis:value-before_reference[kind][axis] for axis,value in row.items()}
+                       for kind,row in meter.rows.items()}
+     reference_checks = {report["run_id"]:reference_comparison(execution,references)
+@@ -154,6 +157,7 @@
+ 
+     fault = ControllerRun(store,inputs,meter,1_300_000,"priority_image_text_speech","admitted_fault",
+         private/"admitted_fault",public/"admitted_fault",freeze["source_manifest"]["sha256"],native)
++    fault_attempt = evidence.begin(fault)
+     first_linear = next(module for module in store.models["image"].stem.modules() if isinstance(module,nn.Linear))
+ 
+     def injected_failure(module,args):
+@@ -164,6 +168,7 @@
+         fault_report = fault.execute()
+     finally:
+         hook.remove()
++    evidence.returned(fault_attempt,fault_report)
+     owner_before_retry = fault.owner.inspect("admitted_fault")
+     if fault_report["passed"] or owner_before_retry["run"]["used_operations"] != 3:
+         raise ValueError("actual fault did not occur after setup, decision and model admissions")
+@@ -176,12 +181,17 @@
+     if calls != 1:
+         raise ValueError("fault fixture did not actually enter the neural model exactly once")
+     retry_rejected = False
++    retry_counters_before = {kind:row.copy() for kind,row in meter.rows.items()}
+     try:
+         fault.dispatch(0)
+     except ValueError:
+         retry_rejected = True
+-    if not retry_rejected or fault.owner.inspect("admitted_fault") != owner_before_retry:
++    retry_counters_after = {kind:row.copy() for kind,row in meter.rows.items()}
++    if (not retry_rejected or fault.owner.inspect("admitted_fault") != owner_before_retry
++            or retry_counters_before != retry_counters_after):
+         raise ValueError("failed controller retried or changed the shared ledger")
++    evidence.validated(fault_attempt,dict(passed=True,expected_admitted_failure=True,
++                                        retry_caused_no_new_physical_calls=True))
+ 
+     same_sources = all(dict(bytes=(repo/name).stat().st_size,sha256=sha((repo/name).read_bytes())) == row
+                        for name,row in identities.items())
+@@ -194,6 +204,7 @@
+         and parameters_before == store.parameter_digests() and raw_before == tree_digest(inputs))
+     rng_preserved = torch.equal(rng_before,torch.get_rng_state())
+     meter.close()
++    recovery["meter_closed"] = True
+     if not source_and_input_unchanged or not rng_preserved:
+         raise ValueError("qualification changed a frozen source, model, input or global RNG")
+     private_torch_save(private/"ACTUAL_STATES_AND_OUTPUTS.pt",dict(
+@@ -203,6 +214,8 @@
+         offline_references=references))
+     if not torch.equal(rng_before,torch.get_rng_state()):
+         raise ValueError("private serialization changed the global Torch RNG")
++    if not failures and len(parser_negatives) != 16:
++        raise ValueError("not all sixteen frozen malformed-result probes were recorded")
+     result = dict(schema="hepta.completion-control-qualification.v1",passed=not failures,
+         source_freeze_sha256=freeze["source_manifest"]["sha256"],run_freeze_sha256=args.expected_run_freeze_sha256,
+         native_binary=freeze["native_binary"],source_and_input_unchanged=source_and_input_unchanged,
+@@ -214,9 +227,11 @@
+             action_sequence=[row["action"] for row in report["slots"]]) for _,report,validation in runs],
+         failures=failures,comparisons=comparisons,native_invocations=native.calls,
+         malformed_native_outputs_rejected=parser_negatives,reference_checks=reference_checks,
++        declared_malformed_result_probes=16,actual_run_preservation=evidence.summary(),
+         offline_reference_seconds=reference_seconds,offline_reference_neural_cost=reference_cost,
+         fault=dict(actual_neural_calls=calls,quoted_reservation=quoted,actual_debit=actual_debit,
+             statuses=statuses,retry_rejected=retry_rejected,operations_spent=3,
++            retry_neural_counters_before=retry_counters_before,retry_neural_counters_after=retry_counters_after,
+             failed_attempt_is_outside_successful_quotient=True),
+         entire_experiment_neural_counters=meter.rows,global_torch_rng_preserved=rng_preserved,
+         model_loading_seconds=loading_seconds,elapsed_seconds=time.perf_counter()-began,
+@@ -232,5 +247,57 @@
+     return 0 if result["passed"] else 1
+ 
+ 
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--repo",required=True)
++    parser.add_argument("--run-freeze",required=True)
++    parser.add_argument("--expected-run-freeze-sha256",required=True)
++    parser.add_argument("--private-inputs",required=True)
++    parser.add_argument("--native",required=True)
++    parser.add_argument("--public-output",required=True)
++    parser.add_argument("--private-output",required=True)
++    args = parser.parse_args()
++    recovery, code = {}, 1
++    try:
++        code = execute(args,recovery)
++    except Exception as error:
++        trace = traceback.format_exc()
++        evidence = recovery.get("evidence")
++        preservation_errors = [] if evidence is None else evidence.preserve_pending()
++        report = dict(schema="hepta.completion-control-qualification.v1",passed=False,
++            incomplete_qualification=True,error=dict(type=type(error).__name__,message=str(error)[:1024]),
++            run_freeze_sha256=recovery.get("run_freeze_sha256"),
++            source_freeze_sha256=recovery.get("source_freeze_sha256"),
++            actual_run_preservation=[] if evidence is None else evidence.summary(),
++            preservation_errors=preservation_errors,
++            whole_experiment_neural_counters=None if recovery.get("meter") is None else recovery["meter"].rows,
++            partial_evidence_is_not_transactional_crash_recovery=True,
++            private_tensors_or_raw_values_published=False)
++        public = recovery.get("public")
++        if public is not None:
++            # Existing primary evidence is immutable even when a later step fails.
++            target = public/"QUALIFICATION.json"
++            if target.exists():
++                target = public/"UNHANDLED_FAILURE.json"
++            try:
++                with target.open("x") as stream:
++                    json.dump(report,stream,sort_keys=True,indent=2,allow_nan=False)
++                    stream.write("\n")
++                with (public/"UNHANDLED_TRACEBACK.log").open("x") as stream:
++                    stream.write(trace)
++            except OSError as save_error:
++                report["failure_report_write_error"] = str(save_error)
++        print(json.dumps(dict(passed=False,error=report["error"],
++            preserved_attempts=len(report["actual_run_preservation"]),preservation_errors=preservation_errors)))
++        sys.stderr.write(trace)
++    finally:
++        evidence = recovery.get("evidence")
++        if evidence is not None:
++            evidence.preserve_pending()
++        if recovery.get("meter") is not None and not recovery.get("meter_closed",False):
++            recovery["meter"].close()
++    return code
++
++
+ if __name__ == "__main__":
+     raise SystemExit(main())
+--- candidate_v1/validation.py
++++ candidate_v2/validation.py
+@@ -56,7 +56,7 @@
+     return result
+ 
+ 
+-def rejected_output_cases(execution):
++def rejected_output_cases(execution, include_contradictory_state=False):
+     if execution.solution is None:
+         return []
+     path = Path(execution.public)/"native_plan"/"stdout.tsv"
+@@ -83,6 +83,19 @@
+     parts[-1] = "10000001"
+     changed[5] = "\t".join(parts)
+     bad["work_cap_exceeded"] = ("\n".join(changed)+"\n").encode()
++    if include_contradictory_state:
++        changed = lines.copy()
++        found = False
++        for index,line in enumerate(changed):
++            parts = line.split("\t")
++            if parts[0] == "STATE" and parts[1] != "0" and parts[3] != "-" and float(parts[5]) < 0:
++                parts[6:8] = ["0.00000000000000000e0"]*2
++                changed[index] = "\t".join(parts)
++                found = True
++                break
++        if not found:
++            raise ValueError("fixed graph lacks nonroot decision for contradiction probe")
++        bad["optimal_policy_enclosures_contradict"] = ("\n".join(changed)+"\n").encode()
+     rows = []
+     for name, value in bad.items():
+         try:
