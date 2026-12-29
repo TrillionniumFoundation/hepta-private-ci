@@ -1,0 +1,200 @@
+{
+  "schema": "ndu.dual-residual.actual-summary.v1",
+  "source_blob": "44f9496f3e36d65616e5b596add51a5d4cc036d8",
+  "owner_blob": "a00bead753703cd37d71f45493635081bb2c8f2a",
+  "independent_math_peer_blob": "5eefd0981ca2e1b343b189a3866227d6d246eafd",
+  "parent_result_blob": "1f537353bf8614eaa87dc8ff78ca7eb67ffdb441",
+  "job_id": "1a2c25747d4-49c7-17508",
+  "request_digest": "7920ffdd90157b2ebd72d40a7e9bae87903a89102e71b437aa40a7da9490493e",
+  "request_fingerprint": "8728257404914203438",
+  "complete": true,
+  "passed": true,
+  "counts": {
+    "constant_bound_recomputations": 0,
+    "integer_isqrt_call_upper_bound": 16,
+    "interval_sqrt_checkpoint_attempts": 8,
+    "model_calls": 0,
+    "new_control_solves": 0,
+    "new_root_searches": 0,
+    "postprocess_attempts": 4,
+    "postprocess_returned": 4,
+    "saved_forward_calls": 0,
+    "training_updates": 0,
+    "transcendental_calls": 0
+  },
+  "checkpoint_calls_total": 1525,
+  "elapsed_main_seconds": 0.026801694002642762,
+  "cases": [
+    {
+      "name": "M0_asymmetric_initial",
+      "passed": true,
+      "certificate": {
+        "L_upper_integer": "56501434708103651598535190991227880415035590917845",
+        "both_upper_bounds_not_worse": true,
+        "combined_distance_upper_integer": "77887557295081546240091086671052615402325380",
+        "combined_saved_z_envelope_error_upper_integer": "3011121315689476399313031795901365023589264658",
+        "denominator_power_of_two": 160,
+        "distance_formula": "(R + sqrt(R^2 + 8*mu*epsilon)) / (4*mu)",
+        "distance_upper_strictly_reduced": true,
+        "dual_distance_interval": {
+          "denominator_power_of_two": 160,
+          "lower_integer": "77887557295081546240091086671052323221396785",
+          "upper_integer": "77887557295081546240091086671052615402325380"
+        },
+        "encoder_or_neural_jacobian_error_included": false,
+        "envelope_upper_strictly_reduced": true,
+        "mu_positive_lower_integer": "130877389561583976056021262988433750267182619",
+        "new_policy_or_training_gain_claim": false,
+        "new_saved_z_formula_interval": {
+          "denominator_power_of_two": 160,
+          "lower_integer": "3011121315689476399313031795901365023589264657",
+          "upper_integer": "3011121315689476399313031795901365023589264658"
+        },
+        "original_saved_z_envelope_error_upper_integer": "350649534161866035865198321894843716841981948410",
+        "original_sqrt_gamma_distance_upper_integer": "9070121333279773604471240594835114730511336473",
+        "residual_norm_upper_integer": "13934910239188280125312946340030018080372",
+        "same_parent_fixed_objective": true,
+        "saved_z_numerical_error_upper_integer": "287462870564873969547541982683328",
+        "strict_improvement_is_not_an_acceptance_gate": true
+      }
+    },
+    {
+      "name": "M1_four_targets_binding",
+      "passed": true,
+      "certificate": {
+        "L_upper_integer": "53685857340411593290144660807124203712465422366507",
+        "both_upper_bounds_not_worse": true,
+        "combined_distance_upper_integer": "3993846502527504602936829667176836152945969514",
+        "combined_saved_z_envelope_error_upper_integer": "146707378286465983391737590598436536014221676489",
+        "denominator_power_of_two": 160,
+        "distance_formula": "(R + sqrt(R^2 + 8*mu*epsilon)) / (4*mu)",
+        "distance_upper_strictly_reduced": false,
+        "dual_distance_interval": {
+          "denominator_power_of_two": 160,
+          "lower_integer": "10039951782630282453183572020216579176000373565257195",
+          "upper_integer": "10039951782630282453183572020216579176000373565262752"
+        },
+        "encoder_or_neural_jacobian_error_included": false,
+        "envelope_upper_strictly_reduced": false,
+        "mu_positive_lower_integer": "131530437033824611361219326278109215441706478",
+        "new_policy_or_training_gain_claim": false,
+        "new_saved_z_formula_interval": {
+          "denominator_power_of_two": 160,
+          "lower_integer": "146707378286465983391737590598436536014221676488",
+          "upper_integer": "146707378286465983391737590598436536014221676489"
+        },
+        "original_saved_z_envelope_error_upper_integer": "146707378286465983391737590598436536014221676489",
+        "original_sqrt_gamma_distance_upper_integer": "3993846502527504602936829667176836152945969514",
+        "residual_norm_upper_integer": "1807126604633280741395684320980445066109644815001",
+        "same_parent_fixed_objective": true,
+        "saved_z_numerical_error_upper_integer": "538697360760983244014987840809799",
+        "strict_improvement_is_not_an_acceptance_gate": true
+      }
+    },
+    {
+      "name": "M2_overshoot_stop",
+      "passed": true,
+      "certificate": {
+        "L_upper_integer": "60378160848780121190398396224118672811821001854835",
+        "both_upper_bounds_not_worse": true,
+        "combined_distance_upper_integer": "0",
+        "combined_saved_z_envelope_error_upper_integer": "62290039452230552020595394232180",
+        "denominator_power_of_two": 160,
+        "distance_formula": "(R + sqrt(R^2 + 8*mu*epsilon)) / (4*mu)",
+        "distance_upper_strictly_reduced": false,
+        "dual_distance_interval": {
+          "denominator_power_of_two": 160,
+          "lower_integer": "789833183595030399116514239757287021",
+          "upper_integer": "789833183595030413760428626686138400"
+        },
+        "encoder_or_neural_jacobian_error_included": false,
+        "envelope_upper_strictly_reduced": false,
+        "mu_positive_lower_integer": "129880122461329836990889701578876625886338456",
+        "new_policy_or_training_gain_claim": false,
+        "new_saved_z_formula_interval": {
+          "denominator_power_of_two": 160,
+          "lower_integer": "62290039452230552020595394232180",
+          "upper_integer": "62290039452230552020595394232180"
+        },
+        "original_saved_z_envelope_error_upper_integer": "62290039452230552020595394232180",
+        "original_sqrt_gamma_distance_upper_integer": "0",
+        "residual_norm_upper_integer": "140381136755604327471940254991564",
+        "same_parent_fixed_objective": true,
+        "saved_z_numerical_error_upper_integer": "62290039452230552020595394232180",
+        "strict_improvement_is_not_an_acceptance_gate": true
+      }
+    },
+    {
+      "name": "M3_distinct_D_L",
+      "passed": true,
+      "certificate": {
+        "L_upper_integer": "98803504267786791685608391175522233454987993822182",
+        "both_upper_bounds_not_worse": true,
+        "combined_distance_upper_integer": "185517998351138497417937319439477799644402516",
+        "combined_saved_z_envelope_error_upper_integer": "12541777493533664147666553062429092472166819745",
+        "denominator_power_of_two": 160,
+        "distance_formula": "(R + sqrt(R^2 + 8*mu*epsilon)) / (4*mu)",
+        "distance_upper_strictly_reduced": true,
+        "dual_distance_interval": {
+          "denominator_power_of_two": 160,
+          "lower_integer": "185517998351138497417937319439476673501899621",
+          "upper_integer": "185517998351138497417937319439477799644402516"
+        },
+        "encoder_or_neural_jacobian_error_included": false,
+        "envelope_upper_strictly_reduced": true,
+        "mu_positive_lower_integer": "43217615292586855522500548070184130419857408",
+        "new_policy_or_training_gain_claim": false,
+        "new_saved_z_formula_interval": {
+          "denominator_power_of_two": 160,
+          "lower_integer": "12541777493533664147666553062429092472166819744",
+          "upper_integer": "12541777493533664147666553062429092472166819745"
+        },
+        "original_saved_z_envelope_error_upper_integer": "1085683620599363673333245081922829948481580417653",
+        "original_sqrt_gamma_distance_upper_integer": "16059434337762019736832798007614254195993711003",
+        "residual_norm_upper_integer": "10971616117676817573360423919888507414804",
+        "same_parent_fixed_objective": true,
+        "saved_z_numerical_error_upper_integer": "918456665151954667730327117500943",
+        "strict_improvement_is_not_an_acceptance_gate": true
+      }
+    }
+  ],
+  "source_before_after_equal": true,
+  "archive": {
+    "bytes": 924968,
+    "metadata_decimal": {
+      "ctime_ns": "1798556830472101909",
+      "dev": "66306",
+      "gid": "1000",
+      "ino": "27065019",
+      "mode": "33152",
+      "mtime_ns": "1798556830472101909",
+      "nlink": "1",
+      "size": "924968",
+      "uid": "1000"
+    },
+    "path": "/home/qian-qi/ndu-saved-control-dual-residual-282018-v1/artifacts/DUAL_RESIDUAL_COMPLETE.tar.gz",
+    "sha256": "7e3bd0088ff05624b51a8b10b3493efa50cf9f2593fd12cd25f10dc0d8999b8b"
+  },
+  "archive_roundtrip": {
+    "crc32": "b913d829",
+    "decoded_bytes": 4546560,
+    "member_count": 18,
+    "single_gzip_member": true,
+    "whole_member_roundtrip": true
+  },
+  "root_archive_download_complete": false,
+  "originals": [
+    {
+      "filename": "RESULT.original.json",
+      "bytes": 107116,
+      "sha256": "5ccdb8e062fefba8cbdc5f978ac4297fdec695edf01ff610dd49b1a2037b16d0"
+    },
+    {
+      "filename": "OUTER_RESULT.original.json",
+      "bytes": 31624,
+      "sha256": "e66a99c63557ac57d07da3e61cd1dee695a066858daa6c996bdcd547303b8411"
+    }
+  ],
+  "scope": "Postprocessing of all four fixed saved controls and true gradient enclosures; no new forward, control/root solve, model or training. Strict improvement was not an acceptance condition.",
+  "observed_empty_face_limitation": "M1 has no positive late control coordinates; the original rule assigns all four lambda rows zero. Its combined bound therefore retains the old bound. This observation motivates a separately frozen successor and does not alter this run."
+}
