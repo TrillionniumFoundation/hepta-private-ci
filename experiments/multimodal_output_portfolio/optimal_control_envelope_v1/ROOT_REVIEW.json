@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.ndu.finite-control.actual.root-review.v1",
+  "source_blob": "c5c67a4b254653dab02487dfbac0b5d3b9ac3b31",
+  "result_pin": {
+    "bytes": 44199,
+    "sha256": "fc13dc1ddfef60eea415c6437d7c8d5e4be395042dd5a8a2d39ff149e7c85c08"
+  },
+  "cases": 17,
+  "checks": 326,
+  "logical_operations": 6764,
+  "counts": {
+    "bellman_directions": 6,
+    "bellman_primal": 3,
+    "policy_evaluations": 24,
+    "smooth_evaluations": 9
+  },
+  "exact_policy_value_and_direction_comparisons": true,
+  "normalized_LSE_and_greedy_checks": "float64, fixed absolute tolerance 1e-10; not an interval proof",
+  "detected_examples": {
+    "at_theta_0_root_value": [
+      "-612",
+      "263"
+    ],
+    "at_theta_0_root_derivative": [
+      "-34974",
+      "69169"
+    ],
+    "tau_one_half_greedy": [
+      1,
+      0,
+      1
+    ],
+    "exact_optimal_policy_at_theta_0": [
+      1,
+      1,
+      1
+    ],
+    "near_active_actual_gain": [
+      "-1",
+      "16"
+    ],
+    "near_active_corrected_lower_bound": [
+      "-3",
+      "16"
+    ]
+  },
+  "source_identity_before_after_unchanged": true,
+  "model_entries": 0,
+  "replays": 0
+}
