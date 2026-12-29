@@ -72,6 +72,11 @@ runs:
           echo "TMP=$tmp"
         } >> "$GITHUB_ENV"
 
+    - name: Configure a private temporary parent (Windows)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      run: ./.github/scripts/setup-private-windows-temp.ps1 -BuildRoot $env:CI_BUILD_ROOT
+
     - name: Prefer the Git CLI for Cargo git dependencies
       shell: bash
       run: echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"

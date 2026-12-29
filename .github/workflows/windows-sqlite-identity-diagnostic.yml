@@ -5,6 +5,8 @@ on:
     paths:
       - scripts/windows_parent_identity_probe.py
       - .github/workflows/windows-sqlite-identity-diagnostic.yml
+      - .github/actions/setup-ci/action.yml
+      - .github/scripts/setup-private-windows-temp.ps1
   workflow_dispatch:
 
 permissions:
