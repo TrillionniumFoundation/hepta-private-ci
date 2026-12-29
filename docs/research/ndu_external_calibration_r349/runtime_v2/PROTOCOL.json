@@ -1,0 +1,150 @@
+{
+  "schema": "hepta.external-calibration.protocol.r349.v1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "objective": {
+    "information": "six public nonterminal states with fixed public costs and legal STOP",
+    "terminal": "sum of four correlated modality-score components and consistency, one joint outcome index",
+    "profile": {
+      "h": "1",
+      "rho": "1",
+      "lambda": "1/4",
+      "beta": "1/4",
+      "value_box": [
+        "-1",
+        "0"
+      ],
+      "known_stage_cost_box": [
+        "0",
+        "3/4"
+      ]
+    },
+    "transition_law": "frozen simulator.py, full joint outcome; no fitted law used for truth reference",
+    "scientific_scope": "finite synthetic task; no natural-media calibration or adoption",
+    "cost_scope": "stage costs are frozen synthetic utility costs; actual sample/adoption compute cost is uncalibrated"
+  },
+  "menu": {
+    "seeds": [
+      39001,
+      39002
+    ],
+    "states": [
+      "after.0.0",
+      "after.0.1",
+      "after.1.0",
+      "after.1.1",
+      "root.0",
+      "root.1"
+    ],
+    "actions": [
+      "cheap",
+      "balanced",
+      "quality"
+    ],
+    "stop": true,
+    "train_n": 256,
+    "calibration_n": [
+      64,
+      4096
+    ],
+    "critics_per_batch": [
+      "candidate",
+      "baseline"
+    ],
+    "comparisons": 144,
+    "delta": "1/32",
+    "uniform_log_upper": "10",
+    "train_stream": "random.Random(seed)",
+    "calibration_stream": "random.Random(seed + 10000000 + n)",
+    "candidates": "empirical optimal critic; three empirical fixed-action critics; train-only best-fixed baseline",
+    "baseline_selection": "mean of the two training root values; exact dyadic comparison; alphabetical ties",
+    "candidate_selection": "max lower action bound including STOP; alphabetical ties",
+    "baseline_policy": "same train-selected fixed action in every state, no calibration reselection",
+    "phase_order": [
+      "all train draws and critic freezes",
+      "all calibration rows and policy freezes",
+      "analytic full-law reference"
+    ],
+    "statistical_scope": "conditional-iid theorem; these fixed PRNG seeds are finite replay realizations, not randomness or coverage qualification"
+  },
+  "counters": {
+    "train_joint_indices": 9216,
+    "calibration_joint_indices": 149760,
+    "total_joint_indices": 158976,
+    "calibrated_value_terms": 299520,
+    "point_training_backups": 72,
+    "calibrated_backups": 144,
+    "exact_reference_backups_max": 216,
+    "inverses_max": 360,
+    "point_roots_max": 432,
+    "bisection_steps_per_point_root": 56,
+    "bisection_steps_max": 24192,
+    "true_row_checks": 144,
+    "state_policy_comparisons": 48,
+    "root_c10_comparisons": 8,
+    "train_completed_state_files": 48,
+    "original_c8_kept": true,
+    "extra_direct_residual_bound_does_not_change_selection": true
+  },
+  "limits": {
+    "profile_required": "private-ml-cpu600-as16g-art96m-v1",
+    "profile_contract_source": "Root read of currently installed colab_private_cpu600.py",
+    "root_must_verify_actual_plan_fields": true,
+    "cpu_cores": 1,
+    "provider_timeout_seconds": 600,
+    "internal_science_seconds": 480,
+    "internal_finalization_deadline_seconds": 580,
+    "alarm_seconds": 590,
+    "cpu_soft_seconds": 550,
+    "cpu_hard_seconds": 560,
+    "internal_address_space_bytes": 1073741824,
+    "one_work_operation_calls": 2000000,
+    "one_work_integer_bits": 4096,
+    "work_counter_scope": "parent interval primitives and explicit sampler/moment/selected-policy charges; not every Python instruction, Fraction gcd, IO, or PRNG internal rejection",
+    "source_text_bytes_max": 1572864,
+    "private_input_file_bytes_max": 4194303,
+    "individual_output_bytes_max": 2097152,
+    "root_trace_bytes_max": 2097152,
+    "aggregate_reserved_output_bytes_max": 8388608,
+    "files_max": 1024,
+    "saved_evidence_reads_max": 16777216,
+    "archive_named_reads_max": 16777216,
+    "archive_bytes_max": 4194303,
+    "whole_task_artifact_budget_bytes": 33554432,
+    "archive_name": "R349_EVIDENCE.tar.gz",
+    "no_splitting_on_oversize": true
+  },
+  "execution": {
+    "entry": "LAUNCH.py",
+    "private_input_basename": "calibration-source.json",
+    "source_input_environment": "HEPTA_PRIVATE_INPUT_ROOT",
+    "work_subdirectory": "r349_external_calibration_282018_v2",
+    "input_is_read_only": true,
+    "work_create_only": true,
+    "third_party_packages": [],
+    "subprocesses": 0,
+    "network_calls": 0,
+    "pip_calls": 0,
+    "neural_calls": 0,
+    "backward_calls": 0,
+    "old_scientific_replays": 0,
+    "adoptions": 0,
+    "runtime": "CPython >=3.10 binary64; actual version/flags/limits recorded; no full transitive-runtime-file claim",
+    "root_sole_dispatcher": true,
+    "normal_plan_and_request_id_bound_by_root": true
+  },
+  "failure_semantics": {
+    "first_exception_identity_retained_with_traceback": true,
+    "later_cleanup_errors_separate": true,
+    "no_unknown_retry": true,
+    "no_resampling_to_pass": true,
+    "no_radius_or_threshold_adjustment": true,
+    "caught_sampler_failure_saves_returned_uniform_draws_and_decoded_joint_index_prefix": true,
+    "interrupted_process_or_filesystem_failure_does_not_guarantee_full_receipt": true,
+    "result_snapshot_excludes_itself_and_later_archive_finalization": true,
+    "bootstrap_managed_list_self_exclusion_explicit": true,
+    "all_false_and_unresolved_events_retained": true,
+    "statistical_event_failure_does_not_itself_make_the_menu_incomplete": true,
+    "numerical_conditional_theorem_conflicts_reported_separately": true,
+    "shared_launcher_primary_object": true
+  }
+}
