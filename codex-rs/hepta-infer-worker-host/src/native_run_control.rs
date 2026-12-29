@@ -11,6 +11,7 @@ use super::AppServerModelDriver;
 use super::NativeOwnerAuthority;
 use super::NativeRunOutput;
 use super::NativeRunStatus;
+use super::ReservedTurnInput;
 use super::Result;
 
 /// Explicit local capacity policy; the first request pins the journal's limit.
@@ -163,10 +164,12 @@ impl AppServerModelDriver {
         match self
             .run_once(
                 control,
-                &request_id,
-                prompt,
-                context_query,
-                intelligence,
+                ReservedTurnInput {
+                    request_id: &request_id,
+                    prompt,
+                    context_query,
+                    intelligence,
+                },
                 cancellation,
                 &mut pending_capture,
             )

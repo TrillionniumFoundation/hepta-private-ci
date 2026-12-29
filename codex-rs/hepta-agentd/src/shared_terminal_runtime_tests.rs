@@ -383,6 +383,7 @@ mod historical;
 
 #[path = "native_terminal_capture_tests.rs"]
 mod capture;
+pub(crate) use capture::Capture;
 
 #[path = "cross_owner_terminal_relation_tests.rs"]
 mod cross_owner_relation;

@@ -59,17 +59,28 @@ pub(super) struct Fixture {
     pub ledger_bytes_before: BTreeMap<String, Vec<u8>>,
 }
 
+pub(super) struct ObservationContext {
+    pub objective_digest: Digest32,
+    pub run_snapshot_digest: Digest32,
+    pub read_action: codex_hepta_types::StableId,
+    pub selection_id: codex_hepta_types::StableId,
+}
+
 fn populate(
     sink: &Arc<IntuitionPolicyLearningSink>,
     signing: &Signing,
     label: &str,
     unit: u64,
+    context: &ObservationContext,
 ) -> DatasetSnapshotReceiptV3 {
     sink.with_writer(|writer| {
         let mut predecessor = Digest32::ZERO;
-        for (action, value) in [("read", FixedQ32::ONE), ("abstain", FixedQ32::ZERO)] {
+        for (action, value) in [
+            (context.read_action.as_str(), FixedQ32::ONE),
+            ("abstain", FixedQ32::ZERO),
+        ] {
             let name = format!("{label}-{action}");
-            let mut decision = owners::decision(&name);
+            let mut decision = owners::decision(&name, context);
             decision.selected_candidate_id = id(action);
             let evidence = signing.sign(
                 LearningEvidenceRoleV1::Generator,
@@ -107,7 +118,7 @@ fn populate(
         }
         let plan = DatasetFreezePlanV2 {
             snapshot_id: id(&format!("{label}-dataset")),
-            objective_digest: digest("native-objective"),
+            objective_digest: context.objective_digest,
             inclusion_policy_digest: digest("qualified-terminal-episodes"),
         };
         let payload =
@@ -123,6 +134,16 @@ fn populate(
 
 impl Fixture {
     pub async fn new() -> Self {
+        Self::with_context(ObservationContext {
+            objective_digest: digest("native-objective"),
+            run_snapshot_digest: digest("native-run-snapshot"),
+            read_action: id("read"),
+            selection_id: id("recipient-independent-selection"),
+        })
+        .await
+    }
+
+    pub(super) async fn with_context(context: ObservationContext) -> Self {
         let temp_root = std::env::temp_dir()
             .canonicalize()
             .expect("canonical temporary root");
@@ -232,16 +253,22 @@ impl Fixture {
             )
             .expect("B host"),
         );
-        let (a, sign_a) = owners::learning(&root.path().join("a-ledger"), now, 1);
+        let (a, sign_a) = owners::learning(
+            &root.path().join("a-ledger"),
+            now,
+            /*unit*/ 1,
+            context.objective_digest,
+        );
         let (b, sign_b) = owners::learning(
             &root.path().join("b-evaluation-ledger"),
             super::super::now_pair()
                 .expect("actual B microsecond clock")
                 .1,
-            1_000,
+            /*unit*/ 1_000,
+            context.objective_digest,
         );
-        let dataset_a = populate(&a, &sign_a, "training-a", 1);
-        let dataset_b = populate(&b, &sign_b, "evaluation-b", 1_000);
+        let dataset_a = populate(&a, &sign_a, "training-a", /*unit*/ 1, &context);
+        let dataset_b = populate(&b, &sign_b, "evaluation-b", /*unit*/ 1_000, &context);
         assert_ne!(
             dataset_a.snapshot.dataset_digest,
             dataset_b.snapshot.dataset_digest
@@ -293,10 +320,10 @@ impl Fixture {
             producer_id: id("generator"),
             generation: Generation::new(2).expect("candidate generation"),
             sensor_id: id("native-qualified-state"),
-            objective_digest: digest("native-objective"),
-            run_snapshot_digest: digest("native-run-snapshot"),
+            objective_digest: context.objective_digest,
+            run_snapshot_digest: context.run_snapshot_digest,
             unit_profile_digest: digest("native-reward-units"),
-            action_ids: vec![id("read"), id("abstain")],
+            action_ids: vec![context.read_action, id("abstain")],
             minimum_samples_per_action: 1,
         };
         let candidate = a
@@ -348,8 +375,14 @@ impl Fixture {
         let snapshot_b = b
             .with_writer(|writer| writer.snapshot().expect("B snapshot"))
             .expect("B owner");
-        let (qualification, selection) =
-            evaluation::qualify(root.path(), &candidate, &dataset_b, &snapshot_b, &sign_b);
+        let (qualification, selection) = evaluation::qualify(
+            root.path(),
+            &candidate,
+            &dataset_b,
+            &snapshot_b,
+            &sign_b,
+            context.selection_id,
+        );
         let policy =
             CrossOwnerTerminalRecipientPolicyV1::new(consumer_b, id("selector"), Arc::clone(&b));
         let final_use_binding = FinalUseBinding {
