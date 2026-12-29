@@ -4,7 +4,9 @@
 //! augmented coordinate, including bias, is regularized. Cholesky and its
 //! residual check qualify a binary64 solve; the returned Q24 words separately
 //! satisfy parameter bounds and an exact integer squared-L2 edit budget.
-//! This produces action rows only, with no adoption or reward authority.
+//! This Q24-prior extension produces action rows only, with no adoption or reward
+//! authority. It has a distinct module/API from the binary64-prior compiler on
+//! the decentralized-cell-learning-native research branch.
 
 use std::collections::BTreeSet;
 use std::fmt;
@@ -27,7 +29,7 @@ pub struct AnchoredHeadPriorV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub enum HeadRidgeErrorV1 {
+pub enum AnchoredHeadRidgeErrorV1 {
     InvalidPrior,
     ContractMismatch,
     NumericallyUnresolved,
@@ -35,13 +37,13 @@ pub enum HeadRidgeErrorV1 {
     TrustRegion,
 }
 
-impl fmt::Display for HeadRidgeErrorV1 {
+impl fmt::Display for AnchoredHeadRidgeErrorV1 {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{self:?}")
     }
 }
 
-impl std::error::Error for HeadRidgeErrorV1 {}
+impl std::error::Error for AnchoredHeadRidgeErrorV1 {}
 
 impl AnchoredHeadPriorV1 {
     /// Parameters are action-major, with the bias last in each augmented row.
@@ -50,7 +52,7 @@ impl AnchoredHeadPriorV1 {
         action_ids: Vec<StableId>,
         lambda_q24: i64,
         parameters_q24: Vec<i64>,
-    ) -> Result<Self, HeadRidgeErrorV1> {
+    ) -> Result<Self, AnchoredHeadRidgeErrorV1> {
         if !(1..=64).contains(&feature_width)
             || !(1..=16).contains(&action_ids.len())
             || action_ids.iter().collect::<BTreeSet<_>>().len() != action_ids.len()
@@ -60,7 +62,7 @@ impl AnchoredHeadPriorV1 {
                 .iter()
                 .any(|x| !(-MAX_CELL_HEAD_Q24_V1..=MAX_CELL_HEAD_Q24_V1).contains(x))
         {
-            return Err(HeadRidgeErrorV1::InvalidPrior);
+            return Err(AnchoredHeadRidgeErrorV1::InvalidPrior);
         }
         Ok(Self {
             feature_width,
@@ -114,8 +116,8 @@ pub fn solve_anchored_head_ridge_v1(
     statistics: &HeadStatisticsV1,
     prior: &AnchoredHeadPriorV1,
     maximum_delta_l2_q24: u64,
-) -> Result<AnchoredHeadSolutionV1, HeadRidgeErrorV1> {
-    use HeadRidgeErrorV1 as E;
+) -> Result<AnchoredHeadSolutionV1, AnchoredHeadRidgeErrorV1> {
+    use AnchoredHeadRidgeErrorV1 as E;
     let contract = statistics.contract();
     let contract_digest = contract.digest().map_err(|_| E::ContractMismatch)?;
     if contract.feature_width != prior.feature_width
@@ -244,5 +246,5 @@ pub fn solve_anchored_head_ridge_v1(
 }
 
 #[cfg(test)]
-#[path = "head_ridge_tests.rs"]
+#[path = "anchored_head_ridge_tests.rs"]
 mod tests;

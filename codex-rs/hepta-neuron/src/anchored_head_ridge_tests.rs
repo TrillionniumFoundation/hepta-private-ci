@@ -89,14 +89,14 @@ fn prior_and_objective_substitution_fail_before_solving() {
     let wrong = must(HeadStatisticsV1::from_rows(contract.clone(), &rows));
     assert_eq!(
         solve_anchored_head_ridge_v1(&wrong, &prior, u64::MAX),
-        Err(HeadRidgeErrorV1::ContractMismatch)
+        Err(AnchoredHeadRidgeErrorV1::ContractMismatch)
     );
     contract.objective_digest = anchored_head_ridge_objective_v1();
     contract.prior_digest = Digest32::of_bytes(b"claimed-anchor");
     let wrong = must(HeadStatisticsV1::from_rows(contract, &rows));
     assert_eq!(
         solve_anchored_head_ridge_v1(&wrong, &prior, u64::MAX),
-        Err(HeadRidgeErrorV1::ContractMismatch)
+        Err(AnchoredHeadRidgeErrorV1::ContractMismatch)
     );
 }
 
@@ -130,7 +130,7 @@ fn exact_edit_budget_checks_represented_words_at_the_boundary() {
     assert_eq!(solution.edit_squared_l2_q48, (Q as u128 / 2).pow(2));
     assert_eq!(
         solve_anchored_head_ridge_v1(&statistics, &prior, Q as u64 / 2 - 1),
-        Err(HeadRidgeErrorV1::TrustRegion)
+        Err(AnchoredHeadRidgeErrorV1::TrustRegion)
     );
 }
 
@@ -157,7 +157,7 @@ fn infeasible_output_range_is_rejected_even_with_large_edit_budget() {
     let statistics = must(HeadStatisticsV1::from_rows(contract, &rows));
     assert_eq!(
         solve_anchored_head_ridge_v1(&statistics, &prior, u64::MAX),
-        Err(HeadRidgeErrorV1::ParameterRange)
+        Err(AnchoredHeadRidgeErrorV1::ParameterRange)
     );
 }
 
@@ -190,7 +190,7 @@ fn prior_rejects_nonpositive_regularization_and_malformed_shapes() {
             /*lambda_q24*/ 0,
             prior.parameters_q24.clone()
         ),
-        Err(HeadRidgeErrorV1::InvalidPrior)
+        Err(AnchoredHeadRidgeErrorV1::InvalidPrior)
     );
     prior.parameters_q24.pop();
     assert_eq!(
@@ -200,6 +200,6 @@ fn prior_rejects_nonpositive_regularization_and_malformed_shapes() {
             Q,
             prior.parameters_q24
         ),
-        Err(HeadRidgeErrorV1::InvalidPrior)
+        Err(AnchoredHeadRidgeErrorV1::InvalidPrior)
     );
 }

@@ -8,6 +8,7 @@ use std::collections::BTreeSet;
 use std::fmt;
 
 use codex_hepta_types::Digest32;
+use codex_hepta_types::Digest32Builder;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
@@ -169,18 +170,23 @@ impl HeadStatisticsV1 {
         self.samples.len()
     }
 
-    /// Pin the exact sample identities and moments, independently of shard order.
+    /// Bind the semantic contract, sorted sample identities and exact moments.
+    /// Equal moments from different declared samples have different identities.
     pub fn digest(&self) -> Result<Digest32, HeadLearningErrorV1> {
-        let mut bytes = b"hepta.head-statistics.q48.unit-weight.v1\0".to_vec();
-        bytes.extend_from_slice(self.contract.digest()?.as_array());
-        bytes.extend_from_slice(&(self.samples.len() as u64).to_be_bytes());
+        let mut digest = Digest32Builder::default();
+        digest.update(b"hepta.head-statistics.q48.v1\0");
+        digest.update(self.contract.digest()?.as_array());
+        digest.update(&(self.samples.len() as u64).to_be_bytes());
         for sample in &self.samples {
-            bytes.extend_from_slice(sample.as_array());
+            digest.update(sample.as_array());
         }
-        for moment in self.gram_q48.iter().chain(&self.rhs_q48) {
-            bytes.extend_from_slice(&moment.to_be_bytes());
+        for moments in [&self.gram_q48, &self.rhs_q48] {
+            digest.update(&(moments.len() as u64).to_be_bytes());
+            for moment in moments {
+                digest.update(&moment.to_be_bytes());
+            }
         }
-        Ok(Digest32::of_bytes(&bytes))
+        Ok(digest.finish())
     }
 
     pub fn gram_q48(&self) -> &[i128] {
