@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.hcsn.preserved-admission-before-fix.v1",
+  "baseline_commit": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "implementation_sha256": "0072176effaac1fc552ee2d8fa7d103b75b1e07be5eb1430d67aa60214307eff",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scope": "Extract of the initial actual CPU run before the owning implementation was changed; this is not a post-fix execution.",
+  "observation": {
+    "name": "legacy_gap_reproduced",
+    "passed": true,
+    "actual_update_norm": 14.143284625573845,
+    "declared_update_norm": 0.1802775637551689,
+    "issued_trust_radius": 1.0,
+    "decision": "accepted",
+    "metrics": {
+      "retained_action_leakage": 0.0,
+      "anchor_pair_error": 5.693223670277803e-13,
+      "anchor_forward_steps": 1,
+      "loss_before": 0.0004883994173816179,
+      "loss_after": 4.878077770267786e-24,
+      "replay_steps": 32,
+      "retained_replay_drift": 0.0
+    }
+  }
+}
