@@ -1,0 +1,40 @@
+{
+  "scope": "FP32 scan only vs FP64 scipy.linalg.expm, no model loads or training",
+  "runtime_sha256": "98b91862d51003aadb4286854df2a5652449584b0dca234d864d0d38545cd66d",
+  "checker_sha256": "77b491f9d1202d81a4399d926ba754504cfd2176ffa45750c5d6c6c2b17db05d",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "shape": [
+    6,
+    37,
+    13
+  ],
+  "seed": 861097,
+  "scalar_channel_steps_per_condition": 2886,
+  "repeated_decay_drive": 0.15130162448432782,
+  "chunk_lengths": [
+    1,
+    6,
+    24,
+    6
+  ],
+  "max_absolute_errors": {
+    "recursive": {
+      "boundary_trace": 1.3179110649463865e-06,
+      "boundary": 1.4826487770847052e-07,
+      "ready": 1.9779357585125723e-07
+    },
+    "reset": {
+      "boundary_trace": 5.419649862226095e-07,
+      "boundary": 5.889019016880326e-08,
+      "ready": 5.3069488470391946e-08
+    },
+    "split": {
+      "boundary_trace": 0.0,
+      "boundary": 0.0,
+      "ready": 0.0
+    }
+  },
+  "tolerance": 5e-05,
+  "passed": true
+}

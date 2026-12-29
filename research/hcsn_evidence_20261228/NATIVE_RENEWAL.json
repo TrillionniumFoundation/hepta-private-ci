@@ -1,0 +1,153 @@
+{
+  "scope": "One synthetic 8-event sequence per size. HIA recurrence and heads. CPU NumPy dense matrices, channels, coefficient preparation, RMS and gates.",
+  "sequence": "evaluate.scenarios()[1][-1:, :8]",
+  "x_sha256": "d1964f23eaa1ccdfe0ef4634702afb8f58bd47984c22779dc586660c5537c5d2",
+  "sources": {
+    "native_renewal.py": "adc651ae12a42e3560e60deda97270321391617c059359bfaa62fb4cc704a69a",
+    "runtime.py": "98b91862d51003aadb4286854df2a5652449584b0dca234d864d0d38545cd66d",
+    "evaluate.py": "04f51e381fcb4a4dca545a296b6ce50baa141f582d1e20472df9d984edbef3c0"
+  },
+  "builds": {
+    "q24_admission": {
+      "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "f9f7097212cf487dbdf7518e758cc5468b86839fd336708bbce30272c81cd6f5",
+      "artifact_sha256": "4a6049ad80adff2c9bb08404fd8da5a3bb85ce7c554150f12e02a46e7d41ca50",
+      "artifact_bytes": 13720,
+      "machine_text_bytes": 326,
+      "object_sha256": "14a46934facfda59b1cd76ed0ea0a6086037c7c8d6c5ac7286ac49a44a0f7ead",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "q24_admission"
+      ],
+      "source_sha256": "7130ccf11c81c0fd60e806c4817df56884ea7dbd88aaef90a08474e8786a366b",
+      "interpreter_cases": 15
+    },
+    "q24_dot": {
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "3d94530fd6e7a17c4167393250a1ad0856f6bb32232effd07a41eb14586cf40a",
+      "artifact_sha256": "57da1c115aa860d0c545f6534ed3608aa80e0ed1d587e35fef8bc3e707c3fd92",
+      "artifact_bytes": 13712,
+      "machine_text_bytes": 1593,
+      "object_sha256": "16a48071e3975fdbc0d2cab93ce2df102631dc5b000f10d44a8781830384f3a7",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "q24_dot"
+      ],
+      "source_sha256": "d259c4b6f845de1d4d2e4921a1f9e0f7cfcc243df1f5a396e20fbb77687d17ce"
+    },
+    "q24_renewal": {
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+      "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+      "artifact_bytes": 13720,
+      "machine_text_bytes": 2735,
+      "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "exports": [
+        "q24_renewal"
+      ],
+      "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+    }
+  },
+  "maxima_tolerance": 2e-05,
+  "valid_edge_lanes": 3,
+  "invalid_rejected": 7,
+  "sizes": [
+    {
+      "preset": "0.1B",
+      "parent": "bb307e26b71aea479d9a191ad026d41e551d2d4a878eb94d1ebcfff2562636ae",
+      "width": 1024,
+      "layers": 24,
+      "tensor_count": 208,
+      "native_step_calls": 192,
+      "exact_integer_state_pairs": 196608,
+      "exact_integer_dot_checks": 224,
+      "terminal_state_max_abs": 5.364418029785156e-07,
+      "hidden_max_abs": 2.980232238769531e-07,
+      "head_max_abs": {
+        "PERC": 5.180491839951173e-07,
+        "MEM": 4.863863232174026e-07,
+        "PRED": 4.7490859955701126e-07,
+        "CTRL": 5.538982250641311e-07,
+        "VERIFY": 5.097267283815654e-07,
+        "ACT": 7.340344225781337e-07,
+        "LEARN": 7.35154952025141e-07
+      },
+      "action_ids": [
+        4,
+        0,
+        4,
+        4,
+        3,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "preset": "0.5B",
+      "parent": "d28185f4e1324b7e029e47f9ee3a74fb46e6d79cef5dcabaf76d126deca7d527",
+      "width": 2048,
+      "layers": 30,
+      "tensor_count": 256,
+      "native_step_calls": 240,
+      "exact_integer_state_pairs": 491520,
+      "exact_integer_dot_checks": 224,
+      "terminal_state_max_abs": 5.364418029785156e-07,
+      "hidden_max_abs": 3.5762786865234375e-07,
+      "head_max_abs": {
+        "PERC": 8.324397882120138e-07,
+        "MEM": 7.604844185493675e-07,
+        "PRED": 1.3430293535066085e-06,
+        "CTRL": 1.0884690020418475e-06,
+        "VERIFY": 6.737072091311802e-07,
+        "ACT": 7.468643516972406e-07,
+        "LEARN": 1.1865934830268543e-06
+      },
+      "action_ids": [
+        4,
+        0,
+        4,
+        4,
+        3,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "preset": "1B",
+      "parent": "e80302402571870144f07a384b2a02f950200b323f6460ea71a036df788505f9",
+      "width": 2560,
+      "layers": 38,
+      "tensor_count": 320,
+      "native_step_calls": 304,
+      "exact_integer_state_pairs": 778240,
+      "exact_integer_dot_checks": 224,
+      "terminal_state_max_abs": 5.960464477539062e-07,
+      "hidden_max_abs": 4.76837158203125e-07,
+      "head_max_abs": {
+        "PERC": 3.884442765667018e-06,
+        "MEM": 1.4661361440460041e-06,
+        "PRED": 8.093932706287887e-07,
+        "CTRL": 1.0936426768637375e-06,
+        "VERIFY": 1.1561058599340868e-06,
+        "ACT": 1.1968751287838586e-06,
+        "LEARN": 6.909075800365372e-07
+      },
+      "action_ids": [
+        4,
+        0,
+        4,
+        4,
+        3,
+        4,
+        4,
+        2
+      ]
+    }
+  ]
+}

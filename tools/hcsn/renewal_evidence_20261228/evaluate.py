@@ -137,7 +137,7 @@ def replay(path, output):
         rec["edit"] = dict(native_calls=g.native_calls, changed_f32={
             key:int(np.count_nonzero(val != model.pair("heads."+key.split("_")[1])[0]))
             for key, val in edited.items()}, patch_sha256=sha256((output/"patch.npz").read_bytes()).hexdigest())
-        rec["restore_max"] = float(abs(linear(h, *model.pair("heads.PRED"))-heads["PRED"]).max())
+        rec["parent_replay_max"] = float(abs(linear(h, *model.pair("heads.PRED"))-heads["PRED"]).max())
         rec["state_bytes"] = int(sum(a.nbytes+b.nbytes for a,b in end)//len(x))
     rec["real"] = {k:real_metrics(streams, p) for k,p in predictions.items()}
     rec["synthetic"] = {}
@@ -145,11 +145,16 @@ def replay(path, output):
         scores = p[n:]-cost
         if k == "dense":
             scores = heads["ACT"][n:]
-        if k in ("slower", "faster"):
+        elif k == "reset":
+            scores = reset["ACT"][n:]
+        elif k in ("slower", "faster"):
             scores = heads[k+"_ACT"][n:]
         rec["synthetic"][k] = route(scores, allow, cost, y)
     rec["fee_1_5"] = {k:route(heads[k][n:], allow, cost, y, 1.5)
                       for k in ("ACT", "fee_ACT")}
+    for k in ("compact","ema"):
+        rec["fee_1_5"][k] = route(predictions[k][n:]-1.5*cost, allow, cost, y, 1.5)
+    rec["fee_1_5"]["external_reprice"] = route(heads["ACT"][n:]-.5*cost, allow, cost, y, 1.5)
     rec["signals"] = dict(perc_max_error=float(abs(heads["PERC"]-x[:, :, :4]).max()),
         verify_errors=int(np.sum((heads["VERIFY"] > 0) != x[:, :, 12:16])),
         positive_blocked=int(np.sum((heads["ACT"][n:] > 0) & ~allow)),
