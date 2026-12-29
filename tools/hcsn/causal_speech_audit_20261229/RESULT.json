@@ -1,0 +1,93 @@
+{
+  "start": "c723cb5ca5a3332da5dcca52129198a59507875b",
+  "end": "f8348ee430fcb6ec201c673b10bda82125c4d060",
+  "files": 115,
+  "distinct_blobs": 103,
+  "commits": 19,
+  "changed": {
+    "added": 113,
+    "modified": 2
+  },
+  "recovered": [
+    "experiments/multimodal_output_portfolio/residual_hcsn_replay_20261229/PRE_RUN_PROTOCOL.json",
+    "experiments/multimodal_output_portfolio/residual_hcsn_replay_20261229/SOURCE_FREEZE.json",
+    "experiments/multimodal_output_portfolio/residual_hcsn_replay_20261229/THEORY_ZH.md",
+    "experiments/multimodal_output_portfolio/residual_hcsn_replay_20261229/__init__.py",
+    "experiments/multimodal_output_portfolio/residual_hcsn_replay_20261229/replay.py"
+  ],
+  "speech": {
+    "silence": {
+      "mse": 0.0001556248335939075,
+      "pooled": 0.0001556248335939075,
+      "snr_db": 0.0,
+      "better_than_silence": false
+    },
+    "training_mean_waveform": {
+      "mse": 0.00018208515302734618,
+      "pooled": 0.00018208515302734618,
+      "snr_db": -0.6819563540565203,
+      "better_than_silence": false
+    },
+    "hcsn_state_cyclic_swapped_state": {
+      "mse": 0.00022295736101103349,
+      "pooled": 0.00022295736101103349,
+      "snr_db": -1.5614291523946453,
+      "better_than_silence": false
+    },
+    "hcsn_state_normal": {
+      "mse": 0.00022295950237362691,
+      "pooled": 0.00022295950237362697,
+      "snr_db": -1.5614708633966046,
+      "better_than_silence": false
+    },
+    "hcsn_state_zero_state": {
+      "mse": 0.05759863664097721,
+      "pooled": 0.05759863664097721,
+      "snr_db": -25.683333037409565,
+      "better_than_silence": false
+    },
+    "mlp_cyclic_swapped_state": {
+      "mse": 0.0002591971656888725,
+      "pooled": 0.0002591971656888725,
+      "snr_db": -2.215513481720591,
+      "better_than_silence": false
+    },
+    "mlp_normal": {
+      "mse": 0.0002595081310141871,
+      "pooled": 0.0002595081310141871,
+      "snr_db": -2.220720698299446,
+      "better_than_silence": false
+    },
+    "mlp_zero_state": {
+      "mse": 0.005774046599093949,
+      "pooled": 0.005774046599093949,
+      "snr_db": -15.694013844473464,
+      "better_than_silence": false
+    }
+  },
+  "tests": 64,
+  "valid_samples": 180493,
+  "costs": {
+    "hcsn_state": {
+      "active_parameters": 282912,
+      "allocated_parameters": 285024,
+      "dense_forward_macs_per_example": 925696
+    },
+    "mlp": {
+      "active_parameters": 283848,
+      "allocated_parameters": 283848,
+      "dense_forward_macs_per_example": 279684
+    }
+  },
+  "source_records": 3000,
+  "moment_maxima": {
+    "root_error": 1.1957218526946478e-14,
+    "mean_error": 2.220446049250313e-16,
+    "variance_error": 1.1102230246251565e-16,
+    "implicit_residual": 2.220446049250313e-16,
+    "derivative_error": 1.6325732432598272e-11
+  },
+  "public_results_only": true,
+  "training_runs": 0,
+  "actions": 0
+}
