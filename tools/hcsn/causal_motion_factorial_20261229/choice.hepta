@@ -1,0 +1,41 @@
+hia-asm.v1 hepta.hia.program.v9 motion_readout_choice
+fn choose(input:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf)
+  src:usize = buffer.len(input)
+  dst:usize = buffer.len(output)
+  n:usize = const() {"value":32}
+  m:usize = const() {"value":8}
+  i_ok:bool = compare.eq(src,n)
+  o_ok:bool = compare.eq(dst,m)
+  sizes:bool = bool.and(i_ok,o_ok)
+  branch sizes read(input,output) error()
+block read(x:readbuf,y:mutbuf)
+  z:usize = const() {"value":0}
+  b:usize = const() {"value":8}
+  c:usize = const() {"value":16}
+  d:usize = const() {"value":24}
+  feature:u64 = buffer.load.u64.le(x,z)
+  cut:u64 = buffer.load.u64.le(x,b)
+  left:u64 = buffer.load.u64.le(x,c)
+  right:u64 = buffer.load.u64.le(x,d)
+  maxword:u64 = const() {"value":16777216}
+  last:u64 = const() {"value":15}
+  good0:bool = compare.le(feature,maxword)
+  good1:bool = compare.le(cut,maxword)
+  good2:bool = compare.le(left,last)
+  good3:bool = compare.le(right,last)
+  goodx:bool = bool.and(good0,good1)
+  goody:bool = bool.and(good2,good3)
+  valid:bool = bool.and(goodx,goody)
+  branch valid act(y,feature,cut,left,right) error()
+block act(out:mutbuf,value:u64,threshold:u64,a:u64,b1:u64)
+  smaller:bool = compare.lt(value,threshold)
+  chosen:u64 = select(smaller,a,b1)
+  index:usize = const() {"value":0}
+  _ = buffer.store.u64.le(out,index,chosen)
+  success:u32 = const() {"value":0}
+  ret(success)
+block error()
+  failure:u32 = const() {"value":1}
+  ret(failure)
+end
