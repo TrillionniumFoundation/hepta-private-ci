@@ -1,0 +1,118 @@
+{
+  "schema": "ndu.video-final100-mixture.root-observation.v1",
+  "scope": "Original H terminal, complete stdout and complete outer result; full local archive/member review is in progress.",
+  "job": {
+    "host": "rog",
+    "id": "1a2c2f48700-49c7-18a9c",
+    "request_digest": "516d4d2220153bdaf8039998cba154324f3949a7ada22dc0765614db9708054a",
+    "request_fingerprint": "5867430698496113626",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 1388,
+    "stderr_bytes": 0
+  },
+  "outer_pin": {
+    "bytes": 59728,
+    "sha256": "208dfadba22e21b52c1fa0fc03a53ee42f0b32119a1a36cea4ad8248e9acc5e3"
+  },
+  "complete": true,
+  "source_input_after_complete": true,
+  "scientific_complete": true,
+  "capture_complete": true,
+  "first_error": null,
+  "child_attempts": 1,
+  "actual_counts": {
+    "backwards": 0,
+    "bias_adds": 9120228,
+    "dense_macs": 376092768,
+    "full_forwards": 28,
+    "gamma_fits": 2,
+    "hcsn_sample_tokens": 22848,
+    "hcsn_stem_calls": 56,
+    "initializations": 2,
+    "linear_calls": 742,
+    "metric_calls": 12,
+    "ndu_root_calls": 0,
+    "optimizer_updates": 0,
+    "predicted_frames": 816,
+    "test_pixel_loads": 0,
+    "weight_loads": 2,
+    "window_presentations": 204
+  },
+  "outcomes": [
+    {
+      "COPY_minus_final100": 0.0005118698128998385,
+      "COPY_minus_mixture": 0.0005240651762694597,
+      "arm": "residual_hcsn_state",
+      "gamma": 0.8676432977852819,
+      "split": "train"
+    },
+    {
+      "COPY_minus_final100": 0.0001916301854841991,
+      "COPY_minus_mixture": 0.0001916301854841991,
+      "arm": "residual_mlp",
+      "gamma": 1,
+      "split": "train"
+    },
+    {
+      "COPY_minus_final100": -0.00021099309434701656,
+      "COPY_minus_mixture": -0.00015910212676539836,
+      "arm": "residual_hcsn_state",
+      "gamma": 0.8676432977852819,
+      "split": "validation"
+    },
+    {
+      "COPY_minus_final100": -0.00013067066429826076,
+      "COPY_minus_mixture": -0.00013067066429826076,
+      "arm": "residual_mlp",
+      "gamma": 1,
+      "split": "validation"
+    }
+  ],
+  "original_result_pin": {
+    "bytes": 451828,
+    "metadata_decimal": {
+      "ctime_ns": "1798567139330274835",
+      "dev": "66306",
+      "gid": "1000",
+      "ino": "27205290",
+      "mode": "33152",
+      "mtime_ns": "1798567139330274835",
+      "nlink": "1",
+      "size": "451828",
+      "uid": "1000"
+    },
+    "path": "/home/qian-qi/ndu-video-final100-copy-mix-a809-282018-v1/output/RESULT.json",
+    "sha256": "ad95dd525abbf0efa2d588e49f6eb12fb8697e2007ddc79991d0da03321f1308"
+  },
+  "original_archive": {
+    "bytes": 11174588,
+    "metadata_decimal": {
+      "ctime_ns": "1798567140019271867",
+      "dev": "66306",
+      "gid": "1000",
+      "ino": "27205295",
+      "mode": "33152",
+      "mtime_ns": "1798567140019271867",
+      "nlink": "1",
+      "size": "11174588",
+      "uid": "1000"
+    },
+    "path": "/home/qian-qi/ndu-video-final100-copy-mix-a809-282018-v1/artifacts/VIDEO_FINAL100_MIX_COMPLETE.tar.gz",
+    "sha256": "62781c62b49c19030e4e63f7653ab5fc642a2dd30de42aaf5ae59c574ccb1c59"
+  },
+  "remote_whole_archive_roundtrip": {
+    "crc32": "bd762428",
+    "decoded_bytes": 13383680,
+    "member_count": 41,
+    "single_gzip_member": true,
+    "whole_member_roundtrip": true
+  },
+  "local_full_archive_review": "PENDING_FIXED_VERSION_READBACK",
+  "quality_conclusion": "Both train-only mixtures remain worse than COPY on the historical validation split; original step-zero selection is unchanged.",
+  "ndu_net_improvement_claim": false,
+  "new_holdout_claim": false,
+  "new_training_updates": 0,
+  "wall_seconds": 2.4792706290027127
+}
