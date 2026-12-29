@@ -1,0 +1,107 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_interval_gate
+fn q30_issue(state:mutbuf,input:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,input:readbuf)
+  first:usize = const() {"value":0}
+  second:usize = const() {"value":8}
+  third:usize = const() {"value":16}
+  im:usize = const() {"value":24}
+  il:usize = const() {"value":32}
+  ip:usize = const() {"value":40}
+  ca:usize = const() {"value":32}
+  cb:usize = const() {"value":40}
+  cc:usize = const() {"value":48}
+  alt:usize = const() {"value":56}
+  base:usize = const() {"value":64}
+  chosen:usize = const() {"value":72}
+  zero:u64 = const() {"value":0}
+  active:u64 = buffer.load.u64.le(state,first)
+  phase:u64 = buffer.load.u64.le(state,second)
+  adopt:bool = compare.ne(active,zero)
+  begin:bool = compare.eq(phase,zero)
+  a0:u64 = buffer.load.u64.le(state,ca)
+  b0:u64 = buffer.load.u64.le(state,cb)
+  c0:u64 = buffer.load.u64.le(state,cc)
+  a1:u64 = buffer.load.u64.le(input,first)
+  b1:u64 = buffer.load.u64.le(input,second)
+  c1:u64 = buffer.load.u64.le(input,third)
+  mword:u64 = buffer.load.u64.le(input,im)
+  lword:u64 = buffer.load.u64.le(input,il)
+  parent:u64 = buffer.load.u64.le(input,ip)
+  aword:u64 = select(begin,a1,a0)
+  bword:u64 = select(begin,b1,b0)
+  cword:u64 = select(begin,c1,c0)
+  _ = buffer.store.u64.le(state,ca,aword)
+  _ = buffer.store.u64.le(state,cb,bword)
+  _ = buffer.store.u64.le(state,cc,cword)
+  a:i64 = int.cast(aword) {"mode":"checked"}
+  b:i64 = int.cast(bword) {"mode":"checked"}
+  c:i64 = int.cast(cword) {"mode":"checked"}
+  m:i64 = int.cast(mword) {"mode":"wrap"}
+  l:i64 = int.cast(lword) {"mode":"wrap"}
+  q:i64 = const() {"value":1073741824}
+  half:i64 = const() {"value":536870912}
+  bits:i64 = const() {"value":30}
+  low:i64 = const() {"value":0}
+  x:i64 = int.mul.checked(a,m)
+  y:i64 = int.mul.checked(b,l)
+  z:i64 = int.mul.checked(c,q)
+  product:i64 = int.add.checked(x,y)
+  sum:i64 = int.add.checked(product,z)
+  rounded:i64 = int.add.checked(sum,half)
+  raw:i64 = int.shr.checked(rounded,bits)
+  below:bool = compare.lt(raw,low)
+  above:bool = compare.gt(raw,q)
+  positive:i64 = select(below,low,raw)
+  clipped:i64 = select(above,q,positive)
+  candidate:u64 = int.cast(clipped) {"mode":"checked"}
+  output:u64 = select(adopt,candidate,parent)
+  _ = buffer.store.u64.le(state,alt,candidate)
+  _ = buffer.store.u64.le(state,base,parent)
+  _ = buffer.store.u64.le(state,chosen,output)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+fn square_loss(p:u64,outcome:u64) -> (u64) effects(trap) entry(entry)
+block entry(p:u64,outcome:u64)
+  q:u64 = const() {"value":1073741824}
+  one:u64 = const() {"value":1}
+  yes:bool = compare.eq(outcome,one)
+  complement:u64 = int.sub.checked(q,p)
+  distance:u64 = select(yes,complement,p)
+  loss:u64 = int.mul.checked(distance,distance)
+  ret(loss)
+end
+fn q30_feedback(state:mutbuf,outcome:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,outcome:u64)
+  first:usize = const() {"value":0}
+  second:usize = const() {"value":8}
+  left:usize = const() {"value":16}
+  right:usize = const() {"value":24}
+  alt:usize = const() {"value":56}
+  base:usize = const() {"value":64}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  active:u64 = buffer.load.u64.le(state,first)
+  phase:u64 = buffer.load.u64.le(state,second)
+  so_far:u64 = buffer.load.u64.le(state,left)
+  original:u64 = buffer.load.u64.le(state,right)
+  candidate:u64 = buffer.load.u64.le(state,alt)
+  parent:u64 = buffer.load.u64.le(state,base)
+  u:u64 = call(candidate,outcome) {"function":"square_loss"}
+  v:u64 = call(parent,outcome) {"function":"square_loss"}
+  shadow:u64 = int.add.checked(so_far,u)
+  control:u64 = int.add.checked(original,v)
+  win:bool = compare.lt(shadow,control)
+  complete:bool = compare.eq(phase,one)
+  winner:u64 = select(win,one,zero)
+  next:u64 = select(complete,winner,active)
+  start:u64 = select(complete,zero,one)
+  a:u64 = select(complete,zero,shadow)
+  b:u64 = select(complete,zero,control)
+  _ = buffer.store.u64.le(state,first,next)
+  _ = buffer.store.u64.le(state,second,start)
+  _ = buffer.store.u64.le(state,left,a)
+  _ = buffer.store.u64.le(state,right,b)
+  status:u32 = const() {"value":0}
+  ret(status)
+end
