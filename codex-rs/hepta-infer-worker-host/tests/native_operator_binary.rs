@@ -27,9 +27,7 @@ use tokio::time::timeout;
 
 #[path = "support/operator_training_fixture.rs"]
 mod fixture;
-#[path = "../src/operator_action_sample.rs"]
-mod operator_action_sample;
-use operator_action_sample::OperatorResult;
+use fixture::OperatorResult;
 
 fn binary(name: &str) -> OperatorResult<PathBuf> {
     if name == "codex"

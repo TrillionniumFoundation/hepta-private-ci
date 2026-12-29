@@ -62,6 +62,8 @@ mod fixture;
 mod operator_action_sample;
 #[path = "../src/operator_memory_training.rs"]
 mod operator_memory_training;
+#[path = "support/operator_training_owners.rs"]
+mod training_owners;
 
 use fixture::digest;
 use fixture::id;
@@ -132,7 +134,8 @@ async fn native_operator_private_pairs_enter_real_memory_and_model_consumers_the
             model: fixture::MODEL.into(),
             timeout: Duration::from_secs(20),
         };
-        let (authorizer, issuer) = fixture::fixture_authorizer(&runtime_root, utilities.len())?;
+        let (authorizer, issuer) =
+            training_owners::fixture_authorizer(&runtime_root, utilities.len())?;
         let owner = Arc::new(
             NativeTurnObservationOwnerV1::new(
                 host.agent_id().clone(),
@@ -158,7 +161,7 @@ async fn native_operator_private_pairs_enter_real_memory_and_model_consumers_the
             &root.join("inference.journal"),
             /*capacity*/ 16_384,
         )?;
-        let (parent, binding, plan) = fixture::parent()?;
+        let (parent, binding, plan) = training_owners::parent()?;
         let make_task = |index, utility, usage| {
             PreparedCalibratedTaskV1::new(PreparedCalibratedTaskInputV1 {
                 config: &config,

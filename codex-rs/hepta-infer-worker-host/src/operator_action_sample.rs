@@ -19,7 +19,10 @@ use codex_hepta_intuition::CalibratedDispositionV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
-pub(crate) type OperatorResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
+#[path = "operator_score_semantics.rs"]
+mod score_semantics;
+pub(crate) use score_semantics::OperatorResult;
+pub(crate) use score_semantics::operator_score_semantics_digest_v1;
 
 /// The host freezes this partition before issuing the actual request. It is
 /// absent from the teacher prompt; no external predecision authority is claimed.
@@ -91,17 +94,6 @@ mod memory;
 // Shared source is also included by tests that do not construct a Memory owner.
 #[allow(unused_imports)]
 pub(crate) use memory::NativeActionMemoryIngressV1;
-
-/// Freeze the actual supplied score meanings, not an opaque unexplained hash.
-pub(crate) fn operator_score_semantics_digest_v1(text: &str) -> OperatorResult<Digest32> {
-    if text.is_empty() || text.len() > 4096 {
-        return Err("score semantics must contain 1..4096 bytes".into());
-    }
-    Ok(Digest32::of_parts(&[
-        b"hepta.operator.calibrated-score-semantics.v1",
-        text.as_bytes(),
-    ]))
-}
 
 impl PreparedCalibratedTaskV1 {
     /// Additional task material is part of the actual complete input. It is
