@@ -21,7 +21,6 @@ use codex_hepta_memory as memory;
 use codex_hepta_neuron::HcsnPenPhaseV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
-use codex_hepta_types::StableId;
 
 #[allow(dead_code, reason = "only local test owners are used")]
 #[path = "../src/native_terminal_owners_test_support.rs"]
@@ -41,10 +40,6 @@ use owners::digest;
 use support::fleet;
 
 const SIZE: usize = 10_664;
-
-fn id(value: &str) -> StableId {
-    owners::id(value).expect("test ID")
-}
 
 struct Owner {
     artifacts: art::LearningArtifactOwnerService,
@@ -77,15 +72,16 @@ async fn load(
     host: &AgentdSharedReplayHostV1,
     owner: &art::LearningArtifactOwnerService,
     publication: &pen::Publication,
-) -> Result<PublishedHcsnPenPhaseModelV1, HcsnPenModelErrorV1> {
-    host.load_pen_phase(
-        owner,
-        publication.manifest.clone(),
-        publication.source.policy_id(),
-        File::open(&publication.snapshot).expect("signed snapshot"),
-        File::open(&publication.payload).expect("published payload"),
-    )
-    .await
+) -> TestResult<Result<PublishedHcsnPenPhaseModelV1, HcsnPenModelErrorV1>> {
+    Ok(host
+        .load_pen_phase(
+            owner,
+            publication.manifest.clone(),
+            publication.source.policy_id(),
+            File::open(&publication.snapshot)?,
+            File::open(&publication.payload)?,
+        )
+        .await)
 }
 
 struct Panel<'a> {
@@ -173,7 +169,7 @@ async fn exercise(
         artifact_config,
         owner: Some(Owner { artifacts }),
     };
-    let publication = pen::publish(&mut fixture, payload, |_| {}).await;
+    let publication = pen::publish(&mut fixture, payload, |_| {}).await?;
     let source_use = HcsnPenPhaseProfileV1::source_use_digest(&publication.source)?;
     assert_eq!(publication.manifest.bytes_digest, expected);
     assert_eq!(publication.manifest.generation.get(), 1);
@@ -193,7 +189,7 @@ async fn exercise(
     assert_eq!(entry.content_digest, expected);
     assert_eq!(entry.generation, publication.manifest.generation);
     let host = consumer(&fixture.source, &fixture.identity)?;
-    let mut model = load(&host, &owner, &publication).await?;
+    let mut model = load(&host, &owner, &publication).await??;
     let (first, dev_first) = evaluate(&host, &owner, &publication, &mut model, &panel).await?;
     drop(model);
     drop(host);
@@ -212,7 +208,7 @@ async fn exercise(
     assert_eq!(current.witness_digest(), restored.witness_digest());
     assert_eq!(current.trust_digest(), restored.trust_digest());
     let host = consumer(&source, &fixture.identity)?;
-    let mut model = load(&host, &owner, &publication).await?;
+    let mut model = load(&host, &owner, &publication).await??;
     let (second, dev_second) = evaluate(&host, &owner, &publication, &mut model, &panel).await?;
     assert_eq!(first, second);
     assert_eq!(dev_first, dev_second);
@@ -249,7 +245,7 @@ async fn exercise(
     let owner = art::LearningArtifactOwnerService::open(config)?;
     let host = consumer(&source, &fixture.identity)?;
     assert!(matches!(
-        load(&host, &owner, &publication).await,
+        load(&host, &owner, &publication).await?,
         Err(HcsnPenModelErrorV1::Source(
             SharedTerminalCellError::Source(memory::CognitiveStoreError::AccessDenied(_))
         ))

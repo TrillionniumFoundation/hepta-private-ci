@@ -15,11 +15,13 @@ use super::WitnessMode;
 use super::digest;
 use super::id;
 use super::support::MODEL;
+use super::support::TestResult;
 use super::support::load;
 use super::support::publish;
 
 #[tokio::test]
-async fn pen_rejects_signed_wrong_family_source_normalization_and_nonfinite_payload() {
+async fn pen_rejects_signed_wrong_family_source_normalization_and_nonfinite_payload()
+-> TestResult<()> {
     for case in 0..5 {
         let mut fixture = Fixture::new(WitnessMode::Writable).await;
         let mut payload = MODEL.to_vec();
@@ -33,30 +35,31 @@ async fn pen_rejects_signed_wrong_family_source_normalization_and_nonfinite_payl
             4 => manifest.predecessor_ids = vec![id("first-parent"), id("second-parent")],
             _ => {}
         })
-        .await;
+        .await?;
         fixture.state.mark_app_server_ready().expect("ready");
         let task = fixture.start();
         assert!(matches!(
-            fixture.handle.call(publication.request()).await,
+            fixture.handle.call(publication.request()?).await,
             Err(Error::PenPhase(_))
         ));
         fixture.cancellation.cancel();
         task.await.expect("join").expect("shutdown");
     }
+    Ok(())
 }
 
 #[tokio::test]
-async fn pen_registered_finite_overflow_emits_no_logits_and_destroys_handle() {
+async fn pen_registered_finite_overflow_emits_no_logits_and_destroys_handle() -> TestResult<()> {
     let mut fixture = Fixture::new(WitnessMode::Writable).await;
     let mut payload = MODEL.to_vec();
     let readout = 4 + 2050 + 48 + 24 + 48;
     for field in readout..readout + 48 {
         payload[8 + 4 * field..12 + 4 * field].copy_from_slice(&f32::MAX.to_le_bytes());
     }
-    let publication = publish(&mut fixture, &payload, |_| {}).await;
+    let publication = publish(&mut fixture, &payload, |_| {}).await?;
     fixture.state.mark_app_server_ready().expect("ready");
     let task = fixture.start();
-    let model = load(&fixture, &publication).await;
+    let model = load(&fixture, &publication).await?;
     assert!(matches!(
         fixture
             .handle
@@ -81,12 +84,14 @@ async fn pen_registered_finite_overflow_emits_no_logits_and_destroys_handle() {
     ));
     fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
+    Ok(())
 }
 
 #[tokio::test]
-async fn pen_loaded_adapter_rechecks_owner_dataset_withdrawal_and_permanently_closes() {
+async fn pen_loaded_adapter_rechecks_owner_dataset_withdrawal_and_permanently_closes()
+-> TestResult<()> {
     let mut fixture = Fixture::new(WitnessMode::Writable).await;
-    let publication = publish(&mut fixture, MODEL, |_| {}).await;
+    let publication = publish(&mut fixture, MODEL, |_| {}).await?;
     let owner = fixture.owner.as_mut().expect("owner");
     let mut model = owner
         .replay
@@ -148,18 +153,19 @@ async fn pen_loaded_adapter_rechecks_owner_dataset_withdrawal_and_permanently_cl
             .await
             .is_err()
     );
+    Ok(())
 }
 
 #[tokio::test]
-async fn pen_manifest_expiry_after_load_closes_the_live_runtime_handle() {
+async fn pen_manifest_expiry_after_load_closes_the_live_runtime_handle() -> TestResult<()> {
     let mut fixture = Fixture::new(WitnessMode::Writable).await;
     let publication = publish(&mut fixture, MODEL, |manifest| {
         manifest.expires_at = manifest.created_at + 3_000
     })
-    .await;
+    .await?;
     fixture.state.mark_app_server_ready().expect("ready");
     let task = fixture.start();
-    let model = load(&fixture, &publication).await;
+    let model = load(&fixture, &publication).await?;
     let now = crate::authbus_ingress::now_ms().expect("clock");
     tokio::time::sleep(Duration::from_millis(
         publication.manifest.expires_at.saturating_sub(now) + 1,
@@ -189,4 +195,5 @@ async fn pen_manifest_expiry_after_load_closes_the_live_runtime_handle() {
     ));
     fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
+    Ok(())
 }

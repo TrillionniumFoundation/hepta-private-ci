@@ -28,7 +28,6 @@ use codex_hepta_learning_artifacts as art;
 use codex_hepta_memory as memory;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
-use codex_hepta_types::StableId;
 use core_test_support::responses;
 use tokio_util::sync::CancellationToken;
 
@@ -47,10 +46,6 @@ use owners as authbus_ingress;
 use owners::TestResult;
 use owners::digest;
 use support::fleet;
-
-fn id(name: &str) -> StableId {
-    owners::id(name).expect("fixture ID")
-}
 
 struct Owner {
     artifacts: art::LearningArtifactOwnerService,
@@ -137,10 +132,11 @@ impl<'a> PenInput<'a> {
                 output.prediction.spike_count,
                 u16::from_le_bytes([row[19], row[20]])
             );
-            let reference: [f32; 10] = std::array::from_fn(|i| {
+            let mut reference = [0.0_f32; 10];
+            for (i, value) in reference.iter_mut().enumerate() {
                 let offset = 21 + 4 * i;
-                f32::from_le_bytes(row[offset..offset + 4].try_into().expect("one logit"))
-            });
+                *value = f32::from_le_bytes(row[offset..offset + 4].try_into()?);
+            }
             assert_eq!(
                 reference[usize::from(output.prediction.class())],
                 reference[usize::from(row[18])]
@@ -234,7 +230,7 @@ async fn pen_advice_reopens_for_ordinary_turn_and_stops_on_revoke() -> TestResul
         artifact_config,
         owner: Some(Owner { artifacts }),
     };
-    let publication = pen::publish(&mut fixture, pen::MODEL, |_| {}).await;
+    let publication = pen::publish(&mut fixture, pen::MODEL, |_| {}).await?;
     assert_eq!(
         publication.manifest.bytes_digest,
         "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74".parse()?

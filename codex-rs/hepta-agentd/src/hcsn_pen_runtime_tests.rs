@@ -17,6 +17,7 @@ use crate::intuition_policy::shared_terminal_runtime_tests::support::id;
 mod support;
 use support::MODEL;
 use support::ROWS;
+use support::TestResult;
 use support::load;
 use support::publish;
 
@@ -111,12 +112,13 @@ async fn evaluate_pen_rows(
 }
 
 #[tokio::test]
-async fn pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_handle() {
+async fn pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_handle()
+-> TestResult<()> {
     let mut fixture = Fixture::new(WitnessMode::Writable).await;
-    let publication = publish(&mut fixture, MODEL, |_| {}).await;
+    let publication = publish(&mut fixture, MODEL, |_| {}).await?;
     fixture.state.mark_app_server_ready().expect("ready");
     let task = fixture.start();
-    let model = load(&fixture, &publication).await;
+    let model = load(&fixture, &publication).await?;
     let (rows, maximum) = evaluate_pen_rows(&fixture, &publication, &model).await;
     println!(
         "native owner raw rows={} max_scalar_logit_abs={maximum}",
@@ -176,15 +178,16 @@ async fn pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_
             .await,
         Err(Error::Binding("model is not resident"))
     ));
-    assert!(fixture.handle.call(publication.request()).await.is_err());
+    assert!(fixture.handle.call(publication.request()?).await.is_err());
     fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
+    Ok(())
 }
 
 #[tokio::test]
-async fn pen_manifest_queue_and_shared_resident_capacity_are_bounded() {
+async fn pen_manifest_queue_and_shared_resident_capacity_are_bounded() -> TestResult<()> {
     let mut fixture = Fixture::new(WitnessMode::Writable).await;
-    let mut publication = publish(&mut fixture, MODEL, |_| {}).await;
+    let mut publication = publish(&mut fixture, MODEL, |_| {}).await?;
     let original = publication.manifest.clone();
     for field in 0..3 {
         publication.manifest = original.clone();
@@ -197,7 +200,7 @@ async fn pen_manifest_queue_and_shared_resident_capacity_are_bounded() {
         assert!(matches!(
             tokio::time::timeout(
                 std::time::Duration::from_millis(200),
-                fixture.handle.call(publication.request())
+                fixture.handle.call(publication.request()?)
             )
             .await
             .expect("rejected before enqueue"),
@@ -209,14 +212,14 @@ async fn pen_manifest_queue_and_shared_resident_capacity_are_bounded() {
     let task = fixture.start();
     let mut models = Vec::new();
     for _ in 0..64 {
-        models.push(load(&fixture, &publication).await);
+        models.push(load(&fixture, &publication).await?);
     }
     assert!(matches!(
-        fixture.handle.call(publication.request()).await,
+        fixture.handle.call(publication.request()?).await,
         Err(Error::ModelCapacity)
     ));
     models.pop();
-    let model = load(&fixture, &publication).await;
+    let model = load(&fixture, &publication).await?;
     assert!(matches!(
         fixture
             .handle
@@ -238,7 +241,7 @@ async fn pen_manifest_queue_and_shared_resident_capacity_are_bounded() {
             .await,
         Err(Error::Binding("model is not resident"))
     ));
-    let model = load(&fixture, &publication).await;
+    let model = load(&fixture, &publication).await?;
     assert!(
         fixture
             .handle
@@ -261,15 +264,16 @@ async fn pen_manifest_queue_and_shared_resident_capacity_are_bounded() {
     ));
     fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
+    Ok(())
 }
 
 #[tokio::test]
-async fn pen_current_registry_corruption_never_falls_back_to_cached_bytes() {
+async fn pen_current_registry_corruption_never_falls_back_to_cached_bytes() -> TestResult<()> {
     let mut fixture = Fixture::new(WitnessMode::Writable).await;
-    let publication = publish(&mut fixture, MODEL, |_| {}).await;
+    let publication = publish(&mut fixture, MODEL, |_| {}).await?;
     fixture.state.mark_app_server_ready().expect("ready");
     let task = fixture.start();
-    let model = load(&fixture, &publication).await;
+    let model = load(&fixture, &publication).await?;
     let saved = std::fs::read(&publication.snapshot).expect("snapshot bytes");
     std::fs::write(&publication.snapshot, b"corrupted fixture registry").expect("damage fixture");
     assert!(
@@ -293,7 +297,7 @@ async fn pen_current_registry_corruption_never_falls_back_to_cached_bytes() {
             .await,
         Err(Error::Binding("model is not resident"))
     ));
-    let model = load(&fixture, &publication).await;
+    let model = load(&fixture, &publication).await?;
     assert!(matches!(
         fixture
             .handle
@@ -306,10 +310,11 @@ async fn pen_current_registry_corruption_never_falls_back_to_cached_bytes() {
     ));
     fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
+    Ok(())
 }
 
 #[tokio::test]
-async fn signed_pen_artifact_reopens_and_honors_replay_revocation() {
+async fn signed_pen_artifact_reopens_and_honors_replay_revocation() -> TestResult<()> {
     use std::sync::Arc;
 
     use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
@@ -324,7 +329,7 @@ async fn signed_pen_artifact_reopens_and_honors_replay_revocation() {
     use crate::SharedTerminalRuntimeBootstrapV1;
 
     let mut fixture = Fixture::new(WitnessMode::Writable).await;
-    let publication = publish(&mut fixture, MODEL, |_| {}).await;
+    let publication = publish(&mut fixture, MODEL, |_| {}).await?;
     let source_layout = HeptaFleetRoot::parse(fixture.identity.fleet_root.clone())
         .expect("fleet root")
         .layout()
@@ -351,7 +356,7 @@ async fn signed_pen_artifact_reopens_and_honors_replay_revocation() {
 
     fixture.state.mark_app_server_ready().expect("ready");
     let mut task = fixture.start();
-    let first = load(&fixture, &publication).await;
+    let first = load(&fixture, &publication).await?;
     let (before, cold_max) = evaluate_pen_rows(&fixture, &publication, &first).await;
 
     // The shared terminal owner restarts inside the same Agentd generation.
@@ -412,7 +417,7 @@ async fn signed_pen_artifact_reopens_and_honors_replay_revocation() {
 
         match phase {
             Phase::Granted => {
-                let restored = load(&fixture, &publication).await;
+                let restored = load(&fixture, &publication).await?;
                 assert!(!Arc::ptr_eq(&first.owner, &restored.owner));
                 let (after, reopened_max) =
                     evaluate_pen_rows(&fixture, &publication, &restored).await;
@@ -453,7 +458,7 @@ async fn signed_pen_artifact_reopens_and_honors_replay_revocation() {
             }
         }
         assert!(matches!(
-            fixture.handle.call(publication.request()).await,
+            fixture.handle.call(publication.request()?).await,
             Err(Error::PenPhase(HcsnPenModelErrorV1::Source(
                 SharedTerminalCellError::Source(CognitiveStoreError::AccessDenied(_))
             )))
@@ -469,4 +474,5 @@ async fn signed_pen_artifact_reopens_and_honors_replay_revocation() {
         entry.encoded_size_bytes,
         publication.source.policy_revision()
     );
+    Ok(())
 }
