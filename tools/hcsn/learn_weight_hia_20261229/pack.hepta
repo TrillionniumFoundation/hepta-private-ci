@@ -1,0 +1,89 @@
+hia-asm.v1 hepta.hia.program.v8 weight_word
+fn pack_weight(al:u64,ah:u64,bl:u64,bh:u64) -> (u64) effects(trap) entry(entry)
+block entry(al:u64,ah:u64,bl:u64,bh:u64)
+  unit:u64 = const() {"value":16777216}
+  base:u64 = const() {"value":962072674304}
+  ceiling:u64 = const() {"value":1236950581248}
+  la:bool = compare.lt(al,unit)
+  lb:bool = compare.lt(bl,unit)
+  ha:bool = compare.le(base,ah)
+  hb:bool = compare.le(base,bh)
+  ca:bool = compare.le(ah,ceiling)
+  cb:bool = compare.le(bh,ceiling)
+  lows:bool = bool.and(la,lb)
+  mins:bool = bool.and(ha,hb)
+  maxs:bool = bool.and(ca,cb)
+  validh:bool = bool.and(mins,maxs)
+  valid:bool = bool.and(lows,validh)
+  branch valid decode(al,ah,bl,bh,base) bad()
+block decode(a:u64,b:u64,c:u64,d:u64,offset:u64)
+  u:u64 = int.sub.checked(b,offset)
+  v:u64 = int.sub.checked(d,offset)
+  width:u64 = const() {"value":24}
+  uu:u64 = int.shl.checked(u,width)
+  vv:u64 = int.shl.checked(v,width)
+  arg1:u64 = bit.or(uu,a)
+  arg2:u64 = bit.or(vv,c)
+  center:u64 = const() {"value":4611686018427387904}
+  ok1:bool = compare.le(arg1,center)
+  ok2:bool = compare.le(arg2,center)
+  ok:bool = bool.and(ok1,ok2)
+  branch ok magnitude(arg1,arg2,center) bad()
+block magnitude(p:u64,q:u64,bias:u64)
+  together:u64 = int.add.checked(p,q)
+  lower:bool = compare.lt(together,bias)
+  high:u64 = select(lower,bias,together)
+  low:u64 = select(lower,together,bias)
+  absolute:u64 = int.sub.checked(high,low)
+  signword:u64 = const() {"value":2147483648}
+  zero:u64 = const() {"value":0}
+  negative:u64 = select(lower,signword,zero)
+  empty:bool = compare.eq(absolute,zero)
+  branch empty exactzero() seek(absolute,absolute,zero,negative)
+block seek(m:u64,left:u64,i:u64,sg:u64)
+  one:u64 = const() {"value":1}
+  found:bool = compare.eq(left,one)
+  next:u64 = int.shr.checked(left,one)
+  inc:u64 = int.add.checked(i,one)
+  branch found range(m,i,sg) seek(m,next,inc,sg)
+block range(value:u64,index:u64,sign:u64)
+  digits:u64 = const() {"value":23}
+  fits:bool = compare.le(index,digits)
+  branch fits expand(value,index,sign,digits) reduce(value,index,sign,digits)
+block expand(small:u64,logsmall:u64,ss:u64,k:u64)
+  amount:u64 = int.sub.checked(k,logsmall)
+  normalized:u64 = int.shl.checked(small,amount)
+  jump finish(normalized,logsmall,ss)
+block reduce(big:u64,logbig:u64,sb:u64,t:u64)
+  bits:u64 = int.sub.checked(logbig,t)
+  single:u64 = const() {"value":1}
+  none:u64 = const() {"value":0}
+  cell:u64 = int.shl.checked(single,bits)
+  mask:u64 = int.sub.checked(cell,single)
+  half:u64 = int.shr.checked(cell,single)
+  residue:u64 = bit.and(big,mask)
+  mantissa:u64 = int.shr.checked(big,bits)
+  lastbit:u64 = bit.and(mantissa,single)
+  odd:bool = compare.ne(lastbit,none)
+  equal:bool = compare.eq(residue,half)
+  above:bool = compare.lt(half,residue)
+  uphalf:bool = bool.and(odd,equal)
+  roundup:bool = bool.or(above,uphalf)
+  extra:u64 = select(roundup,single,none)
+  result:u64 = int.add.checked(mantissa,extra)
+  jump finish(result,logbig,sb)
+block finish(frac:u64,exponent:u64,top:u64)
+  adjust:u64 = const() {"value":64}
+  span:u64 = const() {"value":23}
+  prefix:u64 = int.add.checked(exponent,adjust)
+  head:u64 = int.shl.checked(prefix,span)
+  data:u64 = int.add.checked(head,frac)
+  combined:u64 = bit.or(top,data)
+  ret(combined)
+block exactzero()
+  clear:u64 = const() {"value":0}
+  ret(clear)
+block bad()
+  error:u64 = const() {"value":4294967296}
+  ret(error)
+end
