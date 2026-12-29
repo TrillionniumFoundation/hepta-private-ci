@@ -1,0 +1,14 @@
+# Scope-specific projection; see NEXTTEST_SCOPE.md.
+# Original fixed config Git blob b4d157a15341bce7a32d6a1eb7003787d3ede138.
+[profile.default]
+slow-timeout = { period = "30s", terminate-after = 2 }
+retries = 1
+
+[profile.default.junit]
+path = "junit.xml"
+
+[profile.local]
+inherits = "default"
+
+[profile.local.junit]
+path = "junit.xml"
