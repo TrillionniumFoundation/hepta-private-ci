@@ -99,6 +99,8 @@ e_i(k+1)\le q_i e_i(k)+\sum_j g_{ij}e_j(k)+\epsilon_i,
 
 本轮进一步从真实 TemporalTrace V1 整数更新中推导出量化停滞反例：tau=86,400,000,000微秒、dt=1微秒，初态0、后续drive=2^24，每步仍为0。有界性成立，严格收缩与唯一吸引子不成立。该误差不能从组合界中删除；应保留旧版本并引入经过单独验证的高精度状态。完整假设、归纳与误差递推见 [typed_integration/ARGUMENTS.md](typed_integration/ARGUMENTS.md)。
 
+随后阶段 C 已实现并验证这个版本化改法。V2保留Q61完整状态，在相同初态、输入和时钟下，相对未量化隐式欧拉的内部误差至多0.629个Q24最小单位，投影误差后小于1.629个。Rust有361项实际通过，独立Colab整数与有理数检查也已回收；该界不包含闭环输入变化、连续ODE离散误差或局部信用估计偏差。多个量化固定点仍存在。见 [新数值合同与证明](temporal_v2/NUMERICS.md)、[实际验证](temporal_v2/VALIDATION.md)。
+
 精确记忆方向可以有增益 1。已有研究已给出活动状态受有界记忆误差驱动时的条件性界：
 
 \[
@@ -124,6 +126,8 @@ E_x(k)\le\eta^k E_x(0)+\frac{1-\eta^k}{1-\eta}(\beta M+\epsilon).
 现有失败还包含可直接指导改法的结构性结论。[REG125_TIE](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f564ad396e3142fa306b6a40305c6c24b33f539d/research/seven_cell_robust_credit/REG125_TIE.md) 已证明：三路二元投票的每个外层权重都严格小于半数时，严格过半合成等于多数票；其八个训练末候选没有越过该区域，外层又不反馈内层更新，因此继承／重置外层面对任意相同 B/C 标签均得到相同采用历史和动作。仅延长这个外层的重复计算不提供可识别改进器效应。
 
 [REG128_BOUND](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f564ad396e3142fa306b6a40305c6c24b33f539d/research/seven_cell_robust_credit/REG128_BOUND.md) 进一步在固定三种内层速度、候选集合、原 B 选择门和第零代下枚举等价决策表，报告即使外层事后知道未来标签，总分上界也只有3257，低于固定强对照3265。该界限定于这些已固定任务和策略族；不能外推为所有 HCSN 或 RSI 的不可能性。它足以说明下一轮应改变内层信息／候选决策面并审查 B 的选择误差，不能把增加外层权重精度当作通往当前主判断的路径。这两项是已有推导，本轮补审其限制与研发含义，没有将其登记为新证明或新独立样本。
+
+对同一固定分支的后续 GROW 复核已补充这一结论：开发程序确实改变过拟合和动作；预冻结跨站检验中 H 路线仍保持空程序，四次后继检查均未改变动作，联合收益门未过。RESERVE 的33/45是已揭示数据上的开发配置数，并放宽了原站间预算约束。应继续推进能改变决策的学习程序，同时保留独立未来数据、强固定基线和完整等预算。详见 [后续开发、预冻结和揭示后实验的区分](validation/RESEARCH_BRANCH_UPDATE.md)。
 
 ## 5. 新研究如何改变研发选择
 
