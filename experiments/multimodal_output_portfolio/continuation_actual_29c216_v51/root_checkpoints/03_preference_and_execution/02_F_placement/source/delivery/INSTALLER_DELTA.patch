@@ -1,0 +1,63 @@
+--- 544f/INSTALL_SOURCE.py
++++ placement_v2/INSTALL_SOURCE.py
+@@ -14,10 +14,10 @@
+ import traceback
+ import zipfile
+ 
+-ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-live-encoder-forward-29c21622-v1')
++ROOT = Path('/data/HeptaRuntimeTasks/ndu-live-encoder-forward-29c21622-placement-v2')
+ SOURCE = ROOT / 'source'
+-MF = {'bytes': 9496, 'sha256': '544fbf26137484340e58b8fb0bebd924fb29e141feb4e231a7e039891037a45f'}
+-ZIP = {'bytes': 169313, 'sha256': 'f6e2346e8ec57fead2e54b502a10582775a45e044ff7921ac64f605b20f42c5c'}
++MF = {'bytes': 13624, 'sha256': 'ee4d9633a5504408e843b47915bc0b73a009027d7decd21b66a068ca851923c5'}
++ZIP = {'bytes': 218904, 'sha256': '60260758946123931f990c22b9de4edf5f10f8ecca141232b10de5aaef7a75f1'}
+ sys.dont_write_bytecode = True
+ 
+ 
+@@ -100,7 +100,7 @@
+         need(len(data) <= 1 << 20, 'Finite complete formal stdin')
+         packet = json.loads(data)
+         need(set(packet) == {'schema', 'archive', 'manifest', 'base64'}
+-             and packet['schema'] == 'ndu.live-encoder-forward.source-packet.v1'
++             and packet['schema'] == 'ndu.live-encoder-forward.placement.source-packet.v2'
+              and packet['archive'] == ZIP and packet['manifest'] == MF,
+              'Exact reviewed source packet, never a candidate input')
+         raw = base64.b64decode(packet['base64'], validate=True)
+@@ -108,8 +108,8 @@
+         bodies = {}; expected = None
+         with zipfile.ZipFile(io.BytesIO(raw)) as z:
+             infos = z.infolist()
+-            need(len(infos) == 62 and len({i.filename for i in infos}) == 62 and not z.comment,
+-                 'All 62 original unique source members')
++            need(len(infos) == 87 and len({i.filename for i in infos}) == 87 and not z.comment,
++                 'All87 original unique source members')
+             total = 0
+             for item in infos:
+                 work(); name = item.filename; p = PurePosixPath(name)
+@@ -122,7 +122,7 @@
+                 bodies[name] = body
+             need(pin(bodies['SOURCE_MANIFEST.json']) == MF, 'Whole original manifest')
+             expected = json.loads(bodies['SOURCE_MANIFEST.json'])['files']
+-            need(set(expected) == set(bodies) - {'SOURCE_MANIFEST.json'} and len(expected) == 61,
++            need(set(expected) == set(bodies) - {'SOURCE_MANIFEST.json'} and len(expected) == 86,
+                  'All and only declared original payloads')
+             for name, wanted in expected.items():
+                 need(pin(bodies[name]) == wanted, 'Every original source identity')
+@@ -146,7 +146,7 @@
+                 compile(tree, str(dest), 'exec', dont_inherit=True)
+                 ast_count += 1
+             completed.append({'name': name, **row})
+-        need(ast_count == 26, 'All actual-host Python AST/compile-only checks; no imports')
++        need(ast_count == 29, 'All actual-host Python AST/compile-only checks; no imports')
+         for row in completed:
+             work(); path = SOURCE / row['name']
+             need(path.is_file() and not path.is_symlink() and pin(path.read_bytes()) == {k: row[k] for k in ('bytes', 'sha256')},
+@@ -159,7 +159,7 @@
+         error = {'type': type(exc).__name__, 'message': str(exc), 'traceback': traceback.format_exc()}
+     finally:
+         close(); guard()
+-        report = {'schema': 'ndu.live-encoder-forward.source-installation.v1',
++        report = {'schema': 'ndu.live-encoder-forward.placement.source-installation.v2',
+                   'passed': ok and error is None, 'error': error, 'source_root': str(SOURCE),
+                   'source_manifest': MF, 'source_archive': ZIP, 'completed': completed,
+                   'candidate_calls': 0, 'H_calls_from_installer': 0, 'automatic_retry': False,
