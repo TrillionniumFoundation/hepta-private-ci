@@ -1,0 +1,658 @@
+{
+ "all_features": {
+  "commit": "d3f1e0222d6f905722017bc370ab4c701b379b04",
+  "output_sha256": "d58f51629ff7cd30b87d576d83787b992ad5d3060de24d98a9e1544efba50228",
+  "phases": {
+   "build": {
+    "argv": [
+     "cargo",
+     "build",
+     "--offline",
+     "--locked",
+     "--all-features",
+     "--workspace",
+     "--manifest-path",
+     "trillionnium/Cargo.toml",
+     "--message-format=json-render-diagnostics"
+    ],
+    "events": 192,
+    "log_sha256": "e6b4b040aad2b2f8e310e1b60c5c757dc31d667224216a8eb9139dc06e9b2535",
+    "rc": 0
+   },
+   "check": {
+    "argv": [
+     "cargo",
+     "check",
+     "--offline",
+     "--locked",
+     "--all-features",
+     "--workspace",
+     "--manifest-path",
+     "trillionnium/Cargo.toml",
+     "--all-targets",
+     "--message-format=json-render-diagnostics"
+    ],
+    "events": 667,
+    "log_sha256": "0a0c1f2ef2a327175c5ab56fd65b25a8df55d913354b18b1d838acd46b8734ed",
+    "rc": 0
+   },
+   "tests": {
+    "argv": [
+     "cargo",
+     "test",
+     "--offline",
+     "--locked",
+     "--all-features",
+     "--workspace",
+     "--manifest-path",
+     "trillionnium/Cargo.toml",
+     "--no-run",
+     "--message-format=json-render-diagnostics"
+    ],
+    "events": 663,
+    "log_sha256": "de181ac20bb65959367b5834d303d8ac7d47c449ef259a6c684b1f4ed4bd6d69",
+    "rc": 0
+   }
+  },
+  "physical_binaries": 389,
+  "tree": "27cba21f2ffaff819e9c195f1ddf8b6f4e266fb3"
+ },
+ "current": {
+  "binary_sha256": "f78344258dafa8504337c558bd85a8dd85b1216106cf1099aa4a2a3817b85162",
+  "cases": [
+   [
+    "retained_shard_plan_last_original_window_stays_atomic_after_reopen",
+    0,
+    "5b711948ca91488e2e1f2ba1bc1ba15f0570635ee1bbd925f14dc6dc701b9317",
+    false
+   ],
+   [
+    "cold_codewords_preserve_all_rows_at_boundary_and_reopen_after_refusal",
+    0,
+    "6fd91fea272b8afef119615d82c2c77c2c7c2573e0e0056a65e66c2120b42653",
+    false
+   ],
+   [
+    "retained_source_preserves_original_prefix_when_short_on_rows_or_bytes",
+    0,
+    "94b168e3b3d5018cbc33e52de96895ae4dadf7a71feab141c3da76a9778bae06",
+    false
+   ],
+   [
+    "retained_source_cold_bytes_match_across_profile_edges",
+    0,
+    "aaa31f856c3dd8a653a7dbc0e38c997b6bdc07667c026384a3d01fbf678e30ca",
+    false
+   ],
+   [
+    "retention_population_batch_boundaries_preserve_complete_cold_bytes_and_duty",
+    0,
+    "156634ca1a2e7484fa88f9093e7a615f67ac85997b7e3cc6adb3c7c7f714b738",
+    false
+   ],
+   [
+    "retention_population_tail_quota_rolls_back_current_batch_and_keeps_cold_prefix",
+    0,
+    "9449dfc1cecac4e79845201b388f362b135998feb1c6cf5fab6106d728a0e38b",
+    false
+   ],
+   [
+    "retained_prefix_later_failure_preserves_first_batch_across_reopen",
+    0,
+    "691b5688462eaba538489454a143505ed92a46db1a4444d05d7741e35ee40179",
+    false
+   ],
+   [
+    "retained_prefix_first_batch_quota_failure_leaves_no_manifest_after_reopen",
+    0,
+    "b4e534e183166ecc68e9a5c4c894117981d669931eebee9f67e4d8f5c507e9cc",
+    false
+   ],
+   [
+    "retained_prefix_requires_ordered_members_and_original_deadline",
+    0,
+    "e8c0e201af16f3e320033ed5ae4b07652a976df982d733a5d5252c5f35fc0f67",
+    false
+   ],
+   [
+    "codeword_window_reopens_after_quota_refusal_and_idempotent_rewrite",
+    0,
+    "be2e00383d61417c640994365d4381c50078f4f6e24d9a0c0fe42baeb96cfe2a",
+    false
+   ],
+   [
+    "codeword_window_enforces_full_groups_combined_bytes_and_original_deadline",
+    0,
+    "baa6ab98b7fce18377cde861c791e69cf70ade675972a7ef7a456d01650d2c9d",
+    false
+   ],
+   [
+    "retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen",
+    0,
+    "d294d904ed5cf83fe19c96aefef52261cc807870bd298aa49baf636fc72363a1",
+    false
+   ],
+   [
+    "retained_shard_plan_read_only_prefix_survives_unpublished_retry_and_reopen",
+    0,
+    "36cd2f87df3f5812a5d86aba5dbcc083ec51278fffe59a8825a517bd8826c750",
+    false
+   ],
+   [
+    "retained_shard_plan_read_only_prefix_confirms_all_reopened_codewords",
+    0,
+    "bc6f74558cad40df27889970835c4f30fce22219c11e6fa6af3b37a1e099afce",
+    false
+   ],
+   [
+    "retained_shard_plan_resume_requires_originals_and_preserves_quota",
+    0,
+    "83e9fb1db60df9baec8a260dd8b7c0c21b889faf09b2b7d88a8dc7f8ef96519d",
+    false
+   ],
+   [
+    "retained_shard_plan_resume_preserves_gaps_gate_and_funding_after_reopen",
+    0,
+    "9044f06249ab1b116cfb017cf48c2ab061355e71244950e9764ba3cbc49f7ecc",
+    false
+   ],
+   [
+    "retained_shard_plan_open_from_cached_request_rechecks_original_after_reopen",
+    0,
+    "ee488b77c8c523685fb14705d3177929bcdfc544eaf36d3b7ff019e79be3f116",
+    false
+   ],
+   [
+    "retained_shard_plan_open_from_cached_request_requires_all_slots_without_writing",
+    0,
+    "06836a51e5ed73890e11e6609d35f2bbbe9937f471a15b5f83678ab91f6b4fb0",
+    false
+   ],
+   [
+    "retained_shard_plan_reuses_only_local_immutable_encodings",
+    0,
+    "b7e8d4e08ccc1d5ab18ebe9f0dc9a7800e33938df10f6063983cb985c004bd23",
+    false
+   ],
+   [
+    "paged_six_slot_batch_keeps_first_codeword_on_later_refusal_and_retry",
+    0,
+    "102af48c553551eacb7fd64bbc50c3f1c4b2537cd1ebb9425247aa3da426204f",
+    false
+   ],
+   [
+    "paged_six_slot_batch_last_pair_quota_failure_has_no_prefix_after_reopen",
+    0,
+    "ab80b83fdc4704531d60292ef18d4f38dce2e02b77c0b493c457b400a16bcad9",
+    false
+   ],
+   [
+    "single_chunk_batch_real_sqlite_full_rolls_back_pairs_and_preserves_cold_prefix",
+    0,
+    "0e7d765f31dfe5ad15864e7d401ecd40bbbc6ec26af82138fa7c7e1b762afc19",
+    false
+   ],
+   [
+    "retained_shard_plan_current_read_matches_two_fresh_reads_across_owners",
+    0,
+    "9166c2479a8e3b4f48be3c536297a8700c544cac5be491b0ceee42e48deef273",
+    false
+   ],
+   [
+    "retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans",
+    0,
+    "fca7f198ee8af1cfd016919cf267612d591d1d4204bc99e51a6eed15b968d14e",
+    false
+   ],
+   [
+    "retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs",
+    0,
+    "41787524a0514bb3f076193cd574fac3c5dfb219e8aa85c857cca676735e5568",
+    false
+   ],
+   [
+    "discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+    0,
+    "9322870ff7826b92329ca92f241c493bf3f92ebf57c1bbdffc88170aa1039e6f",
+    false
+   ],
+   [
+    "provider_identity_survives_budget_refusal_and_consumer_process_restart",
+    0,
+    "d391614a7f9f10712a0997a6a5386d2741b17d80137bcdd329d170ddd564aab3",
+    true
+   ],
+   [
+    "server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen",
+    0,
+    "563b33cff5e25322f9a5ea0ba36ff42079e336b104a1f14212bb01ac5cccff82",
+    false
+   ],
+   [
+    "server_lookup_still_waits_for_commit_and_preserves_the_original_deadline",
+    0,
+    "a40bd6a0f5ac27f7ddf73599c7caca5a2fc46bafd4d5f0f1236c3815fb30a4eb",
+    false
+   ]
+  ],
+  "compile_argv": [
+   "cargo",
+   "test",
+   "--locked",
+   "--offline",
+   "--manifest-path",
+   "trillionnium/Cargo.toml",
+   "-p",
+   "trnm-data-availability",
+   "--lib",
+   "--no-run"
+  ],
+  "edits": {
+   "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs": [
+    "cb519f67585073e79f9c862530ad4d96e9e4afc1",
+    "c0ce5e93a8d6bb2cd1909b1efff18be128ebf08df166678f395171b4dd06b537"
+   ],
+   "trillionnium/crates/trnm-data-availability/src/cell/retention.rs": [
+    "3b3646771524e00cbae2a4205a062cb25034b8c1",
+    "538fa26a526d8d3ceb1c5a8205142ab3ffc3d359ebf3e75f309cdc7be8310b2d"
+   ],
+   "trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs": [
+    "837ccf30af5fa7f12898ae6e15665c53aa48ff5b",
+    "8ce7ca44c459ddec060cde1df886ab17b45ecaf5a3afa3d2ec2957b28fbf58ec"
+   ],
+   "trillionnium/crates/trnm-data-availability/src/cell/store.rs": [
+    "b76e9565cd722d47ae06c95aaa7d546911bf93d7",
+    "4ca919132e2a1377562d122d7b84bbe788b01ea08584de16b627247c3666e5f1"
+   ],
+   "trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs": [
+    "785ef4b82e9ab5c886d2869f9ec1b4ca5ad3d034",
+    "ed3672bea24dface8c55bdc145dcb092b797d609ba87fa4dd0cee485c7ccef2f"
+   ],
+   "trillionnium/crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs": [
+    "fcfbef79cee0844e7ff6cbee27e3edc01dc6af35",
+    "4928dea820ccb4e0f46dc7e66e6080a1b7e1ee299d209520caad779399d20bb6"
+   ]
+  },
+  "exit": 0,
+  "index_only": 36222,
+  "launcher_sha256": "64136967153241f751032e48da48ded05569dfc9084fd5a0d89513fbbad56464",
+  "lint_argv": [
+   "cargo",
+   "clippy",
+   "--locked",
+   "--offline",
+   "--manifest-path",
+   "trillionnium/Cargo.toml",
+   "-p",
+   "trnm-data-availability",
+   "--lib",
+   "--tests",
+   "--",
+   "-D",
+   "warnings"
+  ],
+  "output_sha256": "f7d64a28eb98a72694244b673d5083c33b62743fff0d54e1c65028055ebee331",
+  "physical": 5694,
+  "reason": null,
+  "roster_sha256": "0f7d8a89a9c4aa38b7d47c9965e32185f216e2237a2d195462c6f915622c4f30",
+  "roster_size": 996,
+  "steps": {
+   "compile": [
+    0,
+    391,
+    "b1ff379d4b65bb37429c4cef5a78a70672db902de70b6ac940fbb1c8de0142b6"
+   ],
+   "format": [
+    0,
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "lint": [
+    0,
+    225,
+    "bf68fdfe0a7b2708fa710e093c28b17e3d9c55b3677577540db67fd98b75eeac"
+   ],
+   "staged": [
+    0,
+    186,
+    "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80"
+   ]
+  },
+  "tree": "1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e"
+ },
+ "intermediate": {
+  "binary_sha256": "78a0c2b586cf44ecc59819e3d34aa3c95c04e1d28ce3ba1597d7233635749249",
+  "cases": [
+   [
+    "retained_shard_plan_last_original_window_stays_atomic_after_reopen",
+    0,
+    "438ced6708bd029023a2a60ee16b6375c6074fdd0320ced067abdc0423bb250d",
+    false
+   ],
+   [
+    "cold_codewords_preserve_all_rows_at_boundary_and_reopen_after_refusal",
+    0,
+    "34ff061d19a9d817efd0729a0f0436beb18d42eca568f8e93805c9cd29c5f6f0",
+    false
+   ],
+   [
+    "retained_source_preserves_original_prefix_when_short_on_rows_or_bytes",
+    0,
+    "2cf4be1d761dc9e33d893fe76f49444e6122cbe663a61672150e7fac7846ffed",
+    false
+   ],
+   [
+    "retained_source_cold_bytes_match_across_profile_edges",
+    0,
+    "631c01e24860d6e88f164106dd92eaaa1b8a359856052a39fe2b8e42ae0919f8",
+    false
+   ],
+   [
+    "retention_population_batch_boundaries_preserve_complete_cold_bytes_and_duty",
+    0,
+    "5efea44ed4ccb05cab5c609811a1300fe0767ef4f9d0c8632aff80ec1ba0da6f",
+    false
+   ],
+   [
+    "retention_population_tail_quota_rolls_back_current_batch_and_keeps_cold_prefix",
+    0,
+    "a255cda21076bcfc7de14cb521441848ad8fe7cc951b070cca5e763c37553732",
+    false
+   ],
+   [
+    "retained_prefix_later_failure_preserves_first_batch_across_reopen",
+    0,
+    "627b9f6517d28929b4ce170e42c7b057028f5b12f1e206c68350178c2d72b536",
+    false
+   ],
+   [
+    "retained_prefix_first_batch_quota_failure_leaves_no_manifest_after_reopen",
+    0,
+    "d597f0f07ce9da66ebf563bee85addbe211d5294511df8c451ca217bdb086241",
+    false
+   ],
+   [
+    "retained_prefix_requires_ordered_members_and_original_deadline",
+    0,
+    "7a9aeda8e395094b5f874be350f7c287a7e0454c5b57e699f366c3388a6969f5",
+    false
+   ],
+   [
+    "codeword_window_reopens_after_quota_refusal_and_idempotent_rewrite",
+    0,
+    "add14cce1ce540c6a21df5d09ba75fa19d6eea77328204b2c116c61c4be75446",
+    false
+   ],
+   [
+    "codeword_window_enforces_full_groups_combined_bytes_and_original_deadline",
+    0,
+    "6b902ab069197238d76effe1c168cd60efbf3bcd75bd552c615618db2bc328a5",
+    false
+   ],
+   [
+    "retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen",
+    0,
+    "bc7222f29f8fe8f4bbed9a58273119aa2a335affd3b288b1f4d506ff8ed24e2d",
+    false
+   ],
+   [
+    "retained_shard_plan_read_only_prefix_survives_unpublished_retry_and_reopen",
+    0,
+    "a5d004c2cb1b918104556d548e6761ba1ceb2d9d1347e104f3ab41b3de3f6c37",
+    false
+   ],
+   [
+    "retained_shard_plan_read_only_prefix_confirms_all_reopened_codewords",
+    0,
+    "e67ce5c8598dd176a63a4b61f997a2bd0ba0f047f4e121fba46beb6289cdce9e",
+    false
+   ],
+   [
+    "retained_shard_plan_resume_requires_originals_and_preserves_quota",
+    0,
+    "c214b3fb154b6ec646c3a98fc20c146638091fdf60545ef2ddb71d43aac5e69d",
+    false
+   ],
+   [
+    "retained_shard_plan_resume_preserves_gaps_gate_and_funding_after_reopen",
+    0,
+    "e70a57b1677f2f79dfc90ca176817ee5b0d3f815682a39252b893010144e9f64",
+    false
+   ],
+   [
+    "retained_shard_plan_open_from_cached_request_rechecks_original_after_reopen",
+    0,
+    "becb9b932b136ae33766127b1ac87355a26b8aadc6be105bba303202fa4f7572",
+    false
+   ],
+   [
+    "retained_shard_plan_open_from_cached_request_requires_all_slots_without_writing",
+    0,
+    "9a242aeafb529cbfea196aa71de129a565139d8673f3d5fde15de942722baa40",
+    false
+   ],
+   [
+    "retained_shard_plan_reuses_only_local_immutable_encodings",
+    0,
+    "df7e0639309f6a283b873195c827a49a654daba12748b2b0870cb6899af199ec",
+    false
+   ],
+   [
+    "paged_six_slot_batch_keeps_first_codeword_on_later_refusal_and_retry",
+    0,
+    "05627436f313161f441d1a1f9b945d47c5d4126066517251bee19557a32a8a88",
+    false
+   ],
+   [
+    "paged_six_slot_batch_last_pair_quota_failure_has_no_prefix_after_reopen",
+    0,
+    "6d81b8164ae323db13c3e2d8b7d58ce85eb5e301168e4124669bf8680d765a27",
+    false
+   ],
+   [
+    "single_chunk_batch_real_sqlite_full_rolls_back_pairs_and_preserves_cold_prefix",
+    0,
+    "6bb0cbf005e6bf78e5c609b6983be395d83b796009fb0c8b2942789d7c5a35ce",
+    false
+   ],
+   [
+    "retained_shard_plan_current_read_matches_two_fresh_reads_across_owners",
+    0,
+    "66bf4674b1a086d64e2f3770ce5e642d27dc432bbb5df878746c4f0f87687cf1",
+    false
+   ],
+   [
+    "retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans",
+    0,
+    "21abddfc8e061c5cfa3361ea9596c88bbe748f0b3a8048a492295c1e3796b65a",
+    false
+   ],
+   [
+    "retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs",
+    0,
+    "8f72f74e0917c0554ec820e513dffa7e1660ea353a94a1c1c9198e9be61b23e4",
+    false
+   ],
+   [
+    "discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+    0,
+    "d399274e44486f0f10cb4d8c0d3e7733525ea6d271302836668e51c4252888f9",
+    false
+   ],
+   [
+    "provider_identity_survives_budget_refusal_and_consumer_process_restart",
+    0,
+    "28fe44478fd100a3b3651b6d74cabcd4aabff7c16a1506713e5d12e9769c23b0",
+    true
+   ],
+   [
+    "server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen",
+    0,
+    "563b33cff5e25322f9a5ea0ba36ff42079e336b104a1f14212bb01ac5cccff82",
+    false
+   ],
+   [
+    "server_lookup_still_waits_for_commit_and_preserves_the_original_deadline",
+    0,
+    "d75f580127fa445512629681f39eb43cd9fa38bf8f2616d44531c57a799080d3",
+    false
+   ]
+  ],
+  "compile_argv": [
+   "cargo",
+   "test",
+   "--locked",
+   "--offline",
+   "--manifest-path",
+   "trillionnium/Cargo.toml",
+   "-p",
+   "trnm-data-availability",
+   "--lib",
+   "--no-run"
+  ],
+  "edits": {
+   "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs": [
+    "cb519f67585073e79f9c862530ad4d96e9e4afc1",
+    "c0ce5e93a8d6bb2cd1909b1efff18be128ebf08df166678f395171b4dd06b537"
+   ],
+   "trillionnium/crates/trnm-data-availability/src/cell/retention.rs": [
+    "3b3646771524e00cbae2a4205a062cb25034b8c1",
+    "538fa26a526d8d3ceb1c5a8205142ab3ffc3d359ebf3e75f309cdc7be8310b2d"
+   ],
+   "trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs": [
+    "837ccf30af5fa7f12898ae6e15665c53aa48ff5b",
+    "8ce7ca44c459ddec060cde1df886ab17b45ecaf5a3afa3d2ec2957b28fbf58ec"
+   ],
+   "trillionnium/crates/trnm-data-availability/src/cell/store.rs": [
+    "b76e9565cd722d47ae06c95aaa7d546911bf93d7",
+    "4ca919132e2a1377562d122d7b84bbe788b01ea08584de16b627247c3666e5f1"
+   ],
+   "trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs": [
+    "785ef4b82e9ab5c886d2869f9ec1b4ca5ad3d034",
+    "ed3672bea24dface8c55bdc145dcb092b797d609ba87fa4dd0cee485c7ccef2f"
+   ],
+   "trillionnium/crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs": [
+    "4eb5a5712cf51f536b780cdc3bb4fd5faef538bd",
+    "424c43501d0d229ccfc4fb166670a69637ba1161d52a625b5b557a9fe6c7d5a0"
+   ]
+  },
+  "exit": 1,
+  "index_only": 36222,
+  "launcher_sha256": "6baa7ff5a7a1691f16553741b411af239bdcffe596bd87d9d16c0f905175020a",
+  "lint_argv": [
+   "cargo",
+   "clippy",
+   "--locked",
+   "--offline",
+   "--manifest-path",
+   "trillionnium/Cargo.toml",
+   "-p",
+   "trnm-data-availability",
+   "--lib",
+   "--tests",
+   "--",
+   "-D",
+   "warnings"
+  ],
+  "output_sha256": "6a86a5b10f04e95b1b6002781bbfefe9a8948612e6e6f2562570cc3eb595532f",
+  "physical": 5694,
+  "reason": "unused_mut",
+  "roster_sha256": "0f7d8a89a9c4aa38b7d47c9965e32185f216e2237a2d195462c6f915622c4f30",
+  "roster_size": 996,
+  "steps": {
+   "compile": [
+    0,
+    3869,
+    "152f7be917de642cbb5b294163b2d6a362435c2f2534350e7d7181a3164c97c7"
+   ],
+   "format": [
+    0,
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "lint": [
+    101,
+    2741,
+    "eeb02fb2d32b1e52a7be1d3b87995e3f5153e8afca6a41467f2ac8d015ea4cc3"
+   ],
+   "staged": [
+    0,
+    186,
+    "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80"
+   ]
+  },
+  "tree": "8d57f79d055acf7a335339e62d7cac0701b28d78"
+ },
+ "readback": {
+  "binary_sha256": "f78344258dafa8504337c558bd85a8dd85b1216106cf1099aa4a2a3817b85162",
+  "cases": [
+   [
+    "cell::bep52::tests::boundary_file_lengths_and_exact_last_piece_lengths_verify",
+    0,
+    "119a503a6275b101afad0aea557d9d2248728403def9632f8b7954a27914a81d",
+    false
+   ],
+   [
+    "cell::bep52::tests::non_power_of_two_tree_uses_zero_digest_padding_and_omits_padding_in_piece_layer",
+    0,
+    "a9dcd8cf90e18a876b4abc233056a49e877e4a3e3246e9ba5487efabe821b949",
+    false
+   ],
+   [
+    "cell::bep52::tests::short_single_leaf_has_unpadded_sha256_root_and_exact_bencoding",
+    0,
+    "ca956206b036762b030fc567d40fce48724b1f8e726f7982fbb501e18f38a5be",
+    false
+   ],
+   [
+    "cell::bep52::tests::wholly_padded_upper_subtrees_are_hashes_of_zero_children_not_zero",
+    0,
+    "de98e1e2b563ad22b9ef7db1faee8577f252a9223cad6abd6b26e05b096f42e8",
+    false
+   ],
+   [
+    "cell::bep52_storage::tests::absent_piece_padding_is_a_zero_subtree_at_the_storage_piece_height",
+    0,
+    "b6ff486956936b89d9d7c484ec07e6ee0b1f390d86c4ea54fd5269e60ab1e837",
+    false
+   ],
+   [
+    "cell::bep52_storage::tests::actual_4mib_chunks_cross_16k_transport_leaves_and_enter_cache_only_when_complete",
+    0,
+    "8d91ee21d2b98e109f597a25f4d8da1018f5d0376937a8283e0544313d0cde43",
+    false
+   ],
+   [
+    "cell::bep52_storage::tests::independent_32k_piece_reference_vector_uses_subtree_roots_not_storage_sha",
+    0,
+    "57618ef5ec8d8feee6fa957652d818dc65930e3bd77240478ce2d7e7c49139ad",
+    false
+   ],
+   [
+    "cell::bep52_storage::tests::same_bytes_have_same_bep52_root_across_storage_sizes_and_short_file_boundaries",
+    0,
+    "29cbfa852b42307b09b7ec773e3510a01dbe9b8f9d4a110a98ff29e26ab55abc",
+    false
+   ],
+   [
+    "cell::store::manifest_chunk_batch_tests::batched_pack_matches_original_manifest_and_cold_bytes",
+    0,
+    "2ed1f15ab42dd1e84e4bbf7aa5ab3bbde8756455a3370a365e518ccf8944f7a5",
+    false
+   ],
+   [
+    "cell::store::manifest_chunk_batch_tests::single_and_repeated_chunk_layouts_resume_and_materialize_the_same_payload",
+    0,
+    "fe56e1a0f78736ee080da868e982160f3e4d4a0945678893357162447a593991",
+    false
+   ]
+  ],
+  "exit": 0,
+  "index_only": 36222,
+  "launcher_sha256": "8d05c55f13b341de4a6025270a5b5befb1889bc8bbd5c8bfce40ddb31f03fae4",
+  "output_sha256": "e3e105168df6281350969d218d94331c2b329ebe4f245534c9220adf37c3f2c6",
+  "physical": 5694,
+  "roster_sha256": "0f7d8a89a9c4aa38b7d47c9965e32185f216e2237a2d195462c6f915622c4f30",
+  "tree": "1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e"
+ }
+}

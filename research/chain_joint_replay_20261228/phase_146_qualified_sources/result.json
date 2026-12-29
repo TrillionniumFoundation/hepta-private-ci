@@ -1,0 +1,327 @@
+{
+ "build": {
+  "earlier_workspace": {
+   "applies_to_tip": false
+  },
+  "extra_selected": 10,
+  "initial_strict_clippy": 101,
+  "older_all_feature_commit": "d3f1e0222d6f905722017bc370ab4c701b379b04",
+  "target_all_feature_workspace_verified_here": false,
+  "target_observed_roster": 996,
+  "target_package": "trnm-data-availability",
+  "target_selected": 29,
+  "target_strict_clippy": 0
+ },
+ "edited_within_previous_drift": [
+  "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs",
+  "trillionnium/crates/trnm-data-availability/src/cell/retention.rs",
+  "trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs",
+  "trillionnium/crates/trnm-data-availability/src/cell/store.rs",
+  "trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs",
+  "trillionnium/crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs"
+ ],
+ "gate_sources_exact": 23,
+ "inherited_unchanged": 208,
+ "new_drift_by_area": {
+  "config": 1,
+  "formal": 1,
+  "scripts": 2,
+  "trillionnium": 32
+ },
+ "previous_drift_retained": 244,
+ "production_activation": false,
+ "qualification": "HOLD_NO_GO",
+ "scope": "positive source identity and selected native execution only",
+ "steps": [
+  {
+   "commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+   "gate_diff": [
+    "trillionnium/crates/trnm-pon-node/src/store/growth.rs",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs"
+   ],
+   "name": "base",
+   "pins_different": 208,
+   "pins_exact": 2405,
+   "pins_present": 2613,
+   "registry_diff": [
+    "config/pon/joint-consensus-qualification-v1.json"
+   ],
+   "required_exact": 2309,
+   "required_present": 2517,
+   "tracked": 41872,
+   "tree": "2cf04cbc100c84c59eb8c834532816dcbf116673",
+   "use_files_diff": [],
+   "uses_diff": []
+  },
+  {
+   "commit": "8115db44df8d1cec656fb28747a6bb71441ca83b",
+   "gate_diff": [],
+   "name": "pair",
+   "pins_different": 241,
+   "pins_exact": 2372,
+   "pins_present": 2613,
+   "registry_diff": [],
+   "required_exact": 2276,
+   "required_present": 2517,
+   "tracked": 41915,
+   "tree": "eb96facb236a5fb3fdd6858ac4656746789ffbfd",
+   "use_files_diff": [
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs"
+   ],
+   "uses_diff": [
+    "storage-bep52-root",
+    "storage-cell-chunks"
+   ]
+  },
+  {
+   "commit": "3d6423ea9d3feb5539713af41888a7dd027ffa0c",
+   "gate_diff": [],
+   "name": "release95",
+   "pins_different": 242,
+   "pins_exact": 2371,
+   "pins_present": 2613,
+   "registry_diff": [],
+   "required_exact": 2275,
+   "required_present": 2517,
+   "tracked": 41915,
+   "tree": "462ddedf6eb777970deb30fafd17c36f751a774f",
+   "use_files_diff": [
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs"
+   ],
+   "uses_diff": [
+    "storage-bep52-root",
+    "storage-cell-chunks"
+   ]
+  },
+  {
+   "commit": "d3f1e0222d6f905722017bc370ab4c701b379b04",
+   "gate_diff": [],
+   "name": "archive96",
+   "pins_different": 242,
+   "pins_exact": 2371,
+   "pins_present": 2613,
+   "registry_diff": [],
+   "required_exact": 2275,
+   "required_present": 2517,
+   "tracked": 41915,
+   "tree": "27cba21f2ffaff819e9c195f1ddf8b6f4e266fb3",
+   "use_files_diff": [
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs"
+   ],
+   "uses_diff": [
+    "storage-bep52-root",
+    "storage-cell-chunks"
+   ]
+  },
+  {
+   "commit": "b8aacd0cacfcc399b6dbd0131f4754225a3f4f93",
+   "gate_diff": [],
+   "name": "recover114",
+   "pins_different": 242,
+   "pins_exact": 2371,
+   "pins_present": 2613,
+   "registry_diff": [],
+   "required_exact": 2275,
+   "required_present": 2517,
+   "tracked": 41915,
+   "tree": "4bb549babbc13c9cf304a74bd439e519ba20fda3",
+   "use_files_diff": [
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs"
+   ],
+   "uses_diff": [
+    "storage-bep52-root",
+    "storage-cell-chunks"
+   ]
+  },
+  {
+   "commit": "d00c48b13c296983eb9b7e5e14c5bb7df07e3178",
+   "gate_diff": [],
+   "name": "route118",
+   "pins_different": 242,
+   "pins_exact": 2371,
+   "pins_present": 2613,
+   "registry_diff": [],
+   "required_exact": 2275,
+   "required_present": 2517,
+   "tracked": 41916,
+   "tree": "afbc1f953d34cbc86cfe687f254ce94db068b111",
+   "use_files_diff": [
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs"
+   ],
+   "uses_diff": [
+    "storage-bep52-root",
+    "storage-cell-chunks"
+   ]
+  },
+  {
+   "commit": "7ddee17b1ffffa4929accabb91d793427270acae",
+   "gate_diff": [],
+   "name": "directory124",
+   "pins_different": 242,
+   "pins_exact": 2371,
+   "pins_present": 2613,
+   "registry_diff": [],
+   "required_exact": 2275,
+   "required_present": 2517,
+   "tracked": 41916,
+   "tree": "baebd543ff3ed42ee12b91abb465e9f3650b064e",
+   "use_files_diff": [
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs"
+   ],
+   "uses_diff": [
+    "storage-bep52-root",
+    "storage-cell-chunks"
+   ]
+  },
+  {
+   "commit": "2a93405a6bc565c8281553794884b08b42e735e8",
+   "gate_diff": [],
+   "name": "window126",
+   "pins_different": 242,
+   "pins_exact": 2371,
+   "pins_present": 2613,
+   "registry_diff": [],
+   "required_exact": 2275,
+   "required_present": 2517,
+   "tracked": 41916,
+   "tree": "e19b20fac87a1d2b1a788cfa9bebe126cfad67a8",
+   "use_files_diff": [
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs"
+   ],
+   "uses_diff": [
+    "storage-bep52-root",
+    "storage-cell-chunks"
+   ]
+  },
+  {
+   "commit": "c748098f20b77034b734a8acddc3f4526d9d8030",
+   "gate_diff": [],
+   "name": "clock131",
+   "pins_different": 242,
+   "pins_exact": 2371,
+   "pins_present": 2613,
+   "registry_diff": [],
+   "required_exact": 2275,
+   "required_present": 2517,
+   "tracked": 41916,
+   "tree": "ee4e6ab72d9e326e04bce72b7ddd3b015d5927ad",
+   "use_files_diff": [
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs"
+   ],
+   "uses_diff": [
+    "storage-bep52-root",
+    "storage-cell-chunks"
+   ]
+  },
+  {
+   "commit": "1b2bedcd13554c7abe07aa0a37b3c27a923fe3a7",
+   "gate_diff": [],
+   "name": "discovery132",
+   "pins_different": 244,
+   "pins_exact": 2369,
+   "pins_present": 2613,
+   "registry_diff": [],
+   "required_exact": 2273,
+   "required_present": 2517,
+   "tracked": 41916,
+   "tree": "4da0381bd957badcffaac57f64cfb4c8eacddab9",
+   "use_files_diff": [
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs"
+   ],
+   "uses_diff": [
+    "storage-bep52-root",
+    "storage-cell-chunks"
+   ]
+  },
+  {
+   "commit": "f233aef5d0749e14900734eddf900bb8d12d80f9",
+   "gate_diff": [],
+   "name": "cold133",
+   "pins_different": 244,
+   "pins_exact": 2369,
+   "pins_present": 2613,
+   "registry_diff": [],
+   "required_exact": 2273,
+   "required_present": 2517,
+   "tracked": 41916,
+   "tree": "a2cdb87027e8783c15747e86c45e8f3ade385b9a",
+   "use_files_diff": [
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs"
+   ],
+   "uses_diff": [
+    "storage-bep52-root",
+    "storage-cell-chunks"
+   ]
+  },
+  {
+   "commit": "0fe983d8f9eb10f42748fe63b9a75c374d9d9756",
+   "gate_diff": [],
+   "name": "keep144",
+   "pins_different": 244,
+   "pins_exact": 2369,
+   "pins_present": 2613,
+   "registry_diff": [],
+   "required_exact": 2273,
+   "required_present": 2517,
+   "tracked": 41916,
+   "tree": "1a0be51a5e3673ec7bbe06b1677b9c6ed5412d3e",
+   "use_files_diff": [
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs"
+   ],
+   "uses_diff": [
+    "storage-bep52-root",
+    "storage-cell-chunks"
+   ]
+  }
+ ],
+ "target_vs": {
+  "archive96": {
+   "added": 1,
+   "removed": 0,
+   "replaced": 13,
+   "unchanged": 41902
+  },
+  "base": {
+   "added": 44,
+   "removed": 0,
+   "replaced": 42,
+   "unchanged": 41830
+  },
+  "cold133": {
+   "added": 0,
+   "removed": 0,
+   "replaced": 6,
+   "unchanged": 41910
+  },
+  "discovery132": {
+   "added": 0,
+   "removed": 0,
+   "replaced": 5,
+   "unchanged": 41911
+  },
+  "pair": {
+   "added": 1,
+   "removed": 0,
+   "replaced": 14,
+   "unchanged": 41901
+  }
+ },
+ "three_version_delta": {
+  "other_target_objects": [
+   "trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs",
+   "trillionnium/crates/trnm-data-availability/src/cell/store.rs",
+   "trillionnium/crates/trnm-data-availability/src/cell/version_retention/tests/shard_plan_capacity.rs"
+  ],
+  "restored_to_discovery132": [
+   "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs",
+   "trillionnium/crates/trnm-data-availability/src/cell/retention.rs",
+   "trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs"
+  ],
+  "retained_from_previous": [
+   "trillionnium/crates/trnm-data-availability/src/cell/cache_manifest_chunk_batch_tests.rs",
+   "trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs"
+  ]
+ },
+ "use_sources_exact": 30,
+ "uses_all_sources_exact": 17
+}
