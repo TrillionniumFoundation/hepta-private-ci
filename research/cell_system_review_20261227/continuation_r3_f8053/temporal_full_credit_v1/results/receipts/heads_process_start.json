@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import base64,gzip,hashlib,json,os,subprocess,sys,time\nfrom pathlib import Path\nsha=lambda x:hashlib.sha256(x).hexdigest()\nstage=Path('/home/qian-qi/hepta-cell-hia-r2-f8053/full_credit_v1')\npack=stage/'cloud_heads_0001'\nbinding_bytes=(pack/'PREEXECUTION_BINDING.json').read_bytes()\nassert sha(binding_bytes)=='66da2b2e59eba43d23a2132556d7d997f45eab37ce3c586c5d532178bf66a9ed'\nbinding=json.loads(binding_bytes)\npacked=(pack/'full_credit_bundle.json.gz').read_bytes()\nassert sha(packed)==binding['packed_sha256']\nraw=gzip.decompress(packed)\nassert sha(raw)==binding['bundle_sha256']\nfiles=json.loads(raw)\nassert sorted(files)==sorted(binding['files'])\nrun=stage/'runs/rog_heads_0001'\nrun.mkdir(exist_ok=False)\nroot=run/'source';root.mkdir()\nfor name,value in files.items():\n p=Path(name);assert not p.is_absolute() and '..' not in p.parts\n data=base64.b64decode(value,validate=True);expected=binding['files'][name]\n assert len(data)==expected['bytes'] and sha(data)==expected['sha256']\n dest=root/p;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)\nevidence=json.load(sys.stdin)\n(run/'resource_evidence.json').write_text(json.dumps(evidence,sort_keys=True,indent=2)+'\\n')\n(run/'PREEXECUTION_BINDING.json').write_bytes(binding_bytes)\nenv=dict(os.environ)\nfor n in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):env[n]='1'\ncmd=[sys.executable,str(root/'forward/full_credit_v1/qualify_full.py'),'--artifact',str(root/'event_credit.so'),'--receipt',str(root/'receipt.json'),'--root',str(root),'--output',str(run/'qualification'),'--parameters',str(root/'parameters.json'),'--resource-evidence',str(run/'resource_evidence.json'),'--scope','heads']\nprint(json.dumps({'stage':'exact_private_bundle_verified','scope':'heads','provider':'rog','binding_sha256':sha(binding_bytes),'scientific_output':str(run/'qualification')}),flush=True)\nstarted=time.perf_counter_ns();done=subprocess.run(cmd,env=env,check=False)\nresult={'returncode':done.returncode,'wall_ns':time.perf_counter_ns()-started,'scope':'heads','provider':'rog','command':cmd,'single_blas_thread':True,'binding_sha256':sha(binding_bytes)}\n(run/'OPERATOR_RESULT.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\\n')\nprint(json.dumps(result),flush=True)\nraise SystemExit(done.returncode)"
+    ],
+    "created_unix_ms": 1798428056275,
+    "cwd": "/home/qian-qi/hepta-cell-hia-r2-f8053/full_credit_v1",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2baaa5ad3-49c7-33cc",
+    "idempotency_key": "cell-f8053-full-credit-heads-science-rog-0001",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2baaa5ad3-49c7-33cc",
+    "request_digest": "c980e743c10a88a3c5f1d5241b44abc6c2bb6fd838d1e4a9581b54fa660bacec",
+    "request_fingerprint": 14519859476829997219,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2baaa5ad3-49c7-33cc"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2baaa5ad3-49c7-33cc"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

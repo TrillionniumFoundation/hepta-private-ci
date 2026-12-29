@@ -9,6 +9,9 @@ const MAX_CANCEL_REASON_BYTES: usize = 512;
 const CANCEL_ACK_TIMEOUT_MS: u64 = 3_000;
 const DEADLINE_CANCEL_REASON: &str = "deadline_elapsed";
 
+#[path = "lane_b_admission_cleanup.rs"]
+mod admission_cleanup;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum RunPhase {
     Admitted,
@@ -241,12 +244,8 @@ impl AgentRunCoordinator {
         if record.admission.authority.grants_any() {
             return Err(AgentRunError::InvalidRunStart("authority"));
         }
-        let deadline_ms = record
-            .admission
-            .deadline_unix_micros
-            .checked_add(999)
-            .map(|value| value / 1_000)
-            .ok_or(AgentRunError::ArithmeticOverflow)?;
+        // Preserve the original microsecond cutoff conservatively.
+        let deadline_ms = record.admission.deadline_unix_micros / 1_000;
         self.start_run(
             now_ms,
             RunSnapshot {

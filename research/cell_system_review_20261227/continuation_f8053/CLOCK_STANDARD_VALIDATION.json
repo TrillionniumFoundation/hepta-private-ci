@@ -1,0 +1,226 @@
+{
+  "archived_final_sources_directory": "retained exact final-sources from clock standard gate",
+  "base_main": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+  "capacity_result_sha256": "4f7864c3ae1d05a006f7824e8a1198ba70da6eabb9f12cbe35a7228a1ff071bb",
+  "counting": {
+    "failed": 0,
+    "new_host_clock_regressions": 5,
+    "passed": 333,
+    "preexisting_ignored": 6
+  },
+  "dependency_lock_after": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "dependency_lock_before": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "expected_tests": [
+    "queued_plasticity_uses_fresh_time_for_each_parameter_and_topology_call",
+    "plasticity_clock_failure_replies_without_changing_any_owner_file",
+    "current_plasticity_keeps_original_signed_times_and_ignores_legacy_now",
+    "native_plasticity_clock_rejects_original_expired_evidence_without_writes",
+    "unavailable_plasticity_replies_before_sampling_the_clock"
+  ],
+  "final_sources": {
+    "codex-rs/hepta-agentd/src/plasticity_runtime.rs": "bfe7656636b9ae4a0f139299cb2b61eff7b9d996024fd12469634b86664eaae4",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs": "98c47f5747cf98e89bf5898922a933b321b8ea182314243f03713934ca07ba48",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs": "4dfb2d6bb814520655b1faac044de887f51003c4f75df5c996ae811cab77f390"
+  },
+  "host": "rog",
+  "incidental_clippy_excluded": true,
+  "inherited_sources": {
+    "codex-rs/hepta-agentd/src/native_terminal_owners_test_support.rs": "f200f69b26077208d564e19cdaf8b87b0e655a3d7c490abea400354a29ccb45a",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs": "87c6674b75213bbbab72c2e696344f65b3a2c04073896def0a849d147fd08b14",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs": "56979f55b672b405a1bf18de35a76b9535545c65c55eeb34f1ea06b42cdb1e45",
+    "codex-rs/hepta-agentd/src/shared_terminal_credit.rs": "e2b2d78e1de13e5c7ebf3a9d96cc842ce496db4c5bdd79647603b34b0e9b0407",
+    "codex-rs/hepta-agentd/src/shared_terminal_credit_queue_tests.rs": "8b95bc9b1bb8cd3b3f7c1a401e785e2b0a45d8d72c607b51d173cedd4eeffb56",
+    "codex-rs/hepta-agentd/src/shared_terminal_credit_runtime_tests.rs": "4727dec31a881bda7c7cc5a5c5e4e82def3b63f4d67f935efe1a65e37311656e",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs": "fbedfd020b0871c07b2922eed5b2e1398ba3c20c4df0006abc2fe22b71e82214",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs": "6a787dfb98e5e4b3405bf6b9abdfbaf74dba28cfc09c39fa40bc09efbb7cafc0",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs": "9a43298c4c23909b9c9e44ffa3801425b8a15eede1d29f88f8d1a905fa388731",
+    "codex-rs/hepta-agentd/src/state.rs": "1b463e27100668b8a96010f94e479e02b5fe1bdf5d513fb22b1942d54f812109",
+    "codex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs": "3fbec7321673e8d7d0307ac82e4a800cacbc087a3f30ba0a2bddefd86de7179c",
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs": "7789b7c98454aa1d2439591c1a64d09901701effb3a9555d6fdf113f05640571",
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_next_use_tests.rs": "f3ef44659f36dabb33efb4a8114c123bc0d143d300db475f0679ea04e810f0c6",
+    "codex-rs/hepta-learning-ledger/src/causal_v2.rs": "005ec0e21d0fc6c2577c09a86817de356449eedc3d5394969ba2c8b34e6aeb9a",
+    "codex-rs/hepta-learning-ledger/src/credit_canonical.rs": "99c83fc47e73801f1fec39a84d96c90f10e89d5ee64fe58c40d5b9f1d02dd53e",
+    "codex-rs/hepta-learning-ledger/src/historical_append.rs": "52748e4900cdb67f6de19013ffe46c8107373a08c08725fe3fddc365b6fa8c96",
+    "codex-rs/hepta-learning-ledger/src/historical_credit_tests.rs": "5bdc2ed76b75215caa8f57a5fe686c37f1eda60531aa8228a3a88f0a145aac2e",
+    "codex-rs/hepta-learning-ledger/src/production.rs": "8afcc9e8f8dae863d225d262d9ce8546e27f3252fddcfa159dd856b035e7bf14",
+    "codex-rs/hepta-learning-ledger/src/production_tests.rs": "fc80d74b589f378761d7572871c3412833b8ab7835fd18f5207c0b5073b83f29"
+  },
+  "input_manifest_sha256": "29e4b1a94fe4ca303e89532ca8c3d20ce31aa12b8635d3348fc4c30129db8911",
+  "input_patch_sha256": "a8dc777f7b7dc3b51da50bc164e123c0c6a762b7511e7db466d40cfad4789d6f",
+  "junit": {
+    "failures": [],
+    "selected_tests": [
+      {
+        "classname": "codex-hepta-agentd",
+        "name": "plasticity_runtime::lifetime_tests::clock_tests::native_plasticity_clock_rejects_original_expired_evidence_without_writes",
+        "time": "0.077",
+        "timestamp": "2026-12-27T13:08:07.524-05:00"
+      },
+      {
+        "classname": "codex-hepta-agentd",
+        "name": "plasticity_runtime::lifetime_tests::clock_tests::unavailable_plasticity_replies_before_sampling_the_clock",
+        "time": "0.077",
+        "timestamp": "2026-12-27T13:08:07.532-05:00"
+      },
+      {
+        "classname": "codex-hepta-agentd",
+        "name": "plasticity_runtime::lifetime_tests::clock_tests::plasticity_clock_failure_replies_without_changing_any_owner_file",
+        "time": "0.080",
+        "timestamp": "2026-12-27T13:08:07.530-05:00"
+      },
+      {
+        "classname": "codex-hepta-agentd",
+        "name": "plasticity_runtime::lifetime_tests::clock_tests::queued_plasticity_uses_fresh_time_for_each_parameter_and_topology_call",
+        "time": "0.089",
+        "timestamp": "2026-12-27T13:08:07.530-05:00"
+      },
+      {
+        "classname": "codex-hepta-agentd",
+        "name": "plasticity_runtime::lifetime_tests::clock_tests::current_plasticity_keeps_original_signed_times_and_ignores_legacy_now",
+        "time": "0.135",
+        "timestamp": "2026-12-27T13:08:07.524-05:00"
+      }
+    ],
+    "sha256": "3c25d602e7f3272136a87ef6a24ae53e3d27249ea2c64d66f5f48dd4a5cf7111",
+    "testcases": 333
+  },
+  "n1_result_sha256": "7790a2fc205c78776e5334c15f1597fbfae20824829e4bded6541d40c8581df9",
+  "prior_source_drift": [],
+  "raw_result_sha256": "75b2a9b7472c8e180d7a7c60fe5923beef3816abf7735fabc0e529223cd8c476",
+  "raw_schema": "hepta.plasticity-host-clock-standard-validation.v1",
+  "readiness_result_sha256": "a5a73ab8a1c7751927de5c17675a416e9bc58769437fd87b994d89a1d5db02ac",
+  "relative_to_prior_final_patch_sha256": "d0085fe1216ec77e6c0e35657d3361ad234dec4204a4426e3587ee6a9b21f157",
+  "schema": "hepta.plasticity-host-clock-standard-validation-public.v1",
+  "source": "isolated identity-verified source on ROG",
+  "stages": [
+    {
+      "child_system_cpu_seconds": 0.001315,
+      "child_user_cpu_seconds": 0.0,
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "<validation-root>/plasticity-host-clock-selected.patch"
+      ],
+      "exit_code": 0,
+      "name": "apply-check",
+      "wall_seconds": 0.0015852190554141998
+    },
+    {
+      "child_system_cpu_seconds": 0.0011639999999999999,
+      "child_user_cpu_seconds": 0.0,
+      "command": [
+        "git",
+        "apply",
+        "<validation-root>/plasticity-host-clock-selected.patch"
+      ],
+      "exit_code": 0,
+      "name": "apply",
+      "wall_seconds": 0.0013726700562983751
+    },
+    {
+      "child_system_cpu_seconds": 0.002055,
+      "child_user_cpu_seconds": 0.004109,
+      "command": [
+        "git",
+        "add",
+        "--intent-to-add",
+        "--",
+        "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs"
+      ],
+      "exit_code": 0,
+      "name": "track-new-paths",
+      "wall_seconds": 0.007736678002402186
+    },
+    {
+      "child_system_cpu_seconds": 49.239335,
+      "child_user_cpu_seconds": 195.792655,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--retries",
+        "0",
+        "--cargo-profile",
+        "dev-small"
+      ],
+      "exit_code": 0,
+      "name": "agentd-test",
+      "wall_seconds": 83.21227676095441
+    },
+    {
+      "child_system_cpu_seconds": 3.454172000000007,
+      "child_user_cpu_seconds": 25.921999999999997,
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--profile",
+        "dev-small"
+      ],
+      "exit_code": 0,
+      "name": "agentd-fix",
+      "wall_seconds": 31.31324112205766
+    },
+    {
+      "child_system_cpu_seconds": 0.2062479999999951,
+      "child_user_cpu_seconds": 0.17155400000001464,
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "name": "fmt",
+      "wall_seconds": 0.3494357110466808
+    },
+    {
+      "child_system_cpu_seconds": 0.000937999999997885,
+      "child_user_cpu_seconds": 0.0,
+      "command": [
+        "git",
+        "apply",
+        "--reverse",
+        "--check",
+        "<validation-root>/credit-incidental-clippy.patch"
+      ],
+      "exit_code": 0,
+      "name": "incidental-clippy-reverse-check",
+      "wall_seconds": 0.0012993630953133106
+    },
+    {
+      "child_system_cpu_seconds": 0.0007100000000050954,
+      "child_user_cpu_seconds": 0.0,
+      "command": [
+        "git",
+        "apply",
+        "--reverse",
+        "<validation-root>/credit-incidental-clippy.patch"
+      ],
+      "exit_code": 0,
+      "name": "incidental-clippy-reverse",
+      "wall_seconds": 0.0008716320153325796
+    },
+    {
+      "child_system_cpu_seconds": 0.03286699999999598,
+      "child_user_cpu_seconds": 0.007189000000010992,
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "name": "diff-check",
+      "wall_seconds": 0.01190515304915607
+    }
+  ],
+  "status": "standard_gates_passed_pending_final_source_review",
+  "tested_sources": {
+    "codex-rs/hepta-agentd/src/plasticity_runtime.rs": "5e692f2f5d3633e3ad6d2d0bc21494ba037a7a849d9ead3daca7ff559c1dc431",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs": "a5f7d7964e1d5f5353d21e550e455b66a5a2c55ed820b15d3edb0043fd5a9042",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs": "4cde715f642fa0e14b007aecd57408d12d3882e754980b472c05ec68e40ee438"
+  }
+}

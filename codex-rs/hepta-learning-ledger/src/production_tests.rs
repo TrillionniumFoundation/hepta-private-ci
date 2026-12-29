@@ -979,3 +979,6 @@ mod growth;
 
 #[path = "historical_append_tests.rs"]
 mod historical_append_tests;
+
+#[path = "historical_credit_tests.rs"]
+mod historical_credit_tests;

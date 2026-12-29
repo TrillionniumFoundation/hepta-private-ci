@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.standard-gate-public-summary.v1",
+  "base_main": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+  "scope": "Final applicable standard gates for the three affected Rust crates.",
+  "counting_rule": "Count the final applicable successful gate for each crate once. Test identity is the crate plus fully qualified test name. Repeated intermediate Agentd gates are not added to the final total.",
+  "gates": [
+    {
+      "crate": "codex-hepta-learning-ledger",
+      "passed": 140,
+      "failed": 0,
+      "pre_existing_ignored": 1,
+      "evidence": "CREDIT_STANDARD_VALIDATION.json"
+    },
+    {
+      "crate": "codex-hepta-infer-worker-host",
+      "passed": 189,
+      "failed": 0,
+      "pre_existing_ignored": 0,
+      "evidence": "N1_STANDARD_VALIDATION.json"
+    },
+    {
+      "crate": "codex-hepta-agentd",
+      "passed": 333,
+      "failed": 0,
+      "pre_existing_ignored": 6,
+      "evidence": "CLOCK_STANDARD_VALIDATION.json"
+    }
+  ],
+  "distinct_final_passed_cases": 662,
+  "final_executed_failed_cases": 0,
+  "pre_existing_ignored_cases": 7,
+  "count_equation": "140 + 189 + 333 = 662 passed; 1 + 0 + 6 = 7 pre-existing ignored.",
+  "earlier_agentd_qualification_counts": [
+    326,
+    327,
+    328
+  ],
+  "repeated_agentd_runs_not_added_to_total": true,
+  "intermediate_agentd_evidence": [
+    "CREDIT_STANDARD_VALIDATION.json",
+    "CAPACITY_STANDARD_VALIDATION.json",
+    "READINESS_STANDARD_VALIDATION.json"
+  ],
+  "scoped_fix_format_and_diff_checks": "Passed for the validated slices; final source changes were independently reviewed.",
+  "final_source_count": 21,
+  "source_identity": {
+    "fixed_build_inputs": 10802,
+    "unchanged_fixed_build_inputs": 10790,
+    "declared_modified_fixed_build_inputs": 12,
+    "new_sources": 9,
+    "missing_sources": 0,
+    "unknown_source_changes": 0,
+    "dependency_lock_sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+    "status": "passed",
+    "evidence": "SOURCE_IDENTITY_AND_WORKTREE_STATUS.json"
+  },
+  "strict_worktree_no_extra_files_status": "failed_preserved",
+  "strict_worktree_note": "The original strict check retained its failure for one untracked non-source cleanup evidence artifact. It was not deleted or added to the allowlist. This result is separate from the passing source identity checks.",
+  "independent_reviews": [
+    "CREDIT_FINAL_REVIEW.json",
+    "N1_FINAL_REVIEW.json",
+    "CAPACITY_FINAL_REVIEW.json",
+    "READINESS_FINAL_REVIEW.json",
+    "CLOCK_FINAL_REVIEW.json"
+  ],
+  "ignored_case_details": "STANDARD_GATE_SKIP_SCOPE.json",
+  "scope_notes": [
+    "These counts cover the affected crate standard gates; they are not a claim that the full repository test suite was executed.",
+    "All seven ignored cases pre-date this continuation. Ignored cases are not counted as passed independent tests.",
+    "Historical failed attempts remain part of the evidence; zero failures here describes the final successful executed gates.",
+    "Passing these regressions does not establish genuine RSI or complete the default production worker Cell integration."
+  ]
+}

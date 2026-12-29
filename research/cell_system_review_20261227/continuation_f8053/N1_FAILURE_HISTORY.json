@@ -1,0 +1,117 @@
+{
+  "attempts": [
+    {
+      "cause": "Two new fixture tests supplied three clock values; the actual bridge consumes five distinct phases. Production source unchanged.",
+      "failed": 2,
+      "passed": 187,
+      "stage": "initial N1 standard test"
+    },
+    {
+      "cause": "Cargo.lock and other tracked baseline paths unexpectedly absent. Executor not identified.",
+      "stage": "N1 resume before test",
+      "status": "not_executed"
+    },
+    {
+      "cause": "Existing real CLI fixture could not locate its codex binary.",
+      "failed": 1,
+      "new_bridge_regressions_passed": 2,
+      "passed": 188,
+      "stage": "N1 after source recovery"
+    },
+    {
+      "evidence": "N1_STANDARD_VALIDATION.json",
+      "failed": 0,
+      "passed": 189,
+      "skipped": 0,
+      "stage": "N1 after same-source locked CLI rebuild"
+    }
+  ],
+  "attribution": "Unknown; neither the reviewed N1 fixture cleanup nor validation scripts establish the cause. No whole-tree reset or replacement of surviving candidate files was performed.",
+  "raw_evidence_archive": {
+    "bytes": 133985,
+    "components": [
+      {
+        "path": "SOURCE_DELETION_OBSERVATION.json",
+        "sha256": "8e092f9bfd6d2e2a6600335a7c5d6e34db461157fe186826b78f962a57a7c627",
+        "size": 315196
+      },
+      {
+        "path": "SOURCE_DELETION_PATHS.txt",
+        "sha256": "e7eef9c671dfd20204a36cb7436a0564d1e88742129a5e221da661c5b59e710e",
+        "size": 680558
+      },
+      {
+        "path": "SOURCE_DELETION_CODE_SEARCH.txt",
+        "sha256": "6972d2b7020947d40def1bab57ecaf33dc95d5e452534316018a347f085cce99",
+        "size": 7092
+      },
+      {
+        "path": "SOURCE_RECOVERY_CHECKOUT_STDOUT.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      {
+        "path": "SOURCE_RECOVERY_CHECKOUT_STDERR.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      {
+        "path": "SOURCE_RECOVERY_RESULT.json",
+        "sha256": "9a49d56c00e151a5b5b83b213b95883b5f7a0bee2f08a8235c6649953428ebfa",
+        "size": 867
+      },
+      {
+        "path": "evidence-n1-v2/ENVIRONMENT_FAILURE.json",
+        "sha256": "867e08883ff1540b104bd6f42af1f7d82e2dfc0c313d8eda77ecc17330588643",
+        "size": 445
+      },
+      {
+        "path": "evidence-n1-v3/RESULT.json",
+        "sha256": "0e04916c3f40c47e56d327699669d1da9ec07b934dc6d070c0de1795109755b4",
+        "size": 2887
+      },
+      {
+        "path": "evidence-n1-v3/last-observed.junit.xml",
+        "sha256": "0e38258783b7bb78c9703877a8ddd8fa6b10ea272ab4d12a8b7f28d39be9cae2",
+        "size": 43868
+      },
+      {
+        "path": "evidence-n1-v3/infer-worker-host-test.stderr",
+        "sha256": "c92dc4842ccd345af3a797ed17b614a7fd5deeeebe2de3f6a5d953d19f58040c",
+        "size": 105537
+      },
+      {
+        "path": "evidence-n1-v3/infer-worker-host-test.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    ],
+    "name": "source-event-and-n1-v3-evidence.tar.gz",
+    "sha256": "faebecec43b9142e2f40d5352b59c7ee0c29e235ca53c63dd94d84d0d4c0de59"
+  },
+  "schema": "hepta.cell-next-use-failure-history-public.v1",
+  "scientific_scope": "Cold reopen drops and reopens owners in one process. It is not an abrupt process-kill or power-loss experiment, and does not activate the default CLI.",
+  "source_recovery": {
+    "build_index_entries": 10802,
+    "changed_preserved_paths": [],
+    "checkout_exit": 0,
+    "dependency_lock_sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+    "finished_unix_ns": 1798393217894910000,
+    "head": "c0bee006b8cbc3eaebf645d046f0e1479a3e0956",
+    "missing_paths": 11391,
+    "preserved_paths": 33,
+    "reason": "11,391 tracked source paths disappeared after N1 first gate; executor not identified; restore only absent index paths",
+    "restored_identity_mismatches": [],
+    "schema": "hepta.source-missing-baseline-recovery.v1",
+    "started_unix_ns": 1798393216251220000,
+    "status": "restored_exact_baseline_paths_candidates_preserved",
+    "temporary_environment": {
+      "CARGO_TARGET_DIR": null,
+      "TEMP": null,
+      "TMP": null,
+      "TMPDIR": null
+    },
+    "unexpected_build_input_changes": [],
+    "verified_head_build_inputs": 10784
+  }
+}

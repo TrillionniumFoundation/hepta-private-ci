@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.credit-final-source-review.v1",
+  "validation_result_sha256": "6f6c9f78390b245c65859e9efa6aa28abe35fbb56b6794e709f4ce20b90fa71f",
+  "all_candidate_final_hashes_verified": 12,
+  "changed_files": [
+    "codex-rs/hepta-agentd/src/shared_terminal_credit_runtime_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/historical_credit_tests.rs"
+  ],
+  "review": "Observed diffs are formatter wrapping, optional trailing commas and equivalent closure blocks only; no production source differs from tested hash.",
+  "unrelated_compaction_fix_excluded": true,
+  "selected_patch_apply_check": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "tests": {
+    "ledger_passed": 140,
+    "ledger_preexisting_ignored": 1,
+    "agentd_passed": 326,
+    "agentd_preexisting_ignored": 6,
+    "inherited_historical_credit_passed": 6,
+    "new_host_credit_passed": 4
+  },
+  "pending_separate_capacity_patch": true
+}

@@ -1,0 +1,366 @@
+{
+  "schema": "hepta.fixed-main-increment-review.v1",
+  "base": "16ec62b46dc8b85fab129f9babb329b6b8ca4494",
+  "head": "19483cdcabd83d29644c86a4ff642085303072c8",
+  "total_commits": 8,
+  "commits": [
+    {
+      "sha": "3fc4c3a49da19be90de7ce74a772e35120a7bbd1",
+      "message": "data(hcsn): retain actual sparse weights and all budget-policy trajectories"
+    },
+    {
+      "sha": "f28e1197b52d6351b4fd90cd3e5409912c761b93",
+      "message": "refactor(hcsn): pin existing two-state event stem consumer"
+    },
+    {
+      "sha": "96d975c15b0bbbf9c2b120709b089db47956dcbd",
+      "message": "feat(hcsn): directly assign full 0.1B 0.5B and 1B event stems on CPU"
+    },
+    {
+      "sha": "c0f2ddbc9fc412f910709ca9ee6585d26336e1d5",
+      "message": "docs(hcsn): prove assigned event-state bounds and retain architecture provenance"
+    },
+    {
+      "sha": "344e8317b04e63c78678af79519049d8dd2f02b4",
+      "message": "data(hcsn): record CPU-only construction of three dense event stems"
+    },
+    {
+      "sha": "688ffdeb974987b84234feb89a9f24e992503384",
+      "message": "test(hcsn): freeze independent renewal reference and protected head edit protocol"
+    },
+    {
+      "sha": "9f30703313a5e8f9f50860792524c18e8f3fc642",
+      "message": "test(hcsn): qualify full event consumers with CPU-only editing and GPU evaluation"
+    },
+    {
+      "sha": "19483cdcabd83d29644c86a4ff642085303072c8",
+      "message": "data(hcsn): record all three full event-stem GPU qualifications and CPU head edits"
+    }
+  ],
+  "files": [
+    {
+      "path": "research/hcsn_foundation_20261227/HCSN_PFT_AUDIT.md",
+      "status": "modified",
+      "git_blob": "8b2284379fe339f510e40ddbe9a8985e3f168abd",
+      "additions": 6,
+      "deletions": 2
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/budget_controller_checkpoint/chunk_00000000.npy",
+      "status": "added",
+      "git_blob": "709bb19b669612b13fa2f4af91d49517136d0fe7",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/budget_controller_checkpoint/chunk_00000001.npy",
+      "status": "added",
+      "git_blob": "798a9f26d0780fd6ae7c6064301aab51c7402102",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/budget_controller_checkpoint/chunk_00000002.npy",
+      "status": "added",
+      "git_blob": "9d3e637c443442085992607535470afdb28a1ebe",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/CONSTRUCTION_QUALIFICATION.json",
+      "status": "added",
+      "git_blob": "dd95e3f2467f44e4a4634f823b048958d80bb721",
+      "additions": 74,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/DESIGN_AND_PROVENANCE.md",
+      "status": "added",
+      "git_blob": "8bc6b5585a35c9e06f6f2109b421bdae647e2daf",
+      "additions": 118,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/DIRECT_EVIDENCE_INDEX.json",
+      "status": "added",
+      "git_blob": "09a45f333c12afbca9c89d3299d68d5f68e9ac6e",
+      "additions": 137,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/DIRECT_SOURCE_MANIFEST.json",
+      "status": "added",
+      "git_blob": "bcbe2cc3317fe338284c340f92a86eba30a9374a",
+      "additions": 11,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/construction_receipt.json",
+      "status": "added",
+      "git_blob": "7b139482a7603d18def3ec071a77160a7245bf17",
+      "additions": 117,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+      "status": "added",
+      "git_blob": "5183fa65a5914822ecf935264d8874daa2d1b895",
+      "additions": 3065,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda_artifacts/head_edit.json",
+      "status": "added",
+      "git_blob": "48cec869ca7fbba779d1a0a71e032cd01985071f",
+      "additions": 25,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+      "status": "added",
+      "git_blob": "358f2c81af8bac7c847a82866263cdbe9f628480",
+      "additions": 3575,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda_artifacts/head_edit.json",
+      "status": "added",
+      "git_blob": "b0cf08f15b22ebe40fce5fbbbe7deff73f538d0f",
+      "additions": 25,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+      "status": "added",
+      "git_blob": "08f8490c9b5232fb2883c2cc0d712e60cd7b0e53",
+      "additions": 4255,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda_artifacts/head_edit.json",
+      "status": "added",
+      "git_blob": "1ff51d97448f4e3d1a2fd0f90ce2ced173c9538c",
+      "additions": 25,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/full_scale_execution.json",
+      "status": "added",
+      "git_blob": "39e349d6b79c369ffa180a86a735c30bdb3e3305",
+      "additions": 38,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/direct_stem/smoke_cpu_load.json",
+      "status": "added",
+      "git_blob": "d14aae52bb4e306ed31bf1de5692c6f26df15305",
+      "additions": 51,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/results/budget_controller_raw_traces.zip",
+      "status": "added",
+      "git_blob": "0c783a908fc68c9385094f1165a2f52c80b7b433",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_outputs.npz",
+      "status": "added",
+      "git_blob": "5ff78c0427e75df5357bfeb1e4923f458f13398c",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000000.npy",
+      "status": "added",
+      "git_blob": "9d5348f7847381b393826d576d193bc422540fd3",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000001.npy",
+      "status": "added",
+      "git_blob": "0c34f578ad50701194ebfd9e2b57d3e3eb4de535",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000002.npy",
+      "status": "added",
+      "git_blob": "bf1cd8c59b21c4d044d2b4ecb2913ad4454700a5",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000003.npy",
+      "status": "added",
+      "git_blob": "12d03e90b3428f8a38cd55f27d48e290c2dde124",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000004.npy",
+      "status": "added",
+      "git_blob": "295b74856067b51f3d3706d89d4710c0c41a9aeb",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000005.npy",
+      "status": "added",
+      "git_blob": "0c34f578ad50701194ebfd9e2b57d3e3eb4de535",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000006.npy",
+      "status": "added",
+      "git_blob": "91d2017dce15bc2f69481738c2f807f00bd3f3a3",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000007.npy",
+      "status": "added",
+      "git_blob": "289fc9a896f227e068114d9e5c50859ba8246128",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000008.npy",
+      "status": "added",
+      "git_blob": "9d5348f7847381b393826d576d193bc422540fd3",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000009.npy",
+      "status": "added",
+      "git_blob": "00fb7abb1f397d8d10baaa4c505c3653a2c41c84",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000010.npy",
+      "status": "added",
+      "git_blob": "35089efd5e5216438d69b0dde5c1af4b4ae78715",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000011.npy",
+      "status": "added",
+      "git_blob": "5996ed8a35ba235378a9445aca7d64e2b5841cc4",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/__init__.py",
+      "status": "added",
+      "git_blob": "87d6df3f039729fe9c9b2d084dc59dcebd078e00",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/build_scales.py",
+      "status": "added",
+      "git_blob": "fd92383b9d6b7ea4dfd54a4a0ce4a745186a312b",
+      "additions": 77,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/consumer.py",
+      "status": "added",
+      "git_blob": "a13cf9a64dae779a1ca8dfb2a3b05516b73961af",
+      "additions": 147,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/head_patch.py",
+      "status": "added",
+      "git_blob": "0dcc037ba7997e53a5901635c2c32dcc5ada6c90",
+      "additions": 74,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/program.py",
+      "status": "added",
+      "git_blob": "e7350cec2264428df460ec605a3f2a3ac7a60668",
+      "additions": 259,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/qualification_helpers.py",
+      "status": "added",
+      "git_blob": "0ed1c7b387d3e841d27cbf7cf1543e7fa04d2d07",
+      "additions": 160,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/qualification_input_freeze.json",
+      "status": "added",
+      "git_blob": "2958ec4799bd3ef38fd241ce230826eb29a88afa",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/qualification_protocol.json",
+      "status": "added",
+      "git_blob": "e9ff67969a7f3f525a8d8555b0e892720b2205e1",
+      "additions": 98,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/qualification_reference.py",
+      "status": "added",
+      "git_blob": "1d42880dcb4b229acc27b66eff4e5f58cfdedbd1",
+      "additions": 158,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/qualify.py",
+      "status": "added",
+      "git_blob": "d325e22c91a9941ecbcb1fdb32879d160e46dc92",
+      "additions": 296,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/test_program.py",
+      "status": "added",
+      "git_blob": "e495f7eef3a8b0d36cccdc0e6d1855862aa65cb0",
+      "additions": 124,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/test_qualification.py",
+      "status": "added",
+      "git_blob": "50dd2a49ed2085bb54e7fcbfe3978a9aeb20e43e",
+      "additions": 104,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/__init__.py",
+      "status": "added",
+      "git_blob": "5780ec29fad9e360e58f77d0ee711e837ab422af",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "status": "added",
+      "git_blob": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+      "additions": 92,
+      "deletions": 0
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "status": "added",
+      "git_blob": "20f95ea5f7994ef2093e98267bae7ecf9dfd8b7e",
+      "additions": 240,
+      "deletions": 0
+    }
+  ],
+  "rust_changed": false,
+  "scope": "Full metadata inventory remains fixed at 16ec62; this record is the exact subsequent eight-commit delta, with focused direct-stem source and qualification review."
+}

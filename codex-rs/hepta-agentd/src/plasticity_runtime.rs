@@ -31,8 +31,10 @@ use crate::AgentdTopologyHostErrorV1;
 use crate::AgentdTopologyWriterV1;
 use crate::PlasticityOwnerEvidencePolicyV1;
 use crate::PlasticityOwnerEvidenceResolverV1;
-use crate::propose_agentd_plasticity_v1;
 use crate::propose_agentd_topology_plasticity_v1;
+
+#[path = "plasticity_runtime_currentness.rs"]
+mod currentness;
 
 const MAX_PLASTICITY_RUNTIME_QUEUE: usize = 64;
 
@@ -54,14 +56,12 @@ impl StdError for PlasticityRuntimeCallErrorV1 {}
 enum PlasticityRuntimeCommandV1 {
     Parameter {
         request: Box<ParameterPlasticityProductRequestV1>,
-        now: u64,
         response: oneshot::Sender<
             Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1>,
         >,
     },
     Topology {
         request: Box<TopologyPlasticityProductRequestV1>,
-        now: u64,
         response: oneshot::Sender<
             Result<TopologyPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1>,
         >,
@@ -76,16 +76,21 @@ pub struct PlasticityRuntimeHandleV1 {
 }
 
 impl PlasticityRuntimeHandleV1 {
+    /// Submit a parameter proposal. The legacy `now` argument is retained for
+    /// source compatibility and is not an admission clock. The daemon samples
+    /// its Unix-millisecond clock after dequeue and readiness, then rechecks
+    /// time and readiness after owner resolution. Authenticated event times
+    /// and learning windows stay in `request`.
     pub async fn propose_parameter(
         &self,
         request: ParameterPlasticityProductRequestV1,
         now: u64,
     ) -> Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
+        let _ = now;
         let (response, receive) = oneshot::channel();
         self.sender
             .send(PlasticityRuntimeCommandV1::Parameter {
                 request: Box::new(request),
-                now,
                 response,
             })
             .await
@@ -95,16 +100,19 @@ impl PlasticityRuntimeHandleV1 {
             .map_err(|_| PlasticityRuntimeCallErrorV1::Closed)?
     }
 
+    /// Submit a topology proposal. The legacy `now` argument is retained for
+    /// source compatibility and never controls admission time. Original event
+    /// times and signed windows in `request` remain unchanged.
     pub async fn propose_topology(
         &self,
         request: TopologyPlasticityProductRequestV1,
         now: u64,
     ) -> Result<TopologyPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
+        let _ = now;
         let (response, receive) = oneshot::channel();
         self.sender
             .send(PlasticityRuntimeCommandV1::Topology {
                 request: Box::new(request),
-                now,
                 response,
             })
             .await
@@ -267,11 +275,60 @@ pub(crate) fn spawn_plasticity_runtime_v1(
     })
 }
 
+enum PlasticityRuntimeClockV1 {
+    NativeMilliseconds,
+    #[cfg(test)]
+    Test(Box<dyn FnMut() -> Result<u64, AgentdError> + Send>),
+}
+
+impl PlasticityRuntimeClockV1 {
+    fn sample(&mut self) -> Result<u64, PlasticityRuntimeCallErrorV1> {
+        let sampled = match self {
+            Self::NativeMilliseconds => crate::authbus_ingress::now_ms(),
+            #[cfg(test)]
+            Self::Test(clock) => clock(),
+        };
+        sampled.map_err(|error| {
+            tracing::warn!(error = %error, "plasticity host clock unavailable");
+            PlasticityRuntimeCallErrorV1::Unavailable
+        })
+    }
+}
+
 impl PlasticityRuntimeOwnerV1 {
     pub(crate) async fn run(
+        self,
+        state: Arc<AgentdState>,
+        cancellation: CancellationToken,
+    ) -> Result<(), AgentdError> {
+        self.run_owned(
+            state,
+            cancellation,
+            PlasticityRuntimeClockV1::NativeMilliseconds,
+        )
+        .await
+    }
+
+    #[cfg(test)]
+    async fn run_with_clock(
+        self,
+        state: Arc<AgentdState>,
+        cancellation: CancellationToken,
+        clock: impl FnMut() -> Result<u64, AgentdError> + Send + 'static,
+    ) -> Result<(), AgentdError> {
+        self.run_owned(
+            state,
+            cancellation,
+            PlasticityRuntimeClockV1::Test(Box::new(clock)),
+        )
+        .await
+    }
+
+    async fn run_owned(
         mut self,
         state: Arc<AgentdState>,
         cancellation: CancellationToken,
+        mut clock: PlasticityRuntimeClockV1,
     ) -> Result<(), AgentdError> {
         loop {
             let command = tokio::select! {
@@ -286,39 +343,37 @@ impl PlasticityRuntimeOwnerV1 {
             };
 
             let ready = state.plasticity_admission_ready()?;
+            // This is current admission time, not a replacement for any event
+            // time inside the request. Dequeue and readiness precede sampling.
+            // Parameter resolution may wait for independent owner locks. That
+            // path rechecks readiness and every observed receipt window using
+            // another host sample before product authentication and writes.
+            let admission_time = if ready {
+                clock.sample()
+            } else {
+                Err(PlasticityRuntimeCallErrorV1::Unavailable)
+            };
             match command {
-                PlasticityRuntimeCommandV1::Parameter {
-                    request,
-                    now,
-                    response,
-                } => {
-                    if !ready {
-                        let _ = response.send(Err(PlasticityRuntimeCallErrorV1::Unavailable));
-                        continue;
-                    }
-                    let result = propose_agentd_plasticity_v1(
-                        *request,
-                        &self.artifacts,
-                        &self.ledger,
-                        self.owner_evidence_resolver.as_ref(),
-                        &self.owner_evidence_policy,
-                        &self.verifier,
-                        &mut self.parameter_writer,
-                        &mut self.parameter_anchor_store,
-                        now,
-                    )
-                    .map_err(PlasticityRuntimeCallErrorV1::Parameter);
+                PlasticityRuntimeCommandV1::Parameter { request, response } => {
+                    let now = match admission_time {
+                        Ok(now) => now,
+                        Err(error) => {
+                            let _ = response.send(Err(error));
+                            continue;
+                        }
+                    };
+                    let result =
+                        self.propose_parameter_after_resolution(*request, &state, &mut clock, now);
                     let _ = response.send(result);
                 }
-                PlasticityRuntimeCommandV1::Topology {
-                    request,
-                    now,
-                    response,
-                } => {
-                    if !ready {
-                        let _ = response.send(Err(PlasticityRuntimeCallErrorV1::Unavailable));
-                        continue;
-                    }
+                PlasticityRuntimeCommandV1::Topology { request, response } => {
+                    let now = match admission_time {
+                        Ok(now) => now,
+                        Err(error) => {
+                            let _ = response.send(Err(error));
+                            continue;
+                        }
+                    };
                     let result = propose_agentd_topology_plasticity_v1(
                         *request,
                         &self.artifacts,

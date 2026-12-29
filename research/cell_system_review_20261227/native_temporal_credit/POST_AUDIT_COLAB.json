@@ -1,0 +1,112 @@
+{
+  "campaign_sha256": "d0968fcc875ff09a112725746ef56659fac2ecbdb783cf19c3db6d84eac46097",
+  "measured_source_receipt": {
+    "cloud": {
+      "bundle_sha256": "d8772b345a0b90c229bddf23ca033633b7a5b0c3f8e259882a996d9f3d4565c5",
+      "files": {
+        "cell_v9_frozen_tasks.json": {
+          "sha256": "2cb6afb2f2fad5f3ad120f57f922a96d409412f8ab597959665c2f6038691534",
+          "size": 18085
+        },
+        "native_runner.py": {
+          "sha256": "335f91b48bee05f07419945b8f91d1005a3b7dc812bc4a4647927222a466cc74",
+          "size": 3108
+        },
+        "run_campaign.py": {
+          "sha256": "de984b774b76f970584eb729f2d721e726a2f112c9f76396ab5733e2c8b0331d",
+          "size": 6668
+        },
+        "temporal_credit_q16.so": {
+          "sha256": "c69dc72430e2b78d3b2eb008f02d49b7e52ba60dd8c51d9fa5d4030fa3ec1fdf",
+          "size": 26312
+        }
+      },
+      "manifest_read_path": "/workspace/scratch/f8053e94dd94/hepta-private-ci/research/cell_system_review_20261227/native_temporal_credit/CLOUD_INPUT_MANIFEST.json",
+      "manifest_sha256": "c45c72e94ea95afd091d1f4c32e627de6fcd5e5dadbb292f6e64e2ac5424237a",
+      "source_bytes": 16193,
+      "source_read_path": "/workspace/scratch/f8053e94dd94/cloud_v9.py",
+      "source_sha256": "01d830707b605be3f3c3d87c024f80fab7e1ffacb10e418679a75e7bc5944e39"
+    },
+    "files": {
+      "cell_v9_frozen_tasks.json": {
+        "read_path": "/workspace/scratch/f8053e94dd94/hepta-private-ci/tools/cells/native_temporal_credit/cell_v9_frozen_tasks.json",
+        "sha256": "2cb6afb2f2fad5f3ad120f57f922a96d409412f8ab597959665c2f6038691534",
+        "size": 18085
+      },
+      "native_runner.py": {
+        "read_path": "/workspace/scratch/f8053e94dd94/hepta-private-ci/tools/cells/native_temporal_credit/native_runner.py",
+        "sha256": "335f91b48bee05f07419945b8f91d1005a3b7dc812bc4a4647927222a466cc74",
+        "size": 3108
+      },
+      "run_campaign.py": {
+        "read_path": "/workspace/scratch/f8053e94dd94/hepta-private-ci/tools/cells/native_temporal_credit/run_campaign.py",
+        "sha256": "de984b774b76f970584eb729f2d721e726a2f112c9f76396ab5733e2c8b0331d",
+        "size": 6668
+      },
+      "temporal_credit_q16.so": {
+        "read_path": "/workspace/scratch/f8053e94dd94/native_verified_build/temporal_credit_q16.so",
+        "sha256": "c69dc72430e2b78d3b2eb008f02d49b7e52ba60dd8c51d9fa5d4030fa3ec1fdf",
+        "size": 26312
+      }
+    },
+    "schema": "hepta.cell.native-temporal-credit.measured-sources.v1"
+  },
+  "native_calls_fully_checked": 2345,
+  "oracle_sha256": "df8318b02a9b8588103a0c6e660d3847f61b5f9f5b64f6c4e758307b5d3f7b60",
+  "passed": true,
+  "schema": "hepta.cell.native-temporal-credit.post-audit.v2",
+  "scope": "frozen identity, full records, protocol, arithmetic and cost aggregation; timing values are recorded observations, not independent measurement or remote execution attestation",
+  "summaries": {
+    "common_direction": {
+      "exact_real_relaxation_heldout_loss": "77720401197737994882805/3626777458843887524118528",
+      "exact_real_relaxation_heldout_loss_float": 0.021429603023537327,
+      "final_b_q16": [
+        10926,
+        10926
+      ],
+      "native_heldout_loss_q16": 1404,
+      "reference_scope": "mathematical real relaxation at native returned parameters, not native unquantized loss"
+    },
+    "diagonal_trace": {
+      "exact_real_relaxation_heldout_loss": "6918764469240614297/14507109835375550096474112",
+      "exact_real_relaxation_heldout_loss_float": 4.769223193147146e-07,
+      "final_b_q16": [
+        24549,
+        -16240
+      ],
+      "native_heldout_loss_q16": 0,
+      "reference_scope": "mathematical real relaxation at native returned parameters, not native unquantized loss"
+    },
+    "frozen": {
+      "exact_real_relaxation_heldout_loss": "4884340261/206158430208",
+      "exact_real_relaxation_heldout_loss_float": 0.023692168474857073,
+      "final_b_q16": [
+        0,
+        0
+      ],
+      "native_heldout_loss_q16": 1552,
+      "reference_scope": "mathematical real relaxation at native returned parameters, not native unquantized loss"
+    },
+    "raw_error_broadcast": {
+      "exact_real_relaxation_heldout_loss": "1177927303692820219813429/14507109835375550096474112",
+      "exact_real_relaxation_heldout_loss_float": 0.08119655238429695,
+      "final_b_q16": [
+        39625,
+        39625
+      ],
+      "native_heldout_loss_q16": 5320,
+      "reference_scope": "mathematical real relaxation at native returned parameters, not native unquantized loss"
+    },
+    "vector": {
+      "exact_real_relaxation_heldout_loss": "40294621784046943013/14507109835375550096474112",
+      "exact_real_relaxation_heldout_loss_float": 2.7775774941600437e-06,
+      "final_b_q16": [
+        24567,
+        -16033
+      ],
+      "native_heldout_loss_q16": 0,
+      "reference_scope": "mathematical real relaxation at native returned parameters, not native unquantized loss"
+    }
+  },
+  "verifier_sha256": "a59d5623ad0a8f0a50b903f1814425e9f524352c73dd132566091c1431fcdadd"
+}

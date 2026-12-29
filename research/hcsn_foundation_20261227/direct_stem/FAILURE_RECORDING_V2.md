@@ -59,5 +59,12 @@ v1 的三档成功执行不因本记录机制改进而变成失败；这个改�
 
 根任务已将本提案应用到当前源码，qualify.py SHA256 为 b441e4694b039f1a382c34c55cb661222c758b3019b1e3bfd4b8a7188558341b。冻结 v1 和历史三档结果未修改。
 
-在 Pocket4 独立 source_v2 副本执行了两个真实 CPU 路径：完整 smoke 正常通过；实际 CPU 前向后注入 RuntimeError，同时在测量中注入 NaN，失败报告仍保存 inputs、hidden、state 和七个 head 共十个 raw arrays，traceback 完整、NaN 明示为合法 JSON 标签。回执见 reporting_v2/integration_result.json；原始成功和失败报告一并保存。没有重跑三档 GPU 或改变模型、输入和数值门槛。
+在 Pocket4 独立 source_v2 副本执行了两个真实 CPU 路径：完整 smoke 正常通过；实际 CPU 前向后注入 RuntimeError，同时在测量中注入 NaN，失败报告仍保存 inputs、hidden、state 和七个 head 共十个 raw arrays，traceback 完整、NaN 明示为合法 JSON 标签。回执的实际远端路径为 `qualification_v2/integration_result.json`；原始成功和失败报告一并保存。没有重跑三档 GPU 或改变模型、输入和数值门槛。
+
+
+## 2026-12-27 补审：历史原件取回与新的 recorder 验证
+
+本次独立补审从实际 `qualification_v2/` 目录取回上述历史 CPU 成功、注入失败和集成三份 JSON、两个 NPZ，以及 13 份实际源码／协议；它们此前未包含于本目录的 Git 发布 ZIP。取回包与逐数组、源码身份核验现保存在 [HCSN_V2_RETRIEVED_ORIGINALS.zip](../../cell_system_review_20261227/continuation_f8053/hcsn_qualification_v2/HCSN_V2_RETRIEVED_ORIGINALS.zip)，详细边界见 [独立补审](../../cell_system_review_20261227/continuation_f8053/hcsn_qualification_v2/REVIEW_HCSN_20BE_ERRATA_AND_V2_ZH.md)。这次取回不是新的模型执行。
+
+历史 12 项单元测试日志没有随本次原件取回。另针对 Git 固定 `20be00585afe3f97c1dcabce32d63e714f314b15` 的同一份 `failure_recording.py` 与 `test_failure_recording.py`，本轮完成了新的 CPU/NumPy 验证：12 项通过，无失败或跳过。新验证的 [RESULT.json](../../cell_system_review_20261227/continuation_f8053/hcsn_qualification_v2/fresh_recording_tests/RESULT.json)、[完整日志](../../cell_system_review_20261227/continuation_f8053/hcsn_qualification_v2/fresh_recording_tests/tests.log) 与 [有界运行器](../../cell_system_review_20261227/continuation_f8053/hcsn_qualification_v2/recheck_failure_recording_tests.py) 单独存档；不将它们表述成找回旧日志或重跑三档 GPU。
 

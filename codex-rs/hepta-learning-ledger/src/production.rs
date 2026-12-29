@@ -254,6 +254,13 @@ impl LedgerWriter {
         self.backend.snapshot().map_err(Into::into)
     }
 
+    /// Identity of this existing ledger and its independently bound witness.
+    /// This is historical identity metadata, not append or model-use authority.
+    #[must_use]
+    pub fn binding_digest(&self) -> Digest32 {
+        self.backend.binding()
+    }
+
     pub fn records(&self) -> Result<Vec<LedgerRecord>, ProductionLedgerError> {
         Ok(self.backend.core()?.records().to_vec())
     }

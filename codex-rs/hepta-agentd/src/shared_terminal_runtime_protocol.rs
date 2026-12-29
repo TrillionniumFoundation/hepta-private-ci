@@ -11,6 +11,7 @@ use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
+use codex_hepta_learning_ledger::CreditAllocationBatchV1;
 use codex_hepta_learning_ledger::DatasetFreezePlanV2;
 use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
 use codex_hepta_learning_ledger::HistoricalAppendReceiptV1;
@@ -63,6 +64,20 @@ pub enum SharedTerminalRuntimeRequestV1 {
     HistoricalOutcome {
         predecessor: Digest32,
         outcome: Box<AuthenticatedOutcomeV1>,
+        evidence: Box<SignedLearningEvidenceV1>,
+    },
+    /// Append independently allocated credit to this exact existing owner.
+    Credit {
+        ledger_binding_digest: Digest32,
+        predecessor: Digest32,
+        batch: Box<CreditAllocationBatchV1>,
+        evidence: Box<SignedLearningEvidenceV1>,
+    },
+    /// Reconcile original credit without refreshing its expired authority.
+    HistoricalCredit {
+        ledger_binding_digest: Digest32,
+        predecessor: Digest32,
+        batch: Box<CreditAllocationBatchV1>,
         evidence: Box<SignedLearningEvidenceV1>,
     },
     Freeze {
@@ -214,8 +229,40 @@ pub struct SharedTerminalRuntimeHandleV1 {
 impl SharedTerminalRuntimeHandleV1 {
     pub async fn call(
         &self,
-        request: SharedTerminalRuntimeRequestV1,
+        mut request: SharedTerminalRuntimeRequestV1,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        if let SharedTerminalRuntimeRequestV1::Credit {
+            ledger_binding_digest,
+            batch,
+            ..
+        }
+        | SharedTerminalRuntimeRequestV1::HistoricalCredit {
+            ledger_binding_digest,
+            batch,
+            ..
+        } = &request
+            && (*ledger_binding_digest == Digest32::ZERO
+                || !(1..=256).contains(&batch.allocations.len()))
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "credit owner or allocation bounds",
+            ));
+        }
+        if let SharedTerminalRuntimeRequestV1::Credit {
+            batch, evidence, ..
+        }
+        | SharedTerminalRuntimeRequestV1::HistoricalCredit {
+            batch, evidence, ..
+        } = &mut request
+        {
+            // Length bounds do not bound retained Vec/String capacity. Copy
+            // only validated live entries, including every nested StableId,
+            // before the queue takes ownership. Signed bytes remain identical.
+            let mut compact = batch.as_ref().clone();
+            compact.allocations = compact.allocations.into_boxed_slice().into_vec();
+            **batch = compact;
+            **evidence = evidence.as_ref().clone();
+        }
         if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
             observation,
             decision,
@@ -260,3 +307,7 @@ impl SharedTerminalRuntimeHandleV1 {
             .map_err(|_| SharedTerminalRuntimeErrorV1::Closed)?
     }
 }
+
+#[cfg(test)]
+#[path = "shared_terminal_credit_queue_tests.rs"]
+mod credit_queue_tests;

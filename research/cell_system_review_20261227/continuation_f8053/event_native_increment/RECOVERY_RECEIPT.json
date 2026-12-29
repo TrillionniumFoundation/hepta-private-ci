@@ -1,0 +1,41 @@
+{
+  "byte_identity_checks": {
+    "NUMERICAL_PROTOCOL.md": true,
+    "NUMERICAL_PROTOCOL_V2.md": true,
+    "V1_SOURCE_SNAPSHOT.json": true,
+    "cloud_native_event.py": true,
+    "cloud_native_event_v2.py": true
+  },
+  "expected_sha256": {
+    "NUMERICAL_PROTOCOL.md": "75b5afc805d5d51903e44f68885b0a04139ec29ef4d5cc293c4a4742d18e8d4f",
+    "NUMERICAL_PROTOCOL_V2.md": "0a828727fb423c66c4a27b428e1f7a45059acc0588471ff19d8cd477f132b7c8",
+    "V1_SOURCE_SNAPSHOT.json": "565f32f66758daebced404ed9904da0f88df6027b6034612dc1f19a4d189f625",
+    "cloud_native_event.py": "b4742bfccb38af570f601fe7d3bd0d683495cb5c538031e2b98a4f2f156de4f0",
+    "cloud_native_event_v2.py": "59267b8a4fb3dc8c35e6ca5bc24304ec815129978525c1a4fa7985e8f8353d87"
+  },
+  "local_raw_cases": "lost in workspace disappearance, not reconstructed or substituted",
+  "observed_cross_host": "Before workspace loss both versions had exact per-case input/output digest equality between ROG and local payload; original local case timing files unavailable.",
+  "observed_local_runs": [
+    {
+      "cases": 34,
+      "harness_seconds": 10.149303674697876,
+      "native_cpu_ns": 482045299,
+      "native_wall_ns": 486329476,
+      "ok": true,
+      "profile": "v1",
+      "scalar_checks": 271692
+    },
+    {
+      "cases": 43,
+      "harness_seconds": 23.884753942489624,
+      "native_cpu_ns": 1212980016,
+      "native_wall_ns": 1213582360,
+      "ok": true,
+      "profile": "v2",
+      "scalar_checks": 626968
+    }
+  ],
+  "raw_rog_evidence": "preserved",
+  "readme": "new recovery explanation, no original-byte claim",
+  "schema": "hepta.native-event-recovery.v1"
+}

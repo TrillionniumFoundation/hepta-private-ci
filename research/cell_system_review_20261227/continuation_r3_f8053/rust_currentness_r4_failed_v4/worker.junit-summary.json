@@ -1,0 +1,102 @@
+{
+  "status": "failed",
+  "testcases": 195,
+  "passed_testcases": 193,
+  "failed_or_skipped_in_junit": 2,
+  "required_coverage": {
+    "installed_owner_consumes_state_then_reopens_and_reads_exact_history": [
+      {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::next_use::installed_run::installed_owner_consumes_state_then_reopens_and_reads_exact_history",
+        "classname": "codex-hepta-infer-worker-host",
+        "passed": true
+      }
+    ],
+    "installed_owner_rejects_a_previous_incarnation_token_without_dispatch": [
+      {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::next_use::installed_run::installed_owner_rejects_a_previous_incarnation_token_without_dispatch",
+        "classname": "codex-hepta-infer-worker-host",
+        "passed": true
+      }
+    ],
+    "installed_owner_honors_current_control_cancellation_before_cell_pending": [
+      {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::next_use::installed_run::installed_owner_honors_current_control_cancellation_before_cell_pending",
+        "classname": "codex-hepta-infer-worker-host",
+        "passed": true
+      }
+    ],
+    "installed_cutoff_is_rechecked_after_issuer_before_native_compute": [
+      {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::next_use::installed_run::canonical_deadline::installed_cutoff_is_rechecked_after_issuer_before_native_compute",
+        "classname": "codex-hepta-infer-worker-host",
+        "passed": true
+      }
+    ],
+    "installation_observation_rejects_mixed_head_source_runtime_and_cohort_without_effects": [
+      {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::next_use::installed_run::installation::installation_observation_rejects_mixed_head_source_runtime_and_cohort_without_effects",
+        "classname": "codex-hepta-infer-worker-host",
+        "passed": true
+      }
+    ],
+    "installation_observation_rejects_old_incarnation_without_pending_or_clock_sample": [
+      {
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::next_use::installed_run::installation::installation_observation_rejects_old_incarnation_without_pending_or_clock_sample",
+        "classname": "codex-hepta-infer-worker-host",
+        "passed": true
+      }
+    ]
+  },
+  "junit_sha256": "869c7a312f65bd4365ff353cb4abf861826106b2f617afca74e407d2eec1d97f",
+  "failures": [
+    {
+      "name": "neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend",
+      "classname": "codex-hepta-infer-worker-host",
+      "seconds": "60.005",
+      "nodes": [
+        {
+          "tag": "failure",
+          "attributes": {
+            "type": "test timeout"
+          },
+          "text": null
+        },
+        {
+          "tag": "system-out",
+          "attributes": {},
+          "text": "\nrunning 1 test\n"
+        },
+        {
+          "tag": "system-err",
+          "attributes": {},
+          "text": null
+        }
+      ]
+    },
+    {
+      "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::existing_control_or_worker_intent_never_acquires_even_with_empty_host_file",
+      "classname": "codex-hepta-infer-worker-host",
+      "seconds": "62.921",
+      "nodes": [
+        {
+          "tag": "failure",
+          "attributes": {
+            "type": "test timeout"
+          },
+          "text": null
+        },
+        {
+          "tag": "system-out",
+          "attributes": {},
+          "text": "\nrunning 1 test\n"
+        },
+        {
+          "tag": "system-err",
+          "attributes": {},
+          "text": null
+        }
+      ]
+    }
+  ],
+  "default_skips_are_not_counted_as_passed": true
+}

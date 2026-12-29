@@ -664,8 +664,11 @@ pub fn validate_current_snapshot<O: CanonicalFreshnessOracleV1>(
 #[path = "canonical_continuation.rs"]
 mod continuation;
 pub use continuation::CanonicalNduPrefixV1;
+pub use continuation::CanonicalNeuralRequestV1;
+pub use continuation::CanonicalOwnedNduPrefixV1;
 pub use continuation::prepare_intelligence_run;
 pub use continuation::suspend_after_ndu;
+pub use continuation::suspend_after_ndu_owned;
 
 fn validate_port_receipt(
     input: &CanonicalPortInputV1,

@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "\"\"\"Data-only preexecution copy/binding; never load or call the native entry.\"\"\"\nimport hashlib,json,os,shutil,sys\nfrom pathlib import Path\n\ndef sha(raw):return hashlib.sha256(raw).hexdigest()\ndef canonical(value):return (json.dumps(value,indent=2,sort_keys=True)+'\\n').encode()\ndef put(path,data):\n    path.parent.mkdir(parents=True,exist_ok=True)\n    with path.open('xb') as f:f.write(data);f.flush();os.fsync(f.fileno())\n\ndef main():\n    payload=json.load(sys.stdin);stage=Path(payload['stage']);run=stage/'runs/rog_0001'\n    for name,item in payload['files'].items():\n        relative=Path(name)\n        if relative.is_absolute() or '..' in relative.parts:raise ValueError('unsafe path')\n        data=item['text'].encode()\n        if sha(data)!=item['sha256'] or len(data)!=item['bytes']:raise ValueError('incoming byte identity')\n        path=stage/relative\n        if path.exists():\n            if path.read_bytes()!=data:raise ValueError('refuse to overwrite existing source '+name)\n        else:put(path,data)\n    run.mkdir(parents=True,exist_ok=False);source=run/'source';source.mkdir()\n    files={}\n    for folder in ('forward','forward/eligibility_v1','forward/full_credit_v1','forward/full_update_v1'):\n        for path in sorted((stage/folder).glob('*.py')):files[str(path.relative_to(stage))]=path.read_bytes()\n    for folder in ('protocol','preregistration_0001','full_update_v1_protocol','full_update_preregistration_0001'):\n        for path in sorted((stage/folder).iterdir()):\n            if path.is_file() and path.suffix in ('.md','.json'):files[str(path.relative_to(stage))]=path.read_bytes()\n    files['root_review/ACTIVE_UPDATE_DESCENT.md']=(stage/'root_review/ACTIVE_UPDATE_DESCENT.md').read_bytes()\n    files['parameters.json']=(stage/'parameters.json').read_bytes()\n    build=stage/'runs/build_0001'\n    for name in ('receipt.json','event_full_update.so'):files[name]=(build/name).read_bytes()\n    files['native_build_SOURCE_SNAPSHOT.json']=(build/'SOURCE_SNAPSHOT.json').read_bytes()\n    files['native_build_cost.json']=(build/'build_cost.json').read_bytes()\n    design=json.loads(files['full_update_preregistration_0001/UPDATE_DESIGN.json'])\n    old=Path(payload['parity_root'])\n    for name in ('manifest.json','summary.json'):\n        files['parity_original_full/'+name]=(old/name).read_bytes()\n    for name in design['retained_full_credit_parity_cases']:\n        for suffix in ('.request.bin','.output.bin'):\n            files['parity_original_full/'+name+suffix]=(old/(name+suffix)).read_bytes()\n    for name,data in files.items():put(source/name,data)\n    for name,text in payload['resource_receipts'].items():put(run/'resource_receipts'/name,text.encode())\n    resource=canonical(payload['resource_evidence']);put(run/'resource_evidence.json',resource)\n    sys.path.insert(0,str(source/'forward/full_update_v1'))\n    from qualify_full_update import check_frozen,check_build,check_parity,read_parameters\n    design=check_frozen(source);receipt=json.loads(files['receipt.json']);check_build(receipt)\n    if sha(files['event_full_update.so'])!=receipt['artifact_sha256']:raise ValueError('native artifact')\n    params,identity=read_parameters(source/'parameters.json')\n    check_parity(source/'parity_original_full',design,{c['name']:c for c in design['valid_inputs']},params)\n    inventory={name:{'bytes':len(data),'sha256':sha(data)} for name,data in sorted(files.items())}\n    binding={'schema':'hepta.full-update-preexecution-binding.v1','status':'prepared_not_scientifically_executed',\n        'premeasurement_commit':'62ea4ee74f032fb8e3bca0b8a0fd96cf4fd4492c',\n        'source_root':str(source),'files':inventory,'resource_evidence_sha256':sha(resource),\n        'resource_receipts':{name:{'bytes':len(text.encode()),'sha256':sha(text.encode())}\n            for name,text in payload['resource_receipts'].items()},\n        'artifact_sha256':receipt['artifact_sha256'],'artifact_bytes':len(files['event_full_update.so']),\n        'build_receipt_sha256':sha(files['receipt.json']),\n        'q40_sha256':identity['q40_sha256'],'f32_sha256':identity['f32_sha256'],\n        'update_design_sha256':sha(files['full_update_preregistration_0001/UPDATE_DESIGN.json']),\n        'source_python_files':sum(name.endswith('.py') for name in files),\n        'update_source_python_files':sum(name.startswith('forward/full_update_v1/') and name.endswith('.py') for name in files),\n        'scientific_model_evaluations':0,'native_entry_calls':0,\n        'i64_transport':'original little-endian binary files; decimal strings for integer summary values',\n        'publication_semantics':'normal status-gated stores, not a hardware atomic transaction',\n        'evidence_persistence':'flush/fsync files and parent directories before dispatch/result publication',\n        'execution_authority':'await parent static review and exact source/binding Git publication'}\n    put(run/'PREEXECUTION_BINDING.json',canonical(binding))\n    command=['/usr/bin/python3',str(source/'forward/full_update_v1/qualify_full_update.py'),\n        '--artifact',str(source/'event_full_update.so'),'--receipt',str(source/'receipt.json'),\n        '--output',str(run/'qualification'),'--root',str(source),'--parameters',str(source/'parameters.json'),\n        '--resource-evidence',str(run/'resource_evidence.json'),'--parity-root',str(source/'parity_original_full')]\n    put(run/'LAUNCH_COMMAND.json',canonical({'command':command,'env':{'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','MKL_NUM_THREADS':'1'}}))\n    print(json.dumps({'run_root':str(run),'source_files':len(files),'source_python_files':binding['source_python_files'],\n        'update_source_python_files':binding['update_source_python_files'],\n        'preexecution_binding_sha256':sha((run/'PREEXECUTION_BINDING.json').read_bytes()),\n        'scientific_model_evaluations':0,'native_entry_calls':0}))\n\nif __name__=='__main__':main()\n"
+    ],
+    "created_unix_ms": 1798430621488,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2bad17f30-49c7-38f0",
+    "idempotency_key": "cell-f8053-full-update-preexecution-stage-0001",
+    "launch_error": "Remote launch outcome unavailable",
+    "launch_state": "launch_unknown",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bad17f30-49c7-38f0",
+    "request_digest": "5d4e1e6dfa07e32b7e9ecd8e08bd591f9e07dc8a37ff80c319ac6261676368e2",
+    "request_fingerprint": 6723344751405818667,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2bad17f30-49c7-38f0"
+  },
+  "launch": {
+    "automatic_retry": false,
+    "job_id": "1a2bad17f30-49c7-38f0",
+    "outcome": "unknown",
+    "reconcile_via": "process_status",
+    "state": "launch_unknown",
+    "status_authoritative": false
+  },
+  "local_record_pending": false,
+  "reused": false
+}

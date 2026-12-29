@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.plasticity-host-clock-final-independent-review.v1",
+  "status": "publishable_scoped_production_fix",
+  "fixed_main": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+  "base_overlay": "final independently reviewed readiness slice; lifetime SHA56979f55 unchanged, no manual rebase",
+  "result_sha256": "75b2a9b7472c8e180d7a7c60fe5923beef3816abf7735fabc0e529223cd8c476",
+  "patch_sha256": "d0085fe1216ec77e6c0e35657d3361ad234dec4204a4426e3587ee6a9b21f157",
+  "junit_sha256": "3c25d602e7f3272136a87ef6a24ae53e3d27249ea2c64d66f5f48dd4a5cf7111",
+  "junit_independently_parsed": true,
+  "passed_testcases": 333,
+  "failures": 0,
+  "errors": 0,
+  "selected_five_tests": [
+    {
+      "name": "plasticity_runtime::lifetime_tests::clock_tests::native_plasticity_clock_rejects_original_expired_evidence_without_writes",
+      "classname": "codex-hepta-agentd",
+      "timestamp": "2026-12-27T13:08:07.524-05:00",
+      "time": "0.077"
+    },
+    {
+      "name": "plasticity_runtime::lifetime_tests::clock_tests::unavailable_plasticity_replies_before_sampling_the_clock",
+      "classname": "codex-hepta-agentd",
+      "timestamp": "2026-12-27T13:08:07.532-05:00",
+      "time": "0.077"
+    },
+    {
+      "name": "plasticity_runtime::lifetime_tests::clock_tests::plasticity_clock_failure_replies_without_changing_any_owner_file",
+      "classname": "codex-hepta-agentd",
+      "timestamp": "2026-12-27T13:08:07.530-05:00",
+      "time": "0.080"
+    },
+    {
+      "name": "plasticity_runtime::lifetime_tests::clock_tests::queued_plasticity_uses_fresh_time_for_each_parameter_and_topology_call",
+      "classname": "codex-hepta-agentd",
+      "timestamp": "2026-12-27T13:08:07.530-05:00",
+      "time": "0.089"
+    },
+    {
+      "name": "plasticity_runtime::lifetime_tests::clock_tests::current_plasticity_keeps_original_signed_times_and_ignores_legacy_now",
+      "classname": "codex-hepta-agentd",
+      "timestamp": "2026-12-27T13:08:07.524-05:00",
+      "time": "0.135"
+    }
+  ],
+  "source_review": "All 454 unified diff lines read: 56 production, 15 lifetime, 383 new clock tests. Only wrapping, optional commas and equivalent pattern formatting; no semantic changes.",
+  "publishable_files": {
+    "codex-rs/hepta-agentd/src/plasticity_runtime.rs": "bfe7656636b9ae4a0f139299cb2b61eff7b9d996024fd12469634b86664eaae4",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs": "98c47f5747cf98e89bf5898922a933b321b8ea182314243f03713934ca07ba48",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs": "4dfb2d6bb814520655b1faac044de887f51003c4f75df5c996ae811cab77f390"
+  },
+  "final_relative_patch_strict_apply_exit": 0,
+  "applied_postimages_match": true,
+  "original_signed_request_fields_unchanged": true,
+  "legacy_now_signature_and_name_preserved": true,
+  "legacy_now_documented_not_admission_clock": true,
+  "public_error_enum_changed": false,
+  "production_time": "NativeMilliseconds via existing authbus_ingress::now_ms; sampled for each request after dequeue and complete readiness",
+  "clock_failure": "existing Unavailable before propose/resolver/writer, with internal tracing warning",
+  "test_clock": "private run_with_clock and Test variant only cfg(test); no production override",
+  "fix_fmt_diff_check_exit": [
+    0,
+    0,
+    0
+  ],
+  "Cargo.lock_unchanged": true,
+  "prior_source_drift": [],
+  "preformat_independent_review": "../cell_v9_independent/REVIEW_PLASTICITY_CLOCK_INDEPENDENT_ZH.md",
+  "scope_limit": [
+    "closes stale caller/queue admission time",
+    "does not close later NDU/neuron lock waits or cross-owner transaction time atomicity",
+    "does not bind separate bootstrap ledger/verifier to current SharedTerminal writer",
+    "does not authorize automatic adoption or default ordinary caller"
+  ]
+}

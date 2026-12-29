@@ -49,6 +49,10 @@ impl CellPreparedDispatchV1 {
         &self.prepared.definition.runtime
     }
 
+    pub fn allowed_action_ids(&self) -> Vec<StableId> {
+        super::committed::allowed_action_ids(&self.prepared.definition, &self.prepared.input)
+    }
+
     pub fn encoded_input(&self) -> &CellEncodedInputV1 {
         &self.prepared.encoded
     }

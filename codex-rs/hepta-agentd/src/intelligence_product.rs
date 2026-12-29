@@ -1,10 +1,11 @@
 //! Product-owned intelligence composition for Agentd.
 //!
 //! The runner is the named product caller for `intelligence.control`. Owner
-//! algorithms remain in their authoritative crates. Cognition runs in an
-//! isolated blocking worker and cannot publish a dispatch proposal or learning
-//! fact. Only the Agentd caller, after a final currentness fence, may publish the
-//! proposal digest or append the exact Decision/Outcome event.
+//! algorithms remain in their authoritative crates. Pure canonical stages run
+//! in an isolated blocking worker. An installed neural owner executes through
+//! its cancellable asynchronous future and original Cell journals. Only the
+//! Agentd caller, after a final currentness fence, may publish a dispatch proposal
+//! or append the exact Decision/Outcome event.
 //!
 //! A timed-out worker may finish pure computation later, but its result is
 //! dropped and it has no effect/ledger capability. Durable ledger uncertainty is
@@ -39,6 +40,7 @@ use std::error::Error as StdError;
 use std::fmt;
 use std::path::PathBuf;
 use std::str::FromStr;
+#[cfg(test)]
 use std::time::Duration;
 use std::time::Instant;
 use std::time::SystemTime;
@@ -60,7 +62,7 @@ use codex_hepta_intelligence::CanonicalRunOutcomeV1;
 use codex_hepta_intelligence::CanonicalStageV1;
 use codex_hepta_intelligence::CurrentOwnerStateV1;
 use codex_hepta_intelligence::IntelligenceHostEnvelopeV1;
-use codex_hepta_intelligence::prepare_intelligence_run;
+use codex_hepta_intelligence::suspend_after_ndu;
 use codex_hepta_intelligence::validate_current_snapshot;
 use codex_hepta_intelligence_eval::EvaluationRequest;
 use codex_hepta_intuition::CalibratedDecisionRequestV1;
@@ -97,6 +99,7 @@ use ed25519_dalek::Verifier;
 use ed25519_dalek::VerifyingKey;
 use serde::Deserialize;
 use serde::Serialize;
+#[cfg(test)]
 use tokio::time::timeout;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -566,9 +569,19 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     candidate_ids: Vec<StableId>,
     run_snapshot: crate::AgentRunSnapshot,
     context_attachment: crate::AgentContextAttachment,
+    preparation_deadline: tokio::time::Instant,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
+    pub(crate) fn require_live_budget(&self) -> Result<(), AgentdIntelligenceProductError> {
+        if tokio::time::Instant::now() >= self.preparation_deadline
+            || wall_clock_ms()? >= self.run_snapshot.deadline_ms
+        {
+            return Err(AgentdIntelligenceProductError::TimedOut);
+        }
+        Ok(())
+    }
+
     #[must_use]
     pub fn run_snapshot(&self) -> crate::AgentRunSnapshot {
         self.run_snapshot.clone()
@@ -602,6 +615,7 @@ pub enum AgentdIntelligenceAdmittedOutcomeV1 {
 #[derive(Debug)]
 pub enum AgentdIntelligenceProductError {
     Canonical(CanonicalIntelligenceError),
+    Neural(AgentdCanonicalNeuralErrorV1),
     WorkerCrashed,
     Busy,
     TimedOut,
@@ -609,6 +623,10 @@ pub enum AgentdIntelligenceProductError {
     Clock,
     InvalidAuthorityVerifier,
     Run(crate::AgentRunError),
+    AdmissionCleanupFailed {
+        source: Box<AgentdIntelligenceProductError>,
+        cleanup: crate::AgentRunError,
+    },
 }
 
 impl fmt::Display for AgentdIntelligenceProductError {
@@ -616,7 +634,22 @@ impl fmt::Display for AgentdIntelligenceProductError {
         write!(formatter, "{self:?}")
     }
 }
-impl StdError for AgentdIntelligenceProductError {}
+impl StdError for AgentdIntelligenceProductError {
+    fn source(&self) -> Option<&(dyn StdError + 'static)> {
+        match self {
+            Self::AdmissionCleanupFailed { source, .. } => Some(source.as_ref()),
+            Self::Canonical(_)
+            | Self::Neural(_)
+            | Self::WorkerCrashed
+            | Self::Busy
+            | Self::TimedOut
+            | Self::CandidateSetMismatch
+            | Self::Clock
+            | Self::InvalidAuthorityVerifier
+            | Self::Run(_) => None,
+        }
+    }
+}
 
 const MAX_CANONICAL_OWNER_WORKERS: usize = 4;
 
@@ -625,10 +658,21 @@ pub struct AgentdIntelligenceProductRunnerV1 {
     authority_file: PathBuf,
     authority_verifier: IntelligenceAuthorityVerifierV1,
     evaluation_trust: Option<std::sync::Arc<codex_hepta_learning_ledger::ActivatedLearningTrustV1>>,
+    neural_owner: Option<std::sync::Arc<dyn AgentdCanonicalNeuralOwnerV1>>,
 }
+
+#[path = "intelligence_neural_owner.rs"]
+mod neural_owner;
+pub use neural_owner::AgentdCanonicalNeuralErrorV1;
+pub use neural_owner::AgentdCanonicalNeuralOwnerV1;
+pub use neural_owner::AgentdCanonicalNeuralRequestV1;
 
 #[path = "intelligence_product_runner.rs"]
 mod runner;
+
+#[path = "intelligence_invocation_budget.rs"]
+mod invocation_budget;
+pub(crate) use invocation_budget::AgentdInvocationBudgetV1;
 
 fn authority_signing_payload(
     file: &IntelligenceAuthorityFileV1,
@@ -737,6 +781,14 @@ impl StdError for AgentdIntelligenceLedgerError {}
 #[cfg(test)]
 #[path = "intelligence_product_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+pub(crate) use tests::unprepared_invocation_fixture;
+
+#[cfg(test)]
+pub(crate) use tests::PreparedPublishedFixture;
+#[cfg(test)]
+pub(crate) use tests::prepare_published_fixture;
 
 #[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]
