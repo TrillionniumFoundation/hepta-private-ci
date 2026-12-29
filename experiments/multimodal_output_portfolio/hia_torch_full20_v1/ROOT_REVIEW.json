@@ -1,0 +1,109 @@
+{
+  "schema": "ndu.hia.torch-full20.root-source-review.v1",
+  "reviewer": "/root",
+  "source": {
+    "blob": "3df14b70b92fd10374e97a2497b0703d9e551ece",
+    "bytes": 1825748,
+    "sha256": "bb8bd33e048fde60365f3b8ac8798091b98c07e19ddeba3658b4221d0655ac70"
+  },
+  "parent_source": {
+    "blob": "fc5d8bd58e69497f4f099a7b770b87195a586568",
+    "sha256": "7e46469b8705c433ef5ea43ec80c37fda7d66e96427f7d48cad319c6d35131d7"
+  },
+  "fixed_menu_source": "bac66564a7698f5323b3b5d7be20d6917bb009a4",
+  "members_verified": 67,
+  "inherited_source": {
+    "unchanged": [
+      "ARTIFACT_BINDING.json",
+      "authority/PARENT_BRIDGE_ACCEPTED_RESULT.extract.json",
+      "authority/PARENT_RUNTIME.json",
+      "authority/PREFLIGHT.stdout.json",
+      "authority/TORCH_ENVIRONMENT.original-extract.json",
+      "source/evidence_io.py",
+      "source/frozen_reference/__init__.py",
+      "source/frozen_reference/scalar_control.py",
+      "source/ndu_bridge/__init__.py",
+      "source/ndu_bridge/identity.py",
+      "source/ndu_bridge/native.py",
+      "source/ndu_bridge/node.py",
+      "source/ndu_bridge/pullback.py",
+      "source/ndu_bridge/root_loop.py",
+      "source/ndu_bridge/torch_port.py",
+      "source/ndu_torch_bridge/__init__.py",
+      "source/ndu_torch_bridge/autograd.py",
+      "source/ndu_torch_bridge/case_support.py",
+      "source/ndu_torch_bridge/negative_cases.py",
+      "source/ndu_torch_bridge/positive_cases.py",
+      "source/ndu_torch_bridge/qualification.py",
+      "source/ndu_torch_bridge/session.py",
+      "source/ndu_torch_bridge/work.py",
+      "source/runtime_bindings.py",
+      "source/torch_runtime.py"
+    ],
+    "changed": [
+      "CONFIG.json",
+      "FIXED_MENU.json",
+      "source/qualify.py"
+    ],
+    "before_members_verified": 9
+  },
+  "new_code_full_read": [
+    "source/ndu_torch_full20/__init__.py",
+    "source/ndu_torch_full20/inputs.py",
+    "source/ndu_torch_full20/graph.py",
+    "source/ndu_torch_full20/compare.py",
+    "source/ndu_torch_full20/qualification.py",
+    "source/qualify.py",
+    "BIND_REQUEST.py",
+    "BOOTSTRAP.py"
+  ],
+  "checks": {
+    "actual_graph": "Four late owned nodes and one outer per original saved control; all late and deadline tensors in one CPU float64 graph; q20/z4/alpha4 are actual shared parameters.",
+    "terminal_derivative": "Torch expm1 carries both numerator and denominator derivatives. Absolute z affects the actual target formulas and every appropriate descendant; no CDF clamp or detached child reconstruction.",
+    "fees_law_clock": "Original eight-event integer law/16 and original dt, discount, utility curvature, risk weight. Stage fees enter k once at their respective nodes; no late fee double count.",
+    "bound": "B=2 is a guarded bound on these four fixed saved points, not the full feasible control domain.",
+    "comparisons": "Exactly 132 original binary64 comparisons plus 132 original P160 comparisons. Fixed late0..3/outer ordering, original exact F64 tolerances, rtol0, strict membership separate from distance-to-interval pass. No new numerical oracle.",
+    "execution": "One objective forward and one grad request per case, 20 node forward/backward and 112 requested gradient coordinates; 0 optimizer steps.",
+    "counting": "Record actual API intents/returns and first-error prefix. Native success identity 240+3I, original global1024 cap; no budget expansion if actual iterations exceed capacity.",
+    "scope": "Named runtime pins and observed dynamic routes only; no complete Torch transitive-byte closure, full HIA NDU, external law authentication, generation quality or training benefit claim."
+  },
+  "parent_actual": {
+    "result_bytes": 1747610,
+    "result_sha256": "29580f92ee44d734f79e9bc9781a2a5f09c4fb01532af8e91716aceb9ef34fab",
+    "job": "rog/1a2c24de4f0-49c7-1735d",
+    "root_complete_original_recovered": true,
+    "counts_selected_leaf_comparisons": 55,
+    "actual_integration_checks": 76,
+    "complete": true,
+    "native_calls": 60,
+    "forward": 9,
+    "backward": 4,
+    "newton_updates": 3,
+    "standard_named_files": 101,
+    "standard_comparison_fields": [
+      "path",
+      "bytes",
+      "sha256",
+      "metadata_decimal"
+    ],
+    "whole_dynamic_runtime_object_equal_claim": false,
+    "library_file_id": "libfile_fde3_f-edeff3d7bbac819199b13fbcaa4b0da6_8da960a3c0b48191a74898256d846263",
+    "actual_case_checks": 60,
+    "all_136_integration_and_case_checks_passed": true
+  },
+  "prior_local_review_issues": [
+    {
+      "kind": "review_schema_assumption",
+      "detail": "The expectation is a selected field extract; whole-object equality was overbroad. All 55 selected leaves match, and extra original fields remain in the complete result."
+    },
+    {
+      "kind": "review_schema_assumption",
+      "detail": "Case checks and integration checks are different arrays; reported 76 refers to original integration checks only, not their sum."
+    }
+  ],
+  "mathematical_acceptance": "Fixed menu only; first-order implicit derivative at accepted root, not derivative of finite iteration branches.",
+  "accepted_for_one_bound_request": true,
+  "execution_yet": false,
+  "AST_only_files_parsed": 35,
+  "preliminary_review_blob_retained": "f918453b19f1eb65e38044444afe07939d67ebb8"
+}
