@@ -1,0 +1,41 @@
+{
+  "schema": "ndu.saved-gradient-analysis.root-review.v1",
+  "accepted": true,
+  "source_blob": "a25bf28c67e00df85c5df3547295e6a7cf942875",
+  "actual_blob": "3e12a334fe8a47dabbfed742f07be93367cb4676",
+  "actual_pin": {
+    "bytes": 1093752,
+    "sha256": "02a5031c073c3ac0013f096c2653a15b5d69dde12918a2543b976d548296d0e9"
+  },
+  "full_ANALYZE_source_read": true,
+  "all_16_member_pins_verified_previously": true,
+  "result_pin": {
+    "bytes": 301224,
+    "sha256": "96f27e19054819bd0a32dd9366881a9442296f14dc366f1c1dfd2a765fc00236"
+  },
+  "checks": 2828,
+  "steps": 32,
+  "pairs": 8,
+  "same_point_pairs": 2,
+  "source_and_input_before_after_equal": true,
+  "new_scientific_calls": {
+    "FD": 0,
+    "H": 0,
+    "backward": 0,
+    "forward": 0,
+    "model_import": 0,
+    "solver": 0,
+    "training": 0
+  },
+  "fraction_operations": 51246,
+  "fraction_constructions": 12520,
+  "max_integer_bits": 379,
+  "scope": "Exact arithmetic on the original stored binary64 vectors; Decimal square roots/cosines are displays; original joint numerical gradient is not promoted to the exact model gradient.",
+  "findings": [
+    "All 32 original clip factors are 1.",
+    "Two initial paired comparisons share all 80 parameter words; six later comparisons are different-parameter trajectory descriptions.",
+    "Wrong-arm first steps are longer but worse aligned; wrong-gradient orthogonal component is nonzero.",
+    "Original wrong arm has higher four-step train/eval gains in both seeds, preserved unchanged.",
+    "No learning rate, seed, arm, public context, model, reference or training rerun."
+  ]
+}
