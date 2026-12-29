@@ -1,0 +1,166 @@
+{
+  "elf": "0e44cf874c9d1a246cfe5390457887d8f1fede1cc41b061aa53f6c38200769e8",
+  "examples": [
+    {
+      "capacity": 23,
+      "first_visits": {
+        "v8": {
+          "arguments": [
+            1,
+            0
+          ],
+          "line": 10,
+          "value": 0
+        }
+      },
+      "input_hex": "00000000000000000000000000000000ffffffffffffffff000000000000000100000000ffffffff",
+      "iterations": 0,
+      "out_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "status": 1
+    },
+    {
+      "capacity": 24,
+      "first_visits": {
+        "v259": {
+          "arguments": [
+            4294967296,
+            4294967296
+          ],
+          "line": 231,
+          "value": 0
+        },
+        "v333": {
+          "arguments": [
+            134217728,
+            134217728
+          ],
+          "line": 300,
+          "value": 0
+        },
+        "v38": {
+          "arguments": [
+            18446744073709551615,
+            134217728
+          ],
+          "line": 36,
+          "value": 134217727
+        },
+        "v75": {
+          "arguments": [
+            134217727,
+            5
+          ],
+          "line": 61,
+          "value": 4294967264
+        },
+        "v76": {
+          "arguments": [
+            4294967264,
+            4294967295
+          ],
+          "line": 62,
+          "value": 4294967264
+        },
+        "v8": {
+          "arguments": [
+            1,
+            1
+          ],
+          "line": 10,
+          "value": 1
+        }
+      },
+      "input_hex": "00000000000000000000000000000000ffffffffffffffff000000000000000100000000ffffffff",
+      "iterations": 130,
+      "out_hex": "ffffffffffffffffffffffe0000000200000000000000000",
+      "status": 0
+    }
+  ],
+  "source": "1acda74dd81ec037728239bd0c1b429a43cc6b77773e247c3c82b7990dbbca70",
+  "values": {
+    "v259": {
+      "alternate": 1,
+      "mutant": {
+        "counterexample": "sat",
+        "premise": "sat",
+        "sha256": "26aa82aca3cfe1eee68decaca1034b6cf9594d3102519075b195a742b39c3584"
+      },
+      "original": 0,
+      "proof": {
+        "counterexample": "unsat",
+        "premise": "sat",
+        "sha256": "765cb9fc59c38db0894f6669ab80e14a4a8d9b8d8f353632d5e539e5575869e1"
+      }
+    },
+    "v333": {
+      "alternate": 268435456,
+      "mutant": {
+        "counterexample": "sat",
+        "premise": "sat",
+        "sha256": "8366e0cfe6a4e5074eed0400d132604d3e89a7d6710490892433cdf24b72d7f2"
+      },
+      "original": 0,
+      "proof": {
+        "counterexample": "unsat",
+        "premise": "sat",
+        "sha256": "17addb11d650a6d783fcbf79f7be91de3786e0361cfaa482f0e8b3cb3d4c93ff"
+      }
+    },
+    "v38": {
+      "alternate": "trap",
+      "mutant": {
+        "counterexample": "sat",
+        "premise": "sat",
+        "sha256": "6585c7d65d37e51b8d08de4ee2c739d1da874be56d45538912c36143016cf94d"
+      },
+      "original": 134217727,
+      "proof": {
+        "counterexample": "unsat",
+        "premise": "sat",
+        "sha256": "7c53196cb3f92595ace59842405201cbb67f891ac4eac1b6a7b92ac9cf9297a9"
+      }
+    },
+    "v75": {
+      "alternate": 4194303,
+      "mutant": {
+        "counterexample": "sat",
+        "premise": "sat",
+        "sha256": "595f929bee99ed0c5b80b2ca2312688e3b48c7a0824939ebbd49875168f57756"
+      },
+      "original": 4294967264,
+      "proof": {
+        "counterexample": "unsat",
+        "premise": "sat",
+        "sha256": "24e2a1bfe43b4e300c4aa0781a277282c7b16ee0ea469f96c8e6cc5fb8cfbcb9"
+      }
+    },
+    "v76": {
+      "alternate": 4294967295,
+      "mutant": {
+        "counterexample": "sat",
+        "premise": "sat",
+        "sha256": "d33d3acdc84ae34280fc2bddbef9d13c0391c58ead90156a07f6f2e053365d33"
+      },
+      "original": 4294967264,
+      "proof": {
+        "counterexample": "unsat",
+        "premise": "sat",
+        "sha256": "224b9fb3ef05050c3535a997d8ad51d24e8f9f58c576f146d59de890b923c3d1"
+      }
+    },
+    "v8": {
+      "alternate": 1,
+      "mutant": {
+        "counterexample": "sat",
+        "premise": "sat",
+        "sha256": "05897bc8f5fd18bccb7510dfaab0a6c39995a1fca0e9c34750d52a150b1d2dd9"
+      },
+      "original": 0,
+      "proof": {
+        "counterexample": "unsat",
+        "premise": "sat",
+        "sha256": "e393f4d438b6975030901c09ca22e1206cdd1aa4dda7ef99179a8ac6fdc9c349"
+      }
+    }
+  }
+}
