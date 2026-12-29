@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.canonical-repairs.actual.r349.v1",
+  "base": "28cb55193e2fb9373c293635dd464d9910f3790b",
+  "result": {
+    "passed": 304,
+    "skipped": 2,
+    "elapsed_seconds": 36.5442005199875,
+    "full_workspace_suite": false,
+    "science_entries": 0
+  },
+  "command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-learning-artifacts",
+    "-p",
+    "codex-hepta-intelligence",
+    "--offline",
+    "--locked"
+  ],
+  "source": [
+    {
+      "bytes": 18059,
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle.rs",
+      "sha256": "99128bede23ab0f94d096ad727807c58d4729872739d83279dd8bfcdab4ecb91"
+    },
+    {
+      "bytes": 21208,
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_tests.rs",
+      "sha256": "bce26d5dfb29ee5b7f0e4628d968b82de890b1bda95600968d6f000958518a61"
+    },
+    {
+      "bytes": 30269,
+      "path": "codex-rs/hepta-intelligence/src/pipeline.rs",
+      "sha256": "94af60b88cb6e2b9d88d66abbab54aa04271584eca6920844cd1b0fe2f9237e6"
+    },
+    {
+      "bytes": 14272,
+      "path": "codex-rs/hepta-intelligence/src/pipeline_tests.rs",
+      "sha256": "a7df7df80d3d8ca95b2167b0df3e10591634416aa7b8f515bf8378e027997d45"
+    }
+  ],
+  "lock": {
+    "bytes": 419825,
+    "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+  },
+  "stderr": {
+    "bytes": 48634,
+    "sha256": "43e41734d395017b1fb11b3f620fe07ea7c0db99b5147e1b1fcf9d206b4fb639"
+  },
+  "new_regression_pass_lines": [
+    "        PASS [   0.002s] (122/304) codex-hepta-learning-artifacts cell_parameter_bundle::tests::raw_manifest_rejects_duplicate_ids_in_every_position_after_redigest",
+    "        PASS [   0.002s] (123/304) codex-hepta-learning-artifacts cell_parameter_bundle::tests::raw_unique_unsorted_manifest_retains_its_order_and_digest",
+    "        PASS [   0.002s] (118/304) codex-hepta-learning-artifacts cell_parameter_bundle::tests::oversized_manifest_is_rejected_before_sorting_or_resealing",
+    "        PASS [   0.002s] (116/304) codex-hepta-learning-artifacts cell_parameter_bundle::tests::manifest_count_boundary_still_accepts_sixteen_unique_entries",
+    "        PASS [   0.002s] (121/304) codex-hepta-learning-artifacts cell_parameter_bundle::tests::owner_rejects_redigested_nonadjacent_duplicate_without_any_state_change",
+    "        PASS [   0.003s] (120/304) codex-hepta-learning-artifacts cell_parameter_bundle::tests::owner_preserves_a_unique_unsorted_redigested_successor",
+    "        PASS [   0.003s] ( 40/304) codex-hepta-intelligence pipeline::tests::advisory_receipts_with_successful_learning_remain_valid",
+    "        PASS [   0.004s] ( 52/304) codex-hepta-intelligence pipeline::tests::redigested_advisory_receipt_rejects_each_learning_failure"
+  ],
+  "jobs": {
+    "stage": "rog/1a2c3df8d81-49c7-1a925",
+    "format": "rog/1a2c3e164b2-49c7-1a949",
+    "test": "rog/1a2c3e4d5c2-49c7-1a9c5"
+  },
+  "complete_original": "COMPLETE_ORIGINAL.json"
+}
