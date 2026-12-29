@@ -1,0 +1,42 @@
+{
+  "schema": "ndu.public-tree-optimum.proof-changes.v2",
+  "status": "SOURCE_ONLY",
+  "changes": [
+    {
+      "id": "C1_positive_temperature",
+      "before": "可以用\n\n\\[\nS_\\tau",
+      "after": "对 \\(\\tau>0\\)，可以用\n\n\\[\nS_\\tau",
+      "before_sha256": "62f237b6a6c09d38b5d973ea52886c178b5c3dd226051f904b7077281a83db58",
+      "after_sha256": "26408882298b0030cb40df9a699b4a57728030c44251ede0baf7633696eff822"
+    },
+    {
+      "id": "C2_branch_derivative_scope",
+      "before": "存在 clamp 等原始算子拐点时，应使用其实际分段光滑/广义导数语义，不虚构一个经典导数。",
+      "after": "上述微分结论限于固定路径集合且相关路径值可微的参数点。clamp 等局部 Lipschitz 边界可按另行明确的广义导数语义处理；原 `upstream.model.affine_coefficients` 在 \\(|gap|=10^{-4}\\) 切换截断三次多项式与指数比值，两分支并非严格连续拼接，不能自动宣称该点具有 Clarke 广义梯度。应保留实际分支值与边界行为，不能把 autograd 选定分支的返回值当作全函数的经典或广义梯度证书。",
+      "before_sha256": "3547e5b98d5cda97eaf19b75315b827b4d427232a95507c968283428e4bc2f6b",
+      "after_sha256": "607efb63460b02fa9a89ded22996fa555d881b460481db53d0119c696aad9146"
+    },
+    {
+      "id": "C3_real_semigroup_binary64",
+      "before": "这里的可达性属于包含边界单点概率的控制集合。",
+      "after": "上述半群与最优值等式是实数结论。原 `objective.recursion` 逐边使用同一个 `math.exp(kappa)` 并进行 binary64 运算；连续两次原 `flow` 不保证与一次使用 `math.exp(2*kappa)` 的 `flow` 逐 bit 相同。保存结果 DP 应保留原逐边递推顺序，分别报告浮点复算与实数公式；原 `NUMERIC_ATOL` 只是诊断容差，不能替代安全剪枝或近同值路径判定所需的误差证书。\n\n这里的可达性属于包含边界单点概率的控制集合。",
+      "before_sha256": "1a5709693837b034ffe7fc8250329f9a12a49abcecf50c489e3724ec4e467139",
+      "after_sha256": "d16d9761deb43f3c03996f9c214bf852dd8748d9fce3d8961ab117c8d537e552"
+    },
+    {
+      "id": "C4_saved_snapshot_scope",
+      "before": "保存数据分析应使用每个训练快照的全部 21 路终端量及公共 actor 律，不新增 forward。首先只在训练世界 law 上固定每个 cue 的最优路径，再用同一选定路径评估历史 eval 世界。",
+      "after": "保存数据分析保留所分析快照的全部 21 路终端量及公共 actor 律，不新增 forward。已有两种 law 的完整快照是两个 seed 各有一个 shared-initial 和三个 arm 各一个 final，共 8 个；只有这些快照可作零新增 forward 的 train 选路/eval 对照。中间训练 step 的报告仅含 train law，可作 train-only 路径分析；缺失的中间 eval 路径值不得重建或补称已有。首先只在训练世界 law 上固定每个 cue 的最优路径，再用同一选定路径评估对应已保存快照的历史 eval 世界。",
+      "before_sha256": "70fcc7cea8a32822ea71fb012c55b338dfeaac0e184814beb6330235d578e52a",
+      "after_sha256": "47320212fb9b271b7ae8c9f21afe0a97df73ff7b96764c27a111464d0f854a6d"
+    },
+    {
+      "id": "C5_same_path_law_jensen",
+      "before": "需要保留随机策略的完整节点递推。一般而言，先对 21 条路径分配 Gibbs 权重再平均 \\(J_p\\)，不等于原 NDU 随机控制的值。非线性流位于中间随机动作混合之外；互换流与混合会改变目标。",
+      "after": "需要保留随机策略的完整节点递推。一般而言，先对 21 条路径分配 Gibbs 权重再平均 \\(J_p\\)，不等于原 NDU 随机控制的值。非线性流位于中间随机动作混合之外；互换流与混合会改变目标。\n\n更具体地，对同一公共策略诱导的路径律 \\(w_\\pi(p)\\)，由于 \\(\\Phi_\\kappa\\) 在 \\(\\kappa>0\\) 时严格凸，逐层 Jensen 给出\n\n\\[\nJ^\\pi\\le\\sum_p w_\\pi(p)J_p\\le V^*.\n\\]\n\n在当前二层树中，若根以正概率选择某次首步细化，且该子节点对至少两个不同动作值（STOP 的 \\(g_a\\) 或后续的 \\(\\Phi_\\kappa(g_{ab})\\)）赋正概率，则第一项不等式严格；第二项不等式在非最优路径得到正概率时严格。\\(\\kappa=0\\) 时第一项为等式。这个上界只连接同一公共策略实际诱导的路径律，不把任意 Gibbs 权重改称原 actor 律。",
+      "before_sha256": "06de71add64dbf9f8cc53fc0b743e934df07de81853b4171db46c6e8bc46b02f",
+      "after_sha256": "938c6a6cb95a42f128442a2bd2f83ae98aded726120e88b3326483ebedb245b2"
+    }
+  ],
+  "reverse_exact": true
+}
