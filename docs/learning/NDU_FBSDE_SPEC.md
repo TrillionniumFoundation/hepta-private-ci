@@ -1370,6 +1370,102 @@ This closes the fixed-law same-forward research interface. The inputs are
 synthetic; no optimizer update, independent data efficacy, native interval
 gradient or natural four-modality generation was executed in this entry.
 
+
+#### Qualified complete public-trace implementation
+
+The [native public-trace owner](../../codex-rs/hepta-ndu/src/cohort_public_trace_v1.rs)
+retains complete original rows, same-tick event order, payment settlement,
+pending service and acknowledgement. Conditional groups reuse original row
+indices and one shared episode work account. Invalid clocks, missing/censored
+outcomes, inconsistent observation boundaries and resource failures retain
+their first error and completed prefix.
+The [original gate and recovery](../../data_audit/qualification/ndu_public_trace_final39_282018_r335/README.md)
+record 942 passed tests, two skips and successful FIX/FMT. A later named-file
+capture recovered 39 final sources after the original full-worktree capture
+timed out. Root reconstructed both patch directions for all 39 files and
+reviewed eight FIX/FMT differences. No post-FMT test or compiler was replayed.
+The named source set is accepted; whole-worktree cleanliness remains unknown.
+These cohorts value an already committed request. A fitted real controlled law
+and the full selected-action menu remain separate contracts.
+
+#### InitialState forward graph and recursive policy credit
+
+The [InitialState implementation](../../tools/hcsn/ndu_initial_state_20261228/README.md)
+uses four trainable feature encoders and an initializer, then one retained
+forward over 21 stopped paths: Emit, one refinement, or two refinements.
+Five actual actor outputs supply five-way conditional action probabilities.
+With fixed clock profile, refinement has \(Q(h,a)=\Phi_\kappa(V(ha))\);
+Emit uses its terminal value, and \(J_\pi(h)=\sum_a\pi(a\mid h)Q(h,a)\).
+The reverse includes continuation cotangents and the actor logit term
+\(\pi_a(Q_a-J_\pi)\). A separate normalized Bellman surrogate is
+\(S_\tau(h)=\tau[\log\sum_a\exp(Q_a/\tau)-\log5]\).
+It has no actor dependence, so its two actor gradients are absent. This
+surrogate alone does not train an inference actor.
+
+The [original run and independent review](../../data_audit/qualification/ndu_initial_state_dynamic_282018_r334/README.md)
+record six initializations, six forwards, four completed backwards, 684 Linear
+calls, 168 installed/removed hooks and 134 passing declared checks. The peer
+passed 153 saved-data checks, 41 source-member checks and 11 page checks.
+Policy gradients cover 29 parameter tensors; the surrogate covers 27 with
+two actor tensors absent. Both saved maximum target/oracle differences are
+2.7755575615628914e-17. The fresh oracle independently constructs scalar NDU
+cotangents while retaining the same neural body and body automatic differentiation.
+One declared step of 1/1024 changed J from -0.2899123893866776 to
+-0.28944272771445273, an observed gain of 0.00046966167222489696. Positive gain
+was not an acceptance condition. The fresh candidate made one forward and no
+backward or step-size search. This is a fixed synthetic four-context D=4
+profile with 13046 parameter words. Gradient pins/statistics, not all gradient
+coordinates, were saved. Natural generalization and native 200M admission
+are separate qualifications.
+
+Per-row nonlinear recursion followed by averaging is a declared empirical
+objective. With hidden target worlds sharing public history, stochastic NDU
+requires their conditional law and disclosure times. Applying the flow
+separately to hidden worlds, or maximizing before conditioning, generally
+defines a different objective. The natural extension must specify that order.
+Policy input cannot contain hidden targets, row IDs or train/evaluation labels.
+
+#### InitialState media bridge
+
+The [separate media bridge run](../../data_audit/qualification/ndu_initial_state_media_282018_r333/README.md)
+passed 122 checks over nine cases, with two composite forwards and one backward.
+Its fixed common-flow objective positively rescales its scalar task gradient;
+it does not demonstrate adaptive portfolio advantage. Image, audio and video
+wire payloads were structurally valid; the original empty UTF-8 text output was
+rejected and retained. No complete four-artifact owner acknowledgement was
+established. Model-to-codec, codec-to-owner and learned media quality remain
+distinct contracts.
+
+#### Continuous resource allocation and approximation error
+
+The [continuous derivation](../../experiments/multimodal_output_portfolio/continuous_allocation_v1/PROOF_ZH.md)
+uses latent state, remaining work and cumulative fees, with nonnegative resource
+allocations and a stopping action. Its recursive-utility Hamiltonian includes
+drift, covariance, work depletion, fees and \(rV(1+V/4)\). Controlled covariance
+requires its linear cross term; controlled recursive rate adds action credit.
+Classical verification assumes the stated regularity, admissibility, boundary
+conditions and an actual maximizing selector. Under strict concavity the
+allocation is a constrained QP; diagonal curvature gives
+\(u_i=(a_i-\nu)_+/k_i\), while coupled curvature requires the metric QP.
+The [global regret bound](../../experiments/multimodal_output_portfolio/continuous_allocation_v1/GLOBAL_REGRET_ZH.md)
+requires uniform value/Hamiltonian residuals; a local QP residual is insufficient.
+
+The [finite model-error theorem](../../experiments/multimodal_output_portfolio/optimal_control_envelope_v1/MODEL_ERROR_ZH.md)
+propagates terminal, clock and total-variation error on a common public DAG.
+True regret is bounded by twice the propagated error plus planning error.
+Exact robust Bellman equality needs full Cartesian uncertainty, including
+within-row clock/law pairs, and independently selectable public-node policies.
+A shared neural parameterization need not realize that table policy.
+
+The [monotone scheme theorem](../../experiments/multimodal_output_portfolio/continuous_allocation_v1/MONOTONE_SCHEME_ZH.md)
+combines positive Markov steps, exact Riccati flow and the stopping obstacle.
+Viscosity convergence assumes comparison, full residual consistency and correct
+boundary limits. Per-step approximation error must be o(h) under the stated
+uniform bound; normalized soft maxima are sufficient when
+\(\tau_h\log K_h=o(h)\). Fixed temperature can change the limiting generator.
+The proofs and independent review are published; a continuous-limit experiment
+and global PDE-residual qualification have not been established.
+
 ### Encoder-state error and deployment regret
 
 The [encoder control error analysis](../../experiments/multimodal_output_portfolio/ENCODER_CONTROL_ERROR.md)
