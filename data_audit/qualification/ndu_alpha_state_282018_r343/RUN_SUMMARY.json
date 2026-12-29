@@ -1,0 +1,177 @@
+{
+  "schema": "ndu.alpha-state.root-summary.r344.v1",
+  "status": "ACTUAL_COMPLETED",
+  "source_bundle": "2d50d88228c9940edccafc3c32fda6e04d95efdd",
+  "owner_bundle": "57e6f6e862d130bcccfda283402e94bebffbd6e6",
+  "host": "rog",
+  "job_id": "1a2c206b1c1-49c7-16819",
+  "request_sha256": "1a8a956073a1ed14333dd4fe566906cb88ab9b21df1efdedffb7c487c610cf3b",
+  "runtime_request_digest": "d709ebf6d7957ade232fdaa83bab4fbed768bc3e951b0b33190546af1853144c",
+  "runtime_fingerprint_decimal": "15495175438356282078",
+  "terminal_observation": {
+    "exit_code": 0,
+    "stdout_bytes": 842,
+    "stderr_bytes": 0,
+    "read_both_eof": true
+  },
+  "result": {
+    "blob": "f6f740cc142956ea4072a7fc01996133605f5b61",
+    "bytes": 631885,
+    "sha256": "e39c20cf1eb5fda562fe53aaa290be94446f96ef65021cf5e7d1a5366e076f58"
+  },
+  "cases": [
+    {
+      "name": "fixed_initial_0",
+      "complete": true,
+      "checks": 4,
+      "passed": 4,
+      "errors": [],
+      "observed_error": -1.1407541578023483e-12
+    },
+    {
+      "name": "fixed_initial_1",
+      "complete": true,
+      "checks": 1,
+      "passed": 1,
+      "errors": [],
+      "observed_error": 7.045058980637009e-13
+    },
+    {
+      "name": "fixed_initial_2",
+      "complete": true,
+      "checks": 1,
+      "passed": 1,
+      "errors": [],
+      "observed_error": 1.0860062849005203e-13
+    },
+    {
+      "name": "fixed_initial_3",
+      "complete": true,
+      "checks": 1,
+      "passed": 1,
+      "errors": [],
+      "observed_error": -3.4522384950719243e-13
+    },
+    {
+      "name": "fixed_alpha_0",
+      "complete": true,
+      "checks": 1,
+      "passed": 1,
+      "errors": [],
+      "observed_error": 8.756190217340531e-14
+    },
+    {
+      "name": "fixed_alpha_1",
+      "complete": true,
+      "checks": 1,
+      "passed": 1,
+      "errors": [],
+      "observed_error": 2.0209528495129803e-13
+    },
+    {
+      "name": "fixed_alpha_2",
+      "complete": true,
+      "checks": 1,
+      "passed": 1,
+      "errors": [],
+      "observed_error": -1.6639294109221936e-13
+    },
+    {
+      "name": "fixed_alpha_3",
+      "complete": true,
+      "checks": 1,
+      "passed": 1,
+      "errors": [],
+      "observed_error": 4.886091531375314e-13
+    },
+    {
+      "name": "envelope_alpha_0",
+      "complete": true,
+      "checks": 16,
+      "passed": 16,
+      "errors": [],
+      "observed_error": 3.1673295236567256e-10
+    },
+    {
+      "name": "envelope_alpha_1",
+      "complete": true,
+      "checks": 13,
+      "passed": 13,
+      "errors": [],
+      "observed_error": -7.443269577078748e-10
+    },
+    {
+      "name": "envelope_alpha_2",
+      "complete": true,
+      "checks": 13,
+      "passed": 13,
+      "errors": [],
+      "observed_error": -5.1618581665968666e-9
+    },
+    {
+      "name": "envelope_alpha_3",
+      "complete": true,
+      "checks": 13,
+      "passed": 13,
+      "errors": [],
+      "observed_error": -3.943939674844188e-9
+    },
+    {
+      "name": "normalization_endpoint_and_missing_denominator",
+      "complete": true,
+      "checks": 7,
+      "passed": 7,
+      "errors": [],
+      "observed_error": null
+    },
+    {
+      "name": "six_same_forward_binding_rejections",
+      "complete": true,
+      "checks": 7,
+      "passed": 7,
+      "errors": [],
+      "observed_error": null
+    },
+    {
+      "name": "seed_linearity_and_report_isolation",
+      "complete": true,
+      "checks": 16,
+      "passed": 16,
+      "errors": [],
+      "observed_error": null
+    }
+  ],
+  "checks": 96,
+  "passed": 96,
+  "counts": {
+    "augmentation_attempts": 28,
+    "augmentation_successes": 22,
+    "candidate_solves": 17,
+    "direct_full": 2,
+    "expected_rejections": 6,
+    "oracle_values": 53,
+    "vertex_support_calls": 19
+  },
+  "elapsed_science_seconds": 64.9205363459987,
+  "source_before_after_equal": true,
+  "runtime_files": 15,
+  "maximum_abs_fixed_initial_error": 1.1407541578023483e-12,
+  "maximum_abs_fixed_alpha_error": 4.886091531375314e-13,
+  "maximum_abs_reoptimized_alpha_error": 5.1618581665968666e-9,
+  "archive_original": {
+    "path": "/home/qian-qi/ndu-multitarget-alpha-state-282018-v1/artifacts/ALPHA_STATE_COMPLETE.tar.gz",
+    "bytes": 2879825,
+    "sha256": "89902eda83b0314082115cd89930e1820ea2f3edaf5a3cc4e580efdc84bc6bee",
+    "root_complete_download_verified": false
+  },
+  "scope": {
+    "old_menu_replays": 0,
+    "learned_encoder_forward_backward": false,
+    "physical_generation": false,
+    "numerical_status": "Observed binary64 qualification; rigorous outward enclosure is a separate next stage",
+    "augmentation": "Uses the same accepted final; zero extra full evaluations, implicit roots or solves within each augmentation",
+    "wrong_denominator": "Retained as intentionally incorrect ablation",
+    "same_forward_rejections": "Six fixed profile/atom/root/slope/state/gradient binding refusals",
+    "initialization_compute": "Outside this remaining-budget control model; not a free encoder claim"
+  }
+}
