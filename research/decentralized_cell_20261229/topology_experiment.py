@@ -143,6 +143,8 @@ def features(data, name):
 
 def train_models(train, selection):
     cells, observed, paths = discover(train)
+    if len(cells) != 8 or len(paths) != 16 or len(observed) != 8:
+        raise ValueError('protocol requires all eight components and observed edges')
     left_router = ridge(train['context'], np.eye(4)[train['left']])
     right_router = ridge(train['context'], np.eye(4)[train['right']])
     labels = np.array([observed.index((f'first:{a}', f'second:{b}'))
@@ -157,7 +159,7 @@ def train_models(train, selection):
         pred = np.einsum('np,npy->ny', weights.reshape(len(ls), -1), dense)
         temperatures.append((mse(pred, selection['target']), temperature))
     temperature = min(temperatures)[1]
-    fixed = min(observed, key=lambda pair: mse(dense[:, paths.index(pair)], selection['target']))
+    fixed = min(paths, key=lambda pair: mse(dense[:, paths.index(pair)], selection['target']))
     pooled = []
     for family in ('linear', 'context', 'interaction'):
         for strength in (0.0001, 0.001, 0.01, 0.1):
@@ -194,24 +196,30 @@ def predict(model, data):
 
 
 def costs(model):
+    """Itemized numeric inference model; excludes Python lookup and allocation."""
     local = (INPUT + 1) * LATENT + (LATENT + 1) * OUTPUT
     router = 2 * (CONTEXT + 1) * COMPONENTS
     family, weight = model['pooled'][1], model['pooled'][3]
     products = INPUT * CONTEXT if family == 'interaction' else 0
+    clipping = 2 * OUTPUT
     rows = {
-        'composed_sparse': (2, local + router + 2 * (COMPONENTS - 1), 0),
-        'observed_route': (2, local + (CONTEXT + 1) * len(model['observed']) + len(model['observed']) - 1, 0),
-        'best_fixed': (2, local, 0),
-        'pooled_head': (1, int(weight.size) + products, 0),
-        'dense_compatible': (4 + len(model['paths']), 4 * (INPUT + 1) * LATENT
-                             + len(model['paths']) * (LATENT + 1) * OUTPUT + router
-                             + len(model['paths']) * OUTPUT + 4 * len(model['paths'])
-                             + 8 * COMPONENTS - 2, 2 * COMPONENTS),
-        'actual_factor_oracle': (2, local, 0),
+        'composed_sparse': (2, local + router, 2 * (COMPONENTS - 1) + clipping, 0),
+        'observed_route': (2, local + (CONTEXT + 1) * len(model['observed']),
+                           len(model['observed']) - 1 + clipping, 0),
+        'best_fixed': (2, local, clipping, 0),
+        'pooled_head': (1, int(weight.size), products + clipping, 0),
+        'dense_compatible': (4 + len(model['paths']),
+                             4 * (INPUT + 1) * LATENT
+                             + len(model['paths']) * (LATENT + 1) * OUTPUT
+                             + router + len(model['paths']) * OUTPUT,
+                             36 + len(model['paths']) + clipping * len(model['paths']),
+                             2 * COMPONENTS),
+        'actual_factor_oracle': (2, local, clipping, 0),
     }
-    return {name: dict(cell_calls=call, scalar_units=ops, exp_count=exp,
-                      declared_cost=COST_RATE * (call + (ops + exp) / 100))
-            for name, (call, ops, exp) in rows.items()}
+    return {name: dict(cell_calls=call, affine_macs=macs, other_scalar_units=other,
+                      scalar_units=macs + other, exp_count=exp,
+                      declared_cost=COST_RATE * (call + (macs + other + exp) / 100))
+            for name, (call, macs, other, exp) in rows.items()}
 
 
 def qualify(predictions, target, cost, alpha):
@@ -302,7 +310,10 @@ def run(args):
                 summary=summary, synthetic_only=True, new_external_teacher_requests=0,
                 claimed_independent_users=0, topology_scope='typed two-hop compatibility closure',
                 training_algorithm='fixed-feature mean-loss ridge', bp_steps=0,
-                campaign_alpha=TOTAL_ALPHA, adopted_in_production=False)
+                campaign_alpha=TOTAL_ALPHA, adopted_in_production=False,
+                cost_scope='declared numeric inference model, not lifecycle profit',
+                unmodeled_costs=['Python lookup/allocation', 'training amortization',
+                                'teacher collection', 'evaluation', 'network', 'energy'])
 
 
 def main():
@@ -314,7 +325,9 @@ def main():
     parser.add_argument('--test', type=int, default=2048)
     parser.add_argument('--output', required=True)
     args = parser.parse_args()
-    if args.seeds < 1 or min(args.train,args.selection,args.test)<32 or args.qualification<64 or args.qualification%2:
+    if not 1 <= args.seeds <= 128 or not 32 <= args.train <= 65536 \
+            or not 32 <= args.selection <= 16384 or not 32 <= args.test <= 16384 \
+            or not 64 <= args.qualification <= 65536:
         parser.error('invalid bounded study sizes')
     output = Path(args.output)
     if output.exists():

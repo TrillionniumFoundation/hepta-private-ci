@@ -38,7 +38,8 @@ qualification. No optimizer uses qualification or reporting labels.
 ## Complete controls and costs
 
 Report composed sparse routing, observed-path-only routing, the best fixed
-observed path, selected pooled readout, and dense compatible-path mixture.
+compatible path selected from all sixteen, selected pooled readout, and dense
+compatible-path mixture.
 Actual-factor routing with fitted cells is an unavailable diagnostic oracle.
 Include every seed in both contexts; no independent teacher requests are made.
 
@@ -46,6 +47,17 @@ Count cell calls, affine MACs, feature products and mixing work. Dense evaluatio
 caches first-stage outputs, then evaluates all sixteen second-stage pairs. A
 MAC is one declared scalar unit; exponentials are counted separately. The cost
 model is not calibrated wall time, network, energy or accelerator measurement.
+Python lookup/allocation, training amortization, teacher collection and evaluation
+costs are excluded, so this concerns the declared inference model, not lifecycle
+PoUW profit. Two four-way softmaxes use 36 non-exp scalar units and eight
+exponentials; outer weights use sixteen products; clipping uses two comparisons
+per output coordinate. Counts are itemized as MACs, other scalar units and exp.
+
+The pooled control has final-output supervision; composed/dense methods also
+use intermediate calls and component identities. Report parameter counts. This
+is not an information- or parameter-matched optimizer comparison. Missing
+component/edge coverage stops the run explicitly; no seed is resampled. The two
+contexts share 24 paired worlds, not 48 independent worlds.
 
 ## Frozen conditional usefulness rule
 
