@@ -1,0 +1,113 @@
+[
+  {
+    "host": "rog",
+    "job_id": "1a2bf8b7123-49c7-f8da",
+    "tag": "s106reconcile98",
+    "state": "succeeded",
+    "exit": 0,
+    "output": [
+      "state inspect 0 True None RECONCILIATION_REQUIRED None",
+      "source b998ff3c9900f91b78c750050175b631788e931336ad5278e3e891faeb33a06f manifest None",
+      "state collect 2 False REMOTE_COMPLETION_UNCONFIRMED None None"
+    ]
+  },
+  {
+    "host": "rog",
+    "job_id": "1a2bf7ece0c-49c7-f5d5",
+    "tag": "s102groups",
+    "state": "succeeded",
+    "exit": 0,
+    "output": [
+      "kaggle plan False NO_READY_ACCOUNT None d6c7b45a174741318260fc31106999c511ecea7b6750450600fc9ca28477646c 2026-12-29T01:51:31Z",
+      "colab plan True None PLANNED dd86403c079b8062bf37e6aafaececd75d83331ad2b3e213010e9eacafe15474 2026-12-29T01:51:41Z",
+      "colab execute True None REMOTE_TERMINAL 0c985ce64296b82fa3878450a233e997b352ee13dbdf0a4d906b8b9e1901894a 2026-12-29T01:52:41Z"
+    ]
+  },
+  {
+    "host": "rog",
+    "job_id": "1a2bf808b6a-49c7-f634",
+    "tag": "s102collect",
+    "state": "succeeded",
+    "exit": 0,
+    "output": [
+      "state inspect 0 True None REMOTE_TERMINAL ['account', 'account_identity_sha256', 'adapter_job_id', 'artifact_manifest', 'created_at', 'digest', 'effects', 'evaluation', 'events', 'execution_configuration', 'intent', 'lease_until'] colab-latest-inspect-1798509209909457669.json",
+      "record {'accelerator_execution_verification': 'requires_task_specific_artifact', 'accelerator_requested': 'cpu', 'compute_succeeded': True, 'provider_terminal_state': 'succeeded'} {'groups102.json': {'sha256': '388ea4053118d8a27983404f8edca31d454226bee56d6fdf3e3bfb5fd9dff109', 'size': 48604}, 'stderr': {'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'size': 0}, 'stdout': {'sha256': 'b80db3082e06b270a38076a2e689c5a20e08193e933be833f5bdfa070c408adf', 'size': 71}} []",
+      "state collect 0 True None COLLECTED ['account', 'account_identity_sha256', 'adapter_job_id', 'artifact_manifest', 'created_at', 'digest', 'effects', 'evaluation', 'events', 'execution_configuration', 'intent', 'lease_until'] colab-latest-collect-1798509221959629487.json",
+      "record {'accelerator_execution_verification': 'requires_task_specific_artifact', 'accelerator_requested': 'cpu', 'compute_succeeded': True, 'provider_terminal_state': 'succeeded'} {'groups102.json': {'sha256': '388ea4053118d8a27983404f8edca31d454226bee56d6fdf3e3bfb5fd9dff109', 'size': 48604}, 'stderr': {'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'size': 0}, 'stdout': {'sha256': 'b80db3082e06b270a38076a2e689c5a20e08193e933be833f5bdfa070c408adf', 'size': 71}} []"
+    ]
+  },
+  {
+    "host": "rog",
+    "job_id": "1a2bf824474-49c7-f695",
+    "tag": "s103planes",
+    "state": "succeeded",
+    "exit": 0,
+    "output": [
+      "kaggle plan False NO_READY_ACCOUNT None 0f9752b1e437a01affac3efb3847b6a2c637a0df393d1de9602e73438e5ae932 2026-12-29T01:55:17Z",
+      "colab plan True None PLANNED 8c231379ff004c2c01a55298e5f7119dbe439c3a69f943760fa346f3ab574964 2026-12-29T01:55:30Z",
+      "colab execute True None REMOTE_TERMINAL 8e46b4254b7480c1c5616d3ae8655191c7ad27793d68b401eb8f33373650b9fb 2026-12-29T01:56:48Z"
+    ]
+  },
+  {
+    "host": "rog",
+    "job_id": "1a2bf83ffb2-49c7-f6f7",
+    "tag": "s103collect",
+    "state": "succeeded",
+    "exit": 0,
+    "output": [
+      "state inspect 0 True None REMOTE_TERMINAL succeeded",
+      "source 9e26e1c47ba5d953a001b89971bd97780d2d40bf7fed533c901f81ae6fd11c73 manifest {'sha256': 'b5910c3562c3d79e4b223845babeb5657ad9f95d0c5b51cdce3f91c23d639767', 'size': 8655}",
+      "state collect 0 True None COLLECTED succeeded",
+      "source 9e26e1c47ba5d953a001b89971bd97780d2d40bf7fed533c901f81ae6fd11c73 manifest {'sha256': 'b5910c3562c3d79e4b223845babeb5657ad9f95d0c5b51cdce3f91c23d639767', 'size': 8655}",
+      "frozen collected103.json 8655 b5910c3562c3d79e4b223845babeb5657ad9f95d0c5b51cdce3f91c23d639767"
+    ]
+  },
+  {
+    "host": "rog",
+    "job_id": "1a2bf8ccbd5-49c7-f93d",
+    "tag": "s107whole",
+    "state": "succeeded",
+    "exit": 0,
+    "output": [
+      "kaggle plan False NO_READY_ACCOUNT None 1fe6095937a2fe0ec50fb77150a6cf69b48e2df7b67bbe508c18839fed8d2684 2026-12-29T02:06:57Z",
+      "colab plan True None PLANNED 11b210169b03b4ffbeaa79d0faf75a03e3dda74641474f6ea3eedd58d4cdbbcf 2026-12-29T02:07:04Z",
+      "colab execute True None REJECTED ba1b0cfa78a274642524a06f293b457548acdb77f7825aa4b5a324d8badd1e4b 2026-12-29T02:08:48Z"
+    ]
+  },
+  {
+    "host": "rog",
+    "job_id": "1a2bf8f5bef-49c7-f9d4",
+    "tag": "s108checkwhole",
+    "state": "succeeded",
+    "exit": 0,
+    "output": [
+      "scope REJECTED {'compute_succeeded': False, 'error_code': 'COLAB_RUNTIME_NOT_TASK_OWNED', 'provider_terminal_state': 'not_dispatched', 'resource_released': False} COLAB_RUNTIME_NOT_TASK_OWNED"
+    ]
+  },
+  {
+    "host": "desktop",
+    "job_id": "1a2bf90e1e3-49c7-fa31",
+    "tag": "s107seed0",
+    "state": "succeeded",
+    "exit": 0,
+    "output": [
+      "piece 2ebe0195178528520f073bee58f2f49e2559490274fe9d71969becf1dc0af48a 108",
+      "piece a4334b32c1b4faf35a03d05d4cee0a20a607c27370498261bae0eefce51853e2 675",
+      "piece 2f1236f4420c3c51071583ef0a30ce925131bb563938e7c5bfcb789f301d2698 868",
+      "store 3 2026-12-29T02:11:17Z"
+    ]
+  },
+  {
+    "host": "rog",
+    "job_id": "1a2bf90dddd-49c7-fa2e",
+    "tag": "s107seed1",
+    "state": "succeeded",
+    "exit": 0,
+    "output": [
+      "piece b0e7e4577a3319ef1f088e3a0f0466103c201b3dcf735e55651b12341adf2dec 868",
+      "piece 4e5e32577df2ddd4d15cdaedb75462da3da95e52287a82463f72df857c9d2fb7 108",
+      "piece 88d5707b1d352fd7d56bdeac6b6b3181b54ac329eaa8070667b0fce7660364fc 675",
+      "store 3 2026-12-29T02:11:12Z"
+    ]
+  }
+]
