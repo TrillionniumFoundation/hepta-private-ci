@@ -1,0 +1,462 @@
+{
+ "ingress_time_for_clockless": false,
+ "measurement_scope": "local outer windows only",
+ "native_inputs": "02db9a7329a043a8ffd42a697ee864ba52e3b404da3ae460f73adf8cb221fa81",
+ "null_parameters": 18,
+ "open_obligations": 13,
+ "production_activation": false,
+ "results": {
+  "joint/only.log": {
+   "definite_next_second": [
+    [
+     "legacy-v2",
+     18,
+     "admit"
+    ],
+    [
+     "legacy-v2",
+     35,
+     "admit"
+    ],
+    [
+     "legacy-v2",
+     52,
+     "admit"
+    ],
+    [
+     "authenticated-v1",
+     14,
+     "admit"
+    ],
+    [
+     "authenticated-v1",
+     42,
+     "activate"
+    ],
+    [
+     "authenticated-v1",
+     54,
+     "admit"
+    ],
+    [
+     "growth-v2",
+     25,
+     "admit"
+    ]
+   ],
+   "first_admission_to_active_ns": {
+    "activate": {
+     "count": 165,
+     "lower_witness": [
+      "authenticated-v1",
+      42,
+      "activate"
+     ],
+     "max_bounds": [
+      86876306,
+      89643230
+     ],
+     "min_lower": 4144265,
+     "upper_witness": [
+      "authenticated-v1",
+      42,
+      "activate"
+     ]
+    },
+    "admit": {
+     "count": 165,
+     "lower_witness": [
+      "legacy-v2",
+      34,
+      "admit"
+     ],
+     "max_bounds": [
+      47266035,
+      47321058
+     ],
+     "min_lower": 2560728,
+     "upper_witness": [
+      "legacy-v2",
+      34,
+      "admit"
+     ]
+    },
+    "recover": {
+     "count": 36,
+     "lower_witness": [
+      "growth-v2",
+      55,
+      "recover"
+     ],
+     "max_bounds": [
+      292247366,
+      292250672
+     ],
+     "min_lower": 34655308,
+     "upper_witness": [
+      "growth-v2",
+      55,
+      "recover"
+     ]
+    },
+    "reopen": {
+     "count": 36,
+     "lower_witness": [
+      "growth-v2",
+      55,
+      "reopen"
+     ],
+     "max_bounds": [
+      292074642,
+      292080363
+     ],
+     "min_lower": 34579306,
+     "upper_witness": [
+      "growth-v2",
+      55,
+      "reopen"
+     ]
+    }
+   },
+   "first_admission_to_active_seconds": {
+    "activate": {
+     "either": 2,
+     "later": 7,
+     "same": 156
+    },
+    "admit": {
+     "either": 0,
+     "later": 6,
+     "same": 159
+    },
+    "recover": {
+     "either": 0,
+     "later": 2,
+     "same": 34
+    },
+    "reopen": {
+     "either": 0,
+     "later": 2,
+     "same": 34
+    }
+   },
+   "ingress": 561,
+   "markers": 1905,
+   "operations": 672,
+   "readbacks": 402,
+   "readbacks_after_clocked": {
+    "either": 2,
+    "later": 7,
+    "same": 321
+   },
+   "removed_when_reset_ns": {
+    "count": 36,
+    "lower_witness": [
+     "growth-v2",
+     55,
+     "recover"
+    ],
+    "max_bounds": [
+     292079762,
+     292080363
+    ],
+    "min_lower": 34583434,
+    "upper_witness": [
+     "growth-v2",
+     55,
+     "recover"
+    ]
+   },
+   "reset_to_recovery_read_ns": {
+    "count": 36,
+    "lower_witness": [
+     "growth-v2",
+     21,
+     "recover"
+    ],
+    "max_bounds": [
+     175089,
+     177904
+    ],
+    "min_lower": 65363,
+    "upper_witness": [
+     "growth-v2",
+     21,
+     "recover"
+    ]
+   },
+   "rows_digest": "d2d21662884bc326a2ec25955b1cc5db0564f67fbccd6ca7ef2419484b2f729d",
+   "witness": {
+    "crossings": [
+     {
+      "height": 28,
+      "interior": [
+       4595547680,
+       4596924918
+      ],
+      "next": "query",
+      "possible_seconds": [
+       1798515286,
+       1798515287
+      ],
+      "who": "authenticated-v1"
+     },
+     {
+      "height": 35,
+      "interior": [
+       9586483126,
+       9598170812
+      ],
+      "next": "query",
+      "possible_seconds": [
+       1798515291,
+       1798515292
+      ],
+      "who": "growth-v2"
+     }
+    ],
+    "independent_choices": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "offsets": [
+     1798515282403099835,
+     1798515282403099875
+    ]
+   }
+  },
+  "only-v1.log": {
+   "definite_next_second": [
+    [
+     "legacy-v2",
+     17,
+     "admit"
+    ],
+    [
+     "legacy-v2",
+     35,
+     "activate"
+    ],
+    [
+     "authenticated-v1",
+     48,
+     "admit"
+    ]
+   ],
+   "first_admission_to_active_ns": {
+    "activate": {
+     "count": 165,
+     "lower_witness": [
+      "legacy-v2",
+      23,
+      "activate"
+     ],
+     "max_bounds": [
+      125092459,
+      126160120
+     ],
+     "min_lower": 9217229,
+     "upper_witness": [
+      "legacy-v2",
+      23,
+      "activate"
+     ]
+    },
+    "admit": {
+     "count": 165,
+     "lower_witness": [
+      "legacy-v2",
+      23,
+      "admit"
+     ],
+     "max_bounds": [
+      110959485,
+      111014689
+     ],
+     "min_lower": 4957934,
+     "upper_witness": [
+      "legacy-v2",
+      23,
+      "admit"
+     ]
+    },
+    "recover": {
+     "count": 36,
+     "lower_witness": [
+      "growth-v2",
+      55,
+      "recover"
+     ],
+     "max_bounds": [
+      290355101,
+      290358307
+     ],
+     "min_lower": 23561168,
+     "upper_witness": [
+      "growth-v2",
+      55,
+      "recover"
+     ]
+    },
+    "reopen": {
+     "count": 36,
+     "lower_witness": [
+      "growth-v2",
+      55,
+      "reopen"
+     ],
+     "max_bounds": [
+      290171517,
+      290177909
+     ],
+     "min_lower": 23491187,
+     "upper_witness": [
+      "growth-v2",
+      55,
+      "reopen"
+     ]
+    }
+   },
+   "first_admission_to_active_seconds": {
+    "activate": {
+     "either": 2,
+     "later": 3,
+     "same": 160
+    },
+    "admit": {
+     "either": 0,
+     "later": 2,
+     "same": 163
+    },
+    "recover": {
+     "either": 0,
+     "later": 5,
+     "same": 31
+    },
+    "reopen": {
+     "either": 0,
+     "later": 5,
+     "same": 31
+    }
+   },
+   "ingress": 561,
+   "markers": 1905,
+   "operations": 672,
+   "readbacks": 402,
+   "readbacks_after_clocked": {
+    "either": 2,
+    "later": 3,
+    "same": 325
+   },
+   "removed_when_reset_ns": {
+    "count": 36,
+    "lower_witness": [
+     "growth-v2",
+     55,
+     "recover"
+    ],
+    "max_bounds": [
+     290177398,
+     290177909
+    ],
+    "min_lower": 23494853,
+    "upper_witness": [
+     "growth-v2",
+     55,
+     "recover"
+    ]
+   },
+   "reset_to_recovery_read_ns": {
+    "count": 36,
+    "lower_witness": [
+     "growth-v2",
+     55,
+     "recover"
+    ],
+    "max_bounds": [
+     177703,
+     180398
+    ],
+    "min_lower": 63910,
+    "upper_witness": [
+     "growth-v2",
+     55,
+     "recover"
+    ]
+   },
+   "rows_digest": "bd4931d4d5cf767c33dc148aac8a5f11fb03e5c201b6b302f7ef182269fa1c16",
+   "witness": {
+    "crossings": [
+     {
+      "height": 1,
+      "interior": [
+       6650075571,
+       6677072918
+      ],
+      "next": "admit",
+      "possible_seconds": [
+       1798514608,
+       1798514609
+      ],
+      "who": "growth-v2"
+     },
+     {
+      "height": 26,
+      "interior": [
+       8649832532,
+       8656847700
+      ],
+      "next": "query",
+      "possible_seconds": [
+       1798514610,
+       1798514611
+      ],
+      "who": "growth-v2"
+     }
+    ],
+    "independent_choices": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "offsets": [
+     1798514602347106585,
+     1798514602347106625
+    ]
+   }
+  }
+ },
+ "simultaneous_assignments": 16,
+ "total": {
+  "either": 4,
+  "later": 10,
+  "same": 646
+ }
+}
