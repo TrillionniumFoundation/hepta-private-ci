@@ -1,0 +1,2210 @@
+[
+  {
+    "index": 1,
+    "name": "cell::tests::a_request_valid_receipt_must_still_match_the_entire_frozen_runtime_tuple",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 2,
+    "name": "cell::tests::actual_over_budget_inference_is_recorded_and_abstains",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 3,
+    "name": "cell::tests::batch_dispatch_rechecks_queue_age_and_rejects_clock_rollback_after_admission",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 4,
+    "name": "cell::tests::batch_error_retains_each_admission_and_does_not_repeat_dispatch",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 5,
+    "name": "cell::tests::batch_routing_digest_cannot_relabel_a_receipt_for_another_cell",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 6,
+    "name": "cell::tests::competing_prepared_writers_and_frontier_reset_are_fenced",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 7,
+    "name": "cell::tests::complete_mask_is_checked_and_masked_maximum_cannot_win",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 8,
+    "name": "cell::tests::batch_scope::one_prepared_transition_per_scope_preserves_independent_batch_and_next_state",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 9,
+    "name": "cell::tests::complete_native_path_commits_policy_and_state_only_at_owner_boundary",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 10,
+    "name": "cell::tests::deadlines_and_changed_bundle_reject_before_backend_dispatch",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 11,
+    "name": "cell::tests::entry_replays_before_encoding_and_new_snapshot_cannot_reidentify_an_operation",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 12,
+    "name": "cell::tests::incomplete_microbatch_cannot_publish_any_state",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 13,
+    "name": "cell::tests::inference_control_rejects_receipts_from_a_different_source_or_request",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 14,
+    "name": "cell::tests::shared_inference_ids_are_partitioned_but_do_not_change_with_owner_revision",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 15,
+    "name": "cell::tests::shared_microbatch_matches_reordered_outputs_to_isolated_requests",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 16,
+    "name": "cell::tests::state_and_exact_operation_identity_are_partitioned_by_run",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 17,
+    "name": "cell::tests::uncertain_commit_reconciles_exact_persisted_decision_without_new_inference",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 18,
+    "name": "cell::tests::updates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 19,
+    "name": "cell_evidence::tests::binds_head_and_runtime_receipts_into_replayable_evidence",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 20,
+    "name": "cell_evidence::tests::evidence_fences_authority_calibration_and_receipt_integrity",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 21,
+    "name": "cell_evidence::tests::evidence_fences_cell_and_head_binding",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 22,
+    "name": "cell_head::tests::binding_generation_cell_and_width_fences_fail_closed",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 23,
+    "name": "cell_head::tests::head_definition_is_digest_and_shape_bound",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 24,
+    "name": "cell_head::tests::each_cell_gets_private_head_outputs_from_one_shared_feature_artifact",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 25,
+    "name": "cell_inference::tests::crossing_deadline_after_decision_also_forces_abstention_at_commit",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 26,
+    "name": "cell_inference::tests::late_recovery_preserves_usage_and_settles_pending_as_abstention",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 27,
+    "name": "cell_inference::tests::any_backend_error_retains_admission_and_duplicate_prepared_work_cannot_execute",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 28,
+    "name": "cell_inference::tests::native_stage_clocks_cannot_move_before_admission_or_decision",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 29,
+    "name": "cell_inference::tests::output_lost_before_commit_is_recovered_by_reading_the_original_request_only",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 30,
+    "name": "cell_inference::tests::missing_and_unsuccessful_readbacks_never_release_the_pending_request",
+    "reported_seconds": "0.006",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 31,
+    "name": "cell_inference::tests::receipt_capacity_is_checked_before_spending_compute",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 32,
+    "name": "cell_inference::tests::timed_inference_borrows_original_features_and_preserves_queue_accounting",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 33,
+    "name": "cell_inference::tests::timed_view_failure_preserves_measured_admission_for_read_only_recovery",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 34,
+    "name": "cell_inference::tests::timed_view_rejects_expired_queue_and_backward_clocks_before_contact",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 35,
+    "name": "cell_journal::tests::acknowledged_rollback_is_rejected_before_any_tail_repair",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 36,
+    "name": "cell_journal::tests::admission_reserves_room_for_its_eventual_atomic_state_commit",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 37,
+    "name": "cell_journal::tests::batch_admission_sync_crossing_deadline_never_dispatches_and_reopens_pending",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 38,
+    "name": "cell_journal::tests::batch_dispatch_filters_expired_members_and_counts_durable_admission_queue_time",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 39,
+    "name": "cell_journal::tests::export::current_export_keeps_shared_frame_and_partition_identities_across_cold_recovery",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 40,
+    "name": "cell_journal::tests::export::current_witness_is_observed_and_failures_never_repair_or_mutate_the_owner",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 41,
+    "name": "cell_journal::tests::export::scope_and_operation_keys_cannot_substitute_evidence_or_mutate_retained_values",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 42,
+    "name": "cell_journal::tests::export::historical_receipts_cannot_replace_current_state_before_or_after_a_frontier_reset",
+    "reported_seconds": "0.006",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 43,
+    "name": "cell_journal::tests::batch_cost_recovery::batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack",
+    "reported_seconds": "0.010",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 44,
+    "name": "cell_journal::tests::export::uncertain_commit_requires_explicit_recovery_before_exporting_the_original_receipt",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 45,
+    "name": "cell_journal::tests::history::changed_independent_witness_rejects_history_without_advancing_or_repairing_it",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 46,
+    "name": "cell_journal::tests::history::corrupt_or_incomplete_suffix_is_never_repaired_and_fences_later_append",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 47,
+    "name": "cell_journal::tests::history::historical_batch_preserves_exact_states_across_partitions_reset_pending_and_reopen",
+    "reported_seconds": "0.006",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 48,
+    "name": "cell_journal::tests::history::unavailable_final_witness_fences_without_a_recovery_cas",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 49,
+    "name": "cell_journal::tests::history::invalid_history_queries_do_not_poison_or_replace_exact_commit_identity",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 50,
+    "name": "cell_journal::tests::incomplete_unacknowledged_tail_is_trimmed_after_witness_validation",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 51,
+    "name": "cell_journal::tests::inference_clock::single_admission_sync_rechecks_deadline_clock_and_queue_before_contact",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 52,
+    "name": "cell_journal::tests::inference_clock::single_uncertain_admission_never_contacts_native_or_invents_queue_cost",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 53,
+    "name": "cell_journal::tests::journal_lock_excludes_a_second_owner_before_it_reads_or_repairs",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 54,
+    "name": "cell_journal::tests::kernel_compat::default_sparse_owner_preserves_frozen_journal_bytes",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 55,
+    "name": "cell_journal::tests::inference_clock::single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack",
+    "reported_seconds": "0.011",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 56,
+    "name": "cell_journal::tests::kernel_compat::original_sparse_journal_recovers_without_model_dispatch",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 57,
+    "name": "cell_journal::tests::lost_witness_ack_fences_new_work_until_original_log_is_read_back",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 58,
+    "name": "cell_journal::tests::persisted_frontier_fence_resets_state_and_rejects_prepared_writer",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 59,
+    "name": "cell_journal::tests::pending_dispatch_survives_reopen_and_recovery_only_reads_original_model_result",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 60,
+    "name": "cell_journal::tests::queue_cost::unmeasured_admission_reserves_measurement_and_commit_and_measurement_is_bound",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 61,
+    "name": "cell_journal::tests::queue_cost::legacy_committed_history_replays_but_all_unmeasured_pending_history_holds",
+    "reported_seconds": "0.006",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 62,
+    "name": "cell_journal::tests::readback::read_only_handles_reopen_acknowledged_state_and_recheck_the_witness",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 63,
+    "name": "cell_journal::tests::readback::readback_neither_acknowledges_a_complete_suffix_nor_repairs_a_torn_one",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 64,
+    "name": "cell_journal::tests::readback::readback_refuses_a_file_without_acknowledged_history",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 65,
+    "name": "cell_journal::tests::representation::committed_representation_recovers_exact_original_channels_without_inference",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 66,
+    "name": "cell_journal::tests::representation::representation_substitution_is_rejected_before_any_commit_bytes",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 67,
+    "name": "cell_journal::tests::mismatched_admission_cannot_write_unreplayable_history",
+    "reported_seconds": "0.023",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 68,
+    "name": "cell_journal::tests::roles::pending_recovery_cannot_change_the_communication_family_or_reissue",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 69,
+    "name": "cell_journal::tests::roles::only_the_named_family_role_combinations_and_exact_input_contracts_join",
+    "reported_seconds": "0.015",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 70,
+    "name": "cell_journal::tests::roles::population::deferred_role_dispatch_keeps_queue_cost_and_rejects_another_cohort",
+    "reported_seconds": "0.010",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 71,
+    "name": "cell_journal::tests::roles::wrong_scope_objective_or_changed_definition_cannot_start_work",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 72,
+    "name": "cell_journal::tests::shared_file_recovers_independent_checkpoints_and_exact_policy_receipts",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 73,
+    "name": "cell_journal::tests::roles::all_17_bindings_commit_and_replay_distinct_requests_and_measurements",
+    "reported_seconds": "0.033",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 74,
+    "name": "cell_journal::tests::roles::population::seven_partitions_share_one_witness_without_sharing_eligibility_or_reissuing",
+    "reported_seconds": "0.022",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 75,
+    "name": "cell_journal::tests::temporal::mixed::mixed_rejects_wrong_checkpoint_kind_and_cannot_change_table_on_reopen",
+    "reported_seconds": "0.012",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 76,
+    "name": "cell_journal::tests::temporal::pending_temporal_admission_recovers_original_output_then_abstains_after_deadline",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 77,
+    "name": "cell_journal::tests::temporal::role_bound_trace_retains_the_real_typed_checkpoint_across_reopen",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 78,
+    "name": "cell_journal::tests::temporal::temporal_clock_rollback_or_mismatched_model_binding_rejects_before_encoding_and_dispatch",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 79,
+    "name": "cell_journal::tests::temporal::temporal_reopen_rejects_sparse_kernel_and_changed_time_width_or_head_without_writes",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 80,
+    "name": "cell_journal::tests::temporal::typed_trace_cold_reopen_replays_without_model_and_next_encoder_consumes_state",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 81,
+    "name": "cell_journal::tests::temporal::v2::mixed::every_mixed_checkpoint_kind_mismatch_is_rejected_without_conversion",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 82,
+    "name": "cell_journal::tests::temporal::v2::cold_reopen_keeps_sub_q24_state_and_matches_an_uninterrupted_owner",
+    "reported_seconds": "0.006",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 83,
+    "name": "cell_journal::tests::temporal::v2::mixed::history::v2_history_retains_fractional_state_across_updates_reset_pending_and_reopen",
+    "reported_seconds": "0.007",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 84,
+    "name": "cell_journal::tests::temporal::v2::mixed::history::mixed_history_keeps_sparse_v1_and_v2_kinds_after_later_commits_and_reopen",
+    "reported_seconds": "0.011",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 85,
+    "name": "cell_journal::tests::temporal::mixed::mixed_reopen_preserves_both_trace_histories_and_all_five_sparse_outputs",
+    "reported_seconds": "0.033",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 86,
+    "name": "cell_journal::tests::temporal::v2::mixed::update::inference_only_mixed_refuses_updates_before_dispatch_and_after_reopen",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 87,
+    "name": "cell_journal::tests::temporal::v2::mixed::update::inference_only_v2_refuses_updates_before_dispatch_and_after_reopen",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 88,
+    "name": "cell_journal::tests::temporal::v2::mixed::sparse_v1_and_v2_reopen_in_one_journal_without_changing_checkpoint_kinds",
+    "reported_seconds": "0.010",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 89,
+    "name": "cell_journal::tests::temporal::v2::mixed::update::temporal_v2_update_proposals_preserve_fractional_durable_state",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 90,
+    "name": "cell_journal::tests::temporal::v2::mixed::update::role_bound_v2_update_proposals_preserve_seal_generation_and_durable_state",
+    "reported_seconds": "0.012",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 91,
+    "name": "cell_journal::tests::temporal::v2::mixed::update::mixed_update_proposals_preserve_every_partition_and_reopen_without_adoption",
+    "reported_seconds": "0.013",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 92,
+    "name": "cell_journal::tests::temporal::v2::role_bound_v2_checkpoint_retains_its_fractional_state_on_reopen",
+    "reported_seconds": "0.006",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 93,
+    "name": "cell_journal::tests::temporal::v2::v1_journal_cannot_reopen_as_v2_even_with_the_same_declared_schema_and_parameters",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 94,
+    "name": "cell_journal::tests::transition::changed_receipt_scope_cannot_change_after_cold_recovery",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 95,
+    "name": "cell_journal::tests::transition::changed_tick_scope_cannot_poison_acknowledged_history",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 96,
+    "name": "cell_journal::tests::transition::incorrect_checkpoint_after_cannot_poison_acknowledged_history",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 97,
+    "name": "cell_journal::tests::transition::incorrect_checkpoint_before_cannot_poison_acknowledged_history",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 98,
+    "name": "cell_journal::tests::transition::incorrect_checkpoint_size_cannot_poison_acknowledged_history",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 99,
+    "name": "cell_journal::tests::transition::substituted_checkpoint_cannot_change_after_cold_recovery",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 100,
+    "name": "cell_journal::tests::transition::out_of_range_ood_cannot_poison_acknowledged_history",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 101,
+    "name": "cell_journal::tests::transition::out_of_range_confidence_cannot_poison_acknowledged_history",
+    "reported_seconds": "0.006",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 102,
+    "name": "cell_journal::tests::uncertain_admission_never_dispatches_and_recovery_does_not_assume_no_contact",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 103,
+    "name": "cell_population::tests::expired_admission_cannot_dispatch_or_invent_missing_queue_measurement",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 104,
+    "name": "cell_population::tests::duplicate_cells_or_cross_run_agent_principal_table_fail_before_journal_write",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 105,
+    "name": "cell_population::tests::source_reset_preserves_versions_and_rejects_old_source_before_dispatch",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 106,
+    "name": "cell_population::tests::in_flight_run_uses_old_complete_table_and_new_run_consumes_successor",
+    "reported_seconds": "0.007",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 107,
+    "name": "cell_population::tests::reopen_rejects_mixed_or_latest_table_then_resumes_original_without_reexecution",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 108,
+    "name": "cell_population::tests::staged::dropped_staged_token_keeps_missing_cost_pending_and_blocks_reset_or_new_work",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 109,
+    "name": "cell_population::tests::staged::staged_preparation_rejects_changed_cohort_or_frontier_and_expired_dispatch",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 110,
+    "name": "cell_population::tests::staged::staged_real_owner_preserves_exact_sample_and_original_recovery_commit",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 111,
+    "name": "continuous_time::tests::coarse_batch_uses_one_real_anchor_and_commits_only_its_final_state",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 112,
+    "name": "continuous_time::tests::elapsed_time_is_computed_as_integer_before_conversion_to_seconds",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 113,
+    "name": "cell_population::tests::uncertain_dispatch_reopens_and_reads_original_receipt_only",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 114,
+    "name": "continuous_time::tests::exhausted_sequence_is_rejected_before_backend_execution",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 115,
+    "name": "continuous_time::tests::identities_and_prediction_horizon_cannot_silently_reuse_old_state",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 116,
+    "name": "continuous_time::tests::invalid_clock_intervals_never_advance_checkpoint",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 117,
+    "name": "continuous_time::tests::invalid_profile_and_empty_backend_state_are_not_admitted",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 118,
+    "name": "continuous_time::tests::population_age_admits_non_grid_intervals_and_preserves_event_budget",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 119,
+    "name": "continuous_time::tests::population_plan_preserves_the_fixed_refractory_grid_and_bounds_work",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 120,
+    "name": "continuous_time::tests::resumed_plan_matches_uninterrupted_plan_and_uses_last_committed_timestamp",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 121,
+    "name": "continuous_time::tests::tampered_plan_checkpoint_and_unsupported_schema_are_rejected",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 122,
+    "name": "deletion::tests::deletion_rebuild_is_fresh_generation_and_never_reuses_state",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 123,
+    "name": "deletion::tests::deletion_rebuild_rejects_skipped_generation_and_missing_deletion",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 124,
+    "name": "head_learning_contract::tests::bounded_rows_reject_duplicates_and_out_of_range_values",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 125,
+    "name": "head_learning_contract::tests::duplicate_unknown_partial_and_out_of_range_actions_are_rejected",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 126,
+    "name": "head_learning_contract::tests::legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 127,
+    "name": "head_learning_contract::tests::semantic_pins_cannot_be_permuted_or_silently_changed",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 128,
+    "name": "head_learning_contract::tests::swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 129,
+    "name": "inference_control::tests::corrupted_or_indeterminate_control_receipt_fails_closed",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 130,
+    "name": "inference_control::tests::inference_control_receipt_maps_to_exact_local_runtime_evidence",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 131,
+    "name": "inference_control::tests::opt_in_borrowed_control_receives_original_feature_buffer",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 132,
+    "name": "journal::anchor_tests::anchored_reopen_preserves_the_exact_receipt_and_all_bytes",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 133,
+    "name": "inference_control::tests::opted_in_borrowed_backend_still_rejects_tampered_receipt",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 134,
+    "name": "journal::anchor_tests::earlier_anchor_accepts_later_complete_frames_and_repairs_only_the_tail",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 135,
+    "name": "journal::anchor_tests::empty_replacement_is_not_initialized_when_history_was_acknowledged",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 136,
+    "name": "journal::anchor_tests::exact_chain_leaves_incomplete_predecessor_untouched",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 137,
+    "name": "journal::anchor_tests::exact_chain_repairs_only_the_active_tail_after_verification",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 138,
+    "name": "journal::anchor_tests::fully_rehashed_alternate_history_cannot_satisfy_the_trusted_anchor",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 139,
+    "name": "journal::anchor_tests::lost_complete_acknowledged_frame_is_rejected_without_repair",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 140,
+    "name": "journal::anchor_tests::matching_anchor_does_not_hide_corruption_in_a_later_full_frame",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 141,
+    "name": "journal::anchor_tests::malformed_anchor_rejects_before_file_mutation",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 142,
+    "name": "journal::anchor_tests::wrong_anchor_does_not_truncate_an_unacknowledged_tail",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 143,
+    "name": "journal::segment_tests::missing_acknowledged_successor_frame_is_rejected_without_repair",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 144,
+    "name": "journal::segment_tests::plasticity_anchor_queries_preserve_global_sequence_across_rollover",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 145,
+    "name": "journal::segment_tests::successor_reopen_requires_exact_predecessor_seed_and_acknowledged_suffix",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 146,
+    "name": "journal::segment_tests::successor_segment_preserves_state_and_allows_exact_retry",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 147,
+    "name": "journal::tests::changed_retry_and_stale_compare_and_swap_do_not_mutate_file",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 148,
+    "name": "journal::tests::child_process_commit_and_exit",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 149,
+    "name": "journal::tests::committed_checkpoint_and_receipt_survive_reopen",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 150,
+    "name": "journal::tests::complete_corruption_is_rejected_without_truncation",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 151,
+    "name": "journal::tests::complete_unacknowledged_frame_is_reconciled_on_reopen",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 152,
+    "name": "journal::tests::equal_retry_after_later_commit_does_not_append",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 153,
+    "name": "journal::tests::failed_recovery_releases_acquired_lock_before_journal_exists",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 154,
+    "name": "journal::tests::incomplete_header_and_excess_file_size_are_not_repaired",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 155,
+    "name": "journal::tests::independent_writer_is_fenced_and_lock_releases_on_drop",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 156,
+    "name": "journal::anchor_tests::every_partial_acknowledged_frame_is_preserved_as_failure_evidence",
+    "reported_seconds": "0.034",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 157,
+    "name": "journal::tests::invalid_tick_and_record_cap_do_not_append",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 158,
+    "name": "journal::tests::owner_drop_releases_lock_with_a_transient_duplicate_alive",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 159,
+    "name": "journal::tests::valid_frame_checksum_cannot_hide_invalid_checkpoint_chain",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 160,
+    "name": "journal::tests::process_exit_without_destructors_releases_lock_and_keeps_committed_frame",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 161,
+    "name": "journal::tests::write_error_requires_reopen_and_reconciliation",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 162,
+    "name": "journal::tests::wrong_generation_and_scope_do_not_reinitialize_journal",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 163,
+    "name": "memory_model::tests::exact_integer_bits_and_negative_half_rounding",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 164,
+    "name": "memory_model::tests::actual_memory_port_commits_and_recovers_with_durable_independent_witness",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 165,
+    "name": "memory_model::tests::malformed_shapes_trailing_payload_and_out_of_range_features_are_rejected",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 166,
+    "name": "memory_model::tests::manifest_and_tensor_drift_do_not_bind_to_selected_model",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 167,
+    "name": "metrics::recovery_tests::uncertain_real_file_write_fences_execution_readback_until_reopen",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 168,
+    "name": "metrics::recovery_tests::exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy_completion",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 169,
+    "name": "metrics::recovery_tests::unresolved_or_mismatched_terminal_stays_uncompleted_on_cold_replay",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 170,
+    "name": "metrics::tests::dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 171,
+    "name": "metrics::tests::group_commit_and_reopen_preserve_sequence_chain",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 172,
+    "name": "metrics::tests::partial_tail_is_recovered_but_complete_corruption_is_not",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 173,
+    "name": "metrics::tests::positioned_empty_file_initializes_a_recoverable_metrics_ledger",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 174,
+    "name": "metrics::tests::scope_mismatch_and_competing_writer_fail_closed",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 175,
+    "name": "journal::tests::every_partial_frame_boundary_recovers_only_the_predecessor",
+    "reported_seconds": "0.033",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 176,
+    "name": "multimodal_stem::tests::ordered_projection_appends_missing_mask_and_provenance",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 177,
+    "name": "multimodal_stem::tests::duplicate_and_unknown_modalities_are_rejected",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 178,
+    "name": "multimodal_stem::tests::provenance_and_shape_fences_fail_closed",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 179,
+    "name": "multimodal_stem::tests::projector_digest_and_manifest_order_are_bound",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 180,
+    "name": "multimodal_stem::tests::source_digest_is_independent_of_present_input_order",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 181,
+    "name": "plasticity::real_time_credit::tests::future_payload_is_excluded_but_foreign_boot_cannot_claim_future",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 182,
+    "name": "plasticity::real_time_credit::tests::integer_exp_matches_independent_decimal90_round_half_even_vectors",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 183,
+    "name": "plasticity::real_time_credit::tests::independent_clocks_and_proportional_time_units",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 184,
+    "name": "plasticity::temporal_credit::tests::drift_in_model_owner_generation_source_or_checkpoint_fails_closed",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 185,
+    "name": "plasticity::real_time_credit::tests::real_time_credit_reuses_native_routing_and_clip_order",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 186,
+    "name": "plasticity::real_time_credit::tests::terminal_outcomes_and_full_integer_ranges_are_checked",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 187,
+    "name": "plasticity::temporal_credit::tests::duplicate_actions_targets_and_receipts_are_refused",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 188,
+    "name": "plasticity::temporal_credit::tests::expired_lag_cannot_train",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 189,
+    "name": "plasticity::temporal_credit::tests::expired_but_available_feedback_counts_as_observed_without_training_credit",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 190,
+    "name": "plasticity::temporal_credit::tests::feedback_order_and_group_order_do_not_affect_digest",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 191,
+    "name": "plasticity::temporal_credit::tests::feedback_preceding_action_is_always_rejected",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 192,
+    "name": "plasticity::temporal_credit::tests::frozen_evaluation_labels_are_never_eligible_for_training",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 193,
+    "name": "plasticity::temporal_credit::tests::frozen_native_prefix_matches_visible_reference_and_canonical_order",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 194,
+    "name": "plasticity::temporal_credit::tests::frozen_native_prefix_no_feedback_is_explicitly_unobserved_and_deny_all",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 195,
+    "name": "plasticity::temporal_credit::tests::frozen_native_prefix_preserves_owner_drift_and_eval_split_refusal",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 196,
+    "name": "plasticity::temporal_credit::tests::frozen_native_prefix_rejects_post_cutoff_receipts_before_returning_candidate",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 197,
+    "name": "plasticity::temporal_credit::tests::future_labels_neither_observe_past_actions_nor_change_frozen_training_digest",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 198,
+    "name": "plasticity::temporal_credit::tests::global_trust_region_is_enforced_after_timed_update",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 199,
+    "name": "plasticity::temporal_credit::tests::input_traces_are_not_mutated_by_shadow_qualification",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 200,
+    "name": "plasticity::temporal_credit::tests::invalid_group_projection_and_modulator_are_rejected",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 201,
+    "name": "plasticity::temporal_credit::tests::no_feedback_is_an_explicit_missing_outcome_not_an_implicit_success",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 202,
+    "name": "plasticity::temporal_credit::tests::partly_missing_feedback_is_counted_not_imputed",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 203,
+    "name": "plasticity::temporal_credit::tests::scalar_projection_is_declared_different_from_matched_shuffled_control",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 204,
+    "name": "plasticity::temporal_credit::tests::q24_time_aligned_credit_has_exact_lag_three_and_shuffled_control",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 205,
+    "name": "plasticity::temporal_credit::tests::stale_action_and_unknown_feedback_are_rejected",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 206,
+    "name": "plasticity::tests::explicit_group_mapping_applies_positive_and_negative_modulation",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 207,
+    "name": "plasticity::temporal_credit::tests::withheld_future_does_not_change_numerical_candidate",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 208,
+    "name": "plasticity::tests::global_l1_trust_region_projects_without_changing_inputs",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 209,
+    "name": "plasticity::tests::zero_modulator_produces_zero_candidate_delta",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 210,
+    "name": "plasticity::tests::implicit_broadcast_and_overweight_rows_are_rejected",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 211,
+    "name": "population_v2::tests::a_projection_cannot_be_reinterpreted_as_inhibition_on_resume",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 212,
+    "name": "population_v2::tests::distinct_temporal_and_activation_dimensions_use_population_then_global_competition",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 213,
+    "name": "population_v2::tests::cell_split_supports_distinct_temporal_and_activation_partitions",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 214,
+    "name": "population_v2::tests::edge_order_does_not_change_parameter_identity_or_execution",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 215,
+    "name": "population_v2::tests::every_activation_requires_a_registered_temporal_projection",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 216,
+    "name": "population_v2::tests::population_partition_must_be_complete_and_non_overlapping",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 217,
+    "name": "population_v2::tests::projection_and_inhibition_parameters_have_distinct_identities",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 218,
+    "name": "population_v2::tests::unframed_v2_checkpoint_requires_explicit_migration",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 219,
+    "name": "population_v2::tests::population_profile_is_deterministic_and_supports_recurrent_successors",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 220,
+    "name": "protocol::tests::canonical_tick_input_roundtrip_rejects_unknown_fields",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 221,
+    "name": "protocol::tests::canonical_signal_roundtrip_rejects_unknown_fields",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 222,
+    "name": "protocol::tests::canonical_runtime_config_roundtrip_rejects_unknown_fields",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 223,
+    "name": "protocol::tests::checkpoint_is_derived_from_committed_state_and_roundtrips",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 224,
+    "name": "protocol::tests::canonical_tick_receipt_projects_only_registered_resource_fields",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 225,
+    "name": "protocol::tests::checkpoint_projection_rejects_another_valid_runtime_binding",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 226,
+    "name": "qualification::tests::config_ablations_remove_only_the_named_mechanism",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 227,
+    "name": "protocol::tests::checkpoint_publication_rejects_forged_owner_summary",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 228,
+    "name": "qualification::tests::eligibility_and_modulator_ablations_are_explicit_and_deterministic",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 229,
+    "name": "qualification::tests::resource_summary_rejects_mixed_host_profiles",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 230,
+    "name": "qualification::tests::resource_summary_is_invariant_under_permutations_of_tied_samples",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 231,
+    "name": "qualification::tests::supplied_resource_samples_have_deterministic_percentiles_without_claiming_authority",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 232,
+    "name": "runtime::tests::binding_tests::bootstrap_resumes_only_an_identified_matching_binding_prefix",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 233,
+    "name": "runtime::tests::binding_tests::independent_binding_record_reopens_without_changing_bytes_or_native_identity",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 234,
+    "name": "runtime::tests::binding_tests::binding_record_rejects_valid_changes_across_the_full_runtime_tuple",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 235,
+    "name": "runtime::tests::binding_tests::recovery_never_repairs_missing_unknown_or_corrupt_binding_records",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 236,
+    "name": "runtime::tests::bound_tests::bound_bootstrap_resumes_identified_record_only_while_journal_and_witness_are_empty",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 237,
+    "name": "runtime::tests::bound_tests::bootstrap_holds_the_empty_journal_lock_before_binding_record_publication",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 238,
+    "name": "runtime::tests::bound_tests::bound_first_commit_reconciliation_uses_independent_intent_without_reexecuting_model",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 239,
+    "name": "cell_journal::tests::history::capacity::real_wide_history_exceeds_material_budget_without_poisoning_the_owner",
+    "reported_seconds": "0.280",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 240,
+    "name": "runtime::tests::bound_tests::cold_bound_recovery_rejects_encoder_changes_even_with_a_valid_replacement_record",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 241,
+    "name": "runtime::tests::bound_tests::legacy_journal_cannot_be_upgraded_by_bootstrap_or_a_fresh_binding_sidecar",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 242,
+    "name": "runtime::tests::bound_tests::bound_rollover_and_cold_chain_recovery_retain_the_same_runtime_identity",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 243,
+    "name": "runtime::tests::bound_tests::missing_binding_on_cold_recovery_never_creates_a_replacement",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 244,
+    "name": "runtime::tests::collapse_or_ood_forces_abstention_without_granting_authority",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 245,
+    "name": "runtime::tests::canonical_runtime_commits_model_bound_calibrated_signal_and_recovers",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 246,
+    "name": "runtime::tests::deletion_rebuild_starts_fresh_successor_generation_without_old_state",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 247,
+    "name": "runtime::tests::bound_tests::witnessed_native_identity_rejects_replaced_kernel_generation_and_width_bindings",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 248,
+    "name": "runtime::tests::export_tests::a_previous_valid_tick_cannot_publish_the_current_state",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 249,
+    "name": "runtime::tests::expired_calibration_advances_state_but_forces_fail_closed_abstention",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 250,
+    "name": "runtime::tests::export_tests::changed_or_unavailable_witness_blocks_canonical_export",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 251,
+    "name": "runtime::tests::export_tests::canonical_export_rejects_a_forged_nonzero_predecessor",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 252,
+    "name": "runtime::tests::export_tests::legacy_recovery_cannot_publish_relabelled_canonical_state",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 253,
+    "name": "runtime::tests::export_tests::pending_witness_blocks_export_until_original_tick_reconciles",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 254,
+    "name": "runtime::tests::full_neuron_journal_never_invokes_model_again",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 255,
+    "name": "runtime::tests::export_tests::saturation_summary_is_retained_across_rollover_and_cold_recovery",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 256,
+    "name": "runtime::tests::model_identity_drift_rejects_before_checkpoint_mutation",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 257,
+    "name": "runtime::tests::prepared_tests::bad_model_receipt_or_changed_witness_cannot_publish_preparation",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 258,
+    "name": "runtime::tests::invalid_successor_sequence_or_clock_never_reaches_model_port",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 259,
+    "name": "runtime::tests::interrupted_first_publication_requires_the_independent_exact_anchor",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 260,
+    "name": "runtime::tests::prepared_tests::dropped_preparation_does_not_publish",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 261,
+    "name": "runtime::tests::prepared_tests::invalid_request_or_witness_is_rejected_before_inference",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 262,
+    "name": "runtime::tests::prepared_tests::explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 263,
+    "name": "runtime::tests::prepared_tests::foreign_owner_and_competing_preparation_cannot_advance_state",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 264,
+    "name": "runtime::tests::prepared_tests::prepare_has_no_durable_effect_and_commit_matches_actual_model_preview",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 265,
+    "name": "runtime::tests::prepared_tests::witness_after_commit_retains_existing_exact_input_reconciliation",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 266,
+    "name": "runtime::tests::witness_failure_after_commit_reconciles_without_reinvoking_model",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 267,
+    "name": "runtime::tests::runtime_rollover_and_chain_recovery_preserve_latest_witness",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 268,
+    "name": "runtime::tests::witness_preflight_drift_never_invokes_model_or_writes_journal",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 269,
+    "name": "runtime::tests::wrong_journal_context_or_body_never_reaches_model_port",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 270,
+    "name": "runtime::tests::witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 271,
+    "name": "runtime::tests::witness_preflight_unavailable_never_invokes_model_or_writes_journal",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 272,
+    "name": "shared_encoder::tests::duplicate_cells_and_bad_output_are_rejected_before_sharing",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 273,
+    "name": "shared_encoder::tests::first_repeated_input_and_request_error_precedence_are_preserved",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 274,
+    "name": "shared_encoder::tests::generation_and_digest_fences_fail_closed",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 275,
+    "name": "shared_encoder::tests::one_forward_is_shared_by_all_cells",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 276,
+    "name": "shared_encoder::tests::unordered_cells_preserve_order_and_share_one_feature_allocation",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 277,
+    "name": "shared_encoder::tests::stale_driver_request_or_generation_cannot_be_shared",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 278,
+    "name": "sparse::body_scope_tests::reopened_checkpoint_retains_body_scope_and_rejects_before_write",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 279,
+    "name": "shared_encoder::tests::maximum_cell_batch_is_shared_once_and_overflow_precedes_duplicates",
+    "reported_seconds": "0.006",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 280,
+    "name": "sparse::body_scope_tests::successor_rejects_body_scope_drift",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 281,
+    "name": "sparse::cell_preflight_tests::cell_preflight_preserves_legal_successor_readback_and_exact_replay",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 282,
+    "name": "sparse::cell_split_tests::candidate_generation_must_be_the_exact_successor",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 283,
+    "name": "sparse::cell_preflight_tests::cell_preflight_rejects_stale_time_and_objective_before_encoding_or_dispatch",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 284,
+    "name": "sparse::cell_split_tests::invalid_parent_checkpoint_is_rejected_and_child_digest_is_detectable",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 285,
+    "name": "sparse::cell_split_tests::exact_partition_projects_every_state_vector_and_binds_parent",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 286,
+    "name": "sparse::cell_preflight_tests::cell_preflight_rejects_incompatible_or_exhausted_checkpoint_before_encoding",
+    "reported_seconds": "0.007",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 287,
+    "name": "sparse::cell_split_tests::overlap_and_gap_are_rejected_before_projection",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 288,
+    "name": "sparse::tests::cell_split_rejects_duplicate_identity_scope_and_corrupt_parent_checkpoint",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 289,
+    "name": "sparse::tests::cell_split_projects_all_state_vectors_and_binds_child_context",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 290,
+    "name": "sparse::tests::changed_config_is_rejected",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 291,
+    "name": "sparse::tests::cell_split_rejects_overlapping_or_incomplete_state_partitions",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 292,
+    "name": "sparse::tests::changed_scope_or_objective_is_rejected",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 293,
+    "name": "sparse::tests::clock_regression_is_rejected",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 294,
+    "name": "sparse::tests::damaged_checkpoint_is_rejected",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 295,
+    "name": "sparse::tests::duplicate_edges_and_row_norm_overflow_are_rejected",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 296,
+    "name": "sparse::tests::edge_order_does_not_change_config_or_output",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 297,
+    "name": "sparse::tests::invalid_dimensions_and_extreme_top_k_fail_without_overflow",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 298,
+    "name": "sparse::tests::lateral_inhibition_changes_winner",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 299,
+    "name": "sparse::tests::missing_digest_invalid_width_and_unbounded_input_are_rejected",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 300,
+    "name": "sparse::tests::invalid_inhibition_is_rejected",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 301,
+    "name": "sparse::tests::production_sparse_width_and_top_k_ratio_are_exact_at_split_boundaries",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 302,
+    "name": "sparse::tests::replay_or_skipped_sequence_is_rejected",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 303,
+    "name": "sparse::tests::saturation_and_eligibility_l1_projection_are_counted",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 304,
+    "name": "sparse::tests::silent_input_has_zero_activation_with_nonnegative_thresholds",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 305,
+    "name": "sparse::tests::supplied_numeric_values_are_bound_not_just_caller_digest",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 306,
+    "name": "sparse::tests::signed_multiply_rounds_half_to_even",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 307,
+    "name": "sparse::tests::tick_is_replay_deterministic_and_inputs_are_immutable",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 308,
+    "name": "sparse::tests::ticks_advance_sequence_without_changing_artifact_generation",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 309,
+    "name": "sparse::tests::tie_uses_canonical_unit_and_homeostasis_is_exact",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 310,
+    "name": "task_head_native::tests::erf_branches_match_high_precision_values_and_preserve_odd_symmetry",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 311,
+    "name": "task_head_native::tests::bounded_metadata_rejects_oversized_dimensions_before_tensor_allocation",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 312,
+    "name": "task_head_native::tests::exact_identity_and_revocation_epoch_are_required_at_use",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 313,
+    "name": "task_head_native::tests::missing_required_modalities_return_no_prediction_before_arithmetic",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 314,
+    "name": "task_head_native::tests::manifest_pin_payload_hash_and_exact_shape_are_independent_fences",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 315,
+    "name": "task_head_native::tests::invalid_identity_encodings_and_duplicate_keys_are_not_admitted",
+    "reported_seconds": "0.007",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 316,
+    "name": "task_head_native::tests::nonzero_gate_gelu_residual_and_temperature_match_independent_torch_values",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 317,
+    "name": "task_head_native::tests::nonfinite_parameters_inputs_and_finite_overflow_fail_closed",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 318,
+    "name": "task_head_native::tests::unknown_fields_and_contract_relaxations_are_rejected",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 319,
+    "name": "temporal_trace::tests::elapsed_time_changes_retention_and_extreme_intervals_stay_bounded",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 320,
+    "name": "temporal_trace::tests::lineage_config_clock_and_corrupt_state_cannot_be_reused",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 321,
+    "name": "temporal_trace_v2::tests::a_forged_low_bit_with_the_same_q24_projection_is_rejected",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 322,
+    "name": "temporal_trace_v2::tests::config_lineage_sequence_and_clock_changes_are_rejected",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 323,
+    "name": "task_head_native::tests::width_3073_uses_the_final_feature_in_the_learned_nonlinear_path",
+    "reported_seconds": "0.009",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 324,
+    "name": "temporal_trace_v2::tests::maximum_width_uses_full_precision_accounting_and_extreme_clock_stays_bounded",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 325,
+    "name": "temporal_trace_v2::tests::invalid_config_and_out_of_bound_states_fail_before_arithmetic",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 326,
+    "name": "temporal_trace_v2::tests::oracle::signed_rounding_and_extreme_clocks_match_direct_bigint_oracle_vectors",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 327,
+    "name": "temporal_trace_v2::tests::remaining_lsb_dead_zone_has_more_than_one_fixed_state",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 328,
+    "name": "temporal_trace_v2::tests::versioned_full_i128_checkpoint_matches_independent_canonical_bytes",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 329,
+    "name": "tests::generation_must_advance",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 330,
+    "name": "tests::model_drift_is_rejected",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 331,
+    "name": "tests::step_is_deterministic_and_authority_free",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 332,
+    "name": "tests::width_drift_is_rejected",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 333,
+    "name": "weight_edit::tests::a_tiny_nonzero_edit_cannot_pass_a_zero_radius",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 334,
+    "name": "temporal_trace::tests::temporal_steps_match_native_hia_at_clock_and_rounding_boundaries",
+    "reported_seconds": "0.028",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 335,
+    "name": "weight_edit::tests::a_zero_edit_retains_negative_zero_parameter_words",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 336,
+    "name": "weight_edit::tests::an_absolute_native_output_does_not_trigger_an_fma_rounding_edit",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 337,
+    "name": "weight_edit::tests::conflicting_identical_features_are_unreachable",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 338,
+    "name": "weight_edit::tests::empty_evidence_nonfinite_values_and_excessive_edits_are_rejected",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 339,
+    "name": "weight_edit::tests::first_hit_and_ever_hit_require_a_compatible_declared_decoder",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 340,
+    "name": "weight_edit::tests::jointly_edits_belief_and_continuation_preserving_a_second_input",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 341,
+    "name": "weight_edit::tests::large_finite_features_use_a_scaled_norm",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 342,
+    "name": "weight_edit::tests::near_rank_failure_is_not_reported_as_a_mathematical_impossibility",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 343,
+    "name": "weight_edit::tests::rank_one_edit_has_the_analytic_minimum_norm_and_duplicate_rows_are_harmless",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 344,
+    "name": "weight_edit::tests::source_binding_includes_decoder_temperature_and_encoder_state",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 345,
+    "name": "witness::tests::witness_capacity_and_independent_writer_are_bounded",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 346,
+    "name": "witness::tests::witness_history_survives_reopen_and_fences_stale_cas",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 347,
+    "name": "witness::tests::wrong_scope_generation_and_corruption_never_reinitialize_history",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 348,
+    "name": "constant_drive_matches_independent_analytic_hit_and_reset_solution",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron::hcsn_pen_phase"
+  },
+  {
+    "index": 349,
+    "name": "evaluates_real_raw_traces_against_frozen_scalar_outputs",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron::hcsn_pen_phase"
+  },
+  {
+    "index": 350,
+    "name": "rejects_bad_raw_coordinates_and_finite_arithmetic_overflow",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron::hcsn_pen_phase"
+  },
+  {
+    "index": 351,
+    "name": "rejects_mismatched_identity_layout_and_invalid_model_fields",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron::hcsn_pen_phase"
+  },
+  {
+    "index": 352,
+    "name": "lower_law_does_not_cross_layers_and_rejected_steps_do_not_mutate",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron::hcsn_qvi_golden"
+  },
+  {
+    "index": 353,
+    "name": "reset_uses_new_frame_and_age_is_full_fifo",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron::hcsn_qvi_golden"
+  },
+  {
+    "index": 354,
+    "name": "typed_decoder_rejects_wrong_versions_layout_and_nonfinite_weights",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron::hcsn_qvi_golden"
+  },
+  {
+    "index": 355,
+    "name": "sparse::tests::long_replay_remains_bounded_and_immutable",
+    "reported_seconds": "0.099",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 356,
+    "name": "rejects_bad_or_absent_pins",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron::hcsn_shadow_readout"
+  },
+  {
+    "index": 357,
+    "name": "exact_full_law_golden_parity",
+    "reported_seconds": "0.034",
+    "suite": "codex-hepta-neuron::hcsn_qvi_golden"
+  },
+  {
+    "index": 358,
+    "name": "rejects_changes_to_feature_source_or_training_identity",
+    "reported_seconds": "0.005",
+    "suite": "codex-hepta-neuron::hcsn_shadow_readout"
+  },
+  {
+    "index": 359,
+    "name": "rejects_stale_request_digest_and_rehashed_column_permutation",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron::hcsn_shadow_readout"
+  },
+  {
+    "index": 360,
+    "name": "rejects_mutated_artifact_even_with_independently_replaced_artifact_pin",
+    "reported_seconds": "0.007",
+    "suite": "codex-hepta-neuron::hcsn_shadow_readout"
+  },
+  {
+    "index": 361,
+    "name": "scores_48_real_frozen_rows_against_cold_pytorch",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron::hcsn_shadow_readout"
+  },
+  {
+    "index": 362,
+    "name": "rejects_wrong_row_origin_nonfinite_input_and_overflow",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron::hcsn_shadow_readout"
+  },
+  {
+    "index": 363,
+    "name": "oversized_eligibility_projection_is_rejected_without_copying_payload",
+    "reported_seconds": "0.002",
+    "suite": "codex-hepta-neuron::plasticity_allocation_probe"
+  },
+  {
+    "index": 364,
+    "name": "shared_graph_digest_does_not_make_physical_and_legacy_rows_interchangeable",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron::hcsn_shadow_readout"
+  },
+  {
+    "index": 365,
+    "name": "oversized_modulator_projection_is_rejected_without_copying_payload",
+    "reported_seconds": "0.003",
+    "suite": "codex-hepta-neuron::plasticity_allocation_probe"
+  },
+  {
+    "index": 366,
+    "name": "oversized_feedback_is_rejected_without_copying_payload",
+    "reported_seconds": "0.004",
+    "suite": "codex-hepta-neuron::plasticity_allocation_probe"
+  },
+  {
+    "index": 367,
+    "name": "temporal_trace_v2::tests::v1_stays_zero_while_v2_accumulates_and_projects_positive_after_8192_steps",
+    "reported_seconds": "0.450",
+    "suite": "codex-hepta-neuron"
+  },
+  {
+    "index": 368,
+    "name": "frozen_actual_training_predictions_are_measured_after_native_export",
+    "reported_seconds": "7.592",
+    "suite": "codex-hepta-neuron::hcsn_qvi_trained_predictions"
+  }
+]

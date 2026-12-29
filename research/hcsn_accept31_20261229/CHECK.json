@@ -1,0 +1,251 @@
+{
+  "altered_streams": [
+    "baseline_regression.stderr.log.gz",
+    "clone.stderr.log.gz",
+    "fix.stderr.log.gz",
+    "tests.stderr.log.gz"
+  ],
+  "analysis_ref": "24bc6b3d7f50cb6fad647b50b2218c488c79b545",
+  "baseline_distinct_failures": 2,
+  "baseline_regressions": [
+    "cell_journal::tests::temporal::v2::mixed::update::inference_only_mixed_refuses_updates_before_dispatch_and_after_reopen",
+    "cell_journal::tests::temporal::v2::mixed::update::inference_only_v2_refuses_updates_before_dispatch_and_after_reopen"
+  ],
+  "baseline_repeated_failure_labels": 2,
+  "core_checks": [
+    {
+      "index": 18,
+      "name": "cell::tests::updates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state",
+      "reported_seconds": "0.002",
+      "suite": "codex-hepta-neuron"
+    },
+    {
+      "index": 69,
+      "name": "cell_journal::tests::roles::only_the_named_family_role_combinations_and_exact_input_contracts_join",
+      "reported_seconds": "0.015",
+      "suite": "codex-hepta-neuron"
+    },
+    {
+      "index": 73,
+      "name": "cell_journal::tests::roles::all_17_bindings_commit_and_replay_distinct_requests_and_measurements",
+      "reported_seconds": "0.033",
+      "suite": "codex-hepta-neuron"
+    },
+    {
+      "index": 86,
+      "name": "cell_journal::tests::temporal::v2::mixed::update::inference_only_mixed_refuses_updates_before_dispatch_and_after_reopen",
+      "reported_seconds": "0.005",
+      "suite": "codex-hepta-neuron"
+    },
+    {
+      "index": 87,
+      "name": "cell_journal::tests::temporal::v2::mixed::update::inference_only_v2_refuses_updates_before_dispatch_and_after_reopen",
+      "reported_seconds": "0.005",
+      "suite": "codex-hepta-neuron"
+    },
+    {
+      "index": 89,
+      "name": "cell_journal::tests::temporal::v2::mixed::update::temporal_v2_update_proposals_preserve_fractional_durable_state",
+      "reported_seconds": "0.005",
+      "suite": "codex-hepta-neuron"
+    },
+    {
+      "index": 90,
+      "name": "cell_journal::tests::temporal::v2::mixed::update::role_bound_v2_update_proposals_preserve_seal_generation_and_durable_state",
+      "reported_seconds": "0.012",
+      "suite": "codex-hepta-neuron"
+    },
+    {
+      "index": 91,
+      "name": "cell_journal::tests::temporal::v2::mixed::update::mixed_update_proposals_preserve_every_partition_and_reopen_without_adoption",
+      "reported_seconds": "0.013",
+      "suite": "codex-hepta-neuron"
+    }
+  ],
+  "discovered_binaries": 7,
+  "executed_rust": false,
+  "fixes_after_tests": true,
+  "logs": [
+    {
+      "compressed_bytes": 1313,
+      "name": "baseline_regression.stderr.log.gz",
+      "public_bytes": 4383,
+      "public_sha256": "670ed1d302a788ac656c75eccfcab5a133b0268bc4e7e22bd7ac2cbc5166cad5",
+      "raw_identical_per_manifest": false
+    },
+    {
+      "compressed_bytes": 20,
+      "name": "baseline_regression.stdout.log.gz",
+      "public_bytes": 0,
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_identical_per_manifest": true
+    },
+    {
+      "compressed_bytes": 100,
+      "name": "checkout.stderr.log.gz",
+      "public_bytes": 86,
+      "public_sha256": "abd689afb36d094da9faadb66d5b167c4aad39840ef5985ebeed5e04a2f6d9ae",
+      "raw_identical_per_manifest": true
+    },
+    {
+      "compressed_bytes": 20,
+      "name": "checkout.stdout.log.gz",
+      "public_bytes": 0,
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_identical_per_manifest": true
+    },
+    {
+      "compressed_bytes": 61,
+      "name": "clone.stderr.log.gz",
+      "public_bytes": 41,
+      "public_sha256": "5229342022b6faae2f91854a28dde93ef2b02514279aaee81c2964fd9f904c0f",
+      "raw_identical_per_manifest": false
+    },
+    {
+      "compressed_bytes": 20,
+      "name": "clone.stdout.log.gz",
+      "public_bytes": 0,
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_identical_per_manifest": true
+    },
+    {
+      "compressed_bytes": 141,
+      "name": "fetch_base.stderr.log.gz",
+      "public_bytes": 140,
+      "public_sha256": "9b5243ccb413298bd17f23271d0a87bf83f1a4cb8457383408492823f3659d02",
+      "raw_identical_per_manifest": true
+    },
+    {
+      "compressed_bytes": 20,
+      "name": "fetch_base.stdout.log.gz",
+      "public_bytes": 0,
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_identical_per_manifest": true
+    },
+    {
+      "compressed_bytes": 597,
+      "name": "fix.stderr.log.gz",
+      "public_bytes": 1328,
+      "public_sha256": "aa7681d91de0ce7dcfd88814da3a74caae77519d3cb76282a92182245b5a49eb",
+      "raw_identical_per_manifest": false
+    },
+    {
+      "compressed_bytes": 20,
+      "name": "fix.stdout.log.gz",
+      "public_bytes": 0,
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_identical_per_manifest": true
+    },
+    {
+      "compressed_bytes": 20,
+      "name": "fmt.stderr.log.gz",
+      "public_bytes": 0,
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_identical_per_manifest": true
+    },
+    {
+      "compressed_bytes": 20,
+      "name": "fmt.stdout.log.gz",
+      "public_bytes": 0,
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_identical_per_manifest": true
+    },
+    {
+      "compressed_bytes": 20,
+      "name": "sparse.stderr.log.gz",
+      "public_bytes": 0,
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_identical_per_manifest": true
+    },
+    {
+      "compressed_bytes": 20,
+      "name": "sparse.stdout.log.gz",
+      "public_bytes": 0,
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_identical_per_manifest": true
+    },
+    {
+      "compressed_bytes": 10825,
+      "name": "tests.stderr.log.gz",
+      "public_bytes": 52488,
+      "public_sha256": "d504b1a0103ac510a760da697f4008ee9c099ebd96f0c56f50d24bc5f62aafe1",
+      "raw_identical_per_manifest": false
+    },
+    {
+      "compressed_bytes": 20,
+      "name": "tests.stdout.log.gz",
+      "public_bytes": 0,
+      "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_identical_per_manifest": true
+    }
+  ],
+  "mutation_refusals": 6,
+  "pass_count": 368,
+  "pass_labels": {
+    "codex-hepta-neuron": 349,
+    "codex-hepta-neuron::hcsn_pen_phase": 4,
+    "codex-hepta-neuron::hcsn_qvi_golden": 4,
+    "codex-hepta-neuron::hcsn_qvi_trained_predictions": 1,
+    "codex-hepta-neuron::hcsn_shadow_readout": 7,
+    "codex-hepta-neuron::plasticity_allocation_probe": 3
+  },
+  "phases": [
+    {
+      "exit": 0,
+      "phase": "clone",
+      "seconds": 49.78871777599852
+    },
+    {
+      "exit": 0,
+      "phase": "fetch_base",
+      "seconds": 13.90459151899995
+    },
+    {
+      "exit": 0,
+      "phase": "sparse",
+      "seconds": 0.0011328420005156659
+    },
+    {
+      "exit": 0,
+      "phase": "checkout",
+      "seconds": 227.13371274300152
+    },
+    {
+      "exit": 100,
+      "phase": "baseline_regression",
+      "seconds": 9.382004259998212
+    },
+    {
+      "exit": 0,
+      "phase": "tests",
+      "seconds": 13.938349618001666
+    },
+    {
+      "exit": 0,
+      "phase": "fix",
+      "seconds": 11.301377566000156
+    },
+    {
+      "exit": 0,
+      "phase": "fmt",
+      "seconds": 0.18434568000520812
+    }
+  ],
+  "previous_commit": "a8119162d689c9b5ee950ff85bad29226a501c78",
+  "qualification": false,
+  "raw_unredacted_logs_independently_available": false,
+  "retries_observed": 0,
+  "rows_sha256": "7104ac215060eaa0ca3900509c004da6951c784dc5ed46a6f96f3302af5b2328",
+  "source": {
+    "all_mode_role_combinations_executed": false,
+    "gate_line": 93,
+    "generic_update_api": 1,
+    "learner_invocations": 1,
+    "learner_line": 119,
+    "predicted_pre_dispatch_errors_in_two_tests": 8,
+    "role_bound_admission": true,
+    "unbound_mode_filter": false
+  },
+  "source_files": 3,
+  "tests_after_fixes": false
+}

@@ -1,0 +1,946 @@
+{
+  "hcsn_kernel_tested": false,
+  "helper_cases": {
+    "after_dispatch": {
+      "candidate_changes": [
+        "proposal identity",
+        "bundle identity",
+        "dataset identity",
+        "credit identity",
+        "mask identity",
+        "generation",
+        "artifact identity",
+        "empty changes",
+        "unlisted change",
+        "duplicate change",
+        "zero steps",
+        "steps budget",
+        "elapsed budget",
+        "working budget"
+      ],
+      "single_grant_bits": 8
+    },
+    "before_dispatch": {
+      "definition_change": "IncompatibleBundle",
+      "request_changes": {
+        "base bundle": "IncompatibleBundle",
+        "candidate generation": "IncompatibleBundle",
+        "credit identity": "InvalidInput",
+        "dataset budget": "InvalidInput",
+        "dataset identity": "InvalidInput",
+        "duplicate mask": "InvalidInput",
+        "elapsed budget": "InvalidInput",
+        "empty dataset": "InvalidInput",
+        "empty mask": "InvalidInput",
+        "from generation": "IncompatibleBundle",
+        "frontier": "StaleSource",
+        "mask identity": "InvalidInput",
+        "mask order": "InvalidInput",
+        "principal scope": "ScopeMismatch",
+        "run scope": "ScopeMismatch",
+        "steps budget": "InvalidInput",
+        "working budget": "InvalidInput",
+        "zero frontier": "StaleSource"
+      }
+    },
+    "crossed_mixed_partition": "ScopeMismatch",
+    "durable_capture_includes_journal_and_witness_bytes": true
+  },
+  "pass_rows_read": 368,
+  "reply_kinds": [
+    "NoUpdate",
+    "Candidate"
+  ],
+  "required_for_adoption": false,
+  "runtime_event_counts_observed": false,
+  "source_assertions_only": true,
+  "valid_request_cases": [
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Perception",
+      "mode": "InferenceOnly",
+      "role": "Representation",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Perception",
+      "mode": "OutcomeProposal",
+      "role": "Representation",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Perception",
+      "mode": "OnlineConstrained",
+      "role": "Representation",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Perception",
+      "mode": "BatchCandidate",
+      "role": "Representation",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Perception",
+      "mode": "InferenceOnly",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Perception",
+      "mode": "OutcomeProposal",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Perception",
+      "mode": "OnlineConstrained",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Perception",
+      "mode": "BatchCandidate",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Memory",
+      "mode": "InferenceOnly",
+      "role": "MemoryRead",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Memory",
+      "mode": "OutcomeProposal",
+      "role": "MemoryRead",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Memory",
+      "mode": "OnlineConstrained",
+      "role": "MemoryRead",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Memory",
+      "mode": "BatchCandidate",
+      "role": "MemoryRead",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Memory",
+      "mode": "InferenceOnly",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Memory",
+      "mode": "OutcomeProposal",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Memory",
+      "mode": "OnlineConstrained",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Memory",
+      "mode": "BatchCandidate",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Prediction",
+      "mode": "InferenceOnly",
+      "role": "Predictor",
+      "typed_v2_assertions": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ],
+      "typed_v2_unasserted": []
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Prediction",
+      "mode": "OutcomeProposal",
+      "role": "Predictor",
+      "typed_v2_assertions": [
+        "direct_before_reopen"
+      ],
+      "typed_v2_unasserted": [
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Prediction",
+      "mode": "OnlineConstrained",
+      "role": "Predictor",
+      "typed_v2_assertions": [
+        "direct_before_reopen"
+      ],
+      "typed_v2_unasserted": [
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Prediction",
+      "mode": "BatchCandidate",
+      "role": "Predictor",
+      "typed_v2_assertions": [
+        "direct_before_reopen"
+      ],
+      "typed_v2_unasserted": [
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Prediction",
+      "mode": "InferenceOnly",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Prediction",
+      "mode": "OutcomeProposal",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Prediction",
+      "mode": "OnlineConstrained",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Prediction",
+      "mode": "BatchCandidate",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Control",
+      "mode": "InferenceOnly",
+      "role": "Value",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "OutcomeProposal",
+      "role": "Value",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "OnlineConstrained",
+      "role": "Value",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "BatchCandidate",
+      "role": "Value",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Control",
+      "mode": "InferenceOnly",
+      "role": "Decision",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "OutcomeProposal",
+      "role": "Decision",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "OnlineConstrained",
+      "role": "Decision",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "BatchCandidate",
+      "role": "Decision",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Control",
+      "mode": "InferenceOnly",
+      "role": "Planner",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "OutcomeProposal",
+      "role": "Planner",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "OnlineConstrained",
+      "role": "Planner",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "BatchCandidate",
+      "role": "Planner",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Control",
+      "mode": "InferenceOnly",
+      "role": "Router",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "OutcomeProposal",
+      "role": "Router",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "OnlineConstrained",
+      "role": "Router",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "BatchCandidate",
+      "role": "Router",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Control",
+      "mode": "InferenceOnly",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "OutcomeProposal",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "OnlineConstrained",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Control",
+      "mode": "BatchCandidate",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Action",
+      "mode": "InferenceOnly",
+      "role": "ActionProposal",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Action",
+      "mode": "OutcomeProposal",
+      "role": "ActionProposal",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Action",
+      "mode": "OnlineConstrained",
+      "role": "ActionProposal",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Action",
+      "mode": "BatchCandidate",
+      "role": "ActionProposal",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Action",
+      "mode": "InferenceOnly",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Action",
+      "mode": "OutcomeProposal",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Action",
+      "mode": "OnlineConstrained",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Action",
+      "mode": "BatchCandidate",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Verification",
+      "mode": "InferenceOnly",
+      "role": "Evaluator",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Verification",
+      "mode": "OutcomeProposal",
+      "role": "Evaluator",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Verification",
+      "mode": "OnlineConstrained",
+      "role": "Evaluator",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Verification",
+      "mode": "BatchCandidate",
+      "role": "Evaluator",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Verification",
+      "mode": "InferenceOnly",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Verification",
+      "mode": "OutcomeProposal",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Verification",
+      "mode": "OnlineConstrained",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Verification",
+      "mode": "BatchCandidate",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Learning",
+      "mode": "InferenceOnly",
+      "role": "Plasticity",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Learning",
+      "mode": "OutcomeProposal",
+      "role": "Plasticity",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Learning",
+      "mode": "OnlineConstrained",
+      "role": "Plasticity",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Learning",
+      "mode": "BatchCandidate",
+      "role": "Plasticity",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 0,
+      "family": "Learning",
+      "mode": "InferenceOnly",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Learning",
+      "mode": "OutcomeProposal",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Learning",
+      "mode": "OnlineConstrained",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    },
+    {
+      "expected_learner_calls_per_valid_request": 1,
+      "family": "Learning",
+      "mode": "BatchCandidate",
+      "role": "Communication",
+      "typed_v2_assertions": [],
+      "typed_v2_unasserted": [
+        "direct_before_reopen",
+        "direct_after_reopen",
+        "mixed_before_reopen",
+        "mixed_after_reopen"
+      ]
+    }
+  ]
+}
