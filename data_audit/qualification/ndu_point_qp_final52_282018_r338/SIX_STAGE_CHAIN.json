@@ -1,0 +1,177 @@
+{
+  "schema": "hepta.point-qp.next52.six-stage-completed-chain.v1",
+  "root": "/home/qian-qi/ndu-point-qp-integration-f796-282018-v1",
+  "authorization": {
+    "blob": "934fd06633c8c068582cb5c3d900d078a8d4a369",
+    "bytes": 10775,
+    "sha256": "1c1c314340ea07ff01d590580907f87653769ebc2f6221fcda85a7c66e89826b"
+  },
+  "workflow": {
+    "blob": "e830bcf418599cdd1f1d010ad23f7cb62f46e450",
+    "bytes": 4024906,
+    "sha256": "1ab44c17a5c4e60236d4471a94ba3a957f820e8c79057abd47e1b29a8fde8e1b"
+  },
+  "source": {
+    "blob": "a9ec1af1ea0cc5432276b828775f0927dad5f426",
+    "bytes": 2753790,
+    "sha256": "57aa75ffc0413e61e625bb0ec1ff1f20fb8ffcec316ae5261c909b0c07ab02cd",
+    "whole_readback_equal": true
+  },
+  "stages": [
+    {
+      "stage": "PREPARE",
+      "job_id": "1a2c07a575f-49c7-12912",
+      "digest": "b49a8b405c289f45437e0a2744916a42a27679e703b89702aeda33245cbcc9b5",
+      "request_fingerprint": "13013867181780803397",
+      "archive": {
+        "blob": "f4f366639160d50756fbf893223ebc758a9eb4b2",
+        "bytes": 1550550,
+        "sha256": "68855d6c873f41a2ea9a3c23263f3412b7d0c61334bc0660679abc8e8e312012"
+      },
+      "stdout": {
+        "bytes": 175073,
+        "sha256": "1e68405a06fe480360c298e0250d180b2e2c5894b559bba4f69342e0c76d312e"
+      },
+      "stderr_bytes": 0,
+      "domain": "15 original Git commands + bounded formatter setup succeeded; exact f796 local no-hardlinks clone and named source/fixed identities.",
+      "host": "desktop",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "dual_eof": true,
+      "automatic_retry": false,
+      "external_target_replays": 0
+    },
+    {
+      "stage": "CALLER",
+      "job_id": "1a2c08db019-49c7-12c61",
+      "digest": "8afa7b7ec0afedd26b91e20b384eea126f67b30000b299ea464367258d5cf2a3",
+      "request_fingerprint": "10014452505740570066",
+      "archive": {
+        "blob": "4abc01fa1e9d2494ae1af105ecb9ee56fec4e186",
+        "bytes": 157281,
+        "sha256": "f029332965066db9d17e040cf9e5b71d88f1dd0fc2d71c97ac721d7577c6bedd"
+      },
+      "stdout": {
+        "bytes": 17851,
+        "sha256": "dba1c1a1388d6d6a6b2b2e6b1b27464ba5821b68a36d34fb8165552d298b9617"
+      },
+      "stderr": {
+        "bytes": 7096,
+        "sha256": "2151ea1e492fa7d1c2868f4f35cb3e43c19870cf4e8488a92386d31b12bdf42a"
+      },
+      "domain": "24 QA + 50 boundary + 50 privileged inventory + 18 protected checks; 6793 Rust files. Original 240s faulthandler snapshot retained, not an H timeout.",
+      "host": "desktop",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "dual_eof": true,
+      "automatic_retry": false,
+      "external_target_replays": 0
+    },
+    {
+      "stage": "TEST",
+      "job_id": "1a2c098b69f-49c7-12e01",
+      "digest": "ea6e380c1c2b2bec829d3b7022ef4db610fdabbf744b52a8aae117671b1ce7b8",
+      "request_fingerprint": "16892500876976663532",
+      "archive": {
+        "blob": "0dbd52152462d8927e107fd55e3349307f569611",
+        "bytes": 3530870,
+        "sha256": "d0e6409f0397f62a33ff8c5413e8a8e6f46572e7568377c5eebdfe430107a21d"
+      },
+      "stdout_bytes": 0,
+      "stderr": {
+        "bytes": 558296,
+        "sha256": "c68799135bd0da6b24dcdb911cd8c109c953cac2aa03d925e19554398540c1b3"
+      },
+      "domain": "964 passed, 2 skipped, 9 slow, 1 flaky; 13 binaries; all 22 new definitions joined. Original first TRY timeout and built-in nextest TRY 2 PASS retained; no external rerun.",
+      "host": "desktop",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "dual_eof": true,
+      "automatic_retry": false,
+      "external_target_replays": 0
+    },
+    {
+      "stage": "FIX",
+      "job_id": "1a2c0abb7c6-49c7-1309c",
+      "digest": "019ab50bc91e22ab6d38da2b253e5edbba255ec16f3aaa402e4f756cb439be53",
+      "request_fingerprint": "115603802674832043",
+      "archive": {
+        "blob": "94454db4a7326e3ddfbd098bb871cb6909f6f30f",
+        "bytes": 160684,
+        "sha256": "066c961743edc27396a02f1783d59bf3107b6cdad392885b7e3cde750a79779a"
+      },
+      "stdout_bytes": 0,
+      "stderr": {
+        "bytes": 28620,
+        "sha256": "4cd16a891bb16d259044e44ab4e1f8901a8af1a48a21383e61d2ea7890c0c7a5"
+      },
+      "domain": "Original just fix exit 0, complete log. Internal temporary-fix validation E0603 diagnostics retained; not claimed diagnostic-free.",
+      "host": "desktop",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "dual_eof": true,
+      "automatic_retry": false,
+      "external_target_replays": 0
+    },
+    {
+      "stage": "FMT",
+      "job_id": "1a2c0b07056-49c7-1313f",
+      "digest": "f97af69d155c3c67d4baed907ed935ed27ab70263351e2627815154862d732e8",
+      "request_fingerprint": "17976952017131420775",
+      "archive": {
+        "blob": "54c5d03264a7675d334eb7de4ede23b6d8e25401",
+        "bytes": 39316,
+        "sha256": "61267e6e03ba3ed8ce977abb4e00b8d5e1aefc05daf6ae9552813a6cc570b045"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "domain": "Original formatter exit 0; no post-format test.",
+      "host": "desktop",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "dual_eof": true,
+      "automatic_retry": false,
+      "external_target_replays": 0
+    },
+    {
+      "stage": "CAPTURE",
+      "job_id": "1a2c0b237ac-49c7-13181",
+      "digest": "1924bd426bf2d4378a1c00abf41f1fcbaa23d48203c12b73f7cc5d945e2e9f2d",
+      "request_fingerprint": "1811781043086349367",
+      "archive": {
+        "blob": "f9fd17547d6ed8408441e79b6128d24bab48292e",
+        "bytes": 447989,
+        "sha256": "9bc9fda39737df6a5a545e6b97dbec6bf4421ea1b0bcb903b9283868ae32518a",
+        "whole_readback_equal": true
+      },
+      "stdout": {
+        "bytes": 3715,
+        "sha256": "31dcb7505151337e194291fc3bdf7b6cae08234937ba74fdfce047c04c7e0d11"
+      },
+      "stderr_bytes": 0,
+      "domain": "Original named final52 capture complete true; 7 physical outputs fully recovered and checked separately.",
+      "host": "desktop",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "dual_eof": true,
+      "automatic_retry": false,
+      "external_target_replays": 0
+    }
+  ],
+  "qualification_scope": "Original two-crate TEST followed by FIX/FMT and named final-source capture. All six raw archives remain authoritative; this index is not a replacement for them.",
+  "post_FMT_tests": 0,
+  "whole_repository_clean": false,
+  "other_tracked_files_unchanged_after_FMT": "unknown",
+  "runtime_replacement_read_scope": {
+    "blob": "9b6528ff96ecf1f21b211f03eef5496786049c88",
+    "bytes": 18742,
+    "sha256": "620490ac23188a99095cf3a9e3e8771b7397a93bb7bdf33d28607a0283c47c98",
+    "whole_readback_equal": true
+  }
+}
