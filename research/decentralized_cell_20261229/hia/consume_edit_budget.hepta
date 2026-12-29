@@ -1,0 +1,8 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_head_edit_budget
+fn consume_edit_budget(remaining:u64,delta:u32) -> (u64) effects(trap) entry(entry)
+block entry(remaining:u64,delta:u32)
+  wide:u64 = int.cast(delta) {"mode":"wrap"}
+  squared:u64 = int.mul.wrap(wide,wide)
+  after:u64 = int.sub.checked(remaining,squared)
+  ret(after)
+end

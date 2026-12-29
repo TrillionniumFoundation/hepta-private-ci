@@ -1,0 +1,591 @@
+{
+  "schema": "hepta.hia.agent.workload.v1",
+  "cases": [
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        0,
+        0
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        1,
+        0
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18446744073709551615,
+        0
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446744073709551615
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        0,
+        1
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        1,
+        1
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        2,
+        1
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18446744073709551615,
+        1
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446744073709551614
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        3,
+        2
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        4,
+        2
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        5,
+        2
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18446744073709551615,
+        2
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446744073709551611
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        8,
+        3
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        9,
+        3
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        10,
+        3
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18446744073709551615,
+        3
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446744073709551606
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        4294836224,
+        65535
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        4294836225,
+        65535
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        4294836226,
+        65535
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18446744073709551615,
+        65535
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446744069414715390
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        4294967295,
+        65536
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        4294967296,
+        65536
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        4294967297,
+        65536
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18446744073709551615,
+        65536
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446744069414584319
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        281474976710655,
+        16777216
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        281474976710656,
+        16777216
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        281474976710657,
+        16777216
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18446744073709551615,
+        16777216
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446462598732840959
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        4611686018427387903,
+        2147483648
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        4611686018427387904,
+        2147483648
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        4611686018427387905,
+        2147483648
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18446744073709551615,
+        2147483648
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          13835058055282163711
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18446744065119617024,
+        4294967295
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18446744065119617025,
+        4294967295
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18446744065119617026,
+        4294967295
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18446744073709551615,
+        4294967295
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          8589934590
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18014398509481984,
+        887683
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18013610528373495
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        18013610528373495,
+        6879546
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          17966282375207379
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        17966282375207379,
+        11495500
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          17834135854957379
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        17834135854957379,
+        13759092
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          17644823242292915
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        17644823242292915,
+        1775367
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          17641671314308226
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        17641671314308226,
+        10563432
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          17530085218689602
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        484313290792381,
+        887683
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          483525309683892
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        483525309683892,
+        6879546
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          436197156517776
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        436197156517776,
+        11495500
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          304050636267776
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        304050636267776,
+        13759092
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          114738023603312
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        114738023603312,
+        1775367
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          111586095618623
+        ]
+      }
+    },
+    {
+      "function": "consume_edit_budget",
+      "arguments": [
+        111586095618623,
+        10563432
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    }
+  ],
+  "warmup_iterations": 0,
+  "repetitions": 1
+}

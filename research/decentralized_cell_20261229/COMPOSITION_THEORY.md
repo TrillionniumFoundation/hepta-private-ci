@@ -41,11 +41,26 @@ IID assumption. Statistical bounds for E and persistent excitation require
 additional sampling assumptions. Repeated observations on the same small
 subspace need not improve mu.
 
+This identity uses an exact normal-equation solution. For actual returned
+parameters Wtilde, define T = sum(y z^T)/n and the residual
+R = Wtilde(G+lambda I) - (T+lambda W0). Then
+
+\[
+\|\widetilde W-W\|_F
+\le \frac{\|E+\lambda(W_0-W)\|_F+\|R\|_F}{\mu+\lambda}.
+\]
+
+Thus a floating-point solve or Q24 rounding needs its actual residual term.
+A rigorous numeric bound additionally needs controlled error in computing R,
+norms and the eigenvalue lower bound. A point estimate alone does not establish
+these numerical premises.
+
 Workers must merge unnormalized moments and counts, divide by total n, then
 add one global prior. An unweighted average of worker means changes this
 objective when sample counts differ. This experiment uses mean-loss ridge;
 the earlier Rust extension uses unnormalized sum loss. Their regularization
-constants coincide only after matching the scaling and the pinned contract.
+constants coincide only after matching the scaling and the pinned contract:
+lambda_sum = n * lambda_mean for the same n records and the same prior.
 
 ## 3. An unseen pair can consist of identified operators
 
@@ -53,7 +68,12 @@ Let A_i and B_j be affine tools. A pair (i,j) may be absent from every observed
 trace even when each operator has been observed on a design sufficient to
 identify its global affine profile.
 
-Suppose, on the relevant domains,
+All vector errors in this section and Section 4 use the Euclidean 2-norm;
+operator norms are the induced 2-norm. Let D_x be the input domain and D_Bj a
+domain containing A_i(D_x). Require the second fitted tool to be defined on
+both A_i(D_x) and Ahat_i(D_x), with its runtime input constraints satisfied.
+Suppose the first bound holds for every x in D_x and the second for every u
+in D_Bj:
 
 \[
 \|\widehat A_i(x)-A_i(x)\|\le\epsilon_A,\qquad
@@ -89,8 +109,11 @@ and both prediction and target are in [-1,1]^p, then
 
 Use the operator bound on correct routing and the maximum squared coordinate
 error on incorrect routing. No independence between routing and operator
-error is required. Separate factor routers give eta <= eta_A + eta_B by a
-union bound.
+error is required. For the experiment's normalized loss L = MSE/4,
+E[L] <= delta^2/(4p) + eta. Separate factor routers give
+eta <= eta_A + eta_B by a union bound. This is conditional on the stated
+routing error bound; it does not itself prove that fitting a router learns
+that bound from a given number of records.
 
 The factor-cue condition supplies transferable observable information. The
 opaque-pair condition removes that particular information. For a general
@@ -146,7 +169,8 @@ qualification cases IID from its fixed equal seen/unseen mixture after model
 selection; it does not shuffle a sample with fixed per-stratum counts.
 
 For predeclared candidates q with nonnegative alpha_q summing to alpha_total,
-a union bound controls any false qualification by alpha_total. Independence
+a union bound controls any false qualification by alpha_total. A candidate
+with alpha_q = 0 is never accepted (its threshold is infinite). Independence
 between candidates is unnecessary. The two contexts share 24 paired worlds;
 they are 48 declared candidate evaluations, not 48 independent worlds.
 An adaptive service needs allocation before exposure and durable ownership
@@ -178,13 +202,17 @@ Positive expected lifecycle gain requires H > C_fixed/g. If a valid lower
 bound g_L > 0 is available, H g_L > C_fixed is a sufficient conservative
 condition. Changing task distributions, correlated usage and utility costs
 require their own assumptions; a single favorable per-use result does not
-justify an arbitrary amortization horizon.
+justify an arbitrary amortization horizon. The sign-testing e-process above
+does not by itself supply a numerical lower confidence bound g_L; such a bound
+needs a separately stated construction and coverage risk.
 
 ## 7. Interpretation
 
-A positive result would show that identified affine operators, observable
+A positive result would show that locally fitted affine operators, observable
 factor information and typed compatibility closure support some unseen
-compositions. It would not establish unrestricted graph birth/pruning,
+compositions in the sampled environment. The uniform claims in Sections 2-4
+remain conditional on their identification, residual, domain and routing
+premises. Seeing every component and edge does not verify those premises. It would not establish unrestricted graph birth/pruning,
 learned ports, independent-user growth, open language competence or whole-model
 BP replacement. The pooled control receives final-output supervision, whereas
 composed/dense controls additionally use intermediate calls and component IDs.
