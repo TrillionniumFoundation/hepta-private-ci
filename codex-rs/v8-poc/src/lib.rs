@@ -67,8 +67,16 @@ mod tests {
     }
 
     #[test]
-    fn sandbox_feature_matches_linked_v8() {
-        assert_eq!(super::linked_v8_has_sandbox(), cfg!(feature = "sandbox"));
+    fn requested_sandbox_is_enabled_in_linked_v8() {
+        let sandbox_requested = cfg!(feature = "sandbox");
+        let sandbox_linked = super::linked_v8_has_sandbox();
+
+        // Cargo unifies V8's features across dependents, so a linked sandbox can
+        // also be enabled without this wrapper's `sandbox` feature.
+        assert!(
+            !sandbox_requested || sandbox_linked,
+            "requesting `sandbox` must enable it in the linked V8 library",
+        );
     }
 
     #[test]
