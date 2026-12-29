@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.conditional-ndu-comparison-actual-rog.v1",
+  "source_freeze_sha256": "09b7548a4f91ec9cb556973c24aaa4bee686862799bf2f4ee0f49c43a75f3ed7",
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_child_seconds": 1.8169906319999427,
+  "scientific_seconds": 1.3880448320014693,
+  "child_peak_rss_kib": 85572,
+  "timeout_seconds": 60,
+  "source_and_actor_inputs_unchanged": true,
+  "prerequisite_replay_sha256": "f97ddb4d46a34ad2cf1cc526034e8fce17da540b1f962081448d80bb78a8155d",
+  "prerequisite_qualification_sha256": "ca12bb08c9a09ce8df017930e96dfbc03cd26b28db62fb096f38d1cb653a7742",
+  "prerequisite_independent_review_sha256": "425426a21c54c978368c54a94dcfef8709b9d4af613ced175e38a07f18258998",
+  "scientific_all_required_gates_passed": true,
+  "slsqp_target_passed_separate": true,
+  "training_steps": 0,
+  "fresh_dp_oracle_calls": 0,
+  "resource_enforcement": {
+    "cpu_affinity": [
+      0
+    ],
+    "address_space_limit": [
+      536870912,
+      536870912
+    ],
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "executable": "/usr/bin/python3"
+  },
+  "files": {
+    "ACTUAL_RUNNER.py": {
+      "bytes": 5878,
+      "sha256": "2008df75ef6c765d9731db5b73a7968510cc4a08ca0f9cff2041f48566edc4dd"
+    },
+    "ENVIRONMENT.json": {
+      "bytes": 102,
+      "sha256": "3faeaa41208d5226981d421ac4b8c79653a914eec8ee7015387b45c9879ac0d7"
+    },
+    "RESOURCE_LIMITS.json": {
+      "bytes": 235,
+      "sha256": "db77bfac03bada4f41867e220c390290ee9ec5f567364386075f3e644b551e00"
+    },
+    "results/ALL_CONTINUOUS_OR_PARTIAL.npz": {
+      "bytes": 18704,
+      "sha256": "e87e4f438c98c4b178c1491a1948805a43e389421a910356ca1576d2a0729b5e"
+    },
+    "results/COMPARISON.json": {
+      "bytes": 1051290,
+      "sha256": "9a616c66b02973d3ea35ccd5a29c4c2586bc2c418351f41d7a5d399d4fadfe8d"
+    },
+    "results/CONTINUOUS_SEAL.json": {
+      "bytes": 1390,
+      "sha256": "3c92f0a703d7b71d9362392cf6ba8897d68a836ef6d8d75606995836a8d081b3"
+    },
+    "results/CONTINUOUS_SOLUTIONS.npz": {
+      "bytes": 18704,
+      "sha256": "e87e4f438c98c4b178c1491a1948805a43e389421a910356ca1576d2a0729b5e"
+    },
+    "results/GRID_SCORES.npz": {
+      "bytes": 6046,
+      "sha256": "5798c5103ee5ceac76de8e7c3ba1792c95f1b8940ae6ce7c2a6cdeb7129298ab"
+    },
+    "science.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "science.stdout.log": {
+      "bytes": 1877,
+      "sha256": "49172caf577f97edf0e7a9543abd06bc486dfb58943ef5d826e8da8f371204d4"
+    }
+  },
+  "route": "Parent-authorized ROG CPU fallback after confirmed full HCSN replay; no repeated training or new heldout claim."
+}
