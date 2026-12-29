@@ -1,0 +1,930 @@
+{
+  "chain_executed_here": false,
+  "execution": {
+    "after": "2026-12-29T06:46:11Z",
+    "all_tracked_checked_by_runner": 22838,
+    "before": "2026-12-29T06:35:14Z",
+    "begin": "2026-12-29T06:35:14Z",
+    "capture_present_deps_executables": 0,
+    "codex": {
+      "bytes": 563915296,
+      "sha256": "9a91a0bf0a1963bc5ae9405faa93769c33ac854acaeafaa433ea4f5dda700da3"
+    },
+    "codex_rc": 0,
+    "command": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-ndu",
+      "-p",
+      "codex-hepta-bellman-operator",
+      "-p",
+      "codex-hepta-agentd"
+    ],
+    "index_sha256": "46a42f668954c7a0c55de9f672fefebe886d9dfe257f73ba227ee820e7c98f7b",
+    "matched_selected_files": 25,
+    "preflight_executed_tests": 0,
+    "preflight_sha256": "53b62aded32314c64c149b6b25c996ef1fbbaf98414e4cec322ca4ae2e3504a9",
+    "terminal": "2026-12-29T06:46:08Z",
+    "test_rc": 0,
+    "unredacted_bytes_rederived": false,
+    "unredacted_original_bytes": 143233,
+    "unredacted_original_sha256_from_receipt": "8f639027435817f396a9d212054be2b9397cb65bf8ccbd53c864d9a868c7ea3a"
+  },
+  "fresh_production_adoption": false,
+  "full_repository_claim": false,
+  "history_overlap": {
+    "193_dual_revocation_in_pass_lines": false,
+    "b04_integration_passes": {
+      "codex-hepta-agentd::b04_ordinary ordinary_turn_stages_one_authorized_local_reference_after_restart": 289,
+      "codex-hepta-agentd::b04_ordinary selected_input_reopens_for_next_turn_then_replay_revocation_stops_use": 290,
+      "codex-hepta-agentd::b04_withdraw adoption::ordinary_reopens_revoked_then_dispatches_clean_selection": 293,
+      "codex-hepta-agentd::b04_withdraw dataset_withdrawal_reopens_and_only_clean_reselection_restores_read": 291
+    },
+    "named_driver_targets": [
+      {
+        "blob_joint197": "58e5d328816a97e9401be723428a8271d8490dd7",
+        "blob_main192": "0f22ce049c939679b99d6bd764c6c5249dfdecdc",
+        "current_cases": [
+          [
+            "actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+            322
+          ]
+        ],
+        "target": "native_terminal_capture_driver"
+      },
+      {
+        "blob_joint197": "d200e9ffd6a4dcc584141c9c875117c3447a8ae4",
+        "blob_main192": "b1551301e3c8083cfcb282e6e49b0623fcbc9edf",
+        "current_cases": [
+          [
+            "actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+            323
+          ],
+          [
+            "reopened_outcome_precedes_next_admission_and_captured_turn",
+            324
+          ],
+          [
+            "reopened_outcome_reference_reaches_plain_turn_without_new_capture",
+            325
+          ]
+        ],
+        "target": "native_terminal_capture_durable_driver"
+      },
+      {
+        "blob_joint197": "431f2510b8c060687bac71d2e930800f8d5f0229",
+        "blob_main192": "431f2510b8c060687bac71d2e930800f8d5f0229",
+        "current_cases": [
+          [
+            "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+            326
+          ]
+        ],
+        "target": "native_terminal_capture_durable_history"
+      }
+    ],
+    "old_three_driver_count_already_in_571_assumed": false,
+    "prior_883_count_already_in_571": 39,
+    "same_883_tests": [
+      {
+        "blob": "97c7af252e4f3263f31b93f0a501610c9d861f5c",
+        "line_in_historical_source": 312,
+        "name": "research_joint_portfolio::tests::clean_policy_needs_no_counterfactual_refinement_support",
+        "package": "codex-hepta-agentd",
+        "pass_ordinal": 193,
+        "selector": "research_joint_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-agentd/src/research_joint_portfolio_tests.rs"
+      },
+      {
+        "blob": "97c7af252e4f3263f31b93f0a501610c9d861f5c",
+        "line_in_historical_source": 210,
+        "name": "research_joint_portfolio::tests::complete_table_budget_and_cancellation_fail_before_mutation",
+        "package": "codex-hepta-agentd",
+        "pass_ordinal": 194,
+        "selector": "research_joint_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-agentd/src/research_joint_portfolio_tests.rs"
+      },
+      {
+        "blob": "97c7af252e4f3263f31b93f0a501610c9d861f5c",
+        "line_in_historical_source": 232,
+        "name": "research_joint_portfolio::tests::context_model_target_and_emit_mismatches_leave_snapshot_unchanged",
+        "package": "codex-hepta-agentd",
+        "pass_ordinal": 195,
+        "selector": "research_joint_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-agentd/src/research_joint_portfolio_tests.rs"
+      },
+      {
+        "blob": "97c7af252e4f3263f31b93f0a501610c9d861f5c",
+        "line_in_historical_source": 328,
+        "name": "research_joint_portfolio::tests::immutable_binding_rejects_reward_contract_and_action_aliases",
+        "package": "codex-hepta-agentd",
+        "pass_ordinal": 196,
+        "selector": "research_joint_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-agentd/src/research_joint_portfolio_tests.rs"
+      },
+      {
+        "blob": "97c7af252e4f3263f31b93f0a501610c9d861f5c",
+        "line_in_historical_source": 111,
+        "name": "research_joint_portfolio::tests::native_joint_values_drive_two_real_fixture_steps_then_reserved_four_output_delivery",
+        "package": "codex-hepta-agentd",
+        "pass_ordinal": 198,
+        "selector": "research_joint_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-agentd/src/research_joint_portfolio_tests.rs"
+      },
+      {
+        "blob": "97c7af252e4f3263f31b93f0a501610c9d861f5c",
+        "line_in_historical_source": 282,
+        "name": "research_joint_portfolio::tests::real_ack_rejects_other_modality_mutation_or_missing_execution_source",
+        "package": "codex-hepta-agentd",
+        "pass_ordinal": 197,
+        "selector": "research_joint_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-agentd/src/research_joint_portfolio_tests.rs"
+      },
+      {
+        "blob": "97c7af252e4f3263f31b93f0a501610c9d861f5c",
+        "line_in_historical_source": 181,
+        "name": "research_joint_portfolio::tests::unsupported_eligible_action_and_missing_continuation_do_not_charge",
+        "package": "codex-hepta-agentd",
+        "pass_ordinal": 199,
+        "selector": "research_joint_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-agentd/src/research_joint_portfolio_tests.rs"
+      },
+      {
+        "blob": "6ce4a958792ded96d16fef8d23e7f4c6b092476b",
+        "line_in_historical_source": 483,
+        "name": "retained_selection::tests::another_valid_ticket_for_the_same_model_is_not_the_saved_selection",
+        "package": "codex-hepta-agentd",
+        "pass_ordinal": 200,
+        "selector": "retained_selection",
+        "unchanged_test_source": "codex-rs/hepta-agentd/src/retained_selection_tests.rs"
+      },
+      {
+        "blob": "6ce4a958792ded96d16fef8d23e7f4c6b092476b",
+        "line_in_historical_source": 584,
+        "name": "retained_selection::tests::fresh_digest_principal_stops_at_the_original_retained_selection",
+        "package": "codex-hepta-agentd",
+        "pass_ordinal": 201,
+        "selector": "retained_selection",
+        "unchanged_test_source": "codex-rs/hepta-agentd/src/retained_selection_tests.rs"
+      },
+      {
+        "blob": "6ce4a958792ded96d16fef8d23e7f4c6b092476b",
+        "line_in_historical_source": 407,
+        "name": "retained_selection::tests::matching_selection_reopens_read_only_and_still_waits_for_a_task",
+        "package": "codex-hepta-agentd",
+        "pass_ordinal": 203,
+        "selector": "retained_selection",
+        "unchanged_test_source": "codex-rs/hepta-agentd/src/retained_selection_tests.rs"
+      },
+      {
+        "blob": "6ce4a958792ded96d16fef8d23e7f4c6b092476b",
+        "line_in_historical_source": 522,
+        "name": "retained_selection::tests::separate_operations_keep_their_own_scope_and_selection_attestation",
+        "package": "codex-hepta-agentd",
+        "pass_ordinal": 202,
+        "selector": "retained_selection",
+        "unchanged_test_source": "codex-rs/hepta-agentd/src/retained_selection_tests.rs"
+      },
+      {
+        "blob": "bf1555fc52fc37a394532d31dd7b94dff5ecc553",
+        "line_in_historical_source": 171,
+        "name": "dataset_bound::tests::verified_joint_fit_preserves_paired_rows_and_receipt_identity",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 352,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/dataset_bound_tests.rs"
+      },
+      {
+        "blob": "8ee69b57b23568d90c3d08461ec2c620ee2b1ab9",
+        "line_in_historical_source": 137,
+        "name": "joint_action_table::tests::action_bounds_reject_empty_duplicates_and_overflow_but_accept_sixty_four",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 353,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs"
+      },
+      {
+        "blob": "8ee69b57b23568d90c3d08461ec2c620ee2b1ab9",
+        "line_in_historical_source": 232,
+        "name": "joint_action_table::tests::cancelled_control_rejects_the_whole_table",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 354,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs"
+      },
+      {
+        "blob": "8ee69b57b23568d90c3d08461ec2c620ee2b1ab9",
+        "line_in_historical_source": 61,
+        "name": "joint_action_table::tests::complete_table_matches_individual_estimates_and_repeated_identity",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 355,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs"
+      },
+      {
+        "blob": "8ee69b57b23568d90c3d08461ec2c620ee2b1ab9",
+        "line_in_historical_source": 251,
+        "name": "joint_action_table::tests::input_order_is_preserved_and_changes_table_identity",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 356,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs"
+      },
+      {
+        "blob": "8ee69b57b23568d90c3d08461ec2c620ee2b1ab9",
+        "line_in_historical_source": 203,
+        "name": "joint_action_table::tests::missing_second_continuation_rejects_a_valid_first_estimate",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 357,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs"
+      },
+      {
+        "blob": "8ee69b57b23568d90c3d08461ec2c620ee2b1ab9",
+        "line_in_historical_source": 184,
+        "name": "joint_action_table::tests::unsupported_second_action_rejects_the_entire_table",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 358,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs"
+      },
+      {
+        "blob": "8ee69b57b23568d90c3d08461ec2c620ee2b1ab9",
+        "line_in_historical_source": 108,
+        "name": "joint_action_table::tests::whole_table_rejects_budget_that_each_individual_action_passes",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 359,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs"
+      },
+      {
+        "blob": "2ce0eb3e80f0a2ce154bdf83511e72b13c2d8986",
+        "line_in_historical_source": 85,
+        "name": "joint_entropic::tests::constant_translation_small_eta_and_identity_binding",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 360,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs"
+      },
+      {
+        "blob": "2ce0eb3e80f0a2ce154bdf83511e72b13c2d8986",
+        "line_in_historical_source": 208,
+        "name": "joint_entropic::tests::controlled_evaluation_has_the_same_target_and_bounded_work",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 361,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs"
+      },
+      {
+        "blob": "2ce0eb3e80f0a2ce154bdf83511e72b13c2d8986",
+        "line_in_historical_source": 186,
+        "name": "joint_entropic::tests::numerical_domain_rejects_lost_positive_mass_and_overflow",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 362,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs"
+      },
+      {
+        "blob": "2ce0eb3e80f0a2ce154bdf83511e72b13c2d8986",
+        "line_in_historical_source": 55,
+        "name": "joint_entropic::tests::pairing_changes_risk_and_public_prediction_cannot_mutate_model",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 363,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs"
+      },
+      {
+        "blob": "2ce0eb3e80f0a2ce154bdf83511e72b13c2d8986",
+        "line_in_historical_source": 310,
+        "name": "joint_entropic::tests::synthetic_equal_marginals_with_different_pairings_flip_portfolio_choice_against_stop",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 364,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs"
+      },
+      {
+        "blob": "2ce0eb3e80f0a2ce154bdf83511e72b13c2d8986",
+        "line_in_historical_source": 142,
+        "name": "joint_entropic::tests::target_domain_and_missing_continuation_are_rejected",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 365,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs"
+      },
+      {
+        "blob": "2ce0eb3e80f0a2ce154bdf83511e72b13c2d8986",
+        "line_in_historical_source": 124,
+        "name": "joint_entropic::tests::three_samples_use_exact_counts_not_q32_projection",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 366,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs"
+      },
+      {
+        "blob": "2ce0eb3e80f0a2ce154bdf83511e72b13c2d8986",
+        "line_in_historical_source": 248,
+        "name": "joint_entropic::tests::tilted_weights_match_frozen_continuation_derivatives_with_shared_successors",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 367,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs"
+      },
+      {
+        "blob": "b1dc978db0a9f90607565e3803b20dfc47609e0a",
+        "line_in_historical_source": 218,
+        "name": "joint_world_model::tests::controlled_fit_honors_cancellation_and_final_group_budget",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 368,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs"
+      },
+      {
+        "blob": "b1dc978db0a9f90607565e3803b20dfc47609e0a",
+        "line_in_historical_source": 76,
+        "name": "joint_world_model::tests::exact_duplicates_merge_with_sources_and_canonical_remainder_ties",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 369,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs"
+      },
+      {
+        "blob": "b1dc978db0a9f90607565e3803b20dfc47609e0a",
+        "line_in_historical_source": 201,
+        "name": "joint_world_model::tests::joint_support_cap_rejects_instead_of_coarsening_same_next_state",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 370,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs"
+      },
+      {
+        "blob": "b1dc978db0a9f90607565e3803b20dfc47609e0a",
+        "line_in_historical_source": 132,
+        "name": "joint_world_model::tests::known_state_action_pairs_do_not_share_atoms_or_dataset_identity",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 371,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs"
+      },
+      {
+        "blob": "b1dc978db0a9f90607565e3803b20dfc47609e0a",
+        "line_in_historical_source": 23,
+        "name": "joint_world_model::tests::pairing_survives_when_mean_and_next_state_marginals_are_identical",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 372,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs"
+      },
+      {
+        "blob": "b1dc978db0a9f90607565e3803b20dfc47609e0a",
+        "line_in_historical_source": 172,
+        "name": "joint_world_model::tests::unsupported_pairs_and_reused_evidence_are_not_new_observations",
+        "package": "codex-hepta-bellman-operator",
+        "pass_ordinal": 373,
+        "selector": "joint_",
+        "unchanged_test_source": "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs"
+      },
+      {
+        "blob": "b106714aca75459fa1be694c174dca7b829f4d83",
+        "line_in_historical_source": 101,
+        "name": "modality_portfolio::tests::committed_plan_is_immutable_and_emission_seals",
+        "package": "codex-hepta-ndu",
+        "pass_ordinal": 487,
+        "selector": "modality_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-ndu/src/modality_portfolio_tests.rs"
+      },
+      {
+        "blob": "b106714aca75459fa1be694c174dca7b829f4d83",
+        "line_in_historical_source": 166,
+        "name": "modality_portfolio::tests::finite_complete_tables_and_order_independent_ties",
+        "package": "codex-hepta-ndu",
+        "pass_ordinal": 488,
+        "selector": "modality_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-ndu/src/modality_portfolio_tests.rs"
+      },
+      {
+        "blob": "b106714aca75459fa1be694c174dca7b829f4d83",
+        "line_in_historical_source": 48,
+        "name": "modality_portfolio::tests::native_selects_each_modality_and_requires_isolated_feedback",
+        "package": "codex-hepta-ndu",
+        "pass_ordinal": 489,
+        "selector": "modality_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-ndu/src/modality_portfolio_tests.rs"
+      },
+      {
+        "blob": "3fc51623d313ef41292e631a7a2849a205249270",
+        "line_in_historical_source": 203,
+        "name": "modality_portfolio_protocol::tests::bounded_and_unfinished_protocols_fail",
+        "package": "codex-hepta-ndu",
+        "pass_ordinal": 490,
+        "selector": "modality_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs"
+      },
+      {
+        "blob": "3fc51623d313ef41292e631a7a2849a205249270",
+        "line_in_historical_source": 44,
+        "name": "modality_portfolio_protocol::tests::persistent_protocol_binds_updates_budget_outputs_and_sequence",
+        "package": "codex-hepta-ndu",
+        "pass_ordinal": 491,
+        "selector": "modality_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs"
+      },
+      {
+        "blob": "3fc51623d313ef41292e631a7a2849a205249270",
+        "line_in_historical_source": 142,
+        "name": "modality_portfolio_protocol::tests::profiles_and_committed_action_order_cannot_be_replaced",
+        "package": "codex-hepta-ndu",
+        "pass_ordinal": 492,
+        "selector": "modality_portfolio",
+        "unchanged_test_source": "codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs"
+      }
+    ],
+    "targeted_old_individual_names_known": false
+  },
+  "identity": {
+    "all_nine_byte_equal": false,
+    "branch": "feature/hepta-chain-joint-26b5-ce49",
+    "c1_original": "9a3a840ad20dd0a01a04486b4610028d36660c72",
+    "chain_packages": 3,
+    "chain_rev": "878b8f9bbdd03b642ff9745283126232fa83210e",
+    "changes_relative_to_193": 133,
+    "codex_rs_tree": "f78f51839ef09909ea9c406102a9081386d32ed5",
+    "joint_lock_sha256": {
+      "MODULE.bazel.lock": "8e79248692971fec2e3f1bf04b70110286eaf17cc3a64537361bdae4ac47fd71",
+      "codex-rs/Cargo.lock": "73bf08bad9cbc84754a5b67d11fc85128ddb7161a859f33d3148cc4f85df82d0"
+    },
+    "matching_c1_blobs": 8,
+    "merged_lib": {
+      "blob": "a030fbd7eca57d8811893690300a385af9bc251a",
+      "bytes": 17038,
+      "research_exports": 8,
+      "restored_blob": "5315c43fa5eb774ae2fce2f477e05a0ab2b62df3",
+      "retained_exports": 5,
+      "sha256": "755f7a629a4542754f9bb0e0f1bccb1e7f181cb606ab5a6ca6f62c8bb86208dd"
+    },
+    "new_files": 49,
+    "parent": "26b5b860643ba82f8ce475b364257d4a92e355b2",
+    "prior_193_codex_rs_unchanged": true,
+    "publication_edits": 97,
+    "published": "99b1e9ea3e9a7730b310d6b9faa12e34166064a9",
+    "tree": "92e944589ce1ff2162bd81bc3e4f4a70a2972697"
+  },
+  "later_inventory": {
+    "available": true,
+    "binaries": 32,
+    "command": [
+      "cargo",
+      "+1.96.0",
+      "nextest",
+      "list",
+      "--locked",
+      "--offline",
+      "--message-format",
+      "json",
+      "-p",
+      "codex-hepta-ndu",
+      "-p",
+      "codex-hepta-bellman-operator",
+      "-p",
+      "codex-hepta-agentd"
+    ],
+    "empty_suites": 5,
+    "finished": "2026-12-29T06:57:04Z",
+    "ignored": 37,
+    "ignored_names_in_later_list": [
+      [
+        "codex-hepta-agentd",
+        "shared_terminal_runtime::pen_tests::pen_reopens_original_publication_for_next_input_and_keeps_revocation"
+      ],
+      [
+        "codex-hepta-agentd",
+        "shared_terminal_runtime::pen_tests::process::pen_readers_exit_reopen_next_then_observe_revocation"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "observed_turns::local_observation_reopens_after_staging_and_revocation"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "observed_turns::ordinary_observations_match_reopened_dispatches_and_stop"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_binds_verified_local_packet_to_next_and_stop"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_checks_reconciliation_from_live_dispatch_copy"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_checks_retained_permission_after_each_restart"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_cold_revocation_plain_and_regrant"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_consumes_regranted_revision_in_fresh_process"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_consumes_regranted_revision_through_worker_cli"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_denies_both_saved_requests_after_final_revoke"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_denies_saved_fifth_after_normal_stock_delivery"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_denies_saved_fifth_after_stock_fourth_reopen"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_denies_saved_fifth_replay_after_revocation"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_executes_fifth_task_after_explicit_regrant"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_reads_retained_history_after_agent_restart"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_recovers_dispatch_copy_with_disposable_history"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_recovers_lost_worker_reply_after_restart"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_reopens_revoked_replay_before_stop"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_routes_fixed_weights_through_worker_cli"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_routes_grouped_successor_through_worker_cli"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_routes_native_population_through_worker_cli"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "ordinary_turn_routes_recovered_weights_through_worker_cli"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "reopen::cold_delivery"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "reopen::cold_host_delivery"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "reopen::cold_rebuild"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "reopen::read_only_reopen"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "retained::cold_history_read"
+      ],
+      [
+        "codex-hepta-agentd::b04_ordinary",
+        "route::classify"
+      ],
+      [
+        "codex-hepta-agentd::b04_withdraw",
+        "reopen::read_only_reopen"
+      ],
+      [
+        "codex-hepta-agentd::cognitive_product_e2e",
+        "real_agentd_external_gpt53_spark_read_only_smoke"
+      ],
+      [
+        "codex-hepta-agentd::cognitive_product_e2e",
+        "real_agentd_loopback_provider_read_only_smoke"
+      ],
+      [
+        "codex-hepta-agentd::cognitive_product_e2e",
+        "real_agentd_remember_recall_correct_and_forget_revalidate_physical_sends"
+      ],
+      [
+        "codex-hepta-agentd::cognitive_product_e2e",
+        "two_real_agentd_app_servers_never_cross_recall"
+      ],
+      [
+        "codex-hepta-agentd::native_terminal_capture_durable_driver",
+        "process::exited_capture_owner_reopens_for_one_plain_request"
+      ],
+      [
+        "codex-hepta-agentd::optional_module_restart",
+        "optional_module_process_entrypoint"
+      ],
+      [
+        "codex-hepta-agentd::terminal_cell_owner",
+        "durable_owner_history_and_concurrent_training_profile"
+      ]
+    ],
+    "ignored_only_suites": 0,
+    "ignored_per_package": {
+      "codex-hepta-agentd": 37,
+      "codex-hepta-bellman-operator": 0,
+      "codex-hepta-ndu": 0
+    },
+    "list_json_reported_bytes": 115415,
+    "list_json_reported_sha256": "9cafe9790a7b50774f47a29d3f1d4e34f640a3ca2d0dfe76a131f135afa35d89",
+    "list_rc": 0,
+    "listed_per_package": {
+      "codex-hepta-agentd": 384,
+      "codex-hepta-bellman-operator": 65,
+      "codex-hepta-ndu": 159
+    },
+    "nonignored_matches": 571,
+    "original_deps_observation": "existing 0 True",
+    "original_test_binary_identity_proved": false,
+    "outer_rc": 0,
+    "per_binary": {
+      "codex-hepta-agentd": {
+        "ignored": 2,
+        "listed": 288,
+        "passed": 286
+      },
+      "codex-hepta-agentd::authbus_text_product": {
+        "ignored": 0,
+        "listed": 2,
+        "passed": 2
+      },
+      "codex-hepta-agentd::b04_ordinary": {
+        "ignored": 27,
+        "listed": 29,
+        "passed": 2
+      },
+      "codex-hepta-agentd::b04_withdraw": {
+        "ignored": 1,
+        "listed": 3,
+        "passed": 2
+      },
+      "codex-hepta-agentd::cognitive_product_e2e": {
+        "ignored": 4,
+        "listed": 13,
+        "passed": 9
+      },
+      "codex-hepta-agentd::cognitive_store_product_writer": {
+        "ignored": 0,
+        "listed": 1,
+        "passed": 1
+      },
+      "codex-hepta-agentd::decision_replay_binding": {
+        "ignored": 0,
+        "listed": 7,
+        "passed": 7
+      },
+      "codex-hepta-agentd::five_agent_rolling_upgrade": {
+        "ignored": 0,
+        "listed": 2,
+        "passed": 2
+      },
+      "codex-hepta-agentd::fleet_harness_diagnostics": {
+        "ignored": 0,
+        "listed": 1,
+        "passed": 1
+      },
+      "codex-hepta-agentd::intuition_policy_commit_boundary": {
+        "ignored": 0,
+        "listed": 3,
+        "passed": 3
+      },
+      "codex-hepta-agentd::intuition_policy_product": {
+        "ignored": 0,
+        "listed": 1,
+        "passed": 1
+      },
+      "codex-hepta-agentd::intuition_policy_product_v3": {
+        "ignored": 0,
+        "listed": 2,
+        "passed": 2
+      },
+      "codex-hepta-agentd::kernel_evidence_product": {
+        "ignored": 0,
+        "listed": 3,
+        "passed": 3
+      },
+      "codex-hepta-agentd::native_terminal_capture_driver": {
+        "ignored": 0,
+        "listed": 1,
+        "passed": 1
+      },
+      "codex-hepta-agentd::native_terminal_capture_durable_driver": {
+        "ignored": 1,
+        "listed": 4,
+        "passed": 3
+      },
+      "codex-hepta-agentd::native_terminal_capture_durable_history": {
+        "ignored": 0,
+        "listed": 1,
+        "passed": 1
+      },
+      "codex-hepta-agentd::optional_module_restart": {
+        "ignored": 1,
+        "listed": 2,
+        "passed": 1
+      },
+      "codex-hepta-agentd::plasticity_process_e2e": {
+        "ignored": 0,
+        "listed": 1,
+        "passed": 1
+      },
+      "codex-hepta-agentd::queue_capacity_product": {
+        "ignored": 0,
+        "listed": 2,
+        "passed": 2
+      },
+      "codex-hepta-agentd::runtime_codex_product_e2e": {
+        "ignored": 0,
+        "listed": 1,
+        "passed": 1
+      },
+      "codex-hepta-agentd::runtime_shutdown_outcomes": {
+        "ignored": 0,
+        "listed": 9,
+        "passed": 9
+      },
+      "codex-hepta-agentd::supervised_two_agents": {
+        "ignored": 0,
+        "listed": 1,
+        "passed": 1
+      },
+      "codex-hepta-agentd::supervisord_product_e2e": {
+        "ignored": 0,
+        "listed": 2,
+        "passed": 2
+      },
+      "codex-hepta-agentd::terminal_cell_owner": {
+        "ignored": 1,
+        "listed": 3,
+        "passed": 2
+      },
+      "codex-hepta-agentd::two_agent_turn_recovery": {
+        "ignored": 0,
+        "listed": 2,
+        "passed": 2
+      },
+      "codex-hepta-bellman-operator": {
+        "ignored": 0,
+        "listed": 65,
+        "passed": 65
+      },
+      "codex-hepta-ndu": {
+        "ignored": 0,
+        "listed": 159,
+        "passed": 159
+      },
+      "codex-hepta-ndu::bin/ndu-feedback-generation": {
+        "ignored": 0,
+        "listed": 0,
+        "passed": 0
+      },
+      "codex-hepta-ndu::bin/ndu-group-control": {
+        "ignored": 0,
+        "listed": 0,
+        "passed": 0
+      },
+      "codex-hepta-ndu::bin/ndu-group-replay": {
+        "ignored": 0,
+        "listed": 0,
+        "passed": 0
+      },
+      "codex-hepta-ndu::bin/ndu-modality-portfolio": {
+        "ignored": 0,
+        "listed": 0,
+        "passed": 0
+      },
+      "codex-hepta-ndu::bin/ndu-named-host-qualification": {
+        "ignored": 0,
+        "listed": 0,
+        "passed": 0
+      }
+    },
+    "scope_matches": true,
+    "started": "2026-12-29T06:48:52Z",
+    "stored_projection_sha256": "fb85fbec4666d4d70e1098f0f7247ac13b2a87fc19d1e8b1230b765e227db1f0",
+    "type": "later nextest list, not a second test run"
+  },
+  "metrics_or_effectiveness_claim": false,
+  "native": {
+    "binaries_with_pass": 27,
+    "crate_summary_headers": 16,
+    "declared_binaries": 32,
+    "deprecated_headers": 40,
+    "first_profile": "local",
+    "ordered_names_sha256": "c1524bae213d3254e331541ee99d770f4a4bfd40ef0968b7059c3415f7c00481",
+    "pass_per_binary": {
+      "codex-hepta-agentd": 286,
+      "codex-hepta-agentd::authbus_text_product": 2,
+      "codex-hepta-agentd::b04_ordinary": 2,
+      "codex-hepta-agentd::b04_withdraw": 2,
+      "codex-hepta-agentd::cognitive_product_e2e": 9,
+      "codex-hepta-agentd::cognitive_store_product_writer": 1,
+      "codex-hepta-agentd::decision_replay_binding": 7,
+      "codex-hepta-agentd::five_agent_rolling_upgrade": 2,
+      "codex-hepta-agentd::fleet_harness_diagnostics": 1,
+      "codex-hepta-agentd::intuition_policy_commit_boundary": 3,
+      "codex-hepta-agentd::intuition_policy_product": 1,
+      "codex-hepta-agentd::intuition_policy_product_v3": 2,
+      "codex-hepta-agentd::kernel_evidence_product": 3,
+      "codex-hepta-agentd::native_terminal_capture_driver": 1,
+      "codex-hepta-agentd::native_terminal_capture_durable_driver": 3,
+      "codex-hepta-agentd::native_terminal_capture_durable_history": 1,
+      "codex-hepta-agentd::optional_module_restart": 1,
+      "codex-hepta-agentd::plasticity_process_e2e": 1,
+      "codex-hepta-agentd::queue_capacity_product": 2,
+      "codex-hepta-agentd::runtime_codex_product_e2e": 1,
+      "codex-hepta-agentd::runtime_shutdown_outcomes": 9,
+      "codex-hepta-agentd::supervised_two_agents": 1,
+      "codex-hepta-agentd::supervisord_product_e2e": 2,
+      "codex-hepta-agentd::terminal_cell_owner": 2,
+      "codex-hepta-agentd::two_agent_turn_recovery": 2,
+      "codex-hepta-bellman-operator": 65,
+      "codex-hepta-ndu": 159
+    },
+    "pass_per_package": {
+      "codex-hepta-agentd": 347,
+      "codex-hepta-bellman-operator": 65,
+      "codex-hepta-ndu": 159
+    },
+    "passed": 571,
+    "projected_log_bytes": 142169,
+    "projected_log_sha256": "3e435dd9907ed1b41d82b4b1cedb08d20ee6b89f67093b8e02acbcc5f6d667b3",
+    "run_id_sha256": "be240c05fe2fae661192f9526a6db3de059ca1c4ff92c8746c75f796fbb5fdba",
+    "skipped": 37,
+    "summary_seconds": "182.071",
+    "tests": 571,
+    "total": 608,
+    "warning_headers": 99
+  },
+  "outer_jobs": {
+    "s197current": {
+      "exit": 0,
+      "receipt_sha256": "a6ee6bcf732f6267181f6cfd763885048719ddb1bbaeb676b85955a8edff4d43",
+      "state": "succeeded"
+    },
+    "s198full": {
+      "exit": 0,
+      "receipt_sha256": "17c22dcc8c7736f0d27cfff87804d32c34cee917686dbc2c10ae418938367175",
+      "state": "succeeded"
+    },
+    "s205collect": {
+      "exit": 0,
+      "receipt_sha256": "f56be3f00db50a229166828194f494340c6bc00b224e9023a5def6dc0b8cb008",
+      "state": "succeeded"
+    },
+    "s205roster": {
+      "exit": 0,
+      "receipt_sha256": "44dee9cdefb265d4eae0056e66c951ac3a147a9cb0b58c52529f353126740fc0",
+      "state": "succeeded"
+    }
+  },
+  "prior_exit_codes": {
+    "fix": 0,
+    "fixture-build": 0,
+    "fmt": 0,
+    "tests": 101,
+    "tests2": 100,
+    "tests3": 0
+  },
+  "prior_original_gate": {
+    "full_scoped_run": {
+      "failed_missing_codex_fixture": 3,
+      "passed": 550,
+      "run": 553,
+      "skipped": 6
+    },
+    "single_all_green_invocation": false,
+    "targeted_rerun_after_fixture_build": {
+      "failed": 0,
+      "passed": 3,
+      "run": 3,
+      "skipped": 0
+    },
+    "tests_rerun_after_fix_and_fmt": false,
+    "unique_unskipped_tests_with_passing_result_after_prerequisite": 553
+  },
+  "warning_free_claim": false
+}
