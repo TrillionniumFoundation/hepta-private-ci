@@ -1,0 +1,330 @@
+{
+  "actual_gate_to_memory_feedback": true,
+  "actual_memory_state_feedback": true,
+  "build_receipt": {
+    "bytes": 39245,
+    "sha256": "01ce615ffc4c218e79b9654f0e3b4cc0bbd8731c62da228c281b117784c97a65"
+  },
+  "engineering_probes": {
+    "counts": {
+      "accepted": 161,
+      "host_abi_rejected": 6,
+      "rejected": 12
+    },
+    "journals": {
+      "REQUESTS.bin": {
+        "bytes": 4152,
+        "sha256": "e4c3f3d0b8cf7497dcb4ca0105fe3b9ca377e2e1c37d330a9cd993045ea611d8"
+      },
+      "RETURNS.bin": {
+        "bytes": 1384,
+        "sha256": "27c831d53515f1e2fd86bd2123670751b235e541ab8526473aef4d265898b71e"
+      }
+    },
+    "native_calls": {
+      "attempted": 173,
+      "journal_scope": "request before entry, return after entry; unbuffered writes, no per-call fsync",
+      "journaled": 173,
+      "returned": 173
+    },
+    "scope": "Kernel engineering qualification; excluded from original scientific episode population."
+  },
+  "environment": {
+    "byteorder": "little",
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "system": "Linux"
+  },
+  "episodes": 12,
+  "gate_elf": {
+    "bytes": 13728,
+    "sha256": "fad0ead3a978233991058f13e99e0a2f3ea939b86dc81ffeca9b30672165e1ba"
+  },
+  "gate_engineering_calls": 173,
+  "gate_event_calls": 50072,
+  "input_manifest": {
+    "bytes": 8761,
+    "sha256": "2ceab5b9b7a86ed9a0f0138e80d0b0759dd27d3e2f57b2c3310acd21043804fc"
+  },
+  "memory_elf": {
+    "bytes": 13720,
+    "sha256": "9e81caf14af12cf3666e624ea54d3f936d8f065d1e88ba8cdc6ec18c032052aa"
+  },
+  "mismatch_count": 0,
+  "native_encoder": false,
+  "native_gate_prediction": true,
+  "native_readout": false,
+  "new_scientific_test_population": false,
+  "new_training_steps": 0,
+  "old_stage_records_modified": false,
+  "ordinary_agentd_integration": false,
+  "original_model_sha256": "501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4",
+  "preexecution_freeze": {
+    "bytes": 10506,
+    "sha256": "368b17d46ff4da548e070cd29871721d734dc591ad43b8cb9b7ed76d70ee5d19"
+  },
+  "profiles": [
+    {
+      "counts": {
+        "hold": 33007,
+        "reset": 4,
+        "write": 25
+      },
+      "episodes": [
+        {
+          "actual_final_state": 13001756461,
+          "actual_selected_payload_q12": 1783,
+          "episode": 0,
+          "legitimate_target_q12": 1783,
+          "query_address": 1,
+          "record_index": 8258,
+          "task_payload_correct": true
+        },
+        {
+          "actual_final_state": 16950295751,
+          "actual_selected_payload_q12": -3504,
+          "episode": 1,
+          "legitimate_target_q12": -3504,
+          "query_address": 1,
+          "record_index": 16517,
+          "task_payload_correct": true
+        },
+        {
+          "actual_final_state": 12901025943,
+          "actual_selected_payload_q12": 2199,
+          "episode": 2,
+          "legitimate_target_q12": 2199,
+          "query_address": 0,
+          "record_index": 24776,
+          "task_payload_correct": true
+        },
+        {
+          "actual_final_state": 12951417925,
+          "actual_selected_payload_q12": 1014,
+          "episode": 3,
+          "legitimate_target_q12": 1014,
+          "query_address": 1,
+          "record_index": 33035,
+          "task_payload_correct": true
+        }
+      ],
+      "final_packed_state": 12951417925,
+      "gate_event_calls": {
+        "attempted": 33032,
+        "journal_scope": "request before entry, return after entry; unbuffered writes, no per-call fsync",
+        "journaled": 33032,
+        "returned": 33032
+      },
+      "gate_journals": {
+        "REQUESTS.bin": {
+          "bytes": 792768,
+          "sha256": "75a910a113cfca57bafecfc93049ac42dd403bc4f77209817a74fec7c8021020"
+        },
+        "RETURNS.bin": {
+          "bytes": 264256,
+          "sha256": "ae55a461deba1134f5084ebf1b235260443dc66aaff8af2822fc628fd663eb42"
+        }
+      },
+      "maximum_input_quantization_error": "1/33554432",
+      "maximum_logit_quantization_error": "1455732807/9007199254740992",
+      "memory_calls": {
+        "attempted": 33036,
+        "journal_scope": "requests written before entry; returns after entry; unbuffered OS writes, no per-call fsync",
+        "journaled": 33036,
+        "returned": 33036
+      },
+      "memory_journals": {
+        "REQUESTS.bin": {
+          "bytes": 1057152,
+          "sha256": "7e716a21c7dcf6185f80cb09923ac9397719ab8b352c74f16e6a61cfe695de83"
+        },
+        "RETURNS.bin": {
+          "bytes": 264288,
+          "sha256": "e47fabf46af0be5f86c85c4a6a7d3dce4f16b187e00f7c67fbda0669dd1fde49"
+        }
+      },
+      "minimum_abs_integer_score": 452969328637148,
+      "mismatch_count": 0,
+      "old_memory_journals_identical": true,
+      "profile": "fresh_overwrite_schedule",
+      "records": 33036
+    },
+    {
+      "counts": {
+        "hold": 8534,
+        "reset": 4,
+        "write": 50
+      },
+      "episodes": [
+        {
+          "actual_final_state": 17007184180,
+          "actual_selected_payload_q12": -2635,
+          "episode": 0,
+          "legitimate_target_q12": -2635,
+          "query_address": 1,
+          "record_index": 2146,
+          "task_payload_correct": true
+        },
+        {
+          "actual_final_state": 13080136157,
+          "actual_selected_payload_q12": 2979,
+          "episode": 1,
+          "legitimate_target_q12": 2979,
+          "query_address": 1,
+          "record_index": 4293,
+          "task_payload_correct": true
+        },
+        {
+          "actual_final_state": 13062566319,
+          "actual_selected_payload_q12": -3665,
+          "episode": 2,
+          "legitimate_target_q12": -3665,
+          "query_address": 0,
+          "record_index": 6440,
+          "task_payload_correct": true
+        },
+        {
+          "actual_final_state": 17061643071,
+          "actual_selected_payload_q12": 831,
+          "episode": 3,
+          "legitimate_target_q12": 831,
+          "query_address": 0,
+          "record_index": 8587,
+          "task_payload_correct": true
+        }
+      ],
+      "final_packed_state": 17061643071,
+      "gate_event_calls": {
+        "attempted": 8584,
+        "journal_scope": "request before entry, return after entry; unbuffered writes, no per-call fsync",
+        "journaled": 8584,
+        "returned": 8584
+      },
+      "gate_journals": {
+        "REQUESTS.bin": {
+          "bytes": 206016,
+          "sha256": "79004142dc4e96242d4eca5c99b109cb23afc12cc216903975c54186cbadf8f3"
+        },
+        "RETURNS.bin": {
+          "bytes": 68672,
+          "sha256": "72e141f04a4a192e30f47ef97cc2fa31740dafba2c1d8bb4d1c28f33a5dc17c4"
+        }
+      },
+      "maximum_input_quantization_error": "1/33554432",
+      "maximum_logit_quantization_error": "280455699/2251799813685248",
+      "memory_calls": {
+        "attempted": 8588,
+        "journal_scope": "requests written before entry; returns after entry; unbuffered OS writes, no per-call fsync",
+        "journaled": 8588,
+        "returned": 8588
+      },
+      "memory_journals": {
+        "REQUESTS.bin": {
+          "bytes": 274816,
+          "sha256": "5c5b3a6e1cc127a915a1263c7a30494de3004ad75731d6b6403f68eef701d843"
+        },
+        "RETURNS.bin": {
+          "bytes": 68704,
+          "sha256": "eeea160294db0b8003503de4badcd86ca858c4ba1640bd8a5ec0daf2b358ab8a"
+        }
+      },
+      "minimum_abs_integer_score": 458157077326274,
+      "mismatch_count": 0,
+      "old_memory_journals_identical": true,
+      "profile": "fresh_dense_interference",
+      "records": 8588
+    },
+    {
+      "counts": {
+        "hold": 8412,
+        "reset": 4,
+        "write": 44
+      },
+      "episodes": [
+        {
+          "actual_final_state": 17073374126,
+          "actual_selected_payload_q12": -1625,
+          "episode": 0,
+          "legitimate_target_q12": -1625,
+          "query_address": 1,
+          "record_index": 2114,
+          "task_payload_correct": true
+        },
+        {
+          "actual_final_state": 13045133703,
+          "actual_selected_payload_q12": 2444,
+          "episode": 1,
+          "legitimate_target_q12": -1121,
+          "query_address": 1,
+          "record_index": 4229,
+          "task_payload_correct": false
+        },
+        {
+          "actual_final_state": 17020945737,
+          "actual_selected_payload_q12": -2425,
+          "episode": 2,
+          "legitimate_target_q12": 3067,
+          "query_address": 1,
+          "record_index": 6344,
+          "task_payload_correct": false
+        },
+        {
+          "actual_final_state": 17033133174,
+          "actual_selected_payload_q12": -906,
+          "episode": 3,
+          "legitimate_target_q12": -906,
+          "query_address": 0,
+          "record_index": 8459,
+          "task_payload_correct": true
+        }
+      ],
+      "final_packed_state": 17033133174,
+      "gate_event_calls": {
+        "attempted": 8456,
+        "journal_scope": "request before entry, return after entry; unbuffered writes, no per-call fsync",
+        "journaled": 8456,
+        "returned": 8456
+      },
+      "gate_journals": {
+        "REQUESTS.bin": {
+          "bytes": 202944,
+          "sha256": "9b9e0864870c25b113f048e8d8b08873e51ab46fc793a32b35c55fe8e0ab7897"
+        },
+        "RETURNS.bin": {
+          "bytes": 67648,
+          "sha256": "9b1625bd2603fd2de2557ba61d4cb852343ac6e940ab1746447cd5e2f8c2e648"
+        }
+      },
+      "maximum_input_quantization_error": "1/33554432",
+      "maximum_logit_quantization_error": "1241957289/9007199254740992",
+      "memory_calls": {
+        "attempted": 8460,
+        "journal_scope": "requests written before entry; returns after entry; unbuffered OS writes, no per-call fsync",
+        "journaled": 8460,
+        "returned": 8460
+      },
+      "memory_journals": {
+        "REQUESTS.bin": {
+          "bytes": 270720,
+          "sha256": "c4379046dd45bf98ae3ff3edf4a650063193aca829ba6966ad582b5294e16512"
+        },
+        "RETURNS.bin": {
+          "bytes": 67680,
+          "sha256": "d9da65d7f89531c27155b36df480b552782a6361d7e0f2e97ede501e685f3fe3"
+        }
+      },
+      "minimum_abs_integer_score": 454733991629264,
+      "mismatch_count": 0,
+      "old_memory_journals_identical": true,
+      "profile": "fresh_marker_corruption_negative_control",
+      "records": 8460
+    }
+  ],
+  "schema": "hepta.native-memory-gate.qualification.v1",
+  "status": "passed",
+  "total_gate_calls": 50245,
+  "total_memory_calls": 50084,
+  "total_native_calls": 100329,
+  "wall_seconds": 5.06603144609835,
+  "whole_domain_f32_sigmoid_equivalence": false
+}
