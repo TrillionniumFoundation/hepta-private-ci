@@ -1,0 +1,39 @@
+{
+  "schema": "ndu.hia-fp64-division.static-source-review-failure.v1",
+  "classification": "authored count mismatch, found by source inventory only",
+  "original_request": {
+    "cmd": "python -B /tmp/ndu_hia_fp64_division_r340_282018/STATIC_REVIEW.py",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3000
+  },
+  "original_exec_result": {
+    "chunk_id": "7335ca",
+    "wall_time_seconds": 0.213137142,
+    "exit_code": 1,
+    "original_token_count": 98,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/ndu_hia_fp64_division_r340_282018/STATIC_REVIEW.py\", line 188, in <module>\n    check('30-declared-checked-divisions', sum(x['positive_core_status'] in (0, 3) for x in menu['cases']) == 30)\n  File \"/tmp/ndu_hia_fp64_division_r340_282018/STATIC_REVIEW.py\", line 17, in check\n    raise ValueError(name)\nValueError: 30-declared-checked-divisions\n"
+  },
+  "correction": {
+    "fixed_pairs_retained": 48,
+    "admitted_checked_divisions": 28,
+    "checked_rejections": 20,
+    "total_reference_divisions": 76,
+    "native_calls_proposed_unchanged": 118
+  },
+  "unchanged": "All 48 operands, expected words, statuses, HIA candidates, compiler code, and numerical algorithm; reference entry was never invoked.",
+  "executions": {
+    "reference": 0,
+    "H": 0,
+    "compiler": 0,
+    "native": 0,
+    "model": 0
+  },
+  "before_sources": [
+    "PROOF_ZH.md",
+    "README.md",
+    "NEXT_QUALIFICATION_PLAN.json",
+    "reference/FIXED_CASES.json",
+    "reference/run_menu.py",
+    "STATIC_REVIEW.py"
+  ]
+}

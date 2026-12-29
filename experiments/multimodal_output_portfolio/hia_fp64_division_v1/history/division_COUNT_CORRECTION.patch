@@ -1,0 +1,93 @@
+--- before/NEXT_QUALIFICATION_PLAN.json
++++ after/NEXT_QUALIFICATION_PLAN.json
+@@ -39,7 +39,7 @@
+     "checked_fixed_pairs": 48,
+     "abi_cases": 12,
+     "mxcsr_extra_cases": 10,
+-    "integer_oracle_calls": 78,
++    "integer_oracle_calls": 76,
+     "model": 0,
+     "full_nonlinear_solver": 0
+   },
+@@ -47,7 +47,7 @@
+     "Bind exact private compiler closure and actual Python/toolchain/source identities before import, using original Evidence and source admission structure.",
+     "check_source_contract: two negative schema attempts, two v2 successful assemble calls and one fixed 60-byte encoding fixture; retain complete raw errors and programs. Reuse returned VerifiedProgram objects in build.",
+     "Emit/compile one raw scalar ELF and one checked byte ELF through the same reviewed API; fresh helper uses unchanged MXCSR C source. Preserve all build intents, Core/object/text/ELF/command receipts.",
+-    "run_fixed_menu once: 48 raw + 30 admitted checked integer divisions. Durable intent/return events and complete integer audit; failure stops before candidate native calls.",
++    "run_fixed_menu once: 48 raw + 28 admitted checked integer divisions. Durable intent/return events and complete integer audit; failure stops before candidate native calls.",
+     "Run raw 48 pairs via exact uint64(uint64,uint64); run checked 48 pairs via original pointer/u64/pointer/u64 byte ABI. Expected words/status come only from the retained exact reference and fixed literals.",
+     "Checked ABI has six empty/short/long length rows, five null/wrap/extent/overlap rows and one adjacent-canary row. Entire u64 status and all caller bytes retained.",
+     "Repeat D11 raw and D15 checked under each of the original five MXCSR modes: 10 additional native calls. Save/restore full word around every call, all exceptions masked during the primitive.",
+--- before/PROOF_ZH.md
++++ after/PROOF_ZH.md
+@@ -47,7 +47,7 @@
+ 
+ 保守整数界：L∈[-2098,2097]，q∈[-1074,2045]，所以移位绝对值≤4090；两个 scaled 整数至多4143位，`2r` 至多4144位。代码设 shift≤4096、整数≤8192位、调用≤256、显式步骤≤8192。没有不定长数值搜索或收敛迭代。该计数是显式参考操作，不冒充 Python VM 微操作或物理耗时上界。
+ 
+-源码入口 `run_fixed_menu(menu,publish)` 在每次 raw/checked 计算前记录 started，在返回后记录完整整数审计；异常保留已完成行、开始位和计数。48固定 raw pairs 加30个已准入 checked division，共78次 oracle；其余18 checked rows 在输入/分母门拒绝。48条 expected words 是冻结设计值，当前未执行验证。
++源码入口 `run_fixed_menu(menu,publish)` 在每次 raw/checked 计算前记录 started，在返回后记录完整整数审计；异常保留已完成行、开始位和计数。48固定 raw pairs 加28个已准入 checked division，共76次 oracle；其余20 checked rows 在输入/分母门拒绝。48条 expected words 是冻结设计值，当前未执行验证。
+ 
+ ## 5. 正有限分母的普通失败合同
+ 
+--- before/README.md
++++ after/README.md
+@@ -13,12 +13,18 @@
+ - `candidate/ndu_hia_div_raw_word_v1.hepta`：u64、u64→u64，完整 IEEE 类别语义，NaN规范为一个quiet NaN。
+ - `candidate/ndu_hia_div_positive_words_v1.hepta`：exact16 B输入、8 B输出；输入finite、分母正且非零、结果finite后才写输出。其普通错误顺序和完整u64 ABI均明确。
+ 
+-`reference/division_rne.py` 是独立有界整数商余数/RNE实现。`reference/FIXED_CASES.json` 有48固定raw-word pairs，同时声明48个checked结果；`reference/run_menu.py` 完整执行时为48+30=78次oracle。当前所有值仍是 authored expectations，未执行确认。`reference/compiler_contract.py` 有两旧schema拒绝、两v2装配及完整60字节编码fixture，返回已装配对象供未来build复用。
++`reference/division_rne.py` 是独立有界整数商余数/RNE实现。`reference/FIXED_CASES.json` 有48固定raw-word pairs，同时声明48个checked结果；`reference/run_menu.py` 完整执行时为48+28=76次oracle。当前所有值仍是 authored expectations，未执行确认。`reference/compiler_contract.py` 有两旧schema拒绝、两v2装配及完整60字节编码fixture，返回已装配对象供未来build复用。
+ 
+ ## 最小接入范围
+ 
+ 直接服务原 `r/H′`、`rhs/(A±C)`、七个 numerator/H′，不改费用/时钟/完整covariance，不先算倒数后乘，不在已接受residual分支提前计算slope或division。除法是最近舍入点值，不能自动当outward interval、根收敛或参数梯度证书。全部符号证明与失败顺序见 `PROOF_ZH.md`。
+ 
+-`NEXT_QUALIFICATION_PLAN.json` 复用三叶owner的结构，预声明新118次native、78次整数oracle、2个新HIA ELF及一个不变MXCSR helper。这是下一版本方案，不是已派发请求；真实runtime/Root前驱接受/新implementation身份保持null，待Root绑定后再冻结。
++`NEXT_QUALIFICATION_PLAN.json` 复用三叶owner的结构，预声明新118次native、76次整数oracle、2个新HIA ELF及一个不变MXCSR helper。这是下一版本方案，不是已派发请求；真实runtime/Root前驱接受/新implementation身份保持null，待Root绑定后再冻结。
+ 
+ Root已消息报告原三叶资格 H0、96/96 returns与63 oracle完成，完整回收仍由Root处理。该原job不重跑；上述成功不扩成新division已通过。
++
++## 本次静态核对与保留记录
++
++独立的 hash/文本/AST/typed-edge 核对已完成298项，未导入compiler或reference。raw入口为1op/1block，checked入口为34ops/9blocks；唯一store只在commit块。源文件 `STATIC_REVIEW.py` 与完整逐项结果同包，可按父包恢复对应输入重放静态审阅。
++
++首轮静态库存检查发现原文把28个准入checked pairs误写成30个。`STATIC_REVIEW_FAILURE_01.json` 保留原exec返回，`history/static_count_before/` 保留六件原稿，`COUNT_CORRECTION.patch` 给出计数修正。48个输入、预期words/status、算术算法和118次拟定native调用全部保留；参考调用计数修正为48+28=76。这不是运行oracle发现的数值失败，oracle尚未执行。
+--- before/STATIC_REVIEW.py
++++ after/STATIC_REVIEW.py
+@@ -185,8 +185,8 @@
+ for row in menu['cases']:
+     check('literal-shape:' + row['id'], all(re.fullmatch('[0-9a-f]{16}', row[k]) for k in
+           ('numerator_hex', 'denominator_hex', 'raw_expected_hex')) and row['positive_core_status'] in (0, 2, 3, 4))
+-check('30-declared-checked-divisions', sum(x['positive_core_status'] in (0, 3) for x in menu['cases']) == 30)
+-check('78-declared-oracle-calls', menu['total_division_oracle_calls'] == 78)
++check('28-declared-checked-divisions', sum(x['positive_core_status'] in (0, 3) for x in menu['cases']) == 28)
++check('76-declared-oracle-calls', menu['total_division_oracle_calls'] == 76)
+ report = {'schema': 'ndu.hia-fp64-division.static-source-review.v1', 'passed': True,
+           'scope': 'Hash/text/AST and independent typed-edge checks only; no compiler/reference/native call',
+           'checks': CHECKS, 'check_count': len(CHECKS), 'leaf_static_counts': leaves,
+--- before/reference/FIXED_CASES.json
++++ after/reference/FIXED_CASES.json
+@@ -4,8 +4,8 @@
+   "raw_cases": 48,
+   "positive_leaf_cases": 48,
+   "raw_oracle_calls": 48,
+-  "positive_leaf_division_oracle_calls": 30,
+-  "total_division_oracle_calls": 78,
++  "positive_leaf_division_oracle_calls": 28,
++  "total_division_oracle_calls": 76,
+   "cases": [
+     {
+       "id": "D01",
+--- before/reference/run_menu.py
++++ after/reference/run_menu.py
+@@ -48,8 +48,8 @@
+                     or (result != expected if status == 0 else result is not None)):
+                 raise AssertionError("positive-denominator contract mismatch: " + row["id"])
+             current["passed"] = True
+-        if budget.calls != 78:
+-            raise AssertionError("fixed 48 raw + 30 admitted checked calls")
++        if budget.calls != 76:
++            raise AssertionError("fixed 48 raw + 28 admitted checked calls")
+         report["complete"] = True
+     except BaseException as error:
+         report["first_error"] = {"type": type(error).__name__, "message": str(error)}

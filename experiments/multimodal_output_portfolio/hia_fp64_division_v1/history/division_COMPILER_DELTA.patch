@@ -1,0 +1,109 @@
+--- a/compiler/hepta/hia_schema.py
++++ b/compiler/hepta/hia_schema.py
+@@ -21,6 +21,8 @@
+ SCHEMA_V9 = "hepta.hia.program.v9"
+ SCHEMA_FP64_WORDS_RESEARCH = "hepta.hia.program.fp64_words_research.v1"
+ PROFILE_FP64_WORDS_RESEARCH = "closed-ssa-fp64-word-rne-sse2-research-v1"
++SCHEMA_FP64_WORDS_RESEARCH_V2 = "hepta.hia.program.fp64_words_research.v2"
++PROFILE_FP64_WORDS_RESEARCH_V2 = "closed-ssa-fp64-word-div-rne-sse2-research-v2"
+ PROFILE = "closed-ssa-integer-byte-resources-64-v1"
+ PROFILE_V2 = "closed-ssa-integer-byte-resources-bulk-64-v2"
+ PROFILE_V3 = "closed-ssa-integer-byte-resources-overlap-64-v3"
+@@ -71,9 +73,10 @@
+     SCHEMA_V4: PROFILE_V4, SCHEMA_V5: PROFILE_V5, SCHEMA_V6: PROFILE_V6,
+     SCHEMA_V7: PROFILE_V7, SCHEMA_V8: PROFILE_V8, SCHEMA_V9: PROFILE_V9,
+     SCHEMA_FP64_WORDS_RESEARCH: PROFILE_FP64_WORDS_RESEARCH,
++    SCHEMA_FP64_WORDS_RESEARCH_V2: PROFILE_FP64_WORDS_RESEARCH_V2,
+ })
+ PRIMITIVE_SCHEMAS = frozenset(PRIMITIVE_PROFILES)
+-_FEATURE_ORDER = ("bulk_memory", "inplace_memory", "byte_swap", "offset_copy", "range_fill", "recursive_chain", "parameter_loan_returns", "fixed_width_byte_memory", "fp64_word_rne_research")
++_FEATURE_ORDER = ("bulk_memory", "inplace_memory", "byte_swap", "offset_copy", "range_fill", "recursive_chain", "parameter_loan_returns", "fixed_width_byte_memory", "fp64_word_rne_research", "fp64_div_rne_research")
+ PRIMITIVE_FEATURES = MappingProxyType({
+     schema: frozenset(_FEATURE_ORDER[:index])
+     for index, schema in enumerate(PRIMITIVE_PROFILES)
+--- a/compiler/hepta/hia_opcodes.py
++++ b/compiler/hepta/hia_opcodes.py
+@@ -211,6 +211,8 @@
+             since=10, semantic_rule="binary64_" + action + "_rne_gradual_canonical_nan_preserve_fenv"))
+     rows.append(OpcodeSpec("f32.bits.widen.rne", ("u32",), ("u64",), since=10,
+         semantic_rule="binary32_to_binary64_exact_finite_canonical_nan_preserve_fenv"))
++    rows.append(OpcodeSpec("f64.bits.div.rne", ("u64", "u64"), ("u64",), since=11,
++        semantic_rule="binary64_div_rne_gradual_canonical_nan_preserve_fenv"))
+     assert len({row.name for row in rows}) == len(rows)
+     return MappingProxyType({row.name: row for row in rows})
+ 
+@@ -228,6 +230,8 @@
+     if spec is None:
+         raise OpcodeRejected(f"unsupported opcode {name}")
+     if list(PRIMITIVE_PROFILES).index(schema) + 1 < spec.since:
++        if name == "f64.bits.div.rne":
++            raise OpcodeRejected("f64.bits.div.rne requires explicit fp64_words_research.v2")
+         raise OpcodeRejected(f"{name} requires HIA program v{spec.since}")
+     return spec
+ 
+--- a/compiler/hepta/hia_agent_assembly.py
++++ b/compiler/hepta/hia_agent_assembly.py
+@@ -14,11 +14,11 @@
+ from .hia_json_preflight import preflight_hia_json
+ from .hia_program import HIAProgramRejected, VerifiedProgram, verify_program
+ from .hia_program_tools import HIAEditRejected, decode_json
+-from .hia_schema import SCHEMA_V6, SCHEMA_V7, SCHEMA_V8, SCHEMA_V9, SCHEMA_FP64_WORDS_RESEARCH, supports_feature
++from .hia_schema import SCHEMA_V6, SCHEMA_V7, SCHEMA_V8, SCHEMA_V9, SCHEMA_FP64_WORDS_RESEARCH, SCHEMA_FP64_WORDS_RESEARCH_V2, supports_feature
+ 
+ ASSEMBLY_SCHEMA = "hepta.hia.agent-assembly.v1"
+ WIRE_HEADER = "hia-asm.v1"
+-CORE_SCHEMAS = frozenset({SCHEMA_V6, SCHEMA_V7, SCHEMA_V8, SCHEMA_V9, SCHEMA_FP64_WORDS_RESEARCH})
++CORE_SCHEMAS = frozenset({SCHEMA_V6, SCHEMA_V7, SCHEMA_V8, SCHEMA_V9, SCHEMA_FP64_WORDS_RESEARCH, SCHEMA_FP64_WORDS_RESEARCH_V2})
+ MAX_SOURCE_BYTES = 1024 * 1024
+ MAX_LINES = 16384
+ MAX_LINE_BYTES = 16384
+--- a/compiler/hepta/hia_program_native.py
++++ b/compiler/hepta/hia_program_native.py
+@@ -42,7 +42,7 @@
+ # They may remain private Core function names, never external entrypoints.
+ _LOADER_HOOKS = frozenset({"_init", "_fini", "__gmon_start__", "__cxa_finalize", "__dso_handle",
+                           "_ITM_registerTMCloneTable", "_ITM_deregisterTMCloneTable"})
+-CORE_SCHEMAS = frozenset(f"hepta.hia.program.v{v}" for v in range(1, 10)) | {"hepta.hia.program.fp64_words_research.v1"}
++CORE_SCHEMAS = frozenset(f"hepta.hia.program.v{v}" for v in range(1, 10)) | {"hepta.hia.program.fp64_words_research.v1", "hepta.hia.program.fp64_words_research.v2"}
+ WIDTHS = {**{f"{s}{n}": n for s in ("i", "u") for n in (8, 16, 32, 64)},
+           "isize": 64, "usize": 64}
+ BYTE_RESOURCES = frozenset({"buffer", "readbuf", "mutbuf"})
+@@ -59,7 +59,7 @@
+     "buffer.fill", "buffer.copy", "buffer.move_within", "buffer.swap",
+     "buffer.copy_range", "buffer.fill_range", "call",
+     "chain.empty", "chain.try_push", "chain.pop", "chain.is_empty", "chain.head_read", "chain.head_mut",
+-}) | WORD_MEMORY | {"f64.bits.add.rne", "f64.bits.mul.rne", "f32.bits.widen.rne"}
++}) | WORD_MEMORY | {"f64.bits.add.rne", "f64.bits.mul.rne", "f64.bits.div.rne", "f32.bits.widen.rne"}
+ _ARG_REGS = ("rdi", "rsi", "rdx", "rcx", "r8", "r9")
+ 
+ 
+@@ -333,7 +333,7 @@
+         typ = self.types[args[0]] if args else None
+         if op == "const":
+             self.immediate(out[0], 0 if attrs["value"] is None else attrs["value"])
+-        elif op in {"f64.bits.add.rne", "f64.bits.mul.rne", "f32.bits.widen.rne"}:
++        elif op in {"f64.bits.add.rne", "f64.bits.mul.rne", "f64.bits.div.rne", "f32.bits.widen.rne"}:
+             self.load(args[0])
+             if len(args) == 2:
+                 self.load(args[1], "rcx")
+--- a/compiler/hepta/hia_machine_x64.py
++++ b/compiler/hepta/hia_machine_x64.py
+@@ -245,7 +245,7 @@
+         before returning, including status flags, DAZ, FTZ and rounding mode.
+         NaN canonicalization is subsequently performed by the Core lowerer.
+         """
+-        if operation not in {"add", "mul", "widen"}:
++        if operation not in {"add", "mul", "div", "widen"}:
+             raise MachineEncodingError("unreviewed FP word operation")
+         # STMXCSR m32 is /3; LDMXCSR m32 is /2. Register names below select
+         # ModRM extension fields, not runtime integer register values.
+@@ -259,7 +259,8 @@
+             self.emit(b"\xf3\x0f\x5a\xc0")  # CVTSS2SD xmm0,xmm0
+         else:
+             self.emit(b"\x66"); self._rr(b"\x0f\x6e", "rcx", "rcx")
+-            self.emit(b"\xf2\x0f" + (b"\x58" if operation == "add" else b"\x59") + b"\xc1")
++            opcode = {"add": b"\x58", "mul": b"\x59", "div": b"\x5e"}[operation]
++            self.emit(b"\xf2\x0f" + opcode + b"\xc1")
+         self._mem(b"\x0f\xae", "rdx", saved_base, saved_disp, wide=False)
+         self.emit(b"\x66"); self._rr(b"\x0f\x7e", "rax", "rax")  # MOVQ rax,xmm0
+ 
