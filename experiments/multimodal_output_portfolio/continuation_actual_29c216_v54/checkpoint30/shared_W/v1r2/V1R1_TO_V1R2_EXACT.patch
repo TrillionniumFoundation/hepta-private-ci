@@ -1,0 +1,208 @@
+--- v1r1/ROOT_SEQUENCE_ZH.md
++++ v1r2/ROOT_SEQUENCE_ZH.md
+@@ -2,7 +2,7 @@
+ 
+ 本页是待执行说明。源码作者没有运行安装器、观察器、metadata、producer或reader。正式H调用只由根执行。每个阶段使用delivery中完整JSON normal；不能把未填的template直接派发。
+ 
+-固定任务根为 `/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1`，源码为该根的 `source_package`。生产者输出 `first_shared_W_v1`，独立消费者输出 `first_saved_v1`。源MF由delivery/HANDOFF给出，本文的 `SOURCE_MF_SHA` 是该固定全SHA的占位名称，不是任意可改参数。
++固定任务根为 `/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2`，源码为该根的 `source_package`。生产者输出 `first_shared_W_v1`，独立消费者输出 `first_saved_v1`。源MF由delivery/HANDOFF给出，本文的 `SOURCE_MF_SHA` 是该固定全SHA的占位名称，不是任意可改参数。
+ 
+ ## 1. 只安装源码
+ 
+--- v1r1/controls/CONTRACT.json
++++ v1r2/controls/CONTRACT.json
+@@ -122,8 +122,8 @@
+     "fresh_gradient_two_candidates_and_hard_J_scope_reviewed",
+     "same_key_attempts_reconciled"
+   ],
+-  "root": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1",
++  "root": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2",
+   "schema": "ndu.ordinary-hard-J.shared-W.fixed-accepted-head.v1.control-contract",
+   "science_dispatch_by_root_only": true,
+-  "source_root": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1/source_package"
++  "source_root": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2/source_package"
+ }
+--- v1r1/controls/INSTALL_SOURCE.py
++++ v1r2/controls/INSTALL_SOURCE.py
+@@ -6,7 +6,7 @@
+ from pathlib import Path, PurePosixPath
+ import ast,base64,gzip,hashlib,io,json,os,resource,signal,stat,sys,time,traceback,zipfile
+ 
+-ROOT=Path('/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1')
++ROOT=Path('/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2')
+ SOURCE=ROOT/'source_package'
+ START=time.monotonic();END=None;WRITTEN=[]
+ def need(ok,msg):
+--- v1r1/controls/meta_io.py
++++ v1r2/controls/meta_io.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path, PurePosixPath
+ import ast, hashlib, json, os, resource, signal, stat, time, traceback, zipfile
+ 
+-ROOT=Path('/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1')
++ROOT=Path('/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2')
+ SOURCE=ROOT/'source_package'
+ 
+ def need(ok,message):
+--- v1r1/saved/ow_saved_contract.py
++++ v1r2/saved/ow_saved_contract.py
+@@ -1,7 +1,7 @@
+ """Independent saved-byte profile. No producer import or scientific replay."""
+ PROFILE='ndu.ordinary-hard-J.shared-W.fixed-accepted-head.v1'
+ PRODUCER_PROFILE=PROFILE
+-KEY='ndu-ordinary-hard-J-shared-W-29c21622-v1r1'
++KEY='ndu-ordinary-hard-J-shared-W-29c21622-v1r2'
+ ROOT='/data/HeptaRuntimeTasks/'+KEY
+ SOURCE_ROOT=ROOT+'/source_package'
+ OUTPUT_ROOT=ROOT+'/first_shared_W_v1'
+--- v1r1/source/ow_contract.py
++++ v1r2/source/ow_contract.py
+@@ -1,6 +1,6 @@
+ """One fresh coupled-J shared-W update; declarations are never actual success."""
+ PROFILE='ndu.ordinary-hard-J.shared-W.fixed-accepted-head.v1'
+-KEY='ndu-ordinary-hard-J-shared-W-29c21622-v1r1'
++KEY='ndu-ordinary-hard-J-shared-W-29c21622-v1r2'
+ ROOT='/data/HeptaRuntimeTasks/'+KEY
+ SOURCE_ROOT=ROOT+'/source_package'
+ OUTPUT_ROOT=ROOT+'/first_shared_W_v1'
+--- v1r1/source/ow_experiment.py
++++ v1r2/source/ow_experiment.py
+@@ -50,7 +50,7 @@
+     inputs=baseline=client=projection=current_summary=current_closed=None
+     source_before=None;primary=None;attempts=[];proposals=();bar32=bar64=None
+     try:
+-        capture.set_phase('saved_B_after_admission')
++        capture.set_phase('saved_b_after_admission')
+         baseline,old=ow_baseline.load(root,binding,capture.gate)
+         desc=writer.json('BASELINE_EXPORT.json',baseline)
+         C.keep(retain,'ow.saved_B_after_admission',{'original':desc,
+--- v1r1/templates/BINDING.template.json
++++ v1r2/templates/BINDING.template.json
+@@ -11,17 +11,17 @@
+   },
+   "B_binding": {
+     "bytes": 8981,
+-    "path": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1/source_package/provenance/B_after/B_BINDING.original.json",
++    "path": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2/source_package/provenance/B_after/B_BINDING.original.json",
+     "sha256": "2f860329dd84c0aef359098696c97363ff12f3c272e80c50677963604dcc1eae"
+   },
+   "current_environment": {
+     "bytes": null,
+-    "path": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1/current_observer_v1/CURRENT_ENVIRONMENT.json",
++    "path": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2/current_observer_v1/CURRENT_ENVIRONMENT.json",
+     "sha256": null
+   },
+   "normal_contract": {
+     "cpu_quota_percent": 100,
+-    "cwd": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1",
++    "cwd": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2",
+     "env": {
+       "BLIS_NUM_THREADS": "1",
+       "HF_HUB_DISABLE_TELEMETRY": "1",
+@@ -37,12 +37,12 @@
+     },
+     "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+     "host": "desktop",
+-    "idempotency_key": "ndu-ordinary-hard-J-shared-W-29c21622-v1r1",
++    "idempotency_key": "ndu-ordinary-hard-J-shared-W-29c21622-v1r2",
+     "memory_max_bytes": 4294967296,
+     "nice": 15,
+     "timeout_seconds": 4800
+   },
+-  "output_root": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1/first_shared_W_v1",
++  "output_root": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2/first_shared_W_v1",
+   "preparation": {
+     "archive": {
+       "bytes": 8183397,
+--- v1r1/templates/EXTERNAL_INPUT_DESCRIPTORS.json
++++ v1r2/templates/EXTERNAL_INPUT_DESCRIPTORS.json
+@@ -251,7 +251,7 @@
+     {
+       "body_policy": "descriptor_only_here; full consumer read according to original contract",
+       "bytes": 8981,
+-      "path": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1/source_package/provenance/B_after/B_BINDING.original.json",
++      "path": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2/source_package/provenance/B_after/B_BINDING.original.json",
+       "role": "new_binding.B_binding",
+       "sha256": "2f860329dd84c0aef359098696c97363ff12f3c272e80c50677963604dcc1eae"
+     },
+@@ -328,7 +328,7 @@
+     {
+       "body_policy": "descriptor_only_here; full consumer read according to original contract",
+       "bytes": null,
+-      "path": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1/current_observer_v1/CURRENT_ENVIRONMENT.json",
++      "path": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2/current_observer_v1/CURRENT_ENVIRONMENT.json",
+       "role": "new_binding.current_environment",
+       "sha256": null
+     },
+--- v1r1/templates/PRODUCER_NORMAL.template.json
++++ v1r2/templates/PRODUCER_NORMAL.template.json
+@@ -3,9 +3,9 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1/source_package/source/run_once.py",
++    "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2/source_package/source/run_once.py",
+     "--root",
+-    "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1/source_package",
++    "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2/source_package",
+     "--source-sha",
+     null,
+     "--binding",
+@@ -13,10 +13,10 @@
+     "--binding-sha",
+     null,
+     "--output",
+-    "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1/first_shared_W_v1"
++    "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2/first_shared_W_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1",
++  "cwd": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2",
+   "env": {
+     "BLIS_NUM_THREADS": "1",
+     "HF_HUB_DISABLE_TELEMETRY": "1",
+@@ -32,7 +32,7 @@
+   },
+   "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+   "host": "desktop",
+-  "idempotency_key": "ndu-ordinary-hard-J-shared-W-29c21622-v1r1",
++  "idempotency_key": "ndu-ordinary-hard-J-shared-W-29c21622-v1r2",
+   "memory_max_bytes": 4294967296,
+   "nice": 15,
+   "timeout_seconds": 4800
+--- v1r1/templates/SAVED_NORMAL.template.json
++++ v1r2/templates/SAVED_NORMAL.template.json
+@@ -3,9 +3,9 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1/source_package/saved/run_saved.py",
++    "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2/source_package/saved/run_saved.py",
+     "--root",
+-    "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1/source_package",
++    "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2/source_package",
+     "--source-sha",
+     null,
+     "--input",
+@@ -13,10 +13,10 @@
+     "--input-sha",
+     null,
+     "--output",
+-    "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1/first_saved_v1"
++    "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2/first_saved_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r1",
++  "cwd": "/data/HeptaRuntimeTasks/ndu-ordinary-hard-J-shared-W-29c21622-v1r2",
+   "env": {
+     "BLIS_NUM_THREADS": "1",
+     "HF_HUB_DISABLE_TELEMETRY": "1",
+@@ -32,7 +32,7 @@
+   },
+   "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-desktop-projection-29c21622-v4/shared_environment_v1/venv/bin/python",
+   "host": "desktop",
+-  "idempotency_key": "ndu-ordinary-hard-J-shared-W-29c21622-v1r1-saved",
++  "idempotency_key": "ndu-ordinary-hard-J-shared-W-29c21622-v1r2-saved",
+   "memory_max_bytes": 4294967296,
+   "nice": 15,
+   "timeout_seconds": 4800
