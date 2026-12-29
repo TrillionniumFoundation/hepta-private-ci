@@ -111,6 +111,7 @@ def execute(plan_path, plan_sha256, output):
     }
     process = None
     validated = False
+    terminal_published = False
     try:
         # If this publication fails, no project source, plan or child is run.
         publish(output / "START.json", dict(report))
@@ -168,6 +169,7 @@ def execute(plan_path, plan_sha256, output):
             # stdout failure also precedes the final durable terminal record.
             print(json.dumps({"validation_passed": validated, "child_completion_known": report["child_completion_known"]}), flush=True)
             publish(output / "FINISH.json", report)
+            terminal_published = True
         except BaseException:
             failure = {"schema": "hepta.hcsn.native-event-terminal-failure.v2",
                        "status": "failed", "error": traceback.format_exc(), "last_report": report}
@@ -176,8 +178,7 @@ def execute(plan_path, plan_sha256, output):
             except BaseException:
                 sys.stderr.write(traceback.format_exc())
             sys.stderr.write(failure["error"])
-            return 1
-    return 0 if report["status"] == "passed" else 1
+    return 0 if terminal_published and report["status"] == "passed" else 1
 
 
 def main():
