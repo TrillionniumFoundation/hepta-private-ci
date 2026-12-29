@@ -517,3 +517,53 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
 )
+
+filegroup(
+    name = "control_owner_set_digest_original_fixture",
+    srcs = [
+        "tests/fixtures/control_owner_set_digest/digest_owner_set.rs.txt",
+        "tests/fixtures/control_owner_set_digest/push_id.rs.txt",
+        "tests/fixtures/control_owner_set_digest/push_ids.rs.txt",
+        "tests/fixtures/control_owner_set_digest/push_len.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
+)
+
+filegroup(
+    name = "control_grant_request_digest_original_fixture",
+    srcs = [
+        "tests/fixtures/control_grant_requests_digest/digest_grant_requests.rs.txt",
+        "tests/fixtures/control_grant_requests_digest/push_digest.rs.txt",
+        "tests/fixtures/control_grant_requests_digest/push_id.rs.txt",
+        "tests/fixtures/control_grant_requests_digest/push_len.rs.txt",
+        "tests/fixtures/control_grant_requests_digest/push_u64.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
+)
+
+filegroup(
+    name = "control_prepared_plan_digest_original_fixture",
+    srcs = [
+        "tests/fixtures/control_prepared_plan_digest/digest_prepared_plan.rs.txt",
+        "tests/fixtures/control_prepared_plan_digest/push_digest.rs.txt",
+        "tests/fixtures/control_prepared_plan_digest/push_id.rs.txt",
+        "tests/fixtures/control_prepared_plan_digest/push_ids.rs.txt",
+        "tests/fixtures/control_prepared_plan_digest/push_len.rs.txt",
+        "tests/fixtures/control_prepared_plan_digest/push_u64.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
+)
+
+filegroup(
+    name = "control_ndu_evaluation_digest_original_fixture",
+    srcs = [
+        "tests/fixtures/control_ndu_evaluation_digest/digest_ndu_evaluation.rs.txt",
+        "tests/fixtures/control_ndu_evaluation_digest/push_digest.rs.txt",
+        "tests/fixtures/control_ndu_evaluation_digest/push_id.rs.txt",
+        "tests/fixtures/control_ndu_evaluation_digest/push_ids.rs.txt",
+        "tests/fixtures/control_ndu_evaluation_digest/push_len.rs.txt",
+        "tests/fixtures/control_ndu_evaluation_digest/push_optional_id.rs.txt",
+        "tests/fixtures/control_ndu_evaluation_digest/push_u64.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-control-plane:__pkg__"],
+)

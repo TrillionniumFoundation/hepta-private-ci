@@ -22,6 +22,17 @@ FIXTURE=HERE/"fixtures/control_collect_snapshot"
 REVISION="f006e7f5fbac5260daf77780f6a510525260d5b6"
 TREE="24a0c65690540c52670bf8708bd43dd2b00b42af"
 MODULE="control_collect_snapshot"
+CALLER_MODULES=(
+    "control_prepare_plan",
+    "control_ndu_binding",
+    "control_finalize",
+    "control_collect_snapshot",
+    "control_grant_requests",
+    "control_owner_set_digest",
+    "control_grant_request_digest",
+    "control_prepared_plan_digest",
+    "control_ndu_evaluation_digest",
+)
 FILES={"planner","ingress","context","owner_lib","planner_tests","ingress_tests",
        "context_tests","ndu_tests","agentd_context_caller","agentd_candidate_caller",
        "types_bounded","types_identity","types_fixed","types_digest","types_lib",
@@ -177,25 +188,23 @@ def callers(spec,work,report,expected):
     owner=ROOT/"codex-rs/hepta-control-plane/src"
     for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("snapshot_native*.rs"))
                        |set(owner.glob("ndu_binding*.rs"))|set(owner.glob("finalize*.rs"))
-                       |set(owner.glob("grant_requests_native*.rs"))):
+                       |set(owner.glob("grant_requests_native*.rs"))|set(owner.glob("owner_set_digest_native*.rs"))|set(owner.glob("grant_request_digest_native*.rs"))
+                       |set(owner.glob("prepared_plan_digest_native*.rs"))|set(owner.glob("ndu_evaluation_digest_native*.rs"))):
         track(report,path);target=current/path.name;shutil.copyfile(path,target)
         assert target.read_bytes()==path.read_bytes();copied.append(track(report,target))
     for name in ("main.rs","wire.rs"):
         source=spec["oracle"]/name;target=current/name;shutil.copyfile(source,target)
         assert target.read_bytes()==source.read_bytes();copied.append(track(report,target))
     bridge_source=ROOT/"codex-rs/utils/hia-native/src/lib.rs"
-    archive=spec["native"]/"libcodex_hia_control_collect_snapshot.a"
-    for path in (bridge_source,archive,ROOT/"codex-rs/utils/hia-native/src/borrowed.rs",
-                 ROOT/"codex-rs/utils/hia-native/src/control_collect_snapshot.rs",
-                 ROOT/"codex-rs/utils/hia-native/src/control_prepare_plan.rs",
-                 spec["native"]/"libcodex_hia_control_prepare_plan.a",
-                 ROOT/"codex-rs/utils/hia-native/src/control_ndu_binding.rs",
-                 ROOT/"codex-rs/utils/hia-native/src/control_finalize.rs",
-                 spec["native"]/"libcodex_hia_control_ndu_binding.a",
-                 spec["native"]/"libcodex_hia_control_finalize.a",
-                 ROOT/"codex-rs/utils/hia-native/src/control_grant_requests.rs",
-                 spec["native"]/"libcodex_hia_control_grant_requests.a"):
-        track(report,path)
+    track(report,bridge_source);track(report,bridge_source.parent/"borrowed.rs")
+    for module in CALLER_MODULES:
+        assert module in json.loads((spec["native"]/"build.json").read_bytes())["modules"]
+        track(report,bridge_source.parent/(module+".rs"))
+        track(report,spec["native"]/("libcodex_hia_"+module+".a"))
+    features=[item for module in CALLER_MODULES for item in
+              ("--cfg",'feature="'+module.replace("_","-")+'"')]
+    archives=[item for module in CALLER_MODULES for item in
+              ("-l","static=codex_hia_"+module)]
     results={}
     for name,row in report["original_profiles"].items():
         verify(row["binary"]);verify(row["types"])
@@ -203,16 +212,8 @@ def callers(spec,work,report,expected):
         common=[spec["rustc"],"--edition=2024","-C","opt-level="+row["opt_level"],
                 "-C","overflow-checks="+row["overflow_checks"],"-L","dependency="+str(spec["deps"])]
         command(common+["--crate-name","codex_utils_hia_native","--crate-type","rlib",
-                        "--cfg",'feature="hia-native"',"--cfg",'feature="control-collect-snapshot"',
-                        "--cfg",'feature="control-prepare-plan"',
-                        "--cfg",'feature="control-ndu-binding"',"--cfg",'feature="control-finalize"',
-                        "--cfg",'feature="control-grant-requests"',
-                        bridge_source,"-L","native="+str(spec["native"]),
-                        "-l","static=codex_hia_control_collect_snapshot",
-                        "-l","static=codex_hia_control_prepare_plan",
-                        "-l","static=codex_hia_control_ndu_binding",
-                        "-l","static=codex_hia_control_finalize",
-                        "-l","static=codex_hia_control_grant_requests","-o",bridge],
+                        "--cfg",'feature="hia-native"']+features+[
+                        bridge_source,"-L","native="+str(spec["native"])]+archives+["-o",bridge],
                 work,"actual-bridge-"+name,report,spec["env"],300)
         track(report,bridge)
         command(common+["--crate-name","control_collect_snapshot_actual_caller",
@@ -230,10 +231,10 @@ def callers(spec,work,report,expected):
                            complete_stream_sha256=hashlib.sha256(expected).hexdigest())
     report["actual_current_source"]=copied
     report["actual_safe_caller_profiles"]=results
-    report["actual_caller_native_modules"]=["control_prepare_plan","control_ndu_binding","control_finalize","control_collect_snapshot","control_grant_requests"]
+    report["actual_caller_native_modules"]=list(CALLER_MODULES)
     report["caller_scope"]=(
         "Complete current internal and public collect_snapshot through the actual safe FFI bridge; "
-        "all five current Control native libraries are linked and two Rust profiles compare full sealed snapshots, "
+        "all nine current Control native libraries are linked and two Rust profiles compare full sealed snapshots, "
         "all original owner fields, canonical digest bytes and exact errors. Four complete primitive type "
         "modules remain the frozen/default sources. Authentication, trusted-clock selection and publication "
         "remain unchanged in their actual owner. Full-feature owners and coordinated corruption tests "

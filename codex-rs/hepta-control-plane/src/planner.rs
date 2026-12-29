@@ -1364,6 +1364,16 @@ fn stable_id(value: &str) -> Result<StableId, PlannerError> {
     StableId::new(value).map_err(|_| PlannerError::Arithmetic)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "owner_set_digest_native.rs"]
+mod owner_set_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_owner_set(owners: &[StableId]) -> Digest32 {
+    owner_set_digest_native::digest_owner_set(owners)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_owner_set(owners: &[StableId]) -> Digest32 {
     let mut bytes = b"hepta.control.required-owner-set.v1".to_vec();
     push_ids(&mut bytes, owners);
@@ -1424,6 +1434,16 @@ fn digest_candidates(candidates: &[PlanCandidateV1]) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "prepared_plan_digest_native.rs"]
+mod prepared_plan_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_prepared_plan(prepared: &PreparedPlanInputV1) -> Digest32 {
+    prepared_plan_digest_native::digest_prepared_plan(prepared)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_prepared_plan(prepared: &PreparedPlanInputV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.prepared-plan.v1");
@@ -1442,6 +1462,16 @@ fn digest_prepared_plan(prepared: &PreparedPlanInputV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "ndu_evaluation_digest_native.rs"]
+mod ndu_evaluation_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_ndu_evaluation(evaluation: &NduPlanEvaluationV1) -> Digest32 {
+    ndu_evaluation_digest_native::digest_ndu_evaluation(evaluation)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_ndu_evaluation(evaluation: &NduPlanEvaluationV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.ndu-plan-evaluation-binding.v1");
@@ -1484,6 +1514,16 @@ fn digest_plan_receipt(receipt: &FeasiblePlanReceiptV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "grant_request_digest_native.rs"]
+mod grant_request_digest_native;
+
+#[cfg(feature = "hia-native")]
+fn digest_grant_requests(plan_receipt_digest: Digest32, requests: &[GrantRequestV1]) -> Digest32 {
+    grant_request_digest_native::digest_grant_requests(plan_receipt_digest, requests)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn digest_grant_requests(plan_receipt_digest: Digest32, requests: &[GrantRequestV1]) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.control.grant-request-set.v1");

@@ -22,6 +22,17 @@ FIXTURE=HERE/"fixtures/control_finalize"
 REVISION="b65ee7206bddfcb3ad50eeb99d2c9a6d1c86fb77"
 TREE="4b2265f607adcdb47f8b72f48cad0740cb6fa767"
 MODULE="control_finalize"
+CALLER_MODULES=(
+    "control_prepare_plan",
+    "control_ndu_binding",
+    "control_finalize",
+    "control_collect_snapshot",
+    "control_grant_requests",
+    "control_owner_set_digest",
+    "control_grant_request_digest",
+    "control_prepared_plan_digest",
+    "control_ndu_evaluation_digest",
+)
 MANIFEST_SHA256="405f351de416f37908083cc03599e186e6a415947573ffc62fbe15cde6d02a4f"
 ORIGINAL_LOCK_SHA256="08d8983e32944b049c3f058fa6fe048a904a38146196fcb4cd6ad5ef0ba7d6e6"
 CUSTODY_ENV="HIA_PROMPT_LOCAL_SHADOW_SHA2_CUSTODY"
@@ -215,7 +226,8 @@ def callers(spec,work,report,expected):
     probe_append=(spec["oracle"]/"raw_reply_probe.rs").read_bytes()
     for path in sorted(set(owner.glob("planner*.rs"))|set(owner.glob("finalize*.rs"))
                        |set(owner.glob("ndu_binding*.rs"))|set(owner.glob("snapshot_native*.rs"))
-                       |set(owner.glob("grant_requests_native*.rs"))):
+                       |set(owner.glob("grant_requests_native*.rs"))|set(owner.glob("owner_set_digest_native*.rs"))|set(owner.glob("grant_request_digest_native*.rs"))
+                       |set(owner.glob("prepared_plan_digest_native*.rs"))|set(owner.glob("ndu_evaluation_digest_native*.rs"))):
         original=track(report,path);raw=path.read_bytes();append=b""
         if path.name=="planner.rs":
             assert b'#[path = "finalize_native.rs"]\nmod finalize_native;' in raw
@@ -231,18 +243,15 @@ def callers(spec,work,report,expected):
         source=spec["oracle"]/name;target=current/name;shutil.copyfile(source,target)
         assert target.read_bytes()==source.read_bytes();copied.append(track(report,target))
     bridge_source=ROOT/"codex-rs/utils/hia-native/src/lib.rs"
-    for path in (bridge_source,spec["native"]/"libcodex_hia_control_finalize.a",
-                 ROOT/"codex-rs/utils/hia-native/src/borrowed.rs",
-                 ROOT/"codex-rs/utils/hia-native/src/control_finalize.rs",
-                 ROOT/"codex-rs/utils/hia-native/src/control_prepare_plan.rs",
-                 ROOT/"codex-rs/utils/hia-native/src/control_ndu_binding.rs",
-                 spec["native"]/"libcodex_hia_control_prepare_plan.a",
-                 spec["native"]/"libcodex_hia_control_ndu_binding.a",
-                 ROOT/"codex-rs/utils/hia-native/src/control_collect_snapshot.rs",
-                 spec["native"]/"libcodex_hia_control_collect_snapshot.a",
-                 ROOT/"codex-rs/utils/hia-native/src/control_grant_requests.rs",
-                 spec["native"]/"libcodex_hia_control_grant_requests.a"):
-        track(report,path)
+    track(report,bridge_source);track(report,bridge_source.parent/"borrowed.rs")
+    for module in CALLER_MODULES:
+        assert module in json.loads((spec["native"]/"build.json").read_bytes())["modules"]
+        track(report,bridge_source.parent/(module+".rs"))
+        track(report,spec["native"]/("libcodex_hia_"+module+".a"))
+    features=[item for module in CALLER_MODULES for item in
+              ("--cfg",'feature="'+module.replace("_","-")+'"')]
+    archives=[item for module in CALLER_MODULES for item in
+              ("-l","static=codex_hia_"+module)]
     results={}
     for name,row in report["original_profiles"].items():
         verify(row["binary"]);verify(row["types"])
@@ -250,16 +259,8 @@ def callers(spec,work,report,expected):
         common=[spec["rustc"],"--edition=2024","-C","opt-level="+row["opt_level"],
                 "-C","overflow-checks="+row["overflow_checks"],"-L","dependency="+str(spec["deps"])]
         command(common+["--crate-name","codex_utils_hia_native","--crate-type","rlib",
-                        "--cfg",'feature="hia-native"',"--cfg",'feature="control-finalize"',
-                        "--cfg",'feature="control-prepare-plan"',"--cfg",'feature="control-ndu-binding"',
-                        "--cfg",'feature="control-collect-snapshot"',
-                        "--cfg",'feature="control-grant-requests"',
-                        bridge_source,"-L","native="+str(spec["native"]),
-                        "-l","static=codex_hia_control_finalize",
-                        "-l","static=codex_hia_control_prepare_plan",
-                        "-l","static=codex_hia_control_ndu_binding",
-                        "-l","static=codex_hia_control_collect_snapshot",
-                        "-l","static=codex_hia_control_grant_requests","-o",bridge],
+                        "--cfg",'feature="hia-native"']+features+[
+                        bridge_source,"-L","native="+str(spec["native"])]+archives+["-o",bridge],
                 work,"actual-bridge-"+name,report,spec["env"],300)
         track(report,bridge)
         command(common+["--crate-name","control_finalize_actual_caller",
@@ -284,14 +285,14 @@ def callers(spec,work,report,expected):
                            admission_output=identity(admission))
     report["actual_current_source"]=copied
     report["actual_safe_caller_profiles"]=results
-    report["actual_caller_native_modules"]=["control_prepare_plan","control_ndu_binding","control_finalize","control_collect_snapshot","control_grant_requests"]
+    report["actual_caller_native_modules"]=list(CALLER_MODULES)
     report["caller_scope"]=(
         "Complete current finalize_plan and unchanged public ingress through the actual safe FFI bridge; "
         "two real Rust profiles compare identical complete object inputs, whole original errors and "
         "every receipt field, original SHA2 receipt bytes, rejection order, Some(ZERO), last-wins and DENY_ALL. "
         "The admission probe is appended below the unchanged copied production native module and uses "
         "the real private decoder; correct replies are accepted and coordinated mutations rejected. "
-        "All five current Control native libraries are linked for the complete current planner module closure. "
+        "All nine current Control native libraries are linked for the complete current planner module closure. "
         "Four complete primitive type modules remain frozen/default sources. "
         "Full-feature owners and Agentd are separate gates; no such execution is inferred.")
 
