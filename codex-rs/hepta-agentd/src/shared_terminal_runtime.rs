@@ -26,6 +26,8 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
+#[path = "shared_terminal_pinned_runtime.rs"]
+mod pinned;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
 use protocol::Command;
@@ -204,6 +206,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
                             | SharedTerminalRuntimeReplyV1::Loaded(_)
                             | SharedTerminalRuntimeReplyV1::Prediction(_)
+                            | SharedTerminalRuntimeReplyV1::BoundPrediction(_)
                             | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
                         };
                         Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
@@ -466,6 +469,23 @@ impl SharedTerminalRuntimeOwnerV1 {
                 Self::require_admission(state, cancellation)?;
                 self.models.push(resident);
                 Reply::Prediction(prediction)
+            }
+            Request::PredictBound {
+                model,
+                expected,
+                sensor,
+                action,
+            } => {
+                self.predict_bound(
+                    &model,
+                    &expected,
+                    &sensor,
+                    &action,
+                    state,
+                    cancellation,
+                    check_ledger,
+                )
+                .await?
             }
             Request::LoadPenPhase {
                 manifest,

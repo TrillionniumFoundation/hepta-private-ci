@@ -1,0 +1,1191 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling getrandom v0.2.17 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/getrandom-0.2.17)
+   Compiling rama-crypto v0.3.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/rama-crypto-0.3.0-time-backport)
+   Compiling rand_core v0.6.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling ring v0.17.14
+   Compiling sha1 v0.10.6
+   Compiling rama-tls v0.3.0
+   Compiling rustls-webpki v0.103.16
+   Compiling rustls v0.23.46
+   Compiling codex-utils-absolute-path v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/absolute-path)
+   Compiling rama-http-types v0.3.0
+   Compiling tokio-rustls v0.26.4
+   Compiling hyper-rustls v0.27.7
+   Compiling reqwest v0.12.28
+   Compiling codex-utils-rustls-provider v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/rustls-provider)
+   Compiling pagable v0.4.2 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/pagable-0.4.2-postcard-std)
+   Compiling rama-http-headers v0.3.0
+   Compiling codex-http-client v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/http-client)
+   Compiling rama-http v0.3.0
+   Compiling starlark_map v0.14.2
+   Compiling starlark v0.14.2 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/starlark-0.14.2-blake3-backport)
+   Compiling starlark_syntax v0.14.2
+   Compiling codex-utils-home-dir v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/home-dir)
+   Compiling rama-http-core v0.3.0
+   Compiling rama-http-backend v0.3.0
+   Compiling codex-utils-cache v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/cache)
+   Compiling rama-tls-rustls v0.3.0
+   Compiling codex-utils-time v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/time)
+   Compiling codex-network-proxy v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/network-proxy)
+   Compiling codex-execpolicy v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/execpolicy)
+   Compiling codex-utils-image v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/image)
+   Compiling codex-utils-path-uri v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/path-uri)
+   Compiling codex-extension-items v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/items)
+   Compiling codex-utils-redacted-string v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/redacted-string)
+   Compiling codex-utils-string v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/string)
+   Compiling codex-async-utils v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/async-utils)
+   Compiling codex-protocol v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/protocol)
+   Compiling sha1-checked v0.10.0
+   Compiling gix-hash v0.25.1
+   Compiling gix-hashtable v0.15.2
+   Compiling gix-object v0.60.0
+   Compiling gix-commitgraph v0.37.1
+   Compiling gix-revwalk v0.31.0
+   Compiling gix-ref v0.63.0
+   Compiling codex-utils-pty v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/pty)
+   Compiling gix-pack v0.70.0
+   Compiling gix-revision v0.45.0
+   Compiling gix-shallow v0.12.1
+   Compiling gix-config v0.56.0
+   Compiling gix-protocol v0.61.0
+   Compiling gix-refspec v0.41.0
+   Compiling gix-odb v0.80.0
+   Compiling gix-discover v0.51.0
+   Compiling gix-traverse v0.57.0
+   Compiling gix-diff v0.63.0
+   Compiling headers v0.4.1
+   Compiling gix v0.83.0
+   Compiling tungstenite v0.27.0 (https://github.com/openai-oss-forks/tungstenite-rs?rev=4fffad30fe373adbdcffab9545e9e9bf4f2fc19f#4fffad30)
+   Compiling cipher v0.4.4
+   Compiling tonic v0.14.6
+   Compiling tokio-tungstenite v0.28.0 (https://github.com/openai-oss-forks/tokio-tungstenite?rev=0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186#0e5b2d73)
+   Compiling codex-websocket-client v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/websocket-client)
+   Compiling tonic-prost v0.14.3
+   Compiling universal-hash v0.5.1
+   Compiling rustls-platform-verifier v0.7.0
+   Compiling codex-file-system v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/file-system)
+   Compiling codex-git-utils v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/git-utils)
+   Compiling reqwest v0.13.5
+   Compiling codex-client v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/codex-client)
+   Compiling codex-api v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/codex-api)
+   Compiling aead v0.5.2
+   Compiling rand_chacha v0.3.1
+   Compiling opentelemetry-proto v0.32.0
+   Compiling rand v0.8.6
+   Compiling tonic-types v0.14.6
+   Compiling opentelemetry-http v0.32.0
+   Compiling opentelemetry-otlp v0.32.0
+   Compiling codex-otel v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/otel)
+   Compiling x25519-dalek v2.0.1 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/x25519-dalek-2.0.1-curve5)
+warning: unexpected `cfg` condition value: `bench`
+  --> third_party/x25519-dalek-2.0.1-curve5/src/lib.rs:18:13
+   |
+18 | #![cfg_attr(feature = "bench", feature(test))]
+   |             ^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `alloc`, `default`, `getrandom`, `precomputed-tables`, `reusable_secrets`, `serde`, `static_secrets`, and `zeroize`
+   = help: consider adding `bench` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `x25519-dalek` (lib) generated 1 warning
+   Compiling codex-hepta-contracts v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-contracts)
+   Compiling codex-utils-path v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/path-utils)
+   Compiling poly1305 v0.8.0
+   Compiling codex-shell-command v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/shell-command)
+   Compiling i18n-config v0.4.8 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/i18n-config-0.4.8)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:144:9
+    |
+144 |         &self,
+    |         ^^^^^ the lifetime is elided here
+145 |     ) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |  |
+    |                          |  the same lifetime is hidden here
+    |                          the same lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+145 |     ) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                  ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:155:26
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^^^^                     ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |                         |  |
+    |                          |                         |  the same lifetime is hidden here
+    |                          |                         the same lifetime is elided here
+    |                          the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                                            ++++
+
+warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-config` to apply 2 suggestions)
+   Compiling codex-features v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/features)
+   Compiling codex-model-provider-info v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/model-provider-info)
+   Compiling salsa20 v0.10.2
+   Compiling hmac v0.12.1
+   Compiling codex-config v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/config)
+   Compiling i18n-embed-impl v0.8.4
+   Compiling secret-service v6.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/secret-service-6.0.0)
+   Compiling chacha20 v0.9.1
+   Compiling rust-embed-utils v8.11.0
+   Compiling codex-windows-sandbox v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/windows-sandbox-rs)
+   Compiling sqlx-core v0.9.0
+   Compiling zbus-secret-service-keyring-store v1.0.1 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1)
+   Compiling rust-embed v8.11.0
+   Compiling chacha20poly1305 v0.10.1
+   Compiling i18n-embed v0.16.0
+   Compiling hkdf v0.12.4
+   Compiling pbkdf2 v0.12.2
+   Compiling polyval v0.6.2
+   Compiling sha3 v0.10.9
+   Compiling age-core v0.11.0
+   Compiling ghash v0.5.1
+   Compiling sqlx-sqlite v0.9.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/sqlx-sqlite-0.9.0)
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:204:55
+    |
+204 |     use time::format_description::BorrowedFormatItem::Literal;
+    |                                                       ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:208:52
+    |
+208 |     const YEAR: BorrowedFormatItem<'_> = Component(Year({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:209:35
+    |
+209 |         let mut value = modifier::Year::default();
+    |                                   ^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:42
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |                                          ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:217:53
+    |
+217 |     const MONTH: BorrowedFormatItem<'_> = Component(Month({
+    |                                                     ^^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:218:35
+    |
+218 |         let mut value = modifier::Month::default();
+    |                                   ^^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:43
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |                                           ^^^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:231:52
+    |
+231 |     const HOUR: BorrowedFormatItem<'_> = Component(Hour({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:232:35
+    |
+232 |         let mut value = modifier::Hour::default();
+    |                                   ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:272:13
+    |
+272 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:274:13
+    |
+274 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:276:23
+    |
+276 |             Optional(&Literal(b" ")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:277:23
+    |
+277 |             Optional(&Literal(b"T")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:279:13
+    |
+279 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:281:23
+    |
+281 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:283:23
+    |
+283 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:286:23
+    |
+286 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:294:13
+    |
+294 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:296:13
+    |
+296 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:298:13
+    |
+298 |             Literal(b" "),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:300:13
+    |
+300 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:302:23
+    |
+302 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:304:23
+    |
+304 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:306:23
+    |
+306 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:313:13
+    |
+313 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:315:13
+    |
+315 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:317:13
+    |
+317 |             Literal(b"T"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:319:13
+    |
+319 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:321:23
+    |
+321 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:323:23
+    |
+323 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:325:23
+    |
+325 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:210:9
+    |
+210 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:9
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:212:9
+    |
+212 |         value.iso_week_based = false;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:213:9
+    |
+213 |         value.sign_is_mandatory = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:219:9
+    |
+219 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:9
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:221:9
+    |
+221 |         value.case_sensitive = true;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:233:9
+    |
+233 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:234:9
+    |
+234 |         value.is_12_hour_clock = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `sqlx-sqlite` (lib) generated 40 warnings
+   Compiling scrypt v0.11.0
+   Compiling i18n-embed-fl v0.10.1
+   Compiling keyring v4.2.0
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling kem v0.3.0-pre.0
+   Compiling age v0.11.5 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/age-0.11.5-i18n)
+warning: unexpected `cfg` condition name: `fuzzing`
+   --> third_party/age-0.11.5-i18n/src/lib.rs:452:7
+    |
+452 | #[cfg(fuzzing)]
+    |       ^^^^^^^
+    |
+    = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fuzzing)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(fuzzing)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `age` (lib) generated 1 warning
+   Compiling ml-kem v0.2.3
+   Compiling aes-gcm v0.10.3
+   Compiling codex-keyring-store v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/keyring-store)
+   Compiling codex-sandboxing v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/sandboxing)
+   Compiling sqlx-macros-core v0.9.0
+   Compiling codex-exec-server v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/exec-server)
+   Compiling axum v0.8.8
+   Compiling sqlx-macros v0.9.0
+   Compiling codex-secrets v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/secrets)
+   Compiling clatter v2.2.0
+warning: `sqlx-sqlite` (lib) generated 40 warnings (40 duplicates)
+   Compiling codex-exec-server-protocol v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/exec-server-protocol)
+   Compiling aws-smithy-http-client v1.5.1
+   Compiling aws-smithy-runtime v1.16.1
+   Compiling sqlx v0.9.0
+   Compiling crypto_secretbox v0.1.1
+   Compiling codex-history v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/history)
+   Compiling blake2 v0.10.6
+   Compiling crypto_box v0.9.1 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/crypto_box-0.9.1-curve5)
+   Compiling codex-state v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/state)
+   Compiling aws-runtime v1.10.0
+   Compiling codex-utils-template v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/template)
+   Compiling codex-agent-identity v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/agent-identity)
+   Compiling codex-workload-identity v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/workload-identity)
+   Compiling codex-terminal-detection v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/terminal-detection)
+   Compiling rmcp v3.9.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/rmcp-3.9.0-time)
+   Compiling codex-login v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/login)
+   Compiling oauth2 v5.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/oauth2-5.0.0-time)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:708:29
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest
+    |                             ^^^^^                  ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest<'_>
+    |                                                                        ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:775:29
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest, ConfigurationError>
+    |                             ^^^^^                         ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest<'_>, ConfigurationError>
+    |                                                                               ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:817:40
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<TE, TR> {
+    |                                        ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                                        |
+    |                                        the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<'_, TE, TR> {
+    |                                                                                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:830:26
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<TE, TR> {
+    |                          ^^^^^ the lifetime is elided here  ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<'_, TE, TR> {
+    |                                                                              +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:916:9
+    |
+916 |         &self,
+    |         ^^^^^ the lifetime is elided here
+917 |     ) -> Result<ClientCredentialsTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+917 |     ) -> Result<ClientCredentialsTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                               +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:935:9
+    |
+935 |         &self,
+    |         ^^^^^ the lifetime is elided here
+936 |         code: AuthorizationCode,
+937 |     ) -> Result<CodeTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+937 |     ) -> Result<CodeTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                  +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1045:33
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<TE> {
+     |                                 ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |                                 |
+     |                                 the lifetime is elided here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<'_, TE> {
+     |                                                                      +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1094:9
+     |
+1094 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1095 |     ) -> Result<DeviceAuthorizationRequest<TE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1095 |     ) -> Result<DeviceAuthorizationRequest<'_, TE>, ConfigurationError> {
+     |                                            +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1234:9
+     |
+1234 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1235 |         token: RT,
+1236 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1236 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1282:9
+     |
+1282 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1283 |         token: RT,
+1284 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1284 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: `oauth2` (lib) generated 10 warnings (run `cargo fix --lib -p oauth2` to apply 10 suggestions)
+   Compiling codex-utils-output-truncation v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/output-truncation)
+   Compiling codex-hepta-types v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-types)
+   Compiling codex-install-context v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/install-context)
+   Compiling aws-sdk-sts v1.119.0
+   Compiling aws-sdk-signin v1.27.0
+   Compiling aws-sdk-sso v1.114.0
+   Compiling aws-sdk-ssooidc v1.116.0
+   Compiling codex-utils-plugins v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/plugins)
+warning: constant `JSON_RPC_BODY_PREVIEW_LEN` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:280:18
+    |
+280 | pub(crate) const JSON_RPC_BODY_PREVIEW_LEN: usize = 256;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `json_rpc_body_preview` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:283:15
+    |
+283 | pub(crate) fn json_rpc_body_preview(body: &[u8]) -> Cow<'static, str> {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `json_rpc_parse_error_message` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:300:15
+    |
+300 | pub(crate) fn json_rpc_parse_error_message(err: &serde_json::Error, body: &[u8]) -> String {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `legacy_discover_response` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:431:15
+    |
+431 | pub(super) fn legacy_discover_response(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_custom_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:31:15
+   |
+31 | pub(crate) fn validate_custom_header(name: &http::HeaderName) -> Result<(), String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `extract_scope_from_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:50:15
+   |
+50 | pub(crate) fn extract_scope_from_header(header: &str) -> Option<String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:41:8
+   |
+40 | impl SseEventSizeLimiter {
+   | ------------------------ associated function in this implementation
+41 |     fn new(max_size: usize) -> Self {
+   |        ^^^
+
+warning: function `bounded_sse_stream` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:147:15
+    |
+147 | pub(crate) fn bounded_sse_stream<S, E>(stream: S, max_event_size: usize) -> BoxedSseResponse
+    |               ^^^^^^^^^^^^^^^^^^
+
+   Compiling codex-plugin v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/plugin)
+   Compiling aws-config v1.12.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/aws-config-1.12.0)
+   Compiling sentry v0.46.1
+warning: `rmcp` (lib) generated 8 warnings
+   Compiling codex-code-mode-protocol v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/code-mode-protocol)
+   Compiling codex-collaboration-mode-templates v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/collaboration-mode-templates)
+   Compiling codex-models-manager v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/models-manager)
+   Compiling codex-feedback v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/feedback)
+   Compiling codex-aws-auth v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/aws-auth)
+   Compiling codex-response-debug-context v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/response-debug-context)
+   Compiling codex-model-provider v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/model-provider)
+   Compiling codex-code-mode v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/code-mode)
+   Compiling codex-connectors v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/connectors)
+   Compiling codex-rmcp-client v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/rmcp-client)
+   Compiling codex-exec-server-test-support v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/exec-server/tests/support)
+   Compiling codex-diagnostics v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/diagnostics)
+   Compiling codex-tools v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/tools)
+   Compiling codex-mcp v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/codex-mcp)
+   Compiling codex-context-fragments v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/context-fragments)
+   Compiling codex-file-search v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/file-search)
+   Compiling codex-utils-cargo-bin v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/cargo-bin)
+   Compiling codex-rollout v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/rollout)
+   Compiling codex-extension-api v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/extension-api)
+   Compiling codex-experimental-api-macros v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/codex-experimental-api-macros)
+   Compiling codex-app-server-protocol-noop-macros v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/app-server-protocol-noop-macros)
+   Compiling serde-saphyr v2.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/serde-saphyr-2.0.0)
+   Compiling codex-app-server-protocol v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/app-server-protocol)
+   Compiling codex-skills v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/skills)
+   Compiling codex-utils-yaml v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/yaml)
+   Compiling zip v9.1.3 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/third_party/zip-9.1.3)
+   Compiling codex-hooks v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hooks)
+   Compiling codex-apply-patch v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/apply-patch)
+   Compiling codex-shell-escalation v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/shell-escalation)
+   Compiling codex-utils-audio v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/audio)
+   Compiling codex-prompts v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/prompts)
+   Compiling codex-rollout-trace v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/rollout-trace)
+   Compiling codex-agent-graph-store v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/agent-graph-store)
+   Compiling codex-memories-read v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/memories/read)
+   Compiling codex-utils-stream-parser v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/stream-parser)
+   Compiling codex-hepta-cognitive-types v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-cognitive-types)
+   Compiling codex-analytics v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/analytics)
+   Compiling codex-core-plugins v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/core-plugins)
+   Compiling codex-skills-extension v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/skills)
+   Compiling codex-thread-store v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/thread-store)
+   Compiling codex-hepta-memory-retrieval v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-memory-retrieval)
+   Compiling codex-hepta-prompt-registry v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-prompt-registry)
+   Compiling codex-hepta-paths v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-paths)
+   Compiling codex-hepta-kg v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-kg)
+   Compiling codex-hepta-operations v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-operations)
+   Compiling codex-core v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/core)
+   Compiling codex-hepta-cognitive-read v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-cognitive-read)
+   Compiling codex-backend-openapi-models v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/codex-backend-openapi-models)
+   Compiling codex-linux-sandbox v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/linux-sandbox)
+   Compiling codex-backend-client v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/backend-client)
+   Compiling codex-hepta-memory-federation v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-memory-federation)
+   Compiling codex-process-hardening v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/process-hardening)
+   Compiling codex-hepta-memory v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-memory)
+   Compiling codex-hepta-intuition v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-intuition)
+   Compiling codex-hepta-learning-ledger v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-learning-ledger)
+   Compiling codex-arg0 v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/arg0)
+   Compiling codex-home v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/codex-home)
+   Compiling codex-hepta-authbus v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-authbus)
+   Compiling codex-uds v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/uds)
+   Compiling codex-hepta-evidence v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-evidence)
+   Compiling codex-connectors-extension v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/connectors)
+   Compiling codex-utils-cli v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/cli)
+   Compiling codex-hepta-governance v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/hepta-governance)
+   Compiling codex-hepta-memory-extension v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/hepta-memory)
+warning: associated function `new` is never used
+   --> ext/hepta-memory/src/cognitive/mod.rs:274:19
+    |
+273 | impl CognitiveExtension {
+    | ----------------------- associated function in this implementation
+274 |     pub(crate) fn new(runtime: CognitiveRuntime) -> Self {
+    |                   ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `codex-hepta-memory-extension` (lib) generated 1 warning
+   Compiling codex-file-watcher v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/file-watcher)
+   Compiling codex-git-attribution v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/git-attribution)
+   Compiling codex-hepta-prompt-extension v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/hepta-prompt)
+   Compiling codex-memories-write v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/memories/write)
+   Compiling codex-external-agent-migration v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/external-agent-migration)
+   Compiling codex-goal-extension v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/goal)
+   Compiling codex-agent-extension v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/agent)
+   Compiling codex-cloud-config v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/cloud-config)
+   Compiling codex-chatgpt v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/chatgpt)
+   Compiling codex-web-search-extension v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/web-search)
+   Compiling codex-app-server-transport v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/app-server-transport)
+   Compiling codex-history-notes-extension v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/history-notes)
+   Compiling codex-guardian-v2 v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/guardian-v2)
+   Compiling codex-image-generation-extension v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/image-generation)
+   Compiling codex-queue-extension v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/queue)
+   Compiling codex-mcp-extension v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/mcp)
+   Compiling codex-memories-extension v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/ext/memories)
+   Compiling codex-hepta-wire v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-wire)
+   Compiling codex-hepta-ndu v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-ndu)
+   Compiling codex-utils-json-to-toml v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/utils/json-to-toml)
+   Compiling codex-app-server v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/app-server)
+   Compiling codex-hepta-intelligence-eval v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-intelligence-eval)
+   Compiling codex-hepta-automation v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-automation)
+   Compiling codex-hepta-fleet v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-fleet)
+   Compiling codex-hepta-infer-core v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-neuron)
+   Compiling codex-hepta-agent-protocol v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-agent-protocol)
+   Compiling codex-hepta-control-plane v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-control-plane)
+   Compiling codex-hepta-context-compiler v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-context-compiler)
+   Compiling codex-hepta-prompt-optimizer v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-prompt-optimizer)
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-learning-artifacts)
+   Compiling codex-hepta-plasticity v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-plasticity)
+   Compiling codex-hepta-objective v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-objective)
+   Compiling codex-app-server-client v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/app-server-client)
+   Compiling codex-hepta-codex-adapter v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-codex-adapter)
+   Compiling codex-hepta-intelligence v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-intelligence)
+   Compiling codex-hepta-bellman-operator v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-bellman-operator)
+   Compiling codex-hepta-cognitive-store v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-cognitive-store)
+   Compiling codex-hepta-compact-engine v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-compact-engine)
+   Compiling core_test_support v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/core/tests/common)
+   Compiling codex-hepta-agentd v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-agentd)
+   Compiling codex-hepta-matrix-protocol v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-matrix-protocol)
+   Compiling codex-hepta-supervisor v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-supervisor)
+warning: field `handle` is never read
+  --> hepta-agentd/src/plasticity_learning_producer.rs:24:5
+   |
+23 | pub(crate) struct AgentdLearningPlasticityProducerV1 {
+   |                   ---------------------------------- field in this struct
+24 |     handle: PlasticityRuntimeHandleV1,
+   |     ^^^^^^
+   |
+   = note: `AgentdLearningPlasticityProducerV1` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `submit_parameter` and `submit_topology` are never used
+  --> hepta-agentd/src/plasticity_learning_producer.rs:32:25
+   |
+27 | impl AgentdLearningPlasticityProducerV1 {
+   | --------------------------------------- methods in this implementation
+...
+32 |     pub(crate) async fn submit_parameter(
+   |                         ^^^^^^^^^^^^^^^^
+...
+40 |     pub(crate) async fn submit_topology(
+   |                         ^^^^^^^^^^^^^^^
+
+warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used
+   --> hepta-agentd/src/state.rs:245:25
+    |
+ 79 | impl AgentdState {
+    | ---------------- methods in this implementation
+...
+245 |     pub(crate) async fn submit_parameter_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+262 |     pub(crate) async fn submit_topology_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `read_restart_journal` is never used
+   --> hepta-supervisor/src/restart_journal.rs:395:15
+    |
+395 | pub(crate) fn read_restart_journal(
+    |               ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `restore_window` is never used
+   --> hepta-supervisor/src/restart_journal.rs:438:15
+    |
+438 | pub(crate) fn restore_window(
+    |               ^^^^^^^^^^^^^^
+
+warning: methods `reset_restart_budget_for_release`, `reset_restart_budget`, and `restore_restart_budget` are never used
+  --> hepta-supervisor/src/restart_state.rs:37:19
+   |
+19 | impl<D: ProcessDriver> Supervisor<D> {
+   | ------------------------------------ methods in this implementation
+...
+37 |     pub(crate) fn reset_restart_budget_for_release(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+47 |     pub(crate) fn reset_restart_budget(
+   |                   ^^^^^^^^^^^^^^^^^^^^
+...
+64 |     pub(crate) fn restore_restart_budget(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `reset_slot_restart_budget` is never used
+   --> hepta-supervisor/src/restart_state.rs:147:4
+    |
+147 | fn reset_slot_restart_budget<P>(slot: &mut AgentSlot<P>) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `restart_window_started_at`, `restart_window_started_unix_millis`, `restart_automatic`, and `restart_exhausted` are never read
+   --> hepta-supervisor/src/runtime.rs:160:9
+    |
+147 | pub(crate) struct AgentSlot<P> {
+    |                   --------- fields in this struct
+...
+160 |     pub restart_window_started_at: Option<Instant>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+161 |     pub restart_window_started_unix_millis: Option<u64>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+162 |     pub restart_retry_at: Option<Instant>,
+163 |     pub restart_automatic: bool,
+    |         ^^^^^^^^^^^^^^^^^
+164 |     pub restart_after_exit: bool,
+165 |     pub restart_exhausted: bool,
+    |         ^^^^^^^^^^^^^^^^^
+
+warning: `codex-hepta-supervisor` (lib) generated 5 warnings
+   Compiling codex-hepta-infer-worker-host v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/hepta-infer-worker-host)
+warning: `codex-hepta-agentd` (lib) generated 3 warnings
+   Compiling app_test_support v0.0.0 (/var/tmp/hepta-rsi-1596-recovery/owner-cell-db722/codex-rs/app-server/tests/common)
+warning: type `shared_terminal_runtime_tests::support::Signing` is more private than the item `shared_terminal_runtime_tests::support::Fixture::signing`
+  --> hepta-agentd/src/shared_terminal_runtime_test_support.rs:99:5
+   |
+99 |     pub signing: Signing,
+   |     ^^^^^^^^^^^^^^^^^^^^ field `shared_terminal_runtime_tests::support::Fixture::signing` is reachable at visibility `pub(crate)`
+   |
+note: but type `shared_terminal_runtime_tests::support::Signing` is only usable at visibility `pub(in crate::intuition_policy::shared_terminal_runtime_tests)`
+  --> hepta-agentd/src/shared_terminal_runtime_test_support.rs:35:1
+   |
+35 | pub(super) struct Signing(owners::Signing);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: `#[warn(private_interfaces)]` on by default
+
+warning: function `revalidate` is never used
+   --> hepta-agentd/src/cognitive_context.rs:232:21
+    |
+232 | pub(crate) async fn revalidate(
+    |                     ^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `read_with_retrieval_context` is never used
+  --> hepta-agentd/src/cognitive_context_core.rs:83:21
+   |
+83 | pub(crate) async fn read_with_retrieval_context(
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `now_ms` is never used
+  --> hepta-agentd/src/native_terminal_owners_test_support.rs:18:15
+   |
+18 | pub(crate) fn now_ms() -> TestResult<u64> {
+   |               ^^^^^^
+
+warning: `codex-hepta-agentd` (lib test) generated 4 warnings
+    Finished `test` profile [unoptimized] target(s) in 4m 18s
+────────────
+ Nextest run ID 5c8993a5-17fc-4ddf-b71f-191f88944975 with nextest profile: local
+    Starting 280 tests across 1 binary
+        PASS [   0.004s] (  1/280) codex-hepta-agentd app_runtime::tests::agentd_forces_hepta_turn_recovery_on
+        PASS [   0.005s] (  2/280) codex-hepta-agentd app_runtime::tests::agentd_forces_explicit_cognitive_write_profile_state
+        PASS [   0.004s] (  3/280) codex-hepta-agentd app_runtime::tests::manifest_queue_capacity_reaches_app_server_runtime_options_exactly
+        PASS [   0.116s] (  4/280) codex-hepta-agentd authbus_dispatch::tests::abandoned_first_claim_without_admission_is_quarantined_after_lookup_missing
+        PASS [   0.108s] (  5/280) codex-hepta-agentd authbus_dispatch::tests::matching_receipt_metadata_with_different_queue_input_never_acknowledges
+        PASS [   0.215s] (  6/280) codex-hepta-agentd authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_keeps_half_configuration_and_production_closed
+        PASS [   0.237s] (  7/280) codex-hepta-agentd authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_rejects_provider_returned_substitution_before_runner
+        PASS [   0.118s] (  8/280) codex-hepta-agentd authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_uses_real_publication_and_exact_retry_stays_unready
+        PASS [   0.355s] (  9/280) codex-hepta-agentd authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay
+        PASS [   1.251s] ( 10/280) codex-hepta-agentd authbus_dispatch::tests::lost_queue_reply_recovers_from_sqlite_using_lookup_only_and_exact_receipt
+        PASS [   0.128s] ( 11/280) codex-hepta-agentd authbus_dispatch::tests::objective_input_tests::objective_input_capture_crosses_real_signed_control_and_refuses_forged_inputs
+        PASS [   0.119s] ( 12/280) codex-hepta-agentd authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_refuses_large_real_objective_without_affecting_run
+        PASS [   0.170s] ( 13/280) codex-hepta-agentd authbus_dispatch::tests::ready_generation_and_owner_private_trust_are_required_before_admission
+        PASS [   0.382s] ( 14/280) codex-hepta-agentd authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission
+        PASS [   0.115s] ( 15/280) codex-hepta-agentd authbus_dispatch::tests::revocation_during_queue_request_prevents_success_ack
+        PASS [   0.023s] ( 16/280) codex-hepta-agentd automation::service_tests::process_shutdown_does_not_turn_into_durable_timer_retirement
+        PASS [   0.110s] ( 17/280) codex-hepta-agentd automation::service_tests::cancellation_preserves_in_flight_queue_ack_before_scheduler_exit
+        PASS [   0.028s] ( 18/280) codex-hepta-agentd automation::service_tests::production_constructor_never_resumes_a_draining_owner
+        PASS [   0.025s] ( 19/280) codex-hepta-agentd automation::service_tests::production_constructor_rejects_mismatched_identity_before_spawn
+        PASS [   2.038s] ( 20/280) codex-hepta-agentd automation::service_tests::production_constructor_keeps_retired_timer_absent_after_reopen
+        PASS [   2.036s] ( 21/280) codex-hepta-agentd automation::service_tests::production_service_retirement_drains_owner_then_unpublishes_only_automation
+        PASS [   0.007s] ( 22/280) codex-hepta-agentd automation::tests::automation_reconcile_payload_uses_stable_client_identity
+        PASS [   0.004s] ( 23/280) codex-hepta-agentd automation::tests::dispatch_retry_budget_is_bounded_and_progress_resets_it
+        PASS [   0.004s] ( 24/280) codex-hepta-agentd automation::tests::queue_failures_after_admission_seam_are_never_dispatch_retries
+        PASS [   0.005s] ( 25/280) codex-hepta-agentd automation_effect_host::reconciliation_outcome_keeps_receipts_out_of_line
+        PASS [   0.095s] ( 26/280) codex-hepta-agentd automation_effect_host::tests::host_dispatches_exact_wire_payload_once
+        PASS [   0.006s] ( 27/280) codex-hepta-agentd automation_effect_host::tests::protected_file_observes_only_bounded_private_regular_bytes
+        PASS [   2.050s] ( 28/280) codex-hepta-agentd automation::service_tests::unknown_owner_dispatch_prevents_retirement_and_replacement_after_reopen
+        PASS [   0.033s] ( 29/280) codex-hepta-agentd browser_servo::tests::challenge_request_digest_must_match_signed_final_use_binding
+        PASS [   0.066s] ( 30/280) codex-hepta-agentd browser_servo::tests::final_use_fence_covers_exactly_the_browser_local_dispatch_boundary
+        PASS [   0.007s] ( 31/280) codex-hepta-agentd browser_servo::tests::non_effect_calls_never_enter_final_use_authority
+        PASS [   0.005s] ( 32/280) codex-hepta-agentd cell_split_owner::tests::artifact_identity_is_independent_from_cell_and_candidate_ids
+        PASS [   0.006s] ( 33/280) codex-hepta-agentd cell_split_owner::tests::bootstrap_repositions_nonzero_cursor_on_an_empty_file
+        PASS [   0.005s] ( 34/280) codex-hepta-agentd cell_split_owner::tests::canonical_plan_binding_separates_identity_boundaries
+        PASS [   0.005s] ( 35/280) codex-hepta-agentd cell_split_owner::tests::complete_invalid_frame_is_never_silently_repaired
+        PASS [   0.006s] ( 36/280) codex-hepta-agentd cell_split_owner::tests::externally_acknowledged_history_cannot_be_rolled_back
+        PASS [   0.005s] ( 37/280) codex-hepta-agentd cell_split_owner::tests::incomplete_tail_is_repaired_only_beyond_authenticated_anchor
+        PASS [   0.005s] ( 38/280) codex-hepta-agentd cell_split_owner::tests::live_owner_rejects_a_truncated_ledger_before_any_side_effect
+        PASS [   0.005s] ( 39/280) codex-hepta-agentd cell_split_owner::tests::live_owner_rejects_same_length_accepted_frame_tampering_before_resume
+        PASS [   0.004s] ( 40/280) codex-hepta-agentd cell_split_owner::tests::live_owner_rejects_same_length_header_tampering_before_any_external_effect
+        PASS [   0.007s] ( 41/280) codex-hepta-agentd cell_split_owner::tests::lost_ack_recovers_from_authoritative_readback_without_repeating_effect
+        PASS [   0.005s] ( 42/280) codex-hepta-agentd cell_split_owner::tests::observer_ack_is_required_before_first_external_mutation
+        PASS [   0.004s] ( 43/280) codex-hepta-agentd cell_split_owner::tests::owner_locks_are_exclusive_and_scope_bound
+        PASS [   0.004s] ( 44/280) codex-hepta-agentd cell_split_owner::tests::public_recovery_requires_independently_authenticated_observer_anchor
+        PASS [   0.004s] ( 45/280) codex-hepta-agentd cell_split_owner::tests::recovery_rejects_oversized_journal_without_mutating_it
+        PASS [   0.007s] ( 46/280) codex-hepta-agentd cell_split_owner::tests::route_cas_failure_keeps_predecessor_fenced_and_cutover_pending
+        PASS [   0.004s] ( 47/280) codex-hepta-agentd cell_split_owner::tests::selection_candidate_mapping_changes_operation_keys
+        PASS [   0.006s] ( 48/280) codex-hepta-agentd cell_split_owner::tests::split_binding_rejects_rebound_baseline_and_future_window
+        PASS [   0.009s] ( 49/280) codex-hepta-agentd cell_split_owner::tests::split_requires_independent_selection_and_final_use_before_fence
+        PASS [   0.008s] ( 50/280) codex-hepta-agentd cell_split_owner::tests::stale_observation_blocks_further_mutations
+        PASS [   0.007s] ( 51/280) codex-hepta-agentd cell_split_owner::tests::terminal_receipt_without_independent_ack_is_not_completed
+        PASS [   0.081s] ( 52/280) codex-hepta-agentd cognitive_context::core::tests::budget::byte_cut_cannot_hide_an_unsupported_candidate_from_whole_batch_abstention
+        PASS [   0.088s] ( 53/280) codex-hepta-agentd cognitive_context::core::tests::budget::learned_ranker_can_select_a_candidate_outside_legacy_top_four
+        PASS [   0.102s] ( 54/280) codex-hepta-agentd cognitive_context::core::tests::budget::learned_winner_survives_legacy_byte_cut_and_response_stays_bounded
+        PASS [   0.082s] ( 55/280) codex-hepta-agentd cognitive_context::core::tests::budget::oversized_learned_winner_does_not_consume_the_only_result_slot
+        PASS [   0.051s] ( 56/280) codex-hepta-agentd cognitive_context::core::tests::context_reads_real_owner_content_and_removes_committed_tombstones
+        PASS [   0.005s] ( 57/280) codex-hepta-agentd cognitive_context::core::tests::encoded_read_budget_unavailability_is_local_not_store_failure
+        PASS [   0.045s] ( 58/280) codex-hepta-agentd cognitive_context::core::tests::final_use_binds_complete_owner_cut_not_only_memory_snapshot
+        PASS [   0.051s] ( 59/280) codex-hepta-agentd cognitive_context::core::tests::hnmf::changed_hnmf_context_before_publication_fails_closed
+        PASS [   0.055s] ( 60/280) codex-hepta-agentd cognitive_context::core::tests::hnmf::current_hnmf_context_filters_owner_candidates_before_delivery
+        PASS [   0.055s] ( 61/280) codex-hepta-agentd cognitive_context::core::tests::hnmf::final_use_revalidation_rejects_changed_hnmf_context
+        PASS [   0.053s] ( 62/280) codex-hepta-agentd cognitive_context::core::tests::hnmf::owner_drift_during_hnmf_final_use_validation_fails_closed
+        PASS [   0.052s] ( 63/280) codex-hepta-agentd cognitive_context::core::tests::hnmf::owner_drift_during_hnmf_publication_validation_fails_closed
+        PASS [   0.057s] ( 64/280) codex-hepta-agentd cognitive_context::core::tests::hnmf::owner_drift_during_hnmf_wrapper_validation_fails_closed
+        PASS [   0.006s] ( 65/280) codex-hepta-agentd cognitive_context::integrity_tests::substituted_plan_receipt_is_rejected_by_generation_lease
+        PASS [   0.003s] ( 66/280) codex-hepta-agentd cognitive_ranker::metric_tests::ranker_metrics_snapshot_is_monotonic_and_reason_specific
+        PASS [   0.031s] ( 67/280) codex-hepta-agentd cognitive_ranker::tests::current_loaded_model_changes_read_order_and_abstains_on_unseen_or_corrected_records
+        PASS [   0.026s] ( 68/280) codex-hepta-agentd cognitive_ranker::tests::missing_or_revoked_current_witness_closes_ranker_without_baseline_fallback
+        PASS [   0.040s] ( 69/280) codex-hepta-agentd cognitive_ranker::tests::new_generation_candidate_changes_behavior_and_explicit_predecessor_reload_restores_it
+        PASS [   0.165s] ( 70/280) codex-hepta-agentd cognitive_ranker::tests::running_socket_uses_launch_bound_model_and_isolates_ranker_revocation
+        PASS [   0.110s] ( 71/280) codex-hepta-agentd cognitive_ranker::tests::sqlite_read_consumer_uses_fitted_order_before_limit_and_rechecks_deletion
+        PASS [   0.014s] ( 72/280) codex-hepta-agentd cognitive_retrieval_learning::tests::different_rpc_ids_create_distinct_assignment_records
+        PASS [   0.017s] ( 73/280) codex-hepta-agentd cognitive_retrieval_learning::tests::historical_assignment_retry_keeps_original_predecessor_after_later_appends
+        PASS [   0.014s] ( 74/280) codex-hepta-agentd cognitive_retrieval_learning::tests::indexed_historical_identity_does_not_accept_changed_assignment
+        PASS [   0.012s] ( 75/280) codex-hepta-agentd cognitive_retrieval_learning::tests::same_rpc_and_observation_replays_idempotently
+        PASS [   0.012s] ( 76/280) codex-hepta-agentd cognitive_retrieval_learning::tests::same_rpc_with_different_assignment_is_identity_conflict
+        PASS [   0.004s] ( 77/280) codex-hepta-agentd compaction_checkpoint_host::tests::rolling_timing_window_retains_only_recent_completed_operations
+        PASS [   0.004s] ( 78/280) codex-hepta-agentd config::tests::cognitive_retrieval_process_profile_is_explicit_and_fail_closed
+        PASS [   0.006s] ( 79/280) codex-hepta-agentd config::tests::config_binds_exact_registered_agent_roots_and_workspace
+        PASS [   0.004s] ( 80/280) codex-hepta-agentd control::tests::accept_path_authenticates_before_consuming_a_permit
+        PASS [   0.005s] ( 81/280) codex-hepta-agentd control::tests::control_peer_check_runs_before_control_frames
+        PASS [   1.153s] ( 82/280) codex-hepta-agentd cross_owner_terminal::tests::corrected_b_evaluation_closes_selection_that_alone_is_still_live
+        PASS [   5.009s] ( 83/280) codex-hepta-agentd automation_recovery::tests::stalled_observation_times_out_and_releases_inflight_future
+        PASS [   1.211s] ( 84/280) codex-hepta-agentd cross_owner_terminal::tests::current_dataset_withdrawal_blocks_reuse_while_grant_selection_and_historical_ack_remain
+        PASS [   1.382s] ( 85/280) codex-hepta-agentd cross_owner_terminal::tests::final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work
+        PASS [   0.961s] ( 86/280) codex-hepta-agentd cross_owner_terminal::tests::preview_reads_actual_pinned_bytes_without_candidate_fallback
+        PASS [   1.093s] ( 87/280) codex-hepta-agentd cross_owner_terminal::tests::receiver_policy_pins_owner_selector_workspace_and_failed_cache_does_not_revive
+        PASS [   1.045s] ( 88/280) codex-hepta-agentd cross_owner_terminal::tests::separate_clocks_expiry_and_cross_trust_signature_substitution_fail_closed
+        PASS [   1.258s] ( 89/280) codex-hepta-agentd cross_owner_terminal::tests::two_actual_owners_use_immutable_model_after_separate_grants_then_b_revokes
+        PASS [   0.006s] ( 90/280) codex-hepta-agentd error::tests::compaction_error_preserves_the_wire_message_and_the_recovery_advice
+        PASS [   0.004s] ( 91/280) codex-hepta-agentd error::tests::intuition_policy_service_error_keeps_its_type_and_stable_code
+        PASS [   0.004s] ( 92/280) codex-hepta-agentd event_buffer::tests::bounded_buffer_reports_cursor_gap_and_resumes
+        PASS [   0.063s] ( 93/280) codex-hepta-agentd intelligence_product::evaluation_tests::evaluator_key_epoch_expiry_and_signed_metrics_are_not_self_asserted
+        PASS [   0.032s] ( 94/280) codex-hepta-agentd intelligence_product::evaluation_tests::signed_candidate_passes_only_with_bound_owner_run_context_and_root_trust
+        PASS [   0.050s] ( 95/280) codex-hepta-agentd intelligence_product::evaluation_tests::signed_use_rejects_context_snapshot_candidate_set_and_run_substitution
+        PASS [   0.008s] ( 96/280) codex-hepta-agentd intelligence_product::tests::aborted_owner_work_retains_its_budget_until_computation_finishes
+        PASS [   1.364s] ( 97/280) codex-hepta-agentd cross_owner_terminal::tests::valid_signatures_cannot_replace_model_provenance_publication_or_evaluation_identity
+        PASS [   0.033s] ( 98/280) codex-hepta-agentd intelligence_product::tests::missing_current_owner_fails_before_product_use
+        PASS [   0.201s] ( 99/280) codex-hepta-agentd intelligence_product::tests::canonical_runner_uses_the_durable_running_generation_and_fence
+        PASS [   0.107s] (100/280) codex-hepta-agentd intelligence_product::tests::signed::signed_input_cannot_install_host_trust_or_change_actual_context
+        PASS [   0.016s] (101/280) codex-hepta-agentd intelligence_product::tests::total_budget_timeout_never_creates_a_dispatch_or_ledger_capability
+        PASS [   0.015s] (102/280) codex-hepta-agentd intelligence_product::tests::unsigned_currentness_substitution_fails_before_owner_use
+        PASS [   0.215s] (103/280) codex-hepta-agentd intelligence_product::tests::signed::signed_evaluation_completes_existing_owner_preparation_and_run_admission
+        PASS [   0.103s] (104/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::capture::native_capture_cancellation_leaves_no_current_use_from_preparation
+        PASS [   0.196s] (105/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::capture::native_capture_prepared_handles_cannot_cross_runtime_owners
+        PASS [   0.119s] (106/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::capture::native_capture_preserves_censored_usefulness_and_distinct_generations
+        PASS [   0.196s] (107/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::capture::native_capture_rechecks_source_revision_and_revocation_after_prepare
+        PASS [   0.121s] (108/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::capture::native_capture_rejects_changed_support_outcome_and_signer_without_writes
+        PASS [   0.101s] (109/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::capture::native_capture_wire_preserves_exact_claims_and_rejects_malformed_shapes
+        PASS [   0.006s] (110/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::cross_owner_relation::incomplete_or_ambiguous_material_is_refused_before_signing
+        PASS [   0.123s] (111/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::cross_owner_relation::original_signature_cannot_authorize_a_changed_relation_commitment
+        PASS [   0.026s] (112/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::cross_owner_relation::variable_length_identity_fields_cannot_alias_or_escape_the_domain
+        PASS [   2.112s] (113/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::capture::native_capture_dropped_reply_recovers_exact_ack_after_expiry_and_revoke
+        PASS [   0.107s] (114/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::native_config_rejects_a_different_writer_with_identical_trust
+        PASS [   0.108s] (115/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::native_preserves_committed_but_unacknowledged_receipt_on_real_witness_failure
+        PASS [   0.100s] (116/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::native_queue_is_bounded_and_cancelling_a_waiter_preserves_admitted_work
+        PASS [   0.147s] (117/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::native_queued_signature_expiry_is_checked_at_owner_use
+        PASS [   0.093s] (118/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::native_readiness_and_actual_fleet_generation_fence_every_request
+        PASS [   0.103s] (119/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::native_reads_the_existing_product_sink_and_appends_ms_signed_outcome
+        PASS [   2.100s] (120/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::historical::native_lost_reply_remains_exactly_queryable_after_original_evidence_expires
+        PASS [   0.390s] (121/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::training::native_original_sink_to_bound_training_publication_load_and_current_use
+        PASS [   0.005s] (122/280) codex-hepta-agentd intuition_policy::tests::failed_reconciliation_preserves_the_first_durable_commit
+        PASS [   0.095s] (123/280) codex-hepta-agentd intuition_policy::tests::final_use_samples_the_clock_while_holding_the_writer
+        PASS [   0.005s] (124/280) codex-hepta-agentd intuition_policy::tests::host_identity_and_owner_pins_fail_closed_before_policy_admission
+        PASS [   0.005s] (125/280) codex-hepta-agentd intuition_policy::tests::prepared_time_rejects_expiry_and_clock_rollback
+        PASS [   0.005s] (126/280) codex-hepta-agentd intuition_policy::tests::product_host_binding_mutation_covers_every_profile_pin
+        PASS [   0.004s] (127/280) codex-hepta-agentd intuition_policy::tests::successful_reconciliation_returns_the_verified_replay_receipt
+        PASS [   0.004s] (128/280) codex-hepta-agentd intuition_policy_service::admission::tests::intuition_policy_admission_binding_changes_with_service_host_or_authentication
+        PASS [   0.004s] (129/280) codex-hepta-agentd intuition_policy_service::admission::tests::intuition_policy_admission_each_downstream_failure_keeps_the_original_receipt
+        PASS [   0.004s] (130/280) codex-hepta-agentd intuition_policy_service::admission::tests::intuition_policy_admission_explicit_compatibility_does_not_fabricate_a_receipt
+        PASS [   0.003s] (131/280) codex-hepta-agentd intuition_policy_service::admission::tests::intuition_policy_admission_mismatch_keeps_policy_receipt_and_typed_cause
+        PASS [   0.004s] (132/280) codex-hepta-agentd intuition_policy_service::admission::tests::intuition_policy_admission_preserves_complete_abstention_receipt
+        PASS [   0.005s] (133/280) codex-hepta-agentd intuition_policy_service::admission::tests::intuition_policy_admission_preserves_complete_slow_path_receipt
+        PASS [   0.004s] (134/280) codex-hepta-agentd intuition_policy_service::admission::tests::intuition_policy_admission_rejects_zero_binding_and_keeps_its_receipt
+        PASS [   0.004s] (135/280) codex-hepta-agentd intuition_policy_service::tests::intuition_policy_post_commit_check_error_is_not_an_uncommitted_failure
+        PASS [   0.005s] (136/280) codex-hepta-agentd intuition_policy_service::tests::intuition_policy_post_commit_rejection_preserves_exact_receipt
+        PASS [   0.004s] (137/280) codex-hepta-agentd intuition_policy_service::tests::intuition_policy_post_commit_success_retains_the_same_receipt
+        PASS [   0.005s] (138/280) codex-hepta-agentd intuition_policy_serving::tests::compatibility_profile_must_be_explicit
+        PASS [   0.004s] (139/280) codex-hepta-agentd intuition_policy_serving::tests::decision_parity_rejects_zero_missing_duplicate_and_changed_propensity
+        PASS [   0.005s] (140/280) codex-hepta-agentd intuition_policy_serving::tests::decision_parity_requires_exact_selected_candidate_and_propensity
+        PASS [   0.004s] (141/280) codex-hepta-agentd intuition_policy_serving::tests::malformed_profiles_do_not_fall_back
+        PASS [   0.004s] (142/280) codex-hepta-agentd intuition_policy_serving::tests::missing_profile_defaults_to_production_in_all_builds
+        PASS [   0.004s] (143/280) codex-hepta-agentd intuition_policy_serving::tests::production_profile_rejects_missing_or_legacy_only_host
+        PASS [   0.004s] (144/280) codex-hepta-agentd intuition_policy_serving::tests::telemetry_dimensions_are_stable_and_low_cardinality
+        PASS [   0.004s] (145/280) codex-hepta-agentd intuition_policy_serving::tests::telemetry_retains_static_policy_reason_without_request_details
+        PASS [   0.004s] (146/280) codex-hepta-agentd intuition_policy_serving::tests::terminal_outcome_parity_preserves_disposition_class
+        PASS [   0.004s] (147/280) codex-hepta-agentd lane_b_runtime::tests::active_run_capacity_is_bound_by_runtime_composition
+        PASS [   0.004s] (148/280) codex-hepta-agentd lane_b_runtime::tests::cancellation_preserves_the_dispatch_boundary_and_reason
+        PASS [   0.004s] (149/280) codex-hepta-agentd lane_b_runtime::tests::drain_closes_admission_and_preserves_dispatch_uncertainty
+        PASS [   0.004s] (150/280) codex-hepta-agentd lane_b_runtime::tests::freezes_the_complete_run_tuple_before_context_attachment
+        PASS [   0.016s] (151/280) codex-hepta-agentd lane_b_runtime::tests::indeterminate_outcomes_reconcile_without_redispatch_or_leaked_capacity
+        PASS [   0.004s] (152/280) codex-hepta-agentd lane_b_runtime::tests::lifecycle_deadline_is_enforced_after_admission
+        PASS [   0.004s] (153/280) codex-hepta-agentd lane_b_runtime::tests::operation_identity_is_idempotent_only_for_equal_semantics
+        PASS [   0.005s] (154/280) codex-hepta-agentd lane_b_runtime::tests::recovery_rehydrates_only_an_indeterminate_non_redispatchable_run
+        PASS [   0.005s] (155/280) codex-hepta-agentd lane_b_runtime::tests::revalidated_durable_explicit_abstain_never_enters_runtime_admission
+        PASS [   0.004s] (156/280) codex-hepta-agentd lane_b_runtime::tests::revalidated_durable_run_start_uses_admitted_source_identity_and_exact_fence
+        PASS [   0.004s] (157/280) codex-hepta-agentd lane_b_runtime::tests::terminal_observation_is_idempotent_and_only_closed_runs_can_be_removed
+        PASS [   0.004s] (158/280) codex-hepta-agentd neuron_runtime::tests::agentd_neuron_owner_is_a_compiled_product_surface
+        PASS [   0.005s] (159/280) codex-hepta-agentd objective_runtime::tests::durable_authentication_frontier_allows_only_exact_replay
+        PASS [   0.004s] (160/280) codex-hepta-agentd objective_runtime::tests::frozen_credit_preview_requires_a_final_admitting_disposition
+        PASS [   0.005s] (161/280) codex-hepta-agentd objective_runtime::tests::legacy_record_without_protocol_identity_is_rejected_at_final_use
+        PASS [   0.018s] (162/280) codex-hepta-agentd objective_runtime::tests::recovered_authentication_rejects_revoked_and_stale_owner_trust
+        PASS [   0.004s] (163/280) codex-hepta-agentd objective_runtime::tests::runtime_consumes_compiled_record_but_not_explicit_abstain
+        PASS [   0.004s] (164/280) codex-hepta-agentd plasticity_anchor_journal::tests::journal_never_discards_a_complete_invalid_frame
+        PASS [   0.004s] (165/280) codex-hepta-agentd plasticity_anchor_journal::tests::journal_preserves_committed_anchor_across_reopen_and_generation_rollover
+        PASS [   0.004s] (166/280) codex-hepta-agentd plasticity_anchor_journal::tests::journal_repairs_only_an_incomplete_crash_tail
+        PASS [   0.004s] (167/280) codex-hepta-agentd plasticity_host::tests::anchor_store_fence_is_monotonic_and_reopen_preserves_acknowledged_state
+        PASS [   0.004s] (168/280) codex-hepta-agentd plasticity_host::tests::owner_evidence_policy_rejects_authenticated_wrong_owner
+        PASS [   0.004s] (169/280) codex-hepta-agentd plasticity_host::tests::owner_evidence_receipt_is_context_bound
+        PASS [   0.004s] (170/280) codex-hepta-agentd plasticity_host::tests::owner_evidence_rejects_context_substitution
+        PASS [   0.005s] (171/280) codex-hepta-agentd plasticity_host::tests::owner_evidence_rejects_parameter_signal_value_substitution
+        PASS [   0.004s] (172/280) codex-hepta-agentd plasticity_host::tests::owner_evidence_set_includes_mutation_policy_and_canonical_kinds
+        PASS [   0.005s] (173/280) codex-hepta-agentd plasticity_host::tests::real_append_ack_crash_then_registry_rollback_is_rejected_on_restart
+        PASS [   0.004s] (174/280) codex-hepta-agentd plasticity_host::tests::retained_external_anchor_blocks_rolled_back_registry_reopen
+        PASS [   0.004s] (175/280) codex-hepta-agentd plasticity_owner_evidence::tests::concrete_adapters_reject_rollback_frontiers_and_missing_dynamic_owner
+        PASS [   0.005s] (176/280) codex-hepta-agentd plasticity_owner_evidence::tests::concrete_dataset_and_policy_adapters_bind_live_frontiers
+        PASS [   0.006s] (177/280) codex-hepta-agentd plasticity_owner_evidence::tests::dynamic_owner_adapters_bind_ndu_neuron_broadcast_and_exact_signal_values
+        PASS [   0.006s] (178/280) codex-hepta-agentd plasticity_owner_evidence::tests::dynamic_owner_adapters_reject_ndu_rollback_and_unavailable_neuron_owner
+        PASS [   0.005s] (179/280) codex-hepta-agentd plasticity_owner_evidence::tests::dynamic_owner_adapters_reject_stale_wrong_owner_and_value_substitution
+        PASS [   0.004s] (180/280) codex-hepta-agentd plasticity_process_bootstrap::neuron_chain_recovery::tests::chain_admission_requires_an_owned_regular_file
+        PASS [   0.004s] (181/280) codex-hepta-agentd plasticity_process_bootstrap::neuron_chain_recovery::tests::selects_legacy_file_or_only_a_bounded_chain
+        PASS [   0.004s] (182/280) codex-hepta-agentd plasticity_process_bootstrap::tests::descriptor_digest_rejects_byte_substitution
+        PASS [   0.004s] (183/280) codex-hepta-agentd plasticity_process_bootstrap::tests::mutable_owner_hardlink_alias_is_rejected
+        PASS [   0.159s] (184/280) codex-hepta-agentd plasticity_runtime::lifetime_tests::admission_tests::plasticity_owner_rejects_each_closed_prerequisite_without_durable_writes
+        PASS [   1.355s] (185/280) codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::training::native_bound_prediction_consumes_successor_and_rejects_identity_substitution
+        PASS [   0.143s] (186/280) codex-hepta-agentd plasticity_runtime::lifetime_tests::agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently
+        PASS [   0.006s] (187/280) codex-hepta-agentd plasticity_runtime::tests::runtime_queue_capacity_is_bounded
+        PASS [   0.005s] (188/280) codex-hepta-agentd prompt_runtime::tests::dispatch_without_terminal_reopens_as_unknown_and_blocks_blind_retry
+        PASS [   0.004s] (189/280) codex-hepta-agentd prompt_runtime::tests::final_delivered_terminal_releases_staged_turn
+        PASS [   0.006s] (190/280) codex-hepta-agentd prompt_runtime::tests::indeterminate_terminal_reopens_blocked_and_reconciles_monotonically
+        PASS [   0.004s] (191/280) codex-hepta-agentd prompt_runtime::tests::non_dispatch_terminal_is_idempotent_and_retains_stage_for_retry
+        PASS [   0.005s] (192/280) codex-hepta-agentd prompt_runtime::tests::not_dispatched_retry_then_final_delivery_reopens_without_stale_stage_requirement
+        PASS [   0.004s] (193/280) codex-hepta-agentd prompt_runtime::tests::owner_remains_send_sync_with_fault_injection
+        PASS [   0.021s] (194/280) codex-hepta-agentd prompt_runtime::tests::named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host
+        PASS [   0.005s] (195/280) codex-hepta-agentd prompt_runtime::tests::post_rename_ack_loss_poison_reopens_to_dispatch_claim_not_absent
+        PASS [   0.004s] (196/280) codex-hepta-agentd prompt_runtime::tests::staged_attachment_is_bound_to_exact_thread_and_turn
+        PASS [   0.004s] (197/280) codex-hepta-agentd research_joint_portfolio::tests::clean_policy_needs_no_counterfactual_refinement_support
+        PASS [   0.009s] (198/280) codex-hepta-agentd research_joint_portfolio::tests::complete_table_budget_and_cancellation_fail_before_mutation
+        PASS [   0.010s] (199/280) codex-hepta-agentd research_joint_portfolio::tests::context_model_target_and_emit_mismatches_leave_snapshot_unchanged
+        PASS [   0.004s] (200/280) codex-hepta-agentd research_joint_portfolio::tests::immutable_binding_rejects_reward_contract_and_action_aliases
+        PASS [   0.004s] (201/280) codex-hepta-agentd research_joint_portfolio::tests::native_joint_values_drive_two_real_fixture_steps_then_reserved_four_output_delivery
+        PASS [   0.006s] (202/280) codex-hepta-agentd research_joint_portfolio::tests::real_ack_rejects_other_modality_mutation_or_missing_execution_source
+        PASS [   0.004s] (203/280) codex-hepta-agentd research_joint_portfolio::tests::unsupported_eligible_action_and_missing_continuation_do_not_charge
+        PASS [   0.005s] (204/280) codex-hepta-agentd runtime::tests::automation_generation_change_during_open_remains_fail_closed
+        PASS [   0.005s] (205/280) codex-hepta-agentd runtime::tests::automation_owner_fence_still_terminates_the_runtime_monitor
+        PASS [   0.004s] (206/280) codex-hepta-agentd runtime::tests::compatibility_retrieval_mode_does_not_require_hnmf_context
+        PASS [   0.005s] (207/280) codex-hepta-agentd runtime::tests::automation_owner_mismatch_remains_fail_closed
+        PASS [   0.005s] (208/280) codex-hepta-agentd runtime::tests::compatibility_retrieval_mode_rejects_hnmf_context_without_explicit_profile
+        PASS [   0.023s] (209/280) codex-hepta-agentd runtime::tests::dispatch_uncertain_tick_stays_live_for_durable_reconciliation
+        PASS [   0.063s] (210/280) codex-hepta-agentd runtime::tests::duplicate_automation_attachment_does_not_replace_the_live_store
+        PASS [   0.006s] (211/280) codex-hepta-agentd runtime::tests::generation_change_during_open_is_fenced_before_serving
+        PASS [   0.005s] (212/280) codex-hepta-agentd runtime::tests::generation_monitor_honors_host_cancellation_during_readiness_probe
+        PASS [   0.005s] (213/280) codex-hepta-agentd runtime::tests::hnmf_required_retrieval_mode_fails_closed_without_current_context
+        PASS [   0.004s] (214/280) codex-hepta-agentd runtime::tests::product_write_profile_fails_closed_when_cognitive_store_is_unavailable
+        PASS [   0.142s] (215/280) codex-hepta-agentd runtime::tests::drain_runtime_keeps_control_reconciliation_live_until_terminal_observation
+        PASS [   0.007s] (216/280) codex-hepta-agentd runtime::tests::stale_generation_is_fenced_before_cognitive_store_open
+        PASS [   0.007s] (217/280) codex-hepta-agentd runtime::tests::unavailable_automation_store_degrades_without_startup_failure
+        PASS [   0.007s] (218/280) codex-hepta-agentd runtime::tests::unavailable_cognitive_store_degrades_without_leaking_open_error
+        PASS [   0.004s] (219/280) codex-hepta-agentd runtime_tasks::failure_latch_tests::observed_required_failure_latches_stop_even_when_caller_handles_error
+        PASS [   0.005s] (220/280) codex-hepta-agentd runtime_tasks::failure_latch_tests::rejected_or_panicking_retirement_callback_latches_host_failure
+        PASS [   0.048s] (221/280) codex-hepta-agentd runtime_tasks::failure_latch_tests::retirement_timeout_does_not_masquerade_as_a_shared_fence
+        PASS [   0.006s] (222/280) codex-hepta-agentd runtime_tasks::failure_latch_tests::retirement_writer_fence_cancels_siblings_and_blocks_fresh_names
+        PASS [   0.027s] (223/280) codex-hepta-agentd runtime_tasks::failure_latch_tests::successful_optional_quarantine_does_not_latch_host_failure
+        PASS [   0.059s] (224/280) codex-hepta-agentd runtime_tasks::outcome_tests::dropped_retirement_wait_does_not_erase_an_unacknowledged_abort
+        PASS [   0.059s] (225/280) codex-hepta-agentd runtime_tasks::outcome_tests::isolated_optional_failure_does_not_poison_healthy_host
+        PASS [   0.059s] (226/280) codex-hepta-agentd runtime_tasks::outcome_tests::late_owner_acknowledgement_after_timeout_preserves_clean_shutdown
+        PASS [   0.006s] (227/280) codex-hepta-agentd runtime_tasks::outcome_tests::observed_required_failure_cannot_become_cancelled_success
+        PASS [   0.057s] (228/280) codex-hepta-agentd runtime_tasks::outcome_tests::ordinary_host_abort_does_not_invent_a_retirement_request
+        PASS [   0.006s] (229/280) codex-hepta-agentd runtime_tasks::outcome_tests::rejected_quarantine_cannot_be_reclassified_as_normal_shutdown
+        PASS [   0.005s] (230/280) codex-hepta-agentd runtime_tasks::outcome_tests::rejected_retirement_remains_failed_after_cleanup
+        PASS [   0.057s] (231/280) codex-hepta-agentd runtime_tasks::outcome_tests::shutdown_listener_failure_is_latched_across_reentry
+        PASS [   0.059s] (232/280) codex-hepta-agentd runtime_tasks::outcome_tests::successful_optional_retirement_preserves_clean_host_outcome
+        PASS [   0.589s] (233/280) codex-hepta-agentd runtime::tests::runtime_automation_store_failure_stops_only_the_scheduler_plane
+        PASS [   0.006s] (234/280) codex-hepta-agentd runtime_tasks::retirement_tests::a_writer_fence_during_retirement_still_propagates
+        PASS [   0.005s] (235/280) codex-hepta-agentd runtime_tasks::retirement_tests::failed_drain_is_quarantine_not_retirement
+        PASS [   0.005s] (236/280) codex-hepta-agentd runtime_tasks::retirement_tests::forty_first_running_service_retires_without_stopping_other_services
+        PASS [   0.005s] (237/280) codex-hepta-agentd runtime_tasks::retirement_tests::owner_retirement_rejection_or_panic_never_publishes_success
+        PASS [   0.110s] (238/280) codex-hepta-agentd runtime_tasks::outcome_tests::timed_out_retirement_aborted_by_shutdown_remains_failed
+        PASS [   0.027s] (239/280) codex-hepta-agentd runtime_tasks::retirement_tests::rejected_service_factory_is_never_invoked
+        PASS [   0.026s] (240/280) codex-hepta-agentd runtime_tasks::retirement_tests::retirement_cannot_stop_required_or_legacy_uncontracted_tasks
+        PASS [   0.029s] (241/280) codex-hepta-agentd runtime_tasks::retirement_tests::retirement_timeout_never_acknowledges_unfinished_drain
+        PASS [   0.014s] (242/280) codex-hepta-agentd runtime_tasks::service_generations::abi_tests::abi_bound_replacements_reuse_one_slot_and_reject_stale_retirement
+        PASS [   0.005s] (243/280) codex-hepta-agentd runtime_tasks::service_generations::abi_tests::incompatible_abi_never_starts_factory_or_consumes_a_slot
+        PASS [   0.016s] (244/280) codex-hepta-agentd runtime_tasks::service_generations::tests::a_drain_timeout_does_not_free_the_slot_or_acknowledge_retirement
+        PASS [   0.005s] (245/280) codex-hepta-agentd runtime_tasks::service_generations::tests::failed_retirement_callback_fences_host_without_releasing_identity
+        PASS [   0.005s] (246/280) codex-hepta-agentd runtime_tasks::service_generations::tests::quarantined_failure_is_not_an_acknowledged_retirement
+        PASS [   0.006s] (247/280) codex-hepta-agentd runtime_tasks::service_generations::tests::rejected_registration_never_invokes_factory_or_advances_fence
+        PASS [   0.018s] (248/280) codex-hepta-agentd runtime_tasks::service_generations::tests::replacements_reuse_one_slot_even_at_full_identity_capacity
+        PASS [   0.006s] (249/280) codex-hepta-agentd runtime_tasks::service_generations::tests::retired_legacy_name_cannot_bypass_its_single_use_contract
+        PASS [   0.006s] (250/280) codex-hepta-agentd runtime_tasks::service_generations::tests::stale_and_unversioned_requests_cannot_stop_or_resurrect_a_successor
+        PASS [   2.007s] (251/280) codex-hepta-agentd runtime_tasks::retirement_tests::retirement_keeps_observing_unrelated_failures
+        PASS [   0.027s] (252/280) codex-hepta-agentd runtime_tasks::tests::admission_is_bounded_and_rejects_duplicate_or_invalid_names
+        PASS [   0.007s] (253/280) codex-hepta-agentd runtime_tasks::tests::cancelled_observation_keeps_completion_identity
+        PASS [   0.005s] (254/280) codex-hepta-agentd runtime_tasks::tests::cooperative_shutdown_precedes_forced_abort
+        PASS [   0.006s] (255/280) codex-hepta-agentd runtime_tasks::tests::forty_first_service_executes_and_failure_preserves_required_services
+        PASS [   0.026s] (256/280) codex-hepta-agentd runtime_tasks::tests::generation_fence_cannot_be_downgraded_to_optional_availability
+        PASS [   0.026s] (257/280) codex-hepta-agentd runtime_tasks::tests::optional_panic_preserves_registered_identity_and_quarantines_once
+        PASS [   0.026s] (258/280) codex-hepta-agentd runtime_tasks::tests::quarantine_panic_is_fatal_and_still_drains
+        PASS [   0.026s] (259/280) codex-hepta-agentd runtime_tasks::tests::quarantine_rejection_is_fatal_and_reaps_other_tasks
+        PASS [   0.005s] (260/280) codex-hepta-agentd runtime_tasks::tests::required_clean_exit_is_not_misreported_as_success
+        PASS [   0.005s] (261/280) codex-hepta-agentd runtime_tasks::tests::shutdown_grace_cannot_be_zero_or_unbounded
+        PASS [   0.026s] (262/280) codex-hepta-agentd runtime_tasks::tests::shutdown_listener_error_does_not_detach_live_tasks
+        PASS [   2.077s] (263/280) codex-hepta-agentd runtime_tasks::service_generations::writer_tests::sqlite_writer_rotates_256_times_without_consuming_new_service_identities
+        PASS [   0.204s] (264/280) codex-hepta-agentd shared_terminal_runtime::pen_tests::pen_current_registry_corruption_never_falls_back_to_cached_bytes
+        PASS [   0.350s] (265/280) codex-hepta-agentd shared_terminal_runtime::pen_tests::pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_handle
+        PASS [   0.184s] (266/280) codex-hepta-agentd shared_terminal_runtime::pen_tests::rejection::pen_loaded_adapter_rechecks_owner_dataset_withdrawal_and_permanently_closes
+        PASS [   1.059s] (267/280) codex-hepta-agentd shared_terminal_runtime::pen_tests::pen_manifest_queue_and_shared_resident_capacity_are_bounded
+        PASS [   0.192s] (268/280) codex-hepta-agentd shared_terminal_runtime::pen_tests::rejection::pen_registered_finite_overflow_emits_no_logits_and_destroys_handle
+        PASS [   0.859s] (269/280) codex-hepta-agentd shared_terminal_runtime::pen_tests::rejection::pen_rejects_signed_wrong_family_source_normalization_and_nonfinite_payload
+        PASS [   0.008s] (270/280) codex-hepta-agentd state::isolation_tests::configured_intelligence_runner_is_not_advertised_without_daemon_ingress
+        PASS [   0.081s] (271/280) codex-hepta-agentd state::isolation_tests::current_durable_run_start_requires_live_owner_trust
+        PASS [   0.044s] (272/280) codex-hepta-agentd state::isolation_tests::daemon_control_owns_the_run_lifecycle_and_advertises_it
+        PASS [   0.006s] (273/280) codex-hepta-agentd state::isolation_tests::final_use_revalidation_rejects_stale_spawn_generation_before_store_access
+        PASS [   0.006s] (274/280) codex-hepta-agentd state::isolation_tests::missing_local_record_immediately_fences_the_serving_agent
+        PASS [   0.148s] (275/280) codex-hepta-agentd state::isolation_tests::run_admission_tests::run_control_rejects_closed_prerequisites_and_preserves_reconciliation
+        PASS [   0.006s] (276/280) codex-hepta-agentd state::isolation_tests::serving_agent_survives_unrelated_registry_corruption
+        PASS [   0.007s] (277/280) codex-hepta-agentd state::isolation_tests::targeted_read_preserves_lifecycle_and_resource_fences
+        PASS [   0.004s] (278/280) codex-hepta-agentd topology_plasticity_host::tests::topology_anchor_store_preserves_fence_and_anchor
+        PASS [   0.005s] (279/280) codex-hepta-agentd topology_plasticity_host::tests::topology_real_append_ack_crash_then_registry_rollback_is_rejected_on_restart
+        PASS [   3.101s] (280/280) codex-hepta-agentd shared_terminal_runtime::pen_tests::rejection::pen_manifest_expiry_after_load_closes_the_live_runtime_handle
+────────────
+     Summary [  24.221s] 280 tests run: 280 passed, 0 skipped

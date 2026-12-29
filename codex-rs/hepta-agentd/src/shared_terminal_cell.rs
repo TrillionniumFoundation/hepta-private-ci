@@ -40,11 +40,15 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_bound_training.rs"]
 mod bound_training;
+#[path = "shared_terminal_model_pin.rs"]
+mod model_pin;
 use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
 use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
 use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
 use crate::shared_terminal_publication::SharedTerminalPublicationErrorV1;
 use bound_training::SharedTerminalSourceRelationV1;
+pub use model_pin::SharedTerminalBoundPredictionV1;
+pub use model_pin::SharedTerminalModelPinV1;
 
 #[derive(Debug, thiserror::Error)]
 pub enum SharedTerminalCellError {

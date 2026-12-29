@@ -28,6 +28,7 @@ use codex_hepta_memory::SourceDraft;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 
@@ -47,8 +48,22 @@ use super::support::decision;
 use super::support::digest;
 use super::support::id;
 
+enum PredictionCoverage {
+    Legacy,
+    BoundSuccessor,
+}
+
 #[tokio::test]
 async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
+    exercise_terminal_runtime(PredictionCoverage::Legacy).await;
+}
+
+#[tokio::test]
+async fn native_bound_prediction_consumes_successor_and_rejects_identity_substitution() {
+    exercise_terminal_runtime(PredictionCoverage::BoundSuccessor).await;
+}
+
+async fn exercise_terminal_runtime(coverage: PredictionCoverage) {
     let mut fixture = Fixture::new(WitnessMode::Writable).await;
     fixture.state.mark_app_server_ready().expect("ready");
     let task = fixture.start();
@@ -247,16 +262,22 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         .handle
         .call(Request::TrainBound {
             policy_id: source.policy_id().clone(),
-            dataset,
-            profile,
-            source_bindings: bindings,
+            dataset: dataset.clone(),
+            profile: profile.clone(),
+            source_bindings: bindings.clone(),
         })
         .await
         .expect("native bound training")
     else {
         panic!("expected candidate")
     };
-    let request = publication_request(&candidate, crate::authbus_ingress::now_ms().expect("clock"));
+    let (request, first_registry) = publication_request(
+        &candidate,
+        artifacts::ArtifactRegistry::new(),
+        Generation::new(1).expect("registry generation"),
+        Vec::new(),
+        crate::authbus_ingress::now_ms().expect("clock"),
+    );
     let Reply::Publication(published) = fixture
         .handle
         .call(Request::Publish {
@@ -314,6 +335,192 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         prediction.authority,
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
+
+    if matches!(coverage, PredictionCoverage::BoundSuccessor) {
+        let first_pin = candidate.model_pin();
+        let Reply::BoundPrediction(bound) = fixture
+            .handle
+            .call(Request::PredictBound {
+                model: model.clone(),
+                expected: first_pin.clone(),
+                sensor: id("native-qualified-state"),
+                action: id("read"),
+            })
+            .await
+            .expect("exact generation-one prediction")
+        else {
+            panic!("expected bound prediction")
+        };
+        assert_eq!(
+            bound,
+            crate::SharedTerminalBoundPredictionV1 {
+                model: first_pin.clone(),
+                prediction: prediction.clone(),
+            }
+        );
+
+        println!(
+            "HEPTA_BOUND_OBSERVATION {}",
+            serde_json::json!({
+                "event": "generation_one_prediction", "result": bound_record(&bound)
+            })
+        );
+
+        // Refit the same real frozen owner records as generation two. This
+        // exercises version consumption, not a claim of numerical improvement.
+        let mut next_profile = profile;
+        next_profile.artifact_id = id("native-trained-terminal-next");
+        next_profile.generation = Generation::new(2).expect("next generation");
+        let Reply::Candidate(next_candidate) = fixture
+            .handle
+            .call(Request::TrainBound {
+                policy_id: source.policy_id().clone(),
+                dataset,
+                profile: next_profile,
+                source_bindings: bindings,
+            })
+            .await
+            .expect("owner generation-two candidate")
+        else {
+            panic!("expected next candidate")
+        };
+        let expected = next_candidate.model_pin();
+        let (next_request, _) = publication_request(
+            &next_candidate,
+            first_registry,
+            Generation::new(2).expect("next registry generation"),
+            vec![candidate.artifact().artifact_id.clone()],
+            crate::authbus_ingress::now_ms().expect("clock"),
+        );
+        let mut substituted = Vec::new();
+        let mut wrong = expected.clone();
+        wrong.artifact_id = first_pin.artifact_id;
+        substituted.push(("artifact_id", wrong));
+        let mut wrong = expected.clone();
+        wrong.payload.generation = Generation::new(1).expect("old generation");
+        substituted.push(("generation", wrong));
+        let mut wrong = expected.clone();
+        wrong.payload.payload_digest = digest("wrong-payload");
+        substituted.push(("payload_digest", wrong));
+        let mut wrong = expected.clone();
+        wrong.payload.artifact_digest = digest("wrong-artifact");
+        substituted.push(("artifact_digest", wrong));
+        let mut wrong = expected.clone();
+        wrong.payload.objective_digest = digest("wrong-objective");
+        substituted.push(("objective_digest", wrong));
+        let mut wrong = expected.clone();
+        wrong.payload.dataset_digest = digest("wrong-dataset");
+        substituted.push(("dataset_digest", wrong));
+        let mut wrong = expected.clone();
+        wrong.payload.sensor_core_digest = digest("wrong-sensor");
+        substituted.push(("sensor_core_digest", wrong));
+        let mut wrong = expected.clone();
+        wrong.payload.training_profile_digest = digest("wrong-profile");
+        substituted.push(("training_profile_digest", wrong));
+        let mut wrong = expected.clone();
+        wrong.source_use_digest = digest("wrong-replay-use");
+        substituted.push(("source_use_digest", wrong));
+
+        for (field, wrong) in substituted {
+            // Reconcile the same actual publication and reopen its original
+            // immutable bytes after the previous rejected slot was destroyed.
+            let Reply::Publication(published) = fixture
+                .handle
+                .call(Request::Publish {
+                    candidate: next_candidate.clone(),
+                    request: Box::new(next_request.clone()),
+                })
+                .await
+                .expect("actual next publication or historical ACK")
+            else {
+                panic!("expected next publication")
+            };
+            let next_snapshot = std::fs::read_dir(root.join("registries"))
+                .expect("registry directory")
+                .map(|entry| entry.expect("entry").path())
+                .find(|path| {
+                    path.file_name()
+                        .expect("file")
+                        .to_string_lossy()
+                        .starts_with(&format!("{}-", published.receipt().registry_head_digest))
+                })
+                .expect("next registry bytes");
+            let next_payload = root.join("payloads").join(format!(
+                "{}-{}.bin",
+                expected.artifact_id, expected.payload.payload_digest
+            ));
+            let Reply::Loaded(next_model) = fixture
+                .handle
+                .call(Request::Load {
+                    publication: published,
+                    snapshot: File::open(next_snapshot).expect("next snapshot"),
+                    payload: File::open(next_payload).expect("next payload"),
+                })
+                .await
+                .expect("actual next model load")
+            else {
+                panic!("expected next loaded model")
+            };
+            let Reply::BoundPrediction(bound) = fixture
+                .handle
+                .call(Request::PredictBound {
+                    model: next_model.clone(),
+                    expected: expected.clone(),
+                    sensor: id("native-qualified-state"),
+                    action: id("read"),
+                })
+                .await
+                .expect("exact generation-two prediction")
+            else {
+                panic!("expected next bound prediction")
+            };
+            assert_eq!(bound.model, expected);
+            let mut expected_prediction = prediction.clone();
+            expected_prediction.artifact_id = expected.artifact_id.clone();
+            assert_eq!(bound.prediction, expected_prediction);
+            println!(
+                "HEPTA_BOUND_OBSERVATION {}",
+                serde_json::json!({
+                    "event": "generation_two_prediction", "case": field,
+                    "result": bound_record(&bound)
+                })
+            );
+            assert!(matches!(
+                fixture
+                    .handle
+                    .call(Request::PredictBound {
+                        model: next_model.clone(),
+                        expected: wrong,
+                        sensor: id("native-qualified-state"),
+                        action: id("read"),
+                    })
+                    .await,
+                Err(Error::Cell(SharedTerminalCellError::Binding(
+                    "expected terminal model"
+                )))
+            ));
+            assert!(matches!(
+                fixture
+                    .handle
+                    .call(Request::PredictBound {
+                        model: next_model,
+                        expected: expected.clone(),
+                        sensor: id("native-qualified-state"),
+                        action: id("read"),
+                    })
+                    .await,
+                Err(Error::Binding("model is not resident"))
+            ));
+            println!(
+                "HEPTA_BOUND_OBSERVATION {}",
+                serde_json::json!({
+                    "event": "pin_substitution_rejected", "field": field,
+                    "rejection": "expected terminal model",
+                    "correct_pin_retry": "model is not resident"
+                })
+            );
+        }
+    }
     let mut other = Fixture::new(WitnessMode::Writable).await;
     other.state.mark_app_server_ready().expect("other ready");
     let other_task = other.start();
@@ -390,12 +597,44 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
     ));
 }
 
-// Independent fixture head authority computes the declared genesis projection.
+fn bound_record(bound: &crate::SharedTerminalBoundPredictionV1) -> serde_json::Value {
+    let model = &bound.model;
+    let prediction = &bound.prediction;
+    serde_json::json!({
+        "artifact_id": model.artifact_id.to_string(),
+        "payload_digest": model.payload.payload_digest.to_string(),
+        "artifact_digest": model.payload.artifact_digest.to_string(),
+        "objective_digest": model.payload.objective_digest.to_string(),
+        "dataset_digest": model.payload.dataset_digest.to_string(),
+        "sensor_core_digest": model.payload.sensor_core_digest.to_string(),
+        "training_profile_digest": model.payload.training_profile_digest.to_string(),
+        "generation": model.payload.generation.get(),
+        "source_use_digest": model.source_use_digest.to_string(),
+        "prediction": {
+            "artifact_id": prediction.artifact_id.to_string(),
+            "sensor_id": prediction.sensor_id.to_string(),
+            "action_id": prediction.action_id.to_string(),
+            "value_raw_q32": prediction.value.raw(),
+            "cell_evidence_digest": prediction.cell_evidence_digest.to_string(),
+            "learned": prediction.learned,
+            "synthetic": prediction.synthetic,
+            "authority_grants_any": prediction.authority.grants_any()
+        }
+    })
+}
+
+// Independent fixture head authority computes the declared registry projection.
 // The real service must verify this request against its own durable registry.
 fn publication_request(
     candidate: &SharedTerminalCandidateV1,
+    registry: artifacts::ArtifactRegistry,
+    head_generation: Generation,
+    predecessor_ids: Vec<StableId>,
     now: u64,
-) -> artifacts::LearningArtifactPublishRequestV1 {
+) -> (
+    artifacts::LearningArtifactPublishRequestV1,
+    artifacts::ArtifactRegistry,
+) {
     let artifact = candidate.artifact();
     let payload = encode_tabular_payload_v1(artifact).expect("payload");
     let withdrawals =
@@ -404,7 +643,6 @@ fn publication_request(
             registry_id: id("native-withdrawals"),
             scope_id: id("native-scope"),
         });
-    let registry = artifacts::ArtifactRegistry::new();
     let predecessor = registry.snapshot().head_digest;
     let admission = artifacts::admit_manifest_at_withdrawal_head_v3(
         &withdrawals,
@@ -421,8 +659,8 @@ fn publication_request(
                 artifact.training_profile_digest,
                 candidate.source_use_digest(),
             ],
-            predecessor_ids: Vec::new(),
-            rollback_predecessor: None,
+            rollback_predecessor: predecessor_ids.first().cloned(),
+            predecessor_ids,
             bytes_digest: Digest32::of_bytes(&payload),
             encoded_size_bytes: payload.len() as u64,
             training_code_digest: digest("native-test-terminal-code"),
@@ -439,7 +677,7 @@ fn publication_request(
         now,
     )
     .expect("manifest admission");
-    let operation_id = id("native-publish-terminal");
+    let operation_id = id(&format!("native-publish-terminal:{}", artifact.artifact_id));
     let preview = artifacts::ArtifactPublicationTransactionV1::begin(
         operation_id.clone(),
         admission.clone(),
@@ -461,7 +699,7 @@ fn publication_request(
                 artifact_id: value.artifact_id.clone(),
                 kind: value.kind,
                 generation: value.generation,
-                predecessor_id: None,
+                predecessor_id: value.predecessor_ids.first().cloned(),
                 content_digest: value.bytes_digest,
                 objective_digest: value.objective_class_digest,
                 support_digest: admission.validated_manifest.manifest_digest,
@@ -477,7 +715,7 @@ fn publication_request(
         binding: digest("native-artifact-binding"),
         witness: artifacts::RegistryHeadWitnessV1 {
             registry_id: id("native-artifacts"),
-            generation: Generation::new(1).expect("generation"),
+            generation: head_generation,
             head_digest: staged.snapshot().head_digest,
             predecessor_head_digest: predecessor,
             authority_epoch: 1,
@@ -489,12 +727,15 @@ fn publication_request(
         signature: [0; 64],
     };
     head.signature = key.sign(&head.signing_bytes()).to_bytes();
-    artifacts::LearningArtifactPublishRequestV1 {
-        operation_id,
-        admission,
-        payload,
-        signed_current_head: head,
-        expected_registry_predecessor_head: predecessor,
-        now,
-    }
+    (
+        artifacts::LearningArtifactPublishRequestV1 {
+            operation_id,
+            admission,
+            payload,
+            signed_current_head: head,
+            expected_registry_predecessor_head: predecessor,
+            now,
+        },
+        staged,
+    )
 }

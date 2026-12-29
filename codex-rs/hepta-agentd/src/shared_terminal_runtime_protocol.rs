@@ -28,8 +28,10 @@ use crate::AgentdIntuitionPolicyError;
 use crate::HcsnPenModelErrorV1;
 use crate::HcsnPenModelPredictionV1;
 use crate::PublishedSharedTerminalCandidateV1;
+use crate::SharedTerminalBoundPredictionV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
+use crate::SharedTerminalModelPinV1;
 use crate::SignedDecisionReplayBindingV1;
 
 /// Native typed values, not a public wire protocol. Signatures and open files
@@ -94,6 +96,15 @@ pub enum SharedTerminalRuntimeRequestV1 {
         sensor: StableId,
         action: StableId,
     },
+    /// Require the caller's independently admitted exact model identity before
+    /// current-use checks and prediction. A mismatch destroys this resident slot;
+    /// there is no fallback to another generation or automatic selection.
+    PredictBound {
+        model: SharedTerminalRuntimeModelV1,
+        expected: SharedTerminalModelPinV1,
+        sensor: StableId,
+        action: StableId,
+    },
     /// An already registered HCSNPD01 model, never a tabular training candidate.
     LoadPenPhase {
         manifest: Box<LearningArtifactManifestV2>,
@@ -117,6 +128,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
+    BoundPrediction(SharedTerminalBoundPredictionV1),
     PenPhasePrediction(HcsnPenModelPredictionV1),
 }
 
