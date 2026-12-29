@@ -1,0 +1,206 @@
+{
+  "base": "907b039bb705415e2a99c7d7b8b2d1478b1e3505",
+  "ci": {
+    "archived_ci_head": "d1d04825be0e59d52fe8798b8df69d61c6bfab30",
+    "before_after_equal": true,
+    "changed_dynamics_admitted": false,
+    "corrected_columns_admitted": true,
+    "hx_domain": {
+      "admitted": 28,
+      "outside_sufficient_domain_or_original_kernel": 13,
+      "profiles_requested": 41
+    },
+    "input_regression_passes": 8,
+    "inputs_matched": 39,
+    "members": 24,
+    "new_model_runs": 0,
+    "sections": {
+      "analytic_target": {
+        "checks": 41
+      },
+      "hx_opposed": {
+        "all_checks_passed": true
+      },
+      "hx_readout": {
+        "all_checks_passed": true
+      },
+      "hx_renewal": {
+        "all_checks_passed": true
+      },
+      "positive_weight_q48": {
+        "checks": 195
+      },
+      "renewal_risk": {
+        "checks": 1550
+      },
+      "theta_memory": {
+        "checks": 42
+      },
+      "torch_long_duration": {
+        "tests": 4
+      }
+    },
+    "source_entries_matched": 27,
+    "stale_columns_admitted": false,
+    "theta": {
+      "actual_retained_drift": 4.440892098500626e-16,
+      "baseline_heldout_sse": 0.0005597640224147078,
+      "baseline_train_sse": 0.00040891746628143037,
+      "candidate_admitted": false,
+      "edited_heldout_sse": 0.9458490104615347,
+      "edited_train_sse": 1.984828448897787e-15,
+      "heldout_count": 81,
+      "heldout_quality_gate_passed": false,
+      "train_count": 40
+    }
+  },
+  "delta": {
+    "added": 73,
+    "additions": 17158,
+    "bytes": 1555696,
+    "commits": 10,
+    "deletions": 16,
+    "files": 75,
+    "modified": 2
+  },
+  "full_ci_green_claimed": false,
+  "governance": {
+    "archived_baseline": "b46b15eb8009597e4dda0f06fd6603537869bed5",
+    "archived_full_ci": {
+      "failed": 3,
+      "passed": 799,
+      "skipped": 4,
+      "total": 806
+    },
+    "checksums_matched": 45,
+    "classifier_regressions_passed": 12,
+    "classifier_self_test_cases": 27,
+    "classifier_sources_matched": 3,
+    "complete_suite_rerun": false,
+    "format_observation_sha_checks": 3,
+    "pin_records_compared": 372,
+    "preformat_skips": {
+      "raw_and_corrected": 4,
+      "reported": 0
+    },
+    "same_failure_names_and_assertions_in_three_logs": true
+  },
+  "head": "9198f5afa9c35bb820e5c515b35ebae1a8277c2a",
+  "identity_sha256": "99a54c37953d8681597c405f4430dd8dea4d53ee5889e2d846d1f05a64dadd0f",
+  "lane": {
+    "authority_granted": false,
+    "baseline_exact_regression": {
+      "exit": 1,
+      "fail": 1,
+      "pass": 0,
+      "tests": 1
+    },
+    "combined_discovery_same_tests": {
+      "exit": 0,
+      "fail": 0,
+      "pass": 28,
+      "tests": 28
+    },
+    "declared_callers": {
+      "exit": 0,
+      "fail": 0,
+      "pass": 8,
+      "tests": 8
+    },
+    "prior_scope_including_regression": {
+      "exit": 0,
+      "fail": 0,
+      "pass": 20,
+      "tests": 20
+    }
+  },
+  "migration": {
+    "alter_trigger_message": {
+      "exit": 1,
+      "fail": 1,
+      "pass": 0,
+      "tests": 1
+    },
+    "current": {
+      "crlf": "77e33210f96e36214ecfe42477face33002dfbce0b9a454d77b4be15b0358760",
+      "formatted": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 2,
+        "tests": 2
+      },
+      "lf": "8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8",
+      "objects": 131,
+      "original": {
+        "exit": 1,
+        "fail": 1,
+        "pass": 1,
+        "tests": 2
+      },
+      "sql": 16
+    },
+    "current_sql_with_old_objects_restores_both": true,
+    "heads": {
+      "current": "19887a661693df01cf77f1c837b45d49f044e58d",
+      "historical": "87bb35d51e514cdc2fe96792259b089193f015ac"
+    },
+    "historical": {
+      "crlf": "0d4c6e5e3e1c7f5cd356f779db66da8ab281525b4e7250455617d482d5ea6aa5",
+      "formatted": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 2,
+        "tests": 2
+      },
+      "lf": "046f23bab5d4c779735c762159c79e61cfe3a6a8a35e18ff8ec4f40e5c4e2be2",
+      "objects": 128,
+      "original": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 2,
+        "tests": 2
+      },
+      "sql": 15
+    },
+    "members": 37,
+    "mutated_sql_after_lf": "78922e30acc10202c7c30fa76916cd5c8d27f6b4980318c0e0bec267ebcaba24",
+    "prior_script_sha256": "ff64e253a73a894b4b4add3bceb1aefea2536a20c5d82b87d1db896a67ba5c05",
+    "remove_lf_pin": {
+      "exit": 1,
+      "fail": 1,
+      "pass": 0,
+      "tests": 1
+    },
+    "replayed_script_sha256": "5c3dd2f77d18e7b467df9d25b3fdf02cea2b19eba2c8cc5c70f67c0d0526b84e"
+  },
+  "registry": {
+    "full_tree_discovery": false,
+    "gov_baseline": {
+      "bound": 51,
+      "test": {
+        "exit": 1,
+        "fail": 1,
+        "pass": 0,
+        "tests": 1
+      },
+      "unbound": [
+        "codex-rs/hepta-compiled-use",
+        "codex-rs/hepta-intuition/fuzz"
+      ]
+    },
+    "head": {
+      "bound": 52,
+      "test": {
+        "exit": 1,
+        "fail": 1,
+        "pass": 0,
+        "tests": 1
+      },
+      "unbound": [
+        "codex-rs/hepta-compiled-use"
+      ]
+    },
+    "manifest_subset": 53
+  },
+  "release_or_activation": false
+}
