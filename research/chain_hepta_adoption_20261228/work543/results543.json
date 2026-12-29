@@ -1,0 +1,178 @@
+{
+  "scope": "retrospective, mean of paired MSE, no deployment or latency claim",
+  "validationMotions": 112,
+  "testMotions": 96,
+  "minTest": 0.000817814478942269,
+  "lowerQuartile": 0.0002245380468496185,
+  "baselineMAC": 77813760,
+  "baselineMSE": 0.009536693522218755,
+  "minCopyPenalty": 0.00010190813785062973,
+  "maxCopyPenalty": 0.0036775405303910054,
+  "lowMotion": {
+    "v": {
+      "skip": 28,
+      "denseMAC": 69422080,
+      "relative": -0.0021582334228849175,
+      "worstCapture": 0.04191785503018275,
+      "worstSeed": -0.0014206273898060124
+    },
+    "test": {
+      "skip": 0,
+      "denseMAC": 77813760,
+      "relative": 0,
+      "worstCapture": 0,
+      "worstSeed": 0
+    }
+  },
+  "policies": [
+    {
+      "limit": 0,
+      "t": 0.00012246893114034395,
+      "v": {
+        "skip": 16,
+        "denseMAC": 78576640,
+        "relative": -0.005002660694005821,
+        "worstCapture": 0,
+        "worstSeed": -0.004508524259772978
+      },
+      "test": {
+        "skip": 0,
+        "denseMAC": 77813760,
+        "relative": 0,
+        "worstCapture": 0,
+        "worstSeed": 0
+      }
+    },
+    {
+      "limit": 0.005,
+      "t": 0.00014487618146452608,
+      "v": {
+        "skip": 19,
+        "denseMAC": 76288000,
+        "relative": -0.00532710859567396,
+        "worstCapture": 0.0037222848699300713,
+        "worstSeed": -0.0047403666032431275
+      },
+      "test": {
+        "skip": 0,
+        "denseMAC": 77813760,
+        "relative": 0,
+        "worstCapture": 0,
+        "worstSeed": 0
+      }
+    },
+    {
+      "limit": 0.01,
+      "t": 0.00014487618146452608,
+      "v": {
+        "skip": 19,
+        "denseMAC": 76288000,
+        "relative": -0.00532710859567396,
+        "worstCapture": 0.0037222848699300713,
+        "worstSeed": -0.0047403666032431275
+      },
+      "test": {
+        "skip": 0,
+        "denseMAC": 77813760,
+        "relative": 0,
+        "worstCapture": 0,
+        "worstSeed": 0
+      }
+    },
+    {
+      "limit": 0.02,
+      "t": 0.000198706633626018,
+      "v": {
+        "skip": 26,
+        "denseMAC": 70947840,
+        "relative": -0.003922763413007342,
+        "worstCapture": 0.01550861663759364,
+        "worstSeed": -0.003114873830825011
+      },
+      "test": {
+        "skip": 0,
+        "denseMAC": 77813760,
+        "relative": 0,
+        "worstCapture": 0,
+        "worstSeed": 0
+      }
+    },
+    {
+      "limit": 0.05,
+      "t": 0.00022671569417250407,
+      "v": {
+        "skip": 29,
+        "denseMAC": 68659200,
+        "relative": -0.0021625514010279873,
+        "worstCapture": 0.04191785503018275,
+        "worstSeed": -0.0013901944157412246
+      },
+      "test": {
+        "skip": 0,
+        "denseMAC": 77813760,
+        "relative": 0,
+        "worstCapture": 0,
+        "worstSeed": 0
+      }
+    }
+  ],
+  "oracle": [
+    {
+      "limit": 0,
+      "maxCopyWithMLPOnly": 0,
+      "copy": 6,
+      "hcsn": 2,
+      "mlp": 94,
+      "cost": 76097536,
+      "loss": 0.9727054542877644,
+      "fractionSaved": 0.02205553362284507,
+      "relative": -0.0000383297423290907
+    },
+    {
+      "limit": 0.005,
+      "maxCopyWithMLPOnly": 15,
+      "copy": 15,
+      "hcsn": 0,
+      "mlp": 87,
+      "cost": 66370560,
+      "loss": 0.9772343253063094,
+      "fractionSaved": 0.1470588235294118,
+      "relative": 0.004617444940667514
+    },
+    {
+      "limit": 0.01,
+      "maxCopyWithMLPOnly": 25,
+      "copy": 25,
+      "hcsn": 0,
+      "mlp": 77,
+      "cost": 58741760,
+      "loss": 0.9822482203368347,
+      "fractionSaved": 0.2450980392156863,
+      "relative": 0.0097718345116522
+    },
+    {
+      "limit": 0.02,
+      "maxCopyWithMLPOnly": 40,
+      "copy": 40,
+      "hcsn": 0,
+      "mlp": 62,
+      "cost": 47298560,
+      "loss": 0.9917971701232402,
+      "fractionSaved": 0.3921568627450981,
+      "relative": 0.019588355777704347
+    },
+    {
+      "limit": 0.05,
+      "maxCopyWithMLPOnly": 75,
+      "copy": 75,
+      "hcsn": 0,
+      "mlp": 27,
+      "cost": 20597760,
+      "loss": 1.0209574888692992,
+      "fractionSaved": 0.7352941176470589,
+      "relative": 0.04956577690762498
+    }
+  ],
+  "enumerated": 6561,
+  "terminalPairs": 5356
+}
