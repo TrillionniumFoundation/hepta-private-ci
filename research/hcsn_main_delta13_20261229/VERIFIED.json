@@ -1,0 +1,68 @@
+{
+  "commit": "47bb63e2d91d9511447086115368cbf6d1381b4c",
+  "changes": 69,
+  "bytes": 1397005,
+  "cpu_sections": 6,
+  "compared": {
+    "scope": [
+      "current CPU",
+      "upstream CPU",
+      "archived Colab CPU"
+    ],
+    "runs": [
+      {
+        "environment": {
+          "python": "3.12.16",
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        },
+        "f64": "e39c6ccdc0ca4d089005e06946adca9f2eb5f3b5c59a0beddd55bf0c43ecb991",
+        "max_abs": 0.0,
+        "q42_equal_to_lock": true,
+        "drift": 4.440892098500626e-16
+      },
+      {
+        "environment": {
+          "python": "3.12.16",
+          "numpy": "2.3.5",
+          "scipy": "1.17.0"
+        },
+        "f64": "e39c6ccdc0ca4d089005e06946adca9f2eb5f3b5c59a0beddd55bf0c43ecb991",
+        "max_abs": 0.0,
+        "q42_equal_to_lock": true,
+        "drift": 4.440892098500626e-16
+      },
+      {
+        "environment": {
+          "python": "3.13.18",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3"
+        },
+        "f64": "e39c6ccdc0ca4d089005e06946adca9f2eb5f3b5c59a0beddd55bf0c43ecb991",
+        "max_abs": 0.0,
+        "q42_equal_to_lock": true,
+        "drift": 4.440892098500626e-16
+      }
+    ]
+  },
+  "renewal": 1195,
+  "counterexample": {
+    "T": 0.2,
+    "h": 1.0,
+    "a0": 1.0,
+    "probability": 0.18126924692201818
+  },
+  "moment_cases": 128,
+  "moment_peak_root": 5.773159728050814e-15,
+  "moment_peak_derivative": 7.043016864161089e-11,
+  "counterexample_risk": {
+    "global_factor": 1.027566473345086,
+    "range_four_factor": 0.8711352261724243,
+    "rare_high_outcome_gradient": -0.001525698979668884,
+    "increase_in_value_after_improving_that_outcome": -1.525702018057018e-07,
+    "scope": "Range twenty diagnoses failure of unrestricted monotonicity. It is outside the separately justified range-four HCSN successor domain.",
+    "passed": true
+  },
+  "archived_budget_cases": 283,
+  "budget_outcome": "unchanged"
+}
