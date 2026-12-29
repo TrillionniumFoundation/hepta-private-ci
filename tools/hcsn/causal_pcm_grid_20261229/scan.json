@@ -1,0 +1,185 @@
+{
+  "numpy": "2.3.5",
+  "packets": {
+    "32": {
+      "equal_direct_17": true,
+      "rejected": {
+        "empty_wire": "stream",
+        "high_word": "encoding",
+        "large": "shape",
+        "low_word": "encoding",
+        "negative": "shape",
+        "odd_word": "encoding",
+        "off_grid": "encoding",
+        "repeated_address": "payload",
+        "reserved_amplitude": "payload",
+        "short_wire": "stream",
+        "wrong_L": "stream",
+        "wrong_dimension": "shape",
+        "wrong_dtype": "shape",
+        "wrong_slots": "wire"
+      },
+      "rows": 8,
+      "zero_and_tiny_same_words": true
+    },
+    "64": {
+      "equal_direct_17": true,
+      "rejected": {
+        "empty_wire": "stream",
+        "high_word": "encoding",
+        "large": "shape",
+        "low_word": "encoding",
+        "negative": "shape",
+        "odd_word": "encoding",
+        "off_grid": "encoding",
+        "repeated_address": "payload",
+        "reserved_amplitude": "payload",
+        "short_wire": "stream",
+        "wrong_L": "stream",
+        "wrong_dimension": "shape",
+        "wrong_dtype": "shape",
+        "wrong_slots": "wire"
+      },
+      "rows": 8,
+      "zero_and_tiny_same_words": true
+    }
+  },
+  "scans": {
+    "native": {
+      "artifact_bytes": 13720,
+      "artifact_sha256": "8faf81042255fbeee1230eb5a5c08f4372284891639accece8c3f9d9b9464363",
+      "calls": 176,
+      "core_sha256": "8d64f3e7a8e8be98abfd71e79a20fe9fd66507a5ff01246b1c22eed96f03d099",
+      "implementation_sha256": "d9893c53210a4530a9610828b8793ce8aa29638a6f9d29c4e0ff4fd2c07e8437",
+      "object_sha256": "b7b8464814b64a48618d6201b8177ba67196a81a9af17075ae164a0539528813",
+      "pairs": 2883584,
+      "source_sha256": "3c31f98105b538d1b6f680d5f2fb0926b4abca0cb984250a503898bf736ff63f"
+    },
+    "sets": {
+      "boundary": {
+        "max_error_Q_ba": [
+          0.4974339292384684,
+          0.49902506079524755
+        ],
+        "max_state_ba": [
+          5672921,
+          8049664
+        ],
+        "min_error_Q_ba": [
+          -1.4992118272930384,
+          -1.499423161149025
+        ],
+        "min_state_ba": [
+          2481736,
+          6405908
+        ],
+        "pairs": 1048576,
+        "peak_word_error": 0.3991404413100099,
+        "recovered_pairs": 1048576
+      },
+      "center": {
+        "max_error_Q_ba": [
+          0.4986861078068614,
+          0.498648714274168
+        ],
+        "max_state_ba": [
+          5572039,
+          7849447
+        ],
+        "min_error_Q_ba": [
+          -1.4981818981468678,
+          -1.4975897809490561
+        ],
+        "min_state_ba": [
+          2547869,
+          6768795
+        ],
+        "pairs": 524288,
+        "peak_word_error": 0.3338682854810031,
+        "recovered_pairs": 524288
+      },
+      "corners": {
+        "max_error_Q_ba": [
+          0.49833259312435985,
+          0.4979670029133558
+        ],
+        "max_state_ba": [
+          5672921,
+          8049664
+        ],
+        "min_error_Q_ba": [
+          -1.4956451440230012,
+          -1.4990358976647258
+        ],
+        "min_state_ba": [
+          2481736,
+          6405908
+        ],
+        "pairs": 262144,
+        "peak_word_error": 0.41098752174002584,
+        "recovered_pairs": 262144
+      },
+      "iid": {
+        "max_error_Q_ba": [
+          0.4986897371709347,
+          0.4991036653518677
+        ],
+        "max_state_ba": [
+          5672464,
+          8048943
+        ],
+        "min_error_Q_ba": [
+          -1.498315160162747,
+          -1.4995186040177941
+        ],
+        "min_state_ba": [
+          2482073,
+          6406347
+        ],
+        "pairs": 1048576,
+        "peak_word_error": 0.39619857363868505,
+        "recovered_pairs": 1048576
+      }
+    },
+    "wire_sha256": "f7f5ba547db39e035b401d309bd41f1c8f4d31c4aae153638df06e57102fb4cc"
+  },
+  "scipy": "1.17.0",
+  "seed": 20261229,
+  "transport": {
+    "accepted_other_codes": 4,
+    "changed_L_also_parses": true,
+    "changed_packet_max_abs_sample": {
+      "32": 0.04213311098501851,
+      "64": 0.04213311098501851
+    },
+    "first_example": [
+      {
+        "after": [
+          5165186,
+          7533848
+        ],
+        "before": [
+          5230722,
+          7533848
+        ],
+        "bit": 16,
+        "column": 0,
+        "input": [
+          18808,
+          116902
+        ],
+        "output": [
+          19668,
+          113373
+        ]
+      }
+    ],
+    "flips": 3072,
+    "pairs": 64,
+    "rejected": {
+      "encoding": 591,
+      "not a codeword": 2477
+    },
+    "replacement_accepted": true
+  }
+}
