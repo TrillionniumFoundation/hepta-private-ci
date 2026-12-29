@@ -1,0 +1,47 @@
+{
+  "scope": "Python CPU tensor expansion and independent digest preflight",
+  "rust_executed_by_this_verifier": false,
+  "forward_runs_in_this_verifier": 0,
+  "parent_with_both_modules_sha256": "02ab1e67cc638afdbfffdcc3056b40a8a236ae3384423976b5d60533c713a387",
+  "models": {
+    "0.5B": {
+      "width": 2048,
+      "layers": 30,
+      "tensor_count": 242,
+      "file_bytes": 2014740592,
+      "expanded_sha256": "0e7784ece52e92818d6bd3a6582f7e377e1d97c85a7b16150129112b64105640",
+      "core": "79e58f6bdfc41dfb471d5d0db192f7b9fc2204ebfd1b6fdea8ccb463f607db49",
+      "state_pairs": 61440,
+      "hidden_and_delayed_bytes": 491552,
+      "keep_record_bytes": 491881,
+      "reset_record_bytes": 329,
+      "second_head_bytes": 229488,
+      "read_scratch_bytes": 65536,
+      "primary_arrays_bytes": 2014970080,
+      "three_full_array_bytes": 6044221776
+    },
+    "1B": {
+      "width": 2560,
+      "layers": 38,
+      "tensor_count": 306,
+      "file_bytes": 3986759792,
+      "expanded_sha256": "fa4af915e76e296a77d424abe69d1f1cc68bb363d81a6b7daba76bc10dade386",
+      "core": "d7bc16f13f4b70b7cc08732f200aecf1182696f598e48da20ee0f587522bfa74",
+      "state_pairs": 97280,
+      "hidden_and_delayed_bytes": 778272,
+      "keep_record_bytes": 778601,
+      "reset_record_bytes": 329,
+      "second_head_bytes": 286832,
+      "read_scratch_bytes": 65536,
+      "primary_arrays_bytes": 3987046624,
+      "three_full_array_bytes": 11960279376
+    }
+  },
+  "files": {
+    "wide.py": "0ef95314812f48c56530374ed6fef0178057a8fb768ca71b07b7a11eaf7cf0a6",
+    "wide_check.py": "447d063db04107f31872ca81e98dd4f613670d9953197b92c3dffa97f4c6ff5f",
+    "wide.patch": "5c4b28f1f299da0610b3d641edd96b32ee07d0f9ba0e922269b550ef6bb95b69",
+    "causal_wide.rs": "9cba9f6c44878e54ca598f9d0345f09578a8d7b0917f024024bfdab53a071961"
+  },
+  "authority": "DENY_ALL"
+}

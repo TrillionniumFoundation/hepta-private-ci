@@ -1,0 +1,49 @@
+{
+  "scope": "independent Python CPU and temporary test registration",
+  "results": {
+    "compact": {
+      "expanded_sha256": "4a9cde1eebc4a166e6800dd743807de22476a3dfcb20fe49be3af20523d9dd1d",
+      "f32_count": 900892,
+      "pairs": 1152,
+      "payload_bytes": 9248,
+      "header_bytes": 329,
+      "keep_bytes": 9577,
+      "reset_bytes": 329,
+      "python_state_payload_sha256": "14547f7ebe017a31c55e4499ebb9aff93aa65a9277b47e8c5ca09ae9333bc009",
+      "python_first_post_boundary_pred": [
+        0.39960354566574097,
+        0.5247024297714233,
+        0.5009664297103882
+      ],
+      "python_max_keep_reset_output_delta": 0.1372501254081726,
+      "compact_body_negative_control": "499bb5f5fcaa7b86f4ff009dd48c546958674a17f0f421e20ad2fb69c24918fe",
+      "compact_context_bytes": 24692
+    },
+    "0.1B": {
+      "expanded_sha256": "ca819847affa1045effef51cfedf77678bb1b65207f6b270d414038b0470fe3e",
+      "f32_count": 100823068,
+      "pairs": 24576,
+      "payload_bytes": 196640,
+      "header_bytes": 329,
+      "keep_bytes": 196969,
+      "reset_bytes": 329,
+      "python_state_payload_sha256": "4cfd71dfe00c15346f1e006d961ce8106d89dd366d1cce220292e0ec7c48b8dc",
+      "python_first_post_boundary_pred": [
+        0.43211689591407776,
+        0.549087643623352,
+        0.5106548070907593
+      ],
+      "python_max_keep_reset_output_delta": 0.15515947341918945
+    }
+  },
+  "patched_parent_sha256": "6d94b04ddc49ae6bcfbc4d76b50c4f77b26345c7e06fd9219755e0be692593ad",
+  "rust_executed_by_this_verifier": false,
+  "files": {
+    "verify.py": "1f48bcd8aafd77e5cf02dfda90a097a45172d90c0ab75b9989ce475ee451fb18",
+    "compact.hex": "d2799236f815ca459f181121794790c70b46381b893c58cd0923946f4127ea87",
+    "causal_handoff.rs": "2dcda9870a3ffd7de35039ba8aea2512e5f8cf5de214692a84259d8a28957737",
+    "attach.patch": "149c8bb351450178eb864db0b4d97a60e35476086db67e0c64be44c3655aadcc"
+  },
+  "authority": "DENY_ALL",
+  "adopted_models": 0
+}

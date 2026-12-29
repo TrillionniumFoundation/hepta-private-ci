@@ -1,0 +1,10 @@
+diff --git a/codex-rs/hepta-neuron/src/causal_execute.rs b/codex-rs/hepta-neuron/src/causal_execute.rs
+--- a/codex-rs/hepta-neuron/src/causal_execute.rs
++++ b/codex-rs/hepta-neuron/src/causal_execute.rs
+@@ -304,3 +304,6 @@
+         assert!(worst<0.0002 && temporal>0.01 && edited>0.01);
+     }
+ }
++
++#[path = "causal_handoff.rs"]
++mod handoff;

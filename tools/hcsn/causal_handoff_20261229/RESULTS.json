@@ -1,0 +1,45 @@
+{
+  "scope": "offline CPU Linux x86_64, captured test summary subset, no live calls or independent signatures",
+  "host_commit": "f49b329c57c5ac812d5a6dbf1a5c3675b64e538c",
+  "tree": "0a492d6f3207afb37e70f2963dc75603cec70870",
+  "regular_files": 10449,
+  "manifest_sha256": "8b1fd92a82ff9166131a74cfc2a2e7ed6f78566c41ceab0ef0ff000678088873",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "records": {
+    "small": {
+      "tests": [
+        "causal_registered::dense::handoff::compact_handoff",
+        "causal_registered::dense::handoff::dense_handoff_01b"
+      ],
+      "lines": [
+        "HANDOFF width=192 pairs=1152 bytes=9248 children=3 commits=8",
+        "HANDOFF width=1024 pairs=24576 bytes=196640 children=3 commits=8"
+      ],
+      "result": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 349 filtered out; finished in 81.56s"
+    },
+    "wide": {
+      "tests": [
+        "causal_registered::dense::wide::dense_handoff_05b",
+        "causal_registered::dense::wide::dense_handoff_1b"
+      ],
+      "lines": [
+        "LOADED 0.5B bytes=2014740592 tensors=242 scratch=65536 invalid=7",
+        "HANDOFF width=2048 pairs=61440 bytes=491552 children=3 commits=8",
+        "LOADED 1B bytes=3986759792 tensors=306 scratch=65536 invalid=7",
+        "HANDOFF width=2560 pairs=97280 bytes=778272 children=3 commits=8"
+      ],
+      "result": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 351 filtered out; finished in 1633.46s"
+    }
+  },
+  "authority": "DENY_ALL",
+  "adopted_models": 0,
+  "artifacts": {
+    "causal_handoff.rs": "2dcda9870a3ffd7de35039ba8aea2512e5f8cf5de214692a84259d8a28957737",
+    "compact.hex": "d2799236f815ca459f181121794790c70b46381b893c58cd0923946f4127ea87",
+    "causal_wide.rs": "9cba9f6c44878e54ca598f9d0345f09578a8d7b0917f024024bfdab53a071961",
+    "attach.patch": "149c8bb351450178eb864db0b4d97a60e35476086db67e0c64be44c3655aadcc",
+    "wide.patch": "5c4b28f1f299da0610b3d641edd96b32ee07d0f9ba0e922269b550ef6bb95b69",
+    "LOCAL.json": "13d8203dee50abed07cc9c0292298763e2bbf406098714e9ceb160ddf999a64f",
+    "WIDE.json": "b9c7152e58eb9d508ec1afbf142fd4edaaa04edfd199c0a01f032429641f9afe"
+  }
+}
