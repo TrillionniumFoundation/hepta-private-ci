@@ -1,0 +1,93 @@
+{
+  "hia": {
+    "carry": {
+      "0": [
+        1,
+        12,
+        24,
+        3786717147
+      ],
+      "32": [
+        1,
+        12,
+        20,
+        3386244467
+      ],
+      "4": [
+        1,
+        12,
+        24,
+        4294967295
+      ],
+      "55": [
+        1,
+        8,
+        12,
+        1792726839
+      ],
+      "59": [
+        1,
+        12,
+        24,
+        4294967295
+      ]
+    },
+    "early_to_late": 80,
+    "logical": 100,
+    "native_observations": 200
+  },
+  "shared": {
+    "concurrent_pairs": 8,
+    "crash_exit": 23,
+    "passed": 14
+  },
+  "video": {
+    "references": {
+      "last_observed_frame": 0.0031474688191347367,
+      "training_mean_future_frames": 0.04488698614443156
+    },
+    "runs": {
+      "hcsn_state": {
+        "failed": [
+          "selected_checkpoint_trained"
+        ],
+        "gradient": 4.896433521197734e-10,
+        "passed": false,
+        "ratio_to_last": 14.234910539734141,
+        "step": 0,
+        "test": {
+          "cyclic_swapped_initial_state": 0.044803935723283596,
+          "normal": 0.044803937066985634,
+          "zero_initial_state": 0.045794333784099674
+        },
+        "validation": [
+          0.03458074189020097,
+          0.04014801861820656,
+          0.039181264000294175
+        ]
+      },
+      "mlp": {
+        "failed": [
+          "active_gradients",
+          "actual_input_intervention",
+          "nonzero_actual_path_derivatives",
+          "swap_intervention"
+        ],
+        "gradient": 0,
+        "passed": false,
+        "ratio_to_last": 14.147230453286564,
+        "step": 50,
+        "test": {
+          "cyclic_swapped_initial_state": 0.04452796673269286,
+          "normal": 0.04452796672883285,
+          "zero_initial_state": 0.044174636834626975
+        },
+        "validation": [
+          0.03547965255770613,
+          0.03486988165520787,
+          0.03608462299198775
+        ]
+      }
+    }
+  }
+}
