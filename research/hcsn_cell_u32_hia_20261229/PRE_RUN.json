@@ -1,0 +1,75 @@
+{
+  "name": "Uniform budget solver, four concave integer residue sequences",
+  "units_small": [
+    1,
+    3,
+    5,
+    8,
+    12,
+    17,
+    24,
+    31
+  ],
+  "units_large": [
+    65537,
+    16777215,
+    2147483648,
+    4294967295
+  ],
+  "support": "Use exact decimal representations of all 85 fixed contexts. Compare all small integer budget selections with frozen balance outcomes in post-review, after sealing the new choices. Each row uses 48 significant decimal digits with outward bounds; rerun all large cases with 80 decimal digits. Guard target peak ambiguity. Return an explicit regret upper bound including unresolved branch slopes.",
+  "claims": "Analytic utility bounds and actual HIA budget calls only. No training, GPU, production permissions, natural data or fresh grid. No claiming equivalence to prior real-valued Torch computation at u32.",
+  "thresholds": {
+    "absolute_upper_regret": "1e-34",
+    "prior_small_value_difference": "5e-11",
+    "target_calls_max": 65,
+    "total_calls_max": 248
+  },
+  "controls": "Reject exactly seven cases with K=0, 2^32 and bool, budget outside [0.25,2], price above 1, stop outside [.2,.8]. Include direction-sign ambiguity on the four-point list [1,2,2,1]. Require older small-grid adjudication, per-residue concavity checks over all represented totals, and 48 vs 80 digit intersection for every large result.",
+  "schema": "hepta.u32.interval.hia.1",
+  "cases": "All 458 earlier context/budget pairs from the frozen integer plan, as exact decimal input triples, plus 16 contexts at each of four large budgets. Old indices 0,12,23,36 and twelve new indices 37+16*b+4*p+(b+p)%4 for b=0..2, p=0..3.",
+  "large_index": [
+    0,
+    12,
+    23,
+    36,
+    37,
+    42,
+    47,
+    52,
+    54,
+    59,
+    64,
+    65,
+    71,
+    76,
+    77,
+    82
+  ],
+  "prior_commit": "b89b54293ac68c7310491499a1181e50451a3902",
+  "prior_receipt_sha256": "108473d9b4c960647e17ef8771d82549fe8b29c5219599ff6b99ed7566e05254",
+  "small_rows": 458,
+  "large_rows": 64,
+  "cases_total": 522,
+  "method": "For each exact decimal profile use Decimal precision 48, repeat each large result independently at 80 digits. Bound every primitive by adjacent representables. Enclose implicit roots using a monotone lower slope and a residual. If a target slope straddles zero, retain the case as a failure. If a residue slope straddles zero, bound the remaining range by concavity. Do not assume the interlaced sequence is concave. Verify all totals on small budgets and retain counterexamples.",
+  "host": "Use the same events.cpp bytes and checked remaining HIA source as delta 26. Compile the original shared library and enforce exact binary, source and core identity. Execute VM and native pure checks on all five input tuples per policy. Run each plan under four mutually exclusive late reveals and deadline. Capture real process stdin/stdout bytes and check every response. Preserve earlier changed-debit, shifted-return and invalid-order controls unchanged.",
+  "host_counts": {
+    "pure_calls": 2610,
+    "early": 2610,
+    "late": 2088,
+    "deadlines": 522,
+    "main_messages": 5220,
+    "main_abi_calls": 4698,
+    "changed_debit": 24,
+    "intervention": 24,
+    "invalid_rejected": 16
+  },
+  "resources": {
+    "gpu": false,
+    "cpu_threads": 1,
+    "timeout_seconds": 420,
+    "rlimit_as": 2147483648
+  },
+  "host_build": "Linux x86_64, g++ -std=c++17 -O2 -Werror -Wall -Wextra, original local shared library. No general host actions or external I/O.",
+  "post_review": "Check the complete installed transport identity, prior small numeric values, full transcripts, and all large results by an independently implemented higher-precision evaluator without re-running HIA. Report failures without selecting cases.",
+  "profile": "Same fixed NDU profile as prior experiment. Input budget, deadline and service costs use exact decimal string conversions. The host receives only unsigned counts and reveal/deadline events. It is not the utility evaluator."
+}
