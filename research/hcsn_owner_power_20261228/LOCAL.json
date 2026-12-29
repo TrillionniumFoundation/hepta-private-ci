@@ -1,0 +1,183 @@
+{
+  "source_sha256": {
+    "actual/old.journal": "959bd54d84ee816bd88747b78f3966bc8d0b4de810c43f5ae4f6b567e842bebb",
+    "actual/8.frame": "ccc541d3206a4ecf2cfceb59309f081b28327f2a50b3f7798fe25773c02ea71a",
+    "actual/9.intent": "217fa410381a7731867ad39a621c4fe547d69cf013203a1e91a8f7706d2bd188",
+    "actual/journal": "198615d0b565c9482650b45f278e47e41616e32c4cf7784f7a98e303f31e04d7",
+    "trusted/pending": "554f04e49f6afebe79a382006c1a777f7a0bf712e74c6e6bc2be310c76541f3a",
+    "trusted/writer.lock": "6a980daa44a4831520b1c33fb59c381b97d08089668efe2a3107df9c50ce8912",
+    "actual/9.frame": "b8963c9d689282b8295f566031509eaba67de312a497d31c62fc9351f99a21d8",
+    "trusted/closed": "77842020d69619c77d72d23dd106bd0a3ead218c86a4afe007d7fdca744f425c"
+  },
+  "interrupted": [
+    {
+      "point": "acquired",
+      "signal_exit": -9,
+      "concurrent": 75,
+      "temporary": 0,
+      "reboot": "linked",
+      "modeled_loss_of_unflushed_link": null
+    },
+    {
+      "point": "frame-partial",
+      "signal_exit": -9,
+      "concurrent": 75,
+      "temporary": 1,
+      "reboot": "linked",
+      "modeled_loss_of_unflushed_link": null
+    },
+    {
+      "point": "frame-synced",
+      "signal_exit": -9,
+      "concurrent": 75,
+      "temporary": 1,
+      "reboot": "linked",
+      "modeled_loss_of_unflushed_link": null
+    },
+    {
+      "point": "frame-linked",
+      "signal_exit": -9,
+      "concurrent": 75,
+      "temporary": 1,
+      "reboot": "confirmed",
+      "modeled_loss_of_unflushed_link": "linked"
+    },
+    {
+      "point": "frame-published",
+      "signal_exit": -9,
+      "concurrent": 75,
+      "temporary": 0,
+      "reboot": "confirmed",
+      "modeled_loss_of_unflushed_link": null
+    },
+    {
+      "point": "close-partial",
+      "signal_exit": -9,
+      "concurrent": 75,
+      "temporary": 1,
+      "reboot": "confirmed",
+      "modeled_loss_of_unflushed_link": null
+    },
+    {
+      "point": "close-synced",
+      "signal_exit": -9,
+      "concurrent": 75,
+      "temporary": 1,
+      "reboot": "confirmed",
+      "modeled_loss_of_unflushed_link": null
+    },
+    {
+      "point": "close-linked",
+      "signal_exit": -9,
+      "concurrent": 75,
+      "temporary": 1,
+      "reboot": "finished-before",
+      "modeled_loss_of_unflushed_link": "confirmed"
+    },
+    {
+      "point": "close-published",
+      "signal_exit": -9,
+      "concurrent": 75,
+      "temporary": 0,
+      "reboot": "finished-before",
+      "modeled_loss_of_unflushed_link": null
+    }
+  ],
+  "simultaneous": [
+    {
+      "entrants": 5,
+      "winners": 1,
+      "conflicts": 4,
+      "repeat": "finished-before"
+    },
+    {
+      "entrants": 5,
+      "winners": 1,
+      "conflicts": 4,
+      "repeat": "finished-before"
+    },
+    {
+      "entrants": 5,
+      "winners": 1,
+      "conflicts": 4,
+      "repeat": "finished-before"
+    }
+  ],
+  "negative": [
+    [
+      "wrong old history",
+      "unconfirmed"
+    ],
+    [
+      "wrong predecessor",
+      "unconfirmed"
+    ],
+    [
+      "wrong pending",
+      "unconfirmed"
+    ],
+    [
+      "wrong scope",
+      "unconfirmed"
+    ],
+    [
+      "wrong old generation",
+      "unconfirmed"
+    ],
+    [
+      "wrong new generation",
+      "unconfirmed"
+    ],
+    [
+      "wrong identity",
+      "unconfirmed"
+    ],
+    [
+      "truncated",
+      "unconfirmed"
+    ],
+    [
+      "additional tail",
+      "unconfirmed"
+    ],
+    [
+      "different entry",
+      "unconfirmed"
+    ],
+    [
+      "torn intent",
+      "unconfirmed"
+    ],
+    [
+      "missing intent",
+      "unconfirmed"
+    ],
+    [
+      "foreign witness",
+      "unconfirmed"
+    ],
+    [
+      "witness before commit",
+      "unconfirmed"
+    ],
+    [
+      "misplaced close",
+      "unconfirmed"
+    ],
+    [
+      "rolled-back published witness",
+      "unconfirmed"
+    ],
+    [
+      "wrong closed bytes",
+      "unconfirmed"
+    ]
+  ],
+  "header_only": "repeat-required",
+  "entire_old_snapshot": "linked",
+  "whole_domain_rollback_detection": false,
+  "scope": "local publication protocol on reconstructed 0.1B BRIDGE bytes",
+  "physical_host_power_cut": false,
+  "original_rust_process_started_in_this_test": false,
+  "authority": false
+}

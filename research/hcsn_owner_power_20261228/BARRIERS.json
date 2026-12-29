@@ -1,0 +1,188 @@
+{
+  "kind": "two-name crash model, not a power test",
+  "frame_bit": 1,
+  "confirmation_bit": 2,
+  "initial": "verified durable predecessor, exact intent, and committed sparse suffix",
+  "baseline": {
+    "variant": "observed-order",
+    "reachable": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "fault_edges": 30,
+    "completed_without_more_faults": 5,
+    "counterexample": null
+  },
+  "mutants": [
+    {
+      "variant": "no-frame-sync",
+      "reachable": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fault_edges": 34,
+      "completed_without_more_faults": 7,
+      "counterexample": {
+        "reason": "confirmation returned before durability",
+        "events": [
+          [
+            "return",
+            "return",
+            [
+              3,
+              2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "skip-existing-sync",
+      "reachable": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fault_edges": 35,
+      "completed_without_more_faults": 7,
+      "counterexample": {
+        "reason": "confirmation returned before durability",
+        "events": [
+          [
+            "frame-linked",
+            "process-exit",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "return",
+            "return",
+            [
+              3,
+              2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "variant": "no-close-sync",
+      "reachable": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fault_edges": 24,
+      "completed_without_more_faults": 5,
+      "counterexample": {
+        "reason": "confirmation returned before durability",
+        "events": [
+          [
+            "return",
+            "return",
+            [
+              3,
+              1
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
