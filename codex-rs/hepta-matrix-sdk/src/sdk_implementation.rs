@@ -670,9 +670,7 @@ fn persist_session(path: &std::path::Path, session: &MatrixSession) -> Result<()
             .sync_all()
             .map_err(|_| MatrixSdkError::Initialization)?;
         drop(output);
-        std::fs::rename(&temporary, path).map_err(|_| MatrixSdkError::Initialization)?;
-        std::fs::File::open(parent)
-            .and_then(|directory| directory.sync_all())
+        crate::session_publication::publish_synced_file(&temporary, path)
             .map_err(|_| MatrixSdkError::Initialization)?;
         Ok(())
     })();
