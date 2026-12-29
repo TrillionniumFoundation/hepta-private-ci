@@ -1,0 +1,139 @@
+--- before/codex-rs/hepta-bellman-operator/src/moment_ndu_range_v2.rs
++++ after/codex-rs/hepta-bellman-operator/src/moment_ndu_range_v2.rs
+@@ -40,13 +40,17 @@
+     /// The capacity lower bound uses M-log(cosh M)>=M-M²/2 for M<=1,
+     /// and M-log(cosh M)>=1/2 for M>=1. No transcendental admission is used.
+     /// All backup point estimates still have numerical_error_bound=None.
+-    pub fn new_monotone_range_v2(parameters: MomentNduParametersV1) -> Result<Self, MomentNduError> {
++    pub fn new_monotone_range_v2(
++        parameters: MomentNduParametersV1,
++    ) -> Result<Self, MomentNduError> {
+         let p = parameters;
+         let words = [p.delta, p.rho, p.lambda, p.beta, p.bound, p.reward_bound];
+         if words.iter().any(|value| !value.is_finite() || *value < 0.0)
+             || !(1e-8..=1e6).contains(&p.delta)
+             || !(1e-8..=1e6).contains(&p.bound)
+-            || p.rho <= p.lambda || p.rho > 1e6 || p.reward_bound > 1e6
++            || p.rho <= p.lambda
++            || p.rho > 1e6
++            || p.reward_bound > 1e6
+             || !exact_product_at_most_one(p.beta, p.bound)
+         {
+             return Err(MomentNduError::InvalidProfile);
+@@ -61,7 +65,9 @@
+             0.5
+         };
+         let capacity_lower = (multiply_lower(kappa_lower, p.bound)
+-            + multiply_lower(p.lambda, correction_lower)).next_down().max(0.0);
++            + multiply_lower(p.lambda, correction_lower))
++        .next_down()
++        .max(0.0);
+         let denominator_lower = (1.0 + multiply_lower(p.delta, kappa_lower)).next_down();
+         let contraction = (1.0 / denominator_lower).next_up();
+         if capacity_lower <= p.reward_bound || !(0.0..1.0).contains(&contraction) {
+@@ -71,7 +77,11 @@
+         for value in words {
+             bytes.extend_from_slice(&value.to_bits().to_be_bytes());
+         }
+-        Ok(Self { parameters, contraction, digest: Digest32::of_bytes(&bytes) })
++        Ok(Self {
++            parameters,
++            contraction,
++            digest: Digest32::of_bytes(&bytes),
++        })
+     }
+ }
+ 
+--- before/codex-rs/hepta-bellman-operator/src/moment_ndu_range_v2_tests.rs
++++ after/codex-rs/hepta-bellman-operator/src/moment_ndu_range_v2_tests.rs
+@@ -4,18 +4,39 @@
+ use crate::evaluate_moment_ndu_controlled_v1;
+ 
+ fn parameters() -> MomentNduParametersV1 {
+-    MomentNduParametersV1 { delta: 0.5, rho: 0.4, lambda: 0.15, beta: 0.3, bound: 2.0, reward_bound: 0.55 }
++    MomentNduParametersV1 {
++        delta: 0.5,
++        rho: 0.4,
++        lambda: 0.15,
++        beta: 0.3,
++        bound: 2.0,
++        reward_bound: 0.55,
++    }
+ }
+ 
+ #[test]
+ fn monotone_boundary_accepts_a_rate_excluded_by_the_old_variance_envelope() {
+     let p = parameters();
+-    assert_eq!(MomentNduProfileV1::new(p), Err(MomentNduError::InvalidProfile));
+-    let profile = MomentNduProfileV1::new_monotone_range_v2(p).unwrap_or_else(|error| panic!("{error:?}"));
+-    let (control, _) = WorkControlV1::new(/*max_duration_millis*/ 1_000, /*max_operations*/ 1_000).unwrap_or_else(|error| panic!("{error:?}"));
++    assert_eq!(
++        MomentNduProfileV1::new(p),
++        Err(MomentNduError::InvalidProfile)
++    );
++    let profile =
++        MomentNduProfileV1::new_monotone_range_v2(p).unwrap_or_else(|error| panic!("{error:?}"));
++    let (control, _) = WorkControlV1::new(
++        /*max_duration_millis*/ 1_000, /*max_operations*/ 1_000,
++    )
++    .unwrap_or_else(|error| panic!("{error:?}"));
+     let estimate = evaluate_moment_ndu_controlled_v1(
+-        &profile, &[MomentContinuationAtomV1 { count: 1, value: -2.0 }], -0.55, &control,
+-    ).unwrap_or_else(|error| panic!("{error:?}"));
++        &profile,
++        &[MomentContinuationAtomV1 {
++            count: 1,
++            value: -2.0,
++        }],
++        -0.55,
++        &control,
++    )
++    .unwrap_or_else(|error| panic!("{error:?}"));
+     assert!((-2.0..0.0).contains(&estimate.value_f64));
+     assert_eq!(estimate.variance_f64, 0.0);
+     assert_eq!(estimate.numerical_error_bound, None);
+@@ -31,14 +52,20 @@
+     p.rho = 2.0;
+     p.bound = below;
+     p.beta = above;
+-    assert_eq!(MomentNduProfileV1::new_monotone_range_v2(p), Err(MomentNduError::InvalidProfile));
++    assert_eq!(
++        MomentNduProfileV1::new_monotone_range_v2(p),
++        Err(MomentNduError::InvalidProfile)
++    );
+ }
+ 
+ #[test]
+ fn exact_product_preserves_true_equality_zero_and_small_dyadics() {
+     assert!(exact_product_at_most_one(0.5, 2.0));
+     assert!(exact_product_at_most_one(0.0, f64::MAX));
+-    assert!(exact_product_at_most_one(f64::from_bits(1), f64::from_bits(1)));
++    assert!(exact_product_at_most_one(
++        f64::from_bits(1),
++        f64::from_bits(1)
++    ));
+     assert!(!exact_product_at_most_one(2.0, 1.0));
+     let mut p = parameters();
+     p.beta = 0.5;
+@@ -50,7 +77,8 @@
+     let mut p = parameters();
+     p.reward_bound = 0.1;
+     let old = MomentNduProfileV1::new(p).unwrap_or_else(|error| panic!("{error:?}"));
+-    let new = MomentNduProfileV1::new_monotone_range_v2(p).unwrap_or_else(|error| panic!("{error:?}"));
++    let new =
++        MomentNduProfileV1::new_monotone_range_v2(p).unwrap_or_else(|error| panic!("{error:?}"));
+     assert_ne!(old.digest(), new.digest());
+     assert!(new.contraction_f64() >= old.contraction_f64());
+     assert!(new.contraction_f64() < 1.0);
+@@ -62,7 +90,10 @@
+     p.reward_bound = 0.58;
+     // This is inside the real exact boundary (~0.60125), but outside this
+     // constructor's conservative algebraic lower capacity (<0.575).
+-    assert_eq!(MomentNduProfileV1::new_monotone_range_v2(p), Err(MomentNduError::InvalidProfile));
++    assert_eq!(
++        MomentNduProfileV1::new_monotone_range_v2(p),
++        Err(MomentNduError::InvalidProfile)
++    );
+     p.bound = 0.5;
+     p.reward_bound = 0.15;
+     assert!(MomentNduProfileV1::new_monotone_range_v2(p).is_ok());
