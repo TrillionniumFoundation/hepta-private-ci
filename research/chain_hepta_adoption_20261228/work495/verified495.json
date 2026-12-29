@@ -1,0 +1,67 @@
+{
+  "combined_unique": 273,
+  "combined_unique_integrations": 6,
+  "combined_unique_library": 267,
+  "commit": "fafda0b3fd1d593c5483574316be414ce3ef801f",
+  "compile_ns": {
+    "hepta-infer-core": 3662604673,
+    "hepta-neuron": 25036804855
+  },
+  "expanded_sha256": "03f5da0c3685bd886720a527c78b0ca1fc646536a8bca01c7cc8b9d2a8b0bd86",
+  "groups": {
+    "alignment": 4,
+    "journal_fields": 7,
+    "model_fields": 5,
+    "retained": 4
+  },
+  "image": [
+    17559480,
+    "5bdb16afe679cdb3a1e7fc6757a2373af363c159d1551bfd5d65f427b21366c3"
+  ],
+  "new_integrations": 0,
+  "new_library": 20,
+  "passed": [
+    "cell::tests::a_request_valid_receipt_must_still_match_the_entire_frozen_runtime_tuple",
+    "cell::tests::inference_control_rejects_receipts_from_a_different_source_or_request",
+    "cell_journal::tests::readback::read_only_handles_reopen_acknowledged_state_and_recheck_the_witness",
+    "cell_journal::tests::roles::all_17_bindings_commit_and_replay_distinct_requests_and_measurements",
+    "cell_journal::tests::temporal::pending_temporal_admission_recovers_original_output_then_abstains_after_deadline",
+    "cell_journal::tests::transition::changed_receipt_scope_cannot_change_after_cold_recovery",
+    "cell_journal::tests::transition::changed_tick_scope_cannot_poison_acknowledged_history",
+    "cell_journal::tests::transition::incorrect_checkpoint_after_cannot_poison_acknowledged_history",
+    "cell_journal::tests::transition::incorrect_checkpoint_before_cannot_poison_acknowledged_history",
+    "cell_journal::tests::transition::incorrect_checkpoint_size_cannot_poison_acknowledged_history",
+    "cell_journal::tests::transition::out_of_range_confidence_cannot_poison_acknowledged_history",
+    "cell_journal::tests::transition::out_of_range_ood_cannot_poison_acknowledged_history",
+    "continuous_time::tests::coarse_batch_uses_one_real_anchor_and_commits_only_its_final_state",
+    "plasticity::real_time_credit::tests::future_payload_is_excluded_but_foreign_boot_cannot_claim_future",
+    "population_v2::tests::unframed_v2_checkpoint_requires_explicit_migration",
+    "runtime::tests::export_tests::saturation_summary_is_retained_across_rollover_and_cold_recovery",
+    "shared_encoder::tests::duplicate_cells_and_bad_output_are_rejected_before_sharing",
+    "shared_encoder::tests::stale_driver_request_or_generation_cannot_be_shared",
+    "task_head_native::tests::invalid_identity_encodings_and_duplicate_keys_are_not_admitted",
+    "temporal_trace_v2::tests::invalid_config_and_out_of_bound_states_fail_before_arithmetic"
+  ],
+  "plan": "4b1cff5ee53d8fcd792f95019ea5614f6cf68ddacff3804cab5cc4635c2e1504",
+  "prior_receipt": "ce08c388d9703f292751678ca940f77c90a78adaebaa3acc4161a62ac4b720aa",
+  "receipt_sha256": "d9fb53a81a318a92cca31282ffa3a0c8c752e9c33e96ffe9a97cb0dda62cb307",
+  "registered_library": 347,
+  "registered_or_inherited": 366,
+  "remaining_by_target": {
+    "hcsn_pen_phase": 2,
+    "hcsn_qvi_golden": 2,
+    "hcsn_shadow_readout": 6,
+    "library": 80,
+    "plasticity_allocation_probe": 3
+  },
+  "remaining_combined": 93,
+  "remaining_library": 80,
+  "reviewed_files": 12,
+  "source": "b4f371b24ff93f8bbd0d25852c62f5e3b48079d4",
+  "test_ns": {
+    "alignment": 9775449,
+    "journal_fields": 35823302,
+    "model_fields": 8866669,
+    "retained": 132050682
+  }
+}
