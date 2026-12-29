@@ -9,7 +9,9 @@ fn word(bytes: &[u8], index: usize) -> u64 {
 
 pub(super) fn calibrate(
     profile: &NeuronCalibrationProfileV1,
-    receipt: &SparseSignalReceipt,
+    prediction_error_q24: i64,
+    active_fraction_ppm: u32,
+    projection_count: u32,
     sequence: u64,
 ) -> Result<(u32, u32, bool), NeuronRuntimeError> {
     let values = [
@@ -17,7 +19,7 @@ pub(super) fn calibrate(
         sequence,
         profile.valid_from_sequence,
         profile.expires_after_sequence,
-        receipt.prediction_error_q24 as u64,
+        prediction_error_q24 as u64,
         profile.zero_confidence_error_q24 as u64,
         profile.maximum_in_domain_error_q24 as u64,
         u64::from(profile.minimum_confidence_ppm),
@@ -25,8 +27,8 @@ pub(super) fn calibrate(
         u64::from(profile.minimum_active_ppm),
         u64::from(profile.maximum_active_ppm),
         u64::from(profile.maximum_projection_count),
-        u64::from(receipt.active_fraction_ppm),
-        u64::from(receipt.projection_count),
+        u64::from(active_fraction_ppm),
+        u64::from(projection_count),
         0,
         0,
     ];

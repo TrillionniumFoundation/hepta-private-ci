@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.hcsn.adapted-torch.execution-receipt.v1",
+  "source_commit": "1466940fc26191200410096cf40a2a9f9c02e963",
+  "execution_runtime": "HeptaRuntime process_start on configured ROG host; pre-existing Python 3.12; no package installation",
+  "idempotent_single_execution": true,
+  "timeout_seconds": 180,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "cancelled": false,
+    "timed_out": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 34129,
+        "stored": 34129
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    }
+  },
+  "collected_log_byte_offsets": [
+    0,
+    16384,
+    32768,
+    34129
+  ],
+  "stderr_bytes": 0,
+  "remote_result_size": 34129,
+  "remote_result_sha256_before_path_redaction": "773f58b1a5c1fe5db8a403bc7d4579ce3a8927fc9c7fedacebd9fa1a02a44261",
+  "remote_result_sha_matches_complete_raw_stdout": true,
+  "source_sha256": {
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "tools/hcsn/direct_stem_20261227/test_long_duration.py": "14cf9b1f9bf22612c7dd3c77f2a77d36c71acab10eaf8a69abab650afbc09d0c"
+  },
+  "runner_sha256": "c82b1b65803f5b40064d4664c7a44b2f450f0e53f4b2f9c0aceacf6fefd74ae1",
+  "reference_sha256": "de45aaeda4db2b89a5373cdbb357ef557d34b1bf5c6ad0a064decc516f19598b",
+  "manifest_sha256": "0a8dc9d8fed317ff59b7eca15075c8beae64cc9fa85610a70a811994c9f21d20",
+  "result_summary": {
+    "checked": 49,
+    "passed": 49,
+    "failed": 0,
+    "all_checks_passed": true,
+    "elapsed_seconds": 1.5217279649987177
+  },
+  "redaction_policy": "Public results and full stdout retain every check and numerical value. Only the host account prefix in environment.python_executable is replaced by /home/<operator>. Internal launch nonce and unrelated runtime handles are omitted from this execution receipt.",
+  "ci_snapshot": {
+    "run": {
+      "id": 52471737049,
+      "status": "queued",
+      "conclusion": null,
+      "updated_at": "2026-12-29T07:19:18Z",
+      "head_sha": "1466940fc26191200410096cf40a2a9f9c02e963",
+      "run_attempt": 1
+    },
+    "artifacts": [],
+    "observed_at": "2026-12-29 07:32:08 UTC"
+  },
+  "scope": "This records one adapted Torch-only CPU verification. Original SciPy-dependent four-method unittest suite and other CI qualifiers were not executed here. Runtime Torch 2.9.1+cpu differs from CI-pinned Torch 2.7.1.",
+  "published_result_sha256": "124f419f38ecdaf7a088b75363cf0b08cf17401f3f734cf3da6a9e0dd3fcc895",
+  "public_stdout_sha256": "124f419f38ecdaf7a088b75363cf0b08cf17401f3f734cf3da6a9e0dd3fcc895",
+  "public_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "redacted_json_fields": [
+    "/environment/python_executable"
+  ],
+  "check_records_unchanged_by_redaction": true,
+  "public_replay_helper_executed_during_packaging": false
+}

@@ -696,15 +696,11 @@ impl AgentdState {
             && !runtime.fenced)
     }
 
-    /// Plasticity proposal admission is available only on the live Running
-    /// generation after App Server readiness. This fences the long-lived
-    /// proposal owner with the same lifecycle boundary as other Agentd work.
+    /// Plasticity shares the complete runtime admission boundary with other
+    /// Agentd work, including critical stores, revocation, required ports and
+    /// the global admission flag. App Server readiness alone is insufficient.
     pub(crate) fn plasticity_admission_ready(&self) -> Result<bool, AgentdError> {
-        self.refresh_generation()?;
-        let runtime = self.runtime.lock().map_err(poisoned_state)?;
-        Ok(runtime.lifecycle == AgentLifecycle::Running
-            && runtime.app_server_ready
-            && !runtime.fenced)
+        self.automation_admission_ready()
     }
 
     pub(crate) fn canonical_intelligence_enabled(&self) -> bool {
@@ -1021,3 +1017,7 @@ fn poisoned_state<T>(_error: std::sync::PoisonError<T>) -> AgentdError {
 #[cfg(test)]
 #[path = "state_isolation_tests.rs"]
 mod isolation_tests;
+
+#[cfg(test)]
+#[path = "state_plasticity_admission_test_support.rs"]
+pub(crate) mod plasticity_admission_test_support;

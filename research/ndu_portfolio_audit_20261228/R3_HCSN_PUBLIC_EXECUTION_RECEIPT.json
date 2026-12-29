@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.ndu.r3-hcsn-colab.v1",
+  "request_id": "ndu-portfolio-ca8ebade3ce1-r3-hcsn-20261228-v1",
+  "provider": "colab",
+  "account_alias": "tomas",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "source_sha256": "01d9bc3563e909c554c50e3ca1bf9f559c977bc407996811492f02b02db73ecc",
+  "source_bytes": 96761,
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "runtime_submit_attempts": 1,
+  "kernel_submit_attempts": 0,
+  "science_submit_attempts": 1,
+  "release_phase": "released",
+  "release_submit_attempts": 1,
+  "missing_expected_artifacts": [],
+  "artifact_manifest": {
+    "bundle_evidence.zip": {
+      "sha256": "bcd04821cdef96bae8268d7038f7bd34888276fb93d4a262c6178dae8c89015a",
+      "size": 31509
+    },
+    "bundle_receipt.json": {
+      "sha256": "752ebef1cbfcc8d813a3dc3ad2851a055d6d7e076e85e9f6eaca5c95ca935c80",
+      "size": 2617
+    },
+    "hcsn_sampling_results.zip": {
+      "sha256": "f570ec514686482bc9d2eeb0131003b70b60ca5a3d1c5fceda410c926319c084",
+      "size": 19709
+    },
+    "sampled_root_results.zip": {
+      "sha256": "03dd7b8a591be02f333174fa9d32ee97b49673b96773a01d841bd0b6b1c3dd54",
+      "size": 30808
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "7583f8fb61d9562c838af998013661fe9eb3f0ae1d738a56867794a5c5140cc6",
+      "size": 1210
+    }
+  },
+  "phase_elapsed_seconds": {
+    "plan": 13.291909653999028,
+    "execute": 174.32233436500064,
+    "collect": 17.825298236999515
+  },
+  "phase_exit_codes": {
+    "plan": 0,
+    "execute": 0,
+    "collect": 0
+  },
+  "private_receipt_sha256": {
+    "plan": "e0b87c7b8cc3f8332314ca0852e4dbefa282023789b09ae05b945660d59f7beb",
+    "execute": "92369738056b97b9be77bc51a77109e75e9c2f44e65e964e9cca91028aceb5af",
+    "collect": "6f1f288c668f630c485c58037a8e3581ec1bfb93eeae2976de40eb838be4e8e1"
+  },
+  "scope": "Public synthetic R3 v2 statistical qualification and finite-horizon HCSN feature-model sampling qualification; no natural-media quality or encoder-graph training claim",
+  "bundle_all_passed": true,
+  "qualification_steps": [
+    {
+      "name": "r3_v2",
+      "entry": "r3/cloud_runner.py",
+      "argv": [],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 180,
+      "elapsed_seconds": 11.06257738999966,
+      "stdout_sha256": "e2baebed9aa61be09887e0d3d6d31576e3af4fc6446162ebbdfe466c884a6e42",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_expected_files": [],
+      "artifact": "sampled_root_results.zip"
+    },
+    {
+      "name": "hcsn_sampling",
+      "entry": "experiments.multimodal_output_portfolio.initial_state_hcsn_sampling_20261228.qualify",
+      "argv": [],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 360,
+      "elapsed_seconds": 13.382162759000039,
+      "stdout_sha256": "c60229f78ecd40471db79f9dd321c9d20aea21a87dc25f9dea9ee1968fe8c7c5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_expected_files": [],
+      "artifact": "hcsn_sampling_results.zip"
+    }
+  ],
+  "scientific_source_sha256": {
+    "torch_repo/experiments/multimodal_output_portfolio/initial_state_hcsn_sampling_20261228/model.py": "27ed91e4d24b6bad2469c23b63d3335d1cfbc5472084671c1e08cae0b484e9c6",
+    "torch_repo/experiments/multimodal_output_portfolio/initial_state_hcsn_sampling_20261228/qualify.py": "d8749606006b4c2c2d15794287c55f12c7f90eb8a6dd65432b66273157709f8d",
+    "torch_repo/experiments/multimodal_output_portfolio/initial_state_hcsn_20261228/model.py": "524ca1199a8e190e3b02030d2f411d7ac315d85baa948c441400adb0de0a32fb",
+    "torch_repo/tools/hcsn/direct_stem_20261227/upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+    "torch_repo/tools/hcsn/direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "r3/cloud_runner.py": "c8d39f0b19f14cdba1edefe77cc9c1f35bc5dd0e2a76cd9a407993e22e3910f3",
+    "r3/freeze.json": "a3bc006d2cfc1a402cfdda3609e5d79c750b51878cd1d9b38db7b91213afc919"
+  },
+  "qualification_elapsed_seconds": 24.44767749699986,
+  "runtime": {
+    "python": "3.13.18",
+    "platform": "linux"
+  }
+}

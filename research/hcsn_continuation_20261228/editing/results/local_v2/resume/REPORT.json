@@ -1,0 +1,144 @@
+{
+  "checks": [
+    {
+      "name": "unadopted_directory",
+      "passed": true,
+      "reason": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/882a59df1c02/hepta-private-ci/research/hcsn_continuation_20261228/editing/results/local_v2/adopt/stale/ADOPTED.json'",
+      "rejected": true
+    },
+    {
+      "name": "wrong_resume_cursor",
+      "passed": true,
+      "reason": "ValueError: resume identity contract",
+      "rejected": true
+    },
+    {
+      "name": "corrupt_snapshot",
+      "passed": true,
+      "reason": "ValueError: resume snapshot identity",
+      "rejected": true
+    },
+    {
+      "name": "fresh_process_and_edited_generation",
+      "passed": true
+    },
+    {
+      "maximum_absolute_error": 0.0,
+      "name": "cold_resume_hidden",
+      "passed": true
+    },
+    {
+      "maximum_absolute_error": 0.0,
+      "name": "cold_resume_head.PERC",
+      "passed": true
+    },
+    {
+      "maximum_absolute_error": 0.0,
+      "name": "cold_resume_head.MEM",
+      "passed": true
+    },
+    {
+      "maximum_absolute_error": 0.0,
+      "name": "cold_resume_head.PRED",
+      "passed": true
+    },
+    {
+      "maximum_absolute_error": 0.0,
+      "name": "cold_resume_head.CTRL",
+      "passed": true
+    },
+    {
+      "maximum_absolute_error": 0.0,
+      "name": "cold_resume_head.VERIFY",
+      "passed": true
+    },
+    {
+      "maximum_absolute_error": 0.0,
+      "name": "cold_resume_head.ACT",
+      "passed": true
+    },
+    {
+      "maximum_absolute_error": 0.0,
+      "name": "cold_resume_head.LEARN",
+      "passed": true
+    },
+    {
+      "maximum_absolute_error": 0.0,
+      "name": "cold_resume_b",
+      "passed": true
+    },
+    {
+      "maximum_absolute_error": 0.0,
+      "name": "cold_resume_ready",
+      "passed": true
+    },
+    {
+      "name": "verified_byte_swap_ADOPTED.json",
+      "passed": true,
+      "reason": "verified JSON identity: transition.json",
+      "rejected": true,
+      "replacement_after_read": [
+        "ADOPTED.json"
+      ]
+    },
+    {
+      "name": "verified_byte_swap_transition.json",
+      "passed": true,
+      "reason": "resume snapshot identity",
+      "rejected": true,
+      "replacement_after_read": [
+        "transition.json"
+      ]
+    },
+    {
+      "name": "source_unchanged",
+      "passed": true
+    }
+  ],
+  "cpu_seconds": 0.16320937400000002,
+  "peak_rss_kib": 312908,
+  "pid": 36,
+  "runtime_version": 2,
+  "schema": "hepta.hcsn.edited-session.qualification.v1",
+  "session_ledger": {
+    "checkpoint_loads": 1,
+    "forward_events": 4,
+    "head_clone_scalars": 1820,
+    "model_fingerprint_bytes": 744240,
+    "model_fingerprint_passes": 5,
+    "patch_validations": 1,
+    "snapshot_writes": 0,
+    "source_checks": 4
+  },
+  "source": {
+    "PROTOCOL.json": "2bc1c82a360877687ec7bc5fb997827f7d3c629cf5518d31c42077361a6ce022",
+    "READBACK_V2.json": "389f0db4a6229896b5103f676e07c577bcf00a00d7d0a1ac1f48e2b3bd751bf8",
+    "direct/../foundation_20261227/artifacts.py": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+    "direct/consumer.py": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+    "direct/failure_recording.py": "389e6c50f0ab58538ee524e025bf7e03554d5db28bfe0cc392ce4419bd644187",
+    "direct/head_patch.py": "e5a2b7780538f700fa44dbefd08b778d5030b1bf5f94ed8da3e2a69d2063ab3d",
+    "direct/program.py": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+    "direct/qualification_helpers.py": "83cfe111c758fdbf7020b543b393686bb0786e9d9c3b597028df0f1ea11380d6",
+    "direct/qualification_protocol.json": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834",
+    "direct/qualification_reference.py": "2706550c967e750a0839fed435619afe2f11e21775b026d6b2a623abe0aab0e2",
+    "direct/qualify.py": "b441e4694b039f1a382c34c55cb661222c758b3019b1e3bfd4b8a7188558341b",
+    "direct/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "direct/upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+    "session.py": "46aa35bf65977304e41657d4c3d9ba2f9940ff4a5790376285eccaa4bfcc71f7",
+    "session_state_v1.py": "42de02c90d0f8747cf0ac94a210ba9300f57c418854adad146c032bdf8016f3c",
+    "session_v2.py": "0e5ffcf333ee8bcc817e57e08b273aa2ce3a3810c0ea061941ddb2196560508b"
+  },
+  "stage": "resume",
+  "status": "passed",
+  "wall_seconds": 0.17859873799989145,
+  "work": {
+    "checkpoint_load_attempts": 3,
+    "fault_snapshot_write_attempts": 2,
+    "forward_event_attempts": 4,
+    "head_clone_scalars": 5460,
+    "model_fingerprint_bytes": 1339632,
+    "model_fingerprint_passes": 9,
+    "patch_validation_attempts": 3,
+    "source_identity_calls": 14
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "theta-edit-selection-v1",
+  "intent": "Predeclared fixed-feature scalar-readout selection followed by one new holdout evaluation. Synthetic target only.",
+  "dependency_sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+  "memory_tolerance": 0.000001,
+  "target": "erfcx(sqrt(t)) + 0.05*t*(t-0.2)/(1+t)^3",
+  "train": {
+    "kind": "logspace",
+    "log10_lower": -2,
+    "log10_upper": 2,
+    "count": 40
+  },
+  "retained_dates": [
+    0,
+    0.2
+  ],
+  "validation": {
+    "kind": "PCG64 independent uniform in log10(t)",
+    "seed": 2026122901,
+    "log10_lower": -3,
+    "log10_upper": 3,
+    "count": 257
+  },
+  "fresh_holdout": {
+    "kind": "PCG64 independent uniform in log10(t)",
+    "seed": 2026122902,
+    "log10_lower": -3,
+    "log10_upper": 3,
+    "count": 1024,
+    "maximum_evaluation_passes": 1
+  },
+  "feasibility_tolerance": 0.00001,
+  "retention_tolerance": 1e-10,
+  "maximum_absolute_anchor_drift": 1e-10,
+  "maximum_materialized_update_norm": 10,
+  "selection_rule": "Among candidates passing actual two-anchor and update-norm gates and strictly improving both training and validation SSE relative to the original positive-memory readout, select the smallest validation SSE. Resolve relative 1e-12 validation ties by smaller actual update norm, then grid index. If none passes, retain the original readout.",
+  "heldout_rule": "Evaluate only the locked selected candidate, the original baseline and the original unregularized candidate in one matrix multiplication on the new holdout. A selected candidate passes this finite synthetic holdout gate iff its actual constraints pass and its holdout SSE does not exceed baseline. No reselection or grid changes after this evaluation.",
+  "tie_relative_tolerance": 1e-12,
+  "candidates": [
+    {
+      "id": "tsvd_1e-12",
+      "ridge": 0,
+      "rank_rtol": 1e-12
+    },
+    {
+      "id": "original_unregularized",
+      "ridge": 0,
+      "rank_rtol": 1e-10
+    },
+    {
+      "id": "tsvd_1e-8",
+      "ridge": 0,
+      "rank_rtol": 1e-8
+    },
+    {
+      "id": "tsvd_1e-6",
+      "ridge": 0,
+      "rank_rtol": 0.000001
+    },
+    {
+      "id": "tsvd_1e-4",
+      "ridge": 0,
+      "rank_rtol": 0.0001
+    },
+    {
+      "id": "tsvd_1e-2",
+      "ridge": 0,
+      "rank_rtol": 0.01
+    },
+    {
+      "id": "ridge_1e-14",
+      "ridge": 1e-14,
+      "rank_rtol": 1e-10
+    },
+    {
+      "id": "ridge_1e-12",
+      "ridge": 1e-12,
+      "rank_rtol": 1e-10
+    },
+    {
+      "id": "ridge_1e-10",
+      "ridge": 1e-10,
+      "rank_rtol": 1e-10
+    },
+    {
+      "id": "ridge_1e-8",
+      "ridge": 1e-8,
+      "rank_rtol": 1e-10
+    },
+    {
+      "id": "ridge_1e-6",
+      "ridge": 0.000001,
+      "rank_rtol": 1e-10
+    },
+    {
+      "id": "ridge_1e-4",
+      "ridge": 0.0001,
+      "rank_rtol": 1e-10
+    },
+    {
+      "id": "ridge_1e-2",
+      "ridge": 0.01,
+      "rank_rtol": 1e-10
+    },
+    {
+      "id": "ridge_1e0",
+      "ridge": 1,
+      "rank_rtol": 1e-10
+    }
+  ],
+  "interpretation_limits": [
+    "Known deterministic scalar target, fixed exponential features and fixed anchors.",
+    "The validation and holdout dates share a stated log-uniform distribution extending beyond the training interval.",
+    "Passing finite-point SSE and anchor checks is not a uniform approximation or positivity certificate.",
+    "No language, multimodal, semantic knowledge-injection or foundation-model quality is measured.",
+    "A signed readout does not change the underlying positive memory dynamics.",
+    "The original failed experiment and its figure remain unchanged."
+  ]
+}
