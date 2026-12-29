@@ -1,0 +1,30 @@
+{
+  "args": [
+    "test",
+    "--offline",
+    "--locked",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "canonical_objective_handoff_",
+    "--",
+    "--test-threads=1"
+  ],
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "commit": "f564ad396e3142fa306b6a40305c6c24b33f539d",
+  "incremental": false,
+  "jobs": 4,
+  "profile_debug": 0,
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "seconds": 602.6353947239986,
+  "status": 0,
+  "stderr_sha256": "8405575f5bbf76c780781f1485ca38b5d74d49f6ef736816a04f6210b08f022b",
+  "stdout_sha256": "7cf2617c1bb30b54abc82c9f2f49fbfe22ce2be3cd721e32e401f3d2cdd2ca3e",
+  "success": true,
+  "tests": [
+    "test authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_keeps_half_configuration_and_production_closed ... ok",
+    "test authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_rejects_provider_returned_substitution_before_runner ... ok",
+    "test authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_uses_real_publication_and_exact_retry_stays_unready ... ok"
+  ],
+  "tree": "ab87d5f02570dba8c1ce3901ff7e3648a93699dc"
+}
