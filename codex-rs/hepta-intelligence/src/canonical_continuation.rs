@@ -375,3 +375,9 @@ impl Prefix {
         Ok(receipt)
     }
 }
+
+#[path = "canonical_owned_continuation.rs"]
+mod owned;
+pub use owned::CanonicalNeuralRequestV1;
+pub use owned::CanonicalOwnedNduPrefixV1;
+pub use owned::suspend_after_ndu_owned;

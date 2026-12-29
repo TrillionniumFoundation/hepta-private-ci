@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.full-credit-attempt-and-release-index.v1",
+  "scientific_attempts": [
+    {
+      "scope": "heads",
+      "attempt": "rog_heads_0001",
+      "job_id": "1a2baaa5ad3-49c7-33cc",
+      "status": "succeeded",
+      "exit_code": 0,
+      "failed_records": 0
+    },
+    {
+      "scope": "all",
+      "attempt": "rog_all_0001",
+      "job_id": "1a2baabd143-49c7-3417",
+      "status": "succeeded",
+      "exit_code": 0,
+      "failed_records": 0
+    }
+  ],
+  "failed_scientific_attempts": [],
+  "administrative_failures": [
+    {
+      "job_id": "1a2baa58108-49c7-332f",
+      "phase": "Colab plan, timeout 30",
+      "error": "COLAB_PRIVATE_EXPLICIT_CPU_PROFILE_REQUIRED",
+      "action": "Corrected fixed CPU600 intent timeout; retained refusal"
+    },
+    {
+      "job_id": "1a2baa75145-49c7-336e",
+      "phase": "Exact CPU600 Colab plan",
+      "error": "NO_READY_ACCOUNT / AUTH_KEYRING_LOCKED",
+      "action": "No execute, credential/TLS/account change; fresh Kaggle readiness then ROG fallback"
+    },
+    {
+      "job_id": "1a2baa95f37-49c7-33a5",
+      "phase": "Kaggle readiness",
+      "error": "HTTP_ERROR for all configured candidates",
+      "action": "Explicit ROG fallback"
+    }
+  ],
+  "cloud_execution_calls": 0,
+  "cloud_allocation_receipts": [],
+  "cloud_release_receipts": [],
+  "cloud_release_note": "No cloud execute was called after both plans were refused; no successful cloud allocation or cloud science is claimed. Actual runs are ROG jobs with complete authoritative terminal records.",
+  "rog_terminal_records": [
+    "heads_terminal.json",
+    "all_terminal.json"
+  ],
+  "raw_archive": "../FULL_CREDIT_RAW_EVIDENCE.tar.xz",
+  "separate_root_review": {
+    "new_scientific_samples": 0,
+    "new_native_calls": 0,
+    "integer_reference_replays": 26,
+    "assertions": 2851176
+  }
+}

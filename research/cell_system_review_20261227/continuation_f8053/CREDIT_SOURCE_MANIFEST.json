@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.shared-terminal-credit-source.v3-formatted",
+  "base_main": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+  "inherited_historical_candidate": "/workspace/scratch/222d543d0b06/historical-credit-recovery-222d",
+  "new_source_files": [
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "base_sha256": "dbeed43a3393711f4ffe757e5127f9937be6820153fbd8008f95a0ee08f46db6",
+      "candidate_sha256": "8afcc9e8f8dae863d225d262d9ce8546e27f3252fddcfa159dd856b035e7bf14",
+      "bytes": 48684,
+      "new": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "base_sha256": "269458ee7bf70ce8232f177a72dab8dc28a177e3d3ef5b525ba3e684920f2f8e",
+      "candidate_sha256": "fbedfd020b0871c07b2922eed5b2e1398ba3c20c4df0006abc2fe22b71e82214",
+      "bytes": 20025,
+      "new": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "base_sha256": "a4c1d5835f0800fcfb7e1112a656002be0193b5849487370f3bfa013c1c1abeb",
+      "candidate_sha256": "0e499baf89e6a7e33744595a39f0e31792e72cc654a692215696d679d9d1c0eb",
+      "bytes": 10953,
+      "new": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_credit.rs",
+      "base_sha256": null,
+      "candidate_sha256": "e2b2d78e1de13e5c7ebf3a9d96cc842ce496db4c5bdd79647603b34b0e9b0407",
+      "bytes": 2445,
+      "new": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "base_sha256": "3f8332ab679f7135d4676a25ba8f069f1759d3a6bbb199f62780e44d00eaa79f",
+      "candidate_sha256": "9a43298c4c23909b9c9e44ffa3801425b8a15eede1d29f88f8d1a905fa388731",
+      "bytes": 13328,
+      "new": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_owners_test_support.rs",
+      "base_sha256": "3edb56d2aa15e3e1975cdd29c750b19453317ba08f2ade7e570b9a8561f20b89",
+      "candidate_sha256": "f200f69b26077208d564e19cdaf8b87b0e655a3d7c490abea400354a29ccb45a",
+      "bytes": 10343,
+      "new": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_credit_runtime_tests.rs",
+      "base_sha256": null,
+      "candidate_sha256": "4727dec31a881bda7c7cc5a5c5e4e82def3b63f4d67f935efe1a65e37311656e",
+      "bytes": 12598,
+      "new": true
+    }
+  ],
+  "rust_gate": "ledger140 passed/1 pre-existing ignored, agentd326 passed/6 pre-existing ignored; scoped fixes/fmt/diff-check exit0; separate capacity patch still pending",
+  "ordinary_learning_closed": false,
+  "v1_compile_failure": {
+    "crate": "codex-hepta-agentd",
+    "error": "E0432 unresolved pretty_assertions import; crate has no dev dependency",
+    "evidence_directory": "/home/qian-qi/hepta-cell-audit-f8053/evidence-v2",
+    "fix": "remove optional test import, use standard assert_eq macro; no dependency or lock change"
+  },
+  "inherited_source_note": "Five historical files inherited; historical_credit_tests.rs formatter-only update accepted after source review, original preserved in history"
+}

@@ -1,0 +1,119 @@
+{
+  "reason": "Only the Agentd provider timeout fixture signed lifetime changed; every production byte and both completed crate inputs remain identical.",
+  "changed_paths": [
+    "codex-rs/hepta-agentd/src/objective_provider_budget_tests.rs"
+  ],
+  "original_manifest_sha256": "358ad993313c33eb0e974a246a0436cd0dbea61f629cea1fdc97a42cbe5aca91",
+  "gates": [
+    {
+      "name": "neuron",
+      "gate": {
+        "name": "neuron-test",
+        "command": [
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-neuron",
+          "--locked",
+          "--retries",
+          "0",
+          "--cargo-profile",
+          "dev-small"
+        ],
+        "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+        "started_utc": "2026-12-28T01:21:33.820723+00:00",
+        "completed_utc": "2026-12-28T01:21:50.353195+00:00",
+        "seconds": 16.532477017957717,
+        "exit_code": 0,
+        "log_sha256": "efb5f3d9181486b70fa2ce926f7e15bfb4cc0ab17da29feaa0871e80722e026b",
+        "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v2/neuron-test.log",
+        "carried_forward_from": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v3",
+        "tested_manifest_sha256": "0358f33d6dfa9ef0b4800f8404a851bfd4f9010af0833983f5c41edf983e193e"
+      },
+      "summary": {
+        "status": "passed",
+        "testcases": 324,
+        "failed_or_skipped_in_junit": 0,
+        "required_coverage": {
+          "committed_population_observation_reads_original_writer_without_execution": [
+            {
+              "name": "cell_population::tests::committed::committed_population_observation_reads_original_writer_without_execution",
+              "classname": "codex-hepta-neuron",
+              "passed": true
+            }
+          ],
+          "committed_population_observation_rejects_old_or_changed_or_pending_state": [
+            {
+              "name": "cell_population::tests::committed::committed_population_observation_rejects_old_or_changed_or_pending_state",
+              "classname": "codex-hepta-neuron",
+              "passed": true
+            }
+          ]
+        },
+        "junit_sha256": "212c136c979703488d28622c9d157e1b2e2a9e71744278dfecfd301d88a42dc6"
+      }
+    },
+    {
+      "name": "intelligence",
+      "gate": {
+        "name": "intelligence-test",
+        "command": [
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-intelligence",
+          "--locked",
+          "--retries",
+          "0",
+          "--cargo-profile",
+          "dev-small"
+        ],
+        "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+        "started_utc": "2026-12-28T01:21:50.366464+00:00",
+        "completed_utc": "2026-12-28T01:22:11.368944+00:00",
+        "seconds": 21.002491567051038,
+        "exit_code": 0,
+        "log_sha256": "cac375ee9fbeb8198c269f2b2513bfc874ed17a0d981f10b9c3860379739818c",
+        "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v2/intelligence-test.log",
+        "carried_forward_from": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v3",
+        "tested_manifest_sha256": "0358f33d6dfa9ef0b4800f8404a851bfd4f9010af0833983f5c41edf983e193e"
+      },
+      "summary": {
+        "status": "passed",
+        "testcases": 107,
+        "failed_or_skipped_in_junit": 0,
+        "required_coverage": {
+          "owned_resume_preserves_receipts_and_calls_each_original_prefix_once": [
+            {
+              "name": "canonical::tests::owned_continuation::owned_resume_preserves_receipts_and_calls_each_original_prefix_once",
+              "classname": "codex-hepta-intelligence",
+              "passed": true
+            }
+          ],
+          "owned_pause_does_not_extend_the_original_cutoff": [
+            {
+              "name": "canonical::tests::owned_continuation::owned_pause_does_not_extend_the_original_cutoff",
+              "classname": "codex-hepta-intelligence",
+              "passed": true
+            }
+          ],
+          "owned_resume_rechecks_the_original_oracle_after_async_work": [
+            {
+              "name": "canonical::tests::owned_continuation::owned_resume_rechecks_the_original_oracle_after_async_work",
+              "classname": "codex-hepta-intelligence",
+              "passed": true
+            }
+          ],
+          "owned_resume_rejects_a_neural_result_from_a_different_prefix": [
+            {
+              "name": "canonical::tests::owned_continuation::owned_resume_rejects_a_neural_result_from_a_different_prefix",
+              "classname": "codex-hepta-intelligence",
+              "passed": true
+            }
+          ]
+        },
+        "junit_sha256": "12a8c476c6f7462b4c1b6d916729ff0c491f671fc837d32683b28e72d6845a78"
+      }
+    }
+  ]
+}

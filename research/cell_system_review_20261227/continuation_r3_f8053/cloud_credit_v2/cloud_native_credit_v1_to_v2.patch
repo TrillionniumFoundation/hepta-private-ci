@@ -1,0 +1,16 @@
+--- cloud_native_credit_v1.py
++++ cloud_native_credit_v2.py
+@@ -55,5 +55,12 @@
+     parser.add_argument('--output',type=Path,default=Path('native_credit_f8053_run'))
+     parser.add_argument('--artifact',type=Path,default=Path('native_credit_f8053_result.json'))
+     parser.add_argument('--resource-evidence',type=Path)
+-    args=parser.parse_args();return run(args.output,args.artifact,args.resource_evidence)
++    argv=list(sys.argv[1:])
++    if len(argv)==1:
++        try:
++            if Path(argv[0]).resolve(strict=True)==Path(__file__).resolve(strict=True):
++                argv=[]
++        except (OSError,RuntimeError):
++            pass
++    args=parser.parse_args(argv);return run(args.output,args.artifact,args.resource_evidence)
+ if __name__=='__main__':raise SystemExit(main())

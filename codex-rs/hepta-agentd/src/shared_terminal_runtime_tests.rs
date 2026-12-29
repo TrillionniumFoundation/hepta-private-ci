@@ -383,6 +383,9 @@ mod training;
 #[path = "shared_terminal_runtime_historical_tests.rs"]
 mod historical;
 
+#[path = "shared_terminal_credit_runtime_tests.rs"]
+mod credit_binding;
+
 #[path = "native_terminal_capture_tests.rs"]
 mod capture;
 

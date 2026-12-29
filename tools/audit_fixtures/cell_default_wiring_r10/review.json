@@ -1,0 +1,2493 @@
+{
+  "schema_version": 1,
+  "commit": "b6c03f26c4b7b33db5013e34e5720ee6d0b16110",
+  "codex_rs_git_tree": "1141229ec2b967bd37577889753cd2983f1e4e7a",
+  "input_count": 6900,
+  "rust_count": 6680,
+  "manifest_gzip_sha256": "82f8d4a19713407a75320f55bba3765e751c3ca330f2f3612906b930e949635a",
+  "scope": "The 6,680 tracked Rust files and 220 Cargo.toml files in the complete fixed codex-rs tree. The original Git tree response was not truncated. Each file is checked as an exact Git blob; generated target directories and external consumers are outside scope.",
+  "limitations": [
+    "This is a replay of a reviewed lexical source inventory, not compiler-expanded reachability analysis or a formal absence proof for arbitrary macros, external programs, or dynamic deployment.",
+    "The reviewed type aliases, imports, reexports, constructors, consumers and explicit test module ancestry are included. Named production constructors or request producers are absent in this fixed inventory.",
+    "The published fixed snapshot excludes pending R4-R9 candidate overlays. R9 is separately source-reviewed real-queue integration and has not yet passed the combined Rust gate.",
+    "Unrelated terminal-observation signatures are not parameter Generator/Observer/Evaluator signatures. Neither a successful model output nor a source digest grants learning or adoption authority.",
+    "Independent witness/revocation observations retain their original checkpoint and uncertain-commit scope. This audit asserts no new cross-store atomicity."
+  ],
+  "patterns": [
+    "NduAuthenticatedOwnerV1",
+    "CellSequenceCanonicalOwnerV1",
+    "CellSequenceRunHostV1",
+    "ParameterPlasticityProductRequestV1",
+    "with_neural_owner",
+    "AgentdIntelligenceInvocationProviderV1",
+    "with_intelligence_invocation_provider",
+    "with_held_parameter_sources",
+    "submit_parameter_plasticity_v1",
+    "parameter_generator_signing_payload_v3",
+    "plasticity_admission_signing_payload_v1",
+    "generator_coverage_signing_payload_v1",
+    "no_change_disposition_signing_payload_v1",
+    "generate_parameter_candidates_v3"
+  ],
+  "references": [
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/config.rs",
+        "line": 97,
+        "symbols": [
+          "AgentdIntelligenceInvocationProviderV1"
+        ],
+        "text": "        Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/config.rs",
+        "line": 552,
+        "symbols": [
+          "with_intelligence_invocation_provider"
+        ],
+        "text": "    pub fn with_intelligence_invocation_provider("
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/config.rs",
+        "line": 554,
+        "symbols": [
+          "AgentdIntelligenceInvocationProviderV1"
+        ],
+        "text": "        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/config.rs",
+        "line": 567,
+        "symbols": [
+          "AgentdIntelligenceInvocationProviderV1"
+        ],
+        "text": "    ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/intelligence_ingress.rs",
+        "line": 133,
+        "symbols": [
+          "AgentdIntelligenceInvocationProviderV1"
+        ],
+        "text": "pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/intelligence_invocation_budget.rs",
+        "line": 205,
+        "symbols": [
+          "AgentdIntelligenceInvocationProviderV1"
+        ],
+        "text": "        provider: Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/intelligence_neural_owner.rs",
+        "line": 69,
+        "symbols": [
+          "with_neural_owner"
+        ],
+        "text": "    pub fn with_neural_owner("
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/intelligence_neural_owner_tests.rs",
+        "line": 30,
+        "symbols": [
+          "with_neural_owner"
+        ],
+        "text": "        .with_neural_owner(owner.clone())"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-01",
+        "module-gate-02"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/intelligence_neural_owner_tests.rs",
+        "line": 118,
+        "symbols": [
+          "with_neural_owner"
+        ],
+        "text": "        .with_neural_owner(owner.clone())"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-01",
+        "module-gate-02"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/intelligence_neural_worker_fixture.rs",
+        "line": 11,
+        "symbols": [
+          "CellSequenceCanonicalOwnerV1"
+        ],
+        "text": "use codex_hepta_infer_worker_host::CellSequenceCanonicalOwnerV1;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-03",
+        "module-gate-04",
+        "module-gate-02"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/intelligence_neural_worker_fixture.rs",
+        "line": 13,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "use codex_hepta_infer_worker_host::CellSequenceRunHostV1;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-03",
+        "module-gate-04",
+        "module-gate-02"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/intelligence_neural_worker_fixture.rs",
+        "line": 32,
+        "symbols": [
+          "CellSequenceCanonicalOwnerV1"
+        ],
+        "text": "    CellSequenceCanonicalOwnerV1<FileAnchorWitnessStore, Box<dyn FnMut() -> u64 + Send>>;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-03",
+        "module-gate-04",
+        "module-gate-02"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/intelligence_neural_worker_fixture.rs",
+        "line": 147,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "    let mut host = CellSequenceRunHostV1::install("
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-03",
+        "module-gate-04",
+        "module-gate-02"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/intelligence_neural_worker_fixture.rs",
+        "line": 200,
+        "symbols": [
+          "CellSequenceCanonicalOwnerV1"
+        ],
+        "text": "    let actual = CellSequenceCanonicalOwnerV1::from_assigned("
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-03",
+        "module-gate-04",
+        "module-gate-02"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/intelligence_neural_worker_tests.rs",
+        "line": 48,
+        "symbols": [
+          "with_neural_owner"
+        ],
+        "text": "        .with_neural_owner(owner.clone())?;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-04",
+        "module-gate-02"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/intelligence_neural_worker_tests.rs",
+        "line": 168,
+        "symbols": [
+          "with_neural_owner"
+        ],
+        "text": "            .with_neural_owner(owner.clone())?,"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-04",
+        "module-gate-02"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/lib.rs",
+        "line": 207,
+        "symbols": [
+          "AgentdIntelligenceInvocationProviderV1"
+        ],
+        "text": "pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/objective_canonical_input_tests.rs",
+        "line": 26,
+        "symbols": [
+          "AgentdIntelligenceInvocationProviderV1"
+        ],
+        "text": "use crate::AgentdIntelligenceInvocationProviderV1;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-05",
+        "module-gate-06",
+        "module-gate-07"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/objective_canonical_input_tests.rs",
+        "line": 47,
+        "symbols": [
+          "AgentdIntelligenceInvocationProviderV1"
+        ],
+        "text": "impl AgentdIntelligenceInvocationProviderV1 for ObservingProvider {"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-05",
+        "module-gate-06",
+        "module-gate-07"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/objective_canonical_input_tests.rs",
+        "line": 325,
+        "symbols": [
+          "AgentdIntelligenceInvocationProviderV1"
+        ],
+        "text": "    impl AgentdIntelligenceInvocationProviderV1 for SubstitutingProvider {"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-05",
+        "module-gate-06",
+        "module-gate-07"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/objective_prompt_registry_tests.rs",
+        "line": 23,
+        "symbols": [
+          "AgentdIntelligenceInvocationProviderV1"
+        ],
+        "text": "impl AgentdIntelligenceInvocationProviderV1 for PromptReader {"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-08",
+        "module-gate-05",
+        "module-gate-06",
+        "module-gate-07"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/objective_provider_budget_tests.rs",
+        "line": 26,
+        "symbols": [
+          "AgentdIntelligenceInvocationProviderV1"
+        ],
+        "text": "impl AgentdIntelligenceInvocationProviderV1 for BlockedProvider {"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-09",
+        "module-gate-05",
+        "module-gate-06",
+        "module-gate-07"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_host.rs",
+        "line": 18,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_host.rs",
+        "line": 726,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "    mut request: ParameterPlasticityProductRequestV1,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_learning_producer.rs",
+        "line": 11,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_learning_producer.rs",
+        "line": 34,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "        request: ParameterPlasticityProductRequestV1,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime.rs",
+        "line": 15,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime.rs",
+        "line": 58,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "        request: Box<ParameterPlasticityProductRequestV1>,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime.rs",
+        "line": 86,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "        request: ParameterPlasticityProductRequestV1,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_admission_tests.rs",
+        "line": 123,
+        "symbols": [
+          "submit_parameter_plasticity_v1"
+        ],
+        "text": "            state.submit_parameter_plasticity_v1(request, /*now*/ 50),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-10",
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_clock_tests.rs",
+        "line": 31,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "    parameter: ParameterPlasticityProductRequestV1,"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-12",
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_clock_tests.rs",
+        "line": 191,
+        "symbols": [
+          "submit_parameter_plasticity_v1"
+        ],
+        "text": "        state.submit_parameter_plasticity_v1(fixture.parameter.clone(), /*now*/ 50,)"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-12",
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_clock_tests.rs",
+        "line": 251,
+        "symbols": [
+          "submit_parameter_plasticity_v1"
+        ],
+        "text": "        state.submit_parameter_plasticity_v1(fixture.parameter.clone(), /*now*/ 50),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-12",
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_clock_tests.rs",
+        "line": 289,
+        "symbols": [
+          "submit_parameter_plasticity_v1"
+        ],
+        "text": "        state.submit_parameter_plasticity_v1(fixture.parameter.clone(), /*now*/ 0),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-12",
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_clock_tests.rs",
+        "line": 339,
+        "symbols": [
+          "submit_parameter_plasticity_v1"
+        ],
+        "text": "        state.submit_parameter_plasticity_v1(fixture.parameter.clone(), /*now*/ 50),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-12",
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_clock_tests.rs",
+        "line": 378,
+        "symbols": [
+          "submit_parameter_plasticity_v1"
+        ],
+        "text": "        state.submit_parameter_plasticity_v1(fixture.parameter.clone(), /*now*/ 50),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-12",
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_currentness.rs",
+        "line": 11,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_currentness.rs",
+        "line": 52,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "        mut request: ParameterPlasticityProductRequestV1,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_currentness_tests.rs",
+        "line": 55,
+        "symbols": [
+          "submit_parameter_plasticity_v1"
+        ],
+        "text": "        std::pin::pin!(state.submit_parameter_plasticity_v1(fixture.parameter.clone(), /*now*/ 50));"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-13",
+        "module-gate-12",
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 18,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 21,
+        "symbols": [
+          "no_change_disposition_signing_payload_v1"
+        ],
+        "text": "use codex_hepta_intelligence::no_change_disposition_signing_payload_v1;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 22,
+        "symbols": [
+          "plasticity_admission_signing_payload_v1"
+        ],
+        "text": "use codex_hepta_intelligence::plasticity_admission_signing_payload_v1;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 63,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "use codex_hepta_plasticity::generate_parameter_candidates_v3;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 64,
+        "symbols": [
+          "generator_coverage_signing_payload_v1"
+        ],
+        "text": "use codex_hepta_plasticity::generator_coverage_signing_payload_v1;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 65,
+        "symbols": [
+          "parameter_generator_signing_payload_v3"
+        ],
+        "text": "use codex_hepta_plasticity::parameter_generator_signing_payload_v3;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 577,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "    let generated = generate_parameter_candidates_v3(profile.clone()).expect(\"generate\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 681,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": ") -> ParameterPlasticityProductRequestV1 {"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 737,
+        "symbols": [
+          "parameter_generator_signing_payload_v3"
+        ],
+        "text": "        &parameter_generator_signing_payload_v3(&sources.generated),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 744,
+        "symbols": [
+          "plasticity_admission_signing_payload_v1"
+        ],
+        "text": "        &plasticity_admission_signing_payload_v1(&admission),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 751,
+        "symbols": [
+          "generator_coverage_signing_payload_v1"
+        ],
+        "text": "        &generator_coverage_signing_payload_v1(&coverage),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 753,
+        "symbols": [
+          "no_change_disposition_signing_payload_v1"
+        ],
+        "text": "    let no_change_payload = no_change_disposition_signing_payload_v1("
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 767,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "    ParameterPlasticityProductRequestV1 {"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 1014,
+        "symbols": [
+          "submit_parameter_plasticity_v1"
+        ],
+        "text": "        .submit_parameter_plasticity_v1(request.clone(), 50)"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+        "line": 1090,
+        "symbols": [
+          "submit_parameter_plasticity_v1"
+        ],
+        "text": "        .submit_parameter_plasticity_v1(request, 50)"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-11"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/state.rs",
+        "line": 44,
+        "symbols": [
+          "AgentdIntelligenceInvocationProviderV1"
+        ],
+        "text": "        std::sync::OnceLock<Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/state.rs",
+        "line": 260,
+        "symbols": [
+          "submit_parameter_plasticity_v1"
+        ],
+        "text": "    pub(crate) async fn submit_parameter_plasticity_v1("
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-agentd/src/state.rs",
+        "line": 262,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "        request: codex_hepta_intelligence::ParameterPlasticityProductRequestV1,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_canonical_owner_v1.rs",
+        "line": 18,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "    host: CellSequenceRunHostV1<W, C>,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_canonical_owner_v1.rs",
+        "line": 30,
+        "symbols": [
+          "CellSequenceCanonicalOwnerV1"
+        ],
+        "text": "pub struct CellSequenceCanonicalOwnerV1<W: AnchorWitnessStore, C> {"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_canonical_owner_v1.rs",
+        "line": 34,
+        "symbols": [
+          "CellSequenceCanonicalOwnerV1"
+        ],
+        "text": "impl<W: AnchorWitnessStore, C: FnMut() -> u64> CellSequenceCanonicalOwnerV1<W, C> {"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_canonical_owner_v1.rs",
+        "line": 39,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "        host: CellSequenceRunHostV1<W, C>,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_canonical_owner_v1.rs",
+        "line": 73,
+        "symbols": [
+          "CellSequenceCanonicalOwnerV1"
+        ],
+        "text": "impl<W: AnchorWitnessStore, C: FnMut() -> u64> CellSequenceCanonicalOwnerV1<W, C> {"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_canonical_owner_v1.rs",
+        "line": 118,
+        "symbols": [
+          "CellSequenceCanonicalOwnerV1"
+        ],
+        "text": "impl<W, C> AgentdCanonicalNeuralOwnerV1 for CellSequenceCanonicalOwnerV1<W, C>"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_canonical_owner_v1.rs",
+        "line": 133,
+        "symbols": [
+          "CellSequenceCanonicalOwnerV1"
+        ],
+        "text": "        Box::pin(CellSequenceCanonicalOwnerV1::execute(self, request))"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_run_host_tests.rs",
+        "line": 6,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "use crate::CellSequenceRunHostV1;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-14",
+        "module-gate-15",
+        "module-gate-16",
+        "module-gate-17",
+        "module-gate-18",
+        "module-gate-19",
+        "module-gate-20"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_run_host_tests.rs",
+        "line": 19,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": ") -> issuer::Result<CellSequenceRunHostV1<FileAnchorWitnessStore, impl FnMut() -> u64>> {"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-14",
+        "module-gate-15",
+        "module-gate-16",
+        "module-gate-17",
+        "module-gate-18",
+        "module-gate-19",
+        "module-gate-20"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_run_host_tests.rs",
+        "line": 21,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "    Ok(CellSequenceRunHostV1::install("
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-14",
+        "module-gate-15",
+        "module-gate-16",
+        "module-gate-17",
+        "module-gate-18",
+        "module-gate-19",
+        "module-gate-20"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_run_host_tests.rs",
+        "line": 39,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "    caller: &mut CellSequenceRunHostV1<FileAnchorWitnessStore, impl FnMut() -> u64>,"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-14",
+        "module-gate-15",
+        "module-gate-16",
+        "module-gate-17",
+        "module-gate-18",
+        "module-gate-19",
+        "module-gate-20"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_run_host_tests.rs",
+        "line": 52,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "    caller: &mut CellSequenceRunHostV1<FileAnchorWitnessStore, impl FnMut() -> u64>,"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-14",
+        "module-gate-15",
+        "module-gate-16",
+        "module-gate-17",
+        "module-gate-18",
+        "module-gate-19",
+        "module-gate-20"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_run_host_tests.rs",
+        "line": 95,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "    caller: &mut CellSequenceRunHostV1<FileAnchorWitnessStore, impl FnMut() -> u64>,"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-14",
+        "module-gate-15",
+        "module-gate-16",
+        "module-gate-17",
+        "module-gate-18",
+        "module-gate-19",
+        "module-gate-20"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_run_host_v1.rs",
+        "line": 69,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "pub struct CellSequenceRunHostV1<W: AnchorWitnessStore, C> {"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_run_host_v1.rs",
+        "line": 80,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "impl<W: AnchorWitnessStore, C: FnMut() -> u64> CellSequenceRunHostV1<W, C> {"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/cell_sequence_run_host_v1.rs",
+        "line": 327,
+        "symbols": [
+          "CellSequenceCanonicalOwnerV1"
+        ],
+        "text": "pub use canonical_owner::CellSequenceCanonicalOwnerV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/lib.rs",
+        "line": 41,
+        "symbols": [
+          "CellSequenceCanonicalOwnerV1"
+        ],
+        "text": "pub use neuron_microbatch::CellSequenceCanonicalOwnerV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/lib.rs",
+        "line": 43,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "pub use neuron_microbatch::CellSequenceRunHostV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/neuron_microbatch.rs",
+        "line": 45,
+        "symbols": [
+          "CellSequenceCanonicalOwnerV1"
+        ],
+        "text": "pub use sequence_host_v2::CellSequenceCanonicalOwnerV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/neuron_microbatch.rs",
+        "line": 47,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "pub use sequence_host_v2::CellSequenceRunHostV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/sequence_reader_host_v2.rs",
+        "line": 222,
+        "symbols": [
+          "CellSequenceCanonicalOwnerV1"
+        ],
+        "text": "pub use installed_run::CellSequenceCanonicalOwnerV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-infer-worker-host/src/sequence_reader_host_v2.rs",
+        "line": 223,
+        "symbols": [
+          "CellSequenceRunHostV1"
+        ],
+        "text": "pub use installed_run::CellSequenceRunHostV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/lib.rs",
+        "line": 97,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "pub use plasticity_product::ParameterPlasticityProductRequestV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/lib.rs",
+        "line": 101,
+        "symbols": [
+          "no_change_disposition_signing_payload_v1"
+        ],
+        "text": "pub use plasticity_product::no_change_disposition_signing_payload_v1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/lib.rs",
+        "line": 102,
+        "symbols": [
+          "plasticity_admission_signing_payload_v1"
+        ],
+        "text": "pub use plasticity_product::plasticity_admission_signing_payload_v1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 41,
+        "symbols": [
+          "generator_coverage_signing_payload_v1"
+        ],
+        "text": "use codex_hepta_plasticity::generator_coverage_signing_payload_v1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 42,
+        "symbols": [
+          "parameter_generator_signing_payload_v3"
+        ],
+        "text": "use codex_hepta_plasticity::parameter_generator_signing_payload_v3;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 81,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "pub struct ParameterPlasticityProductRequestV1 {"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 316,
+        "symbols": [
+          "plasticity_admission_signing_payload_v1"
+        ],
+        "text": "pub fn plasticity_admission_signing_payload_v1("
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 353,
+        "symbols": [
+          "no_change_disposition_signing_payload_v1"
+        ],
+        "text": "pub fn no_change_disposition_signing_payload_v1("
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 378,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "    request: ParameterPlasticityProductRequestV1,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 400,
+        "symbols": [
+          "parameter_generator_signing_payload_v3"
+        ],
+        "text": "    let generator_payload = parameter_generator_signing_payload_v3(&request.generated);"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 409,
+        "symbols": [
+          "plasticity_admission_signing_payload_v1"
+        ],
+        "text": "    let admission_payload = plasticity_admission_signing_payload_v1(&request.admission);"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 419,
+        "symbols": [
+          "generator_coverage_signing_payload_v1"
+        ],
+        "text": "    let coverage_payload = generator_coverage_signing_payload_v1(&request.coverage);"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 482,
+        "symbols": [
+          "no_change_disposition_signing_payload_v1"
+        ],
+        "text": "        let payload = no_change_disposition_signing_payload_v1("
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 683,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "    request: &ParameterPlasticityProductRequestV1,"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 799,
+        "symbols": [
+          "plasticity_admission_signing_payload_v1"
+        ],
+        "text": "        let first = plasticity_admission_signing_payload_v1(&evidence);"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-product-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product.rs",
+        "line": 802,
+        "symbols": [
+          "plasticity_admission_signing_payload_v1"
+        ],
+        "text": "        assert_ne!(first, plasticity_admission_signing_payload_v1(&changed));"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-product-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 126,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let generated = generate_parameter_candidates_v3(profile.clone()).expect(\"generate\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 281,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "    fn request(&self) -> ParameterPlasticityProductRequestV1 {"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 285,
+        "symbols": [
+          "parameter_generator_signing_payload_v3"
+        ],
+        "text": "            &parameter_generator_signing_payload_v3(&self.generated),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 290,
+        "symbols": [
+          "plasticity_admission_signing_payload_v1"
+        ],
+        "text": "            &plasticity_admission_signing_payload_v1(&self.admission),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 295,
+        "symbols": [
+          "generator_coverage_signing_payload_v1"
+        ],
+        "text": "            &generator_coverage_signing_payload_v1(&self.coverage),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 307,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "        ParameterPlasticityProductRequestV1 {"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 329,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "    fn no_change_request(&self) -> ParameterPlasticityProductRequestV1 {"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 334,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let generated = generate_parameter_candidates_v3(profile.clone()).expect(\"no-change set\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 355,
+        "symbols": [
+          "parameter_generator_signing_payload_v3"
+        ],
+        "text": "            &parameter_generator_signing_payload_v3(&generated),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 360,
+        "symbols": [
+          "plasticity_admission_signing_payload_v1"
+        ],
+        "text": "            &plasticity_admission_signing_payload_v1(&admission),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 365,
+        "symbols": [
+          "generator_coverage_signing_payload_v1"
+        ],
+        "text": "            &generator_coverage_signing_payload_v1(&coverage),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 367,
+        "symbols": [
+          "no_change_disposition_signing_payload_v1"
+        ],
+        "text": "        let terminal_payload = no_change_disposition_signing_payload_v1("
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 376,
+        "symbols": [
+          "ParameterPlasticityProductRequestV1"
+        ],
+        "text": "        ParameterPlasticityProductRequestV1 {"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 537,
+        "symbols": [
+          "generator_coverage_signing_payload_v1"
+        ],
+        "text": "        &generator_coverage_signing_payload_v1(&changed_request.coverage),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-intelligence/src/plasticity_product_tests.rs",
+        "line": 542,
+        "symbols": [
+          "plasticity_admission_signing_payload_v1"
+        ],
+        "text": "        &plasticity_admission_signing_payload_v1(&changed_request.admission),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-21"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-ndu/src/lib.rs",
+        "line": 151,
+        "symbols": [
+          "NduAuthenticatedOwnerV1"
+        ],
+        "text": "pub use owner::NduAuthenticatedOwnerV1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-ndu/src/owner.rs",
+        "line": 167,
+        "symbols": [
+          "NduAuthenticatedOwnerV1"
+        ],
+        "text": "pub struct NduAuthenticatedOwnerV1 {"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-ndu/src/owner.rs",
+        "line": 175,
+        "symbols": [
+          "NduAuthenticatedOwnerV1"
+        ],
+        "text": "impl NduAuthenticatedOwnerV1 {"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-ndu/src/owner_tests.rs",
+        "line": 17,
+        "symbols": [
+          "NduAuthenticatedOwnerV1"
+        ],
+        "text": "use super::NduAuthenticatedOwnerV1;"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-22"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-ndu/src/owner_tests.rs",
+        "line": 157,
+        "symbols": [
+          "NduAuthenticatedOwnerV1"
+        ],
+        "text": "    owner: NduAuthenticatedOwnerV1,"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-22"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-ndu/src/owner_tests.rs",
+        "line": 190,
+        "symbols": [
+          "NduAuthenticatedOwnerV1"
+        ],
+        "text": "    let owner = must(NduAuthenticatedOwnerV1::open("
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-22"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/coverage_v1.rs",
+        "line": 264,
+        "symbols": [
+          "generator_coverage_signing_payload_v1"
+        ],
+        "text": "pub fn generator_coverage_signing_payload_v1(receipt: &GeneratorCoverageReceiptV1) -> Vec<u8> {"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 188,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "pub fn generate_parameter_candidates_v3("
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 270,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "    let expected = generate_parameter_candidates_v3(profile)?;"
+      },
+      "classification": "production_input_or_verification",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 278,
+        "symbols": [
+          "parameter_generator_signing_payload_v3"
+        ],
+        "text": "pub fn parameter_generator_signing_payload_v3("
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 424,
+        "symbols": [
+          "generator_coverage_signing_payload_v1"
+        ],
+        "text": "pub fn generator_coverage_signing_payload_v1(receipt: &GeneratorCoverageReceiptV1) -> Vec<u8> {"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 814,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let first = generate_parameter_candidates_v3(profile()).expect(\"generate\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 815,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let second = generate_parameter_candidates_v3(profile()).expect(\"generate again\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 881,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let expected = generate_parameter_candidates_v3(canonical).expect(\"canonical\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 882,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let observed = generate_parameter_candidates_v3(permuted).expect(\"permuted\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 888,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let base = generate_parameter_candidates_v3(profile()).expect(\"base\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 907,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let artifact_update = generate_parameter_candidates_v3(artifact)"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 926,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let window_update = generate_parameter_candidates_v3(window)"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 941,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "            generate_parameter_candidates_v3(duplicate),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 948,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "            generate_parameter_candidates_v3(oversized),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 957,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let generated = generate_parameter_candidates_v3(value).expect(\"generate\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 1040,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let generated = generate_parameter_candidates_v3(profile.clone()).expect(\"generated\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 1069,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let generated = generate_parameter_candidates_v3(empty_signal.clone()).expect(\"generated\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 1093,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let generated = generate_parameter_candidates_v3(no_scales.clone()).expect(\"generated\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 1113,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let generated = generate_parameter_candidates_v3(filtered.clone()).expect(\"generated\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3.rs",
+        "line": 1134,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let generated = generate_parameter_candidates_v3(profile.clone()).expect(\"generated\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "inline-generator-tests"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3_context_tests.rs",
+        "line": 58,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        generate_parameter_candidates_v3(input),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-23"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3_context_tests.rs",
+        "line": 68,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        generate_parameter_candidates_v3(input),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-23"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3_context_tests.rs",
+        "line": 78,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        generate_parameter_candidates_v3(input),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-23"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3_context_tests.rs",
+        "line": 90,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "            generate_parameter_candidates_v3(artifact),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-23"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3_context_tests.rs",
+        "line": 96,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "            generate_parameter_candidates_v3(window_id),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-23"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3_context_tests.rs",
+        "line": 102,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "            generate_parameter_candidates_v3(window_digest),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-23"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3_context_tests.rs",
+        "line": 121,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        let generated = generate_parameter_candidates_v3(input.clone()).expect(\"generate\");"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-23"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/generator_v3_context_tests.rs",
+        "line": 165,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "        generate_parameter_candidates_v3(input),"
+      },
+      "classification": "test_only",
+      "test_gate_chain": [
+        "module-gate-23"
+      ]
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/lib.rs",
+        "line": 69,
+        "symbols": [
+          "generate_parameter_candidates_v3"
+        ],
+        "text": "pub use generator_v3::generate_parameter_candidates_v3;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/lib.rs",
+        "line": 70,
+        "symbols": [
+          "generator_coverage_signing_payload_v1"
+        ],
+        "text": "pub use generator_v3::generator_coverage_signing_payload_v1;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    },
+    {
+      "occurrence": {
+        "path": "hepta-plasticity/src/lib.rs",
+        "line": 71,
+        "symbols": [
+          "parameter_generator_signing_payload_v3"
+        ],
+        "text": "pub use generator_v3::parameter_generator_signing_payload_v3;"
+      },
+      "classification": "production_definition_or_reexport",
+      "test_gate_chain": []
+    }
+  ],
+  "facts": [
+    {
+      "id": "default-provider-none",
+      "path": "hepta-agentd/src/config.rs",
+      "needle": "intelligence_invocation_provider: None,",
+      "count": 1,
+      "claim": "The default config has no invocation provider."
+    },
+    {
+      "id": "default-neural-owner-none",
+      "path": "hepta-agentd/src/intelligence_product_runner.rs",
+      "needle": "neural_owner: None,",
+      "count": 1,
+      "claim": "The runner constructor has no installed Cell owner."
+    },
+    {
+      "id": "main-installs-runner-only",
+      "path": "hepta-agentd/src/main.rs",
+      "needle": "config = config.with_intelligence_product_runner(Arc::new(runner))?;",
+      "count": 1,
+      "claim": "Configured main installs its newly constructed runner."
+    },
+    {
+      "id": "main-no-provider-install",
+      "path": "hepta-agentd/src/main.rs",
+      "needle": "with_intelligence_invocation_provider(",
+      "count": 0,
+      "claim": "The default CLI never installs the provider."
+    },
+    {
+      "id": "main-no-neural-install",
+      "path": "hepta-agentd/src/main.rs",
+      "needle": "with_neural_owner(",
+      "count": 0,
+      "claim": "The default CLI never installs an original Cell owner."
+    },
+    {
+      "id": "descriptor-reopens-projection",
+      "path": "hepta-agentd/src/plasticity_process_bootstrap.rs",
+      "needle": "NduProjectionJournalV1::reopen(&ndu_bytes)",
+      "count": 1,
+      "claim": "The descriptor loader creates a separate in-memory projection journal."
+    },
+    {
+      "id": "descriptor-modulator-values",
+      "path": "hepta-agentd/src/plasticity_process_bootstrap.rs",
+      "needle": ".modulator_values_raw_q32",
+      "count": 1,
+      "claim": "Descriptor values feed the legacy dynamic resolver."
+    },
+    {
+      "id": "product-stateless-ndu",
+      "path": "hepta-agentd/src/intelligence_product.rs",
+      "needle": "evaluate_candidates_with_policy(set, profile, scalarization, policy)",
+      "count": 1,
+      "claim": "The default utility port evaluates supplied values rather than borrowing the authenticated NDU owner."
+    },
+    {
+      "id": "state-forwards-signed-request",
+      "path": "hepta-agentd/src/state.rs",
+      "needle": "producer.submit_parameter(request, now).await",
+      "count": 1,
+      "claim": "The named producer forwards an already assembled request."
+    },
+    {
+      "id": "worker-native-driver",
+      "path": "hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "needle": "let driver = AppServerModelDriver::new(NativeWorkerConfig {",
+      "count": 1,
+      "claim": "The existing worker binary composes the native App Server driver."
+    },
+    {
+      "id": "worker-original-control",
+      "path": "hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "needle": "let mut control = DurableInferenceControl::open(options.journal",
+      "count": 1,
+      "claim": "The binary retains the original inference control."
+    },
+    {
+      "id": "worker-original-intelligence-run",
+      "path": "hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "needle": ".run_intelligence(",
+      "count": 1,
+      "claim": "The binary invokes the original native intelligence run path."
+    },
+    {
+      "id": "worker-no-learning-driver",
+      "path": "hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "needle": ".run_intelligence_with_learning(",
+      "count": 0,
+      "claim": "The binary does not select the optional native learning driver."
+    },
+    {
+      "id": "parameter-generator-attestation",
+      "path": "hepta-intelligence/src/plasticity_product.rs",
+      "needle": "pub generator_attestation: SignedLearningEvidenceV1,",
+      "count": 1,
+      "claim": "The Product requires original Generator evidence."
+    },
+    {
+      "id": "parameter-observer-attestation",
+      "path": "hepta-intelligence/src/plasticity_product.rs",
+      "needle": "pub admission_attestation: SignedLearningEvidenceV1,",
+      "count": 1,
+      "claim": "The Product separately requires original Observer evidence."
+    },
+    {
+      "id": "native-observer-different-payload",
+      "path": "hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "needle": "SignedNativeTerminalOutcomeV1",
+      "count": 2,
+      "claim": "The native terminal Observer returns terminal outcome evidence, not a Parameter request."
+    }
+  ],
+  "test_gates": [
+    {
+      "id": "module-gate-01",
+      "path": "hepta-agentd/src/intelligence_product_tests.rs",
+      "line": 1186,
+      "needle": "\n#[path = \"intelligence_neural_owner_tests.rs\"]\nmod neural_owner;",
+      "count": 1,
+      "child": "hepta-agentd/src/intelligence_neural_owner_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-02",
+      "path": "hepta-agentd/src/intelligence_product.rs",
+      "line": 780,
+      "needle": "\n#[cfg(test)]\n#[path = \"intelligence_product_tests.rs\"]\nmod tests;",
+      "count": 1,
+      "child": "hepta-agentd/src/intelligence_product_tests.rs",
+      "test_guard": true
+    },
+    {
+      "id": "module-gate-03",
+      "path": "hepta-agentd/src/intelligence_neural_worker_tests.rs",
+      "line": 9,
+      "needle": "\n#[path = \"intelligence_neural_worker_fixture.rs\"]\nmod support;",
+      "count": 1,
+      "child": "hepta-agentd/src/intelligence_neural_worker_fixture.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-04",
+      "path": "hepta-agentd/src/intelligence_product_tests.rs",
+      "line": 1189,
+      "needle": "\n#[cfg(target_os = \"linux\")]\n#[path = \"intelligence_neural_worker_tests.rs\"]\nmod neural_worker;",
+      "count": 1,
+      "child": "hepta-agentd/src/intelligence_neural_worker_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-05",
+      "path": "hepta-agentd/src/objective_input_tests.rs",
+      "line": 427,
+      "needle": "\n#[path = \"objective_canonical_input_tests.rs\"]\nmod canonical_input;",
+      "count": 1,
+      "child": "hepta-agentd/src/objective_canonical_input_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-06",
+      "path": "hepta-agentd/src/authbus_dispatch_tests.rs",
+      "line": 483,
+      "needle": "\n#[path = \"objective_input_tests.rs\"]\nmod objective_input_tests;",
+      "count": 1,
+      "child": "hepta-agentd/src/objective_input_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-07",
+      "path": "hepta-agentd/src/authbus_dispatch.rs",
+      "line": 330,
+      "needle": "\n#[cfg(test)]\n#[cfg(unix)]\n#[path = \"authbus_dispatch_tests.rs\"]\nmod tests;",
+      "count": 1,
+      "child": "hepta-agentd/src/authbus_dispatch_tests.rs",
+      "test_guard": true
+    },
+    {
+      "id": "module-gate-08",
+      "path": "hepta-agentd/src/objective_canonical_input_tests.rs",
+      "line": 2,
+      "needle": "#[path = \"objective_prompt_registry_tests.rs\"]\nmod prompt_registry;",
+      "count": 1,
+      "child": "hepta-agentd/src/objective_prompt_registry_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-09",
+      "path": "hepta-agentd/src/objective_canonical_input_tests.rs",
+      "line": 4,
+      "needle": "\n#[path = \"objective_provider_budget_tests.rs\"]\nmod provider_budget;",
+      "count": 1,
+      "child": "hepta-agentd/src/objective_provider_budget_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-10",
+      "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+      "line": 1137,
+      "needle": "\n#[path = \"plasticity_runtime_admission_tests.rs\"]\nmod admission_tests;",
+      "count": 1,
+      "child": "hepta-agentd/src/plasticity_runtime_admission_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-11",
+      "path": "hepta-agentd/src/plasticity_runtime.rs",
+      "line": 393,
+      "needle": "\n#[cfg(test)]\n#[path = \"plasticity_runtime_lifetime_tests.rs\"]\nmod lifetime_tests;",
+      "count": 1,
+      "child": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+      "test_guard": true
+    },
+    {
+      "id": "module-gate-12",
+      "path": "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+      "line": 940,
+      "needle": "\n#[path = \"plasticity_runtime_clock_tests.rs\"]\nmod clock_tests;",
+      "count": 1,
+      "child": "hepta-agentd/src/plasticity_runtime_clock_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-13",
+      "path": "hepta-agentd/src/plasticity_runtime_clock_tests.rs",
+      "line": 393,
+      "needle": "\n#[path = \"plasticity_runtime_currentness_tests.rs\"]\nmod currentness_tests;",
+      "count": 1,
+      "child": "hepta-agentd/src/plasticity_runtime_currentness_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-14",
+      "path": "hepta-infer-worker-host/src/cell_sequence_next_use_tests.rs",
+      "line": 347,
+      "needle": "\n#[path = \"cell_sequence_run_host_tests.rs\"]\nmod installed_run;",
+      "count": 1,
+      "child": "hepta-infer-worker-host/src/cell_sequence_run_host_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-15",
+      "path": "hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
+      "line": 31,
+      "needle": "#[path = \"cell_sequence_next_use_tests.rs\"]\nmod next_use;",
+      "count": 1,
+      "child": "hepta-infer-worker-host/src/cell_sequence_next_use_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-16",
+      "path": "hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs",
+      "line": 4,
+      "needle": "#[path = \"cell_sequence_bridge_tests.rs\"]\nmod cell_bridge;",
+      "count": 1,
+      "child": "hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-17",
+      "path": "hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs",
+      "line": 3,
+      "needle": "\n#[path = \"sequence_reader_host_v2_tests.rs\"]\nmod async_host;",
+      "count": 1,
+      "child": "hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-18",
+      "path": "hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs",
+      "line": 309,
+      "needle": "\n#[path = \"sequence_reader_provider_integration_tests.rs\"]\nmod integration;",
+      "count": 1,
+      "child": "hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-19",
+      "path": "hepta-infer-worker-host/src/sequence_reader_provider_v1_tests.rs",
+      "line": 2,
+      "needle": "\n#[cfg(target_os = \"linux\")]\n#[path = \"sequence_reader_provider_host_tests.rs\"]\nmod host_tests;",
+      "count": 1,
+      "child": "hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs",
+      "test_guard": false
+    },
+    {
+      "id": "module-gate-20",
+      "path": "hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+      "line": 306,
+      "needle": "\n#[cfg(test)]\n#[path = \"sequence_reader_provider_v1_tests.rs\"]\nmod tests;",
+      "count": 1,
+      "child": "hepta-infer-worker-host/src/sequence_reader_provider_v1_tests.rs",
+      "test_guard": true
+    },
+    {
+      "id": "module-gate-21",
+      "path": "hepta-intelligence/src/lib.rs",
+      "line": 361,
+      "needle": "\n#[cfg(test)]\n#[path = \"plasticity_product_tests.rs\"]\nmod plasticity_product_tests;",
+      "count": 1,
+      "child": "hepta-intelligence/src/plasticity_product_tests.rs",
+      "test_guard": true
+    },
+    {
+      "id": "module-gate-22",
+      "path": "hepta-ndu/src/owner.rs",
+      "line": 397,
+      "needle": "\n#[cfg(all(test, unix))]\n#[path = \"owner_tests.rs\"]\nmod tests;",
+      "count": 1,
+      "child": "hepta-ndu/src/owner_tests.rs",
+      "test_guard": true
+    },
+    {
+      "id": "module-gate-23",
+      "path": "hepta-plasticity/src/generator_v3.rs",
+      "line": 752,
+      "needle": "\n#[cfg(test)]\n#[path = \"generator_v3_context_tests.rs\"]\nmod context_tests;",
+      "count": 1,
+      "child": "hepta-plasticity/src/generator_v3_context_tests.rs",
+      "test_guard": true
+    },
+    {
+      "id": "inline-product-tests",
+      "path": "hepta-intelligence/src/plasticity_product.rs",
+      "needle": "#[cfg(test)]\nmod tests {",
+      "count": 1,
+      "line": 750,
+      "test_guard": true
+    },
+    {
+      "id": "inline-generator-tests",
+      "path": "hepta-plasticity/src/generator_v3.rs",
+      "needle": "#[cfg(test)]\nmod tests {",
+      "count": 1,
+      "line": 757,
+      "test_guard": true
+    }
+  ],
+  "dependency_checks": [
+    {
+      "id": "agentd-worker-dev-only",
+      "path": "hepta-agentd/Cargo.toml",
+      "dependency": "codex-hepta-infer-worker-host",
+      "sections": [
+        "dev-dependencies"
+      ]
+    },
+    {
+      "id": "worker-agentd-production",
+      "path": "hepta-infer-worker-host/Cargo.toml",
+      "dependency": "codex-hepta-agentd",
+      "sections": [
+        "dependencies"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "id": "R10-DEFAULT-PROVIDER",
+      "status": "open",
+      "finding": "No production implementation or installation of AgentdIntelligenceInvocationProviderV1 appears in the fixed tree; all four written implementations are beneath explicit test guards.",
+      "evidence": [
+        "hepta-agentd/src/config.rs:221",
+        "hepta-agentd/src/main.rs:120",
+        "hepta-agentd/src/intelligence_ingress.rs:133"
+      ],
+      "required_result": "A host-owned provider built from the original authenticated Objective/Prompt and current owner inputs, installed at the actual startup callsite."
+    },
+    {
+      "id": "R10-CELL-LIFECYCLE",
+      "status": "open",
+      "finding": "The only external CellSequenceCanonicalOwnerV1::from_assigned call is the test fixture. The two CellSequenceRunHostV1::install calls are also test-only; default runner starts with neural_owner=None.",
+      "evidence": [
+        "hepta-agentd/src/intelligence_neural_worker_fixture.rs:147",
+        "hepta-agentd/src/intelligence_neural_worker_fixture.rs:200",
+        "hepta-infer-worker-host/src/cell_sequence_run_host_tests.rs:21",
+        "hepta-agentd/src/intelligence_product_runner.rs:29"
+      ],
+      "required_result": "A real host must retain the original installed Cell/Reader/control/source/clock/witness owners and their authenticated per-operation mapping, with lifetime management that does not revive consumed execution permits."
+    },
+    {
+      "id": "R10-NDU-SAME-OWNER",
+      "status": "open",
+      "finding": "NduAuthenticatedOwnerV1::open is called only by its test fixture. The default Product utility port is stateless; the descriptor bootstrap reopens a separate NduProjectionJournalV1 and uses descriptor values.",
+      "evidence": [
+        "hepta-ndu/src/owner_tests.rs:190",
+        "hepta-agentd/src/intelligence_product.rs:402",
+        "hepta-agentd/src/plasticity_process_bootstrap.rs:328"
+      ],
+      "required_result": "The actual canonical utility computation and later learning read must share the same original authenticated NDU owner and selected plan, with original global-head and FinalUse checks."
+    },
+    {
+      "id": "R10-PARAMETER-PRODUCER",
+      "status": "open",
+      "finding": "All three ParameterPlasticityProductRequestV1 struct literals and all nine direct state submit calls are test-only. The named production producer only forwards a complete request; native terminal signatures cover another payload.",
+      "evidence": [
+        "hepta-agentd/src/plasticity_learning_producer.rs:32",
+        "hepta-agentd/src/state.rs:260",
+        "hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:767",
+        "hepta-intelligence/src/plasticity_product_tests.rs:307",
+        "hepta-intelligence/src/plasticity_product_tests.rs:376"
+      ],
+      "required_result": "An actual outcome producer must build original nonzero Generator candidates, source-bound coverage/admission and independent Evaluator evidence, then enqueue the unchanged signed request with its own deadline."
+    },
+    {
+      "id": "R10-DEFAULT-HELD-COMPOSITION",
+      "status": "open",
+      "finding": "R9 adds a real Parameter dequeue path when held sources are explicitly configured. It does not add a production owner constructor, invocation provider or signed Parameter producer to the default CLI.",
+      "evidence": [
+        "R9 R9_REVIEW.md",
+        "hepta-agentd/src/main.rs",
+        "hepta-agentd/src/plasticity_process_bootstrap.rs"
+      ],
+      "required_result": "A real composition point must pass the same Cell and NDU instances to canonical execution and R9 held learning, without an Agentd-to-worker production dependency cycle or descriptor-created replacement owners."
+    }
+  ],
+  "actual_entrypoints": [
+    {
+      "path": "hepta-agentd/src/main.rs",
+      "flow": "Configured authority fields -> AgentdIntelligenceProductRunnerV1::new -> config.with_intelligence_product_runner -> run(config). No default Cell owner or invocation provider is installed."
+    },
+    {
+      "path": "hepta-agentd/src/plasticity_process_bootstrap.rs",
+      "flow": "Descriptor -> original writer/anchor bootstrap plus separate in-memory NDU projection and recovered SparseJournal resolver -> PlasticityRuntimeBootstrapV1."
+    },
+    {
+      "path": "hepta-agentd/src/runtime.rs",
+      "flow": "Configured bootstrap -> compose_plasticity_runtime -> original required actor; AgentdState owns only its producer handle."
+    },
+    {
+      "path": "hepta-agentd/src/state.rs",
+      "flow": "Already assembled Parameter request -> AgentdLearningPlasticityProducerV1 -> original bounded Parameter command."
+    },
+    {
+      "path": "hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "flow": "CLI -> UnixFinalUseAuthorizer + AppServerModelDriver + DurableInferenceControl -> run/run_intelligence -> original terminal output."
+    }
+  ],
+  "next_integration_requirements": [
+    "Keep host composition above the existing dependency direction: worker-host already depends on Agentd; Agentd has worker-host only as a dev-dependency. No reverse production edge.",
+    "Install real source/mapping/artifact owners before selecting a canonical invocation; share those exact original instances with later held learning. A decoded descriptor is not a live owner.",
+    "Keep learning authorization independent of consumed CanonicalNeuralRequest execution authority. Preserve original signed windows, host time, cancellation checkpoint, append/anchor recovery and lost-reply idempotency.",
+    "First close a meaningful test vertical using original fixture signers: nonzero Product proposal -> existing typed artifact adoption -> cold next-use. Do not label this default deployment.",
+    "Keep the 37,212-parameter Q40 full-credit artifact bridge separate from the current Q24 Reader artifact and from NDU reward semantics."
+  ],
+  "candidate_boundary": {
+    "r9_remote": "/home/qian-qi/hepta-cell-audit-f8053/ordinary-queued-held-learning-r9-v1",
+    "r9_candidate_sha256": "21b2ce1223534596b4591be8bb20a924f2dce4953d2ad44348d13fcd7fdff0a1",
+    "r9_root_source_review_sha256": "8f78baa0f6a24d1e73e4da10082a9b16df3cd066521dad7448b85205bb368303",
+    "status": "Source review only; combined Rust compilation and required tests remain the builder's gate. Existing R9 success is independently signed no-change, not a nonzero parameter update."
+  }
+}

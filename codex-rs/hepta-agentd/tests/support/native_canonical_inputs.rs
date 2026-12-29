@@ -1,6 +1,6 @@
 //! Seven real owner algorithms for the signed ObjectiveStart integration fixture.
-use super::objective::ObjectiveFixture;
 use crate::TestResult;
+use codex_hepta_agentd::AgentdCanonicalObjectiveMaterialV1;
 use codex_hepta_agentd::AgentdIntelligenceOwnerInputsV1;
 use codex_hepta_context_compiler::CompilationRequest;
 use codex_hepta_context_compiler::ContextItem;
@@ -49,7 +49,7 @@ fn generation(value: u64) -> Generation {
 }
 
 pub(super) fn build(
-    objective: &ObjectiveFixture,
+    objective: &AgentdCanonicalObjectiveMaterialV1<'_>,
     record: &RunStartRecordV1,
     mut intuition_request: CalibratedDecisionRequestV1,
     owners: Vec<OwnerBindingV1>,
@@ -248,9 +248,9 @@ pub(super) fn build(
             },
         },
         AgentdIntelligenceOwnerInputsV1 {
-            objective_envelope: objective.source.clone(),
-            objective_profile: objective.profile.clone(),
-            objective_context: objective.context()?,
+            objective_envelope: objective.objective_envelope().clone(),
+            objective_profile: objective.objective_profile().clone(),
+            objective_context: objective.objective_context().clone(),
             utility_contributions,
             utility_profile,
             utility_scalarization,

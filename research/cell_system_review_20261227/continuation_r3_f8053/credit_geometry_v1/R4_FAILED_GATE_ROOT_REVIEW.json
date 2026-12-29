@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.cell.r4.root-failed-gate-review.v1",
+  "source_junit": {
+    "path": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r4/gates-v2/agentd.failed.junit.xml",
+    "bytes": 90045,
+    "sha256": "532b72f8afa4ba617066192df05358be25b771f27d4240894beeeb4c024c4d46",
+    "root_attributes": {
+      "name": "nextest-run",
+      "tests": "370",
+      "skipped": "0",
+      "failures": "8",
+      "errors": "0",
+      "uuid": "8f650dac-14f8-456c-b502-ab9f17ce5376",
+      "timestamp": "2026-12-27T22:01:41.005-05:00",
+      "time": "79.845"
+    },
+    "testcases": 370,
+    "skipped": 0,
+    "failed_or_error": [
+      {
+        "name": "runtime_tasks::service_generations::writer_tests::sqlite_writer_rotates_256_times_without_consuming_new_service_identities",
+        "classname": "codex-hepta-agentd",
+        "time": "63.614",
+        "tag": "failure",
+        "type": "test timeout",
+        "message": null,
+        "text": ""
+      },
+      {
+        "name": "actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+        "classname": "codex-hepta-agentd::native_terminal_capture_driver",
+        "time": "0.285",
+        "tag": "failure",
+        "type": "test failure with exit code 101",
+        "message": "Error: Io(Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" })",
+        "text": "Error: Io(Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" })"
+      },
+      {
+        "name": "actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+        "classname": "codex-hepta-agentd::native_terminal_capture_durable_driver",
+        "time": "0.304",
+        "tag": "failure",
+        "type": "test failure with exit code 101",
+        "message": "Error: Io(Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" })",
+        "text": "Error: Io(Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" })"
+      },
+      {
+        "name": "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+        "classname": "codex-hepta-agentd::native_terminal_capture_durable_history",
+        "time": "0.310",
+        "tag": "failure",
+        "type": "test failure with exit code 101",
+        "message": "Error: Io(Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" })",
+        "text": "Error: Io(Os { code: 122, kind: QuotaExceeded, message: \"Disk quota exceeded\" })"
+      },
+      {
+        "name": "five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_changes",
+        "classname": "codex-hepta-agentd::supervisord_product_e2e",
+        "time": "60.614",
+        "tag": "failure",
+        "type": "test timeout",
+        "message": null,
+        "text": ""
+      },
+      {
+        "name": "runtime_codex_product_caller_commits_one_authorized_terminal_turn",
+        "classname": "codex-hepta-agentd::runtime_codex_product_e2e",
+        "time": "16.430",
+        "tag": "failure",
+        "type": "test failure with exit code 101",
+        "message": "thread 'runtime_codex_product_caller_commits_one_authorized_terminal_turn' (1205971) panicked at /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wiremock-0.6.5/src/mock_server/exposed_server.rs:367:17",
+        "text": "thread 'runtime_codex_product_caller_commits_one_authorized_terminal_turn' (1205971) panicked at /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wiremock-0.6.5/src/mock_server/exposed_server.rs:367:17:\nVerifications failed:\n- Mock #1.\nExpected range of matching incoming requests: == 1\nNumber of matched incoming requests: 0\n\nThe server did not receive any request.\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+      },
+      {
+        "name": "six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated",
+        "classname": "codex-hepta-agentd::five_agent_rolling_upgrade",
+        "time": "61.833",
+        "tag": "failure",
+        "type": "test timeout",
+        "message": null,
+        "text": ""
+      },
+      {
+        "name": "five_real_agentd_processes_roll_one_agent_without_stopping_peers",
+        "classname": "codex-hepta-agentd::five_agent_rolling_upgrade",
+        "time": "62.015",
+        "tag": "failure",
+        "type": "test timeout",
+        "message": null,
+        "text": ""
+      }
+    ],
+    "pass": 362
+  },
+  "read_only_review_job": "1a2baa3474b-49c7-32c0",
+  "review_status": {
+    "at_unix_ms": 1798427593253,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2baa3474b-49c7-32c0",
+    "launch_nonce": "bd479239b48b451100f00a7e75f38ed3",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3652,
+        "stored": 3652
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "gate_job": "1a2ba81698f-49c7-2d5a",
+  "gate_outcome": "failed",
+  "nextest_failure_count": 8,
+  "ordinary_failures": 4,
+  "timeouts": 4,
+  "default_skips_excluded": 6,
+  "approved_candidate_environment": {
+    "TMPDIR": "/home/qian-qi/h8053-r4tmp",
+    "HEPTA_TEST_SOCKET_TMPDIR": "/home/qian-qi/h8053-r4tmp"
+  },
+  "candidate_gate_executed": false,
+  "remaining_diagnosis": "runtime_codex_product_e2e root error and four timeout causes remain under diagnosis; no timeout blanket extension approved.",
+  "all_original_goal_blockers_closed": false,
+  "source_and_lock_unchanged_builder_report": true,
+  "known_quota_cause_builder_report": "Three native terminal capture fixtures select HEPTA_TEST_SOCKET_TMPDIR or fixture-specific fallback /tmp, independently of TMPDIR."
+}

@@ -21,16 +21,18 @@ pub struct ProviderWait {
     entered: Notify,
     release: Notify,
     finished: AtomicBool,
+    completion: Notify,
     constructed_at_ms: AtomicU64,
     returned_at_ms: AtomicU64,
     record: Mutex<Option<RunStartRecordV1>>,
 }
 
-struct FinishOnDrop<'a>(&'a AtomicBool);
+struct FinishOnDrop<'a>(&'a ProviderWait);
 
 impl Drop for FinishOnDrop<'_> {
     fn drop(&mut self) {
-        self.0.store(/*val*/ true, Ordering::SeqCst);
+        self.0.finished.store(/*val*/ true, Ordering::SeqCst);
+        self.0.completion.notify_one();
     }
 }
 
@@ -41,6 +43,7 @@ impl ProviderWait {
             entered: Notify::new(),
             release: Notify::new(),
             finished: AtomicBool::new(/*v*/ false),
+            completion: Notify::new(),
             constructed_at_ms: AtomicU64::new(/*v*/ 0),
             returned_at_ms: AtomicU64::new(/*v*/ 0),
             record: Mutex::new(/*t*/ None),
@@ -62,7 +65,7 @@ impl ProviderWait {
     }
 
     pub async fn suspend(&self, record: &RunStartRecordV1) -> Result<(), AgentdError> {
-        let _finished = FinishOnDrop(&self.finished);
+        let _finished = FinishOnDrop(self);
         self.capture(record)?;
         self.release.notified().await;
         // Cleanup returns no invocation and performs no owner computation or append.
@@ -72,7 +75,7 @@ impl ProviderWait {
     }
 
     pub fn return_after_expiry(&self, record: &RunStartRecordV1) -> Result<(), AgentdError> {
-        let _finished = FinishOnDrop(&self.finished);
+        let _finished = FinishOnDrop(self);
         let now = owners::now_ms().map_err(|error| AgentdError::Protocol(error.to_string()))?;
         self.constructed_at_ms.store(now, Ordering::SeqCst);
         self.capture(record)?;
@@ -107,6 +110,13 @@ impl ProviderWait {
 
     pub fn finished(&self) -> bool {
         self.finished.load(Ordering::SeqCst)
+    }
+
+    // One waiter. notify_one retains its permit across the check/await gap.
+    pub async fn wait_finished(&self) {
+        if !self.finished() {
+            self.completion.notified().await;
+        }
     }
 
     pub fn release_for_cleanup(&self) {

@@ -21,12 +21,15 @@ use crate::AgentdPlasticityHostErrorV1;
 use crate::AgentdState;
 use crate::IntuitionPolicyLearningSink;
 use crate::plasticity_host::owner_frontier::prepare_parameter_at_owner_head;
-use crate::propose_agentd_plasticity_v1;
 use crate::propose_agentd_topology_plasticity_v1;
 use crate::topology_plasticity_host::owner_frontier::propose_topology_at_owner_head;
 
 use super::PlasticityRuntimeCallErrorV1;
 use super::PlasticityRuntimeOwnerV1;
+use super::PlasticityRuntimeClockV1;
+
+#[path = "plasticity_runtime_currentness.rs"]
+mod currentness;
 
 #[path = "plasticity_resolution_admission.rs"]
 mod resolution_admission;
@@ -68,6 +71,8 @@ fn current_frontier(
     writer: &LedgerWriter,
     state: &AgentdState,
     cancellation: &CancellationToken,
+    clock: &mut PlasticityRuntimeClockV1,
+    lower_bound: u64,
 ) -> Result<(Digest32, u64), PlasticityRuntimeCallErrorV1> {
     if cancellation.is_cancelled()
         || !state
@@ -81,8 +86,10 @@ fn current_frontier(
             error,
         )))
     })?;
-    let now = crate::authbus_ingress::now_ms()
-        .map_err(|error| PlasticityRuntimeCallErrorV1::Runtime(Box::new(error)))?;
+    let now = clock.sample()?;
+    if now < lower_bound || cancellation.is_cancelled() {
+        return Err(PlasticityRuntimeCallErrorV1::Unavailable);
+    }
     Ok((head, now))
 }
 
@@ -90,28 +97,18 @@ impl PlasticityRuntimeOwnerV1 {
     pub(super) fn propose_parameter(
         &mut self,
         request: ParameterPlasticityProductRequestV1,
-        legacy_now: u64,
+        initial_time: u64,
         state: &AgentdState,
         cancellation: &CancellationToken,
+        clock: &mut PlasticityRuntimeClockV1,
     ) -> Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
         match &self.learning {
-            PlasticityLearningOwnerV1::Dedicated(owner) => propose_agentd_plasticity_v1(
-                request,
-                crate::AgentdPlasticityProposalContextV1 {
-                    artifacts: &self.artifacts,
-                    ledger: &owner.ledger,
-                    owner_evidence_resolver: self.owner_evidence_resolver.as_ref(),
-                    owner_evidence_policy: &self.owner_evidence_policy,
-                    verifier: &owner.verifier,
-                    writer: &mut self.parameter_writer,
-                    anchor_store: &mut self.parameter_anchor_store,
-                },
-                legacy_now,
-            )
-            .map_err(PlasticityRuntimeCallErrorV1::Parameter),
+            PlasticityLearningOwnerV1::Dedicated(_) => self.propose_parameter_after_resolution(
+                request, state, clock, initial_time, cancellation,
+            ),
             PlasticityLearningOwnerV1::Shared(learning) => learning
                 .with_writer(|writer| {
-                    let (head, query_now) = current_frontier(writer, state, cancellation)?;
+                    let (head, query_now) = current_frontier(writer, state, cancellation, clock, initial_time)?;
                     let evidence =
                         AdmissionOwnerEvidence::new(self.owner_evidence_resolver.as_ref());
                     let request = prepare_parameter_at_owner_head(
@@ -126,7 +123,7 @@ impl PlasticityRuntimeOwnerV1 {
                     // An external resolver may block. Final admission observes current
                     // lifecycle, time and the original evidence validity after it returns.
                     let (current_head, admission_now) =
-                        current_frontier(writer, state, cancellation)?;
+                        current_frontier(writer, state, cancellation, clock, query_now)?;
                     if current_head != head {
                         return Err(PlasticityRuntimeCallErrorV1::Parameter(
                             AgentdPlasticityHostErrorV1::AdmissionDrift,
@@ -156,9 +153,10 @@ impl PlasticityRuntimeOwnerV1 {
     pub(super) fn propose_topology(
         &mut self,
         request: TopologyPlasticityProductRequestV1,
-        legacy_now: u64,
+        initial_time: u64,
         state: &AgentdState,
         cancellation: &CancellationToken,
+        clock: &mut PlasticityRuntimeClockV1,
     ) -> Result<TopologyPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
         match &self.learning {
             PlasticityLearningOwnerV1::Dedicated(owner) => propose_agentd_topology_plasticity_v1(
@@ -168,12 +166,12 @@ impl PlasticityRuntimeOwnerV1 {
                 &owner.verifier,
                 &mut self.topology_writer,
                 &mut self.topology_anchor_store,
-                legacy_now,
+                initial_time,
             )
             .map_err(PlasticityRuntimeCallErrorV1::Topology),
             PlasticityLearningOwnerV1::Shared(learning) => learning
                 .with_writer(|writer| {
-                    let (head, now) = current_frontier(writer, state, cancellation)?;
+                    let (head, now) = current_frontier(writer, state, cancellation, clock, initial_time)?;
                     propose_topology_at_owner_head(
                         request,
                         &self.artifacts,

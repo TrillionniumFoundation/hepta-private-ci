@@ -1,0 +1,260 @@
+{
+  "schema": "hepta.rust-r3-gates.v4",
+  "manifest_sha256": "3cf201e9d895cb753e40f7207b050209f5f62f997875e1446288aa5913f2384c",
+  "source": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+  "results": [
+    {
+      "name": "neuron-test",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--retries",
+        "0",
+        "--cargo-profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T01:21:33.820723+00:00",
+      "completed_utc": "2026-12-28T01:21:50.353195+00:00",
+      "seconds": 16.532477017957717,
+      "exit_code": 0,
+      "log_sha256": "efb5f3d9181486b70fa2ce926f7e15bfb4cc0ab17da29feaa0871e80722e026b",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v2/neuron-test.log",
+      "carried_forward_from": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v3",
+      "tested_manifest_sha256": "0358f33d6dfa9ef0b4800f8404a851bfd4f9010af0833983f5c41edf983e193e"
+    },
+    {
+      "name": "intelligence-test",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-intelligence",
+        "--locked",
+        "--retries",
+        "0",
+        "--cargo-profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T01:21:50.366464+00:00",
+      "completed_utc": "2026-12-28T01:22:11.368944+00:00",
+      "seconds": 21.002491567051038,
+      "exit_code": 0,
+      "log_sha256": "cac375ee9fbeb8198c269f2b2513bfc874ed17a0d981f10b9c3860379739818c",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v2/intelligence-test.log",
+      "carried_forward_from": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v3",
+      "tested_manifest_sha256": "0358f33d6dfa9ef0b4800f8404a851bfd4f9010af0833983f5c41edf983e193e"
+    },
+    {
+      "name": "cli-build",
+      "command": [
+        "cargo",
+        "build",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "--locked",
+        "--profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source/codex-rs",
+      "started_utc": "2026-12-28T01:46:11.738168+00:00",
+      "completed_utc": "2026-12-28T01:46:13.374058+00:00",
+      "seconds": 1.635897816857323,
+      "exit_code": 0,
+      "log_sha256": "22f1fdb9700972d78c2081ab6c6d02e9931b38d0dd993b79baf5b1c704c4fd5f",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v4/cli-build.log"
+    },
+    {
+      "name": "cli-version",
+      "command": [
+        "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source/codex-rs/target/dev-small/codex",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T01:46:13.376844+00:00",
+      "completed_utc": "2026-12-28T01:46:13.395211+00:00",
+      "seconds": 0.018379397923126817,
+      "exit_code": 0,
+      "log_sha256": "5c06f4be7088512016e75c73bb8796106cc25338dbd0e3c5e0a2219d04376352",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v4/cli-version.log"
+    },
+    {
+      "name": "agentd-test",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--retries",
+        "0",
+        "--cargo-profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T01:46:13.920132+00:00",
+      "completed_utc": "2026-12-28T01:46:55.341034+00:00",
+      "seconds": 41.42090847808868,
+      "exit_code": 0,
+      "log_sha256": "b00981a54bd161b3bce51451d45a863742c40ff60b929f88b0b747766d42e48c",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v4/agentd-test.log"
+    },
+    {
+      "name": "worker-test",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--retries",
+        "0",
+        "--cargo-profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T01:46:56.160679+00:00",
+      "completed_utc": "2026-12-28T01:47:39.112385+00:00",
+      "seconds": 42.951709017157555,
+      "exit_code": 0,
+      "log_sha256": "a2c5c179ed1c8d6833911e018dfbb621c69c5e121d89ddc3886f95e68f9990c8",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v4/worker-test.log"
+    },
+    {
+      "name": "agentd-legacy-owner-test",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--retries",
+        "0",
+        "--cargo-profile",
+        "dev-small",
+        "--features",
+        "qualification-legacy-learning-write",
+        "-E",
+        "test(real_owner_product_path_records_decision_outcome_and_reopens)"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T01:47:40.374880+00:00",
+      "completed_utc": "2026-12-28T01:48:40.039598+00:00",
+      "seconds": 59.66471765609458,
+      "exit_code": 0,
+      "log_sha256": "1520bb35417a5e08e295ef73a0c34c1749c0314bb1b75f97d693314e91529557",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v4/agentd-legacy-owner-test.log"
+    },
+    {
+      "name": "neuron-fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T01:48:40.695229+00:00",
+      "completed_utc": "2026-12-28T01:48:50.083886+00:00",
+      "seconds": 9.388676074100658,
+      "exit_code": 0,
+      "log_sha256": "64a8cd0e0946e72f13bddc32627fb375c5f7e37676d46250206e67e0350a151c",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v4/neuron-fix.log"
+    },
+    {
+      "name": "intelligence-fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-intelligence",
+        "--locked",
+        "--profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T01:48:50.084321+00:00",
+      "completed_utc": "2026-12-28T01:49:00.141447+00:00",
+      "seconds": 10.057142299832776,
+      "exit_code": 0,
+      "log_sha256": "5dfa43c419c5ab8c469cf8450e742fd9a60b7428604b45f7eb623f7fb1f0838c",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v4/intelligence-fix.log"
+    },
+    {
+      "name": "agentd-fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T01:49:00.141733+00:00",
+      "completed_utc": "2026-12-28T01:52:10.628441+00:00",
+      "seconds": 190.48673084308393,
+      "exit_code": 0,
+      "log_sha256": "a9a405ab319ae836f03bf702913c799fa19d8cb8f1a2ed1977d2afb4ac8d24cd",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v4/agentd-fix.log"
+    },
+    {
+      "name": "worker-fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--profile",
+        "dev-small"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T01:52:10.637276+00:00",
+      "completed_utc": "2026-12-28T01:52:24.047485+00:00",
+      "seconds": 13.410222737118602,
+      "exit_code": 0,
+      "log_sha256": "a72f1000c222081e12244b5b65cf822bfd9960f5f947d3fda31d0d2769b193f4",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v4/worker-fix.log"
+    },
+    {
+      "name": "format",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T01:52:24.048053+00:00",
+      "completed_utc": "2026-12-28T01:52:24.950111+00:00",
+      "seconds": 0.9020743931178004,
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v4/format.log"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r2/source",
+      "started_utc": "2026-12-28T01:52:24.950539+00:00",
+      "completed_utc": "2026-12-28T01:52:24.960221+00:00",
+      "seconds": 0.009688097983598709,
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "/home/qian-qi/hepta-cell-audit-f8053/currentness-r3/gates-v4/diff-check.log"
+    }
+  ]
+}

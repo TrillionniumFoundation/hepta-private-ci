@@ -23,13 +23,13 @@ use crate::LedgerRecord;
 use crate::LedgerWitnessFrontier;
 use crate::OutcomeTerminalityV1;
 use crate::SignedLearningEvidenceV1;
-use crate::credit_batch_signing_payload_v2;
-use crate::finalize_credit_batch;
+use crate::causal_v2::canonical_credit_batch_receipt;
 
 use super::LedgerWriter;
 use super::ProductionDecisionV2;
 use super::ProductionInputReservationV1;
 use super::ProductionLedgerError;
+use super::credit_batch_signing_payload_v2;
 use super::decision_signing_payload_v2;
 use super::input_reservation_signing_payload_v1;
 use super::outcome_signing_payload_v2;
@@ -222,11 +222,11 @@ impl LedgerWriter {
         .map(Some)
     }
 
-    /// Reconcile the exact original conserved Credit without renewing authority.
+    /// Inspect the exact original Credit batch and independent witness state.
     ///
-    /// The original batch, evidence commitment, predecessor and stored event must
-    /// all match. This reads the existing owner and witness; it cannot append,
-    /// acknowledge an unwitnessed commit, or authorize new training.
+    /// Current allocator expiry or revocation does not erase a committed batch.
+    /// The original structure, payload, signed-evidence commitment and complete
+    /// event must match. This query grants no new append or witness advance.
     pub fn historical_credit_receipt(
         &self,
         expected_predecessor: Digest32,
@@ -243,9 +243,7 @@ impl LedgerWriter {
         batch
             .allocations
             .sort_by_key(|allocation| allocation.target_id.clone());
-        // Recompute the immutable original commitment at its own authenticated
-        // point, not today's clock. Matching historical bytes grants no authority.
-        let finalized = finalize_credit_batch(batch.clone(), batch.allocator.authenticated_at)?;
+        let finalized = canonical_credit_batch_receipt(batch.clone())?;
         let payload = credit_batch_signing_payload_v2(&batch, finalized.batch_digest);
         if record.predecessor_chain_digest != expected_predecessor
             || evidence.role != LearningEvidenceRoleV1::CreditAllocator

@@ -1,0 +1,126 @@
+--- formatted-tested/codex-rs/hepta-agentd/src/intelligence_neural_issuer_fixture.rs
++++ final/codex-rs/hepta-agentd/src/intelligence_neural_issuer_fixture.rs
+@@ -1,17 +1,23 @@
+ //! Test-only independent key and real protected Unix transport, adapted from
+ //! c128 final_use_feature_issuer_test_support.rs. No deployed issuer is installed.
+ use super::*;
+-use codex_hepta_contracts::{FinalUseGrant, FinalUseRevocations, SignedFinalUseGrant};
+-use codex_hepta_infer_worker_host::final_use_authorizer::{
+-    FinalUseAuthorizerConfig, NeuronFeatureGrantOutcomeV2, NeuronFeatureGrantRequestV2,
+-    NeuronFeatureGrantResponseV2, UnixFinalUseAuthorizer,
+-};
++use codex_hepta_contracts::FinalUseGrant;
++use codex_hepta_contracts::FinalUseRevocations;
++use codex_hepta_contracts::SignedFinalUseGrant;
++use codex_hepta_infer_worker_host::final_use_authorizer::FinalUseAuthorizerConfig;
++use codex_hepta_infer_worker_host::final_use_authorizer::NeuronFeatureGrantOutcomeV2;
++use codex_hepta_infer_worker_host::final_use_authorizer::NeuronFeatureGrantRequestV2;
++use codex_hepta_infer_worker_host::final_use_authorizer::NeuronFeatureGrantResponseV2;
++use codex_hepta_infer_worker_host::final_use_authorizer::UnixFinalUseAuthorizer;
+ use ed25519_dalek::Signer;
+ use ed25519_dalek::SigningKey;
+ use std::collections::BTreeSet;
+-use std::os::unix::fs::{MetadataExt, PermissionsExt};
+-use tokio::io::{AsyncReadExt, AsyncWriteExt};
+-use tokio::net::{UnixListener, UnixStream};
++use std::os::unix::fs::MetadataExt;
++use std::os::unix::fs::PermissionsExt;
++use tokio::io::AsyncReadExt;
++use tokio::io::AsyncWriteExt;
++use tokio::net::UnixListener;
++use tokio::net::UnixStream;
+ 
+ pub(crate) fn endpoint(
+     root: &std::path::Path,
+--- formatted-tested/codex-rs/hepta-agentd/src/intelligence_neural_reader_fixture.rs
++++ final/codex-rs/hepta-agentd/src/intelligence_neural_reader_fixture.rs
+@@ -5,7 +5,6 @@
+ use codex_hepta_infer_core::sequence_feature_v3::*;
+ use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
+ use codex_hepta_infer_worker_host::*;
+-use codex_hepta_neuron::*;
+ use std::io::Write;
+ use std::sync::Arc;
+ use std::sync::OnceLock;
+--- formatted-tested/codex-rs/hepta-agentd/src/intelligence_neural_worker_fixture.rs
++++ final/codex-rs/hepta-agentd/src/intelligence_neural_worker_fixture.rs
+@@ -3,17 +3,19 @@
+ //! use the production path. Helpers are adapted from the c128 installed-host
+ //! and Reader integration suites and add no production fixture constructor.
+ use super::*;
+-use codex_hepta_infer_core::durable_control::{
+-    Assignment, DurableInferenceControl, InferenceRequest, Reservation,
+-};
++use codex_hepta_infer_core::durable_control::Assignment;
++use codex_hepta_infer_core::durable_control::DurableInferenceControl;
++use codex_hepta_infer_core::durable_control::InferenceRequest;
++use codex_hepta_infer_core::durable_control::Reservation;
+ use codex_hepta_infer_core::neuron_feature_request_digest_v1;
++use codex_hepta_infer_worker_host::CellSequenceCanonicalOwnerV1;
++use codex_hepta_infer_worker_host::CellSequenceReadoutV1;
++use codex_hepta_infer_worker_host::CellSequenceRunHostV1;
++use codex_hepta_infer_worker_host::CellSequenceRunPreparationV1;
+ use codex_hepta_infer_worker_host::neuron_microbatch::NeuronHostResourceSampleV1;
+-use codex_hepta_infer_worker_host::{
+-    CellSequenceCanonicalOwnerV1, CellSequenceReadoutV1, CellSequenceRunHostV1,
+-    CellSequenceRunPreparationV1,
+-};
+ use codex_hepta_neuron::*;
+-use std::fs::{File, OpenOptions};
++use std::fs::File;
++use std::fs::OpenOptions;
+ use std::future::Future;
+ use std::os::unix::fs::OpenOptionsExt;
+ use std::pin::Pin;
+--- formatted-tested/codex-rs/hepta-agentd/src/intelligence_neural_worker_tests.rs
++++ final/codex-rs/hepta-agentd/src/intelligence_neural_worker_tests.rs
+@@ -3,7 +3,8 @@
+ //! from the resulting checkpoint and behavior-level closure is not claimed.
+ use super::*;
+ use std::sync::Arc;
+-use std::sync::atomic::{AtomicUsize, Ordering};
++use std::sync::atomic::AtomicUsize;
++use std::sync::atomic::Ordering;
+ use tokio::sync::oneshot;
+ 
+ #[path = "intelligence_neural_worker_fixture.rs"]
+--- formatted-tested/codex-rs/hepta-agentd/src/state_canonical_after_start_test_support.rs
++++ final/codex-rs/hepta-agentd/src/state_canonical_after_start_test_support.rs
+@@ -52,8 +52,8 @@
+     policy: Option<&AgentdIntuitionDecisionReceiptV2>,
+ ) {
+     let observer = state.canonical_admission_after_start.lock().unwrap().take();
+-    if let Some(observer) = observer {
+-        if observer
++    if let Some(observer) = observer
++        && observer
+             .observed
+             .send(AfterStartObservation {
+                 admitted: admitted.clone(),
+@@ -61,11 +61,10 @@
+                 receipt: policy.cloned(),
+             })
+             .is_ok()
+-        {
+-            observer
+-                .release
+-                .recv_timeout(Duration::from_secs(15))
+-                .expect("bounded release of the actual admission worker");
+-        }
++    {
++        observer
++            .release
++            .recv_timeout(Duration::from_secs(15))
++            .expect("bounded release of the actual admission worker");
+     }
+ }
+--- formatted-tested/codex-rs/hepta-infer-worker-host/src/cell_sequence_canonical_deadline_tests.rs
++++ final/codex-rs/hepta-infer-worker-host/src/cell_sequence_canonical_deadline_tests.rs
+@@ -1,5 +1,6 @@
+ use super::*;
+-use std::time::{Duration, Instant};
++use std::time::Duration;
++use std::time::Instant;
+ 
+ #[tokio::test]
+ async fn installed_cutoff_is_rechecked_after_issuer_before_native_compute() -> issuer::Result<()> {

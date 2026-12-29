@@ -370,3 +370,6 @@ fn legal_candidate_set_rejects_replay_identity_with_duplicate_semantics() {
 
 #[path = "canonical_continuation_tests.rs"]
 mod continuation_tests;
+
+#[path = "canonical_owned_continuation_tests.rs"]
+mod owned_continuation;

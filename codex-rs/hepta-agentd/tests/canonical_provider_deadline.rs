@@ -129,9 +129,20 @@ async fn run_wait(case: WaitCase) -> TestResult<()> {
         .home_root
         .join("objective-run-start-v1/journal.bin");
     let original_journal = std::fs::read(&journal_path)?;
-    let within = tokio::time::timeout(Duration::from_millis(/*millis*/ 2_400), &mut pending).await;
+    // The admission deadline now races an isolated blocking worker. The host
+    // can correctly refuse at expiry while a non-yielding poll is still active.
+    // Both events must finish before cleanup, under ONE original harness cap.
+    let limit = tokio::time::Instant::from_std(started) + Duration::from_millis(/*millis*/ 2_400);
+    let within = tokio::time::timeout_at(limit, &mut pending).await;
+    let elapsed_ms = started.elapsed().as_millis();
+    let reply_observed_at_ms = owners::now_ms()?;
+    let dropped_at_reply = wait.finished();
     let completed_within_harness_budget = within.is_ok();
-    let dropped_before_cleanup = wait.finished();
+    let dropped_before_cleanup = completed_within_harness_budget
+        && tokio::time::timeout_at(limit, wait.wait_finished()).await.is_ok()
+        && wait.finished()
+        && tokio::time::Instant::now() <= limit;
+    let finished_observed_at_ms = owners::now_ms()?;
     let result = match within {
         Ok(joined) => joined?,
         Err(_) => {
@@ -139,8 +150,6 @@ async fn run_wait(case: WaitCase) -> TestResult<()> {
             tokio::time::timeout(Duration::from_secs(/*secs*/ 2), pending).await??
         }
     };
-    let elapsed_ms = started.elapsed().as_millis();
-    let reply_observed_at_ms = owners::now_ms()?;
     let effective_valid_until_ms = record
         .authentication
         .expires_at_ms
@@ -196,9 +205,7 @@ async fn run_wait(case: WaitCase) -> TestResult<()> {
             .as_ref()
             .is_some_and(|receipt| receipt.disposition == "canonical_ready");
     let (constructed_at_ms, returned_at_ms) = wait.returned_times();
-    evidence(
-        label,
-        serde_json::json!({
+    let mut receipt = serde_json::json!({
             "stage":"actual-objective-provider-wait","case":label,
             "objective_digest":record.snapshot.objective_digest.to_string(),
             "bound_objective_digest":bound_objective.to_string(),
@@ -230,8 +237,10 @@ async fn run_wait(case: WaitCase) -> TestResult<()> {
             "provider_calls_after_followup":after_followup_calls,
             "publication_after_followup_unchanged":publication_after_followup_unchanged,
             "learning_after_followup_unchanged":learning_after_followup_unchanged,
-        }),
-    )?;
+        });
+    receipt["provider_finished_at_reply"] = dropped_at_reply.into();
+    receipt["provider_finish_observed_at_ms"] = finished_observed_at_ms.into();
+    evidence(label, receipt)?;
     host.shutdown().await;
     assert!(
         completed_within_harness_budget,
@@ -268,6 +277,7 @@ async fn run_wait(case: WaitCase) -> TestResult<()> {
     if case == WaitCase::LateReturn {
         assert!(constructed_at_ms < effective_valid_until_ms);
         assert!(returned_at_ms >= effective_valid_until_ms);
+        assert!(returned_at_ms <= finished_observed_at_ms);
     }
     Ok(())
 }

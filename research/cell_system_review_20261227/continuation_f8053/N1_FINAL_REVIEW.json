@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.same-run-next-use-final-independent-review.v1",
+  "fixed_main": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+  "status": "publishable_scoped_test_dependency",
+  "reviewer": "/root/audit_cell_runtime",
+  "source_review": "All 224 unified diff lines read; only rustfmt wrapping and optional trailing commas changed. Registration bytes identical. No production source changed.",
+  "result_sha256": "7790a2fc205c78776e5334c15f1597fbfae20824829e4bded6541d40c8581df9",
+  "patch_sha256": "a8667386aa24c2dad46637f0671a7ab4c27a58834d96e82445ff5124f9c1e2db",
+  "junit_sha256": "bc6e3eb83d7937bd5fcc165482d0fbdaa7b83aad7a2223865f831095e88aa073",
+  "testcases": 189,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scoped_fix_exit": 0,
+  "fmt_exit": 0,
+  "diff_check_exit": 0,
+  "dependency_lock_sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "credit_source_drift": [],
+  "publishable_files": {
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs": "7789b7c98454aa1d2439591c1a64d09901701effb3a9555d6fdf113f05640571",
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_next_use_tests.rs": "f3ef44659f36dabb33efb4a8114c123bc0d143d300db475f0679ea04e810f0c6"
+  },
+  "verified_behavior": [
+    "same admitted run performs real Reader calls A/B, consumes original prior checkpoint, and cold reopens original owner files for C",
+    "exact A/B/C replay causes no clock sample, issuer contact, numerical work or persistence append",
+    "stale prepared revision is rejected before grant/numerical dispatch and owner writes"
+  ],
+  "scope_limit": [
+    "authority/source selection fixtures remain explicit",
+    "default CLI and canonical neural next-use are not connected by this tests-only slice",
+    "cross-run reuse and automatic learning adoption remain open"
+  ],
+  "source_loss": "N1_SOURCE_LOSS_REVIEW.json; cause unknown, baseline exact-restored and CLI rebuilt; previous failures retained"
+}

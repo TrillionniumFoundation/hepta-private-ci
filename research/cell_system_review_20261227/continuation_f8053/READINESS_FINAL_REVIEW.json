@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.inherited-readiness-final-independent-review.v1",
+  "status": "publishable_inherited_scoped_fix_with_fresh_validation",
+  "fixed_main": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+  "origin": "All 4 source changes inherited from prior 222d candidate; current task exact-hunk applied, reran full gate, and independently reviewed final source",
+  "result_sha256": "a5a73ab8a1c7751927de5c17675a416e9bc58769437fd87b994d89a1d5db02ac",
+  "patch_sha256": "99ae2a8b1eda73a7cef57e700176e4b7b7ae4093b025f138af82cdfc7d781358",
+  "junit_sha256": "8bd633fc93ff5af6e94bb2f504f895a9c1e6a6f36041cc89e1326fa1902fb8f9",
+  "junit_independently_parsed": true,
+  "passed_testcases": 328,
+  "failures": 0,
+  "errors": 0,
+  "preexisting_ignored_reported_by_nextest": 6,
+  "selected_tests": [
+    {
+      "name": "plasticity_runtime::lifetime_tests::admission_tests::plasticity_owner_rejects_each_closed_prerequisite_without_durable_writes",
+      "classname": "codex-hepta-agentd",
+      "timestamp": "2026-12-27T13:05:09.450-05:00",
+      "time": "0.261"
+    }
+  ],
+  "source_review": "All four final paths hashed. State and lifetime exactly unchanged by fix/fmt; two test files only formatting (28 unified diff lines read).",
+  "static_exact_hunk_review": "READINESS_STATIC_REVIEW.json",
+  "publishable_files": {
+    "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs": "87c6674b75213bbbab72c2e696344f65b3a2c04073896def0a849d147fd08b14",
+    "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs": "56979f55b672b405a1bf18de35a76b9535545c65c55eeb34f1ea06b42cdb1e45",
+    "codex-rs/hepta-agentd/src/state.rs": "1b463e27100668b8a96010f94e479e02b5fe1bdf5d513fb22b1942d54f812109",
+    "codex-rs/hepta-agentd/src/state_plasticity_admission_test_support.rs": "3fbec7321673e8d7d0307ac82e4a800cacbc087a3f30ba0a2bddefd86de7179c"
+  },
+  "readiness_contract": "Reuses complete automation_admission_ready predicate: current Running generation, app server, critical stores, revocation, required ports, global admission and no fencing",
+  "runtime_test": "Both parameter and topology requests through real owner for each of four closed prerequisites; all five original durable files unchanged before/after shutdown",
+  "test_hook": "Close-only helper registered under cfg(test) module; no production prerequisite opener",
+  "fix_fmt_diff_check_exit": [
+    0,
+    0,
+    0
+  ],
+  "Cargo.lock_unchanged": true,
+  "prior_source_drift": [],
+  "clock_lifetime_preimage_unchanged": true,
+  "scope_limit": "Does not by itself establish shared live ledger/trust or full transaction time currentness",
+  "final_relative_patch_strict_apply_exit": 0,
+  "final_patch_postimages_match": true
+}

@@ -125,7 +125,7 @@ async fn public_submission_client_uses_both_owner_channels_and_rejects_rebinding
     let other_state = other_daemon.state().await;
     assert!(binding.bind(&other_state).is_err());
     let cancellation = CancellationToken::new();
-    let task = spawn_plasticity_runtime_v1(Arc::clone(&state), Some(owner), cancellation.clone());
+    let task = spawn_fixed_fixture_owner(Arc::clone(&state), Some(owner), cancellation.clone());
     let parameter = client
         .submit_parameter(fixture.parameter, /*now*/ 50)
         .await
@@ -322,7 +322,7 @@ async fn both_accessors_reconcile_one_parameter_receipt() {
     let state = daemon.state().await;
     let owner = compose_plasticity_runtime_v1(&state, Some(bootstrap)).expect("composition");
     let cancellation = CancellationToken::new();
-    let task = spawn_plasticity_runtime_v1(Arc::clone(&state), owner, cancellation.clone());
+    let task = spawn_fixed_fixture_owner(Arc::clone(&state), owner, cancellation.clone());
     let first = legacy
         .submit_parameter(fixture.parameter.clone(), /*now*/ 50)
         .await
@@ -345,4 +345,53 @@ async fn both_accessors_reconcile_one_parameter_receipt() {
         Err(PlasticityRuntimeCallErrorV1::Closed)
     ));
     drop(state);
+}
+
+#[tokio::test]
+async fn both_submission_paths_reject_backdating_against_the_native_clock() {
+    let daemon = AgentdFixture::new();
+    let fixture = SubmissionFixture::new();
+    let (bootstrap, client) = fixture
+        .bootstrap
+        .with_submission_client()
+        .expect("submission capability");
+    let legacy = bootstrap.submission();
+    let state = daemon.state().await;
+    let owner = compose_plasticity_runtime_v1(&state, Some(bootstrap)).expect("composition");
+    let cancellation = CancellationToken::new();
+    let files = runtime_files(fixture._root.path());
+    let bytes = || {
+        [
+            &files.ledger,
+            &files.parameter_registry,
+            &files.parameter_anchor,
+            &files.topology_registry,
+            &files.topology_anchor,
+        ]
+        .map(|path| std::fs::read(path).expect("owner bytes"))
+    };
+    assert!(crate::authbus_ingress::now_ms().expect("native clock") > 100);
+    let before = bytes();
+    let task = spawn_plasticity_runtime_v1(Arc::clone(&state), owner, cancellation.clone());
+    for handle in [legacy, client] {
+        assert!(matches!(
+            handle.submit_parameter(fixture.parameter.clone(), /*now*/ 50).await,
+            Err(PlasticityRuntimeCallErrorV1::Parameter(
+                crate::AgentdPlasticityHostErrorV1::OwnerEvidence(
+                    crate::PlasticityOwnerEvidenceErrorV1::Missing
+                )
+            ))
+        ));
+        assert!(matches!(
+            handle.submit_topology(fixture.topology.clone(), /*now*/ 50).await,
+            Err(PlasticityRuntimeCallErrorV1::Topology(
+                crate::AgentdTopologyHostErrorV1::Product(
+                    codex_hepta_intelligence::TopologyPlasticityProductErrorV1::GeneratorEvidence(_)
+                )
+            ))
+        ));
+        assert_eq!(bytes(), before);
+    }
+    cancellation.cancel();
+    task.await.expect("join").expect("owner shutdown");
 }

@@ -191,6 +191,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         let Reply::Append(credit) = fixture
             .handle
             .call(Request::Credit {
+                ledger_binding_digest: digest("native-ledger-binding"),
                 predecessor: receipt.chain_digest,
                 batch: Box::new(batch),
                 evidence: Box::new(evidence),

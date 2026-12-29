@@ -1,0 +1,166 @@
+{
+  "base_main": "52232ed6968dfb1ab94af122ea11f635ae7b2725",
+  "cli_fixture": {
+    "bytes": 385046688,
+    "path": "codex-rs/target/dev-small/codex",
+    "sha256": "c276c34b6056da816de9c300e90231e2728213c5aad86bbfbaa873ccc98caa1a"
+  },
+  "counting": {
+    "failed": 0,
+    "new_bridge_regressions": 2,
+    "passed": 189,
+    "skipped": 0
+  },
+  "credit_result_sha256": "6f6c9f78390b245c65859e9efa6aa28abe35fbb56b6794e709f4ce20b90fa71f",
+  "credit_source_drift": [],
+  "dependency_lock_after": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "dependency_lock_before": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "expected_tests": [
+    "same_run_real_reader_consumes_prior_state_and_continues_after_cold_reopen",
+    "same_run_stale_preparation_cannot_dispatch_after_another_operation_commits"
+  ],
+  "failed_prior_result_sha256": "0e04916c3f40c47e56d327699669d1da9ec07b934dc6d070c0de1795109755b4",
+  "final_sources": {
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs": "7789b7c98454aa1d2439591c1a64d09901701effb3a9555d6fdf113f05640571",
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_next_use_tests.rs": "f3ef44659f36dabb33efb4a8114c123bc0d143d300db475f0679ea04e810f0c6"
+  },
+  "host": "rog",
+  "incidental_clippy_excluded": true,
+  "input_manifest_sha256": "bda20da2090a70c97fc0f00c392ac638e04fa3e5e9a13a845378e2131b00ecdb",
+  "input_patch_sha256": "aae2a20c71a7ea6b967b676a7986f72ed937e5bd94c8e256e708ac2598d701bc",
+  "junit": {
+    "failures": [],
+    "selected_tests": [
+      {
+        "classname": "codex-hepta-infer-worker-host",
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::next_use::same_run_stale_preparation_cannot_dispatch_after_another_operation_commits",
+        "time": "7.257",
+        "timestamp": "2026-12-27T12:53:51.886-05:00"
+      },
+      {
+        "classname": "codex-hepta-infer-worker-host",
+        "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::next_use::same_run_real_reader_consumes_prior_state_and_continues_after_cold_reopen",
+        "time": "8.204",
+        "timestamp": "2026-12-27T12:53:51.886-05:00"
+      }
+    ],
+    "sha256": "bc6e3eb83d7937bd5fcc165482d0fbdaa7b83aad7a2223865f831095e88aa073",
+    "testcases": 189
+  },
+  "raw_result_sha256": "7790a2fc205c78776e5334c15f1597fbfae20824829e4bded6541d40c8581df9",
+  "raw_schema": "hepta.same-run-next-use-standard-validation.v4",
+  "schema": "hepta.cell-next-use-standard-validation-public.v1",
+  "source": "isolated, identity-verified source on ROG; original absolute path retained in raw receipt",
+  "source_recovery_result_sha256": "9a49d56c00e151a5b5b83b213b95883b5f7a0bee2f08a8235c6649953428ebfa",
+  "stages": [
+    {
+      "child_system_cpu_seconds": 50.42918,
+      "child_user_cpu_seconds": 471.325414,
+      "command": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "--locked",
+        "--profile",
+        "dev-small"
+      ],
+      "exit_code": 0,
+      "name": "cli-fixture-build",
+      "wall_seconds": 280.2120830551721
+    },
+    {
+      "child_system_cpu_seconds": 4.768847000000001,
+      "child_user_cpu_seconds": 154.07336499999997,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--retries",
+        "0",
+        "--cargo-profile",
+        "dev-small"
+      ],
+      "exit_code": 0,
+      "name": "infer-worker-host-test",
+      "wall_seconds": 15.667632865952328
+    },
+    {
+      "child_system_cpu_seconds": 46.739944,
+      "child_user_cpu_seconds": 295.058895,
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--profile",
+        "dev-small"
+      ],
+      "exit_code": 0,
+      "name": "infer-worker-host-fix",
+      "wall_seconds": 184.93507530004717
+    },
+    {
+      "child_system_cpu_seconds": 0.5714669999999984,
+      "child_user_cpu_seconds": 0.6757840000000215,
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "name": "fmt",
+      "wall_seconds": 3.2367503999266773
+    },
+    {
+      "child_system_cpu_seconds": 0.0006920000000008031,
+      "child_user_cpu_seconds": 0.0,
+      "command": [
+        "git",
+        "apply",
+        "--reverse",
+        "--check",
+        "<validation-root>/credit-incidental-clippy.patch"
+      ],
+      "exit_code": 0,
+      "name": "incidental-clippy-reverse-check",
+      "wall_seconds": 0.0009733829647302628
+    },
+    {
+      "child_system_cpu_seconds": 0.000773999999992725,
+      "child_user_cpu_seconds": 0.0,
+      "command": [
+        "git",
+        "apply",
+        "--reverse",
+        "<validation-root>/credit-incidental-clippy.patch"
+      ],
+      "exit_code": 0,
+      "name": "incidental-clippy-reverse",
+      "wall_seconds": 0.0011200981680303812
+    },
+    {
+      "child_system_cpu_seconds": 0.030799000000001797,
+      "child_user_cpu_seconds": 0.008623999999940679,
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "name": "diff-check",
+      "wall_seconds": 0.009565394138917327
+    }
+  ],
+  "status": "standard_gates_passed_pending_final_source_review",
+  "tested_sources": {
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs": "7789b7c98454aa1d2439591c1a64d09901701effb3a9555d6fdf113f05640571",
+    "codex-rs/hepta-infer-worker-host/src/cell_sequence_next_use_tests.rs": "9d194b0d94b037155d21e386873658f4efbb178e1ff03b7cf321744731dd2ff9"
+  }
+}

@@ -3,8 +3,8 @@
 //! The daemon wire carries the authenticated objective. It never carries the
 //! seven owners' internal profiles, model state, current artifacts, trust
 //! material, policy evidence, or ledger predecessor. A composition owner derives
-//! those inputs from the already-durable RunStart record and the current owner
-//! generation.
+//! those inputs from the already-durable RunStart, its host-admitted objective
+//! material and the current owner generation.
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -32,6 +32,7 @@ use codex_hepta_objective::ObjectiveSourceEnvelopeV1;
 use codex_hepta_prompt_optimizer::OptimizationRequest;
 use codex_hepta_types::Digest32;
 
+use crate::AgentdCanonicalObjectiveMaterialV1;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
@@ -354,10 +355,11 @@ impl AgentdIntelligenceInvocationProviderV1 for AuthoritativeInvocationProviderV
 
 /// Bound the host-owned cooperative wait by the original signed RunStart.
 /// The caller validates current trust/Fleet before entry and again after return.
-pub(crate) async fn build_with_original_validity(
-    provider: &dyn AgentdIntelligenceInvocationProviderV1,
+async fn build_with_original_validity<T: AgentdIntelligenceInvocationProviderV1 + ?Sized>(
+    provider: &T,
     identity: &AgentdIdentity,
     record: &RunStartRecordV1,
+    objective: &AgentdCanonicalObjectiveMaterialV1<'_>,
 ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
     let started = tokio::time::Instant::now();
     let now_ms = crate::authbus_ingress::now_ms()?;
@@ -374,7 +376,10 @@ pub(crate) async fn build_with_original_validity(
         .ok_or_else(|| {
             AgentdError::Invalid("canonical invocation validity bound overflow".into())
         })?;
-    let invocation = tokio::time::timeout_at(wait_until, provider.build_async(identity, record))
+    let invocation = tokio::time::timeout_at(
+        wait_until,
+        provider.build_published_async(identity, record, objective),
+    )
         .await
         .map_err(|_| AgentdError::IntelligenceInvocationExpired)??;
     // Synchronous work cannot be preempted by the cooperative timer. Refuse a
@@ -391,12 +396,57 @@ pub(crate) async fn build_with_original_validity(
 /// their authoritative owners. Request/wire callers cannot provide this object
 /// and therefore cannot substitute policy, model, artifact, trust, currentness,
 /// signer evidence, or learning-ledger predecessor inputs.
+/// The borrowed objective is supplied only by the real authenticated publication
+/// path; implementations must preserve its three objective inputs exactly.
+/// Build runs on a bounded blocking worker and may finish after caller timeout;
+/// a late value is discarded. Building inputs grants no run or dispatch authority.
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
+    /// Legacy synchronous owner. A publication-only provider cannot be invoked
+    /// with a bare record.
     fn build(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        Err(AgentdError::Invalid(
+            "canonical invocation requires published objective material".into(),
+        ))
+    }
+
+    /// Called on the bounded blocking worker. The default bridges existing
+    /// cooperative providers, including the shared model selection future.
+    /// Publication-aware providers can instead consume the supplied material.
+    /// Agentd checks every returned objective against the original publication.
+    fn build_published(
         &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
-    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+        objective: &AgentdCanonicalObjectiveMaterialV1<'_>,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        objective.require_record(record)?;
+        let handle = tokio::runtime::Handle::try_current().map_err(|_| {
+            AgentdError::Invalid("canonical invocation requires the Agentd runtime".into())
+        })?;
+        handle.block_on(build_with_original_validity(self, identity, record, objective))
+    }
+
+    /// A cooperative owner can consume the exact admission inputs while
+    /// waiting for model selection. Legacy owners remain subject to the same
+    /// host comparison and timeout when they supply their own objective.
+    fn build_published_async<'a>(
+        &'a self,
+        identity: &'a AgentdIdentity,
+        record: &'a RunStartRecordV1,
+        _objective: &'a AgentdCanonicalObjectiveMaterialV1<'_>,
+    ) -> std::pin::Pin<
+        Box<
+            dyn std::future::Future<Output = Result<AgentdIntelligenceInvocationV1, AgentdError>>
+                + Send
+                + 'a,
+        >,
+    > {
+        self.build_async(identity, record)
+    }
 
     /// Native providers may await the actual shared model owner. Agentd bounds
     /// cooperative waits by the original authentication and durable run expiry.

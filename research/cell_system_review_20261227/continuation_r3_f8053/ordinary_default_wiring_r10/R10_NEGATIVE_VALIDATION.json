@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "changed_real_main_rejects_fixed_review_without_touching_original",
+      "passed": true,
+      "status": "unverified_input",
+      "errors": [
+        {
+          "path": "hepta-agentd/src/main.rs",
+          "error": "blob_changed",
+          "expected": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+          "actual": "28c976cbd367b8cabd181b29234b35e2ef2b4f14"
+        }
+      ]
+    },
+    {
+      "name": "new_rust_source_requires_review_instead_of_retaining_absence_claim",
+      "passed": true,
+      "status": "unverified_input",
+      "errors": [
+        {
+          "path": "r10_unreviewed_production_host.rs",
+          "error": "unreviewed_source"
+        }
+      ]
+    },
+    {
+      "name": "mismatched_review_evidence_cannot_report_known_blockers",
+      "passed": true,
+      "status": "unverified_input",
+      "errors": [
+        {
+          "error": "reviewed_evidence_changed",
+          "id": "default-provider-none"
+        }
+      ]
+    },
+    {
+      "name": "changed_manifest_rejected_before_source_claim",
+      "passed": true,
+      "error": "input manifest differs from the reviewed artifact"
+    }
+  ],
+  "passed": 4,
+  "duration_seconds": 2.6555022799875587,
+  "original_main_sha256_unchanged": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319",
+  "source_copy": "Hard links; changed test input replaced with a new inode before write. Original snapshot was read only.",
+  "rust_compile_or_test": false
+}

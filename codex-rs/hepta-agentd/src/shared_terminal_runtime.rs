@@ -26,6 +26,8 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_direct_pair_runtime.rs"]
 mod direct_pair;
+#[path = "shared_terminal_credit.rs"]
+mod credit;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_policy_handoff.rs"]
@@ -357,37 +359,6 @@ impl SharedTerminalRuntimeOwnerV1 {
                     )??;
                 Reply::Append(Box::new(receipt))
             }
-            Request::Credit {
-                predecessor,
-                batch,
-                evidence,
-            } => {
-                let receipt = learning.with_writer(
-                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
-                        Self::require_admission(state, cancellation)?;
-                        Ok(writer.append_credit_batch(
-                            predecessor,
-                            *batch,
-                            &evidence,
-                            clock.now()?,
-                        )?)
-                    },
-                )??;
-                Reply::Append(Box::new(receipt))
-            }
-            Request::HistoricalCredit {
-                predecessor,
-                batch,
-                evidence,
-            } => {
-                let receipt = learning.with_writer(
-                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
-                        Self::require_admission(state, cancellation)?;
-                        Ok(writer.historical_credit_receipt(predecessor, &batch, &evidence)?)
-                    },
-                )??;
-                Reply::HistoricalAppend(receipt.map(Box::new))
-            }
             Request::HistoricalDecision {
                 predecessor,
                 decision,
@@ -428,6 +399,32 @@ impl SharedTerminalRuntimeOwnerV1 {
                 )??;
                 Reply::Dataset(Box::new(dataset))
             }
+            Request::Credit {
+                ledger_binding_digest,
+                predecessor,
+                batch,
+                evidence,
+            } => self.append_credit(
+                ledger_binding_digest,
+                predecessor,
+                *batch,
+                &evidence,
+                state,
+                cancellation,
+            )?,
+            Request::HistoricalCredit {
+                ledger_binding_digest,
+                predecessor,
+                batch,
+                evidence,
+            } => self.historical_credit(
+                ledger_binding_digest,
+                predecessor,
+                &batch,
+                &evidence,
+                state,
+                cancellation,
+            )?,
             Request::Train {
                 policy_id,
                 dataset,

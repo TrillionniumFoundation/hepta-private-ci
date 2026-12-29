@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.credit-capacity-static-review.v1",
+  "status": "no_static_blocker; standard gate and final source review pending",
+  "sources": {
+    "credit_capacity_candidate/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs": "40f10ae608adbc15ae2ee3db93117a1a84ff219eec66d566cd66dbcbc9408a02",
+    "credit_capacity_candidate/codex-rs/hepta-agentd/src/shared_terminal_credit_queue_tests.rs": "90f2611e41cb41a473f4fad3a201f7e8e8e0e3d0e92b4d8206b6d3e91bc572f6",
+    "p2_review_source/codex-rs/hepta-types/src/identity.rs": "b3a20bdfa31e21380c29b3061a77c9aa552fa0d4ac8a1f7b5f51f2854d31cc9d",
+    "p2_review_source/codex-rs/hepta-types/src/bounded.rs": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9",
+    "p2_review_source/codex-rs/hepta-learning-ledger/src/signed_evidence.rs": "fd061172939460ff0788b4f9a52803939bc134b77ad30a541b3208e1ba3724b3",
+    "candidate/codex-rs/hepta-learning-ledger/src/causal_v2.rs": "005ec0e21d0fc6c2577c09a86817de356449eedc3d5394969ba2c8b34e6aeb9a"
+  },
+  "stable_id_max_bytes": 128,
+  "maximum_allocations": 256,
+  "stable_id_count": "N + 6",
+  "maximum_live_id_bytes": 33536,
+  "all_semantic_identity_fields_preserved": true,
+  "signing_payload_and_signature_array_preserved": true,
+  "new_dependencies": false,
+  "new_authority": false,
+  "bound_scope": "retained Credit/HistoricalCredit payload allocation based on live lengths; not exact RSS or other variants",
+  "clone_from_forbidden_here": "clone_from may reuse original oversized capacity; must review post-fix source",
+  "stdlib_sources": "P2_STDLIB_SOURCE_IDENTITY.json",
+  "details": "P2_CAPACITY_STATIC_REVIEW_ZH.md",
+  "test_compilation_history": "v1 failed before execution on test-only Debug requirement; v2 one-line assert is_ok preserves production API"
+}

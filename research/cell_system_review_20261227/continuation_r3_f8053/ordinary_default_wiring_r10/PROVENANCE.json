@@ -1,0 +1,55 @@
+{
+  "new_paths_absent_at": "6f3fcda027cc4f8c5ee0e7d57b53cdac2c7501d6",
+  "new_paths_absence_checks": [
+    {
+      "path": "tools/audit_default_cell_learning_wiring.py",
+      "result": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "path": "tools/audit_fixtures/cell_default_wiring_r10/input_manifest.json.gz",
+      "result": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "path": "tools/audit_fixtures/cell_default_wiring_r10/review.json",
+      "result": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "path": "tools/audit_fixtures/cell_default_wiring_r10/README.md",
+      "result": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    }
+  ],
+  "source_identity": "b6c03f26c4b7b33db5013e34e5720ee6d0b16110",
+  "source_tree": "1141229ec2b967bd37577889753cd2983f1e4e7a",
+  "baseline_tree_same": true,
+  "audit_job": "1a2baef4743-49c7-3ccf",
+  "negative_job": "1a2baf15dc0-49c7-3d17",
+  "discovery_attempts": [
+    {
+      "job": "1a2badfa7e1-49c7-3adf",
+      "result": "6889 files matched; 11 differing files fetched at fixed Git blobs into isolated snapshot"
+    },
+    {
+      "job": "1a2bae0ad87-49c7-3b06",
+      "result": "11 replacements written and verified; first linewise discovery scan timed out at 60 seconds; no Rust or controlled source changes"
+    },
+    {
+      "job": "1a2bae30d47-49c7-3b4c",
+      "result": "optimized full input verification and raw scan completed; 6900 files / 147 occurrences / 9.884 seconds"
+    },
+    {
+      "job": "1a2baea20be-49c7-3c23",
+      "result": "test-parent discovery regexp escaping error; no final ancestry artifact"
+    },
+    {
+      "job": "1a2baeab226-49c7-3c35",
+      "result": "test-parent all-source discovery timed out at 30 seconds; no final ancestry artifact"
+    },
+    {
+      "job": "1a2baec770d-49c7-3c6d",
+      "result": "test-parent discovery restricted to all five matching crates; 227 explicit path edges; all 14 external test files have a complete guarded ancestry"
+    }
+  ],
+  "rust_build_or_tests": false,
+  "controlled_tree_changed": false,
+  "git_refs_changed": false
+}

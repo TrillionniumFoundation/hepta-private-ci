@@ -1,0 +1,73 @@
+{
+  "native_artifact_sha256": "fba10bd25277b695a8df9a8092e48a540ebdc8d137d56736daa0196c6cb66d80",
+  "ok": true,
+  "payload_bytes": 152849,
+  "payload_sha256": "e9cd691d84f9a5bf303bb38d6a4e74a41bd3813b14d5cbfea8582f69d35e4758",
+  "purpose": "actual subprocess validation of official argv shape; same frozen scientific suite, not new independent scientific samples",
+  "transport_tests": [
+    {
+      "argv": [
+        "/home/qian-qi/hepta-cell-hia-r2-f8053/credit_v1/cloud_native_credit_v2.py"
+      ],
+      "artifact_bytes": 5116306,
+      "artifact_exists": true,
+      "artifact_sha256": "90846d776eefd21d0236b1f03066517d775e2ec970dcf1f8fe28586dd9414e07",
+      "case": "official_self_path",
+      "ok": true,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8531273d0730e0e506bf4e6f583c5a40e6d46e5854d4c58e2a6a9a0c12342faf",
+      "summary": {
+        "bitexact_scalar_checks": 420549,
+        "cases": 21,
+        "failed": [],
+        "failed_finite_differences": 0,
+        "finite_difference_comparisons": 480,
+        "finite_difference_wall_ns": 2191484152,
+        "native_calls": 14,
+        "native_cpu_ns": 274988403,
+        "native_wall_ns": 274966301,
+        "ok": true,
+        "total_wall_seconds": 6.500124931335449
+      },
+      "wall_ns": 8035181409
+    },
+    {
+      "argv": [
+        "/home/qian-qi/hepta-cell-hia-r2-f8053/credit_v1/not_the_current_source.py"
+      ],
+      "artifact_exists": false,
+      "case": "wrong_path",
+      "ok": true,
+      "returncode": 2,
+      "stderr_sha256": "0d8c50474cc56d7434ea00b4c06034033e27bb953783bb13428963eabfadb831",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 45367187
+    },
+    {
+      "argv": [
+        "/home/qian-qi/hepta-cell-hia-r2-f8053/credit_v1/cloud_native_credit_v2.py",
+        "/home/qian-qi/hepta-cell-hia-r2-f8053/credit_v1/cloud_native_credit_v2.py"
+      ],
+      "artifact_exists": false,
+      "case": "repeated_twice",
+      "ok": true,
+      "returncode": 2,
+      "stderr_sha256": "3d6a4c91fefe6739fb3ea6c7dab05687553a9c3be79d3fe8ce12092d73d90c55",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 33423799
+    },
+    {
+      "argv": [
+        "--unknown-option"
+      ],
+      "artifact_exists": false,
+      "case": "unknown_option",
+      "ok": true,
+      "returncode": 2,
+      "stderr_sha256": "4ea284e8676132acadec6259912eb5b983858015d4e1e7f66c3914c2cf097bcd",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_ns": 33931772
+    }
+  ]
+}

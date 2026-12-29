@@ -99,6 +99,7 @@ pub use cell_owner::CellPartitionOwnerV1;
 pub use cell_population::CellDeferredPreparationV1;
 pub use cell_population::CellDispatchTimingV1;
 pub use cell_population::CellPendingDispatchV1;
+pub use cell_population::CellPopulationCommittedStepV1;
 pub use cell_population::CellPopulationRunV1;
 pub use cell_population::CellPreparedDispatchV1;
 pub use cell_types::CellCandidateKindV1;

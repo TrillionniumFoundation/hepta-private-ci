@@ -169,6 +169,7 @@ impl Provider {
         &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
+        objective: &AgentdCanonicalObjectiveMaterialV1<'_>,
         selection: Option<&learning::InvocationSelection>,
     ) -> TestResult<AgentdIntelligenceInvocationV1> {
         if record.snapshot.objective_digest != self.objective.objective_digest {
@@ -187,7 +188,7 @@ impl Provider {
         let host = selection.map_or(&self.host, |selection| selection.selected.host());
         let predecessor = selection.map_or(self.predecessor, |selection| selection.predecessor);
         let (request, mut inputs) =
-            inputs::build(&self.objective, record, intuition, self.owners.clone())?;
+            inputs::build(objective, record, intuition, self.owners.clone())?;
         let binding = AgentdEvaluationBindingV1 {
             run_id: request.run_id.clone(),
             objective_digest: record.snapshot.objective_digest,
@@ -337,10 +338,11 @@ impl Provider {
 }
 
 impl AgentdIntelligenceInvocationProviderV1 for Provider {
-    fn build_async<'a>(
+    fn build_published_async<'a>(
         &'a self,
         identity: &'a AgentdIdentity,
         record: &'a RunStartRecordV1,
+        objective: &'a AgentdCanonicalObjectiveMaterialV1<'_>,
     ) -> std::pin::Pin<
         Box<
             dyn std::future::Future<Output = Result<AgentdIntelligenceInvocationV1, AgentdError>>
@@ -364,27 +366,21 @@ impl AgentdIntelligenceInvocationProviderV1 for Provider {
                 let selection = learning.prepare().await.map_err(|error| {
                     AgentdError::Invalid(format!("canonical selected model: {error}"))
                 })?;
-                self.invocation(identity, record, Some(&selection))
+                self.invocation(identity, record, objective, Some(&selection))
                     .map_err(|error| {
                         AgentdError::Invalid(format!("canonical selected invocation: {error}"))
                     })?
             } else {
-                self.build(identity, record)?
+                self.calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
+                self.invocation(identity, record, objective, /*selection*/ None)
+                    .map_err(|error| {
+                        AgentdError::Invalid(format!("canonical fixture provider: {error}"))
+                    })?
             };
             if let Some(wait) = wait {
                 wait.return_after_expiry(record)?;
             }
             Ok(invocation)
         })
-    }
-
-    fn build(
-        &self,
-        identity: &AgentdIdentity,
-        record: &RunStartRecordV1,
-    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
-        self.calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
-        self.invocation(identity, record, /*selection*/ None)
-            .map_err(|error| AgentdError::Invalid(format!("canonical fixture provider: {error}")))
     }
 }

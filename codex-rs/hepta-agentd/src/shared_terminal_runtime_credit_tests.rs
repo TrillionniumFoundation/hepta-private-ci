@@ -106,6 +106,7 @@ fn credit_request(
     evidence: &SignedLearningEvidenceV1,
 ) -> Request {
     Request::Credit {
+        ledger_binding_digest: digest("native-ledger-binding"),
         predecessor,
         batch: Box::new(batch.clone()),
         evidence: Box::new(evidence.clone()),
@@ -240,6 +241,7 @@ async fn native_credit_lost_reply_recovers_exact_history_after_signature_expiry(
     let Reply::HistoricalAppend(Some(history)) = fixture
         .handle
         .call(Request::HistoricalCredit {
+            ledger_binding_digest: digest("native-ledger-binding"),
             predecessor,
             batch: Box::new(batch),
             evidence: Box::new(evidence),

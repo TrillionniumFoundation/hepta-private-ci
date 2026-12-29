@@ -69,6 +69,7 @@ pub(super) async fn train(host: &DriverHost) -> TestResult<Trained> {
     )?;
     host.handle
         .call(SharedTerminalRuntimeRequestV1::Credit {
+            ledger_binding_digest: digest("native-ledger-binding"),
             predecessor: before.head_digest,
             batch: Box::new(batch),
             evidence: Box::new(evidence),
