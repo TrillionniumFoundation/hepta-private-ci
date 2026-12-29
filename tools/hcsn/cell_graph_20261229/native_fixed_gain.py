@@ -6,12 +6,14 @@ gain/rounding calculation executes in HIA-generated machine code. This consumer
 does not change HIA profiles, adopt a runtime slot or claim production authority.
 """
 
+import _ctypes
 import ctypes
 import hashlib
 import json
 from pathlib import Path
 import platform
 import tempfile
+import threading
 
 
 STATE_MAX = (1 << 32) - 1
@@ -74,41 +76,71 @@ class NativeFixedGain:
     """Synchronous local FFI, separate from production Cell owners or HIA slots."""
 
     def __init__(self, directory=None):
+        self._lock = threading.RLock()
+        self._temporary = None
+        self._library = None
+        self._native = None
+        self._handle = None
+        self.native_calls = 0
+        self.closed = True
         if platform.system() != "Linux" or platform.machine() not in ("x86_64", "AMD64"):
             raise OSError("retained HIA image requires Linux x86-64")
         data = checked_evidence(evidence_directory() if directory is None else directory)
         # Load the checked snapshot, not a subsequently reopened source path.
         self._temporary = tempfile.TemporaryDirectory(prefix="hepta-fixed-gain-")
-        image = Path(self._temporary.name) / "fixed_gain.so"
-        image.write_bytes(data["native.so"])
-        image.chmod(0o500)
-        self._library = ctypes.CDLL(str(image))
-        self._native = getattr(self._library, FUNCTION)
-        self._native.argtypes = [ctypes.c_uint64] * 6
-        self._native.restype = ctypes.c_uint64
-        self.native_calls = 0
-        self.closed = False
+        self._snapshot_path = Path(self._temporary.name) / "fixed_gain.so"
+        try:
+            self._snapshot_path.write_bytes(data["native.so"])
+            self._snapshot_path.chmod(0o500)
+            self._library = ctypes.CDLL(str(self._snapshot_path))
+            self._handle = self._library._handle
+            self._native = getattr(self._library, FUNCTION)
+            self._native.argtypes = [ctypes.c_uint64] * 6
+            self._native.restype = ctypes.c_uint64
+            self.closed = False
+        except BaseException:
+            self.close()
+            raise
 
     def step(self, x, y, mode, noise):
-        if self.closed:
-            raise RuntimeError("native fixed-gain consumer is closed")
-        if any(type(value) is not int for value in (x, y, mode, noise)):
-            raise ValueError("state, mode and noise require exact integers")
-        if not (0 <= x <= STATE_MAX and 0 <= y <= STATE_MAX
-                and 0 <= mode <= 1 and 0 <= noise <= NOISE_MAX):
-            raise ValueError("input outside qualified fixed-gain domain")
-        result = int(self._native(x, y, x // 8, y // 8, mode, noise))
-        self.native_calls += 1
-        if not 0 <= result <= STATE_MAX:
-            raise ArithmeticError("HIA fixed-gain output outside proved range")
-        return result
+        with self._lock:
+            if self.closed:
+                raise RuntimeError("native fixed-gain consumer is closed")
+            if any(type(value) is not int for value in (x, y, mode, noise)):
+                raise ValueError("state, mode and noise require exact integers")
+            if not (0 <= x <= STATE_MAX and 0 <= y <= STATE_MAX
+                    and 0 <= mode <= 1 and 0 <= noise <= NOISE_MAX):
+                raise ValueError("input outside qualified fixed-gain domain")
+            try:
+                result = int(self._native(x, y, x // 8, y // 8, mode, noise))
+            except BaseException:
+                self.close()
+                raise
+            self.native_calls += 1
+            if not 0 <= result <= STATE_MAX:
+                self.close()
+                raise ArithmeticError("HIA fixed-gain output outside proved range")
+            return result
 
     def close(self):
-        self.closed = True
-        self._temporary.cleanup()
+        with self._lock:
+            self.closed = True
+            self._native = None
+            self._library = None
+            handle, self._handle = self._handle, None
+            temporary, self._temporary = self._temporary, None
+            try:
+                if handle is not None:
+                    _ctypes.dlclose(handle)
+            finally:
+                if temporary is not None:
+                    temporary.cleanup()
 
     def __enter__(self):
-        return self
+        with self._lock:
+            if self.closed:
+                raise RuntimeError("native fixed-gain consumer is closed")
+            return self
 
     def __exit__(self, *_):
         self.close()
