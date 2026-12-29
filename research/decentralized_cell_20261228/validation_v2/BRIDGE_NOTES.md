@@ -1,0 +1,25 @@
+# Candidate bridge and prior native-branch implementation
+
+This stage is an incremental extension of real existing code, not the first fixed-representation ridge-to-CellHead implementation. The research branch `research/decentralized-cell-learning-native-20261227` at `5bea41b8d28afd51d25f4b23acca6108fb9d12d5` already implements `HeadRidgePriorV1`, `compile_head_ridge_v1`, real immutable `CellHeadV1` candidate construction and evaluation, binary64 residual/quantization bounds, and `HeadLearningLedgerV1` source membership/withdrawal. It preserves source generation until a separate owner admits a successor. These capabilities are not in the pinned main `6f9c1d5adba582098378573a56cee66a112c15ec`.
+
+## Compatibility correction
+
+The first-stage Q24-prior implementation is renamed from `head_ridge.rs` to `anchored_head_ridge.rs`, its test module is renamed correspondingly, and its error is now `AnchoredHeadRidgeErrorV1`. The original `head_ridge.rs` namespace and `HeadRidgeErrorV1` are left available for the prior native compiler. The shared `HeadStatisticsV1::digest` body now exactly follows the existing branch's streaming canonical encoding: `hepta.head-statistics.q48.v1\0`, contract, sample count, sorted sample identities, then each moment vector's length and signed big-endian i128 words. This changes the stage-one statistics/candidate hashes, not moments or numerical solutions. Old V1 validation is preserved separately.
+
+Only the common canonical statistics implementation is reused; this stage does not import the branch wholesale or reinterpret its binary64 prior/objective. Its arbitrary finite lambda, signed-zero normalization, ties-away rounding, output quantization bound and same-generation candidate are distinct from the Q24 extension's bounded Q24 lambda/anchor, ties-to-even rounding, exact quantized normal residual, exact edit norm and next-generation candidate.
+
+## Incremental API
+
+`AnchoredHeadPriorV1::from_cell_head(source, action_ids, lambda_q24)` extracts actual action weights and biases in the declared order. A global prior different from the current source can be legitimate in the prior compiler; this new bridge deliberately chooses the narrower current-head anchor policy.
+
+`CellHeadLearningDeclarationV1` contains an explicit semantic owner record digest, exact source head digest and complete learning contract. It is a declaration supplied by a host adapter, not an authenticated owner record. `propose_cell_head_ridge_v1(source, declaration, statistics, lambda_q24, maximum_delta_l2_q24)` validates exact source and contract, derives the numerical anchor from the source, runs the anchored solver, and constructs an immutable generation+1 `CellHeadV1`. It changes only action weights/biases, preserving value/uncertainty rows, threshold, encoder and cell identity. Its candidate digest binds owner record, source head, learning contract, solver candidate (including statistics/budget/words), and output head. Candidate fields are private and exposed through read-only getters; authority is DENY_ALL.
+
+The six added tests exercise actual CellHead evaluation with a real SharedEncoderOwner and an explicitly synthetic identity driver, exact source rejection including frozen-row changes, contract/action order mismatch, a jointly declared but false numerical prior, budget rejection, generation overflow and owner/budget candidate identity separation. Fixtures are synthetic; no real user trajectory or owner authentication is claimed.
+
+## Precisely open production adapter contract
+
+CellHead V1 does not encode action IDs, feature schema, normalization or target units. CellDefinition candidate activation indices identify sparse runtime activations and are not evidence of CellHead row meanings. The existing terminal profile learns authenticated terminal outcome means, not these feature-to-action regression labels. Neither should be silently repurposed.
+
+A production adapter still must read and authenticate a current owner record binding scope, exact source head, ordered action IDs, feature/normalization/target meanings, permitted source dataset and contract; obtain features/targets from those admitted sources; and supply this declaration and compatible statistics. Before adoption it must recheck owner/source currentness under actual concurrency control, independently evaluate task utility and retention, and use existing artifact/selection authority. To implement CellUpdatePortV1 it must additionally supply actual bundle/frontier/dataset receipts, parameter IDs and trainable mask, and measured budget fields. This bridge does not fabricate these missing values or implement adoption/reward.
+
+Parameter bounds and a successful numerical solve do not imply valid outputs over every possible feature, retained uncertainty calibration, task benefit, or a global objective-error threshold. Quantized Q72 residuals are returned for independent candidate-specific bounds. Squaring arbitrary allowed residuals directly in u128 is unsafe; any future automated bound needs safe scaling or wider arithmetic.

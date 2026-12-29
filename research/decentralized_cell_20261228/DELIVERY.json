@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.decentralized-cell.delivery.v1",
+  "research_date": "2026-12-28",
+  "branch": "research/decentralized-cell-circuit-20261228-ce99",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_base": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "code_commit": "2d9c9f8659001c07c3b4538998d1f1f508f8db82",
+  "stages": [
+    {
+      "kind": "initial_q24_solver",
+      "commit": "31c7ff079cdd570d766d31942481f2279ec624db"
+    },
+    {
+      "kind": "proof_and_independent_numeric_review",
+      "commit": "1d4a50301310008f8f6f9e2cb2b3ff6527bb343c"
+    },
+    {
+      "kind": "circuit_cost_and_diversity_experiment",
+      "commit": "56019cb64c4e6b4deefc4b319c1d51277b3e43f8"
+    },
+    {
+      "kind": "growth_conditions_and_cross_repository_evidence",
+      "commit": "e5b1aabe297a52613fe5008a6c5bb60f26e0f7d3"
+    },
+    {
+      "kind": "compatible_source_head_successor_bridge",
+      "commit": "2d9c9f8659001c07c3b4538998d1f1f508f8db82"
+    }
+  ],
+  "final_code_readback": [
+    {
+      "path": "codex-rs/hepta-neuron/src/anchored_head_ridge.rs",
+      "sha": "99b5924f3d6ad8b9cb962b041ffb492984d71d86",
+      "match": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "sha": "e319b3ab2f8ea2275403f2c942c5868e74ef00d7",
+      "match": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "sha": "31a310fb8922e8a5f681b837f6cf6d9a915ea73a",
+      "match": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha": "878749bbd71ae4f236abb662f6e58cff7be1dede",
+      "match": true
+    }
+  ],
+  "final_rust_tests": {
+    "passed": 17,
+    "skipped": 298,
+    "scope": "targeted real codex-hepta-neuron crate; synthetic fixtures; not all workspace tests"
+  },
+  "exact_rational_reviews": {
+    "v1": "results/rust_rational_review.json",
+    "v2": "results/rust_rational_review_v2.json"
+  },
+  "circuit_study": {
+    "seeds": 10,
+    "topology": "supplied",
+    "real_network_measurement": false
+  },
+  "chain": {
+    "base": "1537e4bf38af4a87c8039b297b7e465dbbd2f37c",
+    "tests_passed": 138,
+    "commit_created": false,
+    "pushed_to_chain": false,
+    "review_patch": "chain_review/trillionnium_chain_multicontrol.patch.gz",
+    "gate_record": "chain_review/PUBLICATION_BLOCKER.json"
+  },
+  "independent_user_training_demonstrated": false,
+  "foundation_model_goal_demonstrated": false,
+  "whole_model_bp_free_advantage_demonstrated": false,
+  "all_original_blockers_closed": false,
+  "twenty_hours_continuous_work_claimed": false,
+  "scheduling_automation_created": false,
+  "main_merge_performed": false,
+  "coverage": "Complete pinned main/candidate tree and ref identity inventories, focused source review and seven selected topic branches; no all-branch line-by-line audit"
+}

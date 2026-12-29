@@ -1,0 +1,37 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/hepta-cell-ridge-ce99-20261228/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-cell-ridge-ce99-20261228/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized] target(s) in 42.38s
+────────────
+ Nextest run ID d6233839-d40e-4d52-9633-2e908a1a5077 with nextest profile: local
+    Starting 17 tests across 1 binary (298 tests skipped)
+        PASS [   0.014s] ( 1/17) codex-hepta-neuron head_learning_contract::tests::swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized
+        PASS [   0.014s] ( 2/17) codex-hepta-neuron cell_head_ridge::tests::declaration_rejects_unaligned_statistics_and_missing_owner_record
+        PASS [   0.014s] ( 3/17) codex-hepta-neuron anchored_head_ridge::tests::infeasible_output_range_is_rejected_even_with_large_edit_budget
+        PASS [   0.014s] ( 4/17) codex-hepta-neuron head_learning_contract::tests::bounded_rows_reject_duplicates_and_out_of_range_values
+        PASS [   0.014s] ( 5/17) codex-hepta-neuron cell_head_ridge::tests::actual_prior_becomes_a_read_only_successor_evaluable_by_cell_head
+        PASS [   0.015s] ( 6/17) codex-hepta-neuron anchored_head_ridge::tests::merged_solver_equals_centralized_and_independent_rational_oracle
+        PASS [   0.015s] ( 7/17) codex-hepta-neuron anchored_head_ridge::tests::priors_are_action_semantic_and_source_identity_changes_candidate_identity
+        PASS [   0.015s] ( 8/17) codex-hepta-neuron cell_head_ridge::tests::an_agreed_but_false_prior_cannot_replace_actual_head_parameters
+        PASS [   0.015s] ( 9/17) codex-hepta-neuron anchored_head_ridge::tests::exact_edit_budget_checks_represented_words_at_the_boundary
+        PASS [   0.016s] (10/17) codex-hepta-neuron anchored_head_ridge::tests::prior_and_objective_substitution_fail_before_solving
+        PASS [   0.016s] (11/17) codex-hepta-neuron head_learning_contract::tests::duplicate_unknown_partial_and_out_of_range_actions_are_rejected
+        PASS [   0.034s] (12/17) codex-hepta-neuron anchored_head_ridge::tests::prior_rejects_nonpositive_regularization_and_malformed_shapes
+        PASS [   0.035s] (13/17) codex-hepta-neuron cell_head_ridge::tests::changed_frozen_rows_cannot_reuse_a_source_declaration
+        PASS [   0.035s] (14/17) codex-hepta-neuron head_learning_contract::tests::semantic_pins_cannot_be_permuted_or_silently_changed
+        PASS [   0.035s] (15/17) codex-hepta-neuron head_learning_contract::tests::legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked
+        PASS [   0.036s] (16/17) codex-hepta-neuron cell_head_ridge::tests::candidate_receipt_pins_owner_record_and_edit_budget
+        PASS [   0.014s] (17/17) codex-hepta-neuron cell_head_ridge::tests::trust_rejection_and_generation_exhaustion_leave_source_unchanged
+────────────
+     Summary [   0.049s] 17 tests run: 17 passed, 298 skipped

@@ -1,0 +1,68 @@
+{
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "baseline_commit": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "first_stage_commit": "31c7ff079cdd570d766d31942481f2279ec624db",
+  "compatible_native_branch_commit": "5bea41b8d28afd51d25f4b23acca6108fb9d12d5",
+  "host": "desktop",
+  "validated_checkout": "/home/qian-qi/hepta-cell-ridge-ce99-20261228",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25); cargo 1.96.0 (30a34c682 2026-05-25)",
+  "test_command": "just test --locked --offline --lib -p codex-hepta-neuron -E 'test(head_ridge) | test(head_learning_contract)'",
+  "tests_passed": 17,
+  "tests_skipped": 298,
+  "clippy_command": "just fix --locked --offline -p codex-hepta-neuron --lib -- -D warnings",
+  "probe_command": "cargo run --locked --offline --example head_ridge_probe -p codex-hepta-neuron",
+  "all_gate_exit_codes": {
+    "fmt": 0,
+    "test": 0,
+    "probe": 0,
+    "clippy": 0,
+    "fmt-check": 0,
+    "diff-check": 0
+  },
+  "runtime_jobs": {
+    "stage_part1": "1a2bf9febbf-49c7-fdb6",
+    "stage_part2_fmt_test": "1a2bfa0331f-49c7-fdc8",
+    "probe_clippy_fmtcheck": "1a2bfa18a38-49c7-fe24",
+    "final_metadata": "1a2bfa3d200-49c7-febd"
+  },
+  "sources": [
+    {
+      "path": "codex-rs/hepta-neuron/src/anchored_head_ridge.rs",
+      "sha256": "070853395eefb2f220e40270bc0b15aa3e84b5b4574c03947e8d6210580b53da"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/anchored_head_ridge_tests.rs",
+      "sha256": "2944c531ae2cdb0092e31d9009aebf4e5eb762bfd3b3cf1f0d787a5bc1aaba32"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "sha256": "a7d91e038cfd83faa08fbc7c6ae76c522fcbb5bef55e4bc980bac66cdaaf2e02"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_tests.rs",
+      "sha256": "e78b55202020a1095784b71f5c28231b6f3fa49b0c69843a8bb272314a913c8c"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "sha256": "0b7c11a983caa718323d180362a4636732554bbde03bf95006f56b77a8a24f11"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "bea2e03b5381c2815a436c274aad2db4b44569aa371209c0f3161a7db8262504"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_ridge_probe.rs",
+      "sha256": "cc9226ec446028a751358a231b4f4b2336f2ab6987a624764408d463a3256c48"
+    }
+  ],
+  "tested_and_final_source_bytes_identical": true,
+  "local_and_desktop_source_bytes_identical": true,
+  "old_paths_deleted": [
+    "codex-rs/hepta-neuron/src/head_ridge.rs",
+    "codex-rs/hepta-neuron/src/head_ridge_tests.rs"
+  ],
+  "no_tests_rerun_after_fix_or_fmt": true,
+  "scope": "Real codex-hepta-neuron library + dependencies; targeted tests, not whole workspace; synthetic fixtures; no terminal objective change, production owner adapter, adoption, reward, commit, or push.",
+  "cross_branch_statistics_encoding": "Exact existing 5bea implementation; independent Python hash reconstruction matches actual v2 probe.",
+  "prior_branch_audit_snapshots": "/tmp/ce99-native-branch-audit"
+}
