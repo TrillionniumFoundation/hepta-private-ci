@@ -1,0 +1,39 @@
+{
+  "finished_unix": 1798557026.617895,
+  "results": {
+    "colab": {
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "evaluate",
+        "--provider",
+        "colab",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "30",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"ok\":true,\"result\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"qiqian\",\"authenticated\":false,\"blockers\":[\"ACCOUNT_OR_REQUEST_BUSY\"],\"completed_at\":\"2026-12-29T15:09:59.718952+00:00\",\"observed_at\":\"2026-12-29T15:09:59.718034+00:00\",\"provider\":\"colab\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}},{\"account\":\"sunfo\",\"account_identity_sha256\":\"1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9\",\"active_runtime_count\":0,\"allocation_blockers\":[],\"authenticated\":true,\"blockers\":[],\"completed_at\":\"2026-12-29T15:10:20.934261+00:00\",\"observed_at\":\"2026-12-29T15:09:59.718300+00:00\",\"profile_binding_ready\":true,\"provider\":\"colab\",\"ready\":true,\"resource\":{\"accelerator\":\"cpu\",\"eligibility_evidence\":\"public_runtime_specs_eligible_true\",\"eligible\":true}},{\"account\":\"tomas\",\"account_identity_sha256\":\"b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0\",\"active_runtime_count\":0,\"allocation_blockers\":[],\"authenticated\":true,\"blockers\":[],\"completed_at\":\"2026-12-29T15:10:19.806397+00:00\",\"observed_at\":\"2026-12-29T15:09:59.718470+00:00\",\"profile_binding_ready\":true,\"provider\":\"colab\",\"ready\":true,\"resource\":{\"accelerator\":\"cpu\",\"eligibility_evidence\":\"public_runtime_specs_eligible_true\",\"eligible\":true}}],\"elapsed_seconds\":21.217,\"observed_at\":\"2026-12-29T15:10:20.934554+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"}}\n"
+    },
+    "kaggle": {
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "evaluate",
+        "--provider",
+        "kaggle",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "30",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"ok\":true,\"result\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"qiqian\",\"authenticated\":false,\"blockers\":[\"HTTP_ERROR\"],\"completed_at\":\"2026-12-29T15:10:26.605242+00:00\",\"observed_at\":\"2026-12-29T15:10:21.039935+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}},{\"account\":\"sunfo\",\"authenticated\":false,\"blockers\":[\"HTTP_ERROR\"],\"completed_at\":\"2026-12-29T15:10:24.054647+00:00\",\"observed_at\":\"2026-12-29T15:10:21.040192+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}},{\"account\":\"tomas\",\"authenticated\":false,\"blockers\":[\"HTTP_ERROR\"],\"completed_at\":\"2026-12-29T15:10:26.332860+00:00\",\"observed_at\":\"2026-12-29T15:10:21.040384+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}}],\"elapsed_seconds\":5.566,\"observed_at\":\"2026-12-29T15:10:26.605503+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"}}\n"
+    }
+  },
+  "schema": "hepta.cell.typed-genesis-cloud-readiness.v1",
+  "started_unix": 1798556999.606925
+}

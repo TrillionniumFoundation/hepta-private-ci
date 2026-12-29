@@ -1,0 +1,739 @@
+{
+  "schema": "hepta.reviewed-publication-manifest.v1",
+  "stage": "durable-state-colab-17-cases",
+  "canonical_repository_directory": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1",
+  "snapshot_root": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_state_publication_snapshot_v1",
+  "source_freeze_sha256": "0c42ccc620e3146ee9ae16e51ce0b7dd426ec458c906d4888ac08d2cf57e7d2c",
+  "groups": [
+    {
+      "name": "budget_source",
+      "commit_message": "feat(research): retain budget primitives for durable forward state",
+      "files": [
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/__init__.py",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/budget_types.py",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/shared_budget.py"
+      ],
+      "nonmechanical_lines": 369,
+      "mechanical_evidence_exception": "Original JSON, JSONL, and logs retained verbatim; no independent semantic change."
+    },
+    {
+      "name": "durable_owner",
+      "commit_message": "feat(research): atomically commit forward state and output ownership",
+      "files": [
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/durable_owner.py"
+      ],
+      "nonmechanical_lines": 262,
+      "mechanical_evidence_exception": "Original JSON, JSONL, and logs retained verbatim; no independent semantic change."
+    },
+    {
+      "name": "qualification_source",
+      "commit_message": "test(research): exercise durable state crashes and process contention",
+      "files": [
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/qualification_helpers.py",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/qualify_durable.py"
+      ],
+      "nonmechanical_lines": 386,
+      "mechanical_evidence_exception": "Original JSON, JSONL, and logs retained verbatim; no independent semantic change."
+    },
+    {
+      "name": "protocol",
+      "commit_message": "docs(research): freeze durable forward transaction protocol",
+      "files": [
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/DURABLE_PROTOCOL_ZH.md",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/SOURCE_REVIEW.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/SOURCE_FREEZE.json"
+      ],
+      "nonmechanical_lines": 91,
+      "mechanical_evidence_exception": "Original JSON, JSONL, and logs retained verbatim; no independent semantic change."
+    },
+    {
+      "name": "transport",
+      "commit_message": "test(runtime): retain durable Colab transport and verification sources",
+      "files": [
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/transport/TRANSPORT_TEMPLATE.py",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/transport/SOURCE_FREEZE.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/verification/ARTIFACT_REVIEWER.py",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/verification/FINAL_RECEIPT_BUILDER.py"
+      ],
+      "nonmechanical_lines": 223,
+      "mechanical_evidence_exception": "Original JSON, JSONL, and logs retained verbatim; no independent semantic change."
+    },
+    {
+      "name": "routing",
+      "commit_message": "test(runtime): retain durable lifecycle attempts and release failure",
+      "files": [
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/plan_sunfo_v1/INVOCATION.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/plan_sunfo_v1/RECEIPT.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/plan_sunfo_v1/stdout.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/plan_sunfo_v1/stderr.log",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/plan_sunfo_v1/CLI_RUNNER.py",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/execute_sunfo_v1/INVOCATION.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/execute_sunfo_v1/RECEIPT.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/execute_sunfo_v1/stdout.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/execute_sunfo_v1/stderr.log",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/execute_sunfo_v1/CLI_RUNNER.py",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_sunfo_v1/INVOCATION.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_sunfo_v1/RECEIPT.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_sunfo_v1/stdout.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_sunfo_v1/stderr.log",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_sunfo_v1/CLI_RUNNER.py",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v2/INVOCATION.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v2/RECEIPT.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v2/stdout.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v2/stderr.log",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v2/CLI_RUNNER.py",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/owned_manager_release_v1/INVOCATION.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/owned_manager_release_v1/RECEIPT.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/owned_manager_release_v1/stdout.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/owned_manager_release_v1/stderr.log",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/owned_manager_release_v1/RUNNER.py",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v3/INVOCATION.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v3/RECEIPT.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v3/stdout.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v3/stderr.log",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v3/CLI_RUNNER.py"
+      ],
+      "nonmechanical_lines": 120,
+      "mechanical_evidence_exception": "Original JSON, JSONL, and logs retained verbatim; no independent semantic change."
+    },
+    {
+      "name": "actual",
+      "commit_message": "test(research): retain all 17 actual durable transaction cases",
+      "files": [
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/RUN_RECEIPT.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/logs/science.stdout.log",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/logs/science.stderr.log",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/provider_logs/stdout.log",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/provider_logs/stderr.log",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/results/QUALIFICATION.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/results/CASES.partial.jsonl",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/ARTIFACT_REVIEW.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/FINAL_EXECUTION_RECEIPT.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/PUBLIC_MEMBER_IDENTITIES.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/bundle_receipt.json"
+      ],
+      "nonmechanical_lines": 0,
+      "mechanical_evidence_exception": "Original JSON, JSONL, and logs retained verbatim; no independent semantic change."
+    },
+    {
+      "name": "interpretation",
+      "commit_message": "docs(research): record durable qualification and unresolved release",
+      "files": [
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/RETAINED_ORIGINALS.json",
+        "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/README_ZH.md"
+      ],
+      "nonmechanical_lines": 115,
+      "mechanical_evidence_exception": "Original JSON, JSONL, and logs retained verbatim; no independent semantic change."
+    }
+  ],
+  "files": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/__init__.py",
+      "bytes": 70,
+      "sha256": "e6baab3f3d1c4f81c84daa2ae5b39136cb56914791c16d66d0226e0ca561bf3a",
+      "git_blob_sha1": "c9dafd2b8f9ccb9607d1043452bc80c41c6f4692",
+      "lines": 1,
+      "group": "budget_source",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_state_v1/source/durable_state_v1/__init__.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/budget_types.py",
+      "bytes": 3035,
+      "sha256": "4a308ee94b3f395b576034cca064064761da908b0d647395ea62b7cb96ea94fc",
+      "git_blob_sha1": "b97c8b8e5b12a00a1f0554997f9eb673cf3a4e8a",
+      "lines": 117,
+      "group": "budget_source",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_state_v1/source/durable_state_v1/budget_types.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/shared_budget.py",
+      "bytes": 12752,
+      "sha256": "1790bc3823c742271185bf0277940d4b0d97d0e95173771143d63ea35e24a9bb",
+      "git_blob_sha1": "251e997b3cbddff90f031ba7635f99bef5e0a2f0",
+      "lines": 251,
+      "group": "budget_source",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_state_v1/source/durable_state_v1/shared_budget.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/durable_owner.py",
+      "bytes": 15198,
+      "sha256": "b37199036511b3d6975214ae8a8d62b40592ed051cdf6473e5e78201116c2220",
+      "git_blob_sha1": "a09a67a2a6ac181002ca95a7d84e439b819acd63",
+      "lines": 262,
+      "group": "durable_owner",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_state_v1/source/durable_state_v1/durable_owner.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/qualification_helpers.py",
+      "bytes": 6177,
+      "sha256": "acc36847fe18f551ba36e97ec95432e7771ed4f472ae1d99f138afccb048a36e",
+      "git_blob_sha1": "1152a17c060b4747895512a030082222264f6284",
+      "lines": 146,
+      "group": "qualification_source",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_state_v1/source/durable_state_v1/qualification_helpers.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/qualify_durable.py",
+      "bytes": 13555,
+      "sha256": "1b958be9db9ce31790a94d9cb3c5b1cdd9845472b6e2618a1abf862754102197",
+      "git_blob_sha1": "e247f46717c2f74eba7f709cafc94de601d38c4c",
+      "lines": 240,
+      "group": "qualification_source",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_state_v1/source/durable_state_v1/qualify_durable.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/DURABLE_PROTOCOL_ZH.md",
+      "bytes": 6217,
+      "sha256": "edb909d7f127d6387d20e340a936b4370657be5f69edfe686bbc957841d752ae",
+      "git_blob_sha1": "0aa15702069c01a01f81239fabca98f446a1d4a9",
+      "lines": 91,
+      "group": "protocol",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_state_v1/source/durable_state_v1/DURABLE_PROTOCOL_ZH.md",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/SOURCE_REVIEW.json",
+      "bytes": 2389,
+      "sha256": "63f3ae53d73dc202f6f121ff38fb17d6ba5c542ee6922531b1d975b85a6e9e0c",
+      "git_blob_sha1": "80893d3f8609a586ddeeb6246efd3e7fd39f3c3a",
+      "lines": 55,
+      "group": "protocol",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_state_v1/source/durable_state_v1/SOURCE_REVIEW.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/SOURCE_FREEZE.json",
+      "bytes": 1810,
+      "sha256": "0c42ccc620e3146ee9ae16e51ce0b7dd426ec458c906d4888ac08d2cf57e7d2c",
+      "git_blob_sha1": "f1e233b8201b74c76c90ee796e10466d66378b64",
+      "lines": 59,
+      "group": "protocol",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_state_v1/source/durable_state_v1/SOURCE_FREEZE.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/transport/TRANSPORT_TEMPLATE.py",
+      "bytes": 5722,
+      "sha256": "30d845af693e311f4d0e25ae39da4d21d1420a630062570e4708f10d0956f060",
+      "git_blob_sha1": "380948fdaea6dfbe1179831f02d3e9b68495b1c7",
+      "lines": 125,
+      "group": "transport",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/TRANSPORT_TEMPLATE.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/transport/SOURCE_FREEZE.json",
+      "bytes": 2134,
+      "sha256": "a296b2e8c36f0a40bdad20008d17e82e1f8c7a11f8a41ee4bcfda7555a17f95a",
+      "git_blob_sha1": "4efe8009025ade63558e5dd8e49fb11bf4fe7310",
+      "lines": 64,
+      "group": "transport",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/SOURCE_FREEZE.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/verification/ARTIFACT_REVIEWER.py",
+      "bytes": 6321,
+      "sha256": "b7d51544e47b0ca8d14c9a9a55c81be9bbb45cd9235a3f460761611644901515",
+      "git_blob_sha1": "6e6b150b1fc1d03e6feee58ab5d5ffee14806f79",
+      "lines": 70,
+      "group": "transport",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/ARTIFACT_REVIEWER.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/verification/FINAL_RECEIPT_BUILDER.py",
+      "bytes": 3494,
+      "sha256": "1ebc048d02c542884113326844b813353c727a3926daeb188ec6691fcfaaa266",
+      "git_blob_sha1": "4aee88c437c160ea2432c897d3c787c34a622617",
+      "lines": 28,
+      "group": "transport",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/FINAL_RECEIPT_BUILDER.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/plan_sunfo_v1/INVOCATION.json",
+      "bytes": 636,
+      "sha256": "15e2cc79e956d51cfc042dd4d417858a41fb366cb032b05f9d61537eab367457",
+      "git_blob_sha1": "b3216f6182cfaddc4d6635f73f2b4aef7bfe8088",
+      "lines": 27,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/plan_sunfo_v1/INVOCATION.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/plan_sunfo_v1/RECEIPT.json",
+      "bytes": 989,
+      "sha256": "27f438c05b787299b3d9d665474e2060f28d2d5dd0490c40d070bf4982a8c269",
+      "git_blob_sha1": "14b56f001e892b8e041efa58b6e1576cfa8c2b12",
+      "lines": 39,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/plan_sunfo_v1/RECEIPT.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/plan_sunfo_v1/stdout.json",
+      "bytes": 2358,
+      "sha256": "c41068b93b44ada5592254b991025efc66fd9fac9293eafb5f07808a53841b7b",
+      "git_blob_sha1": "7c61f97b916d422a196a31c36831dc22693c476a",
+      "lines": 1,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/plan_sunfo_v1/stdout.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/plan_sunfo_v1/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "lines": 0,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/plan_sunfo_v1/stderr.log",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/plan_sunfo_v1/CLI_RUNNER.py",
+      "bytes": 1378,
+      "sha256": "4cba5f9745823c44d5c90e86dcc2853c69e00fdf5101a6732a50c078d8ba5db8",
+      "git_blob_sha1": "44ee4a692ab25b7ec04de43ce48911de02c1d5b4",
+      "lines": 18,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/plan_sunfo_v1/CLI_RUNNER.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/execute_sunfo_v1/INVOCATION.json",
+      "bytes": 144,
+      "sha256": "b320688d0e0c6aeb0eb7b974aa303d8da9faad453360796b06d72e4e85c64cbc",
+      "git_blob_sha1": "1c5f68e7380e7867777dcd23ee1feb8d668a6d6c",
+      "lines": 8,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/execute_sunfo_v1/INVOCATION.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/execute_sunfo_v1/RECEIPT.json",
+      "bytes": 500,
+      "sha256": "0653598793700964c1a53bef581341ec0a82c2f5d4c081430ca66f1542cc8467",
+      "git_blob_sha1": "524190a12136cd6fc24f443cdde5c702ac925a1a",
+      "lines": 20,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/execute_sunfo_v1/RECEIPT.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/execute_sunfo_v1/stdout.json",
+      "bytes": 8638,
+      "sha256": "497d66901e6d9f49d7d4efa516920ca72cda45f4eef93b51284dc4e4852d2f9f",
+      "git_blob_sha1": "d70316b3d9c9bdee6cee57b971666d9cf1d506e8",
+      "lines": 1,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/execute_sunfo_v1/stdout.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/execute_sunfo_v1/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "lines": 0,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/execute_sunfo_v1/stderr.log",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/execute_sunfo_v1/CLI_RUNNER.py",
+      "bytes": 1378,
+      "sha256": "4cba5f9745823c44d5c90e86dcc2853c69e00fdf5101a6732a50c078d8ba5db8",
+      "git_blob_sha1": "44ee4a692ab25b7ec04de43ce48911de02c1d5b4",
+      "lines": 18,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/execute_sunfo_v1/CLI_RUNNER.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_sunfo_v1/INVOCATION.json",
+      "bytes": 179,
+      "sha256": "ba562cf8c4c0de438a89d823ba9079768300a4ae504ac2afde50a4a3f8e54bbc",
+      "git_blob_sha1": "7a99d3a2748b4616c52676930a0305c42eac5d0c",
+      "lines": 10,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_sunfo_v1/INVOCATION.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_sunfo_v1/RECEIPT.json",
+      "bytes": 536,
+      "sha256": "72e3127d46594696c10f85bf28f90e226514c8fceaceb2c0b3910405ce16a292",
+      "git_blob_sha1": "8ea3ccf242acda1b308800d0c0a5605f9a8cc4b0",
+      "lines": 22,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_sunfo_v1/RECEIPT.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_sunfo_v1/stdout.json",
+      "bytes": 10870,
+      "sha256": "a21c8e6b9d6e5ac6085e6c9cbb9732109d67d560c737181f86f77cc06e20e31d",
+      "git_blob_sha1": "14a86da18be6e27a9ce745d07c4a83a1744581b0",
+      "lines": 1,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_sunfo_v1/stdout.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_sunfo_v1/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "lines": 0,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_sunfo_v1/stderr.log",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_sunfo_v1/CLI_RUNNER.py",
+      "bytes": 1378,
+      "sha256": "4cba5f9745823c44d5c90e86dcc2853c69e00fdf5101a6732a50c078d8ba5db8",
+      "git_blob_sha1": "44ee4a692ab25b7ec04de43ce48911de02c1d5b4",
+      "lines": 18,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_sunfo_v1/CLI_RUNNER.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v2/INVOCATION.json",
+      "bytes": 179,
+      "sha256": "ba562cf8c4c0de438a89d823ba9079768300a4ae504ac2afde50a4a3f8e54bbc",
+      "git_blob_sha1": "7a99d3a2748b4616c52676930a0305c42eac5d0c",
+      "lines": 10,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_reconcile_v2/INVOCATION.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v2/RECEIPT.json",
+      "bytes": 539,
+      "sha256": "07236f0bf85f7c7b259dfca45f21cce210decbc75394adb21c6e3d7e70ba67b9",
+      "git_blob_sha1": "ca03b3c916321931f3178d8bb91feb5ac2710afc",
+      "lines": 22,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_reconcile_v2/RECEIPT.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v2/stdout.json",
+      "bytes": 11818,
+      "sha256": "c9ce36f17579c15492062533d9a24e40967dba49bfb9dfa0dbd2bb25c3b12bab",
+      "git_blob_sha1": "99a18c09d922a2a3de72cfc5e66183c280ddce36",
+      "lines": 1,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_reconcile_v2/stdout.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v2/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "lines": 0,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_reconcile_v2/stderr.log",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v2/CLI_RUNNER.py",
+      "bytes": 1378,
+      "sha256": "4cba5f9745823c44d5c90e86dcc2853c69e00fdf5101a6732a50c078d8ba5db8",
+      "git_blob_sha1": "44ee4a692ab25b7ec04de43ce48911de02c1d5b4",
+      "lines": 18,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_reconcile_v2/CLI_RUNNER.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/owned_manager_release_v1/INVOCATION.json",
+      "bytes": 362,
+      "sha256": "5b78cc2c085e383d522a406d464e1ab67646e9980e7ae97cd763b0d0495a5c65",
+      "git_blob_sha1": "5a49b28b5e33775dac17be42e8d743430afbfdc4",
+      "lines": 12,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/owned_manager_release_v1/INVOCATION.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/owned_manager_release_v1/RECEIPT.json",
+      "bytes": 533,
+      "sha256": "21f6d35bedf8c27662d5154f8712d29386e2a93c89aa0a104e69f30828a9dcc7",
+      "git_blob_sha1": "ef23ace02d35032d87d86d3772fc8f6c24c02d62",
+      "lines": 16,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/owned_manager_release_v1/RECEIPT.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/owned_manager_release_v1/stdout.json",
+      "bytes": 60,
+      "sha256": "6cde861f9c5c41bf48f3e99fd24a58cdaef5526f52f3899d5eeda618aaa0e300",
+      "git_blob_sha1": "5fd47f72dbaf8c9f545e2e4ed2e75c4ba6304eb4",
+      "lines": 1,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/owned_manager_release_v1/stdout.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/owned_manager_release_v1/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "lines": 0,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/owned_manager_release_v1/stderr.log",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/owned_manager_release_v1/RUNNER.py",
+      "bytes": 2396,
+      "sha256": "57a106143abda4c1cef251d1b8fadbb188dfcaa81d44036b1ad71666f65d9bc3",
+      "git_blob_sha1": "1cdb71bbd1c85220490ef8aaa4e37afc3b780b36",
+      "lines": 30,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/owned_manager_release_v1/RUNNER.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v3/INVOCATION.json",
+      "bytes": 179,
+      "sha256": "ba562cf8c4c0de438a89d823ba9079768300a4ae504ac2afde50a4a3f8e54bbc",
+      "git_blob_sha1": "7a99d3a2748b4616c52676930a0305c42eac5d0c",
+      "lines": 10,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_reconcile_v3/INVOCATION.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v3/RECEIPT.json",
+      "bytes": 539,
+      "sha256": "df75492600e3acbd014b38faf137e90136364953b5a82617d5226ff666d39f37",
+      "git_blob_sha1": "1d1447a1fd94f61bf0918738ba36d19139b9325b",
+      "lines": 22,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_reconcile_v3/RECEIPT.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v3/stdout.json",
+      "bytes": 11911,
+      "sha256": "efed6d90536597200ff1f727e4417520b6df852f0fc3bad6d3f1e6770442ff35",
+      "git_blob_sha1": "bcdc938474f3c917f4650950b74e75abc19a92bd",
+      "lines": 1,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_reconcile_v3/stdout.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v3/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "lines": 0,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_reconcile_v3/stderr.log",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/routing/collect_reconcile_v3/CLI_RUNNER.py",
+      "bytes": 1378,
+      "sha256": "4cba5f9745823c44d5c90e86dcc2853c69e00fdf5101a6732a50c078d8ba5db8",
+      "git_blob_sha1": "44ee4a692ab25b7ec04de43ce48911de02c1d5b4",
+      "lines": 18,
+      "group": "routing",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/routing/collect_reconcile_v3/CLI_RUNNER.py",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/RUN_RECEIPT.json",
+      "bytes": 716,
+      "sha256": "ff95506761209943d3a376271372629cff3a13f539412776fa0a57255bd091e6",
+      "git_blob_sha1": "dfed2705159df22cadab5a26534503776f59566c",
+      "lines": 23,
+      "group": "actual",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/public_review/RUN_RECEIPT.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/logs/science.stdout.log",
+      "bytes": 748,
+      "sha256": "b06779939bcb83bcf1654e214c63a5c84a93e3e4b9503b5fb81593e524884336",
+      "git_blob_sha1": "b0440c2ea3ef277748ae503bfc38ee446f0bde0b",
+      "lines": 1,
+      "group": "actual",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/public_review/logs/science.stdout.log",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/logs/science.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "lines": 0,
+      "group": "actual",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/public_review/logs/science.stderr.log",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/provider_logs/stdout.log",
+      "bytes": 1045,
+      "sha256": "42727005b1841605cccec083d6b2a453a80569f593f41624e9974ea8d89741f4",
+      "git_blob_sha1": "9a065a3e6e03ec12a0bdd8ff3f96943acd469bb1",
+      "lines": 1,
+      "group": "actual",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/public_review/provider_logs/stdout.log",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/provider_logs/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "lines": 0,
+      "group": "actual",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/public_review/provider_logs/stderr.log",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/results/QUALIFICATION.json",
+      "bytes": 24187,
+      "sha256": "babb3de8cc21266ea62ba05847365e30531c40995871e0e44d00df28d1fa1373",
+      "git_blob_sha1": "9687e0621eb67d763e87f8217b631e210c056db4",
+      "lines": 760,
+      "group": "actual",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/public_review/results/QUALIFICATION.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/results/CASES.partial.jsonl",
+      "bytes": 15521,
+      "sha256": "bc57985e79c11caf921db5b31ff3e61fcbbe5f8ecf0ff2d220565578f995d931",
+      "git_blob_sha1": "3160c0b5bdb6e7ffbdc6a203dd3168530b0d181b",
+      "lines": 17,
+      "group": "actual",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/public_review/results/CASES.partial.jsonl",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/ARTIFACT_REVIEW.json",
+      "bytes": 3613,
+      "sha256": "1592f994d25261bf494661a30842d6fbdc9e8a1ecf2bd6525dd7afe85543bc38",
+      "git_blob_sha1": "9fb9d4dba570c9577a149fa05889ccb3c737c55c",
+      "lines": 93,
+      "group": "actual",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/ARTIFACT_REVIEW.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/FINAL_EXECUTION_RECEIPT.json",
+      "bytes": 17213,
+      "sha256": "ae1a403cb0bc571ba3fd81735f886e369624dd59103d2ad558709a49268c1a31",
+      "git_blob_sha1": "705c015ae0d8753cbf33ec350b490efdd8692800",
+      "lines": 373,
+      "group": "actual",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/FINAL_EXECUTION_RECEIPT.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/PUBLIC_MEMBER_IDENTITIES.json",
+      "bytes": 2072,
+      "sha256": "cbb3e79e5b6e59f080bb38af1b977cde487d870bb3b408a7308d1e5e7347d1e1",
+      "git_blob_sha1": "34330504a27fe6a6c8cddde9e2c0ea1f8a12ce9a",
+      "lines": 58,
+      "group": "actual",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/PUBLIC_MEMBER_IDENTITIES.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/actual/bundle_receipt.json",
+      "bytes": 1175,
+      "sha256": "6330536130452be7ed8e00a1be0d70274df7b2d301754fa8bada6b09609b0617",
+      "git_blob_sha1": "2d1ff5d984b95973ff057e582d63f2aeb67c8184",
+      "lines": 38,
+      "group": "actual",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/artifacts/bundle_receipt.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/RETAINED_ORIGINALS.json",
+      "bytes": 1834,
+      "sha256": "5abfaa974fd2f73428638e680cb1eaf88b8050763afadbe77585e3f649d52d2d",
+      "git_blob_sha1": "12edcdfba0ecd05aacd7ea814f0dfaca0665bb88",
+      "lines": 41,
+      "group": "interpretation",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_state_publication_prepare_v1/RETAINED_ORIGINALS.json",
+      "expected_base_git_blob": null
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/README_ZH.md",
+      "bytes": 7017,
+      "sha256": "19db456e774d8446f04bfbd78810c523ec18cc6083c09a98cfc06a2f9922e73e",
+      "git_blob_sha1": "b77dd2ac2f5d5999568f7443ff2411d9c6488f2c",
+      "lines": 115,
+      "group": "interpretation",
+      "source_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_state_publication_prepare_v1/README_ZH.md",
+      "expected_base_git_blob": null
+    }
+  ],
+  "file_count_excluding_manifest": 56,
+  "bytes_excluding_manifest": 214271,
+  "publication_precondition": {
+    "all_listed_paths_must_be_absent": true
+  },
+  "scientific_passed": true,
+  "scientific_cases_passed": 17,
+  "scientific_model_calls": 0,
+  "training_steps": 0,
+  "resource_released_confirmed": false,
+  "complete_lifecycle": false,
+  "last_lifecycle_state": "RELEASE_PENDING",
+  "last_release_error": "FIXED_RUNTIME_NOT_FOUND",
+  "private_state_or_database_bytes_added_to_git": false,
+  "retained_originals": [
+    {
+      "role": "submitted_source_bundle",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_transport_v1/source.py",
+      "bytes": 40813,
+      "sha256": "3952df304d489cd852eb740f81b868628a3cdd3137d232c6709d7182e52c8d69",
+      "private": false,
+      "payload_added_to_git": false
+    },
+    {
+      "role": "public_results_archive",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/artifacts/durable_public_results.zip",
+      "bytes": 26668,
+      "sha256": "7d5b23bd1e15dc5ac8c881291dbb44f7ff5a4da953fe05a28351b5e37652426d",
+      "private": false,
+      "payload_added_to_git": false
+    },
+    {
+      "role": "private_synthetic_state_archive",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/private_artifacts/durable_private_fixtures.zip",
+      "bytes": 45144,
+      "sha256": "df461f387990a0f452c8a5c01895adf10b7edf8be9d690366ceb4ae17e2b1912",
+      "private": true,
+      "payload_added_to_git": false
+    },
+    {
+      "role": "bundle_receipt",
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_state_colab_actual_v1/artifacts/bundle_receipt.json",
+      "bytes": 1175,
+      "sha256": "6330536130452be7ed8e00a1be0d70274df7b2d301754fa8bada6b09609b0617",
+      "private": false,
+      "payload_added_to_git": true
+    }
+  ]
+}

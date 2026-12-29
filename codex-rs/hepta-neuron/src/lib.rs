@@ -65,6 +65,7 @@ mod cell_readout;
 mod cell_readout_learner;
 mod cell_readout_model;
 mod cell_role;
+mod cell_split_typed;
 mod cell_task_cost;
 #[cfg(test)]
 mod cell_test_support;
@@ -389,6 +390,9 @@ pub use cell_readout_model::cell_readout_reconstruction_manifest_v1;
 pub use cell_role::CellFamilyV1;
 pub use cell_role::CellRoleEncoderV1;
 pub use cell_role::CellRoleKernelV1;
+pub use cell_split_typed::CellTemporalSplitChildV1;
+pub use cell_split_typed::CellTemporalSplitGenesisV1;
+pub use cell_split_typed::CellTemporalSplitReceiptV1;
 pub use cell_task_cost::CellCostAccountingV2;
 pub use cell_task_cost::CellCostEntryV2;
 pub use cell_task_cost::CellCostMetricsV2;

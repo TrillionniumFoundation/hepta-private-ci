@@ -1,0 +1,112 @@
+{
+  "artifact_file_count": 22,
+  "artifact_inventory": {
+    "bytes": 4973,
+    "sha256": "866f9e8d3cb9289fceeb620e2711a8fd51cb4bc40ddebc7f032d1a841e3cf589"
+  },
+  "artifact_reads_after_process_group_stopped": true,
+  "cgroup_after": {
+    "fields": {
+      "cgroup.procs": "1470366\n1470369",
+      "cpu.max": "200000 100000",
+      "memory.current": "141971456",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "2147483648",
+      "memory.peak": "441696256"
+    },
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2c2368f06-49c7-16f7a.service"
+  },
+  "cgroup_before": {
+    "fields": {
+      "cgroup.procs": "1470366\n1470369",
+      "cpu.max": "200000 100000",
+      "memory.current": "22851584",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "2147483648",
+      "memory.peak": "22851584"
+    },
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2c2368f06-49c7-16f7a.service"
+  },
+  "command": [
+    "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+    "-B",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_real_forward_candidate_v1/repo/research/ndu_portfolio_continuation_20261229/natural_inputs/durable_real_forward_v1/qualify_real_durable.py",
+    "--repo",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_real_forward_candidate_v1/repo",
+    "--private-inputs",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/forward-process-20261229-v1",
+    "--manifest-sha256",
+    "b6d2861c39b179be92944c1842d0c64b5b23891ef7f0e81fa43b5845c487b998",
+    "--output",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_real_forward_actual_rog_v1/results",
+    "--source-freeze",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/durable_real_forward_candidate_v1/repo/research/ndu_portfolio_continuation_20261229/natural_inputs/durable_real_forward_v1/SOURCE_FREEZE.json",
+    "--freeze-sha256",
+    "4cf30d8bdc46b5c00b7950043d19ffcf1cd5e015d4b69e21da106c27bd1dfcb8"
+  ],
+  "complete_supervisor_wall_seconds": 6.651996439002687,
+  "error": null,
+  "group_cleanup": {
+    "group_id": 1470372,
+    "leader_exit_code": 0,
+    "live_after": [],
+    "live_before": [],
+    "scope": "owned cgroup and inherited scientific session",
+    "zombie_entries_are_nonexecuting": true
+  },
+  "input_manifest_identity": {
+    "bytes": 4038,
+    "sha256": "b6d2861c39b179be92944c1842d0c64b5b23891ef7f0e81fa43b5845c487b998"
+  },
+  "input_manifest_sha256": "b6d2861c39b179be92944c1842d0c64b5b23891ef7f0e81fa43b5845c487b998",
+  "launch_count": 1,
+  "limits": {
+    "child_per_process_as_bytes": 2147483648,
+    "child_wait_seconds": 45,
+    "cpu_affinity": 2,
+    "cpu_quota_percent": 200,
+    "interop_threads": 1,
+    "process_tree_memory_max_bytes": 2147483648,
+    "scientific_process_tree_seconds": 120,
+    "torch_threads": 2
+  },
+  "passed": true,
+  "process_tree_stopped_wall_seconds": 6.641799769997306,
+  "qualification_identity": {
+    "bytes": 357193,
+    "sha256": "851619f8a8034f60919a918c69b02b608bd72a21424813187f54339298a74688"
+  },
+  "qualification_passed": true,
+  "routing_evidence": {
+    "bytes": 2069,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/durable_real_forward_transport_v3/ROUTING_DECISION.json",
+    "sha256": "b0f6e94684e5b615b5ae87e6640de220fa5aaf43fa14fd86275bdf63bb9ea29b"
+  },
+  "schema": "hepta.durable-real-rog-execution.v1",
+  "scientific_exit_code": 0,
+  "scientific_pid": 1470372,
+  "scientific_wall_seconds": 6.641536166993319,
+  "source_freeze_identity": {
+    "bytes": 8964,
+    "sha256": "4cf30d8bdc46b5c00b7950043d19ffcf1cd5e015d4b69e21da106c27bd1dfcb8"
+  },
+  "source_freeze_sha256": "4cf30d8bdc46b5c00b7950043d19ffcf1cd5e015d4b69e21da106c27bd1dfcb8",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 913,
+    "sha256": "9b2e7efd4649c5859ef688c44766e1256ed4ef1f6b586bb7981075a7678d5015"
+  },
+  "supervisor_cpu_affinity": [
+    0,
+    1
+  ],
+  "supervisor_identity": {
+    "bytes": 10971,
+    "sha256": "fc90951f5fb60b9c5e331effa8b3c906cc4bf03d26039180e598baa119919dec"
+  },
+  "timed_out": false,
+  "training_updates": 0
+}

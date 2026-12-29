@@ -1,0 +1,187 @@
+{
+  "canonical_frame_bytes": {
+    "cell_fixed_gain_step": 608
+  },
+  "canonical_object_sha256": "f1c814ff7dc81e741fa71a63502aec731a4231074430bdb74ebaae23a03dd371",
+  "choice_checks": [
+    {
+      "checked": true,
+      "choice": "block_layout",
+      "rule": "exact block permutations; every terminator transfers explicitly"
+    },
+    {
+      "checked": true,
+      "choice": "scratch_registers",
+      "rule": "bijection on explicit caller-clobbered r10/r11; implicit ISA and ABI registers fixed"
+    },
+    {
+      "checked": true,
+      "choice": "instruction_selection",
+      "rule": "mov32 only for exact u32; imm8 only for exact sign-extended i8; flags preserved"
+    },
+    {
+      "checked": true,
+      "choice": "function_layout",
+      "rule": "exact function permutation, symbol relocations retained, NOPs only between functions"
+    },
+    {
+      "checked": true,
+      "choice": "value_registers",
+      "rule": "noninterfering scalar lifetimes; staged edge copies; all used callee-saved registers saved/restored",
+      "witness": {
+        "functions": {},
+        "rule": "closed-block inclusive lifetimes; all edge sources staged before target writes"
+      }
+    },
+    {
+      "checked": true,
+      "choice": "scalar_select",
+      "rule": "explicit branch or register-only CMOV; all operands already defined scalars; MOV loads preserve TEST flags"
+    }
+  ],
+  "core_sha256": "1cedc468b4b2fc84b263b7d6c78429e74f5fc071c1690e0a1718701a1bf3cf83",
+  "implicit_optimizer_used": false,
+  "method": "checked_explicit_machine_choices",
+  "plan": {
+    "block_order": {},
+    "core_sha256": "1cedc468b4b2fc84b263b7d6c78429e74f5fc071c1690e0a1718701a1bf3cf83",
+    "function_alignment": 1,
+    "function_order": [
+      "cell_fixed_gain_step"
+    ],
+    "instruction_selection": {
+      "alu_immediate": "imm32",
+      "move_immediate": "movabs",
+      "scalar_select": "cmov_scalar"
+    },
+    "schema": "hepta.hia.agent.machine-plan.v3",
+    "scratch_registers": {
+      "r10": "r10",
+      "r11": "r11"
+    },
+    "value_registers": {}
+  },
+  "planned_frame_bytes": {
+    "cell_fixed_gain_step": 608
+  },
+  "planned_object_sha256": "a39c26e64006ac432e18f3f4277bb21c0aafaeff35b711711cb07be0b9f0fe95",
+  "proof_binding": {
+    "assumptions": [
+      {
+        "id": "identified_checker_execution",
+        "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+      },
+      {
+        "id": "canonical_lowering_correctness",
+        "statement": "The canonical Core lowering implements Core semantics."
+      },
+      {
+        "id": "encoder_and_relocation_correctness",
+        "statement": "The x86 encoder and relocation machinery implement their declared instructions."
+      }
+    ],
+    "checker": {
+      "auxiliary_checker_sha256": null,
+      "installation": {
+        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+      },
+      "method": "checked_explicit_machine_choices",
+      "name": "hepta.hia_machine_plan.preservation_checks",
+      "native_selection_sha256": "1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959",
+      "python": {
+        "implementation": "CPython",
+        "version": "3.12.3"
+      },
+      "solver": null
+    },
+    "claim": "lowering_refinement",
+    "domain": "Checked explicit machine choices preserve canonical CFG, scalar value lifetimes and path effects, conditional on canonical lowering/encoder correctness",
+    "execution_authority_granted": false,
+    "global_safety_proved": false,
+    "profile": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    "property": {
+      "id": "lowering_refinement",
+      "statement": "The exact Agent plan preserves the checked canonical CFG, scalar value lifetimes and path effects, conditional on correctness of the canonical lowering and encoder."
+    },
+    "schema": "hepta.hia.agent.proof-result.v1",
+    "status": "proved",
+    "subject": {
+      "backend_profile": {
+        "id": "hia-backend-v1",
+        "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+      },
+      "base_core_sha256": null,
+      "base_program": null,
+      "candidate": {
+        "id": "a-0beb5aee7a6842699c3bdb5b136a8447",
+        "sha256": "1cedc468b4b2fc84b263b7d6c78429e74f5fc071c1690e0a1718701a1bf3cf83",
+        "uri": "hia://artifacts/814398b99a214610a6abdd9864b0b694"
+      },
+      "candidate_core_sha256": "1cedc468b4b2fc84b263b7d6c78429e74f5fc071c1690e0a1718701a1bf3cf83",
+      "context": {
+        "id": "ctx-8363791fa9364f92b71a37d7e5f338c7",
+        "sha256": "11b903feb5901ffac555172b8153006d86c5c666bdfab7acbca348ee5bd49eaa"
+      },
+      "kind": "agent_machine_plan",
+      "plan": {
+        "id": "a-77d5cd146f4f49cc81ead1223e32fe98",
+        "sha256": "841dcfb1552b773928ee4c3a49ed50cd368108af1d8ea1e5f877b11d3454027f",
+        "uri": "hia://artifacts/5de3048dbc594ee29e629c6fd9cc3ef8"
+      },
+      "plan_profile": {
+        "id": "hia-plan-v1",
+        "sha256": "23e98ccecd37d9fa2884fb20baca238f91e6699a948c6b3b186dea5e1803aa94"
+      },
+      "target_profile": {
+        "id": "hia-target-v1",
+        "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+      }
+    },
+    "unproved_obligations": [
+      {
+        "id": "checker_soundness",
+        "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+      },
+      {
+        "id": "whole_language_soundness",
+        "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+      },
+      {
+        "id": "core_to_machine_refinement",
+        "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+      },
+      {
+        "id": "abi_ffi_loading",
+        "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+      },
+      {
+        "id": "native_resources",
+        "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+      },
+      {
+        "id": "termination_outside_profile",
+        "statement": "Termination outside the checker's stated domain is not established."
+      },
+      {
+        "id": "concurrency_and_side_channels",
+        "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+      },
+      {
+        "id": "canonical_lowering_correctness",
+        "statement": "The canonical lowering and encoder assumptions are not discharged by checking explicit machine choices."
+      }
+    ],
+    "validator": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    }
+  },
+  "same_frame_sizes": true,
+  "same_slots": true
+}

@@ -283,6 +283,13 @@ pub use staged::CellDispatchTimingV1;
 pub use staged::CellPendingDispatchV1;
 pub use staged::CellPreparedDispatchV1;
 
+#[path = "cell_population_genesis.rs"]
+mod genesis;
+
 #[cfg(test)]
 #[path = "cell_population_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cell_population_genesis_test_support.rs"]
+mod genesis_test_support;

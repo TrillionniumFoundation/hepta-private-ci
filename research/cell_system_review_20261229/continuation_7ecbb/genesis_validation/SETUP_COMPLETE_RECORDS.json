@@ -1,0 +1,327 @@
+{
+  "schema": "hepta.cell.typed-genesis-setup-complete-records.v1",
+  "scope": "Preparation only, before new Rust validation",
+  "stages": [
+    {
+      "phase": "initial_setup",
+      "arguments": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "-c",
+          "import pathlib,subprocess,json,time,shutil\nroot=pathlib.Path('/var/tmp/hepta-typed-genesis-7ecbb-v1');root.mkdir(exist_ok=False)\nrepo=root/'repo';source=pathlib.Path('/var/tmp/hepta-test-7ecbb5178714-v1/repo');assert source.is_dir()\ncommands=[]\ndef run(name,argv,cwd=None):\n start=time.monotonic()\n with (root/(name+'.stdout.log')).open('xb') as so,(root/(name+'.stderr.log')).open('xb') as se:\n  p=subprocess.run(argv,cwd=cwd,stdout=so,stderr=se,timeout=1200)\n r={'phase':name,'argv':argv,'exit_code':p.returncode,'wall_seconds':time.monotonic()-start};commands.append(r);print(json.dumps(r),flush=True)\n if p.returncode:raise SystemExit(p.returncode)\nrun('clone',['git','clone','--shared','--no-checkout',str(source),str(repo)])\nrun('origin',['git','remote','set-url','origin','https://github.com/TrillionniumFoundation/hepta-private-ci.git'],repo)\nrun('fetch',['git','fetch','--depth=1','origin','f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'],repo)\nrun('sparse',['git','sparse-checkout','set','--cone','codex-rs','scripts','.cargo','.github','third_party'],repo)\nrun('checkout',['git','checkout','--detach','f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'],repo)\nstatus={'schema':'hepta.cell.typed-genesis-build-environment.v1','root':str(root),'base_commit':'f8d3c710c68914cb44f01f45e4232b5bcf2cc19b','commands':commands,'tests_started':False,'source_overlay_started':False,'disk_free_bytes':shutil.disk_usage(root).free,'available_paths':{}}\nfor name in ['cargo','rustc','rustup','just']:\n choices=[pathlib.Path('/home/qian-qi/.cargo/bin')/name,pathlib.Path('/home/qian-qi/.local/bin')/name,pathlib.Path('/usr/bin')/name]\n status['available_paths'][name]=[str(x) for x in choices if x.exists()]\n(root/'SETUP.json').write_text(json.dumps(status,indent=2)+'\\n');print(json.dumps(status),flush=True)\n"
+        ],
+        "idempotency_key": "cell-typed-genesis-7ecbb-isolated-source-setup-v1",
+        "timeout_seconds": 1800,
+        "memory_max_bytes": 2147483648,
+        "cpu_quota_percent": 200,
+        "nice": 5
+      },
+      "tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import pathlib,subprocess,json,time,shutil\\nroot=pathlib.Path('/var/tmp/hepta-typed-genesis-7ecbb-v1');root.mkdir(exist_ok=False)\\nrepo=root/'repo';source=pathlib.Path('/var/tmp/hepta-test-7ecbb5178714-v1/repo');assert source.is_dir()\\ncommands=[]\\ndef run(name,argv,cwd=None):\\n start=time.monotonic()\\n with (root/(name+'.stdout.log')).open('xb') as so,(root/(name+'.stderr.log')).open('xb') as se:\\n  p=subprocess.run(argv,cwd=cwd,stdout=so,stderr=se,timeout=1200)\\n r={'phase':name,'argv':argv,'exit_code':p.returncode,'wall_seconds':time.monotonic()-start};commands.append(r);print(json.dumps(r),flush=True)\\n if p.returncode:raise SystemExit(p.returncode)\\nrun('clone',['git','clone','--shared','--no-checkout',str(source),str(repo)])\\nrun('origin',['git','remote','set-url','origin','https://github.com/TrillionniumFoundation/hepta-private-ci.git'],repo)\\nrun('fetch',['git','fetch','--depth=1','origin','f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'],repo)\\nrun('sparse',['git','sparse-checkout','set','--cone','codex-rs','scripts','.cargo','.github','third_party'],repo)\\nrun('checkout',['git','checkout','--detach','f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'],repo)\\nstatus={'schema':'hepta.cell.typed-genesis-build-environment.v1','root':str(root),'base_commit':'f8d3c710c68914cb44f01f45e4232b5bcf2cc19b','commands':commands,'tests_started':False,'source_overlay_started':False,'disk_free_bytes':shutil.disk_usage(root).free,'available_paths':{}}\\nfor name in ['cargo','rustc','rustup','just']:\\n choices=[pathlib.Path('/home/qian-qi/.cargo/bin')/name,pathlib.Path('/home/qian-qi/.local/bin')/name,pathlib.Path('/usr/bin')/name]\\n status['available_paths'][name]=[str(x) for x in choices if x.exists()]\\n(root/'SETUP.json').write_text(json.dumps(status,indent=2)+'\\\\n');print(json.dumps(status),flush=True)\\n\"\n    ],\n    \"created_unix_ms\": 1798557472295,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2c2611627-49c7-176ce\",\n    \"idempotency_key\": \"cell-typed-genesis-7ecbb-isolated-source-setup-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c2611627-49c7-176ce\",\n    \"request_digest\": \"1ebb5977b878da4ab4e7367fce6ff5844df71a0c9cd6100b88189c3b874eaf95\",\n    \"request_fingerprint\": 2214462012513638986,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2c2611627-49c7-176ce\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2c2611627-49c7-176ce\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "read_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2c2611627-49c7-176ce\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227068617365223a2022636c6f6e65222c202261726776223a205b22676974222c2022636c6f6e65222c20222d2d736861726564222c20222d2d6e6f2d636865636b6f7574222c20222f7661722f746d702f68657074612d746573742d3765636262353137383731342d76312f7265706f222c20222f7661722f746d702f68657074612d74797065642d67656e657369732d37656362622d76312f7265706f225d2c2022657869745f636f6465223a203132382c202277616c6c5f7365636f6e6473223a20302e31363531333031393130303233393033357d0a\",\n    \"eof\": true,\n    \"next_offset\": 219,\n    \"offset\": 0,\n    \"size\": 219,\n    \"text\": \"{\\\"phase\\\": \\\"clone\\\", \\\"argv\\\": [\\\"git\\\", \\\"clone\\\", \\\"--shared\\\", \\\"--no-checkout\\\", \\\"/var/tmp/hepta-test-7ecbb5178714-v1/repo\\\", \\\"/var/tmp/hepta-typed-genesis-7ecbb-v1/repo\\\"], \\\"exit_code\\\": 128, \\\"wall_seconds\\\": 0.16513019100239035}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "failure_inspection",
+      "arguments": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "-c",
+          "import pathlib,json,subprocess\nroot=pathlib.Path('/var/tmp/hepta-typed-genesis-7ecbb-v1'); old=pathlib.Path('/var/tmp/hepta-test-7ecbb5178714-v1/repo')\nprint(json.dumps({'phase':'setup-failure-read','stdout':(root/'clone.stdout.log').read_text(),'stderr':(root/'clone.stderr.log').read_text(),'root_children':[p.name for p in root.iterdir()],'source_git':subprocess.run(['git','rev-parse','--git-dir','--show-toplevel','--is-shallow-repository'],cwd=old,capture_output=True,text=True).stdout,'source_git_error':subprocess.run(['git','status','--porcelain=v1','--untracked-files=no'],cwd=old,capture_output=True,text=True).stderr}))"
+        ],
+        "idempotency_key": "cell-typed-genesis-7ecbb-setup-failure-inspection-v1",
+        "timeout_seconds": 60
+      },
+      "tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import pathlib,json,subprocess\\nroot=pathlib.Path('/var/tmp/hepta-typed-genesis-7ecbb-v1'); old=pathlib.Path('/var/tmp/hepta-test-7ecbb5178714-v1/repo')\\nprint(json.dumps({'phase':'setup-failure-read','stdout':(root/'clone.stdout.log').read_text(),'stderr':(root/'clone.stderr.log').read_text(),'root_children':[p.name for p in root.iterdir()],'source_git':subprocess.run(['git','rev-parse','--git-dir','--show-toplevel','--is-shallow-repository'],cwd=old,capture_output=True,text=True).stdout,'source_git_error':subprocess.run(['git','status','--porcelain=v1','--untracked-files=no'],cwd=old,capture_output=True,text=True).stderr}))\"\n    ],\n    \"created_unix_ms\": 1798557817997,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2c2665c8d-49c7-177cd\",\n    \"idempotency_key\": \"cell-typed-genesis-7ecbb-setup-failure-inspection-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c2665c8d-49c7-177cd\",\n    \"request_digest\": \"2034b2d20ff41a62c5ac1abb791e2a9281382367ff0a79f843265340547e5f8a\",\n    \"request_fingerprint\": 2320676323283180130,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2c2665c8d-49c7-177cd\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2c2665c8d-49c7-177cd\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "read_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2c2665c8d-49c7-177cd\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227068617365223a202273657475702d6661696c7572652d72656164222c20227374646f7574223a2022222c2022737464657272223a2022436c6f6e696e6720696e746f20272f7661722f746d702f68657074612d74797065642d67656e657369732d37656362622d76312f7265706f272e2e2e5c6e72656d6f74653a207761726e696e673a206c617a79206665746368696e672064697361626c65643b20736f6d65206f626a65637473206d6179206e6f7420626520617661696c61626c6520202020202020205c6e72656d6f74653a20666174616c3a20636f756c64206e6f7420666574636820616530626432346361383433373634333631643866613265353262653134373564616466373763392066726f6d2070726f6d69736f722072656d6f746520202020202020205c6e6572726f723a206769742075706c6f61642d7061636b3a206769742d7061636b2d6f626a6563747320646965642077697468206572726f722e5c6e666174616c3a206769742075706c6f61642d7061636b3a2061626f7274696e672064756520746f20706f737369626c65207265706f7369746f727920636f7272757074696f6e206f6e207468652072656d6f746520736964652e5c6e72656d6f74653a2061626f7274696e672064756520746f20706f737369626c65207265706f7369746f727920636f7272757074696f6e206f6e207468652072656d6f746520736964652e5c6e666174616c3a206561726c7920454f465c6e666174616c3a2066657463682d7061636b3a20696e76616c696420696e6465782d7061636b206f75747075745c6e222c2022726f6f745f6368696c6472656e223a205b22636c6f6e652e7374646572722e6c6f67222c2022636c6f6e652e7374646f75742e6c6f67225d2c2022736f757263655f676974223a20222e6769745c6e2f7661722f746d702f68657074612d746573742d3765636262353137383731342d76312f7265706f5c6e747275655c6e222c2022736f757263655f6769745f6572726f72223a2022227d0a\",\n    \"eof\": true,\n    \"next_offset\": 754,\n    \"offset\": 0,\n    \"size\": 754,\n    \"text\": \"{\\\"phase\\\": \\\"setup-failure-read\\\", \\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"Cloning into '/var/tmp/hepta-typed-genesis-7ecbb-v1/repo'...\\\\nremote: warning: lazy fetching disabled; some objects may not be available        \\\\nremote: fatal: could not fetch ae0bd24ca843764361d8fa2e52be1475dadf77c9 from promisor remote        \\\\nerror: git upload-pack: git-pack-objects died with error.\\\\nfatal: git upload-pack: aborting due to possible repository corruption on the remote side.\\\\nremote: aborting due to possible repository corruption on the remote side.\\\\nfatal: early EOF\\\\nfatal: fetch-pack: invalid index-pack output\\\\n\\\", \\\"root_children\\\": [\\\"clone.stderr.log\\\", \\\"clone.stdout.log\\\"], \\\"source_git\\\": \\\".git\\\\n/var/tmp/hepta-test-7ecbb5178714-v1/repo\\\\ntrue\\\\n\\\", \\\"source_git_error\\\": \\\"\\\"}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "network_recovery",
+      "arguments": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "-c",
+          "import pathlib,subprocess,json,time,shutil\nroot=pathlib.Path('/var/tmp/hepta-typed-genesis-7ecbb-v1');assert root.is_dir()\nrepo=root/'repo';assert not repo.exists()\ncommands=[]\ndef run(name,argv,cwd=None):\n start=time.monotonic()\n with (root/(name+'.stdout.log')).open('xb') as so,(root/(name+'.stderr.log')).open('xb') as se:\n  p=subprocess.run(argv,cwd=cwd,stdout=so,stderr=se,timeout=1200)\n r={'phase':name,'argv':argv,'exit_code':p.returncode,'wall_seconds':time.monotonic()-start};commands.append(r);print(json.dumps(r),flush=True)\n if p.returncode:raise SystemExit(p.returncode)\nrun('recover-init',['git','init',str(repo)])\nrun('recover-origin',['git','remote','add','origin','https://github.com/TrillionniumFoundation/hepta-private-ci.git'],repo)\nrun('recover-fetch',['git','fetch','--filter=blob:none','--depth=1','origin','f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'],repo)\nrun('recover-sparse',['git','sparse-checkout','set','--cone','codex-rs','scripts','.cargo','.github','third_party'],repo)\nrun('recover-checkout',['git','checkout','--detach','f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'],repo)\nstatus={'schema':'hepta.cell.typed-genesis-build-environment.v1','root':str(root),'base_commit':'f8d3c710c68914cb44f01f45e4232b5bcf2cc19b','prior_setup_failed':'partial-clone promisor local object unavailable','commands':commands,'tests_started':False,'source_overlay_started':False,'disk_free_bytes':shutil.disk_usage(root).free,'available_paths':{}}\nfor name in ['cargo','rustc','rustup','just']:\n choices=[pathlib.Path('/home/qian-qi/.cargo/bin')/name,pathlib.Path('/home/qian-qi/.local/bin')/name,pathlib.Path('/usr/bin')/name]\n status['available_paths'][name]=[str(x) for x in choices if x.exists()]\n(root/'SETUP_RECOVERY.json').write_text(json.dumps(status,indent=2)+'\\n');print(json.dumps(status),flush=True)\n"
+        ],
+        "idempotency_key": "cell-typed-genesis-7ecbb-isolated-source-network-recovery-v1",
+        "timeout_seconds": 1800,
+        "memory_max_bytes": 2147483648,
+        "cpu_quota_percent": 200,
+        "nice": 5
+      },
+      "tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import pathlib,subprocess,json,time,shutil\\nroot=pathlib.Path('/var/tmp/hepta-typed-genesis-7ecbb-v1');assert root.is_dir()\\nrepo=root/'repo';assert not repo.exists()\\ncommands=[]\\ndef run(name,argv,cwd=None):\\n start=time.monotonic()\\n with (root/(name+'.stdout.log')).open('xb') as so,(root/(name+'.stderr.log')).open('xb') as se:\\n  p=subprocess.run(argv,cwd=cwd,stdout=so,stderr=se,timeout=1200)\\n r={'phase':name,'argv':argv,'exit_code':p.returncode,'wall_seconds':time.monotonic()-start};commands.append(r);print(json.dumps(r),flush=True)\\n if p.returncode:raise SystemExit(p.returncode)\\nrun('recover-init',['git','init',str(repo)])\\nrun('recover-origin',['git','remote','add','origin','https://github.com/TrillionniumFoundation/hepta-private-ci.git'],repo)\\nrun('recover-fetch',['git','fetch','--filter=blob:none','--depth=1','origin','f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'],repo)\\nrun('recover-sparse',['git','sparse-checkout','set','--cone','codex-rs','scripts','.cargo','.github','third_party'],repo)\\nrun('recover-checkout',['git','checkout','--detach','f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'],repo)\\nstatus={'schema':'hepta.cell.typed-genesis-build-environment.v1','root':str(root),'base_commit':'f8d3c710c68914cb44f01f45e4232b5bcf2cc19b','prior_setup_failed':'partial-clone promisor local object unavailable','commands':commands,'tests_started':False,'source_overlay_started':False,'disk_free_bytes':shutil.disk_usage(root).free,'available_paths':{}}\\nfor name in ['cargo','rustc','rustup','just']:\\n choices=[pathlib.Path('/home/qian-qi/.cargo/bin')/name,pathlib.Path('/home/qian-qi/.local/bin')/name,pathlib.Path('/usr/bin')/name]\\n status['available_paths'][name]=[str(x) for x in choices if x.exists()]\\n(root/'SETUP_RECOVERY.json').write_text(json.dumps(status,indent=2)+'\\\\n');print(json.dumps(status),flush=True)\\n\"\n    ],\n    \"created_unix_ms\": 1798557915351,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2c267d8d7-49c7-1780b\",\n    \"idempotency_key\": \"cell-typed-genesis-7ecbb-isolated-source-network-recovery-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c267d8d7-49c7-1780b\",\n    \"request_digest\": \"14503f9d0ae03b8d3a7176802059eb5a3bc2c4e7f01007bc321c1e63250123f2\",\n    \"request_fingerprint\": 1463739822620294029,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2c267d8d7-49c7-1780b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2c267d8d7-49c7-1780b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "read_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2c267d8d7-49c7-1780b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227068617365223a20227265636f7665722d696e6974222c202261726776223a205b22676974222c2022696e6974222c20222f7661722f746d702f68657074612d74797065642d67656e657369732d37656362622d76312f7265706f225d2c2022657869745f636f6465223a20302c202277616c6c5f7365636f6e6473223a20302e3031303730393136333030353233303934387d0a7b227068617365223a20227265636f7665722d6f726967696e222c202261726776223a205b22676974222c202272656d6f7465222c2022616464222c20226f726967696e222c202268747470733a2f2f6769746875622e636f6d2f5472696c6c696f6e6e69756d466f756e646174696f6e2f68657074612d707269766174652d63692e676974225d2c2022657869745f636f6465223a20302c202277616c6c5f7365636f6e6473223a20302e303031343233313530393939343731353435327d0a7b227068617365223a20227265636f7665722d6665746368222c202261726776223a205b22676974222c20226665746368222c20222d2d66696c7465723d626c6f623a6e6f6e65222c20222d2d64657074683d31222c20226f726967696e222c202266386433633731306336383931346362343466303166343565343233326235626366326363313962225d2c2022657869745f636f6465223a20302c202277616c6c5f7365636f6e6473223a2035322e31303531373232363939393934367d0a7b227068617365223a20227265636f7665722d737061727365222c202261726776223a205b22676974222c20227370617273652d636865636b6f7574222c2022736574222c20222d2d636f6e65222c2022636f6465782d7273222c202273637269707473222c20222e636172676f222c20222e676974687562222c202274686972645f7061727479225d2c2022657869745f636f6465223a20302c202277616c6c5f7365636f6e6473223a20302e3030313434373232363939373639373732367d0a7b227068617365223a20227265636f7665722d636865636b6f7574222c202261726776223a205b22676974222c2022636865636b6f7574222c20222d2d646574616368222c202266386433633731306336383931346362343466303166343565343233326235626366326363313962225d2c2022657869745f636f6465223a203132382c202277616c6c5f7365636f6e6473223a203230392e383734363035303533303032367d0a\",\n    \"eof\": true,\n    \"next_offset\": 899,\n    \"offset\": 0,\n    \"size\": 899,\n    \"text\": \"{\\\"phase\\\": \\\"recover-init\\\", \\\"argv\\\": [\\\"git\\\", \\\"init\\\", \\\"/var/tmp/hepta-typed-genesis-7ecbb-v1/repo\\\"], \\\"exit_code\\\": 0, \\\"wall_seconds\\\": 0.010709163005230948}\\n{\\\"phase\\\": \\\"recover-origin\\\", \\\"argv\\\": [\\\"git\\\", \\\"remote\\\", \\\"add\\\", \\\"origin\\\", \\\"https://github.com/TrillionniumFoundation/hepta-private-ci.git\\\"], \\\"exit_code\\\": 0, \\\"wall_seconds\\\": 0.0014231509994715452}\\n{\\\"phase\\\": \\\"recover-fetch\\\", \\\"argv\\\": [\\\"git\\\", \\\"fetch\\\", \\\"--filter=blob:none\\\", \\\"--depth=1\\\", \\\"origin\\\", \\\"f8d3c710c68914cb44f01f45e4232b5bcf2cc19b\\\"], \\\"exit_code\\\": 0, \\\"wall_seconds\\\": 52.10517226999946}\\n{\\\"phase\\\": \\\"recover-sparse\\\", \\\"argv\\\": [\\\"git\\\", \\\"sparse-checkout\\\", \\\"set\\\", \\\"--cone\\\", \\\"codex-rs\\\", \\\"scripts\\\", \\\".cargo\\\", \\\".github\\\", \\\"third_party\\\"], \\\"exit_code\\\": 0, \\\"wall_seconds\\\": 0.001447226997697726}\\n{\\\"phase\\\": \\\"recover-checkout\\\", \\\"argv\\\": [\\\"git\\\", \\\"checkout\\\", \\\"--detach\\\", \\\"f8d3c710c68914cb44f01f45e4232b5bcf2cc19b\\\"], \\\"exit_code\\\": 128, \\\"wall_seconds\\\": 209.8746050530026}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "checkout_failure_inspection",
+      "arguments": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "-c",
+          "import pathlib,json,subprocess\nroot=pathlib.Path('/var/tmp/hepta-typed-genesis-7ecbb-v1'); repo=root/'repo'\nx={'phase':'checkout-failure-read','stderr':(root/'recover-checkout.stderr.log').read_text()[-18000:],'stdout':(root/'recover-checkout.stdout.log').read_text()[-2000:],'head':subprocess.run(['git','rev-parse','HEAD'],cwd=repo,capture_output=True,text=True).stdout.strip(),'disk_manifest_present':(repo/'codex-rs/hepta-neuron/Cargo.toml').exists()}\nprint(json.dumps(x))"
+        ],
+        "idempotency_key": "cell-typed-genesis-7ecbb-checkout-failure-inspection-v1",
+        "timeout_seconds": 60
+      },
+      "tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import pathlib,json,subprocess\\nroot=pathlib.Path('/var/tmp/hepta-typed-genesis-7ecbb-v1'); repo=root/'repo'\\nx={'phase':'checkout-failure-read','stderr':(root/'recover-checkout.stderr.log').read_text()[-18000:],'stdout':(root/'recover-checkout.stdout.log').read_text()[-2000:],'head':subprocess.run(['git','rev-parse','HEAD'],cwd=repo,capture_output=True,text=True).stdout.strip(),'disk_manifest_present':(repo/'codex-rs/hepta-neuron/Cargo.toml').exists()}\\nprint(json.dumps(x))\"\n    ],\n    \"created_unix_ms\": 1798558228455,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2c26c9fe7-49c7-178d9\",\n    \"idempotency_key\": \"cell-typed-genesis-7ecbb-checkout-failure-inspection-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c26c9fe7-49c7-178d9\",\n    \"request_digest\": \"f10cf4b88e8ed07123ab6de3041bece3648c19528bb5023d4ed3ad891ad2a96a\",\n    \"request_fingerprint\": 17369526936364044401,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2c26c9fe7-49c7-178d9\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2c26c9fe7-49c7-178d9\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "read_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2c26c9fe7-49c7-178d9\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227068617365223a2022636865636b6f75742d6661696c7572652d72656164222c2022737464657272223a20226572726f723a20525043206661696c65643b206375726c2035362052656376206661696c7572653a20436f6e6e656374696f6e20726573657420627920706565725c6e6572726f723a2037373937206279746573206f6620626f647920617265207374696c6c2065787065637465645c6e66657463682d7061636b3a20756e657870656374656420646973636f6e6e656374207768696c652072656164696e67207369646562616e64207061636b65745c6e666174616c3a206561726c7920454f465c6e666174616c3a2066657463682d7061636b3a20696e76616c696420696e6465782d7061636b206f75747075745c6e666174616c3a20636f756c64206e6f7420666574636820343264613634316639643765343565613965636161306632656261306637383366666361353936642066726f6d2070726f6d69736f722072656d6f74655c6e222c20227374646f7574223a2022222c202268656164223a202248454144222c20226469736b5f6d616e69666573745f70726573656e74223a2066616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 439,\n    \"offset\": 0,\n    \"size\": 439,\n    \"text\": \"{\\\"phase\\\": \\\"checkout-failure-read\\\", \\\"stderr\\\": \\\"error: RPC failed; curl 56 Recv failure: Connection reset by peer\\\\nerror: 7797 bytes of body are still expected\\\\nfetch-pack: unexpected disconnect while reading sideband packet\\\\nfatal: early EOF\\\\nfatal: fetch-pack: invalid index-pack output\\\\nfatal: could not fetch 42da641f9d7e45ea9ecaa0f2eba0f783ffca596d from promisor remote\\\\n\\\", \\\"stdout\\\": \\\"\\\", \\\"head\\\": \\\"HEAD\\\", \\\"disk_manifest_present\\\": false}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "transport_retry",
+      "arguments": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "-c",
+          "import pathlib,subprocess,json,time,shutil\nroot=pathlib.Path('/var/tmp/hepta-typed-genesis-7ecbb-v1');repo=root/'repo'\nassert (root/'recover-checkout.stderr.log').exists()\nargv=['git','-c','http.version=HTTP/1.1','checkout','--detach','f8d3c710c68914cb44f01f45e4232b5bcf2cc19b']; start=time.monotonic()\nwith (root/'checkout-retry.stdout.log').open('xb') as so,(root/'checkout-retry.stderr.log').open('xb') as se:\n p=subprocess.run(argv,cwd=repo,stdout=so,stderr=se,timeout=1500)\nr={'phase':'checkout-http1-retry','argv':argv,'exit_code':p.returncode,'wall_seconds':time.monotonic()-start};print(json.dumps(r),flush=True)\nif p.returncode:raise SystemExit(p.returncode)\nhead=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip();assert head=='f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'\nstatus={'schema':'hepta.cell.typed-genesis-build-environment.v1','root':str(root),'base_commit':head,'prior_setup_failures':['local promisor source could not serve absent object','remote checkout pack transport connection reset'],'commands':[r],'tests_started':False,'source_overlay_started':False,'disk_free_bytes':shutil.disk_usage(root).free,'available_paths':{}}\nfor name in ['cargo','rustc','rustup','just']:\n choices=[pathlib.Path('/home/qian-qi/.cargo/bin')/name,pathlib.Path('/home/qian-qi/.local/bin')/name,pathlib.Path('/usr/bin')/name]\n status['available_paths'][name]=[str(x) for x in choices if x.exists()]\n(root/'SETUP_COMPLETE.json').write_text(json.dumps(status,indent=2)+'\\n');print(json.dumps(status),flush=True)\n"
+        ],
+        "idempotency_key": "cell-typed-genesis-7ecbb-checkout-transport-retry-v1",
+        "timeout_seconds": 1800,
+        "memory_max_bytes": 2147483648,
+        "cpu_quota_percent": 200,
+        "nice": 5
+      },
+      "tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import pathlib,subprocess,json,time,shutil\\nroot=pathlib.Path('/var/tmp/hepta-typed-genesis-7ecbb-v1');repo=root/'repo'\\nassert (root/'recover-checkout.stderr.log').exists()\\nargv=['git','-c','http.version=HTTP/1.1','checkout','--detach','f8d3c710c68914cb44f01f45e4232b5bcf2cc19b']; start=time.monotonic()\\nwith (root/'checkout-retry.stdout.log').open('xb') as so,(root/'checkout-retry.stderr.log').open('xb') as se:\\n p=subprocess.run(argv,cwd=repo,stdout=so,stderr=se,timeout=1500)\\nr={'phase':'checkout-http1-retry','argv':argv,'exit_code':p.returncode,'wall_seconds':time.monotonic()-start};print(json.dumps(r),flush=True)\\nif p.returncode:raise SystemExit(p.returncode)\\nhead=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip();assert head=='f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'\\nstatus={'schema':'hepta.cell.typed-genesis-build-environment.v1','root':str(root),'base_commit':head,'prior_setup_failures':['local promisor source could not serve absent object','remote checkout pack transport connection reset'],'commands':[r],'tests_started':False,'source_overlay_started':False,'disk_free_bytes':shutil.disk_usage(root).free,'available_paths':{}}\\nfor name in ['cargo','rustc','rustup','just']:\\n choices=[pathlib.Path('/home/qian-qi/.cargo/bin')/name,pathlib.Path('/home/qian-qi/.local/bin')/name,pathlib.Path('/usr/bin')/name]\\n status['available_paths'][name]=[str(x) for x in choices if x.exists()]\\n(root/'SETUP_COMPLETE.json').write_text(json.dumps(status,indent=2)+'\\\\n');print(json.dumps(status),flush=True)\\n\"\n    ],\n    \"created_unix_ms\": 1798558276831,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2c26d5cdf-49c7-178f4\",\n    \"idempotency_key\": \"cell-typed-genesis-7ecbb-checkout-transport-retry-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c26d5cdf-49c7-178f4\",\n    \"request_digest\": \"b1a30a174bd9e250a0663af8132b3e9225d2ea519b96826728d20b00ba618a64\",\n    \"request_fingerprint\": 12800085661090177616,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2c26d5cdf-49c7-178f4\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2c26d5cdf-49c7-178f4\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "read_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2c26d5cdf-49c7-178f4\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "build_settings_inspection",
+      "arguments": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "-c",
+          "import pathlib,json,ast\np=pathlib.Path('/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c1e2a977-49c7-161c7/request.json');r=json.loads(p.read_text());allowed={'PATH','RUSTUP_TOOLCHAIN','CARGO_TARGET_DIR','CARGO_BUILD_JOBS','CARGO_PROFILE_DEV_DEBUG','CARGO_PROFILE_TEST_DEBUG','CARGO_INCREMENTAL','CARGO_NET_OFFLINE','RUSTFLAGS','RUSTDOCFLAGS'}\nout={};scripts=[v for v in r.get('args',[]) if isinstance(v,str) and 'CARGO_TARGET_DIR' in v]\nfor source in scripts:\n tree=ast.parse(source)\n for node in ast.walk(tree):\n  if isinstance(node,ast.Dict):\n   for k,v in zip(node.keys,node.values):\n    try:key=ast.literal_eval(k)\n    except Exception:continue\n    if key in allowed:\n     try:out[key]=ast.literal_eval(v)\n     except Exception:out[key]={'expression':ast.unparse(v)}\n  elif isinstance(node,ast.Assign):\n   for target in node.targets:\n    if isinstance(target,ast.Subscript):\n     try:key=ast.literal_eval(target.slice)\n     except Exception:continue\n     if key in allowed:\n      try:out[key]=ast.literal_eval(node.value)\n      except Exception:out[key]={'expression':ast.unparse(node.value)}\nprint(json.dumps({'schema':'hepta.cell.previous-rust-build-settings.v1','original_job':'1a2c1e2a977-49c7-161c7','whitelisted_build_settings':out,'tool_paths':{name:[str(x) for x in [pathlib.Path('/home/qian-qi/.cargo/bin')/name,pathlib.Path('/home/qian-qi/.local/bin')/name,pathlib.Path('/usr/bin')/name] if x.exists()] for name in ['rustup','rustc','cargo','just','cargo-nextest']}}))\n"
+        ],
+        "idempotency_key": "cell-typed-genesis-7ecbb-build-settings-inspect-v1",
+        "timeout_seconds": 60
+      },
+      "tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import pathlib,json,ast\\np=pathlib.Path('/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c1e2a977-49c7-161c7/request.json');r=json.loads(p.read_text());allowed={'PATH','RUSTUP_TOOLCHAIN','CARGO_TARGET_DIR','CARGO_BUILD_JOBS','CARGO_PROFILE_DEV_DEBUG','CARGO_PROFILE_TEST_DEBUG','CARGO_INCREMENTAL','CARGO_NET_OFFLINE','RUSTFLAGS','RUSTDOCFLAGS'}\\nout={};scripts=[v for v in r.get('args',[]) if isinstance(v,str) and 'CARGO_TARGET_DIR' in v]\\nfor source in scripts:\\n tree=ast.parse(source)\\n for node in ast.walk(tree):\\n  if isinstance(node,ast.Dict):\\n   for k,v in zip(node.keys,node.values):\\n    try:key=ast.literal_eval(k)\\n    except Exception:continue\\n    if key in allowed:\\n     try:out[key]=ast.literal_eval(v)\\n     except Exception:out[key]={'expression':ast.unparse(v)}\\n  elif isinstance(node,ast.Assign):\\n   for target in node.targets:\\n    if isinstance(target,ast.Subscript):\\n     try:key=ast.literal_eval(target.slice)\\n     except Exception:continue\\n     if key in allowed:\\n      try:out[key]=ast.literal_eval(node.value)\\n      except Exception:out[key]={'expression':ast.unparse(node.value)}\\nprint(json.dumps({'schema':'hepta.cell.previous-rust-build-settings.v1','original_job':'1a2c1e2a977-49c7-161c7','whitelisted_build_settings':out,'tool_paths':{name:[str(x) for x in [pathlib.Path('/home/qian-qi/.cargo/bin')/name,pathlib.Path('/home/qian-qi/.local/bin')/name,pathlib.Path('/usr/bin')/name] if x.exists()] for name in ['rustup','rustc','cargo','just','cargo-nextest']}}))\\n\"\n    ],\n    \"created_unix_ms\": 1798558375815,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2c26edf87-49c7-17938\",\n    \"idempotency_key\": \"cell-typed-genesis-7ecbb-build-settings-inspect-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c26edf87-49c7-17938\",\n    \"request_digest\": \"843b801608426f80ea893b80570b495f3be56806f4dac9c2c7a4df9befcd7181\",\n    \"request_fingerprint\": 9528350268748623744,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2c26edf87-49c7-17938\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2c26edf87-49c7-17938\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "read_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2c26edf87-49c7-17938\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22736368656d61223a202268657074612e63656c6c2e70726576696f75732d727573742d6275696c642d73657474696e67732e7631222c20226f726967696e616c5f6a6f62223a202231613263316532613937372d343963372d3136316337222c202277686974656c69737465645f6275696c645f73657474696e6773223a207b2250415448223a20222f686f6d652f7169616e2d71692f2e636172676f2f62696e3a2f7573722f6c6f63616c2f62696e3a2f7573722f62696e3a2f62696e222c2022434152474f5f5441524745545f444952223a20222f7661722f746d702f68657074612d746573742d3832626662306436303631642f746172676574222c2022434152474f5f4255494c445f4a4f4253223a202234222c2022434152474f5f494e4352454d454e54414c223a202230222c2022434152474f5f4e45545f4f46464c494e45223a202274727565222c2022434152474f5f50524f46494c455f4445565f4445425547223a202230222c2022434152474f5f50524f46494c455f544553545f4445425547223a202230222c20225255535455505f544f4f4c434841494e223a2022312e39362e30227d2c2022746f6f6c5f7061746873223a207b22727573747570223a205b222f686f6d652f7169616e2d71692f2e636172676f2f62696e2f727573747570225d2c20227275737463223a205b222f686f6d652f7169616e2d71692f2e636172676f2f62696e2f7275737463225d2c2022636172676f223a205b222f686f6d652f7169616e2d71692f2e636172676f2f62696e2f636172676f225d2c20226a757374223a205b222f686f6d652f7169616e2d71692f2e636172676f2f62696e2f6a757374225d2c2022636172676f2d6e657874657374223a205b222f686f6d652f7169616e2d71692f2e636172676f2f62696e2f636172676f2d6e657874657374225d7d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 691,\n    \"offset\": 0,\n    \"size\": 691,\n    \"text\": \"{\\\"schema\\\": \\\"hepta.cell.previous-rust-build-settings.v1\\\", \\\"original_job\\\": \\\"1a2c1e2a977-49c7-161c7\\\", \\\"whitelisted_build_settings\\\": {\\\"PATH\\\": \\\"/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin\\\", \\\"CARGO_TARGET_DIR\\\": \\\"/var/tmp/hepta-test-82bfb0d6061d/target\\\", \\\"CARGO_BUILD_JOBS\\\": \\\"4\\\", \\\"CARGO_INCREMENTAL\\\": \\\"0\\\", \\\"CARGO_NET_OFFLINE\\\": \\\"true\\\", \\\"CARGO_PROFILE_DEV_DEBUG\\\": \\\"0\\\", \\\"CARGO_PROFILE_TEST_DEBUG\\\": \\\"0\\\", \\\"RUSTUP_TOOLCHAIN\\\": \\\"1.96.0\\\"}, \\\"tool_paths\\\": {\\\"rustup\\\": [\\\"/home/qian-qi/.cargo/bin/rustup\\\"], \\\"rustc\\\": [\\\"/home/qian-qi/.cargo/bin/rustc\\\"], \\\"cargo\\\": [\\\"/home/qian-qi/.cargo/bin/cargo\\\"], \\\"just\\\": [\\\"/home/qian-qi/.cargo/bin/just\\\"], \\\"cargo-nextest\\\": [\\\"/home/qian-qi/.cargo/bin/cargo-nextest\\\"]}}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "phase": "object_cache_checkout",
+      "arguments": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "-c",
+          "import pathlib,subprocess,json,time,shutil,os\nroot=pathlib.Path('/var/tmp/hepta-typed-genesis-7ecbb-v1'); repo=root/'repo'; old=pathlib.Path('/var/tmp/hepta-test-7ecbb5178714-v1/repo/.git/objects')\nassert old.is_dir() and (repo/'.git/objects/info').is_dir()\nlock=repo/'.git/index.lock'\nif lock.exists():\n target=root/'cancelled-index.lock';assert not target.exists();lock.rename(target)\nalternate=repo/'.git/objects/info/alternates';assert not alternate.exists();alternate.write_text(str(old)+'\\n')\nargv=['git','-c','http.version=HTTP/1.1','-c','http.lowSpeedLimit=1024','-c','http.lowSpeedTime=90','checkout','--detach','f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'];start=time.monotonic()\nwith (root/'checkout-cache.stdout.log').open('xb') as so,(root/'checkout-cache.stderr.log').open('xb') as se:\n p=subprocess.run(argv,cwd=repo,stdout=so,stderr=se,timeout=900)\nr={'phase':'checkout-verified-object-cache','argv':argv,'exit_code':p.returncode,'wall_seconds':time.monotonic()-start,'readonly_object_cache':str(old)};print(json.dumps(r),flush=True)\nif p.returncode:raise SystemExit(p.returncode)\nhead=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip();assert head=='f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'\nstatus={'schema':'hepta.cell.typed-genesis-build-environment.v1','root':str(root),'base_commit':head,'prior_setup_failures':['local promisor clone unavailable object','remote pack transport reset','stalled checkout cancelled and confirmed before object-cache retry'],'commands':[r],'tests_started':False,'source_overlay_started':False,'disk_free_bytes':shutil.disk_usage(root).free,'build_settings':{'PATH':'/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin','CARGO_TARGET_DIR':'/var/tmp/hepta-test-82bfb0d6061d/target','CARGO_BUILD_JOBS':'4','CARGO_INCREMENTAL':'0','CARGO_NET_OFFLINE':'true','CARGO_PROFILE_DEV_DEBUG':'0','CARGO_PROFILE_TEST_DEBUG':'0','RUSTUP_TOOLCHAIN':'1.96.0'}}\n(root/'SETUP_COMPLETE.json').write_text(json.dumps(status,indent=2)+'\\n');print(json.dumps(status),flush=True)\n"
+        ],
+        "idempotency_key": "cell-typed-genesis-7ecbb-object-cache-checkout-v1",
+        "timeout_seconds": 1200,
+        "memory_max_bytes": 2147483648,
+        "cpu_quota_percent": 200,
+        "nice": 5
+      },
+      "tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import pathlib,subprocess,json,time,shutil,os\\nroot=pathlib.Path('/var/tmp/hepta-typed-genesis-7ecbb-v1'); repo=root/'repo'; old=pathlib.Path('/var/tmp/hepta-test-7ecbb5178714-v1/repo/.git/objects')\\nassert old.is_dir() and (repo/'.git/objects/info').is_dir()\\nlock=repo/'.git/index.lock'\\nif lock.exists():\\n target=root/'cancelled-index.lock';assert not target.exists();lock.rename(target)\\nalternate=repo/'.git/objects/info/alternates';assert not alternate.exists();alternate.write_text(str(old)+'\\\\n')\\nargv=['git','-c','http.version=HTTP/1.1','-c','http.lowSpeedLimit=1024','-c','http.lowSpeedTime=90','checkout','--detach','f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'];start=time.monotonic()\\nwith (root/'checkout-cache.stdout.log').open('xb') as so,(root/'checkout-cache.stderr.log').open('xb') as se:\\n p=subprocess.run(argv,cwd=repo,stdout=so,stderr=se,timeout=900)\\nr={'phase':'checkout-verified-object-cache','argv':argv,'exit_code':p.returncode,'wall_seconds':time.monotonic()-start,'readonly_object_cache':str(old)};print(json.dumps(r),flush=True)\\nif p.returncode:raise SystemExit(p.returncode)\\nhead=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip();assert head=='f8d3c710c68914cb44f01f45e4232b5bcf2cc19b'\\nstatus={'schema':'hepta.cell.typed-genesis-build-environment.v1','root':str(root),'base_commit':head,'prior_setup_failures':['local promisor clone unavailable object','remote pack transport reset','stalled checkout cancelled and confirmed before object-cache retry'],'commands':[r],'tests_started':False,'source_overlay_started':False,'disk_free_bytes':shutil.disk_usage(root).free,'build_settings':{'PATH':'/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin','CARGO_TARGET_DIR':'/var/tmp/hepta-test-82bfb0d6061d/target','CARGO_BUILD_JOBS':'4','CARGO_INCREMENTAL':'0','CARGO_NET_OFFLINE':'true','CARGO_PROFILE_DEV_DEBUG':'0','CARGO_PROFILE_TEST_DEBUG':'0','RUSTUP_TOOLCHAIN':'1.96.0'}}\\n(root/'SETUP_COMPLETE.json').write_text(json.dumps(status,indent=2)+'\\\\n');print(json.dumps(status),flush=True)\\n\"\n    ],\n    \"created_unix_ms\": 1798559008888,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2c2788878-49c7-17a84\",\n    \"idempotency_key\": \"cell-typed-genesis-7ecbb-object-cache-checkout-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c2788878-49c7-17a84\",\n    \"request_digest\": \"4e1d4216a3db636f04e5669379a2adfe2c54b8c4d872d92ae31ac80b86cf847f\",\n    \"request_fingerprint\": 5628727774288765807,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2c2788878-49c7-17a84\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2c2788878-49c7-17a84\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "read_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2c2788878-49c7-17a84\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227068617365223a2022636865636b6f75742d76657269666965642d6f626a6563742d6361636865222c202261726776223a205b22676974222c20222d63222c2022687474702e76657273696f6e3d485454502f312e31222c20222d63222c2022687474702e6c6f7753706565644c696d69743d31303234222c20222d63222c2022687474702e6c6f77537065656454696d653d3930222c2022636865636b6f7574222c20222d2d646574616368222c202266386433633731306336383931346362343466303166343565343233326235626366326363313962225d2c2022657869745f636f6465223a20302c202277616c6c5f7365636f6e6473223a2031322e3638373234393035303939393532362c2022726561646f6e6c795f6f626a6563745f6361636865223a20222f7661722f746d702f68657074612d746573742d3765636262353137383731342d76312f7265706f2f2e6769742f6f626a65637473227d0a7b22736368656d61223a202268657074612e63656c6c2e74797065642d67656e657369732d6275696c642d656e7669726f6e6d656e742e7631222c2022726f6f74223a20222f7661722f746d702f68657074612d74797065642d67656e657369732d37656362622d7631222c2022626173655f636f6d6d6974223a202266386433633731306336383931346362343466303166343565343233326235626366326363313962222c20227072696f725f73657475705f6661696c75726573223a205b226c6f63616c2070726f6d69736f7220636c6f6e6520756e617661696c61626c65206f626a656374222c202272656d6f7465207061636b207472616e73706f7274207265736574222c20227374616c6c656420636865636b6f75742063616e63656c6c656420616e6420636f6e6669726d6564206265666f7265206f626a6563742d6361636865207265747279225d2c2022636f6d6d616e6473223a205b7b227068617365223a2022636865636b6f75742d76657269666965642d6f626a6563742d6361636865222c202261726776223a205b22676974222c20222d63222c2022687474702e76657273696f6e3d485454502f312e31222c20222d63222c2022687474702e6c6f7753706565644c696d69743d31303234222c20222d63222c2022687474702e6c6f77537065656454696d653d3930222c2022636865636b6f7574222c20222d2d646574616368222c202266386433633731306336383931346362343466303166343565343233326235626366326363313962225d2c2022657869745f636f6465223a20302c202277616c6c5f7365636f6e6473223a2031322e3638373234393035303939393532362c2022726561646f6e6c795f6f626a6563745f6361636865223a20222f7661722f746d702f68657074612d746573742d3765636262353137383731342d76312f7265706f2f2e6769742f6f626a65637473227d5d2c202274657374735f73746172746564223a2066616c73652c2022736f757263655f6f7665726c61795f73746172746564223a2066616c73652c20226469736b5f667265655f6279746573223a2036393539373634363834382c20226275696c645f73657474696e6773223a207b2250415448223a20222f686f6d652f7169616e2d71692f2e636172676f2f62696e3a2f7573722f6c6f63616c2f62696e3a2f7573722f62696e3a2f62696e222c2022434152474f5f5441524745545f444952223a20222f7661722f746d702f68657074612d746573742d3832626662306436303631642f746172676574222c2022434152474f5f4255494c445f4a4f4253223a202234222c2022434152474f5f494e4352454d454e54414c223a202230222c2022434152474f5f4e45545f4f46464c494e45223a202274727565222c2022434152474f5f50524f46494c455f4445565f4445425547223a202230222c2022434152474f5f50524f46494c455f544553545f4445425547223a202230222c20225255535455505f544f4f4c434841494e223a2022312e39362e30227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 1479,\n    \"offset\": 0,\n    \"size\": 1479,\n    \"text\": \"{\\\"phase\\\": \\\"checkout-verified-object-cache\\\", \\\"argv\\\": [\\\"git\\\", \\\"-c\\\", \\\"http.version=HTTP/1.1\\\", \\\"-c\\\", \\\"http.lowSpeedLimit=1024\\\", \\\"-c\\\", \\\"http.lowSpeedTime=90\\\", \\\"checkout\\\", \\\"--detach\\\", \\\"f8d3c710c68914cb44f01f45e4232b5bcf2cc19b\\\"], \\\"exit_code\\\": 0, \\\"wall_seconds\\\": 12.687249050999526, \\\"readonly_object_cache\\\": \\\"/var/tmp/hepta-test-7ecbb5178714-v1/repo/.git/objects\\\"}\\n{\\\"schema\\\": \\\"hepta.cell.typed-genesis-build-environment.v1\\\", \\\"root\\\": \\\"/var/tmp/hepta-typed-genesis-7ecbb-v1\\\", \\\"base_commit\\\": \\\"f8d3c710c68914cb44f01f45e4232b5bcf2cc19b\\\", \\\"prior_setup_failures\\\": [\\\"local promisor clone unavailable object\\\", \\\"remote pack transport reset\\\", \\\"stalled checkout cancelled and confirmed before object-cache retry\\\"], \\\"commands\\\": [{\\\"phase\\\": \\\"checkout-verified-object-cache\\\", \\\"argv\\\": [\\\"git\\\", \\\"-c\\\", \\\"http.version=HTTP/1.1\\\", \\\"-c\\\", \\\"http.lowSpeedLimit=1024\\\", \\\"-c\\\", \\\"http.lowSpeedTime=90\\\", \\\"checkout\\\", \\\"--detach\\\", \\\"f8d3c710c68914cb44f01f45e4232b5bcf2cc19b\\\"], \\\"exit_code\\\": 0, \\\"wall_seconds\\\": 12.687249050999526, \\\"readonly_object_cache\\\": \\\"/var/tmp/hepta-test-7ecbb5178714-v1/repo/.git/objects\\\"}], \\\"tests_started\\\": false, \\\"source_overlay_started\\\": false, \\\"disk_free_bytes\\\": 69597646848, \\\"build_settings\\\": {\\\"PATH\\\": \\\"/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin\\\", \\\"CARGO_TARGET_DIR\\\": \\\"/var/tmp/hepta-test-82bfb0d6061d/target\\\", \\\"CARGO_BUILD_JOBS\\\": \\\"4\\\", \\\"CARGO_INCREMENTAL\\\": \\\"0\\\", \\\"CARGO_NET_OFFLINE\\\": \\\"true\\\", \\\"CARGO_PROFILE_DEV_DEBUG\\\": \\\"0\\\", \\\"CARGO_PROFILE_TEST_DEBUG\\\": \\\"0\\\", \\\"RUSTUP_TOOLCHAIN\\\": \\\"1.96.0\\\"}}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "transport_retry_cancellation": {
+    "request": {
+      "host": "rog",
+      "job_id": "1a2c26d5cdf-49c7-178f4",
+      "grace_seconds": 5
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"atomic_identity\": true,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"job_id\": \"1a2c26d5cdf-49c7-178f4\",\n  \"reconcile_via\": \"process_status\",\n  \"result\": \"stop_requested\",\n  \"supervisor_pid\": 1642885,\n  \"termination_confirmed\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "confirmed_terminal": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798558949231,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": true,\n  \"exit_code\": -15,\n  \"job_id\": \"1a2c26d5cdf-49c7-178f4\",\n  \"launch_nonce\": \"fe964d7321aad27341c1a4bdaaf08871\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"cancelled\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "completed_environment": {
+    "schema": "hepta.cell.typed-genesis-build-environment.v1",
+    "root": "/var/tmp/hepta-typed-genesis-7ecbb-v1",
+    "base_commit": "f8d3c710c68914cb44f01f45e4232b5bcf2cc19b",
+    "prior_setup_failures": [
+      "local promisor clone unavailable object",
+      "remote pack transport reset",
+      "stalled checkout cancelled and confirmed before object-cache retry"
+    ],
+    "commands": [
+      {
+        "phase": "checkout-verified-object-cache",
+        "argv": [
+          "git",
+          "-c",
+          "http.version=HTTP/1.1",
+          "-c",
+          "http.lowSpeedLimit=1024",
+          "-c",
+          "http.lowSpeedTime=90",
+          "checkout",
+          "--detach",
+          "f8d3c710c68914cb44f01f45e4232b5bcf2cc19b"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 12.687249050999526,
+        "readonly_object_cache": "/var/tmp/hepta-test-7ecbb5178714-v1/repo/.git/objects"
+      }
+    ],
+    "tests_started": false,
+    "source_overlay_started": false,
+    "disk_free_bytes": 69597646848,
+    "build_settings": {
+      "PATH": "/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "CARGO_TARGET_DIR": "/var/tmp/hepta-test-82bfb0d6061d/target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_NET_OFFLINE": "true",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "RUSTUP_TOOLCHAIN": "1.96.0"
+    }
+  },
+  "original_tool_text_preserved": true
+}

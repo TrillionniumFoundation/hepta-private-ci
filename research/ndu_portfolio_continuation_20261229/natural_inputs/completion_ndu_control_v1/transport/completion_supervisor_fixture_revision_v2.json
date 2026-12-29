@@ -1,0 +1,11 @@
+{
+  "model_or_native_solver_execution": false,
+  "new_fixture_sha256": "ccc2654421bdc5fb1883e283f98dc8f8d3f1ebda0938cfd47177b55be8b6fba7",
+  "old_fixture_sha256": "86393903d0fcac94d596e1164061ad4d4f0e720ea77aafb8dcfd46b6394da49e",
+  "only_case_change": "timeout_writer deadline 0.3 -> 1.5 seconds, under unchanged 240s supervisor cap; other three cases unchanged",
+  "original_failure_report_sha256": "cf8eebe9d08272e5a955efeacf5fc7c06bacc58395de551e74e97a85f991ca08",
+  "production_supervisor_changed": false,
+  "reason": "First 0.3s timeout fixture killed both leader and independent-session child and proved ECHILD, but writer readiness/log witness was not reached; its original failure remains",
+  "schema": "hepta.completion-supervisor-fixture-revision.v2",
+  "scientific_deadline_and_sources_changed": false
+}

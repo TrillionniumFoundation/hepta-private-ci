@@ -15,9 +15,10 @@ use codex_hepta_types::StableId;
 /// Data observed through a live journal owner, not a signature or capability.
 /// Public fields can be copied or fabricated; consumers must authenticate the
 /// producing owner and independently establish freshness when consuming them.
-/// This is Cell V1 evidence, never a Neuron V2 checkpoint or witness.
-/// The partition snapshot retains the kernel's concrete checkpoint type; its
-/// shared anchor covers all partitions validated by full recovery/history replay.
+/// This is typed Cell evidence, never a Neuron V2 journal witness. The partition
+/// snapshot retains the kernel's concrete checkpoint type; its shared anchor
+/// covers all partitions and any genesis validated by full recovery/history replay.
+/// A seed without a subsequent decision cannot be exported as a decision checkpoint.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellWitnessedCheckpointV1<K: crate::CellKernelV1 = crate::SparseConfig> {
     /// Hash of the frozen encoded admission header used to seed the frame chain.

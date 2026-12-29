@@ -27,6 +27,7 @@ use crate::journal_lock::LockedFile;
 
 /// An immutable observation of the state at the original witness's head.
 /// Neither the view nor returned data authorizes inference or mutation.
+/// This Sparse-only view supports CJ03 and guarded CJ04, and rejects split-genesis headers.
 pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore> {
     _file: LockedFile,
     owner: CellPartitionOwnerV1,
@@ -77,7 +78,14 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
             .current()
             .map_err(|_| CellExecutionError::OwnerUnavailable)?
             .ok_or(CellExecutionError::AcknowledgedHistoryMissing)?;
-        let replayed = replay_journal(&mut file, &header, &specs, max_records, Some(head))?;
+        let replayed = replay_journal(
+            &mut file,
+            &header,
+            &specs,
+            max_records,
+            Some(head),
+            /*genesis*/ None,
+        )?;
         if !replayed.complete || replayed.head != Some(head) {
             return Err(CellExecutionError::CommitUncertain);
         }

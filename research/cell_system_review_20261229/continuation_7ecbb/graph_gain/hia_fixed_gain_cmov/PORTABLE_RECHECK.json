@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.cmov-portable-recheck.v1",
+  "status": "substantive_fields_identical",
+  "frozen_review_sha256": "31f80df4c1a533444c7e674fbaea42b691920a86564aad1f14a0a011dbe51b4c",
+  "recomputed_review_sha256": "e409d27a834f7bb9aad058a8408450d7fe5be619ded253cb0b55293161ab37fb",
+  "comparison_exclusions": [
+    "measurements.raw.path",
+    "measurements.frozen_workload.path",
+    "cost_ledger.raw.path",
+    "reproduction_audit_sources",
+    "retained_gzip_verification"
+  ],
+  "exclusion_reason": "Only historical versus current I/O locations, hashes of portable I/O adapters, and the newly explicit gzip/page-byte checks differ.",
+  "retained_gzip_verification": {
+    "measurements.json": {
+      "raw_bytes": 2020651,
+      "raw_sha256": "14055f94c62f6140a6fc69e13dd9d55cb70a15fca8165474882fe1aaac8f5250",
+      "retained_file": "measurements.json.gz",
+      "compressed_bytes": 48099,
+      "compressed_sha256": "158ffb51d559342fc05b6b20e084d66da3aa399798dca5ab9d96415bd825a076",
+      "verified": true
+    },
+    "full_cost_ledger.json": {
+      "raw_bytes": 1481701,
+      "raw_sha256": "60dd630b33d979e24bcd78a6a01499c72192faea634982161a9b5816610cea86",
+      "retained_file": "full_cost_ledger.json.gz",
+      "compressed_bytes": 338674,
+      "compressed_sha256": "097213a3fa695f43a5e0593c0f4a1216774a54541a08cdb24e68b6e386940b04",
+      "verified": true
+    },
+    "measurements_read_pages.json": {
+      "raw_bytes": 2260317,
+      "raw_sha256": "b9f4c5524a74ae5a2e51357d3e6026df8f45ade92ebde7504a336ffc57ee1879",
+      "retained_file": "measurements_read_pages.json.gz",
+      "compressed_bytes": 70654,
+      "compressed_sha256": "57eb9f8c7351a859335aa14fe05e5f40f42cfdc9f76f75a134199947fa3f0dc1",
+      "verified": true,
+      "verified_pages": 31,
+      "verbatim_content_reassembly_matched": true
+    },
+    "cost_read_pages.json": {
+      "raw_bytes": 1680393,
+      "raw_sha256": "c3fa6340f0258d58e06ea5f1759335f6b86aec0f36e30ab5dd43c4797b84800b",
+      "retained_file": "cost_read_pages.json.gz",
+      "compressed_bytes": 355837,
+      "compressed_sha256": "6d8ad8c72c3f59f70f0c109668540277230273c90024afaf9bbaa9ca87f5e682",
+      "verified": true,
+      "verified_pages": 23,
+      "verbatim_content_reassembly_matched": true
+    }
+  },
+  "native_executions": 0,
+  "vm_executions": 0
+}

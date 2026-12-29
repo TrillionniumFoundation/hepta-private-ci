@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.physical-time-extra-exact-counterexamples.v1",
+  "passed": true,
+  "cases": [
+    {
+      "case": "risk_discount_order",
+      "risk_after_discount": {
+        "numerator": -9,
+        "denominator": 16
+      },
+      "discount_after_risk": {
+        "numerator": -5,
+        "denominator": 8
+      },
+      "difference": {
+        "numerator": 1,
+        "denominator": 16
+      }
+    },
+    {
+      "case": "value_error_vs_policy_loss",
+      "uniform_action_error": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "selected_policy_loss": {
+        "numerator": 1,
+        "denominator": 5
+      }
+    }
+  ],
+  "model_calls": 0,
+  "native_calls": 0,
+  "training_updates": 0
+}

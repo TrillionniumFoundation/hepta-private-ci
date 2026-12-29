@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.completion-native-private-profile-compatibility.v1",
+  "observed_unix": 1798555043.9898689,
+  "installed_protocol": {
+    "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/colab_private_cpu600.py",
+    "bytes": 16064,
+    "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+    "source_ranges": [
+      {
+        "first_line": 18,
+        "last_line": 26,
+        "text": "MAX_FILES, MAX_FILE, MAX_TOTAL, MAX_BUNDLE = 16, 4 << 20, 8 << 20, 9 << 20\nPROCESS_PROFILE = {\n    'name': 'private-cpu-process-600-as16g-v1', 'wall_seconds': 600,\n    'cpu_soft_seconds': 550, 'cpu_hard_seconds': 560,\n    'address_space_bytes': 16 << 30, 'file_bytes': 4 << 20,\n    'nofile': 64, 'core_bytes': 0, 'nice': 15, 'affinity_count': 1,\n    'scope': 'scientific-child-process', 'cgroup_enforced': False,\n    'aggregate_memory_or_CPU_quota_claimed': False,\n}\n"
+      },
+      {
+        "first_line": 95,
+        "last_line": 112,
+        "text": "    require(isinstance(files, list) and 1 <= len(files) <= MAX_FILES, 'PRIVATE_FILE_COUNT')\n    names, inventory = set(), []\n    for row in files:\n        require(isinstance(row, dict) and set(row) == {'name', 'path', 'bytes', 'sha256'},\n                'PRIVATE_FILE_FIELDS')\n        name = row['name']\n        require(isinstance(name, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,119}', name)\n                and name not in names and name not in {'manifest.json', ATTESTATION, RESOURCE_ATTESTATION},\n                'PRIVATE_FILE_NAME')\n        require(type(row['bytes']) is int and 0 < row['bytes'] <= MAX_FILE\n                and isinstance(row['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', row['sha256'])\n                and isinstance(row['path'], str) and Path(row['path']).is_absolute(),\n                'PRIVATE_FILE_IDENTITY')\n        names.add(name)\n        inventory.append({k: row[k] for k in ('name', 'bytes', 'sha256')})\n    total = sum(row['bytes'] for row in inventory)\n    require(type(value['total_bytes']) is int and value['total_bytes'] == total <= MAX_TOTAL,\n            'PRIVATE_TOTAL_SIZE')\n"
+      }
+    ]
+  },
+  "native_binary": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_finite_horizon_ndu_candidate_v1/gates_v1/retained_binary/finite_moment_ndu_probe",
+    "bytes": 23645016,
+    "sha256": "ca7ae31b490aa7e9cde54610768b0a061e97208f978778df01f3949c871e5321"
+  },
+  "official_private_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "official_input_limits": {
+    "max_files": 16,
+    "per_file_bytes": 4194304,
+    "total_bytes": 8388608
+  },
+  "native_file_compatible": false,
+  "native_alone_within_total_limit": false,
+  "formal_provider_admission_attempted": false,
+  "provider_runtime_allocated": false,
+  "profile_modified": false,
+  "binary_modified_or_stripped": false,
+  "binary_split_into_source_or_private_inputs": false,
+  "elf_execution_compatibility": "not tested; byte-limit incompatibility already decisive",
+  "science_executed_by_this_review": false,
+  "fallback_route": "authorized independent ROG CPU execution after final run freeze review",
+  "scope": "Installed CPU600 profile only; no assertion that all possible provider profiles have the same contract"
+}
