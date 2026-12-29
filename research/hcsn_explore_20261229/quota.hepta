@@ -1,0 +1,44 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_probe_quota
+fn quota(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf)
+  z:usize = const() {"value":0}
+  i1:usize = const() {"value":8}
+  i2:usize = const() {"value":16}
+  i3:usize = const() {"value":24}
+  i4:usize = const() {"value":32}
+  i5:usize = const() {"value":40}
+  i6:usize = const() {"value":48}
+  ordinal:u64 = buffer.load.u64.le(src,z)
+  fee:u64 = buffer.load.u64.le(src,i1)
+  spent:u64 = buffer.load.u64.le(src,i2)
+  capacity:u64 = buffer.load.u64.le(src,i3)
+  debited:u64 = buffer.load.u64.le(src,i4)
+  previous:u64 = buffer.load.u64.le(src,i5)
+  enabled:u64 = buffer.load.u64.le(src,i6)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  four:u64 = const() {"value":4}
+  maximum:u64 = const() {"value":12}
+  earlier:u64 = int.sub.checked(ordinal,one)
+  rounds:u64 = int.div.checked(earlier,four)
+  product:u64 = int.mul.checked(rounds,four)
+  period:bool = compare.eq(product,earlier)
+  phase:bool = compare.eq(enabled,one)
+  unspent:bool = compare.eq(previous,zero)
+  request:bool = bool.and(period,phase)
+  available:bool = bool.and(request,unspent)
+  charge:u64 = int.add.checked(fee,debited)
+  local:u64 = int.add.checked(fee,spent)
+  balance:bool = compare.le(charge,capacity)
+  fits:bool = compare.le(local,maximum)
+  both:bool = bool.and(balance,fits)
+  approve:bool = bool.and(available,both)
+  grant:u64 = select(approve,one,zero)
+  newcharge:u64 = select(approve,charge,debited)
+  newlocal:u64 = select(approve,local,spent)
+  _ = buffer.store.u64.le(dst,z,grant)
+  _ = buffer.store.u64.le(dst,i1,newcharge)
+  _ = buffer.store.u64.le(dst,i2,newlocal)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
