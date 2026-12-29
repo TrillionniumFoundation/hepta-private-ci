@@ -210,3 +210,6 @@ fn witnessed_fence_deletion_or_corruption_preserves_evidence_and_fails_closed() 
         );
     }
 }
+
+#[path = "cell_parent_fence_replay_tests.rs"]
+mod replay;
