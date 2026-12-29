@@ -1,0 +1,36 @@
+diff --git a/codex-rs/hepta-agentd/tests/support/b04_local_task_tests.rs b/codex-rs/hepta-agentd/tests/support/b04_local_task_tests.rs
+index ca92691bdee58d7ffbc7da75765f6992d153c992..7dff7dc8967c227daa69a0e15840305830eef3e8 100644
+--- a/codex-rs/hepta-agentd/tests/support/b04_local_task_tests.rs
++++ b/codex-rs/hepta-agentd/tests/support/b04_local_task_tests.rs
+@@ -13,11 +13,11 @@
+ 
+ use super::pon_stage::Stage;
+ 
+-const REFERENCE: &str = "38afba218685f3641feb64c8e50e1819876de1a1971134993514fa2991189422";
+-const PRE: &str = "a5322b71679bfde94cd6dad0433904db17e2ef832376a4857137a6abcbc11c20";
+-const SUBMIT: &str = "803d319037077f9cd420313a592fdaaee4715410441bfaa7ca0390bebdfa05c2";
+-const COLD: &str = "b2822a442f6eb705c444cd959d939933687f2f6c8e4d237f29a653742ac6f8f6";
+-const BLOCK: &str = "1db59e0f4ad4cebbbad427ddad9474b840a112b227d0bc2bb13b041c8dddd1ef";
++const REFERENCE: &str = "1fc7af8ec38b8b701660e010ca139e39920859d2f0562071f3f0221b2cb0c45f";
++const PRE: &str = "bc014b83e21284bf3175e0d19855494be17dd70eaa5a5ceffee2b9527e798634";
++const SUBMIT: &str = "13187e4e27d68bdb3b683dd85a5d0825fa48328cf1f2d80f44bdd9c83ae6d661";
++const COLD: &str = "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8";
++const BLOCK: &str = "40ad963127e512303afb7dcbdf2b1f33cf4fa20ad86c3d25e54d3029c187c767";
+ 
+ pub(super) struct Exchange {
+     root: PathBuf,
+diff --git a/codex-rs/hepta-agentd/tests/support/b04_pon_stage_tests.rs b/codex-rs/hepta-agentd/tests/support/b04_pon_stage_tests.rs
+index cd34f11a0f4995e24f64555c76896cb82e0b6e89..fe5c98e6052d7b7f4e9f3b6d45450220c5df508c 100644
+--- a/codex-rs/hepta-agentd/tests/support/b04_pon_stage_tests.rs
++++ b/codex-rs/hepta-agentd/tests/support/b04_pon_stage_tests.rs
+@@ -54,8 +54,8 @@
+ use super::fleet;
+ use super::owners;
+ 
+-const WIRE: &[u8] = br#"{"chain_source":"660e56ddb933c9a30740599d86ea932d07dc6f5e","configuration_sha256":"587164e594fbd9e10024e563671529886934c4c227035c72268cbd852327a002","manifest_sha256":"5c1cff9c48852a7f42d7e69a7dc7545f3d31579b4486a53d208a7cca184a1308","packet_bytes":57412,"packet_sha256":"53279b321e4a1db820fec95b59daaadc720f9369a1ef27aee3c6bab34d51ad21","role":"task","schema":"hepta-pon-local-reference-v1","target_block":"1db59e0f4ad4cebbbad427ddad9474b840a112b227d0bc2bb13b041c8dddd1ef"}"#;
+-const REF_SHA: &str = "38afba218685f3641feb64c8e50e1819876de1a1971134993514fa2991189422";
++const WIRE: &[u8] = br#"{"chain_source":"878b8f9bbdd03b642ff9745283126232fa83210e","configuration_sha256":"dbd443386fbca14b87fdc6408f26292b653ea4d38f8b256d7e2cef75c87afbed","manifest_sha256":"27e8ba3ab2127eb9f930dcb853a63daa407033842a51d686b6f64abd3770eb5a","packet_bytes":57412,"packet_sha256":"971ac11074a13fd95476adec932807a7eebf488071775b6c1e479dacccdfb993","role":"task","schema":"hepta-pon-local-reference-v1","target_block":"40ad963127e512303afb7dcbdf2b1f33cf4fa20ad86c3d25e54d3029c187c767"}"#;
++const REF_SHA: &str = "1fc7af8ec38b8b701660e010ca139e39920859d2f0562071f3f0221b2cb0c45f";
+ const PROVIDER: &str = "provider/b04-local-v1";
+ const DESTINATION: &str = "local:pon-reference";
+ const SIGNER: &str = "b04-test-only";

@@ -1,0 +1,214 @@
+{
+  "build": {
+    "after": 58548527104,
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-pon-node",
+      "--features",
+      "pq-native-openssl",
+      "--test",
+      "pq_application_local_cli",
+      "--no-run",
+      "--message-format=json-render-diagnostics"
+    ],
+    "before": 58549755904,
+    "exit": 0,
+    "stderr": {
+      "bytes": 61,
+      "sha256": "0c35ff06edc78e4980fc60c9097544dd17cf1e5603a4f65ddd9d1ba3c3a800a7"
+    },
+    "stdout": {
+      "bytes": 136812,
+      "sha256": "75338845a89ce3b75084fa91f2f97c4cc62fcd75adff7df082b70e5f133e96e8"
+    }
+  },
+  "empty_before": true,
+  "export": {
+    "after": 58524155904,
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-pon-node",
+      "--features",
+      "pq-native-openssl",
+      "--test",
+      "pq_application_local_cli",
+      "--",
+      "--ignored",
+      "--exact",
+      "export::export_ordinary_npq6_task_and_evaluator_control_material",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "before": 58548396032,
+    "exit": 0,
+    "stderr": {
+      "bytes": 238,
+      "sha256": "29051b44bc5976d995e0b79960d7333182c9d2918bf4e7ae5bb0e987361a9e9a"
+    },
+    "stdout": {
+      "bytes": 1697,
+      "sha256": "2731f3343298253e55884169618539a7090363927f74a3b3af0a8c793e4ab225"
+    }
+  },
+  "features": [
+    "default",
+    "pq-native-openssl"
+  ],
+  "interrupted": {
+    "original_preflight": {
+      "bytes": 166,
+      "sha256": "c9e87aba9aead74f45d813edf72325a263307372fc4fdc88087fdb87011a547f"
+    },
+    "outer_exit": 1,
+    "reason": "post-build disk floor",
+    "sparse": {
+      "after": 59335344128,
+      "before": 55457861632,
+      "omitted": 36222,
+      "omitted_list_sha256": "0afecc755655e0a7d37cbdcec2caa469d19b0feac2203648217257efad4cccb0",
+      "original_untouched": true,
+      "target_started": false,
+      "tree": "e8c27b7b1dc739044b3caece4ee346994e826513"
+    },
+    "stderr": {
+      "bytes": 4697,
+      "sha256": "74a77754a05a12d8cda5f4f53b8db8150f7c8c0a5b167bfdb04d992840db9b29"
+    },
+    "stdout": {
+      "bytes": 136944,
+      "sha256": "ff3f0faaab8e77a03fac4e74319b21e7e1ca96949a80b51b1644c50041615d32"
+    },
+    "target_started": false
+  },
+  "lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+  "materials": {
+    "application.json": {
+      "bytes": 28629,
+      "sha256": "dbd443386fbca14b87fdc6408f26292b653ea4d38f8b256d7e2cef75c87afbed"
+    },
+    "evaluator/packet.bin": {
+      "bytes": 53323,
+      "sha256": "c41c39ad71568f10fc98fe962577fc25a8ad861634e496975ce1ecf78fcb3f25"
+    },
+    "evaluator/receiver/native.sqlite": {
+      "bytes": 1064960,
+      "sha256": "4e9b375bf410890c4b90482089c5a57cea102b11ced3928ba5b0ab5f108d8536"
+    },
+    "manifest.json": {
+      "bytes": 1507,
+      "sha256": "27e8ba3ab2127eb9f930dcb853a63daa407033842a51d686b6f64abd3770eb5a"
+    },
+    "owner-mismatch/packet.bin": {
+      "bytes": 57412,
+      "sha256": "971ac11074a13fd95476adec932807a7eebf488071775b6c1e479dacccdfb993"
+    },
+    "owner-mismatch/receiver/native.sqlite": {
+      "bytes": 278528,
+      "sha256": "9de903bb5cec266c9cfc861bca41d9d86ab6e8c9c00652af59441419397ed682"
+    },
+    "provider-loader/packet.bin": {
+      "bytes": 57412,
+      "sha256": "971ac11074a13fd95476adec932807a7eebf488071775b6c1e479dacccdfb993"
+    },
+    "provider-loader/receiver/native.sqlite": {
+      "bytes": 278528,
+      "sha256": "f8884dc05122f298a062a140ca589e8adc636cda193ac874fc974458449c8ce0"
+    },
+    "task/packet.bin": {
+      "bytes": 57412,
+      "sha256": "971ac11074a13fd95476adec932807a7eebf488071775b6c1e479dacccdfb993"
+    },
+    "task/receiver/native.sqlite": {
+      "bytes": 278528,
+      "sha256": "f8884dc05122f298a062a140ca589e8adc636cda193ac874fc974458449c8ce0"
+    }
+  },
+  "old_cli": "fe3c5633cab000cc0cda4d37d4d28621edd8b27b1aa70e297d3faa65aa759fa9",
+  "original_unchanged": true,
+  "packages": 162,
+  "preflight_after": {
+    "exit": 0,
+    "free": 58522759168,
+    "receipt": {
+      "bytes": 166,
+      "sha256": "c9e87aba9aead74f45d813edf72325a263307372fc4fdc88087fdb87011a547f"
+    },
+    "result": "PASS"
+  },
+  "preflight_before": {
+    "exit": 0,
+    "free": 58548535296,
+    "receipt": {
+      "bytes": 166,
+      "sha256": "c9e87aba9aead74f45d813edf72325a263307372fc4fdc88087fdb87011a547f"
+    },
+    "result": "PASS"
+  },
+  "production": false,
+  "resume": {
+    "bytes": 4486,
+    "sha256": "f8754c2fe4dad2f53f3b43b48df7144598356d2c352617bda5d60bf3e80e6d77"
+  },
+  "runner": {
+    "bytes": 8407,
+    "sha256": "3a8679465211393a16da2efa08aba8769b9b90caffc631ad759e42f01050183b"
+  },
+  "source": "878b8f9bbdd03b642ff9745283126232fa83210e",
+  "source_files": {
+    "AGENTS.md": {
+      "bytes": 1416,
+      "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
+    },
+    "scripts/project-preflight.sh": {
+      "bytes": 242,
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42127,
+      "sha256": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 2357,
+      "sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/pq_application_local_cli.rs": {
+      "bytes": 14863,
+      "sha256": "5f2140e4caebada3dca367607ceb54589bad865ff50ab35a0e28c187ded83a7a"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/pq_application_local_cli/export.rs": {
+      "bytes": 3773,
+      "sha256": "8fede219c2a3e15870e792c41f317f76e4de7f1d194ebbb6d1fd50c984a02f7a"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/pq_application_local_cli/fixture.rs": {
+      "bytes": 11030,
+      "sha256": "c10e4d999c4241e039423fd9cff0024e41e1bbb0a146a335aba33cc55d465dc8"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/pq_application_local_cli/fixture/tasks.rs": {
+      "bytes": 7285,
+      "sha256": "61a0ce54ad615c39d487553a0b03f011189b676b854aebf3db191a3ddf95f179"
+    }
+  },
+  "test_binary": {
+    "bytes": 12959528,
+    "sha256": "0866c087ebaf46f4e5e76fb7a642ecd99744f17fe2c54ed41164823803f2695b"
+  },
+  "test_target": "pq_application_local_cli-8d4277b97b2c78f7",
+  "tools": {
+    "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)"
+  },
+  "tree": "e8c27b7b1dc739044b3caece4ee346994e826513"
+}
