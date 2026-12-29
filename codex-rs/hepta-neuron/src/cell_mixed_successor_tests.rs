@@ -343,3 +343,6 @@ fn a_source_reset_separates_history_from_a_fresh_mixed_proposal() {
     assert_eq!(checked(receive(&owner, &renewed, &fresh)), Some(proposed));
     ports.counts(/*trace*/ 2, /*sparse*/ 2);
 }
+
+#[path = "cell_mixed_process_tests.rs"]
+mod process;
