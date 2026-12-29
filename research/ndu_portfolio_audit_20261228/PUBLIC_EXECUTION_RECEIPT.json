@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.ndu.public-colab-qualification.v1",
+  "request_id": "ndu-portfolio-ca8ebade3ce1-public-20261228-v3",
+  "provider": "colab",
+  "account_alias": "tomas",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "source_sha256": "b978fa61eb12b5d227e16193d048892ad748d88fc8e606213bd861314d0a2063",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "runtime_submit_attempts": 1,
+  "kernel_submit_attempts": 1,
+  "science_submit_attempts": 1,
+  "cloud_execution_stopped": true,
+  "release_phase": "released",
+  "release_submit_attempts": 1,
+  "missing_expected_artifacts": [],
+  "artifact_manifest": {
+    "bundle_receipt.json": {
+      "sha256": "483c32302a4a2e8d943f1064045414c22a5f5f0ea54a81b1f94e9b83fec51d6c",
+      "size": 2319
+    },
+    "c2_results.zip": {
+      "sha256": "2c6873dbdbef3962e8f0a5a2389645eeeffc488262c3ac59eb298cefadd8114c",
+      "size": 10425
+    },
+    "c2b_results.zip": {
+      "sha256": "270b8078d1d721b401484b8c2982c53456b05784724677ef4de1b9288a1ff7d6",
+      "size": 9229
+    },
+    "e2_qualification.zip": {
+      "sha256": "f5453e9f3637e6954e81ac7afd3a25b77bdd18bb209ee2007874e44a2f019e78",
+      "size": 13980
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "4339b79c6f2ac6d2570a73da09bb132a0082d42664d0e241ae54dc87180c4393",
+      "size": 2051
+    }
+  },
+  "timestamps": {
+    "planned": "2026-12-29T03:17:39.212341+00:00",
+    "executed": "2026-12-29T03:19:37.494506+00:00",
+    "collected": "2026-12-29T03:20:38.318636+00:00"
+  },
+  "phase_elapsed_seconds": {
+    "plan": 11.095501245999912,
+    "execute": 90.86749048099955,
+    "collect": 21.737318708000203
+  },
+  "previous_failed_attempt": {
+    "request_id": "ndu-portfolio-ca8ebade3ce1-c2-20261228-v2",
+    "scientific_state": "failed",
+    "missing_artifact": "c2_results.zip",
+    "cause": "Runtime injected duplicate script pathname into sys.argv; frozen standalone runner argparse rejected it before science execution.",
+    "stderr_bytes": 151,
+    "stderr_sha256": "dbe827887871d16a6dd25875442e6c3644e68d2559d109b29fd3497e3c026414",
+    "collected": true,
+    "owned_runtime_released": true
+  },
+  "repair_scope": "New source materializes each unchanged scientific runner and invokes normal subprocess argv; previous runner and failure receipts remain immutable.",
+  "evidence_scope": "Synthetic numerical qualifications only; no private natural feature bank, media decoding, natural-task training or superiority claim.",
+  "private_receipt_sha256": {
+    "plan.private.json": "67d150f51db63f2af0c93cbaae6bbc815f9815e7cda970ab196e5d83551dca23",
+    "execute.private.json": "4452c77bc023271e1a9e2084bcfafac32c7d445d381494721a1ccd894da89425",
+    "collect.private.json": "9a6cd7251b9c9412479c5badc990a6d87f45abb498e140d3651e0809397fab73"
+  }
+}
