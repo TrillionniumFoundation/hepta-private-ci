@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.moment-risk-v2.pre-run.v1",
+  "scope": "Opt-in scalar from_moments_v2 only; no variance, gradient, monotonicity, actor or critic API claim",
+  "v1_commit": "17bc5b840e93e931f7163784ef8764cffd7c4472",
+  "v1_sha256": "a03626e97176fd46bdc49c9015b261cbb04daf948514992f5e7b7fac9b74dbec",
+  "unit_methods": 12,
+  "high_precision_reference": {
+    "library": "mpmath",
+    "decimal_digits": 450,
+    "equation": "canonical H(u) with log(cosh(u)); Newton, normalized equation",
+    "maximum_root_error_ulps": 8
+  },
+  "ordinary_brent": {
+    "xtol": 5e-15,
+    "rtol": 1e-14,
+    "maximum_difference": 2e-13
+  },
+  "compatibility": {
+    "cases": 128,
+    "seed": 29471,
+    "events": [
+      3,
+      5,
+      8,
+      13
+    ],
+    "dt": [
+      0.05,
+      0.5,
+      1
+    ],
+    "global_factor": 0.7,
+    "successor_range": [
+      -4,
+      0
+    ],
+    "reward_range": [
+      -0.2,
+      0
+    ],
+    "consume_original_two_moment_perturbation_draws": true,
+    "maximum_legacy_value_difference": 1e-12,
+    "maximum_brent_difference": 1e-12,
+    "aggregate_inputs_from_frozen_V1": "Only scalar value path is qualified; aggregation is not claimed fixed"
+  },
+  "execution": "Local CPU only; no installation, Rust, training or Colab",
+  "retention": "Keep every first run and failure. New evidence does not replace V1 artifacts."
+}
