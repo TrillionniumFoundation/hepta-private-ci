@@ -20,6 +20,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_INTUITION_ENCODING").is_some() {
         link_native("intuition_encoding");
     }
+    if std::env::var_os("CARGO_FEATURE_INTUITION_PROFILE_ENCODING").is_some() {
+        link_native("intuition_profile_encoding");
+    }
     if std::env::var_os("CARGO_FEATURE_OBJECTIVE_TIMESTAMP").is_some() {
         link_native("objective_timestamp");
     }

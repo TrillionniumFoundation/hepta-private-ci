@@ -4563,6 +4563,54 @@
       "source_sha256": "43ca3f17ecb9510f7b49694d13ce62cb6a0124f8a7208dce037d6a301be6a91c",
       "authored_from_revision": "d5c334f7fb42276ab8aa4f6f070debaf51a52358",
       "abi_contract": "hia/control_ndu_binding.buffer_contract.json"
+    },
+    {
+      "module": "intuition_profile_encoding",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_profile_encoding.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Canonical policy-profile identity and evaluator qualification payload on the existing Intelligence V3 and Intuition V4 production call chain. HIA owns domain bytes including NUL, field ordering, identifier length, big-endian scalar widths and risk tag emission. Original profile-shape validation and first-error order remain in the caller; typed inverse-only admission precedes the existing standard hash. Signature verification, RNG, scoring/model execution, writers and authority remain with their existing owners. No whole-owner migration or historical qualification transfer is claimed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-profile-encoding"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-profile-encoding"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-profile-encoding"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_profile_encoding_abi.py",
+      "source_revision": null,
+      "source_git_blob": "bb1045fd02972ee1ce5dc445de176a410ff0c53e",
+      "source_sha256": "89b05300dd6fb249629eca6087a76e57e3e12f93fa2ea8d3c1e6837f08b68b9b",
+      "authored_from_revision": "e89169b3154d62a3798496eb8aa608229952c8a0",
+      "abi_contract": "hia/intuition_profile_encoding.buffer_contract.json",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

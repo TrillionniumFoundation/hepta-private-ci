@@ -100,6 +100,7 @@ impl From<CalibratedError> for QualifiedCalibratedError {
 /// Canonical identity of the current-generation policy profile. The digest is
 /// stable over exact model/scorer lineage, frozen qualification data, thresholds
 /// and risk routing semantics.
+#[cfg(not(feature = "hia-native"))]
 pub fn canonical_policy_profile_digest_v1(
     profile: &CanonicalPolicyProfileV1,
 ) -> Result<Digest32, QualifiedCalibratedError> {
@@ -134,6 +135,14 @@ pub fn canonical_policy_profile_digest_v1(
     bytes.extend_from_slice(&profile.maximum_in_domain_score.raw().to_be_bytes());
     bytes.push(risk_rule_code(profile.risk_rule));
     Ok(Digest32::of_bytes(&bytes))
+}
+
+#[cfg(feature = "hia-native")]
+pub fn canonical_policy_profile_digest_v1(
+    profile: &CanonicalPolicyProfileV1,
+) -> Result<Digest32, QualifiedCalibratedError> {
+    validate_profile_shape(profile)?;
+    Ok(crate::profile_encoding_native::profile_digest(profile))
 }
 
 /// Payload signed by the legal-set generator. It binds the exact state and the
@@ -322,6 +331,7 @@ const fn risk_requires_slow_path(rule: CanonicalRiskRuleV1, risk: RiskClass) -> 
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 const fn risk_rule_code(rule: CanonicalRiskRuleV1) -> u8 {
     match rule {
         CanonicalRiskRuleV1::HighOnlySlowPath => 0,

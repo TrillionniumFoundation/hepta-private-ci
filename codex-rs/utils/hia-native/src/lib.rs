@@ -54,6 +54,7 @@ impl Error for NativeAbiError {}
     feature = "federation-terminal-plan",
     feature = "intuition-calibrated",
     feature = "intuition-encoding",
+    feature = "intuition-profile-encoding",
     feature = "objective-timestamp",
     feature = "objective-compile-plan",
     feature = "artifact-lifecycle",
@@ -694,3 +695,8 @@ pub use federation_terminal_plan::federation_terminal_plan;
 mod intuition_encoding;
 #[cfg(feature = "intuition-encoding")]
 pub use intuition_encoding::intuition_encoding;
+
+#[cfg(feature = "intuition-profile-encoding")]
+mod intuition_profile_encoding;
+#[cfg(feature = "intuition-profile-encoding")]
+pub use intuition_profile_encoding::intuition_profile_encoding;
