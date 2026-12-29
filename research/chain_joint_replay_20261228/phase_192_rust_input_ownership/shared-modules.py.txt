@@ -1,0 +1,32 @@
+from pathlib import Path
+import json,subprocess,os,shutil,collections,hashlib,time
+base=Path.home()/'work'/'pon-joint-660e56d-a09f6a4-ce49'
+repos=["TrillionniumFoundation/Trillionnium-Chain","TrillionniumFoundation/hepta-private-ci"]
+tips=['660e56ddb933c9a30740599d86ea932d07dc6f5e','6f9c1d5adba582098378573a56cee66a112c15ec']
+pin=lambda b:hashlib.sha256(b).hexdigest()
+def run(*args,cwd=base,timeout=260):
+ c=subprocess.run(args,cwd=cwd,capture_output=True,env={**os.environ,'GIT_TERMINAL_PROMPT':'0','GH_PROMPT_DISABLED':'1'},timeout=timeout)
+ if c.returncode: print(c.returncode,c.stderr.decode()[-300:]);raise RuntimeError(args[:3])
+ return c.stdout.decode()
+r=base/'r4'
+w=r/'step125-bz-clock'
+x=r/'step118-tcx';s=w/'source'; t=w/'tmp';a=w/'artifacts'
+os.nice(12)
+os.environ.update(PATH=str(Path.home()/'.cargo/bin')+':'+os.environ['PATH'],PYTHONDONTWRITEBYTECODE='1',RUSTUP_OFFLINE='1',CARGO_HOME=str(w/'cargo'),CARGO_TARGET_DIR=str(a),CARGO_NET_OFFLINE='true',GIT_NO_LAZY_FETCH='1',GIT_ALLOW_PROTOCOL='file',GIT_OPTIONAL_LOCKS='0',CARGO_TERM_COLOR='never',CARGO_INCREMENTAL='0',CARGO_PROFILE_DEV_DEBUG='0',CARGO_PROFILE_TEST_DEBUG='0',CARGO_BUILD_JOBS='1',TMPDIR=str(t),TMP=str(t),TEMP=str(t))
+def write(p,b):
+ if p.exists():assert p.read_bytes()==b, p.name
+ else:
+  with p.open('xb') as f:f.write(b)
+n=w/'research-pass'
+import zlib,base64
+tree=json.loads((n/'declared-tree.json').read_bytes())
+selected=['codex-rs/hepta-types/src/lib.rs','codex-rs/hepta-agentd/src/retained_selection.rs']
+answer={}
+for f in selected:
+ if f in tree['delta']:raise RuntimeError('different input')
+ b=(w/'strict562/src'/f).read_bytes();h=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+ if tree['prior'][f]!=['100644',h] or (w/'strict883/src'/f).read_bytes()!=b:raise RuntimeError('input')
+ if b'/home/'in b or b'/Users/'in b or len(b)>167772:raise RuntimeError('bound')
+ answer[f]=[h,pin(b),base64.b64encode(zlib.compress(b,9)).decode()]
+raw=(json.dumps(answer,sort_keys=True,separators=(',',':'))+'\n').encode()
+print('LINKED',pin(raw),base64.b64encode(zlib.compress(raw,9)).decode())

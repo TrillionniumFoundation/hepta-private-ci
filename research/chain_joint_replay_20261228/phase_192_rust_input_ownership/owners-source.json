@@ -1,0 +1,111 @@
+{
+ "562": {
+  "cfg_test_file_in_glob": false,
+  "delta_outside": [
+   "codex-rs/hepta-agentd/src/research_joint_portfolio.rs",
+   "codex-rs/hepta-agentd/src/research_joint_portfolio_tests.rs",
+   "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs"
+  ],
+  "excluded_count": 13,
+  "owners": {
+   "hepta-agentd": {
+    "all_rust": 136,
+    "declared": 134,
+    "digest": "ca8e06b672111cd7a8dd068d0ee07e5e285874c294b74d0675ed2aacaa22d012",
+    "excluded": {
+     "codex-hepta-agentd": "src/main.rs",
+     "hepta-agentd-browser": "src/bin/hepta-agentd-browser.rs"
+    },
+    "incoming": [
+     "codex-rs/hepta-agentd/src/lib.rs"
+    ]
+   },
+   "hepta-bellman-operator": {
+    "all_rust": 23,
+    "declared": 23,
+    "digest": "0cc8dea190823e16f7864f6aa19142e3b182a1a4fbcb6ad62105121b30958e39",
+    "excluded": {},
+    "incoming": [
+     "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+     "codex-rs/hepta-bellman-operator/src/joint_world_model.rs"
+    ]
+   },
+   "hepta-fleet": {
+    "all_rust": 22,
+    "declared": 21,
+    "digest": "f772dddfa7422faad85a08476f333ab9eafa0706e86f6c9f54fff4901ebf3636",
+    "excluded": {
+     "hepta-fleet-leased": "src/bin/hepta-fleet-leased.rs"
+    },
+    "incoming": []
+   },
+   "hepta-infer-worker-host": {
+    "all_rust": 64,
+    "declared": 61,
+    "digest": "4f55ed6e1a83dfa16196d1b2e51e853446fe0c815e8020ddf887ed448791dcc8",
+    "excluded": {
+     "hepta-infer-worker": "src/bin/hepta-infer-worker.rs",
+     "hepta-neuron-microbatch-qualification": "src/bin/hepta-neuron-microbatch-qualification.rs",
+     "test_final_use_issuer": "src/bin/test_final_use_issuer.rs"
+    },
+    "incoming": []
+   },
+   "hepta-ndu": {
+    "all_rust": 56,
+    "declared": 51,
+    "digest": "11ea08d6261996d3ff28033b15497f06628806a5162c29163d6ac35482aad3dd",
+    "excluded": {
+     "ndu-feedback-generation": "src/bin/ndu-feedback-generation.rs",
+     "ndu-group-control": "src/bin/ndu-group-control.rs",
+     "ndu-group-replay": "src/bin/ndu-group-replay.rs",
+     "ndu-modality-portfolio": "src/bin/ndu-modality-portfolio.rs",
+     "ndu-named-host-qualification": "src/bin/ndu-named-host-qualification.rs"
+    },
+    "incoming": [
+     "codex-rs/hepta-ndu/src/lib.rs",
+     "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+     "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs"
+    ]
+   },
+   "hepta-neuron": {
+    "all_rust": 101,
+    "declared": 100,
+    "digest": "49e14a09b2afe7469f2cf5c75a9d782e528e3e0301424a87e68f4ab22ac89267",
+    "excluded": {
+     "hepta-cell-population": "src/bin/hepta-cell-population/main.rs"
+    },
+    "incoming": []
+   },
+   "hepta-types": {
+    "all_rust": 38,
+    "declared": 37,
+    "digest": "c58ba2ecf2a2bcbc9d3b2cafee9caff82f2905d602b5afd166a9f2647a822658",
+    "excluded": {
+     "platform-types-registry-bench": "src/bin/platform-types-registry-bench.rs"
+    },
+    "incoming": []
+   }
+  },
+  "scope_count": 427
+ },
+ "macro": {
+  "calls": {
+   "hepta-agentd": 19,
+   "hepta-bellman-operator": 3,
+   "hepta-fleet": 3,
+   "hepta-infer-worker-host": 3,
+   "hepta-ndu": 3,
+   "hepta-neuron": 3,
+   "hepta-types": 3
+  },
+  "formulas": {
+   "binaries": 325,
+   "crate_data": 324,
+   "lib_rule": 349,
+   "lib_srcs": 331,
+   "library_call": 350,
+   "test_only_call": 373
+  }
+ },
+ "production_activation": false
+}

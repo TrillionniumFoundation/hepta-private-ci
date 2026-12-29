@@ -1,0 +1,27 @@
+from pathlib import Path
+import json,subprocess,os,shutil,collections,hashlib,time
+base=Path.home()/'work'/'pon-joint-660e56d-a09f6a4-ce49'
+repos=["TrillionniumFoundation/Trillionnium-Chain","TrillionniumFoundation/hepta-private-ci"]
+tips=['660e56ddb933c9a30740599d86ea932d07dc6f5e','6f9c1d5adba582098378573a56cee66a112c15ec']
+pin=lambda b:hashlib.sha256(b).hexdigest()
+def run(*args,cwd=base,timeout=260):
+ c=subprocess.run(args,cwd=cwd,capture_output=True,env={**os.environ,'GIT_TERMINAL_PROMPT':'0','GH_PROMPT_DISABLED':'1'},timeout=timeout)
+ if c.returncode: print(c.returncode,c.stderr.decode()[-300:]);raise RuntimeError(args[:3])
+ return c.stdout.decode()
+r=base/'r4'
+w=r/'step125-bz-clock'
+x=r/'step118-tcx';s=w/'source'; t=w/'tmp';a=w/'artifacts'
+os.nice(12)
+os.environ.update(PATH=str(Path.home()/'.cargo/bin')+':'+os.environ['PATH'],PYTHONDONTWRITEBYTECODE='1',RUSTUP_OFFLINE='1',CARGO_HOME=str(w/'cargo'),CARGO_TARGET_DIR=str(a),CARGO_NET_OFFLINE='true',GIT_NO_LAZY_FETCH='1',GIT_ALLOW_PROTOCOL='file',GIT_OPTIONAL_LOCKS='0',CARGO_TERM_COLOR='never',CARGO_INCREMENTAL='0',CARGO_PROFILE_DEV_DEBUG='0',CARGO_PROFILE_TEST_DEBUG='0',CARGO_BUILD_JOBS='1',TMPDIR=str(t),TMP=str(t),TEMP=str(t))
+def write(p,b):
+ if p.exists():assert p.read_bytes()==b, p.name
+ else:
+  with p.open('xb') as f:f.write(b)
+n=w/'research-pass'
+for name in ['hepta-agentd','hepta-bellman-operator','hepta-ndu','hepta-types','hepta-fleet','hepta-neuron','hepta-infer-worker-host']:
+ p=w/'strict883'/'src/codex-rs'/name/'BUILD.bazel';q=w/'strict562'/'src/codex-rs'/name/'BUILD.bazel'
+ if not p.exists():print('no',name);continue
+ raw=p.read_bytes();print(name,len(raw),raw==q.read_bytes())
+ for line in raw.decode().splitlines():
+  if line.startswith(('load(','rust_','codex_','hepta_'))or 'srcs ='in line or 'exclude ='in line or 'crate_root ='in line:print(line[:140])
+print('UTC',time.strftime('%FT%TZ',time.gmtime()))
