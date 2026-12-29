@@ -179,6 +179,12 @@ fn positive_misses_keep_duplicates_render_fallback_and_debug_order() {
             "match:second",
             "match:first",
             "match:second",
+            "match:first",
+            "match:second",
+            "match:first",
+            "match:second",
+            "match:first",
+            "match:second",
             "debug:first",
             "debug:second"
         ]
@@ -292,6 +298,10 @@ fn callback_panics_stop_at_the_original_effect() {
                 "match:later",
                 "match:first",
                 "match:later",
+                "match:first",
+                "match:later",
+                "match:first",
+                "match:later",
                 "debug:first",
             ],
             _ => unreachable!("the test uses only actual Rule effects"),
@@ -379,6 +389,6 @@ fn complete_positive_collection_exceeds_one_mebibyte_without_a_list_cap() {
             .iter()
             .filter(|entry| entry.as_str() == "match:one")
             .count(),
-        257
+        2 * 257
     );
 }
