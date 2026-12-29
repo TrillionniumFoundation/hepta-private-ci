@@ -1,0 +1,74 @@
+{
+  "commands": 23,
+  "distinct_chunks_before_after": [
+    14,
+    12
+  ],
+  "envelopes": {
+    "first": {
+      "base64_chars": 2584,
+      "payload_B": 131076,
+      "raw_B": 133499,
+      "raw_sha256": "4afb41eb0b6b9e8ceff97925be58891d4f486911fe69cac1d5dd7f8e014c359a",
+      "zlib_B": 1938
+    },
+    "second_delta": {
+      "base64_chars": 1504,
+      "payload_B": 32768,
+      "raw_B": 35191,
+      "raw_sha256": "c90b8cd881d135977fcf0ba612dcd5012bb79b037bcd673a299672f0313c3d0c",
+      "zlib_B": 1127
+    },
+    "second_full": {
+      "base64_chars": 2512,
+      "payload_B": 131076,
+      "raw_B": 133499,
+      "raw_sha256": "0c6e092db1287034609ca62130ae1d1c393264ddf83f54f86ba6036db49dc3eb",
+      "zlib_B": 1883
+    }
+  },
+  "forward_ascii_before_newlines": 4088,
+  "forward_payload_B": 163844,
+  "forward_raw_B": 168690,
+  "historical_selections": 3,
+  "new_chunk_indices": [
+    3,
+    7
+  ],
+  "receiver_head": "A",
+  "retention_tests": [
+    "rollback-only",
+    "reader-only"
+  ],
+  "schema": "two-directory-tcv1-lab",
+  "shared_B": 98308,
+  "shared_chunks": 10,
+  "shared_members": 1,
+  "shared_raw_files": 2,
+  "source_head": "B",
+  "steps": [
+    "init",
+    "init",
+    "bundle",
+    "bundle",
+    "publish",
+    "export",
+    "publish",
+    "hold",
+    "publish",
+    "export",
+    "publish",
+    "finish",
+    "gc",
+    "export",
+    "hold",
+    "rollback",
+    "gc",
+    "finish",
+    "gc",
+    "read",
+    "publish",
+    "export",
+    "read"
+  ]
+}
