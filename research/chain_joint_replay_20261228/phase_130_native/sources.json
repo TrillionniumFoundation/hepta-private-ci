@@ -1,0 +1,376 @@
+{
+  "commits": {
+    "85": {
+      "sha": "878b8f9bbdd03b642ff9745283126232fa83210e",
+      "parent": "e4ba4e71265e5089d1d6c5f63b58d9f47bf1864f",
+      "tree": "e8c27b7b1dc739044b3caece4ee346994e826513"
+    },
+    "88": {
+      "sha": "997c6c45a1642c98d657e6fe238ea1bbd69c9d40",
+      "parent": "bef7db77353dafa52baa256b518c54c39ad138e8",
+      "tree": "9069079b6c3ca74d785bf44d3b10387d4641ad0c"
+    },
+    "89": {
+      "sha": "bdd8acb15d5e0dae5d43249d34110ec7370f848b",
+      "parent": "bef7db77353dafa52baa256b518c54c39ad138e8",
+      "tree": "8ce412aba64679f4164e01dca93ebb85c9140347"
+    },
+    "90": {
+      "sha": "df335ebe113727829a58f2a29b8bcf1123610eea",
+      "parent": "bdd8acb15d5e0dae5d43249d34110ec7370f848b",
+      "tree": "fbd5cddc619085de4afe2de50a4d09d58375c920"
+    },
+    "91": {
+      "sha": "0992ec708fa08ade6a2128e21262f88a0f714e35",
+      "parent": "df335ebe113727829a58f2a29b8bcf1123610eea",
+      "tree": "538f5baf08762f5d5a1ca34b44334ee6a2001b1b"
+    },
+    "96": {
+      "sha": "d3f1e0222d6f905722017bc370ab4c701b379b04",
+      "tree": "27cba21f2ffaff819e9c195f1ddf8b6f4e266fb3",
+      "parent": "3d6423ea9d3feb5539713af41888a7dd027ffa0c"
+    }
+  },
+  "sources": {
+    "trillionnium/Cargo.toml": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": "140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": "433712fbe135626c520b88e55c58e62198d50d07",
+    ".github/workflows/trnm-required-baseline.yml": "7837ff18f48b3cb9b0d38f161fc8f27a9fdbf919",
+    "scripts/ci/prepare_pq_provider.sh": "0ce5ac9563282db998a66402a74bdafa2cf7a051",
+    "trillionnium/crates/trnm-pon-node/tests/pq_application_local_cli.rs": "3b201b4bf3efa7b1206d5f92525b070444e2fdef",
+    "trillionnium/crates/trnm-pon-node/tests/pq_application_local_feature_off.rs": "050c36d2ce7340b130feb635d151348cc1fb17bb",
+    "trillionnium/crates/trnm-release-bundle/Cargo.toml": "3bb6a071982b4c21be5a8a4481d0e46276f42a57",
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
+    "trillionnium/crates/trnm-pon-node/tests/pq_application_migration_v6.rs": "b68f23d6013cb03553e17980e2c4507231f5d2ee",
+    "docs/security/PQ_APPLICATION_AUTHORIZATION_V6.md": "1905a75598844c3f86bd71111ee1cef8fbff1b51",
+    "trillionnium/crates/trnm-crypto-primitives/tests/pq_openssl_native.rs": "b25837b85608c6ef452139c1fe918a0f0553d091",
+    "trillionnium/crates/trnm-pon-node/tests/support/pq_application_migration_v6.rs": "5c745b1b2ea861923b8a1a3cb4d2b9e3467ca12a",
+    "trillionnium/crates/trnm-pon-node/src/pq_application_local/config.rs": "196d83be902378428db6a58e09e01656f83a4e74",
+    "trillionnium/crates/trnm-pon-node/src/pq_application_local.rs": "0d0e96a9653b6d1e45df498b3dac0cc86295cbf3"
+  },
+  "changes85to89": [
+    3,
+    0,
+    [
+      "trillionnium/crates/trnm-pon-node/src/store/growth/tests/confirmation.rs"
+    ]
+  ],
+  "changes89to90": [
+    1,
+    0,
+    [
+      "trillionnium/crates/trnm-pon-node/tests/pq_application_migration_v6.rs"
+    ]
+  ],
+  "changed_test_blob": "ad3a9a4d3ae2c1babf644b7607705232cad0fb11",
+  "overlay": {
+    "head": "bdd8acb15d5e0dae5d43249d34110ec7370f848b",
+    "tree": "8ce412aba64679f4164e01dca93ebb85c9140347",
+    "parent": "bef7db77353dafa52baa256b518c54c39ad138e8",
+    "file": "trillionnium/crates/trnm-pon-node/src/store/growth/tests/confirmation.rs",
+    "before": "ded1f1c51eddc5c8697cb8bfb6f1ae70c675aad3",
+    "after": "d895817c18262f320796be19fcccdbdd9648528b"
+  },
+  "changes89to91": [
+    2,
+    0,
+    [
+      [
+        "trillionnium/crates/trnm-data-availability/tests/fixtures/safetensors_080/generate.py",
+        "added",
+        25,
+        0
+      ],
+      [
+        "trillionnium/crates/trnm-data-availability/tests/fixtures/safetensors_080/tensors.hex",
+        "added",
+        1,
+        0
+      ],
+      [
+        "trillionnium/crates/trnm-data-availability/tests/safetensors_080.rs",
+        "added",
+        154,
+        0
+      ],
+      [
+        "trillionnium/crates/trnm-pon-node/tests/pq_application_migration_v6.rs",
+        "modified",
+        117,
+        0
+      ]
+    ]
+  ],
+  "changes90to91": [
+    1,
+    0,
+    [
+      [
+        "trillionnium/crates/trnm-data-availability/tests/fixtures/safetensors_080/generate.py",
+        "added",
+        25,
+        0
+      ],
+      [
+        "trillionnium/crates/trnm-data-availability/tests/fixtures/safetensors_080/tensors.hex",
+        "added",
+        1,
+        0
+      ],
+      [
+        "trillionnium/crates/trnm-data-availability/tests/safetensors_080.rs",
+        "added",
+        154,
+        0
+      ]
+    ]
+  ],
+  "reference85": {
+    "manifest_digest": "ed237b3d575e94f7d7bfbb041ccef5b011c93886b166e28d2b3273ac2fb8b96c",
+    "workspace_sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+    "lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+    "feature_profile": {
+      "trnm-crypto-primitives": [
+        "default",
+        "pq-native-openssl"
+      ],
+      "trnm-data-availability": [
+        "default"
+      ],
+      "trnm-mvcc-fee": [
+        "default",
+        "pq-native-openssl"
+      ],
+      "trnm-peer-lease": [
+        "candidate-recovery-socket",
+        "default"
+      ],
+      "trnm-pon-node": [
+        "default",
+        "pq-native-openssl",
+        "pq-root-v3"
+      ],
+      "trnm-release-bundle": [
+        "default",
+        "pq-root-v3"
+      ],
+      "trnm-service-settlement": [
+        "default"
+      ],
+      "trnm-task-kernel": [
+        "default"
+      ]
+    },
+    "test_target_sha256": "a79f4a37abee27776e44943ca449883f0154152b123858faac51197bac19ced2",
+    "target_projection_sha256": "4dc8b625dac280d02a4ed4f7fdb2ad0c444788c35525ef0a174980c18f598e3d",
+    "external_crates": {
+      "ml_dsa": "ml-dsa@0.1.1",
+      "openssl": "openssl@0.10.81",
+      "openssl_macros": "openssl-macros@0.1.1",
+      "openssl_sys": "openssl-sys@0.9.117"
+    }
+  },
+  "selectors": [
+    [
+      "ordinary",
+      "trnm-pon-node",
+      "pq_application_local_cli",
+      "ordinary_npq6_receiver_replays_the_entire_application_history_via_cli",
+      false
+    ],
+    [
+      "anchor",
+      "trnm-pon-node",
+      "pq_application_migration_v6",
+      "npq6_anchored_claim_preserves_obligations_rotates_and_cold_reopens",
+      false
+    ],
+    [
+      "history",
+      "trnm-pon-node",
+      "pq_application_migration_v6",
+      "anchored_npq6_history_replays_across_rotation_and_reward_maturity",
+      true
+    ],
+    [
+      "adapter",
+      "trnm-crypto-primitives",
+      "pq_openssl_native",
+      "adapter_and_direct_evp_interoperate_on_the_same_native_frame",
+      false
+    ],
+    [
+      "fixture",
+      "trnm-data-availability",
+      "safetensors_080",
+      "official_safetensors_080_tmt1_and_resident_readback",
+      false
+    ],
+    [
+      "purposes",
+      "trnm-crypto-primitives",
+      "pq_openssl_native",
+      "all_six_purposes_use_actual_native_sign_and_verify",
+      false
+    ],
+    [
+      "root",
+      "trnm-crypto-primitives",
+      "pq_root_v3_native",
+      "exact_oid_native_generation_and_cross_backend_ml87_verification_work",
+      false
+    ],
+    [
+      "account",
+      "trnm-pon-node",
+      "pq_account_native",
+      "real_node_pq_account_packets_work_forks_reorg_and_cold_replay",
+      false
+    ],
+    [
+      "transaction",
+      "trnm-crypto-primitives",
+      "tpq1_evp_interop",
+      "transaction",
+      false
+    ],
+    [
+      "artifact_publication",
+      "trnm-crypto-primitives",
+      "tpq1_evp_interop",
+      "artifact_publication",
+      false
+    ],
+    [
+      "evaluation_receipt",
+      "trnm-crypto-primitives",
+      "tpq1_evp_interop",
+      "evaluation_receipt",
+      false
+    ],
+    [
+      "model_release",
+      "trnm-crypto-primitives",
+      "tpq1_evp_interop",
+      "model_release",
+      false
+    ],
+    [
+      "data_custody",
+      "trnm-crypto-primitives",
+      "tpq1_evp_interop",
+      "data_custody",
+      false
+    ],
+    [
+      "peer_identity",
+      "trnm-crypto-primitives",
+      "tpq1_evp_interop",
+      "peer_identity",
+      false
+    ]
+  ],
+  "transition": {
+    "base": "0992ec708fa08ade6a2128e21262f88a0f714e35",
+    "candidate": "d3f1e0222d6f905722017bc370ab4c701b379b04",
+    "changed": [
+      [
+        "config/pon/joint-consensus-qualification-v1.json",
+        "modified",
+        "21b8daabb5274e286dd2ee88368010930a9d9de3",
+        2,
+        2
+      ],
+      [
+        "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+        "modified",
+        "b52e2f4586bcf2c1a079c047c4e2df3abb4ed9f3",
+        1,
+        1
+      ],
+      [
+        "trillionnium/crates/trnm-data-availability/src/cell/archive.rs",
+        "modified",
+        "cd9ad3b324e19ad96a4cb893b2c10cfe6a063a24",
+        40,
+        10
+      ],
+      [
+        "trillionnium/crates/trnm-data-availability/src/cell/archive_tests.rs",
+        "modified",
+        "d4633c7dbf902990bb39fed7fa01bdc06d7aaa3f",
+        124,
+        0
+      ],
+      [
+        "trillionnium/crates/trnm-data-availability/tests/adopted/route_resume.rs",
+        "added",
+        "69a640eee254e763555d76d13430057874124594",
+        389,
+        0
+      ],
+      [
+        "trillionnium/crates/trnm-data-availability/tests/route_hot.rs",
+        "modified",
+        "003fdb79d00f90e715ba1d4b5c84635e6cbfb7f8",
+        2,
+        0
+      ],
+      [
+        "trillionnium/crates/trnm-pon-node/src/store/funding/tests.rs",
+        "modified",
+        "9b6fcea92a1a339ff3c6c28c7672999b819cc664",
+        340,
+        3
+      ],
+      [
+        "trillionnium/crates/trnm-pon-node/src/store/growth.rs",
+        "modified",
+        "c127df28fc500dcecd604fead8ce953fd8bca5ef",
+        24,
+        1
+      ],
+      [
+        "trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs",
+        "modified",
+        "efe34a4e6ccccbf3ee4a0610f1b25f7d770bd91d",
+        3,
+        2
+      ],
+      [
+        "trillionnium/crates/trnm-pon-node/src/store/growth/tests/confirmation.rs",
+        "modified",
+        "db89806c1ab38a40ce4910f1ddfabc20c79597a7",
+        86,
+        0
+      ]
+    ],
+    "history": [
+      [
+        "c04c283b867e66126b854538a28f521349b9739f",
+        "66ec9411b7e2bb88911c4c76ae5b1db7d47098f3",
+        "0992ec708fa08ade6a2128e21262f88a0f714e35"
+      ],
+      [
+        "f7107cf6d020300b8c6c28b57fcd21ae99274c4a",
+        "10e07414a67ca1549a28b5a20c57ef5825cd8bf6",
+        "c04c283b867e66126b854538a28f521349b9739f"
+      ],
+      [
+        "8115db44df8d1cec656fb28747a6bb71441ca83b",
+        "eb96facb236a5fb3fdd6858ac4656746789ffbfd",
+        "f7107cf6d020300b8c6c28b57fcd21ae99274c4a"
+      ],
+      [
+        "3d6423ea9d3feb5539713af41888a7dd027ffa0c",
+        "462ddedf6eb777970deb30fafd17c36f751a774f",
+        "8115db44df8d1cec656fb28747a6bb71441ca83b"
+      ],
+      [
+        "d3f1e0222d6f905722017bc370ab4c701b379b04",
+        "27cba21f2ffaff819e9c195f1ddf8b6f4e266fb3",
+        "3d6423ea9d3feb5539713af41888a7dd027ffa0c"
+      ]
+    ]
+  }
+}
