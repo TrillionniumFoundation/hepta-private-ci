@@ -1,0 +1,217 @@
+{
+  "schema": "hepta.moment-risk-v3.source-and-evidence-manifest.v1",
+  "scope": "Explicit bounded scalar Decimal reference path; no V2 mutation, aggregate/gradient API, Rust, training or deployment",
+  "v2_baseline": {
+    "publication_commit": "1475073bd1d1262860d016f28a4cbc3aeee1d30d",
+    "source_sha256": "d23410f7ce8738e3ea7677d923977f9eb083056bfc0d88ab17dd5c772e23c24c",
+    "manifest_sha256": "7284c4b0c7f26597b2f2fb55135e703196ee38c8d9f172527c06c5ecdabefd4f",
+    "protected_files": 19,
+    "current_worktree_identities_unchanged": true,
+    "publication_commit_available_locally": true,
+    "publication_git_blob_identities_verified": true
+  },
+  "execution": {
+    "v2_counterexample_inputs_executed": 2,
+    "v3_runs": 1,
+    "v3_run_id": "unit_v3_run1",
+    "unit_methods": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "saved_high_precision_observations": 7,
+    "all_passed": true,
+    "decimal_working_precision": 800,
+    "mpmath_reference_decimal_digits": 900,
+    "old_128_case_suite_rerun": false,
+    "old_v2_unit_suite_rerun": false,
+    "source_snapshots_retained": true,
+    "created_commits": false,
+    "pushed": false
+  },
+  "static_review_prefix_sha256": "f80a3d2bd9d807cd09a69da75fec15485570325678d29de5b5618d214b03af6e",
+  "publication": {
+    "manifest_self_excluded": true,
+    "stage_line_limit_exclusive": 500,
+    "S6_final_manifest": "This manifest alone is the final stage; handoff reports its exact SHA256 and line count.",
+    "logs": "Explicitly preserve listed ignored logs; do not change gitignore.",
+    "root_owns_review_and_publication": true
+  },
+  "stages": [
+    {
+      "id": "S1_api_tests_protocol",
+      "full_file_line_upper_bound": 356,
+      "paths": [
+        "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk_v3.py",
+        "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk_v3_tests.py",
+        "research/cell_system_review_20261229/moment_risk_v3/PRE_RUN_PROTOCOL.json"
+      ]
+    },
+    {
+      "id": "S2_counterexamples_and_recorder",
+      "full_file_line_upper_bound": 197,
+      "paths": [
+        "research/cell_system_review_20261229/moment_risk_v3/record_run.py",
+        "research/cell_system_review_20261229/moment_risk_v3/v2_counterexamples/README.md",
+        "research/cell_system_review_20261229/moment_risk_v3/v2_counterexamples/large_coefficients.json",
+        "research/cell_system_review_20261229/moment_risk_v3/v2_counterexamples/sqrt_cancellation.json"
+      ]
+    },
+    {
+      "id": "S3_frozen_run_sources",
+      "full_file_line_upper_bound": 434,
+      "paths": [
+        "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/sources/experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk_v3.py",
+        "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/sources/experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk_v3_tests.py",
+        "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/sources/research/cell_system_review_20261229/moment_risk_v3/PRE_RUN_PROTOCOL.json",
+        "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/sources/research/cell_system_review_20261229/moment_risk_v3/record_run.py"
+      ]
+    },
+    {
+      "id": "S4_raw_execution",
+      "full_file_line_upper_bound": 267,
+      "paths": [
+        "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/EXECUTION.json",
+        "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/stderr.log",
+        "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/stdout.log"
+      ]
+    },
+    {
+      "id": "S5_review_and_handoff",
+      "full_file_line_upper_bound": 309,
+      "paths": [
+        "research/cell_system_review_20261229/validation/MOMENT_RISK_V2_REVIEW.md",
+        "research/cell_system_review_20261229/moment_risk_v3/README.md"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "path": "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk_v3.py",
+      "stage": "S1_api_tests_protocol",
+      "bytes": 8164,
+      "lines": 191,
+      "sha256": "551b60f98814a07afba7eca21091462718440791ff8532e98c3143c31a2bc850",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk_v3_tests.py",
+      "stage": "S1_api_tests_protocol",
+      "bytes": 6604,
+      "lines": 127,
+      "sha256": "a4439a47ade154693e2b76fbc36bf28a6212bc78bee8fb7b239fa6c6e220ddb0",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/validation/MOMENT_RISK_V2_REVIEW.md",
+      "stage": "S5_review_and_handoff",
+      "bytes": 24000,
+      "lines": 232,
+      "sha256": "96ea4d48b9ab57b0a5863ec9809dbb0c11546abdb045851a5d21da8164bc3b89",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/PRE_RUN_PROTOCOL.json",
+      "stage": "S1_api_tests_protocol",
+      "bytes": 2006,
+      "lines": 38,
+      "sha256": "117fbaf68fd25d9816a1f04c842499870743fd4d31803650a4314c1a64db602e",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/README.md",
+      "stage": "S5_review_and_handoff",
+      "bytes": 8852,
+      "lines": 77,
+      "sha256": "f3782ea039a2da091492a7f0ca8a62d2bfac27fd81d266f420d4da807eb7e9e1",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/record_run.py",
+      "stage": "S2_counterexamples_and_recorder",
+      "bytes": 3759,
+      "lines": 78,
+      "sha256": "e9bb8f4271f325f04af42323a241cf98b94dabc1e2f22b48123b6974efc43285",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/EXECUTION.json",
+      "stage": "S4_raw_execution",
+      "bytes": 1674,
+      "lines": 46,
+      "sha256": "943ee0f939405c0d3760aaf4c921be3dc8c1406129b9a9e60253c7ffa73e447d",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/sources/experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk_v3.py",
+      "stage": "S3_frozen_run_sources",
+      "bytes": 8164,
+      "lines": 191,
+      "sha256": "551b60f98814a07afba7eca21091462718440791ff8532e98c3143c31a2bc850",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/sources/experiments/multimodal_output_portfolio/moment_ndu_risk_20261229/moment_risk_v3_tests.py",
+      "stage": "S3_frozen_run_sources",
+      "bytes": 6604,
+      "lines": 127,
+      "sha256": "a4439a47ade154693e2b76fbc36bf28a6212bc78bee8fb7b239fa6c6e220ddb0",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/sources/research/cell_system_review_20261229/moment_risk_v3/PRE_RUN_PROTOCOL.json",
+      "stage": "S3_frozen_run_sources",
+      "bytes": 2006,
+      "lines": 38,
+      "sha256": "117fbaf68fd25d9816a1f04c842499870743fd4d31803650a4314c1a64db602e",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/sources/research/cell_system_review_20261229/moment_risk_v3/record_run.py",
+      "stage": "S3_frozen_run_sources",
+      "bytes": 3759,
+      "lines": 78,
+      "sha256": "e9bb8f4271f325f04af42323a241cf98b94dabc1e2f22b48123b6974efc43285",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/stderr.log",
+      "stage": "S4_raw_execution",
+      "bytes": 1090,
+      "lines": 14,
+      "sha256": "ba41e8346bbb230251f1256d407b0f111e447b3377f8031d9fe85627e3ff7188",
+      "git_ignored_requires_explicit_add": true
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/unit_v3_run1/stdout.log",
+      "stage": "S4_raw_execution",
+      "bytes": 7354,
+      "lines": 207,
+      "sha256": "05ab7e763a4b0fb1720739d331bcb13d56a33f23507160bce7ec6a8dee39c48f",
+      "git_ignored_requires_explicit_add": true
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/v2_counterexamples/README.md",
+      "stage": "S2_counterexamples_and_recorder",
+      "bytes": 1426,
+      "lines": 9,
+      "sha256": "84a64e57f2b73156cbf342bd0b0f2a1758501a3f27223d35cf3335e13f177b7a",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/v2_counterexamples/large_coefficients.json",
+      "stage": "S2_counterexamples_and_recorder",
+      "bytes": 3160,
+      "lines": 62,
+      "sha256": "858dd549726a2bb46ff79b61354568ba7129cbfba788ed3695170c834f2e241f",
+      "git_ignored_requires_explicit_add": false
+    },
+    {
+      "path": "research/cell_system_review_20261229/moment_risk_v3/v2_counterexamples/sqrt_cancellation.json",
+      "stage": "S2_counterexamples_and_recorder",
+      "bytes": 1910,
+      "lines": 48,
+      "sha256": "cd06c85a74e2efbc83a79d79917cbc7e8d69915a3901a5f178b35fe5386741b3",
+      "git_ignored_requires_explicit_add": false
+    }
+  ]
+}
