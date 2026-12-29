@@ -1,6 +1,7 @@
 """Render the saved finite qualification results, without rerunning inference."""
 
 import json
+import gzip
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -10,7 +11,8 @@ import numpy as np
 
 root = Path(__file__).parent
 cpu = json.loads((root / "evidence/cpu_result.json").read_text())
-gpu = json.loads((root / "evidence/gpu_result.json").read_text())
+with gzip.open(root / "evidence/gpu_result.json.gz", "rt") as handle:
+    gpu = json.load(handle)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11,
                      "axes.spines.top": False, "axes.spines.right": False,
                      "axes.titleweight": "bold", "axes.labelcolor": "#334155",
