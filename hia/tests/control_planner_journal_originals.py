@@ -15,7 +15,7 @@ ROOT = HERE.parent.parent
 FIXTURE_REL = 'hia/tests/fixtures/control_planner_journal'
 REVISION = frozen.REVISION
 TREE = frozen.TREE
-MANIFEST_SHA = 'e9a59f13896fffa8ecf8a6a78a8ba16a6dd7e96030097ff8046b80e50506d7e5'
+MANIFEST_SHA = '08d87bb9b725dadd982b17d622b20fad76be31bd26f946ae0a6a90ee5a14bed4'
 CUSTODY_ENV = frozen.CUSTODY_ENV
 APPEND = b'\n#[path = "journal_original_bridge.rs"]\npub mod original_access;\n'
 

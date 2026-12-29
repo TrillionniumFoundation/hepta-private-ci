@@ -1,10 +1,13 @@
 //! The native journal owns validation, ordering, hashing, selection and wire output.
 //! Rust transports sealed state and installs admitted records into its owned caches.
 
-use super::{
-    FeasiblePlanReceiptV1, GlobalStateSnapshotV1, PlannerJournalEntryV1, PlannerJournalError,
-    PlannerJournalHeadV1, PlannerJournalKindV1, PlannerJournalV1,
-};
+use super::FeasiblePlanReceiptV1;
+use super::GlobalStateSnapshotV1;
+use super::PlannerJournalEntryV1;
+use super::PlannerJournalError;
+use super::PlannerJournalHeadV1;
+use super::PlannerJournalKindV1;
+use super::PlannerJournalV1;
 use codex_hepta_types::Digest32;
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
@@ -14,7 +17,9 @@ mod admission;
 #[path = "journal_native_transport.rs"]
 mod transport;
 use admission::Reply;
-use transport::{Request, WORKSPACE, zeroed};
+use transport::Request;
+use transport::WORKSPACE;
+use transport::zeroed;
 
 fn invoke(request: &Request) -> Reply {
     let mut bytes = zeroed(request.capacity);

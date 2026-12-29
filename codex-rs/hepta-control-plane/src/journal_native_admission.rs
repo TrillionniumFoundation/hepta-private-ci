@@ -1,7 +1,17 @@
-use super::super::{PlannerJournalEntryV1, PlannerJournalError, PlannerJournalHeadV1};
-use super::transport::{
-    Fault, MAX_RECORDS, Mode, RECORD, REPLY, REQUEST, Request, WORKSPACE, digest, entry, word,
-};
+use super::super::PlannerJournalEntryV1;
+use super::super::PlannerJournalError;
+use super::super::PlannerJournalHeadV1;
+use super::transport::Fault;
+use super::transport::MAX_RECORDS;
+use super::transport::Mode;
+use super::transport::RECORD;
+use super::transport::REPLY;
+use super::transport::REQUEST;
+use super::transport::Request;
+use super::transport::WORKSPACE;
+use super::transport::digest;
+use super::transport::entry;
+use super::transport::word;
 use codex_hepta_types::Digest32;
 
 #[derive(Debug, Eq, PartialEq)]

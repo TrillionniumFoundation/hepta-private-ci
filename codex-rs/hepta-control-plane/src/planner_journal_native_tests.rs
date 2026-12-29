@@ -1,4 +1,8 @@
-use super::transport::{Mode, RECORD, REPLY, WORKSPACE, put_word};
+use super::transport::Mode;
+use super::transport::RECORD;
+use super::transport::REPLY;
+use super::transport::WORKSPACE;
+use super::transport::put_word;
 use super::*;
 
 fn d(value: u8) -> Digest32 {
