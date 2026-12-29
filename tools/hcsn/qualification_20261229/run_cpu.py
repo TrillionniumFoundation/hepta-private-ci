@@ -24,7 +24,7 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     started = time.perf_counter()
-    report = {"schema": "hepta.hcsn.cpu-qualification.20261229.v1",
+    report = {"schema": "hepta.hcsn.cpu-qualification.20261229.v2",
               "execution": "CPU", "github_sha": os.environ.get("GITHUB_SHA"),
               "python": platform.python_version(), "sections": {}}
     paths = [
@@ -36,6 +36,10 @@ def main():
         "hx_renewal_20261229/model.py", "hx_renewal_20261229/qualify.py",
         "theta_memory_20261229/memory.py", "theta_memory_20261229/qualify.py",
         "hx_readout_20261229/qualify.py", "qualification_20261229/run_cpu.py",
+        "hx_opposed_20261229/model.py", "hx_opposed_20261229/qualify.py",
+        "analytic_target_20261229/compiler.py", "analytic_target_20261229/qualify.py",
+        "analytic_target_20261229/FROZEN_BANK.json",
+        "theta_edit_selection_20261229/RESULTS.local.json",
     ]
     report["source_sha256"] = {
         "tools/hcsn/" + p: hashlib.sha256((ROOT / "tools/hcsn" / p).read_bytes()).hexdigest()
@@ -64,6 +68,8 @@ def main():
         ("hx_renewal", "hx_renewal_20261229/qualify.py"),
         ("theta_memory", "theta_memory_20261229/qualify.py"),
         ("hx_readout", "hx_readout_20261229/qualify.py"),
+        ("hx_opposed", "hx_opposed_20261229/qualify.py"),
+        ("analytic_target", "analytic_target_20261229/qualify.py"),
     ]:
         destination = output / (name + ".json")
         process = subprocess.run([sys.executable, str(ROOT / "tools/hcsn" / relative),
@@ -73,10 +79,12 @@ def main():
         (output / (name + ".stderr")).write_text(process.stderr)
         payload = json.loads(destination.read_text()) if destination.exists() else None
         passed = process.returncode == 0 and payload is not None
-        if name == "hx_renewal":
+        if name in {"hx_renewal", "hx_opposed", "analytic_target"}:
             passed = passed and payload.get("all_checks_passed") is True
         if name == "theta_memory":
             passed = passed and payload.get("checked") == payload.get("passed") == 42
+        if name == "analytic_target":
+            passed = passed and payload.get("checked") == payload.get("passed") == 41
         report["sections"][name] = {"passed": bool(passed), "returncode": process.returncode,
                                     "result": payload}
     report["elapsed_seconds"] = time.perf_counter() - started

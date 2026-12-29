@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.finite-ndu-basis-change.v1",
+  "all_passed": true,
+  "source_sha256": {
+    "finite_control.py": "640a638a72815344d269f831420de1b4478f845ce7db7c0d6d4269e7b4c25261",
+    "basis_change_check.py": "62c14e23254dbdf55b9482f653d1067e83572cf6a094ca9e750a79328edc0d1b"
+  },
+  "cases": 128,
+  "transform": [
+    [
+      0.5,
+      0.15,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.75,
+      0.15,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.15,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.25,
+      0.15,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.5,
+      0.15,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.75,
+      0.15
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.0
+    ]
+  ],
+  "metrics": {
+    "covariance_error": 8.881784197001252e-16,
+    "maximum_off_diagonal_covariance": 0.1312500000000001,
+    "transformed_z_error": 4.440892098500626e-16,
+    "reconstruction_error": 1.3322676295501878e-15,
+    "corrected_norm_error": 8.881784197001252e-16,
+    "metric_corrected_value_error": 1.1102230246251565e-16,
+    "unadjusted_metric_value_change": 0.11068467114378672
+  },
+  "original_diagonal_scaling_was_non_normalized_not_non_orthogonal": true,
+  "euclidean_z_risk_is_not_basis_invariant": true
+}

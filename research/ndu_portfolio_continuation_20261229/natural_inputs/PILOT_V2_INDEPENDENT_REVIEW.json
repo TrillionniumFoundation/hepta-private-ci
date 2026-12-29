@@ -1,0 +1,144 @@
+{
+  "all_three_trained_parameter_groups": true,
+  "archive_sha256": "69649a838ba40fa8e6ff7b8676e0ff87641ad6104624fc05830b096dabd7ab4c",
+  "bigram_test_nll_nats_per_byte": 2.2894023730715856,
+  "files": {
+    "AGGREGATE.json": {
+      "bytes": 23305,
+      "sha256": "19201b03d099fa048559de8ea75c15db2dfc73346a8bf465fd33fa40df521d23"
+    },
+    "AGGREGATE.partial.json": {
+      "bytes": 23284,
+      "sha256": "4ca69f2528f612d5c4c100f11027694d294ddde887f6eee9edc0c47faa64d375"
+    },
+    "FROZEN_SPEC.json": {
+      "bytes": 876,
+      "sha256": "7c583d66a5f2b1e5e1df1bdb14237c8f06b308f8b735e1e4e4abbbe4548f0be4"
+    },
+    "INFERENCE_PUBLIC.json": {
+      "bytes": 1268,
+      "sha256": "38013f15e67556272a71abfbdf01ecca09838119f896790f980e2062100aed03"
+    },
+    "PREFIX_GRAPH.json": {
+      "bytes": 1380,
+      "sha256": "1e7158c2cae1fde836c9eaf1e8528ebc67e6c70a57ce399b8c831da07b2d68b6"
+    },
+    "RUN_RECEIPT.json": {
+      "bytes": 4131,
+      "sha256": "0d3cc7aa58181436ef4590c0fed7824d204c0b14b8c4c6bf20cd154a68c4b284"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 3276,
+      "sha256": "8b22dd2d5c4b500bfc51ceb408fa66dd03b4b0e346b837af223cb41cd8f27926"
+    },
+    "logs/prefix_graph.stderr.log": {
+      "bytes": 440,
+      "sha256": "76fb7c211e47f97bc6db3bc7eab187be5c8d6334e9de40d477c11e348007db85"
+    },
+    "logs/prefix_graph.stdout.log": {
+      "bytes": 1226,
+      "sha256": "46827cb43498bfeaf7fc19348446240b354fd8b8b23677732581d5d870bfc695"
+    },
+    "logs/reload_inference.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/reload_inference.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/training.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/training.stdout.log": {
+      "bytes": 937,
+      "sha256": "bd1544bd9c0af6a48ab5451408228ec93925270ad65e66cc333f32ef19065710"
+    }
+  },
+  "graph_warning": "Torch warns about scalar conversion for the reported logit-error metric; saved graph derivatives were separately finite and passed, exit code 0.",
+  "independent_reload_same_selected_checkpoint": true,
+  "limitations": [
+    "Checks stored execution receipts and exact source/log bytes, not a second training run.",
+    "One seed and one within-book chapter split; no foundation-model or semantic quality claim.",
+    "HCSN mean beats the GRU at this update budget but loses to train-only bigram; entropic arm loses to mean.",
+    "Teacher-forced minibatch logmeanexp is not an unbiased global NDU root gradient or free-generation quality."
+  ],
+  "new_scientific_model_executions_in_this_review": 0,
+  "passed": true,
+  "prefix_intermediate_and_four_actual_state_gradients_nonzero": true,
+  "private_checkpoint_deserialized_by_this_review": false,
+  "runs": [
+    {
+      "arm": "hcsn_mean",
+      "arm_elapsed_seconds": 8.508636905999992,
+      "parameters": 25088,
+      "selected_step": 100,
+      "test_bits_per_byte": 3.518383360251732,
+      "test_entropic_chunk_risk_nats": 2.4735327319502765,
+      "test_nll_nats_per_byte": 2.4387575062875144,
+      "training_target_updates": 51200
+    },
+    {
+      "arm": "hcsn_entropic",
+      "arm_elapsed_seconds": 9.953237876999992,
+      "parameters": 25088,
+      "selected_step": 100,
+      "test_bits_per_byte": 3.573580385521876,
+      "test_entropic_chunk_risk_nats": 2.507072422135131,
+      "test_nll_nats_per_byte": 2.4770171687288105,
+      "training_target_updates": 51200
+    },
+    {
+      "arm": "gru_mean",
+      "arm_elapsed_seconds": 6.316812729000048,
+      "parameters": 29312,
+      "selected_step": 100,
+      "test_bits_per_byte": 4.392922735355412,
+      "test_entropic_chunk_risk_nats": 3.074361991000392,
+      "test_nll_nats_per_byte": 3.044942008429286,
+      "training_target_updates": 51200
+    }
+  ],
+  "schema": "hepta.natural-text-pilot-independent-saved-evidence-review.v1",
+  "source_checks": {
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/corpus.py": {
+      "bytes": 4924,
+      "sha256": "62eddb7af667ad14783b1a55980739dfb5e336128d7ecf241d21435043fa2285"
+    },
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/decode.py": {
+      "bytes": 2815,
+      "sha256": "3bbd4ad0d1f1bfebf12332c39c9423319754577b6d81074634cd8dd8dc0f4dec"
+    },
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/infer_text.py": {
+      "bytes": 2358,
+      "sha256": "bc17767c1f86b2de22cdf1324c14dd9864ff1e8f36f4918f334ec4e1a70b7067"
+    },
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py": {
+      "bytes": 2994,
+      "sha256": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699"
+    },
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/train_text.py": {
+      "bytes": 10708,
+      "sha256": "c40cee950e96934f8047af32e301127612c3c7739dd0940e0a48e7a458257d42"
+    },
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/verify_prefix_graph.py": {
+      "bytes": 4281,
+      "sha256": "3645ac9070ab3e343e57d3ec45e6d6b5d309fd382570114b3e17647b9bf0461e"
+    },
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": {
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": {
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    }
+  },
+  "split_target_counts": {
+    "test": 23638,
+    "train": 104061,
+    "validation": 26149
+  },
+  "trained_checkpoint_cross_receipt_binding": true
+}
