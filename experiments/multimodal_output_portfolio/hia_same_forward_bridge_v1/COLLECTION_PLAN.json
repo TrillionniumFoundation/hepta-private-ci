@@ -1,0 +1,53 @@
+{
+  "schema": "ndu.hia.same-forward.collection-plan.v1",
+  "state": "SOURCE_ONLY; future original job only",
+  "root": "/home/qian-qi/ndu-hia-same-forward-node-282018-r343-v1",
+  "required_on_normal_success": [
+    "BOOTSTRAP.py",
+    "REQUEST_STDIN.json",
+    "ROOT_ACCEPTANCE.json",
+    "SOURCE_FREEZE.json",
+    "BOOTSTRAP.json",
+    "NATIVE_ROWS.json",
+    "NODE_ATTEMPTS.json",
+    "INTEGRATION.json",
+    "CONTRACTS.json",
+    "JOURNAL.jsonl",
+    "RESULT.json"
+  ],
+  "materialized_source": [
+    "ARTIFACT_BINDING.json",
+    "CONFIG.json",
+    "FIXED_MENU.json",
+    "authority/PARENT_RUNTIME.json",
+    "authority/PREFLIGHT.stdout.json",
+    "candidate/ndu_hia_div_positive_words_v1.hepta",
+    "candidate/ndu_hia_h_residual_words_v1.hepta",
+    "candidate/ndu_hia_h_slope_words_v1.hepta",
+    "candidate/ndu_hia_vjp_scale7_words_v1.hepta",
+    "source/evidence_io.py",
+    "source/frozen_reference/__init__.py",
+    "source/frozen_reference/moment_partials.py",
+    "source/frozen_reference/scalar_control.py",
+    "source/ndu_bridge/__init__.py",
+    "source/ndu_bridge/contract_cases.py",
+    "source/ndu_bridge/identity.py",
+    "source/ndu_bridge/native.py",
+    "source/ndu_bridge/node.py",
+    "source/ndu_bridge/pullback.py",
+    "source/ndu_bridge/root_loop.py",
+    "source/ndu_bridge/torch_port.py",
+    "source/ndu_bridge/verification.py",
+    "source/qualify.py",
+    "source/runtime_bindings.py"
+  ],
+  "optional_failure_prefix": [
+    "BOOTSTRAP_FAILURE.json"
+  ],
+  "collection_scope": "Exact named files only; source/outputs actual bytes and metadata come from original RESULT/BOOTSTRAP. Use original version-pinned binary_read and retain all returned pages. No new scientific process, no scan, no retry of target. Missing files after early failure remain missing.",
+  "transport_limit_bytes": 16777216,
+  "read_concurrency": 1,
+  "page_bytes": 65536,
+  "raw_H_u64": "decimal strings/lossless original tool text",
+  "future_actual": null
+}
