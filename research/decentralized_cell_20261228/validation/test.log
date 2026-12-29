@@ -1,0 +1,56 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/hepta-cell-ridge-ce99-20261228/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.0
+   Compiling generic-array v0.14.7
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+   Compiling unicode-ident v1.0.22
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+   Compiling serde_core v1.0.229
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling zmij v1.0.19
+   Compiling digest v0.10.7
+   Compiling syn v3.0.3
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+   Compiling cpufeatures v0.2.17
+   Compiling serde_json v1.0.157
+   Compiling cfg-if v1.0.4
+   Compiling serde v1.0.229
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+   Compiling sha2 v0.10.9
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+   Compiling serde_derive v1.0.229
+   Compiling itoa v1.0.17
+   Compiling memchr v2.8.1
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/hepta-cell-ridge-ce99-20261228/codex-rs/hepta-types)
+   Compiling yansi v1.0.1
+   Compiling diff v0.1.13
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-cell-ridge-ce99-20261228/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-cell-ridge-ce99-20261228/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized] target(s) in 1m 14s
+────────────
+ Nextest run ID ba3ce155-2dfb-4ac3-ab77-594391d6af0d with nextest profile: local
+    Starting 11 tests across 1 binary (298 tests skipped)
+        PASS [   0.014s] ( 1/11) codex-hepta-neuron head_ridge::tests::exact_edit_budget_checks_represented_words_at_the_boundary
+        PASS [   0.015s] ( 2/11) codex-hepta-neuron head_ridge::tests::infeasible_output_range_is_rejected_even_with_large_edit_budget
+        PASS [   0.015s] ( 3/11) codex-hepta-neuron head_learning_contract::tests::swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized
+        PASS [   0.015s] ( 4/11) codex-hepta-neuron head_ridge::tests::prior_and_objective_substitution_fail_before_solving
+        PASS [   0.015s] ( 5/11) codex-hepta-neuron head_learning_contract::tests::semantic_pins_cannot_be_permuted_or_silently_changed
+        PASS [   0.015s] ( 6/11) codex-hepta-neuron head_ridge::tests::priors_are_action_semantic_and_source_identity_changes_candidate_identity
+        PASS [   0.015s] ( 7/11) codex-hepta-neuron head_ridge::tests::merged_solver_equals_centralized_and_independent_rational_oracle
+        PASS [   0.015s] ( 8/11) codex-hepta-neuron head_ridge::tests::prior_rejects_nonpositive_regularization_and_malformed_shapes
+        PASS [   0.016s] ( 9/11) codex-hepta-neuron head_learning_contract::tests::duplicate_unknown_partial_and_out_of_range_actions_are_rejected
+        PASS [   0.016s] (10/11) codex-hepta-neuron head_learning_contract::tests::legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked
+        PASS [   0.017s] (11/11) codex-hepta-neuron head_learning_contract::tests::bounded_rows_reject_duplicates_and_out_of_range_values
+────────────
+     Summary [   0.021s] 11 tests run: 11 passed, 298 skipped

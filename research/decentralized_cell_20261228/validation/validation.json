@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.head-ridge.validation.v1",
+  "baseline_commit": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "tests": {
+    "command": "just test --locked --offline --lib -p codex-hepta-neuron -E 'test(head_ridge) | test(head_learning_contract)'",
+    "exit_code": 0,
+    "passed": 11,
+    "skipped": 298,
+    "new_tests": 6,
+    "existing_contract_tests": 5
+  },
+  "probe": {
+    "command": "cargo run --locked --offline --example head_ridge_probe -p codex-hepta-neuron",
+    "exit_code": 0
+  },
+  "format": {
+    "command": "just fmt",
+    "exit_code": 0
+  },
+  "clippy": {
+    "command": "just fix --locked --offline -p codex-hepta-neuron --lib -- -D warnings",
+    "exit_code": 0
+  },
+  "tested_sources": [
+    {
+      "path": "codex-rs/hepta-neuron/src/head_ridge.rs",
+      "sha256": "6c3714356c564084430a06e30d4f73b4dfcf11360b3e414c5d2406dc763a42d2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_ridge_tests.rs",
+      "sha256": "91bac1372a7935104fe4d3d3806cdca0502ea9f51c9c53239e9cdb49b9354832"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "sha256": "c3eea3d09cd07e5e31d3b79832ff5ff40bb45d28f9f7547ea8bd764a406439e7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "d48922af74c20fbeada820bfa115d3a856f8dd2dc8dcbdd6492a24a18220638d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_ridge_probe.rs",
+      "sha256": "cc9226ec446028a751358a231b4f4b2336f2ab6987a624764408d463a3256c48"
+    }
+  ],
+  "final_sources": [
+    {
+      "path": "codex-rs/hepta-neuron/src/head_ridge.rs",
+      "sha256": "c56e2599a42b95ad7cbb083a739c6a131f0e6019356e8074db22fd71a9e784a1"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_ridge_tests.rs",
+      "sha256": "91bac1372a7935104fe4d3d3806cdca0502ea9f51c9c53239e9cdb49b9354832"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "sha256": "c3eea3d09cd07e5e31d3b79832ff5ff40bb45d28f9f7547ea8bd764a406439e7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "d48922af74c20fbeada820bfa115d3a856f8dd2dc8dcbdd6492a24a18220638d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_ridge_probe.rs",
+      "sha256": "cc9226ec446028a751358a231b4f4b2336f2ab6987a624764408d463a3256c48"
+    }
+  ],
+  "post_test_source_change": {
+    "path": "codex-rs/hepta-neuron/src/head_ridge.rs",
+    "before": "rows.sort_by(|(_, left), (_, right)| left.cmp(right));",
+    "after": "rows.sort_by_key(|(_, left)| *left);",
+    "assessment": "Clippy-applied equivalent action-ID ordering; no numerical update or comparison semantics changed. Tests were not rerun after the lint fix, as instructed by AGENTS.md."
+  },
+  "scope": "Real codex-hepta-neuron crate and its normal dependencies; no replacement test harness. Synthetic four-row probe only; no model-quality or network-throughput claim.",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "final_format_check": {
+    "command": "just fmt --check; git diff --check",
+    "exit_code": 0
+  }
+}
