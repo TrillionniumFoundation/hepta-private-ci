@@ -1,0 +1,107 @@
+def work_check(row):
+    if (type(row.get("operation_calls")) is not int or not 0 <= row["operation_calls"] <= 2000000
+            or type(row.get("max_integer_bits")) is not int or not 0 <= row["max_integer_bits"] <= 4096
+            or any(type(v) is not int or v < 0 for v in row["by_kind"].values())
+            or sum(row["by_kind"].values()) != row["operation_calls"]):
+        raise RuntimeError("explicit checkpoint inventory inconsistent")
+
+
+def case_check(row, name):
+    if (row.get("name") != name or row.get("attempted") is not True
+            or row.get("complete") is not True or row.get("passed") is not True
+            or row.get("stage") != "returned" or row.get("first_error") is not None
+            or row.get("input") != CFG["input_pins"][name]
+            or row.get("unreturned_core_local_root_records_available") is not False):
+        raise RuntimeError("fixed saved case did not complete with a passing enclosure")
+    work_check(row["work"])
+    forward, certificate = row["forward"], row["certificate"]
+    if (len(forward["root_records"]) != 5 or len(forward["control_gradient"]) != 5
+            or any(len(v) != 4 for v in forward["control_gradient"])
+            or any(forward[k] != 0 for k in ("new_control_solves", "new_root_searches", "model_calls"))
+            or certificate["certified_gap_meets_original_observed_threshold"] is not True
+            or certificate["all_integer_bounds_have_denominator_power_of_two"] != 160
+            or int(certificate["mu_F_positive_lower_integer"]) <= 0
+            or any(int(certificate[k]) < 0 for k in CFG["nonnegative_certificate_fields"])
+            or certificate["distance_formula"] != "sqrt(Gamma / (2 * mu_F))"
+            or certificate["encoder_or_neural_jacobian_error_included"] is not False
+            or certificate["alpha_saved_floating_comparison"] is not False):
+        raise RuntimeError("fixed real enclosure certificate gate failed")
+
+
+def auxiliary_check(value):
+    groups = value.get("groups", [])
+    if (value.get("complete") is not True or value.get("passed") is not True
+            or value.get("not_attempted") is not False
+            or [r.get("name") for r in groups] != CFG["auxiliary_names"]
+            or any(r.get("attempted") is not True or r.get("complete") is not True
+                   or r.get("passed") is not True or r.get("first_error") is not None
+                   or any(v.get("passed") is not True for v in r["checks"]) for r in groups)
+            or [len(r["checks"]) for r in groups] != [12, 8, 4, 4, 4, 8, 1, 1, 1, 1, 1, 1, 1]
+            or value["oracle_counts"]["checks_attempted"] != 47
+            or any(value[k] != 0 for k in ("scientific_forward_calls", "new_control_solves", "new_root_searches", "model_calls"))
+            or any(r.get("expected_error") != r.get("observed_error") for r in groups[6:])):
+        raise RuntimeError("fixed six arithmetic/seven refusal inventory did not pass")
+    work_check(value["work"])
+    if len(value["foreign_work"]) != 1:
+        raise RuntimeError("mixed-context check requires one separately reported context")
+    work_check(value["foreign_work"][0])
+    if value["foreign_work"][0]["operation_calls"] != 1:
+        raise RuntimeError("foreign context must contain exactly the declared construction")
+
+
+def binding_check(value):
+    if (value.get("complete") is not True or value.get("first_error") is not None
+            or value.get("source_freeze") != CFG["freeze_pin"]
+            or value.get("core_bundle") != CFG["core_bundle_pin"]
+            or value.get("files") != CFG["frozen_files"]):
+        raise RuntimeError("fixed seventeen source/input identities did not bind")
+
+
+def semantic(name, raw):
+    value = json.loads(raw)
+    if name == "result/RESULT.json":
+        cases = value.get("cases", [])
+        if (value.get("schema") != "ndu.saved-control.enclosure-qualification.v1"
+                or value.get("complete") is not True or value.get("passed") is not True
+                or value.get("first_error") is not None or value.get("cleanup_errors")
+                or [r.get("name") for r in cases] != CFG["case_names"]
+                or value.get("counts") != CFG["expected_counts"]
+                or value.get("plan") != CFG["scientific_plan"]):
+            raise RuntimeError("fixed saved-control qualification did not pass")
+        for row, case in zip(cases, CFG["case_names"]):
+            case_check(row, case)
+        auxiliary_check(value["auxiliary"])
+        binding_check(value["input_binding"])
+        total = sum(r["work"]["operation_calls"] for r in cases)
+        total += value["auxiliary"]["work"]["operation_calls"] + 1
+        if value.get("checkpoint_calls_total") != total or total > 10000006:
+            raise RuntimeError("aggregate explicit checkpoint inventory mismatch")
+        STATE["scientific_result"] = {k: value[k] for k in
+            ("complete", "passed", "first_error", "cleanup_errors", "elapsed_main_seconds", "counts", "checkpoint_calls_total")}
+    elif name == "result/AUXILIARY.json":
+        auxiliary_check(value)
+    elif name == "result/INPUT_BINDING.json":
+        binding_check(value)
+    elif name.startswith("result/") and name.endswith(".enclosure.json"):
+        case_check(value, Path(name).name[:-len(".enclosure.json")])
+        STATE["counts"][name] = value["work"]
+    elif name == "logs/LAUNCHER_RESULT.json":
+        STATE["launcher"] = value
+        if (value["complete"] is not True or value["first_error"] is not None or value["cleanup_errors"]
+                or value["returncode"] != 0 or value["scientific_runpy_calls"] != 1
+                or value["stdlib_only"] is not True or value["third_party_imports"] != 0
+                or value["isolated"] != 1 or value["dont_write_bytecode"] is not True):
+            raise RuntimeError("launcher identity or single-entry gate failed")
+    SCIENTIFIC[name] = value
+
+
+def finish_semantic():
+    expected = {"result/" + n for n in CFG["scientific_output_allowlist"]} | {"logs/LAUNCHER_RESULT.json"}
+    if set(SCIENTIFIC) != expected:
+        raise RuntimeError("incomplete successful semantic inventory")
+    result = SCIENTIFIC["result/RESULT.json"]
+    if (any(SCIENTIFIC["result/" + row["name"] + ".enclosure.json"] != row for row in result["cases"])
+            or SCIENTIFIC["result/AUXILIARY.json"] != result["auxiliary"]
+            or SCIENTIFIC["result/INPUT_BINDING.json"] != result["input_binding"]):
+        raise RuntimeError("case/auxiliary/binding files disagree with complete RESULT")
+    STATE["scientific_pass"] = True
