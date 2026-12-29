@@ -1,0 +1,29 @@
+--- before/codex-rs/hepta-bellman-operator/src/stationary_ndu.rs
++++ after/codex-rs/hepta-bellman-operator/src/stationary_ndu.rs
+@@ -228,6 +228,13 @@
+ pub use enclosure::StationaryNduEnclosureV1;
+ pub use enclosure::enclose_stationary_moment_ndu_controlled_v1;
+ 
++#[path = "stationary_ndu_policy_interval.rs"]
++mod policy_interval;
++pub use policy_interval::StationaryPolicyIntervalEstimateV1;
++pub use policy_interval::StationaryPolicyIntervalOptionsV1;
++pub use policy_interval::StationaryPolicyIntervalStatusV1;
++pub use policy_interval::improve_stationary_policy_interval_controlled_v1;
++
+ #[cfg(test)]
+ #[path = "stationary_ndu_tests.rs"]
+ mod tests;
+--- before/codex-rs/hepta-bellman-operator/src/lib.rs
++++ after/codex-rs/hepta-bellman-operator/src/lib.rs
+@@ -39,6 +39,10 @@
+ mod learned_strict;
+ mod reference;
+ mod stationary_ndu;
++pub use stationary_ndu::StationaryPolicyIntervalEstimateV1;
++pub use stationary_ndu::StationaryPolicyIntervalOptionsV1;
++pub use stationary_ndu::StationaryPolicyIntervalStatusV1;
++pub use stationary_ndu::improve_stationary_policy_interval_controlled_v1;
+ mod work_control;
+ mod world_model;
+ 
