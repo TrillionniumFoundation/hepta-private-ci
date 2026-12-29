@@ -4,6 +4,9 @@ include!("../../../hia/cargo_sqlite_durable_session_v6.rs");
 include!("../../../hia/cargo_sqlite_owned_resource_v7.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_FLEET_LEASE").is_some() {
+        link_native("fleet_lease");
+    }
     if std::env::var_os("CARGO_FEATURE_FEDERATION_TERMINAL_PLAN").is_some() {
         link_native("federation_terminal_plan");
     }

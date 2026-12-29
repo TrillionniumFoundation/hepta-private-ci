@@ -4563,6 +4563,32 @@
       "source_sha256": "43ca3f17ecb9510f7b49694d13ce62cb6a0124f8a7208dce037d6a301be6a91c",
       "authored_from_revision": "d5c334f7fb42276ab8aa4f6f070debaf51a52358",
       "abi_contract": "hia/control_ndu_binding.buffer_contract.json"
+    },
+    {
+      "module": "fleet_lease",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/fleet_lease.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Only Fleet lease-ledger pure decisions: full-width resource add/fits, host admission, issue and renew/revoke preflight, and ordered commitment folds over every original BTreeMap row. Existing Rust owners retain maps, authority verification, witness clock, receipt construction and mutation order. FleetAuthorityPort library methods remain the actual callers; default binary composition and whole Fleet ownership migration are not claimed.",
+      "raw_abi_gate": "test_fleet_lease_abi.py",
+      "source_revision": null,
+      "source_git_blob": "efb5822e104d2226d100c3f929649069cae55d59",
+      "source_sha256": "be2a3596634cfb516300c76081ded78d6dba9b5ece677805779ca13f94475fc4",
+      "authored_from_revision": "af251193763b37ded8d1fd8bf1383cc4ce09afd9",
+      "abi_contract": "hia/fleet_lease.buffer_contract.json",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-fleet",
+          "path": "codex-rs/hepta-fleet",
+          "link_feature": "fleet-lease"
+        }
+      ],
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

@@ -355,6 +355,20 @@ def git_oracles(repo):
                          "path": authority["source_path"], "sha256": authority["sha256"],
                          "bytes": authority["bytes"], "git_blob": authority["git_blob"],
                          "ancestor": True})
+    fleet = repo / "hia/tests/fixtures/fleet_lease/manifest.json"
+    if fleet.is_file():
+        require(sha(fleet) == "6ee29a35ad35b73564c4fc5e893381a33bb25e9c2549dc62475d359b3b3c9350",
+                "original Fleet lease manifest differs")
+        manifest = json.loads(fleet.read_text())
+        require(manifest["schema"] == "codex.hia.fleet-lease-original.v1"
+                and manifest["revision"] == "af251193763b37ded8d1fd8bf1383cc4ce09afd9"
+                and manifest["tree"] == "36436ffb2137a6cf7c4c33c40471c412a56de615",
+                "original Fleet lease commit/tree differs")
+        for authority in manifest["files"].values():
+            rows.append({"revision": manifest["revision"], "tree": manifest["tree"],
+                         "path": authority["source_path"], "sha256": authority["sha256"],
+                         "bytes": authority["bytes"], "git_blob": authority["git_blob"],
+                         "ancestor": True})
     return rows
 
 
@@ -1281,6 +1295,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_inference_admission_abi.py",
                           "test_inference_journal_budget_abi.py",
                           "test_compact_capacity_abi.py",
+                          "test_fleet_lease_abi.py",
                           "test_compact_retention_abi.py",
                           "test_federation_terminal_plan_abi.py",
                           "test_objective_compile_plan_abi.py",
