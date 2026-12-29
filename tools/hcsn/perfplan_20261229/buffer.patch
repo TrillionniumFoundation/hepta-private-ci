@@ -1,0 +1,144 @@
+--- a/codex-rs/hepta-agentd/src/objective_empty_schema_tests.rs
++++ b/codex-rs/hepta-agentd/src/objective_empty_schema_tests.rs
+@@ -22,10 +22,25 @@
+ static MEMORY: Migrator = sqlx::migrate!("../hepta-memory/migrations");
+ static EVIDENCE: Migrator = sqlx::migrate!("../hepta-evidence/migrations");
+ 
++enum Sections {
++    Built([Vec<u8>; 2]),
++    #[cfg(target_os = "linux")]
++    Received(Vec<u8>, [std::ops::Range<usize>; 2]),
++}
++
+ struct Templates {
+-    memory: Vec<u8>,
+-    evidence: Vec<u8>,
++    sections: Sections,
+     frontier: Digest32,
++}
++
++impl Templates {
++    fn image(&self, which: usize) -> &[u8] {
++        match &self.sections {
++            Sections::Built(images) => &images[which],
++            #[cfg(target_os = "linux")]
++            Sections::Received(bytes, offsets) => &bytes[offsets[which].clone()],
++        }
++    }
+ }
+ 
+ tokio::task_local! {
+@@ -69,8 +84,7 @@
+     // Derive the initial witness from an independent copy, before creating any owner.
+     let frontier = Box::pin(template_frontier(&evidence)).await;
+     let images = Templates {
+-        memory,
+-        evidence,
++        sections: Sections::Built([memory, evidence]),
+         frontier,
+     };
+     CURRENT.scope(images, work).await
+@@ -113,7 +127,7 @@
+ pub(super) fn actor(home: &Path, memory_root: &Path) -> Option<Digest32> {
+     let frontier = CURRENT
+         .try_with(|templates| {
+-            install(home, EVIDENCE_DATABASE_LINEAGE, &templates.evidence);
++            install(home, EVIDENCE_DATABASE_LINEAGE, templates.image(1));
+             templates.frontier
+         })
+         .ok();
+@@ -129,7 +143,7 @@
+             .create(root)
+             .unwrap();
+         assert!(root.read_dir().unwrap().next().is_none());
+-        install(root, DURABLE_DATABASE_BASENAME, &templates.memory);
++        install(root, DURABLE_DATABASE_BASENAME, templates.image(0));
+     });
+ }
+ 
+@@ -197,10 +211,10 @@
+ 
+     fn encode(pair: &Templates, nonce: Digest32) -> Vec<u8> {
+         assert!(!nonce.is_zero() && !pair.frontier.is_zero());
+-        let mut raw = Vec::with_capacity(pair.memory.len() + pair.evidence.len() + 88);
++        let mut raw = Vec::with_capacity(pair.image(0).len() + pair.image(1).len() + 88);
+         raw.extend_from_slice(MAGIC);
+         raw.extend_from_slice(nonce.as_array());
+-        for image in [&pair.memory, &pair.evidence] {
++        for image in [pair.image(0), pair.image(1)] {
+             assert!((4096..=LIMIT).contains(&image.len()));
+             raw.extend_from_slice(&u64::try_from(image.len()).unwrap().to_le_bytes());
+             raw.extend_from_slice(image);
+@@ -215,25 +229,31 @@
+         Some(data)
+     }
+ 
+-    fn image(rest: &mut &[u8]) -> Option<Vec<u8>> {
++    fn image(rest: &mut &[u8], total: usize) -> Option<std::ops::Range<usize>> {
+         let len = usize::try_from(u64::from_le_bytes(take(rest, 8)?.try_into().ok()?)).ok()?;
+         if !(4096..=LIMIT).contains(&len) {
+             return None;
+         }
+         let b = take(rest, len)?;
+-        b.starts_with(b"SQLite format 3\0").then(|| b.to_vec())
+-    }
+-
+-    fn decode(mut raw: &[u8], nonce: Digest32, digest: Digest32) -> Option<Templates> {
++        let end = total.checked_sub(rest.len())?;
++        let start = end.checked_sub(len)?;
++        b.starts_with(b"SQLite format 3\0").then_some(start..end)
++    }
++
++    fn decode(packet: Vec<u8>, nonce: Digest32, digest: Digest32) -> Option<Templates> {
++        let mut raw = packet.as_slice();
+         if nonce.is_zero() || Digest32::of_bytes(raw) != digest
+             || take(&mut raw, 8)? != MAGIC || take(&mut raw, 32)? != nonce.as_array()
+         {
+             return None;
+         }
+-        let memory = image(&mut raw)?;
+-        let evidence = image(&mut raw)?;
++        let memory = image(&mut raw, packet.len())?;
++        let evidence = image(&mut raw, packet.len())?;
+         let frontier = Digest32::from_array(raw.try_into().ok()?);
+-        (!frontier.is_zero()).then_some(Templates { memory, evidence, frontier })
++        (!frontier.is_zero()).then_some(Templates {
++            sections: Sections::Received(packet, [memory, evidence]),
++            frontier,
++        })
+     }
+ 
+     pub(super) fn receive() -> Option<Templates> {
+@@ -256,7 +276,7 @@
+         let mut raw = Vec::with_capacity(len);
+         file.take(u64::try_from(len + 1).unwrap()).read_to_end(&mut raw).unwrap();
+         assert_eq!(len, raw.len());
+-        let pair = decode(&raw, nonce, digest).expect("bad sealed transport");
++        let pair = decode(raw, nonce, digest).expect("bad sealed transport");
+         println!("REG130_RECEIVED {nonce} {digest}");
+         Some(pair)
+     }
+@@ -288,16 +308,16 @@
+                     let n = Digest32::of_bytes(b"roundtrip");
+                     let mut raw = encode(pair, n);
+                     let h = Digest32::of_bytes(&raw);
+-                    let got = decode(&raw, n, h).unwrap();
+-                    assert_eq!(got.memory, pair.memory);
+-                    assert_eq!(got.evidence, pair.evidence);
++                    let got = decode(raw.clone(), n, h).unwrap();
++                    assert_eq!(got.image(0), pair.image(0));
++                    assert_eq!(got.image(1), pair.image(1));
+                     assert_eq!(got.frontier, pair.frontier);
+-                    assert!(decode(&raw, Digest32::ZERO, h).is_none());
+-                    assert!(decode(&raw, n, Digest32::ZERO).is_none());
++                    assert!(decode(raw.clone(), Digest32::ZERO, h).is_none());
++                    assert!(decode(raw.clone(), n, Digest32::ZERO).is_none());
+                     raw.push(1);
+-                    assert!(decode(&raw, n, Digest32::of_bytes(&raw)).is_none());
++                    assert!(decode(raw.clone(), n, Digest32::of_bytes(&raw)).is_none());
+                     raw.truncate(raw.len() - 33);
+-                    assert!(decode(&raw, n, Digest32::of_bytes(&raw)).is_none());
++                    assert!(decode(raw.clone(), n, Digest32::of_bytes(&raw)).is_none());
+                 }
+             });
+         })).await;
