@@ -423,3 +423,6 @@ fn pending_or_advanced_source_cannot_freeze_an_old_selection() {
 
 #[path = "cell_parent_fence_population_tests.rs"]
 mod population;
+
+#[path = "cell_parent_fence_process_tests.rs"]
+mod process;
