@@ -13,7 +13,7 @@ use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("valid fixture identifier")
+    StableId::new(value).unwrap_or_else(|error| panic!("valid fixture identifier: {error:?}"))
 }
 
 fn context() -> NduIterationContextV1 {
@@ -21,7 +21,7 @@ fn context() -> NduIterationContextV1 {
         subject_id: id("context-agent"),
         subject_class: SubjectClass::Agent,
         objective_digest: Digest32::of_bytes(b"objective"),
-        generation: Generation::new(1).expect("nonzero generation"),
+        generation: Generation::new(1).unwrap_or_else(|error| panic!("nonzero generation: {error:?}")),
         event_digest: Digest32::of_bytes(b"event"),
         coefficient_digest: Digest32::of_bytes(b"coefficient"),
     }
@@ -39,7 +39,7 @@ fn values(raw: i64) -> Vec<AxisValue> {
 
 fn initial(raw: i64) -> PreferenceState {
     PreferenceState::genesis(id("context-agent"), SubjectClass::Agent, values(raw))
-        .expect("bounded initial values")
+        .unwrap_or_else(|error| panic!("bounded initial values: {error:?}"))
 }
 
 #[test]

@@ -23,7 +23,7 @@ impl Fixture {
                 .mode(/*mode*/ 0o700)
                 .create(&path)
             {
-                Ok(()) => return Self(path.canonicalize().expect("actual private directory")),
+                Ok(()) => return Self(path.canonicalize().unwrap_or_else(|error| panic!("actual private directory: {error:?}"))),
                 Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
                 Err(error) => panic!("private descriptor fixture directory: {error}"),
             }
@@ -33,13 +33,13 @@ impl Fixture {
 
     fn file(&self, name: &str, bytes: &[u8]) -> PathBuf {
         let path = self.0.join(name);
-        std::fs::write(&path, bytes).expect("private regular input");
+        std::fs::write(&path, bytes).unwrap_or_else(|error| panic!("private regular input: {error:?}"));
         path
     }
 
     fn fifo(&self, name: &str) -> PathBuf {
-        let directory = std::fs::File::open(&self.0).expect("actual directory descriptor");
-        mkfifoat(&directory, name, Mode::RUSR | Mode::WUSR).expect("actual Linux FIFO");
+        let directory = std::fs::File::open(&self.0).unwrap_or_else(|error| panic!("actual directory descriptor: {error:?}"));
+        mkfifoat(&directory, name, Mode::RUSR | Mode::WUSR).unwrap_or_else(|error| panic!("actual Linux FIFO: {error:?}"));
         self.0.join(name)
     }
 }

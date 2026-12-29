@@ -43,7 +43,7 @@ impl ExactAuthority {
     }
 
     fn assert_checked_exactly(&self) {
-        let observations = self.observations.lock().expect("verifier observations");
+        let observations = self.observations.lock().unwrap_or_else(|error| panic!("verifier observations: {error:?}"));
         assert!(
             !observations.is_empty(),
             "external verifier was never called"
@@ -82,16 +82,16 @@ struct RecoveryFixture {
 }
 
 fn empty_layout() -> (TempDir, HeptaAgentLayout) {
-    let directory = tempfile::tempdir().expect("temporary fleet");
+    let directory = tempfile::tempdir().unwrap_or_else(|error| panic!("temporary fleet: {error:?}"));
     let root = directory
         .path()
         .canonicalize()
-        .expect("canonical temporary root")
+        .unwrap_or_else(|error| panic!("canonical temporary root: {error:?}"))
         .join("fleet");
-    fs::create_dir(&root).expect("new fleet root");
-    let owner = AgentId::parse("00000000-0000-4000-8000-000000000c01").expect("owner");
+    fs::create_dir(&root).unwrap_or_else(|error| panic!("new fleet root: {error:?}"));
+    let owner = AgentId::parse("00000000-0000-4000-8000-000000000c01").unwrap_or_else(|error| panic!("owner: {error:?}"));
     let layout = HeptaFleetRoot::parse(root)
-        .expect("fleet root")
+        .unwrap_or_else(|error| panic!("fleet root: {error:?}"))
         .layout()
         .agent(&owner);
     (directory, layout)
@@ -100,10 +100,10 @@ fn empty_layout() -> (TempDir, HeptaAgentLayout) {
 fn authority_for(owner: &AgentId) -> ProductionAuthorityLease {
     let expiry = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .expect("wall clock")
+        .unwrap_or_else(|error| panic!("wall clock: {error:?}"))
         .as_secs()
         .checked_add(3_600)
-        .expect("future expiry");
+        .unwrap_or_else(|| panic!("future expiry"));
     ProductionAuthorityLease::from_verified_parts(
         owner.clone(),
         Sha256Digest::for_bytes(b"independently-verified-controller-grant"),
@@ -111,20 +111,20 @@ fn authority_for(owner: &AgentId) -> ProductionAuthorityLease {
         /*owner_epoch*/ 13,
         expiry,
         ProductionAuthorityToken::from_verified_bytes(b"external-verifier-token".to_vec())
-            .expect("opaque verified token"),
+            .unwrap_or_else(|error| panic!("opaque verified token: {error:?}")),
     )
-    .expect("typed controller lease")
+    .unwrap_or_else(|error| panic!("typed controller lease: {error:?}"))
 }
 
 fn directory_image(root: &Path) -> BTreeMap<String, Vec<u8>> {
     fs::read_dir(root)
-        .expect("cognitive directory")
+        .unwrap_or_else(|error| panic!("cognitive directory: {error:?}"))
         .map(|entry| {
-            let entry = entry.expect("cognitive entry");
-            assert!(entry.file_type().expect("entry type").is_file());
+            let entry = entry.unwrap_or_else(|error| panic!("cognitive entry: {error:?}"));
+            assert!(entry.file_type().unwrap_or_else(|error| panic!("entry type: {error:?}")).is_file());
             (
-                entry.file_name().into_string().expect("fixture filename"),
-                fs::read(entry.path()).expect("cognitive file bytes"),
+                entry.file_name().into_string().unwrap_or_else(|error| panic!("fixture filename: {error:?}")),
+                fs::read(entry.path()).unwrap_or_else(|error| panic!("cognitive file bytes: {error:?}")),
             )
         })
         .collect()
@@ -135,7 +135,7 @@ impl RecoveryFixture {
         let (directory, layout) = empty_layout();
         let store = DurableCognitiveStore::open(&layout)
             .await
-            .expect("trusted external initializer");
+            .unwrap_or_else(|error| panic!("trusted external initializer: {error:?}"));
         store
             .append_source(
                 &CognitiveAccess::agent_private(layout.agent_id().clone()),
@@ -148,9 +148,9 @@ impl RecoveryFixture {
                 },
             )
             .await
-            .expect("initialize nonempty owner history");
+            .unwrap_or_else(|error| panic!("initialize nonempty owner history: {error:?}"));
         let original_path = store.path().to_path_buf();
-        let anchor = store.recovery_anchor().await.expect("retain exact cut");
+        let anchor = store.recovery_anchor().await.unwrap_or_else(|error| panic!("retain exact cut: {error:?}"));
         store.close().await;
         let original_image = directory_image(layout.cognitive_root());
         let authority = authority_for(layout.agent_id());

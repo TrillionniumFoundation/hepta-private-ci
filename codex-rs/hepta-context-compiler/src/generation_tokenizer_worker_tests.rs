@@ -49,15 +49,15 @@ impl Fixture {
     }
 
     fn input(&self, name: &str) -> Vec<u8> {
-        std::fs::read(self.0.join(name)).expect("actual complete pipe input")
+        std::fs::read(self.0.join(name)).unwrap_or_else(|error| panic!("actual complete pipe input: {error:?}"))
     }
 
     fn assert_reaped_and_absent(&self) {
         let raw: i32 = std::fs::read_to_string(self.0.join("leader"))
-            .expect("actual worker PID")
+            .unwrap_or_else(|error| panic!("actual worker PID: {error:?}"))
             .parse()
-            .expect("positive PID");
-        let pid = Pid::from_raw(raw).expect("actual child PID");
+            .unwrap_or_else(|error| panic!("positive PID: {error:?}"));
+        let pid = Pid::from_raw(raw).unwrap_or_else(|| panic!("actual child PID"));
         assert_ne!(pid, Pid::INIT);
         assert_eq!(test_kill_process_group(pid), Err(Errno::SRCH));
         assert!(matches!(
