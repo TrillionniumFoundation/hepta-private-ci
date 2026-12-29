@@ -1,0 +1,35 @@
+{
+  "schema": "ndu.activation-portfolio.source-only-review.v1",
+  "state": "REAL_THEORY_AND_NEW_METHOD_DESIGN_ONLY",
+  "proof_blob": "0b751aaf5ffbda5a42bf46a7726edcffe2c742b6",
+  "proof_pin": {
+    "bytes": 9576,
+    "sha256": "333c3c80ebcce56adf9456820f243d132acb3069ce7521f747a3b1143940a44c"
+  },
+  "equations": 24,
+  "menu": "For two same-task fixed output candidates: COPY, HCSN, MLP, HCSN+MLP.",
+  "scope": [
+    "Fixed complete rollout outputs, normalized original scoring weights.",
+    "Fixed empirical capture law, fixed h and common driver.",
+    "0<=beta<1 over the entire Y in [-1,0] domain.",
+    "Explicit binary activation and complete per-activation cost.",
+    "Every declared face needs true feasibility and valid value/gradient/gap enclosures."
+  ],
+  "derivations": [
+    "Complete Gram cross terms; new concavity and sufficient strong curvature.",
+    "Closed activation faces attain finite-menu optimum.",
+    "Explicit simplex support gap and 2mu distance convention.",
+    "Full-menu lower/upper RHS bounds and common-driver value gap.",
+    "Symbolic cost-region comparison; no invented cost-unit conversion."
+  ],
+  "independent_peer_scope": "Narrow symbolic coefficients and conditions only; no full-source or numeric execution claim.",
+  "prior_video_run_unchanged": true,
+  "new_forward": 0,
+  "new_backward": 0,
+  "new_training": 0,
+  "new_statistic_reduction": 0,
+  "new_ndu_root": 0,
+  "new_solver": 0,
+  "new_H": 0,
+  "new_weights_or_cost_frontier": null
+}
