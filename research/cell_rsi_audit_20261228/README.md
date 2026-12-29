@@ -196,6 +196,22 @@ HIA 源为一个函数、七个基本块、71 个操作；ELF 13,720 字节，SH
 
 新主线的 [BRANCH_SCOPE_ZH.md](../hcsn_rollover_review_20261228/BRANCH_SCOPE_ZH.md) 对其他固定 head 的源码与保存证据做了补查：`c56e4c4ea57792e90bbddb841669edbd8410c7cb` 已有 Q27/Q29 指数、sigmoid、RMS、门控、残差及完整稠密两事件比较；`1452730c67aef257712ea090267a82aef66c8fe7` 已有 32 维、最多 4,096 行 K/V 记忆、MEM head 与 HIA 行选择核。它们尚未作为源码随这九个提交并入 main；本轮新增两槽 HOLD 也不应被写成全项目首次出现记忆。下一步应比较现有 KV／Temporal／精确 HOLD 的信息合同、成本和 owner 接入，复用合适实现。当前新增长序列、误差证明和逐次原生回灌有自己的验收范围，不能替代其他分支的全部训练或部署资格。
 
+## 后续主线、组合理论与复核
+
+交付期间 main 又从 `dcf21de7635ae7f295f87748bee040bc49f62bd5` 推进到 `e0ff2d9d2c6f0569d29f87dcfdc4c1da93e0f45d`。新增六个提交、38 个文件，合计 414,121 字节，最大文件 147,407 字节；与当时本轮完整 388 条 PR 差异路径没有交集。已在交付提交 `3a461996c19ba36d87eac93758f940d19622c65c` 通过原始 Git blobs 合入，独立审阅见 [UPSTREAM_DCF21DE_E0FF2D9D_REVIEW.json](validation/UPSTREAM_DCF21DE_E0FF2D9D_REVIEW.json)。该审阅中的队列和文档门状态准确描述其记录的旧 head，后续修复与执行须用后续回执，不能覆盖旧观察。
+
+新增 [initial_state_hcsn_20261228](../../experiments/multimodal_output_portfolio/initial_state_hcsn_20261228/README_ZH.md) 已实现观察模态特征到初态、21 条有限停止路径及含路径 law 的总梯度，保留两次 Colab CPU 合成功能／协议资格。原自然 E64 feature bank 尚未定位，因此自然特征训练没有执行。新增 [robust_joint_20261228](../../experiments/multimodal_output_portfolio/robust_joint_20261228/TRAINING_AND_ADMISSION_ZH.md) 在预先声明完整有限联合支撑、不变条件 kernel 和固定目标下，以同一 law 置信事件覆盖合法策略及同 epoch 的自适应选择；任意连续初始化、改变生成条件 law 的更新、未知自然长尾均需要额外条件。这些进展增加了可复用的训练／采用方法，没有自动关闭自然模态能力、普通宿主闭环或一般 RSI。
+
+新增 [MEMORY_ACTIVITY_COMPOSITION.md](validation/MEMORY_ACTIVITY_COMPOSITION.md) 给出精确记忆与活动状态共存时的条件性误差界。若活动误差满足 `E_x(k+1)≤ηE_x(k)+βE_m(k)+ε`、`0≤η<1`，并已有一致的记忆误差上界 `E_m(k)≤M`，则
+
+$$
+E_x(k)\le\eta^kE_x(0)+\frac{1-\eta^k}{1-\eta}(\beta M+\epsilon).
+$$
+
+HOLD 的增益为 1 并不妨碍上述结论；关键是记忆方向不逐步累加新误差。同初始记忆只给出初始误差为零，后续还须保持操作、地址、已编码 payload 和接纳结果一致，才可令 M=0。若写入来自有误差的活动状态，必须同时满足活动／写入不变预算和门控裕量；异步部分更新也不能直接套用每事件严格收缩。
+
+独立审阅实际读回最终文稿并核对四项修正，见 [MEMORY_ACTIVITY_COMPOSITION_REVIEW.json](validation/MEMORY_ACTIVITY_COMPOSITION_REVIEW.json)。它分开了 validity 与可读零值、连续 payload 与数字字状态、Q24 输入量化与实际 F32 仿射／sigmoid 舍入。新文稿和审阅未新增训练、评价样本或原生调用，也未测得完整 Hepta 网络的耦合常数。
+
 ## 架构实施次序与尚需建立的结果
 
 逐族的基线源码位置、研究问题和 HIA 验收在 [SEVEN_CELLS.md](SEVEN_CELLS.md)。本轮随后追加的完整数值步、精确记忆、学习门和信用条件以上述冻结执行记录为准；它们已关闭对应的小范围实现／数值核验项，生产整合和一般任务收益仍需如下独立出口。
