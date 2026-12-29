@@ -290,3 +290,6 @@ mod history;
 
 #[path = "cell_update_typed_journal_tests.rs"]
 mod update;
+
+#[path = "cell_temporal_v2_successor_tests.rs"]
+mod successor;

@@ -40,6 +40,7 @@ def main():
         "analytic_target_20261229/compiler.py", "analytic_target_20261229/qualify.py",
         "analytic_target_20261229/FROZEN_BANK.json",
         "theta_edit_selection_20261229/RESULTS.local.json",
+        "theta_edit_selection_20261229/SELECTION.lock.json",
     ]
     report["source_sha256"] = {
         "tools/hcsn/" + p: hashlib.sha256((ROOT / "tools/hcsn" / p).read_bytes()).hexdigest()

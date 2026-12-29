@@ -62,6 +62,43 @@ class FormatterScopeTests(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             FMT.changed_paths("missing-base")
 
+    def test_json_receipts_alone_do_not_start_buildifier(self):
+        self.write("qualification/BUILD.json", "{}\n")
+        self.write("other/WORKSPACE.JSON", "{}\n")
+        for check in (True, False):
+            groups = FMT.scoped_formatter_groups(FMT.changed_paths(), check=check)
+            self.assertEqual(groups, ())
+
+    def test_buildifier_uses_the_same_sources_in_full_and_changed_modes(self):
+        sources = [
+            "BUILD",
+            "pkg/BUILD.bazel",
+            "pkg/BUILD.custom",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "MODULE.bazel",
+            "vendor/lib.BUILD.bazel",
+            "vendor/lib.MODULE.bazel",
+            "lib/defs.bzl",
+            "lib/defs.bzl.tpl",
+            "lib/other.sky",
+            "lib/other.sky.tpl",
+            "BUILD.json.bzl",
+        ]
+        for path in sources:
+            self.write(path)
+        receipt = self.write("qualification/BUILD.json", "{}\n")
+        before = receipt.read_bytes()
+        self.git("add", "qualification/BUILD.json", "pkg/BUILD.bazel")
+        self.write("other/WORKSPACE.json", "{}\n")
+        for check in (True, False):
+            full = FMT.buildifier_formatter_group(check=check)
+            (changed,) = FMT.scoped_formatter_groups(FMT.changed_paths(), check=check)
+            self.assertEqual(changed, full)
+            (command,) = full.commands
+            self.assertEqual(command.args[4:], tuple(sorted(sources)))
+        self.assertEqual(receipt.read_bytes(), before)
+
     def test_python_only_does_not_construct_rust_bazel_sdk_or_just_commands(self):
         groups = FMT.scoped_formatter_groups(
             ["scripts/first.py", "README.md"], check=False
