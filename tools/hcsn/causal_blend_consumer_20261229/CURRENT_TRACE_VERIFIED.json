@@ -1,0 +1,466 @@
+{
+  "packet": "fa59b52f17577b4b2897b94e4225098905eaf977e4962501c54ec07e2d40c2b5",
+  "unique_targets": 3174,
+  "paired_forecasts": 38088,
+  "evaluations": [
+    {
+      "width": 1024,
+      "method": "four",
+      "allow": true,
+      "strict": false,
+      "checks": [
+        {
+          "panel": "short",
+          "precision": "fp32",
+          "brier": [
+            0.04847061916990895,
+            0.029067895255714356
+          ],
+          "fn": 6,
+          "fp": 4,
+          "delta": 0.019402723914194592,
+          "qualified": true,
+          "margin": true
+        },
+        {
+          "panel": "short",
+          "precision": "q24",
+          "brier": [
+            0.04847061916990895,
+            0.029067894864351008
+          ],
+          "fn": 6,
+          "fp": 4,
+          "delta": 0.019402724305557936,
+          "qualified": true,
+          "margin": true
+        },
+        {
+          "panel": "long",
+          "precision": "fp32",
+          "brier": [
+            0.06100557586278751,
+            0.057054574549877494
+          ],
+          "fn": 83,
+          "fp": 426,
+          "delta": 0.003951001312910017,
+          "qualified": true,
+          "margin": false
+        },
+        {
+          "panel": "long",
+          "precision": "q24",
+          "brier": [
+            0.06100557589009637,
+            0.05705457375902163
+          ],
+          "fn": 83,
+          "fp": 426,
+          "delta": 0.003951002131074741,
+          "qualified": true,
+          "margin": false
+        }
+      ],
+      "readbacks": {
+        "1": [
+          "d31e92c0490a4ead99888e2929800fdcf7e98885d238922cdded925ac6301a58",
+          "d2b06734563d065ccb28584666182392085a8fcd31ec5ba9483b847a43f95c97"
+        ],
+        "2": [
+          "ab0c35507fd541abb7dae0de8695cbab67f361975d46434173fbeefd13c7cb6d",
+          "4a2d0e526e64dfa622784d4b4e30a5c2461b36d408daf588282465c907d5f504"
+        ]
+      },
+      "evaluation": "8bb3547ba9e50bb6e13b39ace8371b857e34da151dd5a88657f52eefc305edc3",
+      "artifact": [
+        "42bd9481a009e0047d23f2cc1820b792b584ed576e3bc3cd9ea7d760cc5b62ca",
+        "0d5a697143b23af11aa56a800595a50075cec9b25f80f20ad090dd0dc239ef75"
+      ]
+    },
+    {
+      "width": 1024,
+      "method": "jeffreys",
+      "allow": true,
+      "strict": false,
+      "checks": [
+        {
+          "panel": "short",
+          "precision": "fp32",
+          "brier": [
+            0.04847061916990895,
+            0.04035807494582413
+          ],
+          "fn": 6,
+          "fp": 4,
+          "delta": 0.008112544224084814,
+          "qualified": true,
+          "margin": false
+        },
+        {
+          "panel": "short",
+          "precision": "q24",
+          "brier": [
+            0.04847061916990895,
+            0.040358074541746586
+          ],
+          "fn": 6,
+          "fp": 4,
+          "delta": 0.008112544628162358,
+          "qualified": true,
+          "margin": false
+        },
+        {
+          "panel": "long",
+          "precision": "fp32",
+          "brier": [
+            0.06100557586278751,
+            0.0565967909692268
+          ],
+          "fn": 83,
+          "fp": 426,
+          "delta": 0.00440878489356071,
+          "qualified": true,
+          "margin": false
+        },
+        {
+          "panel": "long",
+          "precision": "q24",
+          "brier": [
+            0.06100557589009637,
+            0.05659678969373104
+          ],
+          "fn": 83,
+          "fp": 426,
+          "delta": 0.004408786196365327,
+          "qualified": true,
+          "margin": false
+        }
+      ],
+      "readbacks": {
+        "1": [
+          "d31e92c0490a4ead99888e2929800fdcf7e98885d238922cdded925ac6301a58",
+          "76a25c5d1d1bacee1acc678a7ed043437ef9e976a8439061c42c174e7e34bf23"
+        ],
+        "2": [
+          "ab0c35507fd541abb7dae0de8695cbab67f361975d46434173fbeefd13c7cb6d",
+          "c4586e24a232e1fadbb548629ad5b1b48f04181b26d9c97edf926f48e9308714"
+        ]
+      },
+      "evaluation": "31ef5e58c36f25e755aafbce42c6557bd149fd534734ee25ee2e4e845ddcd37e",
+      "artifact": [
+        "42bd9481a009e0047d23f2cc1820b792b584ed576e3bc3cd9ea7d760cc5b62ca",
+        "ce76a76029e39149c13a6575304998bb460eb563087a3b489966f959d7e9e261"
+      ]
+    },
+    {
+      "width": 2048,
+      "method": "four",
+      "allow": true,
+      "strict": false,
+      "checks": [
+        {
+          "panel": "short",
+          "precision": "fp32",
+          "brier": [
+            0.04825493328598909,
+            0.028988770955769457
+          ],
+          "fn": 6,
+          "fp": 4,
+          "delta": 0.019266162330219636,
+          "qualified": true,
+          "margin": true
+        },
+        {
+          "panel": "short",
+          "precision": "q24",
+          "brier": [
+            0.04825493328598909,
+            0.028988770330154193
+          ],
+          "fn": 6,
+          "fp": 4,
+          "delta": 0.0192661629558349,
+          "qualified": true,
+          "margin": true
+        },
+        {
+          "panel": "long",
+          "precision": "fp32",
+          "brier": [
+            0.06111216510637973,
+            0.05707867526179835
+          ],
+          "fn": 83,
+          "fp": 426,
+          "delta": 0.004033489844581378,
+          "qualified": true,
+          "margin": false
+        },
+        {
+          "panel": "long",
+          "precision": "q24",
+          "brier": [
+            0.06111216509064004,
+            0.05707867462726708
+          ],
+          "fn": 83,
+          "fp": 426,
+          "delta": 0.004033490463372958,
+          "qualified": true,
+          "margin": false
+        }
+      ],
+      "readbacks": {
+        "1": [
+          "2d44ba871d4e044fceef7a8c9b48633e640b19fc1653c2955dd9e8da6f74d117",
+          "190d5425a49d8a4bffac9ca78ba65b75014412b195bb03e6a85504a384938520"
+        ],
+        "2": [
+          "644a030d287b16298a4cc0a913dd3ff27c033a6421727c30da350374211c80c5",
+          "73b0faa787038a0b7d2c6c2bf94f7adb72b55dcb08dddb665db6791b9d673e66"
+        ]
+      },
+      "evaluation": "00c6d57daa4dd8cd362a3f221150282fea720b56e41a3c9ac764a7442fa0c238",
+      "artifact": [
+        "218f933f9627b1cedbac480d8bb75c8a3ae4dc957a28535de83bf8ea56b0e2fc",
+        "725eed485f10064756f1f8fac1d2f6e09adc5e67aac8110ea3a8246fef7c71c5"
+      ]
+    },
+    {
+      "width": 2048,
+      "method": "jeffreys",
+      "allow": true,
+      "strict": false,
+      "checks": [
+        {
+          "panel": "short",
+          "precision": "fp32",
+          "brier": [
+            0.04825493328598909,
+            0.04027077892997593
+          ],
+          "fn": 6,
+          "fp": 4,
+          "delta": 0.007984154356013162,
+          "qualified": true,
+          "margin": false
+        },
+        {
+          "panel": "short",
+          "precision": "q24",
+          "brier": [
+            0.04825493328598909,
+            0.040270775857822655
+          ],
+          "fn": 6,
+          "fp": 4,
+          "delta": 0.00798415742816644,
+          "qualified": true,
+          "margin": false
+        },
+        {
+          "panel": "long",
+          "precision": "fp32",
+          "brier": [
+            0.06111216510637973,
+            0.05663637615784715
+          ],
+          "fn": 83,
+          "fp": 426,
+          "delta": 0.004475788948532584,
+          "qualified": true,
+          "margin": false
+        },
+        {
+          "panel": "long",
+          "precision": "q24",
+          "brier": [
+            0.06111216509064004,
+            0.056636375880757414
+          ],
+          "fn": 83,
+          "fp": 426,
+          "delta": 0.00447578920988262,
+          "qualified": true,
+          "margin": false
+        }
+      ],
+      "readbacks": {
+        "1": [
+          "2d44ba871d4e044fceef7a8c9b48633e640b19fc1653c2955dd9e8da6f74d117",
+          "cbc25c29f8be16e7d67bd66b4ade9140669c1a136ebcee65fb7ddc02392404ae"
+        ],
+        "2": [
+          "644a030d287b16298a4cc0a913dd3ff27c033a6421727c30da350374211c80c5",
+          "1469b756a2c89f1017790e495c6ef0467a834210825041301e01f3e94b21beca"
+        ]
+      },
+      "evaluation": "0fd99118de0e4e7ebac0ca5061268115293461b611206cd1ae5473aca250c508",
+      "artifact": [
+        "218f933f9627b1cedbac480d8bb75c8a3ae4dc957a28535de83bf8ea56b0e2fc",
+        "6b235aa75328d518294970aa5f2f40b6fa7ed467036ee88fccd03173d1437d36"
+      ]
+    },
+    {
+      "width": 2560,
+      "method": "four",
+      "allow": true,
+      "strict": false,
+      "checks": [
+        {
+          "panel": "short",
+          "precision": "fp32",
+          "brier": [
+            0.04829336426496957,
+            0.028997085473083675
+          ],
+          "fn": 6,
+          "fp": 4,
+          "delta": 0.0192962787918859,
+          "qualified": true,
+          "margin": true
+        },
+        {
+          "panel": "short",
+          "precision": "q24",
+          "brier": [
+            0.04829336429187064,
+            0.028997082247859
+          ],
+          "fn": 6,
+          "fp": 4,
+          "delta": 0.019296282044011636,
+          "qualified": true,
+          "margin": true
+        },
+        {
+          "panel": "long",
+          "precision": "fp32",
+          "brier": [
+            0.061456052133952915,
+            0.05720183912358685
+          ],
+          "fn": 83,
+          "fp": 435,
+          "delta": 0.004254213010366067,
+          "qualified": true,
+          "margin": false
+        },
+        {
+          "panel": "long",
+          "precision": "q24",
+          "brier": [
+            0.061456052171525104,
+            0.057201838336839145
+          ],
+          "fn": 83,
+          "fp": 435,
+          "delta": 0.004254213834685958,
+          "qualified": true,
+          "margin": false
+        }
+      ],
+      "readbacks": {
+        "1": [
+          "751bd89d98406d7e42818140d31191ee1a19ea4684a31b4087876bddf83f2ed9",
+          "cf50efd6ea546153fcd16a3c251114dd321b7f0995bfcf08b2966b947b3995c5"
+        ],
+        "2": [
+          "1acf91cc6146943c954538b3bad73650efe3e7560817f93ffa2860185a2ac15c",
+          "00553b8db5f60cd28c7b075f85dd7926428be8d401969edebca8caa18d89972a"
+        ]
+      },
+      "evaluation": "944c1ba0d5fff10721a77a97ecddc76c1fe62d29330ca5b812ddcfb01c7819c2",
+      "artifact": [
+        "cc017a12ab2448ece509b780d8eb56dfd662e38d9477e5f632d9c0dfbdcf8971",
+        "c1fa779721b47710880883a7e7ce03b9ba26e77b8617049f62f9014526b5ffd6"
+      ]
+    },
+    {
+      "width": 2560,
+      "method": "jeffreys",
+      "allow": true,
+      "strict": false,
+      "checks": [
+        {
+          "panel": "short",
+          "precision": "fp32",
+          "brier": [
+            0.04829336426496957,
+            0.04028574135330097
+          ],
+          "fn": 6,
+          "fp": 4,
+          "delta": 0.008007622911668604,
+          "qualified": true,
+          "margin": false
+        },
+        {
+          "panel": "short",
+          "precision": "q24",
+          "brier": [
+            0.04829336429187064,
+            0.04028573478380621
+          ],
+          "fn": 6,
+          "fp": 4,
+          "delta": 0.008007629508064426,
+          "qualified": true,
+          "margin": false
+        },
+        {
+          "panel": "long",
+          "precision": "fp32",
+          "brier": [
+            0.061456052133952915,
+            0.0567625649447062
+          ],
+          "fn": 83,
+          "fp": 435,
+          "delta": 0.004693487189246723,
+          "qualified": true,
+          "margin": false
+        },
+        {
+          "panel": "long",
+          "precision": "q24",
+          "brier": [
+            0.061456052171525104,
+            0.05676256421295975
+          ],
+          "fn": 83,
+          "fp": 435,
+          "delta": 0.004693487958565354,
+          "qualified": true,
+          "margin": false
+        }
+      ],
+      "readbacks": {
+        "1": [
+          "751bd89d98406d7e42818140d31191ee1a19ea4684a31b4087876bddf83f2ed9",
+          "26b0bd0d035467f5fec7cb7446307dcb5cfbe2b91052d3a0acdf44ab617c040d"
+        ],
+        "2": [
+          "1acf91cc6146943c954538b3bad73650efe3e7560817f93ffa2860185a2ac15c",
+          "60ab637250318fc673cce868892dd670a2adbc4b5f09617e131586aed46d78db"
+        ]
+      },
+      "evaluation": "2c48dd15bd06672feb20f174273ff4c33d14cf969d526ded263191e0a1c3dc68",
+      "artifact": [
+        "cc017a12ab2448ece509b780d8eb56dfd662e38d9477e5f632d9c0dfbdcf8971",
+        "f07057b2eb883cf75f382f90f909084cc6c8872eb5a59783691ffc293c5b4d46"
+      ]
+    }
+  ],
+  "passed_history": 6,
+  "passed_margin": 0,
+  "execution": {
+    "log": "3018b870de204048045cfd8fb5cd6fc1c63f6d5f2414312734cd822df7d4acbf",
+    "head": "71dce6a6c1d2e931ebd084f6ba7e6f6713bd8f54dd990fb8ec3d4798f1ea6e20",
+    "head_recomputed": true,
+    "retained_and_updated_statuses_checked": 6,
+    "matched_nextuse_digests": 36
+  }
+}
