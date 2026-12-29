@@ -1,0 +1,205 @@
+{
+ "binary_sha256": "98b4ff31c2ea3b0bae0fa1dd8a8ed8cf67f9139f093347420a0f8a99be6c0c84",
+ "build": [
+  "cargo",
+  "test",
+  "--locked",
+  "--offline",
+  "--manifest-path",
+  "trillionnium/Cargo.toml",
+  "-p",
+  "trnm-data-availability",
+  "--lib",
+  "--no-run"
+ ],
+ "calls": [
+  {
+   "argv": [
+    "cell::discovery::directory::first_publication_rebinds_reads_and_reopens_without_metadata_writes",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+   ],
+   "output_sha256": "413014aa9acef5ff9c46f9a34239a258effc9ca7111c2afbbfd6f7239ba55a3a",
+   "rc": 0,
+   "source": "log"
+  },
+  {
+   "argv": [
+    "cell::discovery::directory::deadline_tests::lookup_commit_contention_keeps_original_deadline",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+   ],
+   "output_sha256": "53d10053b8d7fbf91b162eaec78c11052f1cf52b2aa5271b8f6640fd75882421",
+   "rc": 0,
+   "source": "log"
+  },
+  {
+   "argv": [
+    "cell::discovery::directory::deadline_tests::lookup_owner_contention_keeps_original_deadline",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+   ],
+   "output_sha256": "cf378b6522c2f9c93b914327f0b27875c9f3d2d30fdb46c2e60ffb7a9f2194bf",
+   "rc": 0,
+   "source": "log"
+  },
+  {
+   "argv": [
+    "cell::discovery::directory::deadline_tests::lookup_writer_contention_keeps_original_deadline",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+   ],
+   "output_sha256": "ed9eeb7241bb9a69145b5c11513803e0c4ad0298972cfe50321637f88b6b1fb4",
+   "rc": 0,
+   "source": "log"
+  },
+  {
+   "argv": [
+    "cell::discovery::directory::deadline_tests::publish_commit_contention_keeps_original_deadline",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+   ],
+   "output_sha256": "1984154fa85230743717792341261c1478c591bd38d49ba7a78a3b07dbce65bb",
+   "rc": 0,
+   "source": "log"
+  },
+  {
+   "argv": [
+    "cell::discovery::directory::deadline_tests::publish_owner_contention_keeps_original_deadline",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+   ],
+   "output_sha256": "ede21a147d5a3a3e0472d2025f8c252980e83ffddba03a20bbb5ddd61d6a7425",
+   "rc": 0,
+   "source": "log"
+  },
+  {
+   "argv": [
+    "cell::discovery::directory::deadline_tests::publish_writer_contention_keeps_original_deadline",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+   ],
+   "output_sha256": "139b952d2ede105bc1c568e3949d437e0f43717244085ea91db5f61a7ae665e6",
+   "rc": 0,
+   "source": "log"
+  },
+  {
+   "argv": [
+    "cell::discovery::directory::same_clock_tests::server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+   ],
+   "output_sha256": "dca2c7e2acce274e8066a63875aa29449e879f686f17299ef47e4e7a2ecd1477",
+   "rc": 0,
+   "source": "log"
+  },
+  {
+   "argv": [
+    "cell::discovery::directory::same_clock_tests::server_lookup_still_waits_for_commit_and_preserves_the_original_deadline",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+   ],
+   "output_sha256": "9dd67c1067e90a117b7cfbab572a190abb3d96e18329ea9b16e4f4bed67d5d61",
+   "rc": 0,
+   "source": "log"
+  },
+  {
+   "argv": [
+    "cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+   ],
+   "output_sha256": "c80117751b6e1038a91361ead28f6a9ffc08aa038eeb08a1da27e5791413f38e",
+   "rc": 0,
+   "source": "launcher ordinal"
+  },
+  {
+   "argv": [
+    "cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1",
+    "--ignored"
+   ],
+   "output_sha256": "4d49b1909b17d30d01ba36deabe21fda31bf1d572db77a0b414c07f4c46d6b23",
+   "rc": 0,
+   "source": "launcher ordinal"
+  },
+  {
+   "argv": [
+    "cell::discovery::tests::first_manifest_read_preserves_cold_warm_status_and_exact_rejection_counts",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+   ],
+   "output_sha256": "d24b711b597dda3152e15b96352c1026f337c1c86b7b6aed4f33c773fa1c6f2d",
+   "rc": 0,
+   "source": "launcher ordinal"
+  }
+ ],
+ "exit": 0,
+ "index_only": 36222,
+ "lint": [
+  "cargo",
+  "clippy",
+  "--locked",
+  "--offline",
+  "--manifest-path",
+  "trillionnium/Cargo.toml",
+  "-p",
+  "trnm-data-availability",
+  "--lib",
+  "--tests",
+  "--",
+  "-D",
+  "warnings"
+ ],
+ "materialized": 5694,
+ "output_sha256": "6ddd538675255ba1c33cd4f88273d0f36c91dd953c0a319e85db14e6fad27e40",
+ "roster_sha256": "388bb3a776e6d958f96e3ce5fc32c36b3dba4202633057c911774b942db4aef8",
+ "roster_size": 997,
+ "runner_sha256": "2b8da36545eb565277b0d04382940ddddcf0ea06b9cad25a24b98d143c37cd11",
+ "steps": {
+  "build-first": [
+   0,
+   3307,
+   "c7251207115259826d985982b04dcbe8c2f60b3cc44c56605ec271ac3b4c7645"
+  ],
+  "first-dev": [
+   0,
+   183,
+   "f51ceac1fc2202accfb96597ce1ecf1f1760dabd384bb89da4fbcdb4d41ae750"
+  ],
+  "first-format": [
+   0,
+   0,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "first-lint": [
+   0,
+   2259,
+   "99073b3a9c9aea9dd502ad22072cab29e2ad9c31ecc1d6fdd1303d597f020e1c"
+  ],
+  "first-rustfmt": [
+   0,
+   0,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "staged-first": [
+   0,
+   186,
+   "f3a2fd17c8632ed3aee1565d80de6fc4b6a9faf5d8dd76bd05d33e8fa4dada80"
+  ]
+ },
+ "tree": "c4f720be7cbc23de6bd12b678e5031e045597cc2"
+}
