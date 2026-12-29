@@ -1,5 +1,8 @@
 //! Host inputs remain confined to the selected test process and fixture.
 use super::*;
+use crate as api;
+#[path = "cell_local_document.rs"]
+mod document;
 use crate::CellHostPlanV1;
 use crate::CellHostProgressV1 as State;
 use pretty_assertions::assert_eq;
@@ -34,6 +37,10 @@ pub(super) fn run(phase: &str) {
         return;
     }
     let packet = checked(fs::read("proposal"));
+    if phase == "host-file" {
+        export_inputs(&packet);
+        return;
+    }
     let left = table("origin", definition_v2());
     let right = table("child", recipe(&packet));
     let (a, b) = (pins(&left), pins(&right));
@@ -282,5 +289,94 @@ fn host_keeps_deferred_peer_pending_on_reopen() {
         "host_keeps_deferred_peer_pending_on_reopen",
         "host-pending",
         &["host-select", "host-first", "defer", "host-pending"],
+    );
+}
+
+fn document_owner(name: &str, trace: Trace) -> document::Owner {
+    let rows = table(name, trace.clone());
+    let expected = pins(&rows);
+    let bases = [trace.into_mixed(), definition().into_mixed()];
+    let slots = rows
+        .iter()
+        .zip(expected)
+        .zip(bases)
+        .map(|((spec, pin), mut base)| {
+            base.cell_id = pin.scope.cell_id.clone();
+            let binding = &spec.definition.native;
+            let role = binding.role();
+            let profile = binding.metric_profile();
+            let cap = &role.capability_profile;
+            assert_eq!(
+                checked(base.clone().bind_role(
+                    binding.family(),
+                    &pin.scope,
+                    role.clone(),
+                    profile.clone()
+                )),
+                spec.definition
+            );
+            document::Slot {
+                pin,
+                definition: base,
+                lineage: role.lineage_digest,
+                abi: role.port_abi_digest,
+                observations: cap.observation_schema_digest,
+                output: cap.output_schema_digest,
+                input_port: cap.input_port_digest,
+                output_port: cap.output_port_digest,
+                terminal: cap.termination_port_digest,
+                owner: role.owner_module.clone(),
+                evidence_owner: role.evidence_owner.clone(),
+                objective: role.objective_digest,
+                budget: cap.resource_budget_digest,
+                baseline: profile.no_change_baseline_digest,
+                acceptance: profile.acceptance_policy_digest,
+                window: profile.future_window_digest,
+            }
+        })
+        .collect();
+    document::Owner {
+        witness_scope: d("cell-owner-journal"),
+        witness_objective: d("journal-owner"),
+        witness_generation: checked(Generation::new(1)),
+        witness_limit: 64,
+        journal_limit: 96,
+        slots,
+    }
+}
+
+fn export_inputs(packet: &[u8]) {
+    let source = open_run("origin", table("origin", definition_v2()), false);
+    assert!(checked(selected(&source, packet)));
+    let originals = upstream();
+    let first = plan();
+    let observed = prior(&originals[MEMORY], &first);
+    for (filename, t) in [("next.json", 65), ("use.json", 76)] {
+        let doc = document::Document {
+            origin: document_owner("origin", definition_v2()),
+            child: document_owner("child", recipe(packet)),
+            active: d("frontier"),
+            retired: d("retired"),
+            source_step: observed.source_step.clone(),
+            source_header: observed.source_header,
+            source_head: observed.source_head,
+            initial: first.to_vec(),
+            next: query("child", MEMORY, t, 0),
+        };
+        let bytes = checked(doc.bytes());
+        let parsed = checked(document::Document::parse(&bytes));
+        assert_eq!(parsed.initial, first);
+        assert_eq!(parsed.next, doc.next);
+        assert_eq!(parsed.source_step, originals[MEMORY]);
+        store(filename, &bytes);
+    }
+}
+
+#[test]
+fn host_exports_bound_local_documents_before_child_creation() {
+    exercise(
+        "host_exports_bound_local_documents_before_child_creation",
+        "host-document",
+        &["host-select", "host-file"],
     );
 }
