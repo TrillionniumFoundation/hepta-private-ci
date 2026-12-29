@@ -1,0 +1,75 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_nested_readout
+fn fold_feedback(src:readbuf,dst:mutbuf,target:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf,target:u64)
+  zero:usize = const() {"value":0}
+  nil:u64 = const() {"value":0}
+  jump update(src,dst,target,zero,nil,nil)
+block update(a:readbuf,b:mutbuf,y:u64,i:usize,partial:u64,mass:u64)
+  step:usize = const() {"value":8}
+  jumpwidth:usize = const() {"value":16}
+  one:u64 = const() {"value":1}
+  scale:u64 = const() {"value":1048576}
+  weight:u64 = buffer.load.u64.le(a,i)
+  j:usize = int.add.checked(i,step)
+  p:u64 = buffer.load.u64.le(a,j)
+  term:u64 = int.mul.checked(weight,p)
+  added:u64 = int.add.checked(partial,term)
+  total:u64 = int.add.checked(mass,weight)
+  high:bool = compare.ge(p,y)
+  big:u64 = select(high,p,y)
+  small:u64 = select(high,y,p)
+  dist:u64 = int.sub.checked(big,small)
+  loss:u64 = int.mul.checked(dist,weight)
+  shrink:u64 = int.div.checked(loss,scale)
+  after:u64 = int.sub.checked(weight,shrink)
+  valid:bool = compare.ge(after,one)
+  child:u64 = select(valid,after,one)
+  _ = buffer.store.u64.le(b,i,child)
+  n:usize = int.add.checked(i,jumpwidth)
+  bound:usize = buffer.len(a)
+  done:bool = compare.eq(n,bound)
+  branch done result(b,n,added,total) update(a,b,y,n,added,total)
+block result(out:mutbuf,off:usize,sum:u64,den:u64)
+  mean:u64 = int.div.checked(sum,den)
+  _ = buffer.store.u64.le(out,off,mean)
+  success:u32 = const() {"value":0}
+  ret(success)
+end
+fn write_child(parent:readbuf,child:mutbuf,prob:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(parent:readbuf,child:mutbuf,prob:u64)
+  mult:u64 = const() {"value":15}
+  half:u64 = const() {"value":524288}
+  amount:u64 = int.mul.checked(mult,prob)
+  numerator:u64 = int.add.checked(amount,half)
+  prefix:u64 = const() {"value":1048576000}
+  jump normalize(parent,child,numerator,prefix)
+block normalize(p0:readbuf,c0:mutbuf,v:u64,origin:u64)
+  boundary:u64 = const() {"value":8388608}
+  large:bool = compare.ge(v,boundary)
+  doubled:u64 = int.add.checked(v,v)
+  lower:u64 = int.sub.checked(origin,boundary)
+  bias:u64 = int.add.checked(v,origin)
+  zero:usize = const() {"value":0}
+  branch large word(p0,c0,zero,bias) normalize(p0,c0,doubled,lower)
+block word(src:readbuf,dst:mutbuf,at:usize,intercept:u64)
+  stride:usize = const() {"value":8}
+  exponent:u64 = const() {"value":33554432}
+  sign:u64 = const() {"value":2147483648}
+  nil:u64 = const() {"value":0}
+  bits:u64 = buffer.load.u64.le(src,at)
+  negative:bool = compare.ge(bits,sign)
+  mask:u64 = select(negative,sign,nil)
+  magnitude:u64 = int.sub.checked(bits,mask)
+  empty:bool = compare.eq(magnitude,nil)
+  shift:u64 = select(empty,nil,exponent)
+  out:u64 = int.sub.checked(bits,shift)
+  _ = buffer.store.u64.le(dst,at,out)
+  length:usize = buffer.len(src)
+  next:usize = int.add.checked(at,stride)
+  done:bool = compare.eq(length,next)
+  branch done finish(dst,next,intercept) word(src,dst,next,intercept)
+block finish(result:mutbuf,pos:usize,b:u64)
+  ok:u32 = const() {"value":0}
+  _ = buffer.store.u64.le(result,pos,b)
+  ret(ok)
+end
