@@ -1,0 +1,233 @@
+{
+  "archive_sha256": "411fb60aefa6047801adea783b5a24bdb56980abf57eb8b4e32898b04c2e1cdb",
+  "certificate": {
+    "test": {
+      "last_observed_frame": {
+        "decomposition": {
+          "centered_mse": 0.0006578933265470857,
+          "common_four_frame_mse": 0.002489575492587651
+        },
+        "score": {
+          "frames": 136,
+          "mae": 0.03601734176918755,
+          "mse": 0.0031474688191347367,
+          "per_capture": {
+            "camel": {
+              "mse": 0.0027357964529661936,
+              "windows": 17
+            },
+            "goat": {
+              "mse": 0.0035591411853032797,
+              "windows": 17
+            }
+          },
+          "per_horizon": [
+            {
+              "horizon": 1,
+              "mse": 0.0007765248921386231,
+              "psnr_from_mse_db": 31.098446180485265
+            },
+            {
+              "horizon": 2,
+              "mse": 0.00225157128220604,
+              "psnr_from_mse_db": 26.475142992101773
+            },
+            {
+              "horizon": 3,
+              "mse": 0.003892111552163539,
+              "psnr_from_mse_db": 24.098147208716206
+            },
+            {
+              "horizon": 4,
+              "mse": 0.005669667550030745,
+              "psnr_from_mse_db": 22.464424059078137
+            }
+          ],
+          "per_window_p90_mse": 0.00479150990565382,
+          "pixels": 417792,
+          "predicted_temporal_mean_absolute_delta": 0.0,
+          "psnr_from_global_mse_db": 25.020385636012918,
+          "target_temporal_mean_absolute_delta": 0.017537726346168722,
+          "temporal_delta_mse": 0.0007189960102448618,
+          "windows": 34
+        }
+      },
+      "training_mean_future_frames": {
+        "decomposition": {
+          "centered_mse": 0.0006832582336124258,
+          "common_four_frame_mse": 0.04420372791081913
+        },
+        "score": {
+          "frames": 136,
+          "mae": 0.17000670267376944,
+          "mse": 0.044886986144431554,
+          "per_capture": {
+            "camel": {
+              "mse": 0.06557126951548647,
+              "windows": 17
+            },
+            "goat": {
+              "mse": 0.024202702773376633,
+              "windows": 17
+            }
+          },
+          "per_horizon": [
+            {
+              "horizon": 1,
+              "mse": 0.04505235577684874,
+              "psnr_from_mse_db": 13.462824949371562
+            },
+            {
+              "horizon": 2,
+              "mse": 0.044929164893826534,
+              "psnr_from_mse_db": 13.47471653638747
+            },
+            {
+              "horizon": 3,
+              "mse": 0.04482481962473415,
+              "psnr_from_mse_db": 13.484814493651157
+            },
+            {
+              "horizon": 4,
+              "mse": 0.04474160428231679,
+              "psnr_from_mse_db": 13.492884476317395
+            }
+          ],
+          "per_window_p90_mse": 0.06737890418228235,
+          "pixels": 417792,
+          "predicted_temporal_mean_absolute_delta": 0.003772437480317118,
+          "psnr_from_global_mse_db": 13.478795535376108,
+          "target_temporal_mean_absolute_delta": 0.017537726346168722,
+          "temporal_delta_mse": 0.0007413325726394334,
+          "windows": 34
+        }
+      },
+      "unrounded_last": {
+        "denominator": 27166924800,
+        "mse": 0.003147468645402221,
+        "sse_by_horizon": [
+          5273948,
+          15292066,
+          26434174,
+          38506856
+        ]
+      }
+    },
+    "validation": {
+      "last_observed_frame": {
+        "decomposition": {
+          "centered_mse": 5.934982968889962e-05,
+          "common_four_frame_mse": 0.0003235954513022793
+        },
+        "score": {
+          "frames": 136,
+          "mae": 0.00814015177798847,
+          "mse": 0.0003829452809911789,
+          "per_capture": {
+            "boat": {
+              "mse": 0.00017400476315678542,
+              "windows": 17
+            },
+            "hockey": {
+              "mse": 0.0005918857988255724,
+              "windows": 17
+            }
+          },
+          "per_horizon": [
+            {
+              "horizon": 1,
+              "mse": 0.0001173095672137243,
+              "psnr_from_mse_db": 39.306665674352594
+            },
+            {
+              "horizon": 2,
+              "mse": 0.0002854060416792781,
+              "psnr_from_mse_db": 35.445368376677635
+            },
+            {
+              "horizon": 3,
+              "mse": 0.00046583530826417526,
+              "psnr_from_mse_db": 33.31767596945283
+            },
+            {
+              "horizon": 4,
+              "mse": 0.000663230206807538,
+              "psnr_from_mse_db": 31.783357020731614
+            }
+          ],
+          "per_window_p90_mse": 0.0007127951895979879,
+          "pixels": 417792,
+          "predicted_temporal_mean_absolute_delta": 0.0,
+          "psnr_from_global_mse_db": 34.16863277888648,
+          "target_temporal_mean_absolute_delta": 0.0036236314409756696,
+          "temporal_delta_mse": 5.8815935951244986e-05,
+          "windows": 34
+        }
+      },
+      "training_mean_future_frames": {
+        "decomposition": {
+          "centered_mse": 8.436646180675917e-05,
+          "common_four_frame_mse": 0.03738744391203528
+        },
+        "score": {
+          "frames": 136,
+          "mae": 0.1520473237899831,
+          "mse": 0.037471810373842035,
+          "per_capture": {
+            "boat": {
+              "mse": 0.04690526088982038,
+              "windows": 17
+            },
+            "hockey": {
+              "mse": 0.0280383598578637,
+              "windows": 17
+            }
+          },
+          "per_horizon": [
+            {
+              "horizon": 1,
+              "mse": 0.03727921081240066,
+              "psnr_from_mse_db": 14.285332900800572
+            },
+            {
+              "horizon": 2,
+              "mse": 0.03742968374409013,
+              "psnr_from_mse_db": 14.267838423693284
+            },
+            {
+              "horizon": 3,
+              "mse": 0.03753801212206363,
+              "psnr_from_mse_db": 14.255287297774677
+            },
+            {
+              "horizon": 4,
+              "mse": 0.037640334816813725,
+              "psnr_from_mse_db": 14.243465221085446
+            }
+          ],
+          "per_window_p90_mse": 0.04718864724998015,
+          "pixels": 417792,
+          "predicted_temporal_mean_absolute_delta": 0.003772437480317118,
+          "psnr_from_global_mse_db": 14.262953243501093,
+          "target_temporal_mean_absolute_delta": 0.0036236314409756696,
+          "temporal_delta_mse": 8.092634606668577e-05,
+          "windows": 34
+        }
+      },
+      "unrounded_last": {
+        "denominator": 27166924800,
+        "mse": 0.00038294525702077254,
+        "sse_by_horizon": [
+          796735,
+          1938401,
+          3163828,
+          4504481
+        ]
+      }
+    }
+  },
+  "checked_frames": 192,
+  "checked_members": 6,
+  "graph_probe_inputs_sha256": "2fdd6dbdbe4e6dd16271b616ab36289007486cc051d8f52eb67680effc3dba6c",
+  "schema": "davis.rgb32.replay.1"
+}
