@@ -11,6 +11,8 @@ use crate::CellKernelFrontierV1;
 use crate::CellKernelSignalV1;
 use crate::CellKernelTickV1;
 use crate::CellKernelV1;
+use crate::HcsnRenewalCheckpointV1;
+use crate::HcsnRenewalConfigV1;
 use crate::NeuronRuntimeConfigV1;
 use crate::SparseCheckpoint;
 use crate::SparseConfig;
@@ -25,6 +27,7 @@ pub enum CellMixedKernelV1 {
     Sparse(Box<SparseConfig>),
     Temporal(TemporalTraceConfigV1),
     TemporalV2(TemporalTraceConfigV2),
+    HcsnRenewal(HcsnRenewalConfigV1),
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -32,6 +35,13 @@ pub enum CellMixedCheckpointV1 {
     Sparse(Box<SparseCheckpoint>),
     Temporal(Box<TemporalTraceCheckpointV1>),
     TemporalV2(Box<TemporalTraceCheckpointV2>),
+    HcsnRenewal(Box<HcsnRenewalCheckpointV1>),
+}
+
+impl From<HcsnRenewalConfigV1> for CellMixedKernelV1 {
+    fn from(config: HcsnRenewalConfigV1) -> Self {
+        Self::HcsnRenewal(config)
+    }
 }
 
 impl From<SparseConfig> for CellMixedKernelV1 {
@@ -77,7 +87,7 @@ impl CellMixedCheckpointV1 {
     fn sparse(&self) -> Result<&SparseCheckpoint, CellExecutionError> {
         match self {
             Self::Sparse(checkpoint) => Ok(checkpoint),
-            Self::Temporal(_) | Self::TemporalV2(_) => {
+            Self::Temporal(_) | Self::TemporalV2(_) | Self::HcsnRenewal(_) => {
                 Err(CellExecutionError::StateTransitionRejected)
             }
         }
@@ -86,7 +96,7 @@ impl CellMixedCheckpointV1 {
     fn temporal(&self) -> Result<&TemporalTraceCheckpointV1, CellExecutionError> {
         match self {
             Self::Temporal(checkpoint) => Ok(checkpoint),
-            Self::Sparse(_) | Self::TemporalV2(_) => {
+            Self::Sparse(_) | Self::TemporalV2(_) | Self::HcsnRenewal(_) => {
                 Err(CellExecutionError::StateTransitionRejected)
             }
         }
@@ -95,7 +105,18 @@ impl CellMixedCheckpointV1 {
     fn temporal_v2(&self) -> Result<&TemporalTraceCheckpointV2, CellExecutionError> {
         match self {
             Self::TemporalV2(checkpoint) => Ok(checkpoint),
-            Self::Sparse(_) | Self::Temporal(_) => Err(CellExecutionError::StateTransitionRejected),
+            Self::Sparse(_) | Self::Temporal(_) | Self::HcsnRenewal(_) => {
+                Err(CellExecutionError::StateTransitionRejected)
+            }
+        }
+    }
+
+    fn hcsn_renewal(&self) -> Result<&HcsnRenewalCheckpointV1, CellExecutionError> {
+        match self {
+            Self::HcsnRenewal(checkpoint) => Ok(checkpoint),
+            Self::Sparse(_) | Self::Temporal(_) | Self::TemporalV2(_) => {
+                Err(CellExecutionError::StateTransitionRejected)
+            }
         }
     }
 }
@@ -106,7 +127,9 @@ impl CellCheckpointV1 for CellMixedCheckpointV1 {
     fn into_sparse_checkpoint(self) -> Result<SparseCheckpoint, CellExecutionError> {
         match self {
             Self::Sparse(state) => Ok(*state),
-            Self::Temporal(_) | Self::TemporalV2(_) => Err(CellExecutionError::IncompatibleBundle),
+            Self::Temporal(_) | Self::TemporalV2(_) | Self::HcsnRenewal(_) => {
+                Err(CellExecutionError::IncompatibleBundle)
+            }
         }
     }
 
@@ -115,6 +138,7 @@ impl CellCheckpointV1 for CellMixedCheckpointV1 {
             Self::Sparse(value) => value.digest(),
             Self::Temporal(value) => value.digest(),
             Self::TemporalV2(value) => value.digest(),
+            Self::HcsnRenewal(value) => value.digest(),
         }
     }
 
@@ -123,6 +147,7 @@ impl CellCheckpointV1 for CellMixedCheckpointV1 {
             Self::Sparse(value) => value.sequence(),
             Self::Temporal(value) => value.sequence(),
             Self::TemporalV2(value) => value.sequence(),
+            Self::HcsnRenewal(value) => value.sequence(),
         }
     }
 
@@ -133,11 +158,30 @@ impl CellCheckpointV1 for CellMixedCheckpointV1 {
             Self::Sparse(value) => value.bounded_encoded_bytes(),
             Self::Temporal(value) => value.bounded_encoded_bytes(),
             Self::TemporalV2(value) => value.bounded_encoded_bytes(),
+            Self::HcsnRenewal(value) => value.bounded_encoded_bytes(),
         }
     }
 }
 
 impl sealed::Kernel for CellMixedKernelV1 {
+    fn activation_width(&self, transport_width: usize) -> usize {
+        match self {
+            Self::HcsnRenewal(config) => config.activation_width(transport_width),
+            Self::Sparse(_) | Self::Temporal(_) | Self::TemporalV2(_) => transport_width,
+        }
+    }
+
+    fn requires_abstention(&self) -> bool {
+        matches!(self, Self::HcsnRenewal(_))
+    }
+
+    fn state_schema_digest(&self) -> Option<Digest32> {
+        match self {
+            Self::HcsnRenewal(config) => config.state_schema_digest(),
+            Self::Sparse(_) | Self::Temporal(_) | Self::TemporalV2(_) => None,
+        }
+    }
+
     fn uses_sparse_checkpoint(&self) -> bool {
         matches!(self, Self::Sparse(_))
     }
@@ -151,6 +195,7 @@ impl CellKernelV1 for CellMixedKernelV1 {
             Self::Sparse(config) => config.validate_runtime(runtime),
             Self::Temporal(config) => config.validate_runtime(runtime),
             Self::TemporalV2(config) => config.validate_runtime(runtime),
+            Self::HcsnRenewal(config) => config.validate_runtime(runtime),
         }
     }
 
@@ -172,6 +217,12 @@ impl CellKernelV1 for CellMixedKernelV1 {
                 frontier,
                 previous
                     .map(CellMixedCheckpointV1::temporal_v2)
+                    .transpose()?,
+            ),
+            Self::HcsnRenewal(config) => config.validate_frontier(
+                frontier,
+                previous
+                    .map(CellMixedCheckpointV1::hcsn_renewal)
                     .transpose()?,
             ),
         }
@@ -199,6 +250,13 @@ impl CellKernelV1 for CellMixedKernelV1 {
                     .transpose()?;
                 let (next, signal) = config.step(input, old)?;
                 Ok((CellMixedCheckpointV1::TemporalV2(Box::new(next)), signal))
+            }
+            Self::HcsnRenewal(config) => {
+                let old = previous
+                    .map(CellMixedCheckpointV1::hcsn_renewal)
+                    .transpose()?;
+                let (next, signal) = config.step(input, old)?;
+                Ok((CellMixedCheckpointV1::HcsnRenewal(Box::new(next)), signal))
             }
         }
     }

@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.hcsn.stateful-owner-independent-review.v1",
+  "native_or_model_reruns": 0,
+  "private_files_read": 0,
+  "public_manifest_files": 269,
+  "public_manifest_bytes": 4306206,
+  "public_manifest_integrity": true,
+  "result_linked_hashes": {
+    "protocol_sha256": true,
+    "build_receipt_sha256": true,
+    "first_phase_sha256": true,
+    "second_phase_sha256": true,
+    "continuation_result_sha256": true
+  },
+  "production_source_files": 309,
+  "production_source_hashes_match": true,
+  "frozen_17_sources_match": true,
+  "actual_binary_hash_matches": true,
+  "build_source_changes_from_failed_run": [
+    "Cargo.toml"
+  ],
+  "acceptance_budget_unchanged": true,
+  "input_bindings_unchanged": true,
+  "phase_and_state_checks": {
+    "raw_inputs_contain_only_declared_events_and_weights": true,
+    "phase_pids": [
+      117,
+      714
+    ],
+    "different_phase_pids": true,
+    "matched_previous_anchors": 54,
+    "verified_rows": {
+      "rows": 108,
+      "six_scores": 648,
+      "raw_scalar_bits": 648,
+      "all_hia_scores": 4752
+    },
+    "checkpoint_canonical_hashes_and_state_file_and_content_hashes_match": true,
+    "warm_cold_persisted_and_returned_state_f64_bits_match": true,
+    "failed_run_actual_state_file_hashes_unchanged": 108,
+    "failed_run_returned_state_only_differences": [
+      [
+        "before",
+        8,
+        1
+      ],
+      [
+        "after",
+        8,
+        1
+      ]
+    ],
+    "failed_run_raw_event_bits_features_and_scores_unchanged": true
+  },
+  "native_and_reset_log_checks": {
+    "stateful_transition_calls": {
+      "renewal_step": 108,
+      "dense_readout": 108,
+      "lowpass_q24": 1296
+    },
+    "stateful_actual_call_records": 1512,
+    "all_state_payload_numeric_outputs_bound_to_native_output_hashes": true,
+    "warm_steps_native_records_equal_cold_steps": 108,
+    "uninterrupted_plus_reset_records": 2268,
+    "reset_dense_input_differs_from_warm_second_event": 54,
+    "reset_dense_output_differs_from_warm_second_event": 54,
+    "reference_counts": {
+      "renewal_step": 162,
+      "dense_readout": 162,
+      "lowpass_q24": 1944
+    },
+    "scope_witness_summaries": 54,
+    "old_receipt_float_bit_distances": [
+      1,
+      1
+    ]
+  }
+}

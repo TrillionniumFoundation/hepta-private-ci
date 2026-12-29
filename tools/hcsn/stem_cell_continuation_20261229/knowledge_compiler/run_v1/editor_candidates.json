@@ -1,0 +1,75 @@
+{
+  "grammar": {
+    "max_added_rules": 1,
+    "max_candidates": 4,
+    "head_relation": "edge",
+    "body_input_relations": [
+      "road",
+      "bridge"
+    ],
+    "orientation": [
+      "forward",
+      "reverse"
+    ],
+    "body_literals": 1,
+    "variables": [
+      "?x",
+      "?y"
+    ],
+    "types": [
+      "Node",
+      "Node"
+    ],
+    "constants": false,
+    "future_data_access": false
+  },
+  "error_source_sha256": "e2bf2b63a7f0eaece14a7c8cf71139c4b0f774d270f9c1b97078fe5bc3ec307f",
+  "supports": {
+    "bridge:forward": 14,
+    "bridge:reverse": 4
+  },
+  "candidates": [
+    {
+      "name": "repair_bridge_forward",
+      "head": {
+        "relation": "edge",
+        "terms": [
+          "?x",
+          "?y"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "bridge",
+          "terms": [
+            "?x",
+            "?y"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "repair_bridge_reverse",
+      "head": {
+        "relation": "edge",
+        "terms": [
+          "?x",
+          "?y"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "bridge",
+          "terms": [
+            "?y",
+            "?x"
+          ],
+          "negative": false
+        }
+      ]
+    }
+  ]
+}

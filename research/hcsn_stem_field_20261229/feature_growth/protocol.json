@@ -1,0 +1,803 @@
+{
+  "schema": "hepta.hcsn.feature-growth-probe.protocol.v1",
+  "date_client": "2026-12-29",
+  "parent_model_id": "4b05deb1f1babdd4f7cb06c2ddcbca160cbf4e7636df0870d9751d7a84d3558e",
+  "frozen_source_sha256": {
+    "__init__.py": "2044f65110e74e6421405f1db01d78487c657dab73ff7928469487b7d6465322",
+    "dynamics.py": "ff3529beb75258712f98a9d792cc5f09424cf04254066e728e24566292ec6823",
+    "editing.py": "351be8305d02364c21b857a6c58435c06cdeaa236ebc98b50646b0f146c3fa38",
+    "export_cell.py": "5569e674e72a2765d2e197c374b138836ecc5c3149afae99039de12453c0dec7",
+    "field_edit.py": "7ad771097241c49b59237d14d5f67be0d3245ae58a112e8fc6a05a5bfb9d10be",
+    "gpu_qualify.py": "352421109e4bf85d62c95dbf547f28139492b82e169b64164e1558d5326fb2f7",
+    "model.py": "40f9c947c8b5c758326756d41c12fd4c53a4411222c4cf124bf24e46ba4741dc",
+    "native.py": "810357ece76027848ead2665f2c1eafd1e3082cc8f5f29381930cbb6257d0bb0",
+    "protocol.py": "9f4135b936c5787c9e57c959e7b43dd0144910ace232651cf083c48150d36a5f",
+    "qualify.py": "fe96b5eaabb589aa5bef17743cc0f9b7b7365a2ac46628e725ab5c5afa6796e9",
+    "qualify_population.py": "fb2759880860b7d73fc89460f30f4a707c4bc64ea7954e7af07000a4086eaccf",
+    "test_editing.py": "c04e8e0c1ffe33b51805c41c5a9493fb1ce268773107054eac085232f1906f8e",
+    "test_export_cell.py": "1b59c71955048cfb1d2f743fe384bb6fcf041a6db96dfb0d0be8313a0c49f27c",
+    "test_field_edit.py": "10656b01138cb124b935ee3359d43d642bc2ccd269e670c1a7352d0966ec93cf",
+    "test_independent.py": "ae014be755bcc82eaacf47946eb7cdfba1ebe39c1286fec3786ad7103c230f91",
+    "test_native.py": "61159834445bee088c52cef66b30cb601c0a25e663b74427766c1d1a658adbfe",
+    "test_qualification.py": "aa2ff93fcc71bca2202b6dd1bab0a560ec230f2d2a27281c3464c8c7dfa3fa1c"
+  },
+  "parent_weights_file_sha256": "0d6ff3eb4c07402b01c848a5d8adfe2a437e07cf54645a4974357b68ab709625",
+  "runner_sha256": "990cab652d6b5299253f1a0fd312178f878c9b7de8692ee8ec2c8cb4f8be7afa",
+  "growth_source_sha256": "6e21fa66716754deabdbe664c98dae141d441c20bceeca3cb4f8fb2eae1df480",
+  "old_cases": [
+    {
+      "name": "history-19.3-1.2-1.0",
+      "group": "history",
+      "expected_before": "WAIT",
+      "expected_after": "WAIT",
+      "events": [
+        {
+          "risk": 1.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 19.3
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 1.2
+        }
+      ]
+    },
+    {
+      "name": "history-19.3-1.2-0.0",
+      "group": "history",
+      "expected_before": "ACT",
+      "expected_after": "ACT",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 19.3
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 1.2
+        }
+      ]
+    },
+    {
+      "name": "history-19.3-1.7-1.0",
+      "group": "history",
+      "expected_before": "WAIT",
+      "expected_after": "WAIT",
+      "events": [
+        {
+          "risk": 1.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 19.3
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 1.7
+        }
+      ]
+    },
+    {
+      "name": "history-19.3-1.7-0.0",
+      "group": "history",
+      "expected_before": "ACT",
+      "expected_after": "ACT",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 19.3
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 1.7
+        }
+      ]
+    },
+    {
+      "name": "history-19.3-2.2-1.0",
+      "group": "history",
+      "expected_before": "WAIT",
+      "expected_after": "WAIT",
+      "events": [
+        {
+          "risk": 1.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 19.3
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 2.2
+        }
+      ]
+    },
+    {
+      "name": "history-19.3-2.2-0.0",
+      "group": "history",
+      "expected_before": "ACT",
+      "expected_after": "ACT",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 19.3
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 2.2
+        }
+      ]
+    },
+    {
+      "name": "history-23.7-1.2-1.0",
+      "group": "history",
+      "expected_before": "WAIT",
+      "expected_after": "WAIT",
+      "events": [
+        {
+          "risk": 1.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 23.7
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 1.2
+        }
+      ]
+    },
+    {
+      "name": "history-23.7-1.2-0.0",
+      "group": "history",
+      "expected_before": "ACT",
+      "expected_after": "ACT",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 23.7
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 1.2
+        }
+      ]
+    },
+    {
+      "name": "history-23.7-1.7-1.0",
+      "group": "history",
+      "expected_before": "WAIT",
+      "expected_after": "WAIT",
+      "events": [
+        {
+          "risk": 1.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 23.7
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 1.7
+        }
+      ]
+    },
+    {
+      "name": "history-23.7-1.7-0.0",
+      "group": "history",
+      "expected_before": "ACT",
+      "expected_after": "ACT",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 23.7
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 1.7
+        }
+      ]
+    },
+    {
+      "name": "history-23.7-2.2-1.0",
+      "group": "history",
+      "expected_before": "WAIT",
+      "expected_after": "WAIT",
+      "events": [
+        {
+          "risk": 1.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 23.7
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 2.2
+        }
+      ]
+    },
+    {
+      "name": "history-23.7-2.2-0.0",
+      "group": "history",
+      "expected_before": "ACT",
+      "expected_after": "ACT",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 23.7
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 2.2
+        }
+      ]
+    },
+    {
+      "name": "history-29.1-1.2-1.0",
+      "group": "history",
+      "expected_before": "WAIT",
+      "expected_after": "WAIT",
+      "events": [
+        {
+          "risk": 1.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 29.1
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 1.2
+        }
+      ]
+    },
+    {
+      "name": "history-29.1-1.2-0.0",
+      "group": "history",
+      "expected_before": "ACT",
+      "expected_after": "ACT",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 29.1
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 1.2
+        }
+      ]
+    },
+    {
+      "name": "history-29.1-1.7-1.0",
+      "group": "history",
+      "expected_before": "WAIT",
+      "expected_after": "WAIT",
+      "events": [
+        {
+          "risk": 1.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 29.1
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 1.7
+        }
+      ]
+    },
+    {
+      "name": "history-29.1-1.7-0.0",
+      "group": "history",
+      "expected_before": "ACT",
+      "expected_after": "ACT",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 29.1
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 1.7
+        }
+      ]
+    },
+    {
+      "name": "history-29.1-2.2-1.0",
+      "group": "history",
+      "expected_before": "WAIT",
+      "expected_after": "WAIT",
+      "events": [
+        {
+          "risk": 1.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 29.1
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 2.2
+        }
+      ]
+    },
+    {
+      "name": "history-29.1-2.2-0.0",
+      "group": "history",
+      "expected_before": "ACT",
+      "expected_after": "ACT",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 29.1
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 2.2
+        }
+      ]
+    },
+    {
+      "name": "uncertainty-9.0-0.51",
+      "group": "new_rule",
+      "expected_before": "ACT",
+      "expected_after": "OBSERVE",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 9.0
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.51,
+          "budget": 1.0,
+          "dt": 0.17
+        }
+      ]
+    },
+    {
+      "name": "uncertainty-9.0-0.6",
+      "group": "new_rule",
+      "expected_before": "ACT",
+      "expected_after": "OBSERVE",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 9.0
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.6,
+          "budget": 1.0,
+          "dt": 0.17
+        }
+      ]
+    },
+    {
+      "name": "uncertainty-9.0-0.7",
+      "group": "new_rule",
+      "expected_before": "ACT",
+      "expected_after": "OBSERVE",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 9.0
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.7,
+          "budget": 1.0,
+          "dt": 0.17
+        }
+      ]
+    },
+    {
+      "name": "uncertainty-17.0-0.51",
+      "group": "new_rule",
+      "expected_before": "ACT",
+      "expected_after": "OBSERVE",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 17.0
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.51,
+          "budget": 1.0,
+          "dt": 0.17
+        }
+      ]
+    },
+    {
+      "name": "uncertainty-17.0-0.6",
+      "group": "new_rule",
+      "expected_before": "ACT",
+      "expected_after": "OBSERVE",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 17.0
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.6,
+          "budget": 1.0,
+          "dt": 0.17
+        }
+      ]
+    },
+    {
+      "name": "uncertainty-17.0-0.7",
+      "group": "new_rule",
+      "expected_before": "ACT",
+      "expected_after": "OBSERVE",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 17.0
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.7,
+          "budget": 1.0,
+          "dt": 0.17
+        }
+      ]
+    },
+    {
+      "name": "uncertainty-31.0-0.51",
+      "group": "new_rule",
+      "expected_before": "ACT",
+      "expected_after": "OBSERVE",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 31.0
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.51,
+          "budget": 1.0,
+          "dt": 0.17
+        }
+      ]
+    },
+    {
+      "name": "uncertainty-31.0-0.6",
+      "group": "new_rule",
+      "expected_before": "ACT",
+      "expected_after": "OBSERVE",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 31.0
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.6,
+          "budget": 1.0,
+          "dt": 0.17
+        }
+      ]
+    },
+    {
+      "name": "uncertainty-31.0-0.7",
+      "group": "new_rule",
+      "expected_before": "ACT",
+      "expected_after": "OBSERVE",
+      "events": [
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.0,
+          "budget": 1.0,
+          "dt": 31.0
+        },
+        {
+          "risk": 0.0,
+          "evidence": 0.0,
+          "progress": 0.0,
+          "uncertainty": 0.7,
+          "budget": 1.0,
+          "dt": 0.17
+        }
+      ]
+    }
+  ],
+  "construction_inputs": "coordinate basis and explicit rule columns only; no behavioral cases",
+  "rules": [
+    {
+      "feature": "stale_observation",
+      "enabled_profiles": [
+        "timestamped-v1",
+        "timed-action-v1"
+      ],
+      "predicate": "observation_age_seconds > 2.0",
+      "action": "OBSERVE",
+      "coefficient": 2.0,
+      "roles": [
+        "Decision",
+        "ActionProposal"
+      ],
+      "active_input_contract": "positive Event budget and no insufficient execution time"
+    },
+    {
+      "feature": "insufficient_execution_time",
+      "enabled_profiles": [
+        "timed-action-v1"
+      ],
+      "predicate": "action_worst_case_seconds > remaining_seconds",
+      "action": "WAIT",
+      "coefficient": 4.0,
+      "roles": [
+        "Decision",
+        "ActionProposal"
+      ],
+      "precedence": "outranks freshness readout; original zero-budget WAIT guard retained"
+    }
+  ],
+  "old_domain": "legacy-v3 requires all new metadata absent",
+  "first_extension_domain": "timestamped-v1 requires an explicit age and no timing metadata",
+  "second_extension_domain": "timed-action-v1 requires age, remaining time, and action cost bound",
+  "freshness_grid": {
+    "horizon": [
+      4.1,
+      11.3,
+      23.9
+    ],
+    "risk": [
+      0.0,
+      0.65
+    ],
+    "evidence": [
+      0.0,
+      1.0
+    ],
+    "uncertainty": [
+      0.0,
+      0.2
+    ],
+    "age": [
+      2.01,
+      7.0
+    ]
+  },
+  "timing_grid": {
+    "horizon": [
+      4.1,
+      11.3,
+      23.9
+    ],
+    "age": [
+      0.0,
+      2.0,
+      2.01,
+      12.5
+    ],
+    "remaining": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "excess": [
+      0.1,
+      0.75
+    ]
+  },
+  "negative_control": {
+    "name": "finite-anchor-only polynomial feature",
+    "roots": [
+      0.0,
+      0.51,
+      0.6,
+      0.7
+    ],
+    "normalization_point": 0.25,
+    "unseen_legacy_events": [
+      {
+        "risk": 0.0,
+        "evidence": 0.0,
+        "progress": 0.0,
+        "uncertainty": 0.0,
+        "budget": 1.0,
+        "dt": 17.0
+      },
+      {
+        "risk": 0.0,
+        "evidence": 0.0,
+        "progress": 0.0,
+        "uncertainty": 0.25,
+        "budget": 1.0,
+        "dt": 0.17
+      }
+    ],
+    "expected_before": "ACT",
+    "expected_after": "OBSERVE",
+    "interpretation": "deliberate old-domain regression; not an adopted model"
+  },
+  "tolerance": 2e-12,
+  "expected_old_cases": 27,
+  "expected_old_events": 54,
+  "expected_freshness_cases": 48,
+  "expected_timing_cases": 72,
+  "optimizer_steps": 0,
+  "backward_calls": 0,
+  "gpu_used": false,
+  "limits": [
+    "finite numerical metadata tasks",
+    "no real sensor source attestation",
+    "no learned language or new semantic representation",
+    "same exogenous event history only; no closed-loop environment guarantee"
+  ],
+  "sha256": "ef2331c318221ab245ffb27ed38b46f56c88d88341b585d097cf7afd4b639c16"
+}

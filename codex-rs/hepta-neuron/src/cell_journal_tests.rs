@@ -16,6 +16,8 @@ use std::sync::atomic::Ordering;
 mod batch_cost_recovery;
 #[path = "cell_journal_export_tests.rs"]
 mod export;
+#[path = "cell_hcsn_journal_tests.rs"]
+mod hcsn;
 #[path = "cell_journal_history_tests.rs"]
 mod history;
 #[path = "cell_inference_clock_journal_tests.rs"]

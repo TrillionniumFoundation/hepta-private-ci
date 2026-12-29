@@ -1,0 +1,14 @@
+[package]
+name="codex-hepta-neuron"
+version="0.0.0"
+edition="2024"
+publish=false
+[lib]
+name="codex_hepta_neuron"
+path="/tmp/hcsn_85cbbb4d4f72/rust-cell-probe/source/codex-rs/hepta-neuron/src/lib.rs"
+doctest=false
+[dependencies]
+codex-hepta-types = {path="../hepta-types"}
+codex-hepta-infer-core = {path="../hepta-infer-core"}
+serde={workspace=true}
+serde_json={workspace=true}

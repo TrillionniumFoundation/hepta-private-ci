@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hcsn.feature-growth-hia-readout.result.v1",
+  "passed": true,
+  "actual_dense_readout_calls": 330,
+  "other_native_kernel_calls": 0,
+  "actual_output_scalars": 14520,
+  "independent_integer_oracle_exact": true,
+  "old26_to27_and28_preserved_integer_scalars": 4752,
+  "first_rule_preserved_after_second_growth_integer_scalars": 2112,
+  "native_cpu_actions_agree": [
+    330,
+    330
+  ],
+  "new_rule_tasks": {
+    "freshness_stage1": [
+      48,
+      48
+    ],
+    "freshness_retained_stage2": [
+      48,
+      48
+    ],
+    "timing": [
+      72,
+      72
+    ]
+  },
+  "maximum_absolute_f64_readout_error": 8.112712024388458e-08,
+  "predeclared_absolute_error_budget": 4e-05,
+  "tested_widths": [
+    26,
+    27,
+    28
+  ],
+  "elf_sha256": "7ced68bc184b54839708d65b471b3f003ce2a3efc637ef14469635bed77be529",
+  "weights_unchanged": true,
+  "frozen_v3_sources_and_elf_unchanged": true,
+  "gradients": false,
+  "optimizer_steps": 0,
+  "gpu_used": false,
+  "production_owner_adopted": false,
+  "scope": "HIA dense_readout only; feature/state construction remains on CPU",
+  "limitations": [
+    "Metadata predicates and HCSN state advancement were not executed by this new native probe",
+    "This is not a new full GPU, end-to-end HIA, or production-model qualification",
+    "No machine-code refinement theorem or semantic-generalization claim"
+  ]
+}

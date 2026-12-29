@@ -56,7 +56,11 @@ impl CellInputEncoderV1<CellMixedKernelV1> for VersionEncoders {
         if query.encoder_digest == d("trace-v1-input") {
             let checkpoint = match query.checkpoint {
                 Some(CellMixedCheckpointV1::Temporal(value)) => Some(value.as_ref()),
-                Some(CellMixedCheckpointV1::Sparse(_) | CellMixedCheckpointV1::TemporalV2(_)) => {
+                Some(
+                    CellMixedCheckpointV1::Sparse(_)
+                    | CellMixedCheckpointV1::TemporalV2(_)
+                    | CellMixedCheckpointV1::HcsnRenewal(_),
+                ) => {
                     return Err(CellExecutionError::StateTransitionRejected);
                 }
                 None => None,
@@ -71,7 +75,11 @@ impl CellInputEncoderV1<CellMixedKernelV1> for VersionEncoders {
         } else if query.encoder_digest == d("trace-v2-input") {
             let checkpoint = match query.checkpoint {
                 Some(CellMixedCheckpointV1::TemporalV2(value)) => Some(value.as_ref()),
-                Some(CellMixedCheckpointV1::Sparse(_) | CellMixedCheckpointV1::Temporal(_)) => {
+                Some(
+                    CellMixedCheckpointV1::Sparse(_)
+                    | CellMixedCheckpointV1::Temporal(_)
+                    | CellMixedCheckpointV1::HcsnRenewal(_),
+                ) => {
                     return Err(CellExecutionError::StateTransitionRejected);
                 }
                 None => None,
@@ -86,7 +94,11 @@ impl CellInputEncoderV1<CellMixedKernelV1> for VersionEncoders {
         } else if query.encoder_digest == d("encoder") {
             let checkpoint = match query.checkpoint {
                 Some(CellMixedCheckpointV1::Sparse(value)) => Some(value.as_ref()),
-                Some(CellMixedCheckpointV1::Temporal(_) | CellMixedCheckpointV1::TemporalV2(_)) => {
+                Some(
+                    CellMixedCheckpointV1::Temporal(_)
+                    | CellMixedCheckpointV1::TemporalV2(_)
+                    | CellMixedCheckpointV1::HcsnRenewal(_),
+                ) => {
                     return Err(CellExecutionError::StateTransitionRejected);
                 }
                 None => None,

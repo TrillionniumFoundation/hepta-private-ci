@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.hcsn.gui-effect.protocol.v1",
+  "task": "Observe a dedicated empty form, enter the specified text with real X11 key events, and submit it.",
+  "window_title": "hepta_hcsn_85cbbb_gui_effect",
+  "expected_text": "hepta hcsn 85cbbb ready",
+  "uncertainty_before_observation": 0.55,
+  "uncertainty_after_observation": 0.05,
+  "required_actions": ["OBSERVE", "ACT"],
+  "parent_first_action": "ACT",
+  "maximum_model_steps": 2,
+  "clock": "Measured monotonic intervals starting after the isolated GUI is ready.",
+  "observations": "Explicit trusted test-form metadata. Risk=0, evidence=1, progress=0, budget=1. These signals are specified by the task contract, not inferred from pixels.",
+  "effects": "Only the allocated Xvfb display, exact owned window title, xdotool focus/type/Return; no network or existing user windows.",
+  "success": "Required model actions, exact independently received text, actual key events ending in Return, unchanged weights, and successful HIA calls.",
+  "scope": "Finite real desktop effect integration. Not a raw image model, general computer-use agent, phone test, self-generated new rule, or Agentd activation."
+}

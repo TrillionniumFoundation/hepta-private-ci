@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.hcsn.feature-growth-exact-affine-bounds.v1",
+  "passed": true,
+  "arithmetic": "exact Fraction of every actual binary64 coefficient",
+  "verifier_sha256": "93f31627527b1b8b34a9a742f99e9ebd53b9a40efd57e9313ea89a8624cb5fec",
+  "result_scope": "all feature vectors in the declared real box; budget guard separately retained",
+  "numerical_limit": "This is not a machine-code refinement proof. Runtime behavior has separate finite tests.",
+  "models": [
+    {
+      "model": "freshness-model",
+      "weights_file_sha256": "480f42169b1a5764ab01a9d0fe5363157a7438f0c3b431ddfcbee253b6958229",
+      "per_role": [
+        {
+          "role": "Decision",
+          "exact_margin_numerator": 3507603929594148867109246048027095233549240820893,
+          "exact_margin_denominator": 5846006549323611672814739330865132078623730171904,
+          "nearest_float_margin": 0.5999999999999969,
+          "guaranteed_strict_margin": "59/100"
+        },
+        {
+          "role": "ActionProposal",
+          "exact_margin_numerator": 7015207859188291343053464857739790710687695720635,
+          "exact_margin_denominator": 11692013098647223345629478661730264157247460343808,
+          "nearest_float_margin": 0.5999999999999963,
+          "guaranteed_strict_margin": "59/100"
+        }
+      ]
+    },
+    {
+      "model": "timing-model",
+      "weights_file_sha256": "72664bc62ebea1e37dcc464d902ce18c6751cdf2310e69683ce65530b42a43c1",
+      "per_role": [
+        {
+          "role": "Decision",
+          "exact_margin_numerator": 730750818665438475855770756105964590921837684363,
+          "exact_margin_denominator": 1461501637330902918203684832716283019655932542976,
+          "nearest_float_margin": 0.4999999999999911,
+          "guaranteed_strict_margin": "49/100"
+        },
+        {
+          "role": "ActionProposal",
+          "exact_margin_numerator": 730750818665437441594219587330530381625271826219,
+          "exact_margin_denominator": 1461501637330902918203684832716283019655932542976,
+          "nearest_float_margin": 0.4999999999999904,
+          "guaranteed_strict_margin": "49/100"
+        }
+      ]
+    }
+  ]
+}

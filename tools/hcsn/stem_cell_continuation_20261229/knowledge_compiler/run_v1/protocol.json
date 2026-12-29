@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.hcsn.typed-horn-qualification.v1",
+  "created_utc": "2026-12-29T15:18:54.426639+00:00",
+  "source_hashes": {
+    "__init__.py": "6872e4f134936fe700aa7c7efe12ebb1bc765d67fe4a54a033259dfcc3dc71c4",
+    "cases.py": "85078d63e2c31369b0468f9788b7e544de044aaba20f2ac9da8b1b76db6b2eae",
+    "checks.py": "b54dc45cb6378e5c8ad86d918451f603ac6b83930645643385e8721bcc9bd4bf",
+    "compiler.py": "5c5fb9fa6e6c8080aff7546144a98ab4916aa3689a11dba912b1b0b9a09cddb4",
+    "editor.py": "2a11f0b61e05020c57e08c97ccc3d70ff6e22087588f3c19906f22d10041e494",
+    "native_bridge.py": "f7ee2a815f4fca5189a6e52561d5d625f068d27d3db17a7dd7b9a1a1d68ab9e9",
+    "qualify.py": "23e61b8d8d3afb179715c0cfd0281fb1f5826b4d0a2b129d4e064cf77b9eb47e",
+    "reference.py": "6a3ec50ee83e943cfd2ffd37e7efd51c2adb0072df108235419c19c813128cb4",
+    "runtime.py": "cce605779f7866de4ee7706248b6fee7a47365a49f92b61395528b51f0d318be",
+    "schema.py": "a55a7d0b97f755d55fdce9abe8b0f62b8979dfbe07765c4147418f13a1f758ba",
+    "PROTOCOL_ZH.md": "c29211d17aa77f15be706b2afc22ea9fb34c55e9159ecdef5dfde8c34c47d08a"
+  },
+  "frozen_source_sha256": {
+    "__init__.py": "2044f65110e74e6421405f1db01d78487c657dab73ff7928469487b7d6465322",
+    "dynamics.py": "ff3529beb75258712f98a9d792cc5f09424cf04254066e728e24566292ec6823",
+    "editing.py": "351be8305d02364c21b857a6c58435c06cdeaa236ebc98b50646b0f146c3fa38",
+    "export_cell.py": "5569e674e72a2765d2e197c374b138836ecc5c3149afae99039de12453c0dec7",
+    "field_edit.py": "7ad771097241c49b59237d14d5f67be0d3245ae58a112e8fc6a05a5bfb9d10be",
+    "gpu_qualify.py": "352421109e4bf85d62c95dbf547f28139492b82e169b64164e1558d5326fb2f7",
+    "model.py": "40f9c947c8b5c758326756d41c12fd4c53a4411222c4cf124bf24e46ba4741dc",
+    "native.py": "810357ece76027848ead2665f2c1eafd1e3082cc8f5f29381930cbb6257d0bb0",
+    "protocol.py": "9f4135b936c5787c9e57c959e7b43dd0144910ace232651cf083c48150d36a5f",
+    "qualify.py": "fe96b5eaabb589aa5bef17743cc0f9b7b7365a2ac46628e725ab5c5afa6796e9",
+    "qualify_population.py": "fb2759880860b7d73fc89460f30f4a707c4bc64ea7954e7af07000a4086eaccf",
+    "test_editing.py": "c04e8e0c1ffe33b51805c41c5a9493fb1ce268773107054eac085232f1906f8e",
+    "test_export_cell.py": "1b59c71955048cfb1d2f743fe384bb6fcf041a6db96dfb0d0be8313a0c49f27c",
+    "test_field_edit.py": "10656b01138cb124b935ee3359d43d642bc2ccd269e670c1a7352d0966ec93cf",
+    "test_independent.py": "ae014be755bcc82eaacf47946eb7cdfba1ebe39c1286fec3786ad7103c230f91",
+    "test_native.py": "61159834445bee088c52cef66b30cb601c0a25e663b74427766c1d1a658adbfe",
+    "test_qualification.py": "aa2ff93fcc71bca2202b6dd1bab0a560ec230f2d2a27281c3464c8c7dfa3fa1c"
+  },
+  "elf_sha256": "7ced68bc184b54839708d65b471b3f003ce2a3efc637ef14469635bed77be529",
+  "seeds": {
+    "development": [
+      4100,
+      4101,
+      4102,
+      4103,
+      4104,
+      4105,
+      4106,
+      4107,
+      4108,
+      4109,
+      4110,
+      4111
+    ],
+    "future_combinations": [
+      9200,
+      9201,
+      9202,
+      9203,
+      9204,
+      9205,
+      9206,
+      9207,
+      9208,
+      9209,
+      9210,
+      9211,
+      9212,
+      9213,
+      9214,
+      9215,
+      9216,
+      9217,
+      9218,
+      9219,
+      9220,
+      9221,
+      9222,
+      9223,
+      9224,
+      9225,
+      9226,
+      9227,
+      9228,
+      9229,
+      9230,
+      9231
+    ],
+    "future_lengths": [
+      15000,
+      15001,
+      15002,
+      15003,
+      15004,
+      15005,
+      15006,
+      15007,
+      15008,
+      15009,
+      15010,
+      15011
+    ]
+  },
+  "editor_grammar": {
+    "max_added_rules": 1,
+    "max_candidates": 4,
+    "head_relation": "edge",
+    "body_input_relations": [
+      "road",
+      "bridge"
+    ],
+    "orientation": [
+      "forward",
+      "reverse"
+    ],
+    "body_literals": 1,
+    "variables": [
+      "?x",
+      "?y"
+    ],
+    "types": [
+      "Node",
+      "Node"
+    ],
+    "constants": false,
+    "future_data_access": false
+  },
+  "random_integer_probe_seed": 5151,
+  "packing_timing_repetitions": 5,
+  "optimizer_steps": 0,
+  "backward_calls": 0,
+  "gpu_used": false,
+  "future_split_visibility": "generator visible to implementer; not passed to compiler or editor",
+  "compiler_inputs": [
+    "typed source program",
+    "typed finite domains"
+  ],
+  "runtime_host_operations": [
+    "typed parsing",
+    "sparse gather/scatter",
+    "strict >0 threshold",
+    "convergence comparison",
+    "fact/scope/revision management",
+    "FFI"
+  ],
+  "reference_separation": "relational join evaluator never reads network weights",
+  "protocol_id": "8f0d3208dd9cbab95b626f39598a716bca9138ea41fc9c0e759c58f7d470f634"
+}

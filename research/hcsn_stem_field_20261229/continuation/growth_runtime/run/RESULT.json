@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.hcsn.growth-runtime.result.v1",
+  "passed": true,
+  "partitions": 297,
+  "raw_events": 594,
+  "production_shared_encoder_calls": 594,
+  "production_cellhead_evaluations": 6534,
+  "cellhead_integer_outputs_checked": 39204,
+  "maximum_integer_error": 0,
+  "old_domain_exact_event_matches_per_expansion": 54,
+  "old_domain_zero_support_checked": true,
+  "hia_calls_actual": {
+    "dense_readout": 1134,
+    "lowpass_q24": 7128,
+    "renewal_step": 594
+  },
+  "hia_calls_reference": {
+    "renewal_step": 891,
+    "dense_readout": 1701,
+    "lowpass_q24": 10692
+  },
+  "cold_recovery_equal_to_uninterrupted": true,
+  "reset_counterfactuals_differ": 297,
+  "same_information_direct_rule_agreement": {
+    "matches": 594,
+    "total": 594
+  },
+  "groups": {
+    "stage0:legacy": 27,
+    "stage1:legacy": 27,
+    "stage2:legacy": 27,
+    "stage1:freshness": 48,
+    "stage2:freshness": 48,
+    "stage2:affordable": 48,
+    "stage2:timing": 72
+  },
+  "distinct_final_features": {
+    "stage0:legacy": 23,
+    "stage1:legacy": 23,
+    "stage2:legacy": 23,
+    "stage1:freshness": 24,
+    "stage2:freshness": 24,
+    "stage2:affordable": 24,
+    "stage2:timing": 6
+  },
+  "independent_new_rules": 2,
+  "new_independent_semantic_task_claims": 0,
+  "maximum_feature_error_vs_cpu": 1.9501874398697439e-07,
+  "maximum_head_error_vs_cpu": 1.7780104244469186e-07,
+  "phase_pids": [
+    2,
+    6
+  ],
+  "frozen_sources_unchanged": true,
+  "runtime_sources_unchanged": true,
+  "optimizer_steps": 0,
+  "backward_calls": 0,
+  "gpu_used": false,
+  "production_cell_owner_journal": false,
+  "protocol_sha256": "f1ea977c5a5ca80a318aa00ab8c829849a82c3a2041677dc0028eddce30c86b6",
+  "bindings_sha256": "857b467c07132021431d11c37ad97308fe76b638fcc7e54e4919f786415d4ec4"
+}

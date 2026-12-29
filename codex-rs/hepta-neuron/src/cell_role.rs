@@ -188,6 +188,18 @@ impl<K: CellKernelV1> CellDefinitionV1<K> {
 }
 
 impl<K: CellKernelV1> sealed::Kernel for CellRoleKernelV1<K> {
+    fn activation_width(&self, transport_width: usize) -> usize {
+        self.kernel.activation_width(transport_width)
+    }
+
+    fn requires_abstention(&self) -> bool {
+        self.kernel.requires_abstention()
+    }
+
+    fn state_schema_digest(&self) -> Option<Digest32> {
+        self.kernel.state_schema_digest()
+    }
+
     fn uses_sparse_checkpoint(&self) -> bool {
         self.kernel.uses_sparse_checkpoint()
     }

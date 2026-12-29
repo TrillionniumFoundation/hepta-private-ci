@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "warm_vs_cold_states_exact": true,
+  "warm_vs_cold_features_exact": true,
+  "warm_vs_cold_all_44_hia_outputs_exact": true,
+  "production_cell_head_integer_scalars": 648,
+  "maximum_integer_error": 0,
+  "raw_events": 108,
+  "continued_partitions": 54,
+  "partitions_distinguished_from_fresh_state": 54,
+  "float64_max_feature_error": 1.9501874398697439e-07,
+  "float64_feature_budget": 3e-06,
+  "float64_max_head_error": 1.56072507390137e-07,
+  "float64_head_budget": 2e-05,
+  "negative_controls": [
+    {
+      "job": {
+        "profile": "before",
+        "case_index": 0,
+        "event_index": 0,
+        "expected_anchor": null,
+        "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "negative": "generation"
+      },
+      "response": {
+        "driver_calls": 0,
+        "driver_error": null,
+        "error": "GenerationMismatch",
+        "ok": false,
+        "worker": null
+      },
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "job": {
+        "profile": "before",
+        "case_index": 0,
+        "event_index": 0,
+        "expected_anchor": null,
+        "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "negative": "input-digest"
+      },
+      "response": {
+        "driver_calls": 0,
+        "driver_error": null,
+        "error": "InputDigestMismatch",
+        "ok": false,
+        "worker": null
+      },
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "job": {
+        "profile": "before",
+        "case_index": 0,
+        "event_index": 1,
+        "expected_anchor": {
+          "checkpoint_digest": "d859dac6e1fdc382872654f157748ef0ee39eaa0c2cdb40a45d9de699c46674d",
+          "sequence": 1
+        },
+        "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python"
+      },
+      "response": {
+        "error": "retained anchor does not match durable witness",
+        "grants_authority": false,
+        "ok": false
+      },
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "job": {
+        "profile": "before",
+        "case_index": 0,
+        "event_index": 1,
+        "expected_anchor": {
+          "checkpoint_digest": "d859dac6e1fdc382872654f157748ef0ee39eaa0c2cdb40a45d9de699c46674d",
+          "sequence": 1
+        },
+        "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "negative": "witness-scope"
+      },
+      "response": {
+        "error": "ContextMismatch",
+        "grants_authority": false,
+        "ok": false
+      },
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "kind": "scope",
+      "response": {
+        "ok": false,
+        "error": "ValueError: state belongs to a different model, arithmetic, generation or scope",
+        "native_calls": {
+          "renewal_step": 0,
+          "dense_readout": 0,
+          "lowpass_q24": 0
+        }
+      }
+    },
+    {
+      "kind": "model",
+      "response": {
+        "ok": false,
+        "error": "ValueError: state belongs to a different model, arithmetic, generation or scope",
+        "native_calls": {
+          "renewal_step": 0,
+          "dense_readout": 0,
+          "lowpass_q24": 0
+        }
+      }
+    },
+    {
+      "kind": "content-digest",
+      "response": {
+        "ok": false,
+        "error": "ValueError: state content mismatch",
+        "native_calls": {
+          "renewal_step": 0,
+          "dense_readout": 0,
+          "lowpass_q24": 0
+        }
+      }
+    }
+  ],
+  "uninterrupted_reference_native_calls": {
+    "renewal_step": 162,
+    "dense_readout": 162,
+    "lowpass_q24": 1944
+  }
+}

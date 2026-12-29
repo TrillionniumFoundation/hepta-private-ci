@@ -1,0 +1,3219 @@
+{
+  "schema": "hepta.hia.program.v9",
+  "module": "hcsn_sparse_threshold_closure_q24_v1",
+  "functions": [
+    {
+      "name": "sparse_threshold",
+      "params": [
+        {
+          "name": "weights",
+          "type": "readbuf"
+        },
+        {
+          "name": "work",
+          "type": "mutbuf"
+        },
+        {
+          "name": "rows",
+          "type": "usize"
+        },
+        {
+          "name": "rp",
+          "type": "usize"
+        },
+        {
+          "name": "cols",
+          "type": "usize"
+        },
+        {
+          "name": "vals",
+          "type": "usize"
+        },
+        {
+          "name": "bias",
+          "type": "usize"
+        },
+        {
+          "name": "outbase",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "usize"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "rows",
+              "type": "usize"
+            },
+            {
+              "name": "rp",
+              "type": "usize"
+            },
+            {
+              "name": "cols",
+              "type": "usize"
+            },
+            {
+              "name": "vals",
+              "type": "usize"
+            },
+            {
+              "name": "bias",
+              "type": "usize"
+            },
+            {
+              "name": "outbase",
+              "type": "usize"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "zero",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "jump",
+            "target": "row_loop",
+            "args": [
+              "weights",
+              "work",
+              "rows",
+              "rp",
+              "cols",
+              "vals",
+              "bias",
+              "outbase",
+              "zero",
+              "zero"
+            ]
+          }
+        },
+        {
+          "id": "row_loop",
+          "params": [
+            {
+              "name": "row_loop_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "row_loop_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "row_loop_rows",
+              "type": "usize"
+            },
+            {
+              "name": "row_loop_rp",
+              "type": "usize"
+            },
+            {
+              "name": "row_loop_cols",
+              "type": "usize"
+            },
+            {
+              "name": "row_loop_vals",
+              "type": "usize"
+            },
+            {
+              "name": "row_loop_bias",
+              "type": "usize"
+            },
+            {
+              "name": "row_loop_outbase",
+              "type": "usize"
+            },
+            {
+              "name": "row_loop_row",
+              "type": "usize"
+            },
+            {
+              "name": "row_loop_active",
+              "type": "usize"
+            }
+          ],
+          "ops": [
+            {
+              "op": "compare.lt",
+              "args": [
+                "row_loop_row",
+                "row_loop_rows"
+              ],
+              "out": [
+                {
+                  "name": "row_loop_more",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "row_loop_more",
+            "then": {
+              "target": "row_start",
+              "args": [
+                "row_loop_weights",
+                "row_loop_work",
+                "row_loop_rows",
+                "row_loop_rp",
+                "row_loop_cols",
+                "row_loop_vals",
+                "row_loop_bias",
+                "row_loop_outbase",
+                "row_loop_row",
+                "row_loop_active"
+              ]
+            },
+            "else": {
+              "target": "done",
+              "args": [
+                "row_loop_weights",
+                "row_loop_work",
+                "row_loop_active"
+              ]
+            }
+          }
+        },
+        {
+          "id": "row_start",
+          "params": [
+            {
+              "name": "row_start_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "row_start_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "row_start_rows",
+              "type": "usize"
+            },
+            {
+              "name": "row_start_rp",
+              "type": "usize"
+            },
+            {
+              "name": "row_start_cols",
+              "type": "usize"
+            },
+            {
+              "name": "row_start_vals",
+              "type": "usize"
+            },
+            {
+              "name": "row_start_bias",
+              "type": "usize"
+            },
+            {
+              "name": "row_start_outbase",
+              "type": "usize"
+            },
+            {
+              "name": "row_start_row",
+              "type": "usize"
+            },
+            {
+              "name": "row_start_active",
+              "type": "usize"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "row_start_one",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "row_start_eight",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "row_start_scale",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 16777216
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "row_start_rp",
+                "row_start_row"
+              ],
+              "out": [
+                {
+                  "name": "row_start_rp_index",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "row_start_rp_index",
+                "row_start_eight"
+              ],
+              "out": [
+                {
+                  "name": "row_start_rp_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "row_start_rp_at",
+                "row_start_eight"
+              ],
+              "out": [
+                {
+                  "name": "row_start_rp_next_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "row_start_bias",
+                "row_start_row"
+              ],
+              "out": [
+                {
+                  "name": "row_start_bias_index",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "row_start_bias_index",
+                "row_start_eight"
+              ],
+              "out": [
+                {
+                  "name": "row_start_bias_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "row_start_weights",
+                "row_start_rp_at"
+              ],
+              "out": [
+                {
+                  "name": "row_start_start_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "row_start_start_raw"
+              ],
+              "out": [
+                {
+                  "name": "row_start_start",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "row_start_weights",
+                "row_start_rp_next_at"
+              ],
+              "out": [
+                {
+                  "name": "row_start_end_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "row_start_end_raw"
+              ],
+              "out": [
+                {
+                  "name": "row_start_end",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "row_start_weights",
+                "row_start_bias_at"
+              ],
+              "out": [
+                {
+                  "name": "row_start_offset_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "row_start_offset_raw"
+              ],
+              "out": [
+                {
+                  "name": "row_start_offset",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "row_start_offset",
+                "row_start_scale"
+              ],
+              "out": [
+                {
+                  "name": "row_start_acc",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "jump",
+            "target": "edge_loop",
+            "args": [
+              "row_start_weights",
+              "row_start_work",
+              "row_start_rows",
+              "row_start_rp",
+              "row_start_cols",
+              "row_start_vals",
+              "row_start_bias",
+              "row_start_outbase",
+              "row_start_row",
+              "row_start_active",
+              "row_start_start",
+              "row_start_end",
+              "row_start_acc"
+            ]
+          }
+        },
+        {
+          "id": "edge_loop",
+          "params": [
+            {
+              "name": "edge_loop_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "edge_loop_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "edge_loop_rows",
+              "type": "usize"
+            },
+            {
+              "name": "edge_loop_rp",
+              "type": "usize"
+            },
+            {
+              "name": "edge_loop_cols",
+              "type": "usize"
+            },
+            {
+              "name": "edge_loop_vals",
+              "type": "usize"
+            },
+            {
+              "name": "edge_loop_bias",
+              "type": "usize"
+            },
+            {
+              "name": "edge_loop_outbase",
+              "type": "usize"
+            },
+            {
+              "name": "edge_loop_row",
+              "type": "usize"
+            },
+            {
+              "name": "edge_loop_active",
+              "type": "usize"
+            },
+            {
+              "name": "edge_loop_position",
+              "type": "usize"
+            },
+            {
+              "name": "edge_loop_end",
+              "type": "usize"
+            },
+            {
+              "name": "edge_loop_acc",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "compare.lt",
+              "args": [
+                "edge_loop_position",
+                "edge_loop_end"
+              ],
+              "out": [
+                {
+                  "name": "edge_loop_more",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "edge_loop_more",
+            "then": {
+              "target": "edge_body",
+              "args": [
+                "edge_loop_weights",
+                "edge_loop_work",
+                "edge_loop_rows",
+                "edge_loop_rp",
+                "edge_loop_cols",
+                "edge_loop_vals",
+                "edge_loop_bias",
+                "edge_loop_outbase",
+                "edge_loop_row",
+                "edge_loop_active",
+                "edge_loop_position",
+                "edge_loop_end",
+                "edge_loop_acc"
+              ]
+            },
+            "else": {
+              "target": "write",
+              "args": [
+                "edge_loop_weights",
+                "edge_loop_work",
+                "edge_loop_rows",
+                "edge_loop_rp",
+                "edge_loop_cols",
+                "edge_loop_vals",
+                "edge_loop_bias",
+                "edge_loop_outbase",
+                "edge_loop_row",
+                "edge_loop_active",
+                "edge_loop_acc"
+              ]
+            }
+          }
+        },
+        {
+          "id": "edge_body",
+          "params": [
+            {
+              "name": "edge_body_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "edge_body_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "edge_body_rows",
+              "type": "usize"
+            },
+            {
+              "name": "edge_body_rp",
+              "type": "usize"
+            },
+            {
+              "name": "edge_body_cols",
+              "type": "usize"
+            },
+            {
+              "name": "edge_body_vals",
+              "type": "usize"
+            },
+            {
+              "name": "edge_body_bias",
+              "type": "usize"
+            },
+            {
+              "name": "edge_body_outbase",
+              "type": "usize"
+            },
+            {
+              "name": "edge_body_row",
+              "type": "usize"
+            },
+            {
+              "name": "edge_body_active",
+              "type": "usize"
+            },
+            {
+              "name": "edge_body_position",
+              "type": "usize"
+            },
+            {
+              "name": "edge_body_end",
+              "type": "usize"
+            },
+            {
+              "name": "edge_body_acc",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "edge_body_eight",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "edge_body_one",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "edge_body_cols",
+                "edge_body_position"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_col_index",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "edge_body_col_index",
+                "edge_body_eight"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_col_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "edge_body_vals",
+                "edge_body_position"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_val_index",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "edge_body_val_index",
+                "edge_body_eight"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_val_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "edge_body_weights",
+                "edge_body_col_at"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_column_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "edge_body_column_raw"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_column",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "edge_body_weights",
+                "edge_body_val_at"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_weight_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "edge_body_weight_raw"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_weight",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "edge_body_column",
+                "edge_body_eight"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_feature_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "edge_body_work",
+                "edge_body_feature_at"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_feature_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "edge_body_feature_raw"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_feature",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "edge_body_weight",
+                "edge_body_feature"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_product",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "edge_body_acc",
+                "edge_body_product"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_next_acc",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "edge_body_position",
+                "edge_body_one"
+              ],
+              "out": [
+                {
+                  "name": "edge_body_next_position",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "jump",
+            "target": "edge_loop",
+            "args": [
+              "edge_body_weights",
+              "edge_body_work",
+              "edge_body_rows",
+              "edge_body_rp",
+              "edge_body_cols",
+              "edge_body_vals",
+              "edge_body_bias",
+              "edge_body_outbase",
+              "edge_body_row",
+              "edge_body_active",
+              "edge_body_next_position",
+              "edge_body_end",
+              "edge_body_next_acc"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "params": [
+            {
+              "name": "write_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "write_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "write_rows",
+              "type": "usize"
+            },
+            {
+              "name": "write_rp",
+              "type": "usize"
+            },
+            {
+              "name": "write_cols",
+              "type": "usize"
+            },
+            {
+              "name": "write_vals",
+              "type": "usize"
+            },
+            {
+              "name": "write_bias",
+              "type": "usize"
+            },
+            {
+              "name": "write_outbase",
+              "type": "usize"
+            },
+            {
+              "name": "write_row",
+              "type": "usize"
+            },
+            {
+              "name": "write_active",
+              "type": "usize"
+            },
+            {
+              "name": "write_acc",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "write_scale",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 16777216
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "write_zero_i",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "write_zero",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "write_one",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "write_eight",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "write_acc",
+                "write_scale"
+              ],
+              "out": [
+                {
+                  "name": "write_score",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "write_score",
+                "write_zero_i"
+              ],
+              "out": [
+                {
+                  "name": "write_positive",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "write_positive",
+                "write_scale",
+                "write_zero_i"
+              ],
+              "out": [
+                {
+                  "name": "write_activation",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "write_positive",
+                "write_one",
+                "write_zero"
+              ],
+              "out": [
+                {
+                  "name": "write_increment",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "write_active",
+                "write_increment"
+              ],
+              "out": [
+                {
+                  "name": "write_next_active",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "write_outbase",
+                "write_row"
+              ],
+              "out": [
+                {
+                  "name": "write_output_index",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "write_output_index",
+                "write_eight"
+              ],
+              "out": [
+                {
+                  "name": "write_output_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "write_activation"
+              ],
+              "out": [
+                {
+                  "name": "write_activation_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "write_work",
+                "write_output_at",
+                "write_activation_raw"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "write_row",
+                "write_one"
+              ],
+              "out": [
+                {
+                  "name": "write_next_row",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "jump",
+            "target": "row_loop",
+            "args": [
+              "write_weights",
+              "write_work",
+              "write_rows",
+              "write_rp",
+              "write_cols",
+              "write_vals",
+              "write_bias",
+              "write_outbase",
+              "write_next_row",
+              "write_next_active"
+            ]
+          }
+        },
+        {
+          "id": "done",
+          "params": [
+            {
+              "name": "done_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "done_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "done_active",
+              "type": "usize"
+            }
+          ],
+          "ops": [],
+          "term": {
+            "op": "ret",
+            "values": [
+              "done_active"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "sparse_closure",
+      "params": [
+        {
+          "name": "weights",
+          "type": "readbuf"
+        },
+        {
+          "name": "work",
+          "type": "mutbuf"
+        },
+        {
+          "name": "trace",
+          "type": "mutbuf"
+        },
+        {
+          "name": "max_rounds",
+          "type": "usize"
+        },
+        {
+          "name": "trace_stride",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "trace",
+              "type": "mutbuf"
+            },
+            {
+              "name": "max_rounds",
+              "type": "usize"
+            },
+            {
+              "name": "trace_stride",
+              "type": "usize"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "zero",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "atoms_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "weights",
+                "atoms_at"
+              ],
+              "out": [
+                {
+                  "name": "atoms_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "atoms_raw"
+              ],
+              "out": [
+                {
+                  "name": "atoms",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "rules_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "weights",
+                "rules_at"
+              ],
+              "out": [
+                {
+                  "name": "rules_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "rules_raw"
+              ],
+              "out": [
+                {
+                  "name": "rules",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "and_rp_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 16
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "weights",
+                "and_rp_at"
+              ],
+              "out": [
+                {
+                  "name": "and_rp_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "and_rp_raw"
+              ],
+              "out": [
+                {
+                  "name": "and_rp",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "and_cols_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 24
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "weights",
+                "and_cols_at"
+              ],
+              "out": [
+                {
+                  "name": "and_cols_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "and_cols_raw"
+              ],
+              "out": [
+                {
+                  "name": "and_cols",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "and_vals_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "weights",
+                "and_vals_at"
+              ],
+              "out": [
+                {
+                  "name": "and_vals_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "and_vals_raw"
+              ],
+              "out": [
+                {
+                  "name": "and_vals",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "and_bias_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 40
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "weights",
+                "and_bias_at"
+              ],
+              "out": [
+                {
+                  "name": "and_bias_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "and_bias_raw"
+              ],
+              "out": [
+                {
+                  "name": "and_bias",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "or_rp_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 48
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "weights",
+                "or_rp_at"
+              ],
+              "out": [
+                {
+                  "name": "or_rp_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "or_rp_raw"
+              ],
+              "out": [
+                {
+                  "name": "or_rp",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "or_cols_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 56
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "weights",
+                "or_cols_at"
+              ],
+              "out": [
+                {
+                  "name": "or_cols_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "or_cols_raw"
+              ],
+              "out": [
+                {
+                  "name": "or_cols",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "or_vals_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 64
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "weights",
+                "or_vals_at"
+              ],
+              "out": [
+                {
+                  "name": "or_vals_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "or_vals_raw"
+              ],
+              "out": [
+                {
+                  "name": "or_vals",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "or_bias_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 72
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "weights",
+                "or_bias_at"
+              ],
+              "out": [
+                {
+                  "name": "or_bias_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "or_bias_raw"
+              ],
+              "out": [
+                {
+                  "name": "or_bias",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "atoms",
+                "rules"
+              ],
+              "out": [
+                {
+                  "name": "nextbase",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "zero"
+              ],
+              "out": [
+                {
+                  "name": "initial_rounds_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "trace",
+                "zero",
+                "initial_rounds_raw"
+              ],
+              "out": [],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "jump",
+            "target": "round_loop",
+            "args": [
+              "weights",
+              "work",
+              "trace",
+              "max_rounds",
+              "trace_stride",
+              "atoms",
+              "rules",
+              "and_rp",
+              "and_cols",
+              "and_vals",
+              "and_bias",
+              "or_rp",
+              "or_cols",
+              "or_vals",
+              "or_bias",
+              "nextbase",
+              "zero"
+            ]
+          }
+        },
+        {
+          "id": "round_loop",
+          "params": [
+            {
+              "name": "round_loop_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "round_loop_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "round_loop_trace",
+              "type": "mutbuf"
+            },
+            {
+              "name": "round_loop_max_rounds",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_trace_stride",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_atoms",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_rules",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_and_rp",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_and_cols",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_and_vals",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_and_bias",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_or_rp",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_or_cols",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_or_vals",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_or_bias",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_nextbase",
+              "type": "usize"
+            },
+            {
+              "name": "round_loop_round",
+              "type": "usize"
+            }
+          ],
+          "ops": [
+            {
+              "op": "compare.lt",
+              "args": [
+                "round_loop_round",
+                "round_loop_max_rounds"
+              ],
+              "out": [
+                {
+                  "name": "round_loop_more",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "round_loop_more",
+            "then": {
+              "target": "layers",
+              "args": [
+                "round_loop_weights",
+                "round_loop_work",
+                "round_loop_trace",
+                "round_loop_max_rounds",
+                "round_loop_trace_stride",
+                "round_loop_atoms",
+                "round_loop_rules",
+                "round_loop_and_rp",
+                "round_loop_and_cols",
+                "round_loop_and_vals",
+                "round_loop_and_bias",
+                "round_loop_or_rp",
+                "round_loop_or_cols",
+                "round_loop_or_vals",
+                "round_loop_or_bias",
+                "round_loop_nextbase",
+                "round_loop_round"
+              ]
+            },
+            "else": {
+              "target": "exhausted",
+              "args": [
+                "round_loop_weights",
+                "round_loop_work",
+                "round_loop_trace"
+              ]
+            }
+          }
+        },
+        {
+          "id": "layers",
+          "params": [
+            {
+              "name": "layers_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "layers_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "layers_trace",
+              "type": "mutbuf"
+            },
+            {
+              "name": "layers_max_rounds",
+              "type": "usize"
+            },
+            {
+              "name": "layers_trace_stride",
+              "type": "usize"
+            },
+            {
+              "name": "layers_atoms",
+              "type": "usize"
+            },
+            {
+              "name": "layers_rules",
+              "type": "usize"
+            },
+            {
+              "name": "layers_and_rp",
+              "type": "usize"
+            },
+            {
+              "name": "layers_and_cols",
+              "type": "usize"
+            },
+            {
+              "name": "layers_and_vals",
+              "type": "usize"
+            },
+            {
+              "name": "layers_and_bias",
+              "type": "usize"
+            },
+            {
+              "name": "layers_or_rp",
+              "type": "usize"
+            },
+            {
+              "name": "layers_or_cols",
+              "type": "usize"
+            },
+            {
+              "name": "layers_or_vals",
+              "type": "usize"
+            },
+            {
+              "name": "layers_or_bias",
+              "type": "usize"
+            },
+            {
+              "name": "layers_nextbase",
+              "type": "usize"
+            },
+            {
+              "name": "layers_round",
+              "type": "usize"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "layers_one",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "layers_zero",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "layers_weights",
+                "layers_work",
+                "layers_rules",
+                "layers_and_rp",
+                "layers_and_cols",
+                "layers_and_vals",
+                "layers_and_bias",
+                "layers_atoms"
+              ],
+              "out": [
+                {
+                  "name": "layers_active",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "function": "sparse_threshold"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "layers_weights",
+                "layers_work",
+                "layers_atoms",
+                "layers_or_rp",
+                "layers_or_cols",
+                "layers_or_vals",
+                "layers_or_bias",
+                "layers_nextbase"
+              ],
+              "out": [
+                {
+                  "name": "layers_total_active",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "function": "sparse_threshold"
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "layers_round",
+                "layers_trace_stride"
+              ],
+              "out": [
+                {
+                  "name": "layers_trace_offset",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "layers_trace_offset",
+                "layers_one"
+              ],
+              "out": [
+                {
+                  "name": "layers_tracebase",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "jump",
+            "target": "commit_loop",
+            "args": [
+              "layers_weights",
+              "layers_work",
+              "layers_trace",
+              "layers_max_rounds",
+              "layers_trace_stride",
+              "layers_atoms",
+              "layers_rules",
+              "layers_and_rp",
+              "layers_and_cols",
+              "layers_and_vals",
+              "layers_and_bias",
+              "layers_or_rp",
+              "layers_or_cols",
+              "layers_or_vals",
+              "layers_or_bias",
+              "layers_nextbase",
+              "layers_round",
+              "layers_active",
+              "layers_tracebase",
+              "layers_zero",
+              "layers_zero"
+            ]
+          }
+        },
+        {
+          "id": "commit_loop",
+          "params": [
+            {
+              "name": "commit_loop_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "commit_loop_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "commit_loop_trace",
+              "type": "mutbuf"
+            },
+            {
+              "name": "commit_loop_max_rounds",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_trace_stride",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_atoms",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_rules",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_and_rp",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_and_cols",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_and_vals",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_and_bias",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_or_rp",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_or_cols",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_or_vals",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_or_bias",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_nextbase",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_round",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_active",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_tracebase",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_index",
+              "type": "usize"
+            },
+            {
+              "name": "commit_loop_changed",
+              "type": "usize"
+            }
+          ],
+          "ops": [
+            {
+              "op": "compare.lt",
+              "args": [
+                "commit_loop_index",
+                "commit_loop_atoms"
+              ],
+              "out": [
+                {
+                  "name": "commit_loop_more",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "commit_loop_more",
+            "then": {
+              "target": "commit_body",
+              "args": [
+                "commit_loop_weights",
+                "commit_loop_work",
+                "commit_loop_trace",
+                "commit_loop_max_rounds",
+                "commit_loop_trace_stride",
+                "commit_loop_atoms",
+                "commit_loop_rules",
+                "commit_loop_and_rp",
+                "commit_loop_and_cols",
+                "commit_loop_and_vals",
+                "commit_loop_and_bias",
+                "commit_loop_or_rp",
+                "commit_loop_or_cols",
+                "commit_loop_or_vals",
+                "commit_loop_or_bias",
+                "commit_loop_nextbase",
+                "commit_loop_round",
+                "commit_loop_active",
+                "commit_loop_tracebase",
+                "commit_loop_index",
+                "commit_loop_changed"
+              ]
+            },
+            "else": {
+              "target": "round_finish",
+              "args": [
+                "commit_loop_weights",
+                "commit_loop_work",
+                "commit_loop_trace",
+                "commit_loop_max_rounds",
+                "commit_loop_trace_stride",
+                "commit_loop_atoms",
+                "commit_loop_rules",
+                "commit_loop_and_rp",
+                "commit_loop_and_cols",
+                "commit_loop_and_vals",
+                "commit_loop_and_bias",
+                "commit_loop_or_rp",
+                "commit_loop_or_cols",
+                "commit_loop_or_vals",
+                "commit_loop_or_bias",
+                "commit_loop_nextbase",
+                "commit_loop_round",
+                "commit_loop_active",
+                "commit_loop_tracebase",
+                "commit_loop_changed"
+              ]
+            }
+          }
+        },
+        {
+          "id": "commit_body",
+          "params": [
+            {
+              "name": "commit_body_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "commit_body_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "commit_body_trace",
+              "type": "mutbuf"
+            },
+            {
+              "name": "commit_body_max_rounds",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_trace_stride",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_atoms",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_rules",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_and_rp",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_and_cols",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_and_vals",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_and_bias",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_or_rp",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_or_cols",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_or_vals",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_or_bias",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_nextbase",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_round",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_active",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_tracebase",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_index",
+              "type": "usize"
+            },
+            {
+              "name": "commit_body_changed",
+              "type": "usize"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "commit_body_eight",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "commit_body_zero",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "commit_body_one",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "commit_body_two",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "commit_body_index",
+                "commit_body_eight"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_old_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "commit_body_nextbase",
+                "commit_body_index"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_new_index",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "commit_body_new_index",
+                "commit_body_eight"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_new_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "commit_body_work",
+                "commit_body_old_at"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_old_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "commit_body_old_raw"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_old",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "commit_body_work",
+                "commit_body_new_at"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_new_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "commit_body_new_raw"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_new",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "compare.ne",
+              "args": [
+                "commit_body_old",
+                "commit_body_new"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_different",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "commit_body_different",
+                "commit_body_one",
+                "commit_body_zero"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_increment",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "commit_body_changed",
+                "commit_body_increment"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_next_changed",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "commit_body_index",
+                "commit_body_one"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_next_index",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "commit_body_trace_stride",
+                "commit_body_two"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_save_state",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "commit_body_new"
+              ],
+              "out": [
+                {
+                  "name": "commit_body_committed_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "commit_body_work",
+                "commit_body_old_at",
+                "commit_body_committed_raw"
+              ],
+              "out": [],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "commit_body_save_state",
+            "then": {
+              "target": "trace_state",
+              "args": [
+                "commit_body_weights",
+                "commit_body_work",
+                "commit_body_trace",
+                "commit_body_max_rounds",
+                "commit_body_trace_stride",
+                "commit_body_atoms",
+                "commit_body_rules",
+                "commit_body_and_rp",
+                "commit_body_and_cols",
+                "commit_body_and_vals",
+                "commit_body_and_bias",
+                "commit_body_or_rp",
+                "commit_body_or_cols",
+                "commit_body_or_vals",
+                "commit_body_or_bias",
+                "commit_body_nextbase",
+                "commit_body_round",
+                "commit_body_active",
+                "commit_body_tracebase",
+                "commit_body_index",
+                "commit_body_next_index",
+                "commit_body_next_changed",
+                "commit_body_new"
+              ]
+            },
+            "else": {
+              "target": "commit_loop",
+              "args": [
+                "commit_body_weights",
+                "commit_body_work",
+                "commit_body_trace",
+                "commit_body_max_rounds",
+                "commit_body_trace_stride",
+                "commit_body_atoms",
+                "commit_body_rules",
+                "commit_body_and_rp",
+                "commit_body_and_cols",
+                "commit_body_and_vals",
+                "commit_body_and_bias",
+                "commit_body_or_rp",
+                "commit_body_or_cols",
+                "commit_body_or_vals",
+                "commit_body_or_bias",
+                "commit_body_nextbase",
+                "commit_body_round",
+                "commit_body_active",
+                "commit_body_tracebase",
+                "commit_body_next_index",
+                "commit_body_next_changed"
+              ]
+            }
+          }
+        },
+        {
+          "id": "trace_state",
+          "params": [
+            {
+              "name": "trace_state_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "trace_state_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "trace_state_trace",
+              "type": "mutbuf"
+            },
+            {
+              "name": "trace_state_max_rounds",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_trace_stride",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_atoms",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_rules",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_and_rp",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_and_cols",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_and_vals",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_and_bias",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_or_rp",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_or_cols",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_or_vals",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_or_bias",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_nextbase",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_round",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_active",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_tracebase",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_index",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_next_index",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_next_changed",
+              "type": "usize"
+            },
+            {
+              "name": "trace_state_new",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "trace_state_two",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "trace_state_eight",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "trace_state_tracebase",
+                "trace_state_two"
+              ],
+              "out": [
+                {
+                  "name": "trace_state_start",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "trace_state_start",
+                "trace_state_index"
+              ],
+              "out": [
+                {
+                  "name": "trace_state_at_index",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "trace_state_at_index",
+                "trace_state_eight"
+              ],
+              "out": [
+                {
+                  "name": "trace_state_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "trace_state_new"
+              ],
+              "out": [
+                {
+                  "name": "trace_state_saved_state_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "trace_state_trace",
+                "trace_state_at",
+                "trace_state_saved_state_raw"
+              ],
+              "out": [],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "jump",
+            "target": "commit_loop",
+            "args": [
+              "trace_state_weights",
+              "trace_state_work",
+              "trace_state_trace",
+              "trace_state_max_rounds",
+              "trace_state_trace_stride",
+              "trace_state_atoms",
+              "trace_state_rules",
+              "trace_state_and_rp",
+              "trace_state_and_cols",
+              "trace_state_and_vals",
+              "trace_state_and_bias",
+              "trace_state_or_rp",
+              "trace_state_or_cols",
+              "trace_state_or_vals",
+              "trace_state_or_bias",
+              "trace_state_nextbase",
+              "trace_state_round",
+              "trace_state_active",
+              "trace_state_tracebase",
+              "trace_state_next_index",
+              "trace_state_next_changed"
+            ]
+          }
+        },
+        {
+          "id": "round_finish",
+          "params": [
+            {
+              "name": "round_finish_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "round_finish_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "round_finish_trace",
+              "type": "mutbuf"
+            },
+            {
+              "name": "round_finish_max_rounds",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_trace_stride",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_atoms",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_rules",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_and_rp",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_and_cols",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_and_vals",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_and_bias",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_or_rp",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_or_cols",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_or_vals",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_or_bias",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_nextbase",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_round",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_active",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_tracebase",
+              "type": "usize"
+            },
+            {
+              "name": "round_finish_changed",
+              "type": "usize"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "round_finish_zero",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "round_finish_one",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "round_finish_eight",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "round_finish_tracebase",
+                "round_finish_eight"
+              ],
+              "out": [
+                {
+                  "name": "round_finish_changed_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "round_finish_changed_at",
+                "round_finish_eight"
+              ],
+              "out": [
+                {
+                  "name": "round_finish_active_at",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "round_finish_round",
+                "round_finish_one"
+              ],
+              "out": [
+                {
+                  "name": "round_finish_next_round",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "round_finish_changed",
+                "round_finish_zero"
+              ],
+              "out": [
+                {
+                  "name": "round_finish_stable",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "round_finish_changed"
+              ],
+              "out": [
+                {
+                  "name": "round_finish_changed_count_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "round_finish_trace",
+                "round_finish_changed_at",
+                "round_finish_changed_count_raw"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "round_finish_active"
+              ],
+              "out": [
+                {
+                  "name": "round_finish_active_count_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "round_finish_trace",
+                "round_finish_active_at",
+                "round_finish_active_count_raw"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "round_finish_next_round"
+              ],
+              "out": [
+                {
+                  "name": "round_finish_round_count_raw",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "round_finish_trace",
+                "round_finish_zero",
+                "round_finish_round_count_raw"
+              ],
+              "out": [],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "round_finish_stable",
+            "then": {
+              "target": "done",
+              "args": [
+                "round_finish_weights",
+                "round_finish_work",
+                "round_finish_trace"
+              ]
+            },
+            "else": {
+              "target": "round_loop",
+              "args": [
+                "round_finish_weights",
+                "round_finish_work",
+                "round_finish_trace",
+                "round_finish_max_rounds",
+                "round_finish_trace_stride",
+                "round_finish_atoms",
+                "round_finish_rules",
+                "round_finish_and_rp",
+                "round_finish_and_cols",
+                "round_finish_and_vals",
+                "round_finish_and_bias",
+                "round_finish_or_rp",
+                "round_finish_or_cols",
+                "round_finish_or_vals",
+                "round_finish_or_bias",
+                "round_finish_nextbase",
+                "round_finish_next_round"
+              ]
+            }
+          }
+        },
+        {
+          "id": "done",
+          "params": [
+            {
+              "name": "done_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "done_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "done_trace",
+              "type": "mutbuf"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "done_ok",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "done_ok"
+            ]
+          }
+        },
+        {
+          "id": "exhausted",
+          "params": [
+            {
+              "name": "exhausted_weights",
+              "type": "readbuf"
+            },
+            {
+              "name": "exhausted_work",
+              "type": "mutbuf"
+            },
+            {
+              "name": "exhausted_trace",
+              "type": "mutbuf"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "exhausted_budget_exhausted",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "exhausted_budget_exhausted"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

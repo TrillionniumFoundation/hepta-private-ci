@@ -1,0 +1,275 @@
+{
+  "relations": [
+    {
+      "name": "p",
+      "types": [
+        "T"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "q",
+      "types": [
+        "T"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "link",
+      "types": [
+        "T",
+        "T"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "blocked",
+      "types": [
+        "T"
+      ],
+      "source": "input"
+    },
+    {
+      "name": "duplicate",
+      "types": [
+        "T"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "contradiction",
+      "types": [
+        "T"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "diagonal",
+      "types": [
+        "T"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "to_a",
+      "types": [
+        "T"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "accepted",
+      "types": [
+        "T"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "path",
+      "types": [
+        "T",
+        "T"
+      ],
+      "source": "derived"
+    },
+    {
+      "name": "constant_alarm",
+      "types": [],
+      "source": "derived"
+    }
+  ],
+  "rules": [
+    {
+      "name": "duplicate",
+      "head": {
+        "relation": "duplicate",
+        "terms": [
+          "?x"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "p",
+          "terms": [
+            "?x"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "p",
+          "terms": [
+            "?x"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "contradiction",
+      "head": {
+        "relation": "contradiction",
+        "terms": [
+          "?x"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "p",
+          "terms": [
+            "?x"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "p",
+          "terms": [
+            "?x"
+          ],
+          "negative": true
+        }
+      ]
+    },
+    {
+      "name": "diagonal",
+      "head": {
+        "relation": "diagonal",
+        "terms": [
+          "?x"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "link",
+          "terms": [
+            "?x",
+            "?x"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "constant_argument",
+      "head": {
+        "relation": "to_a",
+        "terms": [
+          "?x"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "link",
+          "terms": [
+            "?x",
+            "a"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "q",
+          "terms": [
+            "a"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "zero_arity_head",
+      "head": {
+        "relation": "constant_alarm",
+        "terms": [],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "q",
+          "terms": [
+            "a"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "negative_input",
+      "head": {
+        "relation": "accepted",
+        "terms": [
+          "?x"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "p",
+          "terms": [
+            "?x"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "blocked",
+          "terms": [
+            "?x"
+          ],
+          "negative": true
+        }
+      ]
+    },
+    {
+      "name": "path_base",
+      "head": {
+        "relation": "path",
+        "terms": [
+          "?x",
+          "?y"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "link",
+          "terms": [
+            "?x",
+            "?y"
+          ],
+          "negative": false
+        }
+      ]
+    },
+    {
+      "name": "path_recursive",
+      "head": {
+        "relation": "path",
+        "terms": [
+          "?x",
+          "?z"
+        ],
+        "negative": false
+      },
+      "body": [
+        {
+          "relation": "path",
+          "terms": [
+            "?x",
+            "?y"
+          ],
+          "negative": false
+        },
+        {
+          "relation": "link",
+          "terms": [
+            "?y",
+            "?z"
+          ],
+          "negative": false
+        }
+      ]
+    }
+  ]
+}
