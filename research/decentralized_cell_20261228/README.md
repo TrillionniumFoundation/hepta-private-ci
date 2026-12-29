@@ -14,11 +14,14 @@
 
 | 仓库/分支 | 固定提交 | 清单 | 实际语义审查范围 |
 |---|---|---:|---|
-| hepta-private-ci `main` | `6f9c1d5adba582098378573a56cee66a112c15ec` | 22,563 个树条目；6,063 个远端分支头 | Cell 类型、共享编码器、编辑、统计合并、数值路由、Circuit、bound training、相关最新研究 |
+| hepta-private-ci 初始测试基线 `main` | `6f9c1d5adba582098378573a56cee66a112c15ec` | 22,563 个树条目；6,063 个远端分支头 | Cell 类型、共享编码器、编辑、统计合并、数值路由、Circuit、bound training、相关最新研究 |
+| hepta-private-ci 收尾主线 | `fd0b26709f6119c099601dc180fff146183c3639` | 相对初始基线 5 个提交、40 个变动文件 | HCSN 编辑准入修复、完整 HAR 对照、Colab 回收和当前 HIA 服务能力 |
 | Trillionnium-Chain `main` | `660e56ddb933c9a30740599d86ea932d07dc6f5e` | 单独识别默认分支 | 与实际开发候选的区别 |
 | Trillionnium-Chain `fix/chain-rust-consolidation-v6-20261226` | `1537e4bf38af4a87c8039b297b7e465dbbd2f37c` | 42,535 个树条目；509 个远端分支头 | PoN 模块成熟度、运行启用状态、贡献/评价/奖励接口、效用计量和源码发布流程 |
 
 清单覆盖完整固定树的路径和 Git 对象身份；另对七个相关研究分支进行提交差异和关键源码/结果复核，固定身份与边界见 [分支补充审计](TOPIC_BRANCH_REVIEW.md)。不表示执行了每个文件、逐行审阅了全部历史分支，或通过了全仓发布门槛。庞大的分支数量本身不等于功能重复或可安全删除的证据，本轮没有批量删除分支。
+
+收尾主线的 40 个路径与本轮修改无重叠，未改变 Rust crate、依赖、工具链或 AGENTS。已将这一快照合入研究分支，保留双方内容；没有将研究分支合入 main。最终被测 Rust 字节保持不变。最新增量与上游运行证据的审阅见 [LATEST_MAIN_REVIEW.md](LATEST_MAIN_REVIEW.md)，不重复计入本轮新实验。
 
 ## 2. 最新源码已具备什么
 
@@ -197,6 +200,20 @@ MSE 是主要指标。成功率使用预设单请求 RMSE <= 0.25 阈值，属�
 
 本实验计入 router 计算：learned path 为 30 Cell MACs + 28 router MACs；dense 为 120 Cell MACs + 36 routing/mixing MACs，另计 exp/比较/标量运算。通信量采用每请求/响应 64 字节 framing、每标量 4 字节；这是成本模型，代码运算为 float64，未测 float32 传输量化、实网 TLS、重试、能耗或设备延迟。完整计数与独立进程复现结果见 [circuit/README.md](circuit/README.md)。
 
+### 5.3 最新主线的真实 HAR 对照
+
+收尾主线回收了 pocket4 上已经完成的七臂、共 21 次拟合，并独立检查保存文件。它提供了比纯合成线性任务更直接的质量/成本对照：
+
+| 方法 | 平均测试准确率 | 完整拟合中位耗时 |
+|---|---:|---:|
+| HCSN 全模型 BP | 87.6485% | 112.9600 s |
+| GRU | 87.7616% | 39.6110 s |
+| Transformer | 86.5400% | 36.8572 s |
+| HCSN 冻结主体 + ridge | 84.3909% | 6.6309 s |
+| HCSN 冻结主体 + AdamW head | 73.5098% | 8.6859 s |
+
+数据是 UCI HAR 原始惯性窗口，训练/验证/测试 subject 分离；硬件是 AMD Radeon 890M。冻结 ridge 更快，但比全模型 HCSN 低 3.2576 个百分点；全模型 HCSN 的拟合耗时约为 GRU 的 2.85 倍、Transformer 的 3.06 倍。ridge 与梯度臂使用不同损失，确定性 ridge 重复不增加独立表示样本量，时间也不是同质量 time-to-target。本轮审阅这些上游记录，没有重新训练或将其算入本轮执行次数。全部七臂、限定条件与固定源码链接见 [LATEST_MAIN_REVIEW.md](LATEST_MAIN_REVIEW.md)。
+
 ## 6. 如何建立高效的 Neural Circuit；HIA 的作用
 
 先使用版本化的 typed ports 和共享表征族，避免每条边都发送完整 prompt 或原始多模态输入。把频繁通信的 Cell 放在同一设备或同一局部组，把远程调用留给较大的技能边界。目录按任务/语义/区域分层，先选局部候选，再做稀疏激活；必须把候选检索、router、状态同步、失败重试算入成本。
@@ -206,6 +223,8 @@ MSE 是主要指标。成功率使用预设单请求 RMSE <= 0.25 阈值，属�
 HIA 适合表达和验证固定算子、定点/浮点语义、能力边界、状态迁移、typed port ABI、批处理和机器计划；适合把已经验证的 hot path 下沉到 CPU/GPU/NPU。训练研究上有帮助的接口包括 `encode`、`collect_stats`、`merge_stats`、`solve`、`evaluate`、`propose` 与 `run_circuit`，每一步携带明确的版本和资源约束。
 
 HIA 不会自动提供新的统计信息、好的表示空间或更优拓扑。新增 solver 本轮是 Rust 实现，未宣称其为 HIA native。HIA 后端的下一项验收应是相同输入/合同下跨后端 Q24 候选和 exact residual 一致，再做含路由与通信的完整任务成本比较。把这段小矩阵运算换成 HIA 本身不能证明基础模型训练更快。
+
+收尾主线的服务发现进一步固定了执行范围：`hepta.hia.program.direct-linux-x86_64.v1` 当前发布整数、布尔、缓冲区及所有权操作，没有发布浮点算术、exp/log/erf 或矩阵指令。这只约束已观察服务 profile，不能扩展成对其他后端的否定。Colab 实际通过 ROG 的 `hepta-compute` 路由，最新上游已成功回收一次 CPU oracle 任务；未出现在 SSH host 列表并不等于云端不可用。细节与本轮本地/desktop 实验的来源区分见 [LATEST_MAIN_REVIEW.md](LATEST_MAIN_REVIEW.md)。
 
 ## 7. 最新权重编辑能否替代 BP
 
@@ -300,6 +319,7 @@ OPENBLAS_NUM_THREADS=1 python circuit/circuit_experiment.py \
 | `METHOD.md` | 充分统计量等价、RLS、编辑容量、量化误差、Circuit 与效用计量推导 |
 | `CIRCUIT_GROWTH_THEOREMS.md` | 多教师风险分解、净效用增长条件、路由界、组合误差与完整对照 |
 | `TOPIC_BRANCH_REVIEW.md` | 七个相关研究分支的固定身份、既有实现、质量结果和兼容性修正 |
+| `LATEST_MAIN_REVIEW.md` | 收尾主线 5 个提交的审阅、完整 HAR 质量/成本、Colab 和当前 HIA 服务能力 |
 | `numerical_reference.py`、`results/` | 独立数值程序、真实 Rust 输出、固定特征研究与图 |
 | `circuit/` | 可运行 Cell/路由实验、全种子 CSV、预算与失败结果 |
 | `validation/` | 真实 crate 测试、Clippy、格式检查与 tested/final hashes |

@@ -129,8 +129,10 @@ the caller's task and retained trajectories before replacing the state.
 """
 
     def __init__(self, operator, prior_theta, *, preserved_features=None,
-                 feature_version, evaluator_version):
+                 feature_version, evaluator_version, max_pending=32):
         theta = np.asarray(prior_theta, dtype=float)
+        if type(max_pending) is not int or max_pending < 1:
+            raise ValueError('positive integer pending proposal limit required')
         if not isinstance(operator, MovingImplicit):
             raise ValueError('MovingImplicit operator required')
         if theta.ndim != 2 or theta.shape[1] != 2 or len(theta) < 1 or not np.isfinite(theta).all():
@@ -145,6 +147,8 @@ the caller's task and retained trajectories before replacing the state.
         self.sources, self.signature = LOADED_SOURCES, operator.signature()
         self._state = State(0, frozen(theta), design(retained, len(theta)))
         self._lock = RLock()
+        self._max_pending = max_pending
+        self._issued = {}
 
     @property
     def state(self):
@@ -199,8 +203,22 @@ the caller's task and retained trajectories before replacing the state.
             control_residual=error, update_norm=norm, retained_action_leakage=leakage,
             ridge=float(ridge), trust_radius=float(trust_radius),
             edit_forward_steps=0, edit_vjps=0))
-        return Candidate(base, self.sources, self.signature, self.feature_version,
-                         self.evaluator_version, frozen(features), plan, frozen(theta), diagnostics)
+        candidate = Candidate(base, self.sources, self.signature, self.feature_version,
+                              self.evaluator_version, frozen(features), plan, frozen(theta), diagnostics)
+        with self._lock:
+            if self._state is not base:
+                raise ValueError('state changed during proposal')
+            if len(self._issued) >= self._max_pending:
+                raise ValueError('pending proposal limit reached; discard a candidate')
+            self._issued[id(candidate)] = (candidate, candidate.theta, float(trust_radius))
+        return candidate
+
+    def discard(self, candidate):
+        """Release a pending proposal without changing the model state."""
+        with self._lock:
+            issued = self._issued.get(id(candidate))
+            if issued is not None and issued[0] is candidate:
+                del self._issued[id(candidate)]
 
     def accept(self, candidate, evaluator, *, features, before, feature_version,
                evaluator_version, gates=Gates()):
@@ -229,8 +247,21 @@ Exceptions and rejected decisions preserve the original state object.
             if not (np.array_equal(features, candidate.features)
                     and np.array_equal(before, candidate.plan.before)):
                 return decision(False, 'changed_features_or_old_states')
+            issued = self._issued.get(id(candidate))
+            if issued is None or issued[0] is not candidate:
+                return decision(False, 'unissued_or_replaced_candidate')
+            _, checked_theta, trust_radius = issued
+            if (not isinstance(candidate.theta, np.ndarray)
+                    or candidate.theta.shape != checked_theta.shape
+                    or not np.isfinite(candidate.theta).all()
+                    or not np.array_equal(candidate.theta, checked_theta)):
+                return decision(False, 'issued_candidate_weights_changed')
             x = design(features, len(candidate.theta))
             delta = candidate.theta - self._state.theta
+            metrics['actual_update_norm'] = float(np.linalg.norm(delta))
+            metrics['issued_trust_radius'] = trust_radius
+            if not math.isfinite(metrics['actual_update_norm']) or metrics['actual_update_norm'] > trust_radius:
+                return decision(False, 'issued_trust_radius_exceeded')
             metrics['retained_action_leakage'] = float(np.linalg.norm(self._state.retained_design @ delta))
             if metrics['retained_action_leakage'] > gates.preserve_tolerance:
                 return decision(False, 'retained_action_leakage')
@@ -270,4 +301,5 @@ Exceptions and rejected decisions preserve the original state object.
                 return decision(False, 'changed_during_evaluation')
             self._state = State(self._state.version + 1, candidate.theta,
                                 frozen(np.vstack((self._state.retained_design, x))))
+            self._issued.clear()
             return decision(True, 'accepted')
