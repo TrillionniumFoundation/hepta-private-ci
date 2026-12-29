@@ -21,18 +21,27 @@ ROOT = HERE.parent.parent
 FIXTURE = ROOT / FIXTURE_REL
 MODULE = "control_owner_set_digest"
 CALLER_MODULES = (
-    "control_prepare_plan", "control_ndu_binding", "control_finalize",
-    "control_collect_snapshot", "control_grant_requests", MODULE,
+    "control_prepare_plan",
+    "control_ndu_binding",
+    "control_finalize",
+    "control_collect_snapshot",
+    "control_grant_requests",
+    "control_owner_set_digest",
+    "control_grant_request_digest",
+    "control_prepared_plan_digest",
+    "control_ndu_evaluation_digest",
 )
 OWNER_PATTERNS = (
     "planner*.rs", "snapshot_native*.rs", "ndu_binding*.rs", "finalize*.rs",
     "grant_requests_native*.rs", "owner_set_digest_native*.rs",
+    "grant_request_digest_native*.rs", "prepared_plan_digest_native*.rs",
+    "ndu_evaluation_digest_native*.rs",
 )
 SUPPORT = (
     "control_owner_set_digest_originals.py", "control_owner_set_digest_cases.py",
     "control_owner_set_digest_protocol.py", "control_owner_set_digest_raw.py",
     "control_owner_set_digest_repo.py", "control_owner_set_digest_reply_mutations.py",
-    "test_control_owner_set_digest_abi.py",
+    "test_control_owner_set_digest_abi.py", "control_digest_default_projection.py",
     "prompt_portfolio_selection_repo.py", "prompt_portfolio_selection_compile_originals.py",
     "test_prompt_portfolio_selection_abi.py", "test_network_host_abi.py",
     "borrowed_over_capacity_probe.py",
@@ -47,25 +56,8 @@ ACTUAL_FILES = {
 }
 
 def admit_default_projection(report):
-    manifest_path = FIXTURE / "manifest.json"
-    assert track(report, manifest_path)["sha256"] == MANIFEST_SHA
-    manifest = json.loads(manifest_path.read_bytes())
-    planner_path = "codex-rs/hepta-control-plane/src/planner.rs"
-    original = checked_row(ROOT, manifest["files"][planner_path], report).read_bytes()
-    current_path = ROOT / planner_path
-    track(report, current_path)
-    wrapper_path = FIXTURE / "native-wrapper.rs.txt"
-    track(report, wrapper_path)
-    wrapper = wrapper_path.read_bytes()
-    current = current_path.read_bytes()
-    assert wrapper and current.count(wrapper) == 1
-    assert current.replace(wrapper, b"", 1) == original, "complete default planner projection differs"
-    for source in manifest["types_source_paths"]:
-        raw = checked_row(ROOT, manifest["files"][source], report).read_bytes()
-        track(report, ROOT / source)
-        assert (ROOT / source).read_bytes() == raw, "current default type differs from original"
-    report["complete_current_default_planner_projection_equal"] = True
-    report["complete_current_default_types_equal"] = True
+    from control_digest_default_projection import admit
+    admit(ROOT, FIXTURE, MANIFEST_SHA, report)
 
 def frozen_sources(work, report):
     """Static original admission; never compile or run an oracle here."""
@@ -243,8 +235,8 @@ def callers(spec, work, report, cases, digests):
         "and tests the actual private decoder; local expected metadata stays unchanged. "
         "A coherent forgery of both reply digest and private native hash state is not claimed "
         "authenticated. No host canonical encoding, hash, result repair or fallback is used "
-        "in production. Six actual native modules close the full current planner linkage; "
-        "linkage does not establish execution of the five other operations or an owner suite.")
+        "in production. Nine actual native modules close the full current planner linkage; "
+        "linkage does not establish execution of all other operations or an owner suite.")
 
 def run(args, execute):
     destination = args.report.resolve()

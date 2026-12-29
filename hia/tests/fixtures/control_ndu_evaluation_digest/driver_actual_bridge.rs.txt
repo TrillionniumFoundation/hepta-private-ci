@@ -1,0 +1,54 @@
+//! Thin descendant construction and calls within the complete current planner.
+use super::AuthorityPosture;
+use super::Digest32;
+use super::Generation;
+use super::NduPlanEvaluationV1;
+use super::PlanningEvaluationDispositionV1;
+use super::StableId;
+
+/// Independent input transport fields, not a replacement business constructor.
+pub struct Fields {
+    pub objective_digest: Digest32,
+    pub body_generation: Generation,
+    pub evaluation_policy_digest: Digest32,
+    pub evaluation_digest: Digest32,
+    pub evaluated_candidate_ids: Vec<StableId>,
+    pub rejected_candidate_ids: Vec<StableId>,
+    pub pareto_candidate_ids: Vec<StableId>,
+    pub advisory_candidate_id: Option<StableId>,
+    pub uncertainty_digest: Digest32,
+    pub disposition: PlanningEvaluationDispositionV1,
+    pub binding_digest: Digest32,
+    pub authority: AuthorityPosture,
+}
+
+pub fn materialize(fields: Fields) -> NduPlanEvaluationV1 {
+    NduPlanEvaluationV1 {
+        objective_digest: fields.objective_digest,
+        body_generation: fields.body_generation,
+        evaluation_policy_digest: fields.evaluation_policy_digest,
+        evaluation_digest: fields.evaluation_digest,
+        evaluated_candidate_ids: fields.evaluated_candidate_ids,
+        rejected_candidate_ids: fields.rejected_candidate_ids,
+        pareto_candidate_ids: fields.pareto_candidate_ids,
+        advisory_candidate_id: fields.advisory_candidate_id,
+        uncertainty_digest: fields.uncertainty_digest,
+        disposition: fields.disposition,
+        binding_digest: fields.binding_digest,
+        authority: fields.authority,
+    }
+}
+
+pub fn digest(evaluation: &NduPlanEvaluationV1) -> Digest32 {
+    super::digest_ndu_evaluation(evaluation)
+}
+
+#[cfg(feature = "hia-native")]
+pub fn capture(evaluation: &NduPlanEvaluationV1) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    super::ndu_evaluation_digest_native::admission_probe::capture(evaluation)
+}
+
+#[cfg(feature = "hia-native")]
+pub fn admit_sample(sample: &[u8]) -> Result<u8, Box<dyn std::error::Error>> {
+    super::ndu_evaluation_digest_native::admission_probe::admit_sample(sample)
+}

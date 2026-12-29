@@ -1,0 +1,152 @@
+use std::error::Error;
+use std::io;
+use std::io::BufReader;
+use std::io::BufWriter;
+use std::io::Read;
+use std::io::Write;
+
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
+
+#[path = "planner.rs"]
+mod planner;
+
+type Result<T> = std::result::Result<T, Box<dyn Error>>;
+
+struct Cursor<'a> {
+    remaining: &'a [u8],
+}
+
+impl<'a> Cursor<'a> {
+    fn take(&mut self, count: usize) -> Result<&'a [u8]> {
+        if count > self.remaining.len() {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "truncated original input").into());
+        }
+        let (part, rest) = self.remaining.split_at(count);
+        self.remaining = rest;
+        Ok(part)
+    }
+
+    fn word(&mut self) -> Result<u64> {
+        Ok(u64::from_le_bytes(self.take(8)?.try_into()?))
+    }
+
+    fn digest(&mut self) -> Result<Digest32> {
+        Ok(Digest32::from_array(self.take(32)?.try_into()?))
+    }
+
+    fn identifier(&mut self) -> Result<StableId> {
+        let length = usize::try_from(self.word()?)?;
+        let value = std::str::from_utf8(self.take(length)?)?;
+        Ok(StableId::new(value)?)
+    }
+
+    fn finish(self) -> Result<()> {
+        if !self.remaining.is_empty() {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "trailing original input").into());
+        }
+        Ok(())
+    }
+}
+
+fn read_record(reader: &mut impl Read) -> Result<Option<Vec<u8>>> {
+    let mut header = [0_u8; 8];
+    loop {
+        match reader.read(&mut header[..1]) {
+            Ok(0) => return Ok(None),
+            Ok(_) => break,
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+            Err(error) => return Err(error.into()),
+        }
+    }
+    reader.read_exact(&mut header[1..])?;
+    let count = usize::try_from(u64::from_le_bytes(header))?;
+    let mut bytes = Vec::new();
+    bytes.try_reserve_exact(count)?;
+    bytes.resize(count, /*value*/ 0);
+    reader.read_exact(&mut bytes)?;
+    Ok(Some(bytes))
+}
+
+fn write_record(writer: &mut impl Write, bytes: &[u8]) -> Result<()> {
+    writer.write_all(&u64::try_from(bytes.len())?.to_le_bytes())?;
+    writer.write_all(bytes)?;
+    Ok(())
+}
+
+fn requests(record: &[u8]) -> Result<(Digest32, Vec<planner::GrantRequestV1>)> {
+    let mut cursor = Cursor { remaining: record };
+    let plan_receipt_digest = cursor.digest()?;
+    let count = usize::try_from(cursor.word()?)?;
+    // Two actual IDs need at least 9 bytes each; five digests and one u64 follow.
+    // This checks the supplied record extent, not the original slice domain.
+    if count > cursor.remaining.len() / 186 {
+        return Err(io::Error::new(io::ErrorKind::InvalidData, "request count exceeds record extent").into());
+    }
+    let mut values = Vec::new();
+    values.try_reserve_exact(count)?;
+    for _ in 0..count {
+        values.push(planner::GrantRequestV1 {
+            operation_id: cursor.identifier()?,
+            candidate_id: cursor.identifier()?,
+            plan_digest: cursor.digest()?,
+            final_payload_digest: cursor.digest()?,
+            objective_digest: cursor.digest()?,
+            snapshot_digest: cursor.digest()?,
+            revocation_frontier_digest: cursor.digest()?,
+            expires_at_micros: cursor.word()?,
+        });
+    }
+    cursor.finish()?;
+    Ok((plan_receipt_digest, values))
+}
+
+fn main() -> Result<()> {
+    if std::mem::size_of::<usize>() != 8 {
+        return Err(io::Error::new(io::ErrorKind::InvalidInput, "original usize64 target required").into());
+    }
+    let arguments: Vec<_> = std::env::args().skip(1).collect();
+    let [mode] = arguments.as_slice() else {
+        return Err(io::Error::new(io::ErrorKind::InvalidInput, "expected requests, capture or admit mode").into());
+    };
+    if mode != "requests" && mode != "capture" && mode != "admit" {
+        return Err(io::Error::new(io::ErrorKind::InvalidInput, "unknown actual-caller mode").into());
+    }
+    #[cfg(not(feature = "hia-native"))]
+    if mode != "requests" {
+        return Err(io::Error::new(io::ErrorKind::InvalidInput, "capture/admit require actual native feature").into());
+    }
+    let mut input = BufReader::new(io::stdin().lock());
+    let mut output = BufWriter::new(io::stdout().lock());
+    while let Some(record) = read_record(&mut input)? {
+        if mode == "admit" {
+            #[cfg(feature = "hia-native")]
+            {
+                let value = planner::grant_digest_actual_driver_bridge::admit_sample(&record)?;
+                write_record(&mut output, &[value])?;
+            }
+        } else {
+            let (plan_receipt_digest, values) = requests(&record)?;
+            let before = values.clone();
+            if mode == "requests" {
+                let digest = planner::grant_digest_actual_driver_bridge::digest(
+                    plan_receipt_digest, &values,
+                );
+                write_record(&mut output, digest.as_array())?;
+            } else {
+                #[cfg(feature = "hia-native")]
+                {
+                    let samples = planner::grant_digest_actual_driver_bridge::capture(
+                        plan_receipt_digest, &values,
+                    )?;
+                    write_record(&mut output, &samples)?;
+                }
+            }
+            if values != before {
+                return Err(io::Error::new(io::ErrorKind::InvalidData, "actual grant input changed").into());
+            }
+        }
+    }
+    output.flush()?;
+    Ok(())
+}

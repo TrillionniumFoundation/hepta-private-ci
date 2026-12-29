@@ -1,0 +1,60 @@
+//! Thin descendant construction and calls within the complete original planner.
+use super::AuthorityPosture;
+use super::Digest32;
+use super::Generation;
+use super::PlanCandidateV1;
+use super::PreparedPlanInputV1;
+use super::StableId;
+
+/// Independent input transport fields, not a replacement business constructor.
+pub struct Fields {
+    pub plan_id: StableId,
+    pub objective_digest: Digest32,
+    pub body_generation: Generation,
+    pub configuration_digest: Digest32,
+    pub revocation_frontier_digest: Digest32,
+    pub snapshot_digest: Digest32,
+    pub evaluation_policy_digest: Digest32,
+    pub resource_profile_digest: Digest32,
+    pub source_candidate_set_digest: Digest32,
+    pub candidate_set_digest: Digest32,
+    pub feasible_candidates: Vec<PlanCandidateV1>,
+    pub resource_rejected_candidate_ids: Vec<StableId>,
+    pub expires_at_micros: u64,
+    pub prepared_digest: Digest32,
+    pub authority: AuthorityPosture,
+}
+
+pub fn materialize(fields: Fields) -> PreparedPlanInputV1 {
+    PreparedPlanInputV1 {
+        plan_id: fields.plan_id,
+        objective_digest: fields.objective_digest,
+        body_generation: fields.body_generation,
+        configuration_digest: fields.configuration_digest,
+        revocation_frontier_digest: fields.revocation_frontier_digest,
+        snapshot_digest: fields.snapshot_digest,
+        evaluation_policy_digest: fields.evaluation_policy_digest,
+        resource_profile_digest: fields.resource_profile_digest,
+        source_candidate_set_digest: fields.source_candidate_set_digest,
+        candidate_set_digest: fields.candidate_set_digest,
+        feasible_candidates: fields.feasible_candidates,
+        resource_rejected_candidate_ids: fields.resource_rejected_candidate_ids,
+        expires_at_micros: fields.expires_at_micros,
+        prepared_digest: fields.prepared_digest,
+        authority: fields.authority,
+    }
+}
+
+pub fn digest(prepared: &PreparedPlanInputV1) -> Digest32 {
+    super::digest_prepared_plan(prepared)
+}
+
+#[cfg(feature = "hia-native")]
+pub fn capture(prepared: &PreparedPlanInputV1) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    super::prepared_plan_digest_native::admission_probe::capture(prepared)
+}
+
+#[cfg(feature = "hia-native")]
+pub fn admit_sample(sample: &[u8]) -> Result<u8, Box<dyn std::error::Error>> {
+    super::prepared_plan_digest_native::admission_probe::admit_sample(sample)
+}
