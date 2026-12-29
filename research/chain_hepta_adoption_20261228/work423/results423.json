@@ -1,0 +1,141 @@
+{
+  "aggregate_tolerance_per_mean": "0.000001",
+  "arms": {
+    "default": {
+      "bits_per_byte": "2.9993731890317825",
+      "difference_from_default": "0E-12",
+      "lag256": {
+        "logit_delta": 0.0,
+        "per_logloss_upper": "0.0",
+        "prefix_gradient_squared": 1.7152961658966092e-85,
+        "state_max": 0.0,
+        "suffix_nll": 1.4997402429580688,
+        "unit_temperature_tv_upper": "0E-15"
+      },
+      "relative_percent_to_default": "0E-12",
+      "test_advantage_over_bigram": "0.210395303647",
+      "test_full_chunk_nll_conditional": [
+        "2.071584475",
+        "2.083286886"
+      ],
+      "test_nll": "2.0790070694244718",
+      "test_risk": "2.143994324788711",
+      "total_nats_vs_default": "0E-12",
+      "validation": [
+        5.7599043097932405,
+        2.4896327794325313,
+        2.2566657524782867,
+        2.1523524801554865,
+        2.114663800507951
+      ],
+      "validation_reduction_100_to_400": "0.374968978925",
+      "validation_selected": 400,
+      "zero_difference_lags": [
+        64,
+        128,
+        256
+      ]
+    },
+    "duration_spectrum": {
+      "bits_per_byte": "3.102292983166496",
+      "difference_from_default": "0.071338565128",
+      "lag256": {
+        "logit_delta": 0.004061222076416016,
+        "per_logloss_upper": "0.008122444152832032",
+        "prefix_gradient_squared": 1.329177436559903e-07,
+        "state_max": 0.0018069744110107422,
+        "suffix_nll": 1.706778645515442,
+        "unit_temperature_tv_upper": "0.002030608247219"
+      },
+      "relative_percent_to_default": "3.431376746017",
+      "test_advantage_over_bigram": "0.139056738519",
+      "test_full_chunk_nll_conditional": [
+        "2.143455160",
+        "2.154945956"
+      ],
+      "test_nll": "2.1503456345527585",
+      "test_risk": "2.20162592424303",
+      "total_nats_vs_default": "1686.301002502441",
+      "validation": [
+        5.757262611877868,
+        2.566062120658416,
+        2.3399294048081605,
+        2.2192963190373054,
+        2.187031435799638
+      ],
+      "validation_reduction_100_to_400": "0.379030684859",
+      "validation_selected": 400,
+      "zero_difference_lags": []
+    },
+    "range_only": {
+      "bits_per_byte": "2.997729158867213",
+      "difference_from_default": "-0.001139554873",
+      "lag256": {
+        "logit_delta": 0.0,
+        "per_logloss_upper": "0.0",
+        "prefix_gradient_squared": 7.601409194482206e-84,
+        "state_max": 0.0,
+        "suffix_nll": 1.5139895677566528,
+        "unit_temperature_tv_upper": "0E-15"
+      },
+      "relative_percent_to_default": "-0.054812457836",
+      "test_advantage_over_bigram": "0.211534858520",
+      "test_full_chunk_nll_conditional": [
+        "2.070487832",
+        "2.082153570"
+      ],
+      "test_nll": "2.0778675145511447",
+      "test_risk": "2.1417688450799344",
+      "total_nats_vs_default": "-26.936798095706",
+      "validation": [
+        5.760293825264711,
+        2.490678447269109,
+        2.2547489611786764,
+        2.1515043737820045,
+        2.114528952257971
+      ],
+      "validation_reduction_100_to_400": "0.376149495011",
+      "validation_selected": 400,
+      "zero_difference_lags": [
+        64,
+        128,
+        256
+      ]
+    }
+  },
+  "commit": "fafda0b3fd1d593c5483574316be414ce3ef801f",
+  "complete_events": 3,
+  "full_chunks_spectrum_excess_floor": "0.060168274",
+  "full_test_chunks": 368,
+  "full_test_targets": 23552,
+  "independent_prefix_generalization": false,
+  "lag_records": 18,
+  "matched_gru_at_400": false,
+  "pilot_seed": 2911,
+  "prefix_pairs": 1,
+  "probes": 3,
+  "registered_files": 21,
+  "retrained_or_loaded_here": false,
+  "source_pins": 9,
+  "tail_bytes": [
+    33,
+    53
+  ],
+  "timing_seconds": {
+    "aggregate": "93.21064057499996",
+    "aggregate_other": "0.111043176999831",
+    "arms": "66.972404554000037",
+    "outer": "103.15754492799994",
+    "outer_other": "9.94690435299998",
+    "probes": "26.127192844000092"
+  },
+  "train_validation_test": {
+    "test": 23638,
+    "train": 104061,
+    "validation": 26149
+  },
+  "training_steps": 1200,
+  "training_targets_per_arm": 204800,
+  "validation_log_events": 12,
+  "warning_logs": 3
+}
