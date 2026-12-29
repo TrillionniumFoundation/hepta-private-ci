@@ -1,0 +1,300 @@
+{
+  "scope": "offline paired forecast replay only",
+  "release": "29a266de424cbe9aee465b47fb329a4e65d176c6bacbdad5d783f313c6fc26d2",
+  "risk_pins": {
+    "public_panel.json": "d211952f8e68b2fb744a0fd5c3026d2499e647bfc9ea3ce582102a81bd413771",
+    "results/forecasts.npz": "8436f4febae957a4ecdc0236f6b5934d8275eb00e92c71c66a5fd08ba78b9acc",
+    "results/evaluation.json": "41bee5c9ecbf8b97056488afc0b64c3dd71526c1b0a6febb407eab658d1f7b3e"
+  },
+  "data_sha256": "f685a3c95c2681cb0cda5ea905e13be7fe636e77f50f49d9d99482ac780f5bfc",
+  "data_bytes": 31217,
+  "primary_tests": 4,
+  "candidate_adoptions": 0,
+  "live_tasks": 0,
+  "unique_targets": 3174,
+  "paired_scores": 3686,
+  "transfer": {
+    "repos": 22,
+    "workflows": 64,
+    "targets": 256,
+    "source": "7485af544dd0b5331cf08178624f88e2f456eb0409d4e092b5ad37b20811a8ec",
+    "models": {
+      "0.1B": {
+        "primary": {
+          "cost": 1,
+          "brier": [
+            0.04847061916990895,
+            0.04063122150190864
+          ],
+          "missed": [
+            6,
+            7
+          ],
+          "false_alarms": [
+            4,
+            0
+          ],
+          "failures": 8,
+          "dropped_alerts": 5,
+          "added_misses": 1,
+          "rescued": 0,
+          "worsened_workflows": 1,
+          "worsened_repos": 1,
+          "unchanged_with_or": true,
+          "bypass_max_error": 1.281499862892943e-07,
+          "bypass_alert_disagreements": 0,
+          "rejected_by_misses_only": true,
+          "eligible_by_brier_and_event_gate": false
+        },
+        "diagnostic": {
+          "cost": 5,
+          "brier": [
+            0.04847061916990895,
+            0.04063122150190864
+          ],
+          "missed": [
+            2,
+            2
+          ],
+          "false_alarms": [
+            140,
+            84
+          ],
+          "failures": 8,
+          "dropped_alerts": 56,
+          "added_misses": 0,
+          "rescued": 0,
+          "worsened_workflows": 0,
+          "worsened_repos": 0,
+          "unchanged_with_or": true,
+          "bypass_max_error": 1.281499862892943e-07,
+          "bypass_alert_disagreements": 0,
+          "rejected_by_misses_only": false,
+          "eligible_by_brier_and_event_gate": true
+        },
+        "pins": [
+          "91a804e3722febe8bff35b56df0444e61bb6a1fa21a398690e508db6c9c43528",
+          "924ae873faffb0cada21bded6d97a074c8d486f83177338c94f69383cd79d755",
+          "a08c3375a94097da687b3cdbf984ca8a4c4ddf14c0fe893fd1597987fb9201b9",
+          "185c55e94bf9d2b472d55d61b366dc91eaf2103fac2efe458d93182e6f0d5220",
+          "41a03b8bef369ba16e43e6dad44727caeef4a1c9032c6af6cbe34ba7c789b58c",
+          "a523b3946806f71a338d9253b2134ff52ece8c529a7f90d4bb717009ee0d0b3c",
+          "0adffbee39e7b6950489dde1992849de6ad441ec1549b463482b17b2b7c8ed2e"
+        ],
+        "newly_missed_indices": [
+          150
+        ]
+      },
+      "0.5B": {
+        "primary": {
+          "cost": 1,
+          "brier": [
+            0.04825493328598909,
+            0.040505084851031686
+          ],
+          "missed": [
+            6,
+            7
+          ],
+          "false_alarms": [
+            4,
+            0
+          ],
+          "failures": 8,
+          "dropped_alerts": 5,
+          "added_misses": 1,
+          "rescued": 0,
+          "worsened_workflows": 1,
+          "worsened_repos": 1,
+          "unchanged_with_or": true,
+          "bypass_max_error": 1.5795230867698962e-07,
+          "bypass_alert_disagreements": 0,
+          "rejected_by_misses_only": true,
+          "eligible_by_brier_and_event_gate": false
+        },
+        "diagnostic": {
+          "cost": 5,
+          "brier": [
+            0.04825493328598909,
+            0.040505084851031686
+          ],
+          "missed": [
+            2,
+            2
+          ],
+          "false_alarms": [
+            140,
+            84
+          ],
+          "failures": 8,
+          "dropped_alerts": 56,
+          "added_misses": 0,
+          "rescued": 0,
+          "worsened_workflows": 0,
+          "worsened_repos": 0,
+          "unchanged_with_or": true,
+          "bypass_max_error": 1.5795230867698962e-07,
+          "bypass_alert_disagreements": 0,
+          "rejected_by_misses_only": false,
+          "eligible_by_brier_and_event_gate": true
+        },
+        "pins": [
+          "6a21462320246e296627b9257aa26e68b4399418e8ef92b2cc31e538776a1f56",
+          "a0b34b9cda7701a439f0e8ba13c1fd71de877b880be68c5ac56455b58fe51984",
+          "d3beaf1a1167c6bec1a77c144eac14b94f7d33044bc1e60ebecdad8cedf7397d",
+          "d60a4c050bdc403059263fdf58b6cf09f290592ca5e576f334b84d3189b7abb3",
+          "9608726242d8ed2666b0bb22767d1b50e2ca80a7b7502e21bf3a11715437fb32",
+          "cc894cbaaba4e811b890bce922affae6a0397559b49b906e982841b8942e8cde",
+          "644f5c47eb00f10d70ac3205ed20dfc9ee9812eab64e6b14d08ad2bb190dec03"
+        ],
+        "newly_missed_indices": [
+          150
+        ]
+      },
+      "1B": {
+        "primary": {
+          "cost": 1,
+          "brier": [
+            0.04829336426496957,
+            0.04053476226224248
+          ],
+          "missed": [
+            6,
+            7
+          ],
+          "false_alarms": [
+            4,
+            0
+          ],
+          "failures": 8,
+          "dropped_alerts": 5,
+          "added_misses": 1,
+          "rescued": 0,
+          "worsened_workflows": 1,
+          "worsened_repos": 1,
+          "unchanged_with_or": true,
+          "bypass_max_error": 1.1324882509544665e-07,
+          "bypass_alert_disagreements": 0,
+          "rejected_by_misses_only": true,
+          "eligible_by_brier_and_event_gate": false
+        },
+        "diagnostic": {
+          "cost": 5,
+          "brier": [
+            0.04829336426496957,
+            0.04053476226224248
+          ],
+          "missed": [
+            2,
+            2
+          ],
+          "false_alarms": [
+            140,
+            84
+          ],
+          "failures": 8,
+          "dropped_alerts": 56,
+          "added_misses": 0,
+          "rescued": 0,
+          "worsened_workflows": 0,
+          "worsened_repos": 0,
+          "unchanged_with_or": true,
+          "bypass_max_error": 1.1324882509544665e-07,
+          "bypass_alert_disagreements": 0,
+          "rejected_by_misses_only": false,
+          "eligible_by_brier_and_event_gate": true
+        },
+        "pins": [
+          "0387e2a8f0cb6fb14b8050eddf8cac05a147bbd5510538ee98fe1750c901fe06",
+          "2ce05f827dd32ca5c7fd3c7dcdab43746ef59a782c421d5e02e43175da3ab054",
+          "e31eacc9f55bb3358ec379863d2929892447f83eb02421e136095e5177cb1f3b",
+          "96646173827ed8511eced8b0899d2052db8d2140c7ff000ffad22e913d9146d5",
+          "a70b49f54a0c117c788e6109436ec5736b17eccb4a3e4fcd4e16a0aa18c94304",
+          "e88a3fec56831c2fb62178ce917479ff9fa8333422df6e56bf623232d2ff4703",
+          "8582e879e2371b7743867134c8a2e72c0b6b83755df6cd05ffeeec1e62b2775a"
+        ],
+        "newly_missed_indices": [
+          150
+        ]
+      }
+    }
+  },
+  "risk": {
+    "repos": 12,
+    "workflows": 40,
+    "targets": 2918,
+    "source": "d211952f8e68b2fb744a0fd5c3026d2499e647bfc9ea3ce582102a81bd413771",
+    "models": {
+      "0.1B": {
+        "primary": {
+          "cost": 5,
+          "brier": [
+            0.06100557586278751,
+            0.061101956721728426
+          ],
+          "missed": [
+            83,
+            88
+          ],
+          "false_alarms": [
+            426,
+            368
+          ],
+          "failures": 297,
+          "dropped_alerts": 63,
+          "added_misses": 5,
+          "rescued": 0,
+          "worsened_workflows": 5,
+          "worsened_repos": 4,
+          "unchanged_with_or": true,
+          "bypass_max_error": 2.622604370339232e-07,
+          "bypass_alert_disagreements": 0,
+          "rejected_by_misses_only": true,
+          "eligible_by_brier_and_event_gate": false
+        },
+        "diagnostic": {
+          "cost": 1,
+          "brier": [
+            0.06100557586278751,
+            0.061101956721728426
+          ],
+          "missed": [
+            140,
+            164
+          ],
+          "false_alarms": [
+            48,
+            22
+          ],
+          "failures": 297,
+          "dropped_alerts": 50,
+          "added_misses": 24,
+          "rescued": 0,
+          "worsened_workflows": 8,
+          "worsened_repos": 4,
+          "unchanged_with_or": true,
+          "bypass_max_error": 2.622604370339232e-07,
+          "bypass_alert_disagreements": 0,
+          "rejected_by_misses_only": true,
+          "eligible_by_brier_and_event_gate": false
+        },
+        "pins": [
+          "91a804e3722febe8bff35b56df0444e61bb6a1fa21a398690e508db6c9c43528",
+          "924ae873faffb0cada21bded6d97a074c8d486f83177338c94f69383cd79d755",
+          "a08c3375a94097da687b3cdbf984ca8a4c4ddf14c0fe893fd1597987fb9201b9",
+          "185c55e94bf9d2b472d55d61b366dc91eaf2103fac2efe458d93182e6f0d5220",
+          "41a03b8bef369ba16e43e6dad44727caeef4a1c9032c6af6cbe34ba7c789b58c",
+          "a523b3946806f71a338d9253b2134ff52ece8c529a7f90d4bb717009ee0d0b3c",
+          "8436f4febae957a4ecdc0236f6b5934d8275eb00e92c71c66a5fd08ba78b9acc"
+        ],
+        "newly_missed_indices": [
+          170,
+          594,
+          1491,
+          1662,
+          1959
+        ]
+      }
+    }
+  }
+}

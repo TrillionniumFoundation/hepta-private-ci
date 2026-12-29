@@ -1,0 +1,30 @@
+{
+  "scope": "offline Linux CPU, replay of historical forecast arrays",
+  "host_commit": "f49b329c57c5ac812d5a6dbf1a5c3675b64e538c",
+  "tree": "0a492d6f3207afb37e70f2963dc75603cec70870",
+  "regular_files": 10449,
+  "manifest_sha256": "8b1fd92a82ff9166131a74cfc2a2e7ed6f78566c41ceab0ef0ff000678088873",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "authority": "DENY_ALL",
+  "real_signatures": 0,
+  "live_next_use": 0,
+  "production_adoptions": 0,
+  "files": {
+    "causal_history.rs": "ef7637f62d1c7d4b1bcf64338e699ba3ffedc0fae69fc693907a29c626450076",
+    "history.hex": "d1267b04fe4351d7346ea8667d48e13d6481e177c320756c823cea784fe1e1c2"
+  },
+  "record": {
+    "tests": [
+      "history_veto"
+    ],
+    "lines": [
+      "HISTORY panel=1 width=1024 brier=0.048470619170,0.040631221502 fn=6,7 fp=4,0 added=1 NoUpdate",
+      "HISTORY panel=1 width=2048 brier=0.048254933286,0.040505084851 fn=6,7 fp=4,0 added=1 NoUpdate",
+      "HISTORY panel=1 width=2560 brier=0.048293364265,0.040534762262 fn=6,7 fp=4,0 added=1 NoUpdate",
+      "HISTORY panel=2 width=1024 brier=0.061005575863,0.061101956722 fn=83,88 fp=426,368 added=5 NoUpdate"
+    ],
+    "summary": "VETO pairs=3686 targets=3174 blocked=4 local_retained=4 next_use=0 authority=DENY_ALL",
+    "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+    "max_abs_macro_error": 2.715744296111211e-13
+  }
+}
