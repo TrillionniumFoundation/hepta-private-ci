@@ -30,7 +30,7 @@ class SignedIntentLifecycleGateTests(GitExecutionFixture):
         separator = command.index("--")
         self.runner_args = command[2:separator]
         self.runner_args[self.runner_args.index("--output") + 1] = str(self.result)
-        self.child_args = command[separator + 1:]
+        self.child_args = command[separator + 1 :]
         self.child = self.root / "ordinary_child.py"
         self.child.write_text(
             "import json, os, sys\n"

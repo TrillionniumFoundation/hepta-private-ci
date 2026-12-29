@@ -1,13 +1,21 @@
 //! Local qualification only. Transfers two finite ACT readout closures,
 //! then invokes the numeric Hepta owner with sealed descriptors. The byte
 //! revision is local and conveys no service, payment or adoption authority.
-use codex_hcsn_event_bridge::{
-    BridgeSource, EventStemDriver, source_pins,
-    wire::{Context, Frame, Q24, Result, require},
-};
+use codex_hcsn_event_bridge::BridgeSource;
+use codex_hcsn_event_bridge::EventStemDriver;
+use codex_hcsn_event_bridge::source_pins;
+use codex_hcsn_event_bridge::wire::Context;
+use codex_hcsn_event_bridge::wire::Frame;
+use codex_hcsn_event_bridge::wire::Q24;
+use codex_hcsn_event_bridge::wire::Result;
+use codex_hcsn_event_bridge::wire::require;
 use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
-use codex_hepta_neuron::{CellHeadV1, SharedEncoderOwnerV1, canonical_cell_head_digest_v1};
-use codex_hepta_types::{Digest32, Generation, StableId};
+use codex_hepta_neuron::CellHeadV1;
+use codex_hepta_neuron::SharedEncoderOwnerV1;
+use codex_hepta_neuron::canonical_cell_head_digest_v1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde_json::json;
 use std::path::Path;
@@ -180,17 +188,16 @@ fn evaluate(
     require(records.len() == 8, "retained rows")?;
     Ok(json!(records))
 }
-use sha2::{Digest, Sha256};
-use std::{
-    fs,
-    net::TcpListener,
-    sync::{
-        Arc,
-        atomic::{AtomicBool, Ordering},
-    },
-    thread,
-    time::{Duration, Instant},
-};
+use sha2::Digest;
+use sha2::Sha256;
+use std::fs;
+use std::net::TcpListener;
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
+use std::thread;
+use std::time::Duration;
+use std::time::Instant;
 use trnm_data_availability::cell as da;
 
 const CHUNK: usize = 16_384;

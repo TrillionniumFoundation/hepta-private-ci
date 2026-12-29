@@ -1,20 +1,20 @@
 //! Local checkpoint delivery exercise. All inputs come from two fixed movement tasks.
 //! Network transfer is limited to loopback. The study never authorizes deployment.
 use serde_json::json;
-use sha2::{Digest, Sha256};
+use sha2::Digest;
+use sha2::Sha256;
+use std::fs;
 use std::io::Write;
+use std::net::TcpListener;
 use std::path::Path;
-use std::process::{Command, Stdio};
-use std::{
-    fs,
-    net::TcpListener,
-    sync::{
-        Arc,
-        atomic::{AtomicBool, Ordering},
-    },
-    thread,
-    time::{Duration, Instant},
-};
+use std::process::Command;
+use std::process::Stdio;
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
+use std::thread;
+use std::time::Duration;
+use std::time::Instant;
 use trnm_data_availability::cell as da;
 
 const CHUNK: usize = 16_384;
@@ -130,14 +130,21 @@ fn fetch(
     })
 }
 
-use da::{
-    CellAdoptionActionV1 as Action, CellAdoptionOwnerV1 as Owner, CellAdoptionPolicyV1 as Policy,
-    CellAdoptionSnapshotV1 as Snapshot, CellCandidateEvidenceV1 as Evidence,
-    CellExecutionBoundaryV1 as Execution, CellFileRoleV1 as Role, CellLoaderContextV1 as Pin,
-    CellManifestV1 as Manifest, CellModelReleaseRootV1 as Root,
-    CellModelUpdateBoundaryV1 as Boundary, CellReleaseClosureV1 as Closure, CellStoreV1 as Store,
-    CellVersionLoaderContextV1 as Loader, CellVersionManifestV1 as Version,
-};
+use da::CellAdoptionActionV1 as Action;
+use da::CellAdoptionOwnerV1 as Owner;
+use da::CellAdoptionPolicyV1 as Policy;
+use da::CellAdoptionSnapshotV1 as Snapshot;
+use da::CellCandidateEvidenceV1 as Evidence;
+use da::CellExecutionBoundaryV1 as Execution;
+use da::CellFileRoleV1 as Role;
+use da::CellLoaderContextV1 as Pin;
+use da::CellManifestV1 as Manifest;
+use da::CellModelReleaseRootV1 as Root;
+use da::CellModelUpdateBoundaryV1 as Boundary;
+use da::CellReleaseClosureV1 as Closure;
+use da::CellStoreV1 as Store;
+use da::CellVersionLoaderContextV1 as Loader;
+use da::CellVersionManifestV1 as Version;
 use serde_json::Value;
 use sha2::Sha512;
 

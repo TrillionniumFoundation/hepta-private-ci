@@ -51,7 +51,7 @@ class LinuxSocketWorkflowTests(unittest.TestCase):
         # directory while retaining the workflow's actual requested template.
         python = shlex.quote(Path(sys.executable).as_posix())
         self.script = (
-            f"mktemp() {{ {python} {shlex.quote(allocator.as_posix())} \"$@\"; }}\n"
+            f'mktemp() {{ {python} {shlex.quote(allocator.as_posix())} "$@"; }}\n'
             + self.script
         )
         recorder = self.root / "record.py"
@@ -67,7 +67,7 @@ class LinuxSocketWorkflowTests(unittest.TestCase):
         wrapper = self.root / ".github/scripts/run-bazel-ci.sh"
         wrapper.parent.mkdir(parents=True)
         wrapper.write_text(
-            f"#!/usr/bin/env bash\nexec {python} {shlex.quote(recorder.as_posix())} \"$@\"\n"
+            f'#!/usr/bin/env bash\nexec {python} {shlex.quote(recorder.as_posix())} "$@"\n'
         )
         wrapper.chmod(0o755)
 

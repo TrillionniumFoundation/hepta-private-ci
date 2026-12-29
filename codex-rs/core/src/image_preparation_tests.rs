@@ -114,12 +114,8 @@ fn detail_policies_apply_the_expected_budgets() -> anyhow::Result<()> {
         let count = usize::try_from(width)? * usize::try_from(height)?;
         let pixels = [10u8, 20, 30, 255].repeat(count);
         let mut encoded = Vec::new();
-        PngEncoder::new_with_quality(
-            &mut encoded,
-            CompressionType::Default,
-            FilterType::NoFilter,
-        )
-        .write_image(&pixels, width, height, ExtendedColorType::Rgba8)?;
+        PngEncoder::new_with_quality(&mut encoded, CompressionType::Default, FilterType::NoFilter)
+            .write_image(&pixels, width, height, ExtendedColorType::Rgba8)?;
         Ok(data_url_from_bytes("image/png", &encoded))
     };
 

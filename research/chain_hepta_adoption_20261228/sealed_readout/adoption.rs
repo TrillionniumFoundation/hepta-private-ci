@@ -2,14 +2,21 @@
 //! The pinned environment here is build metadata for the toy numeric readout.
 //! A successful journal action confers no right to deploy or settle anything.
 use super::*;
-use da::{
-    CellAdoptionActionV1 as Action, CellAdoptionOwnerV1 as Owner, CellAdoptionPolicyV1 as Policy,
-    CellAdoptionSnapshotV1 as Snapshot, CellCandidateEvidenceV1 as Evidence,
-    CellExecutionBoundaryV1 as Execution, CellFileRoleV1 as Role, CellLoaderContextV1 as Pin,
-    CellManifestV1 as Manifest, CellModelReleaseRootV1 as Root,
-    CellModelUpdateBoundaryV1 as Boundary, CellReleaseClosureV1 as Closure, CellStoreV1 as Store,
-    CellVersionLoaderContextV1 as Loader, CellVersionManifestV1 as Version,
-};
+use da::CellAdoptionActionV1 as Action;
+use da::CellAdoptionOwnerV1 as Owner;
+use da::CellAdoptionPolicyV1 as Policy;
+use da::CellAdoptionSnapshotV1 as Snapshot;
+use da::CellCandidateEvidenceV1 as Evidence;
+use da::CellExecutionBoundaryV1 as Execution;
+use da::CellFileRoleV1 as Role;
+use da::CellLoaderContextV1 as Pin;
+use da::CellManifestV1 as Manifest;
+use da::CellModelReleaseRootV1 as Root;
+use da::CellModelUpdateBoundaryV1 as Boundary;
+use da::CellReleaseClosureV1 as Closure;
+use da::CellStoreV1 as Store;
+use da::CellVersionLoaderContextV1 as Loader;
+use da::CellVersionManifestV1 as Version;
 use serde_json::Value;
 use sha2::Sha512;
 

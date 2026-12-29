@@ -1,12 +1,26 @@
 //! Immutable, caller-admitted V1 member for the offline bridge experiment.
 //! Every row still has its own checked request, projection call, lease and cache.
 //! A prepared member carries no grant and must not be reused across admissions.
-use super::{
-    Arc, Context, Digest32, EventStemDriver, Frame, Generation, PinnedQ24ProjectionConfigV1,
-    PinnedQ24ProjectionV1, Projection, ProjectionSourcePinsV1, Result, SharedEncoderRequestV1,
-    SharedFeatureCacheV2, SharedFeatureIdentityV2, StableId,
-    canonical_shared_encoder_input_digest_v1, pin, q24, require, source_pins,
-};
+use super::Arc;
+use super::Context;
+use super::Digest32;
+use super::EventStemDriver;
+use super::Frame;
+use super::Generation;
+use super::PinnedQ24ProjectionConfigV1;
+use super::PinnedQ24ProjectionV1;
+use super::Projection;
+use super::ProjectionSourcePinsV1;
+use super::Result;
+use super::SharedEncoderRequestV1;
+use super::SharedFeatureCacheV2;
+use super::SharedFeatureIdentityV2;
+use super::StableId;
+use super::canonical_shared_encoder_input_digest_v1;
+use super::pin;
+use super::q24;
+use super::require;
+use super::source_pins;
 
 pub struct PreparedMember<'a> {
     frame_pin: &'a str,

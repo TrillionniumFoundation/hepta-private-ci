@@ -4,21 +4,31 @@
 //! grant, service, production cache publication or computed body is provided.
 #![forbid(unsafe_code)]
 
-use codex_hcsn_event_bridge::{
-    BridgeSource, EventStemDriver,
-    prepared::PreparedMember,
-    source_pins,
-    wire::{Context, Frame, Projection, Q24, Result, pin, q24, require, verified},
-};
-use codex_hepta_infer_core::shared_feature_v2::{
-    ImmutableFeatureSnapshotV2, SharedFeatureIdentityV2,
-};
-use codex_hepta_neuron::{SharedEncoderOwnerV1, SharedEncoderRequestV1};
-use codex_hepta_types::{Digest32, Generation, StableId};
+use codex_hcsn_event_bridge::BridgeSource;
+use codex_hcsn_event_bridge::EventStemDriver;
+use codex_hcsn_event_bridge::prepared::PreparedMember;
+use codex_hcsn_event_bridge::source_pins;
+use codex_hcsn_event_bridge::wire::Context;
+use codex_hcsn_event_bridge::wire::Frame;
+use codex_hcsn_event_bridge::wire::Projection;
+use codex_hcsn_event_bridge::wire::Q24;
+use codex_hcsn_event_bridge::wire::Result;
+use codex_hcsn_event_bridge::wire::pin;
+use codex_hcsn_event_bridge::wire::q24;
+use codex_hcsn_event_bridge::wire::require;
+use codex_hcsn_event_bridge::wire::verified;
+use codex_hepta_infer_core::shared_feature_v2::ImmutableFeatureSnapshotV2;
+use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
+use codex_hepta_neuron::SharedEncoderOwnerV1;
+use codex_hepta_neuron::SharedEncoderRequestV1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde_json::json;
+use std::io::Read;
 use std::sync::Arc;
-use std::{io::Read, time::Instant};
+use std::time::Instant;
 
 const STEPS: usize = 7;
 const CHANNELS: usize = 4;

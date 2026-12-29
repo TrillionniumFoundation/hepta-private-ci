@@ -269,7 +269,6 @@ pub struct CreditAllocationReceiptV1 {
     pub authority: AuthorityPosture,
 }
 
-
 pub fn finalize_credit_batch(
     batch: CreditAllocationBatchV1,
     now: u64,
