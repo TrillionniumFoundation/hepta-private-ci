@@ -578,15 +578,11 @@ pub(super) fn renewed_prompt(value: i64, suffix: &str) -> String {
 }
 
 impl ColdPins {
-    // Replay the completed fourth request, never its dispatch prefix. The live
-    // supervisor has advanced, but the original request identity is immutable.
-    pub(super) async fn read_stock_fourth(
-        &self,
-        probe: &Probe,
+    fn stock_fourth_request(
         template: &RenewedRequest,
         current_generation: u64,
         revision: u64,
-    ) -> TestResult<RenewedResult> {
+    ) -> TestResult<RenewedRequest> {
         assert!(template.phase == ResponsePhase::Normal);
         assert!(template.public_route && template.successor);
         assert!(
@@ -602,6 +598,19 @@ impl ColdPins {
             5 => ResponsePhase::ReadRestoredFourth,
             _ => return Err("unexpected replay revision".into()),
         };
+        Ok(request)
+    }
+
+    // Replay the completed fourth request, never its dispatch prefix. The live
+    // supervisor has advanced, but the original request identity is immutable.
+    pub(super) async fn read_stock_fourth(
+        &self,
+        probe: &Probe,
+        template: &RenewedRequest,
+        current_generation: u64,
+        revision: u64,
+    ) -> TestResult<RenewedResult> {
+        let request = Self::stock_fourth_request(template, current_generation, revision)?;
         let journal = request.journal_path(probe);
         let before = std::fs::read(&journal)?;
         let pid = self.invoke_caller(probe, &request).await?;
@@ -655,6 +664,28 @@ impl ColdPins {
         assert!(pin.fifth && pin.audit_revocation && !pin.disposable);
         pin.trial = None;
         Ok(req)
+    }
+
+    pub(super) async fn denied_stock_fourth(
+        &self,
+        probe: &Probe,
+        template: &RenewedRequest,
+        current_generation: u64,
+    ) -> TestResult<u32> {
+        let request = Self::stock_fourth_request(template, current_generation, 5)?;
+        assert_eq!(request.key(), RENEWED);
+        assert_eq!(request.generation, template.generation);
+        let (pid, status) = self.caller_exit(probe, &request).await?;
+        assert!(
+            status
+                .code()
+                .is_some_and(|c| c != 0 && c != NO_CONSUMER_RECEIPT)
+        );
+        let marker = probe.root.join(format!("fourth-denied-{pid}"));
+        assert_eq!(std::fs::read(marker)?, template.generation.to_be_bytes());
+        let receipt = probe.root.join(format!("renewed-{pid}.json"));
+        assert!(!receipt.try_exists()?);
+        Ok(pid)
     }
 
     pub(super) async fn denied_fifth_replay(
@@ -956,6 +987,23 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
             let mut f = File::create_new(probe.root.join(format!("replay-denied-{pid}")))?;
             f.write_all(&pid.to_be_bytes())?;
             f.sync_all()?;
+        }
+        if request.phase == ResponsePhase::ReadRestoredFourth {
+            // This branch can only follow a typed source denial. Never open the
+            // inference journal or start the worker to obtain a denied receipt.
+            assert!(through_cli && request.public_route && request.successor);
+            assert!(
+                request
+                    .worker_pin
+                    .as_ref()
+                    .is_some_and(WorkerPin::stock_reopen)
+            );
+            assert_eq!(request.key(), RENEWED);
+            let pid = std::process::id();
+            let marker = probe.root.join(format!("fourth-denied-{pid}"));
+            let mut file = File::create_new(marker)?;
+            file.write_all(&request.generation.to_be_bytes())?;
+            file.sync_all()?;
         }
         return Err("renewed source unavailable".into());
     };

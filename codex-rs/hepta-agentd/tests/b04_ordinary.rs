@@ -642,7 +642,7 @@ async fn ordinary_turn_denies_saved_fifth_replay_after_revocation() -> TestResul
             public_route: true,
             recovered: Some(recovered),
             revoke_saved_fifth: true,
-            normal_fourth: false,
+            fourth_delivery: FourthDelivery::Discard,
         },
     ))
     .await
@@ -651,16 +651,30 @@ async fn ordinary_turn_denies_saved_fifth_replay_after_revocation() -> TestResul
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 #[ignore = "requires the disposable B04 owner, local receiver and pinned stock worker"]
 async fn ordinary_turn_denies_saved_fifth_after_stock_fourth_reopen() -> TestResult<()> {
-    Box::pin(run_stock_case(/*normal_fourth*/ false)).await
+    Box::pin(run_stock_case(FourthDelivery::Discard)).await
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 #[ignore = "requires the disposable B04 owner, local receiver and pinned stock worker"]
 async fn ordinary_turn_denies_saved_fifth_after_normal_stock_delivery() -> TestResult<()> {
-    Box::pin(run_stock_case(/*normal_fourth*/ true)).await
+    Box::pin(run_stock_case(FourthDelivery::Normal)).await
 }
 
-async fn run_stock_case(normal_fourth: bool) -> TestResult<()> {
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the disposable B04 owner, local receiver and pinned stock worker"]
+async fn ordinary_turn_denies_both_saved_requests_after_final_revoke() -> TestResult<()> {
+    Box::pin(run_stock_case(FourthDelivery::RecheckDenied)).await
+}
+
+#[derive(Clone, Copy, Default, Eq, PartialEq)]
+enum FourthDelivery {
+    #[default]
+    Discard,
+    Normal,
+    RecheckDenied,
+}
+
+async fn run_stock_case(fourth_delivery: FourthDelivery) -> TestResult<()> {
     assert!(std::env::var_os("HEPTA_B04_RETAINED_SHA256").is_none());
     let mut pin = reopen::WorkerPin::verify_build()?;
     pin.inspect_after_restart = true;
@@ -681,7 +695,7 @@ async fn run_stock_case(normal_fourth: bool) -> TestResult<()> {
             public_route: true,
             recovered: Some(recovered),
             revoke_saved_fifth: true,
-            normal_fourth,
+            fourth_delivery,
         },
     ))
     .await
@@ -827,7 +841,7 @@ fn run_routed(
             public_route,
             recovered,
             revoke_saved_fifth: false,
-            normal_fourth: false,
+            fourth_delivery: FourthDelivery::Discard,
         },
     )
 }
@@ -837,7 +851,7 @@ struct RouteOptions {
     public_route: bool,
     recovered: Option<route::Recovered>,
     revoke_saved_fifth: bool,
-    normal_fourth: bool,
+    fourth_delivery: FourthDelivery,
 }
 
 async fn run_case(
@@ -853,8 +867,9 @@ async fn run_case(
         public_route,
         recovered,
         revoke_saved_fifth,
-        normal_fourth,
+        fourth_delivery,
     } = route;
+    let normal_fourth = fourth_delivery != FourthDelivery::Discard;
     let (stage_reference, mut live) = match case {
         observed_turns::Case::Existing { stage_reference } => (stage_reference, None),
         observed_turns::Case::Inspect(probe) => {
@@ -2303,6 +2318,19 @@ async fn run_case(
                                 pins.denied_fifth_replay(&probe, &template, active).await?;
                             assert_ne!(rejected, result5.pid);
                             assert_ne!(rejected, read.pid);
+                            if fourth_delivery == FourthDelivery::RecheckDenied {
+                                assert!(post > active && active > template.generation);
+                                assert_eq!(fourth.request.worker_generation, template.generation);
+                                assert!(std::fs::read(&journal)? == done);
+                                let fourth_denied =
+                                    pins.denied_stock_fourth(&probe, &template, post).await?;
+                                assert_ne!(fourth_denied, rejected);
+                                assert_ne!(fourth_denied, result.pid);
+                                assert!(std::fs::read(&journal)? == done);
+                                eprintln!(
+                                    "B04_FOURTH_REVOKED prior_revision=5 restarted=true original_generation=true source_denied=true caller_receipt=false journal_unchanged=true"
+                                );
+                            }
                             let source = memory::CognitiveStore::open(&layout).await?;
                             restored.revalidate_time_window(i64::try_from(
                                 owners::now_ms()? / 1_000,
