@@ -28,6 +28,7 @@ mod cell_mixed;
 mod cell_owner;
 mod cell_population;
 mod cell_role;
+mod cell_split_typed;
 #[cfg(test)]
 mod cell_test_support;
 mod cell_types;
@@ -106,6 +107,9 @@ pub use cell_population::CellPreparedDispatchV1;
 pub use cell_role::CellFamilyV1;
 pub use cell_role::CellRoleEncoderV1;
 pub use cell_role::CellRoleKernelV1;
+pub use cell_split_typed::CellTemporalSplitChildV1;
+pub use cell_split_typed::CellTemporalSplitGenesisV1;
+pub use cell_split_typed::CellTemporalSplitReceiptV1;
 pub use cell_types::CellCandidateKindV1;
 pub use cell_types::CellCandidateMaskV1;
 pub use cell_types::CellCandidateV1;
