@@ -1,0 +1,85 @@
+{
+  "runs": {
+    "SMALL": {
+      "test_seconds": 60.766,
+      "job_seconds": 159.868,
+      "tree": "a5763db0934c96020a3919bece73b3ff3c0c5ecd6cafcb72c9f6ce334edc12af",
+      "size": "0.1B",
+      "forwards": 32,
+      "commits": 224,
+      "readbacks": 224,
+      "replays": 224,
+      "worker": {
+        "aggregate_forward_micros": 9951435,
+        "median_forward_micros": 305689.0,
+        "aggregate_service_micros": 15550907,
+        "peak_process_bytes": 449470464
+      },
+      "native_calls": 5280,
+      "vm_calls": 480,
+      "vm_steps": 4740960,
+      "decision_transcript": "7c5af4de9a73cd38ab6c3b2e5d7531fc0326f4d0aef835b17312c0b2ebec4733",
+      "measured_vm_ns": 36411958075,
+      "measured_native_ns": 180759856
+    },
+    "HALF": {
+      "test_seconds": 61.199,
+      "job_seconds": 112.226,
+      "tree": "3473f4061b008dea9acafedef8933e59e2f40e2fa16726505ca9621973951296",
+      "size": "0.5B",
+      "forwards": 6,
+      "commits": 42,
+      "readbacks": 42,
+      "replays": 42,
+      "worker": {
+        "aggregate_forward_micros": 14156187,
+        "median_forward_micros": 2274752.0,
+        "aggregate_service_micros": 45560765,
+        "peak_process_bytes": 2092453888
+      },
+      "native_calls": 288,
+      "vm_calls": 64,
+      "vm_steps": 632128,
+      "decision_transcript": "b232fdc5c0b9dc90d7cf05d0fd927d5a5369e59a72bb8f96bc28083e39b66520",
+      "measured_vm_ns": 4806457874,
+      "measured_native_ns": 8789663
+    },
+    "ONE": {
+      "test_seconds": 134.599,
+      "job_seconds": 178.805,
+      "tree": "3473f4061b008dea9acafedef8933e59e2f40e2fa16726505ca9621973951296",
+      "size": "1B",
+      "forwards": 6,
+      "commits": 42,
+      "readbacks": 42,
+      "replays": 42,
+      "worker": {
+        "aggregate_forward_micros": 51917219,
+        "median_forward_micros": 7937368.5,
+        "aggregate_service_micros": 125225881,
+        "peak_process_bytes": 4089724928
+      },
+      "native_calls": 288,
+      "vm_calls": 64,
+      "vm_steps": 632128,
+      "decision_transcript": "e0b863df9391455c948e659f4bcad87711cc4357cc52454a37b81c05c0ab88dd",
+      "measured_vm_ns": 5163772813,
+      "measured_native_ns": 8135240
+    }
+  },
+  "total": {
+    "forwards": 44,
+    "commits": 308,
+    "readbacks": 308,
+    "replays": 308,
+    "vm_calls": 608,
+    "vm_steps": 6005216,
+    "native_calls": 5856
+  },
+  "abi_sha256": "649430af2f0b124ecabc7626ec15ba144e4270282129c20a50093e0f7aa37f72",
+  "same_service_process": true,
+  "archived_decisions_supplied": false,
+  "production": false,
+  "trained": false,
+  "power_loss": false
+}
