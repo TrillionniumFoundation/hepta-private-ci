@@ -1,0 +1,25 @@
+{
+  "core_formulas_2_to_4_unchanged": true,
+  "new_scientific_execution": null,
+  "original": {
+    "bytes": 13492,
+    "sha256": "706add8ea3e99be87ee97ca81b5acf97c561d322e732afe05cb5597b50b8b148"
+  },
+  "original_preserved": true,
+  "passed": true,
+  "peer": {
+    "bytes": 11586,
+    "sha256": "f5f872d60f58e1d7faf2e25deab4a2a145483709db082a6651c4bde3bbc6d817"
+  },
+  "resolved": [
+    "Formula (5.1) explicitly assumes alpha >= 0 and L >= 0.",
+    "Strict bound with 1/L explicitly assumes L > 0.",
+    "L=0 gives every feasible alpha > 0 when norm(d)>epsilon_g.",
+    "Arbitrary signed alpha uses absolute alpha in the error term."
+  ],
+  "revised": {
+    "bytes": 13756,
+    "sha256": "816d66070cbace831daf714a389b466e13e51b104e1db53aff6660966b522d59"
+  },
+  "schema": "ndu.training-adjoint.peer-resolution.v1"
+}
