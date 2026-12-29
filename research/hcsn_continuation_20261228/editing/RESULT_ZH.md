@@ -18,7 +18,7 @@
 
 每组由 baseline、adopt、resume 三个真实独立进程组成，输入共七个 event，前三个发生在编辑前，后四个用于同进程续用及冷恢复比较。每组共有 18 次主体 event forward，另有一次隔离的 head 计算。所有正常路径、明确拒绝、原始 NPZ、源码快照、标准输出和标准错误均保留。计时包含进程启动、导入、加载、校验、负控与写盘；它不是单次编辑延迟，也不是相对 BP 的训练速度。三组环境与版本不同，不对这些套件时间作速度排名。
 
-0.1B checkpoint 的真实 manifest SHA 为 `c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c`；208 个物理 chunk 共 403,322,992 字节被 loader 逐字节校验。配置为 Pocket4 的 CPU、Float32、每次一个 event 的 sequential scan、两个 Torch 线程；不是 GPU 结果。独立原生任务 [完成状态](results/pocket4_v1/QUALIFICATION_STATUS.json) 记录 exit 0、输出完整且持久。外层 stderr 的 110 字节 `rocSHMEM` / `libnuma` 提示也[原样保留](results/pocket4_v1/qualification.stderr)，没有从记录中抹去。
+0.1B checkpoint 的真实 manifest SHA 为 `c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c`；208 个物理 chunk 共 403,322,992 字节被 loader 逐字节校验。配置为 Pocket4 的 CPU、Float32、每次一个 event 的 sequential scan、两个 Torch 线程；不是 GPU 结果。独立原生任务 [完成状态](results/pocket4_v1/PROCESS_FINISH.json) 记录 exit 0、输出完整且持久。外层 stderr 的 110 字节 `rocSHMEM` / `libnuma` 提示也[原样保留](results/pocket4_v1/qualification.stderr)，没有从记录中抹去。
 
 ### 0.1B 的实际变化与保持
 

@@ -120,7 +120,10 @@ def verify():
         data = bytes.fromhex(item["bytes_hex"])
         check(len(data) == item["size"] == item["next_offset"], "outer log size")
         check((base / ("qualification." + name)).read_bytes() == data, "outer log bytes")
-    status = json.loads((base / "QUALIFICATION_STATUS.json").read_bytes())
+    receipt = (base / "PROCESS_FINISH.json").read_bytes()
+    check(digest(receipt) == "341dab5a675954d781987cc0b559a0bf7fdef1184a4ea801dfef487a98337a99",
+          "process finish identity")
+    status = json.loads(receipt)
     check(status["state"] == "succeeded" and status["exit_code"] == 0 and
           status["output_complete"] and status["output_durable"], "native completion")
     runs = [saved_run("local_v1", 54), saved_run("local_v2", 56),
