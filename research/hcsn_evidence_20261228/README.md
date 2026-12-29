@@ -7,6 +7,10 @@
 - [离线运行入口](../../tools/hcsn/standalone_20261228/START_ZH.md)与[结构化加速](../hcsn_factorized_20261228/README.md)
 - [实际权重与编辑](../hcsn_internal_edit_20261228/README.md)、[三档 128 步 HIA 全链路](../hcsn_online_cell_20261228/NATIVE_CHAIN_ZH.md)和[本机跨进程交接](../hcsn_durable_cell_20261228/README.md)
 - [候选分支文本复核](branch_text/BRANCH_TEXT_ZH.md)、[资源成本复算](../hcsn_value_review_20261228/README.md)与[新仓独立检验](../hcsn_frequency_transfer_20261228/README.md)
+- [完整末端清单](all_tips/AUDIT_ZH.md)、[八个 Rust 模块](runtime/RUNTIME_ZH.md)和[旧代际与容量](prior_generations/GENERATION_ZH.md)
+- [CPU 赋权与 GPU 实测](../hcsn_device_readout_20261228/README.md)、[HIA 临界动作暂缓](../hcsn_device_readout_20261228/STRESS_ZH.md)、[原始 Rust 消费](../hcsn_rust_consume_20261228/README.md)和[11 个角色定义](../hcsn_role_contract_20261228/README.md)
+- [分片复原](../hcsn_field_transfer_20261228/README.md)、[PFT 局部候选](../hcsn_field_binding_20261228/README.md)和[多来源记忆](../hcsn_retain_20261228/README.md)
+- [公开工作流检验](../hcsn_brier_guard_20261228/RESERVE_RESULTS_ZH.md)、[四代执行](../hcsn_generation_20261228/README.md)、[延时与定价](../hcsn_reprice_20261228/README.md)和[跨通道结构](../hcsn_structure_20261228/README.md)
 
 下文保留首阶段的设计、测量和当时的边界。后续修改及当前状态以上述汇总为准。
 
