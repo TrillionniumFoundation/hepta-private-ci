@@ -1,0 +1,152 @@
+{
+  "build": {
+    "records": [
+      "metadata 3",
+      "start bins",
+      "finish bins 0 3faf382e57bb4b60af382dbad796d75eee961341a11c1894a2dc49db02ba36ec",
+      "start fixture",
+      "finish fixture 0 2f1619bbc802f21e39146d22992c233e74990e488a48b1c360943274eab5f9a0",
+      "ready deps/b04_ordinary-b45df9b484a6363c 134840384 24a1b937cb84bbb9e85dbb625fe819dcd38abb5dc71c8882f4253d5e5ce788e6",
+      "ready codex 563991560 02a8441887b4585eb6162bf68c04b4d9680a6b2f1375091c9ef8b703acbdf97d",
+      "ready hepta-cell-population 2827920 1ea982ccae03d6bd37729583f1077818b6c5128c9e05c961f17695272bbe7c1c",
+      "ready hepta-infer-worker 94845520 0436d755c209d652f742bd5fa9ffa090f9b0772edc65fb426b02cd1a4f953b2d",
+      "ready codex-hepta-agentd 495314488 72248c4ae1d8476ff9111f0deb1b2f361b7990819db4669b421224c7655e7827",
+      "ready hepta-infer-worker-b04-retained 94541832 8313e57c61f1fef141d5c21e9981ce7cd5a40b0c59e5c42d328705258a4ff666",
+      "complete"
+    ],
+    "status": {
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1608,
+          "stored": 1608
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "timed_out": false
+    }
+  },
+  "native99fresh": {
+    "records": [
+      "verified native99fresh ordinary_turn_executes_fifth_task_after_explicit_regrant 24a1b937cb84bbb9e85dbb625fe819dcd38abb5dc71c8882f4253d5e5ce788e6 fe3c5633cab000cc0cda4d37d4d28621edd8b27b1aa70e297d3faa65aa759fa9",
+      "prefix ready",
+      "exit 0 315.314 7613 846f79ef293f4b37ec21d5cb6e3f30d205fff0cdfabae968eb9044df58b57a85",
+      "B04_WINDOW maximum=3 window_ms=300000 prior=3 pending=false elapsed=true remaining_ms=265505",
+      "B04_WINDOW attempt=1 pending=false ready=true new_window=true",
+      "B04_FIFTH fresh_denied=true worker=false unchanged=true",
+      "B04_WINDOW attempt=2 pending=false ready=true new_window=false",
+      "B04_FIFTH stock=true rebuilt=true revision=5 previous_h2=true new_claim=true computed=true",
+      "B04_FIFTH terminal_reopen=true unchanged=true provider_requests=5 deliveries=1 calls=8 frames=3",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 315.27s",
+      "progress ['packet-status', 'submit', 'packet-status', 'packet-status', 'packet-status', 'packet-status', 'packet-status'] 7 True",
+      "after [1, 0]",
+      "complete native99fresh",
+      "checked native99fresh 3d79f1ce0485fcc197e186ee5ab80ea08c4c58c5759ee764d52ea694e1df400a 606"
+    ],
+    "status": {
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1185,
+          "stored": 1185
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "timed_out": false
+    }
+  },
+  "native99revoke": {
+    "records": [
+      "verified native99revoke ordinary_turn_denies_saved_fifth_replay_after_revocation 24a1b937cb84bbb9e85dbb625fe819dcd38abb5dc71c8882f4253d5e5ce788e6 fe3c5633cab000cc0cda4d37d4d28621edd8b27b1aa70e297d3faa65aa759fa9",
+      "prefix ready",
+      "exit 0 325.649 7873 4540e2cc5cba7b0ea58ae6308680813fa8bc351562a2903af3c0c77c91796bd6",
+      "B04_WINDOW maximum=3 window_ms=300000 prior=3 pending=false elapsed=true remaining_ms=265365",
+      "B04_WINDOW attempt=1 pending=false ready=true new_window=true",
+      "B04_FIFTH fresh_denied=true worker=false unchanged=true",
+      "B04_WINDOW attempt=2 pending=false ready=true new_window=false",
+      "B04_FIFTH stock=true rebuilt=true revision=5 previous_h2=true new_claim=true computed=true",
+      "B04_FIFTH terminal_reopen=true unchanged=true provider_requests=5 deliveries=1 calls=8 frames=3",
+      "B04_WINDOW attempt=3 pending=false ready=true new_window=false",
+      "B04_FIFTH_REVOKED prior_revision=5 restarted=true same_replay=true source_denied=true time_valid=true caller_receipt=false history_denied=true saved_unchanged=true provider_requests=5 deliveries=1",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 325.60s",
+      "progress ['packet-status', 'submit', 'packet-status', 'packet-status', 'packet-status', 'packet-status', 'packet-status'] 7 True",
+      "after [1, 0]",
+      "complete native99revoke",
+      "checked native99revoke 3d79f1ce0485fcc197e186ee5ab80ea08c4c58c5759ee764d52ea694e1df400a 606"
+    ],
+    "status": {
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1448,
+          "stored": 1448
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "timed_out": false
+    }
+  }
+}
