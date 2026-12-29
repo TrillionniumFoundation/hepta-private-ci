@@ -1,11 +1,12 @@
 use super::*;
+use crate::fixture::FixtureValue;
 
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("valid id")
+    StableId::new(value).fixture_value("valid id")
 }
 
 fn generation(value: u64) -> Generation {
-    Generation::new(value).expect("valid generation")
+    Generation::new(value).fixture_value("valid generation")
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -14,7 +15,7 @@ fn digest(value: &str) -> Digest32 {
 
 fn snapshot() -> ImmutableFeatureSnapshotV1 {
     ImmutableFeatureSnapshotV1::new(generation(1), digest("encoder"), vec![1, 2, 3])
-        .expect("snapshot")
+        .fixture_value("snapshot")
 }
 
 #[test]
@@ -27,8 +28,8 @@ fn zero_delta_preserves_the_no_update_baseline() {
         vec![2, 3, 5],
         7,
     )
-    .expect("head");
-    let successor = head.with_delta(&[0, 0, 0]).expect("zero delta");
+    .fixture_value("head");
+    let successor = head.with_delta(&[0, 0, 0]).fixture_value("zero delta");
     assert_eq!(head.activate(&snapshot()), successor.activate(&snapshot()));
 }
 
@@ -43,7 +44,7 @@ fn shared_snapshot_is_reused_by_multiple_heads() {
         vec![1, 1, 1],
         0,
     )
-    .expect("head");
+    .fixture_value("head");
     let second = CellAdapterHeadV1::new(
         id("cell:b"),
         id("organ:a"),
@@ -52,23 +53,23 @@ fn shared_snapshot_is_reused_by_multiple_heads() {
         vec![1, 1, 1],
         0,
     )
-    .expect("head");
+    .fixture_value("head");
     assert_eq!(
         first
             .activate(&snapshot)
-            .expect("activation")
+            .fixture_value("activation")
             .feature_generation,
         generation(1)
     );
     assert_eq!(
         second
             .activate(&snapshot)
-            .expect("activation")
+            .fixture_value("activation")
             .feature_generation,
         generation(1)
     );
     let stale = ImmutableFeatureSnapshotV1::new(generation(2), digest("encoder"), vec![1, 2, 3])
-        .expect("successor snapshot");
+        .fixture_value("successor snapshot");
     assert_eq!(
         first.activate(&stale),
         Err(CellBatchError::GenerationMismatch)
@@ -79,8 +80,8 @@ fn shared_snapshot_is_reused_by_multiple_heads() {
 fn feature_and_activation_batches_preserve_generation() {
     let first = snapshot();
     let second = ImmutableFeatureSnapshotV1::new(generation(1), digest("encoder"), vec![3, 2, 1])
-        .expect("snapshot");
-    let batch = FeatureBatchV1::new(vec![first, second]).expect("feature batch");
+        .fixture_value("snapshot");
+    let batch = FeatureBatchV1::new(vec![first, second]).fixture_value("feature batch");
     let head = CellAdapterHeadV1::new(
         id("cell:a"),
         id("organ:a"),
@@ -89,8 +90,10 @@ fn feature_and_activation_batches_preserve_generation() {
         vec![1, 1, 1],
         0,
     )
-    .expect("head");
-    let activations = head.activate_batch(&batch).expect("activation batch");
+    .fixture_value("head");
+    let activations = head
+        .activate_batch(&batch)
+        .fixture_value("activation batch");
     assert_eq!(activations.feature_generation, generation(1));
     assert_eq!(activations.activations.len(), 2);
     assert_eq!(FeatureBatchV1::new(vec![]), Err(CellBatchError::EmptyBatch));
@@ -104,7 +107,7 @@ fn state_migration_is_exact_successor_only() {
         hidden_state_digest: digest("state"),
     };
     assert_eq!(
-        state.migrate_to(generation(2)).expect("successor"),
+        state.migrate_to(generation(2)).fixture_value("successor"),
         CellStateV1 {
             cell_id: id("cell:a"),
             generation: generation(2),
@@ -119,7 +122,7 @@ fn state_migration_is_exact_successor_only() {
 
 #[test]
 fn queue_is_bounded_and_round_robin_fair() {
-    let mut queue = FairCellQueueV1::new(3).expect("queue");
+    let mut queue = FairCellQueueV1::new(3).fixture_value("queue");
     for (index, scope) in [(1, "scope:a"), (2, "scope:a"), (3, "scope:b")] {
         queue
             .push(QueuedCellRequestV1 {
@@ -128,7 +131,7 @@ fn queue_is_bounded_and_round_robin_fair() {
                 scope_id: id(scope),
                 feature_generation: generation(1),
             })
-            .expect("enqueue");
+            .fixture_value("enqueue");
     }
     assert_eq!(
         queue.push(QueuedCellRequestV1 {
@@ -147,7 +150,7 @@ fn queue_is_bounded_and_round_robin_fair() {
 
 #[test]
 fn queue_releases_idle_scope_metadata_and_reuses_retired_scopes() {
-    let mut queue = FairCellQueueV1::new(2).expect("queue");
+    let mut queue = FairCellQueueV1::new(2).fixture_value("queue");
     for index in 0..64 {
         let request = QueuedCellRequestV1 {
             request_id: id(&format!("request:{index}")),
@@ -155,7 +158,7 @@ fn queue_releases_idle_scope_metadata_and_reuses_retired_scopes() {
             scope_id: id(&format!("scope:{index}")),
             feature_generation: generation(1),
         };
-        queue.push(request.clone()).expect("enqueue");
+        queue.push(request.clone()).fixture_value("enqueue");
         assert_eq!(queue.drain_batch(1), vec![request]);
     }
     assert!(queue.is_empty());
@@ -171,7 +174,7 @@ fn queue_releases_idle_scope_metadata_and_reuses_retired_scopes() {
                 scope_id: id(scope),
                 feature_generation: generation(2),
             })
-            .expect("reuse retired scope");
+            .fixture_value("reuse retired scope");
     }
     let first = queue.drain_batch(1);
     assert_eq!(first[0].scope_id, id("scope:0"));
@@ -186,7 +189,7 @@ fn same_generation_with_different_encoders_is_not_batch_compatible() {
     let expected = snapshot();
     let incompatible =
         ImmutableFeatureSnapshotV1::new(generation(1), digest("different-encoder"), vec![1, 2, 3])
-            .expect("snapshot");
+            .fixture_value("snapshot");
     assert_eq!(
         FeatureBatchV1::new(vec![expected, incompatible]),
         Err(CellBatchError::EncoderMismatch)
@@ -203,10 +206,10 @@ fn cell_head_rejects_same_width_features_from_the_wrong_encoder() {
         vec![2, 3, 5],
         7,
     )
-    .expect("head");
+    .fixture_value("head");
     let incompatible =
         ImmutableFeatureSnapshotV1::new(generation(1), digest("different-encoder"), vec![1, 2, 3])
-            .expect("snapshot");
+            .fixture_value("snapshot");
     assert_eq!(
         head.activate(&incompatible),
         Err(CellBatchError::EncoderMismatch)
@@ -215,18 +218,18 @@ fn cell_head_rejects_same_width_features_from_the_wrong_encoder() {
 
 #[test]
 fn draining_transient_scopes_reclaims_all_queue_metadata() {
-    let mut queue = FairCellQueueV1::new(2).expect("queue");
+    let mut queue = FairCellQueueV1::new(2).fixture_value("queue");
     for index in 0..128 {
-        let request_id = StableId::new(format!("request:reclaim:{index}")).expect("request");
-        let scope_id = StableId::new(format!("scope:reclaim:{index}")).expect("scope");
+        let request_id = StableId::new(format!("request:reclaim:{index}")).fixture_value("request");
+        let scope_id = StableId::new(format!("scope:reclaim:{index}")).fixture_value("scope");
         queue
             .push(QueuedCellRequestV1 {
                 request_id,
-                cell_id: StableId::new("cell:reclaim").expect("cell"),
+                cell_id: StableId::new("cell:reclaim").fixture_value("cell"),
                 scope_id,
-                feature_generation: Generation::new(1).expect("generation"),
+                feature_generation: Generation::new(1).fixture_value("generation"),
             })
-            .expect("bounded admission");
+            .fixture_value("bounded admission");
         assert_eq!(queue.drain_batch(1).len(), 1);
         assert!(queue.is_empty());
         assert!(queue.queues.is_empty(), "stale scope metadata");

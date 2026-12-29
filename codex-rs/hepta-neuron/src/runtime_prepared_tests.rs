@@ -4,6 +4,7 @@
 use super::*;
 use crate::InferenceControlModelPort;
 use crate::NeuronInferenceControlPort;
+use crate::cell_test_support::FixtureValue;
 use codex_hepta_infer_core::NeuronFeatureObservationV1;
 use codex_hepta_infer_core::NeuronFeatureReceiptV1;
 use codex_hepta_infer_core::NeuronFeatureRequestV1;
@@ -235,7 +236,7 @@ fn witness_after_commit_retains_existing_exact_input_reconciliation() {
             ..
         })
     ));
-    let committed = checked(runtime.current_anchor()).expect("journal already committed");
+    let committed = checked(runtime.current_anchor()).fixture_value("journal already committed");
     assert_eq!(checked(witness.current()), None);
     let bytes = checked(runtime.journal.snapshot_bytes());
     assert!(matches!(
@@ -271,7 +272,7 @@ fn explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat() {
         runtime.commit_prepared(prepared),
         Err(NeuronRuntimeError::WitnessAfterCommit { .. })
     ));
-    let anchor = checked(runtime.current_anchor()).unwrap();
+    let anchor = checked(runtime.current_anchor()).fixture_value("current runtime anchor");
     let bytes = checked(runtime.journal.snapshot_bytes());
     let mut changed = tick.clone();
     changed.ndu_snapshot_digest = Digest32::of_bytes(b"other NDU");

@@ -2,6 +2,7 @@ use std::error::Error;
 
 use codex_hepta_neuron::HcsnPenPhaseErrorV1;
 use codex_hepta_neuron::HcsnPenPhaseV1;
+use codex_hepta_neuron::HcsnPenReadoutPairV1;
 use codex_hepta_types::Digest32;
 use pretty_assertions::assert_eq;
 
@@ -149,5 +150,99 @@ fn rejects_bad_raw_coordinates_and_finite_arithmetic_overflow() -> Result<(), Bo
         overflowing.predict(&[0; 16]).err(),
         Some(HcsnPenPhaseErrorV1::Arithmetic)
     );
+    Ok(())
+}
+
+#[test]
+fn paired_readouts_match_independent_models_in_load_order() -> Result<(), Box<dyn Error>> {
+    let pin = MODEL_PIN.parse()?;
+    let first = model()?;
+    let mut other = MODEL.to_vec();
+    // Negate the entire 10 x 48 readout and all ten intercepts in the fixture.
+    for word in other[8704..].chunks_exact_mut(4) {
+        word[3] ^= 0x80;
+    }
+    let other_pin = Digest32::of_bytes(&other);
+    let second = HcsnPenPhaseV1::load(&other, other_pin)?;
+    let pair = HcsnPenReadoutPairV1::load(MODEL, pin, &other, other_pin)?;
+    let reversed = HcsnPenReadoutPairV1::load(&other, other_pin, MODEL, pin)?;
+    let mut count = 0;
+    for row in ROWS[12..].chunks_exact(61) {
+        let x = &row[2..18];
+        let a = first.predict(x)?;
+        let b = second.predict(x)?;
+        assert_ne!(a.logits, b.logits);
+        assert_eq!(a.spike_count, b.spike_count);
+        for (actual, expected) in [
+            (pair.predict(x)?, [a, b]),
+            (reversed.predict(x)?, [b, a]),
+            (pair.predict(x)?, [a, b]),
+        ] {
+            for (got, want) in actual.into_iter().zip(expected) {
+                assert_eq!(got.spike_count, want.spike_count);
+                assert_eq!(got.logits.map(f32::to_bits), want.logits.map(f32::to_bits));
+                assert_eq!(got.class(), want.class());
+            }
+        }
+        count += 1;
+    }
+    assert_eq!(count, 8);
+    Ok(())
+}
+
+#[test]
+fn paired_readouts_reject_incompatible_encoders_and_invalid_pins() -> Result<(), Box<dyn Error>> {
+    let pin = MODEL_PIN.parse()?;
+    for (first_pin, second_pin) in [(Digest32::ZERO, pin), (pin, Digest32::ZERO)] {
+        assert_eq!(
+            HcsnPenReadoutPairV1::load(MODEL, first_pin, MODEL, second_pin).err(),
+            Some(HcsnPenPhaseErrorV1::Identity)
+        );
+    }
+    let mut other = MODEL.to_vec();
+    // Change a finite encoder embedding while retaining a valid complete model.
+    let field = 4 + 2050;
+    other[8 + 4 * field + 3] ^= 0x80;
+    let other_pin = Digest32::of_bytes(&other);
+    HcsnPenPhaseV1::load(&other, other_pin)?;
+    for (first, first_pin, second, second_pin) in [
+        (MODEL, pin, other.as_slice(), other_pin),
+        (other.as_slice(), other_pin, MODEL, pin),
+    ] {
+        assert_eq!(
+            HcsnPenReadoutPairV1::load(first, first_pin, second, second_pin).err(),
+            Some(HcsnPenPhaseErrorV1::Format)
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn paired_readouts_propagate_input_and_either_head_failure() -> Result<(), Box<dyn Error>> {
+    let pin = MODEL_PIN.parse()?;
+    let pair = HcsnPenReadoutPairV1::load(MODEL, pin, MODEL, pin)?;
+    assert_eq!(
+        pair.predict(&[0; 15]).err(),
+        Some(HcsnPenPhaseErrorV1::InputLength)
+    );
+    assert_eq!(
+        pair.predict(&[101; 16]).err(),
+        Some(HcsnPenPhaseErrorV1::Coordinate)
+    );
+    let mut overflowing = MODEL.to_vec();
+    for word in overflowing[8704..8704 + 48 * 4].chunks_exact_mut(4) {
+        word.copy_from_slice(&f32::MAX.to_le_bytes());
+    }
+    let overflowing_pin = Digest32::of_bytes(&overflowing);
+    for (first, first_pin, second, second_pin) in [
+        (MODEL, pin, overflowing.as_slice(), overflowing_pin),
+        (overflowing.as_slice(), overflowing_pin, MODEL, pin),
+    ] {
+        let pair = HcsnPenReadoutPairV1::load(first, first_pin, second, second_pin)?;
+        assert_eq!(
+            pair.predict(&[0; 16]).err(),
+            Some(HcsnPenPhaseErrorV1::Arithmetic)
+        );
+    }
     Ok(())
 }
