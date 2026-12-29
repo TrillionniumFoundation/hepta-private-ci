@@ -299,8 +299,14 @@ async fn both_accessors_use_one_queue_and_close_even_with_a_live_state() {
     assert!(futures::poll!(&mut second).is_pending());
     assert_eq!(owner.receiver.len(), 1);
     drop(owner);
-    assert!(matches!(first.await, Err(PlasticityRuntimeCallErrorV1::Closed)));
-    assert!(matches!(second.await, Err(PlasticityRuntimeCallErrorV1::Closed)));
+    assert!(matches!(
+        first.await,
+        Err(PlasticityRuntimeCallErrorV1::Closed)
+    ));
+    assert!(matches!(
+        second.await,
+        Err(PlasticityRuntimeCallErrorV1::Closed)
+    ));
     drop(state);
 }
 

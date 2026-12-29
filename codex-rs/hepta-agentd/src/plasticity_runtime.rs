@@ -129,7 +129,10 @@ pub type PlasticitySubmissionV1 = AgentdPlasticitySubmissionClientV1;
 /// proposal authority; the real daemon creates the bounded channel and retains
 /// the resulting owner/handle pair for its generation.
 pub struct PlasticityRuntimeBootstrapV1 {
-    submission: OnceLock<(PlasticitySubmissionOwnerV1, AgentdPlasticitySubmissionClientV1)>,
+    submission: OnceLock<(
+        PlasticitySubmissionOwnerV1,
+        AgentdPlasticitySubmissionClientV1,
+    )>,
     capacity: usize,
     artifacts: ArtifactRegistry,
     learning: PlasticityLearningOwnerV1,
