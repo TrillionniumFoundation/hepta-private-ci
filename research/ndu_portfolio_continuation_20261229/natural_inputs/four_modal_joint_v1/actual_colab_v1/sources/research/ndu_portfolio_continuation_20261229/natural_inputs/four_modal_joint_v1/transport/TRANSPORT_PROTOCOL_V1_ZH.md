@@ -1,0 +1,27 @@
+# 四模态 functional joint 资格运输 V1
+
+本阶段只准备冻结来源、正式私有输入声明和执行包装；准备脚本不导入候选，不调用Torch、模型、native或训练，不分配provider。40科学源绑定1f5b0bc7635cbaa351f1bd936c489d1938aebf114d2917446dfeb2a68c6fb8c5；32旧核心、2个原已资格helper和5新Py/资格协议均保持原字节。15实际私有输入共1605515B，沿此前video-forward输入字节，不重新抽样、不创建新raw。
+
+## 执行链与资源
+
+薄entry只核packet/driver身份后启动独立OS driver，不改变长期notebook的affinity、AS或subreaper。driver设置实际可用CPU中的最多2个，要求科学入口观测1或2个；Torch2threads/interop1、逐进程AS2GiB、内部180s和整棵科学树240s固定。240s Linux subreaper逐字复用ff8dcce924dcb68d73e586d6c1f66b09059407e494f6e37f8f8a95b8fb81d403，不更改清理算法、不重跑其历史夹具。
+
+本协议允许正式private CPU600的1-affinity合同。与旧video运输的强制cgroup2GiB门不同，本次科学协议仅要求逐进程AS；driver只读取并记录真实cgroup membership/memory.max/cpu.max。只有确实观测自身在memory.max=2147483648的cgroup才标记aggregate_two_gib_limit_observed。未观察到不能声称总树2GiB，也不能将AS推断为总树cap。若ROG外层实际设cgroup，独立runtime原件另行核验。
+
+优先核正式Colab/Kaggle兼容性并正常准入；不凭历史busy捏造本次拒绝。不含ELF；每私有文件小于4MiB、总输入小于8MiB且15件不超过16件。所有raw/权重只由HEPTA_PRIVATE_INPUT_ROOT挂载，公开source.py不含其字节。provider正式artifact自动保留名不重复声明。request_id和license标签满足实际installed字符规则。
+
+## 单次科学与真崩溃
+
+只启动一次full入口；其两个子进程是固定crash和fresh-resume资格，非重跑。父进程执行source-direct和normal路径。科学合计3份完整真实前向，零native/训练。原始crash是complete_batch实际成功提交后、返回JointForward前os._exit(73)，预期仅有SOURCE_BEFORE、已fsync CRASH_BOUNDARY及CRASH_EXCEPTION_CONTEXT，不要求该进程生成SOURCE_AFTER或正常ENTRY_RECEIPT。
+
+Full依据exit73、committed DB与boundary继续新PID恢复；普通exit1不能改标通过。恢复5raw实际缺失、所有5epoch一致、双outbox replay/ack、3份物理计数、19拒绝和状态/控制器等价全部由冻结资格检查，包装不替换科学判断或门。父级entry出现普通异常时原FAILED和partial照原样保留；hard-kill缺失的物理计数不补算。
+
+## 静止门与归档
+
+Supervisor等待限248s，随后有限中断/强杀；必须确认整棵科学树回收到ECHILD，才允许读取结果/log、做hash或归档。无静止证明只写失败manifest并保留工作目录，不读取仍可变artifact，不再启动科学。独立runtime外层仍需对运输进程及后代做有界终止，provider600s合同不改变240s科学上限。
+
+公开结果为RUN_FREEZE列出的22个精确相对JSON/JSONL/log路径，存在才收。完整SOURCE_BEFORE/AFTER、normal/父QUAL、两个child边界/结果/context、逐条partial/rejection及普通FAILED均在白名单。白名单不含任何.pt、SQLite/WAL、RESUME_REQUEST、raw或fresh_inputs；这些全部归私有。原scientific/driver/supervisor日志公开，不打印Tensor/raw/模型参数。
+
+私有结果按.pt与其他state分包；原ZIP留私有目录。超过4MiB仅机械分成不超过2MiB parts，验CRC与重组SHA，输出总量上限96MiB；封装失败保留已产生原件，不重跑。源和15输入的前后SHA要相同，含挂载原件与私有复制。公开archive保留48个源项：40科学源、科学freeze、6个运输源/声明和RUN；另加显式结果/日志，实际逐项核验。
+
+BUILD_BUNDLE.py只执行有界字节读取、SHA、AST、压缩与文件写入；完整来源、运行合同、entry、packet、正式私有manifest分别固定身份。只有root源与运输审阅完成后，runtime才能唯一执行。功能通过不增加自然质量、同语义context、H36 NDU最优性或全模态端到端训练结论。
