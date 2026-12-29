@@ -1,0 +1,7 @@
+# Five-package run and Worker Host at ae5a0712
+
+[已验证] The ROG run started with the published 69bc6c30 tree. It applied the eight-file Neuron change at ae5a0712d85bf8083d50e0dcfcf1ea4d383d9db9 and reproduced tree a1d2eb92e5bf3c27d5fc936ae40a6d84cb323ec6. The working files included 23,014 entries. Another 237 research and experiment paths were retained by index only. Workspace checks compared file mode and Git object identity. Cargo and Bazel lock bytes were pinned, with three protocol dependencies unchanged. This run used Cargo.
+
+Five packages passed 1,087 tests across 40 binaries with 39 skipped and zero retries. All 1,079 previous cases matched by binary and name. Eight additional Neuron tests matched the migrated cases. All 373 Neuron cases matched the standalone roster. Worker Host was built offline after the run. Five retained programs were bound to the same tree, and each digest appears among 45 observed executables. No tests were credited for building a program.
+
+Use `sha256sum --check SHA256SUMS` then `python3 -IBO verify.py`. Encoded prior and current test records are base64 over zlib JSON with home paths redacted. Build and seal scripts depend on their original host layout. The nextest summary interval excludes compilation. The separate host session and mixed V2 proposal on cbd44791 require their own evidence. No qualification of the current main, independent usage, Bazel parity, or production activation.
