@@ -1,0 +1,87 @@
+   Compiling typenum v1.20.1
+   Compiling cmov v0.5.4
+   Compiling ctutils v0.4.6
+   Compiling zeroize v1.9.1
+   Compiling hybrid-array v0.4.15
+   Compiling cfg-if v1.0.4
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling digest v0.11.3
+   Compiling generic-array v0.14.7
+   Compiling curve25519-dalek v5.0.0
+   Compiling serde_core v1.0.229
+   Compiling libc v0.2.184
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling signature v3.0.0
+   Compiling cpufeatures v0.3.1
+   Compiling digest v0.10.7
+   Compiling num-traits v0.2.19
+   Compiling sha2-asm v0.6.4
+   Compiling keccak v0.2.2
+   Compiling foldhash v0.2.0
+   Compiling cpufeatures v0.2.17
+   Compiling bitflags v2.11.0
+   Compiling sponge-cursor v0.1.0
+   Compiling subtle v2.6.1
+   Compiling shake v0.1.0
+   Compiling sha2 v0.10.9
+   Compiling hashbrown v0.17.1
+   Compiling thiserror v1.0.69
+   Compiling serde v1.0.229
+   Compiling module-lattice v0.2.3
+   Compiling zmij v1.0.21
+   Compiling sha2 v0.11.1
+   Compiling ed25519 v3.0.0
+   Compiling linux-raw-sys v0.12.1
+   Compiling memchr v2.8.0
+   Compiling hex v0.4.3
+   Compiling itoa v1.0.18
+   Compiling serde_json v1.0.149
+   Compiling trnm-protocol v0.1.0 (<work>/step376/source/trillionnium/crates/trnm-protocol)
+   Compiling rustix v1.1.6
+   Compiling ed25519-dalek v3.0.0
+   Compiling libsqlite3-sys v0.39.1
+   Compiling ml-dsa v0.1.1
+   Compiling hashlink v0.12.2
+   Compiling getrandom v0.4.2
+   Compiling anyhow v1.0.103
+   Compiling smallvec v1.15.1
+   Compiling fastrand v2.3.0
+   Compiling once_cell v1.21.4
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling rusqlite v0.41.1
+   Compiling tempfile v3.27.0
+   Compiling borsh v1.8.1
+   Compiling trnm-crypto-primitives v0.1.0 (<work>/step376/source/trillionnium/crates/trnm-crypto-primitives)
+   Compiling getrandom v0.2.17
+   Compiling fs2 v0.4.3
+   Compiling trnm-data-availability v0.1.0 (<work>/step376/source/trillionnium/crates/trnm-data-availability)
+    Finished `test` profile [unoptimized] target(s) in 2m 17s
+     Running unittests src/lib.rs (<work>/step376/target/debug/deps/trnm_data_availability-977febcec44511c8)
+
+running 5 tests
+test cell::discovery::directory::client_read_tests::local_snapshots_keep_owner_order_and_fresh_values_across_manifest_switches ... ok
+test cell::discovery::directory::client_read_tests::same_request_reads_reuse_only_the_confirmed_second_and_revision ... 
+thread 'cell::discovery::directory::client_read_tests::same_request_reads_reuse_only_the_confirmed_second_and_revision' (thread) panicked at crates/trnm-data-availability/src/cell/discovery/directory/client_read_tests.rs:47:35:
+called `Result::unwrap()` on an `Err` value: Invalid("discovery absolute deadline")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test cell::discovery::directory::first_publication_rebinds_reads_and_reopens_without_metadata_writes ... ok
+test cell::discovery::directory::same_clock_tests::server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen ... ok
+test cell::discovery::directory::statement_reuse_preserves_each_admission_snapshot ... discovery_sql revision=1 changes=3 points=3 counts=1
+discovery_sql revision=2 changes=5 points=6 counts=2
+discovery_sql revision=3 changes=6 points=9 counts=2
+discovery_sql revision=3 changes=0 points=0 counts=0
+discovery_sql revision=4 changes=2 points=3 counts=0
+ok
+
+failures:
+
+failures:
+    cell::discovery::directory::client_read_tests::same_request_reads_reuse_only_the_confirmed_second_and_revision
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 1013 filtered out; finished in 70.62s
+
+error: test failed, to rerun pass `-p trnm-data-availability --lib`

@@ -1,0 +1,150 @@
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs b/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
+index c5753a4db29c50aad730049c1f547535d6d50d05..453bc9005cbeeb3e5ad52742ee7c7dc9b63b5657 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
+@@ -27,6 +27,9 @@ const MAX_PAGES: u64 = 4096;
+ const META: &str="CREATE TABLE discovery_meta_v1 (singleton INTEGER PRIMARY KEY CHECK(singleton=1),context BLOB NOT NULL CHECK(length(context)=128),clock BLOB NOT NULL CHECK(length(clock)=8),revision BLOB NOT NULL CHECK(length(revision)=8)) STRICT";
+ const RECORDS: &str="CREATE TABLE discovery_providers_v1 (manifest BLOB NOT NULL CHECK(length(manifest)=32),owner BLOB NOT NULL CHECK(length(owner)=32),sequence BLOB NOT NULL CHECK(length(sequence)=8),wire BLOB NOT NULL CHECK(length(wire)=335),digest BLOB NOT NULL CHECK(length(digest)=32),source BLOB NOT NULL CHECK(length(source)=17),prefix BLOB NOT NULL CHECK(length(prefix)=17),PRIMARY KEY(manifest,owner)) STRICT";
+ 
++const RECORD_BY_KEY: &str = "SELECT substr(sequence,1,9),substr(wire,1,336),substr(digest,1,33),substr(source,1,18),substr(prefix,1,18) FROM discovery_providers_v1 WHERE manifest=?1 AND owner=?2";
++const IDENTITY_COUNTS: &str = "SELECT count(*),coalesce(sum(owner=?1),0),coalesce(sum(manifest=?2),0),coalesce(sum(source=?3),0),coalesce(sum(prefix=?4),0) FROM discovery_providers_v1";
++
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub struct CellProviderDirectoryUsageV1 {
+     pub retained_identities: u64,
+@@ -175,6 +178,11 @@ impl CellProviderDirectoryV1 {
+         let readback = db.transaction()?;
+         validate_schema(&readback)?;
+         let (_, revision) = metadata(&readback, context)?;
++        // Compile only. Bind and execute both reads inside the current
++        // admission transaction, including after a reopen or cache eviction.
++        for sql in [RECORD_BY_KEY, IDENTITY_COUNTS] {
++            drop(readback.prepare_cached(sql)?);
++        }
+         readback.commit()?;
+         check_identity(&path, &identity)?;
+         Ok(Self {
+@@ -305,7 +313,16 @@ impl CellProviderDirectoryV1 {
+                     require(tx.execute("UPDATE discovery_providers_v1 SET sequence=?1,wire=?2,digest=?3 WHERE manifest=?4 AND owner=?5 AND sequence=?6 AND digest=?7",params![sequence.as_slice(),&wire,digest.as_slice(),record.statement.request.manifest.as_slice(),record.statement.owner.as_slice(),prior.sequence.to_be_bytes().as_slice(),prior.digest.as_slice()])?==1,"discovery sequence CAS")?;
+                 }
+             } else {
+-                let counts:(u64,u64,u64,u64,u64)=tx.query_row("SELECT count(*),coalesce(sum(owner=?1),0),coalesce(sum(manifest=?2),0),coalesce(sum(source=?3),0),coalesce(sum(prefix=?4),0) FROM discovery_providers_v1",params![record.statement.owner.as_slice(),record.statement.request.manifest.as_slice(),origin.as_slice(),prefix.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?)))?;
++                let counts: (u64, u64, u64, u64, u64) =
++                    tx.prepare_cached(IDENTITY_COUNTS)?.query_row(
++                        params![
++                            record.statement.owner.as_slice(),
++                            record.statement.request.manifest.as_slice(),
++                            origin.as_slice(),
++                            prefix.as_slice()
++                        ],
++                        |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
++                    )?;
+                 require(
+                     counts.0 < MAX_IDENTITIES
+                         && counts.1 < MAX_OWNER
+@@ -596,7 +613,7 @@ fn manifest_rows(
+         })
+         .collect()
+ }
+-// Keep only compiled SELECTs for row, metadata and schema reads. Each
++// Cache only compiled SELECTs for rows, counts, metadata and schema. Each
+ // invocation binds its own values and steps against the current snapshot.
+ // PRAGMAs stay uncached and every post-commit read uses a new transaction.
+ type RawStored = (Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>);
+@@ -612,7 +629,12 @@ fn stored_with_record(
+     manifest: CellDigestV1,
+     owner: CellDigestV1,
+ ) -> CellResultV1<Option<(Stored, CellProviderRecordV1)>> {
+-    let raw:Option<RawStored>=db.prepare_cached("SELECT substr(sequence,1,9),substr(wire,1,336),substr(digest,1,33),substr(source,1,18),substr(prefix,1,18) FROM discovery_providers_v1 WHERE manifest=?1 AND owner=?2")?.query_row(params![manifest.as_slice(),owner.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
++    let raw: Option<RawStored> = db
++        .prepare_cached(RECORD_BY_KEY)?
++        .query_row(params![manifest.as_slice(), owner.as_slice()], |r| {
++            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))
++        })
++        .optional()?;
+     raw.map(|(sequence, wire, digest, source, prefix)| {
+         let out = Stored {
+             sequence: u64::from_be_bytes(fixed(sequence)?),
+@@ -952,6 +974,82 @@ fn first_publication_rebinds_reads_and_reopens_without_metadata_writes() {
+     assert_eq!(final_owner.state.lock().unwrap().db.total_changes(), 0);
+ }
+ 
++#[cfg(all(test, unix))]
++#[test]
++fn statement_reuse_preserves_each_admission_snapshot() {
++    use rusqlite::StatementStatus::{RePrepare, Run};
++    let root = tempfile::tempdir().unwrap();
++    let path = root.path().join("directory");
++    let (directory, first, next, now) = deadline_fixture::fixture(&path);
++    let context = first.statement.request.context;
++    let second = {
++        let key = SigningKey::from_bytes(&[88; 32]);
++        CellProviderRecordV1::sign(
++            CellProviderStatementV1 {
++                request: CellDiscoveryRequestV1 {
++                    manifest: [89; 32],
++                    ..first.statement.request
++                },
++                owner: key.verifying_key().to_bytes(),
++                ..first.statement
++            },
++            &key,
++        )
++        .unwrap()
++    };
++    let publish = |d: &CellProviderDirectoryV1, record: &CellProviderRecordV1| {
++        record.verify_signature().unwrap();
++        let deadline = Instant::now() + Duration::from_secs(10);
++        d.accept_verified(record, record.statement.endpoint.ip(), now, deadline)
++            .unwrap();
++    };
++    let check = |d: &CellProviderDirectoryV1, revision, changes, runs| {
++        let state = d.state.lock().unwrap();
++        assert!(state.db.is_autocommit());
++        assert_eq!(state.observed_revision, revision);
++        assert_eq!(state.db.total_changes(), changes);
++        let actual = [RECORD_BY_KEY, IDENTITY_COUNTS].map(|sql| {
++            let stmt = state.db.prepare_cached(sql).unwrap();
++            assert!(stmt.readonly());
++            assert_eq!(stmt.get_status(RePrepare), 0);
++            stmt.get_status(Run)
++        });
++        assert_eq!(actual, runs);
++        eprintln!(
++            "discovery_sql revision={revision} changes={changes} points={} counts={}",
++            actual[0], actual[1]
++        );
++    };
++    let start = directory.state.lock().unwrap().db.total_changes();
++    publish(&directory, &first);
++    check(&directory, 1, start + 2, [3, 1]);
++    publish(&directory, &second);
++    check(&directory, 2, start + 4, [6, 2]);
++    publish(&directory, &first);
++    check(&directory, 3, start + 5, [9, 2]);
++    drop(directory);
++
++    let reopened = CellProviderDirectoryV1::open(&path, context).unwrap();
++    check(&reopened, 3, 0, [0, 0]);
++    reopened
++        .state
++        .lock()
++        .unwrap()
++        .db
++        .flush_prepared_statement_cache();
++    publish(&reopened, &next);
++    check(&reopened, 4, 2, [3, 0]);
++    let independent = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();
++    assert_eq!(metadata(&independent, context).unwrap(), (now, 4));
++    for expected in [&second, &next] {
++        let pin = &expected.statement;
++        let row = stored(&independent, pin.request.manifest, pin.owner)
++            .unwrap()
++            .unwrap();
++        assert_eq!(row.wire, expected.encode());
++    }
++}
++
+ #[cfg(all(test, unix))]
+ mod client_read_tests;
+ 

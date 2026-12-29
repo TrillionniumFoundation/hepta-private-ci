@@ -1,0 +1,61 @@
+
+running 1 test
+test discovered_rs46_all_two_erasures ... 
+thread 'discovered_rs46_all_two_erasures' (thread) panicked at crates/trnm-data-availability/tests/rs46_loopback_matrix.rs:377:10:
+called `Result::unwrap()` on an `Err` value: Io(Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread '<unnamed>' (thread) panicked at crates/trnm-data-availability/tests/rs46_loopback_matrix.rs:624:17:
+assertion `left == right` failed
+  left: 1
+ right: 8
+cell_rendezvous_timing schema=2 threads=2 excess_threads=0
+cell_rendezvous_timing_buffer role=server last_service=None capacity=512 used=30 overflow=0 panicking=true
+cell_rendezvous_timing_event role=server service=None ordinal=0 kind=None sequence=0 stage=server_loop_start outcome=observed at_ns=120499351 deadline_ns=Some(30120493181) remaining_ns=Some(29999993830) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=None sequence=1 stage=last_idle_start outcome=observed at_ns=120504069 deadline_ns=None remaining_ns=None expired=false value=1 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=None sequence=2 stage=last_idle_end outcome=observed at_ns=125639165 deadline_ns=None remaining_ns=None expired=false value=1 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=None sequence=3 stage=accept outcome=begin at_ns=125642228 deadline_ns=None remaining_ns=None expired=false value=1 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=None sequence=4 stage=accept_after_deadline outcome=observed at_ns=125668588 deadline_ns=None remaining_ns=None expired=false value=1 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=None sequence=5 stage=request_deadline outcome=fixed at_ns=125669410 deadline_ns=Some(375665715) remaining_ns=Some(249996305) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=None sequence=6 stage=server_serve_one outcome=begin at_ns=125687234 deadline_ns=Some(375665715) remaining_ns=Some(249978481) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=None sequence=7 stage=server_header_read outcome=begin at_ns=125698747 deadline_ns=Some(375665715) remaining_ns=Some(249966968) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=None sequence=8 stage=server_header_read outcome=ok at_ns=125712001 deadline_ns=Some(375665715) remaining_ns=Some(249953714) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=9 stage=server_body_read outcome=begin at_ns=125717487 deadline_ns=Some(375665715) remaining_ns=Some(249948228) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=10 stage=server_body_read outcome=ok at_ns=125723584 deadline_ns=Some(375665715) remaining_ns=Some(249942131) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=11 stage=server_directory_accept outcome=begin at_ns=126144258 deadline_ns=Some(375665715) remaining_ns=Some(249521457) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=12 stage=directory_owner_lock outcome=begin at_ns=126168804 deadline_ns=Some(375665715) remaining_ns=Some(249496911) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=13 stage=directory_owner_lock outcome=ok at_ns=126171106 deadline_ns=Some(375665715) remaining_ns=Some(249494609) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=14 stage=directory_begin_immediate outcome=begin at_ns=126242316 deadline_ns=Some(375665715) remaining_ns=Some(249423399) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=15 stage=directory_begin_immediate outcome=ok at_ns=126284700 deadline_ns=Some(375665715) remaining_ns=Some(249381015) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=16 stage=directory_clock_cas outcome=begin at_ns=127030667 deadline_ns=Some(375665715) remaining_ns=Some(248635048) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=17 stage=directory_clock_cas outcome=ok at_ns=127105163 deadline_ns=Some(375665715) remaining_ns=Some(248560552) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=18 stage=directory_write_commit outcome=begin at_ns=127442472 deadline_ns=Some(375665715) remaining_ns=Some(248223243) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=19 stage=directory_write_commit outcome=ok at_ns=370493038 deadline_ns=Some(375665715) remaining_ns=Some(5172677) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=20 stage=directory_readback_begin outcome=begin at_ns=370526926 deadline_ns=Some(375665715) remaining_ns=Some(5138789) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=21 stage=directory_readback_begin outcome=ok at_ns=370551071 deadline_ns=Some(375665715) remaining_ns=Some(5114644) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=22 stage=directory_readback_commit outcome=begin at_ns=371085205 deadline_ns=Some(375665715) remaining_ns=Some(4580510) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=23 stage=directory_readback_commit outcome=ok at_ns=371110523 deadline_ns=Some(375665715) remaining_ns=Some(4555192) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=24 stage=server_directory_accept outcome=ok at_ns=371133238 deadline_ns=Some(375665715) remaining_ns=Some(4532477) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=25 stage=server_serve_one outcome=ok at_ns=371172274 deadline_ns=Some(375665715) remaining_ns=Some(4493441) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=26 stage=server_frame_begin outcome=observed at_ns=371174001 deadline_ns=Some(375665715) remaining_ns=Some(4491714) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=27 stage=server_frame_ready outcome=observed at_ns=371179901 deadline_ns=Some(375665715) remaining_ns=Some(4485814) expired=false value=41 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=28 stage=server_final_write outcome=begin at_ns=371181197 deadline_ns=Some(375665715) remaining_ns=Some(4484518) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=server service=None ordinal=1 kind=Some(2) sequence=29 stage=server_final_write outcome=ok at_ns=371311023 deadline_ns=Some(375665715) remaining_ns=Some(4354692) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_buffer role=client last_service=None capacity=512 used=8 overflow=0 panicking=true
+cell_rendezvous_timing_event role=client service=None ordinal=1 kind=Some(2) sequence=0 stage=request_deadline outcome=fixed at_ns=121029273 deadline_ns=Some(321026881) remaining_ns=Some(199997608) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=client service=None ordinal=1 kind=Some(2) sequence=1 stage=client_connect outcome=begin at_ns=121035190 deadline_ns=Some(321026881) remaining_ns=Some(199991691) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=client service=None ordinal=1 kind=Some(2) sequence=2 stage=client_connect outcome=ok at_ns=121224000 deadline_ns=Some(321026881) remaining_ns=Some(199802881) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=client service=None ordinal=1 kind=Some(2) sequence=3 stage=client_query_write outcome=begin at_ns=121232349 deadline_ns=Some(321026881) remaining_ns=Some(199794532) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=client service=None ordinal=1 kind=Some(2) sequence=4 stage=client_query_write outcome=ok at_ns=121292443 deadline_ns=Some(321026881) remaining_ns=Some(199734438) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=client service=None ordinal=1 kind=Some(2) sequence=5 stage=client_reply_header outcome=begin at_ns=121294213 deadline_ns=Some(321026881) remaining_ns=Some(199732668) expired=false value=0 io_kind=None os_error=None
+cell_rendezvous_timing_event role=client service=None ordinal=1 kind=Some(2) sequence=6 stage=client_reply_header outcome=io at_ns=321888574 deadline_ns=Some(321026881) remaining_ns=Some(0) expired=true value=0 io_kind=Some(WouldBlock) os_error=Some(11)
+cell_rendezvous_timing_event role=client service=None ordinal=1 kind=Some(2) sequence=7 stage=client_exchange outcome=io at_ns=321977427 deadline_ns=Some(321026881) remaining_ns=Some(0) expired=true value=0 io_kind=Some(WouldBlock) os_error=Some(11)
+FAILED
+
+failures:
+
+failures:
+    discovered_rs46_all_two_erasures
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 3.89s
+

@@ -1,0 +1,457 @@
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/discovery.rs b/trillionnium/crates/trnm-data-availability/src/cell/discovery.rs
+index 3193e8841d2aa201f88a2fdbaa8821b6fbf0c202..26f76287fcf99ca87e9965531d9a2caaac9685d8 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery.rs
+@@ -15,7 +15,7 @@ use std::{
+ // non-test expansion is exactly the original expression.
+ macro_rules! cell_discovery_timing {
+     ($stage:literal, $deadline:expr, $operation:expr) => {{
+-        #[cfg(all(test, unix))]
++        #[cfg(all(any(test, trnm_review_clock), unix))]
+         {
+             let timing_deadline = $deadline;
+             super::timing_probe::begin($stage, timing_deadline);
+@@ -23,16 +23,21 @@ macro_rules! cell_discovery_timing {
+             super::timing_probe::finish($stage, timing_deadline, &timing_result);
+             timing_result
+         }
+-        #[cfg(not(all(test, unix)))]
++        #[cfg(not(all(any(test, trnm_review_clock), unix)))]
+         {
+             $operation
+         }
+     }};
+ }
+ 
+-#[cfg(all(test, unix))]
++#[cfg(all(any(test, trnm_review_clock), unix))]
+ mod timing_probe;
+ 
++// Available only on the private, explicitly instrumented Unix build.
++#[cfg(all(unix, trnm_review_clock))]
++#[doc(hidden)]
++pub use timing_probe::Capture as Rs46ReviewCapture;
++
+ mod directory;
+ #[cfg(all(test, unix))]
+ mod directory_deadline_tests;
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs b/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
+index c5753a4db29c50aad730049c1f547535d6d50d05..59f4cf6663baabdd7c8a2eaeb00afac6ed9d12f9 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/directory.rs
+@@ -27,6 +27,9 @@ const MAX_PAGES: u64 = 4096;
+ const META: &str="CREATE TABLE discovery_meta_v1 (singleton INTEGER PRIMARY KEY CHECK(singleton=1),context BLOB NOT NULL CHECK(length(context)=128),clock BLOB NOT NULL CHECK(length(clock)=8),revision BLOB NOT NULL CHECK(length(revision)=8)) STRICT";
+ const RECORDS: &str="CREATE TABLE discovery_providers_v1 (manifest BLOB NOT NULL CHECK(length(manifest)=32),owner BLOB NOT NULL CHECK(length(owner)=32),sequence BLOB NOT NULL CHECK(length(sequence)=8),wire BLOB NOT NULL CHECK(length(wire)=335),digest BLOB NOT NULL CHECK(length(digest)=32),source BLOB NOT NULL CHECK(length(source)=17),prefix BLOB NOT NULL CHECK(length(prefix)=17),PRIMARY KEY(manifest,owner)) STRICT";
+ 
++const RECORD_BY_KEY: &str = "SELECT substr(sequence,1,9),substr(wire,1,336),substr(digest,1,33),substr(source,1,18),substr(prefix,1,18) FROM discovery_providers_v1 WHERE manifest=?1 AND owner=?2";
++const IDENTITY_COUNTS: &str = "SELECT count(*),coalesce(sum(owner=?1),0),coalesce(sum(manifest=?2),0),coalesce(sum(source=?3),0),coalesce(sum(prefix=?4),0) FROM discovery_providers_v1";
++
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub struct CellProviderDirectoryUsageV1 {
+     pub retained_identities: u64,
+@@ -175,6 +178,11 @@ impl CellProviderDirectoryV1 {
+         let readback = db.transaction()?;
+         validate_schema(&readback)?;
+         let (_, revision) = metadata(&readback, context)?;
++        // Compile only. Bind and execute both reads inside the current
++        // admission transaction, including after a reopen or cache eviction.
++        for sql in [RECORD_BY_KEY, IDENTITY_COUNTS] {
++            drop(readback.prepare_cached(sql)?);
++        }
+         readback.commit()?;
+         check_identity(&path, &identity)?;
+         Ok(Self {
+@@ -305,7 +313,16 @@ impl CellProviderDirectoryV1 {
+                     require(tx.execute("UPDATE discovery_providers_v1 SET sequence=?1,wire=?2,digest=?3 WHERE manifest=?4 AND owner=?5 AND sequence=?6 AND digest=?7",params![sequence.as_slice(),&wire,digest.as_slice(),record.statement.request.manifest.as_slice(),record.statement.owner.as_slice(),prior.sequence.to_be_bytes().as_slice(),prior.digest.as_slice()])?==1,"discovery sequence CAS")?;
+                 }
+             } else {
+-                let counts:(u64,u64,u64,u64,u64)=tx.query_row("SELECT count(*),coalesce(sum(owner=?1),0),coalesce(sum(manifest=?2),0),coalesce(sum(source=?3),0),coalesce(sum(prefix=?4),0) FROM discovery_providers_v1",params![record.statement.owner.as_slice(),record.statement.request.manifest.as_slice(),origin.as_slice(),prefix.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?)))?;
++                let counts: (u64, u64, u64, u64, u64) =
++                    tx.prepare_cached(IDENTITY_COUNTS)?.query_row(
++                        params![
++                            record.statement.owner.as_slice(),
++                            record.statement.request.manifest.as_slice(),
++                            origin.as_slice(),
++                            prefix.as_slice()
++                        ],
++                        |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
++                    )?;
+                 require(
+                     counts.0 < MAX_IDENTITIES
+                         && counts.1 < MAX_OWNER
+@@ -500,7 +517,7 @@ impl CellProviderDirectoryV1 {
+                 && revision == minimum
+                 && (1..u64::MAX).contains(&revision)
+             {
+-                #[cfg(all(test, unix))]
++                #[cfg(all(any(test, trnm_review_clock), unix))]
+                 super::timing_probe::mark("directory_reuse_floor", Some(deadline), 1);
+                 revision
+             } else {
+@@ -596,7 +613,7 @@ fn manifest_rows(
+         })
+         .collect()
+ }
+-// Keep only compiled SELECTs for row, metadata and schema reads. Each
++// Cache only compiled SELECTs for rows, counts, metadata and schema. Each
+ // invocation binds its own values and steps against the current snapshot.
+ // PRAGMAs stay uncached and every post-commit read uses a new transaction.
+ type RawStored = (Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>);
+@@ -612,7 +629,12 @@ fn stored_with_record(
+     manifest: CellDigestV1,
+     owner: CellDigestV1,
+ ) -> CellResultV1<Option<(Stored, CellProviderRecordV1)>> {
+-    let raw:Option<RawStored>=db.prepare_cached("SELECT substr(sequence,1,9),substr(wire,1,336),substr(digest,1,33),substr(source,1,18),substr(prefix,1,18) FROM discovery_providers_v1 WHERE manifest=?1 AND owner=?2")?.query_row(params![manifest.as_slice(),owner.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
++    let raw: Option<RawStored> = db
++        .prepare_cached(RECORD_BY_KEY)?
++        .query_row(params![manifest.as_slice(), owner.as_slice()], |r| {
++            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))
++        })
++        .optional()?;
+     raw.map(|(sequence, wire, digest, source, prefix)| {
+         let out = Stored {
+             sequence: u64::from_be_bytes(fixed(sequence)?),
+@@ -952,6 +974,82 @@ fn first_publication_rebinds_reads_and_reopens_without_metadata_writes() {
+     assert_eq!(final_owner.state.lock().unwrap().db.total_changes(), 0);
+ }
+ 
++#[cfg(all(test, unix))]
++#[test]
++fn statement_reuse_preserves_each_admission_snapshot() {
++    use rusqlite::StatementStatus::{RePrepare, Run};
++    let root = tempfile::tempdir().unwrap();
++    let path = root.path().join("directory");
++    let (directory, first, next, now) = deadline_fixture::fixture(&path);
++    let context = first.statement.request.context;
++    let second = {
++        let key = SigningKey::from_bytes(&[88; 32]);
++        CellProviderRecordV1::sign(
++            CellProviderStatementV1 {
++                request: CellDiscoveryRequestV1 {
++                    manifest: [89; 32],
++                    ..first.statement.request
++                },
++                owner: key.verifying_key().to_bytes(),
++                ..first.statement
++            },
++            &key,
++        )
++        .unwrap()
++    };
++    let publish = |d: &CellProviderDirectoryV1, record: &CellProviderRecordV1| {
++        record.verify_signature().unwrap();
++        let deadline = Instant::now() + Duration::from_secs(10);
++        d.accept_verified(record, record.statement.endpoint.ip(), now, deadline)
++            .unwrap();
++    };
++    let check = |d: &CellProviderDirectoryV1, revision, changes, runs| {
++        let state = d.state.lock().unwrap();
++        assert!(state.db.is_autocommit());
++        assert_eq!(state.observed_revision, revision);
++        assert_eq!(state.db.total_changes(), changes);
++        let actual = [RECORD_BY_KEY, IDENTITY_COUNTS].map(|sql| {
++            let stmt = state.db.prepare_cached(sql).unwrap();
++            assert!(stmt.readonly());
++            assert_eq!(stmt.get_status(RePrepare), 0);
++            stmt.get_status(Run)
++        });
++        assert_eq!(actual, runs);
++        eprintln!(
++            "discovery_sql revision={revision} changes={changes} points={} counts={}",
++            actual[0], actual[1]
++        );
++    };
++    let start = directory.state.lock().unwrap().db.total_changes();
++    publish(&directory, &first);
++    check(&directory, 1, start + 2, [3, 1]);
++    publish(&directory, &second);
++    check(&directory, 2, start + 4, [6, 2]);
++    publish(&directory, &first);
++    check(&directory, 3, start + 5, [9, 2]);
++    drop(directory);
++
++    let reopened = CellProviderDirectoryV1::open(&path, context).unwrap();
++    check(&reopened, 3, 0, [0, 0]);
++    reopened
++        .state
++        .lock()
++        .unwrap()
++        .db
++        .flush_prepared_statement_cache();
++    publish(&reopened, &next);
++    check(&reopened, 4, 2, [3, 0]);
++    let independent = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();
++    assert_eq!(metadata(&independent, context).unwrap(), (now, 4));
++    for expected in [&second, &next] {
++        let pin = &expected.statement;
++        let row = stored(&independent, pin.request.manifest, pin.owner)
++            .unwrap()
++            .unwrap();
++        assert_eq!(row.wire, expected.encode());
++    }
++}
++
+ #[cfg(all(test, unix))]
+ mod client_read_tests;
+ 
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/discovery/timing_probe.rs b/trillionnium/crates/trnm-data-availability/src/cell/discovery/timing_probe.rs
+index c3c645087b96974a81ddd28ecf9160f8b9ef23c4..767ff1f0ae219601e68b251d3b862b57dc8290b8 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery/timing_probe.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/timing_probe.rs
+@@ -83,25 +83,32 @@ struct Finished {
+     excess_threads: usize,
+ }
+ 
+-pub(super) struct Capture {
++pub struct Capture {
+     origin: Instant,
+     finished: Arc<Mutex<Finished>>,
+     emitted: Cell<bool>,
+ }
+ 
+ #[derive(Clone)]
+-pub(super) struct Token {
++pub struct Token {
+     origin: Instant,
+     finished: Arc<Mutex<Finished>>,
+ }
+ 
+-pub(super) struct Scope {
++pub struct Scope {
+     finished: Arc<Mutex<Finished>>,
+     installed: bool,
+ }
+ 
++#[cfg(all(unix, trnm_review_clock))]
++impl Default for Capture {
++    fn default() -> Self {
++        Self::new()
++    }
++}
++
+ impl Capture {
+-    pub(super) fn new() -> Self {
++    pub fn new() -> Self {
+         Self {
+             origin: Instant::now(),
+             finished: Arc::new(Mutex::new(Finished {
+@@ -112,7 +119,7 @@ impl Capture {
+         }
+     }
+ 
+-    pub(super) fn token(&self) -> Token {
++    pub fn token(&self) -> Token {
+         Token {
+             origin: self.origin,
+             finished: self.finished.clone(),
+@@ -162,7 +169,7 @@ impl Drop for Capture {
+ }
+ 
+ impl Token {
+-    pub(super) fn install(&self, role: &'static str, service: Option<usize>) -> Scope {
++    pub fn install(&self, role: &'static str, service: Option<usize>) -> Scope {
+         let installed = ACTIVE.with(|slot| {
+             let mut slot = slot.borrow_mut();
+             if slot.is_some() {
+@@ -329,6 +336,10 @@ fn record(
+     value: u64,
+     error: (Option<io::ErrorKind>, Option<i32>),
+ ) {
++    #[cfg(all(trnm_review_clock, not(test)))]
++    if stage.contains("signature") {
++        return;
++    }
+     ACTIVE.with(|slot| {
+         if let Some(recorder) = slot.borrow_mut().as_mut() {
+             recorder.push(stage, outcome, Instant::now(), deadline, value, error);
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs b/trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs
+index 04eb87e62377d95769818d4c017b40f4a0beb641..45ac8d7ecd253453e788327a35780f3912ad24aa 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/transport.rs
+@@ -205,7 +205,7 @@ pub(super) fn discover(
+     let mut equivocated = BTreeSet::new();
+     // The local directory is replay protection only. These rows are discarded
+     // and cannot manufacture a candidate when no bootstrap supplies one.
+-    #[cfg(all(test, unix))]
++    #[cfg(all(any(test, trnm_review_clock), unix))]
+     super::timing_probe::service(None);
+     let mut reads =
+         directory.begin_client_reads(options.request, wall_now()?.as_secs(), transport.overall)?;
+@@ -221,7 +221,7 @@ pub(super) fn discover(
+             // this same bounded round may carry their newer signed high water.
+             #[cfg(test)]
+             let started = Instant::now();
+-            #[cfg(all(test, unix))]
++            #[cfg(all(any(test, trnm_review_clock), unix))]
+             super::timing_probe::service(Some(source));
+             let response = exchange(
+                 *bootstrap,
+@@ -254,7 +254,7 @@ pub(super) fn discover(
+             }
+             let received_at = Instant::now();
+             let wall = wall_now()?;
+-            #[cfg(all(test, unix))]
++            #[cfg(all(any(test, trnm_review_clock), unix))]
+             super::timing_probe::service(Some(source));
+             reads.records(wall.as_secs())?;
+             replies.push((source, *bootstrap, wire, received_at, wall));
+@@ -329,7 +329,7 @@ pub(super) fn discover(
+                     observation.rejected_records += 1;
+                     continue;
+                 }
+-                #[cfg(all(test, unix))]
++                #[cfg(all(any(test, trnm_review_clock), unix))]
+                 super::timing_probe::service(Some(*source));
+                 match reads.accept_verified(
+                     &record,
+@@ -401,7 +401,7 @@ pub(super) fn discover(
+     // Reconcile against the current complete high-water snapshot. A concurrent
+     // operation may have advanced a key while we queried another bootstrap;
+     // its newer local row is never imported as an unobserved provider.
+-    #[cfg(all(test, unix))]
++    #[cfg(all(any(test, trnm_review_clock), unix))]
+     super::timing_probe::service(None);
+     let sampled_at = Instant::now();
+     let wall = wall_now()?;
+@@ -534,7 +534,7 @@ pub(super) fn exchange(
+         .map_err(|_| CellErrorV1::Invalid("connection budget exhausted"))?;
+     observation.connection_attempts += 1;
+     let deadline = transport.overall.min(Instant::now() + transport.timeout);
+-    #[cfg(all(test, unix))]
++    #[cfg(all(any(test, trnm_review_clock), unix))]
+     super::timing_probe::request(observation.connection_attempts, Some(kind), deadline);
+     #[cfg(test)]
+     let started = Instant::now();
+@@ -617,7 +617,7 @@ pub(super) fn exchange(
+         }
+         Ok(wire)
+     })();
+-    #[cfg(all(test, unix))]
++    #[cfg(all(any(test, trnm_review_clock), unix))]
+     super::timing_probe::finish("client_exchange", deadline, &response);
+     #[cfg(test)]
+     eprintln!(
+@@ -731,7 +731,7 @@ fn serve_cell_rendezvous_inner(
+     addresses.validate()?;
+     listener.set_nonblocking(true)?;
+     let overall = Instant::now() + limits.lifetime;
+-    #[cfg(all(test, unix))]
++    #[cfg(all(any(test, trnm_review_clock), unix))]
+     super::timing_probe::mark("server_loop_start", Some(overall), 0);
+     let mut report = CellRendezvousReportV1::default();
+     while !shutdown.load(Ordering::Relaxed)
+@@ -739,7 +739,7 @@ fn serve_cell_rendezvous_inner(
+         && report.record_validation_attempts < MAX_DISCOVERY_RECORDS
+         && Instant::now() < overall
+     {
+-        #[cfg(all(test, unix))]
++        #[cfg(all(any(test, trnm_review_clock), unix))]
+         let accept_started = super::timing_probe::poll_start();
+         match listener.accept() {
+             Ok((mut stream, source)) => {
+@@ -748,9 +748,9 @@ fn serve_cell_rendezvous_inner(
+                 }
+                 report.connections += 1;
+                 let deadline = overall.min(Instant::now() + limits.request_timeout);
+-                #[cfg(all(test, unix))]
++                #[cfg(all(any(test, trnm_review_clock), unix))]
+                 super::timing_probe::accepted(report.connections, accept_started);
+-                #[cfg(all(test, unix))]
++                #[cfg(all(any(test, trnm_review_clock), unix))]
+                 super::timing_probe::request(report.connections, None, deadline);
+                 let response = cell_discovery_timing!(
+                     "server_serve_one",
+@@ -775,13 +775,13 @@ fn serve_cell_rendezvous_inner(
+                         (1, Vec::new())
+                     }
+                 };
+-                #[cfg(all(test, unix))]
++                #[cfg(all(any(test, trnm_review_clock), unix))]
+                 super::timing_probe::mark("server_frame_begin", Some(deadline), 0);
+                 let mut frame = b"CDS1".to_vec();
+                 frame.push(status);
+                 frame.extend((body.len() as u32).to_be_bytes());
+                 frame.extend(body);
+-                #[cfg(all(test, unix))]
++                #[cfg(all(any(test, trnm_review_clock), unix))]
+                 super::timing_probe::mark("server_frame_ready", Some(deadline), frame.len() as u64);
+                 // Observe the existing write Result; preserve its original discard.
+                 let _ = cell_discovery_timing!(
+@@ -791,15 +791,15 @@ fn serve_cell_rendezvous_inner(
+                 );
+             }
+             Err(error) if error.kind() == io::ErrorKind::WouldBlock => {
+-                #[cfg(all(test, unix))]
++                #[cfg(all(any(test, trnm_review_clock), unix))]
+                 super::timing_probe::idle_start(accept_started);
+                 if let Some(ready) = ready.take() {
+                     let _ = ready.send(());
+-                    #[cfg(all(test, unix))]
++                    #[cfg(all(any(test, trnm_review_clock), unix))]
+                     super::timing_probe::mark("ready_sent", Some(overall), 0);
+                 }
+                 thread::sleep(Duration::from_millis(5));
+-                #[cfg(all(test, unix))]
++                #[cfg(all(any(test, trnm_review_clock), unix))]
+                 super::timing_probe::idle_end();
+             }
+             Err(error) if error.kind() == io::ErrorKind::Interrupted => (),
+@@ -829,7 +829,7 @@ fn serve_one(
+             || (header[4] == 2 && length == CELL_PROVIDER_RECORD_BYTES_V1),
+         "discovery request bound",
+     )?;
+-    #[cfg(all(test, unix))]
++    #[cfg(all(any(test, trnm_review_clock), unix))]
+     super::timing_probe::kind(header[4]);
+     let mut body = vec![0; length];
+     cell_discovery_timing!(
+@@ -863,7 +863,7 @@ fn serve_one(
+             deadline,
+             directory.records_for_reply(request, now, deadline)
+         )?;
+-        #[cfg(all(test, unix))]
++        #[cfg(all(any(test, trnm_review_clock), unix))]
+         super::timing_probe::mark("server_records_count", Some(deadline), records.len() as u64);
+         let mut body = vec![0];
+         for record in records {
+@@ -878,7 +878,7 @@ fn serve_one(
+                 "discovery server signature budget",
+             )?;
+             report.record_validation_attempts += 1;
+-            #[cfg(all(test, unix))]
++            #[cfg(all(any(test, trnm_review_clock), unix))]
+             super::timing_probe::mark(
+                 "server_signature_slot",
+                 Some(deadline),
+diff --git a/trillionnium/crates/trnm-data-availability/tests/rs46_loopback_matrix.rs b/trillionnium/crates/trnm-data-availability/tests/rs46_loopback_matrix.rs
+index 7b2d10eee2a64f6963982d3bdf3d975cd031ad11..0092b568ca6f9d711190626a571d8bdded01985c 100644
+--- a/trillionnium/crates/trnm-data-availability/tests/rs46_loopback_matrix.rs
++++ b/trillionnium/crates/trnm-data-availability/tests/rs46_loopback_matrix.rs
+@@ -542,6 +542,18 @@ fn transfer(
+     assert_eq!(peers.iter().copied().collect::<BTreeSet<_>>().len(), count);
+     let client = cache(&client_path);
+     assert_eq!(client.cache_usage().unwrap().chunk_rows, prior);
++    // Opt in only for this review build and the single listener-per-slot case.
++    // Drop the client scope before the capture. The rendezvous scope drops when
++    // its thread exits. Output happens after the thread group joins, even on unwind.
++    #[cfg(all(unix, trnm_review_clock))]
++    let capture = (discover
++        && !paired
++        && std::env::var_os("TRNM_TRACE_RS46").as_deref() == Some(std::ffi::OsStr::new("1")))
++    .then(Rs46ReviewCapture::new);
++    #[cfg(all(unix, trnm_review_clock))]
++    let token = capture.as_ref().map(|c| c.token());
++    #[cfg(all(unix, trnm_review_clock))]
++    let _client_scope = token.as_ref().map(|t| t.install("client", None));
+     let shutdown = AtomicBool::new(false);
+     thread::scope(|scope| {
+         let _stop = Stop(&shutdown);
+@@ -595,6 +607,8 @@ fn transfer(
+             let rendezvous = open("rendezvous.sqlite");
+             let allowed = policy.clone();
+             let server = scope.spawn(move || {
++                #[cfg(all(unix, trnm_review_clock))]
++                let _server_scope = token.as_ref().map(|t| t.install("server", None));
+                 let report = serve_cell_rendezvous(
+                     &listener,
+                     &rendezvous,
