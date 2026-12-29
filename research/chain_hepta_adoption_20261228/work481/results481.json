@@ -1,0 +1,137 @@
+{
+  "archives": {
+    "current": {
+      "bytes": 380796,
+      "commit": "d1d04825be0e59d52fe8798b8df69d61c6bfab30",
+      "decoded_bytes": 2974126,
+      "driver_seconds": 13.084536373999995,
+      "members": 24,
+      "sections": 8
+    },
+    "environment": {
+      "cuda_available": false,
+      "mpmath": "1.3.0",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "torch": "2.7.1+cpu"
+    },
+    "identical_raw_child_json": 0,
+    "normalized_equal": 7,
+    "previous": {
+      "bytes": 376327,
+      "commit": "67d1d8a964d60d55c5470eb892e291830b723748",
+      "decoded_bytes": 2960079,
+      "driver_seconds": 12.821651760999998,
+      "members": 23,
+      "sections": 8
+    },
+    "same_torch_method_names": true
+  },
+  "binding": {
+    "added": [
+      "tools/hcsn/qualification_20261229/renewal_inputs.py"
+    ],
+    "archived_coverage": 37,
+    "bytes": 1036086,
+    "changed": [
+      "tools/hcsn/qualification_20261229/run_cpu.py"
+    ],
+    "declared_matching_push": {
+      "inputs": 25,
+      "required": 2
+    },
+    "empty": 3,
+    "files": 39,
+    "inputs": 27,
+    "previous_identical": 25,
+    "restored_bytes": 9578,
+    "restored_paths": [
+      "tools/hcsn/stochastic_renewal_20261229/RESULTS.local.v1.json",
+      "tools/hcsn/stochastic_renewal_20261229/qualify.py"
+    ],
+    "stage_references": 22,
+    "unique_stage_references": 19
+  },
+  "evidence": {
+    "analytic_grid": 2002,
+    "analytic_max": 1.1951139033961056e-07,
+    "analytic_mse": 1.2329127850261607e-14,
+    "explicit_counts": {
+      "analytic_target": 41,
+      "positive_weight_q48": 195,
+      "renewal_risk": 1550,
+      "theta_memory": 42
+    },
+    "hx_frozen": 160,
+    "hx_profiles": [
+      28,
+      41
+    ],
+    "hx_reference_points": 476,
+    "opposed_cases": 360,
+    "opposed_maxima": {
+      "channel_jacobian": 9.097934695995768e-13,
+      "duration_jacobian": 4.134294546525101e-15,
+      "state_jacobian": 3.747520882166802e-16,
+      "value": 3.1093615000562283e-15
+    },
+    "q48_count": 151,
+    "q48_groups": {
+      "aggregate": 171,
+      "invalid": 6,
+      "rounding": 12,
+      "summary": 6
+    },
+    "q48_mass": 281474976710656,
+    "readout": {
+      "edit": 1.1102230246251565e-16,
+      "keep": 5.551115123125783e-17,
+      "operations": {
+        "feature_sequences_evaluated": 48,
+        "hx_tokens_evaluated": 384
+      },
+      "split": {
+        "edit_rows": 22,
+        "keep_rows": 2,
+        "retained_logit_change_norm": 3.351620885307707e-16
+      },
+      "table": {
+        "columns": 4,
+        "rank": 4,
+        "rows": 24,
+        "tokens_per_row": 8
+      }
+    },
+    "risk_max_fraction": 0.00028017331099026966,
+    "risk_positive_limits": 1527,
+    "risk_same_as_prior_ci": 1550,
+    "risk_zero_limits": 23,
+    "torch_tests": 4
+  },
+  "scope": {
+    "artifact": 18135484145,
+    "cancelled": {
+      "blocking-ci": 52502862218,
+      "postmerge-ci": 52502862213
+    },
+    "commit": "d1d04825be0e59d52fe8798b8df69d61c6bfab30",
+    "individual_hosted_test_log": false,
+    "input_step_passed": true,
+    "job": 162428927639,
+    "passed_step_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      13,
+      14,
+      15
+    ],
+    "repository_green_not_established": true,
+    "run": 52502862332,
+    "test_blob": "d76246d095ec02678f9dde2c9d3e19da6de82a8a"
+  }
+}
