@@ -1,0 +1,345 @@
+{
+  "aggregate": {
+    "accepted_body_B": 89312,
+    "accepted_logical_control_B": 1404,
+    "accepted_logical_wire_B": 90716,
+    "distinct_query_files": 11,
+    "distinct_response_file_B": 50667,
+    "generated_response_file_B": 56288,
+    "local_repair_package_B": 33795,
+    "local_repair_read_B": 66984,
+    "receiver_interval_stats": {
+      "get_ns": {
+        "count": 24,
+        "maximum": 555364613,
+        "minimum": 8665985,
+        "sum": 2907869424
+      },
+      "kernel_ns": {
+        "count": 16,
+        "maximum": 192136235,
+        "minimum": 165081128,
+        "sum": 2945724431
+      },
+      "use_ns": {
+        "count": 16,
+        "maximum": 248877115,
+        "minimum": 219447278,
+        "sum": 3855172028
+      }
+    },
+    "relay_complete_file_B": 58538,
+    "relay_files": 10,
+    "relay_response_file_B": 36008,
+    "response_files_generated": 12,
+    "scores_checked": 16
+  },
+  "offline_checks": {
+    "actual_schedule_cases": {
+      "F": 0,
+      "M": 1
+    },
+    "full_schedule_paths": 2916,
+    "synthetic_byte_pairs": 65536
+  },
+  "pack": {
+    "index_B": 1604,
+    "one_pack_ns": 3706290,
+    "package_B": 33795,
+    "pin": "7d5c8cf09b63800401706d32a8469eff1f6ad2e0efdfd10e042f2315082f8f8b",
+    "shares": 36,
+    "whole_tiles": 12
+  },
+  "receipts_sha256": "42afd65c5e0bc8eeb8ea50e5ae4b33b9c637a1c9bf7070ced11cad42f4ce537e",
+  "reference": {
+    "first_correct_zero_based": {
+      "F": 120,
+      "M": 60
+    },
+    "hits": {
+      "F": 1688,
+      "M": 1663
+    },
+    "model_count": 2,
+    "rows_per_score": 2280
+  },
+  "runs": {
+    "371": {
+      "generated_request_hex_ascii_B": 468,
+      "generated_requests_binary_equivalent_B": 234,
+      "generated_response_file_B": 33726,
+      "logical_body_B": 66984,
+      "logical_control_B": 936,
+      "logical_get_uses": 12,
+      "logical_response_file_B": 67452,
+      "logical_wire_B": 67920,
+      "receiver_clocks": {
+        "AB": {
+          "get_ns": [
+            163617068,
+            125607980,
+            184023296,
+            175599654,
+            65278620,
+            50866865
+          ],
+          "kernel_ns": [
+            188405411,
+            185824880,
+            192136235,
+            185358924
+          ],
+          "recorded_get_stop_to_score_start_ns": [
+            559308680,
+            478403428,
+            465196783,
+            502164741
+          ],
+          "use_ns": [
+            248877115,
+            241637412,
+            247274894,
+            242149933
+          ]
+        },
+        "AC": {
+          "get_ns": [
+            89632484,
+            110442247,
+            82056876,
+            128233364,
+            9171630,
+            49173181
+          ],
+          "kernel_ns": [
+            184873250,
+            185137654,
+            185804711,
+            191112651
+          ],
+          "recorded_get_stop_to_score_start_ns": [
+            448538743,
+            459827950,
+            469516754,
+            469084065
+          ],
+          "use_ns": [
+            238789751,
+            240273752,
+            242178243,
+            246886104
+          ]
+        },
+        "BC": {
+          "get_ns": [
+            114369076,
+            151768135,
+            109032568,
+            265989534,
+            36642575,
+            555364613
+          ],
+          "kernel_ns": [
+            186599616,
+            165081128,
+            184596447,
+            187511012
+          ],
+          "recorded_get_stop_to_score_start_ns": [
+            482012600,
+            430759586,
+            458238207,
+            460532276
+          ],
+          "use_ns": [
+            243758566,
+            219447278,
+            239624088,
+            242272871
+          ]
+        }
+      },
+      "relay": {
+        "complete_file_B": 45014,
+        "files": 6,
+        "package_B": 22530,
+        "response_file_B": 22484
+      },
+      "repairs": {
+        "AB": {
+          "local_ns": 2765513,
+          "reopened_package_B": 11265,
+          "restored_B": 11164,
+          "role": "C",
+          "source_B": 22328
+        },
+        "AC": {
+          "local_ns": 2915912,
+          "reopened_package_B": 11265,
+          "restored_B": 11164,
+          "role": "B",
+          "source_B": 22328
+        },
+        "BC": {
+          "local_ns": 2679660,
+          "reopened_package_B": 11265,
+          "restored_B": 11164,
+          "role": "A",
+          "source_B": 22328
+        }
+      },
+      "residual_B": [
+        {
+          "bytes": [
+            5582,
+            0,
+            5582,
+            0,
+            0,
+            0
+          ],
+          "name": "AB"
+        },
+        {
+          "bytes": [
+            5582,
+            0,
+            5582,
+            0,
+            0,
+            0
+          ],
+          "name": "AC"
+        },
+        {
+          "bytes": [
+            5582,
+            0,
+            5582,
+            0,
+            0,
+            0
+          ],
+          "name": "BC"
+        }
+      ],
+      "response_file_use_by_store_B": {
+        "AB": 11242,
+        "AC": 11242,
+        "BC": 22484
+      },
+      "sent_payload_B": {
+        "F": [
+          5582,
+          5582,
+          5582
+        ],
+        "M": [
+          5582,
+          5582,
+          5582
+        ]
+      },
+      "serve_local_ns": {
+        "A": 749989,
+        "B": 323035,
+        "C": 1707375
+      },
+      "stores": 3,
+      "validated_score_reads": {
+        "F": 6,
+        "M": 6
+      }
+    },
+    "373": {
+      "generated_request_hex_ascii_B": 468,
+      "generated_requests_binary_equivalent_B": 234,
+      "generated_response_file_B": 22562,
+      "logical_body_B": 22328,
+      "logical_control_B": 468,
+      "logical_get_uses": 6,
+      "logical_response_file_B": 22562,
+      "logical_wire_B": 22796,
+      "receiver_clocks": {
+        "ABC": {
+          "get_ns": [
+            102027619,
+            86408019,
+            85528353,
+            120470439,
+            8665985,
+            37899243
+          ],
+          "kernel_ns": [
+            185412733,
+            183198844,
+            168307955,
+            186362980
+          ],
+          "recorded_get_stop_to_score_start_ns": [
+            4280217811,
+            582937718,
+            995746736,
+            704003056
+          ],
+          "use_ns": [
+            247987889,
+            245286845,
+            221164698,
+            247562589
+          ]
+        }
+      },
+      "relay": {
+        "complete_file_B": 13524,
+        "files": 4,
+        "package_B": 0,
+        "response_file_B": 13524
+      },
+      "repairs": {},
+      "residual_B": [
+        {
+          "bytes": [
+            4408,
+            0,
+            5582,
+            0,
+            0,
+            0
+          ],
+          "name": "ABC"
+        }
+      ],
+      "response_file_use_by_store_B": {
+        "ABC": 13524
+      },
+      "sent_payload_B": {
+        "F": [
+          3378,
+          3378,
+          4408
+        ],
+        "M": [
+          5582,
+          4408,
+          1174
+        ]
+      },
+      "serve_local_ns": {
+        "A": 1824495,
+        "B": 10066477,
+        "C": 505333
+      },
+      "stores": 1,
+      "validated_score_reads": {
+        "F": 2,
+        "M": 2
+      }
+    }
+  },
+  "scope": "two observed runs, four receiver stores, controlled relay, no binary model replay",
+  "source_record_counts": {
+    "371": 39,
+    "373": 16
+  }
+}
