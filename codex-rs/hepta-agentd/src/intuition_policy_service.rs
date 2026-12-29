@@ -115,6 +115,19 @@ fn retain_committed_receipt<T, E>(admission: Result<bool, E>, receipt: T) -> Res
 }
 
 impl AgentdState {
+    fn current_intuition_policy_host(
+        &self,
+    ) -> Result<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>, AgentdIntuitionServiceErrorV1>
+    {
+        if let Some(owner) = self.intuition_policy_owner.get() {
+            return Ok(std::sync::Arc::clone(owner.snapshot()?.host()));
+        }
+        self.intuition_policy
+            .get()
+            .cloned()
+            .ok_or(AgentdIntuitionServiceErrorV1::NotConfigured)
+    }
+
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn prepare_intuition_policy_v3(
         &self,
@@ -130,10 +143,7 @@ impl AgentdState {
         if !self.automation_admission_ready()? {
             return Err(AgentdIntuitionServiceErrorV1::NotReady);
         }
-        let host = self
-            .intuition_policy
-            .get()
-            .ok_or(AgentdIntuitionServiceErrorV1::NotConfigured)?;
+        let host = self.current_intuition_policy_host()?;
         let identity = self.identity();
         host.prepare_v3(
             &identity.agent_id,
@@ -159,10 +169,7 @@ impl AgentdState {
         if !self.automation_admission_ready()? {
             return Err(AgentdIntuitionServiceErrorV1::NotReady);
         }
-        let host = self
-            .intuition_policy
-            .get()
-            .ok_or(AgentdIntuitionServiceErrorV1::NotConfigured)?;
+        let host = self.current_intuition_policy_host()?;
         let identity = self.identity();
         let receipt = host.commit_v3_with_clock(
             &identity.agent_id,

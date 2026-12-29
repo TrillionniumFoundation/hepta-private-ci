@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.audit.dependency-alert-observation-reconstructed.v1",
+  "review_date": "2026-12-27",
+  "timezone": "America/New_York",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "BLOCKED_ALERT_METADATA_NOT_RETRIEVED",
+  "reconstruction": {
+    "reconstructed": true,
+    "original_bytes_recovered": false,
+    "explanation": "Reassembled from actual retained tool outputs and prior completed-task record after the workspace became unavailable. This is not the original file or a byte-identical recovery.",
+    "original_path": "/dev/shm/f83-research/dependency_alert_readonly_review.json",
+    "original_reported_bytes": 5404,
+    "original_reported_sha256": "fcb48fcf567c9d2c03ff47b4a7d80ce04e2a110720383376d3c379e7c00a313f"
+  },
+  "server_notice": {
+    "source": "Parent's observed GitHub successful-push server notice, not independently enumerated alerts.",
+    "total": 59,
+    "high": 4,
+    "moderate": 17,
+    "low": 38
+  },
+  "connector": {
+    "requested_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/dependabot/alerts?state=open&severity=high&per_page=100",
+    "result": {
+      "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "interpretation": "Connector endpoint capability refusal, not a repository authorization decision."
+  },
+  "mac": {
+    "host": "mac",
+    "login_observation": {
+      "audit_recorded": true,
+      "job_id": "1a2b89509df-49c7-55b",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "50726f6648657074610a",
+        "eof": true,
+        "next_offset": 10,
+        "offset": 0,
+        "size": 10,
+        "text": "ProfHepta\n"
+      }
+    },
+    "readonly_command": "/opt/homebrew/bin/gh api --method GET 'repos/TrillionniumFoundation/hepta-private-ci/dependabot/alerts?state=open&severity=high&per_page=100' --jq 'map({number, state, created_at, updated_at, html_url, dependency, security_vulnerability, advisory: {ghsa_id: .security_advisory.ghsa_id, cve_id: .security_advisory.cve_id, severity: .security_advisory.severity, summary: .security_advisory.summary, updated_at: .security_advisory.updated_at, withdrawn_at: .security_advisory.withdrawn_at, references: .security_advisory.references}})'",
+    "first_job_id": "1a2b895f933-49c7-56f",
+    "first_result": {
+      "at_unix_ms": 1798393201587,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2b895f933-49c7-56f",
+      "launch_nonce": "d5c4cba2c1c1937f7b1857267934963f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 171,
+          "stored": 171
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "first_log": {
+      "audit_recorded": true,
+      "job_id": "1a2b895f933-49c7-56f",
+      "stderr": {
+        "bytes_hex": "476574202268747470733a2f2f6170692e6769746875622e636f6d2f7265706f732f5472696c6c696f6e6e69756d466f756e646174696f6e2f68657074612d707269766174652d63692f646570656e6461626f742f616c657274733f73746174653d6f70656e2673657665726974793d68696768267065725f706167653d313030223a206469616c20746370203134302e38322e3132312e353a3434333a20692f6f2074696d656f75740a",
+        "eof": true,
+        "next_offset": 171,
+        "offset": 0,
+        "size": 171,
+        "text": "Get \"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/dependabot/alerts?state=open&severity=high&per_page=100\": dial tcp 140.82.121.5:443: i/o timeout\n"
+      },
+      "stdout": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      }
+    },
+    "bounded_retry_job_id": "1a2b8976020-49c7-58e",
+    "bounded_retry_result": {
+      "at_unix_ms": 1798393288796,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 124,
+      "job_id": "1a2b8976020-49c7-58e",
+      "launch_nonce": "39d4f6e2de188a9a6dafb0ff3546dcab",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "timed_out",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": true
+    },
+    "interpretation": "First request had a TCP i/o timeout; bounded retry timed out with no response. No HTTP authorization/scope response was obtained."
+  },
+  "unknown": {
+    "open_high_alert_details": null,
+    "affected_packages": null,
+    "installed_or_locked_versions": null,
+    "patched_versions": null,
+    "manifest_paths": null,
+    "cell_or_runtime_impact": null,
+    "authorization_scope_sufficiency": null
+  },
+  "actions": {
+    "repository_writes": false,
+    "dependency_changes": false,
+    "new_messages_or_issues": false,
+    "credential_refresh": false,
+    "attack_reproduction": false,
+    "further_queries_stopped": true
+  },
+  "limitation": "Do not interpret unavailable metadata as zero alerts, no runtime impact, or denied repository permission."
+}

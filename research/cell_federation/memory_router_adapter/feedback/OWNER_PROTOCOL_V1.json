@@ -1,0 +1,294 @@
+{
+  "schema": "hepta.memory-feedback.live-owner-protocol.v1",
+  "status": "prospective_unexecuted",
+  "predecessor": {
+    "kernel_source_commit": "90d738c7cf4bbf9f4f8fb8d4f0aa1100e1597ebd",
+    "kernel_evidence_commit": "4e8d23a63057a109e43d86e291ab7db8aacf97b4",
+    "original_102_source_manifest_sha256": "ec49b3d9c4b559344e6487a85ce3bb7753ef858d551958877d4b8bf7fb8217bd",
+    "archive_sha256": "e56a4860396eeecd734c4a9182ba8fa6e0c9e507fdf28cf2a26db690ec3ef425",
+    "kernel_cases_replayed": 0,
+    "query_trajectories_replayed": 0,
+    "prior_results_unchanged": true
+  },
+  "profile": {
+    "proof": "OWNER_PROFILE_V1.md",
+    "Q": 16777216,
+    "S": 4096,
+    "cells": 4,
+    "state_coordinates": 8,
+    "heads": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "artifact_fixture": "U",
+    "artifact_specification_from": "PROTOCOL_V1.json fixtures.U",
+    "inner_encoder": "original identity i16le Q12",
+    "outer_encoder": "q_r=floor((2*X_r-Q+2048)/4096)",
+    "lambda": "1/4",
+    "actual_drive": "(3*anchor_clipped_word+feedback_clipped_word)/(4*Q)",
+    "drive_evaluation": "exact rational; no extra drive rounding",
+    "alpha": "111/128",
+    "epsilon": "197/(4*Q)",
+    "equilibrium_error_radius": "197/(17*2^19)",
+    "target": "1/16",
+    "coverage_H": 2,
+    "maximum_coordinate_age_D": 2,
+    "parameter_age": 0,
+    "parameter_generation": 0,
+    "parameter_edits": 0,
+    "batch_B": 2,
+    "scheduler": "cells (0,1) at even local t; cells (2,3) at odd local t",
+    "actual_memory_backend": "original verified Rust binary",
+    "actual_cell_backend": "existing host exact_integer_step, sequential within batch",
+    "new_hia_calls": 0,
+    "new_parallel_workers": 0,
+    "readout_deadline_ns": 30000000000,
+    "owned_operation_deadline_ns": 45000000000
+  },
+  "cases": [
+    {
+      "id": "L01",
+      "kind": "two_actual_cold_feedback_contexts",
+      "context_queries": [
+        {
+          "label": "negative",
+          "q12": [
+            0,
+            -4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "positive",
+          "q12": [
+            0,
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "same_owner_port_registries_workers_and_risk_observer": true,
+      "context_transitions": [
+        60,
+        60
+      ],
+      "initial_state": "eight Q/2 words",
+      "initial_history": "only (0,center)",
+      "initial_latest_updates": "four None, not synthesized",
+      "ages": {
+        "value": "min(t,(t+r)%3)",
+        "feature": "min(t,(2*t+r+1)%3)",
+        "memory": "min(t,(t+2*r+2)%3)",
+        "coordinates": "r=0..7"
+      },
+      "terminal_diagnostics_per_context": 1,
+      "diagnostic_rule": "residual OR finite envelope",
+      "independent_terminal_requirements": [
+        "four real same-map latest records",
+        "finite envelope at t=60 <= 1/16",
+        "actual real feedback query sequence contains a change within each context",
+        "actual raw feedback logits contain a change within each context",
+        "both contexts individually cold; global claims and event clocks continue",
+        "all 122 actual returns and full request chains verified"
+      ],
+      "maximum": {
+        "rust_children": 122,
+        "outer_method_requests": 366,
+        "raw_predictions": 122,
+        "host_pair_requests": 240,
+        "host_pair_returns": 240,
+        "transition_publications": 120,
+        "cold_initializations": 2,
+        "closure_publications": 2
+      }
+    },
+    {
+      "id": "L02",
+      "kind": "partial_batch_before_publication",
+      "context_query": {
+        "label": "partial",
+        "q12": [
+          0,
+          -4096,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "first_transition_ages": "all eight zero for each of value/feature/memory",
+      "fault": "second host worker execute wrapper raises declared synchronous exception before entering original worker method",
+      "real_prefix": "one anchor Rust prediction, one feedback Rust prediction, first host pair completed",
+      "required": [
+        "owner catches failure and is poisoned",
+        "transition remains 0, state/history/latest remain the original cold publication",
+        "new actual feedback origin and consumed attempt remain globally retained",
+        "one real pair charged despite no batch publication",
+        "both registries report no unresolved resource because this injected refusal is confirmed synchronous",
+        "one subsequent advance is refused as poisoned without any new model or pair call"
+      ],
+      "not_claimed": "unconfirmed native execution or process crash",
+      "maximum": {
+        "rust_children": 2,
+        "outer_method_requests": 6,
+        "raw_predictions": 2,
+        "host_pair_requests": 1,
+        "host_pair_returns": 1,
+        "transition_publications": 0,
+        "cold_initializations": 1,
+        "closure_publications": 0
+      }
+    },
+    {
+      "id": "L03",
+      "kind": "failure_after_state_publication",
+      "context_query": {
+        "label": "postpub",
+        "q12": [
+          0,
+          4096,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "first_transition_ages": "all zero",
+      "fault": "owner record wrapper raises once on feedback_transition_publication_returned, after the original Live assignment and held-guard scope exit",
+      "required": [
+        "both actual pair outputs are published atomically in local transition 1",
+        "new state, clock, history and two latest records remain after the error",
+        "owner poisoned; no rollback to center or transition 0",
+        "all real Memory origins and global claims retained",
+        "one subsequent advance refused with zero additional calls"
+      ],
+      "maximum": {
+        "rust_children": 2,
+        "outer_method_requests": 6,
+        "raw_predictions": 2,
+        "host_pair_requests": 2,
+        "host_pair_returns": 2,
+        "transition_publications": 1,
+        "cold_initializations": 1,
+        "closure_publications": 0
+      }
+    },
+    {
+      "id": "L04",
+      "kind": "input_revocation_linearizes_after_actual_use",
+      "context_query": {
+        "label": "revoke",
+        "q12": [
+          0,
+          -4096,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "first_transition_ages": "all zero",
+      "pause": "Event handshake at feedback_transition_publication_ready, after real Memory and both pairs but before Live assignment, while both source guards remain held",
+      "revoker": "second real thread calls the actual input registry revoke method on the owned permit",
+      "coordination": "Events and Lock.locked checks; no sleep or busy-work; release and finite joins even on error",
+      "required": [
+        "revocation cannot return while the actual input guard is held",
+        "exactly one first transition publishes and returns",
+        "publication stamp observed under the held guard precedes actual revoke return monotonic time",
+        "next advance is denied by the revoked input source before any extra Memory or pair invocation",
+        "already published transition/state/history retained and owner poisoned",
+        "unknown live-thread completion uses independent create-only diagnostic, never waits on shared owner/journal/registry locks"
+      ],
+      "thread_limits": {
+        "threads": 2,
+        "handshake_wait_seconds": 10,
+        "paused_worker_wait_seconds": 30,
+        "each_join_seconds": 45
+      },
+      "maximum": {
+        "rust_children": 2,
+        "outer_method_requests": 6,
+        "raw_predictions": 2,
+        "host_pair_requests": 2,
+        "host_pair_returns": 2,
+        "transition_publications": 1,
+        "cold_initializations": 1,
+        "closure_publications": 0
+      }
+    }
+  ],
+  "maximum_actual_work": {
+    "cases": 4,
+    "rust_children": 128,
+    "artifact_from_bytes_requests": 128,
+    "artifact_from_bytes_returns": 128,
+    "port_from_bytes_requests": 128,
+    "port_from_bytes_returns": 128,
+    "raw_predict_q12_requests": 128,
+    "raw_predict_q12_returns": 128,
+    "outer_method_requests": 384,
+    "outer_method_returns": 384,
+    "actual_raw_predictions": 128,
+    "source_implied_internal_artifact_decodes": 256,
+    "source_implied_decodes_are_not_instrumented_or_additional_predictions": true,
+    "head_edit_bound_requests": 0,
+    "ordinary_execute_requests": 0,
+    "host_exact_integer_pair_requests": 245,
+    "host_exact_integer_pair_returns": 245,
+    "state_transition_publications": 122,
+    "cold_initialization_publications": 5,
+    "closure_publications": 2,
+    "total_registered_owner_publications": 129,
+    "hia_calls": 0,
+    "training_updates": 0,
+    "risk_reservations": 0,
+    "new_ledger_trials": 0,
+    "fixed_point_iterations": 0,
+    "python_predictions_used_by_owner": 0
+  },
+  "observations": {
+    "rust_child_originals": "exact owned PID wait4; request/return/raw body/attachments/stdio/cost/source before-after",
+    "source_implied_work": "label separately; no sum with API/model count",
+    "fixture_postreturn_checks": "128 maximum closed-form U raw-logit identity comparisons; output never feeds owner",
+    "state_journal": "all 120 main trajectory objects, three failure prefixes, per Cell actual request/response, latest records and rolling histories",
+    "global_continuity": "same L01 owner across two contexts; all consumed labels/origins/exposures and read-only risk prefix persist",
+    "closure_scope": "numerical continuous-reference target, not utility/reward/statistical approval",
+    "cost": "full suite, case, owner call, Rust child, host pair, publication and retained-byte scopes separately; nested scopes not added"
+  },
+  "execution": {
+    "case_order": [
+      "L01",
+      "L02",
+      "L03",
+      "L04"
+    ],
+    "attempts_per_case": 1,
+    "stop_on_first_unexpected_failure": true,
+    "preserve_expected_failures": true,
+    "preserve_unattempted_cases": true,
+    "retry": false,
+    "threshold_changes": false,
+    "horizon_extension": false,
+    "reference_replay": false,
+    "original_frozen_sources_modified": false,
+    "source_freeze_and_independent_root_review_before_execution": true
+  }
+}

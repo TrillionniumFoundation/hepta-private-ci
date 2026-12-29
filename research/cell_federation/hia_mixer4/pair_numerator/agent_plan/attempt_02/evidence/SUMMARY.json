@@ -1,0 +1,74 @@
+{
+  "SMT_replayed_by_this_reader": false,
+  "aborted_cases_per_arm": 10,
+  "adopted": false,
+  "baseline_elf_sha256": "1960169292decbba2ede5a9c2f5c86cf48ea610958e5e8c8ae259edc631a850a",
+  "baseline_native_ns": "2440495",
+  "candidate_elf_sha256": "79e8562664f392de5fff0d12ab2c7487c854763a94df35455234bc5b644f5961",
+  "candidate_native_ns": "2429449",
+  "context_bound_entries": 7,
+  "core_sha256": "40e8bbb7e21e0ab35d5110ca0def22188206aa020f080e327e63c075dfa4770f",
+  "cost_entries": 6069,
+  "cost_prefix_ns": {
+    "context_tool_wall_ns_before_evaluation": "6962117696",
+    "evaluation_wall_ns_through_report": "7944970509",
+    "native_child_wall_ns": "4742504526",
+    "unattributed_discovery_artifact_read_wall_ns": "1822825073191"
+  },
+  "external_costs_complete": false,
+  "foundation_model_quality_claim": false,
+  "frozen_cases": 430,
+  "function_frames": {
+    "baseline": {
+      "weighted_pair_q48": 208
+    },
+    "candidate": {
+      "weighted_pair_q48": 128
+    }
+  },
+  "future_invocation_forecast": "1720",
+  "immutable_inputs_verified": 31,
+  "independent_proofs": {
+    "baseline": {
+      "elapsed_seconds": 0.3083480520872399,
+      "model_counts": {
+        "core_terminal_paths": 7,
+        "decoded_instructions": 83,
+        "machine_terminal_paths": 7,
+        "maximum_observed_stack_bytes": 288,
+        "symbolic_machine_steps": 87
+      }
+    },
+    "candidate": {
+      "elapsed_seconds": 0.38133204996120185,
+      "model_counts": {
+        "core_terminal_paths": 7,
+        "decoded_instructions": 93,
+        "machine_terminal_paths": 7,
+        "maximum_observed_stack_bytes": 208,
+        "symbolic_machine_steps": 97
+      }
+    }
+  },
+  "individual_native_call_records_claimed": false,
+  "machine_plan_sha256": "4d22e9eda49213c660cc18e67c55faf5d1f948872b19c771f8614bc3dbcf8d1b",
+  "machine_text_bytes": {
+    "baseline": 475,
+    "candidate": 405
+  },
+  "measured_calls_per_arm": 1260,
+  "native_executed_by_this_reader": false,
+  "net_optimization_benefit_proved": false,
+  "ordered_comparison_ratio": 0.0045261309693320415,
+  "outcome": "inconclusive",
+  "returned_cases_per_arm": 420,
+  "same_elf": false,
+  "schema": "hepta.hia.pair-register-comparison-readback.v1",
+  "scoped_independent_refinement": true,
+  "unscoped_entries": 6062,
+  "whole_language_soundness_proved": false,
+  "workload_native_calls_derived_from_complete_reports": {
+    "baseline": 1690,
+    "candidate": 1690
+  }
+}

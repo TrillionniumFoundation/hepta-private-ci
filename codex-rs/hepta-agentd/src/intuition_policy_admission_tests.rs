@@ -20,6 +20,7 @@ fn digest(value: &str) -> Digest32 {
 fn receipt(disposition: ProductionDispositionV1) -> AgentdIntuitionDecisionReceiptV2 {
     let is_abstain = matches!(disposition, ProductionDispositionV1::Abstained(_));
     AgentdIntuitionDecisionReceiptV2 {
+        original_decision: None,
         decision: AuthenticatedIntuitionDecisionV3 {
             decision: ProductionIntuitionReceiptV1 {
                 decision_id: StableId::new("decision:admission-test").expect("decision id"),

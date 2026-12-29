@@ -67,7 +67,7 @@ codex-hepta-cognitive-store = { path = "../hepta-cognitive-store" }
 codex-hepta-control-plane = { path = "../hepta-control-plane" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-hepta-fleet = { workspace = true }
-codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval" }
+codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval", features = ["direct-pair-memory-host"] }
 codex-hepta-ndu = { path = "../hepta-ndu" }
 codex-hepta-neuron = { path = "../hepta-neuron" }
 codex-hepta-objective = { path = "../hepta-objective" }
@@ -121,6 +121,10 @@ codex-hepta-context-compiler = { path = "../hepta-context-compiler" }
 codex-hepta-supervisor = { workspace = true }
 codex-utils-cargo-bin = { workspace = true }
 core_test_support = { workspace = true }
+futures = { workspace = true }
+pretty_assertions = { workspace = true }
 sqlx = { workspace = true }
 tempfile = { workspace = true }
+time = { workspace = true, features = ["formatting"] }
+tokio-tungstenite = { workspace = true }
 wiremock = { workspace = true }

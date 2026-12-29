@@ -1,0 +1,36 @@
+{
+  "block_order": {},
+  "core_sha256": "40e8bbb7e21e0ab35d5110ca0def22188206aa020f080e327e63c075dfa4770f",
+  "function_alignment": 16,
+  "function_order": [
+    "weighted_pair_q48"
+  ],
+  "instruction_selection": {
+    "alu_immediate": "imm8_if_exact",
+    "move_immediate": "mov32_if_exact",
+    "scalar_select": "cmov_scalar"
+  },
+  "schema": "hepta.hia.agent.machine-plan.v5",
+  "scratch_registers": {
+    "r10": "r10",
+    "r11": "r11"
+  },
+  "value_registers": {
+    "weighted_pair_q48": {
+      "Q": "r8",
+      "guard_mass": "r12",
+      "guard_w0": "r12",
+      "guard_w1": "r12",
+      "guard_x0": "r12",
+      "guard_x1": "r12",
+      "mass": "rbx",
+      "numerator": "r12",
+      "p0": "r8",
+      "p1": "r9",
+      "w0": "r9",
+      "w1": "r15",
+      "x0": "r13",
+      "x1": "r14"
+    }
+  }
+}

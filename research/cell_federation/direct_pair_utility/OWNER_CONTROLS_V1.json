@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.direct-pair.native-owner.controls.v1",
+  "state": "frozen_source_before_execution",
+  "base": "56ccc49c1ac10cff0a28dc45923754bc88f9ac84",
+  "required": [
+    {
+      "control": "O01",
+      "name": "intuition_policy::shared_terminal_runtime_tests::direct_pair::o01_actual_runtime_borrows_current_writer_with_explicit_dual_clock",
+      "source": "codex-rs/hepta-agentd/src/direct_pair_owner_tests.rs",
+      "kind": "unit",
+      "additional_arm_or_model_calls": 0
+    },
+    {
+      "control": "O02",
+      "name": "intuition_policy::shared_terminal_runtime_tests::direct_pair::o02_seconds_milliseconds_interchange_is_refused",
+      "source": "codex-rs/hepta-agentd/src/direct_pair_owner_tests.rs",
+      "kind": "unit",
+      "additional_arm_or_model_calls": 0
+    },
+    {
+      "control": "O03",
+      "name": "intuition_policy::shared_terminal_runtime_tests::direct_pair::o03_expiry_is_rechecked_before_admission_and_after_comparison",
+      "source": "codex-rs/hepta-agentd/src/direct_pair_owner_tests.rs",
+      "kind": "unit",
+      "additional_arm_or_model_calls": 0
+    },
+    {
+      "control": "O04",
+      "name": "intuition_policy::shared_terminal_runtime_tests::direct_pair::o04_actual_distribution_rotation_and_revocation_fence_old_results",
+      "source": "codex-rs/hepta-agentd/src/direct_pair_owner_tests.rs",
+      "kind": "unit",
+      "additional_arm_or_model_calls": 0
+    },
+    {
+      "control": "O05",
+      "name": "intuition_policy::shared_terminal_runtime_tests::direct_pair::lifecycle::o05_actual_memory_revocation_fences_input_and_final_readback",
+      "source": "codex-rs/hepta-agentd/src/direct_pair_owner_lifecycle_tests.rs",
+      "kind": "unit",
+      "additional_arm_or_model_calls": 0
+    },
+    {
+      "control": "O06",
+      "name": "intuition_policy::shared_terminal_runtime_tests::direct_pair::lifecycle::o06_actual_foreign_consumer_workspace_and_absent_policy_are_refused",
+      "source": "codex-rs/hepta-agentd/src/direct_pair_owner_lifecycle_tests.rs",
+      "kind": "unit",
+      "additional_arm_or_model_calls": 0
+    },
+    {
+      "control": "O07",
+      "name": "intuition_policy::shared_terminal_runtime_tests::direct_pair::lifecycle::o07_actual_fleet_generation_fences_a_retained_host",
+      "source": "codex-rs/hepta-agentd/src/direct_pair_owner_lifecycle_tests.rs",
+      "kind": "unit",
+      "additional_arm_or_model_calls": 0
+    },
+    {
+      "control": "O08",
+      "name": "intuition_policy::shared_terminal_runtime_tests::direct_pair::lifecycle::o08_ended_actual_runtime_cannot_leave_a_live_capability",
+      "source": "codex-rs/hepta-agentd/src/direct_pair_owner_lifecycle_tests.rs",
+      "kind": "unit",
+      "additional_arm_or_model_calls": 0,
+      "additional_condition": "actual original model namespace remains strongly retained while separate runtime-only lifetime ends; no model loaded"
+    },
+    {
+      "control": "O09",
+      "name": "intuition_policy::shared_terminal_runtime_tests::direct_pair::lifecycle::o09_actual_writer_identity_borrow_scope_and_busy_refusal",
+      "source": "codex-rs/hepta-agentd/src/direct_pair_owner_lifecycle_tests.rs",
+      "kind": "unit",
+      "additional_arm_or_model_calls": 0
+    },
+    {
+      "control": "O10",
+      "name": "intuition_policy::shared_terminal_runtime_tests::direct_pair::lifecycle::o10_poisoned_actual_writer_refuses_without_ledger_mutation",
+      "source": "codex-rs/hepta-agentd/src/direct_pair_owner_lifecycle_tests.rs",
+      "kind": "unit",
+      "additional_arm_or_model_calls": 0
+    },
+    {
+      "control": "O11",
+      "name": "intuition_policy::shared_terminal_runtime_tests::direct_pair::lifecycle::o11_absent_selection_and_prequeue_cohort_bounds_refuse",
+      "source": "codex-rs/hepta-agentd/src/direct_pair_owner_lifecycle_tests.rs",
+      "kind": "unit",
+      "additional_arm_or_model_calls": 0
+    },
+    {
+      "control": "O12",
+      "name": "canonical_native_owner_adopts_once_and_next_provider_consumes_changed_prediction",
+      "source": "codex-rs/hepta-agentd/tests/native_terminal_policy_adoption.rs",
+      "kind": "existing_integration",
+      "additional_arm_or_model_calls": 0,
+      "existing_mock_physical_provider_calls": 2,
+      "existing_observer_actions": 2,
+      "existing_observer_result": [
+        "exact-output synthetic fixture",
+        "censored"
+      ]
+    }
+  ],
+  "clock_expiry_wait_ms": 225,
+  "clock_short_validity_ms": 200,
+  "old_standalone_controls_rerun": false,
+  "prototype_pending_state": "NotStarted / Pending / unknown cost",
+  "production_reward_authorized": false,
+  "scope": "local actual Agentd current-owner composition, synthetic credentials and no deployed Observer",
+  "test_command_retries": "retain unchanged repository profile; any required control retry/flaky history is retained and refuses first-attempt acceptance",
+  "required_control_attempts_per_accepted_gate": 1
+}

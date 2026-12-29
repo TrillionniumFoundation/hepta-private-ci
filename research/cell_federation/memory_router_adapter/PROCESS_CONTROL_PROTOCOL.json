@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.memory-router.zero-model-process-controls.v1",
+  "status": "prospective; complete source/command review required before one run",
+  "source_base": "9a9848989a31481edc2225c749a3daa698dfd10d",
+  "cases": [
+    {
+      "id": "P01",
+      "target_children": 1,
+      "unrelated_children": 1,
+      "condition": "exact owned wait4 while one unrelated PID is reaped during target dispatch",
+      "expected": "target-only PID/status/rusage and separate unrelated raw/cost records"
+    },
+    {
+      "id": "P02",
+      "target_children": 1,
+      "unrelated_children": 0,
+      "condition": "actual child pipe close error and output flush/close errors",
+      "expected": "all originals retained; subsequent fsync/close attempted; real child exit can be known while issuance remains failed"
+    },
+    {
+      "id": "P03",
+      "target_children": 1,
+      "unrelated_children": 0,
+      "condition": "controlled external exact-PID reap before runner first wait4",
+      "expected": "ChildProcessError retained; runner rusage unknown; registry unresolved and revocation completion denied"
+    },
+    {
+      "id": "P04",
+      "target_children": 1,
+      "unrelated_children": 0,
+      "condition": "child blocks in owned FIFO open; actual one-second deadline",
+      "expected": "SIGKILL, exact owned PID/status/rusage and confirmed failed completion"
+    },
+    {
+      "id": "P05",
+      "target_children": 1,
+      "unrelated_children": 0,
+      "condition": "same FIFO wait with controlled killpg PermissionError",
+      "expected": "signal error retained; runner usage/termination unknown; distinct real harness cleanup retained without registry reset"
+    }
+  ],
+  "limits": {
+    "maximum_os_children": 6,
+    "memory_calls": 0,
+    "cell_calls": 0,
+    "hia_calls": 0,
+    "native_calls": 0,
+    "old_trajectory_replays": 0,
+    "normal_child_deadline_seconds": 5,
+    "blocked_child_deadline_seconds": 1,
+    "runner_cleanup_seconds": 2,
+    "harness_cleanup_seconds": 5,
+    "control_event_records": 128,
+    "control_event_line_bytes": 65536
+  },
+  "failure_policy": "first unexpected control failure stops later cases; no automatic retry; preserve every attempted process and cleanup result",
+  "timing": "exact per-PID child usage; full harness wall recorded separately; delays are process blocking/termination controls, not training or throughput measurements",
+  "artifact_policy": "retain script, argv, requests, pipes, all raw errors and authority events; remove owned FIFO only after exact PID cleanup; never read a remaining special FIFO into an archive",
+  "scientific_controls_changed": false
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/cell_learning",
+    "-p",
+    "test_transport.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.8817271440002514,
+  "stdout": "",
+  "stderr": "test_adapter_refuses_target_semantics_and_bias_changes (test_transport.TransportTests.test_adapter_refuses_target_semantics_and_bias_changes) ... ok\ntest_capacity_boundary_and_pool_contract (test_transport.TransportTests.test_capacity_boundary_and_pool_contract) ... ok\ntest_duplicate_sources_and_exact_contract_mismatch_refused (test_transport.TransportTests.test_duplicate_sources_and_exact_contract_mismatch_refused) ... ok\ntest_equal_moments_do_not_determine_row_quantization (test_transport.TransportTests.test_equal_moments_do_not_determine_row_quantization) ... ok\ntest_exact_raw_row_oracle_with_affine_bias (test_transport.TransportTests.test_exact_raw_row_oracle_with_affine_bias) ... ok\ntest_immutable_inputs_and_outputs (test_transport.TransportTests.test_immutable_inputs_and_outputs) ... ok\ntest_negative_native_truncation_and_overflow (test_transport.TransportTests.test_negative_native_truncation_and_overflow) ... ok\ntest_nonorthogonal_prior_preserves_reparameterized_predictions (test_transport.TransportTests.test_nonorthogonal_prior_preserves_reparameterized_predictions) ... ok\ntest_numeric_type_coercion_and_overflow_refused (test_transport.TransportTests.test_numeric_type_coercion_and_overflow_refused) ... ok\ntest_prior_finiteness_spd_condition_and_namespace (test_transport.TransportTests.test_prior_finiteness_spd_condition_and_namespace) ... ok\ntest_quantization_gram_rhs_and_weight_bounds (test_transport.TransportTests.test_quantization_gram_rhs_and_weight_bounds) ... ok\ntest_rank_loss_allows_data_projection_but_refuses_prior_equivalence (test_transport.TransportTests.test_rank_loss_allows_data_projection_but_refuses_prior_equivalence) ... ok\ntest_strict_contracts_rows_and_constructors (test_transport.TransportTests.test_strict_contracts_rows_and_constructors) ... ok\ntest_two_client_coordinate_fit_matches_centralized_single_prior (test_transport.TransportTests.test_two_client_coordinate_fit_matches_centralized_single_prior) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.621s\n\nOK\n"
+}

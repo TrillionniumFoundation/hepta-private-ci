@@ -247,3 +247,41 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         )
     }
 }
+
+impl<S: crate::FinalHoldoutCurrentStoreV1> ProductEvaluationRunnerV1<S> {
+    /// Opt-in original-result recovery with the same actual immutable artifact
+    /// checks. Recovery invokes no host method and grants no source permission.
+    #[allow(clippy::too_many_arguments)]
+    pub fn evaluate_artifact_temporal_comparison_recoverable_v1<
+        P: ProductArtifactHoldoutProviderV1,
+    >(
+        &mut self,
+        plan: &ProductArtifactEvaluationPlanV1,
+        candidate_temporal: &TemporalEvaluationPlan,
+        baseline_temporal: &TemporalEvaluationPlan,
+        artifacts: ProductArtifactPairV1<'_>,
+        policy: &crate::ProductOriginalResultPolicyV1,
+        original: &mut crate::LockedFileProductOriginalResultV1,
+        provider: &mut P,
+    ) -> Result<
+        crate::ProductRecoverableTemporalReceiptV1,
+        crate::ProductRecoverableEvaluationErrorV1,
+    > {
+        if artifacts.candidate.identity() != plan.candidate
+            || artifacts.baseline.identity() != plan.baseline
+        {
+            return Err(ProductEvaluationError::Binding("artifact execution identity").into());
+        }
+        self.evaluate_temporal_comparison_recoverable_v1(
+            &plan.product,
+            candidate_temporal,
+            baseline_temporal,
+            policy,
+            original,
+            &mut BoundProvider {
+                host: provider,
+                artifacts,
+            },
+        )
+    }
+}

@@ -42,8 +42,13 @@ const MAX_TEXT_BYTES: usize = 64 * 1024;
 const MAX_ITEMS: usize = 32;
 const REQUEST_ADMISSION_PERMITS: u32 = 32;
 
+#[path = "hmi_capture.rs"]
+mod capture;
 #[path = "hmi_events.rs"]
 mod events;
+
+pub use capture::HmiObservedTextItemV1;
+pub use capture::HmiObservedTextTurnV1;
 #[path = "hmi_requests.rs"]
 mod requests;
 
@@ -139,6 +144,7 @@ struct State {
     pending: Option<(String, String)>,
     active_turn: Option<String>,
     items: Vec<(String, String)>,
+    capture: capture::CaptureState,
     terminal: Option<HmiEventV1>,
 }
 
@@ -227,6 +233,7 @@ impl HmiConnectionV1 {
                 pending: None,
                 active_turn: None,
                 items: Vec::new(),
+                capture: capture::CaptureState::default(),
                 terminal: None,
             }),
         });
@@ -295,6 +302,24 @@ fn output_scope(shared: &Shared, state: &State) -> HmiOutputScopeV1 {
         output_epoch: state.epoch,
         turn_id: state.active_turn.clone(),
     }
+}
+
+fn text_input_and_digest(text: &str) -> Result<(Vec<UserInput>, String), HmiError> {
+    if text.trim().is_empty() || text.len() > MAX_TEXT_BYTES {
+        return Err(HmiError::Invalid("text"));
+    }
+    let input = vec![UserInput::Text {
+        text: text.to_string(),
+        text_elements: Vec::new(),
+    }];
+    let core_input = input
+        .iter()
+        .cloned()
+        .map(UserInput::into_core)
+        .collect::<Vec<_>>();
+    let digest = user_input_payload_sha256(&core_input)
+        .map_err(|error| HmiError::Protocol(error.to_string()))?;
+    Ok((input, digest))
 }
 
 fn terminal_is_known(state: &State) -> bool {

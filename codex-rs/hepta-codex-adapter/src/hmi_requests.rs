@@ -67,21 +67,8 @@ impl HmiRequestsV1 {
         text: &str,
         mode: ThreadQueueReconcileMode,
     ) -> Result<ThreadQueueReconcileResponse, HmiError> {
-        if text.trim().is_empty() || text.len() > MAX_TEXT_BYTES {
-            return Err(HmiError::Invalid("text"));
-        }
+        let (input, digest) = text_input_and_digest(text)?;
         let client_id = self.client_message_id(request_id)?;
-        let input = vec![UserInput::Text {
-            text: text.to_string(),
-            text_elements: Vec::new(),
-        }];
-        let core_input = input
-            .iter()
-            .cloned()
-            .map(UserInput::into_core)
-            .collect::<Vec<_>>();
-        let digest = user_input_payload_sha256(&core_input)
-            .map_err(|error| HmiError::Protocol(error.to_string()))?;
         {
             let mut state = self.shared.state.lock().map_err(|_| HmiError::Fenced)?;
             if state.fenced || current_generation != self.shared.binding.organ_generation {
@@ -109,6 +96,7 @@ impl HmiRequestsV1 {
                     state.pending = Some((client_id.clone(), digest.clone()));
                     state.active_turn = None;
                     state.items.clear();
+                    state.capture = capture::CaptureState::default();
                     state.terminal = None;
                 }
             }

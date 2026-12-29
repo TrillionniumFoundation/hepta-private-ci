@@ -1,0 +1,77 @@
+{
+  "actual_native_job_id": "1a2bed99b15-49c7-db3d",
+  "allowlist_added_paths": [
+    "research/hcsn_continuation_20261228/editing/results/pocket4_v1/evidence_0p1b.zip",
+    "research/hcsn_continuation_20261228/inventory/INVENTORY_EVIDENCE.tar.gz",
+    "research/hcsn_continuation_20261228/runtime/native_retention/NATIVE_PUBLIC_EVIDENCE.zip",
+    "research/hcsn_continuation_20261228/runtime/rocm_scan/outputs.npz",
+    "research/hcsn_continuation_20261228/scan/results/local_v1/outputs.npz",
+    "research/hcsn_continuation_20261228/editing/native_bridge/ROG_ORIGINALS.zip"
+  ],
+  "api_capsule_comparisons": [
+    {
+      "matches_capsule": true,
+      "path": "codex-rs/hepta-infer-core/src/pinned_projection_v1.rs",
+      "sha256": "695087e063a64c7f4610b6738a34d5a5d92750b2364d356dedde5cb61899beed"
+    },
+    {
+      "matches_capsule": true,
+      "path": "codex-rs/hepta-infer-core/src/shared_feature_v2.rs",
+      "sha256": "2fcf3fd29e62d105222df0d2711a4f9750a813bf1572b4dd7ff2e05beacf7cc6"
+    },
+    {
+      "matches_capsule": true,
+      "path": "codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+      "sha256": "bdc90cc12b593ca62125c683face4dfbff39f211f05492e78509391d9627784c"
+    },
+    {
+      "matches_capsule": true,
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886"
+    },
+    {
+      "matches_capsule": true,
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7"
+    }
+  ],
+  "archive_binary_independently_fetched": false,
+  "auxiliary_observations": [
+    {
+      "action": "initial evidence binary_write",
+      "model_native_test_calls": 0,
+      "outcome": "failed before publication: target evidence directory absent"
+    },
+    {
+      "action": "JS diagnostic store lookup",
+      "model_native_test_calls": 0,
+      "outcome": "one trailing-slash key lookup TypeError; retried correct read only"
+    }
+  ],
+  "base": "2182140cc7345f7901e5e6541736449bcb6163ce",
+  "changed_paths": 84,
+  "findings": [
+    "R1 assert-dependent fail-closed outer",
+    "R2 stat-then-unbounded-path-read",
+    "R3 cache-conflict scope limited to same retained cache"
+  ],
+  "full_tool_files": 10,
+  "head": "6f9c1d5adba582098378573a56cee66a112c15ec",
+  "new_arithmetic_experiments": 0,
+  "new_build_calls": 0,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_test_calls": 0,
+  "operations": "hash/JSON/shape/saved-value consistency only; no repository source import",
+  "retrieved_input_sha256": "f72c5324e49405fb8f5ee687e1e2898df4f3df4ced45bd820675ea239c3044f0",
+  "rog_zip_members_independently_reread_this_review": false,
+  "saved_fresh_tiny_events": 7,
+  "saved_native_checks": 45,
+  "saved_native_rows": 16,
+  "saved_new_0p1b_body_events": 0,
+  "schema": "hepta.main-native-bridge-independent-readonly-review.v1",
+  "source_objects": 53,
+  "status": "completed_with_scoped_findings",
+  "tree_objects": 9,
+  "tree_truncated": false
+}

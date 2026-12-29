@@ -1,0 +1,311 @@
+{
+  "schema": "hepta.main-increment.editing-encoder.readonly-review.v1",
+  "reviewed_head": "2182140cc7345f7901e5e6541736449bcb6163ce",
+  "parent_baseline": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "completed_at_utc": "2026-12-28T22:57:25.848861+00:00",
+  "source_files_acquired": 43,
+  "source_total_bytes": 288039,
+  "git_blob_checks": {
+    "passed": true,
+    "count": 43
+  },
+  "acquired_own_source_paths": [
+    "tools/hcsn/editing_continuation_20261228/PROTOCOL.json",
+    "tools/hcsn/editing_continuation_20261228/READBACK_V2.json",
+    "tools/hcsn/editing_continuation_20261228/README.md",
+    "tools/hcsn/editing_continuation_20261228/README_V2.md",
+    "tools/hcsn/editing_continuation_20261228/qualify.py",
+    "tools/hcsn/editing_continuation_20261228/qualify_v2.py",
+    "tools/hcsn/editing_continuation_20261228/readback_checks_v2.py",
+    "tools/hcsn/editing_continuation_20261228/session.py",
+    "tools/hcsn/editing_continuation_20261228/session_v2.py",
+    "tools/hcsn/editing_continuation_20261228/verify_collection.py",
+    "tools/hcsn/event_encoder_task_20261228/data.py",
+    "tools/hcsn/event_encoder_task_20261228/evaluate.py",
+    "tools/hcsn/event_encoder_task_20261228/fit.py",
+    "tools/hcsn/event_encoder_task_20261228/headfit.py",
+    "tools/hcsn/event_encoder_task_20261228/models.py",
+    "tools/hcsn/event_encoder_task_20261228/qualify.py",
+    "tools/hcsn/event_encoder_task_20261228/run_suite.py",
+    "tools/hcsn/event_encoder_task_20261228/selection.py",
+    "tools/hcsn/event_encoder_task_20261228/shared.py",
+    "tools/hcsn/event_encoder_task_20261228/train.py"
+  ],
+  "exact_packet": {
+    "path": "/Users/qianqi/hepta-f83-continuation-20261227/main-218-editing-encoder-audit-retrieval-v1.json",
+    "bytes": 461468,
+    "sha256": "e0c29379a35d1e8d33446f31a3e4640ba693393d96c4fdd68e85d0d26aea9a29"
+  },
+  "model_imports": 0,
+  "model_forwards": 0,
+  "new_fits": 0,
+  "new_tests": 0,
+  "git_mutations": 0,
+  "edited_session_0p1b": {
+    "stage_pids": {
+      "baseline": 2127587,
+      "adopt": 2127875,
+      "resume": 2129097
+    },
+    "checks": 54,
+    "all_checks_passed": true,
+    "assigned_scalars": 100824092,
+    "actual_delta": 0.03124997951090336,
+    "maximum_finite_anchor_error": 2.9802322387695312e-08,
+    "external_suite_wall_seconds": 32.224454943992896,
+    "sum_worker_internal_cpu_seconds": 24.516458229,
+    "sum_worker_internal_wall_seconds": 24.353023589996155,
+    "maximum_single_worker_peak_rss_kib": 1179828,
+    "work": {
+      "checkpoint_load_attempts": 4,
+      "forward_event_attempts": 18,
+      "head_clone_scalars": 315700,
+      "isolated_head_forward_calls": 1,
+      "model_fingerprint_bytes": 21778003872,
+      "model_fingerprint_passes": 54,
+      "patch_validation_attempts": 11,
+      "qualification_parameter_inspection_bytes": 14518669248,
+      "snapshot_write_attempts": 6,
+      "source_identity_calls": 51
+    },
+    "cost_scope": "Worker internal CPU begins after imports/configuration. Outer stage wall includes startup and worker final output; suite final source check/report and outer supervisor/transfer/checkpoint construction are not a complete lifecycle cost. No BP time comparator.",
+    "known_stderr": {
+      "path": "research/hcsn_continuation_20261228/editing/results/pocket4_v1/qualification.stderr",
+      "bytes": 110,
+      "sha256": "750c6c0facb6027d81ae964415a98f8fa181fed4ef4821b164bb0aa0c9404b48",
+      "git_blob": "be816c7e9ac2d6881963ed6ce01f43c3595a39b8",
+      "retrieved_from": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2182140cc7345f7901e5e6541736449bcb6163ce/research/hcsn_continuation_20261228/editing/results/pocket4_v1/qualification.stderr",
+      "head": "2182140cc7345f7901e5e6541736449bcb6163ce"
+    }
+  },
+  "collection_report_digest_checks": [
+    {
+      "path": "research/hcsn_continuation_20261228/editing/results/local_v2/resume/REPORT.json",
+      "expected": "ee630e2dbc11babbf506cc1a74a90b2f464a6e31ee37507d8227eb761af5ce2a",
+      "actual": "ee630e2dbc11babbf506cc1a74a90b2f464a6e31ee37507d8227eb761af5ce2a",
+      "matched": true
+    },
+    {
+      "path": "research/hcsn_continuation_20261228/editing/results/pocket4_v1/results_0p1b/adopt/REPORT.json",
+      "expected": "593ff0a06621e01bd0f4bbdfc1532d8eb231841c27ab13bf0ddf0514bb522710",
+      "actual": "593ff0a06621e01bd0f4bbdfc1532d8eb231841c27ab13bf0ddf0514bb522710",
+      "matched": true
+    },
+    {
+      "path": "research/hcsn_continuation_20261228/editing/results/pocket4_v1/results_0p1b/baseline/REPORT.json",
+      "expected": "a5a07ae17fd2f0e384ae9315a2d191a15095e296a53e685f8378411b37ad1e51",
+      "actual": "a5a07ae17fd2f0e384ae9315a2d191a15095e296a53e685f8378411b37ad1e51",
+      "matched": true
+    },
+    {
+      "path": "research/hcsn_continuation_20261228/editing/results/pocket4_v1/results_0p1b/resume/REPORT.json",
+      "expected": "b0cf57e4e8ff0f0feabbc1ff9e4a3bdfc8f2161d1ff4a98591e31a2af0dff4e1",
+      "actual": "b0cf57e4e8ff0f0feabbc1ff9e4a3bdfc8f2161d1ff4a98591e31a2af0dff4e1",
+      "matched": true
+    }
+  ],
+  "encoder_current_freeze_checks": [
+    {
+      "path": "tools/hcsn/event_encoder_task_20261228/data.py",
+      "expected": "2f8a12bf566df9ec2eab14b8fe42ee26b58266d4f186fbf86fa6aa7a8bb1ba98",
+      "actual": "2f8a12bf566df9ec2eab14b8fe42ee26b58266d4f186fbf86fa6aa7a8bb1ba98",
+      "matched": true
+    },
+    {
+      "path": "tools/hcsn/event_encoder_task_20261228/models.py",
+      "expected": "a2dac81d8cb60938ff4a4f42854d28617dfcbba3fb03c6aba3b51f96400785a3",
+      "actual": "a2dac81d8cb60938ff4a4f42854d28617dfcbba3fb03c6aba3b51f96400785a3",
+      "matched": true
+    },
+    {
+      "path": "tools/hcsn/event_encoder_task_20261228/shared.py",
+      "expected": "4c9adabddec3016a40eb266191e626e15be1c674512e75b9413aa62956d2776c",
+      "actual": "4c9adabddec3016a40eb266191e626e15be1c674512e75b9413aa62956d2776c",
+      "matched": true
+    },
+    {
+      "path": "tools/hcsn/event_encoder_task_20261228/headfit.py",
+      "expected": "1c23b0d68d2077a084e589b558afdf3cade8f40f3a0bb05ff1b86a1215cc28cc",
+      "actual": "1c23b0d68d2077a084e589b558afdf3cade8f40f3a0bb05ff1b86a1215cc28cc",
+      "matched": true
+    },
+    {
+      "path": "tools/hcsn/event_encoder_task_20261228/fit.py",
+      "expected": "14561827650a979ca9c87e7874e2455389dec7e3eeb356907a065aa613a32b53",
+      "actual": "14561827650a979ca9c87e7874e2455389dec7e3eeb356907a065aa613a32b53",
+      "matched": true
+    },
+    {
+      "path": "tools/hcsn/event_encoder_task_20261228/train.py",
+      "expected": "b3141c1b36033f6747c2b15100be314d85bce61920e0237c2c95cbbffb91d5a0",
+      "actual": "b3141c1b36033f6747c2b15100be314d85bce61920e0237c2c95cbbffb91d5a0",
+      "matched": true
+    },
+    {
+      "path": "tools/hcsn/event_encoder_task_20261228/evaluate.py",
+      "expected": "88344fca81917088eb355496c2358360273f3832ae8e2f713652340635122ab2",
+      "actual": "88344fca81917088eb355496c2358360273f3832ae8e2f713652340635122ab2",
+      "matched": true
+    },
+    {
+      "path": "tools/hcsn/event_encoder_task_20261228/selection.py",
+      "expected": "b22ed7befde88df515821f6694bfac827d7ceadcbe5e4d14680d29b6e8e23f61",
+      "actual": "b22ed7befde88df515821f6694bfac827d7ceadcbe5e4d14680d29b6e8e23f61",
+      "matched": true
+    },
+    {
+      "path": "research/hcsn_continuation_20261228/encoder/PROTOCOL.json",
+      "expected": "280a634a28bb16a246022eab825d97f28bf7fa0a3fe8542e670cf048c5a0c530",
+      "actual": "280a634a28bb16a246022eab825d97f28bf7fa0a3fe8542e670cf048c5a0c530",
+      "matched": true
+    },
+    {
+      "path": "tools/hcsn/event_encoder_task_20261228/qualify.py",
+      "expected": "29cb923d9a0f7a42e4df51ae03b9cb6d808be28105dff9bd18e8a5a1e0cf6a05",
+      "actual": "29cb923d9a0f7a42e4df51ae03b9cb6d808be28105dff9bd18e8a5a1e0cf6a05",
+      "matched": true
+    },
+    {
+      "path": "tools/hcsn/event_encoder_task_20261228/run_suite.py",
+      "expected": "82282172c4084a3ee40490f7d536aca8442ee0db3443be19df62962629bd1246",
+      "actual": "82282172c4084a3ee40490f7d536aca8442ee0db3443be19df62962629bd1246",
+      "matched": true
+    }
+  ],
+  "encoder_current_freeze_outside_acquired_set": [
+    {
+      "path": "tools/hcsn/linear_work_scan_20261228/scan.py",
+      "expected": "322f81cda5dacd595b13de14c6253fcb03bdc5156d2959c5a74efea543e3afcb",
+      "scope": "outside this reviewer acquired source set"
+    },
+    {
+      "path": "tools/hcsn/linear_work_scan_20261228/stem.py",
+      "expected": "85d35a2f23c0d4ea72e10fa9e60d5f0227a71656a4654153b07fb35dd0581ff3",
+      "scope": "outside this reviewer acquired source set"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "expected": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+      "scope": "outside this reviewer acquired source set"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "expected": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "scope": "outside this reviewer acquired source set"
+    }
+  ],
+  "encoder_declared_primary_gpu_fits_started": false,
+  "encoder_declared_test_model_scoring_performed": false,
+  "encoder_results_tree": {
+    "git_tree": "e2398f35b7e3033e4d0658135ba5979b2e1f32b9",
+    "truncated": false,
+    "blobs": [
+      {
+        "path": "cpu_functional_v1/QUALIFICATION.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e7c65f8c45048f31d35ccd36ba6e14e77b7be36b",
+        "size": 5194,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/e7c65f8c45048f31d35ccd36ba6e14e77b7be36b"
+      },
+      {
+        "path": "cpu_pipeline_probe_raw_ridge/TRAIN.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0a7d58eb39190f956cc1bf742ab6f89a3ffdf40c",
+        "size": 24241,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/0a7d58eb39190f956cc1bf742ab6f89a3ffdf40c"
+      },
+      {
+        "path": "cpu_pipeline_probe_raw_ridge_v2/TRAIN.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e6d4cf6c83c66bb9588c5db866be8d372e8e9edb",
+        "size": 25007,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/e6d4cf6c83c66bb9588c5db866be8d372e8e9edb"
+      }
+    ]
+  },
+  "encoder_probe": {
+    "arm": "raw_ridge",
+    "seed": 0,
+    "test_opened": false,
+    "total_wall_seconds": 0.7520223980000083,
+    "linear_solves": 4,
+    "body_backward_steps": 0,
+    "optimizer_steps": 0,
+    "selected": {
+      "candidate": 0,
+      "checkpoint": {
+        "path": "candidate_00.npz",
+        "sha256": "d9b2569abc9c1057ffcd373d792b88831338b5f5ffc2c0338aa83509628da86c",
+        "bytes": 1106
+      }
+    },
+    "validation_accuracy": 0.809495896834701,
+    "validation_cross_entropy": 1.3922952421338632,
+    "selected_temperature": 0.1,
+    "saved_candidate_count": 4,
+    "current_source_pins_checked": [
+      "tools/hcsn/event_encoder_task_20261228/data.py",
+      "tools/hcsn/event_encoder_task_20261228/models.py",
+      "tools/hcsn/event_encoder_task_20261228/shared.py",
+      "tools/hcsn/event_encoder_task_20261228/headfit.py",
+      "tools/hcsn/event_encoder_task_20261228/fit.py",
+      "tools/hcsn/event_encoder_task_20261228/train.py",
+      "tools/hcsn/event_encoder_task_20261228/evaluate.py",
+      "tools/hcsn/event_encoder_task_20261228/selection.py",
+      "research/hcsn_continuation_20261228/encoder/PROTOCOL.json"
+    ]
+  },
+  "suffix_git_identity_only": [
+    {
+      "run": "pocket4_v1",
+      "adopt": {
+        "path": "results_0p1b/adopt/SUFFIX.npz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4ae633f3e42c6483644e1ddc42de48247e2dfa0b",
+        "size": 215934,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/4ae633f3e42c6483644e1ddc42de48247e2dfa0b"
+      },
+      "resume": {
+        "path": "results_0p1b/resume/SUFFIX.npz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4ae633f3e42c6483644e1ddc42de48247e2dfa0b",
+        "size": 215934,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/4ae633f3e42c6483644e1ddc42de48247e2dfa0b"
+      },
+      "scope": "Git blob/size equality only; this audit did not download, unpack or recompute NPZ model arrays"
+    },
+    {
+      "run": "local_v2",
+      "adopt": {
+        "path": "adopt/SUFFIX.npz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ce8a3b39b068e806f2477f174c69d1b779ed3296",
+        "size": 4990,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/ce8a3b39b068e806f2477f174c69d1b779ed3296"
+      },
+      "resume": {
+        "path": "resume/SUFFIX.npz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ce8a3b39b068e806f2477f174c69d1b779ed3296",
+        "size": 4990,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/ce8a3b39b068e806f2477f174c69d1b779ed3296"
+      },
+      "scope": "Git blob/size equality only; this audit did not download, unpack or recompute NPZ model arrays"
+    }
+  ],
+  "limitations": [
+    "This is review of another thread's published original records, not this reviewer's experiment.",
+    "Only the acquired source/data-report blobs were read and hashed. Full archive bytes and the 0.1B checkpoint were not independently downloaded in this audit.",
+    "The recorded COLLECTION_VERIFICATION is a prior producer result. This audit separately compares its available report digests and Git suffix blob identities.",
+    "Absence of formal GPU results is limited to the pinned published encoder tree and its SOURCE_FREEZE; it is not a claim about uncommitted/private host activity.",
+    "Python HCSNStem, this new task-specific HAR encoder, and the research branch Rust ridge/circuit modules are distinct implementations.",
+    "No release, reward, production, cryptographic or broad semantic authority is established."
+  ]
+}

@@ -105,7 +105,14 @@ pub(crate) struct Fixture {
 
 impl Fixture {
     pub async fn new(mode: WitnessMode) -> Self {
-        let root = tempfile::tempdir().expect("temporary root");
+        Self::with_capacity(mode, /*capacity*/ 1).await
+    }
+
+    pub async fn with_capacity(mode: WitnessMode, capacity: usize) -> Self {
+        Self::with_root(mode, capacity, tempfile::tempdir().expect("temporary root")).await
+    }
+
+    pub async fn with_root(mode: WitnessMode, capacity: usize, root: tempfile::TempDir) -> Self {
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone()).expect("fleet root");
@@ -190,7 +197,7 @@ impl Fixture {
             replay,
             Arc::clone(&learning),
             artifact_owner(&canonical.join("artifacts"), now),
-            1,
+            capacity,
         )
         .expect("native bootstrap");
         let mut config = config

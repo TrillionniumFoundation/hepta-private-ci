@@ -1,0 +1,506 @@
+{
+  "schema": "hepta.memory-router.cold-query-owner-controls.v1",
+  "status": "prospective_no_execution",
+  "source_base": "ef18d00de45067df2c1774c2a7517a36054e4e56",
+  "original_continuation_source": "14256e7b573f4445fbb2aec12432a3c0af5563b4",
+  "unchanged_original_project_files": 57,
+  "original_first_suite_remains": "failed",
+  "previous_control_replays": 0,
+  "stopping_proof": {
+    "commit": "9a5e29816316f4c0a97ddba45abf220e43bb4410",
+    "path": "research/cell_federation/memory_router_adapter/stopping/DERIVATION_V2.md",
+    "sha256": "1127a9075ae3b89fb1eaa6990ece3ff7e7a7176ddee193baceba573cd88812b0"
+  },
+  "query_epoch_proof_sha256": "35ec616091393933613751f989cdc9bce961cfe3b875916bfb92cc0e3466955a",
+  "risk_source_commit": "a73fdef1fe48b88b9affe115d74988acc121c34a",
+  "risk_sources": [
+    {
+      "blob": "7bb741217df85cb3e6fa82efb7775c89228816e5",
+      "bytes": 12276,
+      "imports": [
+        "contextlib",
+        "dataclasses",
+        "fractions",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "re",
+        "sequential_utility",
+        "sqlite3"
+      ],
+      "path": "tools/cell_learning/risk_budget_ledger.py",
+      "project_dependencies": [
+        "sequential_utility"
+      ],
+      "sha256": "de29fcd583cce4622fb073267f74531c766c5ab6d40ee850b950df7dd98de566"
+    },
+    {
+      "blob": "25c9cd7ad3de621096621c0c81fd3de1e4d7ef96",
+      "bytes": 9688,
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "re"
+      ],
+      "path": "tools/cell_learning/sequential_utility.py",
+      "project_dependencies": [],
+      "sha256": "9c0999b172030505562fb9d05f81bedd511e35970d2e7f4f6fdd40ce13a9d573"
+    }
+  ],
+  "compiled_build_sha256": "4b6f194fd29ada4060d541a3ef0ea4c130023c4d8bd3860bafbe8baea2516532",
+  "rust_binary_sha256": "3f82fbef263f2fb681187da65fadb229546226976b11e1c75a32831b3ce4e961",
+  "scientific_contract": {
+    "owner_context_limit": 4,
+    "entry_attempt_limit": 8,
+    "Q": 16777216,
+    "H": {
+      "serial": 4,
+      "atomic_batch": 2
+    },
+    "D": 2,
+    "alpha": "27/32",
+    "physical_error": "5/(4Q)",
+    "target": "1/16",
+    "cold_center": [
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608
+    ],
+    "fallback_transitions": {
+      "serial": 78,
+      "atomic_batch": 52
+    },
+    "batch_computation": "sequential"
+  },
+  "artifact_fixture": {
+    "format": "MemoryCellArtifactV1/HMCELL3",
+    "input_dimension": 1,
+    "hidden_width": 1,
+    "output_heads": 4,
+    "quantization_scale": 4096,
+    "input_to_hidden_q12": [
+      4096
+    ],
+    "hidden_bias_q12": [
+      0
+    ],
+    "hidden_to_outputs_q12": [
+      4096,
+      -4096,
+      2048,
+      -2048
+    ],
+    "output_biases_q12": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "training": false,
+    "parameter_edits_during_query": false,
+    "raw_queries": "one actual little-endian i16 Q12 word; identity profile only",
+    "expected_raw_logits_q24": {
+      "0": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "1024": [
+        4194304,
+        -4194304,
+        2097152,
+        -2097152
+      ],
+      "2048": [
+        8388608,
+        -8388608,
+        4194304,
+        -4194304
+      ],
+      "4096": [
+        16777216,
+        -16777216,
+        8388608,
+        -8388608
+      ],
+      "-4096": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "scope": "synthetic fixed artifact; actual Rust constructor/port/raw prediction, no NeuronRuntime execute or production SparseConfig admission"
+  },
+  "schedules": {
+    "value_ages": "At pretransition k: (k+r)%(min(k,2)+1) for r=0..7.",
+    "feature_ages": "At pretransition k: (k+2*r+1)%(min(k,2)+1) for r=0..7.",
+    "cells": "Original round-robin blocks use only context-local k,H,B.",
+    "finish_checkpoints": "One finish at tau=0; then after every successful tau divisible by H, plus the exact fallback endpoint if not divisible. Stop immediately on first successful close.",
+    "other_context_work_does_not_count_H": true,
+    "parameter_age": "No varying parameters within a context: the complete actual map is fixed."
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "name": "serial_four_queries_one_owner",
+      "scheduler": "serial",
+      "queries_q12": [
+        0,
+        1024,
+        2048,
+        4096
+      ],
+      "budget": {
+        "rust_child_entries_max": 4,
+        "rust_child_returns_max": 4,
+        "top_level_memory_method_requests_max": 12,
+        "top_level_memory_method_returns_max": 12,
+        "raw_prediction_requests_max": 4,
+        "raw_prediction_returns_max": 4,
+        "owner_slot_invocations_max": 312,
+        "owned_host_worker_entries_max": 312,
+        "host_pair_function_requests_max": 312,
+        "host_pair_function_returns_max": 312,
+        "cell_state_publications_max": 312,
+        "risk_observer_snapshot_requests_max": 801,
+        "risk_observer_snapshot_returns_max": 801
+      },
+      "obligations": [
+        "Each context uses one actual readout and the identical artifact, manifest, selected configuration, compiled build and canonical generation zero.",
+        "Each entry publishes actual center words, singleton local history and all-none latest updates, while owner, worker, risk and global claim identities continue.",
+        "One finish attempt at local tau zero remains active with unavailable residual and envelope 1/2. Subsequent execution stops at the first registered checkpoint with a passing OR gate.",
+        "After context 1 closes, the external fixture utility owner appends exactly one reservation. Query code only observes the extended unchanged prefix.",
+        "After first close, reject second adoption, consumed context label, changed-artifact permit and copied permit without actual readout or state loss.",
+        "After four closes reject fifth-context entry before new Rust dispatch. Reject a second EpochOwner attempting to claim the same risk observer/workers.",
+        "Keep latest actual materialized inputs beyond D=2 pruning and match each latest returned pair to its current Cell state.",
+        "On original recorded context data only, pure diagnostic refuses a foreign materialization issuer, old context binding, and nonbaseline but gain-admissible features. These three checks execute no Cell or Memory method."
+      ]
+    },
+    {
+      "id": "Q02",
+      "name": "batch_cold_query_after_old_input_revocation",
+      "scheduler": "atomic_batch",
+      "queries_q12": [
+        -4096,
+        4096
+      ],
+      "budget": {
+        "rust_child_entries_max": 2,
+        "rust_child_returns_max": 2,
+        "top_level_memory_method_requests_max": 6,
+        "top_level_memory_method_returns_max": 6,
+        "raw_prediction_requests_max": 2,
+        "raw_prediction_returns_max": 2,
+        "owner_slot_invocations_max": 208,
+        "owned_host_worker_entries_max": 208,
+        "host_pair_function_requests_max": 208,
+        "host_pair_function_returns_max": 208,
+        "cell_state_publications_max": 104,
+        "risk_observer_snapshot_requests_max": 321,
+        "risk_observer_snapshot_returns_max": 321
+      },
+      "obligations": [
+        "Both slots read the same frozen prestate/map and one whole batch publishes after both complete.",
+        "Converge/close first context, revoke its input-source key, and enter a second authorized separately configured input-source scope.",
+        "Second center/history copy no old values, while old revocation, complete closed context, all claims, owner and risk remain.",
+        "The artifact remains identical and its model-source grant remains active. Old input revocation is not renewed by the new query.",
+        "These controlled scopes are not a claim of independent statistical sources or parallel speed."
+      ]
+    },
+    {
+      "id": "Q03",
+      "name": "pre_adoption_scope_and_private_ownership",
+      "scheduler": "serial",
+      "queries_q12": [
+        0
+      ],
+      "budget": {
+        "rust_child_entries_max": 0,
+        "rust_child_returns_max": 0,
+        "top_level_memory_method_requests_max": 0,
+        "top_level_memory_method_returns_max": 0,
+        "raw_prediction_requests_max": 0,
+        "raw_prediction_returns_max": 0,
+        "owner_slot_invocations_max": 0,
+        "owned_host_worker_entries_max": 0,
+        "host_pair_function_requests_max": 0,
+        "host_pair_function_returns_max": 0,
+        "cell_state_publications_max": 0,
+        "risk_observer_snapshot_requests_max": 1,
+        "risk_observer_snapshot_returns_max": 1
+      },
+      "obligations": [
+        "Regular enter before explicit adoption refuses.",
+        "A copied InputPermit with identical public fields refuses exact-object ownership.",
+        "A configured changed-artifact permit refuses the planned model binding.",
+        "Preflight refusals leave the original unadopted snapshot and zero execution claims unchanged."
+      ]
+    },
+    {
+      "id": "Q04",
+      "name": "actual_sqlite_prefix_rollback_refusal",
+      "scheduler": "serial",
+      "queries_q12": [
+        0
+      ],
+      "budget": {
+        "rust_child_entries_max": 0,
+        "rust_child_returns_max": 0,
+        "top_level_memory_method_requests_max": 0,
+        "top_level_memory_method_returns_max": 0,
+        "raw_prediction_requests_max": 0,
+        "raw_prediction_returns_max": 0,
+        "owner_slot_invocations_max": 0,
+        "owned_host_worker_entries_max": 0,
+        "host_pair_function_requests_max": 0,
+        "host_pair_function_returns_max": 0,
+        "cell_state_publications_max": 0,
+        "risk_observer_snapshot_requests_max": 2,
+        "risk_observer_snapshot_returns_max": 2
+      },
+      "obligations": [
+        "Seed one actual local RiskLedger reservation and bind it in the owner-created observation.",
+        "In this isolated negative fixture, use a real SQLite transaction to delete the reservation; retain the original database and exact tamper command.",
+        "adopt_and_enter observes the shorter valid ledger prefix and refuses before Rust dispatch.",
+        "Keep the observer's previous prefix/failed flag, consumed entry label and owner poison; query code never creates/reserves/refunds a trial.",
+        "This establishes neither rollback detection before the first observation nor distributed anti-rollback."
+      ]
+    },
+    {
+      "id": "Q05",
+      "name": "input_revocation_before_readout",
+      "scheduler": "serial",
+      "queries_q12": [
+        0
+      ],
+      "budget": {
+        "rust_child_entries_max": 0,
+        "rust_child_returns_max": 0,
+        "top_level_memory_method_requests_max": 0,
+        "top_level_memory_method_returns_max": 0,
+        "raw_prediction_requests_max": 0,
+        "raw_prediction_returns_max": 0,
+        "owner_slot_invocations_max": 0,
+        "owned_host_worker_entries_max": 0,
+        "host_pair_function_requests_max": 0,
+        "host_pair_function_returns_max": 0,
+        "cell_state_publications_max": 0,
+        "risk_observer_snapshot_requests_max": 2,
+        "risk_observer_snapshot_returns_max": 2
+      },
+      "obligations": [
+        "Revoke the actual configured input key after owner creation.",
+        "Adoption is denied by its input guard before Memory dispatch; retain prior state, consumed claim and poison.",
+        "Retain raw revocation/denial/risk observations and known-zero computation counts."
+      ]
+    },
+    {
+      "id": "Q06",
+      "name": "model_revocation_after_actual_readout",
+      "scheduler": "serial",
+      "queries_q12": [
+        4096
+      ],
+      "budget": {
+        "rust_child_entries_max": 1,
+        "rust_child_returns_max": 1,
+        "top_level_memory_method_requests_max": 3,
+        "top_level_memory_method_returns_max": 3,
+        "raw_prediction_requests_max": 1,
+        "raw_prediction_returns_max": 1,
+        "owner_slot_invocations_max": 0,
+        "owned_host_worker_entries_max": 0,
+        "host_pair_function_requests_max": 0,
+        "host_pair_function_returns_max": 0,
+        "cell_state_publications_max": 0,
+        "risk_observer_snapshot_requests_max": 2,
+        "risk_observer_snapshot_returns_max": 2
+      },
+      "obligations": [
+        "A registered _readout wrapper calls the original once and retains its true private origin and full actual Rust prefix.",
+        "After real readout return and before the final model guard, revoke that exact model AuthorityKey.",
+        "Publication refuses: no artifact/context becomes adopted. Keep the actual origin, consumed entry claim, charged cost and owner poison.",
+        "The wrapper is a registered fault control, not a changed model algorithm."
+      ]
+    },
+    {
+      "id": "Q07",
+      "name": "true_old_context_response_and_no_half_batch",
+      "scheduler": "atomic_batch",
+      "queries_q12": [
+        0,
+        4096
+      ],
+      "budget": {
+        "rust_child_entries_max": 2,
+        "rust_child_returns_max": 2,
+        "top_level_memory_method_requests_max": 6,
+        "top_level_memory_method_returns_max": 6,
+        "raw_prediction_requests_max": 2,
+        "raw_prediction_returns_max": 2,
+        "owner_slot_invocations_max": 106,
+        "owned_host_worker_entries_max": 105,
+        "host_pair_function_requests_max": 105,
+        "host_pair_function_returns_max": 105,
+        "cell_state_publications_max": 52,
+        "risk_observer_snapshot_requests_max": 164,
+        "risk_observer_snapshot_returns_max": 164
+      },
+      "obligations": [
+        "Converge/close the first actual context; retain slot 1's original privately issued latest Cell-1 response.",
+        "Enter the second context through its own actual Rust readout and center initialization.",
+        "In its first batch slot 0 executes one real new host pair. The registered slot-1 wrapper returns the original old-context response unchanged, executing zero new pairs.",
+        "The response is genuinely old-worker-issued but is refused for the new exact request/context.",
+        "No new half batch publishes: tau zero, center, initial history and all-none latest remain with poison. Retain the real slot-0 cost and replayed original receipt."
+      ]
+    },
+    {
+      "id": "Q08",
+      "name": "completion_observation_unavailable",
+      "scheduler": "atomic_batch",
+      "queries_q12": [
+        2048
+      ],
+      "budget": {
+        "rust_child_entries_max": 1,
+        "rust_child_returns_max": 1,
+        "top_level_memory_method_requests_max": 3,
+        "top_level_memory_method_returns_max": 3,
+        "raw_prediction_requests_max": 1,
+        "raw_prediction_returns_max": 1,
+        "owner_slot_invocations_max": 1,
+        "owned_host_worker_entries_max": 1,
+        "host_pair_function_requests_max": 1,
+        "host_pair_function_returns_max": 1,
+        "cell_state_publications_max": 0,
+        "risk_observer_snapshot_requests_max": 4,
+        "risk_observer_snapshot_returns_max": 4
+      },
+      "obligations": [
+        "After one real slot-0 host pair returns, a registered observation fault makes its quiescent check report unavailable.",
+        "The actual synchronous pair has ended; this tests unavailable completion observation, not a physically still-running native job.",
+        "Both governed dispatch prefixes remain unresolved at the owner boundary. Retain old whole state/history/latest and poison.",
+        "Further query/advance operations refuse. Restoring the observation shim does not clear registry unresolved state or owner poison.",
+        "No second-slot pair or additional Memory readout occurs."
+      ]
+    },
+    {
+      "id": "Q09",
+      "name": "real_thread_owner_and_input_revoke_order",
+      "scheduler": "serial",
+      "queries_q12": [
+        1024
+      ],
+      "budget": {
+        "rust_child_entries_max": 1,
+        "rust_child_returns_max": 1,
+        "top_level_memory_method_requests_max": 3,
+        "top_level_memory_method_returns_max": 3,
+        "raw_prediction_requests_max": 1,
+        "raw_prediction_returns_max": 1,
+        "owner_slot_invocations_max": 1,
+        "owned_host_worker_entries_max": 1,
+        "host_pair_function_requests_max": 1,
+        "host_pair_function_returns_max": 1,
+        "cell_state_publications_max": 1,
+        "risk_observer_snapshot_requests_max": 6,
+        "risk_observer_snapshot_returns_max": 6
+      },
+      "obligations": [
+        "Use real Python threads and Events/Barrier, without sleep/busy loops, to pause one actual pair call before its arithmetic function runs.",
+        "While advance owns its locks, a revoke caller and an old-snapshot enter caller begin. Nonblocking lock probes and recorded Events bind this ordering.",
+        "Release the pair: verify one real pair and one publication, stale enter refusal and successful waiting input revocation.",
+        "A following advance is denied by the input guard with zero additional pairs, preserving tau one/state/latest and poison.",
+        "Every thread must join within finite declared waits. Any surviving thread triggers an independent create-only unknown-completion file without shared owner/builder/registry/journal locks; no later case runs."
+      ]
+    }
+  ],
+  "aggregate_maximums": {
+    "rust_child_entries_max": 11,
+    "rust_child_returns_max": 11,
+    "top_level_memory_method_requests_max": 33,
+    "top_level_memory_method_returns_max": 33,
+    "raw_prediction_requests_max": 11,
+    "raw_prediction_returns_max": 11,
+    "owner_slot_invocations_max": 628,
+    "owned_host_worker_entries_max": 627,
+    "host_pair_function_requests_max": 627,
+    "host_pair_function_returns_max": 627,
+    "cell_state_publications_max": 469,
+    "risk_observer_snapshot_requests_max": 1303,
+    "risk_observer_snapshot_returns_max": 1303,
+    "head_edit_bound_calls": 0,
+    "setup_risk_ledgers": 9,
+    "fixture_risk_reservations": 10,
+    "real_concurrency_threads": 3,
+    "hia_native_cell_scalar_calls": 0,
+    "ordinary_execute_calls": 0,
+    "picard_or_new_reference_trajectory_calls": 0,
+    "statistical_units_or_evaluator_releases": 0
+  },
+  "risk_fixture": {
+    "global_alpha": "1/100",
+    "maximum_trials": 8,
+    "seed_reservations_per_case": 1,
+    "additional_reservations": {
+      "Q01": 1
+    },
+    "query_owner_reservation_calls": 0,
+    "comparator_or_eprocess_units": 0,
+    "notes": "The original utility RiskLedger creates each isolated control fixture before its new owner, seeds one unexecuted reserved-contract identity, and extends Q01 once. This is not resetting a ledger between that owner's queries. Q04's isolated tamper is an explicit negative control, not a refund API."
+  },
+  "accounting": {
+    "limits_are": "Upper bounds: early sufficient stopping changes actual host and SQLite counts. Never force work merely to reach a ceiling.",
+    "rust_methods": "Initial only: artifact constructor, port constructor, one raw prediction. Internal work is included in exact owned child cost, not another top-level method.",
+    "workers": "Count owner slot invocation, actual owned worker entry, actual exact_integer_step request/return, and state publication separately. Q07 includes one replayed old response with no new worker/pair execution.",
+    "diagnostics": "Separate checking arithmetic, no Memory/Cell methods. Four fixed cold-envelope boundary checks (k=12,13; both schedulers) and three Q01 recorded-data metadata refusals are included.",
+    "risk": "Observe attempts and actual RiskLedger.snapshot requests/returns are distinct. Q04 has one observer refusal after its real snapshot returned. The fixture utility owner retains its own create/reserve/tamper accounting.",
+    "cache": "No exp_bounds cache clearing across the suite. Preserve before/after cache_info per case and whole qualification process, separating returned interval order from actual cache misses.",
+    "costs": "Exact owned-PID wait4 for Rust; own harness CPU/wall and complete case cost include source checks, SQLite, serialization/fsync, shutdown and readback. Do not sum nested rusage.",
+    "failure": "First unexpected failure stops all subsequent cases. Preserve attempted/returned/unknown and not-attempted lists; no completed case/origin rerun, threshold change or enlarged budget.",
+    "unknown": "Unreturned/unmatched prefixes remain unknown/null. Q08's unavailable observation is labelled separately from physically active computation. Unjoined threads never become a retryable owner."
+  },
+  "finite_thread_control": {
+    "case": "Q09",
+    "thread_count": 3,
+    "event_wait_seconds": 10,
+    "join_seconds_per_thread": 10,
+    "final_finite_cleanup_join_seconds_per_thread": 3,
+    "sleep_or_busy_work": false,
+    "on_unjoined": "Independent create-only completion-unknown file, no shared locks or evolving shared results, no later case."
+  },
+  "publication": {
+    "individual_control_json_limit": 1048576,
+    "complete_transitions": "Separate bounded per-transition files; do not collect the whole trace into one 1 MiB control file.",
+    "original_streams": "Bounded original worker files plus raw owner, authority, risk and control event streams; seal and read back frozen byte/record budgets.",
+    "full_ready_returned_failure_chains": true
+  },
+  "execution_gate": {
+    "full_source_and_exact_command_review_required": true,
+    "source_parsing_is_model_or_control_execution": false,
+    "new_model_or_control_calls_so_far": 0,
+    "prohibited_shortcuts": [
+      "Old reference trajectory recomputation",
+      "Sleep/busy work to create overlap",
+      "Clearing risk/authority/exposure state between queries",
+      "Artifact edits disguised as query entry",
+      "Turning query repetition into training, semantic utility or reward evidence"
+    ]
+  },
+  "evidence": {
+    "raw_originals": true,
+    "source_before_after": true,
+    "all_api_and_worker_prefixes": true,
+    "owner_whole_state_and_latest_records": true,
+    "ledger_and_tamper_files": true,
+    "separate_source_and_evidence_commits": true
+  }
+}

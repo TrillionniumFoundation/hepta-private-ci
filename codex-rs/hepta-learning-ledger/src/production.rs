@@ -56,6 +56,9 @@ use crate::freeze_dataset_receipt_v3;
 use crate::validate_candidate_set_completeness;
 use crate::verify_dataset_snapshot_receipt_v3;
 
+#[path = "current_frontier.rs"]
+mod current_frontier;
+
 #[path = "historical_append.rs"]
 mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;
@@ -248,6 +251,16 @@ impl LedgerWriter {
     #[must_use]
     pub const fn trust_generation(&self) -> u64 {
         self.trust.generation()
+    }
+
+    /// Borrow this writer's actual activation for a synchronous read-only check.
+    /// The caller retains its existing owner lock and current-host fence.
+    /// This does not rotate trust, create a signer, or grant admission.
+    pub fn with_activated_trust<T>(
+        &self,
+        operation: impl FnOnce(&ActivatedLearningTrustV1) -> T,
+    ) -> T {
+        operation(&self.trust)
     }
 
     pub fn snapshot(&self) -> Result<LedgerSnapshot, ProductionLedgerError> {

@@ -20,6 +20,10 @@ use crate::FinalHoldoutJournalV1;
 
 const MAX_RECORDS: usize = 1_000_000;
 
+#[path = "fenced_holdout_original.rs"]
+mod original;
+pub use original::FinalHoldoutCurrentStoreV1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct HoldoutWriterFenceV1 {
     pub owner_id: StableId,

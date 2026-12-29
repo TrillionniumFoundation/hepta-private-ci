@@ -1,0 +1,82 @@
+{
+  "requestId": "canonical.native.request",
+  "principalScopeDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+  "intentDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+  "structuredIntent": {
+    "successPredicates": [
+      {
+        "predicateId": "task.success",
+        "unit": "ratio",
+        "comparator": "gte",
+        "boundQ32": 2147483648,
+        "evidenceSourceId": "observer.task",
+        "terminal": false
+      }
+    ],
+    "terminalConditions": [
+      {
+        "predicateId": "task.terminal",
+        "unit": "boolean",
+        "comparator": "eq",
+        "boundQ32": 4294967296,
+        "evidenceSourceId": "observer.task",
+        "terminal": true
+      }
+    ],
+    "legalActionClasses": [
+      "read"
+    ],
+    "forbiddenActionClasses": [],
+    "confirmationActionClasses": [],
+    "constraints": [
+      {
+        "constraintId": "latency.ceiling",
+        "unit": "micros",
+        "comparator": "lte",
+        "boundQ32": 5000,
+        "evidenceSourceId": "observer.clock",
+        "terminal": false
+      }
+    ],
+    "softDimensions": [
+      {
+        "dimensionId": "quality",
+        "unit": "ratio",
+        "direction": "maximize",
+        "minimumWeightQ32": 0,
+        "maximumWeightQ32": 4294967296
+      }
+    ],
+    "evidenceRequirements": [
+      {
+        "requirementId": "evidence.quality",
+        "evidenceSourceId": "observer.evidence",
+        "minimumConfidencePpm": 900000,
+        "terminal": true
+      }
+    ],
+    "resources": {
+      "timeMicros": 10000,
+      "tokenCount": 1000,
+      "computeMicros": 50000,
+      "memoryBytes": 1048576,
+      "networkBytes": 0,
+      "externalEffectCount": 0
+    },
+    "risk": {
+      "riskClass": "low",
+      "abstentionRule": "ask",
+      "rollbackClass": "reversible",
+      "compensationRequired": false
+    },
+    "provenance": {
+      "sourceDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "normalizationProfileDigest": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  },
+  "sourceTrustClass": "authorized_adapter",
+  "locale": "en-US",
+  "observedAt": "2025-01-01T00:00:00Z",
+  "deadline": "2099-01-01T00:00:00Z",
+  "inputSchemaDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+}

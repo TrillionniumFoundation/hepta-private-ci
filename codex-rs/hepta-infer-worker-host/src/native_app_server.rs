@@ -108,6 +108,7 @@ mod durable_learning;
 pub use durable_learning::NativeDurableCaptureV1;
 pub use durable_learning::NativeDurableLearningRunOutputV1;
 pub use durable_learning::NativeDurableTerminalLearningV1;
+pub use durable_learning::NativeDurableTerminalRecoveryV1;
 
 use tokio::time::Instant;
 use tokio::time::timeout;

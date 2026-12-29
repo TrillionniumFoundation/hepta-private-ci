@@ -1,0 +1,584 @@
+{
+  "assumption_failures": {
+    "actual_domain": [],
+    "current_map": [],
+    "fairness": [],
+    "fixed_point_drift": [],
+    "gain": [],
+    "map_fixed_point": [],
+    "map_invariance": [],
+    "read_delay": [],
+    "update_error": []
+  },
+  "checks": {
+    "assumptions_hold_on_recorded_horizon": true,
+    "maps_preserve_box_even_with_any_bounded_error": true,
+    "recurrence_all_hold": true,
+    "rolling_envelope_all_hold": true,
+    "transient_all_hold": true,
+    "valid_theorem_case": true
+  },
+  "constructive_observation": {
+    "consecutive_states_differ": true,
+    "cycle_values": [
+      "4/3",
+      "2/3"
+    ],
+    "no_common_fixed_point": true,
+    "two_cycle_exact": true
+  },
+  "expected_behavior_passed": true,
+  "maps": [
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "intercept": [
+        "0/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 0
+    },
+    {
+      "fixed_point": [
+        "2/1"
+      ],
+      "intercept": [
+        "1/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 1
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "intercept": [
+        "0/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 2
+    },
+    {
+      "fixed_point": [
+        "2/1"
+      ],
+      "intercept": [
+        "1/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 3
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "intercept": [
+        "0/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 4
+    },
+    {
+      "fixed_point": [
+        "2/1"
+      ],
+      "intercept": [
+        "1/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 5
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "intercept": [
+        "0/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 6
+    },
+    {
+      "fixed_point": [
+        "2/1"
+      ],
+      "intercept": [
+        "1/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 7
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "intercept": [
+        "0/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 8
+    }
+  ],
+  "recurrence_checks": [
+    {
+      "holds": true,
+      "lhs": "4/3",
+      "rhs": "8/3",
+      "slack": "4/3",
+      "t": 1,
+      "window_end": 0,
+      "window_error_max": "4/3",
+      "window_start": 0
+    },
+    {
+      "holds": true,
+      "lhs": "4/3",
+      "rhs": "8/3",
+      "slack": "4/3",
+      "t": 2,
+      "window_end": 1,
+      "window_error_max": "4/3",
+      "window_start": 1
+    },
+    {
+      "holds": true,
+      "lhs": "4/3",
+      "rhs": "8/3",
+      "slack": "4/3",
+      "t": 3,
+      "window_end": 2,
+      "window_error_max": "4/3",
+      "window_start": 2
+    },
+    {
+      "holds": true,
+      "lhs": "4/3",
+      "rhs": "8/3",
+      "slack": "4/3",
+      "t": 4,
+      "window_end": 3,
+      "window_error_max": "4/3",
+      "window_start": 3
+    },
+    {
+      "holds": true,
+      "lhs": "4/3",
+      "rhs": "8/3",
+      "slack": "4/3",
+      "t": 5,
+      "window_end": 4,
+      "window_error_max": "4/3",
+      "window_start": 4
+    },
+    {
+      "holds": true,
+      "lhs": "4/3",
+      "rhs": "8/3",
+      "slack": "4/3",
+      "t": 6,
+      "window_end": 5,
+      "window_error_max": "4/3",
+      "window_start": 5
+    },
+    {
+      "holds": true,
+      "lhs": "4/3",
+      "rhs": "8/3",
+      "slack": "4/3",
+      "t": 7,
+      "window_end": 6,
+      "window_error_max": "4/3",
+      "window_start": 6
+    },
+    {
+      "holds": true,
+      "lhs": "4/3",
+      "rhs": "8/3",
+      "slack": "4/3",
+      "t": 8,
+      "window_end": 7,
+      "window_error_max": "4/3",
+      "window_start": 7
+    }
+  ],
+  "rolling_envelope_checks": [
+    {
+      "holds": true,
+      "lhs": "0/1",
+      "next_t": 1,
+      "rhs": "0/1",
+      "slack": "0/1",
+      "t": 0
+    },
+    {
+      "holds": true,
+      "lhs": "0/1",
+      "next_t": 2,
+      "rhs": "0/1",
+      "slack": "0/1",
+      "t": 1
+    },
+    {
+      "holds": true,
+      "lhs": "0/1",
+      "next_t": 3,
+      "rhs": "0/1",
+      "slack": "0/1",
+      "t": 2
+    },
+    {
+      "holds": true,
+      "lhs": "0/1",
+      "next_t": 4,
+      "rhs": "0/1",
+      "slack": "0/1",
+      "t": 3
+    },
+    {
+      "holds": true,
+      "lhs": "0/1",
+      "next_t": 5,
+      "rhs": "0/1",
+      "slack": "0/1",
+      "t": 4
+    },
+    {
+      "holds": true,
+      "lhs": "0/1",
+      "next_t": 6,
+      "rhs": "0/1",
+      "slack": "0/1",
+      "t": 5
+    },
+    {
+      "holds": true,
+      "lhs": "0/1",
+      "next_t": 7,
+      "rhs": "0/1",
+      "slack": "0/1",
+      "t": 6
+    },
+    {
+      "holds": true,
+      "lhs": "0/1",
+      "next_t": 8,
+      "rhs": "0/1",
+      "slack": "0/1",
+      "t": 7
+    }
+  ],
+  "schema": "hepta.circuit.drifting-map.exact-trajectory.v1",
+  "specification": {
+    "D": 0,
+    "H": 1,
+    "alpha": "1/2",
+    "delta": "2/1",
+    "epsilon": "0/1",
+    "id": "alternating_fixed_points",
+    "initial": [
+      "4/3"
+    ],
+    "kind": "alternating",
+    "period": 2,
+    "purpose": "F_even=x/2, F_odd=x/2+1: exact 4/3,2/3 cycle, no common fixed point.",
+    "radius": "2/1",
+    "steps": 8,
+    "upper": [
+      [
+        "1/2"
+      ]
+    ],
+    "valid": true,
+    "weights": [
+      "1/1"
+    ]
+  },
+  "states": [
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "positive_excess": "0/1",
+      "rolling_excess_envelope": "0/1",
+      "state": [
+        "4/3"
+      ],
+      "t": 0,
+      "tracking_error": "4/3",
+      "transient_rhs": "4/1"
+    },
+    {
+      "fixed_point": [
+        "2/1"
+      ],
+      "positive_excess": "0/1",
+      "rolling_excess_envelope": "0/1",
+      "state": [
+        "2/3"
+      ],
+      "t": 1,
+      "tracking_error": "4/3",
+      "transient_rhs": "4/1"
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "positive_excess": "0/1",
+      "rolling_excess_envelope": "0/1",
+      "state": [
+        "4/3"
+      ],
+      "t": 2,
+      "tracking_error": "4/3",
+      "transient_rhs": "4/1"
+    },
+    {
+      "fixed_point": [
+        "2/1"
+      ],
+      "positive_excess": "0/1",
+      "rolling_excess_envelope": "0/1",
+      "state": [
+        "2/3"
+      ],
+      "t": 3,
+      "tracking_error": "4/3",
+      "transient_rhs": "4/1"
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "positive_excess": "0/1",
+      "rolling_excess_envelope": "0/1",
+      "state": [
+        "4/3"
+      ],
+      "t": 4,
+      "tracking_error": "4/3",
+      "transient_rhs": "4/1"
+    },
+    {
+      "fixed_point": [
+        "2/1"
+      ],
+      "positive_excess": "0/1",
+      "rolling_excess_envelope": "0/1",
+      "state": [
+        "2/3"
+      ],
+      "t": 5,
+      "tracking_error": "4/3",
+      "transient_rhs": "4/1"
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "positive_excess": "0/1",
+      "rolling_excess_envelope": "0/1",
+      "state": [
+        "4/3"
+      ],
+      "t": 6,
+      "tracking_error": "4/3",
+      "transient_rhs": "4/1"
+    },
+    {
+      "fixed_point": [
+        "2/1"
+      ],
+      "positive_excess": "0/1",
+      "rolling_excess_envelope": "0/1",
+      "state": [
+        "2/3"
+      ],
+      "t": 7,
+      "tracking_error": "4/3",
+      "transient_rhs": "4/1"
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "positive_excess": "0/1",
+      "rolling_excess_envelope": "0/1",
+      "state": [
+        "4/3"
+      ],
+      "t": 8,
+      "tracking_error": "4/3",
+      "transient_rhs": "4/1"
+    }
+  ],
+  "theorem": {
+    "B": "2/1",
+    "L": 1,
+    "fixed_point_drift_from_nu": "2/1",
+    "initial_positive_excess_envelope": "0/1",
+    "nu_fixed_point_bound_holds": true,
+    "radius_from_nu": "4/1",
+    "tracking_radius": "4/1",
+    "uniform_map_difference_nu": "1/1"
+  },
+  "transitions": [
+    {
+      "k": 0,
+      "map_index": 0,
+      "read_indices": {
+        "0": [
+          0
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    },
+    {
+      "k": 1,
+      "map_index": 1,
+      "read_indices": {
+        "0": [
+          1
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    },
+    {
+      "k": 2,
+      "map_index": 2,
+      "read_indices": {
+        "0": [
+          2
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    },
+    {
+      "k": 3,
+      "map_index": 3,
+      "read_indices": {
+        "0": [
+          3
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    },
+    {
+      "k": 4,
+      "map_index": 4,
+      "read_indices": {
+        "0": [
+          4
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    },
+    {
+      "k": 5,
+      "map_index": 5,
+      "read_indices": {
+        "0": [
+          5
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    },
+    {
+      "k": 6,
+      "map_index": 6,
+      "read_indices": {
+        "0": [
+          6
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    },
+    {
+      "k": 7,
+      "map_index": 7,
+      "read_indices": {
+        "0": [
+          7
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    }
+  ]
+}

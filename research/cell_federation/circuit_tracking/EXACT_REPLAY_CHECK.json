@@ -1,0 +1,106 @@
+{
+  "all_checks_passed": true,
+  "author_independent": false,
+  "cases": [
+    {
+      "declared_radius": "17/128",
+      "failed_assumptions": [],
+      "id": "async_mixed_reads",
+      "recurrence_holds": true,
+      "tracked_state_rows": 97,
+      "valid_theorem_case": true,
+      "window_envelope_holds": true
+    },
+    {
+      "declared_radius": "3/16",
+      "failed_assumptions": [],
+      "id": "sharp_linear_drift",
+      "recurrence_holds": true,
+      "tracked_state_rows": 65,
+      "valid_theorem_case": true,
+      "window_envelope_holds": true
+    },
+    {
+      "declared_radius": "17/64",
+      "failed_assumptions": [],
+      "id": "zero_gain",
+      "recurrence_holds": true,
+      "tracked_state_rows": 25,
+      "valid_theorem_case": true,
+      "window_envelope_holds": true
+    },
+    {
+      "declared_radius": "0/1",
+      "failed_assumptions": [],
+      "id": "static_delay_pointwise",
+      "recurrence_holds": true,
+      "tracked_state_rows": 7,
+      "valid_theorem_case": true,
+      "window_envelope_holds": true
+    },
+    {
+      "declared_radius": "4/1",
+      "failed_assumptions": [],
+      "id": "alternating_fixed_points",
+      "recurrence_holds": true,
+      "tracked_state_rows": 9,
+      "valid_theorem_case": true,
+      "window_envelope_holds": true
+    },
+    {
+      "declared_radius": "0/1",
+      "failed_assumptions": [
+        "fairness"
+      ],
+      "id": "counterexample_unfair",
+      "recurrence_holds": false,
+      "tracked_state_rows": 13,
+      "valid_theorem_case": false,
+      "window_envelope_holds": false
+    },
+    {
+      "declared_radius": "0/1",
+      "failed_assumptions": [
+        "read_delay"
+      ],
+      "id": "counterexample_unbounded_delay",
+      "recurrence_holds": false,
+      "tracked_state_rows": 13,
+      "valid_theorem_case": false,
+      "window_envelope_holds": false
+    },
+    {
+      "declared_radius": "0/1",
+      "failed_assumptions": [
+        "fixed_point_drift"
+      ],
+      "id": "counterexample_unbounded_drift",
+      "recurrence_holds": false,
+      "tracked_state_rows": 11,
+      "valid_theorem_case": false,
+      "window_envelope_holds": false
+    }
+  ],
+  "checks": 1989,
+  "elapsed_ns": 25818083,
+  "failures": [],
+  "finished_utc": "2026-12-27T19:02:14.421422+00:00",
+  "implementation": "Generic stored-matrix and history replay; no generator import.",
+  "new_training": false,
+  "no_resampling": true,
+  "process_argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "verify_results.py",
+    "--results",
+    "results_mac_v1",
+    "--output",
+    "EXACT_REPLAY_CHECK.json"
+  ],
+  "producer_run_id": "f83-drift-tracking-mac-20261227T190204.462000Z-e47cf048",
+  "python": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+  "schema": "hepta.circuit.drifting-map.exact-replay.v1",
+  "source_sha256": "b7ce7f32bbcf9780d8d01e25c58e3b45c88fbf5ed7ae1421b17573c73a85d9fc",
+  "started_utc": "2026-12-27T19:02:14.395455+00:00",
+  "state_rows": 240,
+  "transitions": 232
+}

@@ -466,3 +466,14 @@ fn io_error(error: io::Error) -> LockedFileCasErrorV1 {
 #[cfg(test)]
 #[path = "fenced_holdout_file_tests.rs"]
 mod tests;
+
+// The lifetime exclusive cooperative lock prevents another participating writer
+// from changing this file. load checks process, poison and physical length.
+impl crate::FinalHoldoutCurrentStoreV1 for LockedFileFinalHoldoutCasStoreV1 {
+    fn load_current(
+        &mut self,
+        binding: Digest32,
+    ) -> Result<Option<FinalHoldoutCasRecordV1>, FinalHoldoutCasStoreError> {
+        self.load(binding)
+    }
+}

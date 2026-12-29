@@ -1,0 +1,80 @@
+{
+  "schema": "f83-partial-feedback-selection-integration-v1",
+  "status": "theory_only",
+  "destination": "research/cell_federation/partial_feedback_selection",
+  "integration_base_commit": "db1dc22ad6f082b63742532847ee49dcb949a984",
+  "source_delivery_id": "f83-partial-feedback-note-20261227-v1",
+  "source_archive": {
+    "name": "recovery-partial-feedback/delivery.tar.gz",
+    "bytes": 11516,
+    "sha256": "2158a21e5e18da55816bc92e25bc5645cc159b0192d4102c176176c410d91c52",
+    "member_count": 5
+  },
+  "byte_preserved_payloads": [
+    {
+      "path": "README.md",
+      "bytes": 13665,
+      "lines": 284,
+      "sha256": "7f13e5ff1df469b71b407c11f9b3f1243df39da920f455c52b3242b117a6e979"
+    },
+    {
+      "path": "CONTRACT.json",
+      "bytes": 4110,
+      "lines": 82,
+      "sha256": "865a25e0830b4e65fe9d075acac663057f2c8819ef201d2c2cdeae40419e6bdd"
+    },
+    {
+      "path": "SOURCES.json",
+      "bytes": 2284,
+      "lines": 49,
+      "sha256": "dcafa1ac60379b018a9683224a66b54da78136f975175d4871755c89b29c5d47"
+    },
+    {
+      "path": "PROVENANCE.json",
+      "bytes": 3752,
+      "lines": 117,
+      "sha256": "c4b2606c63209c67e117cf6468c2332950d6503fccb61aacde0023f8d8b06e0e"
+    },
+    {
+      "path": "DELIVERY_INVENTORY.json",
+      "bytes": 881,
+      "lines": 29,
+      "sha256": "72f2eb0ed7cf788aecf9fbe321d11f4d9e968dc083a824ec299cec6f7a6ac475"
+    }
+  ],
+  "validation": {
+    "archive_sha256_and_length_checked": true,
+    "exact_archive_member_set_checked": true,
+    "original_directory_bytes_equal_archive_members": true,
+    "original_delivery_inventory_checked": true,
+    "destination_payload_identity_rechecked_after_copy": true,
+    "mathematical_sampling_or_training_run": false,
+    "paid_model_calls": false
+  },
+  "method_attribution": {
+    "method": "Finite fixed-domain, fixed-expert specialization of standard IPS/IPW and Bernstein concentration.",
+    "novel_method_claim": false,
+    "primary_sources": "SOURCES.json"
+  },
+  "later_independent_review": {
+    "reviewer": "root agent",
+    "review_date": "2026-12-27",
+    "timestamp_precision": "date only; exact message time not asserted",
+    "reviewed_readme_sha256": "7f13e5ff1df469b71b407c11f9b3f1243df39da920f455c52b3242b117a6e979",
+    "reviewed_items": [
+      "Full derivation and the sub-gamma MGF substitution giving the 1/3 constant",
+      "Projection of the final mean versus bias from clipping importance weights",
+      "The data-dependent Delta_hat - 2U sufficient condition",
+      "The identical-observation two-world counterexample and 1/4 lower bound",
+      "Primary-source attribution and explicit statistical scope"
+    ],
+    "reported_result": "No blocking mathematical or scope issue found.",
+    "experimental_reproduction": false,
+    "chronology": "Original PROVENANCE.json is byte-preserved and records its creation-time state. This field records the later independent textual review."
+  },
+  "scope_limits": [
+    "Known actual randomized logging probabilities and conditional positivity are assumptions, not deployed facts.",
+    "No production integration, real-user result, foundation-model claim, learned representation result or BP speed claim.",
+    "Original frozen payload files are unchanged; only this manifest and INTEGRATION.md are new."
+  ]
+}

@@ -3492,7 +3492,9 @@ dependencies = [
  "codex-utils-path",
  "core_test_support",
  "ed25519-dalek",
+ "futures",
  "http 1.5.0",
+ "pretty_assertions",
  "rustix 1.1.6",
  "serde",
  "serde_json",
@@ -3500,7 +3502,9 @@ dependencies = [
  "sqlx",
  "tempfile",
  "thiserror 2.0.21",
+ "time",
  "tokio",
+ "tokio-tungstenite",
  "tokio-util",
  "tracing",
  "winapi-util",
@@ -3821,10 +3825,18 @@ dependencies = [
 name = "codex-hepta-intelligence-eval"
 version = "0.0.0"
 dependencies = [
+ "base64 0.22.1",
+ "codex-hepta-contracts",
  "codex-hepta-learning-ledger",
+ "codex-hepta-memory",
+ "codex-hepta-paths",
  "codex-hepta-types",
  "ed25519-dalek",
  "pretty_assertions",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
 ]
 
 [[package]]

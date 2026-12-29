@@ -16,9 +16,7 @@ use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_infer_worker_host::native_app_server::*;
-use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LedgerRecord;
-use codex_hepta_learning_ledger::decision_signing_payload_v2;
 use codex_hepta_memory::*;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_utils_absolute_path::AbsolutePathBuf;
@@ -30,13 +28,35 @@ use crate::owners::Signing;
 use crate::owners::digest;
 use crate::owners::{self};
 
+#[path = "native_canonical_provider.rs"]
+mod canonical;
+#[path = "native_policy_handoff.rs"]
+pub(super) mod handoff;
+#[path = "native_capture_policy.rs"]
+mod policy;
+#[path = "native_provider_wait.rs"]
+pub(super) mod provider_wait;
+
+#[derive(Clone, Copy)]
+enum AdmissionMode {
+    Compatibility,
+    Canonical,
+    CanonicalLearning,
+}
+
 pub(super) struct DriverHost {
     pub root: tempfile::TempDir,
     pub identity: AgentdIdentity,
     pub handle: SharedTerminalRuntimeHandleV1,
     pub signing: Arc<Signing>,
+    pub learning: Arc<IntuitionPolicyLearningSink>,
+    pub source: Arc<CognitiveStore>,
+    pub policy_owner: Option<Arc<AgentdIntuitionPolicyOwnerV1>>,
+    canonical_provider: Option<Arc<canonical::Provider>>,
     pub policy: Sha256Digest,
     pub original: NativeTerminalDecisionV1,
+    pub objective_admission: Option<codex_hepta_agent_protocol::ObjectiveRunAdmission>,
+    policy_host: Arc<AgentdIntuitionPolicyHostV1>,
     pub intelligence: NativeIntelligenceRunBinding,
     pub driver: AppServerModelDriver,
     registry: FleetRegistry,
@@ -46,6 +66,39 @@ pub(super) struct DriverHost {
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
+        Self::start_with_admission(
+            base_url,
+            AdmissionMode::Compatibility,
+            /*deadline*/ None,
+        )
+        .await
+    }
+
+    pub async fn start_canonical(base_url: &str) -> TestResult<Self> {
+        Self::start_with_admission(base_url, AdmissionMode::Canonical, /*deadline*/ None).await
+    }
+
+    pub async fn start_canonical_learning(base_url: &str) -> TestResult<Self> {
+        Self::start_with_admission(
+            base_url,
+            AdmissionMode::CanonicalLearning,
+            /*deadline*/ None,
+        )
+        .await
+    }
+
+    pub async fn start_canonical_learning_with_deadline(
+        base_url: &str,
+        deadline: &str,
+    ) -> TestResult<Self> {
+        Self::start_with_admission(base_url, AdmissionMode::CanonicalLearning, Some(deadline)).await
+    }
+
+    async fn start_with_admission(
+        base_url: &str,
+        admission: AdmissionMode,
+        deadline: Option<&str>,
+    ) -> TestResult<Self> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -128,32 +181,27 @@ impl DriverHost {
             workspace,
         )?;
         let identity = config.identity().clone();
+        let objective = match admission {
+            AdmissionMode::Compatibility => None,
+            AdmissionMode::Canonical | AdmissionMode::CanonicalLearning => {
+                Some(canonical::objective::ObjectiveFixture::new(deadline)?)
+            }
+        };
         let now = owners::now_ms()?;
-        let (writer, signing) = owners::learning(
+        let (writer, signing) = owners::learning_for_objective(
             &canonical.join("learning"),
             owners::WitnessMode::Writable,
             now,
+            objective.as_ref().map_or_else(
+                || digest("native-objective"),
+                |fixture| fixture.objective_digest,
+            ),
+            /*max_records*/ 128,
         )?;
+        let predecessor = writer.snapshot()?.head_digest;
         let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
         let signing = Arc::new(signing);
-        let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
-            agent.clone(),
-            1,
-            Arc::clone(&signing.verifier),
-            AgentdIntuitionPolicyPinsV2 {
-                policy_profile_digest: digest("native-policy-profile"),
-                policy_digest: digest("native-policy"),
-                policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)?,
-                objective_class_digest: digest("native-objective-class"),
-                model_artifact_digest: digest("native-model"),
-                scorer_contract_digest: digest("native-scorer"),
-                calibration_artifact_digest: digest("native-calibration"),
-                ood_artifact_digest: digest("native-ood"),
-                risk_rule_digest: digest("native-risk-rule"),
-                rng_owner_digest: None,
-            },
-            Arc::clone(&learning),
-        )?);
+        let policy_host = policy::new_host(&identity, Arc::clone(&learning), &signing)?;
         let source_id = AgentId::parse("00000000-0000-4000-8000-000000000031")?;
         // The real daemon enumerates every physical agent root. Register the
         // source owner before opening its store so the Fleet remains complete.
@@ -179,13 +227,40 @@ impl DriverHost {
             agent.clone(),
             1,
             replay,
-            learning,
+            Arc::clone(&learning),
             owners::artifact_owner(&canonical.join("artifacts"), now)?,
             4,
         )?;
-        let config = config
-            .with_intuition_policy_host(policy_host)?
-            .with_shared_terminal_runtime(bootstrap)?;
+        let policy_owner = if matches!(admission, AdmissionMode::CanonicalLearning) {
+            Some(Arc::new(AgentdIntuitionPolicyOwnerV1::new(Arc::clone(
+                &policy_host,
+            ))?))
+        } else {
+            None
+        };
+        let config = if let Some(owner) = &policy_owner {
+            config.with_intuition_policy_owner(Arc::clone(owner))?
+        } else {
+            config.with_intuition_policy_host(Arc::clone(&policy_host))?
+        }
+        .with_shared_terminal_runtime(bootstrap)?;
+        let (config, canonical_provider) = if let Some(objective) = objective {
+            let (config, provider) = canonical::Provider::configure(
+                config,
+                &canonical,
+                objective,
+                Arc::clone(&signing),
+                Arc::clone(&policy_host),
+                predecessor,
+                policy_owner.as_ref().map(|owner| {
+                    canonical::learning::LearningProvider::new(Arc::clone(owner), handle.clone())
+                }),
+            )
+            .await?;
+            (config, Some(provider))
+        } else {
+            (config, None)
+        };
         let policy = seed_replay(&source, &consumer).await?;
         let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
             std::path::PathBuf::from(path)
@@ -252,15 +327,39 @@ impl DriverHost {
             timeout: Duration::from_secs(20),
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
-        let (original, intelligence) =
-            admit(&handle, &signing, &identity, &registry, "capture-first").await?;
+        let (original, intelligence, objective_admission) =
+            if let Some(provider) = &canonical_provider {
+                let (original, intelligence, receipt) = provider.admit(&identity, &handle).await?;
+                (original, intelligence, Some(receipt))
+            } else {
+                let (receipt, intelligence) = admit(
+                    &handle,
+                    &policy_host,
+                    &signing,
+                    &identity,
+                    &registry,
+                    "capture-first",
+                )
+                .await?;
+                (
+                    NativeTerminalDecisionV1::try_from(&receipt)?,
+                    intelligence,
+                    None,
+                )
+            };
         Ok(Self {
             root,
             identity,
             handle,
             signing,
+            learning,
+            source,
+            policy_owner,
+            canonical_provider,
             policy,
             original,
+            objective_admission,
+            policy_host,
             intelligence,
             driver,
             registry,
@@ -269,16 +368,67 @@ impl DriverHost {
         })
     }
 
+    pub fn hold_canonical_request(
+        &self,
+        run_id: &str,
+        sequence: u64,
+        expires_at_ms: u64,
+        mode: provider_wait::WaitMode,
+    ) -> TestResult<(Arc<provider_wait::ProviderWait>, AuthBusObjectiveIngress)> {
+        self.canonical_provider
+            .as_ref()
+            .ok_or("canonical provider absent")?
+            .hold_request(&self.identity, run_id, sequence, expires_at_ms, mode)
+    }
+
+    pub fn canonical_provider_calls(&self) -> TestResult<usize> {
+        Ok(self
+            .canonical_provider
+            .as_ref()
+            .ok_or("canonical provider absent")?
+            .calls
+            .load(std::sync::atomic::Ordering::SeqCst))
+    }
+
+    pub async fn admit_next_canonical(&mut self) -> TestResult<()> {
+        self.admit_canonical_run("canonical.native.next", /*sequence*/ 2)
+            .await
+    }
+
+    pub async fn admit_canonical_run(&mut self, run_id: &str, sequence: u64) -> TestResult<()> {
+        let provider = self
+            .canonical_provider
+            .as_ref()
+            .ok_or("canonical provider absent")?;
+        let (original, intelligence, receipt) = provider
+            .admit_run(&self.identity, &self.handle, run_id, sequence)
+            .await?;
+        self.original = original;
+        self.intelligence = intelligence;
+        self.objective_admission = Some(receipt);
+        Ok(())
+    }
+
+    pub fn prediction_trace(&self) -> TestResult<Vec<canonical::learning::PredictionTrace>> {
+        self.canonical_provider
+            .as_ref()
+            .and_then(|provider| provider.learning.as_ref())
+            .ok_or_else(|| "learning provider absent".into())
+            .and_then(canonical::learning::LearningProvider::trace)
+    }
+
     pub async fn admit_next(&mut self) -> TestResult<()> {
-        let (original, intelligence) = admit(
+        let (policy_receipt, intelligence) = admit(
             &self.handle,
+            &self.policy_host,
             &self.signing,
             &self.identity,
             &self.registry,
             "capture-recovery",
         )
         .await?;
-        self.original = original;
+        self.original = NativeTerminalDecisionV1::try_from(&policy_receipt)?;
+        self.objective_admission = None;
         self.intelligence = intelligence;
         Ok(())
     }
@@ -295,18 +445,63 @@ impl DriverHost {
         }
     }
 
-    pub fn learning(
+    pub async fn learning(
         &self,
         observer: Arc<Observer>,
         timeout: Duration,
     ) -> TestResult<NativeTerminalLearningV1> {
-        NativeTerminalLearningV1::new(
+        NativeTerminalLearningV1::from_owner(
             self.handle.clone(),
             self.policy.clone(),
-            self.original.clone(),
+            self.original.decision.episode_id.clone(),
             observer,
             timeout,
+            &tokio_util::sync::CancellationToken::new(),
         )
+        .await
+    }
+
+    pub async fn evict_policy_original(&self) -> TestResult<()> {
+        let episode_id = self.original.decision.episode_id.clone();
+        let SharedTerminalRuntimeReplyV1::RetainedPolicyDecision(Some(original)) = self
+            .handle
+            .call(SharedTerminalRuntimeRequestV1::RetainedPolicyDecision {
+                episode_id: episode_id.clone(),
+            })
+            .await?
+        else {
+            return Err("expected retained product original".into());
+        };
+        assert_eq!(*original, self.original);
+        for index in 0..64 {
+            let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = self
+                .handle
+                .call(SharedTerminalRuntimeRequestV1::Snapshot)
+                .await?
+            else {
+                return Err("expected shared snapshot".into());
+            };
+            policy::commit(
+                &self.policy_host,
+                &self.identity,
+                &self.signing,
+                &format!("retention-{index}"),
+                snapshot.head_digest,
+            )?;
+        }
+        let before = self.records().await?;
+        assert!(matches!(
+            self.handle
+                .call(SharedTerminalRuntimeRequestV1::RetainedPolicyDecision { episode_id })
+                .await?,
+            SharedTerminalRuntimeReplyV1::RetainedPolicyDecision(None),
+        ));
+        assert_eq!(
+            self.records().await?,
+            before,
+            "missing original is a read-only fact"
+        );
+        Ok(())
     }
 
     pub async fn records(&self) -> TestResult<Vec<LedgerRecord>> {
@@ -330,34 +525,23 @@ impl DriverHost {
 
 async fn admit(
     handle: &SharedTerminalRuntimeHandleV1,
+    policy_host: &AgentdIntuitionPolicyHostV1,
     signing: &Signing,
     identity: &AgentdIdentity,
     registry: &FleetRegistry,
     name: &str,
-) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
+) -> TestResult<(
+    AgentdIntuitionDecisionReceiptV2,
+    NativeIntelligenceRunBinding,
+)> {
     let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = handle
         .call(SharedTerminalRuntimeRequestV1::Snapshot)
         .await?
     else {
         return Err("Snapshot reply".into());
     };
-    let decision = owners::decision(name)?;
-    let evidence = signing.sign(
-        LearningEvidenceRoleV1::Generator,
-        &decision_signing_payload_v2(&decision)?,
-    )?;
-    handle
-        .call(SharedTerminalRuntimeRequestV1::Decision {
-            predecessor: snapshot.head_digest,
-            decision: Box::new(decision.clone()),
-            evidence: Box::new(evidence.clone()),
-        })
-        .await?;
-    let original = NativeTerminalDecisionV1 {
-        predecessor: snapshot.head_digest,
-        decision,
-        evidence,
-    };
+    let receipt = policy::commit(policy_host, identity, signing, name, snapshot.head_digest)?;
+    let original = NativeTerminalDecisionV1::try_from(&receipt)?;
     let generation = registry
         .load()?
         .agent(&identity.agent_id)
@@ -406,7 +590,7 @@ async fn admit(
         )
         .await?;
     Ok((
-        original,
+        receipt,
         NativeIntelligenceRunBinding {
             run_id: run.run_id,
             expected_revision: attached.revision,

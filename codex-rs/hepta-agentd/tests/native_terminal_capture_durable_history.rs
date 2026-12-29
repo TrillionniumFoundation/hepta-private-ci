@@ -55,13 +55,15 @@ async fn run_fixture() -> TestResult<()> {
     )
     .await?;
     let client = endpoint.client(host.signing.principals[1].principal_id.clone())?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let learning = NativeDurableTerminalLearningV1::from_owner(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
+        host.original.decision.episode_id.clone(),
         client.clone(),
         Duration::from_millis(500),
-    )?;
+        &CancellationToken::new(),
+    )
+    .await?;
     let request_id = host.request().admission.request_id;
     let cancellation = CancellationToken::new();
     let (result, saved) = tokio::join!(
@@ -145,12 +147,25 @@ async fn run_fixture() -> TestResult<()> {
         endpoint::ReplyMode::Immediate,
     )
     .await?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    host.evict_policy_original().await?;
+    let unavailable = NativeDurableTerminalLearningV1::from_owner(
         host.handle.clone(),
         host.policy.clone(),
-        host.original.clone(),
-        client,
-        Duration::from_secs(5),
+        host.original.decision.episode_id.clone(),
+        client.clone(),
+        Duration::from_secs(/*secs*/ 5),
+        &CancellationToken::new(),
+    )
+    .await;
+    assert!(
+        unavailable.is_err(),
+        "evicted originals cannot start fresh capture"
+    );
+    let before = host.records().await?;
+    let learning = NativeDurableTerminalRecoveryV1::new(
+        &host.handle,
+        &client,
+        Duration::from_secs(/*secs*/ 5),
     )?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     // The deliberately narrow variant preserves the true historical Outcome

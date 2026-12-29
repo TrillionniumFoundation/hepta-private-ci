@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.hcsn.four-cell-mixer-plan.v1",
+  "scope": "finite typed four-cell circuit; fixed local HCSN operator profiles; topology edits only",
+  "Q": 16777216,
+  "cells": 4,
+  "coordinates_per_cell": [
+    "boundary_fraction",
+    "ready_fraction"
+  ],
+  "center": "x-1/2",
+  "radius": "1/2",
+  "controls": [
+    [
+      -0.1875,
+      0
+    ],
+    [
+      -0.0625,
+      0
+    ],
+    [
+      0.0625,
+      0
+    ],
+    [
+      0.1875,
+      0
+    ]
+  ],
+  "preparation": "native_renewal.prepare then unchanged floor quantize",
+  "initial_states": [
+    [
+      4194304,
+      12582912
+    ],
+    [
+      6291456,
+      10485760
+    ],
+    [
+      8388608,
+      8388608
+    ],
+    [
+      10485760,
+      6291456
+    ]
+  ],
+  "initial_peer_matrix": "Q times 4x4 identity",
+  "peer_rule": "nonnegative integer row, exact sum Q; each off-diagonal <= floor(Q/20)",
+  "mixer": "each coordinate independently; nearest-half-up(sum_j P_ij*x_j / Q)",
+  "native": "existing pinned renewal_b_q24 and renewal_a_q24; same mixed old two-state input",
+  "native_codegen": false,
+  "gain_local": [
+    [
+      "7/10",
+      "1/20"
+    ],
+    [
+      "0",
+      "3/4"
+    ]
+  ],
+  "gain_global": "local gain on diagonal blocks; local gain / 20 on all other blocks",
+  "alpha": "69/80",
+  "epsilon": "1/16777216",
+  "sharper_physical_error_bound": "7/134217728",
+  "H": 4,
+  "D": 2,
+  "P": 2,
+  "error_budget": "1/16",
+  "nu_max": "2643267/13421772800",
+  "edge_delta_words": 4096,
+  "single_edge_drift_bound": "3/16384",
+  "transitions": 256,
+  "schedule": {
+    "updated_cell": "i = k % 4",
+    "edited_row": "i",
+    "edited_peer": "j = (i + 1 + ((k // 64) % 3)) % 4",
+    "edit": "P[i][j] += 4096; P[i][i] -= 4096; all other entries unchanged",
+    "read_ages": "age[r] = min(k, (k+r)%3), r=0..7",
+    "parameter_age": "min(k, (2*k+1)%3)",
+    "clock": "actual completed global block transitions; generation labels do not define ages"
+  },
+  "admission": "every staged endpoint compared with last completed global map; at most one aggregate endpoint published per transition",
+  "predeclared_negative_cases": [
+    "k=0 row0 peer1 +delta admitted; hypothetical pair peer2 +delta from staged admitted; aggregate two-peer endpoint from original anchor rejected for drift and first staged endpoint retained",
+    "malformed row sum, boolean word and peer cap excess refused without state/map changes",
+    "k=6 stale snapshot, state age3 and parameter age3 refused without backend call",
+    "reference-only backend exception, out-of-domain result, wrong rounding, exact-half tie rounded down: poison owner and preserve pre-call clock/state/generations; retry refused",
+    "mixer exact-half fixture with peer weight4096 and peer word2048 rounds to1; half-down injection refused"
+  ],
+  "required_checks": [
+    "all local coefficients derived from actual pinned prepare/quantize, common gain and physical invariant domain exact",
+    "full8D B_ij=(P_ij/Q)*M_i and centered bias derived with exact row sums",
+    "actual native result equals independent integer mixer plus local recurrence",
+    "each updated block physical error relative to full8D unrounded map <=7/(8Q)<=epsilon",
+    "H4 round robin, all eight old-state indices within D2 and executed topology age within P2",
+    "prestate e_k relative to exact fixed point of current logical global map, delayed recurrence L=6 and window excess",
+    "at least one nonzero peer influence witness for every cell; retain self-only counterfactual",
+    "all requests, raw returns, admitted/refused endpoints, full failure snapshots and measured cost retained before scientific checks"
+  ],
+  "cost_scope": {
+    "process_cpu_and_wall_ns": true,
+    "model_tokens": null,
+    "orchestration_cost": null,
+    "complete_cost_claim": false
+  },
+  "claim_limits": [
+    "existing scalar native ELF reused; mixer runs on host",
+    "no new native code generation or runtime slot adoption",
+    "no dense/foundation weight training, automatic organization, unbounded cell growth or production useful-work reward",
+    "no algorithm changes after observing a qualification run; failure retained before any separately versioned revision"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.cell-federation.execution-recovery.v1",
+  "observed_utc": "2026-12-27T17:48:16.449440+00:00",
+  "user_timezone": "America/New_York",
+  "published_hepta_head": "688a457d6e8dc9a036b9cba665c92481dfc87696",
+  "published_chain_head": "3a0fdcfcd6db255b7673aa4eede3fbf05effde34",
+  "event": "Cloud execution environment went offline, then returned with an empty /dev/shm. Workspace repository symlinks became dangling.",
+  "recovered_from": "Existing Mac publication bare repository and byte-identical publication receipts; fresh sparse worktree at published Hepta head.",
+  "checkout_attempts": [
+    {
+      "lazy_fetch_disabled": true,
+      "exit_code": 128,
+      "reason": "Missing promisor object faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    {
+      "existing_authenticated_origin_fetch": true,
+      "exit_code": 0
+    }
+  ],
+  "new_test_execution_claimed": false,
+  "unpublished_hia_recovery": "Pending original immutable runtime artifact readback, tracked separately.",
+  "files": [
+    {
+      "path": "research/cell_federation/publication_history/hepta_publication_v2_receipt.json",
+      "bytes": 528,
+      "sha256": "56a8545b794cb9f4eb3c87af1f7545cbd157a97e52b0cb068b1a985781995f7f"
+    },
+    {
+      "path": "research/cell_federation/publication_history/hepta_pr_receipt.json",
+      "bytes": 84,
+      "sha256": "900936acda9d6e774e6660161f9fb2af861e624c1ef06fbb64304c4e3cb6f1c4"
+    },
+    {
+      "path": "research/cell_federation/publication_history/chain_publication_receipt.json",
+      "bytes": 592,
+      "sha256": "7a6a1ef72161ddc34611d1ce3993902a89ac61f08362d838404f9927a90c9bbf"
+    },
+    {
+      "path": "research/cell_federation/publication_history/chain_pr_receipt.json",
+      "bytes": 86,
+      "sha256": "89ee7fbc7aff43f19baa3ec1ec68e3ce1c1ad140a60f76efdd4d8a3c9e503fe6"
+    }
+  ]
+}

@@ -78,6 +78,7 @@ pub async fn run(
     let retrieval_learning = config.cognitive_retrieval_learning();
     require_cognitive_retrieval_context_for_mode(retrieval_mode, retrieval_context.is_some())?;
     let intuition_policy_host = config.intuition_policy_host();
+    let intuition_policy_owner = config.intuition_policy_owner();
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
     let objective_input_owner = config.objective_input_owner();
@@ -100,6 +101,11 @@ pub async fn run(
     if let Some(host) = intuition_policy_host {
         state.intuition_policy.set(host).map_err(|_| {
             AgentdError::Invalid("intuition policy host already attached".to_string())
+        })?;
+    }
+    if let Some(owner) = intuition_policy_owner {
+        state.intuition_policy_owner.set(owner).map_err(|_| {
+            AgentdError::Invalid("intuition policy selection owner already attached".to_string())
         })?;
     }
     if let Some(ranker) = ranker {

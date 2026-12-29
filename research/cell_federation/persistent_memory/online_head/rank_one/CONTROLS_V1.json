@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.memory-rank-one.prospective-controls.v1",
+  "base_commit": "e2ab54ecfd4e81ebcb4a2adaeed1e27160e31728",
+  "theory_sha256": "aea584e59b9db642a9290a27e575b8f813d5f14b574cc1f5cd952847ff037e10",
+  "controls": [
+    {
+      "id": "R01",
+      "test": "memory_model::ridge::rank_one::tests::numeric::r01_add_prefixes_match_fresh_integer_models_and_predictions",
+      "registration": "PROTOCOL_R01_R08_V1.md"
+    },
+    {
+      "id": "R02",
+      "test": "memory_model::ridge::rank_one::tests::lifecycle::r02_removal_through_last_positive_row_preserves_exact_anchor_and_tombstones",
+      "registration": "PROTOCOL_R01_R08_V1.md"
+    },
+    {
+      "id": "R03",
+      "test": "memory_model::ridge::rank_one::tests::lifecycle::r03_zero_weight_retries_conflicts_and_capacity_keep_monotone_identities",
+      "registration": "PROTOCOL_R01_R08_V1.md"
+    },
+    {
+      "id": "R04",
+      "test": "memory_model::ridge::rank_one::tests::lifecycle::r04_stale_and_incompatible_requests_refuse_before_numerical_work",
+      "registration": "PROTOCOL_R01_R08_V1.md"
+    },
+    {
+      "id": "R05",
+      "test": "memory_model::ridge::rank_one::tests::numeric::r05_original_integer_quality_and_movement_guards_are_not_bypassed",
+      "registration": "PROTOCOL_R01_R08_V1.md"
+    },
+    {
+      "id": "R06",
+      "test": "memory_model::ridge::rank_one::tests::numeric::r06_private_factor_faults_refuse_and_never_publish_partial_mutations",
+      "registration": "PROTOCOL_R01_R08_V1.md"
+    },
+    {
+      "id": "R07",
+      "test": "memory_model::ridge::rank_one::tests::numeric::r07_half_word_and_low_lambda_retain_all_registered_diagnostics",
+      "registration": "PROTOCOL_R01_R08_V1.md"
+    },
+    {
+      "id": "R08",
+      "test": "memory_model::ridge::rank_one::tests::lifecycle::r08_reinitialization_expansion_merge_and_factor_bits_have_distinct_bindings",
+      "registration": "PROTOCOL_R01_R08_V1.md"
+    },
+    {
+      "id": "R09",
+      "test": "memory_model::ridge::rank_one::tests::bench::r09_paired_basis_h8_n8",
+      "registration": "PROTOCOL_PAIRED_V1.md and PROTOCOL_PAIRED_RETENTION_V2.md and PROTOCOL_PAIRED_RETENTION_V3.md and PROTOCOL_PAIRED_RETENTION_V4.md and PROTOCOL_PAIRED_GUARD_V5.md",
+      "hidden": 8,
+      "inputs": 8,
+      "outputs": 4,
+      "rows_per_arm": 8,
+      "paired_repetitions": 4,
+      "zero_input_guard": {
+        "goal": "ReplaceLogitsQ24",
+        "target": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maximum_constraint_residual_q24": 262144
+      }
+    },
+    {
+      "id": "R10",
+      "test": "memory_model::ridge::rank_one::tests::bench::r10_paired_basis_h32_n16",
+      "registration": "PROTOCOL_PAIRED_V1.md and PROTOCOL_PAIRED_RETENTION_V2.md and PROTOCOL_PAIRED_RETENTION_V3.md and PROTOCOL_PAIRED_RETENTION_V4.md and PROTOCOL_PAIRED_GUARD_V5.md",
+      "hidden": 32,
+      "inputs": 32,
+      "outputs": 4,
+      "rows_per_arm": 16,
+      "paired_repetitions": 4,
+      "zero_input_guard": {
+        "goal": "ReplaceLogitsQ24",
+        "target": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maximum_constraint_residual_q24": 262144
+      }
+    },
+    {
+      "id": "R11",
+      "test": "memory_model::ridge::rank_one::tests::bench::r11_paired_basis_h128_n8",
+      "registration": "PROTOCOL_PAIRED_V1.md and PROTOCOL_PAIRED_RETENTION_V2.md and PROTOCOL_PAIRED_RETENTION_V3.md and PROTOCOL_PAIRED_RETENTION_V4.md and PROTOCOL_PAIRED_GUARD_V5.md",
+      "hidden": 128,
+      "inputs": 128,
+      "outputs": 4,
+      "rows_per_arm": 8,
+      "paired_repetitions": 4,
+      "zero_input_guard": {
+        "goal": "ReplaceLogitsQ24",
+        "target": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maximum_constraint_residual_q24": 262144
+      }
+    },
+    {
+      "id": "R12",
+      "test": "memory_model::ridge::rank_one::tests::bench::r12_paired_basis_h256_n8",
+      "registration": "PROTOCOL_PAIRED_V1.md and PROTOCOL_PAIRED_RETENTION_V2.md and PROTOCOL_PAIRED_RETENTION_V3.md and PROTOCOL_PAIRED_RETENTION_V4.md and PROTOCOL_PAIRED_GUARD_V5.md",
+      "hidden": 256,
+      "inputs": 256,
+      "outputs": 4,
+      "rows_per_arm": 8,
+      "paired_repetitions": 4,
+      "zero_input_guard": {
+        "goal": "ReplaceLogitsQ24",
+        "target": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "maximum_constraint_residual_q24": 262144
+      }
+    }
+  ],
+  "trace_classes": [
+    "artifact_decode",
+    "hidden_features",
+    "cached_readout",
+    "full_predict",
+    "head_quantize",
+    "ridge_solve"
+  ],
+  "rank_trace_classes": [
+    "initialize",
+    "fresh_factor",
+    "rank_update"
+  ],
+  "paired_order": [
+    [
+      "fresh",
+      "cached"
+    ],
+    [
+      "cached",
+      "fresh"
+    ],
+    [
+      "cached",
+      "fresh"
+    ],
+    [
+      "fresh",
+      "cached"
+    ]
+  ],
+  "required_completed_arm_journals": 32,
+  "required_candidate_originals": 320,
+  "test_threads": 1,
+  "retries": 0,
+  "new_builds_at_registration": 0,
+  "new_tests_at_registration": 0,
+  "new_model_calls_at_registration": 0,
+  "timing_win_required": false,
+  "production_adoption": false,
+  "ordinary_provider_activation": false,
+  "bp_training_comparator": false
+}

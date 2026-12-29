@@ -1,0 +1,48 @@
+{
+  "schema": "hepta-sequential-risk-ledger-validation-v1",
+  "source_base": "cc03476c0dac216aea1901b2ecef5a96a556a715",
+  "source_base_tree": "b2821fe2053a71fe7055ec3d4afa3f3403e3b36b",
+  "kind": "finite local persistence and concurrency controls; no model or user-performance experiment",
+  "allocation_rule": "global_alpha / (j * (j + 1)), j begins at 1",
+  "maximum_trials_hard_limit": 4096,
+  "rational_input_bits": 128,
+  "fixture_global_alpha": {
+    "numerator": "1",
+    "denominator": "20"
+  },
+  "database": {
+    "engine": "stdlib sqlite3",
+    "medium": "isolated real local file",
+    "journal_mode": "DELETE",
+    "synchronous": "EXTRA",
+    "transaction": "BEGIN IMMEDIATE",
+    "no_missing_file_reinitialization": true,
+    "no_refunds": true
+  },
+  "controls": [
+    "exact finite telescoping cumulative budget",
+    "same request identity and digest retries keep one ordinal and alpha",
+    "changed request digest refuses without allocating",
+    "frozen plan rebinding and count or rational limits refuse",
+    "two real processes compete for distinct requests",
+    "two real processes retry the same request",
+    "an actually held SQLite write lock refuses within its declared timeout",
+    "process exit before actual commit leaves no committed reservation",
+    "process exit after actual commit before response preserves allocation",
+    "exception after actual commit is indeterminate and requires same-id reconciliation",
+    "missing or foreign or structurally changed ledger refuses",
+    "guarded original replay requires the assigned alpha and frozen contract digest"
+  ],
+  "retain": [
+    "raw command stdout and stderr",
+    "actual child process identities and exit codes",
+    "real SQLite database files and fault-phase records",
+    "exact code and contract digests",
+    "all failed or incomplete controls"
+  ],
+  "existing_final_holdout_ppm_owner_changed": false,
+  "original_finite_model_experiment_rerun": false,
+  "evaluation_execution_authorized": false,
+  "production_reward_authorized": false,
+  "cross_partition_consensus_established": false
+}

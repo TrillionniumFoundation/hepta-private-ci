@@ -5,8 +5,12 @@ import unittest
 
 import numpy as np
 
-from benchmarks import (evaluate_fields, evaluate_invalid_field_inputs,
-                        evaluate_trajectories, field_probes, trajectory_probes)
+try:
+    from .benchmarks import (evaluate_fields, evaluate_invalid_field_inputs,
+                             evaluate_trajectories, field_probes, trajectory_probes)
+except ImportError:
+    from benchmarks import (evaluate_fields, evaluate_invalid_field_inputs,
+                            evaluate_trajectories, field_probes, trajectory_probes)
 
 
 class BenchmarkHarnessTests(unittest.TestCase):

@@ -1,0 +1,91 @@
+"""Explicit immutable pins for the newly compiled bridge; no authority grant."""
+from dataclasses import dataclass
+import json
+from pathlib import Path
+
+from research.cell_federation.memory_router_adapter.io_bound import (
+    MAX_BINARY, MAX_CONTROL, read_bounded, write_new)
+from research.cell_federation.memory_router_adapter.records import (
+    decoded, digest, is_digest, require)
+
+API_SOURCE_COMMIT = "08e013ee3bb077a906c60fa9c4798ada5dadbebc"
+
+
+@dataclass(frozen=True)
+class BuildPin:
+    receipt_sha256: str
+    source_manifest_sha256: str
+    binary_sha256: str
+    binary_bytes: int
+    wrapper_commit: str
+
+    def __post_init__(self):
+        require(all(is_digest(value) for value in (self.receipt_sha256,
+            self.source_manifest_sha256, self.binary_sha256)), "editable_build_pin_digests")
+        require(type(self.binary_bytes) is int and 1 <= self.binary_bytes <= MAX_BINARY
+                and type(self.wrapper_commit) is str and len(self.wrapper_commit) == 40
+                and all(c in "0123456789abcdef" for c in self.wrapper_commit),
+                "editable_build_pin_scope")
+
+
+@dataclass(frozen=True)
+class CompiledBuild:
+    receipt_path: Path
+    manifest_path: Path
+    binary_path: Path
+    receipt: bytes
+    manifest: bytes
+    pin: BuildPin
+
+    @property
+    def identity(self):
+        return digest(self.receipt)
+
+    def check(self):
+        require(read_bounded(self.receipt_path, MAX_CONTROL) == self.receipt,
+                "editable_compiled_receipt_changed")
+        require(read_bounded(self.manifest_path, MAX_CONTROL) == self.manifest,
+                "editable_compiled_manifest_changed")
+        binary = read_bounded(self.binary_path, MAX_BINARY)
+        require(len(binary) == self.pin.binary_bytes
+                and digest(binary) == self.pin.binary_sha256, "editable_compiled_binary_changed")
+
+    def retain(self, directory):
+        write_new(directory/"COMPILED_BUILD.json", self.receipt)
+        write_new(directory/"COMPILED_SOURCES.json", self.manifest)
+
+
+def load_compiled_build(receipt_path, pin):
+    require(type(pin) is BuildPin, "editable_explicit_frozen_build_pin")
+    path = Path(receipt_path)
+    require(path.is_absolute(), "editable_absolute_compiled_receipt")
+    raw = read_bounded(path, MAX_CONTROL)
+    require(digest(raw) == pin.receipt_sha256, "editable_unpinned_compiled_receipt")
+    # The exact pinned receipt contains observational CPU floats. Numerical
+    # request/result JSON still uses the strict integer-only decoder.
+    value = json.loads(raw)
+    require(value["schema"] == "hepta.editable-feedback.rust-build.v1"
+            and value["api_commit"] == API_SOURCE_COMMIT
+            and value["wrapper_commit"] == pin.wrapper_commit
+            and type(value["build"]["exit_code"]) is int and value["build"]["exit_code"] == 0
+            and value["source_and_locks_unchanged"] is True
+            and value["source_before"] == value["source_after"]
+            and value["source_manifest_sha256"] == pin.source_manifest_sha256,
+            "editable_actual_compilation_binding")
+    source_path, binary_path = Path(value["source_manifest_path"]), Path(value["binary"]["path"])
+    require(source_path.is_absolute() and binary_path.is_absolute(), "editable_absolute_build_paths")
+    source_raw = read_bounded(source_path, MAX_CONTROL)
+    require(digest(source_raw) == pin.source_manifest_sha256, "editable_pinned_sources_changed")
+    sources = decoded(source_raw)
+    require(sources["schema"] == "hepta.editable-feedback.rust-leaf.v1"
+            and sources["api_commit"] == API_SOURCE_COMMIT
+            and sources["wrapper_commit"] == pin.wrapper_commit
+            and sources["external_lock_entries_same_source_version_checksum"] is True
+            and 1 <= len(sources["complete_original_crates"]) <= 1024
+            and len(sources["wrapper_files"]) == 6 and len(sources["shared_files"]) == 2,
+            "editable_compiled_source_scope")
+    require(value["binary"]["sha256"] == pin.binary_sha256
+            and value["binary"]["bytes"] == pin.binary_bytes, "editable_binary_receipt")
+    build = CompiledBuild(path, source_path, binary_path, raw, source_raw, pin)
+    build.check()
+    return build

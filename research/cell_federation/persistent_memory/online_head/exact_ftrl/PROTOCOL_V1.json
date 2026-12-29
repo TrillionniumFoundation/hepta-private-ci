@@ -1,0 +1,416 @@
+{
+  "schema": "hepta.memory-ridge.exact-ftrl.fraction-protocol.v1",
+  "status": "prospective_unexecuted",
+  "controls": 8,
+  "model_calls": 0,
+  "provider_calls": 0,
+  "rust_builds": 0,
+  "description": "Exact finite algebra checks only; no source authorization, production adoption, semantic utility, regret experiment on user tasks, or speed comparison.",
+  "fixed_order": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08"
+  ],
+  "arithmetic": "fractions.Fraction; no floating point in objective, solve, identity, quantization or bound certificates",
+  "maximum_dimensions": {
+    "p": 2,
+    "k": 2,
+    "prefix_rows": 8
+  },
+  "invocation": {
+    "count": 1,
+    "automatic_retry": false,
+    "timeout_seconds": 60,
+    "output_create_only": true
+  },
+  "expected_completed_oracle_solves": 84,
+  "maximum_oracle_solves": 84,
+  "maximum_objective_evaluations": 128,
+  "logarithms": "No numerical logarithms; exact determinant products and rational q sums. The analytic log(9)<3 certificate is proved in DERIVATION_V1.md.",
+  "failures": "Retain every control result and completed arithmetic prefix. Continue only the remaining predeclared controls; do not replace cases, tune values or rerun a failure.",
+  "measurements": "Any wall/process CPU diagnostics describe only this finite arithmetic validation, not model training or optimization speed.",
+  "cases": [
+    {
+      "id": "F01",
+      "purpose": "Previous-prefix inverse and one-row minimum increment",
+      "config": {
+        "lambda": "1",
+        "anchor": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "rows": [
+        {
+          "a": [
+            "1"
+          ],
+          "y": [
+            "1"
+          ],
+          "w": "1"
+        }
+      ],
+      "expected": {
+        "minimum_increment": "1/2",
+        "wrong_current_inverse_increment": "2/3"
+      }
+    },
+    {
+      "id": "F02",
+      "purpose": "Exact multi-output independent objective and rank-one identities",
+      "config": {
+        "lambda": "3",
+        "anchor": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "-1",
+            "1"
+          ]
+        ]
+      },
+      "rows": [
+        {
+          "a": [
+            "1",
+            "1"
+          ],
+          "y": [
+            "2",
+            "-1"
+          ],
+          "w": "1"
+        },
+        {
+          "a": [
+            "0",
+            "1"
+          ],
+          "y": [
+            "1",
+            "3"
+          ],
+          "w": "2"
+        },
+        {
+          "a": [
+            "-1",
+            "1"
+          ],
+          "y": [
+            "-2",
+            "0"
+          ],
+          "w": "0"
+        },
+        {
+          "a": [
+            "2",
+            "1"
+          ],
+          "y": [
+            "0",
+            "1"
+          ],
+          "w": "3"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "purpose": "Regret decomposition and determinant products",
+      "sequence_ref": "F02",
+      "comparators": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "-1",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "-1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ],
+      "G_squared": "1024",
+      "G_prior_certificate": "F_previous(anchor)<=27; ||W*-anchor||F²<=9; w*||r||²<=3*(16+90)=318<1024."
+    },
+    {
+      "id": "F04",
+      "purpose": "Q12/Q24 scaling and leverage invariance",
+      "q": 4096,
+      "config": {
+        "lambda": "16777216",
+        "anchor": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "rows": [
+        {
+          "a": [
+            "4096",
+            "4096"
+          ],
+          "y": [
+            "24576"
+          ],
+          "w": "1"
+        },
+        {
+          "a": [
+            "-4096",
+            "4096"
+          ],
+          "y": [
+            "-8192"
+          ],
+          "w": "2"
+        },
+        {
+          "a": [
+            "0",
+            "4096"
+          ],
+          "y": [
+            "4096"
+          ],
+          "w": "0"
+        }
+      ],
+      "normalization": "a/Q, target/Q², words/Q, lambda/Q²"
+    },
+    {
+      "id": "F05",
+      "purpose": "Retained-anchor deployment and exact signed deviation",
+      "q": 4096,
+      "config": {
+        "lambda": "16777216",
+        "anchor": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "repeat": 8,
+      "row": {
+        "a": [
+          "0",
+          "4096"
+        ],
+        "y": [
+          "4096"
+        ],
+        "w": "1"
+      },
+      "deployed": [
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "comparator": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "G_squared": "16777216",
+      "expected": {
+        "deployed_regret": "134217728",
+        "determinant_ratio": "9"
+      },
+      "certificate": "Regret>lambda||comparator-anchor||²+3G²; log(9)<3."
+    },
+    {
+      "id": "F06",
+      "purpose": "Half-up quantization can fail regret despite strict full-objective improvement",
+      "q": 4096,
+      "config": {
+        "lambda": "16777216",
+        "anchor": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "feature": [
+        "0",
+        "4096"
+      ],
+      "weights": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "targets": [
+        [
+          "5120"
+        ],
+        [
+          "-1024"
+        ],
+        [
+          "5120"
+        ],
+        [
+          "-1024"
+        ],
+        [
+          "5120"
+        ],
+        [
+          "-1024"
+        ],
+        [
+          "5120"
+        ],
+        [
+          "-1024"
+        ]
+      ],
+      "quantizer": "floor plus exact comparison to lo+1/2; i16 valid domain [-32768.5,32767.5)",
+      "comparator": [
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "G_squared": "26214400",
+      "expected": {
+        "post_label_bias_words": [
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        "deployed_loss": "209715200",
+        "comparator_loss": "109051904",
+        "deployed_regret": "100663296",
+        "odd_integer_objective_improvement": "8388608",
+        "even_integer_objective_improvement": "16777216",
+        "determinant_ratio": "9"
+      },
+      "hypothetical_adoption": true,
+      "production_adoption_executed": false,
+      "certificate": "Regret>3G² while comparator anchor penalty is zero; log(9)<3."
+    },
+    {
+      "id": "F07",
+      "purpose": "Same final sufficient statistics with different prequential order",
+      "config": {
+        "lambda": "1",
+        "anchor": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "feature": [
+        "1"
+      ],
+      "weight": "1",
+      "target_orders": [
+        [
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "0"
+        ]
+      ],
+      "expected": {
+        "S": [
+          [
+            "3"
+          ]
+        ],
+        "B": [
+          [
+            "2"
+          ]
+        ],
+        "target_constant": "4",
+        "minimum": "8/3",
+        "prequential_losses": [
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "id": "F08",
+      "purpose": "Deleting one row violates the append-only increment premise",
+      "config": {
+        "lambda": "1",
+        "anchor": [
+          [
+            "0"
+          ]
+        ]
+      },
+      "rows": [
+        {
+          "a": [
+            "1"
+          ],
+          "y": [
+            "1"
+          ],
+          "w": "1"
+        }
+      ],
+      "remove_all_rows": true,
+      "expected": {
+        "before_minimum": "1/2",
+        "after_minimum": "0",
+        "minimum_change": "-1/2"
+      }
+    }
+  ]
+}

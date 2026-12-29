@@ -1,0 +1,669 @@
+{
+  "cost_reversal": {
+    "best_global_task_risk": "7/20",
+    "conditional_task_risk": "1/10",
+    "cost_units": "same normalized disutility units as task loss",
+    "domain_weights": [
+      "1/2",
+      "1/2"
+    ],
+    "global_total_risk_plus_cost": "7/20",
+    "incremental_routing_cost": "13/50",
+    "net_advantage": "-1/100",
+    "router_total_risk_plus_cost": "9/25",
+    "task_risk_matrix": [
+      [
+        "1/10",
+        "3/5"
+      ],
+      [
+        "3/5",
+        "1/10"
+      ]
+    ]
+  },
+  "distribution_shift": {
+    "deployment_best_global_risk": "1/2",
+    "deployment_conditional_oracle_risk": "0",
+    "deployment_risks": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "deployment_router_risk": "1",
+    "frozen_selected_experts": [
+      0,
+      1
+    ],
+    "training_risks": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ]
+  },
+  "domain_alias": {
+    "best_global": {
+      "exact": "1/2",
+      "float": 0.5
+    },
+    "fine_risk_matrix": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "irreversible_alias_penalty": {
+      "exact": "1/2",
+      "float": 0.5
+    },
+    "latent_domains": [
+      0,
+      1
+    ],
+    "latent_oracle": {
+      "exact": "0",
+      "float": 0.0
+    },
+    "observable_best_global": {
+      "exact": "1/2",
+      "float": 0.5
+    },
+    "observable_coarse_risk_matrix": [
+      [
+        "1/2",
+        "1/2"
+      ]
+    ],
+    "observable_domain_for_both": "constant",
+    "observable_oracle": {
+      "exact": "1/2",
+      "float": 0.5
+    },
+    "probabilities": [
+      "1/2",
+      "1/2"
+    ]
+  },
+  "finite_sample_nonmonotonicity": {
+    "all_one_and_two_component_outcomes": [
+      {
+        "loss_vectors": [
+          [
+            1,
+            0
+          ]
+        ],
+        "outcomes": [
+          0
+        ],
+        "probability": {
+          "exact": "3/5",
+          "float": 0.6
+        },
+        "selected_expert": 1,
+        "true_risk": {
+          "exact": "2/5",
+          "float": 0.4
+        }
+      },
+      {
+        "loss_vectors": [
+          [
+            0,
+            1
+          ]
+        ],
+        "outcomes": [
+          1
+        ],
+        "probability": {
+          "exact": "2/5",
+          "float": 0.4
+        },
+        "selected_expert": 0,
+        "true_risk": {
+          "exact": "3/5",
+          "float": 0.6
+        }
+      },
+      {
+        "loss_vectors": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "outcomes": [
+          0,
+          0
+        ],
+        "probability": {
+          "exact": "9/25",
+          "float": 0.36
+        },
+        "selected_expert": 1,
+        "true_risk": {
+          "exact": "2/5",
+          "float": 0.4
+        }
+      },
+      {
+        "loss_vectors": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "outcomes": [
+          0,
+          1
+        ],
+        "probability": {
+          "exact": "6/25",
+          "float": 0.24
+        },
+        "selected_expert": 0,
+        "true_risk": {
+          "exact": "3/5",
+          "float": 0.6
+        }
+      },
+      {
+        "loss_vectors": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "outcomes": [
+          1,
+          0
+        ],
+        "probability": {
+          "exact": "6/25",
+          "float": 0.24
+        },
+        "selected_expert": 0,
+        "true_risk": {
+          "exact": "3/5",
+          "float": 0.6
+        }
+      },
+      {
+        "loss_vectors": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "outcomes": [
+          1,
+          1
+        ],
+        "probability": {
+          "exact": "4/25",
+          "float": 0.16
+        },
+        "selected_expert": 0,
+        "true_risk": {
+          "exact": "3/5",
+          "float": 0.6
+        }
+      }
+    ],
+    "comment": "Independent stationary data do not ensure monotonic finite-sample ERM risk; asymptotic consistency under the theorem remains valid.",
+    "exact_expectations": [
+      {
+        "expected_selected_risk": {
+          "exact": "12/25",
+          "float": 0.48
+        },
+        "n": 1,
+        "wrong_expert_probability": {
+          "exact": "2/5",
+          "float": 0.4
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "66/125",
+          "float": 0.528
+        },
+        "n": 2,
+        "wrong_expert_probability": {
+          "exact": "16/25",
+          "float": 0.64
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "294/625",
+          "float": 0.4704
+        },
+        "n": 3,
+        "wrong_expert_probability": {
+          "exact": "44/125",
+          "float": 0.352
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "1578/3125",
+          "float": 0.50496
+        },
+        "n": 4,
+        "wrong_expert_probability": {
+          "exact": "328/625",
+          "float": 0.5248
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "7242/15625",
+          "float": 0.463488
+        },
+        "n": 5,
+        "wrong_expert_probability": {
+          "exact": "992/3125",
+          "float": 0.31744
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "7674/15625",
+          "float": 0.491136
+        },
+        "n": 6,
+        "wrong_expert_probability": {
+          "exact": "1424/3125",
+          "float": 0.45568
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "35778/78125",
+          "float": 0.4579584
+        },
+        "n": 7,
+        "wrong_expert_probability": {
+          "exact": "4528/15625",
+          "float": 0.289792
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "187962/390625",
+          "float": 0.48118272
+        },
+        "n": 8,
+        "wrong_expert_probability": {
+          "exact": "31712/78125",
+          "float": 0.4059136
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "885378/1953125",
+          "float": 0.453313536
+        },
+        "n": 9,
+        "wrong_expert_probability": {
+          "exact": "104128/390625",
+          "float": 0.26656768
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "23114226/48828125",
+          "float": 0.47337934848
+        },
+        "n": 10,
+        "wrong_expert_probability": {
+          "exact": "3582976/9765625",
+          "float": 0.3668967424
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "109692474/244140625",
+          "float": 0.449300373504
+        },
+        "n": 11,
+        "wrong_expert_probability": {
+          "exact": "12036224/48828125",
+          "float": 0.24650186752
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "570017442/1220703125",
+          "float": 0.4669582884864
+        },
+        "n": 12,
+        "wrong_expert_probability": {
+          "exact": "81736192/244140625",
+          "float": 0.334791442432
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "2720756778/6103515625",
+          "float": 0.44576879050752
+        },
+        "n": 13,
+        "wrong_expert_probability": {
+          "exact": "279350528/1220703125",
+          "float": 0.2288439525376
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "14084154066/30517578125",
+          "float": 0.461509560434688
+        },
+        "n": 14,
+        "wrong_expert_probability": {
+          "exact": "1877122816/6103515625",
+          "float": 0.30754780217344
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "67538549274/152587890625",
+          "float": 0.4426206365220864
+        },
+        "n": 15,
+        "wrong_expert_probability": {
+          "exact": "6503393024/30517578125",
+          "float": 0.213103182610432
+        }
+      },
+      {
+        "expected_selected_risk": {
+          "exact": "69700215066/152587890625",
+          "float": 0.4567873294565376
+        },
+        "n": 16,
+        "wrong_expert_probability": {
+          "exact": "8665058816/30517578125",
+          "float": 0.283936647282688
+        }
+      }
+    ],
+    "independent_n1_expected_risk": {
+      "exact": "12/25",
+      "float": 0.48
+    },
+    "independent_n2_expected_risk": {
+      "exact": "66/125",
+      "float": 0.528
+    },
+    "population_expert_risks": [
+      {
+        "exact": "3/5",
+        "float": 0.6
+      },
+      {
+        "exact": "2/5",
+        "float": 0.4
+      }
+    ],
+    "tie_rule": "lowest fixed expert index"
+  },
+  "pseudo_duplicates": {
+    "multiplicity_results": [
+      {
+        "actual_independent_components": 1,
+        "claimed_rows": 1,
+        "correct_component_bound": 1.0,
+        "misleading_component_loss_vector": [
+          0,
+          1
+        ],
+        "misleading_component_probability": {
+          "exact": "2/5",
+          "float": 0.4
+        },
+        "naive_bound_violation_probability": {
+          "exact": "0",
+          "float": 0.0
+        },
+        "naive_independence_bound": 1.0,
+        "nominal_delta": 0.05,
+        "selected_expert_on_misleading_component": 0,
+        "true_excess": {
+          "exact": "1/5",
+          "float": 0.2
+        }
+      },
+      {
+        "actual_independent_components": 1,
+        "claimed_rows": 4,
+        "correct_component_bound": 1.0,
+        "misleading_component_loss_vector": [
+          0,
+          1
+        ],
+        "misleading_component_probability": {
+          "exact": "2/5",
+          "float": 0.4
+        },
+        "naive_bound_violation_probability": {
+          "exact": "0",
+          "float": 0.0
+        },
+        "naive_independence_bound": 1.0,
+        "nominal_delta": 0.05,
+        "selected_expert_on_misleading_component": 0,
+        "true_excess": {
+          "exact": "1/5",
+          "float": 0.2
+        }
+      },
+      {
+        "actual_independent_components": 1,
+        "claimed_rows": 16,
+        "correct_component_bound": 1.0,
+        "misleading_component_loss_vector": [
+          0,
+          1
+        ],
+        "misleading_component_probability": {
+          "exact": "2/5",
+          "float": 0.4
+        },
+        "naive_bound_violation_probability": {
+          "exact": "0",
+          "float": 0.0
+        },
+        "naive_independence_bound": 0.7401035936503991,
+        "nominal_delta": 0.05,
+        "selected_expert_on_misleading_component": 0,
+        "true_excess": {
+          "exact": "1/5",
+          "float": 0.2
+        }
+      },
+      {
+        "actual_independent_components": 1,
+        "claimed_rows": 64,
+        "correct_component_bound": 1.0,
+        "misleading_component_loss_vector": [
+          0,
+          1
+        ],
+        "misleading_component_probability": {
+          "exact": "2/5",
+          "float": 0.4
+        },
+        "naive_bound_violation_probability": {
+          "exact": "0",
+          "float": 0.0
+        },
+        "naive_independence_bound": 0.37005179682519956,
+        "nominal_delta": 0.05,
+        "selected_expert_on_misleading_component": 0,
+        "true_excess": {
+          "exact": "1/5",
+          "float": 0.2
+        }
+      },
+      {
+        "actual_independent_components": 1,
+        "claimed_rows": 256,
+        "correct_component_bound": 1.0,
+        "misleading_component_loss_vector": [
+          0,
+          1
+        ],
+        "misleading_component_probability": {
+          "exact": "2/5",
+          "float": 0.4
+        },
+        "naive_bound_violation_probability": {
+          "exact": "2/5",
+          "float": 0.4
+        },
+        "naive_independence_bound": 0.18502589841259978,
+        "nominal_delta": 0.05,
+        "selected_expert_on_misleading_component": 0,
+        "true_excess": {
+          "exact": "1/5",
+          "float": 0.2
+        }
+      },
+      {
+        "actual_independent_components": 1,
+        "claimed_rows": 1024,
+        "correct_component_bound": 1.0,
+        "misleading_component_loss_vector": [
+          0,
+          1
+        ],
+        "misleading_component_probability": {
+          "exact": "2/5",
+          "float": 0.4
+        },
+        "naive_bound_violation_probability": {
+          "exact": "2/5",
+          "float": 0.4
+        },
+        "naive_independence_bound": 0.09251294920629989,
+        "nominal_delta": 0.05,
+        "selected_expert_on_misleading_component": 0,
+        "true_excess": {
+          "exact": "1/5",
+          "float": 0.2
+        }
+      },
+      {
+        "actual_independent_components": 1,
+        "claimed_rows": 10000,
+        "correct_component_bound": 1.0,
+        "misleading_component_loss_vector": [
+          0,
+          1
+        ],
+        "misleading_component_probability": {
+          "exact": "2/5",
+          "float": 0.4
+        },
+        "naive_bound_violation_probability": {
+          "exact": "2/5",
+          "float": 0.4
+        },
+        "naive_independence_bound": 0.029604143746015967,
+        "nominal_delta": 0.05,
+        "selected_expert_on_misleading_component": 0,
+        "true_excess": {
+          "exact": "1/5",
+          "float": 0.2
+        }
+      }
+    ],
+    "population_loss_vectors": [
+      {
+        "probability": {
+          "exact": "2/5",
+          "float": 0.4
+        },
+        "vector": [
+          0,
+          1
+        ]
+      },
+      {
+        "probability": {
+          "exact": "3/5",
+          "float": 0.6
+        },
+        "vector": [
+          1,
+          0
+        ]
+      }
+    ],
+    "row_aliases_add_no_independence": true,
+    "true_expert_risks": [
+      {
+        "exact": "3/5",
+        "float": 0.6
+      },
+      {
+        "exact": "2/5",
+        "float": 0.4
+      }
+    ]
+  },
+  "schema": "hepta.circuit-selection.exact-counterexamples.v1",
+  "unobserved_domain": {
+    "domain_weights": [
+      "9/10",
+      "1/10"
+    ],
+    "fallback_expert_in_unobserved_domain": 0,
+    "new_components_only_in_domain": 0,
+    "persistent_oracle_excess": "1/10",
+    "risk_matrix": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "unobserved_probability_mass": "1/10"
+  }
+}

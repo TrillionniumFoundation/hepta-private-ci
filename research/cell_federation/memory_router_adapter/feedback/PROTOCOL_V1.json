@@ -1,0 +1,507 @@
+{
+  "schema": "hepta.memory-feedback.kernel-protocol.v1",
+  "status": "prospective; complete executable source and exact launch command still require independent review",
+  "predecessor_evidence": {
+    "query_source_commit": "1578300197a706fdb576fb3265b805c89af70e90",
+    "query_evidence_commit": "ac86e9c125ae0411fb8db2cbf88780e26da32ba9",
+    "reuse": "source/profile bytes and retained coefficient records only; no old model or Cell replay"
+  },
+  "scope": {
+    "new_mathematical_controls": 8,
+    "live_feedback_owner": false,
+    "new_training": false,
+    "cell_state_transitions": 0,
+    "cell_state_publications": 0,
+    "host_exact_integer_step_calls": 0,
+    "hia_native_calls": 0,
+    "ordinary_neuron_execute_calls": 0,
+    "rust_head_edit_bound_calls": 0,
+    "statistical_trial_reservations": 0,
+    "reward_claims": 0
+  },
+  "arithmetic": {
+    "S": 4096,
+    "Q": 16777216,
+    "domain": "[0,1]^8",
+    "encoder": "q_r=floor((2*X_r-Q+S/2)/S); signed i16 little endian; X_r is an actual Q24 word",
+    "selected_real_heads": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "input_dimension": 8,
+    "temperature": "1",
+    "bias_pair": "(+lambda*clip(raw_k,-Q,Q)/(8Q),-lambda*clip(raw_k,-Q,Q)/(8Q))",
+    "rounding": "input and hidden nearest-half-up using floor/Euclidean division; no floating conversion",
+    "profile_layers": {
+      "inner": "existing Rust identity-i16le-q12 query/preprocessor and original raw-logit projection are unchanged",
+      "outer": "new state-to-query encoding and lambda coupling are separately bound; no rewriting old receipt fields"
+    },
+    "lambda_encoding": "reduced p/q, 0<=p<=q<2^32; exact projected fractions must also satisfy existing 64-bit Row guards"
+  },
+  "common_contract": {
+    "lambda_range": [
+      "0",
+      "1"
+    ],
+    "gain": "15/16",
+    "memory_drive_error": "1/4096",
+    "physical_error": "773/67108864",
+    "asymptotic_radius": "773/4194304",
+    "target": "1/16",
+    "D": 2,
+    "P": 2,
+    "H_for_drift_controls": 4,
+    "nu_max": "261371/6442450944",
+    "integer_guards": [
+      "lambda*sum_j abs(w2_jk)*sum_a abs(w1_aj)<=Q",
+      "lambda*sum_j abs(w2_jk)*(sum_a abs(w1_aj)+S)<=2Q"
+    ],
+    "semantics": "continuous artifact-defined map plus physical perturbation; no integer fixed-point uniqueness"
+  },
+  "binary": {
+    "path": "hcsn-runs/memory-router-rust-compile-v1/target/debug/hepta-memory-router-builder",
+    "sha256": "3f82fbef263f2fb681187da65fadb229546226976b11e1c75a32831b3ce4e961",
+    "bytes": 2271312,
+    "api_commit": "02690b6b74aa445ff540759b8cbbbbdf504adf5b",
+    "source_commit": "01281344fee9970a0d6dc6c236f125070c7892f6",
+    "mode": "initial only; original immutable Rust API with complete original per-method journal",
+    "forbidden_shortcut": "The old builder's fixed-drive budget/status is not a feedback admission result. No compare invocation is registered.",
+    "journal_count_scope": "ArtifactFromBytes, PortFromBytes, RawPredictQ12 are the three separately observed outer API calls per initial request; not all nested Rust function invocations."
+  },
+  "fixtures": {
+    "U": {
+      "header": {
+        "input_dimension": 8,
+        "hidden_width": 1,
+        "output_bits": 4
+      },
+      "first_nonzero": [
+        {
+          "input_row": 1,
+          "hidden_column": 0,
+          "word": 4096
+        }
+      ],
+      "hidden_bias": [
+        0
+      ],
+      "head_rows": [
+        [
+          4096,
+          -4096,
+          2048,
+          -2048
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "lambda": "1"
+    },
+    "H": {
+      "header": {
+        "input_dimension": 8,
+        "hidden_width": 1,
+        "output_bits": 4
+      },
+      "first_nonzero": [
+        {
+          "input_row": 1,
+          "hidden_column": 0,
+          "word": 16384
+        }
+      ],
+      "hidden_bias": [
+        0
+      ],
+      "head_rows": [
+        [
+          24576,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "lambda": "1"
+    },
+    "N": {
+      "header": {
+        "input_dimension": 8,
+        "hidden_width": 2,
+        "output_bits": 4
+      },
+      "first_nonzero": [
+        {
+          "input_row": 1,
+          "hidden_column": 0,
+          "word": 4096
+        },
+        {
+          "input_row": 1,
+          "hidden_column": 1,
+          "word": 4096
+        }
+      ],
+      "hidden_bias": [
+        -2048,
+        2048
+      ],
+      "head_rows": [
+        [
+          2048,
+          2048,
+          1024,
+          -2048
+        ],
+        [
+          2048,
+          -2048,
+          2048,
+          1024
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "lambda": "1"
+    }
+  },
+  "cases": [
+    {
+      "id": "F01",
+      "name": "actual encoded staircase",
+      "fixture": "U",
+      "states": [
+        [
+          8388608,
+          8389631,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608
+        ],
+        [
+          8388608,
+          8389632,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608
+        ]
+      ],
+      "expected_raw_logits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4096,
+          -4096,
+          2048,
+          -2048
+        ]
+      ],
+      "checks": [
+        "all eight raw encoded words match literal expected queries; q_1 is 0 then 1",
+        "all four real raw heads match literals",
+        "physical drive quotient is 4096 while continuous bound L is 2; pure rounded-map gain=2 is rejected"
+      ],
+      "rust_children": 2,
+      "artifact_constructor_calls": 2,
+      "port_constructor_calls": 2,
+      "predict_q12_calls": 2
+    },
+    {
+      "id": "F02",
+      "name": "joint gain and rounding admission",
+      "fixture": "U",
+      "checks": [
+        "G_k<=Q and J_k<=2Q for all selected heads; both maximal guards are equalities",
+        "L=2 and eta_u<=1/S imply alpha_star and epsilon_star exactly",
+        "radius=773/4194304 is below target 1/16",
+        "lambda*L=10/3 gives alpha=1 and fails strict contraction",
+        "reusing either old alpha=27/32 or old epsilon=5/(4Q) as this common feedback contract is rejected"
+      ],
+      "rust_children": 0,
+      "predict_q12_calls": 0
+    },
+    {
+      "id": "F03",
+      "name": "valid Memory artifact defeats unguarded feedback contraction",
+      "fixture": "H",
+      "states": [
+        [
+          8388608,
+          8384512,
+          8388608,
+          16777216,
+          8388608,
+          0,
+          8388608,
+          8388608
+        ],
+        [
+          8388608,
+          8392704,
+          8388608,
+          16777216,
+          8388608,
+          0,
+          8388608,
+          8388608
+        ]
+      ],
+      "expected_raw_logits": [
+        [
+          -196608,
+          0,
+          0,
+          0
+        ],
+        [
+          196608,
+          0,
+          0,
+          0
+        ]
+      ],
+      "checks": [
+        "host admission rejects G=24Q and J=30Q at lambda=1 before any Cell dispatch",
+        "two separately authorized diagnostic raw readouts still run and are charged",
+        "L=48, eta_u<=15/S, alpha_bound=99/32",
+        "actual retained row0 da=11930877/Q gives central directional derivative 298271925/134217728 > 2"
+      ],
+      "interpretation": "failure of the specified ideal maximum-norm contraction, not a measured divergent trajectory",
+      "rust_children": 2,
+      "artifact_constructor_calls": 2,
+      "port_constructor_calls": 2,
+      "predict_q12_calls": 2
+    },
+    {
+      "id": "F04",
+      "name": "limit coupling without replacing Memory weights",
+      "fixture": "H",
+      "lambda_override": "1/24",
+      "checks": [
+        "same complete artifact and encoder; different versioned coupling profile",
+        "lambda*G=Q and lambda*J=5Q/4<=2Q",
+        "lambda*L=2 and lambda*eta_u<=5/(8S)<=1/S",
+        "common alpha_star and epsilon_star remain unchanged"
+      ],
+      "rust_children": 0,
+      "predict_q12_calls": 0
+    },
+    {
+      "id": "F05",
+      "name": "nonlinear four-head witness within both budgets",
+      "fixture": "N",
+      "states": [
+        [
+          8388608,
+          0,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608
+        ],
+        [
+          8388608,
+          4194304,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608
+        ],
+        [
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608
+        ],
+        [
+          8388608,
+          16777216,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608,
+          8388608
+        ]
+      ],
+      "expected_raw_logits": [
+        [
+          -12582912,
+          -4194304,
+          -8388608,
+          6291456
+        ],
+        [
+          -8388608,
+          -8388608,
+          -4194304,
+          8388608
+        ],
+        [
+          0,
+          -8388608,
+          2097152,
+          6291456
+        ],
+        [
+          12582912,
+          -4194304,
+          10485760,
+          0
+        ]
+      ],
+      "checks": [
+        "all four real heads match every literal",
+        "all selected G/J budgets hold",
+        "head0 at input state 1/4 differs from affine interpolation of states 0 and 1/2; this is a capacity witness, not a utility test"
+      ],
+      "rust_children": 4,
+      "artifact_constructor_calls": 4,
+      "port_constructor_calls": 4,
+      "predict_q12_calls": 4
+    },
+    {
+      "id": "F06",
+      "name": "uniform head drift and active anchor",
+      "fixture": "U",
+      "head0_active_word": 4090,
+      "head0_pending_word": 4093,
+      "head0_candidate_word": 4096,
+      "checks": [
+        "all three artifacts obey the same common G/J limits",
+        "same-query uniform raw bounds are 12288 and 24576 against active, including the actual bias-row rule",
+        "9/262144 <= nu_max but 18/262144 > nu_max",
+        "pending-to-candidate distance also equals 9/262144 and must not replace the active anchor",
+        "pure advisory gate retains the admitted pending proposal after rejecting the +6 endpoint",
+        "all three center raw readouts coincide by exact formula, but the first head differs at state coordinate 1; current-point alias is invalid for feedback"
+      ],
+      "interpretation": "analytic source-mapped head bound and pure advisory admission only; no new Rust head-bound call or live owner publication",
+      "rust_children": 0,
+      "predict_q12_calls": 0
+    },
+    {
+      "id": "F07",
+      "name": "quantization permits a cycle",
+      "map": "F(x)=clip(1/(2Q)-x/2,0,1), followed by Q24 half-up",
+      "initial_word": 0,
+      "steps": 2,
+      "expected_words": [
+        1,
+        0
+      ],
+      "checks": [
+        "ideal gain 1/2",
+        "physical 0->1/Q->0 cycle",
+        "no inference of a unique integer fixed point from ideal contraction"
+      ],
+      "scalar_illustration_evaluations": 2,
+      "interpretation": "separate scalar mathematical counterexample, not Memory/HCSN execution",
+      "rust_children": 0,
+      "predict_q12_calls": 0
+    },
+    {
+      "id": "F08",
+      "name": "profile and provenance preconditions",
+      "negative_guards": [
+        {
+          "name": "encoder_domain",
+          "specification": "row E_0(m)=2*m_0+1; its range [1,3] is illegal"
+        },
+        {
+          "name": "coupling_domain",
+          "specification": "lambda=-1/8 is outside this nonnegative profile"
+        },
+        {
+          "name": "four_real_heads",
+          "specification": "artifact output_bits=3; port width=max(3,5) cannot supply a fourth real head"
+        },
+        {
+          "name": "stale_feature_gain",
+          "specification": "change one first-layer word but retain the prior artifact-bound gain record; reject the mismatched complete source identity"
+        }
+      ],
+      "checks": [
+        "each host feedback-profile rejection occurs before any Rust call",
+        "none is reported as a failure of MemoryCellArtifactV1 itself",
+        "no fixture risk trial, state or authority grant is reset"
+      ],
+      "rust_children": 0,
+      "predict_q12_calls": 0
+    }
+  ],
+  "maximum_actual_work": {
+    "qualification_processes": 1,
+    "rust_children": 8,
+    "artifact_constructor_method_entries": 8,
+    "artifact_constructor_method_returns": 8,
+    "port_constructor_method_entries": 8,
+    "port_constructor_method_returns": 8,
+    "predict_q12_method_entries": 8,
+    "predict_q12_method_returns": 8,
+    "total_observed_rust_api_method_entries": 24,
+    "total_observed_rust_api_method_returns": 24,
+    "successful_raw_predictions": 8,
+    "head_edit_bound_calls": 0,
+    "ordinary_execute_calls": 0,
+    "host_cell_pair_calls": 0,
+    "hia_native_calls": 0,
+    "training_updates": 0,
+    "scalar_illustration_evaluations": 2,
+    "mathematical_control_groups": 8,
+    "counting_scope": "24 externally journalled API requests/returns, 8 actual raw model predictions. Internal delegation is not counted as another prediction.",
+    "internal_artifact_decodes_if_all_methods_succeed": 16,
+    "internal_decode_scope": "Source-implied two artifact decodes per successful initial request: explicit artifact constructor plus nested port constructor decode; not a separately instrumented counter. Full child cost includes both."
+  },
+  "execution_requirements": [
+    "Freeze complete new host checker/qualifier/runner sources and their recursive imported source closure before execution. This document is not launch permission.",
+    "Use the exact already compiled binary and bind all 230 compiled leaf/template inputs and its original BUILD. No replacement binary or unreviewed rebuild.",
+    "Each of the 8 initial readouts has a unique recorded execution identity, original raw input/manifest/artifact/config attachments, per-API request/outcome records, stdout/stderr and owned PID finish. Retain both raw logits and clipped drives.",
+    "External authority and input/source guarding precede actual model use. Neither fixture construction nor a successful Rust receipt grants production authority.",
+    "Use the existing reviewed exact-PID wait4 accounting and bounded cleanup. Record attempted/invoked/returned/durable counts independently; an unmatched request has unknown completion, never an invented zero.",
+    "First unexpected failure stops later cases. Expected admission rejections in F03/F08 are explicit controls. No automatic retry, extra inputs, favorable seed, threshold change or old experiment replay.",
+    "F03's two diagnostic calls are deliberately charged even though its feedback admission fails; no Cell or owner dispatch occurs.",
+    "Literal expected readouts are checked against actual Rust output. A Python model implementation may not replace those calls.",
+    "Retain source-before/source-after, all failures and unattempted cases, per-case and full-process wall/CPU, per-PID usage and log/archive costs. Nested API counts and child CPU are not summed twice.",
+    "Bind the original Q01 coefficient record bytes without rerunning its old model or state trajectory. H/D/P and drift tests are algebraic here, not new scheduler coverage measurements.",
+    "Preserve the current 9-query result and all prior failed suites unchanged. Any future feedback owner/trajectory has a separate prospective protocol and call budget.",
+    "Preserve the builder's existing identity-i16le encoder/preprocessor and original projection fields. Bind the outer state encoder and coupling in a separate new record; no receipt relabeling."
+  ],
+  "proof_binding": {
+    "commit": "14ab87540bd9979d4dd034c1bdb0c30ae9f29d1b",
+    "derivation_sha256": "a9b750e9d8aa63710820bd542d7a40aca14b9d9781737b3c6173123da7eac8aa",
+    "source_map_sha256": "49e8f74d64033ebac757443a4d1c9764136688a32b775b20ce57fac0483ee6b1"
+  }
+}

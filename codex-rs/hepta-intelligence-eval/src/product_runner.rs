@@ -51,6 +51,14 @@ use crate::freeze_cross_fold_plan_v2;
 use crate::product_cohort::cohort_digest;
 use crate::temporal_fold::MAX_ROWS as MAX_TEMPORAL_ROWS;
 
+#[path = "product_comparison.rs"]
+mod comparison;
+#[path = "product_original_result.rs"]
+mod original_result;
+pub use original_result::ProductOriginalResultDispositionV1;
+pub use original_result::ProductRecoverableEvaluationErrorV1;
+pub use original_result::ProductRecoverableTemporalReceiptV1;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ProductMetricSourceV1 {
     Ips,
@@ -427,64 +435,14 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         }
 
         let holdout = self.holdout.consume(&product_plan.frozen_plan)?;
-        let mut inputs = provider.release_after_consumption(&holdout)?;
-        validate_released_inputs(product_plan, &inputs)?;
-        validate_comparable_observations(
-            &inputs.candidate_observations,
-            &inputs.baseline_observations,
-        )?;
-        normalize_unique_ids(&mut inputs.snapshot_ids)?;
-        normalize_unique_ids(&mut inputs.future_window_ids)?;
-
-        let candidate = evaluate_temporal_holdout(
-            candidate_plan,
-            &inputs.training,
-            &inputs.targets,
-            &inputs.candidate_observations,
-            &inputs.assignments,
-        )?;
-        let baseline = evaluate_temporal_holdout(
-            baseline_plan,
-            &inputs.training,
-            &inputs.targets,
-            &inputs.baseline_observations,
-            &inputs.assignments,
-        )?;
-        candidate.validate_integrity()?;
-        baseline.validate_integrity()?;
-
-        let metrics = derive_metric_gates(product_plan, &candidate.estimate, &baseline.estimate)?;
-        let (estimate_receipt_digest, support_audit_digest, confidence_receipt_digest) =
-            comparison_digests(&candidate, &baseline, &metrics);
-        let execution_digest = execution_digest(
-            &holdout,
+        let inputs = provider.release_after_consumption(&holdout)?;
+        comparison::compare_original_inputs(
             product_plan,
-            &candidate,
-            &baseline,
-            &metrics,
-            &inputs.snapshot_ids,
-            &inputs.future_window_ids,
-            estimate_receipt_digest,
-            support_audit_digest,
-            confidence_receipt_digest,
-        );
-        let mut receipt = ProductTemporalEvaluationReceiptV1 {
+            candidate_plan,
+            baseline_plan,
             holdout,
-            product_plan: product_plan.clone(),
-            candidate,
-            baseline,
-            metrics,
-            estimate_receipt_digest,
-            support_audit_digest,
-            confidence_receipt_digest,
-            snapshot_ids: inputs.snapshot_ids,
-            future_window_ids: inputs.future_window_ids,
-            execution_digest,
-            authority: AuthorityPosture::DENY_ALL,
-            receipt_seal: Digest32::ZERO,
-        };
-        receipt.receipt_seal = product_evaluation_seal(&receipt)?;
-        Ok(receipt)
+            inputs,
+        )
     }
 
     pub fn qualification_bundle(

@@ -9,6 +9,7 @@ use std::error::Error as StdError;
 use std::fmt;
 use std::sync::Arc;
 use std::sync::Mutex;
+use std::sync::Weak;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_intelligence::AuthenticatedIntuitionDecisionV2;
@@ -43,6 +44,19 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 /// Immutable owner identities admitted by the historical Agentd composition.
+#[path = "intuition_policy_capture.rs"]
+mod capture;
+#[path = "intuition_policy_direct_pair.rs"]
+mod direct_pair;
+#[path = "intuition_policy_owner.rs"]
+mod owner;
+pub use direct_pair::AgentdDirectPairMemoryHostV1;
+pub use direct_pair::AgentdDirectPairTrustOwnerV1;
+pub use owner::AgentdIntuitionPolicyHandoffReceiptV1;
+pub use owner::AgentdIntuitionPolicyOwnerV1;
+pub use owner::AgentdIntuitionPolicyRevisionV1;
+pub use owner::AgentdIntuitionPolicySelectionV1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AgentdIntuitionPolicyPinsV1 {
     pub model_artifact_digest: Digest32,
@@ -81,14 +95,46 @@ pub struct AgentdIntuitionPolicyHostV1 {
 
 /// Sole Agentd-owned durable Decision sink for this module.
 pub struct IntuitionPolicyLearningSink {
-    writer: Mutex<LedgerWriter>,
+    writer: Mutex<IntuitionPolicyLearningOwner>,
+}
+
+struct IntuitionPolicyLearningOwner {
+    writer: LedgerWriter,
+    originals: capture::RetainedPolicyDecisions,
+    policy_owner: Option<Weak<()>>,
+    selected_policy: Option<Weak<AgentdIntuitionPolicyHostV1>>,
+}
+
+impl IntuitionPolicyLearningOwner {
+    // The append path and read-only direct-pair path use the same exact fence
+    // under this owner's writer mutex. Neither takes a second selection lock.
+    fn require_current_policy_host(
+        &self,
+        policy_host: &AgentdIntuitionPolicyHostV1,
+    ) -> Result<(), AgentdIntuitionPolicyError> {
+        if let Some(selection_owner) = &self.policy_owner
+            && (selection_owner.upgrade().is_none()
+                || self
+                    .selected_policy
+                    .as_ref()
+                    .is_none_or(|selected| !std::ptr::eq(selected.as_ptr(), policy_host)))
+        {
+            return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
+        }
+        Ok(())
+    }
 }
 
 impl IntuitionPolicyLearningSink {
     #[must_use]
     pub fn new(writer: LedgerWriter) -> Self {
         Self {
-            writer: Mutex::new(writer),
+            writer: Mutex::new(IntuitionPolicyLearningOwner {
+                writer,
+                originals: capture::RetainedPolicyDecisions::default(),
+                policy_owner: None,
+                selected_policy: None,
+            }),
         }
     }
 
@@ -106,15 +152,29 @@ impl IntuitionPolicyLearningSink {
             .writer
             .lock()
             .map_err(|_| AgentdIntuitionPolicyError::LearningLockPoisoned)?;
-        Ok(operation(&mut writer))
+        Ok(operation(&mut writer.writer))
     }
 
     fn with_current_writer<T>(
         &self,
+        policy_host: &AgentdIntuitionPolicyHostV1,
         clock: impl FnOnce() -> Result<u64, AgentdIntuitionPolicyError>,
-        operation: impl FnOnce(&mut LedgerWriter, u64) -> Result<T, AgentdIntuitionPolicyError>,
+        operation: impl FnOnce(
+            &mut LedgerWriter,
+            &mut capture::RetainedPolicyDecisions,
+            u64,
+        ) -> Result<T, AgentdIntuitionPolicyError>,
     ) -> Result<T, AgentdIntuitionPolicyError> {
-        self.with_writer(|writer| operation(writer, clock()?))?
+        let mut owner = self
+            .writer
+            .lock()
+            .map_err(|_| AgentdIntuitionPolicyError::LearningLockPoisoned)?;
+        owner.require_current_policy_host(policy_host)?;
+        let now = clock()?;
+        let IntuitionPolicyLearningOwner {
+            writer, originals, ..
+        } = &mut *owner;
+        operation(writer, originals, now)
     }
 
     #[cfg(test)]
@@ -201,6 +261,7 @@ impl PreparedAgentdIntuitionDecisionV3 {
 /// Final product receipt. A selected result always contains a durable append.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AgentdIntuitionDecisionReceiptV2 {
+    pub(crate) original_decision: Option<Box<crate::NativeTerminalDecisionV1>>,
     pub decision: AuthenticatedIntuitionDecisionV3,
     pub host_binding_digest: Digest32,
     pub production_record_id: Option<StableId>,
@@ -587,8 +648,9 @@ impl AgentdIntuitionPolicyHostV1 {
         if current_binding != prepared.host_binding_digest {
             return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
         }
-        let (production_record_id, learning) =
-            product.learning.with_current_writer(clock, |writer, now| {
+        let (production_record_id, learning, original_decision) = product
+            .learning
+            .with_current_writer(self, clock, |writer, originals, now| {
                 if writer.verifier().trust_digest() != prepared.owner_trust_digest {
                     return Err(AgentdIntuitionPolicyError::PreparedOwnerMismatch);
                 }
@@ -602,12 +664,16 @@ impl AgentdIntuitionPolicyHostV1 {
                 match (prepared.production, decision_evidence) {
                     (Some(production), Some(evidence)) => {
                         let record_id = production.record_id.clone();
-                        let retry_production = production.clone();
+                        let original = Box::new(crate::NativeTerminalDecisionV1 {
+                            predecessor: expected_ledger_head,
+                            decision: production.clone(),
+                            evidence,
+                        });
                         let receipt = match append_decision_locked(
                             writer,
                             expected_ledger_head,
                             production,
-                            &evidence,
+                            &original.evidence,
                             now,
                         ) {
                             Ok(receipt) => receipt,
@@ -620,8 +686,8 @@ impl AgentdIntuitionPolicyHostV1 {
                                     append_decision_locked(
                                         writer,
                                         expected_ledger_head,
-                                        retry_production,
-                                        &evidence,
+                                        original.decision.clone(),
+                                        &original.evidence,
                                         now,
                                     ),
                                 )
@@ -633,11 +699,12 @@ impl AgentdIntuitionPolicyHostV1 {
                             }
                             Err(error) => return Err(error),
                         };
-                        Ok((Some(record_id), Some(receipt)))
+                        originals.retain((*original).clone());
+                        Ok((Some(record_id), Some(receipt), Some(original)))
                     }
                     (Some(_), None) => Err(AgentdIntuitionPolicyError::MissingDecisionEvidence),
                     (None, Some(_)) => Err(AgentdIntuitionPolicyError::UnexpectedDecisionEvidence),
-                    (None, None) => Ok((None, None)),
+                    (None, None) => Ok((None, None, None)),
                 }
             })?;
 
@@ -653,6 +720,7 @@ impl AgentdIntuitionPolicyHostV1 {
             None => bytes.push(0),
         }
         Ok(AgentdIntuitionDecisionReceiptV2 {
+            original_decision,
             decision: prepared.decision,
             host_binding_digest: prepared.host_binding_digest,
             production_record_id,
@@ -1060,8 +1128,10 @@ mod tests {
 
         let fixture = Fixture::new(WitnessMode::Writable).await;
         let learning = &fixture.learning;
+        let host = fixture.state.intuition_policy.get().expect("product host");
         let now = learning
             .with_current_writer(
+                host,
                 || {
                     assert!(matches!(
                         learning.writer.try_lock(),
@@ -1069,7 +1139,7 @@ mod tests {
                     ));
                     Ok(200)
                 },
-                |_, now| Ok(now),
+                |_, _, now| Ok(now),
             )
             .expect("read owner clock");
         assert_eq!(now, 200);
@@ -1077,8 +1147,9 @@ mod tests {
 
         assert!(matches!(
             learning.with_current_writer(
+                host,
                 || Err(AgentdIntuitionPolicyError::PreparedClockReversed),
-                |_, _| -> Result<(), AgentdIntuitionPolicyError> {
+                |_, _, _| -> Result<(), AgentdIntuitionPolicyError> {
                     panic!("must not run the operation without a clock")
                 },
             ),

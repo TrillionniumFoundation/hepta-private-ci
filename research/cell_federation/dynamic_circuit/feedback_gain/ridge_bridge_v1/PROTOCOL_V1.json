@@ -1,0 +1,352 @@
+{
+  "schema": "hepta.ridge-feedback-bridge.protocol.v1",
+  "status": "prospective",
+  "case_id": "B01",
+  "registered_cases": 1,
+  "question": "One actual fresh anchored-ridge Candidate is staged, atomically adopted and subsequently used by the same continuing feedback owner.",
+  "source_scope": {
+    "owner_commit": "97763ef4b42105ed2cf376e09d27ded7cdc14445",
+    "producer_commit": "aa0dbca8513af19d8ca76034e81e71a8abe8548c",
+    "native_api_commit": "08e013ee3bb077a906c60fa9c4798ada5dadbebc",
+    "owner_wrapper_commit": "02f076b5e348c1974af9ed8ee6f29d9100a7917d",
+    "new_owner_semantics": false,
+    "new_rust_source": false
+  },
+  "profile": {
+    "Q": 16777216,
+    "S": 4096,
+    "cells": 4,
+    "batch": 2,
+    "H": 2,
+    "D": 2,
+    "P": 1,
+    "coupling": "1/4",
+    "gain": "111/128",
+    "physical_error": "197/67108864",
+    "center_state": [
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608,
+      8388608
+    ],
+    "max_edit_numerator": 51200,
+    "prefix_denominator": 4294967296
+  },
+  "source": {
+    "generation": 1,
+    "input_dimension": 8,
+    "hidden_width": 1,
+    "output_heads": 4,
+    "first_layer_words": [
+      0,
+      4096,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "head_words": [
+      4090,
+      -4096,
+      2048,
+      -2048,
+      0,
+      0,
+      0,
+      0
+    ],
+    "query_words": [
+      -4096,
+      4096,
+      4096,
+      4096,
+      -4096,
+      -4096,
+      -4096,
+      -4096
+    ],
+    "source_readout_oracle": [
+      16752640,
+      -16777216,
+      8388608,
+      -8388608
+    ],
+    "source_bits_oracle": 5,
+    "source_authority": "explicit local synthetic keys only; no Replay or serving grant"
+  },
+  "ridge": {
+    "lambda_raw": 16777216,
+    "observation_weight": 1,
+    "identity_capacity": 1,
+    "observations": 1,
+    "fresh_proposals": 1,
+    "targets": "head0=Q after original durable prediction; heads1..3 copied from that actual prediction",
+    "minimum_objective_improvement": 402653184,
+    "maximum_delta_l2": "3/4096",
+    "maximum_raw_logit_delta_q24": 16384,
+    "maximum_constraint_residual_q24": 8192,
+    "solver": "fresh Cholesky; no QR, rank-one, warmup, jitter, fallback or retry"
+  },
+  "candidate_oracle": {
+    "head_words": [
+      4092,
+      -4096,
+      2048,
+      -2048,
+      2,
+      0,
+      0,
+      0
+    ],
+    "generation": 2,
+    "raw_head_bounds": [
+      16384,
+      0,
+      0,
+      0
+    ],
+    "data_objective": 67108864,
+    "anchor_objective": 134217728,
+    "total_objective": 201326592,
+    "original_objective": 603979776,
+    "improvement": 402653184,
+    "owner_drift_numerator": 49152,
+    "owner_drift_physical": "192/16777216",
+    "construction": "ONLY actual native Candidate attachment through Producer.verified_candidate; oracle never constructs candidate"
+  },
+  "authority": {
+    "model_registry_keys": 4,
+    "input_registry_keys": 2,
+    "same_registry_objects_through_entire_case": true,
+    "pre_entry_admission": true,
+    "recipe_build": "producer BUILD identity for both access keys",
+    "candidate_access_builds": [
+      "producer BUILD identity",
+      "editable BUILD identity"
+    ],
+    "owner_snapshot": "same exact original Snapshot object captured after entry; no owner method while producer guards held",
+    "no_posthoc_registry_admission": true,
+    "no_new_risk_ledger": true,
+    "no_new_trials": true,
+    "no_reset_or_refund": true
+  },
+  "segments": [
+    {
+      "name": "entry",
+      "owner_action": true,
+      "explicit_native_methods": 4,
+      "predictions": 1,
+      "proposals": 0,
+      "host_pairs": 0
+    },
+    {
+      "name": "producer",
+      "owner_action": false,
+      "explicit_native_methods": 7,
+      "predictions": 1,
+      "proposals": 1,
+      "host_pairs": 0
+    },
+    {
+      "name": "stage",
+      "owner_action": true,
+      "explicit_native_methods": 9,
+      "predictions": 2,
+      "proposals": 0,
+      "host_pairs": 0
+    },
+    {
+      "name": "adoption",
+      "owner_action": true,
+      "explicit_native_methods": 3,
+      "predictions": 1,
+      "proposals": 0,
+      "host_pairs": 2
+    },
+    {
+      "name": "subsequent_use",
+      "owner_action": true,
+      "explicit_native_methods": 3,
+      "predictions": 1,
+      "proposals": 0,
+      "host_pairs": 2
+    }
+  ],
+  "transitions": [
+    {
+      "clock": 0,
+      "blocks": [
+        0,
+        1
+      ],
+      "value_ages": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "feature_ages": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "memory_ages": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "parameter_age": 0,
+      "actual_map_clock": 0,
+      "actual_map_prefix": 0,
+      "executed_model": "original",
+      "published_active": "actual Candidate",
+      "published_prefix": 49152,
+      "raw_readout_oracle": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "clock": 1,
+      "blocks": [
+        2,
+        3
+      ],
+      "value_ages": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "feature_ages": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "memory_ages": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "parameter_age": 0,
+      "actual_map_clock": 1,
+      "actual_map_prefix": 49152,
+      "executed_model": "actual Candidate",
+      "published_active": "actual Candidate",
+      "published_prefix": 49152,
+      "raw_readout_oracle": [
+        8192,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "success_budget": {
+    "actual_rust_children": 5,
+    "owner_rust_children": 4,
+    "producer_rust_children": 1,
+    "total_outer_api_methods": 26,
+    "paired_api_entries_and_returns": 52,
+    "artifact_from_bytes": 7,
+    "port_from_bytes": 6,
+    "feedback_gain": 3,
+    "head_edit_bound": 1,
+    "raw_predict_q12": 6,
+    "ridge_new": 1,
+    "ridge_observe": 1,
+    "ridge_propose": 1,
+    "full_predictions": 6,
+    "fresh_ridge_solves_source_derived": 1,
+    "host_pair_requests": 4,
+    "host_pair_returns": 4,
+    "owner_action_requests": 4,
+    "owner_action_returns": 4,
+    "owner_publications": 4,
+    "owner_transitions": 2,
+    "read_only_risk_snapshot_returns": 9,
+    "owner_gain_rows_source_derived": 384,
+    "HIA_calls": 0
+  },
+  "acceptance": {
+    "original_prediction_durable_before_label": true,
+    "actual_original_snapshot_retained": true,
+    "owner_unchanged_while_producer_runs": true,
+    "actual_candidate_bytes_only": true,
+    "active_relative_native_gain_and_bound": true,
+    "same_corner_witness": true,
+    "stage_only_pending_no_prefix_charge": true,
+    "old_map_executed_at_adoption": true,
+    "new_map_executed_next_transition": true,
+    "latest_actual_map_clock_prefix_retained": true,
+    "original_state_source_lineage_retained": true,
+    "all_actual_prefixes_complete": true,
+    "exact_owned_PID_and_usage": true,
+    "all_source_before_after_equal": true,
+    "original_risk_database_unchanged": true
+  },
+  "failure": {
+    "first_unexpected_failure_stops": true,
+    "automatic_retry": false,
+    "unknown_tail": null,
+    "keep_partial_prefixes": true,
+    "private_issuance_is_not_owner_adoption": true,
+    "late_publication_failure_preserves_actual_owner_state": true,
+    "new_owner_or_empty_ridge_state_is_not_recovery": true
+  },
+  "cost_scope": {
+    "whole_process": "imports, construction, input binding, locks, producer, native and host computation, verification, captures, original retention, authority/risk books, seals and final result/return",
+    "nested_timings_not_additive": true,
+    "nested_solver_counts_source_derived_not_release_telemetry": true,
+    "host_verifier_arithmetic_separate": true,
+    "initial_compilation_separate": true
+  },
+  "claims": {
+    "synthetic_integration": true,
+    "blind_evaluation": false,
+    "independent_user_outcome": false,
+    "new_foundation_model": false,
+    "reward_eligibility": false,
+    "BP_speed_advantage": false,
+    "two_transition_convergence": false,
+    "later_query_counterfactual_prediction": false,
+    "parallel_training": false
+  }
+}

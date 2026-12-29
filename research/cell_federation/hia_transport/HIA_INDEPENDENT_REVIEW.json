@@ -1,0 +1,747 @@
+{
+  "schema": "hepta.audit.hia-affine-independent-review.v1",
+  "review_date": "2026-12-27",
+  "timezone": "America/New_York",
+  "artifact_kind": "Fixed two-input, one-output Q24 affine transport row; separate from the main-branch three-state HIA phase artifact.",
+  "reviewer": "chain_audit independent static/evidence review",
+  "review_scope": {
+    "source_review": true,
+    "frozen_reference_read": true,
+    "static_elf_and_object_inventory": true,
+    "original_62_case_archives_compared": true,
+    "original_62_cases_reexecuted": false,
+    "new_core_or_native_calls_by_this_reviewer": 0,
+    "proof_solver_calls_by_this_reviewer": 0,
+    "source_or_original_receipt_modified": false,
+    "slot_changed": false,
+    "git_write_or_push": false,
+    "original_full_measurements_and_cost_ledger_hashes_verified": true
+  },
+  "overall_disposition": "Source algebra, ABI identities and original finite observations agree within the declared scope. Full original measurements and cost ledger have been recovered and their complete-file hashes match the evaluation receipt. Independent lowering refinement and optimization benefit remain unestablished; extra cancellation cases are a separate pending qualification.",
+  "arithmetic": {
+    "Q": "16777216",
+    "L": "134217728",
+    "wire_max": "268435456",
+    "c0": "25165824",
+    "c1": "4194304",
+    "offset": "2779565395017728",
+    "max_positive": "6755399441055744",
+    "max_negative": "3905465301860352",
+    "u64_max": "18446744073709551615",
+    "coefficients_match": true,
+    "operation_count": 20,
+    "source_formula": "T = (3Q/2)*x - (Q/4)*y + Q^2/8; output_signed = sign(T)*floor(abs(T)/Q); wire_result = L + output_signed",
+    "input_encoding": "ux=x+L, uy=y+L; inputs and output signed values are integer Q24",
+    "output_gate_order": "truncate toward zero, then require abs(output_signed)<=L",
+    "real_value_form": "With X=(ux-L)/Q and Y=(uy-L)/Q, z=1.5*X-0.25*Y+0.125; returned wire is L+trunc(Q*z).",
+    "frozen_reference_sha256": "0ae903bfe7e09b018c714a9d5f1dcd9869c8d5811151f10b8de37ca35c0556ce",
+    "reference_contract": "transport.py validates every source feature as an exact Python integer in [-8Q,8Q], computes one exact integer dot including the bias Q coordinate, truncates toward zero, then validates the output in the same range.",
+    "offset_derivation": "positive-negative = c0*(x+L) - [c1*(y+L)+(c0-c1)*L-Q^2/8] = c0*x-c1*y+Q^2/8.",
+    "input_guard_semantics": "u64 parameters supply the nonnegative wire lower bound; checked 2L-ux and 2L-uy trap when either exceeds 2L. They execute before the products, including when an invalid affine sum would cancel.",
+    "no_unsigned_overflow_on_admitted_inputs": "c0*ux <= 6755399441055744 and c1*uy+offset <= 3905465301860352, both strictly below 2^64. The selected subtraction direction gives the exact nonnegative magnitude; the unselected wrapping subtraction is harmless under select semantics.",
+    "rounding": "Compute unsigned abs(T), shift right by 24, then restore sign. This implements truncation toward zero, including negative sub-LSB magnitudes; it is not negative floor division or saturation.",
+    "range_order_caveat": "The output check is on the quantized result. An exact real result outside +/-8 by less than one Q24 unit may truncate to the endpoint and be accepted, as required by the frozen reference. Do not claim rejection before quantization.",
+    "wire_output_range": "0 <= wire_result <= 268435456, corresponding to signed Q24 [-134217728,134217728].",
+    "nature_of_reasoning": "A source-level arithmetic review under the stated HIA u64/checked/wrapping/select semantics, not a verified compiler or ISA refinement theorem."
+  },
+  "source_identity": {
+    "source_sha256": "a3c34f2523160d00be33b55792123b5854ea1a9f6ad24604b3196ae4bdd581d2",
+    "canonical_core_sha256": "7b7499b4539cebba1da0d7f395196e4a93519eddb34054d2001ab1201b362e04",
+    "source_json_equals_canonical": true,
+    "only_raw_difference": "Source has one trailing newline; canonical Core omits it. Exact byte relation independently checked.",
+    "original_generator_recovered": false,
+    "recovery_generator_sha256": "39ee4474e1df29ebf07548688b7766d75043dee072a6e83eeefebe5bf5321717",
+    "recovery_generator_scope": "Explicitly new v2 reconstruction source. It is not a claimed byte-identical recovery of the lost original generator.",
+    "recovery_oracle_report": {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/recovery_v2/ORACLE_RECHECK.json",
+      "sha256": "1f147b21f8a8cb6da7e63361914f5f85b944f572f2aa1faa06e803c84ced7e5f",
+      "claims": "Regenerated Core byte identity and frozen reference agreement; this reviewer read the existing record and source, without invoking it."
+    }
+  },
+  "abi": {
+    "signature": "affine_row(u64,u64)->u64",
+    "calling_convention": "SysV AMD64 scalar C function on Linux x86-64 LP64",
+    "wire_encoding": "Offset unsigned representation of signed Q24, not a signed i64 ABI.",
+    "native_sha256": "61d21120d92fc43df6ad678ee4b3b1e2b960e6b67a7c24da1955472d7f60376b",
+    "object_sha256": "ea49f74a054acd174b29a93bdb51bb7a8bc50ff37d8710cab6cbd5c6a8402269",
+    "static_elf": {
+      "byteorder": "little",
+      "bytes": 13720,
+      "class": "ELF64",
+      "dynamic_exports": [
+        {
+          "binding": 1,
+          "name": "affine_row",
+          "section_index": 9,
+          "size": 67,
+          "type": 2,
+          "value": 4780,
+          "visibility": 0
+        }
+      ],
+      "dynamic_imports": [
+        {
+          "binding": 1,
+          "name": "abort",
+          "section_index": 0,
+          "size": 0,
+          "type": 2,
+          "value": 0,
+          "visibility": 0
+        }
+      ],
+      "elf_type": 3,
+      "machine": 62,
+      "no_native_execution": true,
+      "section": "independent_elf_static",
+      "sha256": "61d21120d92fc43df6ad678ee4b3b1e2b960e6b67a7c24da1955472d7f60376b",
+      "text_section": {
+        "sha256": "9b1e7d70f4ae3996fcbba79b385f8edeaa0888d6033c92e508c1289a3c031a07",
+        "size": 719
+      }
+    },
+    "object_to_final_text": {
+      "all_changes_within_pc32_or_plt32_relocations": true,
+      "changed_byte_offsets": [
+        646,
+        647,
+        648,
+        649,
+        706,
+        707,
+        708,
+        709
+      ],
+      "final_elf_text_bytes": 719,
+      "final_elf_text_sha256": "9b1e7d70f4ae3996fcbba79b385f8edeaa0888d6033c92e508c1289a3c031a07",
+      "no_native_execution": true,
+      "object_text_bytes": 719,
+      "object_text_relocations": [
+        {
+          "addend": -4,
+          "offset": 646,
+          "section": ".rela.text",
+          "symbol_index": 4,
+          "type": 4
+        },
+        {
+          "addend": -4,
+          "offset": 706,
+          "section": ".rela.text",
+          "symbol_index": 2,
+          "type": 4
+        }
+      ],
+      "object_text_sha256": "02b1ca35e341d24fd9d64372bf3401d78afe4b1d820be9f5d2707d04e6f4a42d"
+    },
+    "text_identity_note": "Build machine_text_sha256 identifies the unlinked object .text. The final ELF .text differs only at the two declared R_X86_64_PLT32 relocation fields. Both complete object and ELF hashes match the build receipt.",
+    "type_limit": "The declared u64 signature is bound by the Core/build contract. An ELF export inventory alone does not encode or prove C signedness/argument types.",
+    "trap_behavior": "Native trapped cases terminate with returncode -6 (abort/SIGABRT); individual VM trap codes are not preserved as a native recoverable status ABI.",
+    "foreign_buffer_exports": [],
+    "full_model_or_cell_runtime_integration": false,
+    "interface_scope": "The native ABI carries only two scalar wire values. It does not carry or validate FeatureContract encoder/schema/normalization, sample identity, action IDs, generation, targets, ownership, batch-statistics transport or cross-process admission. Those remain outside this fixed row kernel."
+  },
+  "evidence_bindings": {
+    "context_sha256": "14a03442ea4f722be215ab25d2646c323a65da0fff9dc73479b6f78cb5c455d0",
+    "workload_sha256": "6aa3fb69886a242698934b25a6a9b3a4707a75d4ef67d35237c0f373b865e885",
+    "build_receipt_sha256": "e73ea1c28f2712b4042628690052154511fb6317ac5809bf5258f1ab27a6c28d",
+    "evaluation_receipt_sha256": "d9b43b6ed661ea0878a6a3d62fb6e29e894afb6d20000e1c3c280cb444ee94b6",
+    "measurements": {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/MEASUREMENTS.json",
+      "bytes": 246488,
+      "sha256": "06edaf0cc2cf9d7d9592b8fe236049014c4ce1520260e6b809c8bdef05903c47",
+      "complete_local_recovery": true,
+      "matches_evaluation_receipt": true
+    },
+    "original_workload_comparison": {
+      "case_results": {
+        "baseline_native": {
+          "returned": 46,
+          "trapped": 16
+        },
+        "baseline_vm": {
+          "returned": 46,
+          "trapped": 16
+        },
+        "candidate_native": {
+          "returned": 46,
+          "trapped": 16
+        },
+        "candidate_vm": {
+          "returned": 46,
+          "trapped": 16
+        }
+      },
+      "comparison_only_no_kernel_or_vm_execution": true,
+      "measurements_sha256": "06edaf0cc2cf9d7d9592b8fe236049014c4ce1520260e6b809c8bdef05903c47",
+      "mismatches": [],
+      "observations_count": 62,
+      "section": "archive_comparison",
+      "u64_max_cases": [
+        {
+          "arguments": [
+            "18446744073709551615",
+            134217728
+          ],
+          "index": 42,
+          "statuses": {
+            "baseline_native": "trapped",
+            "baseline_vm": "trapped",
+            "candidate_native": "trapped",
+            "candidate_vm": "trapped"
+          },
+          "vm_steps": {
+            "baseline_vm": 8,
+            "candidate_vm": 8
+          }
+        },
+        {
+          "arguments": [
+            134217728,
+            "18446744073709551615"
+          ],
+          "index": 44,
+          "statuses": {
+            "baseline_native": "trapped",
+            "baseline_vm": "trapped",
+            "candidate_native": "trapped",
+            "candidate_vm": "trapped"
+          },
+          "vm_steps": {
+            "baseline_vm": 9,
+            "candidate_vm": 9
+          }
+        }
+      ],
+      "workload_count": 62
+    },
+    "unsigned_u64_max": {
+      "decimal": "18446744073709551615",
+      "raw_workload_occurrences": 2,
+      "raw_measurement_occurrences": 2,
+      "original_case_indices_zero_based": [
+        42,
+        44
+      ],
+      "python_exact_integer_preservation_checked": true,
+      "all_four_archived_vm_native_sides_trapped": true,
+      "report_encoding": "All values above JavaScript safe integer range are kept as decimal strings in this review. Original workload/measurements were parsed with Python integers and never rewritten through JavaScript Number.",
+      "limits": "This checks the retained raw files and observation correspondence, not arbitrary JSON consumers."
+    }
+  },
+  "verification_scope": {
+    "core_admission": "proved for the pinned Core under the installed admission checker; not whole-language soundness.",
+    "encoding_check": "proved as same-implementation re-emission/link equality with a checked symbol/ABI inventory; not independent lowering semantics.",
+    "lowering_refinement_status": "unsupported",
+    "lowering_refinement_reason": "E_HIA_SAFE_CORE: operation lies outside Safe Core: int.mul.checked",
+    "lowering_refinement_solver": null,
+    "lowering_refinement_queries": [],
+    "interpretation": "The exact unsupported reason is int.mul.checked outside Safe Core. This is an unestablished proof obligation, not a demonstrated numerical counterexample. No inference from successful finite observations to all-input native refinement is made.",
+    "global_safety_or_whole_language_soundness_proved": false
+  },
+  "unchanged_scope": {
+    "outcome": "unchanged",
+    "adopted": false,
+    "baseline_equals_candidate": true,
+    "metric": "artifact_bytes",
+    "baseline_value": "13720",
+    "candidate_value": "13720",
+    "improvement_ratio": 0,
+    "objective": {
+      "allow_unchanged": true,
+      "metric": "artifact_bytes",
+      "min_improvement_ratio": 0,
+      "required_claims": [
+        "core_admission",
+        "encoding_check"
+      ],
+      "schema": "hepta.hia.agent.objective.v1"
+    },
+    "planned_workload_complete": true,
+    "report_complete": true,
+    "termination_confirmed": true,
+    "net_optimization_benefit_proved": false,
+    "meaning": "An unchanged 13720-byte artifact was built and its frozen 62-case return/trap behavior qualified. Same-artifact baseline/candidate is not an optimized competitor, training speed advantage, production adoption or generalized Cell capability.",
+    "native_timing_scope": "same host and immutable workload, baseline then candidate; call latency includes ctypes FFI overhead; snapshot reset/hash outside call timing is included in subprocess wall cost",
+    "native_run_details": [
+      {
+        "normal": {
+          "returncode": 0,
+          "started": true,
+          "status": "returned",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f3180ab49524aca32f0480ebf535575adca3f201f4ae461dfec7c115ac53d7ef",
+          "termination_confirmed": true,
+          "wall_ns": "213826649"
+        },
+        "normal_observations": 46,
+        "normal_report_without_observations": {
+          "artifact_sha256": "61d21120d92fc43df6ad678ee4b3b1e2b960e6b67a7c24da1955472d7f60376b",
+          "complete": true,
+          "completed_cases": 46,
+          "measured_calls": 46,
+          "planned_cases": 46,
+          "repetitions": 1,
+          "schema": "hepta.hia.agent.native-observation.v1",
+          "timing_scope": "ctypes call including FFI overhead; snapshot reset and complete-byte hashing outside call timing, inside subprocess wall cost",
+          "total_native_ns": "82684",
+          "warmup": 0
+        },
+        "section": "native_run_details",
+        "side": "baseline",
+        "trap_count": 16,
+        "trap_statuses": [
+          {
+            "index": 0,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "195972376"
+          },
+          {
+            "index": 1,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "202467520"
+          },
+          {
+            "index": 2,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "194491046"
+          },
+          {
+            "index": 6,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "194831817"
+          },
+          {
+            "index": 7,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "195069203"
+          },
+          {
+            "index": 8,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "197258250"
+          },
+          {
+            "index": 28,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "197218711"
+          },
+          {
+            "index": 41,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "198793282"
+          },
+          {
+            "index": 42,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "196219264"
+          },
+          {
+            "index": 43,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "191282207"
+          },
+          {
+            "index": 44,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "195075332"
+          },
+          {
+            "index": 45,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "196667940"
+          },
+          {
+            "index": 56,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "196118899"
+          },
+          {
+            "index": 57,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "195518511"
+          },
+          {
+            "index": 58,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "209201399"
+          },
+          {
+            "index": 61,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "234346337"
+          }
+        ]
+      },
+      {
+        "normal": {
+          "returncode": 0,
+          "started": true,
+          "status": "returned",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "0d4d69f7d3e32092d3e08f15f138eab86de65edfcf4273a0ab6e729cc641143a",
+          "termination_confirmed": true,
+          "wall_ns": "219945321"
+        },
+        "normal_observations": 46,
+        "normal_report_without_observations": {
+          "artifact_sha256": "61d21120d92fc43df6ad678ee4b3b1e2b960e6b67a7c24da1955472d7f60376b",
+          "complete": true,
+          "completed_cases": 46,
+          "measured_calls": 46,
+          "planned_cases": 46,
+          "repetitions": 1,
+          "schema": "hepta.hia.agent.native-observation.v1",
+          "timing_scope": "ctypes call including FFI overhead; snapshot reset and complete-byte hashing outside call timing, inside subprocess wall cost",
+          "total_native_ns": "83411",
+          "warmup": 0
+        },
+        "section": "native_run_details",
+        "side": "candidate",
+        "trap_count": 16,
+        "trap_statuses": [
+          {
+            "index": 0,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "197266159"
+          },
+          {
+            "index": 1,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "194584221"
+          },
+          {
+            "index": 2,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "194489511"
+          },
+          {
+            "index": 6,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "196543664"
+          },
+          {
+            "index": 7,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "195435151"
+          },
+          {
+            "index": 8,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "196838215"
+          },
+          {
+            "index": 28,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "202140285"
+          },
+          {
+            "index": 41,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "197844541"
+          },
+          {
+            "index": 42,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "200258520"
+          },
+          {
+            "index": 43,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "194846212"
+          },
+          {
+            "index": 44,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "195106109"
+          },
+          {
+            "index": 45,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "194799385"
+          },
+          {
+            "index": 56,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "195612880"
+          },
+          {
+            "index": 57,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "202896049"
+          },
+          {
+            "index": 58,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "196532437"
+          },
+          {
+            "index": 61,
+            "returncode": -6,
+            "status": "trapped",
+            "termination_confirmed": true,
+            "wall_ns": "187967378"
+          }
+        ]
+      }
+    ],
+    "timing_interpretation": "One repetition, zero warmup, 46 returning calls per side. Totals include ctypes FFI but exclude trap-process lifecycle, validation, build and report overhead. Do not equate these call totals with full cost or a speedup.",
+    "cost_policy": {
+      "expected_invocations": "0",
+      "external_costs": {
+        "discovery_wall_ns": null,
+        "model_tokens": null,
+        "model_wall_ns": null
+      },
+      "external_costs_complete": false,
+      "schema": "hepta.hia.agent.cost-policy.v1"
+    },
+    "full_cost_ledger": {
+      "adoption_wall_ns": null,
+      "context": {
+        "id": "ctx-6d11e2bd43a344b88c692cb8b3705d98",
+        "sha256": "14a03442ea4f722be215ab25d2646c323a65da0fff9dc73479b6f78cb5c455d0"
+      },
+      "context_tool_wall_ns_before_evaluation": "3152158661",
+      "entries_truncated": false,
+      "evaluation_wall_ns_through_report": "8186009035",
+      "external_cost_source": "caller-supplied report, independently unmeasured",
+      "external_costs": {
+        "discovery_wall_ns": null,
+        "model_tokens": null,
+        "model_wall_ns": null
+      },
+      "external_costs_complete": false,
+      "failed_attempts_retained": true,
+      "full_search_cost_complete": false,
+      "future_execution_count": "0",
+      "native_child_wall_ns": "6767464781",
+      "net_optimization_benefit_proved": false,
+      "schema": "hepta.hia.agent.cost-ledger.v1",
+      "scope": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown",
+      "unattributed_discovery_artifact_read_wall_ns": "581536309209"
+    },
+    "cost_interpretation": "Native child wall is 6767464781 ns and evaluation wall through report is 8186009035 ns; prior context tool wall is separately recorded as 3152158661 ns. The 581536309209 ns unscoped discovery/read prefix is explicitly unattributed and must not be assigned as this row's experiment cost. External/model/discovery costs are null, full_search_cost_complete=false, and expected future invocations=0. No full end-to-end cost or amortized optimization benefit is established."
+  },
+  "pending_recovery": {
+    "full_cost_ledger": {
+      "status": "complete_bytes_verified",
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/COST_LEDGER.json",
+      "bytes": 1043743,
+      "sha256": "b5c33a69ec1aa95b9f851e397e9da0ab2bdf0b543ed64889e5bf69887676e156",
+      "matches_evaluation_receipt": true,
+      "entries_recorded": 4709,
+      "entries_truncated": false,
+      "note": "Recovery completeness is now closed for this original ledger. full_search_cost_complete remains false as declared by the original experiment; these are different claims."
+    },
+    "extra_cancellation_cases": {
+      "status": "pending_separate_review",
+      "coordinator": "/root/hepta_audit",
+      "scope": "Additional positive and negative out-of-range cancellation rows and a valid cancellation control; original 62-case workload remains unchanged.",
+      "reviewer_reexecution": false,
+      "meaning": "No claim of native passage until the separate original evidence is available. Any rejected v2 context and corrected v3 workload remain separate from the original evaluation."
+    }
+  },
+  "files": [
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/tools/cell_learning/hia/affine_row.core.json",
+      "bytes": 2499,
+      "sha256": "a3c34f2523160d00be33b55792123b5854ea1a9f6ad24604b3196ae4bdd581d2",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/tools/cell_learning/hia/workload.json",
+      "bytes": 6710,
+      "sha256": "6aa3fb69886a242698934b25a6a9b3a4707a75d4ef67d35237c0f373b865e885",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/tools/cell_learning/hia/objective.json",
+      "bytes": 171,
+      "sha256": "3c42666cc4460ecded5e27368f5e26a4fa6172f147b5f2b14c99b43b50ab6337",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/tools/cell_learning/hia/cost_policy.json",
+      "bytes": 188,
+      "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/CANONICAL_CORE.json",
+      "bytes": 2498,
+      "sha256": "7b7499b4539cebba1da0d7f395196e4a93519eddb34054d2001ab1201b362e04",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/CONTEXT.json",
+      "bytes": 840,
+      "sha256": "45abfbd6629e636af7842a91395a560ba7e379773071d888397577399c952fab",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/CONTEXT_MANIFEST.json",
+      "bytes": 1726,
+      "sha256": "14a03442ea4f722be215ab25d2646c323a65da0fff9dc73479b6f78cb5c455d0",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/NATIVE_BUILD.json",
+      "bytes": 8630,
+      "sha256": "e73ea1c28f2712b4042628690052154511fb6317ac5809bf5258f1ab27a6c28d",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/CORE_VERIFICATION_RECEIPT.json",
+      "bytes": 4574,
+      "sha256": "3980aac1588e20e085173a1ca026158ee16972e8f73c2c15ca3ebf76508ad563",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/NATIVE_VERIFICATION_RECEIPT.json",
+      "bytes": 12727,
+      "sha256": "66842207214d5d596d29ce1c30660a0f807993fb76cbae548485de517a0111de",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/REFINEMENT_EVIDENCE.json",
+      "bytes": 12853,
+      "sha256": "1dc331f61053eb93f46bea01fa45e3c8b3a2c2d41b664d71d71cbea7ee059934",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/EVALUATION_RECEIPT.json",
+      "bytes": 2233,
+      "sha256": "d9b43b6ed661ea0878a6a3d62fb6e29e894afb6d20000e1c3c280cb444ee94b6",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/EVALUATION_RESPONSE.json",
+      "bytes": 1267,
+      "sha256": "aea8c36f54933a15c2a42f9e6a1556ffd44a04c5a35ae89efc4257d8379171f4",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/RECOVERY_PROVENANCE.json",
+      "bytes": 3366,
+      "sha256": "f172019702ff32658aba4a4eb13da8df21047cc8bcaf6d1d539238ea22e65a3e",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/tools/cell_learning/hia/generate_inputs_recovery_v2.py",
+      "bytes": 8589,
+      "sha256": "39ee4474e1df29ebf07548688b7766d75043dee072a6e83eeefebe5bf5321717",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/tools/cell_learning/hia/cancellation_workload.v2.json",
+      "bytes": 398,
+      "sha256": "5fbc494ba83709b44459d5f64d6489f780b4313ba862f6c57e657147e985457d",
+      "read_kind": "complete UTF-8 via h_read_multiple_files"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/affine_row.so",
+      "bytes": 13720,
+      "sha256": "61d21120d92fc43df6ad678ee4b3b1e2b960e6b67a7c24da1955472d7f60376b",
+      "read_kind": "h_file_info complete-file digest; separate read-only ELF/object static inspection"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/affine_row.o",
+      "bytes": 1496,
+      "sha256": "ea49f74a054acd174b29a93bdb51bb7a8bc50ff37d8710cab6cbd5c6a8402269",
+      "read_kind": "h_file_info complete-file digest; separate read-only ELF/object static inspection"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/review-worktree/tools/cell_learning/transport.py",
+      "bytes": 15625,
+      "sha256": "0ae903bfe7e09b018c714a9d5f1dcd9869c8d5811151f10b8de37ca35c0556ce",
+      "read_kind": "complete frozen reference read; relevant validation/transform blocks inspected"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/recovery_v2/ORACLE_RECHECK.json",
+      "bytes": 7137,
+      "sha256": "1f147b21f8a8cb6da7e63361914f5f85b944f572f2aa1faa06e803c84ced7e5f",
+      "read_kind": "existing recovery oracle report, not rerun by this reviewer"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/MEASUREMENTS.json",
+      "bytes": 246488,
+      "sha256": "06edaf0cc2cf9d7d9592b8fe236049014c4ce1520260e6b809c8bdef05903c47",
+      "read_kind": "complete file read by Python json parser; all 62 observations compared to frozen workload without executing kernels"
+    },
+    {
+      "path": "/Users/qianqi/hepta-f83-cell-research-20261227/recovery-hia/research/cell_federation/hia_transport/COST_LEDGER.json",
+      "bytes": 1043743,
+      "sha256": "b5c33a69ec1aa95b9f851e397e9da0ab2bdf0b543ed64889e5bf69887676e156",
+      "read_kind": "complete raw file read and exact-integer JSON parse; receipt digest and top-level cost/completeness fields reviewed, not a manual audit of all 4709 prefix entries"
+    }
+  ],
+  "completion_limits": [
+    "No broad semantic learning or neural-circuit claim follows from this one affine row.",
+    "No production provider, owner/CAS, runtime slot or HIA adoption was modified.",
+    "No target source or original evidence file was rewritten.",
+    "This review distinguishes source arithmetic, byte integrity, finite execution observations and unsupported native proof."
+  ]
+}

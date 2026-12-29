@@ -1,0 +1,410 @@
+{
+  "assumption_failures": {
+    "actual_domain": [],
+    "current_map": [],
+    "fairness": [],
+    "fixed_point_drift": [],
+    "gain": [],
+    "map_fixed_point": [],
+    "map_invariance": [],
+    "read_delay": [],
+    "update_error": []
+  },
+  "checks": {
+    "assumptions_hold_on_recorded_horizon": true,
+    "maps_preserve_box_even_with_any_bounded_error": true,
+    "recurrence_all_hold": true,
+    "rolling_envelope_all_hold": true,
+    "transient_all_hold": true,
+    "valid_theorem_case": true
+  },
+  "constructive_observation": {
+    "L": 3,
+    "alpha_times_error_t": "1/16",
+    "error_t": "1/8",
+    "error_t_plus_L": "1/8",
+    "pointwise_contraction_is_false": true,
+    "t": 3,
+    "window_statement_holds": true
+  },
+  "expected_behavior_passed": true,
+  "maps": [
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "intercept": [
+        "0/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 0
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "intercept": [
+        "0/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 1
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "intercept": [
+        "0/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 2
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "intercept": [
+        "0/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 3
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "intercept": [
+        "0/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 4
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "intercept": [
+        "0/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 5
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "intercept": [
+        "0/1"
+      ],
+      "matrix": [
+        [
+          "1/2"
+        ]
+      ],
+      "t": 6
+    }
+  ],
+  "recurrence_checks": [
+    {
+      "holds": true,
+      "lhs": "1/8",
+      "rhs": "1/2",
+      "slack": "3/8",
+      "t": 3,
+      "window_end": 2,
+      "window_error_max": "1/1",
+      "window_start": 0
+    },
+    {
+      "holds": true,
+      "lhs": "1/4",
+      "rhs": "1/4",
+      "slack": "0/1",
+      "t": 4,
+      "window_end": 3,
+      "window_error_max": "1/2",
+      "window_start": 1
+    },
+    {
+      "holds": true,
+      "lhs": "1/8",
+      "rhs": "1/8",
+      "slack": "0/1",
+      "t": 5,
+      "window_end": 4,
+      "window_error_max": "1/4",
+      "window_start": 2
+    },
+    {
+      "holds": true,
+      "lhs": "1/8",
+      "rhs": "1/8",
+      "slack": "0/1",
+      "t": 6,
+      "window_end": 5,
+      "window_error_max": "1/4",
+      "window_start": 3
+    }
+  ],
+  "rolling_envelope_checks": [
+    {
+      "holds": true,
+      "lhs": "1/4",
+      "next_t": 5,
+      "rhs": "1/2",
+      "slack": "1/4",
+      "t": 2
+    },
+    {
+      "holds": true,
+      "lhs": "1/4",
+      "next_t": 6,
+      "rhs": "1/4",
+      "slack": "0/1",
+      "t": 3
+    }
+  ],
+  "schema": "hepta.circuit.drifting-map.exact-trajectory.v1",
+  "specification": {
+    "D": 2,
+    "H": 1,
+    "alpha": "1/2",
+    "delta": "0/1",
+    "epsilon": "0/1",
+    "id": "static_delay_pointwise",
+    "initial": [
+      "1/1"
+    ],
+    "kind": "pointwise",
+    "period": 1,
+    "purpose": "Valid tracking theorem but e_(t+L)<=alpha*e_t is false; the contraction is a window-envelope statement.",
+    "radius": "1/1",
+    "steps": 6,
+    "upper": [
+      [
+        "1/2"
+      ]
+    ],
+    "valid": true,
+    "weights": [
+      "1/1"
+    ]
+  },
+  "states": [
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "positive_excess": "1/1",
+      "state": [
+        "1/1"
+      ],
+      "t": 0,
+      "tracking_error": "1/1",
+      "transient_rhs": "1/1"
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "positive_excess": "1/2",
+      "state": [
+        "1/2"
+      ],
+      "t": 1,
+      "tracking_error": "1/2",
+      "transient_rhs": "1/1"
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "positive_excess": "1/4",
+      "rolling_excess_envelope": "1/1",
+      "state": [
+        "1/4"
+      ],
+      "t": 2,
+      "tracking_error": "1/4",
+      "transient_rhs": "1/1"
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "positive_excess": "1/8",
+      "rolling_excess_envelope": "1/2",
+      "state": [
+        "1/8"
+      ],
+      "t": 3,
+      "tracking_error": "1/8",
+      "transient_rhs": "1/2"
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "positive_excess": "1/4",
+      "rolling_excess_envelope": "1/4",
+      "state": [
+        "1/4"
+      ],
+      "t": 4,
+      "tracking_error": "1/4",
+      "transient_rhs": "1/2"
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "positive_excess": "1/8",
+      "rolling_excess_envelope": "1/4",
+      "state": [
+        "1/8"
+      ],
+      "t": 5,
+      "tracking_error": "1/8",
+      "transient_rhs": "1/2"
+    },
+    {
+      "fixed_point": [
+        "0/1"
+      ],
+      "positive_excess": "1/8",
+      "rolling_excess_envelope": "1/4",
+      "state": [
+        "1/8"
+      ],
+      "t": 6,
+      "tracking_error": "1/8",
+      "transient_rhs": "1/4"
+    }
+  ],
+  "theorem": {
+    "B": "0/1",
+    "L": 3,
+    "fixed_point_drift_from_nu": "0/1",
+    "initial_positive_excess_envelope": "1/1",
+    "nu_fixed_point_bound_holds": true,
+    "radius_from_nu": "0/1",
+    "tracking_radius": "0/1",
+    "uniform_map_difference_nu": "0/1"
+  },
+  "transitions": [
+    {
+      "k": 0,
+      "map_index": 0,
+      "read_indices": {
+        "0": [
+          0
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    },
+    {
+      "k": 1,
+      "map_index": 1,
+      "read_indices": {
+        "0": [
+          1
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    },
+    {
+      "k": 2,
+      "map_index": 2,
+      "read_indices": {
+        "0": [
+          2
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    },
+    {
+      "k": 3,
+      "map_index": 3,
+      "read_indices": {
+        "0": [
+          1
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    },
+    {
+      "k": 4,
+      "map_index": 4,
+      "read_indices": {
+        "0": [
+          4
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    },
+    {
+      "k": 5,
+      "map_index": 5,
+      "read_indices": {
+        "0": [
+          4
+        ]
+      },
+      "update_error": [
+        "0/1"
+      ],
+      "updated": [
+        0
+      ]
+    }
+  ]
+}

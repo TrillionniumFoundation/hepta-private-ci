@@ -1,0 +1,568 @@
+{
+  "schema": "hepta.compact-recheck-independent-review.v1",
+  "reviewer": "learning_literature; independent read-only audit, not the experiment author",
+  "reviewed_at_utc": "2026-12-27T17:26:30.311375+00:00",
+  "source_revision": "c185339f0bdc1cfcd72ea3b63c2d217d32781984",
+  "artifact_directory": "/dev/shm/f83-research/hepta-private-ci/research/cell_federation/compact_recheck",
+  "review_method": "Inventory, retained logs, raw JSON, original temporary copy, checkpoint NPY payloads, fixed Git blobs and timing harness inspected. Benchmark comparison and model construction were not rerun.",
+  "comparison_rerun": false,
+  "large_models_constructed": false,
+  "source_or_artifact_edits": false,
+  "conclusion": "PASS_ARTIFACT_AND_REPORT_CONSISTENCY",
+  "checks_passed": 44,
+  "checks_total": 44,
+  "checks": [
+    {
+      "name": "inventory_exact_file_coverage",
+      "passed": true,
+      "detail": {
+        "recorded_nonself": 30,
+        "actual_files": 31,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "name": "inventory_all_lengths_and_sha256",
+      "passed": true
+    },
+    {
+      "name": "copy_original_files_still_available_and_byte_identical",
+      "passed": true,
+      "detail": {
+        "original_file_count": 27,
+        "original_directory": "/dev/shm/f83-research/compact-recheck-ilt9bm92"
+      }
+    },
+    {
+      "name": "run_plan_hash",
+      "passed": true
+    },
+    {
+      "name": "raw_comparison_hash_across_records",
+      "passed": true
+    },
+    {
+      "name": "plan_and_run_command_list",
+      "passed": true
+    },
+    {
+      "name": "all_three_commands_completed_exit_zero",
+      "passed": true
+    },
+    {
+      "name": "actual_command_receipts_logs_and_wall_consistent",
+      "passed": true
+    },
+    {
+      "name": "all_15_runtime_protocol_document_sources_match_c185339",
+      "passed": true
+    },
+    {
+      "name": "report_source_benchmark_reference.py",
+      "passed": true
+    },
+    {
+      "name": "report_source_benchmarks.py",
+      "passed": true
+    },
+    {
+      "name": "report_source_compact.py",
+      "passed": true
+    },
+    {
+      "name": "report_source_compare_implementations.py",
+      "passed": true
+    },
+    {
+      "name": "report_source_hcsn_adapter.py",
+      "passed": true
+    },
+    {
+      "name": "report_source_model.py",
+      "passed": true
+    },
+    {
+      "name": "report_source_program.py",
+      "passed": true
+    },
+    {
+      "name": "protocol_exactly_preserved",
+      "passed": true
+    },
+    {
+      "name": "frozen_probe_counts_and_digests",
+      "passed": true
+    },
+    {
+      "name": "compact_actual_npy_manifest_layout_counts_and_payloads",
+      "passed": true,
+      "detail": {
+        "parameter_scalars": 1438,
+        "nonzero_parameter_scalars": 163,
+        "physical_bytes": 6392,
+        "chunks": 5,
+        "buffer_scalars": 0,
+        "nonzero_buffer_scalars": 0,
+        "materialized_scalars": 1438
+      }
+    },
+    {
+      "name": "compact_checkpoint_comparison_hashes_preserved",
+      "passed": true
+    },
+    {
+      "name": "smoke_actual_npy_manifest_layout_counts_and_payloads",
+      "passed": true,
+      "detail": {
+        "parameter_scalars": 62633,
+        "nonzero_parameter_scalars": 52929,
+        "physical_bytes": 251812,
+        "chunks": 10,
+        "buffer_scalars": 0,
+        "nonzero_buffer_scalars": 0,
+        "materialized_scalars": 62633
+      }
+    },
+    {
+      "name": "smoke_checkpoint_comparison_hashes_preserved",
+      "passed": true
+    },
+    {
+      "name": "analytic_workload_complete",
+      "passed": true
+    },
+    {
+      "name": "analytic_fixed_tolerances",
+      "passed": true
+    },
+    {
+      "name": "analytic_aggregate_timing_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "compact_workload_complete",
+      "passed": true
+    },
+    {
+      "name": "compact_fixed_tolerances",
+      "passed": true
+    },
+    {
+      "name": "compact_aggregate_timing_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "smoke_workload_complete",
+      "passed": true
+    },
+    {
+      "name": "smoke_fixed_tolerances",
+      "passed": true
+    },
+    {
+      "name": "smoke_aggregate_timing_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "summary_exactly_matches_original_report",
+      "passed": true
+    },
+    {
+      "name": "ratios_exactly_recomputed",
+      "passed": true
+    },
+    {
+      "name": "winner_selection_matches_declared_median_rule",
+      "passed": true
+    },
+    {
+      "name": "smoke_failures_retained",
+      "passed": true
+    },
+    {
+      "name": "readme_main_table_values_match",
+      "passed": true
+    },
+    {
+      "name": "readme_timing_ratio_and_scope_numbers_match",
+      "passed": true
+    },
+    {
+      "name": "01_construct_compact_readme_resource_values_match",
+      "passed": true
+    },
+    {
+      "name": "02_construct_smoke_readme_resource_values_match",
+      "passed": true
+    },
+    {
+      "name": "03_compare_frozen_workload_readme_resource_values_match",
+      "passed": true
+    },
+    {
+      "name": "scope_durations_nested_consistently",
+      "passed": true
+    },
+    {
+      "name": "plan_recorded_before_execution",
+      "passed": true
+    },
+    {
+      "name": "historical_files_still_not_present_in_fixed_revision",
+      "passed": true
+    },
+    {
+      "name": "reviewed_artifacts_unchanged_during_review",
+      "passed": true
+    }
+  ],
+  "blocking_findings": [],
+  "artifact_inventory_sha256": "32787c156c388fdc1ba8529ce17c56d7af53c490278c2031aa47f5367873c9cd",
+  "artifact_length_hash_verification": {
+    "COPY_RECEIPT.json": {
+      "bytes": 3323,
+      "sha256": "21e0e5f3a9fb80a49b424ab9025e58e51c9af6ba544340ed3d1c87f6e488dd46",
+      "matched": true
+    },
+    "PLAN.json": {
+      "bytes": 7369,
+      "sha256": "26be074e5a8110c854c395edc3025dbfcf4a4bf275e32e0461564b61de3416d9",
+      "matched": true
+    },
+    "README.md": {
+      "bytes": 7568,
+      "sha256": "f4a4b35e1b38294265e16609f55a1a7234629fc2e6643127862fa03faf412b26",
+      "matched": true
+    },
+    "RUN.json": {
+      "bytes": 12999,
+      "sha256": "b8bca68ada627d3e3193a9be2f0ac97ea498a355f7e8db40672f2754ce5c14ab",
+      "matched": true
+    },
+    "SUMMARY.json": {
+      "bytes": 2029,
+      "sha256": "c4a28653b24b54dc719d902ea6a72a74ad8f1f5029954980784885cd2a186bd5",
+      "matched": true
+    },
+    "checkpoints/compact/chunk_00000000.npy": {
+      "bytes": 268,
+      "sha256": "9017d47cb774fffd758fefa87ebc9c362ce2d7a3fa1faf94c24a7430aa39453d",
+      "matched": true
+    },
+    "checkpoints/compact/chunk_00000001.npy": {
+      "bytes": 208,
+      "sha256": "9c852830f4a13285f31c5d055ba3968e48a3d5eca852e6da86233715c9f05e3a",
+      "matched": true
+    },
+    "checkpoints/compact/chunk_00000002.npy": {
+      "bytes": 164,
+      "sha256": "2bab8042a9c086c71af775498161a03978772c3e8ed58c5fa54619e81f63a0c8",
+      "matched": true
+    },
+    "checkpoints/compact/chunk_00000003.npy": {
+      "bytes": 5616,
+      "sha256": "a3b80049a70d6343ce680912816dcc1504989a71716a1ea5d44614e85405d9a5",
+      "matched": true
+    },
+    "checkpoints/compact/chunk_00000004.npy": {
+      "bytes": 136,
+      "sha256": "bb0775ce13044d75ad6be0730eb258e267c8f9f5cf730bcd7b7c24ae206b2ab7",
+      "matched": true
+    },
+    "checkpoints/compact/manifest.json": {
+      "bytes": 6627,
+      "sha256": "e5454e17097479f5b7a61d7b28de6bf22b7825dcfabb10b68cbca287868792a4",
+      "matched": true
+    },
+    "checkpoints/smoke/chunk_00000000.npy": {
+      "bytes": 35128,
+      "sha256": "ee990f10b820e8403dc3017e16f6cbf2613166fa80e07465e6a01f43dbf4bbaf",
+      "matched": true
+    },
+    "checkpoints/smoke/chunk_00000001.npy": {
+      "bytes": 35128,
+      "sha256": "0b1035168ba6b7cc2482570a290b55b49a8e5584a1e7e64abcddab452faf1745",
+      "matched": true
+    },
+    "checkpoints/smoke/chunk_00000002.npy": {
+      "bytes": 35128,
+      "sha256": "3591a5f7c3851670c14c92c07af5afa6391b4c915ee62f2d872ebc8262dfb133",
+      "matched": true
+    },
+    "checkpoints/smoke/chunk_00000003.npy": {
+      "bytes": 35128,
+      "sha256": "64b6d9fc563b035d2f7088413937d58fe141afb1e0f1830405c39bdf55957a24",
+      "matched": true
+    },
+    "checkpoints/smoke/chunk_00000004.npy": {
+      "bytes": 35128,
+      "sha256": "5b4be8c7603fb1c1d68aa70a6bcbd0c8a489b7a2dd1f85f6d42466b7ffa82e7a",
+      "matched": true
+    },
+    "checkpoints/smoke/chunk_00000005.npy": {
+      "bytes": 35128,
+      "sha256": "7d6e15d8bfc29587c35a5282f4dfdd0bef61c686c773fad5d5cf8be3c304e2d6",
+      "matched": true
+    },
+    "checkpoints/smoke/chunk_00000006.npy": {
+      "bytes": 35128,
+      "sha256": "6c6431adb2f33d288872551cb0b225f00b75dfd8ba937d70adcadc5aeb54c6c3",
+      "matched": true
+    },
+    "checkpoints/smoke/chunk_00000007.npy": {
+      "bytes": 5616,
+      "sha256": "a3b80049a70d6343ce680912816dcc1504989a71716a1ea5d44614e85405d9a5",
+      "matched": true
+    },
+    "checkpoints/smoke/chunk_00000008.npy": {
+      "bytes": 136,
+      "sha256": "bb0775ce13044d75ad6be0730eb258e267c8f9f5cf730bcd7b7c24ae206b2ab7",
+      "matched": true
+    },
+    "checkpoints/smoke/chunk_00000009.npy": {
+      "bytes": 164,
+      "sha256": "2bab8042a9c086c71af775498161a03978772c3e8ed58c5fa54619e81f63a0c8",
+      "matched": true
+    },
+    "checkpoints/smoke/manifest.json": {
+      "bytes": 9406,
+      "sha256": "3cfb074c73e65cbc46d0e51aefd95fc298f17c2ac4169e67ffa29e87c72bff1d",
+      "matched": true
+    },
+    "logs/01_construct_compact.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matched": true
+    },
+    "logs/01_construct_compact.stdout.txt": {
+      "bytes": 2665,
+      "sha256": "56843375ce1b499b75670dfa9e96512ae742aae18f9537bce1b702b481fd886c",
+      "matched": true
+    },
+    "logs/02_construct_smoke.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matched": true
+    },
+    "logs/02_construct_smoke.stdout.txt": {
+      "bytes": 2577,
+      "sha256": "6824c4dba2e5e5e69d09a0fd05a9266bab684b68301ae0b7063e4b91d810ed91",
+      "matched": true
+    },
+    "logs/03_compare_frozen_workload.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matched": true
+    },
+    "logs/03_compare_frozen_workload.stdout.txt": {
+      "bytes": 230,
+      "sha256": "603e1dca6918bdcba3d2324c96b7ab6026d35162693855606924107a2e8f94a8",
+      "matched": true
+    },
+    "orchestration_source.txt": {
+      "bytes": 9971,
+      "sha256": "d95d7d0bc4324418978267e03cd7d848d229a2c69b2c90d1041f4401bf2a2c73",
+      "matched": true
+    },
+    "results/new_compact_smoke_comparison.json": {
+      "bytes": 11272,
+      "sha256": "9fd2a83309b93a78dec9cbc49cbe3753948518a8f22568670bee494b27691726",
+      "matched": true
+    }
+  },
+  "source_verification": {
+    "research/hcsn_foundation_20261227/COMPACT_CANDIDATE.md": {
+      "sha256": "ed806c0922fa162eca916a4b9f0f34207b534dae12de58ac16a372e7b9468cf6",
+      "git_blob": "37a9774ec2287206e1ce7959ae9672cce3575445",
+      "matched_revision_and_current_and_run": true
+    },
+    "research/hcsn_foundation_20261227/independent_benchmark_protocol.json": {
+      "sha256": "9406ee0e325036659968e3c0d42a93e39a2ffb9626d47b0386f7f45fb750539b",
+      "git_blob": "cab625698443be79a5a3cb3e3549aa9c197d4a33",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py": {
+      "sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+      "git_blob": "5bf7710aacd8a42a5ee3d44dfb6fcbd3dcc8c67f",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/fixed_upper_geometry_20261222/geometry.py": {
+      "sha256": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682",
+      "git_blob": "25103b9f5cacbc840e00b5059f603c4b72bdf20a",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/fixed_upper_moving_implicit_edit_20261222/implicit.py": {
+      "sha256": "5424f6244075013306d7f4dfce540582780a2345bff7fe72bc7daa95c9b05f13",
+      "git_blob": "ff8710810f6fc36f5a41f2a73c1ff7c774d7be47",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/fixed_upper_moving_phase_20261222/moving.py": {
+      "sha256": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+      "git_blob": "998932354afa5e83b1f611103c22bb0092def1d1",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/foundation_20261227/__init__.py": {
+      "sha256": "fb3c4d1ae090bf803fbd0dbc105a764b99337713556f10012ad49199161c56a8",
+      "git_blob": "9a3b7067ea6d20a28976e237d4e28cf52ea2bd6e",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/foundation_20261227/artifacts.py": {
+      "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+      "git_blob": "e654088f3b7709cf71b32df1aafd714835a860b4",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/foundation_20261227/benchmark_reference.py": {
+      "sha256": "d6ec1af3b08ed8673ce48b3c52c6786a34c2934d101fbb086222b95d0d947365",
+      "git_blob": "68a5b881c25523c4ec916fd2e68445ef77ccc606",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/foundation_20261227/benchmarks.py": {
+      "sha256": "81f803c9a8855614f98eb8b28dc0ed2f24721416efffa4a87e7a86aa2dd1f79c",
+      "git_blob": "94eb1e9ab0eae85d857b94a251366b10c5deb4f3",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/foundation_20261227/compact.py": {
+      "sha256": "4fd485899506d38ce8f35cd2080a186d55eeb1c179dcf06212a255327f87a5fa",
+      "git_blob": "486db31d4b9b7c753c06802f3dc7102e22dada55",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/foundation_20261227/compare_implementations.py": {
+      "sha256": "0e6d023203dcf5bd2d3bc9a388c38b56cd787a8d31369579636e9e318a81b58d",
+      "git_blob": "25beef9eeb899169849fcda5aac13b4a22943882",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/foundation_20261227/hcsn_adapter.py": {
+      "sha256": "acf21ea1c4a4a24e0b2e9a7f745bd991567d0a57711fcfe2484edc764748fccd",
+      "git_blob": "122ac77a0a66aa5a1f8846166b8e11b1110d8518",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/foundation_20261227/model.py": {
+      "sha256": "cd2572443d641e6f25f21bed336b62f7092391b8de53906c6587036fdcb0159a",
+      "git_blob": "9d322a0bc27388fe8adb9066a7665277905bdbb1",
+      "matched_revision_and_current_and_run": true
+    },
+    "tools/hcsn/foundation_20261227/program.py": {
+      "sha256": "d27c7b6571ca36094a1cfaab5feb14cf2f239966c021a359c893332893785d3c",
+      "git_blob": "e7edc920da5abf70c2334e33e4b13a0c3551e510",
+      "matched_revision_and_current_and_run": true
+    }
+  },
+  "commands_and_retained_logs": [
+    {
+      "name": "01_construct_compact",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "tools.hcsn.foundation_20261227.compact",
+        "--output",
+        "/dev/shm/f83-research/compact-recheck-ilt9bm92/checkpoints/compact"
+      ],
+      "exit_code": 0,
+      "stdout_stderr_and_wall_consistent": true
+    },
+    {
+      "name": "02_construct_smoke",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "tools.hcsn.foundation_20261227.program",
+        "--scale",
+        "smoke",
+        "--output",
+        "/dev/shm/f83-research/compact-recheck-ilt9bm92/checkpoints/smoke"
+      ],
+      "exit_code": 0,
+      "stdout_stderr_and_wall_consistent": true
+    },
+    {
+      "name": "03_compare_frozen_workload",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "tools.hcsn.foundation_20261227.compare_implementations",
+        "--compact",
+        "/dev/shm/f83-research/compact-recheck-ilt9bm92/checkpoints/compact",
+        "--model",
+        "/dev/shm/f83-research/compact-recheck-ilt9bm92/checkpoints/smoke",
+        "--field-repeats",
+        "3",
+        "--output",
+        "/dev/shm/f83-research/compact-recheck-ilt9bm92/results/new_compact_smoke_comparison.json"
+      ],
+      "exit_code": 0,
+      "stdout_stderr_and_wall_consistent": true
+    }
+  ],
+  "original_copy_verification": {
+    "original_directory": "/dev/shm/f83-research/compact-recheck-ilt9bm92",
+    "files_checked": 27,
+    "all_match": true
+  },
+  "checkpoint_actual_inventory": {
+    "compact": {
+      "parameter_scalars": 1438,
+      "nonzero_parameter_scalars": 163,
+      "physical_bytes": 6392,
+      "chunks": 5,
+      "buffer_scalars": 0,
+      "nonzero_buffer_scalars": 0,
+      "materialized_scalars": 1438
+    },
+    "smoke": {
+      "parameter_scalars": 62633,
+      "nonzero_parameter_scalars": 52929,
+      "physical_bytes": 251812,
+      "chunks": 10,
+      "buffer_scalars": 0,
+      "nonzero_buffer_scalars": 0,
+      "materialized_scalars": 62633
+    }
+  },
+  "readme_numeric_table": [
+    {
+      "label": "analytic",
+      "numeric_values_match_at_display_precision": true
+    },
+    {
+      "label": "compact",
+      "numeric_values_match_at_display_precision": true
+    },
+    {
+      "label": "smoke",
+      "numeric_values_match_at_display_precision": true
+    }
+  ],
+  "numerical_result": {
+    "eligible_field_winner": "compact",
+    "eligible_step_winner": "analytic",
+    "compact_field_median_ratio": 0.7320450170294684,
+    "compact_field_median_latency_reduction_percent": 26.795498297053154,
+    "compact_step_median_ratio": 1.1069407017901622,
+    "compact_step_median_latency_increase_percent": 10.694070179016224,
+    "smoke_failed_field_cases": 1394,
+    "smoke_failed_trajectories": 48
+  },
+  "interpretation": "Compact is faster for the field median in this sequential CPU run; complete step median is 10.69407017901622% slower than analytic. It does not win both recorded median comparisons. All smoke failures remain included.",
+  "timing_scope_review": {
+    "implementation_order": "analytic, compact, smoke; fixed sequential order, no randomized balancing",
+    "field_timer": "function call and output conversion inside; coordinate copy and numerical error check outside; 28 unmeasured warmups and 3 full passes",
+    "step_timer": "function call and state update inside; output/state numeric extraction and error check outside; no additional trajectory warmup",
+    "cache": "checkpoint full-file verification precedes queries, reader reused, no OS/device cache flush",
+    "compare_total_seconds": 34.603575061999436,
+    "outer_compare_process_wall_seconds": 35.97039500400024,
+    "driver_outer_wall_seconds": 38.00429609999992,
+    "cpu_rss": "wait4 statistics for each owned child, ru_maxrss in KiB; CPU time may exceed wall under threads; not energy",
+    "sample_granularity": "per-implementation latency summaries and per-field-pass sums; no complete individual-latency sample dump",
+    "noise_limits": "nonisolated CPU, fixed order, substantial tails, no statistical confidence interval"
+  },
+  "qualifications": [
+    "The 10.7% result describes step median, not total step runtime or mean. Raw means are analytic 820.471078125 us and compact 787.7700524553571 us; their different ordering reflects the retained latency distribution and does not justify changing the declared selection statistic after observing results.",
+    "All planned sample counts and input hashes are preserved; source loops continue after numerical failures. Per-case failing vectors are not exported by this harness, so audit confirms complete aggregate evaluation rather than possession of every per-case raw vector.",
+    "Actual command argv and exit statuses are consistent across plan, execution receipts and stdout/stderr. This review did not independently rerun or observe the original OS process execution.",
+    "New artifacts close the absence of a reproducible new compact/smoke comparison; they do not recover the missing historical artifacts or validate semantic generalization, production owner adoption, foundation capability or whole-system BP replacement."
+  ]
+}

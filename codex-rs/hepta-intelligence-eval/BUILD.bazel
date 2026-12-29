@@ -2,7 +2,10 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-intelligence-eval",
+    # Agentd uses the actual owner-backed direct-pair composition.
+    crate_features = ["direct-pair-memory-host"],
     crate_name = "codex_hepta_intelligence_eval",
+    deps_extra = ["//codex-rs/hepta-memory"],
     integration_compile_data_extra = glob(["examples/memory_cell_lab/**/*.rs"]),
     unit_test_dependency_replacements = {
         "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",

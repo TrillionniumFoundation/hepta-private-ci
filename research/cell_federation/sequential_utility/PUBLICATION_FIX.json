@@ -1,0 +1,38 @@
+{
+  "schema": "hepta-sequential-publication-fix-v1",
+  "created_utc": "2026-12-28T01:02:49.643777+00:00",
+  "finding": "Programmatic run and concurrent CLI writers could replace an existing result after the exists check.",
+  "old_qualifier_sha256": "dfa8b98def89b55b393442ecb611f65f5fe25c1c3b5114c2101488d7ab70280b",
+  "new_qualifier_sha256": "f9f9741e8bc8a2b3b2891aed3cd28fe9e6afbda56eacfc2879156dfa7374b091",
+  "publication_tests_sha256": "baa5206fe119340a97618105f59a80a155118b91b06268b25fd5cf992882e65c",
+  "original_result_sha256": "69df4a1ceedca4c6164de6e3450c4d332aed8e335203a23d8f59f1722b63cc76",
+  "atomic_create_only": true,
+  "directory_metadata_power_failure_durability_claimed": false,
+  "steps": [
+    {
+      "label": "publication-tests",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_publication.py"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "dc26b574ebf9f4151e621bad6b554552de80caeac03a44d532b8f832f0ceca30"
+    },
+    {
+      "label": "qualify-v2",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "qualify.py",
+        "--output",
+        "/Users/qianqi/hepta-f83-continuation-20261227/integration/research/cell_federation/sequential_utility/FINITE_MODEL_RESULTS.json"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "1c3fceab6c1cc58eb52f2b493667e297011abdea6730394a44058336329d31f7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

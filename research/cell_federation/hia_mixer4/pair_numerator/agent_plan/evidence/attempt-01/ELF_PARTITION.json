@@ -1,0 +1,105 @@
+{
+  "bindings": [
+    {
+      "bytes": 8670,
+      "name": "baseline_build",
+      "sha256": "4407f2c6a9fad9b82dac87167cb64eddcea4405cd3ff95a3fa161f8e4f0790e6"
+    },
+    {
+      "bytes": 9887,
+      "name": "candidate_build",
+      "sha256": "acd9f2ce7afa556e74432d36393c5ace7c904dd7ac2ae6794b86999d6261a161"
+    },
+    {
+      "bytes": 12859,
+      "name": "candidate_refinement",
+      "sha256": "697b199413d297d585d8390a863a1850236c830820ffef2870104fb0299f7514"
+    },
+    {
+      "bytes": 13728,
+      "name": "candidate_elf",
+      "sha256": "0aeafb3393b055233c93e72671d1363a171d6846a46a6cafa3a381d10c353a93"
+    },
+    {
+      "bytes": 1208,
+      "name": "candidate_object",
+      "sha256": "786c0330daa009f0bfe837ef084b03a228c1ac545965adefdf3cfde0e110757f"
+    },
+    {
+      "bytes": 31668,
+      "name": "baseline_refinement",
+      "sha256": "65dbe6ec7bc81a4f77613111aee6db64a447eac85a2060ca078d423d1c55874d"
+    },
+    {
+      "bytes": 8566,
+      "name": "plan_check",
+      "sha256": "4ca77a4b325f49c7c560943613758dd5d8ce500edd83f848e92db12a97493b8c"
+    }
+  ],
+  "code_executed": false,
+  "elf_sha256": "0aeafb3393b055233c93e72671d1363a171d6846a46a6cafa3a381d10c353a93",
+  "payload_sha256": "fc2ff0e9d5addaf68f1ba180397eba87621d31f5ced3c4f83548b414b5ce9573",
+  "proof_gate_changed": false,
+  "schema": "hepta.hia.register-plan.elf-partition-readback.v1",
+  "text_section": {
+    "address": 4128,
+    "align": 16,
+    "bytes": 420,
+    "entry_size": 0,
+    "flags": 6,
+    "index": 9,
+    "link": 0,
+    "name": ".text",
+    "offset": 4128,
+    "type": 1
+  },
+  "text_symbols": [
+    {
+      "end": 420,
+      "info": 18,
+      "name": "weighted_pair_q48",
+      "size": 84,
+      "start": 336,
+      "table": ".dynsym",
+      "type": 2,
+      "value": 4464
+    },
+    {
+      "end": 321,
+      "info": 2,
+      "name": "__hia_native_fn_0",
+      "size": 321,
+      "start": 0,
+      "table": ".symtab",
+      "type": 2,
+      "value": 4128
+    },
+    {
+      "end": 420,
+      "info": 18,
+      "name": "weighted_pair_q48",
+      "size": 84,
+      "start": 336,
+      "table": ".symtab",
+      "type": 2,
+      "value": 4464
+    }
+  ],
+  "uncovered_text": [
+    {
+      "end": 336,
+      "hex": "909090909090909090909090909090",
+      "start": 321
+    }
+  ],
+  "unique_function_ranges": [
+    [
+      0,
+      321
+    ],
+    [
+      336,
+      420
+    ]
+  ]
+}

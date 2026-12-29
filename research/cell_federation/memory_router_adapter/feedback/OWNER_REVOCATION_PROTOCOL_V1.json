@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.memory-feedback.revocation-observation-amendment.v1",
+  "status": "prospective_unexecuted",
+  "case": "L04",
+  "original_source_commit": "10e68bcd947ca3756c3a0ac0b22cd378aa2bb3d2",
+  "original_source_sha256": "93a8628dcb470d2407d9b51fe91a559a2f570bebe89fc19c65270da423c94876",
+  "original_protocol_sha256": "c26400470e34f3c33281574c631dec8b24413a973dd690750824dd6495695e84",
+  "original_package_sha256": "e1a3222e4f310f6c250975f0849a2edba796c50301c02b23198b8889fea389c0",
+  "original_control_executions": 0,
+  "amendment": "emit actual blocked event only after original Lock.acquire(blocking=False) returns False inside actual revoker __enter__, then forward original blocking entry",
+  "maximum_nonblocking_contention_probes": 1,
+  "required_probe_result": false,
+  "revoke_uses_original_registry_method": true,
+  "all_other_thread_lock_calls_forwarded": true,
+  "scientific_four_case_protocol_changed": false,
+  "new_numerical_cases": 0,
+  "new_rust_predictions": 0,
+  "new_host_pair_calls": 0,
+  "new_risk_observations": 0,
+  "normal_case_existing_rust_predictions": 2,
+  "normal_case_existing_host_pairs": 2,
+  "normal_case_existing_transition_publications": 1,
+  "retry": false,
+  "sleep_or_busy_work": false,
+  "wait_seconds": {
+    "handshake": 10,
+    "publication_pause": 30,
+    "join_each": 45
+  },
+  "unknown_completion": "retain independent create-only unknown file; no shared lock access or restoration; no owner reuse",
+  "old_source_and_package_preserved": true
+}

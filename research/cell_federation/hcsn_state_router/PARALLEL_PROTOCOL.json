@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.hcsn.state-router.process-batch-protocol.v1",
+  "status_at_registration": "prospective; no process-batch scientific/native run has occurred",
+  "baseline_source_commit": "d4239110ae9cbb0659f112e21c1156caa4b7cb5c",
+  "baseline_evidence_commit": "c83518f33869dc3da36cef5ae1e166b070d82890",
+  "reference": {
+    "linux_archive_bytes": 6898702,
+    "linux_archive_members": 125,
+    "linux_archive_sha256": "e064d3b7498271350920fef1d8dadc8add9831a1b54431b42d58bf389dfbfb1a",
+    "directory": "registered-continuation-v1/runs/01_integer_reference_atomic_batch",
+    "source_commit": "d4239110ae9cbb0659f112e21c1156caa4b7cb5c",
+    "qualifier_passed": true,
+    "semantic_entries": 388,
+    "canonical_logical_bytes": 631847,
+    "canonical_logical_sha256": "79d4d164e5ee36ef2630b9503ac0337cdb2722f27498a12e1ed13bfa5d6e5a00",
+    "semantic_index_sha256": "b3d839e6d507961dbff13a54b7915cb66d25c70f575eef8b5d79317fb55af730",
+    "event_records": 2778,
+    "event_bytes": 5233401,
+    "event_sha256": "4a6f285c31c9732cdb214737c8487e9becc4339f35380bf271c8fdfa2c4b383a",
+    "reuse": "read complete recorded reference and two independent residual enclosures; do not evaluate old reference or rerun Picard",
+    "old_original_five_case_status": "failed; unchanged"
+  },
+  "numerical_contract": {
+    "N": 4,
+    "B": 2,
+    "H": 2,
+    "D": 2,
+    "P": 2,
+    "T": 128,
+    "Q": 16777216,
+    "alpha": "27/32",
+    "epsilon": "5/(4Q)",
+    "target": "1/16",
+    "updates_per_Cell": 64,
+    "manual_nonzero_bias_edits": 64,
+    "bias_delta": "1/1024",
+    "drift_per_transition": "3/16384",
+    "unchanged": "local coefficient profiles, state domain/units, supports/features/temperature, rounding, current/old full versions, value/feature ages, finite envelope and terminal gates",
+    "initial_state": [
+      4194304,
+      12582912,
+      6291456,
+      10485760,
+      8388608,
+      8388608,
+      10485760,
+      6291456
+    ],
+    "original_scientific_protocol_sha256": "162f78cb842b03b67a8ab35dcebab94cae7e8b868d64443a838914160e8b26a8",
+    "source_rule": "all 44 baseline source-package files remain byte-identical; process path adds separate files"
+  },
+  "refinement": {
+    "new_execution_contract": true,
+    "reason": "baseline contract identity hashes computation=sequential; parallel execution must have a distinct contract identity",
+    "version_comparison": "recompute both identity schemes, verify full parameters/generation/parent chain and a one-to-one mapping; normalize only explicitly typed identity fields",
+    "realized_main_versions": 65,
+    "separate_admission_probe_candidates": 2,
+    "comparison": "all 388 semantic entries equal after the declared identity mapping; raw JSON bytes and raw event arrival order are not claimed equal",
+    "scheduling": "same two output cells and immutable old vectors per transition; arrival order does not change mathematical output order",
+    "fixed_point_enclosures": "reuse only after exact parameter/source binding; validate radius/residual arithmetic; no new oracle/Picard calls during reference loading"
+  },
+  "workers": {
+    "host": "x230; same Linux kernel/monotonic clock",
+    "count": 2,
+    "lifetime": "two persistent separate Python processes per case; one native prefix per worker",
+    "backend": "exact existing renewal ELF and repaired native-return journal; no new HIA lowering",
+    "main_pair_calls_per_worker": 128,
+    "main_native_scalar_calls_per_worker": 256,
+    "independent_process_identity": "PID, execution nonce, source commit/digest, slot, case and clock metadata retained",
+    "startup_timeout_seconds": 30,
+    "per_batch_timeout_seconds": 2,
+    "shutdown_timeout_seconds": 5,
+    "complete_case_timeout_seconds": 600,
+    "request_max_bytes": 65536,
+    "response_max_bytes": 65536,
+    "native_prefix_limits": "unchanged 26,000 records / 64 MiB / 256 KiB per record",
+    "control_record_limits": "separate IPC journal, 4,096 records / 32 MiB / 128 KiB per record"
+  },
+  "transaction": {
+    "prepare": "owner holds lock; freeze old snapshot, complete parameter version, ages and both local inputs; send identified requests to both workers",
+    "dispatch": "after both ready acknowledgements, dispatch both native tasks without sleeps, padded work or benchmark warmup",
+    "response": "each slot has one task identity; result and task-sealed response checked in sequence; duplicate/stale/foreign response cannot fill another slot",
+    "publication": "verify both unique results, exact Q24 half-up/domain/physical errors, and then publish one new owner snapshot",
+    "failure": "retain every received frame and actual native prefix; no half-batch publication; old state/clock/active/staged/history retained plus poison",
+    "termination": "stop the case at first unexpected failure, bounded abort/reap of owned children; no automatic retry",
+    "delayed_extra_messages": "unsolicited later frames are rejected at the next protocol boundary; prior valid two-slot publication is not retroactively undone"
+  },
+  "main_measurement": {
+    "main_native_scalar_calls": 512,
+    "reference_backend_evaluations": 0,
+    "new_fixed_point_local_evaluations": 0,
+    "independent_expected_host_local_evaluations": 256,
+    "reference_loading_new_Cell_or_exponential_evaluations": 0,
+    "work_interval": "same-host monotonic timestamp immediately before NativeRenewal.step to immediately after its return",
+    "overlap": "max(start_0,start_1) < min(end_0,end_1); retain every pair and total intersection",
+    "qualification_requires": "all numerical/clock/trace gates and at least one naturally observed main worker-work interval overlap",
+    "zero_observed_overlap": "retain numerical result but fail this parallel-observation qualification; no retry or artificial overlap",
+    "limitations": "step intervals include native prefix serialization/fsync/guards; overlap does not prove simultaneous native instructions, CPU overlap or training acceleration",
+    "costs": "complete parent/case/group-child CPU and wall, worker pre-exit CPU, source/setup/IPC/wait/native-prefix/routing/check/storage costs and actual bytes; overlapping intervals remain labelled"
+  },
+  "native_failure_cases": [
+    {
+      "name": "missing_response",
+      "worker_0": "one genuine pair returns before fault injection",
+      "worker_1": "ready but no native call; omit required response and close",
+      "native_scalar_calls": 2
+    },
+    {
+      "name": "duplicate_identity",
+      "worker_0": "one genuine pair returns before fault injection",
+      "worker_1": "ready but no native call; replay worker 0 result identity on its channel",
+      "native_scalar_calls": 2
+    },
+    {
+      "name": "response_timeout",
+      "worker_0": "one genuine pair returns before fault injection",
+      "worker_1": "ready but no native call; wait for a withheld protocol message",
+      "native_scalar_calls": 2
+    }
+  ],
+  "failure_case_rules": {
+    "order": "main first, then the three separate failure cases; first unexpected failure leaves remaining cases unattempted",
+    "fresh_owner_per_case": true,
+    "initial_staged_bias": "1/1024",
+    "publications": 0,
+    "expected_snapshot": "exact original state/clock/active/staged/history with poison only",
+    "fault_gate": "fault injection follows worker 0 sealed return; this controlled ordering is excluded from all main overlap observations",
+    "timeout_probe_seconds": "1/4",
+    "no_sleep_or_busy_loop": true,
+    "prefix_counting": "two returned native scalars in each completed expected probe; unexpected partial invocation counts remain unknown when no returned record proves completion",
+    "planned_separate_native_scalar_calls": 6
+  },
+  "development": {
+    "no_native_FFI": true,
+    "focused_controls": [
+      "real-process reference success against recorded first batch",
+      "owner-lock competition with explicit events",
+      "missing response",
+      "duplicate identity",
+      "timeout",
+      "foreign/stale/oversized protocol guards"
+    ],
+    "reference_eval_budget": "at most 12 local pair evaluations in the initial focused controls; all actual attempts/returns and any failed-development rerun retained",
+    "main_reference_not_rerun": true
+  },
+  "claims": {
+    "learned_weights": false,
+    "semantic_utility": false,
+    "foundation_training": false,
+    "new_native_codegen": false,
+    "physical_process_parallel_path": true,
+    "actual_overlap_requires_observation": true,
+    "training_speedup": false,
+    "distributed_consensus": false,
+    "untrusted_remote_worker_security": false
+  }
+}

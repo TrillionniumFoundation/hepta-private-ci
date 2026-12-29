@@ -1,0 +1,84 @@
+{
+  "request": {
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "request_key": "f83-cell-affine-guard-cancellation-v2-20261227-context",
+    "compiler_profile": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "target_profile": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "baseline_program": null,
+    "objective": {
+      "id": "a-60dc4c033a1442bd8a4f544a14bc6dbc",
+      "sha256": "3c42666cc4460ecded5e27368f5e26a4fa6172f147b5f2b14c99b43b50ab6337",
+      "uri": "hia://artifacts/295cac516b0e4afdac0d0323d6e569d6"
+    },
+    "workload": {
+      "id": "a-5eec231cab744cc18fa81b090e888aa1",
+      "sha256": "5fbc494ba83709b44459d5f64d6489f780b4313ba862f6c57e657147e985457d",
+      "uri": "hia://artifacts/9366b7b777fa44958a06e3d12d64cf05"
+    },
+    "budget": {
+      "cost_policy": {
+        "id": "a-692ca0f1e305408181862721cdfc8cec",
+        "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+        "uri": "hia://artifacts/f2a24cc4818840beb4c45b20f8710c79"
+      },
+      "max_candidates": 1,
+      "max_memory_bytes": "268435456",
+      "max_model_tokens": 100000,
+      "max_native_wall_ms": 120000,
+      "max_total_wall_ms": 600000
+    }
+  },
+  "accepted": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "operation": {
+      "host": "x230",
+      "job_id": "1a2b8a665da-49c7-6f7",
+      "report_artifact": null,
+      "request_sha256": "127d82931196f41a42357cf0ec452a13a06577c59551b78ddb76a9ced3116070"
+    },
+    "request_id": "hia_127d82931196f41a42357cf0ec452a13a06577c59551b78ddb76a9ced3116070",
+    "status": "accepted"
+  },
+  "worker": {
+    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "complete": true,
+    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+    "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+    "request_sha256": "127d82931196f41a42357cf0ec452a13a06577c59551b78ddb76a9ced3116070",
+    "response": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "E_HIA_SCHEMA",
+        "details_artifact": null,
+        "message": "workload: missing fields warmup_iterations",
+        "phase": "admission",
+        "retry_action": "correct_input"
+      },
+      "request_id": "r-810fb44ee6d7fcb9915edd74ccddf904e1c78c3e1b7c7af4f708a4218c164e61",
+      "status": "rejected"
+    },
+    "schema": "hia-agent-worker-report-v1",
+    "tool": "hia_context",
+    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+  },
+  "response": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "error": {
+      "code": "E_HIA_SCHEMA",
+      "details_artifact": null,
+      "message": "workload: missing fields warmup_iterations",
+      "phase": "admission",
+      "retry_action": "correct_input"
+    },
+    "request_id": "r-810fb44ee6d7fcb9915edd74ccddf904e1c78c3e1b7c7af4f708a4218c164e61",
+    "status": "rejected"
+  },
+  "reason": "Recovery generator used warmup instead of required warmup_iterations; preserved failed v2, corrected in v3. No candidate, native build, or evaluation launched for this rejected context."
+}

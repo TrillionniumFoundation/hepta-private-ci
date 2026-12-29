@@ -1,0 +1,371 @@
+{
+  "counts": {
+    "buffer_scalars": 0,
+    "chunks": 10,
+    "materialized_scalars": 62633,
+    "nonzero_buffer_scalars": 0,
+    "nonzero_parameter_scalars": 52929,
+    "parameter_scalars": 62633,
+    "physical_bytes": 251812
+  },
+  "format": "npy-v1-f32le",
+  "max_chunk_bytes": 67108864,
+  "metadata": {
+    "budget_axis": "square of a uniform [0,1] grid",
+    "channel_order": [
+      "drive",
+      "boundary_logit",
+      "belief_score",
+      "innovation",
+      "forecast",
+      "running_utility",
+      "uncertainty",
+      "budget_gate",
+      "continuation",
+      "verify_margin",
+      "learn_gate",
+      "act_score",
+      "communication",
+      "abstain_score"
+    ],
+    "compiler_source_sha256": "d27c7b6571ca36094a1cfaab5feb14cf2f239966c021a359c893332893785d3c",
+    "coordinate_bounds": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "coordinate_order": [
+      "signal",
+      "target",
+      "uncertainty",
+      "budget"
+    ],
+    "crease_basis": "two explicitly weighted ReLU units for abs(target-signal)",
+    "dense_checkpoint_is_lossy_discretization_of_compact_rule_program": true,
+    "families": [
+      "PERC",
+      "MEM",
+      "PRED",
+      "CTRL",
+      "VERIFY",
+      "ACT",
+      "LEARN"
+    ],
+    "field_parameter_count": 61250,
+    "general_language_vision_audio_capability": "not established",
+    "generated_training_examples": 0,
+    "gradient_steps": 0,
+    "grid": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "hcsn_profile": "fixed-H moving endpoint implicit Euler; reset-corrected Risk field",
+    "head_parameter_count": 1372,
+    "independent_semantic_knowledge_does_not_scale_with_lattice_size": true,
+    "interpolation": "local cubic signal/target; physical-linear uncertainty/budget",
+    "label": "smoke",
+    "labeled_fit_examples": 0,
+    "maximum_coefficients_read_per_single_family_event": 1103,
+    "optimizer_steps": 0,
+    "production_cell_owner_integration": "not implemented by this research model",
+    "profile_parameter_count": 2,
+    "random_weight_values": 0,
+    "rectifier_parameter_count": 9,
+    "reset_semantics": "no hard reset event in the phase state",
+    "roles": {
+      "ActionProposal": "ACT",
+      "Communication": "CTRL",
+      "Decision": "CTRL",
+      "Evaluator": "VERIFY",
+      "MemoryRead": "MEM",
+      "Planner": "CTRL",
+      "Plasticity": "LEARN",
+      "Predictor": "PRED",
+      "Representation": "PERC",
+      "Router": "CTRL",
+      "Value": "CTRL"
+    },
+    "schema": "hepta.hcsn.structured-parameter-field-stem.v1",
+    "state_scalars_per_family": 3,
+    "stored_parameter_count": 62633,
+    "weight_origin": "declared analytic rules evaluated at tensor-product lattice vertices"
+  },
+  "schema": "hepta.hcsn.foundation.chunked-parameters.v2",
+  "tensors": [
+    {
+      "assignment": "knowledge_field:PERC:v1",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 8750,
+          "file": "chunk_00000000.npy",
+          "file_bytes": 35128,
+          "nonzero": 7550,
+          "offset": 0,
+          "sha256": "ee990f10b820e8403dc3017e16f6cbf2613166fa80e07465e6a01f43dbf4bbaf"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "PERC_field",
+      "nonzero": 7550,
+      "numel": 8750,
+      "owner": 0,
+      "payload_sha256": "1addbef6e0aed701e66980035cd51f2c82e7f26defb6b3a0fb7c67d96e675dd9",
+      "shape": [
+        5,
+        5,
+        5,
+        5,
+        14
+      ]
+    },
+    {
+      "assignment": "knowledge_field:MEM:v1",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 8750,
+          "file": "chunk_00000001.npy",
+          "file_bytes": 35128,
+          "nonzero": 7550,
+          "offset": 0,
+          "sha256": "0b1035168ba6b7cc2482570a290b55b49a8e5584a1e7e64abcddab452faf1745"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "MEM_field",
+      "nonzero": 7550,
+      "numel": 8750,
+      "owner": 1,
+      "payload_sha256": "f3a9a35bd361e6abccca996bdbe94793dd8ef5263bc937ab2b2c3acb8e96cc39",
+      "shape": [
+        5,
+        5,
+        5,
+        5,
+        14
+      ]
+    },
+    {
+      "assignment": "knowledge_field:PRED:v1",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 8750,
+          "file": "chunk_00000002.npy",
+          "file_bytes": 35128,
+          "nonzero": 7530,
+          "offset": 0,
+          "sha256": "3591a5f7c3851670c14c92c07af5afa6391b4c915ee62f2d872ebc8262dfb133"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "PRED_field",
+      "nonzero": 7530,
+      "numel": 8750,
+      "owner": 2,
+      "payload_sha256": "6e459cc5d252a2ca8af2e21073ed581c5140e5946f85752fe51bf476e950ac27",
+      "shape": [
+        5,
+        5,
+        5,
+        5,
+        14
+      ]
+    },
+    {
+      "assignment": "knowledge_field:CTRL:v1",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 8750,
+          "file": "chunk_00000003.npy",
+          "file_bytes": 35128,
+          "nonzero": 7550,
+          "offset": 0,
+          "sha256": "64b6d9fc563b035d2f7088413937d58fe141afb1e0f1830405c39bdf55957a24"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "CTRL_field",
+      "nonzero": 7550,
+      "numel": 8750,
+      "owner": 3,
+      "payload_sha256": "242b3bfe08775ac18e13d73c62388e13dbeec1d0712e08df0e49703b689f043f",
+      "shape": [
+        5,
+        5,
+        5,
+        5,
+        14
+      ]
+    },
+    {
+      "assignment": "knowledge_field:VERIFY:v1",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 8750,
+          "file": "chunk_00000004.npy",
+          "file_bytes": 35128,
+          "nonzero": 7540,
+          "offset": 0,
+          "sha256": "5b4be8c7603fb1c1d68aa70a6bcbd0c8a489b7a2dd1f85f6d42466b7ffa82e7a"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "VERIFY_field",
+      "nonzero": 7540,
+      "numel": 8750,
+      "owner": 4,
+      "payload_sha256": "b6d9becb883cffefc8803484b887c62ac951a411f7115d1afea8b88e2765ff23",
+      "shape": [
+        5,
+        5,
+        5,
+        5,
+        14
+      ]
+    },
+    {
+      "assignment": "knowledge_field:ACT:v1",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 8750,
+          "file": "chunk_00000005.npy",
+          "file_bytes": 35128,
+          "nonzero": 7550,
+          "offset": 0,
+          "sha256": "7d6e15d8bfc29587c35a5282f4dfdd0bef61c686c773fad5d5cf8be3c304e2d6"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "ACT_field",
+      "nonzero": 7550,
+      "numel": 8750,
+      "owner": 5,
+      "payload_sha256": "1e95c26eddc9155858c752efae54340a0760ade0a6b743f8578cc346b0846900",
+      "shape": [
+        5,
+        5,
+        5,
+        5,
+        14
+      ]
+    },
+    {
+      "assignment": "knowledge_field:LEARN:v1",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 8750,
+          "file": "chunk_00000006.npy",
+          "file_bytes": 35128,
+          "nonzero": 7550,
+          "offset": 0,
+          "sha256": "6c6431adb2f33d288872551cb0b225f00b75dfd8ba937d70adcadc5aeb54c6c3"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "LEARN_field",
+      "nonzero": 7550,
+      "numel": 8750,
+      "owner": 6,
+      "payload_sha256": "4d4eef2c20a47aa2ebef820d381ca57dfe466a93f9fc04ed0faac4d1e44cfefa",
+      "shape": [
+        5,
+        5,
+        5,
+        5,
+        14
+      ]
+    },
+    {
+      "assignment": "identity heads; later explicit protected edits",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 1372,
+          "file": "chunk_00000007.npy",
+          "file_bytes": 5616,
+          "nonzero": 98,
+          "offset": 0,
+          "sha256": "a3b80049a70d6343ce680912816dcc1504989a71716a1ea5d44614e85405d9a5"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "role_heads",
+      "nonzero": 98,
+      "numel": 1372,
+      "owner": 0,
+      "payload_sha256": "e99990906602a7376ce7cd65023bb9d3d04a975cabccabe11fdbd6fb8bfd0f95",
+      "shape": [
+        7,
+        14,
+        14
+      ]
+    },
+    {
+      "assignment": "dt=0.1; Risk weight=1.0; remaining physics fixed by runtime",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 2,
+          "file": "chunk_00000008.npy",
+          "file_bytes": 136,
+          "nonzero": 2,
+          "offset": 0,
+          "sha256": "bb0775ce13044d75ad6be0730eb258e267c8f9f5cf730bcd7b7c24ae206b2ab7"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "cell_profile",
+      "nonzero": 2,
+      "numel": 2,
+      "owner": 0,
+      "payload_sha256": "3540ccbe3255416ae4d5fc4637a59b89fc61bb9d83c5433aa4c7cddc87f449bf",
+      "shape": [
+        2
+      ]
+    },
+    {
+      "assignment": "two ReLU absolute-difference units plus exact field combination",
+      "category": "parameter",
+      "chunks": [
+        {
+          "count": 9,
+          "file": "chunk_00000009.npy",
+          "file_bytes": 164,
+          "nonzero": 9,
+          "offset": 0,
+          "sha256": "2bab8042a9c086c71af775498161a03978772c3e8ed58c5fa54619e81f63a0c8"
+        }
+      ],
+      "dtype": "<f4",
+      "name": "crease_parameters",
+      "nonzero": 9,
+      "numel": 9,
+      "owner": 0,
+      "payload_sha256": "b2976d447cb1258458b271c0a4e6a2c3a4949120777a61cceb3e2845ffe4dca6",
+      "shape": [
+        9
+      ]
+    }
+  ]
+}

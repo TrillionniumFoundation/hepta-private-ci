@@ -1,0 +1,49 @@
+{
+  "schema": "f83-partial-feedback-primary-sources-v1",
+  "checked_date": "2026-12-27",
+  "use": "Background attribution for standard IPS/IPW and logged-bandit learning. The finite-class proof and analytic examples in README.md are expanded explicitly, not quotations of a paper theorem.",
+  "sources": [
+    {
+      "authors": [
+        "Miroslav Dudik",
+        "John Langford",
+        "Lihong Li"
+      ],
+      "title": "Doubly Robust Policy Evaluation and Learning",
+      "venue": "Proceedings of the 28th International Conference on Machine Learning",
+      "year": 2011,
+      "primary_pdf": "https://icml.cc/2011/papers/554_icmlpaper.pdf",
+      "retrieved_ref": "turn638353367view1",
+      "sections_used": [
+        "Introduction",
+        "Problem Definition and Approach",
+        "Existing Approaches"
+      ],
+      "supported_background": "Partial feedback observes only the chosen action outcome. IPS corrects action proportions using propensity weighting; small selection probabilities increase variance. DR is a separate established extension, not implemented or proved in this note."
+    },
+    {
+      "authors": [
+        "Adith Swaminathan",
+        "Thorsten Joachims"
+      ],
+      "title": "Counterfactual Risk Minimization: Learning from Logged Bandit Feedback",
+      "venue": "Proceedings of the 32nd International Conference on Machine Learning, PMLR 37:814-823",
+      "year": 2015,
+      "primary_landing_page": "https://proceedings.mlr.press/v37/swaminathan15.html",
+      "primary_pdf": "https://proceedings.mlr.press/v37/swaminathan15.pdf",
+      "retrieved_refs": [
+        "turn236099375search0",
+        "turn638353367view0"
+      ],
+      "sections_used": [
+        "Introduction",
+        "Learning Setting: Batch Learning with Logged Bandit Feedback",
+        "Learning Principle: Counterfactual Risk Minimization"
+      ],
+      "supported_background": "Logged bandit data are incomplete and selection biased; propensity-weighted estimators and variance-sensitive risk bounds are established methods. The paper is not evidence that Hepta has deployed the sampling assumptions of this note."
+    }
+  ],
+  "no_verbatim_paper_passages_reproduced": true,
+  "novelty_claim": false,
+  "no_further_literature_or_empirical_claims_implied": true
+}

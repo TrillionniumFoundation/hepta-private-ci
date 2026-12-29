@@ -1,0 +1,197 @@
+{
+  "status": "G1: same-owner acknowledged policy originals and native consumer lookup verified; canonical ObjectiveStart remains the following G2 phase",
+  "source_commit": "2b01f3cd5ab21fa7064f022070645e73c144b90a",
+  "base_commit": "be75afa76373ef60bb08a74a136965542efda508",
+  "source_bindings": "source-bindings.json",
+  "source_change": {
+    "files": 12,
+    "insertions": 339,
+    "deletions": 49,
+    "changed_lines": 388
+  },
+  "behavior": {
+    "owner": "The sole learning mutex owns both LedgerWriter and the bounded retained-original deque; no second ledger writer or independently locked evidence cache is introduced.",
+    "ack": "The product commit keeps the exact original predecessor, ProductionDecisionV2 and SignedLearningEvidence only after a witnessed acknowledgement, including acknowledged reconciliation, before releasing the same owner lock.",
+    "lookup": "Typed same-owner lookup rechecks admission after acquiring the owner mutex and verifies the original historical receipt using the original evidence and authority times. It neither refreshes signatures nor appends, repairs or rebuilds history.",
+    "bounds": "At most 64 original decisions and 128 candidate identifiers per retained decision. Resident exact duplicates are not added again. Ambiguous episode matches return unavailable. FIFO eviction and process restart may make a fresh capture unavailable.",
+    "native": "Both native learning consumers can be constructed through the actual same-owner lookup. Existing explicit-receipt constructors remain compatible.",
+    "cold_recovery": "A separate borrowed read-only NativeDurableTerminalRecoveryV1 performs the existing Outcome ACK recovery without requiring a retained Decision. Evicting the original prevents new capture but cannot cause provider redispatch, observer resubmission or historical append for an already acknowledged Outcome."
+  },
+  "initial_gate": {
+    "job_id": "1a2ba8aeef2-49c7-2ec2",
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "-p",
+      "codex-hepta-infer-worker-host"
+    ],
+    "exit_code": 100,
+    "passed": 498,
+    "failed": 4,
+    "skipped": 6,
+    "seconds": 78.821,
+    "reason": "All four actual native driver cases failed because target/debug/codex was absent. Stock nextest retries and both failed attempts remain in the raw logs.",
+    "failed_cases": [
+      "actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone"
+    ]
+  },
+  "cli_dependency": {
+    "first_attempt": {
+      "job_id": "1a2ba9404d9-49c7-3037",
+      "failure": "Python subprocess launch failed: /Users/qianqi/.cargo/bin/cargo did not exist; Cargo compilation did not start.",
+      "raw_log": "cli-path-failure.stderr.log.gz"
+    },
+    "build": {
+      "job_id": "1a2ba960408-49c7-308d",
+      "command": [
+        "cargo",
+        "build",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "exit_code": 0,
+      "seconds": 268,
+      "preexecution": "cli-build-02.preexecution.json.gz",
+      "source_patch": "cli-build-02.source.patch.gz",
+      "completion": "cli-build-02.completion.json.gz"
+    },
+    "artifact": {
+      "exit_code": 0,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/work-runtime/codex-rs/target/debug/codex",
+      "exists": true,
+      "bytes": 609694856,
+      "sha256": "8f5b1d4f2c515ebfa5e5c56b48659567f7a805652ed7eeda97111baffda45174"
+    },
+    "identity": "This is a newly built G CLI from the recorded frozen G production-source bytes. It is not the older ABC binary. The later pre-gate fixture-capacity adjustment affects test support only; tested bytes and the post-test formatting delta are recorded separately."
+  },
+  "gate": {
+    "job_id": "1a2ba9b57a5-49c7-319f",
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "-p",
+      "codex-hepta-infer-worker-host"
+    ],
+    "exit_code": 0,
+    "passed": 502,
+    "skipped": 6,
+    "seconds": 67.759,
+    "raw_summary": [
+      "     Summary [  67.759s] 502 tests run: 502 passed, 6 skipped"
+    ],
+    "junit": "attempt-02.junit.xml.gz",
+    "source_before_execution": "attempt-02.preexecution.json.gz",
+    "source_patch_before_execution": "attempt-02.source.patch.gz",
+    "cli_provenance": "attempt-02.cli-provenance.json.gz"
+  },
+  "meaningful_cases": {
+    "non_durable": "Actual native driver configures learning through the retained original and preserves censored evidence and cancelled-reply recovery.",
+    "durable": "Actual native driver records its physical response before independent observer exchange; cold journal recovery remains read-only.",
+    "eviction": "The actual owner commits 64 additional witnessed policy decisions to evict the first original. Fresh owner lookup/capture then rejects. Existing independent Outcome ACK still recovers without a Decision, no provider retry, no observer submit and unchanged ledger record count.",
+    "limits": "These G1 driver admissions still use the existing compatibility RunStart fixture. They are not the canonical ObjectiveStart acceptance test."
+  },
+  "formatting": {
+    "fix": {
+      "job_id": "1a2ba9d8f5b-49c7-3209",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-infer-worker-host"
+      ],
+      "exit_code": 0
+    },
+    "fmt": {
+      "job_id": "1a2baa17c1e-49c7-329c",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0
+    },
+    "tests_rerun_after_fix_fmt": false,
+    "reviewed_patch": "post-test-style.patch.gz",
+    "reviewed_patch_lines": 349,
+    "reviewed_patch_bytes": 14965,
+    "changes": "Formatting plus removal of one unused mut binding. The known two unrelated compaction method-reference auto-fixes were restored exactly."
+  },
+  "runtime": {
+    "host": "mac",
+    "target": "/Users/qianqi/hepta-f83-continuation-20261227/work-runtime/codex-rs/target",
+    "path_prefix": [
+      "/opt/homebrew/bin",
+      "/Users/qianqi/.cargo/bin"
+    ],
+    "cargo_build_jobs": 4,
+    "tmpdir": "/private/tmp/hpr-f83",
+    "nextest_profile": "local",
+    "thresholds_or_retry_policy_relaxed": false
+  },
+  "ignored": [
+    {
+      "suite": "codex-hepta-agentd::cognitive_product_e2e",
+      "name": "real_agentd_external_gpt53_spark_read_only_smoke",
+      "passed": false,
+      "reason": "#[ignore = \"set HEPTA_EXTERNAL_CODEX_AUTH_JSON to run the bounded GPT-5.3 Spark provider smoke\"]"
+    },
+    {
+      "suite": "codex-hepta-agentd::cognitive_product_e2e",
+      "name": "real_agentd_loopback_provider_read_only_smoke",
+      "passed": false,
+      "reason": "#[ignore = \"set HEPTA_LOCAL_PROVIDER_BASE_URL and HEPTA_LOCAL_PROVIDER_MODEL for a loopback model smoke\"]"
+    },
+    {
+      "suite": "codex-hepta-agentd::cognitive_product_e2e",
+      "name": "real_agentd_remember_recall_correct_and_forget_revalidate_physical_sends",
+      "passed": false,
+      "reason": "ignore = \"requires the explicit qualification-cognitive-write profile; local-development keeps remember/correct/forget disabled\""
+    },
+    {
+      "suite": "codex-hepta-agentd::cognitive_product_e2e",
+      "name": "two_real_agentd_app_servers_never_cross_recall",
+      "passed": false,
+      "reason": "ignore = \"requires the explicit qualification-cognitive-write profile; default/local binary keeps cognitive writes disabled\""
+    },
+    {
+      "suite": "codex-hepta-agentd::optional_module_restart",
+      "name": "optional_module_process_entrypoint",
+      "passed": false,
+      "reason": "#[ignore = \"subprocess entrypoint; invoked by the parent regression with exact arguments\"]"
+    },
+    {
+      "suite": "codex-hepta-agentd::terminal_cell_owner",
+      "name": "durable_owner_history_and_concurrent_training_profile",
+      "passed": false,
+      "reason": "#[ignore = \"explicit local-host history/concurrent training profile, not an SLO\"]"
+    }
+  ],
+  "ignored_provenance": "ignored-source-provenance.json.gz",
+  "open_boundaries": [
+    "Canonical signed ObjectiveStart -> actual product commit -> same-owner original -> native driver (G2, not yet executed here).",
+    "The cache is bounded process memory, not a durable original-decision archive.",
+    "No ordinary production invocation-provider implementation or live authority qualification is established.",
+    "No positive parameter candidate, actual subsequent adopted-cell use, FinalUse issuance, reward or end-to-end useful-work/foundation-model result is established by G1."
+  ],
+  "receipt_preparation_failures": [
+    {
+      "job_id": "1a2baa8ea68-49c7-3392",
+      "reason": "Receipt provenance reader attempted rg without the Homebrew PATH prefix; corrected to use /opt/homebrew/bin."
+    },
+    {
+      "job_id": "1a2baa9ddae-49c7-33bc",
+      "reason": "The clean-tree assertion correctly detected the partially written untracked receipt; recovery permits only that exact receipt directory."
+    }
+  ],
+  "artifact_bindings": "artifact-bindings.jsonl"
+}

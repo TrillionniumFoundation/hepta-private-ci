@@ -22,6 +22,8 @@ use crate::owners::{self};
 pub(super) enum ObserverMode {
     Censored,
     NeverReturns,
+    ExactOutput(String),
+    Reject,
 }
 
 pub(super) struct Observer {
@@ -82,8 +84,11 @@ impl NativeTerminalObserverV1 for Observer {
             if matches!(self.mode, ObserverMode::NeverReturns) {
                 std::future::pending::<()>().await;
             }
+            if matches!(self.mode, ObserverMode::Reject) {
+                return Err("independent fixture observer refused".into());
+            }
             let now = owners::now_ms().map_err(|error| error.to_string())?;
-            let outcome = AuthenticatedOutcomeV1 {
+            let mut outcome = AuthenticatedOutcomeV1 {
                 record_id: id(&format!("{}.outcome-record", binding.observation.run_id))
                     .map_err(|error| error.to_string())?,
                 outcome_id: id(&format!("{}.outcome", binding.observation.run_id))
@@ -108,6 +113,18 @@ impl NativeTerminalObserverV1 for Observer {
                     finalized_at: Some(now),
                 },
             };
+            if let ObserverMode::ExactOutput(expected) = &self.mode {
+                outcome.observed_at = Some(now);
+                outcome.value = Some(if output.output == *expected {
+                    codex_hepta_types::FixedQ32::ONE
+                } else {
+                    codex_hepta_types::FixedQ32::ZERO
+                });
+                outcome.unit_profile_digest =
+                    Digest32::of_bytes(format!("native.exact-output.v1\0{expected}").as_bytes());
+                outcome.watermark.terminality = OutcomeTerminalityV1::Terminal;
+                outcome.watermark.censoring_reason = None;
+            }
             let evidence = self
                 .signing
                 .sign_until(

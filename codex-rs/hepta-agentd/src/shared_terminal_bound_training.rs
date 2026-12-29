@@ -1,11 +1,14 @@
 //! Signed source relations for the existing fixed terminal profile.
 //! These attestations retain the original production Decision support unchanged.
 
+use codex_hepta_bellman_operator::FrozenTerminalCellV1;
 use codex_hepta_bellman_operator::TabularOperatorArtifactV1;
 use codex_hepta_bellman_operator::TerminalCellProfileV1;
+use codex_hepta_bellman_operator::TerminalCellSubsetProfileV1;
 use codex_hepta_bellman_operator::encode_tabular_payload_v1;
 use codex_hepta_bellman_operator::fit_terminal_cell_from_owner_v1;
 use codex_hepta_bellman_operator::freeze_terminal_cell_from_owner_v1;
+use codex_hepta_bellman_operator::freeze_terminal_cell_subset_from_owner_v1;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
 use codex_hepta_learning_ledger::LedgerWriter;
@@ -118,6 +121,29 @@ impl AgentdSharedReplayHostV1 {
     ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
         // Bound and validate the actual profile before materializing owner records.
         let frozen = freeze_terminal_cell_from_owner_v1(ledger, dataset, profile, now)?;
+        Self::fit_bound_frozen(source, ledger, dataset, frozen, bindings, now)
+    }
+
+    pub(crate) fn fit_bound_subset_from_source(
+        source: SharedExperienceUseV1,
+        ledger: &LedgerWriter,
+        dataset: &DatasetSnapshotReceiptV3,
+        profile: TerminalCellSubsetProfileV1,
+        bindings: Vec<SignedDecisionReplayBindingV1>,
+        now: u64,
+    ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
+        let frozen = freeze_terminal_cell_subset_from_owner_v1(ledger, dataset, profile, now)?;
+        Self::fit_bound_frozen(source, ledger, dataset, frozen, bindings, now)
+    }
+
+    fn fit_bound_frozen(
+        source: SharedExperienceUseV1,
+        ledger: &LedgerWriter,
+        dataset: &DatasetSnapshotReceiptV3,
+        frozen: FrozenTerminalCellV1,
+        bindings: Vec<SignedDecisionReplayBindingV1>,
+        now: u64,
+    ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
         let records = ledger.read_dataset_records(dataset, now)?;
         let digest = verify_decision_replay_bindings_v1(
             &source,

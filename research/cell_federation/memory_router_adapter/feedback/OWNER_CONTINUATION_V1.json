@@ -1,0 +1,256 @@
+{
+  "schema": "hepta.memory-feedback.live-continuation-protocol.v1",
+  "status": "prospective_unexecuted",
+  "original": {
+    "source_commit": "aa213483366181ed36d011c622f3f9b2437ddb94",
+    "source_manifest_sha256": "fe0695c8c725a2213e2e9cd437ce4e7c564d08747c8cf0c6a1cb248a7f667585",
+    "scientific_protocol_sha256": "c26400470e34f3c33281574c631dec8b24413a973dd690750824dd6495695e84",
+    "L04_observation_amendment_sha256": "f0977c7796d4ade0c2bf6dfda91db50adc30e1d55d5149d2eecb82269e11bf24",
+    "suite_status": "failed",
+    "suite_exit_code": 1,
+    "attempted": [
+      "L01"
+    ],
+    "unattempted": [
+      "L02",
+      "L03",
+      "L04"
+    ],
+    "result_sha256": "ca6257f9435e2eb8ea8368d74ace46f810c7d102d01585fe3d06b0b791c1486e",
+    "finish_sha256": "e3914378be0bf129e87b1b719f51191371cd57b1293fb9c5e24b6dada493675e",
+    "archive_bytes": 26515820,
+    "archive_sha256": "7996928e6102f850fad2bdba5157f6912e924b4cfd664ae0126460b5969723da",
+    "archive_manifest_sha256": "341e7ba4e52c9b9c81c11cfedb02721eda87ba80dbe62cf10552bef984eb9e00",
+    "posthoc_L01_readback_sha256": "89b3ccfff2a1306dfa2171e3f689fb476836f2a84fafc5a8ab100f27f4323d07",
+    "posthoc_trajectory_sha256": "8ff0beeff9d7ea4480fc320e65bf3fb7ea82845cc436f33536dfdd8b31e6c84a",
+    "readback_new_model_or_Cell_calls": 0,
+    "readback_restores_observations_not_capabilities": true,
+    "original_null_fields_or_status_rewritten": false,
+    "original_reader_failures_retained": 2
+  },
+  "source_delta": {
+    "collector_fix_commit": "f1da00c6ccbdb0c518802df6f6d4ce7a8ba90642",
+    "changed_original_sources": [
+      {
+        "path": "research/cell_federation/memory_router_adapter/feedback/live_retention.py",
+        "before_sha256": "8d5a5a224ead3bd69587d6996dad3e76b43bc9ae5bce8e3f18df39406ee4d346",
+        "after_sha256": "f844868434fc099783bef7c0a77c2395ff5f0365f566b51f8ca9bab241999992",
+        "after_bytes": 6559
+      },
+      {
+        "path": "research/cell_federation/memory_router_adapter/feedback/live_qualify.py",
+        "before_sha256": "7c7b29a978d65caf7ee6c1fb16e618c305cb0a54ec1092c54d3a8d82c340fe22",
+        "after_sha256": "4eaa21164503693fdd57aa81917e2af713248342a4ce8ae525261ef2ca43e293",
+        "after_bytes": 7970
+      }
+    ],
+    "change": "two explicit MAX_CONTROL arguments and corresponding imports only",
+    "control_file_byte_limit": 1048576,
+    "unchanged_original_sources": 128,
+    "unchanged_kernel_sources": 102,
+    "new_files": "continuation orchestration and predecessor/source bindings only",
+    "scientific_algorithm_or_parameters_changed": false
+  },
+  "G01_reuse": {
+    "original_status": "passed",
+    "new_execution": false,
+    "result_sha256": "80417c7b69fd78bf7dffccf0c887ff319905fe2574299b4b74a04bcbc863ce02",
+    "finish_sha256": "bd852313b68d7a96fcd74c597798a8871d320224fbdfc9770a3e5f87fd02afdd",
+    "original_recorded_project_sources": 130,
+    "conservative_recursive_project_source_files": 22,
+    "entrypoints": [
+      "research/cell_federation/memory_router_adapter/feedback/run_lease_order.py",
+      "research/cell_federation/memory_router_adapter/feedback/lease_order_control.py"
+    ],
+    "method": "derive conservative recursive import closure from the original source-bound AST import graph; compare every reachable source byte and actual before/after source observation",
+    "runtime_sys_modules_capture_claimed": false,
+    "collector_fixes_must_be_outside_G01_closure": true,
+    "original_source_digest_still_checked": true
+  },
+  "selected_original_indices": [
+    1,
+    2,
+    3
+  ],
+  "cases": [
+    {
+      "id": "L02",
+      "kind": "partial_batch_before_publication",
+      "context_query": {
+        "label": "partial",
+        "q12": [
+          0,
+          -4096,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "first_transition_ages": "all eight zero for each of value/feature/memory",
+      "fault": "second host worker execute wrapper raises declared synchronous exception before entering original worker method",
+      "real_prefix": "one anchor Rust prediction, one feedback Rust prediction, first host pair completed",
+      "required": [
+        "owner catches failure and is poisoned",
+        "transition remains 0, state/history/latest remain the original cold publication",
+        "new actual feedback origin and consumed attempt remain globally retained",
+        "one real pair charged despite no batch publication",
+        "both registries report no unresolved resource because this injected refusal is confirmed synchronous",
+        "one subsequent advance is refused as poisoned without any new model or pair call"
+      ],
+      "not_claimed": "unconfirmed native execution or process crash",
+      "maximum": {
+        "rust_children": 2,
+        "outer_method_requests": 6,
+        "raw_predictions": 2,
+        "host_pair_requests": 1,
+        "host_pair_returns": 1,
+        "transition_publications": 0,
+        "cold_initializations": 1,
+        "closure_publications": 0
+      }
+    },
+    {
+      "id": "L03",
+      "kind": "failure_after_state_publication",
+      "context_query": {
+        "label": "postpub",
+        "q12": [
+          0,
+          4096,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "first_transition_ages": "all zero",
+      "fault": "owner record wrapper raises once on feedback_transition_publication_returned, after the original Live assignment and held-guard scope exit",
+      "required": [
+        "both actual pair outputs are published atomically in local transition 1",
+        "new state, clock, history and two latest records remain after the error",
+        "owner poisoned; no rollback to center or transition 0",
+        "all real Memory origins and global claims retained",
+        "one subsequent advance refused with zero additional calls"
+      ],
+      "maximum": {
+        "rust_children": 2,
+        "outer_method_requests": 6,
+        "raw_predictions": 2,
+        "host_pair_requests": 2,
+        "host_pair_returns": 2,
+        "transition_publications": 1,
+        "cold_initializations": 1,
+        "closure_publications": 0
+      }
+    },
+    {
+      "id": "L04",
+      "kind": "input_revocation_linearizes_after_actual_use",
+      "context_query": {
+        "label": "revoke",
+        "q12": [
+          0,
+          -4096,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "first_transition_ages": "all zero",
+      "pause": "Event handshake at feedback_transition_publication_ready, after real Memory and both pairs but before Live assignment, while both source guards remain held",
+      "revoker": "second real thread calls the actual input registry revoke method on the owned permit",
+      "coordination": "Events and Lock.locked checks; no sleep or busy-work; release and finite joins even on error",
+      "required": [
+        "revocation cannot return while the actual input guard is held",
+        "exactly one first transition publishes and returns",
+        "publication stamp observed under the held guard precedes actual revoke return monotonic time",
+        "next advance is denied by the revoked input source before any extra Memory or pair invocation",
+        "already published transition/state/history retained and owner poisoned",
+        "unknown live-thread completion uses independent create-only diagnostic, never waits on shared owner/journal/registry locks"
+      ],
+      "thread_limits": {
+        "threads": 2,
+        "handshake_wait_seconds": 10,
+        "paused_worker_wait_seconds": 30,
+        "each_join_seconds": 45
+      },
+      "maximum": {
+        "rust_children": 2,
+        "outer_method_requests": 6,
+        "raw_predictions": 2,
+        "host_pair_requests": 2,
+        "host_pair_returns": 2,
+        "transition_publications": 1,
+        "cold_initializations": 1,
+        "closure_publications": 0
+      }
+    }
+  ],
+  "maximum_actual_work": {
+    "qualification_processes": 1,
+    "cases": 3,
+    "rust_children": 6,
+    "artifact_from_bytes_requests": 6,
+    "artifact_from_bytes_returns": 6,
+    "port_from_bytes_requests": 6,
+    "port_from_bytes_returns": 6,
+    "raw_predict_q12_requests": 6,
+    "raw_predict_q12_returns": 6,
+    "outer_method_requests": 18,
+    "outer_method_returns": 18,
+    "actual_raw_predictions": 6,
+    "source_implied_internal_artifact_decodes": 12,
+    "source_implied_decodes_are_not_additional_predictions": true,
+    "host_exact_integer_pair_requests": 5,
+    "host_exact_integer_pair_returns": 5,
+    "state_transition_publications": 2,
+    "cold_initialization_publications": 3,
+    "closure_publications": 0,
+    "total_registered_owner_publications": 5,
+    "read_only_risk_snapshot_returns": 15,
+    "head_edit_bound_requests": 0,
+    "ordinary_execute_requests": 0,
+    "hia_calls": 0,
+    "training_updates": 0,
+    "risk_reservations": 0,
+    "new_ledger_trials": 0,
+    "fixed_point_iterations": 0,
+    "python_predictions_used_by_owner": 0,
+    "L01_replays": 0,
+    "G01_replays": 0
+  },
+  "retention": {
+    "original_failed_suite_permanently_preserved": true,
+    "actual_prefixes": "each real request, return, attachment, exact owned PID, host worker receipt, owner and authority journal",
+    "unknown": "retain unmatched or unread tails as unknown/null; never reinterpret them as zero work",
+    "thread_completion": "original independent unknown-thread file and no shared-state read/owner reuse",
+    "publication_failure": "published clock/state retained and poisoned; no rollback",
+    "source_binding": "whole successor closure before/after, original 130 comparison, 230 compiled leaf files and unchanged binary",
+    "cost_scopes": "outer, qualification, case, owner, Rust PID and host scopes stay separate; do not sum nested scopes"
+  },
+  "execution": {
+    "case_order": [
+      "L02",
+      "L03",
+      "L04"
+    ],
+    "attempts_per_case": 1,
+    "stop_on_first_unexpected_failure": true,
+    "retry": false,
+    "threshold_changes": false,
+    "horizon_extension": false,
+    "reference_replay": false,
+    "new_old_context_reconstruction": false,
+    "existing_risk_read_only": true,
+    "independent_source_review_before_execution": true,
+    "original_suite_reclassified_as_passed": false
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "best_global_risk": {
+    "exact": "8/25",
+    "float": 0.32
+  },
+  "conditional_advantage": {
+    "exact": "13/80",
+    "float": 0.1625
+  },
+  "conditional_oracle_policy": [
+    0,
+    1,
+    2,
+    0
+  ],
+  "conditional_oracle_risk": {
+    "exact": "63/400",
+    "float": 0.1575
+  },
+  "empirical_familywise_false_improvement_claims": 0,
+  "empirical_pointwise_false_improvement_claims": 0,
+  "familywise_delta_for_all_trials": 0.05,
+  "familywise_per_trial_delta": 0.000625,
+  "familywise_uniform_event_failures": 0,
+  "fixed_experts_no_weight_training": true,
+  "generated_components": 131072,
+  "generated_loss_observations": 393216,
+  "global_expert_risks": [
+    {
+      "exact": "27/80",
+      "float": 0.3375
+    },
+    {
+      "exact": "8/25",
+      "float": 0.32
+    },
+    {
+      "exact": "169/400",
+      "float": 0.4225
+    }
+  ],
+  "interpretation": "Constructive checks under a declared synthetic distribution; not real-user evidence or a proof of probability coverage.",
+  "native_execution": false,
+  "observed_familywise_bound_violations": 0,
+  "observed_pointwise_bound_violations": 0,
+  "pointwise_nominal_delta": 0.05,
+  "production_selection_authorized": false,
+  "real_user_count": 0,
+  "realized_nonmonotone_paths": [
+    {
+      "from_n": 8,
+      "from_risk": {
+        "exact": "63/400",
+        "float": 0.1575
+      },
+      "seed": 2026122701,
+      "to_n": 32,
+      "to_risk": {
+        "exact": "69/400",
+        "float": 0.1725
+      }
+    },
+    {
+      "from_n": 32,
+      "from_risk": {
+        "exact": "63/400",
+        "float": 0.1575
+      },
+      "seed": 2026122707,
+      "to_n": 128,
+      "to_risk": {
+        "exact": "33/200",
+        "float": 0.165
+      }
+    },
+    {
+      "from_n": 32,
+      "from_risk": {
+        "exact": "63/400",
+        "float": 0.1575
+      },
+      "seed": 2026122711,
+      "to_n": 128,
+      "to_risk": {
+        "exact": "33/200",
+        "float": 0.165
+      }
+    }
+  ],
+  "results_by_component_count": [
+    {
+      "best_global_beaten_count": 15,
+      "familywise_empirical_condition_count": 0,
+      "familywise_excess_bound": 1.0,
+      "maximum_oracle_excess": 0.17,
+      "mean_oracle_excess": 0.029843750000000006,
+      "n_per_domain": 8,
+      "pointwise_empirical_condition_count": 0,
+      "pointwise_excess_bound": 1.0,
+      "runs": 16
+    },
+    {
+      "best_global_beaten_count": 16,
+      "familywise_empirical_condition_count": 0,
+      "familywise_excess_bound": 0.812242756915067,
+      "maximum_oracle_excess": 0.015,
+      "mean_oracle_excess": 0.00375,
+      "n_per_domain": 32,
+      "pointwise_empirical_condition_count": 0,
+      "pointwise_excess_bound": 0.6211776167038466,
+      "runs": 16
+    },
+    {
+      "best_global_beaten_count": 16,
+      "familywise_empirical_condition_count": 0,
+      "familywise_excess_bound": 0.4061213784575335,
+      "maximum_oracle_excess": 0.0075,
+      "mean_oracle_excess": 0.00234375,
+      "n_per_domain": 128,
+      "pointwise_empirical_condition_count": 0,
+      "pointwise_excess_bound": 0.3105888083519233,
+      "runs": 16
+    },
+    {
+      "best_global_beaten_count": 16,
+      "familywise_empirical_condition_count": 0,
+      "familywise_excess_bound": 0.20306068922876674,
+      "maximum_oracle_excess": 0.0075,
+      "mean_oracle_excess": 0.0009375,
+      "n_per_domain": 512,
+      "pointwise_empirical_condition_count": 11,
+      "pointwise_excess_bound": 0.15529440417596166,
+      "runs": 16
+    },
+    {
+      "best_global_beaten_count": 16,
+      "familywise_empirical_condition_count": 16,
+      "familywise_excess_bound": 0.10153034461438337,
+      "maximum_oracle_excess": 0.0,
+      "mean_oracle_excess": 0.0,
+      "n_per_domain": 2048,
+      "pointwise_empirical_condition_count": 16,
+      "pointwise_excess_bound": 0.07764720208798083,
+      "runs": 16
+    }
+  ],
+  "schema": "hepta.circuit-selection.synthetic-summary.v1",
+  "semantic_representation_learned": false,
+  "synthetic_only": true,
+  "trials": 80,
+  "uniform_event_failures": 0
+}

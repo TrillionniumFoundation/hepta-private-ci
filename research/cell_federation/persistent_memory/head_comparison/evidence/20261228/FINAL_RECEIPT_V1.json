@@ -1,0 +1,317 @@
+{
+  "archive": {
+    "archive": {
+      "bytes": 7410916,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-head-comparison-evidence/publication-v1/RAW_EVIDENCE_V1.tar.gz",
+      "sha256": "ee2f917e547d165b393a56cf337e09fa866a3be157d93c5861a8adbf3f8efaf1"
+    },
+    "every_member_read_back": true,
+    "manifest": {
+      "bytes": 88270,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-head-comparison-evidence/publication-v1/ARCHIVE_MANIFEST_V1.json.gz",
+      "sha256": "6df0b9ac1dcc8434d2c55c71d95a88471629823fc9fa8399a2b3c85c4eda35a3"
+    },
+    "manifest_uncompressed_bytes": 381724,
+    "manifest_uncompressed_sha256": "c1258ff97a293ef84d63101783c843f5d6cf167cb98598eedd5ab5d98c8ffac8",
+    "member_count": 1944,
+    "mismatches": 0,
+    "raw_bytes": 19434469
+  },
+  "base_commit": "23d4fa4a5917475272c445976a004580cb9823a5",
+  "campaign": {
+    "accepted": 42,
+    "analysis": {
+      "bytes": 29778,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-head-comparison-evidence/ANALYSIS_V1.json",
+      "sha256": "a6bafab5824900a2d71970ecee9ef46614ab59a4521d80ae960867983bb9c237"
+    },
+    "cell_owner_calls": 0,
+    "completed": 96,
+    "discarded_results": 0,
+    "finish": {
+      "bytes": 138174,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-head-comparison-evidence/campaign-v1/CAMPAIGN_FINISH.json",
+      "sha256": "44fed97243ca599f57d46ea2dc7116d3a43946e390bfa7c593df30d60ba37014"
+    },
+    "full_candidate_predict_attempts": 252,
+    "full_source_predict_attempts": 252,
+    "gradient_accepted": 18,
+    "gradient_updates": 26748,
+    "hia_backend_calls": 0,
+    "model_port_calls": 0,
+    "numerical_retries": 0,
+    "planned": 96,
+    "prepared_rows": 360,
+    "qr_accepted": 24,
+    "refused": 54
+  },
+  "conformance": {
+    "actual_retry_count": 0,
+    "junit_actual_cases": 519,
+    "nextest_reported_skipped": 2,
+    "original_controls_present": 28,
+    "passed": 519,
+    "receipt": {
+      "bytes": 3006,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-head-comparison-evidence/conformance-v1/CONFORMANCE_RECEIPT.json",
+      "sha256": "6f213b26c835f76e927cc7dfcc7622acd5fb299a909b4bed06a5c0ac12fd3d32"
+    },
+    "source_declared_ignored": [
+      {
+        "attribute": "#[ignore = \"requires the separately reviewed fixed 96-invocation experiment protocol\"]",
+        "line": 434,
+        "next_lines": [
+          "fn fixed_feature_head_comparison_trial_v1() {",
+          "    if let Err(error) = selected_trial() {",
+          "        panic!(\"head comparison invocation failed: {error}\");"
+        ],
+        "path": "codex-rs/hepta-neuron/src/memory_head_comparison_tests.rs"
+      },
+      {
+        "attribute": "#[ignore = \"explicit bounded real-filesystem history measurement\"]",
+        "line": 24,
+        "next_lines": [
+          "fn bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_curve() {",
+          "    let nonce = SystemTime::now()",
+          "        .duration_since(SystemTime::UNIX_EPOCH)"
+        ],
+        "path": "codex-rs/hepta-infer-core/src/durable_history_tests.rs"
+      }
+    ]
+  },
+  "exclusions": [
+    "best gradient optimizer comparison",
+    "full-network BP replacement",
+    "representation learning",
+    "real-user utility",
+    "provider adoption",
+    "learned neural circuit",
+    "foundation model"
+  ],
+  "final_source_binding": {
+    "bytes": 50959,
+    "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-head-comparison-evidence/post-test-style-v1/FINAL_SOURCE_BINDING.json",
+    "sha256": "f2966d9268a4f7a3fdc1fd4c7b8f754b7851b3108952684b0744371e770c0ab0"
+  },
+  "final_source_commit": "67aebcdc8300406e83e1b92b2adf5bbe967e4d65",
+  "independent_reviews": [
+    {
+      "bytes": 4510,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/evidence/memory-head-comparison-independent-root-review-v1/INDEPENDENT_DESIGN_REVIEW_V1.md",
+      "sha256": "46e04266de35f5be444f9a0cff5ba8dd9db65d725fa1d1bded0b6f167f09264b"
+    },
+    {
+      "bytes": 3085,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/evidence/memory-head-comparison-independent-source-v1/INDEPENDENT_REVIEW_V2.md",
+      "sha256": "ab021b3e16ea25975695cd3b2020829078851d64a1319f045c2bc572c4008d81"
+    }
+  ],
+  "post_test": {
+    "fix_exit": 0,
+    "fmt_exit": 0,
+    "test_reruns": 0
+  },
+  "post_test_patch": {
+    "bytes": 5948,
+    "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-head-comparison-evidence/post-test-style-v1/POST_TEST_STYLE.patch",
+    "sha256": "6fd8184414a0b8c49939d6f5939caeeb8f3bda676d7e72d9a6204c9142760f56"
+  },
+  "quality_first": [
+    {
+      "accepted": 6,
+      "arm": "Q",
+      "case_id": "C01",
+      "failure_groups": [],
+      "refused": 0
+    },
+    {
+      "accepted": 6,
+      "arm": "G",
+      "case_id": "C01",
+      "failure_groups": [],
+      "refused": 0
+    },
+    {
+      "accepted": 6,
+      "arm": "Q",
+      "case_id": "C02",
+      "failure_groups": [],
+      "refused": 0
+    },
+    {
+      "accepted": 6,
+      "arm": "G",
+      "case_id": "C02",
+      "failure_groups": [],
+      "refused": 0
+    },
+    {
+      "accepted": 6,
+      "arm": "Q",
+      "case_id": "C03",
+      "failure_groups": [],
+      "refused": 0
+    },
+    {
+      "accepted": 6,
+      "arm": "G",
+      "case_id": "C03",
+      "failure_groups": [],
+      "refused": 0
+    },
+    {
+      "accepted": 6,
+      "arm": "Q",
+      "case_id": "C04",
+      "failure_groups": [],
+      "refused": 0
+    },
+    {
+      "accepted": 0,
+      "arm": "G",
+      "case_id": "C04",
+      "failure_groups": [
+        {
+          "count": 6,
+          "error": "finite_iteration_budget_exhausted",
+          "stage": "optimizer_composite"
+        }
+      ],
+      "refused": 6
+    },
+    {
+      "accepted": 0,
+      "arm": "Q",
+      "case_id": "C05",
+      "failure_groups": [
+        {
+          "count": 6,
+          "error": "ConflictingTargets",
+          "stage": "optimizer_composite"
+        }
+      ],
+      "refused": 6
+    },
+    {
+      "accepted": 0,
+      "arm": "G",
+      "case_id": "C05",
+      "failure_groups": [
+        {
+          "count": 6,
+          "error": "Affine(ConflictingTargets)",
+          "stage": "optimizer_composite"
+        }
+      ],
+      "refused": 6
+    },
+    {
+      "accepted": 0,
+      "arm": "Q",
+      "case_id": "C06",
+      "failure_groups": [
+        {
+          "count": 6,
+          "error": "NumericallyUnresolved",
+          "stage": "optimizer_composite"
+        }
+      ],
+      "refused": 6
+    },
+    {
+      "accepted": 0,
+      "arm": "G",
+      "case_id": "C06",
+      "failure_groups": [
+        {
+          "count": 6,
+          "error": "numerical_stagnation_without_acceptance",
+          "stage": "optimizer_composite"
+        }
+      ],
+      "refused": 6
+    },
+    {
+      "accepted": 0,
+      "arm": "Q",
+      "case_id": "C07",
+      "failure_groups": [
+        {
+          "count": 6,
+          "error": "IntegerResidual",
+          "stage": "integer_finalize_composite"
+        }
+      ],
+      "refused": 6
+    },
+    {
+      "accepted": 0,
+      "arm": "G",
+      "case_id": "C07",
+      "failure_groups": [
+        {
+          "count": 6,
+          "error": "IntegerResidual",
+          "stage": "integer_finalize_composite"
+        }
+      ],
+      "refused": 6
+    },
+    {
+      "accepted": 0,
+      "arm": "Q",
+      "case_id": "C08",
+      "failure_groups": [
+        {
+          "count": 6,
+          "error": "DriftBudget",
+          "stage": "integer_finalize_composite"
+        }
+      ],
+      "refused": 6
+    },
+    {
+      "accepted": 0,
+      "arm": "G",
+      "case_id": "C08",
+      "failure_groups": [
+        {
+          "count": 6,
+          "error": "DriftBudget",
+          "stage": "integer_finalize_composite"
+        }
+      ],
+      "refused": 6
+    }
+  ],
+  "readback": {
+    "correction": "optimizer null preserved as no QR optimizer metadata; no model/numerical reexecution",
+    "original_failure_job": "1a2bc17ad46-49c7-6acf",
+    "original_parser_failed": true,
+    "retained_stderr_bytes": 131,
+    "successful_reader": {
+      "bytes": 37610,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-head-comparison-evidence/readback-v2/READBACK.json",
+      "sha256": "18245b1580133635c692bb88e66964f51449f593d1f2685d6afd2465ffde44bf"
+    }
+  },
+  "result_report": {
+    "bytes": 14382,
+    "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-head-comparison-evidence/publication-v1/RESULTS_V1.md",
+    "sha256": "30088ad3cdc114a9b8277d35c2431cee1b7104c4e6832ca38147fda60459fd89"
+  },
+  "schema": "hepta.memory-head-comparison.final-receipt.v1",
+  "scope": "fixed-feature HMCELL3 readout; eight synthetic problems; six technical repetitions; no production authority",
+  "source_freeze": {
+    "bytes": 77158,
+    "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-head-comparison-evidence/source-review-v2/SOURCE_FREEZE.json",
+    "sha256": "ee0ef494301fcb00e543939c4fc315d1e33d1c1b57758424c76547ff8afc6501"
+  },
+  "test_executable": {
+    "bytes": 4533360,
+    "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-head-comparison-evidence/target-v1/release/deps/codex_hepta_neuron-4796414f744b41ca",
+    "sha256": "94ad532e66770f51c37eae48ab3d28303607f864595a80c08b12fd5bca3b6e00"
+  },
+  "tested_commit": "118d6a25fa4e4dd7156c159ff99b8d6d9080561a",
+  "tested_source_freeze_sha256": "ee0ef494301fcb00e543939c4fc315d1e33d1c1b57758424c76547ff8afc6501"
+}

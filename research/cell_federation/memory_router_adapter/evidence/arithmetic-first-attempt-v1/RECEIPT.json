@@ -1,0 +1,161 @@
+{
+  "archive": {
+    "bytes": 301924,
+    "members": 84,
+    "path": "ARITHMETIC_FIRST_ATTEMPT.zip",
+    "sha256": "ea84954acb15163d4d239a64ca27ecc110660d394c77e177bb277c708a554f7d"
+  },
+  "arithmetic_attempted": 0,
+  "arithmetic_completed": 0,
+  "case_ledger_produced": false,
+  "counts_inferred_from_frozen_control_flow_and_traceback": true,
+  "invalid_json_representations": 4,
+  "jobs": [
+    {
+      "exit_code": 0,
+      "job_id": "1a2bba1ceaf-49c7-5585",
+      "prefix": "state_router_memory_api_discovery"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2bba446bf-49c7-55e5",
+      "prefix": "state_router_memory_api_read"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2bba494f5-49c7-55f8",
+      "prefix": "state_router_memory_rust_source"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2bba722f7-49c7-5656",
+      "prefix": "state_router_memory_authority_locator"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2bbad52e7-49c7-578b",
+      "prefix": "memory_router_adapter_plan"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2bbafc0fd-49c7-57f3",
+      "prefix": "memory_router_adapter_arithmetic_source"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2bbb42ab3-49c7-58d0",
+      "prefix": "memory_router_adapter_clarification_source"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2bbb66752-49c7-5941",
+      "prefix": "memory_router_related_proof_locator"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2bbb74ea8-49c7-5969",
+      "prefix": "memory_router_persistent_proof_review"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2bbbb6a0f-49c7-5a4b",
+      "prefix": "memory_router_bridge_contract_read"
+    },
+    {
+      "exit_code": 1,
+      "job_id": "1a2bbbe67c5-49c7-5add",
+      "prefix": "memory_router_adapter_arithmetic_execution"
+    }
+  ],
+  "model_calls": {
+    "Cell": 0,
+    "HIA": 0,
+    "Memory": 0,
+    "native": 0
+  },
+  "old_failure_unchanged": true,
+  "process": {
+    "actual_model_calls": 0,
+    "child_system_seconds": 0.00856100000000004,
+    "child_user_seconds": 0.030037999999999995,
+    "child_wall_ns": 41701708,
+    "returncode": 1,
+    "scope": "one exact arithmetic subprocess; no Memory/Cell/HIA/native API imports",
+    "source_commit": "9287b18aa93fd04e305fcb7d42748ed4957b8f17",
+    "source_unchanged": true,
+    "stderr_bytes": 1218,
+    "stdout_bytes": 0
+  },
+  "recovery": {
+    "appended_bytes_hex": "7d0a",
+    "arithmetic_case_count": 9,
+    "arithmetic_cases_executed": 0,
+    "corrected_equals_original_plus_delimiter": true,
+    "new_bytes": 6682,
+    "new_model_calls": 0,
+    "new_sha256": "23aee71253e8008f97aa2b9ee6b7cf10f6ecd07b438de32cf7bb5844edb07ef8",
+    "original_bytes": 6680,
+    "original_error": {
+      "column": 1,
+      "line": 47,
+      "message": "Expecting ',' delimiter: line 47 column 1 (char 6680)",
+      "position": 6680,
+      "type": "JSONDecodeError"
+    },
+    "original_sha256": "4a1462111105e1c75defaa03e6043bfb51a46de8bc2a24a433ff035cefbc3eef",
+    "parsed_equals_entire_original_prepared_payload": true,
+    "schema": "hepta.memory-router.protocol-representation-recovery.v1"
+  },
+  "schema": "hepta.memory-router.arithmetic-first-attempt.v1",
+  "source_commit": "9287b18aa93fd04e305fcb7d42748ed4957b8f17",
+  "source_files": [
+    {
+      "bytes": 2285,
+      "path": "research/cell_federation/memory_router_adapter/ARITHMETIC_RUNNER.md",
+      "sha256": "3e94f3db50453501d718018d64ad898be7d922812434932e0f3917e54f2203e2"
+    },
+    {
+      "bytes": 12949,
+      "path": "research/cell_federation/memory_router_adapter/INTERFACE.md",
+      "sha256": "f74deacdf4501fad308336c21a22b067428bcf4b3e1a00f4ef0e778a53b14cd9"
+    },
+    {
+      "bytes": 6680,
+      "path": "research/cell_federation/memory_router_adapter/PROTOCOL.json",
+      "sha256": "4a1462111105e1c75defaa03e6043bfb51a46de8bc2a24a433ff035cefbc3eef"
+    },
+    {
+      "bytes": 2222,
+      "path": "research/cell_federation/memory_router_adapter/PROTOCOL_CLARIFICATION.json",
+      "sha256": "6f277f0c6a16d45fe21f623e19c2d42890d36b9ea2de80c0351f4605ee4b3eb4"
+    },
+    {
+      "bytes": 1491,
+      "path": "research/cell_federation/memory_router_adapter/README.md",
+      "sha256": "4951468eaff101fa88f743de1139f06ee1654e5374ab1a589d906b998d5b25ee"
+    },
+    {
+      "bytes": 6078,
+      "path": "research/cell_federation/memory_router_adapter/REVIEW_CLARIFICATIONS.md",
+      "sha256": "249efe8b84a00de804c0ff64b29f03eb64db69870082aaa83846fd6f12ea3dd5"
+    },
+    {
+      "bytes": 1965,
+      "path": "research/cell_federation/memory_router_adapter/SOURCE_BINDINGS.json",
+      "sha256": "51de5aec6717d13e2014eba55fa37a1cbe3ecaf0f9f0e3a33e790c62b267212f"
+    },
+    {
+      "bytes": 14241,
+      "path": "research/cell_federation/memory_router_adapter/THEORY.md",
+      "sha256": "23835a345d2dd65aa873a772f124c8564dcbe88b525c07627054ab54e24dc5ff"
+    },
+    {
+      "bytes": 9088,
+      "path": "research/cell_federation/memory_router_adapter/verify_arithmetic.py",
+      "sha256": "99278275f5449ce3e58875944b025a5528bdf9b57604ff1f7cef66353956a324"
+    }
+  ],
+  "static_recovery_is_not_arithmetic_execution": true,
+  "status": "failed_before_first_arithmetic_case",
+  "stderr_sha256": "b1ad65a8cba32c0ae22979c876081f931d0707353503e13d33c43e0e0f09dc67"
+}

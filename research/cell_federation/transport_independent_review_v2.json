@@ -1,0 +1,177 @@
+{
+  "schema": "hepta.cell-learning.transport-independent-review.v2",
+  "reviewer": "learning_literature (independent of transport implementation author)",
+  "reviewed_at_utc": "2026-12-27T17:18:14.753490+00:00",
+  "review_scope": "Narrow read-only verification of two P2 fixes and squared-error objective restriction, with a bounded existing regression suite.",
+  "source_directory": "/dev/shm/f83-research/hepta-private-ci/tools/cell_learning",
+  "source_sha256": {
+    "transport.py": "0ae903bfe7e09b018c714a9d5f1dcd9869c8d5811151f10b8de37ca35c0556ce",
+    "test_transport.py": "19bad75b746f781f424d23cbe10aafe26e6ae3eb1c3dd9b633f9abe539787838",
+    "qualify_transport.py": "3466bc4f8f6e2cb62fa9d2a6f0421baabfa94ff6d94086fc512178b4346a2304",
+    "README.md": "040cd6c697375c99fbba60414b592ffc0ee690c01161b655d226008cec57f64e"
+  },
+  "source_unchanged_during_review": true,
+  "source_files_modified": false,
+  "previous_review": {
+    "path": "/dev/shm/f83-research/transport_independent_review.json",
+    "sha256": "15b28cd8bd99904d493dd9a7c1eb59bc5b9cd5179922770c8792f8c170a5fe7b",
+    "preserved": true
+  },
+  "conclusion": "REQUESTED_FIXES_INDEPENDENTLY_VERIFIED",
+  "findings": [
+    {
+      "id": "TR-01",
+      "previous_priority": "P2",
+      "status": "fixed",
+      "evidence": "pool now iterates incrementally; original duplicate stream and independent wrong-type/wrong-contract probes reject after exactly the first two elements, without consuming the tail; existing capacity regression also passes."
+    },
+    {
+      "id": "TR-02",
+      "previous_priority": "P2",
+      "status": "fixed",
+      "evidence": "pre-promotion bounded traversal rejects Python bool and numpy.bool_ in precision, natural parameters, transported priors and bound weights; ordinary mixed int/float matrices remain supported."
+    },
+    {
+      "id": "TR-03",
+      "previous_classification": "objective integration ambiguity",
+      "status": "resolved_for_declared_research_scope",
+      "evidence": "non-quadratic contract data may be transported; both fit and quantization_bound explicitly reject objectives other than exact squared-error."
+    }
+  ],
+  "directed_checks": {
+    "stream_duplicate": {
+      "passed": true,
+      "consumed_elements": 2,
+      "tail_consumed": false,
+      "exception": "ValueError",
+      "message": "contract mismatch or duplicate sample"
+    },
+    "stream_wrong_type": {
+      "passed": true,
+      "consumed_elements": 2,
+      "tail_consumed": false,
+      "exception": "ValueError",
+      "message": "bounded rational statistics required"
+    },
+    "stream_wrong_contract": {
+      "passed": true,
+      "consumed_elements": 2,
+      "tail_consumed": false,
+      "exception": "ValueError",
+      "message": "contract mismatch or duplicate sample"
+    },
+    "other_objective_data_transport": {
+      "passed": true,
+      "objective": "cross-entropy"
+    },
+    "fit_unsupported_objective": {
+      "passed": true,
+      "exception": "ValueError",
+      "message": "fit supports only the squared-error objective"
+    },
+    "bound_unsupported_objective": {
+      "passed": true,
+      "exception": "ValueError",
+      "message": "ridge bounds require the squared-error objective"
+    },
+    "supported_numeric_control": {
+      "passed": true,
+      "single_weights": [
+        [
+          0.3333333333333332
+        ],
+        [
+          0.3333333333333335
+        ]
+      ],
+      "two_source_weights": [
+        [
+          0.4000000000000001
+        ],
+        [
+          0.39999999999999997
+        ]
+      ],
+      "normal_equation_relative_residual": 8.545947607821936e-17,
+      "bound_finite": true
+    },
+    "python_bool_fit_precision": {
+      "passed": true,
+      "scalar_type": "builtins.bool",
+      "exception": "ValueError",
+      "message": "boolean scalar is not a real numeric field"
+    },
+    "python_bool_fit_natural": {
+      "passed": true,
+      "scalar_type": "builtins.bool",
+      "exception": "ValueError",
+      "message": "boolean scalar is not a real numeric field"
+    },
+    "python_bool_bound_weights": {
+      "passed": true,
+      "scalar_type": "builtins.bool",
+      "exception": "ValueError",
+      "message": "boolean scalar is not a real numeric field"
+    },
+    "python_bool_transport_prior_precision": {
+      "passed": true,
+      "scalar_type": "builtins.bool",
+      "exception": "ValueError",
+      "message": "boolean scalar is not a real numeric field"
+    },
+    "python_bool_transport_prior_natural": {
+      "passed": true,
+      "scalar_type": "builtins.bool",
+      "exception": "ValueError",
+      "message": "boolean scalar is not a real numeric field"
+    },
+    "numpy_bool_fit_precision": {
+      "passed": true,
+      "scalar_type": "numpy.bool",
+      "exception": "ValueError",
+      "message": "boolean scalar is not a real numeric field"
+    },
+    "numpy_bool_fit_natural": {
+      "passed": true,
+      "scalar_type": "numpy.bool",
+      "exception": "ValueError",
+      "message": "boolean scalar is not a real numeric field"
+    },
+    "numpy_bool_bound_weights": {
+      "passed": true,
+      "scalar_type": "numpy.bool",
+      "exception": "ValueError",
+      "message": "boolean scalar is not a real numeric field"
+    },
+    "numpy_bool_transport_prior_precision": {
+      "passed": true,
+      "scalar_type": "numpy.bool",
+      "exception": "ValueError",
+      "message": "boolean scalar is not a real numeric field"
+    },
+    "numpy_bool_transport_prior_natural": {
+      "passed": true,
+      "scalar_type": "numpy.bool",
+      "exception": "ValueError",
+      "message": "boolean scalar is not a real numeric field"
+    }
+  },
+  "existing_unit_tests": {
+    "command": "OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/cell_learning -p test_transport.py -v",
+    "tests_run": 17,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 0.6951456110000436,
+    "log": "test_adapter_refuses_target_semantics_and_bias_changes (test_transport.TransportTests.test_adapter_refuses_target_semantics_and_bias_changes) ... ok\ntest_capacity_boundary_and_pool_contract (test_transport.TransportTests.test_capacity_boundary_and_pool_contract) ... ok\ntest_duplicate_sources_and_exact_contract_mismatch_refused (test_transport.TransportTests.test_duplicate_sources_and_exact_contract_mismatch_refused) ... ok\ntest_equal_moments_do_not_determine_row_quantization (test_transport.TransportTests.test_equal_moments_do_not_determine_row_quantization) ... ok\ntest_exact_raw_row_oracle_with_affine_bias (test_transport.TransportTests.test_exact_raw_row_oracle_with_affine_bias) ... ok\ntest_immutable_inputs_and_outputs (test_transport.TransportTests.test_immutable_inputs_and_outputs) ... ok\ntest_mixed_boolean_containers_refused_before_promotion (test_transport.TransportTests.test_mixed_boolean_containers_refused_before_promotion) ... ok\ntest_negative_native_truncation_and_overflow (test_transport.TransportTests.test_negative_native_truncation_and_overflow) ... ok\ntest_nonorthogonal_prior_preserves_reparameterized_predictions (test_transport.TransportTests.test_nonorthogonal_prior_preserves_reparameterized_predictions) ... ok\ntest_numeric_type_coercion_and_overflow_refused (test_transport.TransportTests.test_numeric_type_coercion_and_overflow_refused) ... ok\ntest_pool_stream_stops_at_first_invalid_part (test_transport.TransportTests.test_pool_stream_stops_at_first_invalid_part) ... ok\ntest_prior_finiteness_spd_condition_and_namespace (test_transport.TransportTests.test_prior_finiteness_spd_condition_and_namespace) ... ok\ntest_quantization_gram_rhs_and_weight_bounds (test_transport.TransportTests.test_quantization_gram_rhs_and_weight_bounds) ... ok\ntest_rank_loss_allows_data_projection_but_refuses_prior_equivalence (test_transport.TransportTests.test_rank_loss_allows_data_projection_but_refuses_prior_equivalence) ... ok\ntest_solver_and_ridge_bound_refuse_other_objectives (test_transport.TransportTests.test_solver_and_ridge_bound_refuse_other_objectives) ... ok\ntest_strict_contracts_rows_and_constructors (test_transport.TransportTests.test_strict_contracts_rows_and_constructors) ... ok\ntest_two_client_coordinate_fit_matches_centralized_single_prior (test_transport.TransportTests.test_two_client_coordinate_fit_matches_centralized_single_prior) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.695s\n\nOK\n"
+  },
+  "qualification_seeds_rerun_in_v2": false,
+  "reason_no_seed_rerun": "The changes are admission/type/objective guards; the numerical core was not changed and all 16 seeds were already independently checked in v1. Existing mathematical regression tests passed in v2.",
+  "new_regression_files_added": false,
+  "remaining_limitations": [
+    "The lower-bound API remains conditional on the caller actual prior precision and ideal weights; no interval-arithmetic machine guarantee.",
+    "Declared sample identities do not authenticate user independence or detect content aliases.",
+    "Frozen Python objects and factory-only construction remain local API invariants, not a boundary against code executing inside the process.",
+    "No native HIA execution, provider integration, independent-user study, complete BP timing comparison or foundation capability was assessed by this transport review."
+  ],
+  "directed_check_count": 17
+}

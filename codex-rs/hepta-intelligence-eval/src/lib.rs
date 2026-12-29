@@ -29,10 +29,23 @@ pub use fenced_holdout::FinalHoldoutCasAnchorV1;
 pub use fenced_holdout::FinalHoldoutCasRecordV1;
 pub use fenced_holdout::FinalHoldoutCasStoreError;
 pub use fenced_holdout::FinalHoldoutCasStoreV1;
+pub use fenced_holdout::FinalHoldoutCurrentStoreV1;
 pub use fenced_holdout::HoldoutFenceIssuerV1;
 pub use fenced_holdout::HoldoutWriterFenceV1;
 pub use fenced_holdout_file::LockedFileCasErrorV1;
 pub use fenced_holdout_file::LockedFileFinalHoldoutCasStoreV1;
+mod original_inputs_codec;
+mod original_result_file;
+mod original_result_frames;
+mod original_result_types;
+pub use original_result_file::LockedFileProductOriginalResultV1;
+pub use original_result_types::ProductOriginalConsumptionV1;
+pub use original_result_types::ProductOriginalReadbackV1;
+pub use original_result_types::ProductOriginalResultAnchorV1;
+pub use original_result_types::ProductOriginalResultBindingV1;
+pub use original_result_types::ProductOriginalResultErrorV1;
+pub use original_result_types::ProductOriginalResultIdentityV1;
+pub use original_result_types::ProductOriginalResultPolicyV1;
 mod ope;
 mod product_cohort;
 mod product_runner;
@@ -155,10 +168,13 @@ pub use product_runner::ProductEvidenceSinkErrorV1;
 pub use product_runner::ProductFrozenEvaluationPlanV1;
 pub use product_runner::ProductMetricSourceContractV1;
 pub use product_runner::ProductMetricSourceV1;
+pub use product_runner::ProductOriginalResultDispositionV1;
 pub use product_runner::ProductProviderErrorV1;
 pub use product_runner::ProductQualificationContextV1;
 pub use product_runner::ProductQualificationEvidenceSinkV1;
 pub use product_runner::ProductQualificationReceiptV1;
+pub use product_runner::ProductRecoverableEvaluationErrorV1;
+pub use product_runner::ProductRecoverableTemporalReceiptV1;
 pub use product_runner::ProductTemporalEvaluationReceiptV1;
 pub use product_runner::ProductTimingEvidenceV1;
 pub use product_runner::TemporalComparisonInputsV1;
@@ -419,3 +435,56 @@ pub use memory_citation_gate::MemorySnapshotCensusV1;
 pub use memory_citation_gate::VerifiedMemoryCitationGateV1;
 pub use memory_citation_gate::memory_citation_census_payload_v1;
 pub use memory_citation_gate::verify_memory_citation_census_v1;
+
+mod direct_pair_clock;
+mod direct_pair_codec;
+mod direct_pair_types;
+mod direct_pair_verify;
+
+pub use direct_pair_clock::DirectPairEvidenceClockUnitV1;
+pub use direct_pair_clock::DirectPairVerificationTimeV1;
+pub use direct_pair_codec::direct_pair_observer_signing_payload_v1;
+pub use direct_pair_codec::direct_pair_original_bytes_v1;
+pub use direct_pair_codec::direct_pair_plan_signing_payload_v1;
+pub use direct_pair_codec::freeze_direct_pair_plan_v1;
+pub use direct_pair_types::DIRECT_PAIR_MAX_COST_AXES_V1;
+pub use direct_pair_types::DIRECT_PAIR_MAX_ORIGINAL_BYTES_V1;
+pub use direct_pair_types::DIRECT_PAIR_MAX_SOURCES_V1;
+pub use direct_pair_types::DIRECT_PAIR_MAX_TASKS_V1;
+pub use direct_pair_types::DirectPairArmV1;
+pub use direct_pair_types::DirectPairAttestationsV1;
+pub use direct_pair_types::DirectPairComponentCountsV1;
+pub use direct_pair_types::DirectPairCostAxisV1;
+pub use direct_pair_types::DirectPairErrorV1;
+pub use direct_pair_types::DirectPairFailureRuleV1;
+pub use direct_pair_types::DirectPairMeasuredCostV1;
+pub use direct_pair_types::DirectPairOriginalV1;
+pub use direct_pair_types::DirectPairPhysicalCountsV1;
+pub use direct_pair_types::DirectPairPhysicalStateV1;
+pub use direct_pair_types::DirectPairPlanRequestV1;
+pub use direct_pair_types::DirectPairPlanV1;
+pub use direct_pair_types::DirectPairQualityV1;
+pub use direct_pair_types::DirectPairReadbackV1;
+pub use direct_pair_types::DirectPairRoleV1;
+pub use direct_pair_types::DirectPairTaskResultV1;
+pub use direct_pair_types::DirectPairTaskV1;
+pub use direct_pair_types::DirectPairUsabilityV1;
+pub use direct_pair_types::direct_pair_profile_digest_v1;
+pub use direct_pair_verify::verify_direct_pair_observations_at_v1;
+pub use direct_pair_verify::verify_direct_pair_observations_v1;
+
+#[cfg(feature = "direct-pair-memory-host")]
+mod direct_pair_trust_owner;
+#[cfg(feature = "direct-pair-memory-host")]
+pub use direct_pair_trust_owner::DirectPairTrustOwnerV1;
+
+#[cfg(feature = "direct-pair-memory-host")]
+mod direct_pair_memory_host;
+#[cfg(feature = "direct-pair-memory-host")]
+pub use direct_pair_memory_host::DirectPairComparedV1;
+#[cfg(feature = "direct-pair-memory-host")]
+pub use direct_pair_memory_host::DirectPairCurrentSourcesV1;
+#[cfg(feature = "direct-pair-memory-host")]
+pub use direct_pair_memory_host::DirectPairMemoryHostV1;
+#[cfg(feature = "direct-pair-memory-host")]
+pub use direct_pair_memory_host::DirectPairMemoryTaskSourceV1;

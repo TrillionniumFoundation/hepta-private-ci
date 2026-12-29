@@ -1,0 +1,1126 @@
+{
+  "schema": "hepta.research.rsi-stem-comparison.independent-review.v1",
+  "date": "2026-12-27",
+  "timezone": "America/New_York",
+  "reviewer": "/root/learning_literature",
+  "status": "bounded_source_and_record_review_completed",
+  "scope": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "rsi_branch": "research/hcsn-rsi-stem-20261227-49878",
+    "rsi_commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+    "main_commit": "f28e1197b52d6351b4fd90cd3e5409912c761b93",
+    "source_ids": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "S8",
+      "S9",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S24",
+      "S25",
+      "S26",
+      "S27",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5"
+    ]
+  },
+  "conclusion": "Use the existing input-conditioned two-state event/latent HCSNStem as the structural integration candidate for shared Cell representation. Neither this source review nor the archived tasks establish it as a globally best backbone, a necessary 0.1B/0.5B/1B capacity, or a general foundation model. The three-state numerical field/compact implementation remains a distinct useful control/operator component.",
+  "execution_scope": {
+    "new_training": false,
+    "large_checkpoint_builds": false,
+    "large_checkpoint_downloads": false,
+    "large_checkpoint_independent_rehash": false,
+    "original_experiments_rerun": false,
+    "root_worktree_modified": false,
+    "commits_or_pushes": false,
+    "checks_actually_performed": [
+      "Read fixed GitHub file objects and relevant raw aggregate JSON fields.",
+      "Recomputed all three actual event-model parameter counts without allocating tensors.",
+      "Independently SHA-256 and Git-blob-hashed the retrieved config/model/trainer bytes; all match both returned Git blobs and historical training source hashes.",
+      "Cross-checked reported positive and negative metric directions from stored aggregate JSON.",
+      "Recomputed six 100M/500M edited-versus-initial relative metric differences from archived aggregate values; all equal their stored comparison fields."
+    ],
+    "historical_receipt_limit": "Historical GB checkpoint existence, numerical reloads and training outcomes are supported by archived authors' receipts; they were not re-executed or independently rehashed in this review."
+  },
+  "source_hash_verification": [
+    {
+      "path": "tools/hcsn/rsi_stem_20261227/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "git_blob": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+      "api_blob_matches": true,
+      "historical_training_sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "historical_source_matches": true
+    },
+    {
+      "path": "tools/hcsn/rsi_stem_20261227/model.py",
+      "bytes": 12688,
+      "sha256": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+      "git_blob": "978240b3aeb21d5bc2149ae051bc70ab84251bb5",
+      "api_blob_matches": true,
+      "historical_training_sha256": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+      "historical_source_matches": true
+    },
+    {
+      "path": "tools/hcsn/rsi_stem_20261227/weight_edit_train.py",
+      "bytes": 38273,
+      "sha256": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+      "git_blob": "bb517b7988de6d936f041c6185d78f4cea284abd",
+      "api_blob_matches": true,
+      "historical_training_sha256": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+      "historical_source_matches": true
+    }
+  ],
+  "architecture": {
+    "formula": "P=4L(D^2+D)+D(8+1)+(4+4+1)(D+1)=4L(D^2+D)+18D+9",
+    "formula_scope": "Actual quotation-event configs with input_dim=8, bias=True and raw heads 4/4/1; language wrapper and worker heads have other counts.",
+    "scales": [
+      {
+        "scale": "0.1B",
+        "layers": 24,
+        "width": 1024,
+        "input_dim": 8,
+        "head_dims": {
+          "drive": 4,
+          "prediction": 4,
+          "value": 1
+        },
+        "parameters_recorded": 100780041,
+        "parameters_recomputed": 100780041,
+        "parameters_match": true,
+        "core_parameters_recomputed": 100761600,
+        "recurrent_state_scalars_per_session": 49152,
+        "recurrent_state_bytes_fp32_per_session": 196608,
+        "dense_flops_per_event_forward_only": 201361408,
+        "attempted_steps": 64,
+        "accepted_steps": 46,
+        "last_checkpoint_net_changed_elements": 42867251,
+        "last_checkpoint_sha256": "dd205c966124e7262e07ac11529d6969df2bf59f2a5c02edc64e6563b70507fa",
+        "selected_best": {
+          "path": "/home/alex/hcsn_stem49878/runs/0p1b_all_seed49878_v1/best.pt",
+          "bytes": 202437985,
+          "sha256": "8c99dbeab0fc35124d0d1f592c484f526757f190a68385c42d28245ad0e11c81",
+          "development_selected_step": 64,
+          "selection_metric": "weighted_training_style_objective on retrospective development"
+        },
+        "recorded_loop_seconds": 76.8432812980027,
+        "recorded_invocation_wall_seconds": 136.8011382190016
+      },
+      {
+        "scale": "0.5B",
+        "layers": 30,
+        "width": 2048,
+        "input_dim": 8,
+        "head_dims": {
+          "drive": 4,
+          "prediction": 4,
+          "value": 1
+        },
+        "parameters_recorded": 503599113,
+        "parameters_recomputed": 503599113,
+        "parameters_match": true,
+        "core_parameters_recomputed": 503562240,
+        "recurrent_state_scalars_per_session": 122880,
+        "recurrent_state_bytes_fp32_per_session": 491520,
+        "dense_flops_per_event_forward_only": 1006702592,
+        "attempted_steps": 128,
+        "accepted_steps": 110,
+        "last_checkpoint_net_changed_elements": 314457142,
+        "last_checkpoint_sha256": "f2fa0439a11bd3ece55bc21898f10181f7171159dffd2850d4b4f0b360a6c3ef",
+        "selected_best": {
+          "path": "/home/alex/hcsn_stem49878/runs/0p5b_all_seed49878_v1/best.pt",
+          "bytes": 1008803969,
+          "sha256": "2b6bec498857e9a89aaa58f7760a6c57716e56cb44fe62f247d8abcb1e1db9a8",
+          "development_selected_step": 64,
+          "selection_metric": "weighted_training_style_objective on retrospective development"
+        },
+        "recorded_loop_seconds": 239.44511658800548,
+        "recorded_invocation_wall_seconds": 402.9589908579983
+      },
+      {
+        "scale": "1B",
+        "layers": 38,
+        "width": 2560,
+        "input_dim": 8,
+        "head_dims": {
+          "drive": 4,
+          "prediction": 4,
+          "value": 1
+        },
+        "parameters_recorded": 996582409,
+        "parameters_recomputed": 996582409,
+        "parameters_match": true,
+        "core_parameters_recomputed": 996536320,
+        "recurrent_state_scalars_per_session": 194560,
+        "recurrent_state_bytes_fp32_per_session": 778240,
+        "dense_flops_per_event_forward_only": 1992381440,
+        "attempted_steps": 192,
+        "accepted_steps": 156,
+        "last_checkpoint_net_changed_elements": 500835016,
+        "last_checkpoint_sha256": "03244d2f46e801ec92fe8461d9d8f8985610d8ded3b2e77324dd11b357be409d",
+        "selected_best": {
+          "path": "/home/alex/hcsn_stem49878/runs/1b_all_seed49878_v1/best.pt",
+          "bytes": 1995173121,
+          "sha256": "827d099cd24c75a01eb5b8889bc84f9b3f6ef9fff4576161cdea01f4eec8fc01",
+          "development_selected_step": 64,
+          "selection_metric": "weighted_training_style_objective on retrospective development"
+        },
+        "recorded_loop_seconds": 610.0857905049961,
+        "recorded_invocation_wall_seconds": 909.9530215759987
+      }
+    ],
+    "input": "[B,T,input_dim]",
+    "hidden": "[B,T,D], complete final latent exported separately from legacy heads",
+    "state": "Two arrays [B,D] per layer: boundary b and ready a; 2LD scalars per session.",
+    "layer": "parameter-free RMS normalization; drive/time/gate/out are dense D×D matrices plus D biases; boundary × sigmoid(gate) is projected into residual output.",
+    "flow": "a_dot=0.5-(0.5+f)a; b_dot=-0.75b+0.1875 f a+(0.75/16)(3c+9p). Frozen input-conditioned rates yield a triangular affine interval map and associative scan.",
+    "duration": "dt=dt_min+(dt_max-dt_min)*sigmoid(time_pre), actual campaign dt_min=0.05, dt_max=1.0. This is an internal input-conditioned hold interval, not an automatic identity with wall-clock event spacing.",
+    "removed_feedback": "Same-layer old boundary is not fed into the current channel rates. This is a changed family, not an exact re-expression of the moving-boundary/QVI/first-passage systems.",
+    "precision": "Dynamic state is FP64 only for FP64 drive input, otherwise FP32. Historical large body matrices are BF16; later selected heads are FP32.",
+    "scan": "Sequential O(T) work; portable parallel O(T log T) work and O(log T) depth. No claim of a fused work-efficient GPU kernel.",
+    "local_contraction_deduction": {
+      "kind": "Analytic inference from actual affine state equations, not a newly run experiment.",
+      "condition": "Same fixed layer-input-conditioned rates and durations in the two compared state trajectories; exact real arithmetic; f in [0,1].",
+      "generator": "G=[[-0.75,0.1875*f],[0,-(0.5+f)]]",
+      "bound": "mu_infinity(G)=max(-0.75+0.1875*f,-0.5-f)<=-0.5, hence ||delta_state_after||_infinity<=exp(-0.5*sum(dt))||delta_state_initial||_infinity.",
+      "limits": "Does not bound drive/time sensitivity to differing inputs, multi-layer residual communication, learned circuit feedback, quantization or mode/reset switching. Stable local state also forgets initial information and is not addressable long-term memory."
+    },
+    "language": "Optional HCSNLanguageModel has different preset layer counts and an untied token embedding/readout; it does not convert the three actual quotation checkpoints into language foundation models.",
+    "numeric_comparator": {
+      "source_ids": [
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "input_coordinates": 4,
+      "field_outputs": 14,
+      "state_coordinates": 3,
+      "compact_persisted_parameters": 1438,
+      "compact_max_coefficients_per_family_event": 232,
+      "flow": "fixed-H moving-boundary endpoint implicit Euler (x,v,b); reset-corrected Risk field without hard phase-reset event",
+      "main_vectorization": "At pinned main the adapter also contains an AnalyticHCSNBank with bounded vectorized 64-iteration bisection and explicit dynamic-residual checks; this is still a numerical operator, not a full semantic latent backbone.",
+      "non_equivalence": "Different input domains, state equations and task contracts; compact numerical throughput or interpolation error cannot rank general event representation quality."
+    },
+    "flow_numerics": "affine_coefficients uses a short Taylor expansion of the expm1 quotient when abs((lambda-0.75)*dt)<1e-4. Mathematical exact-flow statements concern the original frozen-rate real ODE; this review does not give a machine-rigorous bound for that approximation or floating-point scan."
+  },
+  "learning_phases": [
+    {
+      "phase": "Initial quotation campaign",
+      "source_ids": [
+        "S3",
+        "S4",
+        "S24",
+        "S25"
+      ],
+      "updates": "Input, rotating body columns, and raw heads via observed labels.",
+      "global_bp": false,
+      "autograd_used_for_training": false,
+      "local_derivatives": true,
+      "conditional_finite_differences": "drive/time one-step central differences with incoming b/a held fixed, epsilon default 0.002; gate uses sigmoid derivative.",
+      "solver": "FP32 regularized local matrix solve; Cholesky then lstsq fallback; bias penalized at 0.01 times weight ridge; shrink and complete forward acceptance, optional fixed training-replay guard.",
+      "limitation": "Nonzero stored edits and training descent do not prove exact full-trajectory credit assignment, retained task utility or speed relative to matched BP."
+    },
+    {
+      "phase": "Prediction residual",
+      "source_ids": [
+        "S7",
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "updates": "Frozen full body; only new 4(D+1) prediction-head elements.",
+      "global_bp": false,
+      "solver": "Streamed centered FP64 sufficient statistics; standardized-feature ridge eigensolve; unpenalized intercept; selected weights rounded/materialized FP32.",
+      "decoder": "Known unclipped current observation plus TRAIN scale times predicted increment; zero head exactly reproduces persistence.",
+      "limitation": "Fixed-feature readout learning; cannot attribute decoder/target/precision/coverage changes to new body learning."
+    },
+    {
+      "phase": "Worker cost/exit",
+      "source_ids": [
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "updates": "Fixed seeded 16-to-D frontend and frozen body; readout only.",
+      "global_bp": false,
+      "solver": "Weighted SVD ridge for log-duration and iterative FP64 binomial Newton IRLS with diagonal-preconditioned CG and line search for exit probability. Explicit logistic gradient exists; this phase is not a one-shot closed-form fit for all heads.",
+      "limitation": "T=1 cold-event metadata task; no semantic-text task success, sequential-memory validation, calibration or global NDU claim."
+    },
+    {
+      "phase": "Independent credit-direction diagnostic",
+      "source_ids": [
+        "S17",
+        "S18"
+      ],
+      "global_bp": true,
+      "autograd_used_for_training": false,
+      "training_updates": 0,
+      "scope": "FP32 shadow full-loss autograd compared 12 local body proposals; 12/12 aggregate training directions descended, drive/value each 11/12; temporary weights restored. Diagnostic gradients were not used to train the archived models."
+    }
+  ],
+  "quality": {
+    "initial_frozen_test": {
+      "source_id": "S5",
+      "windows": 1261,
+      "prediction_components": 116012,
+      "value_labels": 9,
+      "rows": [
+        {
+          "arm": "0p1b_all_seed49878_v1",
+          "parameters": 100780041,
+          "selected_step": 64,
+          "prediction_normalized_mse": 0.8129912180334482,
+          "prediction_raw_mse_bp_squared": 2.6352837541771312,
+          "value_raw_mse_usd_squared": 213.16481017673175,
+          "drive_q24_range_violations": 0,
+          "checkpoint_sha256": "8c99dbeab0fc35124d0d1f592c484f526757f190a68385c42d28245ad0e11c81"
+        },
+        {
+          "arm": "0p5b_all_seed49878_v1",
+          "parameters": 503599113,
+          "selected_step": 64,
+          "prediction_normalized_mse": 0.6680747258224101,
+          "prediction_raw_mse_bp_squared": 2.0964999282061423,
+          "value_raw_mse_usd_squared": 295.9889817851917,
+          "drive_q24_range_violations": 32,
+          "checkpoint_sha256": "2b6bec498857e9a89aaa58f7760a6c57716e56cb44fe62f247d8abcb1e1db9a8"
+        },
+        {
+          "arm": "1b_all_seed49878_v1",
+          "parameters": 996582409,
+          "selected_step": 64,
+          "prediction_normalized_mse": 0.7215040383390028,
+          "prediction_raw_mse_bp_squared": 2.2881528290148294,
+          "value_raw_mse_usd_squared": 154.7618690689938,
+          "drive_q24_range_violations": 15,
+          "checkpoint_sha256": "827d099cd24c75a01eb5b8889bc84f9b3f6ef9fff4576161cdea01f4eec8fc01"
+        },
+        {
+          "arm": "0p1b_head_seed49878_v1",
+          "parameters": 100780041,
+          "selected_step": 64,
+          "prediction_normalized_mse": 0.7385967896091028,
+          "prediction_raw_mse_bp_squared": 2.382725394790893,
+          "value_raw_mse_usd_squared": 159.43353003750593,
+          "drive_q24_range_violations": 0,
+          "checkpoint_sha256": "8e3f87f22df207be7981a134e0ce704830e2c041326600ebd8c245a4effa1217"
+        }
+      ],
+      "persistence_prediction_normalized_mse": 0.13410487315511546,
+      "persistence_prediction_raw_mse": 0.43902498846446786,
+      "train_mean_value_raw_mse": 133.14310175165937,
+      "limitations": [
+        "historical retrospective data; prior exposure exists",
+        "9 terminal value examples in test",
+        "single seed",
+        "not general RSI or foundation quality",
+        "separate residual-head study remains blind to this test partition",
+        "no deploy/trade/native admission"
+      ],
+      "conclusion": "All three all-model prediction heads lose to persistence; all Value heads lose to train mean. Scale growth is not monotone; 100M head-only has lower test prediction MSE than 100M all."
+    },
+    "residual100_dev": {
+      "source_id": "S9",
+      "metrics": {
+        "persistence": {
+          "normalized_mse": 0.01459845804974275,
+          "raw_mse_bp_squared": 0.034267031024281906,
+          "normalized_mae": 0.06918580961174331,
+          "transition_presentations": 3105
+        },
+        "training_mean": {
+          "normalized_mse": 0.01459809659317519,
+          "raw_mse_bp_squared": 0.034264412650110286,
+          "normalized_mae": 0.06944424004606659,
+          "transition_presentations": 3105
+        },
+        "raw_input8": {
+          "normalized_mse": 0.014309711721608158,
+          "raw_mse_bp_squared": 0.03411885947829529,
+          "normalized_mae": 0.07004817173535312,
+          "transition_presentations": 3105
+        },
+        "all_residual": {
+          "normalized_mse": 0.013685464578729415,
+          "raw_mse_bp_squared": 0.034051865639518106,
+          "normalized_mae": 0.07343962444589024,
+          "transition_presentations": 3105
+        },
+        "initial_body_residual": {
+          "normalized_mse": 0.013694584570750633,
+          "raw_mse_bp_squared": 0.03406562223184232,
+          "normalized_mae": 0.07346057291158058,
+          "transition_presentations": 3105
+        }
+      },
+      "comparisons": {
+        "all_vs_persistence": {
+          "mse": {
+            "absolute_difference": -0.0009129934710133351,
+            "relative_change_percent": -6.25404044661706
+          },
+          "raw_mse": {
+            "absolute_difference": -0.00021516538476380048,
+            "relative_change_percent": -0.6279078704289676
+          },
+          "mae": {
+            "absolute_difference": 0.004253814834146927,
+            "relative_change_percent": 6.148392073488007
+          }
+        },
+        "initial_body_vs_persistence": {
+          "mse": {
+            "absolute_difference": -0.0009038734789921163,
+            "relative_change_percent": -6.191568149952964
+          },
+          "raw_mse": {
+            "absolute_difference": -0.00020140879243958631,
+            "relative_change_percent": -0.587762599849595
+          },
+          "mae": {
+            "absolute_difference": 0.004274763299837267,
+            "relative_change_percent": 6.17867063177604
+          }
+        },
+        "all_vs_initial_body": {
+          "mse": {
+            "absolute_difference": -0.000009119992021218784,
+            "relative_change_percent": -0.06659560919209939
+          },
+          "raw_mse": {
+            "absolute_difference": -0.000013756592324214167,
+            "relative_change_percent": -0.04038262454326702
+          },
+          "mae": {
+            "absolute_difference": -0.000020948465690340257,
+            "relative_change_percent": -0.028516610829532052
+          }
+        },
+        "all_vs_raw_input8": {
+          "mse": {
+            "absolute_difference": -0.0006242471428787432,
+            "relative_change_percent": -4.3624019478750835
+          },
+          "raw_mse": {
+            "absolute_difference": -0.00006699383877718096,
+            "relative_change_percent": -0.196354273857835
+          },
+          "mae": {
+            "absolute_difference": 0.0033914527105371184,
+            "relative_change_percent": 4.841600610720098
+          }
+        }
+      },
+      "training_unique_timestamp_pairs": 56417,
+      "dev_unique_timestamp_pairs": 1629,
+      "dev_transition_presentations": 3105,
+      "conclusion": "A narrow squared-error improvement with worse MAE. All-versus-initial body differences are very small and do not establish robust body contribution.",
+      "costs": {
+        "all": {
+          "feature_forward_and_chunk_storage_seconds": 271.6245766889988,
+          "fit_and_cpu_evaluate_seconds": 74.24683396499313
+        },
+        "initial_body": {
+          "feature_forward_and_chunk_storage_seconds": 224.27189497999643,
+          "fit_and_cpu_evaluate_seconds": 7.389350193996506
+        }
+      },
+      "cost_scope": "Recorded stage wall times; excludes interpreter/device initialization. Concurrent host load differs; not a throughput benchmark."
+    },
+    "residual500_dev": {
+      "source_id": "S10",
+      "all": {
+        "normalized_mse": 0.01405984171587101,
+        "raw_mse_bp_squared": 0.03402221049627179,
+        "normalized_mae": 0.07090377983431577,
+        "transition_presentations": 3105
+      },
+      "initial": {
+        "normalized_mse": 0.014058635497508246,
+        "raw_mse_bp_squared": 0.03402238431546263,
+        "normalized_mae": 0.07090353871451298,
+        "transition_presentations": 3105
+      },
+      "all_vs_initial": {
+        "mse": {
+          "absolute_difference": 0.0000012062183627637585,
+          "relative_change_percent": 0.008579910639094912
+        },
+        "raw_mse": {
+          "absolute_difference": -1.738191908393083e-7,
+          "relative_change_percent": -0.0005108965592359738
+        },
+        "mae": {
+          "absolute_difference": 2.4111980279073464e-7,
+          "relative_change_percent": 0.00034006737485992033
+        },
+        "coordinate_relative_change_percent": {
+          "bid": 0.0014360897175658138,
+          "ask": -0.005030949620132841,
+          "mid": -0.00303391041241996,
+          "spread": 0.029889562121976354
+        }
+      },
+      "conclusion": "Edited body is slightly worse in standardized MSE/MAE and slightly better in raw MSE; no robust body or scaling advantage."
+    },
+    "lag_control": {
+      "source_id": "S11",
+      "kind": "Historical exploratory diagnostic after earlier DEV results were visible.",
+      "coefficients": 72,
+      "normalized_mse": 0.01371492452,
+      "raw_mse_bp_squared": 0.03389755072,
+      "normalized_mae": 0.07082298782,
+      "reported_fit_and_evaluate_seconds": 0.849253215,
+      "conclusion": "A tiny current+lag1 linear control has better raw MSE and MAE than the 100M residual model. It is not a new blind-test result."
+    },
+    "worker_dev": {
+      "source_ids": [
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "metrics": [
+        {
+          "arm": "metadata",
+          "rows": 6682,
+          "request_groups": 6650,
+          "log_mse": 1.480105851792804,
+          "brier": 0.062108508632856746,
+          "log_loss": 0.23143735922761002,
+          "selected": {
+            "cost": "ridge:0.01",
+            "failure": "ridge:0.01"
+          },
+          "body_trained_in_this_phase": false,
+          "frontend_trained_in_this_phase": false
+        },
+        {
+          "arm": "0p1b_initial",
+          "rows": 6682,
+          "request_groups": 6650,
+          "log_mse": 1.472041947977039,
+          "brier": 0.06952740283586278,
+          "log_loss": 0.2611601316563656,
+          "selected": {
+            "cost": "ridge:0.01",
+            "failure": "ridge:100"
+          },
+          "body_trained_in_this_phase": false,
+          "frontend_trained_in_this_phase": false
+        },
+        {
+          "arm": "0p1b_transfer",
+          "rows": 6682,
+          "request_groups": 6650,
+          "log_mse": 1.477938430036676,
+          "brier": 0.06952699731232402,
+          "log_loss": 0.26115711030756117,
+          "selected": {
+            "cost": "ridge:0.01",
+            "failure": "ridge:100"
+          },
+          "body_trained_in_this_phase": false,
+          "frontend_trained_in_this_phase": false
+        }
+      ],
+      "conclusion": "Transferred edited body is worse than the initial body in log-MSE; metadata is substantially better in Brier. Domain-role wiring exists but positive cross-domain body transfer is unestablished."
+    },
+    "worker_prospective": {
+      "schema": "hepta.worker.frozen-model-prospective-replay-evaluation.v1",
+      "evaluator_sha256": "3281a07d829f86252fd64af4ca2b186ffe80698662541f32540b1efcca0256de",
+      "protocol_sha256": "d644659cbff07546a43ee21eeebee605734f0810d0b58de89894be1551d1727f",
+      "dataset_sha256": "224a1edf83d5783e8c57f1b0dd0d9f8d36cd926cc41a0c494e703e53c502c79e",
+      "dataset_manifest_sha256": "ad4b60af5d04119f86ec5e21e1b4017ef4eb22c26934b68804aaf5816617d08c",
+      "dataset_verification_sha256": "a74bdc97a16c89a897d93d6e151e8d870bd2d3be5173719c2063a3e595d8373a",
+      "freeze_receipt_sha256": "4716e7381e9f044a3e04716581b189ee2ca3c2e06618c7db71341927621c27c5",
+      "models": {
+        "worker100M": {
+          "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/0p1b_transfer/worker_cost_model.pt",
+          "sha256": "99ad509432a551ecd55e5c8aa7f637a566666578f62b645e4af8f0dcb96f70de"
+        },
+        "metadata_head": {
+          "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/metadata/head_patch.npz",
+          "sha256": "4d5c3ee98f2b5638e8cd051c72632bf8be525009c0c39498a5810e36e3e3a4d1"
+        },
+        "metadata_selection": {
+          "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/fit/metadata/selection.json",
+          "sha256": "81de305f04ebfb49aa5d129266535fef9cfb8c2e86285805dfb5ddee87e1353e"
+        },
+        "normalization_plan": {
+          "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/plan.json",
+          "sha256": "f38776908f6915a60f5413c04f0819e8483766160bbcd6674907cc88593ac393"
+        }
+      },
+      "phase_source_hashes": {
+        "common.py": "a16e1282c1747409203c6175a7a271df18e99ec6f90c9456a847842d2967591b",
+        "data.py": "6f5c32a76aca28e1986ef79fd9808a7487dd8a4acd5b82acf8dd2331ee2b15d5",
+        "fit.py": "18ea33b015c5155cde0376afa9376d90b867b3db85e152eecddeacc039ab4d67",
+        "phase.py": "0c8f7c11718db8ac06375ec466a2e2540521b1ecc0001a2d6f89556a8ff5bcc4"
+      },
+      "normalization_digest": "9cfd4168778d0baef087f5c2853d0fc71dd140c163351d6da92bd6138d3ee5d5",
+      "source_capture_complete": true,
+      "rows_total": 214,
+      "primary_rows": 207,
+      "dispositions": {
+        "normal_zero_exit": 197,
+        "normal_nonzero_exit": 14,
+        "label_not_observed_by_horizon": 3
+      },
+      "cohorts": {
+        "primary_all_future": {
+          "worker100M": {
+            "status": "scored",
+            "rows": 207,
+            "request_groups": 207,
+            "qualified_nonzero_exits": 14,
+            "metrics": {
+              "log_MSE": 2.1950969896393446,
+              "log_MAE": 1.2450561594750462,
+              "Brier": 0.06296896935640466,
+              "binary_log_loss_nats": 0.24683083037369544,
+              "request_group_mean_log_MSE": 2.1950969896393446,
+              "request_group_mean_Brier": 0.06296896935640466,
+              "raw_backtransformed_log_location_MAE_ms": 20852.62794577466
+            }
+          },
+          "metadata": {
+            "status": "scored",
+            "rows": 207,
+            "request_groups": 207,
+            "qualified_nonzero_exits": 14,
+            "metrics": {
+              "log_MSE": 2.234800494554894,
+              "log_MAE": 1.269381554127948,
+              "Brier": 0.06302546660895014,
+              "binary_log_loss_nats": 0.24312633620469176,
+              "request_group_mean_log_MSE": 2.2348004945548943,
+              "request_group_mean_Brier": 0.06302546660895014,
+              "raw_backtransformed_log_location_MAE_ms": 22383.060151233254
+            }
+          },
+          "worker_minus_metadata": {
+            "log_MSE": -0.03970350491554919,
+            "log_MAE": -0.024325394652901844,
+            "Brier": -0.0000564972525454871,
+            "binary_log_loss_nats": 0.003704494169003675,
+            "request_group_mean_log_MSE": -0.03970350491554964,
+            "request_group_mean_Brier": -0.0000564972525454871,
+            "raw_backtransformed_log_location_MAE_ms": -1530.4322054585937
+          }
+        },
+        "secondary_new_group_relative_to_checked_history": {
+          "worker100M": {
+            "status": "scored",
+            "rows": 206,
+            "request_groups": 206,
+            "qualified_nonzero_exits": 14,
+            "metrics": {
+              "log_MSE": 2.1676503423824576,
+              "log_MAE": 1.2374999968634515,
+              "Brier": 0.06325056136832362,
+              "binary_log_loss_nats": 0.24767448500361805,
+              "request_group_mean_log_MSE": 2.167650342382457,
+              "request_group_mean_Brier": 0.0632505613683236,
+              "raw_backtransformed_log_location_MAE_ms": 20307.48231093631
+            }
+          },
+          "metadata": {
+            "status": "scored",
+            "rows": 206,
+            "request_groups": 206,
+            "qualified_nonzero_exits": 14,
+            "metrics": {
+              "log_MSE": 2.208826338585347,
+              "log_MAE": 1.2621738218676088,
+              "Brier": 0.06319842647333532,
+              "binary_log_loss_nats": 0.24342820001716864,
+              "request_group_mean_log_MSE": 2.208826338585347,
+              "request_group_mean_Brier": 0.06319842647333532,
+              "raw_backtransformed_log_location_MAE_ms": 21847.37402893464
+            }
+          },
+          "worker_minus_metadata": {
+            "log_MSE": -0.041175996202889475,
+            "log_MAE": -0.02467382500415738,
+            "Brier": 0.00005213489498830104,
+            "binary_log_loss_nats": 0.004246284986449411,
+            "request_group_mean_log_MSE": -0.04117599620288992,
+            "request_group_mean_Brier": 0.00005213489498828716,
+            "raw_backtransformed_log_location_MAE_ms": -1539.891717998329
+          }
+        }
+      },
+      "input_clipping": {
+        "components": 0,
+        "rows": 0
+      },
+      "unique_worker_forward_inputs": 72,
+      "unique_metadata_readout_inputs": 72,
+      "runtime_profile": {
+        "batch": 1,
+        "time": 1,
+        "state": "cold per request",
+        "scan": "parallel",
+        "body_dtype": "torch.bfloat16",
+        "head_dtype": "float32",
+        "latent": "tanh_unit_v1/host-f64-math-tanh/nearest-even-q24/full-width",
+        "python_version": "3.14.4",
+        "torch_version": "2.13.0+rocm7.14.0",
+        "device": "cuda",
+        "device_name": "AMD Radeon 890M Graphics",
+        "cpu_threads": 2,
+        "float32_matmul_precision": "highest",
+        "deterministic_algorithms": false,
+        "cuda_matmul_allow_tf32": false,
+        "cross_profile_bitwise_equivalence": false
+      },
+      "required_profile": {
+        "batch": 1,
+        "time": 1,
+        "state": "cold per request",
+        "scan": "parallel",
+        "body_dtype": "torch.bfloat16",
+        "head_dtype": "float32",
+        "latent": "tanh_unit_v1/host-f64-math-tanh/nearest-even-q24/full-width",
+        "python_version": "3.14.4",
+        "torch_version": "2.13.0+rocm7.14.0",
+        "device": "cuda",
+        "device_name": "AMD Radeon 890M Graphics",
+        "cpu_threads": 2,
+        "float32_matmul_precision": "highest",
+        "deterministic_algorithms": false,
+        "cuda_matmul_allow_tf32": false,
+        "cross_profile_bitwise_equivalence": false
+      },
+      "old_worker_test_arrays_or_labels_read": false,
+      "new_weights_fit": false,
+      "normalization_refit": false,
+      "threshold_or_checkpoint_selection": false,
+      "online_prediction": false,
+      "prelaunch_decision": false,
+      "evaluation_kind": "offline prospective observation replay",
+      "calibration_claim": false,
+      "semantic_task_success_or_utility_claim": false,
+      "source_population": "qualified uncensored complete durable process exit; pending and censored outcomes excluded",
+      "predictions_sha256": "79ff928ad01dbbe910bd9cb76196d26d539218ce53582d7986559525c9bf923a",
+      "elapsed_seconds": 5.897736618004274
+    },
+    "artifact_completion": {
+      "source_id": "S6",
+      "artifact_containers": 18,
+      "count_interpretation": "Best/last checkpoints, role variants and shared bundles are not 18 independent foundation models.",
+      "pending": [
+        {
+          "kind": "prediction_residual_full_model",
+          "scale": "1B",
+          "variant": "initial_body",
+          "state": "No completed fitted artifact receipt. First collection segment confirmed TRAIN 1728/5269; second job 1a2b7bfc71f-d253-3e16b has start acknowledgement and unknown terminal state."
+        },
+        {
+          "kind": "worker_role_full_model",
+          "variant": "1b_transfer",
+          "state": "6612 unique features collected; original PCG fit failed. Revised TRAIN-only solver-admissibility fit not launched."
+        },
+        {
+          "kind": "worker_role_full_model",
+          "variant": "0p5b_initial",
+          "state": "Not started."
+        },
+        {
+          "kind": "worker_role_full_model",
+          "variant": "1b_initial",
+          "state": "Not started."
+        },
+        {
+          "kind": "shared_stem_bundle",
+          "scale": "1B",
+          "state": "Not materialized. Requires qualified worker 1B transfer artifact; 996633612 is formula-only parameter count."
+        }
+      ]
+    },
+    "six_arm_worker_test": {
+      "source_id": "S23",
+      "status_at_pin": "CPU synthetic evaluator qualification complete; full final six-arm identity freeze and real 26712-row TEST scoring not executed."
+    }
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "decision": "Reuse the two-state HCSNStem event/latent contract as the integration architecture candidate.",
+      "reason": "It implements domain input projection, full reusable latent, per-layer explicit state, independently typed heads, frozen numerical profile, candidate editing and checkpoint/state lifecycle."
+    },
+    {
+      "priority": 2,
+      "decision": "Retain the three-state phase/operator system as a specialized control Cell or comparator.",
+      "reason": "Its physical controls, attainable state targets, analytic fields and implicit residual checks have different useful semantics. Do not replace it by name equivalence or import its stability/first-passage claims into the two-state core."
+    },
+    {
+      "priority": 3,
+      "decision": "Choose size and body-learning method only after fixed-task, fixed-budget comparisons.",
+      "required_controls": [
+        "persistence and causal lag linear model",
+        "raw-metadata/readout model",
+        "same-seed frozen body",
+        "head-only",
+        "same-position/same-task BP baseline",
+        "small alternative encoder/SSM when appropriate"
+      ],
+      "reason": "The recorded results do not justify defaulting to 0.5B/1B or claiming a training-time advantage."
+    },
+    {
+      "priority": 4,
+      "decision": "Keep representation generations, domain scopes and numerical profiles explicit.",
+      "reason": "1024/2048/2560 complete latent fits the shared 4096-width port, but legacy readout limits and exact-learning feature caps remain separate. Recorded BF16 streaming-versus-batch hidden maximum difference is 0.013671875. Raw/tanh profiles require separate head fits and verification."
+    },
+    {
+      "priority": 5,
+      "decision": "Prove actual role benefit and circuit cost after integration.",
+      "remaining": [
+        "Addressable long-term memory and genuine delayed-credit tasks",
+        "new future independent task components and useful labels",
+        "model/improver factorial evaluation for RSI",
+        "native owner/admission/journal/CAS integration",
+        "HIA implementation of the actual dense/gate/scan profile and full event-cost measurement",
+        "cross-role retention and routing benefit beyond cheap baselines"
+      ],
+      "reason": "Interface, local mathematical maps, container count, numerical qualification and fixed-feature ridge do not close these scientific or production requirements."
+    }
+  ],
+  "source_manifest": [
+    {
+      "id": "S1",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/config.py",
+      "git_blob": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/config.py",
+      "read_scope": "full source"
+    },
+    {
+      "id": "S2",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/model.py",
+      "git_blob": "978240b3aeb21d5bc2149ae051bc70ab84251bb5",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/model.py",
+      "read_scope": "full source"
+    },
+    {
+      "id": "S3",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/weight_edit_train.py",
+      "git_blob": "bb517b7988de6d936f041c6185d78f4cea284abd",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/weight_edit_train.py",
+      "read_scope": "local loss/target, proposal, solve, acceptance, restore and coverage sections"
+    },
+    {
+      "id": "S4",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/RUN_INDEX_stage64_128_192.json",
+      "git_blob": "b30d89f0d7bcc2f405ad05822b5fb72506d0b45e",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/RUN_INDEX_stage64_128_192.json",
+      "read_scope": "all four run configurations, training counts, parameters, change summaries and timings"
+    },
+    {
+      "id": "S5",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/EVALUATION_RESULTS_v1.json",
+      "git_blob": "a73af4a73ca249006b05ec9f95c4d941fbb08bfa",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/EVALUATION_RESULTS_v1.json",
+      "read_scope": "protocol and all four final metric rows plus baseline metrics"
+    },
+    {
+      "id": "S6",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/MODEL_ARTIFACT_INDEX.json",
+      "git_blob": "e2db6db6f2fbf5856479f9d9de4d89718395f0ee",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/MODEL_ARTIFACT_INDEX.json",
+      "read_scope": "full artifact and pending-artifact index"
+    },
+    {
+      "id": "S7",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/prediction_residual_phase/fit.py",
+      "git_blob": "a8a61f040cc3b67645cf7e306ccc83ca9d9ecc47",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/prediction_residual_phase/fit.py",
+      "read_scope": "selection and evaluation source"
+    },
+    {
+      "id": "S8",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/prediction_residual_phase/common.py",
+      "git_blob": "c231e78d3d24b3cfd1ae7ae7f38d4862a1a2c428",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/prediction_residual_phase/common.py",
+      "read_scope": "full source, especially centered moments and ridge solve"
+    },
+    {
+      "id": "S9",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/prediction_residual_phase/COMPARISON.json",
+      "git_blob": "079b8d6215b2c70d701729b0342e60d3175e7cde",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/prediction_residual_phase/COMPARISON.json",
+      "read_scope": "metrics, comparisons, timings, coverage, provenance and limitations"
+    },
+    {
+      "id": "S10",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/prediction_residual_scale_extension/stage_500m_v1/STAGE_REPORT.json",
+      "git_blob": "136feffd3b96f9a921cf190824d60b6d267eb2a8",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/prediction_residual_scale_extension/stage_500m_v1/STAGE_REPORT.json",
+      "read_scope": "development metrics, paired qualifications, costs, scope and parent bindings"
+    },
+    {
+      "id": "S11",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/lag_history_phase/README_ZH.md",
+      "git_blob": "6dcd55c87314c8e29788b05aa90e2fe3690eacbd",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/lag_history_phase/README_ZH.md",
+      "read_scope": "full report; original experiment not rerun"
+    },
+    {
+      "id": "S12",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/worker_cost_phase/fit.py",
+      "git_blob": "92a9a31634f4980dede6d52b3528987a884d2deb",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/worker_cost_phase/fit.py",
+      "read_scope": "full source"
+    },
+    {
+      "id": "S13",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/worker_cost_phase/results/metadata_report.json",
+      "git_blob": "d460b909bf900fce5f11a941916223e6f516d489",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/worker_cost_phase/results/metadata_report.json",
+      "read_scope": "top-level flags and development metrics"
+    },
+    {
+      "id": "S14",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/worker_cost_phase/results/0p1b_initial_report.json",
+      "git_blob": "4ae0c8d2dfaa805469faebddf7d5bc76734047cd",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/worker_cost_phase/results/0p1b_initial_report.json",
+      "read_scope": "top-level flags and development metrics"
+    },
+    {
+      "id": "S15",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/worker_cost_phase/results/0p1b_transfer_report.json",
+      "git_blob": "de06667e0bcc0e66bea4a4f701ac5a92d3c31332",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/worker_cost_phase/results/0p1b_transfer_report.json",
+      "read_scope": "top-level flags and development metrics"
+    },
+    {
+      "id": "S16",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/worker_prospective_evaluation/REPORT_V1.json",
+      "git_blob": "7e09078e5ad2f1f35eca110ce8c0fc9f92c121fb",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/worker_prospective_evaluation/REPORT_V1.json",
+      "read_scope": "full original aggregate report"
+    },
+    {
+      "id": "S17",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/credit_direction_review/README_ZH.md",
+      "git_blob": "8e4e4c35eda73f2ed3bc9495f38dea0f78f87e2e",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/credit_direction_review/README_ZH.md",
+      "read_scope": "full report"
+    },
+    {
+      "id": "S18",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/credit_assignment_review.py",
+      "git_blob": "0790f1bc3d8ad0f27a4bc748c5d176d62c01eaad",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/credit_assignment_review.py",
+      "read_scope": "autograd diagnostic, temporary proposals and restore sections"
+    },
+    {
+      "id": "S19",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/shared_latent_runtime.py",
+      "git_blob": "87071bfe653c87a6952c547d37aae97857dfd017",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/shared_latent_runtime.py",
+      "read_scope": "full source"
+    },
+    {
+      "id": "S20",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/SHARED_LATENT_RUNTIME_ZH.md",
+      "git_blob": "eedc2c9a056150ffa6a551dcb2a30445422ff334",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/SHARED_LATENT_RUNTIME_ZH.md",
+      "read_scope": "full report"
+    },
+    {
+      "id": "S21",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/ARCHITECTURE_FAMILIES_ZH.md",
+      "git_blob": "5612a1ac3e4d99cf84d2c3c2f492b4ae77fa1db0",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/ARCHITECTURE_FAMILIES_ZH.md",
+      "read_scope": "full report; other historical architecture experiments not rerun"
+    },
+    {
+      "id": "S22",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/HCSN_Stem_Architecture_Audit_20261227_ZH.md",
+      "git_blob": "eb75a0e13edbf233c1c2df49a7c958e1779251a6",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/HCSN_Stem_Architecture_Audit_20261227_ZH.md",
+      "read_scope": "architecture, roles, training, metrics, limitations and fixed-source navigation"
+    },
+    {
+      "id": "S23",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/worker_retrospective_evaluation/ROOT_PRETEST_REVIEW_ZH.md",
+      "git_blob": "d403323ee0d5eca2f2d05ea31c2af18aa2cc3a0a",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/worker_retrospective_evaluation/ROOT_PRETEST_REVIEW_ZH.md",
+      "read_scope": "full report; qualification not rerun"
+    },
+    {
+      "id": "S24",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/WEIGHT_EDIT_REVIEW_ZH.md",
+      "git_blob": "a0042a2f0aa1119fc0f356a1c9582761011274d1",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/WEIGHT_EDIT_REVIEW_ZH.md",
+      "read_scope": "full report; qualifications not rerun"
+    },
+    {
+      "id": "S25",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "tools/hcsn/rsi_stem_20261227/train_stem_campaign.py",
+      "git_blob": "58380fd9aa8fe2a6dd10c81aff062b4da25d0ee5",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/tools/hcsn/rsi_stem_20261227/train_stem_campaign.py",
+      "read_scope": "construction, trainer configuration, acceptance, selection and snapshot sections"
+    },
+    {
+      "id": "S26",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/prediction_residual_phase/README_ZH.md",
+      "git_blob": "bd968b76aca58d8165627a5107e78c6ee9462077",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/prediction_residual_phase/README_ZH.md",
+      "read_scope": "full report"
+    },
+    {
+      "id": "S27",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "path": "research/hcsn_rsi_stem_20261227/prediction_residual_scale_extension/stage_500m_v1/README_ZH.md",
+      "git_blob": "335ff59ad885b11cede9ad77e0266aaf71db7256",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/143a05e75e0c2bc3bb2b7d23196316dff5968eb0/research/hcsn_rsi_stem_20261227/prediction_residual_scale_extension/stage_500m_v1/README_ZH.md",
+      "read_scope": "full report"
+    },
+    {
+      "id": "M1",
+      "commit": "f28e1197b52d6351b4fd90cd3e5409912c761b93",
+      "path": "research/hcsn_foundation_20261227/BRANCH_FOLLOWUP.md",
+      "git_blob": "ce5cefb6b98d2222a7886a4ed88a2986209e208a",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f28e1197b52d6351b4fd90cd3e5409912c761b93/research/hcsn_foundation_20261227/BRANCH_FOLLOWUP.md",
+      "read_scope": "full fixed branch follow-up"
+    },
+    {
+      "id": "M2",
+      "commit": "f28e1197b52d6351b4fd90cd3e5409912c761b93",
+      "path": "research/hcsn_foundation_20261227/ARCHITECTURE.md",
+      "git_blob": "b4dc24b88c67c9d42a1424e3a6c883fd980be618",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f28e1197b52d6351b4fd90cd3e5409912c761b93/research/hcsn_foundation_20261227/ARCHITECTURE.md",
+      "read_scope": "lines 1–110, especially section 0"
+    },
+    {
+      "id": "M3",
+      "commit": "f28e1197b52d6351b4fd90cd3e5409912c761b93",
+      "path": "tools/hcsn/foundation_20261227/model.py",
+      "git_blob": "9d322a0bc27388fe8adb9066a7665277905bdbb1",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f28e1197b52d6351b4fd90cd3e5409912c761b93/tools/hcsn/foundation_20261227/model.py",
+      "read_scope": "field, step, projection and analytic comparator sections"
+    },
+    {
+      "id": "M4",
+      "commit": "f28e1197b52d6351b4fd90cd3e5409912c761b93",
+      "path": "tools/hcsn/foundation_20261227/compact.py",
+      "git_blob": "486db31d4b9b7c753c06802f3dc7102e22dada55",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f28e1197b52d6351b4fd90cd3e5409912c761b93/tools/hcsn/foundation_20261227/compact.py",
+      "read_scope": "parameter specifications, numerical profile and actual forward field"
+    },
+    {
+      "id": "M5",
+      "commit": "f28e1197b52d6351b4fd90cd3e5409912c761b93",
+      "path": "tools/hcsn/foundation_20261227/hcsn_adapter.py",
+      "git_blob": "122ac77a0a66aa5a1f8846166b8e11b1110d8518",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f28e1197b52d6351b4fd90cd3e5409912c761b93/tools/hcsn/foundation_20261227/hcsn_adapter.py",
+      "read_scope": "full source including vectorized analytic bank"
+    }
+  ],
+  "aggregate_arithmetic_checks": [
+    {
+      "scale": "100M",
+      "comparison": "edited_body_vs_initial",
+      "metric": "mse",
+      "recomputed_percent": -0.06659560919209939,
+      "recorded_percent": -0.06659560919209939,
+      "absolute_difference": 0,
+      "match": true
+    },
+    {
+      "scale": "100M",
+      "comparison": "edited_body_vs_initial",
+      "metric": "raw_mse",
+      "recomputed_percent": -0.04038262454326702,
+      "recorded_percent": -0.04038262454326702,
+      "absolute_difference": 0,
+      "match": true
+    },
+    {
+      "scale": "100M",
+      "comparison": "edited_body_vs_initial",
+      "metric": "mae",
+      "recomputed_percent": -0.028516610829532052,
+      "recorded_percent": -0.028516610829532052,
+      "absolute_difference": 0,
+      "match": true
+    },
+    {
+      "scale": "500M",
+      "comparison": "edited_body_vs_initial",
+      "metric": "mse",
+      "recomputed_percent": 0.008579910639094912,
+      "recorded_percent": 0.008579910639094912,
+      "absolute_difference": 0,
+      "match": true
+    },
+    {
+      "scale": "500M",
+      "comparison": "edited_body_vs_initial",
+      "metric": "raw_mse",
+      "recomputed_percent": -0.0005108965592359738,
+      "recorded_percent": -0.0005108965592359738,
+      "absolute_difference": 0,
+      "match": true
+    },
+    {
+      "scale": "500M",
+      "comparison": "edited_body_vs_initial",
+      "metric": "mae",
+      "recomputed_percent": 0.00034006737485992033,
+      "recorded_percent": 0.00034006737485992033,
+      "absolute_difference": 0,
+      "match": true
+    }
+  ]
+}

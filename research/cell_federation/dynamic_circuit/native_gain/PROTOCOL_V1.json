@@ -1,0 +1,248 @@
+{
+  "schema": "hepta.native-weighted-gain.finite-controls.v1",
+  "status": "prospective_before_compilation_or_tests",
+  "q24": 16777216,
+  "max_dimension": 256,
+  "core_commit": "9c5ca9f01fea0793ee6b690b2f4e9a9fa4711f73",
+  "tests_commit": "87caa1bc3fea268fb3db36c9bf6f84e085bf8039",
+  "helper_source_commit": "2cbd4cadb1e2bf5b3d500721f680adfc383a60c5",
+  "controls": [
+    {
+      "control": "G01",
+      "test": "weighted_gain::tests::g01_exact_uniform_boundary",
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "purpose": "exact equality in two uniform rows"
+    },
+    {
+      "control": "G02",
+      "test": "weighted_gain::tests::g02_one_word_excess",
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 0,
+        "refused": 1
+      },
+      "purpose": "one Q24 gain word above the boundary is refused"
+    },
+    {
+      "control": "G03",
+      "test": "weighted_gain::tests::g03_nonuniform_superunit_edge",
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "purpose": "gain two is admissible in a nonuniform norm"
+    },
+    {
+      "control": "G04",
+      "test": "weighted_gain::tests::g04_switch_requires_frozen_profile",
+      "profile": {
+        "entered": 2,
+        "returned": 2,
+        "accepted": 2,
+        "refused": 0
+      },
+      "check": {
+        "entered": 3,
+        "returned": 3,
+        "accepted": 2,
+        "refused": 1
+      },
+      "purpose": "switched nilpotent maps cannot silently replace the common norm"
+    },
+    {
+      "control": "G05",
+      "test": "weighted_gain::tests::g05_zero_kappa_constant_only",
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 2,
+        "returned": 2,
+        "accepted": 1,
+        "refused": 1
+      },
+      "purpose": "zero target accepts only the zero gain matrix"
+    },
+    {
+      "control": "G06",
+      "test": "weighted_gain::tests::g06_noncontractive_targets",
+      "profile": {
+        "entered": 2,
+        "returned": 2,
+        "accepted": 0,
+        "refused": 2
+      },
+      "check": {
+        "entered": 0,
+        "returned": 0,
+        "accepted": 0,
+        "refused": 0
+      },
+      "purpose": "kappa Q and u32 MAX are refused"
+    },
+    {
+      "control": "G07",
+      "test": "weighted_gain::tests::g07_nonpositive_or_bad_dimensions",
+      "profile": {
+        "entered": 4,
+        "returned": 4,
+        "accepted": 1,
+        "refused": 3
+      },
+      "check": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "purpose": "empty/zero/257 refused; dimension 256 exercised"
+    },
+    {
+      "control": "G08",
+      "test": "weighted_gain::tests::g08_shape_rejection_preserves_profile",
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 3,
+        "returned": 3,
+        "accepted": 1,
+        "refused": 2
+      },
+      "purpose": "short/long matrices refused without changing profile"
+    },
+    {
+      "control": "G09",
+      "test": "weighted_gain::tests::g09_wide_products_are_exact",
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 2,
+        "returned": 2,
+        "accepted": 1,
+        "refused": 1
+      },
+      "purpose": "accepted Q88-sized limit and exact near-u128 product refusal"
+    },
+    {
+      "control": "G10",
+      "test": "weighted_gain::tests::g10_sum_overflow_is_refused",
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 0,
+        "refused": 1
+      },
+      "purpose": "two maximal u64 products overflow a checked u128 sum"
+    },
+    {
+      "control": "G11",
+      "test": "weighted_gain::tests::g11_birth_matrix_ramp",
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 6,
+        "returned": 6,
+        "accepted": 5,
+        "refused": 1
+      },
+      "purpose": "five exact birth ramp matrices; outward-rounded excessive outgoing edge refused"
+    },
+    {
+      "control": "G12",
+      "test": "weighted_gain::tests::g12_profile_owns_weights_and_report_borrows_inputs",
+      "profile": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "check": {
+        "entered": 1,
+        "returned": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "purpose": "copied norm weights and exact borrowed input provenance"
+    }
+  ],
+  "first_attempt_expected": {
+    "tests": 12,
+    "profile_entered": 17,
+    "profile_returned": 17,
+    "profile_accepted": 12,
+    "profile_refused": 5,
+    "check_entered": 22,
+    "check_returned": 22,
+    "check_accepted": 14,
+    "check_refused": 8,
+    "call_records": 78,
+    "control_summaries": 12
+  },
+  "stock_retry_limit_per_test": 1,
+  "absolute_stock_attempt_method_upper_bounds": {
+    "profile": 34,
+    "check": 44
+  },
+  "first_attempt_qualification_requires_no_retry": true,
+  "outer_gate_invocations": 1,
+  "extra_outer_retry": 0,
+  "gate_deadline_seconds": 1200,
+  "new_model_calls": 0,
+  "new_live_feedback_trajectories": 0,
+  "new_hia_calls": 0,
+  "new_risk_operations": 0,
+  "full_workspace_qualification": false,
+  "unreachable_defensive_errors_in_current_profile": [
+    "ShapeOverflow",
+    "ProductOverflow",
+    "LimitOverflow"
+  ],
+  "scope": "native pure arithmetic in the actual hepta-neuron crate; no owner/source/utility permission and no semantic learning claim"
+}

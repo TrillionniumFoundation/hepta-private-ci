@@ -1,0 +1,177 @@
+{
+  "actual_new_control_nested_counts": {
+    "artifact_decode": {
+      "completed": 29,
+      "entered": 29,
+      "refused_or_unwound": 0
+    },
+    "cached_readout": {
+      "completed": 18,
+      "entered": 18,
+      "refused_or_unwound": 0
+    },
+    "full_predict": {
+      "completed": 2,
+      "entered": 2,
+      "refused_or_unwound": 0
+    },
+    "head_quantize": {
+      "completed": 17,
+      "entered": 18,
+      "refused_or_unwound": 1
+    },
+    "hidden_features": {
+      "completed": 49,
+      "entered": 51,
+      "refused_or_unwound": 2
+    },
+    "ridge_solve": {
+      "completed": 10,
+      "entered": 12,
+      "refused_or_unwound": 2
+    }
+  },
+  "artifacts": {
+    "ANALYSIS_V1.json.gz": {
+      "bytes": 2780,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-ridge-evidence/publication-v1/ANALYSIS_V1.json.gz",
+      "sha256": "056bf95b9149e3f39396f9379ae8d098c12e4dac80cce5283ab95cdeca797fe9"
+    },
+    "ARCHIVE_READBACK_V1.json": {
+      "bytes": 465,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-ridge-evidence/publication-v1/ARCHIVE_READBACK_V1.json",
+      "sha256": "3f76acf821331a656f350020c0a790e1d741688486fc55a4734caf7552061a9e"
+    },
+    "COLLECTION_AMENDMENT_V1.md": {
+      "bytes": 2666,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-ridge-evidence/publication-v1/COLLECTION_AMENDMENT_V1.md",
+      "sha256": "f43de5991c5aab457b264aae1efed1ca04e220b11116cef1e218fe5ecb1ac3a7"
+    },
+    "DURABLE_JOB_STATUSES_V1.json.gz": {
+      "bytes": 741,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-ridge-evidence/publication-v1/DURABLE_JOB_STATUSES_V1.json.gz",
+      "sha256": "42f3985c645f0fd6554f2327bd8b44cc47e1d9beb8415562bdf266f8c73a9a87"
+    },
+    "FINAL_SOURCE_BINDING_V1.json.gz": {
+      "bytes": 23366,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-ridge-evidence/publication-v1/FINAL_SOURCE_BINDING_V1.json.gz",
+      "sha256": "1aaa55af4cbbcde4daaf65d2b1bfd53ea973e40abd6c4f9145d47cd95dc0a84c"
+    },
+    "RAW_EVIDENCE_V1.tar.gz": {
+      "bytes": 7595531,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-ridge-evidence/publication-v1/RAW_EVIDENCE_V1.tar.gz",
+      "sha256": "2a4426ab6fec36471f7cda026f016d90421555272d634d371e915211e17ef98d"
+    },
+    "RAW_MEMBERS_V1.json.gz": {
+      "bytes": 41406,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-ridge-evidence/publication-v1/RAW_MEMBERS_V1.json.gz",
+      "sha256": "a95b9e79f3fb47d9b28c61f2724499f6e65aeabf0f7c13558c981e683f21571d"
+    },
+    "RESULTS_V1.md": {
+      "bytes": 13742,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-ridge-evidence/publication-v1/RESULTS_V1.md",
+      "sha256": "aeb62e0ddb5af1f39baeabe2b5616e6344a831f2a4856b54a14969363932c03b"
+    }
+  },
+  "component": "finite anchored ridge Memory head statistics and integer proposals",
+  "gate": {
+    "actual_just_exit": 0,
+    "actual_nextest_passed": 326,
+    "actual_nextest_skipped": 1,
+    "actual_test_binary": {
+      "bytes": 4721392,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-ridge-evidence/target-v1/release/deps/codex_hepta_neuron-4796414f744b41ca",
+      "sha256": "68abef978f0a8f1ed9c29a05112ddba78626bbce872141101eddb80efaf6bc17"
+    },
+    "junit_passed_entries": 326,
+    "junit_skipped_entries": 0,
+    "new_ridge_controls": 12,
+    "original_collection_failure": "actual fixed model-call scope differs from registration",
+    "original_stderr": {
+      "bytes": 137432,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-ridge-evidence/gate-v1/command/stderr.log",
+      "sha256": "5170b9007b2fc3c24d864d9da3143808a5f1a52682d007fe1dcd349adf61f0ee"
+    },
+    "original_wrapper_accepted": false,
+    "original_wrapper_exit": 1,
+    "read_only_recovery_exit": 0,
+    "read_only_recovery_new_invocations": 0,
+    "required_existing_controls": 28,
+    "scope": "codex-hepta-neuron --lib via original just test, locked offline release leaf",
+    "skip": [
+      {
+        "evidence": "original nextest summary: 326 passed, 1 skipped; unique frozen #[ignore] attribute; absent from original JUnit",
+        "module_evidence": "codex-rs/hepta-neuron/src/memory_model.rs: #[path = memory_head_comparison_tests.rs] mod head_comparison",
+        "name": "memory_model::head_comparison::fixed_feature_head_comparison_trial_v1",
+        "not_a_pass": true,
+        "reason": "requires the separately reviewed fixed 96-invocation experiment protocol",
+        "source": "codex-rs/hepta-neuron/src/memory_head_comparison_tests.rs"
+      }
+    ]
+  },
+  "limitations": [
+    "Fixed-feature numerical API evidence, no real source-use grant or user labels",
+    "No distributed transport, durable ridge owner, serving adoption or useful-work reward",
+    "Declared active generation in the numerical request is not owner authority",
+    "Whole gate includes build and 326 tests; phases are wall durations and not added into CPU",
+    "Nested call classes must not be summed as independent model invocations",
+    "One maximum-shape observation; not 4096 observations or a maximum-shape solve",
+    "Regularized objective improvement is not held-out utility or full-model BP replacement"
+  ],
+  "post_test": {
+    "fix_exit": 0,
+    "fix_source_changes": 0,
+    "fmt_exit": 0,
+    "fmt_source_files": 11,
+    "style_commits_changed_lines": [
+      456,
+      549
+    ],
+    "tests_after_fix_or_fmt": 0
+  },
+  "preserved_failures": [
+    "initial metadata freeze FileNotFound for sparse original configuration",
+    "original nextest four-space collection failure with unchanged accepted=false receipt",
+    "V1 recovery metadata wrong qualified ignored name corrected in V2 before recovery execution"
+  ],
+  "source": {
+    "base": "67aebcdc8300406e83e1b92b2adf5bbe967e4d65",
+    "bound_files_total": 259,
+    "commits": [
+      "0dc4f84c0997ca9d674648f1cf2c30812e56b8e1",
+      "f3740be50dfaf8b1577f2e29d1097b3a6f03fa0d",
+      "a13844f78b147cd503ba311b39ad62d564071db8",
+      "95835191c7d8d4f3fbd644bc60be39fa8ab2a03d",
+      "377ead2d86276590be470b6a129d71a2e3dbdfe6",
+      "14c5682febb44eae2dc0a95b380686c18a25fd8f",
+      "172440677563ab701d5d05192323e813c3230f2f",
+      "3f3ed385e955ed2407c7e0828d144d0980ec1195",
+      "707805e9e360666d475f3000e69b3a9fd56a4567"
+    ],
+    "final_git_worktree_snapshot_match": true,
+    "final_rust_head": "707805e9e360666d475f3000e69b3a9fd56a4567",
+    "final_source_binding": {
+      "bytes": 98557,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-ridge-evidence/FINAL_SOURCE_BINDING_V1.json",
+      "sha256": "9b882ff64b3d788a92337ac6e75c86aa350d948bf7a693788b64422d1550d7ef"
+    },
+    "frozen_crate_files": 234,
+    "leaf_config_mappings": 6,
+    "post_test_style": {
+      "bytes": 76991,
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/memory-ridge-evidence/post-test-v1/POST_TEST_STYLE.patch",
+      "sha256": "a2db0630deea6354e23a5438779f353438b8d0dfa2df52c78f9e622fd58e05c6"
+    },
+    "tested_head": "172440677563ab701d5d05192323e813c3230f2f"
+  },
+  "version": 1,
+  "whole_owned_gate_cost": {
+    "maximum_rss_kernel_raw": 1397604352,
+    "maximum_rss_units": "raw host wait4 units; not normalized or subtracted",
+    "scope": "kernel wait4 result for the complete owned child command",
+    "system_cpu_seconds": 2.959104,
+    "total_cpu_seconds": 43.603138,
+    "user_cpu_seconds": 40.644034,
+    "wall_seconds": 23.940716875
+  }
+}

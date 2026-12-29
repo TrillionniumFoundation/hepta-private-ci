@@ -1,9 +1,12 @@
 # Hepta HMI session attachment
 
-Status: source prepared, not activated. Cargo compilation, authored socket tests,
-Clippy, formatting and Bazel lock regeneration have not run on this source.
-The configured project Codex cloud environment is not currently accessible from
-this session. No substitute runtime or physical audio acceptance is claimed.
+Status: the text attachment has passed scoped source qualification; production
+owner and media activation remain pending. On 2026-12-28 UTC the locked, offline
+adapter package gate passed 44 tests, including 14 HMI loopback controls. Required
+scoped Clippy fix and formatting then passed without changing the tested source.
+The earlier compilation failure and its correction are retained with the evidence.
+This patch changes no dependency manifest or lockfile. Physical audio acceptance,
+a real external teacher and production owner integration are separate gates.
 
 `hmi::HmiConnectionV1` attaches an existing authenticated channel owner to an
 exact App Server thread. It never creates a thread, conversation database, model
@@ -105,21 +108,26 @@ by the control loop. Tokio runtime shutdown has a one-second bound because its
 underlying OS stdio worker cannot be forcibly aborted; process supervision is
 the final bound for OS-stuck I/O. This example does not claim a supervised device host.
 
-## Required source qualification
+## Recorded source qualification
 
 From the repository root:
 
 ```sh
-just test -p codex-hepta-codex-adapter hmi::tests
-just fix -p codex-hepta-codex-adapter
-just fmt
-just bazel-lock-update
+just test --locked --offline -p codex-hepta-codex-adapter --test-threads 1 --retries 0
+just fix --locked --offline -p codex-hepta-codex-adapter
+just fmt --base f452403f2d9df70990d6709ce1ca08dfaab90eee
 ```
 
-The three authored loopback WebSocket tests cover exact-thread resume, streamed
-Chinese text with failure preservation, same-request reconciliation, cancellation
-before the admission acknowledgement and old-handle fencing across reconnect.
-Their peers are synthetic protocol fixtures, not a real Agentd, provider or audio
-device. Real Core persistent-queue admission, authenticated owner wiring,
-bidirectional media integration, permissions, actual models/device faults,
-latency/resource measurements and neuron shadow qualification remain outstanding.
+The 14 HMI loopback controls include exact-thread resume, streamed Chinese text
+with failure preservation, same-request reconciliation, cancellation before the
+admission acknowledgement, revocation while admission waits, and old-handle
+fencing across reconnect. Ten new controls additionally cover complete observable
+text capture, exact submitted input, actual terminal state, same-request turn
+ambiguity, started-only output, post-final deltas and private observation ownership.
+See [OBSERVABLE_TEXT_CAPTURE.md](OBSERVABLE_TEXT_CAPTURE.md) for the capture API.
+
+The loopback peers are synthetic protocol fixtures. Real Core persistent-queue
+admission, authenticated owner wiring, bidirectional media integration, actual
+models/device faults, end-to-end latency/resource measurements and neuron shadow
+qualification remain outstanding. A captured text turn does not itself issue a
+Memory Replay grant, prove useful training or authorize model adoption.

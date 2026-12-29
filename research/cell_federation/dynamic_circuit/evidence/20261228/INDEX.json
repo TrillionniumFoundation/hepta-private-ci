@@ -1,0 +1,121 @@
+{
+  "actual_job": "1a2bde625ae-49c7-b67c",
+  "archive": {
+    "all_members_readback": true,
+    "bytes": 191575,
+    "original_members": 72,
+    "path": "DYNAMIC_CIRCUIT_ORIGINALS_V1.zip",
+    "sha256": "3028e806639ec8212f8a0206470f890a33381c0da5622e15794a2e1389c58991"
+  },
+  "base_commit": "fe2c1e8d0436b63fab307327bce4e5f26d482433",
+  "bindings": [
+    {
+      "bytes": 13021,
+      "original": "dynamic-circuit-tracking-v2.md",
+      "path": "research/cell_federation/dynamic_circuit/DYNAMIC_TRACKING_V2.md",
+      "sha256": "c27d130d5c37adcbed6089a83d6f094b339b81432bf435dc2c6f3b9851862b3c"
+    },
+    {
+      "bytes": 9306,
+      "original": "cell-birth-retirement-v2.md",
+      "path": "research/cell_federation/dynamic_circuit/BIRTH_RETIREMENT_V2.md",
+      "sha256": "c7afae92b46cb7d0cbd9de86ddbb74f27548292000dba3e43c1e6cfab60a4a32"
+    },
+    {
+      "bytes": 11096,
+      "original": "scalable-cell-circuit-derivation-v2.md",
+      "path": "research/cell_federation/dynamic_circuit/SCALABLE_CIRCUIT_V2.md",
+      "sha256": "550824dc0a33836abad571e6cb2d006fd1e00f2a1489d3e5144e4e906aedad16"
+    },
+    {
+      "bytes": 2400,
+      "original": "evidence/scalable-family-hcsn-review-v1/INDEPENDENT_REVIEW_V2.md",
+      "path": "research/cell_federation/dynamic_circuit/review/SCALABLE_INDEPENDENT_REVIEW_V2.md",
+      "sha256": "4fb84318cb8a8a2929d8aba996c528fecd3e7d9147195ca3cd36cd3ef810c773"
+    },
+    {
+      "bytes": 7962,
+      "original": "exact-circuit-controls-v2.py",
+      "path": "research/cell_federation/dynamic_circuit/exact_controls_v2.py",
+      "sha256": "5d9498ca4784cce4e9e5df7b74f97bad41d3d51ee6c140386387a1f85c5d4153"
+    },
+    {
+      "bytes": 2977,
+      "original": "exact-circuit-controls-protocol-v2.md",
+      "path": "research/cell_federation/dynamic_circuit/EXACT_CONTROLS_PROTOCOL_V2.md",
+      "sha256": "706d74e4d62f87198e698dc569fe3655f6477e7e4d325f50e57d1d4ca453331e"
+    },
+    {
+      "bytes": 3486,
+      "original": "exact-circuit-execution-v2.py",
+      "path": "research/cell_federation/dynamic_circuit/evidence/original_execution_v2.py",
+      "sha256": "3346fe5d079c0e93ccddf4e3cae60df28cc5bc470139a93b2b5da18e753374e3"
+    }
+  ],
+  "independent_readback_job": "1a2bded366b-49c7-b7d0",
+  "new_model_or_test_executions": 0,
+  "original_failures_and_v1_sources_retained": true,
+  "review": {
+    "accepted": true,
+    "elapsed_readback_wall_ns": 8768708,
+    "journal_records": 56,
+    "new_control_trajectory_executions": 0,
+    "new_model_calls": 0,
+    "new_rust_or_hia_calls": 0,
+    "original_job_id": "1a2bde625ae-49c7-b67c",
+    "original_outer_cost": {
+      "accepted": true,
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "/Users/qianqi/hepta-f83-continuation-20261227/exact-circuit-execution-v2/source/exact-circuit-controls-v2.py",
+        "--out",
+        "/Users/qianqi/hepta-f83-continuation-20261227/exact-circuit-execution-v2/run"
+      ],
+      "automatic_retry": false,
+      "exit_code": 0,
+      "finished_unix_ns": 1798482306945679000,
+      "model_calls": 0,
+      "original_finish": {
+        "accepted": true,
+        "bytes": 709,
+        "sha256": "c6064c824ff26a6f6a434834d4918f095e29cef8aa0bc9a7feb2ca6633150d6d"
+      },
+      "pid": 98679,
+      "raw_maxrss": 25231360,
+      "source_unchanged": true,
+      "started_unix_ns": 1798482306899245000,
+      "stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout.log": {
+        "bytes": 649,
+        "sha256": "9bd131de47b9fef07fbef698db713d27db7d454cb312b1de5ebf6a0fea5ed0df"
+      },
+      "wait4_system_cpu_seconds": 0.008263999999999999,
+      "wait4_user_cpu_seconds": 0.030573999999999997,
+      "wait_status": 0,
+      "whole_command_wall_ns": 46434667
+    },
+    "original_pid": 98679,
+    "original_source_unchanged": true,
+    "posthoc_birth_points": 5,
+    "posthoc_block_inequalities": 8,
+    "posthoc_switch_states": 8,
+    "posthoc_transition_equalities": 32,
+    "prior_static_review_sha256": "e9be32c30e0b5c54748f6b2f4fdf1a60789a3b25910677aef087f876cf5c9ba3",
+    "qualification": "four finite exact-rational controls; not a model or native gain implementation",
+    "reviewed_program_imports": 0,
+    "scope": "independent posthoc verification of recorded exact arithmetic; not a replay",
+    "source_inputs": 26,
+    "terminal_dynamic_envelope": {
+      "denominator": 65536,
+      "numerator": 709
+    },
+    "terminal_initial_bound": {
+      "denominator": 98304,
+      "numerator": 10169
+    }
+  },
+  "schema": "hepta.dynamic-circuit.publication.v1"
+}

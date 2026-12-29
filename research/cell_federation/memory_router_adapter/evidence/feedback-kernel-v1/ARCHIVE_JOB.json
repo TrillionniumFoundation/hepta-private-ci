@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.memory-feedback.archive-jobs.v1",
+  "actual_execution": {
+    "request": {
+      "command": "/opt/homebrew/bin/python3 /Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/research/cell_federation/memory_router_adapter/feedback/run_controls.py --out /Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-feedback-kernel-run-v1 --sources /Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-feedback-kernel-plan-v2/SOURCES.json --sources-sha256 ec49b3d9c4b559344e6487a85ce3bb7753ef858d551958877d4b8bf7fb8217bd --compiled-build /Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-router-rust-compile-v1/BUILD.json",
+      "cwd": "/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn",
+      "host": "mac",
+      "idempotency_key": "f83-memory-feedback-kernel-controls-v1",
+      "timeout_seconds": 1200
+    },
+    "launch": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/opt/homebrew/bin/python3 /Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/research/cell_federation/memory_router_adapter/feedback/run_controls.py --out /Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-feedback-kernel-run-v1 --sources /Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-feedback-kernel-plan-v2/SOURCES.json --sources-sha256 ec49b3d9c4b559344e6487a85ce3bb7753ef858d551958877d4b8bf7fb8217bd --compiled-build /Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-router-rust-compile-v1/BUILD.json\"\n    ],\n    \"created_unix_ms\": 1798472295779,\n    \"cwd\": \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a2bd4d6563-49c7-a197\",\n    \"idempotency_key\": \"f83-memory-feedback-kernel-controls-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2bd4d6563-49c7-a197\",\n    \"request_digest\": \"2334e0f828623688fbe0d3aa85e8a6ade54d335518a06e54c3689e5df7d3f237\",\n    \"request_fingerprint\": 2536899846550468232,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bd4d6563-49c7-a197\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 55439,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2bd4d6563-49c7-a197\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "terminal": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798472297487,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bd4d6563-49c7-a197\",\n  \"launch_nonce\": \"9830f69d7d4bb29c94ae09890bfba927\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 296,\n      \"stored\": 296\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "output": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bd4d6563-49c7-a197\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226f7574223a20222f55736572732f7169616e71692f68657074612d6638332d636f6e74696e756174696f6e2d32303236313232372f6863736e2d72756e732f6d656d6f72792d666565646261636b2d6b65726e656c2d72756e2d7631222c20227175616c696669636174696f6e5f657869745f636f6465223a20302c20227175616c696669636174696f6e5f706964223a2035353435322c2022726573756c745f736861323536223a202263323966313436346334653035333632303964383331633630366238373631376132316539643436663963653834383366316265333737323939376364356633222c2022736f757263655f6265666f72655f657175616c735f6166746572223a20747275652c2022737461747573223a2022706173736564227d0a\",\n    \"eof\": true,\n    \"next_offset\": 296,\n    \"offset\": 0,\n    \"size\": 296,\n    \"text\": \"{\\\"out\\\": \\\"/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-feedback-kernel-run-v1\\\", \\\"qualification_exit_code\\\": 0, \\\"qualification_pid\\\": 55452, \\\"result_sha256\\\": \\\"c29f1464c4e0536209d831c606b87617a21e9d46f9ce8483f1be3772997cd5f3\\\", \\\"source_before_equals_after\\\": true, \\\"status\\\": \\\"passed\\\"}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "static_successor_package": {
+    "request": {
+      "host": "mac",
+      "cwd": "/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn",
+      "command": "/opt/homebrew/bin/python3 /Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/prepare_feedback_kernel_plan_v2.py",
+      "idempotency_key": "hcsn-memory-feedback-kernel-static-package-v2",
+      "timeout_seconds": 120
+    },
+    "launch": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/opt/homebrew/bin/python3 /Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/prepare_feedback_kernel_plan_v2.py\"\n    ],\n    \"created_unix_ms\": 1798470939996,\n    \"cwd\": \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a2bd38b55c-49c7-9e97\",\n    \"idempotency_key\": \"hcsn-memory-feedback-kernel-static-package-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2bd38b55c-49c7-9e97\",\n    \"request_digest\": \"96bfd38120f9f7a2266b6acbf46098b937277e9a22e07525d955f0fdecc9c194\",\n    \"request_fingerprint\": 10862633377798420386,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bd38b55c-49c7-9e97\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 14465,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2bd38b55c-49c7-9e97\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "terminal": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798470941401,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bd38b55c-49c7-9e97\",\n  \"launch_nonce\": \"810aef0b733daaa964366be1788c579f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1499,\n      \"stored\": 1499\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "output": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bd38b55c-49c7-9e97\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226163746976655f70726f6a6563745f707974686f6e5f66696c6573223a2032332c2022636f6d70696c65645f6c6561665f66696c6573223a203233302c202264796e616d69635f6c6f616473223a205b5d2c202265786163745f636f6d6d616e64223a207b226279746573223a20323432372c202270617468223a20222f55736572732f7169616e71692f68657074612d6638332d636f6e74696e756174696f6e2d32303236313232372f6863736e2d72756e732f6d656d6f72792d666565646261636b2d6b65726e656c2d706c616e2d76322f53544152545f434f4d4d414e442e6a736f6e222c2022736861323536223a202239343132323439333164633737393163373531313462373238356166346334323738623234363935613939653233343764343837323732303738636137633435227d2c20226769745f62696e64696e6773223a207b226279746573223a2033323434322c202270617468223a20222f55736572732f7169616e71692f68657074612d6638332d636f6e74696e756174696f6e2d32303236313232372f6863736e2d72756e732f6d656d6f72792d666565646261636b2d6b65726e656c2d706c616e2d76322f4749545f42494e44494e47532e6a736f6e222c2022736861323536223a202264643230663632336566366437376362313964313865343330306334643465613936356432323135653963613739363861663866376231356139326130643432227d2c20226d617468656d61746963616c5f63617365735f6578656375746564223a20302c20226d6f64656c5f6f725f63656c6c5f63616c6c73223a20302c20227061636b6167655f6d616e6966657374223a207b226279746573223a203133343936382c202270617468223a20222f55736572732f7169616e71692f68657074612d6638332d636f6e74696e756174696f6e2d32303236313232372f6863736e2d72756e732f6d656d6f72792d666565646261636b2d6b65726e656c2d706c616e2d76322f5041434b4147455f4d414e49464553542e6a736f6e222c2022736861323536223a202231666431356636666261663033346532363738616232376434643338383833666464656164616139626464323061376338313836323130373463363466616365227d2c202270726f6a6563745f736f757263655f66696c6573223a203130322c2022736f757263655f636f6d6d6974223a202239306437333863376366346262663966346638666238643466306161313130306531353937656264222c2022736f757263655f6d616e6966657374223a207b226279746573223a2033363330312c202270617468223a20222f55736572732f7169616e71692f68657074612d6638332d636f6e74696e756174696f6e2d32303236313232372f6863736e2d72756e732f6d656d6f72792d666565646261636b2d6b65726e656c2d706c616e2d76322f534f55524345532e6a736f6e222c2022736861323536223a202265633439623364396334623535393334346536343837613835636533626237373533656638353864353531393538383737643462386266376662383231376264227d2c2022736f757263655f7061636b616765223a207b226279746573223a2031303535333236302c202270617468223a20222f55736572732f7169616e71692f68657074612d6638332d636f6e74696e756174696f6e2d32303236313232372f6863736e2d72756e732f6d656d6f72792d666565646261636b2d6b65726e656c2d706c616e2d76322f534f55524345532e7a6970222c2022736861323536223a202230643033393035386530653238626362353833313030393737323363383265373032383232396530313031643237316666353433323533333361383566336132227d2c2022737461747573223a20227374617469635f66726f7a656e5f6e6f5f657865637574696f6e222c2022756e6368616e6765645f6f726967696e616c5f736f7572636573223a2038382c202277616c6c5f6e73223a20313035313639373030302c20227a69705f6d656d62657273223a203337327d0a\",\n    \"eof\": true,\n    \"next_offset\": 1499,\n    \"offset\": 0,\n    \"size\": 1499,\n    \"text\": \"{\\\"active_project_python_files\\\": 23, \\\"compiled_leaf_files\\\": 230, \\\"dynamic_loads\\\": [], \\\"exact_command\\\": {\\\"bytes\\\": 2427, \\\"path\\\": \\\"/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-feedback-kernel-plan-v2/START_COMMAND.json\\\", \\\"sha256\\\": \\\"941224931dc7791c75114b7285af4c4278b24695a99e2347d487272078ca7c45\\\"}, \\\"git_bindings\\\": {\\\"bytes\\\": 32442, \\\"path\\\": \\\"/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-feedback-kernel-plan-v2/GIT_BINDINGS.json\\\", \\\"sha256\\\": \\\"dd20f623ef6d77cb19d18e4300c4d4ea965d2215e9ca7968af8f7b15a92a0d42\\\"}, \\\"mathematical_cases_executed\\\": 0, \\\"model_or_cell_calls\\\": 0, \\\"package_manifest\\\": {\\\"bytes\\\": 134968, \\\"path\\\": \\\"/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-feedback-kernel-plan-v2/PACKAGE_MANIFEST.json\\\", \\\"sha256\\\": \\\"1fd15f6fbaf034e2678ab27d4d38883fddeadaa9bdd20a7c818621074c64face\\\"}, \\\"project_source_files\\\": 102, \\\"source_commit\\\": \\\"90d738c7cf4bbf9f4f8fb8d4f0aa1100e1597ebd\\\", \\\"source_manifest\\\": {\\\"bytes\\\": 36301, \\\"path\\\": \\\"/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-feedback-kernel-plan-v2/SOURCES.json\\\", \\\"sha256\\\": \\\"ec49b3d9c4b559344e6487a85ce3bb7753ef858d551958877d4b8bf7fb8217bd\\\"}, \\\"source_package\\\": {\\\"bytes\\\": 10553260, \\\"path\\\": \\\"/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-feedback-kernel-plan-v2/SOURCES.zip\\\", \\\"sha256\\\": \\\"0d039058e0e28bcb58310097723c82e7028229e0101d271ff54325333a85f3a2\\\"}, \\\"status\\\": \\\"static_frozen_no_execution\\\", \\\"unchanged_original_sources\\\": 88, \\\"wall_ns\\\": 1051697000, \\\"zip_members\\\": 372}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "postrun_readback": {
+    "request": {
+      "host": "mac",
+      "cwd": "/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn",
+      "command": "/opt/homebrew/bin/python3 /Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/audit_feedback_kernel_originals_v1.py",
+      "idempotency_key": "hcsn-memory-feedback-kernel-original-readback-v1",
+      "timeout_seconds": 120
+    },
+    "launch": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/opt/homebrew/bin/python3 /Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/audit_feedback_kernel_originals_v1.py\"\n    ],\n    \"created_unix_ms\": 1798472803736,\n    \"cwd\": \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a2bd552598-49c7-a2d0\",\n    \"idempotency_key\": \"hcsn-memory-feedback-kernel-original-readback-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2bd552598-49c7-a2d0\",\n    \"request_digest\": \"5621c42972cddf2e5db527881a15af3349b6a478603215d5055595562ae4d3bc\",\n    \"request_fingerprint\": 6206457443792052014,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bd552598-49c7-a2d0\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 70591,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2bd552598-49c7-a2d0\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "terminal": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798472806594,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bd552598-49c7-a2d0\",\n  \"launch_nonce\": \"44e002cec4c9e39221bb89617a14e00e\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 616,\n      \"stored\": 616\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "output": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bd552598-49c7-a2d0\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a207b226279746573223a2031313033333030312c202270617468223a20222f55736572732f7169616e71692f68657074612d6638332d636f6e74696e756174696f6e2d32303236313232372f6863736e2d72756e732f6d656d6f72792d666565646261636b2d6b65726e656c2d7365616c2d76312f45564944454e43452e7a6970222c2022736861323536223a202265353661343836303339366565656364373334633461393138326261386661366530633965353037666466323863663261323664623639306563336566343235227d2c2022696e646578223a207b226279746573223a20323930332c202270617468223a20222f55736572732f7169616e71692f68657074612d6638332d636f6e74696e756174696f6e2d32303236313232372f6863736e2d72756e732f6d656d6f72792d666565646261636b2d6b65726e656c2d7365616c2d76312f494e4445582e6a736f6e222c2022736861323536223a202236363636623732303062316632663364343932313463386130646436353430393961326130343865393532656462303363376532396239316363373862336634227d2c20226e65775f6d6f64656c5f6f725f63656c6c5f63616c6c73223a20302c20226f726967696e616c5f72756e5f66696c6573223a203137332c20227061796c6f61645f66696c6573223a203232362c2022736f757263655f636f6d6d6974223a202239306437333863376366346262663966346638666238643466306161313130306531353937656264222c2022737461747573223a2022726561646261636b5f616e645f617263686976655f706173736564227d0a\",\n    \"eof\": true,\n    \"next_offset\": 616,\n    \"offset\": 0,\n    \"size\": 616,\n    \"text\": \"{\\\"archive\\\": {\\\"bytes\\\": 11033001, \\\"path\\\": \\\"/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-feedback-kernel-seal-v1/EVIDENCE.zip\\\", \\\"sha256\\\": \\\"e56a4860396eeecd734c4a9182ba8fa6e0c9e507fdf28cf2a26db690ec3ef425\\\"}, \\\"index\\\": {\\\"bytes\\\": 2903, \\\"path\\\": \\\"/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-feedback-kernel-seal-v1/INDEX.json\\\", \\\"sha256\\\": \\\"6666b7200b1f2f3d49214c8a0dd654099a2a048e952edb03c7e29b91cc78b3f4\\\"}, \\\"new_model_or_cell_calls\\\": 0, \\\"original_run_files\\\": 173, \\\"payload_files\\\": 226, \\\"source_commit\\\": \\\"90d738c7cf4bbf9f4f8fb8d4f0aa1100e1597ebd\\\", \\\"status\\\": \\\"readback_and_archive_passed\\\"}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "postrun_new_models_or_control_cases": 0
+}

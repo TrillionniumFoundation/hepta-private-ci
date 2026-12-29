@@ -42,6 +42,8 @@ pub(crate) struct AgentdState {
     pub(crate) cognitive_retrieval_learning:
         std::sync::OnceLock<Arc<crate::CognitiveRetrievalLearningSink>>,
     pub(crate) intuition_policy: std::sync::OnceLock<Arc<crate::AgentdIntuitionPolicyHostV1>>,
+    pub(crate) intuition_policy_owner:
+        std::sync::OnceLock<Arc<crate::AgentdIntuitionPolicyOwnerV1>>,
     pub(crate) intuition_serving_profile: crate::intuition_policy_serving::ServingProfile,
     pub(crate) authbus: std::sync::OnceLock<Arc<crate::authbus_ingress::TextIngress>>,
     pub(crate) production_operations: std::sync::OnceLock<Arc<crate::AgentdProductionWriterHost>>,
@@ -205,6 +207,7 @@ impl AgentdState {
             cognitive_retrieval_learning: std::sync::OnceLock::new(),
             plasticity_runtime: std::sync::OnceLock::new(),
             intuition_policy: std::sync::OnceLock::new(),
+            intuition_policy_owner: std::sync::OnceLock::new(),
             intuition_serving_profile,
             runtime: Mutex::new(RuntimeState {
                 current_generation: identity.spawn_generation,
@@ -623,15 +626,11 @@ impl AgentdState {
             && !runtime.fenced)
     }
 
-    /// Plasticity proposal admission is available only on the live Running
-    /// generation after App Server readiness. This fences the long-lived
-    /// proposal owner with the same lifecycle boundary as other Agentd work.
+    /// Plasticity shares the complete runtime admission boundary with other
+    /// Agentd work, including critical stores, revocation, required ports and
+    /// the global admission flag. App Server readiness alone is insufficient.
     pub(crate) fn plasticity_admission_ready(&self) -> Result<bool, AgentdError> {
-        self.refresh_generation()?;
-        let runtime = self.runtime.lock().map_err(poisoned_state)?;
-        Ok(runtime.lifecycle == AgentLifecycle::Running
-            && runtime.app_server_ready
-            && !runtime.fenced)
+        self.automation_admission_ready()
     }
 
     pub(crate) fn canonical_intelligence_enabled(&self) -> bool {
@@ -677,7 +676,13 @@ impl AgentdState {
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
+        let invocation = crate::intelligence_ingress::build_with_original_validity(
+            provider.as_ref(),
+            &self.identity,
+            record,
+        )
+        .await?;
+        self.require_current_run_start(record)?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
@@ -930,3 +935,7 @@ fn poisoned_state<T>(_error: std::sync::PoisonError<T>) -> AgentdError {
 #[cfg(test)]
 #[path = "state_isolation_tests.rs"]
 mod isolation_tests;
+
+#[cfg(test)]
+#[path = "state_plasticity_admission_test_support.rs"]
+pub(crate) mod plasticity_admission_test_support;

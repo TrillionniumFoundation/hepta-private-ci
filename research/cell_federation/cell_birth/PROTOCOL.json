@@ -1,0 +1,182 @@
+{
+  "alpha": "5/8",
+  "common_domain": "[-1,1]^4",
+  "evidence": {
+    "actual_evaluation_counts": true,
+    "adaptive_expansion": false,
+    "development_test_work_separate": true,
+    "main_runs": 1,
+    "phase_cpu_and_wall": true,
+    "raw_inputs_and_outputs": true,
+    "retain_failures": true,
+    "retry_for_success": false,
+    "source_frozen_before_main_run": true
+  },
+  "exact_arithmetic": "fractions.Fraction; scalar reference only; input numerator/denominator <=128 bits; dimension <=8; floats and bools refused",
+  "expected_row_separation": [
+    "1/4",
+    "0",
+    "11/16",
+    "11/16"
+  ],
+  "gate_vectors": {
+    "heterogeneous": "all 16 vectors in {0,1}^4",
+    "uniform": "all four gates j/8, j=0,...,8"
+  },
+  "initial_inactive_anchor": "0",
+  "input_bound_scope": "Submitted inputs bounded; exact elimination intermediate rational sizes may exceed the input cap and must be reported, not silently clipped.",
+  "main_counts": {
+    "blended_vector_evaluations": 409,
+    "endpoint_evaluations": 32,
+    "fixed_point_pair_checks": 81,
+    "fixed_point_residual_evaluations": 9,
+    "fixed_point_solves": 9,
+    "heterogeneous_blend_evaluations": 256,
+    "native_calls": 0,
+    "total_scalar_row_evaluations": 1764,
+    "total_vector_evaluations": 441,
+    "uniform_blend_evaluations": 144
+  },
+  "new_A": [
+    [
+      "1/2",
+      "0",
+      "0",
+      "1/8"
+    ],
+    [
+      "1/8",
+      "1/2",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "1/8",
+      "1/2",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "1/8",
+      "1/2"
+    ]
+  ],
+  "new_active": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "new_b": [
+    "1/8",
+    "-1/8",
+    "1/16",
+    "-1/16"
+  ],
+  "old_A": [
+    [
+      "1/2",
+      "1/8",
+      "0",
+      "0"
+    ],
+    [
+      "1/8",
+      "1/2",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  ],
+  "old_active": [
+    0,
+    1
+  ],
+  "old_b": [
+    "1/8",
+    "-1/8",
+    "0",
+    "0"
+  ],
+  "open_acceptance": [
+    "actual owner and reader quiescence",
+    "joint mixed-read nonlinear endpoint bounds",
+    "real finite-latency coverage under growing N",
+    "independent useful specialization and complete marginal cost"
+  ],
+  "oracle": "Independent direct endpoint values at vertices; blend from retained endpoint values, with no hidden extra function evaluation.",
+  "preregistered_utc": "2026-12-28T04:46:02.531145+00:00",
+  "required_controls": [
+    "matrix shape and maximum dimension",
+    "input bool/float/oversized rational refusal",
+    "positive scales and valid alpha",
+    "domain invariance and gain failures",
+    "state/gate domain failures",
+    "wrong inactive-anchor endpoint",
+    "active-anchored aggregate refusal preserving pending",
+    "exact residual and pairwise fixed-point drift",
+    "functional and raw-weight midpoint distinction"
+  ],
+  "rounding_extension": "Exact reference epsilon=0. A separate Q24 two-endpoint ramp with epsilon0=5/(4Q) and final half-LSB rounding uses at least 7/(4Q).",
+  "scales": [
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "schema": "hepta.cell.functional-birth.protocol.v1",
+  "scope": {
+    "foundation_model": false,
+    "live_birth": false,
+    "numerical_reference": true,
+    "online_training": false,
+    "performance_claim": false,
+    "production_owner": false,
+    "scheduler_executed": false,
+    "semantic_utility_measured": false,
+    "user_trajectories": false
+  },
+  "source_parent": "94851f58ca969ecb7c727ffc88628e8fbfd8bac0",
+  "stage_control": {
+    "active": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "expected": "first admitted; cumulative second refused from active anchor; first pending retained",
+    "first": "uniform 1/1024",
+    "limit": "11/16384",
+    "second": "uniform 2/1024"
+  },
+  "state_vertices": "all 16 states in {-1,1}^4, lexicographic order",
+  "status": "prospective_before_reference_implementation_or_experiment",
+  "weight_counterexample": {
+    "endpoint_gain": "1/4",
+    "endpoints": [
+      [
+        "4",
+        "1/16"
+      ],
+      [
+        "1/16",
+        "4"
+      ]
+    ],
+    "functional_midpoint_gain": "1/4",
+    "midpoint_gain": "4225/1024"
+  }
+}

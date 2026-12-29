@@ -40,11 +40,20 @@ pub struct TerminalCellProfileV1 {
     pub minimum_samples_per_action: usize,
 }
 
+/// Explicit learning coverage within the complete original candidate set.
+/// Omitted actions receive no model cell or invented training target.
+#[derive(Clone, Debug)]
+pub struct TerminalCellSubsetProfileV1 {
+    pub complete: TerminalCellProfileV1,
+    pub trained_action_ids: Vec<StableId>,
+}
+
 #[derive(Clone, Debug)]
 pub struct FrozenTerminalCellV1 {
     plan: TabularOperatorPlanV1,
     dataset: DatasetSnapshotReceiptV3,
     frozen_at: u64,
+    complete_action_ids: Vec<StableId>,
 }
 
 impl FrozenTerminalCellV1 {
@@ -53,6 +62,12 @@ impl FrozenTerminalCellV1 {
     }
     pub fn sample_count(&self) -> usize {
         self.plan.samples.len()
+    }
+    pub fn complete_action_ids(&self) -> &[StableId] {
+        &self.complete_action_ids
+    }
+    pub fn trained_action_ids(&self) -> &[StableId] {
+        &self.plan.action_ids
     }
 }
 
@@ -77,7 +92,34 @@ impl From<ProductionLedgerError> for TerminalCellError {
 pub fn freeze_terminal_cell_from_owner_v1(
     owner: &LedgerWriter,
     dataset: &DatasetSnapshotReceiptV3,
+    profile: TerminalCellProfileV1,
+    now: u64,
+) -> Result<FrozenTerminalCellV1, TerminalCellError> {
+    freeze_with_selection(
+        owner, dataset, profile, /*trained_action_ids*/ None, now,
+    )
+}
+
+pub fn freeze_terminal_cell_subset_from_owner_v1(
+    owner: &LedgerWriter,
+    dataset: &DatasetSnapshotReceiptV3,
+    profile: TerminalCellSubsetProfileV1,
+    now: u64,
+) -> Result<FrozenTerminalCellV1, TerminalCellError> {
+    freeze_with_selection(
+        owner,
+        dataset,
+        profile.complete,
+        Some(profile.trained_action_ids),
+        now,
+    )
+}
+
+fn freeze_with_selection(
+    owner: &LedgerWriter,
+    dataset: &DatasetSnapshotReceiptV3,
     mut profile: TerminalCellProfileV1,
+    trained_action_ids: Option<Vec<StableId>>,
     now: u64,
 ) -> Result<FrozenTerminalCellV1, TerminalCellError> {
     if dataset.snapshot.objective_digest != profile.objective_digest
@@ -95,6 +137,20 @@ pub fn freeze_terminal_cell_from_owner_v1(
     profile.action_ids.sort();
     if profile.action_ids.windows(2).any(|pair| pair[0] == pair[1]) {
         return Err(TerminalCellError::Unsupported("duplicate action"));
+    }
+    let explicit_subset = trained_action_ids.is_some();
+    let mut trained_actions = trained_action_ids.unwrap_or_else(|| profile.action_ids.clone());
+    trained_actions.sort();
+    if trained_actions.is_empty()
+        || trained_actions.len() > profile.action_ids.len()
+        || trained_actions.windows(2).any(|pair| pair[0] == pair[1])
+        || trained_actions
+            .iter()
+            .any(|action| profile.action_ids.binary_search(action).is_err())
+    {
+        return Err(TerminalCellError::Unsupported(
+            "invalid trained action subset",
+        ));
     }
     let frozen: BTreeSet<_> = dataset
         .snapshot
@@ -166,6 +222,12 @@ pub fn freeze_terminal_cell_from_owner_v1(
         let decision = decisions
             .get(&episode)
             .ok_or(TerminalCellError::Unsupported("orphan outcome"))?;
+        if trained_actions
+            .binary_search(&decision.selected_candidate_id)
+            .is_err()
+        {
+            continue;
+        }
         samples.push(TabularOperatorSampleV1 {
             sample_id: outcome.record_id,
             sensor_id: profile.sensor_id.clone(),
@@ -176,13 +238,24 @@ pub fn freeze_terminal_cell_from_owner_v1(
             evidence_digest,
         });
     }
-    let mut bytes = b"hepta.terminal-cell.profile.v1\0".to_vec();
+    let mut bytes = if explicit_subset {
+        b"hepta.terminal-cell.subset-profile.v1\0".to_vec()
+    } else {
+        b"hepta.terminal-cell.profile.v1\0".to_vec()
+    };
     bytes.extend_from_slice(profile.run_snapshot_digest.as_array());
     bytes.extend_from_slice(profile.unit_profile_digest.as_array());
     bytes.extend_from_slice(&(profile.minimum_samples_per_action as u64).to_be_bytes());
     for id in std::iter::once(&profile.sensor_id).chain(profile.action_ids.iter()) {
         bytes.extend_from_slice(&(id.as_str().len() as u64).to_be_bytes());
         bytes.extend_from_slice(id.as_str().as_bytes());
+    }
+    if explicit_subset {
+        bytes.extend_from_slice(&(trained_actions.len() as u64).to_be_bytes());
+        for action in &trained_actions {
+            bytes.extend_from_slice(&(action.as_str().len() as u64).to_be_bytes());
+            bytes.extend_from_slice(action.as_str().as_bytes());
+        }
     }
     let profile_digest = Digest32::of_bytes(&bytes);
     let plan = TabularOperatorPlanV1 {
@@ -195,13 +268,14 @@ pub fn freeze_terminal_cell_from_owner_v1(
         training_profile_digest: profile_digest,
         minimum_samples_per_cell: profile.minimum_samples_per_action,
         sensor_ids: vec![profile.sensor_id],
-        action_ids: profile.action_ids,
+        action_ids: trained_actions,
         samples,
     };
     Ok(FrozenTerminalCellV1 {
         plan,
         dataset: dataset.clone(),
         frozen_at: now,
+        complete_action_ids: profile.action_ids,
     })
 }
 

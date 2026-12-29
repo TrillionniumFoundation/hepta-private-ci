@@ -25,6 +25,8 @@ use crate::SharedTerminalRuntimeRecoveryV1 as Recovery;
 use crate::SharedTerminalRuntimeReplyV1 as Reply;
 use crate::SharedTerminalRuntimeRequestV1 as Request;
 
+#[path = "shared_terminal_subset_tests.rs"]
+mod subset;
 #[path = "shared_terminal_runtime_test_support.rs"]
 pub(crate) mod support;
 use support::Fixture;
@@ -386,3 +388,9 @@ mod capture;
 
 #[path = "cross_owner_terminal_relation_tests.rs"]
 mod cross_owner_relation;
+
+#[path = "shared_terminal_runtime_credit_tests.rs"]
+mod credit;
+
+#[path = "direct_pair_owner_tests.rs"]
+mod direct_pair;

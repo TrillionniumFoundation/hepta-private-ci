@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.cell-circuit.independent-stability-review.v1",
+  "reviewer": "learning_literature; independent of circuit_gain.py author",
+  "reviewed_at_utc": "2026-12-27T17:54:18.192934+00:00",
+  "source_directory": "/dev/shm/f83-continuation/circuit_stability",
+  "files": {
+    "THEORY.md": {
+      "sha256": "0947dfb261e92872a35eba45d32badcfd0a9e50fffef37097de1c6b69ff9e5eb",
+      "bytes": 4673
+    },
+    "circuit_gain.py": {
+      "sha256": "d4cc51ae227fbee210b3297875394328f499fc553cb33a9c90207f8f8311c7b9",
+      "bytes": 3700
+    },
+    "test_circuit_gain.py": {
+      "sha256": "3c88c65d728e27226a7338b2b7a1231b35c9304982592f64691378818ce70530",
+      "bytes": 4295
+    },
+    "VALIDATION.json": {
+      "sha256": "405c8265087dd04cbc418db836779ec6edce1d72e8b3c9f2ad3093e2dbd2f70f",
+      "bytes": 1281
+    },
+    "TEST_STDOUT.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "TEST_STDERR.txt": {
+      "sha256": "a124d80b070675dd0484da9de86ef553d1a3e8176c1dd7def3f506ce5b16e468",
+      "bytes": 1166
+    }
+  },
+  "reviewed_validation_file_hashes_match": {
+    "TEST_STDERR.txt": true,
+    "TEST_STDOUT.txt": true,
+    "THEORY.md": true,
+    "circuit_gain.py": true,
+    "test_circuit_gain.py": true
+  },
+  "source_modified": false,
+  "general_test_suite_rerun": false,
+  "conclusion": "FIXED_MODE_THEORY_AND_EXACT_CHECKER_REVIEW_PASS",
+  "blocking_p2_findings": [],
+  "mathematical_review": [
+    {
+      "topic": "Weighted contraction",
+      "assessment": "Correct. Nonnegative A and positive w give norm_w(F(x)-F(y)) <= alpha norm_w(x-y). A nonempty complete invariant domain is required. The check itself does not prove domain invariance or the declared component gains."
+    },
+    {
+      "topic": "Spectral radius equivalence",
+      "assessment": "Correct for a finite nonnegative matrix. Aw< w gives a strict induced norm bound; rho(A)<1 gives positive w=sum A^k 1 with Aw=w-1. No floating eigensolver result is assumed."
+    },
+    {
+      "topic": "Delayed fair epoch H+D",
+      "assessment": "Correct with reads at times t-d, 0<=d<=D, and every coordinate updated in each H consecutive transitions. Rolling maximum cannot increase; after H updates all current coordinates are <= alpha M_t, and after D more transitions every element in the rolling history satisfies that bound. The invariant product-domain requirement explicitly covers stale coordinate mixtures."
+    },
+    {
+      "topic": "Uniform disturbance eta/(1-alpha)",
+      "assessment": "Correct. With b=eta/(1-alpha), E=max(0,M-b) is nonincreasing; an updated component is <=b+alpha E, and unchanged components <=b+E. The same H+D argument gives E_next_epoch<=alpha E and limsup M<=b, provided perturbed updates also preserve the domain."
+    },
+    {
+      "topic": "HCSN reset boundary",
+      "assessment": "Correctly restricted. A within-mode Lipschitz bound is not a bound across threshold/reset events. Actual HCSN gains, invariant mode, scheduler and reset continuity were not established by these tests."
+    }
+  ],
+  "checker_review": {
+    "dimensions": "Only exact list/tuple containers, 1..64 rows and matching positive weights; generators are rejected before consumption.",
+    "types": "Exact int/Fraction only, bool and floats rejected; input rational numerator/denominator capped at 256 bits.",
+    "algebra": "Exact rational weighted row sums, nonnegative gains, strictly positive weights and alpha<1; weights/rows returned as immutable tuples.",
+    "scheduling": "Exact integer delay/window arguments with nonnegative/positive constraints and explicit finite cap; returns H+D only, does not authenticate scheduler behavior.",
+    "disturbance": "Requires nonnegative exact weighted error and computes eta/(1-alpha).",
+    "result_boundary": "CircuitGainBound is a plain public dataclass, so callers must use check_declared_circuit_gain for validated results. It is not an adoption authority or an anti-forgery boundary against in-process code.",
+    "test_assessment": "Existing seven tests cover weighted feedback, strict threshold refusal, input bounds, one actual delayed fair sequence, sharp scalar disturbance floor, missing fairness and discontinuous reset. Reviewer did not rerun the general suite."
+  },
+  "nonblocking_scope_clarifications": [
+    {
+      "id": "CS-N1",
+      "topic": "Common contracting metric alone across switching",
+      "assessment": "The fixed-mode theorem remains correct. Before reusing the final HCSN paragraph for switched modes, clarify that a common metric for individually contracting maps does not imply convergence to one fixed point when the maps have different equilibria. A single globally contractive map, a common equilibrium with suitable switching assumptions, or a separate hybrid theorem is needed.",
+      "targeted_exact_counterexample": {
+        "invariant_domain": "[0,2]",
+        "maps": [
+          "F0(x)=x/2",
+          "F1(x)=x/2+1"
+        ],
+        "common_lipschitz": "1/2",
+        "fixed_points": [
+          "0",
+          "2"
+        ],
+        "alternating_cycle": [
+          "4/3",
+          "2/3"
+        ],
+        "exact_checks": [
+          "F0(4/3)=2/3",
+          "F1(2/3)=4/3"
+        ],
+        "reason_not_a_fixed_mode_counterexample": "The update map changes with the mode, violating the fixed F assumption."
+      }
+    },
+    {
+      "id": "CS-N2",
+      "topic": "Nonempty domain",
+      "assessment": "State explicitly that the invariant closed product domain is nonempty when invoking the contraction mapping theorem; this is not a numerical checker defect."
+    }
+  ],
+  "remaining_external_obligations": [
+    "Actual component gain bounds and valid metric",
+    "Invariant state domain under stale and perturbed updates",
+    "Measured scheduler fairness and read-delay limits",
+    "Global treatment of mode switching and reset events",
+    "Task utility, communication/verification cost and production owner adoption"
+  ],
+  "no_new_global_hcsn_claim": true
+}

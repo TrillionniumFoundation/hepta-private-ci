@@ -208,6 +208,9 @@ class NativeReturnPrefix:
                     closed=self.closed, normal_terminal_status="external; not inferred")
 
     def _verify(self):
+        frozen_records, frozen_bytes = self.durable_records, self.durable_bytes
+        if not (0 <= frozen_records <= self.MAX_RECORDS and 0 <= frozen_bytes <= self.MAX_BYTES):
+            raise RetentionError("native journal frozen readback capacity exceeded")
         previous = "0"*64
         digest = hashlib.sha256()
         records = size = 0
@@ -218,12 +221,15 @@ class NativeReturnPrefix:
             before = os.fstat(handle.fileno())
             written = os.fstat(self.fd)
             if (before.st_dev, before.st_ino, before.st_nlink, before.st_size) != (
-                    written.st_dev, written.st_ino, 1, self.durable_bytes):
+                    written.st_dev, written.st_ino, 1, frozen_bytes):
                 raise RetentionError("journal readback identity differs")
             while True:
                 line = handle.readline(self.MAX_RECORD_BYTES+1)
                 if not line:
                     break
+                if (records+1 > frozen_records or records+1 > self.MAX_RECORDS
+                        or size+len(line) > frozen_bytes or size+len(line) > self.MAX_BYTES):
+                    raise RetentionError("native journal readback exceeded frozen bounds")
                 if len(line) > self.MAX_RECORD_BYTES or not line.endswith(b"\n"):
                     raise RetentionError("incomplete or oversized native journal record")
                 record = json.loads(line)
@@ -246,7 +252,7 @@ class NativeReturnPrefix:
                     if records != 0:
                         raise RetentionError("native header is not first")
                 elif kind == "terminal":
-                    if records != self.durable_records-1 or pending is not None:
+                    if records != frozen_records-1 or pending is not None:
                         raise RetentionError("native terminal does not close its requests")
                 else:
                     raise RetentionError("unknown native record kind")
@@ -258,7 +264,11 @@ class NativeReturnPrefix:
             if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) != (
                     after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns):
                 raise RetentionError("native journal changed during readback")
-        if (records != self.durable_records or size != self.durable_bytes
+            current = os.stat(self.path, follow_symlinks=False)
+            if (current.st_dev, current.st_ino, current.st_nlink, current.st_size, current.st_mtime_ns) != (
+                    before.st_dev, before.st_ino, 1, frozen_bytes, before.st_mtime_ns):
+                raise RetentionError("native journal path changed during readback")
+        if (records != frozen_records or size != frozen_bytes
                 or digest.hexdigest() != self.stream_hash.hexdigest()
                 or previous != self.last_sha256 or calls != self.requests
                 or outcomes != self.durable_outcomes or pending is not None):
