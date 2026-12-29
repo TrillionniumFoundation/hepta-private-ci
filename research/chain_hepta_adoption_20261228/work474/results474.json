@@ -1,0 +1,215 @@
+{
+  "aggregate": {
+    "final_payload_B": 393228,
+    "recovered_payload_B": 98304,
+    "sum_of_node_peaks_payload_B": 491532
+  },
+  "command_count": 57,
+  "commands": {
+    "export": 6,
+    "finish": 6,
+    "gc": 6,
+    "hold": 6,
+    "init": 3,
+    "publish": 9,
+    "read": 15,
+    "rollback": 6
+  },
+  "forwarded_edges": 4,
+  "global_atomic_cutover": false,
+  "independent_operators_proven": false,
+  "logical_inputs": 6,
+  "machines": {
+    "1": {
+      "actions": {
+        "committed": 3,
+        "reclaimed_payload_B": 32768,
+        "reclaimed_pieces": 2,
+        "repeated": 2
+      },
+      "final": {
+        "chunks": 12,
+        "head": "A",
+        "held": [],
+        "payload_B": 131076,
+        "receipts": 3,
+        "references": 12,
+        "resident": [
+          "A"
+        ],
+        "rollback": null,
+        "seq": 3
+      },
+      "python": "3.12.3",
+      "receipt_sha256": [
+        "2fedf62cfafe5c28b99299ceae5362437dbaf87ebda8340607c74e220697b181",
+        "ef878112c7ff0d2d3c6accd3f182f645d3d202cb2b8f6ff16f5ed7d237aff8ca",
+        "64dba6c4cfa19f3b4652e27130ad99049fcc232225176b6cc3f2a5ee28bbceaa"
+      ]
+    },
+    "2": {
+      "actions": {
+        "committed": 3,
+        "reclaimed_payload_B": 32768,
+        "reclaimed_pieces": 2,
+        "repeated": 2
+      },
+      "final": {
+        "chunks": 12,
+        "head": "A",
+        "held": [],
+        "payload_B": 131076,
+        "receipts": 3,
+        "references": 12,
+        "resident": [
+          "A"
+        ],
+        "rollback": null,
+        "seq": 3
+      },
+      "python": "3.14.4",
+      "receipt_sha256": [
+        "43117a2d27012d1d0f766626aaa50ea2a05402ee7afd4720d9fcfa1edcfe44bc",
+        "8721deeab5950bfe5a8f428579616bcacf6af39c4a9c18315d50c0f9388c86c6",
+        "950eb32b33ee79bedbb32c8cd9834a389a25f194ae2a39b176da7351de78dc95"
+      ]
+    },
+    "3": {
+      "actions": {
+        "committed": 3,
+        "reclaimed_payload_B": 32768,
+        "reclaimed_pieces": 2,
+        "repeated": 2
+      },
+      "final": {
+        "chunks": 12,
+        "head": "A",
+        "held": [],
+        "payload_B": 131076,
+        "receipts": 3,
+        "references": 12,
+        "resident": [
+          "A"
+        ],
+        "rollback": null,
+        "seq": 3
+      },
+      "python": "3.9.6",
+      "receipt_sha256": [
+        "5e56d38bb01e8b1531892fe6e7e4c9ec30bb976cc90e605c03a21e2e4fcbfb07",
+        "79a8be88ba2cad9e8bc9b85e35bae79675f04aff2adbadcb049b710846ae2468",
+        "be92739b54d40d97e67881d6200a7d45581fa20c9408cffb3eb1ca1d978d8813"
+      ]
+    }
+  },
+  "predecessor_links": 6,
+  "receiver_ingress": {
+    "base64_B": 12264,
+    "lab1_B": 506070,
+    "payload_B": 491532,
+    "provided_pieces": 42,
+    "zlib_B": 9195
+  },
+  "record_bytes": 15080,
+  "record_files": 9,
+  "rerouted_export_after_timeout_in_receipt_count": false,
+  "routes": {
+    "A": {
+      "content_sha256": "af518c2c381c8537dcb14cc4929d02ba176018443f64e43ba4c7d5332ea376df",
+      "each": {
+        "base64_B": 2584,
+        "lab1_B": 133499,
+        "payload_B": 131076,
+        "provided_pieces": 12,
+        "zlib_B": 1938
+      },
+      "payload_B": 393228,
+      "receivers": [
+        1,
+        2,
+        3
+      ]
+    },
+    "B": {
+      "content_sha256": "6468f5119540b451cd6b6e2e1b64ba121cca5e048715799dd97fe043b6252f67",
+      "each": {
+        "base64_B": 1504,
+        "lab1_B": 35191,
+        "payload_B": 32768,
+        "provided_pieces": 2,
+        "zlib_B": 1127
+      },
+      "payload_B": 98304,
+      "receivers": [
+        3,
+        2,
+        1
+      ]
+    }
+  },
+  "schema": "tcv1-handoff-v1",
+  "snapshots": {
+    "before_rollback": {
+      "chunks": 14,
+      "head": "B",
+      "held": [
+        "A",
+        "B"
+      ],
+      "payload_B": 163844,
+      "receipts": 2,
+      "references": 24,
+      "resident": [
+        "A",
+        "B"
+      ],
+      "rollback": "A",
+      "seq": 2
+    },
+    "first_gc": {
+      "dropped_B": 0,
+      "dropped_chunks": 0,
+      "state": {
+        "chunks": 14,
+        "head": "A",
+        "held": [
+          "A",
+          "B"
+        ],
+        "payload_B": 163844,
+        "receipts": 3,
+        "references": 24,
+        "resident": [
+          "A",
+          "B"
+        ],
+        "rollback": null,
+        "seq": 3
+      }
+    },
+    "second_gc": {
+      "dropped_B": 32768,
+      "dropped_chunks": 2,
+      "state": {
+        "chunks": 12,
+        "head": "A",
+        "held": [
+          "A"
+        ],
+        "payload_B": 131076,
+        "receipts": 3,
+        "references": 12,
+        "resident": [
+          "A"
+        ],
+        "rollback": null,
+        "seq": 3
+      }
+    }
+  },
+  "transport_overhead_measured": false,
+  "whole_proof_fields": {
+    "A": 18,
+    "B": 12
+  }
+}
