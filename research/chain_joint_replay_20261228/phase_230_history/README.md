@@ -1,0 +1,7 @@
+# Joint candidate on cd2470e2
+
+This record covers 69bc6c30, the direct parent of ae5a0712. The Cell coordination extension is verified separately. Python 3.11 or later is sufficient to check the archived data after extracting replay.zip and running `sha256sum -c SHA256SUMS` and `python3 -IBO verify.py`.
+
+The new upstream contributes 262 changed files from 30 commits. Recorded Git modes and blob identities were checked for all. The offline worktree materialized 23,010 paths, validated bulk content against the index and retained 237 research and experiment files as Git index entries only. The full 23,247-entry tree matches the GitHub commit. The 97 overlay paths include the ordered population CLI. Both Cargo and Bazel lock bytes were preserved. This run performed a CLI build and the five-package native run under locked Cargo, with no retries. It did not run the four Bazel targets or promote a model.
+
+The 1,079 successful test names include all 1,062 from phase 218 plus 15 Temporal V2 and history cases and two population binary cases. The 39 skipped tests are excluded. The 111.168-second test duration and the six-minute CLI build do not measure production throughput. The 44 observed executable names include non-test programs. exact.zb64 data contains redacted build and test logs and the executable inventory. The job source requires the earlier host's pinned checkout and dependency store. Delta preparation is for the original capture workspace. Replaying archived verification does not require either.
