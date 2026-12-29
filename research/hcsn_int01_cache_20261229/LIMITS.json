@@ -1,0 +1,30 @@
+{
+  "artifact": "0e44cf874c9d1a246cfe5390457887d8f1fede1cc41b061aa53f6c38200769e8",
+  "service": "6832911d03de1491b5f7414b02402c5d388c1670c8ee97076c023e4428b08d69",
+  "rejections": {
+    "before_epoch": true,
+    "excess_capacity": true,
+    "invalid_tag": true,
+    "truncated": true,
+    "zero_tau": true,
+    "repeated_epoch": true,
+    "old_epoch": true,
+    "third_epoch": true
+  },
+  "mutated_exact_key_misses": [
+    "state",
+    "drive",
+    "tau",
+    "dt",
+    "last_lane_state"
+  ],
+  "repeated_decision_calls": 16,
+  "prior_epoch_replay_misses": 2,
+  "evictions": 1,
+  "surviving_vectors": 30,
+  "arena_bytes": 15360,
+  "corrupted_hit_disagrees_with_uncached": true,
+  "first_projection_unchanged": true,
+  "worker_alone_detects_corrupt_hit": false,
+  "host_fault_injected": false
+}
