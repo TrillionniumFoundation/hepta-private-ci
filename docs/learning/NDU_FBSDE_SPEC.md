@@ -1240,6 +1240,25 @@ contribute to the total failure probability. Adaptive research rounds require
 fresh samples and a summable predeclared error allocation. The current captured
 CLIP integration split is not such a calibration or an independent final test.
 
+### Signed continuation enclosures
+
+The [signed calibration analysis](../../experiments/multimodal_output_portfolio/SIGNED_CALIBRATION_ENCLOSURES.md)
+propagates lower and upper continuation errors on the same simultaneous
+fresh-data event. Positivity of transition rows and monotonicity of the exact
+Riccati map give value intervals by backward induction. With identical inputs,
+these intervals refine the symmetric residual-radius construction. They give
+a direct optimal-value versus policy-value regret bound and a sufficient
+candidate-improvement condition by separated endpoints.
+
+Known terminal values initialize the signed error exactly. Unknown terminal
+values require a separately justified enclosure and any associated probability
+allocation. Empty intersections with the declared range are rejected.
+The fixed rational reference covers 648 finite models and 10,368 policies;
+944,257 exact checks passed. Its intervals contain known oracle means, so this
+is an algebraic verification rather than a sampled calibration experiment.
+Floating implementations need outward rounding. Changed clocks, disclosure
+chronology, model error and encoder abstraction still require their own bounds.
+
 ### Circuit-level controls and continuation semantics
 
 In the augmented control model, include activation/routing, resource allocation,
