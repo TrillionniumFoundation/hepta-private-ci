@@ -1,5 +1,5 @@
 {
-  "current_sha256": "8a49da6de32cf2440a6a31ab367ac06490bbdc7a66648ed0e01bf08902bb3eb9",
+  "current_sha256": "86aca87130b6ca72debf96744c64e43c99beac78703166e7df3e5e05314a0a10",
   "edits": [
     {
       "current_end": 18,
@@ -92,8 +92,20 @@
       "original_text": ""
     },
     {
-      "current_end": 642,
-      "current_start": 634,
+      "current_end": 585,
+      "current_start": 581,
+      "current_text": "    #[cfg(feature = \"hia-native\")]\n    codex_utils_hia_native::fd_sync::sync_all(&file)\n        .map_err(|error| io_error(operation, error.kind()))?;\n    #[cfg(not(feature = \"hia-native\"))]\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 600,
+      "current_start": 592,
+      "current_text": "#[cfg(all(unix, feature = \"hia-native\"))]\nfn sync_parent(parent: &Path) -> Result<(), PlannerJournalStoreError> {\n    File::open(parent)\n        .and_then(|directory| codex_utils_hia_native::fd_sync::sync_all(&directory))\n        .map_err(|error| io_error(\"sync journal directory\", error.kind()))\n}\n\n#[cfg(all(unix, not(feature = \"hia-native\")))]\n",
+      "original_text": "#[cfg(unix)]\n"
+    },
+    {
+      "current_end": 653,
+      "current_start": 645,
       "current_text": "\n#[cfg(test)]\n#[path = \"planner_journal_store_cas_tests.rs\"]\nmod cas_tests;\n\n#[cfg(test)]\n#[path = \"planner_journal_durable_commit_tests.rs\"]\nmod durable_commit_tests;\n",
       "original_text": ""
     }

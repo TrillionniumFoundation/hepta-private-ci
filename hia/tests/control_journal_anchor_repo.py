@@ -16,17 +16,28 @@ from prompt_portfolio_selection_repo import checked_row, command, clean_environm
 from prompt_portfolio_selection_compile_originals import verify
 from intuition_request_admission_oracle import original_toolchain_snapshot
 from test_network_host_abi import native_inputs, recheck_inputs
+from fd_admission import admit as admit_fd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 FIXTURE = ROOT / FIXTURE_REL
 MODULE = 'control_journal_anchor'
 CALLER_MODULES = (*JOURNAL_MODULES, MODULE)
+CALLER_PLATFORM_COMPONENTS = ('fd_sync',)
+PLATFORM_SOURCE_PATHS = (
+    'hia/tests/fd_admission.py', 'hia/fd_build.py', 'hia/fd_archive.py',
+    'hia/tests/native_archive_admission.py', 'hia/tests/native_producer_admission.py',
+    'hia/build.py', 'hia/cargo_build.rs', 'hia/cargo_fd_build.rs',
+    'hia/cargo_fd_elf.rs', 'hia/fd_sync.hepta', 'hia/fd_sync_syscalls.S',
+    'hia/fd_sync.contract.json', 'hia/fd_sync.provenance.json',
+    'codex-rs/utils/hia-native/src/fd_sync.rs',
+)
 OWNER_PATTERNS = (*JOURNAL_PATTERNS, 'journal_anchor_*.rs')
 SUPPORT = tuple(dict.fromkeys((
     'control_journal_anchor_originals.py', 'control_journal_anchor_cases.py',
     'control_journal_anchor_native_probe.py', 'control_journal_anchor_projection.py',
-    'control_journal_anchor_repo.py', 'test_control_journal_anchor_abi.py', *JOURNAL_SUPPORT)))
+    'control_journal_anchor_repo.py', 'test_control_journal_anchor_abi.py',
+    'fd_admission.py', *JOURNAL_SUPPORT)))
 CURRENT_APPEND = b'\n#[path = "anchor_current_access.rs"]\npub mod original_anchor_access;\n'
 
 
@@ -44,6 +55,8 @@ def prepare(args, work, report):
     assert contract['schema'] == 'codex.hia.control-journal-anchor-buffer-contract.v1'
     assert contract['module'] == MODULE and contract['borrowed_buffer_capacity'] == 1048576
     assert contract['native_calling_convention'] == 'borrowed-buffers-u32-v1'
+    assert contract['caller_platform_components'] == list(CALLER_PLATFORM_COMPONENTS)
+    assert set(CALLER_PLATFORM_COMPONENTS) <= set(build['platform_components'])
     assert (contract['reference']['revision'], contract['reference']['tree']) == (REVISION, TREE)
     assert contract['reference']['manifest_sha256'] == MANIFEST_SHA
     kernel = track(report, ROOT / ('hia/' + MODULE + '.hepta'))
@@ -55,6 +68,17 @@ def prepare(args, work, report):
         seen.add(row['path'])
         checked_row(ROOT, row, report)
     assert {'hia/tests/' + name for name in SUPPORT} <= seen
+    assert set(PLATFORM_SOURCE_PATHS) <= seen
+    platforms = {}
+    for component in CALLER_PLATFORM_COMPONENTS:
+        bound = admit_fd(native, component)
+        for input_path, digest in bound.items():
+            assert track(report, input_path)['sha256'] == digest
+        platforms[component] = dict(
+            entry_profile=build['platform_components'][component]['entry_profile'],
+            archive=track(report, native / ('libcodex_hia_' + component + '.a')),
+            complete_platform_input_count=len(bound), file_io_executed=False)
+    report['actual_caller_platform_admission'] = platforms
     assert {'codex-rs/utils/hia-native/src/' + name + '.rs' for name in CALLER_MODULES} <= seen
     for name in ('planner_journal_store.rs', 'planner_journal_store_tests.rs',
                  'journal_anchor_native.rs', 'journal_anchor_native_tests.rs', 'planner_journal_store_cas_tests.rs', 'planner_journal_durable_commit_tests.rs'):
@@ -124,11 +148,12 @@ def callers(spec, work, report):
     bridge_source = ROOT / 'codex-rs/utils/hia-native/src/lib.rs'
     track(report, bridge_source)
     track(report, bridge_source.parent / 'borrowed.rs')
-    for module in CALLER_MODULES:
+    linked = (*CALLER_MODULES, *CALLER_PLATFORM_COMPONENTS)
+    for module in linked:
         track(report, bridge_source.parent / (module + '.rs'))
         track(report, spec['native'] / ('libcodex_hia_' + module + '.a'))
-    features = [part for module in CALLER_MODULES for part in ('--cfg', 'feature="' + module.replace('_', '-') + '"')]
-    archives = [part for module in CALLER_MODULES for part in ('-l', 'static=codex_hia_' + module)]
+    features = [part for module in linked for part in ('--cfg', 'feature="' + module.replace('_', '-') + '"')]
+    archives = [part for module in linked for part in ('-l', 'static=codex_hia_' + module)]
     profiles = {}
     expected = spec['expected'].read_bytes()
     for profile, row in report['original_profiles'].items():
@@ -159,8 +184,10 @@ def callers(spec, work, report):
     assert len(profiles) == 4
     report.update(actual_current_source=copied, actual_current_profiles=profiles,
         actual_current_default_and_native_equal=True, actual_caller_native_modules=list(CALLER_MODULES),
+        actual_caller_platform_components=list(CALLER_PLATFORM_COMPONENTS),
         whole_original_driver_unchanged=True,
-        caller_scope='Complete current Planner, Journal and anchor store with fourteen-family native linkage; '
+        caller_scope='Complete current Planner, Journal and anchor store with fourteen-family native linkage '
+        'and the separately admitted fd_sync platform component; '
         'four complete original result streams. Linkage does not establish execution of other operators. '
         'The complete owner suites, nine native anchor unit tests, file durability and activation are separate.')
 

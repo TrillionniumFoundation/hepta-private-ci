@@ -10,7 +10,11 @@
       "optimized-native"
     ],
     "original_case_count": 38822,
-    "other_operator_execution_inferred_from_linkage": false
+    "other_operator_execution_inferred_from_linkage": false,
+    "platform_components": [
+      "fd_sync"
+    ],
+    "file_io_execution_inferred_from_linkage": false
   },
   "canonical": {
     "0": "expected and next heads, length and wire must be zero",
@@ -101,10 +105,10 @@
   "productionImplementation": false,
   "qualification_inputs": [
     {
-      "bytes": 423906,
-      "git_blob": "9342ab4a79e82e35daddf4e1ae09026e870e63b4",
+      "bytes": 423933,
+      "git_blob": "ca7c53ea560ef5b820718c190c4dbfa0b766ebd3",
       "path": "codex-rs/Cargo.lock",
-      "sha256": "fdd8a153087ebb0ee3d8f6d8d4a9e7d4a27148c5a94cf4ba314e56823a6443e9"
+      "sha256": "a7f6879e54ff81d671f1993de529f8155a3b48db175815ffc9a7ae172a039757"
     },
     {
       "bytes": 23649,
@@ -119,10 +123,10 @@
       "sha256": "9fcaf2183d0ad24b62a553351ae42530c21b15ed7c2513932c0bfd02d684c6f9"
     },
     {
-      "bytes": 1776,
-      "git_blob": "ff2c79d1f8cda97d2a159ab7100f644a3a5081c3",
+      "bytes": 1814,
+      "git_blob": "2da1e36a672b54de0cf6a6e1c461d5cbb78c5339",
       "path": "codex-rs/hepta-control-plane/Cargo.toml",
-      "sha256": "3d5b3860bee854a90d2ad2063ab2efed552cc9decfa7490a2d84c5a66cca9e70"
+      "sha256": "9106581a47a6e4e36a49df34ff0da59179431a179afd80df03d9d303f6e8c063"
     },
     {
       "bytes": 9542,
@@ -197,10 +201,10 @@
       "sha256": "83d3a0fcc2f1d7a759497926477e3eaef9a06b64d2d566c1fede7dc02bd2bed3"
     },
     {
-      "bytes": 7885,
-      "git_blob": "ac5ac7b5eaf9dbef67a4ca04dba3382cec61f7c2",
+      "bytes": 8396,
+      "git_blob": "3dd39c4edc4c5769c643af3378fb9739eb9ffb67",
       "path": "codex-rs/hepta-control-plane/src/journal_anchor_native.rs",
-      "sha256": "215292b0b7635bdc3460da9a8c2b5604ad635d04074f1b8cfc24ea2f646ec9b3"
+      "sha256": "bbdc32a3929a5bae632598c50889577ea6b29480ea130d0d5bff21dee6c4db03"
     },
     {
       "bytes": 11737,
@@ -329,6 +333,12 @@
       "sha256": "ae71e5e96ca55fa1f8c5c2b13423bd1177172d862b2ae67fdff000ff48dd223d"
     },
     {
+      "bytes": 12511,
+      "git_blob": "5dc27dd33305897b2c3633e2db95a599cc5a3c73",
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+      "sha256": "639d995637d37955436bed820b8cbfd95b057f7de1f77a2a4a0ee3acd192ac62"
+    },
+    {
       "bytes": 5516,
       "git_blob": "d753a4c1dfa05ec9cbf1a3090cffa17405272b8e",
       "path": "codex-rs/hepta-control-plane/src/planner_journal_native.rs",
@@ -341,10 +351,16 @@
       "sha256": "fd87dd986e41803e556a31183e8c2a7cde168cd7bfd92ede2041a9b4b75bac31"
     },
     {
-      "bytes": 18755,
-      "git_blob": "862c4ba19b60074f45e9aeb98a444747341604d5",
+      "bytes": 20225,
+      "git_blob": "087ecb95f42251744aca4f52a43a3bdaa989bc75",
       "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
-      "sha256": "f1c414108b8c20df0b578a1a9a49be1c94cf28b1b3179e3ad0f1634f2ff8fc5a"
+      "sha256": "86aca87130b6ca72debf96744c64e43c99beac78703166e7df3e5e05314a0a10"
+    },
+    {
+      "bytes": 4842,
+      "git_blob": "7b1fc0e4321ea1ec72fc179bc4d9ee13c4f30adc",
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
+      "sha256": "dc0a12d0aaee396d58a781862d9f597a90e0ce6a62111935a54c9543ed904209"
     },
     {
       "bytes": 7457,
@@ -827,16 +843,16 @@
       "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
     },
     {
-      "bytes": 5087,
-      "git_blob": "3f409e1cbc5bd0d71618d0fedcd9af16278f3f8e",
+      "bytes": 5116,
+      "git_blob": "b4e1ad39d9400e524e7c7716ff739df34642f236",
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "sha256": "65870cba22f4e2377aa8d1ca590a8fb9eb22e6d4d8196f88d58ab6ed126aa15a"
+      "sha256": "5f9bb87be1fdbec4e3400120e24695d7ac5b647a10cbd370ee646a1439322a73"
     },
     {
-      "bytes": 15628,
-      "git_blob": "95573d3f5aa22a608876d01cc1bef4d8174e1ccc",
+      "bytes": 15735,
+      "git_blob": "ba8abbf9278fdfd70998984d7236156c205382f6",
       "path": "codex-rs/utils/hia-native/build.rs",
-      "sha256": "08b7aca4897d43941bd76373e57b8192a15d19f5dd500006e9ce67e642569336"
+      "sha256": "d4d4a0bae90aa6fb6ae081bbddc40e1d96645226a3f7e47930fc8df62c4e05c8"
     },
     {
       "bytes": 1583,
@@ -863,10 +879,10 @@
       "sha256": "fee8d90c239cab0a07421766146709995439944312770057e28037dd1ead5bf3"
     },
     {
-      "bytes": 607,
-      "git_blob": "d52307c9ebfb0af8106a1568275c0e39805c3827",
+      "bytes": 568,
+      "git_blob": "37563e339ceab814a8fe59c68a0836e88851a312",
       "path": "codex-rs/utils/hia-native/src/control_finalize.rs",
-      "sha256": "6bfeaf7650432f882a223d0ee05198fea9a416d11d1e36f89a8002c25314410f"
+      "sha256": "a98e52f0cf26f0c8aa24f1d6122f8aa8778cf2bfbf5adc393e2d345388109f99"
     },
     {
       "bytes": 627,
@@ -887,10 +903,10 @@
       "sha256": "2b62a3d39e0f36f4abb3c466d3d89de0e8d2cf869ceeb6f7a5e62a85ca77d7be"
     },
     {
-      "bytes": 602,
-      "git_blob": "cf8221f4230ba119c9e9b20240e6fdca90a9dc72",
+      "bytes": 563,
+      "git_blob": "d535f897b6d52edac4307a52b865b07976c595a1",
       "path": "codex-rs/utils/hia-native/src/control_ndu_binding.rs",
-      "sha256": "7bf68d915643607abeb962b4d35c56069637a9e70c84afa9509f0cf3fe493cc4"
+      "sha256": "c457a2ee9b7c5f921f1bb663c859a232253278787c85791815e81184af55f645"
     },
     {
       "bytes": 639,
@@ -935,16 +951,22 @@
       "sha256": "6a270017baadd118e7b555f6b5aed970621b07f83509ea9a08e246727bf914de"
     },
     {
-      "bytes": 26727,
-      "git_blob": "02401d122774126f1758cdae8734a54d5a0c716d",
-      "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "sha256": "dd389147f1726a1f36b58a9c389d49c7baea88951a008787969753cbcd3be9e5"
+      "bytes": 1031,
+      "git_blob": "541f73f2138be72b4fde74fc0ef268681dce1996",
+      "path": "codex-rs/utils/hia-native/src/fd_sync.rs",
+      "sha256": "e37b86b7f64e6b0642a88bd507a9e575db6f4a757aa094a612cec0cc787c4b5c"
     },
     {
-      "bytes": 50152,
-      "git_blob": "b7909eb8c4daaf10bd4b8e0788e0c33b26b08ed4",
+      "bytes": 26872,
+      "git_blob": "7ff4665e3fb271ddfe75df6ee6271d4eb97eeab6",
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "sha256": "47493b36433ad42eef31c2fab822f4b48e62432b2766193cedb69b7cfb7a6db4"
+    },
+    {
+      "bytes": 54246,
+      "git_blob": "5819290ad1a468f901f0f4abbddbe54b55ba5daa",
       "path": "docs/modules/control.runtime/IMPLEMENTATION_MAP.json",
-      "sha256": "bb1adb91ff8f6d0cbd48ff90b154b0baafd15b488789a5592c6f390e120138e9"
+      "sha256": "1b4c7b4f542ae616b67492beb700e45a7d54ed5062692925237763f2211c86d8"
     },
     {
       "bytes": 22776,
@@ -957,6 +979,24 @@
       "git_blob": "f3ac5844f4da38b9fc991bc8eb5b09feb29cece9",
       "path": "hia/build.py",
       "sha256": "5bde9b00febcc142f8fbcdd37db2e60228bfafe5240e1a0b3fa2d20c7634b79e"
+    },
+    {
+      "bytes": 18452,
+      "git_blob": "0e349b41e4e3c01f75dd0ac340224143d170c8fc",
+      "path": "hia/cargo_build.rs",
+      "sha256": "5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288"
+    },
+    {
+      "bytes": 8009,
+      "git_blob": "baba222deb4db156fe7374a6ba794a924e87338a",
+      "path": "hia/cargo_fd_build.rs",
+      "sha256": "021eab6d7d2bfe5b986a0d2ec27107c8ac4c6604c45e32fa1748927789a42da5"
+    },
+    {
+      "bytes": 6941,
+      "git_blob": "df640bc6a62f851bfb26a4f2c292b0ebb5765db5",
+      "path": "hia/cargo_fd_elf.rs",
+      "sha256": "6504e442acb9b0220143e44618b3befbcb7a29b590dc12b769efb45f71348027"
     },
     {
       "bytes": 311425,
@@ -1043,10 +1083,46 @@
       "sha256": "c754c0b1a8741829a9ec89295abfd163ec24c55909205a63f5508c2b3828d44c"
     },
     {
-      "bytes": 262341,
-      "git_blob": "ccaf407953c4df0899ba547361ab1cde8815ff8d",
+      "bytes": 4560,
+      "git_blob": "88b8459105d948e8e3a5020238faecb220654b38",
+      "path": "hia/fd_archive.py",
+      "sha256": "20d15dddec6056e8745377501b58e000136305aae3f01cf111ab3aa7767e0ef4"
+    },
+    {
+      "bytes": 9973,
+      "git_blob": "0262d51179894666c732aa6bde7ba107c66bd6ae",
+      "path": "hia/fd_build.py",
+      "sha256": "c5d6e8b754f72bdeb2e0f2343c4dae75f4ce411b14bff339c4f691616bda37bc"
+    },
+    {
+      "bytes": 1158,
+      "git_blob": "be4e8dcc5046497e6801156bf9407f4725c0eaab",
+      "path": "hia/fd_sync.contract.json",
+      "sha256": "58d308f3045f009b48f78391283b08f318e0bacda8c7c47e4e3b172a6ce29f34"
+    },
+    {
+      "bytes": 2243,
+      "git_blob": "0ef1eb8e8cdc4416ec1f3aa31754fc57b90eb26f",
+      "path": "hia/fd_sync.hepta",
+      "sha256": "1fd2618a12e3ce58199775aa83236539c714b76535eb87546ea16bc5f634a58b"
+    },
+    {
+      "bytes": 613,
+      "git_blob": "3b12650ca745b9995ea11afc1d45b7a739d5182b",
+      "path": "hia/fd_sync.provenance.json",
+      "sha256": "aad6565bbf70cb3d781b1b7f7fc5e5a359a4af0581109a129361f91c796ac3fe"
+    },
+    {
+      "bytes": 1012,
+      "git_blob": "cf61e7a6c33fc0501e6ef862fa5d99cf067acb17",
+      "path": "hia/fd_sync_syscalls.S",
+      "sha256": "d476ac6e16af3effeccf964af2d7c37aad51b41aed70535fc2d9aed78c4bcec2"
+    },
+    {
+      "bytes": 264212,
+      "git_blob": "862e6db948df9f44c74db4b69a80803d11168350",
       "path": "hia/joint_module_roles.json",
-      "sha256": "7f2a51ea72d6875dfa758e2bf2893c10a3c84c8b4955dfb9e107b0f29e051613"
+      "sha256": "6bf2450a065c5309635b608607a6b6e751ada9f710efe0115e68ba07cdab672d"
     },
     {
       "bytes": 1828,
@@ -1145,10 +1221,10 @@
       "sha256": "425b23ec45d4f0df3897566f042c4ac01dfd2a2401bbe22fe756816c3bcae6a9"
     },
     {
-      "bytes": 13524,
-      "git_blob": "f708188a864edfb11e3e468d2d579431a6edcc17",
+      "bytes": 15191,
+      "git_blob": "262fb8a5d58e654aec39d4babc4716d11d0f2cbe",
       "path": "hia/tests/control_journal_anchor_repo.py",
-      "sha256": "43bff6374bdbc78b7a18808f72154d00b150a610bcb942b0b9b4b63ff2778be7"
+      "sha256": "b174ce25166dd02016a59dc9247ad431d03dc97cc4fc9f9294939bd5dd2eb661"
     },
     {
       "bytes": 10579,
@@ -1185,6 +1261,12 @@
       "git_blob": "51dc9ebd6725aa04a39334996a40b514418c0eac",
       "path": "hia/tests/control_planner_journal_repo.py",
       "sha256": "4216bb987e3cb50ceed131051a1e4b5da7ceaad7b6f76945e0be829dd3fbe0ec"
+    },
+    {
+      "bytes": 5290,
+      "git_blob": "e7bcd66cf64e6e945e86e6e70a851a18363d40de",
+      "path": "hia/tests/fd_admission.py",
+      "sha256": "a149ae2bf8e74c858412274f1c04f14672a1c37890232d030cc945634474cdd1"
     },
     {
       "bytes": 303,
@@ -1709,10 +1791,10 @@
       "sha256": "e9f1187a712d4fd7cc7eea83133edfccb74a30108203b2186a646a2f7b79cc7d"
     },
     {
-      "bytes": 3503,
-      "git_blob": "14f8ca23cd0c3ef9382b5d23dbd2c83a2684b6e4",
+      "bytes": 6021,
+      "git_blob": "4c5b80f2a5627aa039c34d461705ef2e21c5fcb3",
       "path": "hia/tests/fixtures/control_journal_anchor/store-default-projection.json",
-      "sha256": "38e2cf231021a5a4db4789ca240137c87ff6a89a1c77bf035f1b3cf3a9f04812"
+      "sha256": "55e080aad1b51ac4279b22de04ef2100b8b8d4df2ac577c979f80ae2c28e1365"
     },
     {
       "bytes": 321,
@@ -1823,6 +1905,18 @@
       "sha256": "c682aeb0601523139c26df3682bcdbb58ba1b747bd0776cb46c7dc04e4197283"
     },
     {
+      "bytes": 17973,
+      "git_blob": "6938e088796445e38a48d47945d23992db709915",
+      "path": "hia/tests/native_archive_admission.py",
+      "sha256": "d3cb1b3a11b1a421d176cb4530f81430eabc19f168a65c9aa64cdef3d20bb7ac"
+    },
+    {
+      "bytes": 15187,
+      "git_blob": "8a755df5335251e75ae1bb9eb53d41ed6c9a1c16",
+      "path": "hia/tests/native_producer_admission.py",
+      "sha256": "6a2e48d910e77a000cd7fba50e2e5424167d24b4f038f623a88dac33425bdfc0"
+    },
+    {
       "bytes": 7936,
       "git_blob": "f348f0636ed5553531e56865a0629f54215a187d",
       "path": "hia/tests/prompt_local_shadow_encoding_dependencies.py",
@@ -1865,6 +1959,12 @@
       "sha256": "d1c627ad9596e8ffc3cd3a9fbe8bca2025d44b1bfbcc5966f9ca5279cefd44b3"
     },
     {
+      "bytes": 7931,
+      "git_blob": "00dd1e6e7c5ddbcf47ae69bd48b8619f8c869324",
+      "path": "hia/tests/test_fd_sync_abi.py",
+      "sha256": "65d78c6270450c4d1e844e9a2fe78d6ce11b03894a0f540dcb61fe670c1d069c"
+    },
+    {
       "bytes": 30316,
       "git_blob": "2254bc916700a8dc05b00a21443c531c8178a9ca",
       "path": "hia/tests/test_network_host_abi.py",
@@ -1877,28 +1977,16 @@
       "sha256": "ca1e51d7e46b70a18cf370ce524aadf504b08a8d72889f5c5071c449ef9644ce"
     },
     {
-      "bytes": 5332,
-      "git_blob": "301fe8ed67df1b0ccfdc927e301673f9d1e0faa9",
+      "bytes": 5351,
+      "git_blob": "5d957a9c5f968b789712bac9951c42427276ab4c",
       "path": "hia/toolchain.json",
-      "sha256": "0a213b03eca4edf7bd2ff6525675cda9881093511542e1ffb657f99b5f04bc21"
+      "sha256": "3a88543f03994b42cd88eef702e54b8fd72018cd12ea09accab61938b66401ca"
     },
     {
-      "bytes": 103034,
-      "git_blob": "b4186f2a101813f3dbb7f191323bfda82bf90872",
+      "bytes": 105232,
+      "git_blob": "9d23328dcda1a566b63e71363fa3bfe97ddb3868",
       "path": "hia/validate.py",
-      "sha256": "4ff5e7bb984917f7dcb3f67b5d0e3627005e72b555ebec890220833ede027ed4"
-    },
-    {
-      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
-      "bytes": 4842,
-      "sha256": "dc0a12d0aaee396d58a781862d9f597a90e0ce6a62111935a54c9543ed904209",
-      "git_blob": "7b1fc0e4321ea1ec72fc179bc4d9ee13c4f30adc"
-    },
-    {
-      "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
-      "bytes": 12511,
-      "sha256": "639d995637d37955436bed820b8cbfd95b057f7de1f77a2a4a0ee3acd192ac62",
-      "git_blob": "5dc27dd33305897b2c3633e2db95a599cc5a3c73"
+      "sha256": "e46b2b4783cdd52ee3a8c3a7a27789b3b2a0cd75ab153e29002d10924e3289fb"
     }
   ],
   "reference": {
@@ -2039,6 +2127,27 @@
     {
       "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
       "symbol": "durable_commit_retains_real_file_state_and_recovers_after_anchor_error"
+    }
+  ],
+  "caller_platform_components": [
+    "fd_sync"
+  ],
+  "current_platform_call_sites": [
+    {
+      "caller": "atomic_replace",
+      "source": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "native_helper": "codex_utils_hia_native::fd_sync::sync_all",
+      "platform_component": "fd_sync",
+      "scope": "Borrowed temporary-file sync after write_all and before drop/rename; original io_error mapping and ordering retained.",
+      "whole_caller_migrated": false
+    },
+    {
+      "caller": "sync_parent",
+      "source": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "native_helper": "codex_utils_hia_native::fd_sync::sync_all",
+      "platform_component": "fd_sync",
+      "scope": "Borrowed opened-parent-directory sync after rename; original io_error mapping retained.",
+      "whole_caller_migrated": false
     }
   ]
 }

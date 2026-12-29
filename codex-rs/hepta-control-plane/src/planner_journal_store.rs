@@ -579,6 +579,10 @@ fn atomic_replace(
         .map_err(|error| io_error(operation, error.kind()))?;
     file.write_all(bytes)
         .map_err(|error| io_error(operation, error.kind()))?;
+    #[cfg(feature = "hia-native")]
+    codex_utils_hia_native::fd_sync::sync_all(&file)
+        .map_err(|error| io_error(operation, error.kind()))?;
+    #[cfg(not(feature = "hia-native"))]
     file.sync_all()
         .map_err(|error| io_error(operation, error.kind()))?;
     drop(file);
@@ -586,7 +590,14 @@ fn atomic_replace(
     sync_parent(parent)
 }
 
-#[cfg(unix)]
+#[cfg(all(unix, feature = "hia-native"))]
+fn sync_parent(parent: &Path) -> Result<(), PlannerJournalStoreError> {
+    File::open(parent)
+        .and_then(|directory| codex_utils_hia_native::fd_sync::sync_all(&directory))
+        .map_err(|error| io_error("sync journal directory", error.kind()))
+}
+
+#[cfg(all(unix, not(feature = "hia-native")))]
 fn sync_parent(parent: &Path) -> Result<(), PlannerJournalStoreError> {
     File::open(parent)
         .and_then(|directory| directory.sync_all())
