@@ -1,0 +1,73 @@
+{
+  "main": "5f46a2a299ed65a2cdb72d7f7a93138929f0e158",
+  "criterion": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+  "criterion_sha256": "4431814baa370678a68ef406b14572e7a04d40bb1de5e8ef0cdb6feeb98f8691",
+  "old_commit": "2ab999a899536ccd464daf4f16ab6e55ca5a6937",
+  "old_plan": "16c25bda5a7e960b87e9e90fad9c044d76e75f8d51c2ec936dff8b9f2fac5642",
+  "old_issued": "e49e68f682d8e1ee3d5af0a9b03ce19157496510ca78a0c157e26bd70d18f867",
+  "old_sources": [
+    {
+      "repo": "LuisM78/Appliances-energy-prediction-data",
+      "ref": "e3e4c27a4ae2b41b21f84b4c9ac2d822d3d0ace1",
+      "path": "energydata_complete.csv",
+      "bytes": 11979363,
+      "sha": "7535108143b2f78a0fbaa38b99ff20be5f475f96",
+      "sha256": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d"
+    },
+    {
+      "repo": "mehditalebi01/Appliances-Energy-Prediction",
+      "ref": "085434f12f0e423b8d7b6ac2d56c128a51550115",
+      "path": "energydata_complete.csv",
+      "bytes": 11959627,
+      "sha": "3c8093605ad78daa350182fd95ca2808b3d02a1d",
+      "sha256": "e7601453ceb2f346d6d721480d74438422705ce5ac5c504c1addfac540dff413"
+    }
+  ],
+  "benchmark": "numenta/NAB",
+  "ref": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+  "tasks": {
+    "server": {
+      "path": "data/realKnownCause/cpu_utilization_asg_misconfiguration.csv",
+      "size": 539274,
+      "sha": "356b8e2b87f7c5a96c225ab4acb927c948e471c2",
+      "sha256": "58ba65dc0737cfbac11b51514476d50c438d44011232144bb8d93f392df58f9f",
+      "rows": 18050,
+      "header": "timestamp,value",
+      "first": "2014-05-14 01:14:00",
+      "last": "2014-07-15 17:19:00",
+      "steps": {
+        "300": 18049
+      }
+    },
+    "mentions": {
+      "path": "data/realTweets/Twitter_volume_AAPL.csv",
+      "size": 368111,
+      "sha": "85f20538a417ca5ed13635e54190dccc2879caf8",
+      "sha256": "826f5cf404c2890784a7824f7102fd00cb134a4948e12e44ec320d095cbbc217",
+      "rows": 15902,
+      "header": "timestamp,value",
+      "first": "2015-02-26 21:42:53",
+      "last": "2015-04-23 02:47:53",
+      "steps": {
+        "300": 15901
+      }
+    }
+  },
+  "excluded": {
+    "metadata": {
+      "path": "data/realKnownCause/machine_temperature_system_failure.csv",
+      "size": 732223,
+      "sha": "7ac97fb6ef587efaf8770bfe7346e077da58ceb7",
+      "sha256": "92bf5b87fc7f9bba8ca0b7ec63ccaac8cb4a1371a258e8c29a10ae9c018d82a4",
+      "rows": 22695,
+      "header": "timestamp,value",
+      "first": "2013-12-02 21:15:00",
+      "last": "2014-02-19 15:25:00",
+      "steps": {
+        "300": 22693,
+        "-3300": 1
+      }
+    },
+    "reason": "nonmonotone clock"
+  }
+}
