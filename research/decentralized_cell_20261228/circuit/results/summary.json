@@ -1,0 +1,926 @@
+{
+  "complement_counterexample": {
+    "conclusion": "positive-single-addition greedy selection stalls; a pair adds utility",
+    "distribution": "independent balanced binary inputs",
+    "kind": "exact four-state synthetic expectation, not empirical generalization",
+    "outcomes": {
+      "both": {
+        "expected_mse": 0.0,
+        "utility_over_none": 0.25
+      },
+      "cell_a": {
+        "expected_mse": 0.25,
+        "utility_over_none": 0.0
+      },
+      "cell_b": {
+        "expected_mse": 0.25,
+        "utility_over_none": 0.0
+      },
+      "none": {
+        "expected_mse": 0.25,
+        "utility_over_none": 0.0
+      }
+    }
+  },
+  "config": {
+    "output": "/tmp/ce99-circuit-experiment/results",
+    "seeds": 10,
+    "test": 2048,
+    "train": 640,
+    "validation": 320
+  },
+  "cost_model": {
+    "count_kind": "logical per-example calls, not vectorized Python function calls",
+    "dense": "higher-budget reference (8 calls), not a fixed-budget sparse competitor",
+    "exclusions": [
+      "TLS/TCP overhead",
+      "retries",
+      "serialization time",
+      "device energy",
+      "random number generator implementation cost"
+    ],
+    "float_bytes": 4,
+    "frame_bytes": 64,
+    "router": "local ridge class scores; MACs, comparisons and exponentials counted separately",
+    "single": "validation-selected end-to-end affine/bilinear model (1 call)",
+    "transport": "coordinator mediated request and response per remote cell"
+  },
+  "duplicate_user_max_prediction_change": 3.552713678800501e-14,
+  "elapsed_seconds": 0.3925080410008377,
+  "growth_summary": {
+    "diverse_paths_1": {
+      "cell_calls_per_example": {
+        "ci95_high": 2.0,
+        "ci95_low": 2.0,
+        "mean": 2.0
+      },
+      "cell_macs_per_example": {
+        "ci95_high": 30.0,
+        "ci95_low": 30.0,
+        "mean": 30.0
+      },
+      "feature_multiplications_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "modeled_bytes_per_example": {
+        "ci95_high": 312.0,
+        "ci95_low": 312.0,
+        "mean": 312.0
+      },
+      "mse": {
+        "ci95_high": 1.89841917757681,
+        "ci95_low": 1.219179882831592,
+        "mean": 1.558799530204201
+      },
+      "normalized_skill": {
+        "ci95_high": -0.31762995904525293,
+        "ci95_low": -0.8703151090896784,
+        "mean": -0.5939725340674656
+      },
+      "rmse": {
+        "ci95_high": 1.3726900870234349,
+        "ci95_low": 1.0975432525638051,
+        "mean": 1.23511666979362
+      },
+      "router_macs_per_example": {
+        "ci95_high": 7.0,
+        "ci95_low": 7.0,
+        "mean": 7.0
+      },
+      "router_other_scalar_ops_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "success_rate": {
+        "ci95_high": 0.2944444579788731,
+        "ci95_low": 0.27069226077112696,
+        "mean": 0.282568359375
+      }
+    },
+    "diverse_paths_2": {
+      "cell_calls_per_example": {
+        "ci95_high": 2.0,
+        "ci95_low": 2.0,
+        "mean": 2.0
+      },
+      "cell_macs_per_example": {
+        "ci95_high": 30.0,
+        "ci95_low": 30.0,
+        "mean": 30.0
+      },
+      "feature_multiplications_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "modeled_bytes_per_example": {
+        "ci95_high": 312.0,
+        "ci95_low": 312.0,
+        "mean": 312.0
+      },
+      "mse": {
+        "ci95_high": 1.3862032142979135,
+        "ci95_low": 0.9163696615830813,
+        "mean": 1.1512864379404975
+      },
+      "normalized_skill": {
+        "ci95_high": -0.04456645545093152,
+        "ci95_low": -0.2692479430800427,
+        "mean": -0.1569071992654871
+      },
+      "rmse": {
+        "ci95_high": 1.1770838455307386,
+        "ci95_low": 0.9470899557667589,
+        "mean": 1.0620869006487488
+      },
+      "router_macs_per_example": {
+        "ci95_high": 14.0,
+        "ci95_low": 14.0,
+        "mean": 14.0
+      },
+      "router_other_scalar_ops_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "success_rate": {
+        "ci95_high": 0.4886017913014106,
+        "ci95_low": 0.4752653961985894,
+        "mean": 0.48193359375
+      }
+    },
+    "diverse_paths_3": {
+      "cell_calls_per_example": {
+        "ci95_high": 2.0,
+        "ci95_low": 2.0,
+        "mean": 2.0
+      },
+      "cell_macs_per_example": {
+        "ci95_high": 30.0,
+        "ci95_low": 30.0,
+        "mean": 30.0
+      },
+      "feature_multiplications_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "modeled_bytes_per_example": {
+        "ci95_high": 312.0,
+        "ci95_low": 312.0,
+        "mean": 312.0
+      },
+      "mse": {
+        "ci95_high": 0.9028519585100484,
+        "ci95_low": 0.514481824218093,
+        "mean": 0.7086668913640707
+      },
+      "normalized_skill": {
+        "ci95_high": 0.3978285488394129,
+        "ci95_low": 0.2028821407866792,
+        "mean": 0.30035534481304604
+      },
+      "rmse": {
+        "ci95_high": 0.9429660011430657,
+        "ci95_low": 0.7127743442394011,
+        "mean": 0.8278701726912334
+      },
+      "router_macs_per_example": {
+        "ci95_high": 21.0,
+        "ci95_low": 21.0,
+        "mean": 21.0
+      },
+      "router_other_scalar_ops_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "success_rate": {
+        "ci95_high": 0.6670896702256502,
+        "ci95_low": 0.6561525172743498,
+        "mean": 0.66162109375
+      }
+    },
+    "diverse_paths_4": {
+      "cell_calls_per_example": {
+        "ci95_high": 2.0,
+        "ci95_low": 2.0,
+        "mean": 2.0
+      },
+      "cell_macs_per_example": {
+        "ci95_high": 30.0,
+        "ci95_low": 30.0,
+        "mean": 30.0
+      },
+      "feature_multiplications_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "modeled_bytes_per_example": {
+        "ci95_high": 312.0,
+        "ci95_low": 312.0,
+        "mean": 312.0
+      },
+      "mse": {
+        "ci95_high": 0.459786674636095,
+        "ci95_low": 0.27337768641131555,
+        "mean": 0.3665821805237053
+      },
+      "normalized_skill": {
+        "ci95_high": 0.6807388104036931,
+        "ci95_low": 0.5915606673925606,
+        "mean": 0.6361497388981269
+      },
+      "rmse": {
+        "ci95_high": 0.6739616682385591,
+        "ci95_low": 0.5195095897351344,
+        "mean": 0.5967356289868467
+      },
+      "router_macs_per_example": {
+        "ci95_high": 28.0,
+        "ci95_low": 28.0,
+        "mean": 28.0
+      },
+      "router_other_scalar_ops_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "success_rate": {
+        "ci95_high": 0.8368831756297664,
+        "ci95_low": 0.8221011993702335,
+        "mean": 0.8294921875
+      }
+    },
+    "redundant_cell_copies_1": {
+      "cell_calls_per_example": {
+        "ci95_high": 2.0,
+        "ci95_low": 2.0,
+        "mean": 2.0
+      },
+      "cell_macs_per_example": {
+        "ci95_high": 30.0,
+        "ci95_low": 30.0,
+        "mean": 30.0
+      },
+      "feature_multiplications_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "modeled_bytes_per_example": {
+        "ci95_high": 312.0,
+        "ci95_low": 312.0,
+        "mean": 312.0
+      },
+      "mse": {
+        "ci95_high": 0.459786674636095,
+        "ci95_low": 0.27337768641131555,
+        "mean": 0.3665821805237053
+      },
+      "normalized_skill": {
+        "ci95_high": 0.6807388104036931,
+        "ci95_low": 0.5915606673925606,
+        "mean": 0.6361497388981269
+      },
+      "rmse": {
+        "ci95_high": 0.6739616682385591,
+        "ci95_low": 0.5195095897351344,
+        "mean": 0.5967356289868467
+      },
+      "router_macs_per_example": {
+        "ci95_high": 28.0,
+        "ci95_low": 28.0,
+        "mean": 28.0
+      },
+      "router_other_scalar_ops_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "success_rate": {
+        "ci95_high": 0.8368831756297664,
+        "ci95_low": 0.8221011993702335,
+        "mean": 0.8294921875
+      }
+    },
+    "redundant_cell_copies_2": {
+      "cell_calls_per_example": {
+        "ci95_high": 2.0,
+        "ci95_low": 2.0,
+        "mean": 2.0
+      },
+      "cell_macs_per_example": {
+        "ci95_high": 30.0,
+        "ci95_low": 30.0,
+        "mean": 30.0
+      },
+      "feature_multiplications_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "modeled_bytes_per_example": {
+        "ci95_high": 312.0,
+        "ci95_low": 312.0,
+        "mean": 312.0
+      },
+      "mse": {
+        "ci95_high": 0.459786674636095,
+        "ci95_low": 0.27337768641131555,
+        "mean": 0.3665821805237053
+      },
+      "normalized_skill": {
+        "ci95_high": 0.6807388104036931,
+        "ci95_low": 0.5915606673925606,
+        "mean": 0.6361497388981269
+      },
+      "rmse": {
+        "ci95_high": 0.6739616682385591,
+        "ci95_low": 0.5195095897351344,
+        "mean": 0.5967356289868467
+      },
+      "router_macs_per_example": {
+        "ci95_high": 56.0,
+        "ci95_low": 56.0,
+        "mean": 56.0
+      },
+      "router_other_scalar_ops_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "success_rate": {
+        "ci95_high": 0.8368831756297664,
+        "ci95_low": 0.8221011993702335,
+        "mean": 0.8294921875
+      }
+    },
+    "redundant_cell_copies_4": {
+      "cell_calls_per_example": {
+        "ci95_high": 2.0,
+        "ci95_low": 2.0,
+        "mean": 2.0
+      },
+      "cell_macs_per_example": {
+        "ci95_high": 30.0,
+        "ci95_low": 30.0,
+        "mean": 30.0
+      },
+      "feature_multiplications_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "modeled_bytes_per_example": {
+        "ci95_high": 312.0,
+        "ci95_low": 312.0,
+        "mean": 312.0
+      },
+      "mse": {
+        "ci95_high": 0.459786674636095,
+        "ci95_low": 0.27337768641131555,
+        "mean": 0.3665821805237053
+      },
+      "normalized_skill": {
+        "ci95_high": 0.6807388104036931,
+        "ci95_low": 0.5915606673925606,
+        "mean": 0.6361497388981269
+      },
+      "rmse": {
+        "ci95_high": 0.6739616682385591,
+        "ci95_low": 0.5195095897351344,
+        "mean": 0.5967356289868467
+      },
+      "router_macs_per_example": {
+        "ci95_high": 112.0,
+        "ci95_low": 112.0,
+        "mean": 112.0
+      },
+      "router_other_scalar_ops_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "success_rate": {
+        "ci95_high": 0.8368831756297664,
+        "ci95_low": 0.8221011993702335,
+        "mean": 0.8294921875
+      }
+    }
+  },
+  "interval": "seed-wise t(9) for 10 seeds; normal approximation for other seed counts",
+  "method_summary": {
+    "best_fixed_top2_path": {
+      "cell_calls_per_example": {
+        "ci95_high": 2.0,
+        "ci95_low": 2.0,
+        "mean": 2.0
+      },
+      "cell_macs_per_example": {
+        "ci95_high": 30.0,
+        "ci95_low": 30.0,
+        "mean": 30.0
+      },
+      "feature_multiplications_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "modeled_bytes_per_example": {
+        "ci95_high": 312.0,
+        "ci95_low": 312.0,
+        "mean": 312.0
+      },
+      "mse": {
+        "ci95_high": 1.4818095223731498,
+        "ci95_low": 0.9131208313144921,
+        "mean": 1.197465176843821
+      },
+      "normalized_skill": {
+        "ci95_high": -0.09831166128519855,
+        "ci95_low": -0.28143264378705,
+        "mean": -0.18987215253612427
+      },
+      "rmse": {
+        "ci95_high": 1.209912198210696,
+        "ci95_low": 0.9517097329658569,
+        "mean": 1.0808109655882765
+      },
+      "router_macs_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "router_other_scalar_ops_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "success_rate": {
+        "ci95_high": 0.3020673515208508,
+        "ci95_low": 0.27830374222914916,
+        "mean": 0.290185546875
+      }
+    },
+    "best_single_cell": {
+      "cell_calls_per_example": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "mean": 1.0
+      },
+      "cell_macs_per_example": {
+        "ci95_high": 70.0,
+        "ci95_low": 70.0,
+        "mean": 70.0
+      },
+      "feature_multiplications_per_example": {
+        "ci95_high": 24.0,
+        "ci95_low": 24.0,
+        "mean": 24.0
+      },
+      "modeled_bytes_per_example": {
+        "ci95_high": 176.0,
+        "ci95_low": 176.0,
+        "mean": 176.0
+      },
+      "mse": {
+        "ci95_high": 0.5092657485471422,
+        "ci95_low": 0.32790766129274684,
+        "mean": 0.41858670491994454
+      },
+      "normalized_skill": {
+        "ci95_high": 0.6186522830935749,
+        "ci95_low": 0.545446307543069,
+        "mean": 0.582049295318322
+      },
+      "rmse": {
+        "ci95_high": 0.712780257253441,
+        "ci95_low": 0.566576251634278,
+        "mean": 0.6396782544438595
+      },
+      "router_macs_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "router_other_scalar_ops_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "success_rate": {
+        "ci95_high": 0.2993255114103304,
+        "ci95_low": 0.21600651983966962,
+        "mean": 0.257666015625
+      }
+    },
+    "dense_all8_soft_mixture": {
+      "cell_calls_per_example": {
+        "ci95_high": 8.0,
+        "ci95_low": 8.0,
+        "mean": 8.0
+      },
+      "cell_macs_per_example": {
+        "ci95_high": 120.0,
+        "ci95_low": 120.0,
+        "mean": 120.0
+      },
+      "feature_multiplications_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "modeled_bytes_per_example": {
+        "ci95_high": 1248.0,
+        "ci95_low": 1248.0,
+        "mean": 1248.0
+      },
+      "mse": {
+        "ci95_high": 0.3332588949949864,
+        "ci95_low": 0.20567331303198366,
+        "mean": 0.26946610401348503
+      },
+      "normalized_skill": {
+        "ci95_high": 0.7595843617076182,
+        "ci95_low": 0.7047705530941611,
+        "mean": 0.7321774574008897
+      },
+      "rmse": {
+        "ci95_high": 0.5752836277691074,
+        "ci95_low": 0.44941118613599235,
+        "mean": 0.5123474069525499
+      },
+      "router_macs_per_example": {
+        "ci95_high": 36.0,
+        "ci95_low": 36.0,
+        "mean": 36.0
+      },
+      "router_other_scalar_ops_per_example": {
+        "ci95_high": 15.0,
+        "ci95_low": 15.0,
+        "mean": 15.0
+      },
+      "success_rate": {
+        "ci95_high": 0.6811326619058864,
+        "ci95_low": 0.6297071818441136,
+        "mean": 0.655419921875
+      }
+    },
+    "learned_top2_path": {
+      "cell_calls_per_example": {
+        "ci95_high": 2.0,
+        "ci95_low": 2.0,
+        "mean": 2.0
+      },
+      "cell_macs_per_example": {
+        "ci95_high": 30.0,
+        "ci95_low": 30.0,
+        "mean": 30.0
+      },
+      "feature_multiplications_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "modeled_bytes_per_example": {
+        "ci95_high": 312.0,
+        "ci95_low": 312.0,
+        "mean": 312.0
+      },
+      "mse": {
+        "ci95_high": 0.459786674636095,
+        "ci95_low": 0.27337768641131555,
+        "mean": 0.3665821805237053
+      },
+      "normalized_skill": {
+        "ci95_high": 0.6807388104036931,
+        "ci95_low": 0.5915606673925606,
+        "mean": 0.6361497388981269
+      },
+      "rmse": {
+        "ci95_high": 0.6739616682385591,
+        "ci95_low": 0.5195095897351344,
+        "mean": 0.5967356289868467
+      },
+      "router_macs_per_example": {
+        "ci95_high": 28.0,
+        "ci95_low": 28.0,
+        "mean": 28.0
+      },
+      "router_other_scalar_ops_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "success_rate": {
+        "ci95_high": 0.8368831756297664,
+        "ci95_low": 0.8221011993702335,
+        "mean": 0.8294921875
+      }
+    },
+    "random_top2_path": {
+      "cell_calls_per_example": {
+        "ci95_high": 2.0,
+        "ci95_low": 2.0,
+        "mean": 2.0
+      },
+      "cell_macs_per_example": {
+        "ci95_high": 30.0,
+        "ci95_low": 30.0,
+        "mean": 30.0
+      },
+      "feature_multiplications_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "modeled_bytes_per_example": {
+        "ci95_high": 312.0,
+        "ci95_low": 312.0,
+        "mean": 312.0
+      },
+      "mse": {
+        "ci95_high": 1.9025512509150355,
+        "ci95_low": 1.2235973214033635,
+        "mean": 1.5630742861591995
+      },
+      "normalized_skill": {
+        "ci95_high": -0.448248225239014,
+        "ci95_low": -0.6655643208216863,
+        "mean": -0.5569062730303501
+      },
+      "rmse": {
+        "ci95_high": 1.3771465332382093,
+        "ci95_low": 1.095198037198092,
+        "mean": 1.2361722852181507
+      },
+      "router_macs_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "router_other_scalar_ops_per_example": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "success_rate": {
+        "ci95_high": 0.2884366515221159,
+        "ci95_low": 0.26927819222788413,
+        "mean": 0.278857421875
+      }
+    }
+  },
+  "numpy_version": "2.3.5",
+  "paired_mse_differences": {
+    "learned_top2_path_minus_best_fixed_top2_path": {
+      "ci95_high": -0.6279426043312744,
+      "ci95_low": -1.0338233883089567,
+      "mean": -0.8308829963201155,
+      "seeds_learned_lower_mse": 10,
+      "total_seeds": 10
+    },
+    "learned_top2_path_minus_best_single_cell": {
+      "ci95_high": -0.02868765162708445,
+      "ci95_low": -0.07532139716539389,
+      "mean": -0.05200452439623917,
+      "seeds_learned_lower_mse": 9,
+      "total_seeds": 10
+    },
+    "learned_top2_path_minus_dense_all8_soft_mixture": {
+      "ci95_high": 0.12844795129899472,
+      "ci95_low": 0.06578420172144592,
+      "mean": 0.09711607651022032,
+      "seeds_learned_lower_mse": 0,
+      "total_seeds": 10
+    },
+    "learned_top2_path_minus_random_top2_path": {
+      "ci95_high": -0.9436709527181273,
+      "ci95_low": -1.4493132585528603,
+      "mean": -1.1964921056354938,
+      "seeds_learned_lower_mse": 10,
+      "total_seeds": 10
+    }
+  },
+  "python_version": "3.12.16",
+  "scope": "synthetic typed affine workflow; no real network or foundation model",
+  "seed_metadata": [
+    {
+      "best_fixed_path": 1,
+      "best_single_family": "interaction",
+      "best_single_ridge": 0.001,
+      "best_single_validation_mse": 0.35110630205063276,
+      "cell_parameter_count": 120,
+      "router_parameter_count": 28,
+      "router_test_accuracy": 0.822265625,
+      "seed": 0,
+      "single_parameter_count": 70,
+      "single_validation_candidate_predictions": 5120,
+      "skill_growth_domain_order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "temperature": 0.125,
+      "validation_cell_calls": 2560,
+      "validation_dense_mse": 0.21329237338564472
+    },
+    {
+      "best_fixed_path": 0,
+      "best_single_family": "interaction",
+      "best_single_ridge": 0.01,
+      "best_single_validation_mse": 0.25346712969302587,
+      "cell_parameter_count": 120,
+      "router_parameter_count": 28,
+      "router_test_accuracy": 0.82666015625,
+      "seed": 1,
+      "single_parameter_count": 70,
+      "single_validation_candidate_predictions": 5120,
+      "skill_growth_domain_order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "temperature": 0.125,
+      "validation_cell_calls": 2560,
+      "validation_dense_mse": 0.17107531013102148
+    },
+    {
+      "best_fixed_path": 3,
+      "best_single_family": "interaction",
+      "best_single_ridge": 0.01,
+      "best_single_validation_mse": 0.3807239928054723,
+      "cell_parameter_count": 120,
+      "router_parameter_count": 28,
+      "router_test_accuracy": 0.82763671875,
+      "seed": 2,
+      "single_parameter_count": 70,
+      "single_validation_candidate_predictions": 5120,
+      "skill_growth_domain_order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "temperature": 0.125,
+      "validation_cell_calls": 2560,
+      "validation_dense_mse": 0.2670965645007913
+    },
+    {
+      "best_fixed_path": 3,
+      "best_single_family": "interaction",
+      "best_single_ridge": 0.1,
+      "best_single_validation_mse": 0.5179641335452929,
+      "cell_parameter_count": 120,
+      "router_parameter_count": 28,
+      "router_test_accuracy": 0.810546875,
+      "seed": 3,
+      "single_parameter_count": 70,
+      "single_validation_candidate_predictions": 5120,
+      "skill_growth_domain_order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "temperature": 0.125,
+      "validation_cell_calls": 2560,
+      "validation_dense_mse": 0.38045408873910685
+    },
+    {
+      "best_fixed_path": 0,
+      "best_single_family": "interaction",
+      "best_single_ridge": 0.001,
+      "best_single_validation_mse": 0.4737826090683372,
+      "cell_parameter_count": 120,
+      "router_parameter_count": 28,
+      "router_test_accuracy": 0.8291015625,
+      "seed": 4,
+      "single_parameter_count": 70,
+      "single_validation_candidate_predictions": 5120,
+      "skill_growth_domain_order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "temperature": 0.125,
+      "validation_cell_calls": 2560,
+      "validation_dense_mse": 0.2705955428091977
+    },
+    {
+      "best_fixed_path": 2,
+      "best_single_family": "interaction",
+      "best_single_ridge": 0.1,
+      "best_single_validation_mse": 0.5764542718432365,
+      "cell_parameter_count": 120,
+      "router_parameter_count": 28,
+      "router_test_accuracy": 0.81494140625,
+      "seed": 5,
+      "single_parameter_count": 70,
+      "single_validation_candidate_predictions": 5120,
+      "skill_growth_domain_order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "temperature": 0.125,
+      "validation_cell_calls": 2560,
+      "validation_dense_mse": 0.36161099819968967
+    },
+    {
+      "best_fixed_path": 3,
+      "best_single_family": "interaction",
+      "best_single_ridge": 0.01,
+      "best_single_validation_mse": 0.5743624289830888,
+      "cell_parameter_count": 120,
+      "router_parameter_count": 28,
+      "router_test_accuracy": 0.80517578125,
+      "seed": 6,
+      "single_parameter_count": 70,
+      "single_validation_candidate_predictions": 5120,
+      "skill_growth_domain_order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "temperature": 0.125,
+      "validation_cell_calls": 2560,
+      "validation_dense_mse": 0.3697811913107515
+    },
+    {
+      "best_fixed_path": 2,
+      "best_single_family": "interaction",
+      "best_single_ridge": 0.01,
+      "best_single_validation_mse": 0.523966899390086,
+      "cell_parameter_count": 120,
+      "router_parameter_count": 28,
+      "router_test_accuracy": 0.83642578125,
+      "seed": 7,
+      "single_parameter_count": 70,
+      "single_validation_candidate_predictions": 5120,
+      "skill_growth_domain_order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "temperature": 0.125,
+      "validation_cell_calls": 2560,
+      "validation_dense_mse": 0.3992430973424339
+    },
+    {
+      "best_fixed_path": 0,
+      "best_single_family": "interaction",
+      "best_single_ridge": 0.001,
+      "best_single_validation_mse": 0.4047207686870925,
+      "cell_parameter_count": 120,
+      "router_parameter_count": 28,
+      "router_test_accuracy": 0.8134765625,
+      "seed": 8,
+      "single_parameter_count": 70,
+      "single_validation_candidate_predictions": 5120,
+      "skill_growth_domain_order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "temperature": 0.125,
+      "validation_cell_calls": 2560,
+      "validation_dense_mse": 0.22457648220174162
+    },
+    {
+      "best_fixed_path": 3,
+      "best_single_family": "interaction",
+      "best_single_ridge": 0.01,
+      "best_single_validation_mse": 0.22120152213550365,
+      "cell_parameter_count": 120,
+      "router_parameter_count": 28,
+      "router_test_accuracy": 0.82763671875,
+      "seed": 9,
+      "single_parameter_count": 70,
+      "single_validation_candidate_predictions": 5120,
+      "skill_growth_domain_order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "temperature": 0.125,
+      "validation_cell_calls": 2560,
+      "validation_dense_mse": 0.16112010928526535
+    }
+  ],
+  "source_sha256": "7d48010a5752a33d01c1fa939875dd22379157def1f63e73880e52b7797186fe",
+  "topology": "supplied typed paths; operators and routing are learned, topology is not"
+}
