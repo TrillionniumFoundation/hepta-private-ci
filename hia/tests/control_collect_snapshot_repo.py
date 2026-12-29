@@ -14,6 +14,7 @@ from prompt_portfolio_selection_repo import checked_row, command, compiler, trac
 from prompt_local_shadow_encoding_dependencies import ORIGINAL_PACKAGES, REGISTRY, prepare_sha2
 from intuition_request_admission_oracle import original_toolchain_snapshot
 from test_network_host_abi import native_inputs, recheck_inputs
+from control_snapshot_ingress_preservation import admit_snapshot_ingress
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent.parent
@@ -71,6 +72,7 @@ def frozen_sources(work,report):
     assert current.read_bytes().count(blocks["original_collect_function"])==1
     current=ROOT/manifest["files"]["ingress"]["source_path"];track(report,current)
     assert current.read_bytes().count(blocks["original_public_function"])==1
+    admit_snapshot_ingress(current.read_bytes(),files["ingress"])
     directory=work/"original-source";directory.mkdir()
     materialized={
         "planner.rs":files["planner"]+b'\n#[path="raw_oracle.rs"]\npub mod raw_oracle;\n',
@@ -147,6 +149,7 @@ def prepare(args,work,report):
     for filename,symbol in (("control_collect_snapshot.so","f0"),
                             ("libcodex_hia_control_collect_snapshot.so","codex_hia_control_collect_snapshot")):
         libraries.append(dict(track(report,native/filename),symbol=symbol))
+    track(report,HERE/"control_snapshot_ingress_preservation.py")
     report["qualification_inputs"]=contract["qualification_inputs"]
     return dict(rustc=rustc,env=env,oracle=oracle,deps=deps,sha2=sha2,
                 libraries=libraries,native=native,toolchain_before=before,host=host,contract=contract)
