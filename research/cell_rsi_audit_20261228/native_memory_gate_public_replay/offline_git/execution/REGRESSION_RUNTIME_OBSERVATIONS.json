@@ -1,0 +1,71 @@
+{
+  "logs": {
+    "audit_recorded": true,
+    "job_id": "1a2c0352f64-49c7-11be5",
+    "stderr": {
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "original_stream": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "projected_bytes_hex": "",
+      "projected_text": "",
+      "projection": "original offsets retained; stream fields are projected",
+      "size": 0
+    },
+    "stdout": {
+      "eof": true,
+      "next_offset": 600,
+      "offset": 0,
+      "original_stream": {
+        "bytes": 600,
+        "sha256": "551ef18fc6ac70d883124e5480b46dde86a8274c9cb266a4bd4a2171a0b7e3ed"
+      },
+      "projected_bytes_hex": "7b22706173736564223a20747275652c2022636865636b73223a20392c20226661696c6564223a205b5d7d0a7b22636f6d6d616e64223a205b222f7573722f62696e2f707974686f6e33222c20222d42222c20223c4f46464c494e455f5441534b5f524f4f543e2f7265706f2f746f6f6c732f63656c6c732f6e61746976655f6d656d6f72795f676174655f7075626c69635f7265706c61795f32303236313232382f746573745f6d6174657269616c697a655f6769745f6f66666c696e652e7079222c20222d2d6769742d7265706f7369746f7279222c20223c4f46464c494e455f5441534b5f524f4f543e2f736f757263655f6f626a656374732e676974222c20222d2d6f7574707574222c20223c4f46464c494e455f5441534b5f524f4f543e2f7265706f2f72657365617263682f63656c6c5f7273695f61756469745f32303236313232382f6e61746976655f6d656d6f72795f676174655f7075626c69635f7265706c61792f6f66666c696e655f6769742f72756e5f31225d2c202272657475726e636f6465223a20302c202277616c6c5f7365636f6e6473223a20302e34333935353430323130303037333131357d0a",
+      "projected_text": "{\"passed\": true, \"checks\": 9, \"failed\": []}\n{\"command\": [\"/usr/bin/python3\", \"-B\", \"<OFFLINE_TASK_ROOT>/repo/tools/cells/native_memory_gate_public_replay_20261228/test_materialize_git_offline.py\", \"--git-repository\", \"<OFFLINE_TASK_ROOT>/source_objects.git\", \"--output\", \"<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1\"], \"returncode\": 0, \"wall_seconds\": 0.43955402100073115}\n",
+      "projection": "original offsets retained; stream fields are projected",
+      "size": 600
+    }
+  },
+  "schema": "hepta.offline-git-regression.runtime-observation.v1",
+  "source": "actual H process_status and process_read responses",
+  "status": {
+    "at_unix_ms": 1798521041785,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c0352f64-49c7-11be5",
+    "launch_nonce": "f2c6c04d77e7af1dfa901581b444eae5",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 600,
+        "stored": 600
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

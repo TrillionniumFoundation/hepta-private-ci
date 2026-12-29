@@ -1,0 +1,90 @@
+{
+  "box_intervals_independently_recomputed": 3,
+  "engineering_calls_replayed": 173,
+  "exact_quantization_bound": "38545557/140737488355328",
+  "frozen_identity_count": 52,
+  "gate_event_calls_replayed": 50072,
+  "general_machine_refinement_proved": false,
+  "i64_absolute_bound": 1521672804892672,
+  "input_result": {
+    "bytes": 10520,
+    "sha256": "34303d399bbe727798d64131abfb3b94787d13c68ed9188df0ad7a77e0eed2d3"
+  },
+  "learned_integer_bias": -13607653,
+  "learned_integer_weights": [
+    26702118,
+    -26718810,
+    23670186
+  ],
+  "memory_calls_replayed": 50084,
+  "model_sha256": "501850f0df6a6f2a8fa16f3a296cfdd47c27bff34ed0571905397731d2e0bcd4",
+  "new_evaluation_population": false,
+  "new_native_calls": 0,
+  "new_training_steps": 0,
+  "passed": true,
+  "preexecution_freeze": {
+    "bytes": 10506,
+    "sha256": "368b17d46ff4da548e070cd29871721d734dc591ad43b8cb9b7ed76d70ee5d19"
+  },
+  "profiles": [
+    {
+      "gate_calls_replayed": 33032,
+      "memory_calls_replayed": 33036,
+      "old_memory_journals_exact": true,
+      "operation_counts": [
+        33007,
+        25,
+        4
+      ],
+      "profile": "fresh_overwrite_schedule",
+      "query_payload_correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "gate_calls_replayed": 8584,
+      "memory_calls_replayed": 8588,
+      "old_memory_journals_exact": true,
+      "operation_counts": [
+        8534,
+        50,
+        4
+      ],
+      "profile": "fresh_dense_interference",
+      "query_payload_correct": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "gate_calls_replayed": 8456,
+      "memory_calls_replayed": 8460,
+      "old_memory_journals_exact": true,
+      "operation_counts": [
+        8412,
+        44,
+        4
+      ],
+      "profile": "fresh_marker_corruption_negative_control",
+      "query_payload_correct": [
+        true,
+        false,
+        false,
+        true
+      ]
+    }
+  ],
+  "schema": "hepta.native-memory-gate.independent-saved-byte-review.v1",
+  "scope": "Independent standard-library arithmetic and byte replay; no implementation import or ELF execution.",
+  "source": {
+    "bytes": 10383,
+    "sha256": "c8fe2b86a5472c06d8ca8b3c135c5818b878bb85faaed0774006605319dee07c"
+  },
+  "total_saved_native_calls_replayed": 100329,
+  "wall_seconds": 1.318886450957507
+}

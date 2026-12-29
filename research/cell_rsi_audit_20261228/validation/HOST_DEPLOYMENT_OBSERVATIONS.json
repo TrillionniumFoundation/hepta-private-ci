@@ -1,0 +1,1030 @@
+{
+  "correct_worker_path_observations": {
+    "corrects_scope": "A controller-side existence check cannot establish whether a worker-host path exists. These checks run on the configured worker x230.",
+    "paths": [
+      {
+        "directory": true,
+        "exists": true,
+        "observed_on": "x230",
+        "path": "<x230-user-home>/hepta-hia-faa85-v4-c81-r1/inputs",
+        "regular_file": false
+      },
+      {
+        "directory": false,
+        "exists": true,
+        "observed_on": "x230",
+        "path": "<x230-user-home>/hepta-hia-release-e8e4620c-270d-r3/native-helpers/x230-native-helpers.json",
+        "regular_file": true,
+        "schema_or_version": {
+          "schema": "hepta.hia.native-helpers.v1"
+        },
+        "top_level_field_names": [
+          "abi",
+          "helpers",
+          "schema",
+          "target"
+        ]
+      },
+      {
+        "directory": false,
+        "exists": true,
+        "observed_on": "x230",
+        "path": "<x230-user-home>/hepta-hia-release-e8e4620c-270d-r3/venv/bin/python3",
+        "regular_file": true
+      },
+      {
+        "directory": true,
+        "exists": true,
+        "observed_on": "x230",
+        "path": "<x230-user-home>/hepta-hia-faa85-v4-c81-r1/worker-state-mac",
+        "regular_file": false
+      },
+      {
+        "directory": true,
+        "exists": true,
+        "observed_on": "x230",
+        "path": "<x230-user-home>/hepta-hia-release-e8e4620c-270d-r3/hepta",
+        "regular_file": false
+      },
+      {
+        "directory": false,
+        "exists": true,
+        "observed_on": "x230",
+        "path": "<x230-user-home>/.local/share/hepta-runtime-hia/native-helpers/17a779bd-7b17-v1/native-helpers.json",
+        "regular_file": true,
+        "schema_or_version": {
+          "schema": "hepta.hia.native-helpers.v1"
+        },
+        "top_level_field_names": [
+          "abi",
+          "helpers",
+          "schema",
+          "target"
+        ]
+      },
+      {
+        "directory": false,
+        "exists": true,
+        "observed_on": "x230",
+        "path": "<x230-user-home>/.local/share/hepta-runtime-hia/python/cpython-3.12-z3-4.15.4.0-7b17-v1/bin/python",
+        "regular_file": true
+      },
+      {
+        "directory": true,
+        "exists": true,
+        "observed_on": "x230",
+        "path": "<x230-user-home>/.local/share/hepta-runtime-hia/sources/hepta/17a779bd834e64f50acdef296e2813e9d23daea1",
+        "regular_file": false
+      }
+    ],
+    "schema": "hepta.agentd.explicit-remote-path-observation.v1"
+  },
+  "created_utc": "2026-12-29T04:40:24.761240+00:00",
+  "domain_service_code": {
+    "desktop": [
+      {
+        "explicit_configurations": [],
+        "explicit_entrypoints": [
+          {
+            "bytes": 6850,
+            "path": "<linux-operator-home>/halogen-inference-architecture-20261008/private_uds_gateway.py",
+            "role_constant_structure": [],
+            "sha256": "ed7c4e30094cb095fd63cd2be84b3f91d72902c213871fd7261eec3f489b1af0",
+            "top_level_types_and_functions": [
+              "Handler",
+              "PrivateUnixServer",
+              "main"
+            ],
+            "type": "python-source"
+          }
+        ],
+        "manifest_path": "<linux-operator-home>/.config/systemd/user/hepta-inference-uds.service",
+        "projection_sha256": "dfac9b61f71b2c17f3136f338dc8a07f5d049e3bdb130a40e4efcfd0aa8e4c06"
+      }
+    ],
+    "pocket4": [
+      {
+        "explicit_configurations": [
+          {
+            "path": "<pocket4-user-home>/.local/share/heptatrader/laya-resident/releases/source-rollover-9250321f4091-20261019/configs/source-health.json",
+            "role_fields": [
+              {
+                "json_path": "canonical_owner_state",
+                "present": true,
+                "type": "str"
+              },
+              {
+                "entries": 2,
+                "json_path": "driver_state_directories",
+                "present": true,
+                "type": "dict"
+              },
+              {
+                "directory": true,
+                "exists": true,
+                "json_path": "evaluation_directory",
+                "path": "<pocket4-user-home>/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/evaluation",
+                "present": true,
+                "regular_file": false,
+                "type": "str"
+              },
+              {
+                "json_path": "max_pending_evaluations",
+                "present": true,
+                "type": "int"
+              },
+              {
+                "json_path": "objective/learning_rate",
+                "present": true,
+                "type": "float"
+              },
+              {
+                "directory": true,
+                "exists": true,
+                "json_path": "old_learning_root",
+                "path": "<pocket4-user-home>/.local/state/heptatrader/neuron-learning/laya-resident",
+                "present": true,
+                "regular_file": false,
+                "type": "str"
+              },
+              {
+                "json_path": "runtime_sha256/learn/laya_cell/financial_forward_witness.py",
+                "present": true,
+                "type": "str"
+              },
+              {
+                "json_path": "runtime_sha256/learn/laya_cell/model.py",
+                "present": true,
+                "type": "str"
+              },
+              {
+                "json_path": "runtime_sha256/learn/laya_cell/resident_model.py",
+                "present": true,
+                "type": "str"
+              },
+              {
+                "json_path": "runtime_sha256/learn/laya_cell/temporal_fusion_model.py",
+                "present": true,
+                "type": "str"
+              },
+              {
+                "json_path": "runtime_sha256/learn/laya_cell/tests/test_financial_forward_trust.py",
+                "present": true,
+                "type": "str"
+              },
+              {
+                "json_path": "state_admission_reserve_bytes",
+                "present": true,
+                "type": "int"
+              },
+              {
+                "json_path": "state_max_bytes",
+                "present": true,
+                "type": "int"
+              },
+              {
+                "directory": true,
+                "exists": true,
+                "json_path": "state_root",
+                "path": "<pocket4-user-home>/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533",
+                "present": true,
+                "regular_file": false,
+                "type": "str"
+              }
+            ],
+            "schema_or_version": {
+              "schema": "heptatrader.laya-resident-config.v1"
+            },
+            "top_level_field_names": [
+              "automatic_trading",
+              "base_directory",
+              "baseline_directory",
+              "candidate_directory",
+              "canonical_owner_endpoint",
+              "canonical_owner_state",
+              "completed_history_policy",
+              "completed_history_sources",
+              "control_directory",
+              "decision_attribution_registrations",
+              "driver_state_directories",
+              "evaluation_directory",
+              "export_directories",
+              "export_directory",
+              "feed_directory",
+              "feed_max_bytes",
+              "filesystem_reserve_bytes",
+              "initial_parent_directory",
+              "max_pending_evaluations",
+              "native_binary",
+              "native_binary_sha256",
+              "objective",
+              "old_learning_root",
+              "oms_path",
+              "period_path",
+              "period_sha256",
+              "period_start_ms",
+              "previous_probes_may_not_be_reused_for_promotion",
+              "profile",
+              "python",
+              "require_worker_sandbox",
+              "reward_instruments",
+              "runtime_directory",
+              "runtime_sha256",
+              "schema",
+              "seed_dataset",
+              "seed_dataset_sha256",
+              "state_admission_reserve_bytes",
+              "state_max_bytes",
+              "state_root",
+              "training_cadence_ms"
+            ],
+            "type": "json-object"
+          }
+        ],
+        "explicit_entrypoints": [],
+        "manifest_path": "<pocket4-user-home>/.config/systemd/user/heptatrader-learning-source-health.service",
+        "projection_sha256": "805b35b886e9faf57c2d7e6f25e392b83f4a229dcfeb5895c2f92795adfe7df7"
+      },
+      {
+        "explicit_configurations": [
+          {
+            "path": "<pocket4-user-home>/.config/heptatrader-neuron-learning/3a22f551b3cce0c5672fec78a8bbfa25923c62c84acfb5501a37c9460d5e470f.json",
+            "role_fields": [
+              {
+                "json_path": "objective/remote_selected_model_changed",
+                "present": true,
+                "type": "bool"
+              }
+            ],
+            "schema_or_version": {
+              "schema": "heptatrader.neuron-learning-config.v1"
+            },
+            "top_level_field_names": [
+              "accounting_module",
+              "accounting_module_sha256",
+              "automatic_cutover",
+              "execution_authority",
+              "export_dir",
+              "gpu_arch",
+              "gpu_library",
+              "gpu_library_sha256",
+              "instrument",
+              "legacy_capture",
+              "native_binary",
+              "native_binary_sha256",
+              "native_source_sha",
+              "objective",
+              "oms_path",
+              "output_dir",
+              "period_path",
+              "period_sha256",
+              "period_start_ms",
+              "python_sources_sha256",
+              "require_sandbox",
+              "schema"
+            ],
+            "type": "json-object"
+          }
+        ],
+        "explicit_entrypoints": [
+          {
+            "bytes": 18765,
+            "path": "<pocket4-user-home>/.local/share/heptatrader/neuron-learning/releases/3a22f551b3cce0c5672fec78a8bbfa25923c62c84acfb5501a37c9460d5e470f/runner.py",
+            "role_constant_structure": [
+              {
+                "name": "MODEL_CLASS",
+                "type": "str"
+              }
+            ],
+            "sha256": "557c6217eca7d3f3d18e15b7af05158d88601e54a0cfc6342710b27933f74c67",
+            "top_level_types_and_functions": [
+              "write_once",
+              "atomic",
+              "connect",
+              "config_load",
+              "Native",
+              "target_arrays",
+              "independent_counts",
+              "Learner",
+              "main"
+            ],
+            "type": "python-source"
+          }
+        ],
+        "manifest_path": "<pocket4-user-home>/.config/systemd/user/heptatrader-neuron-learning.service",
+        "projection_sha256": "60a219a44d7e4e63a1ee842079fb925ed83916ee32eb17962fad6a07dc77cbd7"
+      }
+    ]
+  },
+  "domain_service_states": {
+    "desktop": [
+      {
+        "properties": {
+          "ActiveState": "active",
+          "FragmentPath": "<linux-operator-home>/.config/systemd/user/hepta-inference-uds.service",
+          "LoadState": "loaded",
+          "SubState": "running"
+        },
+        "returncode": 0,
+        "service": "hepta-inference-uds.service",
+        "stderr_present": false
+      },
+      {
+        "properties": {
+          "ActiveState": "inactive",
+          "FragmentPath": "<linux-operator-home>/.config/systemd/user/hepta-4060-artifact-cleanup.service",
+          "LoadState": "loaded",
+          "SubState": "dead"
+        },
+        "returncode": 0,
+        "service": "hepta-4060-artifact-cleanup.service",
+        "stderr_present": false
+      }
+    ],
+    "pocket4": [
+      {
+        "properties": {
+          "ActiveState": "active",
+          "FragmentPath": "<pocket4-user-home>/.config/systemd/user/heptatrader-learning-source-health.service",
+          "LoadState": "loaded",
+          "SubState": "running"
+        },
+        "returncode": 0,
+        "service": "heptatrader-learning-source-health.service",
+        "stderr_present": false
+      },
+      {
+        "properties": {
+          "ActiveState": "inactive",
+          "FragmentPath": "<pocket4-user-home>/.config/systemd/user/heptatrader-neuron-learning.service",
+          "LoadState": "loaded",
+          "SubState": "dead"
+        },
+        "returncode": 0,
+        "service": "heptatrader-neuron-learning.service",
+        "stderr_present": false
+      }
+    ]
+  },
+  "effective_config_does_not_expose_agentd_composition_bindings": true,
+  "inference_protocol": {
+    "declared_role_paths": [],
+    "entrypoint_path": "<linux-operator-home>/halogen-inference-architecture-20261008/private_uds_gateway.py",
+    "imports": [
+      "pathlib",
+      "http.server",
+      "relay_client"
+    ],
+    "literal_request_route_comparisons": [
+      "/health",
+      "/routing",
+      "/v1/models"
+    ]
+  },
+  "inference_socket": {
+    "declared_socket_paths": [
+      {
+        "expression_type": "BinOp",
+        "name": "SOCKET",
+        "static_path_resolved": false
+      }
+    ],
+    "entrypoint": "<linux-operator-home>/halogen-inference-architecture-20261008/private_uds_gateway.py"
+  },
+  "latest_research_seam": {
+    "acknowledgements_separate_from_prediction": true,
+    "authority_posture": "DENY_ALL",
+    "exported_in_lib": true,
+    "git_blob": "c17db24407659289285e2c3fc6e6def03346a70f",
+    "implemented": true,
+    "ordinary_dispatch_installed": false,
+    "path": "codex-rs/hepta-agentd/src/research_joint_portfolio.rs"
+  },
+  "mode": "read-only; no services, slots, grants, owner state or policy altered",
+  "observation_job_ids": [
+    {
+      "host": "rog",
+      "job_id": "1a2c00a2264-49c7-11355"
+    },
+    {
+      "host": "x230",
+      "job_id": "1a2c00a290b-49c7-11356"
+    },
+    {
+      "host": "ai395",
+      "job_id": "1a2c00b6cfc-49c7-113a5"
+    },
+    {
+      "host": "desktop",
+      "job_id": "1a2c00b71f3-49c7-113a9"
+    },
+    {
+      "host": "pocket4",
+      "job_id": "1a2c00b8029-49c7-113ac"
+    },
+    {
+      "host": "mac",
+      "job_id": "1a2c00b927f-49c7-113b4"
+    },
+    {
+      "host": "main",
+      "job_id": "1a2c0106d59-49c7-11482"
+    },
+    {
+      "host": "x230",
+      "job_id": "1a2c0109e04-49c7-1148e"
+    },
+    {
+      "host": "rog",
+      "job_id": "1a2c010abf3-49c7-11494"
+    },
+    {
+      "host": "ai395",
+      "job_id": "1a2c010b5a7-49c7-11496"
+    },
+    {
+      "host": "desktop",
+      "job_id": "1a2c010c9ff-49c7-11498"
+    },
+    {
+      "host": "pocket4",
+      "job_id": "1a2c010ed2f-49c7-1149e"
+    },
+    {
+      "host": "main",
+      "job_id": "1a2c00e1ab3-49c7-11421"
+    },
+    {
+      "host": "x230",
+      "job_id": "1a2c00e2955-49c7-1142b"
+    },
+    {
+      "host": "desktop",
+      "job_id": "1a2c0128647-49c7-114f1"
+    },
+    {
+      "host": "pocket4",
+      "job_id": "1a2c012ee7c-49c7-11504"
+    },
+    {
+      "host": "desktop",
+      "job_id": "1a2c01450ec-49c7-11545"
+    },
+    {
+      "host": "pocket4",
+      "job_id": "1a2c0145894-49c7-11546"
+    }
+  ],
+  "private_originals": [
+    {
+      "bytes": 103521,
+      "name": "RAW_OBSERVATIONS.json",
+      "sha256": "cfd74ae91c7a6fd860d85d9a9cacb78ff2c5c85180e29f44050c54aafbf903dc"
+    },
+    {
+      "bytes": 11023,
+      "name": "PROBES.json",
+      "sha256": "819fc369703f0ac1ee2299d179bf1fc12233412ef09c05b01a4ebab78cd7ff40"
+    }
+  ],
+  "projection_policy": {
+    "account_home_paths": "replaced by explicit host-role placeholders",
+    "credential_or_environment_values_published": false,
+    "embedded_projection_sha256_scope": "Embedded projection hashes identify the original allowlist observations before account-home redaction. They are not hashes of the rewritten public subobjects. The public file has its own publication identity.",
+    "raw_archives_published": false,
+    "runtime_configuration_full_contents_published": false
+  },
+  "reference_document_git_blob": "9f5a5ae97587065c33a384d32c6fc22dafc2e2f9",
+  "runtime_configs": {
+    "main": {
+      "config_exists": true,
+      "config_path": "<main-user-home>/.config/hepta-runtime-mac/runtime.json",
+      "config_type": "object",
+      "host_role": "main",
+      "manifest_path": "<main-user-home>/Library/LaunchAgents/org.trillionnium.hepta.runtime-controller.plist",
+      "program_bytes": 23033712,
+      "program_resolved_path": "<main-user-home>/.local/lib/hepta-runtime/releases/ba4ff924efcf-macos-arm64-audit-start-7824/hepta-runtime",
+      "program_sha256": "89903a8872c3fdd3b7b50c547a2785690168cc26dd3a332beb3052d07e895a68",
+      "projection_sha256": "a5f9f9dc68351977e8a8def758f4481606167ea2ca7034c5a6706b6893788beb",
+      "runtime_program": "<main-user-home>/.local/lib/hepta-runtime/current/hepta-runtime",
+      "schema": "hepta.agentd.deployment-reference-observation.v1",
+      "schema_or_version": {},
+      "scope": "Only explicit service runtime-config; values under credentials/environment/private-key fields are never returned.",
+      "selected_role_field_structure": [
+        {
+          "entries": 12,
+          "json_path": "hia_worker",
+          "type": "dict"
+        },
+        {
+          "entries": 1,
+          "json_path": "hia_worker/artifact_roots",
+          "type": "list"
+        },
+        {
+          "configured_owner_host": "x230",
+          "controller_local_path_observation": {
+            "directory": false,
+            "exists": false,
+            "regular_file": false
+          },
+          "existence_checked_on": "main",
+          "json_path": "hia_worker/artifact_roots/0",
+          "owner_host_observation": {
+            "directory": true,
+            "exists": true,
+            "observed_on": "x230",
+            "regular_file": false
+          },
+          "path": "<x230-user-home>/hepta-hia-faa85-v4-c81-r1/inputs",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "json_path": "hia_worker/backend_sha256",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "json_path": "hia_worker/catalog_sha256",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "json_path": "hia_worker/host",
+          "present": true,
+          "type": "str",
+          "version_or_type": "x230"
+        },
+        {
+          "json_path": "hia_worker/memory_max_bytes",
+          "present": true,
+          "type": "int"
+        },
+        {
+          "configured_owner_host": "x230",
+          "controller_local_path_observation": {
+            "directory": false,
+            "exists": false,
+            "regular_file": false
+          },
+          "existence_checked_on": "main",
+          "json_path": "hia_worker/native_helpers_manifest",
+          "owner_host_observation": {
+            "directory": false,
+            "exists": true,
+            "observed_on": "x230",
+            "regular_file": true,
+            "schema_or_version": {
+              "schema": "hepta.hia.native-helpers.v1"
+            },
+            "top_level_field_names": [
+              "abi",
+              "helpers",
+              "schema",
+              "target"
+            ]
+          },
+          "path": "<x230-user-home>/hepta-hia-release-e8e4620c-270d-r3/native-helpers/x230-native-helpers.json",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "json_path": "hia_worker/native_helpers_sha256",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "configured_owner_host": "x230",
+          "controller_local_path_observation": {
+            "directory": false,
+            "exists": false,
+            "regular_file": false
+          },
+          "existence_checked_on": "main",
+          "json_path": "hia_worker/python_executable",
+          "owner_host_observation": {
+            "directory": false,
+            "exists": true,
+            "observed_on": "x230",
+            "regular_file": true
+          },
+          "path": "<x230-user-home>/hepta-hia-release-e8e4620c-270d-r3/venv/bin/python3",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "configured_owner_host": "x230",
+          "controller_local_path_observation": {
+            "directory": false,
+            "exists": false,
+            "regular_file": false
+          },
+          "existence_checked_on": "main",
+          "json_path": "hia_worker/state_root",
+          "owner_host_observation": {
+            "directory": true,
+            "exists": true,
+            "observed_on": "x230",
+            "regular_file": false
+          },
+          "path": "<x230-user-home>/hepta-hia-faa85-v4-c81-r1/worker-state-mac",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "json_path": "hia_worker/timeout_seconds",
+          "present": true,
+          "type": "int"
+        },
+        {
+          "json_path": "hia_worker/worker_sha256",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "configured_owner_host": "x230",
+          "controller_local_path_observation": {
+            "directory": false,
+            "exists": false,
+            "regular_file": false
+          },
+          "existence_checked_on": "main",
+          "json_path": "hia_worker/working_directory",
+          "owner_host_observation": {
+            "directory": true,
+            "exists": true,
+            "observed_on": "x230",
+            "regular_file": false
+          },
+          "path": "<x230-user-home>/hepta-hia-release-e8e4620c-270d-r3/hepta",
+          "present": true,
+          "type": "str"
+        }
+      ],
+      "top_level_field_names": [
+        "compute_router_advisory",
+        "controller_workspace_roots",
+        "hia_worker",
+        "hosts",
+        "state_dir"
+      ]
+    },
+    "x230": {
+      "config_exists": true,
+      "config_path": "<x230-user-home>/.config/hepta-runtime-operator/runtime.json",
+      "config_type": "object",
+      "host_role": "x230",
+      "manifest_path": "<x230-user-home>/.config/systemd/user/hepta-runtime-operator.service",
+      "program_bytes": 29330520,
+      "program_resolved_path": "<x230-user-home>/.local/lib/hepta-runtime/releases/operator-0b3be26a5f2cb7a5/hepta-runtime",
+      "program_sha256": "0b3be26a5f2cb7a5c35b2b67f076d9d693238990c1f9f19bc1b17c92cc433567",
+      "projection_sha256": "228cb9a3196e5acaad6e691c735dbebdd7db497b40dcfd26871f43a414f8e939",
+      "runtime_program": "<x230-user-home>/.local/lib/hepta-runtime/releases/operator-0b3be26a5f2cb7a5/hepta-runtime",
+      "schema": "hepta.agentd.deployment-reference-observation.v1",
+      "schema_or_version": {},
+      "scope": "Only explicit service runtime-config; values under credentials/environment/private-key fields are never returned.",
+      "selected_role_field_structure": [
+        {
+          "entries": 12,
+          "json_path": "hia_worker",
+          "type": "dict"
+        },
+        {
+          "json_path": "hia_worker/host",
+          "present": true,
+          "type": "str",
+          "version_or_type": "x230"
+        },
+        {
+          "entries": 1,
+          "json_path": "hia_worker/artifact_roots",
+          "type": "list"
+        },
+        {
+          "configured_owner_host": "x230",
+          "controller_local_path_observation": {
+            "directory": true,
+            "exists": true,
+            "regular_file": false
+          },
+          "existence_checked_on": "x230",
+          "json_path": "hia_worker/artifact_roots/0",
+          "owner_host_observation": {
+            "directory": true,
+            "exists": true,
+            "observed_on": "x230",
+            "regular_file": false
+          },
+          "path": "<x230-user-home>/hepta-hia-faa85-v4-c81-r1/inputs",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "json_path": "hia_worker/backend_sha256",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "json_path": "hia_worker/catalog_sha256",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "json_path": "hia_worker/memory_max_bytes",
+          "present": true,
+          "type": "int"
+        },
+        {
+          "configured_owner_host": "x230",
+          "controller_local_path_observation": {
+            "directory": false,
+            "exists": true,
+            "regular_file": true
+          },
+          "existence_checked_on": "x230",
+          "json_path": "hia_worker/native_helpers_manifest",
+          "owner_host_observation": {
+            "directory": false,
+            "exists": true,
+            "observed_on": "x230",
+            "regular_file": true,
+            "schema_or_version": {
+              "schema": "hepta.hia.native-helpers.v1"
+            },
+            "top_level_field_names": [
+              "abi",
+              "helpers",
+              "schema",
+              "target"
+            ]
+          },
+          "path": "<x230-user-home>/.local/share/hepta-runtime-hia/native-helpers/17a779bd-7b17-v1/native-helpers.json",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "json_path": "hia_worker/native_helpers_sha256",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "configured_owner_host": "x230",
+          "controller_local_path_observation": {
+            "directory": false,
+            "exists": true,
+            "regular_file": true
+          },
+          "existence_checked_on": "x230",
+          "json_path": "hia_worker/python_executable",
+          "owner_host_observation": {
+            "directory": false,
+            "exists": true,
+            "observed_on": "x230",
+            "regular_file": true
+          },
+          "path": "<x230-user-home>/.local/share/hepta-runtime-hia/python/cpython-3.12-z3-4.15.4.0-7b17-v1/bin/python",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "configured_owner_host": "x230",
+          "controller_local_path_observation": {
+            "directory": true,
+            "exists": true,
+            "regular_file": false
+          },
+          "existence_checked_on": "x230",
+          "json_path": "hia_worker/state_root",
+          "owner_host_observation": {
+            "directory": true,
+            "exists": true,
+            "observed_on": "x230",
+            "regular_file": false
+          },
+          "path": "<x230-user-home>/hepta-hia-faa85-v4-c81-r1/worker-state-mac",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "json_path": "hia_worker/timeout_seconds",
+          "present": true,
+          "type": "int"
+        },
+        {
+          "json_path": "hia_worker/worker_sha256",
+          "present": true,
+          "type": "str"
+        },
+        {
+          "configured_owner_host": "x230",
+          "controller_local_path_observation": {
+            "directory": true,
+            "exists": true,
+            "regular_file": false
+          },
+          "existence_checked_on": "x230",
+          "json_path": "hia_worker/working_directory",
+          "owner_host_observation": {
+            "directory": true,
+            "exists": true,
+            "observed_on": "x230",
+            "regular_file": false
+          },
+          "path": "<x230-user-home>/.local/share/hepta-runtime-hia/sources/hepta/17a779bd834e64f50acdef296e2813e9d23daea1",
+          "present": true,
+          "type": "str"
+        }
+      ],
+      "top_level_field_names": [
+        "controller_workspace_roots",
+        "hia_worker",
+        "hosts",
+        "state_dir"
+      ]
+    }
+  },
+  "runtime_effective_config_schema": "hepta-effective-config-v1",
+  "runtime_manifest": {
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "consumer_type": "HIAAgentService.acquire_slot/invoke_lease/release_slot",
+    "manifest_sha256": "e9525cc95adda2b6a3600f56c1f710dad75708733dfd114104622cf754a68e53",
+    "ordinary_agentd_provider_equivalence_established": false,
+    "schema": "hepta.hia.agent.manifest.v1"
+  },
+  "schema": "hepta.agentd.deployment-composition-readonly.v1",
+  "scope_limits": [
+    "Only configured Hepta runtime aliases and relevant user-service names were inspected; no exhaustive global process/container/system-service claim.",
+    "Main controller-local false existence of x230 paths is superseded only for target-host availability by the explicit x230 path observation; all configured worker paths were present there.",
+    "No ordinary Agentd Fleet Starting identity, active learning-trust loader, independent evaluator binding, Replay grant, artifact writer lease, sole ledger/witness, or six-stage owner adapter was established from these service configurations.",
+    "Absence of a field or an observed service label does not prove a resource does not exist elsewhere."
+  ],
+  "services": {
+    "ai395": {
+      "command_returncode": 0,
+      "configured_service_names": [],
+      "platform": "Linux",
+      "schema": "hepta.agentd.service-name-observation.v1",
+      "scope": "Read-only configured service names filtered to Hepta runtime and Agentd composition roles; no argv, environment values or credentials returned.",
+      "stderr_present": false,
+      "transient_job_entries_omitted": 13
+    },
+    "desktop": {
+      "command_returncode": 0,
+      "configured_service_names": [
+        {
+          "unit": "hepta-4060-artifact-cleanup.service",
+          "unit_file_state": "static"
+        },
+        {
+          "unit": "hepta-inference-uds.service",
+          "unit_file_state": "enabled"
+        },
+        {
+          "unit": "hepta-runtime-operator.service",
+          "unit_file_state": "masked"
+        },
+        {
+          "unit": "hepta-runtime-successor-canary.service",
+          "unit_file_state": "masked"
+        },
+        {
+          "unit": "hepta-runtime-v11.service",
+          "unit_file_state": "masked"
+        },
+        {
+          "unit": "hepta-4060-artifact-cleanup.timer",
+          "unit_file_state": "disabled"
+        }
+      ],
+      "platform": "Linux",
+      "schema": "hepta.agentd.service-name-observation.v1",
+      "scope": "Read-only configured service names filtered to Hepta runtime and Agentd composition roles; no argv, environment values or credentials returned.",
+      "stderr_present": false,
+      "transient_job_entries_omitted": 16
+    },
+    "main": {
+      "command_returncode": 0,
+      "configured_service_names": [
+        {
+          "label": "org.trillionnium.hepta.runtime-controller",
+          "last_exit": "0",
+          "pid_present": true
+        }
+      ],
+      "platform": "Darwin",
+      "schema": "hepta.agentd.service-name-observation.v1",
+      "scope": "Read-only configured service names filtered to Hepta runtime and Agentd composition roles; no argv, environment values or credentials returned.",
+      "stderr_present": false,
+      "transient_job_entries_omitted": 0
+    },
+    "pocket4": {
+      "command_returncode": 0,
+      "configured_service_names": [
+        {
+          "unit": "heptatrader-learning-source-health.service",
+          "unit_file_state": "enabled"
+        },
+        {
+          "unit": "heptatrader-neuron-learning.service",
+          "unit_file_state": "disabled"
+        }
+      ],
+      "platform": "Linux",
+      "schema": "hepta.agentd.service-name-observation.v1",
+      "scope": "Read-only configured service names filtered to Hepta runtime and Agentd composition roles; no argv, environment values or credentials returned.",
+      "stderr_present": false,
+      "transient_job_entries_omitted": 8
+    },
+    "rog": {
+      "command_returncode": 0,
+      "configured_service_names": [],
+      "platform": "Linux",
+      "schema": "hepta.agentd.service-name-observation.v1",
+      "scope": "Read-only configured service names filtered to Hepta runtime and Agentd composition roles; no argv, environment values or credentials returned.",
+      "stderr_present": false,
+      "transient_job_entries_omitted": 8
+    },
+    "x230": {
+      "command_returncode": 0,
+      "configured_service_names": [
+        {
+          "unit": "hepta-runtime-operator.service",
+          "unit_file_state": "enabled"
+        }
+      ],
+      "platform": "Linux",
+      "schema": "hepta.agentd.service-name-observation.v1",
+      "scope": "Read-only configured service names filtered to Hepta runtime and Agentd composition roles; no argv, environment values or credentials returned.",
+      "stderr_present": false,
+      "transient_job_entries_omitted": 1
+    }
+  },
+  "source_ref": "6bb85878eed3cacb0e1f11a18efcae0d610e734e",
+  "template_paths": [
+    {
+      "exists": false,
+      "label": "ai.hepta.gateway",
+      "manifest_path": "<main-user-home>/Library/LaunchAgents/ai.hepta.gateway.plist",
+      "regular_file": false
+    },
+    {
+      "exists": false,
+      "label": "ai.hepta.installed-live-watchdog",
+      "manifest_path": "<main-user-home>/Library/LaunchAgents/ai.hepta.installed-live-watchdog.plist",
+      "regular_file": false
+    }
+  ],
+  "ten_layer_binding_status": [
+    {
+      "conclusion": "unverified in observed service composition, not a global nonexistence claim",
+      "layer": "identity",
+      "status": "ordinary Agentd FleetRegistry Starting identity/generation not established"
+    },
+    {
+      "conclusion": "unverified in observed service composition, not a global nonexistence claim",
+      "layer": "current-owner-authority",
+      "status": "no ordinary Agentd authority-file/signer/current-generation binding established"
+    },
+    {
+      "conclusion": "unverified in observed service composition, not a global nonexistence claim",
+      "layer": "learning-evaluation-trust",
+      "status": "no activated learning trust loader or independent evaluator-principal binding established"
+    },
+    {
+      "conclusion": "unverified in observed service composition, not a global nonexistence claim",
+      "layer": "run-factory",
+      "status": "HIA slot/lease consumer exists; equivalence or adapter to AgentdIntelligenceInvocationProviderV1 not established"
+    },
+    {
+      "conclusion": "unverified in observed service composition, not a global nonexistence claim",
+      "layer": "cell-and-scorer",
+      "status": "HIA and desktop inference services exist; qualified Agentd cell/scorer binding not established"
+    },
+    {
+      "conclusion": "unverified in observed service composition, not a global nonexistence claim",
+      "layer": "selected-evaluator",
+      "status": "domain-specific evaluation directory declaration exists on pocket4; ordinary Agentd independent selected-use attestation not established"
+    },
+    {
+      "conclusion": "unverified in observed service composition, not a global nonexistence claim",
+      "layer": "policy-ledger",
+      "status": "unique ordinary Agentd learning ledger writer and independent witness binding not established"
+    },
+    {
+      "conclusion": "unverified in observed service composition, not a global nonexistence claim",
+      "layer": "replay-source",
+      "status": "ordinary Agentd Replay consumer policy/grant/revocation binding not established"
+    },
+    {
+      "conclusion": "unverified in observed service composition, not a global nonexistence claim",
+      "layer": "artifact-publication",
+      "status": "ordinary Agentd artifact writer lease/current-head/withdrawal binding not established"
+    },
+    {
+      "conclusion": "unverified in observed service composition, not a global nonexistence claim",
+      "layer": "learning-stages-and-next-use",
+      "status": "domain-specific learning services exist; six ordinary Agentd owners and next-use witness binding not established"
+    }
+  ]
+}

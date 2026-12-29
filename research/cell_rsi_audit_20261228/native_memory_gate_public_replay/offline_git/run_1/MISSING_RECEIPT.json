@@ -1,0 +1,59 @@
+{
+  "error": {
+    "message": "Command '['git', '--no-replace-objects', '-c', 'protocol.allow=never', '-C', '<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/empty.git', 'rev-parse', '--verify', 'b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286:research/cell_rsi_audit_20261228/native_memory_gate/OPERATIONS.json']' returned non-zero exit status 128.",
+    "stderr": "fatal: Needed a single revision\n",
+    "type": "CalledProcessError"
+  },
+  "explicit_fetch_commands": 0,
+  "files": [],
+  "git_commands": [
+    {
+      "command": [
+        "git",
+        "--no-replace-objects",
+        "-c",
+        "protocol.allow=never",
+        "-C",
+        "<OFFLINE_TASK_ROOT>/repo/research/cell_rsi_audit_20261228/native_memory_gate_public_replay/offline_git/run_1/local_fixtures/empty.git",
+        "rev-parse",
+        "--verify",
+        "b5b702b3f2cde8a1ae232a6ad6e005fcca1e6286:research/cell_rsi_audit_20261228/native_memory_gate/OPERATIONS.json"
+      ],
+      "returncode": 128,
+      "stderr": "fatal: Needed a single revision\n",
+      "stdout_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 0.0013976969985378673
+    }
+  ],
+  "git_transport_policy": {
+    "GIT_ALLOW_PROTOCOL": "",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "protocol.allow": "never",
+    "replace_objects": false
+  },
+  "implementation": {
+    "materializer": {
+      "bytes": 5572,
+      "sha256": "acb9aa8fda3e24457fd08da799e4ea0f01b2653ae961f68293ec2307313ddaa9"
+    },
+    "restore": {
+      "bytes": 6830,
+      "sha256": "16486e5e87ada778f9e34b9616511074b76fe8997090a536ad35c51fd7d0d5e7"
+    }
+  },
+  "network_activity_measured": false,
+  "new_native_calls": 0,
+  "new_training_steps": 0,
+  "passed": false,
+  "schema": "hepta.native-memory-gate-public-replay.offline-git-materialization.v1",
+  "scope": "Only existing Git objects are read. Missing objects reject; no automatic source acquisition. Transport policy is not a packet-capture measurement.",
+  "source_lock": {
+    "bytes": 44568,
+    "sha256": "8c6a080bc2b5cecc8f5256dd004b289c6f440cf1c08af3ffbcbd34ad2f1e5476"
+  },
+  "wall_seconds": 0.00438338899948576
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.write-identifiability.existing-byte-analysis-plan.v1",
+  "analysis_status": "posthoc diagnostic; earlier model, aggregate results and four episode targets have already been read",
+  "new_training_steps": 0,
+  "new_test_population": 0,
+  "new_native_calls": 0,
+  "input_ref": "3a461996",
+  "profile": "fresh_marker_corruption_negative_control",
+  "selected_episodes": [0, 1, 2, 3],
+  "selection_reason": "all four episodes in the previously frozen raw replay; no new selection",
+  "record_sha256": "bf808b3e20422a81d063ad40d12d15fa55960be9478d618279c04f46011dff96",
+  "record_format": "<QQQqQ",
+  "record_bytes": 40,
+  "record_count": 8460,
+  "observations": ["observed learned-gate write decisions", "their payloads and addresses", "episode boundaries and event index", "terminal query address"],
+  "excluded_from_posterior": ["hidden event kinds", "corruption mask", "legitimate target", "old prediction error", "generator seed or internal state"],
+  "additional_posthoc_task_prior": {
+    "legitimate_write_prefix_length": 64,
+    "legitimate_write_count_uniform_inclusive": [4, 8],
+    "legitimate_positions_uniform_without_replacement": true,
+    "first_two_legitimate_addresses_differ": true,
+    "false_marker_probability_exact_reference_law": {"numerator": "1", "denominator": "500"},
+    "random_draws": "ideal independent population law; not a claim that the finite public PCG64 output bank is an unknown iid distribution"
+  },
+  "frozen_calculations": [
+    "marker-only Bayes event-classification risk at the two previously evaluated corruption gaps",
+    "exact rational posterior over every compatible legitimate prefix subset",
+    "posterior query mean, variance, target support and event legitimacy marginals",
+    "posterior probability that the final observed prefix write is legitimate and its query risk",
+    "exact-phase last-write and posterior query estimate compared posthoc against the already saved target",
+    "conditional suffix overwrite probability and mean-squared-error formula",
+    "symbolic value-of-information rule for a future separately observed VERIFY signal"
+  ],
+  "fairness_limits": [
+    "The original trained gate has no time/phase input and was not trained on the corruption law.",
+    "The phase-aware and posterior diagnostics receive explicit test-generator knowledge after the original evaluation; they are not matched-prior competitors or new blind results.",
+    "Posterior predictions are computed and written without target access; targets are used only in a separate scoring function afterward.",
+    "The raw replay contains gate decisions, not all 32 input coordinates; the gate-box result conditionally connects write decisions to marker boxes.",
+    "No independent verification channel is measured or simulated here."
+  ],
+  "maximum_public_blob_bytes": 512000
+}

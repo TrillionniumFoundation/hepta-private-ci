@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.research.memory-activity-composition-independent-review.v1",
+  "reviewed_at_utc": "2026-12-29 04:08:58 UTC",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_git_blob": "6fa7819af947d52693ebdb07ea30127e50f2f6ff",
+  "prior_reviewed_git_blob": "2ad3ae9cf48a85c60c218152c912b88a3f03d7e8",
+  "reference_memory_commit": "65f56f82fb329a001d5085a8d56ac8a65b327ff8",
+  "read_method": "GitHub fetch_blob; final text read in full. Independent mathematical/source review of the four requested corrections.",
+  "status": "four_requested_corrections_addressed_within_declared_scope",
+  "corrections": [
+    {
+      "id": "zero_memory_requires_matching_future_writes",
+      "sections": [
+        "2",
+        "3"
+      ],
+      "addressed": true,
+      "finding": "M=0 now requires identical legal initial memory plus the same subsequent operations, addresses, encoded payloads and admission outcomes. The text explicitly distinguishes E_m(0)=0 from a uniform M=0."
+    },
+    {
+      "id": "match_discrete_memory_semantics",
+      "sections": [
+        "3"
+      ],
+      "addressed": true,
+      "finding": "The continuous-payload bound now requires matched initial validity, validity transitions and read/write admission, with errors measured in common decoded units. Uninitialized storage is not equated with a readable zero."
+    },
+    {
+      "id": "close_feedback_error_budgets",
+      "sections": [
+        "2",
+        "3",
+        "4"
+      ],
+      "addressed": true,
+      "finding": "Payload-generation error must enter delta. A common invariant budget R,M must satisfy eta*R+beta*M+epsilon<=R, each write's total error<=M, and the gate margin. The additional asynchronous-update paragraph correctly warns that untouched activity blocks can have unit gain; per-event strict contraction is not assumed automatically."
+    },
+    {
+      "id": "separate_quantized_and_float_affine_results",
+      "sections": [
+        "4"
+      ],
+      "addressed": true,
+      "finding": "N=sum(W_i*q_i)+B*2^24 and z_Q=N/2^47 are explicit. Delta_q compares z_Q to the exact-real affine evaluation of stored F32 values; comparison to the actual F32 affine result adds epsilon_affine,F32. Sigmoid rounding and the near-zero full input domain remain separate."
+    }
+  ],
+  "mathematical_scope": {
+    "conditional_activity_bound": "E_x(k)<=eta^k*E_x(0)+(1-eta^k)*(beta*M+epsilon)/(1-eta), for the declared common legal invariant domain and 0<=eta<1.",
+    "conditional_memory_bound": "Same admitted encoded stream gives M=0; matched real-payload writes with uniform total error delta give M=max(E_m(0),delta) in the slot maximum norm.",
+    "support": "The four corrections preserve the previously reviewed conditional recurrence and overwrite arguments.",
+    "not_established": [
+      "Actual whole-network eta,beta,epsilon,M or a common invariant domain",
+      "Semantic correctness or producer authorization",
+      "Formal refinement of a compiler or new native gate machine code",
+      "General RSI or superiority over other agent systems"
+    ]
+  },
+  "execution_accounting": {
+    "new_training_steps": 0,
+    "new_evaluation_samples": 0,
+    "new_native_calls": 0,
+    "experiments_rerun": false,
+    "source_files_modified": false,
+    "branch_updates": 0
+  },
+  "publication_scope": "This review is a standalone Git blob for the root agent to attach to its candidate. Reading a standalone blob does not establish branch inclusion or experimental validation."
+}

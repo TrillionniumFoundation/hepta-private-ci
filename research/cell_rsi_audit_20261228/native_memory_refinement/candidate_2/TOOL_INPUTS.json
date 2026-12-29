@@ -1,0 +1,148 @@
+{
+  "candidate_args": {
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "change": {
+      "format": "core-json",
+      "kind": "import",
+      "source": {
+        "id": "a-086c2bd0ffd54394900ee163fca7b46a",
+        "sha256": "898b5612c3ff621ef47178da6afb3187d9dc268dac00069ca1d07daea7c8051e",
+        "uri": "hia://artifacts/663f94ea3e3e43aca4eef75de58c7801"
+      }
+    },
+    "context": {
+      "id": "ctx-e29783f960294fe0af19dd03e99e5bc0",
+      "sha256": "6c48a9fd5c7400ed652956a9bfc0cf84f85f65069a4ddde522c1014944889b13"
+    },
+    "request_key": "cell-rsi-nmref-6b832395-c2-import-refresh"
+  },
+  "context_args": {
+    "baseline_program": null,
+    "budget": {
+      "cost_policy": {
+        "id": "a-29d8b281314e4d60aae3e935aee8b382",
+        "sha256": "4a818612059590dc30875a915ec9df17ab0151c7043303038d64c47594788da1",
+        "uri": "hia://artifacts/6476511c9bbf47fe870cfe2c537ee37b"
+      },
+      "max_candidates": 1,
+      "max_memory_bytes": "1073741824",
+      "max_model_tokens": 0,
+      "max_native_wall_ms": 60000,
+      "max_total_wall_ms": 600000
+    },
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "compiler_profile": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "objective": {
+      "id": "a-4baafb308bd642d3aff454e9edc26467",
+      "sha256": "98a862a222de1506be7146e2e5542bcd1da8cc56d5db79e8e2d0db64ca498a8b",
+      "uri": "hia://artifacts/846708e1e10844a7806beda7cad3dc37"
+    },
+    "request_key": "cell-rsi-nmref-6b832395-c2-context",
+    "target_profile": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "workload": {
+      "id": "a-aa7518afcb7e4bd88e0815aa120cd34a",
+      "sha256": "38e1c15c7538bd6945b919d82acf0aae5cb0c1042c82c28e836260d021daaca1",
+      "uri": "hia://artifacts/f07f551c9b3e4c01961f381548dd1a8b"
+    }
+  },
+  "core_verify_args": {
+    "base_program": null,
+    "candidate": {
+      "id": "a-a44200af61c34f2b86c0a83e655981d6",
+      "sha256": "ccd620d31b12fcd5c3db124526da54ffb77ac139b85d81c2ce29598a3e1c5b03",
+      "uri": "hia://artifacts/33b0b568414e4c41b829bfb0180aea2f"
+    },
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "claims": [
+      "core_admission"
+    ],
+    "context": {
+      "id": "ctx-e29783f960294fe0af19dd03e99e5bc0",
+      "sha256": "6c48a9fd5c7400ed652956a9bfc0cf84f85f65069a4ddde522c1014944889b13"
+    },
+    "request_key": "cell-rsi-nmref-6b832395-c2-core-admission",
+    "subject": {
+      "kind": "core"
+    },
+    "validation_profile": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    }
+  },
+  "emit_args": {
+    "backend_profile": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "candidate": {
+      "id": "a-a44200af61c34f2b86c0a83e655981d6",
+      "sha256": "ccd620d31b12fcd5c3db124526da54ffb77ac139b85d81c2ce29598a3e1c5b03",
+      "uri": "hia://artifacts/33b0b568414e4c41b829bfb0180aea2f"
+    },
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "codegen": {
+      "kind": "canonical",
+      "lowering_profile": {
+        "id": "hia-lowering-v1",
+        "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+      }
+    },
+    "context": {
+      "id": "ctx-e29783f960294fe0af19dd03e99e5bc0",
+      "sha256": "6c48a9fd5c7400ed652956a9bfc0cf84f85f65069a4ddde522c1014944889b13"
+    },
+    "output_kind": "shared",
+    "request_key": "cell-rsi-nmref-6b832395-c2-shared-emit",
+    "verification_receipts": [
+      {
+        "id": "a-e0fb3c52aedc42a3a21af0868d3e5d6e",
+        "sha256": "f00cba4ae3b3ed4356dc121f476a491447c89a7efd09ca94133d269999c1224b",
+        "uri": "hia://artifacts/08f5515418d3426eb0acb5ce5a8efb57"
+      }
+    ]
+  },
+  "native_verify_args": {
+    "base_program": null,
+    "candidate": {
+      "id": "a-a44200af61c34f2b86c0a83e655981d6",
+      "sha256": "ccd620d31b12fcd5c3db124526da54ffb77ac139b85d81c2ce29598a3e1c5b03",
+      "uri": "hia://artifacts/33b0b568414e4c41b829bfb0180aea2f"
+    },
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "claims": [
+      "lowering_refinement"
+    ],
+    "context": {
+      "id": "ctx-e29783f960294fe0af19dd03e99e5bc0",
+      "sha256": "6c48a9fd5c7400ed652956a9bfc0cf84f85f65069a4ddde522c1014944889b13"
+    },
+    "request_key": "cell-rsi-nmref-6b832395-c2-independent-native",
+    "subject": {
+      "backend_profile": {
+        "id": "hia-backend-v1",
+        "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+      },
+      "build_receipt": {
+        "id": "a-0b562303052d447f89f002e17a0b6154",
+        "sha256": "061efa970820d50074b3a8a6f2f14441b6e4be2bbf60418ad8742af0d7248c8f",
+        "uri": "hia://artifacts/c484615f3cd84d81809bf37453e1766d"
+      },
+      "kind": "native_artifact",
+      "native_artifact": {
+        "id": "a-d7c991e6a92744908f102cfa7b559798",
+        "sha256": "abe825ecd18afd220f421fd3546d763ef774bb611076d4f83b04693519ea7cf3",
+        "uri": "hia://artifacts/0485c239079646d6844cfa6c368c6978"
+      }
+    },
+    "validation_profile": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    }
+  }
+}

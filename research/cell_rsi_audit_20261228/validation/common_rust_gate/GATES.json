@@ -1,0 +1,122 @@
+{
+  "all_executed_tests_passed": true,
+  "cli_build": {
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "-p",
+      "codex-cli",
+      "--bin",
+      "codex",
+      "--message-format=json-render-diagnostics"
+    ],
+    "returncode": 0,
+    "wall_seconds": 225.59079979500166
+  },
+  "current_cli_rechecks": 3,
+  "current_cli_result": {
+    "capture_returncode": 0,
+    "cases": 3,
+    "cli_build_returncode": 0,
+    "current_cli_sha256": "d6396519453ab3a75031d2c1435389d8cd68c7f4cae7a4b804ab853e697db949",
+    "disk_free_after": 110496391168,
+    "errors": 0,
+    "failures": 0,
+    "head": "e5015a496f2f9a67975d40cd446439ed45cc4730",
+    "junit_sha256": "ed29853171ab9504949a80c9d8d0d8c2d35010bddcab88814c212de7748d49bc",
+    "passed": true,
+    "sources_and_isolated_cli_unchanged": true,
+    "suites": [
+      {
+        "errors": "0",
+        "failures": "0",
+        "name": "codex-hepta-agentd::native_terminal_capture_durable_history",
+        "skipped": "0",
+        "tests": "1"
+      },
+      {
+        "errors": "0",
+        "failures": "0",
+        "name": "codex-hepta-agentd::native_terminal_capture_durable_driver",
+        "skipped": "0",
+        "tests": "1"
+      },
+      {
+        "errors": "0",
+        "failures": "0",
+        "name": "codex-hepta-agentd::native_terminal_capture_driver",
+        "skipped": "0",
+        "tests": "1"
+      }
+    ],
+    "tree": "28f702573e913d65b9075daa180a4c0f6dc6ee8d"
+  },
+  "current_cli_tests": {
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--locked",
+      "--test",
+      "native_terminal_capture_driver",
+      "--test",
+      "native_terminal_capture_durable_driver",
+      "--test",
+      "native_terminal_capture_durable_history"
+    ],
+    "returncode": 0,
+    "wall_seconds": 2.449274475000493
+  },
+  "distinct_tests_executed": 555,
+  "final_document_gate_run": false,
+  "head": "e5015a496f2f9a67975d40cd446439ed45cc4730",
+  "later_rust_changes_certified": false,
+  "original_collector_exit_code": 1,
+  "original_collector_failure_preserved": true,
+  "receipt_recovery": {
+    "actual_junit_source": "<TASK_ROOT>/rust-common-e501/codex-rs/target/nextest/local/junit.xml",
+    "by_package": {
+      "codex-hepta-agentd": 331,
+      "codex-hepta-bellman-operator": 65,
+      "codex-hepta-ndu": 159
+    },
+    "collector_failure": "Looked for JUnit in build-cache target; actual nextest store is relative to the current workspace.",
+    "console_skipped": 6,
+    "current_cli_source_scope": "Three terminal capture cases passed with pre-existing CLI lookup; separately rebuild and revalidate them below.",
+    "executed": 555,
+    "failed": 0,
+    "fresh_after_original_source_freeze": true,
+    "head": "e5015a496f2f9a67975d40cd446439ed45cc4730",
+    "junit_sha256": "41a1b04b027deb266ac2cd5572a56a12bd1497988bd14b4b1961fa50d8a222cb",
+    "junit_skipped": 0,
+    "new_test_invocations": 0,
+    "original_collector_result_preserved": true,
+    "original_collector_returncode": 1,
+    "passed": 555,
+    "sources_unchanged": true,
+    "standard_command_returncode": 0,
+    "tree": "28f702573e913d65b9075daa180a4c0f6dc6ee8d"
+  },
+  "schema": "hepta.common-rust-gate.results.v1",
+  "standard_test_command": {
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "-p",
+      "codex-hepta-ndu",
+      "-p",
+      "codex-hepta-bellman-operator",
+      "--locked"
+    ],
+    "cwd": "<TASK_ROOT>/rust-common-e501",
+    "returncode": 0,
+    "wall_seconds": 604.7232136089988
+  },
+  "total_test_case_executions": 558,
+  "tree": "28f702573e913d65b9075daa180a4c0f6dc6ee8d",
+  "unchanged_profile_skips": 6
+}

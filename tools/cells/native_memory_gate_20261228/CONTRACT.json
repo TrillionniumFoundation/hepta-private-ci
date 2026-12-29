@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.native-memory-gate.contract.v1",
+  "symbol": "hmem_learned_gate_q24",
+  "abi": "uint64_t hmem_learned_gate_q24(int64_t q0, int64_t q1, int64_t q2)",
+  "legal_domain": "Each exact signed i64 word is in [-16777216, 16777216].",
+  "invalid_domain_return": "18446744073709551615",
+  "computation": "T = 26702118*q0 - 26718810*q1 + 23670186*q2 - 228298533634048; return uint64(T >= 0).",
+  "arithmetic": "All domain checks precede checked i64 products and additions. No cast, float, sigmoid, or coefficient computation in the host.",
+  "input_quantization": "Raw finite F32 event-code words in [-1,1] are converted by exact rational nearest-even rounding to Q24. Negative ties use floor division plus even parity.",
+  "snapshot_record_format": "<QIIIIQqQ",
+  "snapshot_record_bytes": 48,
+  "snapshot_fields": [
+    "comparison_only_prior",
+    "raw_f32_code0_bits",
+    "raw_f32_code1_bits",
+    "raw_f32_code2_bits",
+    "comparison_only_old_op",
+    "raw_address",
+    "raw_payload_q12",
+    "comparison_only_after"
+  ],
+  "host_scope": [
+    "original F32 input decoding and Q24 conversion",
+    "explicit episode RESET authorization",
+    "address one-hot decoding",
+    "exact Q12 payload decoding",
+    "readout and task identity/lineage controls"
+  ],
+  "native_scope": [
+    "frozen learned affine threshold",
+    "existing native HOLD/WRITE/RESET numeric state update"
+  ],
+  "equivalence_scope": "Whole legal domain has exact quantized affine semantics. Equivalence to original F32 sigmoid>=0.5 is proved for the three declared marker boxes at the affine-sign level and checked for every saved event; no whole-domain sigmoid equivalence claim."
+}

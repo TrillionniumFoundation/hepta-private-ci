@@ -1,0 +1,289 @@
+{
+  "schema": "hepta.cell-rsi.upstream-delta-review.v1",
+  "from": "e0ff2d9d2c6f0569d29f87dcfdc4c1da93e0f45d",
+  "to": "6bb85878eed3cacb0e1f11a18efcae0d610e734e",
+  "target_before_merge": "0db91d4e2f2a513a1f2e612c0c61a14d3151976d",
+  "commits": [
+    {
+      "sha": "280005fdee48c9254c37da8c6c2ecb3b0a385cc8",
+      "title": "docs(ndu): align PFT reference with current JMLR source and R17 evidence"
+    },
+    {
+      "sha": "c4526438808226c2aa8cc44764adcaa3054f4e8a",
+      "title": "feat(ndu): expose MP1 owner feasibility and frozen joint identities"
+    },
+    {
+      "sha": "9a3a840ad20dd0a01a04486b4610028d36660c72",
+      "title": "feat(agentd): add opt-in joint NDU portfolio research controller"
+    },
+    {
+      "sha": "0a8af105479017d1a04a56afc265e0bec62aa5c8",
+      "title": "feat(research): solve full finite-law NDU bounds with Dirichlet mixtures"
+    },
+    {
+      "sha": "6bb85878eed3cacb0e1f11a18efcae0d610e734e",
+      "title": "test(research): retain Dirichlet NDU cross-runtime evidence"
+    }
+  ],
+  "file_count": 30,
+  "total_current_blob_bytes": 354116,
+  "maximum_blob_bytes": 36131,
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "5315c43fa5eb774ae2fce2f477e05a0ab2b62df3",
+      "bytes": 16735
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/research_joint_portfolio.rs",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c17db24407659289285e2c3fc6e6def03346a70f",
+      "bytes": 12333
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/research_joint_portfolio_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "97c7af252e4f3263f31b93f0a501610c9d861f5c",
+      "bytes": 12561
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b738d45f89f134367ca98eafdfb2259ccb71d79e",
+      "bytes": 12212
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d7710dcc7906e9469cc41f3ebb2a24d0844c6185",
+      "bytes": 10621
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "714ac26c4c901a0d34abb8825ed564c818a81eae",
+      "bytes": 217
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ba324815c33cff7756b013353749a877dcceed1d",
+      "bytes": 9766
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d4f5089bbaa9592a4b952df86fe2c278543bac74",
+      "bytes": 11801
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b8c53cb4bd67b6f90dd0983431f5179bb58d5d05",
+      "bytes": 7835
+    },
+    {
+      "path": "docs/learning/ALGORITHM_SPECS.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "eb96975574a4c46d31dd25a06ddaddad22f0c5e6",
+      "bytes": 9251
+    },
+    {
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "be04f02fbc5e509ef0076bce890f1584e7bd6d5d",
+      "bytes": 36131
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/ARTIFACTS_SHA256.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "66350a8fc495bf9c672af3b918f062b85db80bf7",
+      "bytes": 3454
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/README_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "3724502839cd32a24cd50d15600b9e55b3cf425a",
+      "bytes": 6653
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/THEORY_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "3651a7dd9047bd3950625a9b4429f240cb6c96c2",
+      "bytes": 10524
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/cloud_comparison.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "0fd81826f4f95f6b583ed72d360d8cbf50e99fe4",
+      "bytes": 980
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/dirichlet_joint.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "42e26e1ca8641abc0124678f00aa86c3553382ec",
+      "bytes": 10469
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/experiment.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7f1f7d4a5802f987f1a1001c26f6d86d1d2e6bb2",
+      "bytes": 6356
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/experiment_colab.log",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b1de732e5d89eb0d7cd034868a4b9f8ba7d3f92f",
+      "bytes": 525
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/experiment_local.log",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "16420b75f4d769d869eaf61fe0191a267712fdd2",
+      "bytes": 524
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/oracle_diagnostics_colab.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "dabb2789436bb85d0be69733c0dbc4e789b7c64f",
+      "bytes": 28824
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/oracle_diagnostics_local.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "27ef39aa92a309101697be77dfb69fb9e6d77486",
+      "bytes": 28793
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/oracle_first_failure.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d83f6267accd2e3ed462ead70c28e0911952ddee",
+      "bytes": 10025
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/oracle_followup_failure.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "829781ac6d0422191e7cc9d53dcace9ccc0f3657",
+      "bytes": 23194
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/qualification_colab.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b2e9c5624b72ee7731a15c233a19c87afc045f35",
+      "bytes": 1016
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/qualification_local.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "18ffd55848ed69e7dcd698f05e2bc386f61be75c",
+      "bytes": 1015
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/results_colab.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "192d20fdf0021a28f5049e3ef7efc4527a437151",
+      "bytes": 34432
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/results_local.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ba0fd11c7668c7d7874e7ba06d92e709c502e654",
+      "bytes": 34431
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/test_dirichlet_joint.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b03bb95b0f49276092464083d90f1a53ce03ca57",
+      "bytes": 10922
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/tests_colab.log",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c0d2d05102937a58e9c74353838e3f21960772d2",
+      "bytes": 1258
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/tests_local.log",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "44ae2bc06f8d67704821e97d2ca09688954b307a",
+      "bytes": 1258
+    }
+  ],
+  "source_review": {
+    "rust_files": 9,
+    "rust_added": 2,
+    "rust_modified": 7,
+    "documentation_files": 2,
+    "finite_law_research_files": 19,
+    "controller": "Opt-in ResearchJointPortfolioV1 fixes model, target, declared semantics and MP1 profile; values all eligible actions before sole choose mutation, returns DENY_ALL, and acknowledges actual successor/output separately.",
+    "order_checked": "JointEntropicActionTableV1 preserves caller order; named modalities map explicitly to MP1 text/audio/image/video order.",
+    "ordinary_cli_dispatch_installed": false,
+    "host_authentication_or_learning_loop_closed": false,
+    "cost_profile": "Fixed MP1 dense MAC profile; structural valuation work and elapsed valuation are distinct from execution latency.",
+    "mathematical_scope": "Dirichlet mixture all-row/anytime event assumes predeclared complete finite joint support, prior and fixed conditional law. Reverse-KL KKT treatment includes unseen mass. F64 has no directed-rounding statistical guarantee.",
+    "source_sha256_independently_recomputed": {
+      "dirichlet_joint.py": "70ac266fab72f6dc3f9a83e88a2349f952a53649dce16f85824737e2b9a262eb",
+      "experiment.py": "e52534336a28d650c9ac02782da3d7e3f0f79334c174eadc0601cea448236956",
+      "test_dirichlet_joint.py": "948115272eac4d7f4e481244dec9f7a44ab9fbf8b4bf6eec0c4e20575f91af57"
+    }
+  },
+  "saved_evidence_review": {
+    "local_and_colab_scientific_fields_exact_equal": true,
+    "upstream_tests_each": 8,
+    "upstream_local_tests_seconds": 3.073,
+    "upstream_colab_tests_seconds": 2.603,
+    "coverage_trials": 256,
+    "visits_per_trial": 4096,
+    "family_failures": 3,
+    "failure_indices": [
+      39,
+      106,
+      235
+    ],
+    "predeclared_still_unseen_atoms": 1021,
+    "risk_conditions": 36,
+    "new_root_training_steps": 0,
+    "new_root_native_calls": 0,
+    "new_root_scientific_experiment_runs": 0
+  },
+  "unresolved_observations": [
+    {
+      "path": "research/ndu_portfolio_audit_20261228/C2C_INDEPENDENT_REVIEW_ZH.md",
+      "observation": "The new README links this file, but reading it at the exact new main returned GitHub NOT_FOUND; its asserted separate review is not relied upon here."
+    },
+    "Rust changes affect the same Agentd crate as this branch. Existing 324-pass result is prior-source evidence; run required common-tree gates before integrated qualification.",
+    "GitHub required checks were queued at the last observed delivery head; queued is not pass or failure."
+  ],
+  "integration_policy": "Preserve all thirty upstream blobs and modes, preserve this task's distinct readiness and research files; no force update, document/CI/blob policy changes or promotion."
+}
