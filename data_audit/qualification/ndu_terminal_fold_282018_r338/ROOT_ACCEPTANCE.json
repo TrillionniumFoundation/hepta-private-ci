@@ -1,0 +1,117 @@
+{
+  "schema": "ndu.last-step-fold.root-acceptance.v1",
+  "status": "COMPLETE_SAVED_DATA_ANALYSIS",
+  "candidate": {
+    "blob": "17c8109f456de0a6232aa875a818faab8339176f",
+    "bytes": 118952,
+    "sha256": "4a5082c3951442643b7d2bfd1fb56b9bfbcadb6ec23d24b3f4e318b0c74a8eb3"
+  },
+  "workflow": {
+    "blob": "4893a13b42f9af31b6f270bd3559284000d740ac",
+    "bytes": 180950,
+    "sha256": "33e24b43823c28d0147d57eefb3f2fd02790f6ec2c17362a50d928a9ec21b7f5"
+  },
+  "intent": {
+    "blob": "6fe5af82dea1413996bfec338fbf97ffcdf425a4",
+    "bytes": 2496,
+    "sha256": "7736fe3f236435d4566b8b16c06dc2c5af7ffc96c45fd7494ec00a92e3dbda31"
+  },
+  "original_job": {
+    "host": "rog",
+    "job": "1a2c0cb4037-49c7-1353b",
+    "exit_code": 0,
+    "request_digest": "1d74bdf100871ecb508c6e08878025d60ec0879ba70dac3157fde6b8f1edce80",
+    "request_fingerprint": "2122530167191969483",
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 995,
+    "stderr_bytes": 0,
+    "both_EOF": true
+  },
+  "original_natural_run": {
+    "commit": "960279ffdbb46d1de7603939d79789af2d7d5555",
+    "RUN_RESULT_sha256": "ce8a3471360061de964ac198cca1170847907e26092855cf927115c54b29ecbe"
+  },
+  "physical_outputs": [
+    {
+      "name": "OUTER_RESULT.json",
+      "bytes": 13547,
+      "sha256": "eaa5d8c45ee40b18fa67d774584a8b6c14f73e07289943da9f1f7e8512f72360"
+    },
+    {
+      "name": "COUNTERFACTUAL_RESULT.json",
+      "bytes": 42721,
+      "sha256": "18f9455c5ac7f9f537d83fab737bcc8e30ab3d0581bf1dadd2ce149e9e96bd3d"
+    },
+    {
+      "name": "s2801-shared_hcsn-initial-counterfactual.json",
+      "bytes": 311073,
+      "sha256": "2f92f73be6b4441929a3839b79926786d51344043a9b26ddfa0fe700f8defa28"
+    },
+    {
+      "name": "s2801-ndu_policy-final-counterfactual.json",
+      "bytes": 311795,
+      "sha256": "686d43de5b2d75e273536e7e79f2928f412f4547b4cb977c401f1d92e6abd3a4"
+    },
+    {
+      "name": "s2801-risk_neutral_policy-final-counterfactual.json",
+      "bytes": 312114,
+      "sha256": "beff8b1532ac2bb6c4a23ddf0042d644da9cdbf2b3d8ad6ff92132f984dced76"
+    },
+    {
+      "name": "s2802-shared_hcsn-initial-counterfactual.json",
+      "bytes": 311563,
+      "sha256": "b569f362028fbe137024632e1b736ff98f8e4f204b61ffc07856d9605a7f40f0"
+    },
+    {
+      "name": "s2802-ndu_policy-final-counterfactual.json",
+      "bytes": 311859,
+      "sha256": "3a660ad23cbedfe9f5c2b62438f3cf887b9d7642a47eb67c8dba15b659e9d951"
+    },
+    {
+      "name": "s2802-risk_neutral_policy-final-counterfactual.json",
+      "bytes": 311871,
+      "sha256": "10a555147dd64d1956cfe04fb72c3e1c9c78eec3c10b3963690a031e86b5dba7"
+    },
+    {
+      "name": "analysis.stdout",
+      "bytes": 553,
+      "sha256": "a7f611138314aea976c1f6feca67a4affe1d9fd8bb138a2b91117cfa5460c001"
+    },
+    {
+      "name": "analysis.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_before_after_infos_equal": true,
+  "analysis_counts": {
+    "flows": 9216,
+    "fraction_operations": 64512,
+    "groups": 96,
+    "input_bytes": 4850710,
+    "output_bytes": 1870275,
+    "rows": 384,
+    "snapshots": 6
+  },
+  "analysis_seconds": 0.18272220099970582,
+  "outer_seconds": 0.24864340700150933,
+  "root_arithmetic": {
+    "bytes": 5108,
+    "sha256": "1e3875fdaf139c5e1cb50c310f0736a7d055c96ca226933e71b0c06ed84c64f6",
+    "checks_passed": 13300,
+    "scope": "Independent output joins, exact moved probability and theorem coefficient, nonlinear root gain and group means; original input verification is linked by frozen analyzer read records."
+  },
+  "source_and_input_reads_complete": true,
+  "source_before_after_identical": true,
+  "saved_summary_output_counter_excludes_own_summary_write": true,
+  "scientific_model_forwards": 0,
+  "scientific_model_backwards": 0,
+  "sparse_model_execution_performed": false,
+  "old_run_replayed": false,
+  "full_population_or_native_claim": false,
+  "negative_rows": 0,
+  "minimum_float_gain_minus_bound": 0.0020500768955328944,
+  "prior_root_predicate_correction": "Initial terminal-status predicate treated per-stream log fields as booleans; corrected to check stdout/stderr members without any H replay."
+}
