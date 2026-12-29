@@ -1887,6 +1887,12 @@
       "git_blob": "b4186f2a101813f3dbb7f191323bfda82bf90872",
       "path": "hia/validate.py",
       "sha256": "4ff5e7bb984917f7dcb3f67b5d0e3627005e72b555ebec890220833ede027ed4"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
+      "bytes": 4842,
+      "sha256": "dc0a12d0aaee396d58a781862d9f597a90e0ce6a62111935a54c9543ed904209",
+      "git_blob": "7b1fc0e4321ea1ec72fc179bc4d9ee13c4f30adc"
     }
   ],
   "reference": {
@@ -1957,5 +1963,46 @@
   "whole_owner_qualified": false,
   "whole_product_qualified": false,
   "wire": "HCPANC01 || sequence BE64 || 32 opaque digest bytes",
-  "workspace": "Any length 0..1048576; every byte preserved"
+  "workspace": "Any length 0..1048576; every byte preserved",
+  "additional_current_call_sites": [
+    {
+      "caller": "InMemoryPlannerJournalStoreV1::compare_and_commit",
+      "source": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "native_helper": "journal_anchor_native::compare_and_advance",
+      "decision_scope": "Complete actual/expected head comparison; proposed=current retains original Conflict priority without imposing an advance constraint.",
+      "whole_caller_migrated": false
+    },
+    {
+      "caller": "FilePlannerJournalStoreV1::compare_and_commit",
+      "source": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "native_helper": "journal_anchor_native::compare_and_advance",
+      "decision_scope": "Complete actual/expected head comparison; proposed=current retains original Conflict priority without imposing an advance constraint.",
+      "whole_caller_migrated": false
+    },
+    {
+      "caller": "FilePlannerJournalAnchorV1::compare_and_advance",
+      "source": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "native_helper": "journal_anchor_native::compare_and_advance",
+      "decision_scope": "Complete actual/expected head comparison; proposed=current retains original Conflict priority without imposing an advance constraint.",
+      "whole_caller_migrated": false
+    }
+  ],
+  "required_owner_regression_tests": [
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
+      "symbol": "in_memory_store_compares_the_complete_head_before_changing_bytes"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
+      "symbol": "file_store_rejects_stale_heads_before_replacing_journal_or_backup"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
+      "symbol": "file_anchor_preserves_conflict_priority_and_the_durable_head"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
+      "symbol": "file_store_reports_busy_before_reading_an_invalid_journal"
+    }
+  ]
 }

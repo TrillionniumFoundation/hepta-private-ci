@@ -1,5 +1,5 @@
 {
-  "current_sha256": "f1c414108b8c20df0b578a1a9a49be1c94cf28b1b3179e3ad0f1634f2ff8fc5a",
+  "current_sha256": "1de224e8035f2bc0ea5182f0323b8196a7250feeea8f62f9b9cb854a6df369a3",
   "edits": [
     {
       "current_end": 18,
@@ -20,45 +20,69 @@
       "original_text": ""
     },
     {
-      "current_end": 154,
-      "current_start": 150,
+      "current_end": 123,
+      "current_start": 120,
+      "current_text": "        #[cfg(feature = \"hia-native\")]\n        anchor_native::compare_and_advance(actual, expected, actual)?;\n        #[cfg(not(feature = \"hia-native\"))]\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 157,
+      "current_start": 153,
       "current_text": "        #[cfg(feature = \"hia-native\")]\n        {\n            self.head = anchor_native::compare_and_advance(self.head, expected, next)?;\n            Ok(())\n",
       "original_text": "        if self.head != expected {\n            return Err(PlannerJournalStoreError::Conflict {\n                expected,\n                actual: self.head,\n            });\n"
     },
     {
-      "current_end": 167,
-      "current_start": 155,
+      "current_end": 170,
+      "current_start": 158,
       "current_text": "        #[cfg(not(feature = \"hia-native\"))]\n        {\n            if self.head != expected {\n                return Err(PlannerJournalStoreError::Conflict {\n                    expected,\n                    actual: self.head,\n                });\n            }\n            validate_anchor_advance(self.head, next)?;\n            self.head = next;\n            Ok(())\n        }\n",
       "original_text": "        validate_anchor_advance(self.head, next)?;\n        self.head = next;\n        Ok(())\n"
     },
     {
-      "current_end": 304,
-      "current_start": 300,
+      "current_end": 223,
+      "current_start": 220,
+      "current_text": "        #[cfg(feature = \"hia-native\")]\n        anchor_native::compare_and_advance(actual, expected, actual)?;\n        #[cfg(not(feature = \"hia-native\"))]\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 302,
+      "current_start": 299,
+      "current_text": "        #[cfg(feature = \"hia-native\")]\n        anchor_native::compare_and_advance(current, expected, current)?;\n        #[cfg(not(feature = \"hia-native\"))]\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 313,
+      "current_start": 309,
       "current_text": "        #[cfg(feature = \"hia-native\")]\n        let encoded_anchor = encode_anchor(next)?;\n        #[cfg(not(feature = \"hia-native\"))]\n        let encoded_anchor = encode_anchor(next);\n",
       "original_text": ""
     },
     {
-      "current_end": 308,
-      "current_start": 307,
+      "current_end": 317,
+      "current_start": 316,
       "current_text": "            &encoded_anchor,\n",
       "original_text": "            &encode_anchor(next),\n"
     },
     {
-      "current_end": 466,
-      "current_start": 457,
+      "current_end": 475,
+      "current_start": 466,
       "current_text": "#[cfg(feature = \"hia-native\")]\nfn validate_anchor_advance(\n    current: PlannerJournalHeadV1,\n    proposed: PlannerJournalHeadV1,\n) -> Result<(), PlannerJournalStoreError> {\n    anchor_native::validate(current, proposed)\n}\n\n#[cfg(not(feature = \"hia-native\"))]\n",
       "original_text": ""
     },
     {
-      "current_end": 495,
-      "current_start": 487,
+      "current_end": 504,
+      "current_start": 496,
       "current_text": "#[cfg(feature = \"hia-native\")]\nfn encode_anchor(\n    head: PlannerJournalHeadV1,\n) -> Result<[u8; ANCHOR_BYTES], PlannerJournalStoreError> {\n    anchor_native::encode(head)\n}\n\n#[cfg(not(feature = \"hia-native\"))]\n",
       "original_text": ""
     },
     {
-      "current_end": 509,
-      "current_start": 503,
+      "current_end": 518,
+      "current_start": 512,
       "current_text": "#[cfg(feature = \"hia-native\")]\nfn decode_anchor(bytes: &[u8]) -> Result<PlannerJournalHeadV1, PlannerJournalStoreError> {\n    anchor_native::decode(bytes)\n}\n\n#[cfg(not(feature = \"hia-native\"))]\n",
+      "original_text": ""
+    },
+    {
+      "current_end": 632,
+      "current_start": 628,
+      "current_text": "\n#[cfg(test)]\n#[path = \"planner_journal_store_cas_tests.rs\"]\nmod cas_tests;\n",
       "original_text": ""
     }
   ],

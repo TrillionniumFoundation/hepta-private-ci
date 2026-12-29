@@ -118,6 +118,9 @@ impl PlannerJournalStoreV1 for InMemoryPlannerJournalStoreV1 {
         journal: &PlannerJournalV1,
     ) -> Result<PlannerJournalHeadV1, PlannerJournalStoreError> {
         let actual = journal_head_from_bytes(self.bytes.as_deref())?;
+        #[cfg(feature = "hia-native")]
+        anchor_native::compare_and_advance(actual, expected, actual)?;
+        #[cfg(not(feature = "hia-native"))]
         if actual != expected {
             return Err(PlannerJournalStoreError::Conflict { expected, actual });
         }
@@ -215,6 +218,9 @@ impl PlannerJournalStoreV1 for FilePlannerJournalStoreV1 {
         let _guard = FileLockGuard::acquire(&self.lock_path)?;
         let actual_bytes = read_optional(&self.path, "read journal before commit")?;
         let actual = journal_head_from_bytes(actual_bytes.as_deref())?;
+        #[cfg(feature = "hia-native")]
+        anchor_native::compare_and_advance(actual, expected, actual)?;
+        #[cfg(not(feature = "hia-native"))]
         if actual != expected {
             return Err(PlannerJournalStoreError::Conflict { expected, actual });
         }
@@ -291,6 +297,9 @@ impl PlannerJournalAnchorV1 for FilePlannerJournalAnchorV1 {
             Some(bytes) => decode_anchor(&bytes)?,
             None => PlannerJournalHeadV1::empty(),
         };
+        #[cfg(feature = "hia-native")]
+        anchor_native::compare_and_advance(current, expected, current)?;
+        #[cfg(not(feature = "hia-native"))]
         if current != expected {
             return Err(PlannerJournalStoreError::Conflict {
                 expected,
@@ -617,3 +626,7 @@ impl Drop for FileLockGuard {
 #[cfg(test)]
 #[path = "planner_journal_store_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "planner_journal_store_cas_tests.rs"]
+mod cas_tests;

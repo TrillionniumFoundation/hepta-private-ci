@@ -57,7 +57,7 @@ def prepare(args, work, report):
     assert {'hia/tests/' + name for name in SUPPORT} <= seen
     assert {'codex-rs/utils/hia-native/src/' + name + '.rs' for name in CALLER_MODULES} <= seen
     for name in ('planner_journal_store.rs', 'planner_journal_store_tests.rs',
-                 'journal_anchor_native.rs', 'journal_anchor_native_tests.rs'):
+                 'journal_anchor_native.rs', 'journal_anchor_native_tests.rs', 'planner_journal_store_cas_tests.rs'):
         assert 'codex-rs/hepta-control-plane/src/' + name in seen
     for path in FIXTURE.rglob('*'):
         if path.is_file():
@@ -98,7 +98,7 @@ def callers(spec, work, report):
         selected.update(owner.glob(pattern))
     required = {'planner.rs', 'planner_journal.rs', 'planner_journal_store.rs',
         'planner_journal_native.rs', 'journal_native_transport.rs', 'journal_native_admission.rs',
-        'journal_anchor_native.rs', 'journal_anchor_native_tests.rs'}
+        'journal_anchor_native.rs', 'journal_anchor_native_tests.rs', 'planner_journal_store_cas_tests.rs'}
     assert {owner / name for name in required} <= selected
     admitted = {row['path'] for row in report['qualification_inputs']}
     copied = []
