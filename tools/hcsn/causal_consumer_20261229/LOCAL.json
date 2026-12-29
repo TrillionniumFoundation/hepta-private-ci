@@ -1,0 +1,37 @@
+{
+  "scope": "local Python CPU synthetic controls",
+  "rust": false,
+  "heads": [
+    "8b00340cdbb0ce3e1f84c2d3c8f1b2e5a04b3b993cf47c9853ca039d8d04fce6",
+    "b74434a8898d14bcd3bbba4e1c41504bbfcf58a30fd702228cf47ed2b56d3361"
+  ],
+  "samples_each": 4,
+  "threshold": 0.01,
+  "adopted_in_production": 0,
+  "probes": [
+    {
+      "profile": "rise",
+      "losses": [
+        0.22595523049148358,
+        0.1455489240337675
+      ],
+      "q48_sum": [
+        254402972960965,
+        163873520010663
+      ],
+      "result": "reset"
+    },
+    {
+      "profile": "fall",
+      "losses": [
+        0.17447275923357708,
+        0.28939395241467913
+      ],
+      "q48_sum": [
+        196438863367660,
+        325828624064506
+      ],
+      "result": "retain"
+    }
+  ]
+}

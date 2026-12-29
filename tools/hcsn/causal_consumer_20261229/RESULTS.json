@@ -1,0 +1,56 @@
+{
+  "scope": "offline Linux CPU, compact only, synthetic validation, local process separation",
+  "host_commit": "f49b329c57c5ac812d5a6dbf1a5c3675b64e538c",
+  "tree": "0a492d6f3207afb37e70f2963dc75603cec70870",
+  "regular_files": 10449,
+  "manifest_sha256": "8b1fd92a82ff9166131a74cfc2a2e7ed6f78566c41ceab0ef0ff000678088873",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "authority": "DENY_ALL",
+  "external_signatures": 0,
+  "production_adoptions": 0,
+  "files": {
+    "causal_consumer.rs": "79793411175ddffa5562f16be4b634ff92a2d7d909a71091d1ee4873d12dd510",
+    "compact.hex": "d2799236f815ca459f181121794790c70b46381b893c58cd0923946f4127ea87"
+  },
+  "record": {
+    "tests": [
+      "independent_cell_consumer"
+    ],
+    "lines": [
+      "CONSUMER reset 254402985726616 163873687421574 7 3 | retain 196438393645650 325828801002226 6 1 | preserve_rejected=2 rollback_generation=3 authority=DENY_ALL"
+    ],
+    "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.16s",
+    "probes": [
+      {
+        "profile": "rise",
+        "q48_sum": [
+          254402985726616,
+          163873687421574
+        ],
+        "losses": [
+          0.22595524182965931,
+          0.14554907272452589
+        ],
+        "maximum_delta_from_python": 1.486907583725383e-07,
+        "result": "reset",
+        "iteration_receipts": 7,
+        "parameter_records": 3
+      },
+      {
+        "profile": "fall",
+        "q48_sum": [
+          196438393645650,
+          325828801002226
+        ],
+        "losses": [
+          0.17447234203662454,
+          0.28939410956694367
+        ],
+        "maximum_delta_from_python": 4.171969525401664e-07,
+        "result": "retain",
+        "iteration_receipts": 6,
+        "parameter_records": 1
+      }
+    ]
+  }
+}
