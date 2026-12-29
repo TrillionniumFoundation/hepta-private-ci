@@ -1,0 +1,33 @@
+hia-asm.v1 hepta.hia.program.v8 keyed_event
+fn hit(p:u64,f:u64) -> (u64) effects(trap) entry(entry)
+block entry(p:u64,f:u64)
+  q:u64 = const() {"value":16777216}
+  mask:u64 = const() {"value":33554431}
+  half:u64 = const() {"value":8388608}
+  one:u64 = const() {"value":1}
+  bits:u64 = const() {"value":24}
+  pack:u64 = const() {"value":25}
+  d:u64 = const() {"value":26}
+  b:u64 = int.shr.checked(p,pack)
+  a:u64 = bit.and(p,mask)
+  beta:u64 = int.shr.checked(f,d)
+  low:u64 = int.shr.checked(f,one)
+  alpha:u64 = bit.and(low,mask)
+  spike:u64 = bit.and(f,one)
+  unavailable:u64 = int.sub.checked(q,a)
+  t:u64 = int.mul.checked(unavailable,alpha)
+  rounded:u64 = int.add.checked(t,half)
+  remain:u64 = int.shr.checked(rounded,bits)
+  ready:u64 = int.sub.checked(q,remain)
+  z:u64 = int.mul.checked(b,beta)
+  r:u64 = int.add.checked(z,half)
+  trace:u64 = int.shr.checked(r,bits)
+  amount:u64 = int.mul.checked(ready,spike)
+  next_b:u64 = int.add.checked(trace,amount)
+  tmp:u64 = int.add.checked(ready,spike)
+  next_a:u64 = int.shr.checked(tmp,spike)
+  radix:u64 = const() {"value":33554432}
+  hi:u64 = int.mul.checked(next_b,radix)
+  result:u64 = int.add.checked(hi,next_a)
+  ret(result)
+end
