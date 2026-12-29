@@ -50,7 +50,7 @@ async fn plasticity_owner_rejects_each_closed_prerequisite_without_durable_write
         MissingRuntimePrerequisite::AdmissionOpen,
     ] {
         let daemon = AgentdFixture::new();
-        let state = daemon.state().await;
+        let (state, cognitive) = daemon.state().await;
         let runtime_root = tempfile::tempdir().expect("runtime root");
         let files = runtime_files(runtime_root.path());
         let mut ledger = DurableLedger::create(
@@ -155,5 +155,6 @@ async fn plasticity_owner_rejects_each_closed_prerequisite_without_durable_write
             .expect("owner task join")
             .expect("owner shutdown");
         assert_eq!(proposal_file_bytes(&files), before);
+        AgentdFixture::close_state(state, cognitive).await;
     }
 }
