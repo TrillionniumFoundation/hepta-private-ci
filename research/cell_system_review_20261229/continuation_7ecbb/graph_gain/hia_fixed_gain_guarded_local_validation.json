@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.cell.fixed-gain-guarded-local-validation.v1",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/hcsn/cell_graph_20261229",
+    "-p",
+    "test_hia_fixed_gain_guarded.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tool_wall_seconds": 0.283716473,
+  "tests_passed": 7,
+  "complete_output": "test_build_preserves_every_frozen_input_byte (test_hia_fixed_gain_guarded.GuardedFixedGainTests.test_build_preserves_every_frozen_input_byte) ... ok\ntest_frozen_workload_matches_both_predecessors_and_expected (test_hia_fixed_gain_guarded.GuardedFixedGainTests.test_frozen_workload_matches_both_predecessors_and_expected) ... ok\ntest_invalid_inputs_trap_before_any_replaced_addition (test_hia_fixed_gain_guarded.GuardedFixedGainTests.test_invalid_inputs_trap_before_any_replaced_addition) ... ok\ntest_nonstrict_carry_mutants_fail_zero_and_exact_multiple_boundaries (test_hia_fixed_gain_guarded.GuardedFixedGainTests.test_nonstrict_carry_mutants_fail_zero_and_exact_multiple_boundaries) ... ok\ntest_relaxed_noise_guard_exposes_unsafe_wrap_answer (test_hia_fixed_gain_guarded.GuardedFixedGainTests.test_relaxed_noise_guard_exposes_unsafe_wrap_answer) ... ok\ntest_relaxed_quotient_guards_expose_aliases_in_both_modes (test_hia_fixed_gain_guarded.GuardedFixedGainTests.test_relaxed_quotient_guards_expose_aliases_in_both_modes) ... ok\ntest_residue_extremes_match_integer_formula_and_attain_addition_bounds (test_hia_fixed_gain_guarded.GuardedFixedGainTests.test_residue_extremes_match_integer_formula_and_attain_addition_bounds) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.117s\n\nOK\n",
+  "source_identity": {
+    "builder": {
+      "path": "tools/hcsn/cell_graph_20261229/build_hia_fixed_gain_guarded.py",
+      "bytes": 4987,
+      "sha256": "7aa794e4cf04489285144e11993177bf269a97d73ed2467b468d0104f7ccc7b2"
+    },
+    "tests": {
+      "path": "tools/hcsn/cell_graph_20261229/test_hia_fixed_gain_guarded.py",
+      "bytes": 8939,
+      "sha256": "1f2f1dd1ddee17385d121301369324a9e6cb838ba55d1a30bde4e99e07704cdc"
+    },
+    "core": {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/graph_gain/hia_fixed_gain_guarded_inputs/fixed_gain_guarded.core.json",
+      "bytes": 5795,
+      "sha256": "1a2c78c9a69c2bb47dab4845024c58fd9322ceff57398ac68eb387d291fc053e"
+    },
+    "manifest": {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/graph_gain/hia_fixed_gain_guarded_inputs/SOURCE_MANIFEST.json",
+      "bytes": 1945,
+      "sha256": "2827510a9f36d896ea67f6b3c36b98a2cfb54171ef0581d50d548f880ddc787a"
+    },
+    "method": {
+      "path": "research/cell_system_review_20261229/continuation_7ecbb/HIA_FIXED_GAIN_GUARDED_METHOD.md",
+      "bytes": 5652,
+      "sha256": "fdd8120b34d5fc4f0013a7cb7b6f09e1b727a59eebfae43b9d395eb0f9428c20"
+    }
+  },
+  "frozen_cases": 512,
+  "case_counts": {
+    "returned": 399,
+    "trapped": 113
+  },
+  "independent_integer_combinations": 1280,
+  "targeted_invalid_cases": 150,
+  "invalid_inputs_trap_before_replaced_additions": true,
+  "each_addition_bound_attained_in_boundary_checks": true,
+  "bad_candidate_cases": {
+    "noise_guard_wrap": 1,
+    "quotient_guard_alias": 4,
+    "nonstrict_carry": 4
+  },
+  "operation_count": 53,
+  "changed_operations": [
+    {
+      "index": 27,
+      "output": "base_common"
+    },
+    {
+      "index": 29,
+      "output": "base"
+    },
+    {
+      "index": 31,
+      "output": "numerator_common"
+    },
+    {
+      "index": 33,
+      "output": "numerator"
+    },
+    {
+      "index": 46,
+      "output": "carry_1"
+    },
+    {
+      "index": 47,
+      "output": "carry_2"
+    },
+    {
+      "index": 48,
+      "output": "carry_3"
+    },
+    {
+      "index": 49,
+      "output": "carry_4"
+    },
+    {
+      "index": 50,
+      "output": "carry_5"
+    },
+    {
+      "index": 51,
+      "output": "rounded"
+    },
+    {
+      "index": 52,
+      "output": "answer"
+    }
+  ],
+  "unchanged_operations": 42,
+  "frozen_predecessors_unchanged": true,
+  "copied_inputs_byte_identical_to_both_predecessors": true,
+  "native_execution": false,
+  "lowering_refinement_established": false,
+  "scope": "Python Core semantics, guard dominance traces, exact integer bounds and algebraic equivalence only"
+}
