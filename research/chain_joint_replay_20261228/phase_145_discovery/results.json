@@ -1,0 +1,208 @@
+{
+  "blocker": "B06",
+  "fixed_tree_rog": {
+    "commit": "1b2bedcd13554c7abe07aa0a37b3c27a923fe3a7",
+    "passed": {
+      "deadline": 6,
+      "fetch": 1,
+      "original": 1,
+      "reopen": 1,
+      "same-clock": 2
+    },
+    "tree": "4da0381bd957badcffaac57f64cfb4c8eacddab9"
+  },
+  "prior_tree_comparison": {
+    "desktop": {
+      "ordered_attempts": [
+        [
+          "paired-0A",
+          101
+        ],
+        [
+          "paired-1B",
+          101
+        ],
+        [
+          "paired-2B",
+          101
+        ],
+        [
+          "paired-3A",
+          0
+        ]
+      ],
+      "other_exit_codes": {
+        "deadline": 0,
+        "fetch": 0,
+        "reopen": 0,
+        "same-clock": 0
+      },
+      "tree": "aaa72b4e081af482295c3da39028c48554c477a4"
+    },
+    "rog": {
+      "ordered_attempts": [
+        [
+          "paired-0A",
+          0
+        ],
+        [
+          "paired-1B",
+          0
+        ],
+        [
+          "paired-2B",
+          0
+        ],
+        [
+          "paired-3A",
+          0
+        ]
+      ],
+      "other_exit_codes": {
+        "deadline": 0,
+        "fetch": 0,
+        "reopen": 0,
+        "same-clock": 0
+      },
+      "tree": "aaa72b4e081af482295c3da39028c48554c477a4"
+    }
+  },
+  "production_acceptance": false,
+  "storage": {
+    "eligible_replacements": [],
+    "first_publication_sync_ns": [
+      9997000,
+      835000,
+      977000,
+      781000
+    ],
+    "options": {
+      "delete-default": {
+        "first_commit_sync": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "first_duration_ns": [
+          13413120,
+          12074975,
+          11828704,
+          10335246
+        ],
+        "max_first_duration_ns": 13413120,
+        "min_first_duration_ns": 10335246,
+        "reduced_sync_in_both_cycles": false,
+        "unchanged_reader_behavior": true,
+        "v1_mode": true
+      },
+      "delete-no-spill": {
+        "first_commit_sync": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "first_duration_ns": [
+          13956318,
+          13044229,
+          13597837,
+          12249241
+        ],
+        "max_first_duration_ns": 13956318,
+        "min_first_duration_ns": 12249241,
+        "reduced_sync_in_both_cycles": false,
+        "unchanged_reader_behavior": true,
+        "v1_mode": true
+      },
+      "delete-zero-limit": {
+        "first_commit_sync": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "first_duration_ns": [
+          14096510,
+          12790555,
+          13695219,
+          12680509
+        ],
+        "max_first_duration_ns": 14096510,
+        "min_first_duration_ns": 12680509,
+        "reduced_sync_in_both_cycles": false,
+        "unchanged_reader_behavior": true,
+        "v1_mode": true
+      },
+      "persist-default": {
+        "first_commit_sync": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "first_duration_ns": [
+          8297590,
+          13019894,
+          14978232,
+          13641920
+        ],
+        "max_first_duration_ns": 14978232,
+        "min_first_duration_ns": 8297590,
+        "reduced_sync_in_both_cycles": false,
+        "unchanged_reader_behavior": true,
+        "v1_mode": false
+      },
+      "truncate-default": {
+        "first_commit_sync": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "first_duration_ns": [
+          7026299,
+          6869125,
+          113372521,
+          13822707
+        ],
+        "max_first_duration_ns": 113372521,
+        "min_first_duration_ns": 6869125,
+        "reduced_sync_in_both_cycles": false,
+        "unchanged_reader_behavior": true,
+        "v1_mode": false
+      },
+      "wal-default": {
+        "first_commit_sync": [
+          1,
+          3,
+          1,
+          3
+        ],
+        "first_duration_ns": [
+          1537229,
+          4581330,
+          11517371,
+          11235493
+        ],
+        "max_first_duration_ns": 11517371,
+        "min_first_duration_ns": 1537229,
+        "reduced_sync_in_both_cycles": true,
+        "unchanged_reader_behavior": false,
+        "v1_mode": false
+      }
+    },
+    "projection_cases": {
+      "matA": 12,
+      "replay": 12
+    },
+    "rust_tests": 7
+  },
+  "traced_exchanges": {
+    "complete": 86,
+    "exchanges": 103,
+    "incomplete": 17,
+    "sync_traces": 26,
+    "trials": 42
+  }
+}
