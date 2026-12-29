@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.hcsn.growth-runtime.desktop-protocol.v1",
+  "task_text": "hepta growth clock verified",
+  "window_title": "hepta_hcsn_85cbbb_growth_monotonic",
+  "required_actions": [
+    "WAIT",
+    "OBSERVE",
+    "ACT"
+  ],
+  "freshness_contract": "age comes from original ready receipt then explicit independent observation acknowledgment; strict age >2 seconds",
+  "time_contract": "first grant 0.25 s, then an explicit experimenter grant 20 s; whole action+receipt bound 5 s enforced by host",
+  "signals": "risk=0 owned test environment; evidence=entry_exists from GUI acknowledgment; progress=0 until submit; uncertainty=0 explicit schema; budget=1 permission",
+  "effects": "new Xvfb only; exact owned window focus, task-text key events and Return; no existing user windows",
+  "independent_tasks": 1,
+  "new_manual_rules": 2,
+  "optimizer_steps": 0,
+  "backward_calls": 0
+}

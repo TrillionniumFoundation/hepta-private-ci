@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.hcsn.growth-runtime.protocol.v1",
+  "bindings_sha256": "857b467c07132021431d11c37ad97308fe76b638fcc7e54e4919f786415d4ec4",
+  "raw_cases_sha256": "9d922518d09e712937a450c294f60a940989e32e329d412640698bec80563172",
+  "source_sha256": {
+    "verify.py": "a59deb4d59be031e255a06a6d0be570da0bc22e567ffebc2fec1b8ca520fc2cd",
+    "phase.py": "4a8930b0421025f4061b8af96aad0bbcd23496b8bcc6971f909ec6bedf4d7dae",
+    "prepare.py": "d8c1f566eb03bc2b1e29559008f8286ee51e8780d1d3b421692cdf9bade8deaf",
+    "export_heads.py": "b3c53e7b4ffbc93e5911f966d577cfaa5db2074c6c29ae42ecea2545efdc5eb3",
+    "hia_worker.py": "61f12bd65075ca61a5b5e0aba3df2e3b7d4d7ca34753f755ff79bb88ff130a0c",
+    "make_kernel_fixtures.py": "8edc32affd87a93d2b693a03b5b92aa5976735d3bd07a35b8e2441a032f00d41",
+    "runtime.py": "7a5f3e7f4bf74f49596328a1a2f512e27a36b56d4eb4e66a6fe8232c618b3027",
+    "native_loader.py": "67c45b49d4880d2dd843042908b0a9f90b0b67d7cbc464256ff2c1f7096bd88d",
+    "provider.py": "d57f8f531b4dcd349ca0f8df85527dcd7270d06189e30401c76ba3885525d52e"
+  },
+  "rust_source_sha256": {
+    "main.rs": "a8c1cca126cdd6e83b6cf67b6aed9568196506ea735b9b22096b64e5962d6c16",
+    "driver.rs": "f15b2e09667cf67b37f8ff74221ae5ab0dd0a21a4b81a9a9e22ba67597123dfe",
+    "support.rs": "be2ce8a69655bf1706488912e4237399e14e1b7f7dac6bd2e71475328112aa4b"
+  },
+  "binary": "/home/agent/hcsn_85cbbb4d4f72_continuation/growth_runtime_build/debug/hcsn-growth-runtime-probe",
+  "binary_sha256": "df0d36976faf4c6f9bf1b3bd5073cf277730b51bed3b8529d869952ab68addca",
+  "provider_spec": {
+    "schema": "hepta.hcsn.metadata-provider.v1",
+    "profile_versions": [
+      "legacy-v3",
+      "timestamped-v1",
+      "timed-action-v1"
+    ],
+    "missing_behavior": "legacy means no new information; extra fields are rejected",
+    "units": "binary64 seconds; thresholds age > 2 and cost > remaining are strict",
+    "legacy_support": "all extension features exactly +0.0",
+    "host_clock": "time.monotonic_ns; age and remaining sampled using one shared now reading",
+    "source_limits": "no screen semantics; cost is a declared upper bound, not a learned estimate"
+  },
+  "feature_absolute_error_budget": 3e-06,
+  "head_absolute_error_budget": 4e-05,
+  "partitions": 297,
+  "events": 594,
+  "denominators": {
+    "legacy_protocol_cases": 27,
+    "new_manual_rules": 2,
+    "freshness_grid_configurations": 48,
+    "timing_grid_configurations": 72,
+    "affordable_grid_configurations": 48,
+    "note": "repeated model versions and duplicated boolean coordinates are not independent tasks"
+  },
+  "native_scope": "HIA renewal, twelve lowpass calls, original26 and full expanded readout; host analytic coefficients and metadata predicates",
+  "optimizer_steps": 0,
+  "backward_calls": 0,
+  "production_adoption": false
+}
