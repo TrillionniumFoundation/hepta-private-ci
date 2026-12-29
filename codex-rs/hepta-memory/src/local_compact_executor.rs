@@ -509,6 +509,10 @@ impl LocalCompactExecutor {
             )));
         }
         let mut entries = Vec::with_capacity(rows.len());
+        // Each bound row below must match this executor's owner, fence and lease
+        // head. This read-only pass stays on one SQLite transaction, so that
+        // identical historical lookup needs to succeed only once per load.
+        let mut historical_lease_verified = false;
         for row in rows {
             let sequence: i64 = row
                 .try_get("sequence")
@@ -641,17 +645,20 @@ impl LocalCompactExecutor {
                             "compact event binding digest mismatch".to_string(),
                         ));
                     }
-                    verify_historical_compact_lease_binding(
-                        transaction,
-                        self.store.owner_agent_id(),
-                        &lease_id,
-                        &lease_head_sha256,
-                        authority_epoch,
-                        owner_epoch,
-                        fencing_token,
-                        self.fence.generation,
-                    )
-                    .await?;
+                    if !historical_lease_verified {
+                        verify_historical_compact_lease_binding(
+                            transaction,
+                            self.store.owner_agent_id(),
+                            &lease_id,
+                            &lease_head_sha256,
+                            authority_epoch,
+                            owner_epoch,
+                            fencing_token,
+                            self.fence.generation,
+                        )
+                        .await?;
+                        historical_lease_verified = true;
+                    }
                 }
                 _ => {
                     return Err(LocalCompactExecutorError::Corrupt(

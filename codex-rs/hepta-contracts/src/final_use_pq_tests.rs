@@ -56,7 +56,7 @@ struct PqFixture {
 fn pq_fixture() -> PqTestResult<PqFixture> {
     let directory = tempfile::tempdir()?;
     std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
-    let (key, trust) = key(17, "issuer-key")?;
+    let (key, trust) = key(/*seed*/ 17, "issuer-key")?;
     let head = FinalUseRevocations {
         authority_epoch: 9,
         revision: 1,
@@ -255,9 +255,9 @@ fn pq_final_use_rejects_classic_wire_signatures_and_cross_profile_stores() -> Pq
 #[test]
 fn pq_final_use_independent_approval_revocation_and_ack_use_original_owners() -> PqTestResult {
     let fixture = pq_fixture()?;
-    let (approver_key, approver_trust) = key(18, "approver-key")?;
-    let (feed_key, feed_trust) = key(19, "feed-key")?;
-    let (ack_key, ack_trust) = key(20, "node-key")?;
+    let (approver_key, approver_trust) = key(/*seed*/ 18, "approver-key")?;
+    let (feed_key, feed_trust) = key(/*seed*/ 19, "feed-key")?;
+    let (ack_key, ack_trust) = key(/*seed*/ 20, "node-key")?;
     let approval = FinalUseApproval::for_grant("operator".into(), &fixture.signed.grant).unwrap();
     let signed_approval = SignedFinalUseApproval {
         signature: approver_key

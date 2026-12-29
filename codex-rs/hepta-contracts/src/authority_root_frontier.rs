@@ -54,7 +54,9 @@ impl RootFinalUseFrontierClient {
         timeout: Duration,
         lifetime: Duration,
     ) -> Result<Self, AuthorityTrustError> {
-        Self::from_stream_for_uid(stream, owner_id, peer, root_pidfd, timeout, lifetime, 0)
+        Self::from_stream_for_uid(
+            stream, owner_id, peer, root_pidfd, timeout, lifetime, /*uid*/ 0,
+        )
     }
 
     /// Retain the caller's original absolute end across queued construction.
@@ -98,14 +100,15 @@ impl RootFinalUseFrontierClient {
         }
         let root = OwnerChannel::new(root_pidfd, peer.pid, lifetime).map_err(unavailable)?;
         let actual = rustix::net::sockopt::socket_peercred(&stream).map_err(unavailable)?;
-        let stat = bounded_text(&format!("/proc/{}/stat", peer.pid), 8192)?;
+        let stat = bounded_text(&format!("/proc/{}/stat", peer.pid), /*limit*/ 8192)?;
         let start = stat
             .rsplit_once(") ")
             .and_then(|(_, fields)| fields.split_whitespace().nth(19))
             .and_then(|value| value.parse::<u64>().ok());
         if actual.uid.as_raw() != uid
             || actual.pid.as_raw_nonzero().get() as u32 != peer.pid
-            || bounded_text("/proc/sys/kernel/random/boot_id", 128)?.trim() != peer.boot_id
+            || bounded_text("/proc/sys/kernel/random/boot_id", /*limit*/ 128)?.trim()
+                != peer.boot_id
             || start != Some(peer.process_start_ticks)
         {
             return Err(AuthorityTrustError::Invalid);
@@ -206,7 +209,7 @@ impl RootFinalUseFrontierClient {
 
 impl AuthorityFrontierStore<FinalUseFrontier> for RootFinalUseFrontierClient {
     fn load(&self, owner_id: &str) -> Result<FinalUseFrontier, AuthorityTrustError> {
-        self.exchange(owner_id, None)
+        self.exchange(owner_id, /*update*/ None)
     }
 
     fn compare_and_set(

@@ -17,7 +17,9 @@ fn fail_sync(root: &RootAuthorityDirectory) -> Arc<AtomicUsize> {
 fn retained_exact_inode_and_bytes_avoid_only_redundant_sync() {
     let directory = tempfile::tempdir().unwrap();
     let root = test_directory(directory.path());
-    let store = HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), 1_u64).unwrap();
+    let store =
+        HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), /*initial*/ 1_u64)
+            .unwrap();
     let calls = fail_sync(&root);
     assert_eq!(store.load(OWNER), Ok(1));
     assert_eq!(store.load(OWNER), Ok(1));
@@ -35,7 +37,9 @@ fn retained_exact_inode_and_bytes_avoid_only_redundant_sync() {
 fn a_real_second_handle_replacement_invalidates_the_retained_inode() {
     let directory = tempfile::tempdir().unwrap();
     let root = test_directory(directory.path());
-    let store = HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), 1_u64).unwrap();
+    let store =
+        HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), /*initial*/ 1_u64)
+            .unwrap();
     let other = HostAuthorityFrontierStore::<u64>::open(root.clone(), OWNER.into()).unwrap();
     other.compare_and_set(OWNER, &1, &2).unwrap();
     let calls = fail_sync(&root);
@@ -57,7 +61,9 @@ fn same_inode_same_length_changed_bytes_require_real_sync() {
     use std::io::Seek;
     let directory = tempfile::tempdir().unwrap();
     let root = test_directory(directory.path());
-    let store = HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), 1_u64).unwrap();
+    let store =
+        HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), /*initial*/ 1_u64)
+            .unwrap();
     let (_, retained) = store.read_record().unwrap();
     let mut changed = retained.bytes.clone();
     let index = changed
@@ -85,7 +91,9 @@ fn same_inode_same_length_changed_bytes_require_real_sync() {
 fn a_failed_read_forgets_a_previous_durability_witness() {
     let directory = tempfile::tempdir().unwrap();
     let root = test_directory(directory.path());
-    let store = HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), 1_u64).unwrap();
+    let store =
+        HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), /*initial*/ 1_u64)
+            .unwrap();
     let path = directory.path().join(&store.name);
     let hidden = directory.path().join("controlled-temporary-removal");
     std::fs::rename(&path, &hidden).unwrap();

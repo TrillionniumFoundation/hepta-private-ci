@@ -34,11 +34,11 @@ fn snapshot() -> CognitiveSnapshotKeyV1 {
         knowledge_fact_frontier: 4,
         tombstone_frontier: 1,
         source_ledger_frontier: 7,
-        knowledge_graph_generation: Generation::new(2)
+        knowledge_graph_generation: Generation::new(/*value*/ 2)
             .unwrap_or_else(|error| panic!("valid generation: {error}")),
-        compact_checkpoint_generation: Generation::new(1)
+        compact_checkpoint_generation: Generation::new(/*value*/ 1)
             .unwrap_or_else(|error| panic!("valid generation: {error}")),
-        prompt_registry_revision: Revision::new(3)
+        prompt_registry_revision: Revision::new(/*value*/ 3)
             .unwrap_or_else(|error| panic!("valid revision: {error}")),
         retrieval_profile_digest: digest("retrieval"),
         encoder_preprocessor_digest: digest("encoder"),
@@ -79,7 +79,7 @@ fn cutover_requires_exact_shadow_equality() {
         CognitiveConsumerV1::CognitiveStore,
         Some(exact),
         Some(exact),
-        1_000,
+        /*observed_at_unix_ms*/ 1_000,
     )
     .unwrap_or_else(|error| panic!("valid matched receipt: {error}"));
     assert!(matched.cutover_eligible());
@@ -89,7 +89,7 @@ fn cutover_requires_exact_shadow_equality() {
         CognitiveConsumerV1::MemoryRetrieval,
         Some(digest("legacy")),
         Some(digest("canonical")),
-        1_000,
+        /*observed_at_unix_ms*/ 1_000,
     )
     .unwrap_or_else(|error| panic!("valid mismatch receipt: {error}"));
     assert!(!mismatch.cutover_eligible());
@@ -100,10 +100,10 @@ fn consumer_decoder_enforces_declared_direction() {
     let receipt = MemoryWriteReceiptV1::rejected(
         &intent(),
         "writer:cognitive-store",
-        1_000,
+        /*issued_at_unix_ms*/ 1_000,
         MemoryWriteRejectionCodeV1::CapacityExceeded,
         Some(digest("observed-snapshot")),
-        true,
+        /*retryable*/ true,
     )
     .unwrap_or_else(|error| panic!("valid rejection receipt: {error}"));
     let bytes = Validated::from_cognitive_contract(receipt)

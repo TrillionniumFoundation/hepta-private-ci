@@ -73,7 +73,7 @@ fn incomplete_or_out_of_range_scalarization_is_rejected_before_owner_open() {
             },
             AxisValue {
                 axis: id("latency"),
-                value: FixedQ32::from_raw(-1),
+                value: FixedQ32::from_raw(/*raw*/ -1),
             },
         ],
     };
@@ -199,7 +199,7 @@ fn weight_count_precedes_duplicates_only_for_wrong_sized_weights() {
     let mut invalid_utility = utility;
     invalid_utility.risk_ceilings.push(crate::AxisLimit {
         axis: id("invalid-risk"),
-        maximum: FixedQ32::from_raw(-1),
+        maximum: FixedQ32::from_raw(/*raw*/ -1),
     });
     assert_eq!(
         ValidatedScalarizationProfileV1::try_new(&invalid_utility, wrong_count),

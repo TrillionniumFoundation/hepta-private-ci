@@ -38,11 +38,11 @@ fn lineage_requires_the_exact_predecessor() {
         id("snapshot-root"),
         digest("scope"),
         digest("authority"),
-        10,
-        1,
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
         Vec::new(),
-        true,
-        None,
+        /*revocation_set_complete*/ true,
+        /*predecessor_snapshot_digest*/ None,
     )
     .unwrap_or_else(|error| panic!("root: {error:?}"));
     let lineage = VerifiedSnapshotLineageV2::root(root_snapshot, &Verifier)
@@ -51,10 +51,10 @@ fn lineage_requires_the_exact_predecessor() {
         id("snapshot-next"),
         digest("scope"),
         digest("authority"),
-        20,
-        2,
+        /*observed_unix_ms*/ 20,
+        /*revocation_epoch*/ 2,
         vec![id("revoked")],
-        true,
+        /*revocation_set_complete*/ true,
         Some(lineage.current().snapshot_digest()),
     )
     .unwrap_or_else(|error| panic!("successor: {error:?}"));
@@ -68,10 +68,10 @@ fn lineage_requires_the_exact_predecessor() {
         id("snapshot-fork"),
         digest("scope"),
         digest("authority"),
-        30,
-        3,
+        /*observed_unix_ms*/ 30,
+        /*revocation_epoch*/ 3,
         vec![id("revoked")],
-        true,
+        /*revocation_set_complete*/ true,
         Some(lineage.current().snapshot_digest()),
     )
     .unwrap_or_else(|error| panic!("fork: {error:?}"));

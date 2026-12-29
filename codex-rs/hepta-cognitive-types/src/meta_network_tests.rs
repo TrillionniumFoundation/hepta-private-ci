@@ -44,8 +44,8 @@ fn manifest(
         lineage_digest: digest("lineage"),
         modalities: BTreeSet::from([ModalityKindV1::Text]),
         populations: BTreeSet::from([population]),
-        graph_generation: generation(1),
-        model_generation: generation(7),
+        graph_generation: generation(/*value*/ 1),
+        model_generation: generation(/*value*/ 7),
         max_active_cells: 8,
         max_state_bytes: 8192,
     }
@@ -88,8 +88,8 @@ fn base_plan() -> MetaNetworkPlanV1 {
         source_frontier_digest: digest("source"),
         forget_frontier_digest: digest("forget"),
         admission_receipt_digest: digest("owner-receipt"),
-        graph_generation: generation(1),
-        model_generation: generation(7),
+        graph_generation: generation(/*value*/ 1),
+        model_generation: generation(/*value*/ 7),
         policy: MetaNetworkPolicyV1 {
             schema_version: 1,
             maximum_active_cells: 2,
@@ -103,25 +103,25 @@ fn base_plan() -> MetaNetworkPlanV1 {
                 "memory-cell:episodic:1",
                 MemoryCellRoleV1::Episodic,
                 EngramPopulationV1::EpisodicBinding,
-                12,
-                4,
-                1,
+                /*gain*/ 12,
+                /*cost*/ 4,
+                /*risk*/ 1,
             ),
             bid(
                 "memory-cell:semantic:1",
                 MemoryCellRoleV1::Semantic,
                 EngramPopulationV1::SemanticConcept,
-                10,
-                3,
-                2,
+                /*gain*/ 10,
+                /*cost*/ 3,
+                /*risk*/ 2,
             ),
             bid(
                 "memory-cell:procedural:1",
                 MemoryCellRoleV1::Procedural,
                 EngramPopulationV1::ProceduralSkill,
-                8,
-                3,
-                2,
+                /*gain*/ 8,
+                /*cost*/ 3,
+                /*risk*/ 2,
             ),
         ],
         links: vec![
@@ -174,9 +174,9 @@ fn successor(route: &MetaNetworkRouteReceiptV1) -> MetaNetworkNextSnapshotCandid
         independent_evaluation_digest: digest("held-out-evaluation"),
         topology_proposal_digest: digest("topology-proposal"),
         predecessor_graph_generation: route.graph_generation,
-        next_graph_generation: generation(2),
+        next_graph_generation: generation(/*value*/ 2),
         predecessor_model_generation: route.model_generation,
-        next_model_generation: generation(7),
+        next_model_generation: generation(/*value*/ 7),
         posture: MetaNetworkPostureV1::ShadowOnly,
     }
 }
@@ -252,7 +252,7 @@ fn altered_manifest_hash_and_encoder_generation_are_rejected() {
         Err(HnmfContractError::Conflict("meta manifest digest"))
     ));
     let mut plan = base_plan();
-    plan.bids[0].manifest.model_generation = generation(8);
+    plan.bids[0].manifest.model_generation = generation(/*value*/ 8);
     assert!(matches!(
         plan.validate(),
         Err(HnmfContractError::Conflict("meta encoder generation"))
@@ -331,7 +331,7 @@ fn learning_is_a_bound_next_snapshot_candidate_only() {
     next.validate_against_route(&result)
         .unwrap_or_else(|error| panic!("candidate route: {error:?}"));
     let mut wrong = next.clone();
-    wrong.next_graph_generation = generation(3);
+    wrong.next_graph_generation = generation(/*value*/ 3);
     assert!(matches!(
         wrong.validate(),
         Err(HnmfContractError::Conflict("meta next snapshot generation"))

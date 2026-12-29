@@ -1,6 +1,7 @@
 use super::*;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::AuthorityPostureError;
+use codex_hepta_types::CellUpdateModeV1;
 use codex_hepta_types::Generation;
 use pretty_assertions::assert_eq;
 
@@ -347,20 +348,98 @@ fn temporal_v2_update_proposals_preserve_fractional_durable_state() {
 
 #[test]
 fn role_bound_v2_update_proposals_preserve_seal_generation_and_durable_state() {
-    let base = definition_v2();
-    let (description, metrics) = super::super::super::super::roles::describe(
+    for update_mode in [
+        CellUpdateModeV1::OutcomeProposal,
+        CellUpdateModeV1::OnlineConstrained,
+        CellUpdateModeV1::BatchCandidate,
+    ] {
+        let base = definition_v2();
+        let (mut description, metrics) = super::super::super::super::roles::describe(
+            &base,
+            codex_hepta_types::CellRoleV1::Predictor,
+        );
+        description.capability_profile.update_mode = update_mode;
+        let definition = checked(base.bind_role(
+            CellFamilyV1::Prediction,
+            &scope("run1"),
+            description,
+            metrics,
+        ));
+        let encoder = TraceEncoderV2(Cell::new(/*value*/ 0));
+        exercise_typed(definition, &CellRoleEncoderV1(&encoder));
+        assert_eq!(encoder.0.get(), 2);
+    }
+}
+
+fn exercise_inference_only<K: CellKernelV1>(
+    base: CellDefinitionV1<K>,
+    encoder: &impl CellInputEncoderV1<K>,
+) {
+    let (mut description, metrics) = super::super::super::super::roles::describe(
         &base,
         codex_hepta_types::CellRoleV1::Predictor,
     );
+    description.capability_profile.update_mode = CellUpdateModeV1::InferenceOnly;
     let definition = checked(base.bind_role(
         CellFamilyV1::Prediction,
         &scope("run1"),
         description,
         metrics,
     ));
+    let fixture = Fixture::new();
+    let mut model = RecordedModel::default();
+    let mut owner = checked(open_typed(&fixture, definition.clone()));
+    for (operation, time, observation) in [("initial", 10, 0), ("fractional", 20, 1)] {
+        commit(
+            &mut owner,
+            &definition,
+            &CellRoleEncoderV1(encoder),
+            &mut model,
+            request(operation, time, observation),
+        );
+    }
+    let before = capture(&fixture, JOURNAL_FILE, &mut owner);
+    let request = update_request(&owner.specs[0]);
+    // Reject before invoking any learner, including one that would answer NoUpdate.
+    // Reopening the real journal must retain the same frozen update contract.
+    for _ in 0..2 {
+        for outcome in [
+            CellUpdateOutcomeV1::NoUpdate,
+            CellUpdateOutcomeV1::Candidate(Box::new(candidate(&request))),
+        ] {
+            let mut learner = RecordingLearner {
+                requests: Vec::new(),
+                reply: Reply::Outcome(outcome),
+            };
+            assert_eq!(
+                propose_cell_update(&definition, &owner, &mut learner, &request),
+                Err(CellExecutionError::InvalidInput)
+            );
+            assert!(learner.requests.is_empty());
+            assert_eq!(capture(&fixture, JOURNAL_FILE, &mut owner), before);
+        }
+        drop(owner);
+        owner = checked(open_typed(&fixture, definition.clone()));
+        assert_eq!(capture(&fixture, JOURNAL_FILE, &mut owner), before);
+    }
+    assert_eq!((model.calls, model.reads), (2, 0));
+}
+
+#[test]
+fn inference_only_v2_refuses_updates_before_dispatch_and_after_reopen() {
     let encoder = TraceEncoderV2(Cell::new(/*value*/ 0));
-    exercise_typed(definition, &CellRoleEncoderV1(&encoder));
+    exercise_inference_only(definition_v2(), &encoder);
     assert_eq!(encoder.0.get(), 2);
+}
+
+#[test]
+fn inference_only_mixed_refuses_updates_before_dispatch_and_after_reopen() {
+    let encoders = VersionEncoders {
+        v1: TraceEncoder(Cell::new(/*value*/ 0)),
+        v2: TraceEncoderV2(Cell::new(/*value*/ 0)),
+    };
+    exercise_inference_only(definition_v2().into_mixed(), &encoders);
+    assert_eq!((encoders.v1.0.get(), encoders.v2.0.get()), (0, 2));
 }
 
 #[test]

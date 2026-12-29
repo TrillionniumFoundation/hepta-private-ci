@@ -14,7 +14,8 @@ fn a_visible_rename_cannot_be_read_as_current_before_publication_finishes() {
     let directory = tempfile::tempdir().unwrap();
     let root = test_directory(directory.path());
     let store = Arc::new(
-        HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), 1_u64).unwrap(),
+        HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), /*initial*/ 1_u64)
+            .unwrap(),
     );
     let (events, observed) = mpsc::channel();
     let entered = events.clone();
@@ -68,7 +69,9 @@ fn a_visible_rename_cannot_be_read_as_current_before_publication_finishes() {
 fn uncertain_directory_sync_is_never_an_ack_but_can_be_independently_reconciled() {
     let directory = tempfile::tempdir().unwrap();
     let root = test_directory(directory.path());
-    let store = HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), 1_u64).unwrap();
+    let store =
+        HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), /*initial*/ 1_u64)
+            .unwrap();
     *root.before_directory_sync.lock().unwrap() = Some(Arc::new(|| {
         Err(std::io::Error::other("controlled durability failure"))
     }));

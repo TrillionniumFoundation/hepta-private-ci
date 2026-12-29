@@ -56,7 +56,19 @@ fn fleet_loads_the_previously_observed_chain_catalog() -> Result<(), Box<dyn std
         OBSERVED,
         &entry,
         &mut budget,
-    )?;
+    )
+    .map_err(|error| {
+        format!(
+            "{error:?}; context_matches={:?}; selected_profile={}; logical_name_matches={}; media_type_matches={}; executable={}; declared_bytes={}; embedded_bytes={}",
+            ContentClaimV1::decode(OBSERVED).map(|claim| claim.context() == &context),
+            context.profile_id().to_hex(),
+            entry.logical_name.as_slice() == NAME,
+            entry.media_type.as_slice() == b"application/json",
+            entry.executable,
+            entry.size_bytes,
+            CATALOG.len(),
+        )
+    })?;
     assert_eq!(
         (budget.reads_reserved(), budget.bytes_reserved()),
         (1, 60_284)

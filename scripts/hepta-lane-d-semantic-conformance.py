@@ -48,6 +48,7 @@ ALLOWED_PREFIXES = (
     "qualification/module-execution-dossiers/detail/control.runtime.md",
     "scripts/hepta-lane-d-semantic-conformance.py",
     "scripts/test_hepta_lane_d_scope.py",
+    "scripts/test_hepta_lane_d_truth_boundary.py",
     ".github/workflows/hepta-lane-d-semantic-conformance.yml",
 )
 
@@ -181,20 +182,35 @@ def verify_truth_boundary(row: dict[str, Any], mapping: dict[str, Any]) -> None:
         )
     read_only = boundary.get("requestLocalReadOnlyProductExecutionProved", False)
     need(type(read_only) is bool, f"truth boundary {module} read-only claim type")
+    callers = mapping.get("productCallers", [])
+    need(isinstance(callers, list), f"truth boundary {module} invalid caller list")
     if read_only:
-        callers = mapping.get("productCallers", [])
         need(bool(callers), f"truth boundary {module} missing read-only caller")
-        for caller in callers:
-            path = caller["sourcePath"]
-            target = (ROOT / path).resolve()
-            need(target.is_relative_to(ROOT.resolve()), f"{module} caller-path escape")
-            need(target.is_file(), f"{module} missing caller source {path}")
-            symbol = caller["nativeSymbol"].split("::")[-1]
-            need(
-                re.search(rf"\bfn\s+{re.escape(symbol)}\b", target.read_text())
-                is not None,
-                f"{module} missing read-only caller symbol {symbol}",
+    # A declared source must exist even when execution is unproved. Checking
+    # that source does not establish execution or change any capability claim.
+    for caller in callers:
+        need(isinstance(caller, dict), f"{module} invalid caller declaration")
+        path = caller.get("sourcePath")
+        need(
+            isinstance(path, str) and bool(path), f"{module} invalid caller source path"
+        )
+        target = (ROOT / path).resolve()
+        need(target.is_relative_to(ROOT.resolve()), f"{module} caller-path escape")
+        need(target.is_file(), f"{module} missing caller source {path}")
+        native_symbol = caller.get("nativeSymbol")
+        need(isinstance(native_symbol, str), f"{module} invalid caller native symbol")
+        symbol = native_symbol.split("::")[-1]
+        need(
+            re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", symbol) is not None,
+            f"{module} invalid caller native symbol",
+        )
+        need(
+            re.search(
+                rf"\bfn\s+{re.escape(symbol)}\b", target.read_text(encoding="utf-8")
             )
+            is not None,
+            f"{module} missing read-only caller symbol {symbol}",
+        )
 
 
 def verify_objective_product_operations(objective_map: dict) -> None:
@@ -593,7 +609,7 @@ def self_test() -> int:
     import unittest
 
     suite = unittest.defaultTestLoader.discover(
-        str(Path(__file__).resolve().parent), pattern="test_hepta_lane_d_scope.py"
+        str(Path(__file__).resolve().parent), pattern="test_hepta_lane_d_*.py"
     )
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     need(result.testsRun > 0 and result.wasSuccessful(), "behavior regressions failed")

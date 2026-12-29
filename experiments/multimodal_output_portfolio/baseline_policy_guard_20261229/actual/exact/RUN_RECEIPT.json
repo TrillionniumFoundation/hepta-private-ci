@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.baseline-guard.actual-run.v1",
+  "phase": "exact-reference",
+  "completed": true,
+  "training_steps": 0,
+  "natural_model_calls": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 15,
+  "source_freeze_sha256": "5de2c0e70341f800aee563be61ee669b16e9f11c1efbc552bac03c04b4859760",
+  "command": [
+    "/usr/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "-c",
+    "import runpy,sys\nsys.path.insert(0,sys.argv[1])\nsys.argv=['baseline_policy_guard_v1.qualify_guard','--output',sys.argv[2]]\nrunpy.run_module('baseline_policy_guard_v1.qualify_guard',run_name='__main__')\n",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_exact_v1/science_repo",
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_exact_v1/results"
+  ],
+  "input_files": {
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/baseline_policy_guard_source_v1/__init__.py": {
+      "bytes": 63,
+      "sha256": "deef1ece7580c8add2b721a2ff65929eea3c89027683a6097c945ad6701da3ee"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_exact_v1/science_repo/baseline_policy_guard_v1/__init__.py": {
+      "bytes": 63,
+      "sha256": "deef1ece7580c8add2b721a2ff65929eea3c89027683a6097c945ad6701da3ee"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/baseline_policy_guard_source_v1/guard.py": {
+      "bytes": 5059,
+      "sha256": "7e90aa802d1c8bdb6fa3efa5c90d853634770b67e27e6019744ab11bc4def01c"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_exact_v1/science_repo/baseline_policy_guard_v1/guard.py": {
+      "bytes": 5059,
+      "sha256": "7e90aa802d1c8bdb6fa3efa5c90d853634770b67e27e6019744ab11bc4def01c"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/baseline_policy_guard_source_v1/qualify_guard.py": {
+      "bytes": 10283,
+      "sha256": "75559808d6ddec027b522b46fa7d19cbb49e443fc504a36b594a341e6546c299"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_exact_v1/science_repo/baseline_policy_guard_v1/qualify_guard.py": {
+      "bytes": 10283,
+      "sha256": "75559808d6ddec027b522b46fa7d19cbb49e443fc504a36b594a341e6546c299"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/baseline_policy_guard_source_v1/replay.py": {
+      "bytes": 7794,
+      "sha256": "aee1c679916cb2b761cbffd91b17483c10dbaa6856363a1a4f0d39195b160eb3"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_exact_v1/science_repo/baseline_policy_guard_v1/replay.py": {
+      "bytes": 7794,
+      "sha256": "aee1c679916cb2b761cbffd91b17483c10dbaa6856363a1a4f0d39195b160eb3"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/baseline_policy_guard_source_v1/THEORY_ZH.md": {
+      "bytes": 9132,
+      "sha256": "b24a0c36fb52b99a21a636b9adb700798e2b4b527351924b0340ae67e823bf33"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_exact_v1/science_repo/baseline_policy_guard_v1/THEORY_ZH.md": {
+      "bytes": 9132,
+      "sha256": "b24a0c36fb52b99a21a636b9adb700798e2b4b527351924b0340ae67e823bf33"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/baseline_policy_guard_source_v1/PRE_RUN_PROTOCOL.md": {
+      "bytes": 6001,
+      "sha256": "720d7b70fbe028fa90c9fd237afaf2a58efc526d804a5c854a40c13d82c7474a"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_exact_v1/science_repo/baseline_policy_guard_v1/PRE_RUN_PROTOCOL.md": {
+      "bytes": 6001,
+      "sha256": "720d7b70fbe028fa90c9fd237afaf2a58efc526d804a5c854a40c13d82c7474a"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/baseline_policy_guard_source_v1/SOURCE_FREEZE.json": {
+      "bytes": 1345,
+      "sha256": "5de2c0e70341f800aee563be61ee669b16e9f11c1efbc552bac03c04b4859760"
+    },
+    "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/baseline_policy_guard_exact_v1/science_repo/baseline_policy_guard_v1/SOURCE_FREEZE.json": {
+      "bytes": 1345,
+      "sha256": "5de2c0e70341f800aee563be61ee669b16e9f11c1efbc552bac03c04b4859760"
+    }
+  },
+  "source_and_inputs_unchanged": true,
+  "actual_resource_limits": {
+    "cpu_affinity": [
+      0
+    ],
+    "address_space_limit": [
+      134217728,
+      134217728
+    ],
+    "thread_environment_limit": 1
+  },
+  "resource_gate_passed": true,
+  "qualification": {
+    "all_passed": true,
+    "case_count": 160,
+    "failed_cases": [],
+    "elapsed_seconds": 0.04007784800342051
+  },
+  "result_identity": {
+    "bytes": 168418,
+    "sha256": "65beb26574c8ad95fc6e3124c80933d6df126700e2d63aa4db70fcc03cde3ce3"
+  },
+  "elapsed_seconds": 0.11139741700026207,
+  "child_peak_rss_kib": 22216
+}

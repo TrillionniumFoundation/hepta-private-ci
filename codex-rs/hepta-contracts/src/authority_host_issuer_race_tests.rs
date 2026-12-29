@@ -48,7 +48,7 @@ fn concurrent_shorter_revision_cannot_reuse_an_older_cloned_expiry() {
         HostAuthorityFrontierStore::initialize(
             fixture.root.clone(),
             "racing-leases".into(),
-            AuthorityLeaseFrontier::for_empty_epoch(1).unwrap(),
+            AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 1).unwrap(),
         )
         .unwrap(),
     );
@@ -80,7 +80,9 @@ fn concurrent_shorter_revision_cannot_reuse_an_older_cloned_expiry() {
         issued_at_unix_ms: now,
         expires_at_unix_ms: now + 60_000,
     };
-    registry.put_lease(first.clone(), 0).unwrap();
+    registry
+        .put_lease(first.clone(), /*expected_revision*/ 0)
+        .unwrap();
     let replacement = AuthorityLease {
         revision: 2,
         expires_at_unix_ms: now + 20_000,
@@ -95,13 +97,15 @@ fn concurrent_shorter_revision_cannot_reuse_an_older_cloned_expiry() {
         let result = worker_issuer.issue(
             &worker_registry.verifier(),
             "racing-lease",
-            2,
+            /*lease_revision*/ 2,
             &worker_binding,
         );
         stage_tx.send(Stage::Complete(Box::new(result))).unwrap();
     });
     let first_stage = stage_rx.recv_timeout(Duration::from_secs(15)).unwrap();
-    registry.put_lease(replacement.clone(), 1).unwrap();
+    registry
+        .put_lease(replacement.clone(), /*expected_revision*/ 1)
+        .unwrap();
     let result = match first_stage {
         Stage::Checking => {
             // Old code deterministically updates the lease after read_lease
@@ -129,7 +133,12 @@ fn concurrent_shorter_revision_cannot_reuse_an_older_cloned_expiry() {
     );
     clock.armed.store(false, Ordering::SeqCst);
     let fresh = issuer
-        .issue(&registry.verifier(), "racing-lease", 2, &fixture.binding)
+        .issue(
+            &registry.verifier(),
+            "racing-lease",
+            /*lease_revision*/ 2,
+            &fixture.binding,
+        )
         .unwrap();
     assert!(fresh.grant.expires_at_unix_ms <= replacement.expires_at_unix_ms);
 }

@@ -472,6 +472,14 @@ async fn settlement_rejects_a_signature_not_registered_in_the_owner_transaction(
             .await,
         Err(AuthBusAuthorityError::InvalidSettlementSignature)
     ));
+    assert_eq!(
+        store
+            .reservation(&dispatched.reservation_id)
+            .await
+            .expect("reservation remains dispatched after forged signature")
+            .state,
+        ReservationState::DispatchAttempted
+    );
 }
 
 #[tokio::test]

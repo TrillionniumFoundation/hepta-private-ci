@@ -35,7 +35,7 @@ fn fixture(
     let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
         directory.path(),
         "bounded-original-owner".into(),
-        AuthorityLeaseFrontier::for_empty_epoch(1)?,
+        AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 1)?,
         clock,
     )?;
     registry.put_lease(
@@ -54,7 +54,7 @@ fn fixture(
             issued_at_unix_ms: 1_000,
             expires_at_unix_ms: 30_000,
         },
-        0,
+        /*expected_revision*/ 0,
     )?;
     Ok((registry, directory))
 }
@@ -83,8 +83,14 @@ fn same_registry_busy_or_late_clock_cannot_revoke_after_original_deadline()
         };
         let end = Instant::now() + Duration::from_millis(300);
         let result = std::thread::scope(|scope| -> Result<_, Box<dyn std::error::Error>> {
-            let worker =
-                scope.spawn(|| registry.revoke_before("bounded-original-lease", 1, [9; 32], end));
+            let worker = scope.spawn(|| {
+                registry.revoke_before(
+                    "bounded-original-lease",
+                    /*expected_revision*/ 1,
+                    [9; 32],
+                    end,
+                )
+            });
             entered.recv_timeout(Duration::from_secs(2))?;
             if hold_state {
                 release.send(())?;
@@ -122,15 +128,30 @@ fn bounded_revoke_retains_original_cas_receipt_and_idempotence()
 -> Result<(), Box<dyn std::error::Error>> {
     let (registry, _directory) = fixture(Arc::new(Clock::default()))?;
     let end = Instant::now() + Duration::from_secs(1);
-    let receipt = registry.revoke_before("bounded-original-lease", 1, [9; 32], end)?;
+    let receipt = registry.revoke_before(
+        "bounded-original-lease",
+        /*expected_revision*/ 1,
+        [9; 32],
+        end,
+    )?;
     let frontier = registry.frontier()?;
     assert_eq!(
-        registry.revoke_before("bounded-original-lease", 1, [9; 32], end)?,
+        registry.revoke_before(
+            "bounded-original-lease",
+            /*expected_revision*/ 1,
+            [9; 32],
+            end
+        )?,
         receipt
     );
     assert_eq!(registry.frontier()?, frontier);
     assert_eq!(
-        registry.revoke_before("bounded-original-lease", 1, [8; 32], end),
+        registry.revoke_before(
+            "bounded-original-lease",
+            /*expected_revision*/ 1,
+            [8; 32],
+            end
+        ),
         Err(AuthorityLeaseError::Revoked)
     );
     assert_eq!(registry.frontier()?, frontier);
@@ -205,11 +226,11 @@ fn exact_revoke_refuses_reused_id_after_epoch_change_while_original_clock_is_pau
         let worker = scope.spawn(|| registry.revoke_exact_before(&original, [9; 32], end));
         entered.recv_timeout(Duration::from_secs(2))?;
         let previous = registry.frontier()?;
-        registry.advance_epoch(previous.store_revision, 2)?;
+        registry.advance_epoch(previous.store_revision, /*new_authority_epoch*/ 2)?;
         let mut replacement = original.clone();
         replacement.authority_epoch = 2;
         replacement.binding.destination_id = "different-original-target".into();
-        registry.put_lease(replacement, 0)?;
+        registry.put_lease(replacement, /*expected_revision*/ 0)?;
         let frontier = registry.frontier()?;
         release.send(())?;
         let result = worker.join().map_err(|_| "exact revoke worker panic")?;

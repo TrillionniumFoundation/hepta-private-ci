@@ -8,8 +8,10 @@ fn duration_discount_and_cost_compose_without_duplicate_terminal_payoff() {
         discount_per_second: 0.9,
         latency_weight: 0.1,
     };
-    let inner = profile.edge(2.0, 0.8).unwrap();
-    let outer = profile.edge(1.0, inner).unwrap();
+    let inner = profile
+        .edge(/*duration_seconds*/ 2.0, /*continuation*/ 0.8)
+        .unwrap();
+    let outer = profile.edge(/*duration_seconds*/ 1.0, inner).unwrap();
     assert!((inner - 0.448).abs() < 1e-12);
     assert!((outer - 0.3032).abs() < 1e-12);
 }
@@ -19,7 +21,9 @@ fn risk_neutral_and_single_particle_degenerate_to_expected_recursion() {
     let profile = FiniteEntropicProfileV1::default();
     for risk in [0.0, 0.25, 8.0] {
         let profile = FiniteEntropicProfileV1 { risk, ..profile };
-        let edge = profile.edge(0.5, 0.6).unwrap();
+        let edge = profile
+            .edge(/*duration_seconds*/ 0.5, /*continuation*/ 0.6)
+            .unwrap();
         assert!((profile.certainty_equivalent(&[edge], &[1.0]).unwrap() - 0.595).abs() < 1e-12);
     }
     let profile = FiniteEntropicProfileV1 {
@@ -59,7 +63,10 @@ fn positive_risk_penalizes_spread_and_ignores_zero_probability_extrema() {
 #[test]
 fn invalid_lottery_and_duration_fail_before_planning() {
     let profile = FiniteEntropicProfileV1::default();
-    assert_eq!(profile.edge(-1.0, 0.5), Err(FiniteEntropicError::Duration));
+    assert_eq!(
+        profile.edge(/*duration_seconds*/ -1.0, /*continuation*/ 0.5),
+        Err(FiniteEntropicError::Duration)
+    );
     assert_eq!(
         profile.certainty_equivalent(&[0.2], &[0.0]),
         Err(FiniteEntropicError::Lottery)
@@ -72,7 +79,10 @@ fn invalid_lottery_and_duration_fail_before_planning() {
         risk: f64::NAN,
         ..profile
     };
-    assert_eq!(invalid.edge(1.0, 0.5), Err(FiniteEntropicError::Profile));
+    assert_eq!(
+        invalid.edge(/*duration_seconds*/ 1.0, /*continuation*/ 0.5),
+        Err(FiniteEntropicError::Profile)
+    );
 }
 
 #[test]
@@ -93,8 +103,12 @@ fn python_golden_vectors_match_the_native_operator() {
         ..profile
     };
     let edges = [
-        profile.edge(2.0, 0.7).unwrap(),
-        profile.edge(5.0, 0.9).unwrap(),
+        profile
+            .edge(/*duration_seconds*/ 2.0, /*continuation*/ 0.7)
+            .unwrap(),
+        profile
+            .edge(/*duration_seconds*/ 5.0, /*continuation*/ 0.9)
+            .unwrap(),
     ];
     assert!(
         (profile.certainty_equivalent(&edges, &[0.4, 0.6]).unwrap() - 0.688_955_234_615_172_6)

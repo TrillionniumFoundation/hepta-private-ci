@@ -23,7 +23,12 @@ fn sample(boot: &str, before_ns: u64, after_ns: u64, realtime_ns: u64) -> ClockS
 #[test]
 fn elapsed_projection_counts_suspend_and_is_persisted_conservatively() {
     assert_eq!(
-        project(&previous(), sample("first", 30, 35, 110)),
+        project(
+            &previous(),
+            sample(
+                "first", /*before_ns*/ 30, /*after_ns*/ 35, /*realtime_ns*/ 110
+            )
+        ),
         Ok(ClockRecord {
             boot_id: "first".into(),
             boottime_ns: 30,
@@ -33,7 +38,12 @@ fn elapsed_projection_counts_suspend_and_is_persisted_conservatively() {
         })
     );
     assert_eq!(
-        project(&previous(), sample("first", 30, 35, 150)),
+        project(
+            &previous(),
+            sample(
+                "first", /*before_ns*/ 30, /*after_ns*/ 35, /*realtime_ns*/ 150
+            )
+        ),
         Ok(ClockRecord {
             boot_id: "first".into(),
             boottime_ns: 30,
@@ -47,10 +57,18 @@ fn elapsed_projection_counts_suspend_and_is_persisted_conservatively() {
 #[test]
 fn rollback_and_uncertain_samples_are_refused() {
     for sample in [
-        sample("first", 9, 20, 110),
-        sample("first", 20, 19, 110),
-        sample("first", 20, 21, 99),
-        sample("second", 1, 2, 99),
+        sample(
+            "first", /*before_ns*/ 9, /*after_ns*/ 20, /*realtime_ns*/ 110,
+        ),
+        sample(
+            "first", /*before_ns*/ 20, /*after_ns*/ 19, /*realtime_ns*/ 110,
+        ),
+        sample(
+            "first", /*before_ns*/ 20, /*after_ns*/ 21, /*realtime_ns*/ 99,
+        ),
+        sample(
+            "second", /*before_ns*/ 1, /*after_ns*/ 2, /*realtime_ns*/ 99,
+        ),
     ] {
         assert_eq!(
             project(&previous(), sample),
@@ -62,7 +80,15 @@ fn rollback_and_uncertain_samples_are_refused() {
         ..previous()
     };
     assert_eq!(
-        project(&previous, sample("first", 11, 12, u64::MAX)),
+        project(
+            &previous,
+            sample(
+                "first",
+                /*before_ns*/ 11,
+                /*after_ns*/ 12,
+                u64::MAX
+            )
+        ),
         Err(AuthorityTrustError::Invalid)
     );
 }
@@ -70,11 +96,27 @@ fn rollback_and_uncertain_samples_are_refused() {
 #[test]
 fn a_reboot_requires_wall_clock_at_or_above_retained_highwater() {
     assert_eq!(
-        project(&previous(), sample("second", 1, 2, HORIZON_NS + 99)),
+        project(
+            &previous(),
+            sample(
+                "second",
+                /*before_ns*/ 1,
+                /*after_ns*/ 2,
+                HORIZON_NS + 99
+            )
+        ),
         Err(AuthorityTrustError::Invalid)
     );
     assert_eq!(
-        project(&previous(), sample("second", 1, 2, HORIZON_NS + 100)),
+        project(
+            &previous(),
+            sample(
+                "second",
+                /*before_ns*/ 1,
+                /*after_ns*/ 2,
+                HORIZON_NS + 100
+            )
+        ),
         Ok(ClockRecord {
             boot_id: "second".into(),
             boottime_ns: 1,
@@ -96,7 +138,12 @@ fn post_io_observation_uses_actual_sample_and_never_publishes_a_ceiling_as_now()
     };
     let observed = observe_after_io(
         &durable,
-        sample("first", 20_000_000, 21_000_000, 10_010_000_000),
+        sample(
+            "first",
+            /*before_ns*/ 20_000_000,
+            /*after_ns*/ 21_000_000,
+            /*realtime_ns*/ 10_010_000_000,
+        ),
     )
     .unwrap();
     assert_eq!(
@@ -115,12 +162,25 @@ fn post_io_observation_uses_actual_sample_and_never_publishes_a_ceiling_as_now()
     assert_eq!(
         observe_after_io(
             &durable,
-            sample("first", 1_020_000_000, 1_021_000_000, 11_010_000_000)
+            sample(
+                "first",
+                /*before_ns*/ 1_020_000_000,
+                /*after_ns*/ 1_021_000_000,
+                /*realtime_ns*/ 11_010_000_000
+            )
         ),
         Err(AuthorityTrustError::Unavailable)
     );
     assert_eq!(
-        observe_after_io(&durable, sample("second", 1, 2, 12_000_000_000)),
+        observe_after_io(
+            &durable,
+            sample(
+                "second",
+                /*before_ns*/ 1,
+                /*after_ns*/ 2,
+                /*realtime_ns*/ 12_000_000_000
+            )
+        ),
         Err(AuthorityTrustError::Unavailable)
     );
 }
@@ -144,7 +204,12 @@ fn post_io_forward_step_is_not_published_with_an_old_mapping() {
     assert_eq!(
         observe_after_io(
             &durable,
-            sample("same-boot", 110_000_000, 110_100_000, 10_900_000_000)
+            sample(
+                "same-boot",
+                /*before_ns*/ 110_000_000,
+                /*after_ns*/ 110_100_000,
+                /*realtime_ns*/ 10_900_000_000
+            )
         ),
         Err(AuthorityTrustError::Unavailable)
     );
@@ -153,12 +218,22 @@ fn post_io_forward_step_is_not_published_with_an_old_mapping() {
     // clocks, including if wall time falls within the original old anchor.
     let advanced = project(
         &durable,
-        sample("same-boot", 110_000_000, 110_100_000, 10_900_000_000),
+        sample(
+            "same-boot",
+            /*before_ns*/ 110_000_000,
+            /*after_ns*/ 110_100_000,
+            /*realtime_ns*/ 10_900_000_000,
+        ),
     )
     .unwrap();
     let observed = observe_after_io(
         &advanced,
-        sample("same-boot", 115_000_000, 115_100_000, 10_905_000_000),
+        sample(
+            "same-boot",
+            /*before_ns*/ 115_000_000,
+            /*after_ns*/ 115_100_000,
+            /*realtime_ns*/ 10_905_000_000,
+        ),
     )
     .unwrap();
     assert_eq!(observed.observed_unix_ms, 10_905);
@@ -168,7 +243,12 @@ fn post_io_forward_step_is_not_published_with_an_old_mapping() {
     assert_eq!(
         project(
             &advanced,
-            sample("same-boot", 120_000_000, 120_100_000, 10_050_000_000)
+            sample(
+                "same-boot",
+                /*before_ns*/ 120_000_000,
+                /*after_ns*/ 120_100_000,
+                /*realtime_ns*/ 10_050_000_000
+            )
         ),
         Err(AuthorityTrustError::Invalid)
     );
@@ -185,18 +265,33 @@ fn replacement_projection_keeps_submillisecond_phase_and_never_moves_backwards()
     };
     let old = observe_after_io(
         &durable,
-        sample("same-boot", 11_000_000, 11_000_000, 10_001_000_000),
+        sample(
+            "same-boot",
+            /*before_ns*/ 11_000_000,
+            /*after_ns*/ 11_000_000,
+            /*realtime_ns*/ 10_001_000_000,
+        ),
     )
     .unwrap()
     .projection;
     let replacement = project(
         &durable,
-        sample("same-boot", 11_333_333, 11_333_334, 10_001_333_333),
+        sample(
+            "same-boot",
+            /*before_ns*/ 11_333_333,
+            /*after_ns*/ 11_333_334,
+            /*realtime_ns*/ 10_001_333_333,
+        ),
     )
     .unwrap();
     let new = observe_after_io(
         &replacement,
-        sample("same-boot", 12_000_000, 12_000_000, 10_002_000_000),
+        sample(
+            "same-boot",
+            /*before_ns*/ 12_000_000,
+            /*after_ns*/ 12_000_000,
+            /*realtime_ns*/ 10_002_000_000,
+        ),
     )
     .unwrap()
     .projection;

@@ -18,9 +18,9 @@ fn binding() -> ExecutionBinding {
         organ_id: None,
         operation_id: "operation-abc".into(),
         principal: "agent-abc".into(),
-        objective_digest: dig(1),
-        policy_digest: dig(2),
-        candidate_digest: dig(3),
+        objective_digest: dig(/*n*/ 1),
+        policy_digest: dig(/*n*/ 2),
+        candidate_digest: dig(/*n*/ 3),
         host: "host-abc".into(),
         generation: 1,
         idempotency_key: "idem-abc".into(),
@@ -51,14 +51,14 @@ fn prepared() -> (ExecutionJournal, ExecutionStarted) {
         .append(ExecutionRecord::ExecutionIntent(ExecutionIntent {
             binding: original.clone(),
             class: ExecutionClass::FileRead,
-            payload_digest: dig(4),
+            payload_digest: dig(/*n*/ 4),
         }))
         .unwrap();
     let mut reserved_binding = original.clone();
     reserved_binding.predecessor = Some(head);
     let reservation = ExecutionReservation {
         binding: reserved_binding,
-        lease_digest: dig(5),
+        lease_digest: dig(/*n*/ 5),
         expires_at_unix_ms: 200,
     };
     let reservation_digest = ExecutionRecord::ExecutionReservation(reservation.clone())
@@ -94,20 +94,20 @@ fn checked_start_cannot_be_forged_by_serialized_claim_or_denied_verifier() {
 fn model_request_and_observation_preserve_exact_binding() {
     let request = ModelInvocationV1 {
         binding: binding(),
-        model_artifact_digest: dig(10),
-        input_digest: dig(11),
+        model_artifact_digest: dig(/*n*/ 10),
+        input_digest: dig(/*n*/ 11),
         max_input_tokens: 1024,
         max_output_tokens: 128,
         deadline_unix_ms: 100,
     };
     let receipt = ModelObservationV1 {
         request_digest: request.digest().unwrap(),
-        model_artifact_digest: dig(10),
+        model_artifact_digest: dig(/*n*/ 10),
         status: PortTerminal::Succeeded,
-        output_digest: Some(dig(12)),
+        output_digest: Some(dig(/*n*/ 12)),
         input_tokens: 300,
         output_tokens: 25,
-        provider_receipt_digest: Some(dig(13)),
+        provider_receipt_digest: Some(dig(/*n*/ 13)),
     };
     assert_eq!(receipt.validate_against(&request), Ok(()));
     let mut bad = receipt.clone();
@@ -124,15 +124,15 @@ fn step_budget_cannot_be_reopened_by_model_claim() {
         binding: binding(),
         step: 3,
         max_steps: 4,
-        state_digest: dig(20),
+        state_digest: dig(/*n*/ 20),
         deadline_unix_ms: 200,
     };
     let response = AgentStepObservationV1 {
         request_digest: request.digest().unwrap(),
         disposition: AgentStepDisposition::ProposeTool,
-        next_state_digest: Some(dig(21)),
-        action_digest: Some(dig(23)),
-        observation_digest: dig(22),
+        next_state_digest: Some(dig(/*n*/ 21)),
+        action_digest: Some(dig(/*n*/ 23)),
+        observation_digest: dig(/*n*/ 22),
     };
     assert!(response.validate_against(&request).is_err());
     let response = AgentStepObservationV1 {
@@ -144,7 +144,7 @@ fn step_budget_cannot_be_reopened_by_model_claim() {
     assert_eq!(response.validate_against(&request), Ok(()));
     let missing_action = AgentStepObservationV1 {
         disposition: AgentStepDisposition::InvokeModel,
-        next_state_digest: Some(dig(21)),
+        next_state_digest: Some(dig(/*n*/ 21)),
         action_digest: None,
         ..response
     };
@@ -219,7 +219,7 @@ fn checked_handle_retains_verified_start_identity_without_granting_effect() {
         operation_id,
         start_record_digest: last_digest,
         status: PortTerminal::Succeeded,
-        terminal_observation_digest: Some(dig(23)),
+        terminal_observation_digest: Some(dig(/*n*/ 23)),
     };
     assert_eq!(observation.validate_against(&checked), Ok(()));
     let forged = ExecutionObservationV1 {
@@ -249,8 +249,8 @@ impl ModelStartVerifier for TestOnlyAllowModel {
 fn model_port_requires_checked_final_use_and_independent_verifier() {
     let request = ModelInvocationV1 {
         binding: binding(),
-        model_artifact_digest: dig(10),
-        input_digest: dig(11),
+        model_artifact_digest: dig(/*n*/ 10),
+        input_digest: dig(/*n*/ 11),
         max_input_tokens: 100,
         max_output_tokens: 20,
         deadline_unix_ms: 1234,
@@ -261,8 +261,8 @@ fn model_port_requires_checked_final_use_and_independent_verifier() {
     ));
     let mut authorized = request;
     authorized.binding.final_use = FinalUse::Verified {
-        grant_digest: dig(14),
-        verifier_receipt_digest: dig(15),
+        grant_digest: dig(/*n*/ 14),
+        verifier_receipt_digest: dig(/*n*/ 15),
     };
     assert!(matches!(
         CheckedModelInvocationV1::admit(authorized.clone(), &DenyModel),

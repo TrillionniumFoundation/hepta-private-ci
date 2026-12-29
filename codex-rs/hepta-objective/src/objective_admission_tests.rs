@@ -71,7 +71,7 @@ fn resource_axis(name: &str, class: ConstraintClass) -> ObjectiveResourceAxisPro
 fn profile() -> ObjectiveAdmissionProfileV1 {
     ObjectiveAdmissionProfileV1 {
         profile_id: id("objective.profile.readonly.v1"),
-        profile_revision: Revision::new(1).expect("revision"),
+        profile_revision: Revision::new(/*value*/ 1).expect("revision"),
         expected_input_schema_digest: digest("schema-v1"),
         expected_normalization_profile_digest: digest("normalization-v1"),
         principal_scope_digest: digest("principal-scope"),
@@ -155,7 +155,7 @@ fn profile() -> ObjectiveAdmissionProfileV1 {
             abstention_axis: id("risk.abstention.value"),
             abstention_rules: vec![ObjectiveAbstentionRuleProfileV1 {
                 source_rule: "ask".to_string(),
-                value: FixedQ32::from_raw(1),
+                value: FixedQ32::from_raw(/*raw*/ 1),
             }],
         },
     }
@@ -243,7 +243,7 @@ fn context(
     envelope: &ObjectiveSourceEnvelopeV1,
 ) -> ObjectiveAdmissionContextV1 {
     ObjectiveAdmissionContextV1 {
-        revision: Revision::new(7).expect("revision"),
+        revision: Revision::new(/*value*/ 7).expect("revision"),
         now_unix_micros: NOW_MICROS,
         selected_profile_digest: profile.digest().expect("profile digest"),
         source_authentication: ObjectiveSourceAuthenticationV1::Principal {
@@ -291,7 +291,7 @@ fn complete_profile_bound_envelope_compiles_without_dropping_fields() {
     );
     assert_eq!(1, compiled.objective.soft_preferences.len());
     assert_eq!(
-        Revision::new(7).expect("revision"),
+        Revision::new(/*value*/ 7).expect("revision"),
         compiled.objective.revision
     );
 }
@@ -550,7 +550,7 @@ fn measurement_ordinary_admission_compile_v1() {
     let context = context(&raw_profile, &envelope);
     let frozen = ValidatedAdmissionProfileV1::from_profile(&raw_profile)
         .expect("frozen measurement profile");
-    let samples = measurement_sample_count(1_000, 100_000);
+    let samples = measurement_sample_count(/*default*/ 1_000, /*maximum*/ 100_000);
 
     let mut cold_profile = Vec::with_capacity(samples);
     let mut warm_admission = Vec::with_capacity(samples);

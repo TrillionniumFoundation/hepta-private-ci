@@ -1,0 +1,57 @@
+{
+  "architecture": {
+    "channels": 3,
+    "context_frames": 4,
+    "decoder_width": 64,
+    "dt_max": 1.0,
+    "dt_min": 0.05,
+    "dtype": "float32",
+    "future_frames": 4,
+    "generation": "four free-running outputs; no teacher forcing",
+    "hcsn_layers": 2,
+    "hcsn_width": 32,
+    "height": 32,
+    "mlp_width": 14,
+    "row_input_dim": 96,
+    "width": 32
+  },
+  "checkpoint": {
+    "bytes": 885941,
+    "file": "hcsn_state.pt",
+    "sha256": "c62940a7f8b6cbb384ab1e00d11ccf30da4d400d93522e87f81b0aa5d187b619"
+  },
+  "decoder_input": "actual b/ready states of both layers only",
+  "evolution": "same pinned HCSN stem consumes each predicted frame with prior actual state; no detach",
+  "hcsn_config": {
+    "bias": true,
+    "dt_max": 1.0,
+    "dt_min": 0.05,
+    "heads": {},
+    "initial_boundary": 0.5,
+    "initial_ready": 0.5,
+    "input_dim": 96,
+    "layers": 2,
+    "residual_scale": null,
+    "rms_eps": 1e-06,
+    "scan_mode": "sequential",
+    "vocab_size": 256,
+    "width": 32
+  },
+  "initial_state": "upstream default .5 boundary/.5 ready for context; actual context state initializes prediction",
+  "kind": "hcsn_state",
+  "seed": 2973,
+  "selected_by": "minimum validation free-running RGB MSE; earlier step on ties",
+  "selected_step": 0,
+  "steps_executed": 100,
+  "subset_sha256": "411fb60aefa6047801adea783b5a24bdb56980abf57eb8b4e32898b04c2e1cdb",
+  "training": {
+    "batch": 8,
+    "eval_every": 50,
+    "lr": 0.001,
+    "steps": 100
+  },
+  "upstream_sha256": {
+    "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  }
+}

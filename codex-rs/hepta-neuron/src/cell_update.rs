@@ -4,6 +4,7 @@
 use std::collections::BTreeSet;
 
 use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::CellUpdateModeV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -88,6 +89,9 @@ pub fn propose_cell_update<K: CellKernelV1>(
         return Err(CellExecutionError::StaleSource);
     }
     if request.dataset_digest.is_zero()
+        || definition.native.role_seal().is_some_and(|seal| {
+            seal.role.capability_profile.update_mode == CellUpdateModeV1::InferenceOnly
+        })
         || request.credit_profile_digest.is_zero()
         || request.trainable_mask_digest.is_zero()
         || request.dataset_bytes == 0

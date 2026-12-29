@@ -215,11 +215,11 @@ impl Drop for Fixture {
 fn rotates_at_capacity_and_reopens_one_global_chain() {
     let fixture = Fixture::new("rotate");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(2, checkpoint.clone()));
-    let first_record = record("run.1", 1);
+    let mut store = must(fixture.open(/*max_records*/ 2, checkpoint.clone()));
+    let first_record = record("run.1", /*sequence*/ 1);
     let first = must(store.append_run_start(Digest32::ZERO, first_record.clone()));
-    let second = must(store.append_run_start(first.chain_digest, record("run.2", 2)));
-    let third = must(store.append_run_start(second.chain_digest, record("run.3", 3)));
+    let second = must(store.append_run_start(first.chain_digest, record("run.2", /*sequence*/ 2)));
+    let third = must(store.append_run_start(second.chain_digest, record("run.3", /*sequence*/ 3)));
     assert_eq!(third.sequence, 3);
     assert_eq!(store.segment_count(), 2);
     assert_eq!(checkpoint.anchor(), store.head_anchor());
@@ -233,7 +233,7 @@ fn rotates_at_capacity_and_reopens_one_global_chain() {
     assert_eq!(replay.chain_digest, first.chain_digest);
     drop(store);
 
-    let reopened = must(fixture.open(2, checkpoint));
+    let reopened = must(fixture.open(/*max_records*/ 2, checkpoint));
     assert_eq!(
         reopened.head_anchor(),
         RunStartAnchor {
@@ -249,16 +249,16 @@ fn rotates_at_capacity_and_reopens_one_global_chain() {
 fn acknowledgement_loss_reconciles_the_durable_extension() {
     let fixture = Fixture::new("ack-loss");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(2, checkpoint.clone()));
+    let mut store = must(fixture.open(/*max_records*/ 2, checkpoint.clone()));
     checkpoint.fail_next();
     assert_eq!(
-        store.append_run_start(Digest32::ZERO, record("run.ack", 1)),
+        store.append_run_start(Digest32::ZERO, record("run.ack", /*sequence*/ 1)),
         Err(RunStartStoreError::Indeterminate)
     );
     assert_eq!(checkpoint.anchor(), RunStartAnchor::ZERO);
     drop(store);
 
-    let reopened = must(fixture.open(2, checkpoint.clone()));
+    let reopened = must(fixture.open(/*max_records*/ 2, checkpoint.clone()));
     assert_eq!(checkpoint.anchor(), reopened.head_anchor());
     assert_eq!(reopened.head_anchor().sequence, 1);
     assert!(must(reopened.get(&id("run.ack"))).is_some());
@@ -269,14 +269,14 @@ fn local_history_behind_the_external_frontier_is_rejected() {
     let fixture = Fixture::new("rollback");
     let backup = Fixture::new("rollback-backup");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(16, checkpoint.clone()));
-    let first = must(store.append_run_start(Digest32::ZERO, record("run.1", 1)));
+    let mut store = must(fixture.open(/*max_records*/ 16, checkpoint.clone()));
+    let first = must(store.append_run_start(Digest32::ZERO, record("run.1", /*sequence*/ 1)));
     let active = must(store.active.as_ref().ok_or("active journal after append"));
     must(fs::write(
         backup.root.join("active.bin"),
         locked_bytes(&active.file.0),
     ));
-    let second = must(store.append_run_start(first.chain_digest, record("run.2", 2)));
+    let second = must(store.append_run_start(first.chain_digest, record("run.2", /*sequence*/ 2)));
     assert_eq!(checkpoint.anchor().sequence, second.sequence);
     drop(store);
 
@@ -285,7 +285,7 @@ fn local_history_behind_the_external_frontier_is_rejected() {
         fixture.root.join("active.bin"),
     ));
     assert_eq!(
-        fixture.open(16, checkpoint).err(),
+        fixture.open(/*max_records*/ 16, checkpoint).err(),
         Some(RunStartStoreError::RollbackDetected)
     );
 }
@@ -294,9 +294,9 @@ fn local_history_behind_the_external_frontier_is_rejected() {
 fn removing_a_sealed_segment_never_recovers_as_empty_history() {
     let fixture = Fixture::new("missing-segment");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(1, checkpoint.clone()));
-    let first = must(store.append_run_start(Digest32::ZERO, record("run.1", 1)));
-    let second = must(store.append_run_start(first.chain_digest, record("run.2", 2)));
+    let mut store = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
+    let first = must(store.append_run_start(Digest32::ZERO, record("run.1", /*sequence*/ 1)));
+    let second = must(store.append_run_start(first.chain_digest, record("run.2", /*sequence*/ 2)));
     assert_eq!(second.sequence, 2);
     drop(store);
 
@@ -308,7 +308,7 @@ fn removing_a_sealed_segment_never_recovers_as_empty_history() {
         .path();
     must(fs::remove_file(sealed));
     assert!(matches!(
-        fixture.open(1, checkpoint),
+        fixture.open(/*max_records*/ 1, checkpoint),
         Err(RunStartStoreError::SegmentMismatch | RunStartStoreError::RollbackDetected)
     ));
 }
@@ -317,14 +317,19 @@ fn removing_a_sealed_segment_never_recovers_as_empty_history() {
 fn expired_prefix_compacts_to_checkpoint_bound_replay_index() {
     let fixture = Fixture::new("compact");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(1, checkpoint.clone()));
-    let first_record = record("run.compact.1", 1);
+    let mut store = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
+    let first_record = record("run.compact.1", /*sequence*/ 1);
     let first = must(store.append_run_start(Digest32::ZERO, first_record.clone()));
-    let second = must(store.append_run_start(first.chain_digest, record("run.compact.2", 2)));
-    let third = must(store.append_run_start(second.chain_digest, record("run.compact.3", 3)));
+    let second =
+        must(store.append_run_start(first.chain_digest, record("run.compact.2", /*sequence*/ 2)));
+    let third =
+        must(store.append_run_start(second.chain_digest, record("run.compact.3", /*sequence*/ 3)));
     assert_eq!(store.sealed_segment_paths().len(), 2);
 
-    assert_eq!(must(store.compact_expired_prefix(20_001)), 1);
+    assert_eq!(
+        must(store.compact_expired_prefix(/*retire_before_unix_micros*/ 20_001)),
+        1
+    );
     assert_eq!(store.local_checkpoint(), checkpoint.checkpoint());
     assert_eq!(store.local_checkpoint().compacted_prefix.sequence, 1);
     assert!(!store.local_checkpoint().compacted_digest.is_zero());
@@ -340,7 +345,7 @@ fn expired_prefix_compacts_to_checkpoint_bound_replay_index() {
     assert_eq!(replay.sequence, first.sequence);
     drop(store);
 
-    let reopened = must(fixture.open(1, checkpoint.clone()));
+    let reopened = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
     assert_eq!(reopened.head_anchor().sequence, 3);
     assert_eq!(reopened.local_checkpoint(), checkpoint.checkpoint());
     assert_eq!(must(reopened.index_entries()).len(), 3);
@@ -348,7 +353,7 @@ fn expired_prefix_compacts_to_checkpoint_bound_replay_index() {
     assert!(must(reopened.get(&id("run.compact.1"))).is_none());
     let retained =
         must(reopened.get(&id("run.compact.2"))).unwrap_or_else(|| panic!("retained publication"));
-    assert_eq!(retained, &record("run.compact.2", 2));
+    assert_eq!(retained, &record("run.compact.2", /*sequence*/ 2));
     assert!(retained.admission.objective_admission_proof.is_some());
 }
 
@@ -356,12 +361,13 @@ fn expired_prefix_compacts_to_checkpoint_bound_replay_index() {
 fn compaction_ack_loss_reconciles_then_removes_overlapping_segment() {
     let fixture = Fixture::new("compact-ack-loss");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(1, checkpoint.clone()));
-    let first = must(store.append_run_start(Digest32::ZERO, record("run.pending.1", 1)));
-    must(store.append_run_start(first.chain_digest, record("run.pending.2", 2)));
+    let mut store = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
+    let first =
+        must(store.append_run_start(Digest32::ZERO, record("run.pending.1", /*sequence*/ 1)));
+    must(store.append_run_start(first.chain_digest, record("run.pending.2", /*sequence*/ 2)));
     checkpoint.fail_next();
     assert_eq!(
-        store.compact_expired_prefix(20_001),
+        store.compact_expired_prefix(/*retire_before_unix_micros*/ 20_001),
         Err(RunStartStoreError::Indeterminate)
     );
     assert_eq!(
@@ -370,7 +376,7 @@ fn compaction_ack_loss_reconciles_then_removes_overlapping_segment() {
     );
     drop(store);
 
-    let reopened = must(fixture.open(1, checkpoint.clone()));
+    let reopened = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
     assert_eq!(reopened.local_checkpoint(), checkpoint.checkpoint());
     assert_eq!(reopened.local_checkpoint().compacted_prefix.sequence, 1);
     assert_eq!(reopened.sealed_segment_paths().len(), 0);
@@ -383,11 +389,19 @@ fn committed_compaction_cannot_be_replaced_by_older_valid_summary() {
     let fixture = Fixture::new("compact-rollback");
     let backup = Fixture::new("compact-rollback-backup");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(1, checkpoint.clone()));
-    let first = must(store.append_run_start(Digest32::ZERO, record("run.rollback.1", 1)));
-    let second = must(store.append_run_start(first.chain_digest, record("run.rollback.2", 2)));
-    must(store.append_run_start(second.chain_digest, record("run.rollback.3", 3)));
-    assert_eq!(must(store.compact_expired_prefix(20_001)), 1);
+    let mut store = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
+    let first =
+        must(store.append_run_start(Digest32::ZERO, record("run.rollback.1", /*sequence*/ 1)));
+    let second =
+        must(store.append_run_start(first.chain_digest, record("run.rollback.2", /*sequence*/ 2)));
+    must(store.append_run_start(
+        second.chain_digest,
+        record("run.rollback.3", /*sequence*/ 3),
+    ));
+    assert_eq!(
+        must(store.compact_expired_prefix(/*retire_before_unix_micros*/ 20_001)),
+        1
+    );
     must(fs::copy(
         fixture.root.join("compacted-v1.bin"),
         backup.root.join("compacted-v1.bin"),
@@ -399,7 +413,10 @@ fn committed_compaction_cannot_be_replaced_by_older_valid_summary() {
             .root
             .join(remaining_segment.file_name().expect("segment name")),
     ));
-    assert_eq!(must(store.compact_expired_prefix(20_002)), 1);
+    assert_eq!(
+        must(store.compact_expired_prefix(/*retire_before_unix_micros*/ 20_002)),
+        1
+    );
     drop(store);
 
     must(fs::copy(
@@ -420,7 +437,7 @@ fn committed_compaction_cannot_be_replaced_by_older_valid_summary() {
         restored_segments.join(saved_segment.file_name().expect("saved segment name")),
     ));
     assert_eq!(
-        fixture.open(1, checkpoint).err(),
+        fixture.open(/*max_records*/ 1, checkpoint).err(),
         Some(RunStartStoreError::RollbackDetected)
     );
 }
@@ -429,8 +446,9 @@ fn committed_compaction_cannot_be_replaced_by_older_valid_summary() {
 fn crash_after_segment_rename_without_successor_recovers_new_active_segment() {
     let fixture = Fixture::new("rename-cut");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(1, checkpoint.clone()));
-    let first = must(store.append_run_start(Digest32::ZERO, record("run.rename.1", 1)));
+    let mut store = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
+    let first =
+        must(store.append_run_start(Digest32::ZERO, record("run.rename.1", /*sequence*/ 1)));
     drop(store);
 
     let active = fixture.root.join("active.bin");
@@ -445,9 +463,10 @@ fn crash_after_segment_rename_without_successor_recovers_new_active_segment() {
     .expect("segment name");
     must(fs::rename(active, segment_dir.join(name)));
 
-    let mut reopened = must(fixture.open(1, checkpoint));
+    let mut reopened = must(fixture.open(/*max_records*/ 1, checkpoint));
     assert_eq!(reopened.head_anchor().sequence, 1);
-    let second = must(reopened.append_run_start(first.chain_digest, record("run.rename.2", 2)));
+    let second =
+        must(reopened.append_run_start(first.chain_digest, record("run.rename.2", /*sequence*/ 2)));
     assert_eq!(second.sequence, 2);
 }
 
@@ -455,16 +474,16 @@ fn crash_after_segment_rename_without_successor_recovers_new_active_segment() {
 fn append_checkpoint_ack_loss_after_durable_cas_reopens_exact_result() {
     let fixture = Fixture::new("append-cas-ack-loss");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(2, checkpoint.clone()));
+    let mut store = must(fixture.open(/*max_records*/ 2, checkpoint.clone()));
     checkpoint.fail_after_update_next();
     assert_eq!(
-        store.append_run_start(Digest32::ZERO, record("run.append.cas", 1)),
+        store.append_run_start(Digest32::ZERO, record("run.append.cas", /*sequence*/ 1)),
         Err(RunStartStoreError::Indeterminate)
     );
     assert_eq!(checkpoint.anchor().sequence, 1);
     drop(store);
 
-    let mut reopened = must(fixture.open(2, checkpoint.clone()));
+    let mut reopened = must(fixture.open(/*max_records*/ 2, checkpoint.clone()));
     let existing = must(reopened.get(&id("run.append.cas")))
         .cloned()
         .expect("durable append");
@@ -480,18 +499,22 @@ fn append_checkpoint_ack_loss_after_durable_cas_reopens_exact_result() {
 fn compaction_checkpoint_ack_loss_after_durable_cas_commits_pending_summary() {
     let fixture = Fixture::new("compact-cas-ack-loss");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(1, checkpoint.clone()));
-    let first = must(store.append_run_start(Digest32::ZERO, record("run.compact.cas.1", 1)));
-    must(store.append_run_start(first.chain_digest, record("run.compact.cas.2", 2)));
+    let mut store = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
+    let first =
+        must(store.append_run_start(Digest32::ZERO, record("run.compact.cas.1", /*sequence*/ 1)));
+    must(store.append_run_start(
+        first.chain_digest,
+        record("run.compact.cas.2", /*sequence*/ 2),
+    ));
     checkpoint.fail_after_update_next();
     assert_eq!(
-        store.compact_expired_prefix(20_001),
+        store.compact_expired_prefix(/*retire_before_unix_micros*/ 20_001),
         Err(RunStartStoreError::Indeterminate)
     );
     assert_eq!(checkpoint.checkpoint().compacted_prefix.sequence, 1);
     drop(store);
 
-    let reopened = must(fixture.open(1, checkpoint.clone()));
+    let reopened = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
     assert_eq!(reopened.local_checkpoint(), checkpoint.checkpoint());
     assert_eq!(reopened.local_checkpoint().compacted_prefix.sequence, 1);
     assert_eq!(reopened.sealed_segment_paths().len(), 0);
@@ -536,8 +559,11 @@ fn checkpoint_bootstrap_is_allowed_only_for_a_pristine_known_layout() {
 fn failed_rotation_poisons_writer_until_reopen() {
     let fixture = Fixture::new("rotate-poison");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(1, checkpoint));
-    let first = must(store.append_run_start(Digest32::ZERO, record("run.rotate.poison.1", 1)));
+    let mut store = must(fixture.open(/*max_records*/ 1, checkpoint));
+    let first = must(store.append_run_start(
+        Digest32::ZERO,
+        record("run.rotate.poison.1", /*sequence*/ 1),
+    ));
     let sealed_name = super::segment_filename(
         RunStartAnchor::ZERO,
         RunStartAnchor {
@@ -552,7 +578,10 @@ fn failed_rotation_poisons_writer_until_reopen() {
     ));
 
     assert_eq!(
-        store.append_run_start(first.chain_digest, record("run.rotate.poison.2", 2)),
+        store.append_run_start(
+            first.chain_digest,
+            record("run.rotate.poison.2", /*sequence*/ 2)
+        ),
         Err(RunStartStoreError::SegmentMismatch)
     );
     assert_eq!(store.records(), Err(RunStartStoreError::Poisoned));
@@ -562,8 +591,8 @@ fn failed_rotation_poisons_writer_until_reopen() {
 fn indexed_replay_identity_survives_rotation_compaction_and_reopen() {
     let fixture = Fixture::new("indexed-replay");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(2, checkpoint.clone()));
-    let first_record = record("run.indexed.1", 1);
+    let mut store = must(fixture.open(/*max_records*/ 2, checkpoint.clone()));
+    let first_record = record("run.indexed.1", /*sequence*/ 1);
     let first = must(store.append_run_start(Digest32::ZERO, first_record.clone()));
     let original = must(store.index_entry(&first_record.snapshot.run_id)).cloned();
     assert!(original.is_some());
@@ -572,14 +601,17 @@ fn indexed_replay_identity_survives_rotation_compaction_and_reopen() {
         must(store.append_run_start(head, record(&format!("run.indexed.{sequence}"), sequence)));
     }
     assert_eq!(must(store.index_entry(&id("run.missing"))), None);
-    assert_eq!(must(store.compact_expired_prefix(30_000)), 4);
+    assert_eq!(
+        must(store.compact_expired_prefix(/*retire_before_unix_micros*/ 30_000)),
+        4
+    );
     assert!(must(store.get(&first_record.snapshot.run_id)).is_none());
     assert_eq!(
         must(store.index_entry(&first_record.snapshot.run_id)),
         original.as_ref()
     );
     drop(store);
-    let mut store = must(fixture.open(2, checkpoint));
+    let mut store = must(fixture.open(/*max_records*/ 2, checkpoint));
     assert_eq!(
         must(store.index_entry(&first_record.snapshot.run_id)),
         original.as_ref()
@@ -603,8 +635,8 @@ fn indexed_replay_identity_survives_rotation_compaction_and_reopen() {
 fn indexed_replay_lookup_rejects_uncertain_checkpoint_state() {
     let fixture = Fixture::new("indexed-poison");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(2, checkpoint.clone()));
-    let first = record("run.indexed.uncertain", 1);
+    let mut store = must(fixture.open(/*max_records*/ 2, checkpoint.clone()));
+    let first = record("run.indexed.uncertain", /*sequence*/ 1);
     checkpoint.fail_next();
     assert_eq!(
         store.append_run_start(Digest32::ZERO, first.clone()).err(),
@@ -620,22 +652,23 @@ fn indexed_replay_lookup_rejects_uncertain_checkpoint_state() {
 fn writer_lease_survives_active_segment_release_and_handoff() {
     let fixture = Fixture::new("writer-gap");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(1, checkpoint.clone()));
-    let first_record = record("run.writer.1", 1);
+    let mut store = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
+    let first_record = record("run.writer.1", /*sequence*/ 1);
     let first = must(store.append_run_start(Digest32::ZERO, first_record.clone()));
     // Reproduce the rotation cut after the active file lock is released.
     drop(store.active.take());
     assert!(matches!(
-        fixture.open(1, checkpoint.clone()),
+        fixture.open(/*max_records*/ 1, checkpoint.clone()),
         Err(RunStartStoreError::Busy)
     ));
     drop(store);
-    let mut reopened = must(fixture.open(1, checkpoint.clone()));
+    let mut reopened = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
     assert_eq!(must(reopened.get(&id("run.writer.1"))), Some(&first_record));
-    let second = must(reopened.append_run_start(first.chain_digest, record("run.writer.2", 2)));
+    let second =
+        must(reopened.append_run_start(first.chain_digest, record("run.writer.2", /*sequence*/ 2)));
     assert_eq!(second.sequence, 2);
     assert!(matches!(
-        fixture.open(1, checkpoint),
+        fixture.open(/*max_records*/ 1, checkpoint),
         Err(RunStartStoreError::Busy)
     ));
 }
@@ -647,7 +680,7 @@ fn writer_lease_fences_another_process_during_rotation() {
         let opened = DurableRunStartStore::open(
             PathBuf::from(root),
             digest("binding"),
-            1,
+            /*max_records_per_segment*/ 1,
             Box::new(MemoryCheckpoint::new(RunStartAnchor::ZERO)),
         );
         assert!(matches!(opened, Err(RunStartStoreError::Busy)));
@@ -655,8 +688,9 @@ fn writer_lease_fences_another_process_during_rotation() {
     }
     let fixture = Fixture::new("writer-process");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(1, checkpoint.clone()));
-    let first = must(store.append_run_start(Digest32::ZERO, record("run.process.1", 1)));
+    let mut store = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
+    let first =
+        must(store.append_run_start(Digest32::ZERO, record("run.process.1", /*sequence*/ 1)));
     let head = store.head_anchor();
     drop(store.active.take());
     let sealed_name = must(super::segment_filename(RunStartAnchor::ZERO, head));
@@ -686,9 +720,11 @@ fn writer_lease_fences_another_process_during_rotation() {
     );
     assert!(!fixture.root.join("active.bin").exists());
     drop(store);
-    let mut reopened = must(fixture.open(1, checkpoint));
+    let mut reopened = must(fixture.open(/*max_records*/ 1, checkpoint));
     assert_eq!(reopened.head_anchor(), head);
-    let second = must(reopened.append_run_start(first.chain_digest, record("run.process.2", 2)));
+    let second = must(
+        reopened.append_run_start(first.chain_digest, record("run.process.2", /*sequence*/ 2)),
+    );
     assert_eq!(second.sequence, 2);
 }
 
@@ -704,7 +740,10 @@ fn non_regular_directory_writer_lease_is_rejected_before_history_mutation() {
     let expected = RunStartStoreError::NotRegular;
     assert_eq!(
         fixture
-            .open(1, MemoryCheckpoint::new(RunStartAnchor::ZERO))
+            .open(
+                /*max_records*/ 1,
+                MemoryCheckpoint::new(RunStartAnchor::ZERO)
+            )
             .err(),
         Some(expected)
     );
@@ -716,10 +755,10 @@ fn non_regular_directory_writer_lease_is_rejected_before_history_mutation() {
 fn compacted_count_must_fit_authenticated_payload_before_allocation() {
     let fixture = Fixture::new("compacted-count");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(1, checkpoint.clone()));
-    let first = must(store.append_run_start(Digest32::ZERO, record("run.count.1", 1)));
-    must(store.append_run_start(first.chain_digest, record("run.count.2", 2)));
-    must(store.compact_expired_prefix(100_000));
+    let mut store = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
+    let first = must(store.append_run_start(Digest32::ZERO, record("run.count.1", /*sequence*/ 1)));
+    must(store.append_run_start(first.chain_digest, record("run.count.2", /*sequence*/ 2)));
+    must(store.compact_expired_prefix(/*retire_before_unix_micros*/ 100_000));
     drop(store);
     let path = fixture.root.join("compacted-v1.bin");
     let original = must(fs::read(&path));
@@ -736,13 +775,13 @@ fn compacted_count_must_fit_authenticated_payload_before_allocation() {
         bytes[payload_len..].copy_from_slice(checksum.as_array());
         must(fs::write(&path, bytes));
         let error = fixture
-            .open(1, checkpoint.clone())
+            .open(/*max_records*/ 1, checkpoint.clone())
             .err()
             .expect("invalid summary count");
         assert_eq!(error, expected);
     }
     must(fs::write(&path, original));
-    let reopened = must(fixture.open(1, checkpoint));
+    let reopened = must(fixture.open(/*max_records*/ 1, checkpoint));
     assert!(must(reopened.index_entry(&id("run.count.1"))).is_some());
 }
 
@@ -771,10 +810,13 @@ fn fixture_admission_proof(
 fn occupied_compaction_temporary_remains_owned_by_its_creator() {
     let fixture = Fixture::new("compact-temp-owner");
     let checkpoint = MemoryCheckpoint::new(RunStartAnchor::ZERO);
-    let mut store = must(fixture.open(1, checkpoint.clone()));
-    let first_record = record("run.temp-owner.1", 1);
+    let mut store = must(fixture.open(/*max_records*/ 1, checkpoint.clone()));
+    let first_record = record("run.temp-owner.1", /*sequence*/ 1);
     let first = must(store.append_run_start(Digest32::ZERO, first_record.clone()));
-    must(store.append_run_start(first.chain_digest, record("run.temp-owner.2", 2)));
+    must(store.append_run_start(
+        first.chain_digest,
+        record("run.temp-owner.2", /*sequence*/ 2),
+    ));
     let occupied = fixture
         .root
         .join(format!(".compacted-v1.bin.{}.1.tmp", std::process::id()));
@@ -782,7 +824,7 @@ fn occupied_compaction_temporary_remains_owned_by_its_creator() {
     must(fs::write(&occupied, original));
 
     assert_eq!(
-        store.compact_expired_prefix(20_001),
+        store.compact_expired_prefix(/*retire_before_unix_micros*/ 20_001),
         Err(RunStartStoreError::Io(std::io::ErrorKind::AlreadyExists))
     );
     assert_eq!(must(fs::read(&occupied)), original.to_vec());
@@ -794,7 +836,7 @@ fn occupied_compaction_temporary_remains_owned_by_its_creator() {
     drop(store);
 
     must(fs::remove_file(&occupied));
-    let reopened = must(fixture.open(1, checkpoint));
+    let reopened = must(fixture.open(/*max_records*/ 1, checkpoint));
     assert_eq!(
         must(reopened.get(&first_record.snapshot.run_id)),
         Some(&first_record)

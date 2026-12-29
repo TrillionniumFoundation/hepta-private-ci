@@ -81,7 +81,7 @@ fn original_archive() -> LegacyGeneratedRecallV1 {
         selections: vec![LegacyRecallSelectionV1 {
             record_id: StableId::new("archive:record")
                 .unwrap_or_else(|error| panic!("archive id: {error:?}")),
-            record_revision: Revision::new(1)
+            record_revision: Revision::new(/*value*/ 1)
                 .unwrap_or_else(|error| panic!("archive revision: {error:?}")),
             record_digest: Digest32::from_array([5; 32]),
             weighted_score: FixedQ32::ONE,

@@ -61,28 +61,68 @@ def load_gate(trusted_root: Path) -> ModuleType:
     return module
 
 
+def load_git_json(
+    trusted_root: Path, candidate_sha: str, relative: str
+) -> dict[str, Any]:
+    """Read a regular JSON blob without checking out candidate-controlled files."""
+    entry = git(trusted_root, "ls-tree", "-z", candidate_sha, "--", relative)
+    metadata, separator, name = entry.partition("\t")
+    fields = metadata.split()
+    require(
+        separator == "\t"
+        and name == relative + "\0"
+        and len(fields) == 3
+        and fields[:2] == ["100644", "blob"]
+        and HEX40.fullmatch(fields[2]) is not None,
+        f"candidate data must be a regular Git blob: {relative}",
+    )
+
+    def unique(items: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in items:
+            require(key not in result, f"duplicate JSON key in {relative}: {key}")
+            result[key] = value
+        return result
+
+    value = json.loads(
+        git(trusted_root, "cat-file", "blob", fields[2]), object_pairs_hook=unique
+    )
+    require(isinstance(value, dict), f"{relative} must contain a JSON object")
+    return value
+
+
 def verify(
     trusted_root: Path,
-    candidate_root: Path,
+    candidate_root: Path | None,
     candidate_sha: str,
     output: Path,
     receipts_root: Path,
 ) -> dict[str, Any]:
     trusted_root = trusted_root.resolve()
-    candidate_root = candidate_root.resolve()
     require(
         HEX40.fullmatch(candidate_sha) is not None,
         "candidate SHA must be full lowercase hexadecimal",
     )
-    require(
-        git(candidate_root, "rev-parse", "HEAD") == candidate_sha,
-        "candidate checkout does not match the requested SHA",
-    )
-    candidate_tree = git(candidate_root, "rev-parse", "HEAD^{tree}")
+    if candidate_root is None:
+        # The protected checkout already fetched all repository branches and tags.
+        # Inspect candidate objects as data; never check out or import their code.
+        require(
+            git(trusted_root, "cat-file", "-t", candidate_sha) == "commit",
+            "candidate SHA must identify a commit in the trusted object database",
+        )
+        candidate_tree = git(trusted_root, "rev-parse", f"{candidate_sha}^{{tree}}")
+    else:
+        candidate_root = candidate_root.resolve()
+        require(
+            git(candidate_root, "rev-parse", "HEAD") == candidate_sha,
+            "candidate checkout does not match the requested SHA",
+        )
+        candidate_tree = git(candidate_root, "rev-parse", "HEAD^{tree}")
+        require(
+            not git(candidate_root, "status", "--porcelain"),
+            "candidate checkout is dirty",
+        )
     require(HEX40.fullmatch(candidate_tree) is not None, "candidate tree is invalid")
-    require(
-        not git(candidate_root, "status", "--porcelain"), "candidate checkout is dirty"
-    )
     trusted_sha = git(trusted_root, "rev-parse", "HEAD")
     trusted_tree = git(trusted_root, "rev-parse", "HEAD^{tree}")
     require(
@@ -94,10 +134,8 @@ def verify(
     trusted_policy_path = (
         trusted_root / "docs/modules/objective.compiler/RELEASE_POLICY.json"
     )
-    candidate_policy_path = (
-        candidate_root / "docs/modules/objective.compiler/RELEASE_POLICY.json"
-    )
-    state_path = candidate_root / "docs/modules/objective.compiler/CURRENT_STATE.json"
+    policy_relative = "docs/modules/objective.compiler/RELEASE_POLICY.json"
+    state_relative = "docs/modules/objective.compiler/CURRENT_STATE.json"
     # Receipts bind an existing candidate; storing them inside that candidate's
     # commit would require its commit hash to include a receipt naming itself.
     require(
@@ -106,13 +144,18 @@ def verify(
     )
     receipts = receipts_root.resolve()
     require(
-        not receipts.is_relative_to(candidate_root)
+        (candidate_root is None or not receipts.is_relative_to(candidate_root))
         and not receipts.is_relative_to(trusted_root),
         "receipt data must be outside the candidate and trusted verifier checkouts",
     )
 
     trusted_policy = gate.load_json(trusted_policy_path)
-    candidate_policy = gate.load_json(candidate_policy_path)
+    if candidate_root is None:
+        candidate_policy = load_git_json(trusted_root, candidate_sha, policy_relative)
+        state = load_git_json(trusted_root, candidate_sha, state_relative)
+    else:
+        candidate_policy = gate.load_json(candidate_root / policy_relative)
+        state = gate.load_json(candidate_root / state_relative)
     require(
         gate.sha256_value(trusted_policy) == gate.sha256_value(candidate_policy),
         "candidate release policy differs from the protected trusted policy",
@@ -124,7 +167,6 @@ def verify(
         all(path.is_file() and not path.is_symlink() for path in receipt_files),
         "every receipt must be a regular file in the external receipt directory",
     )
-    state = gate.load_json(state_path)
     readiness = gate.release_verify(
         state,
         trusted_policy,
@@ -151,6 +193,9 @@ def verify(
         ),
         "trustedPolicyDigest": gate.sha256_value(trusted_policy),
         "candidateCodeExecuted": False,
+        "candidateDataSource": (
+            "git_object_database" if candidate_root is None else "checkout"
+        ),
         "receiptDataSource": "external_directory",
         "receiptFilesSha256": {path.name: sha256_file(path) for path in receipt_files},
         "receiptAuthenticityVerified": False,
@@ -169,7 +214,9 @@ def verify(
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--trusted-root", type=Path, required=True)
-    parser.add_argument("--candidate-root", type=Path, required=True)
+    candidate = parser.add_mutually_exclusive_group(required=True)
+    candidate.add_argument("--candidate-root", type=Path)
+    candidate.add_argument("--candidate-git-objects", action="store_true")
     parser.add_argument("--candidate-sha", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--receipts-root", type=Path, required=True)

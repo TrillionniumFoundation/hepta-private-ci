@@ -799,6 +799,13 @@ http_file(
     ],
 )
 
+# Keep the local UI crate beside the shared UI modules used by its path attributes.
+# The generated external crate directory cannot preserve those sibling paths.
+override_repo(
+    crate,
+    **{"crates__hepta-control-core-0.1.0": "codex"}
+)
+
 use_repo(crate, "crates")
 
 bazel_dep(name = "libcap", version = "2.27.bcr.1")

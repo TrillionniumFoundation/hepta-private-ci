@@ -23,7 +23,7 @@ fn fixture() -> Result<(Arc<AuthorityLeaseRegistry>, tempfile::TempDir), Box<dyn
     let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
         directory.path(),
         "nonwaiting-original-owner".into(),
-        AuthorityLeaseFrontier::for_empty_epoch(7)?,
+        AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 7)?,
         Arc::new(Clock),
     )?;
     Ok((Arc::new(registry), directory))
@@ -53,18 +53,22 @@ fn nonwaiting_reads_and_dispatch_refuse_while_another_lane_holds_the_original_ow
     let (registry, _directory) = fixture()?;
     let first = lease("first");
     let second = lease("second");
-    registry.put_lease(first.clone(), 0)?;
-    registry.put_lease(second.clone(), 0)?;
+    registry.put_lease(first.clone(), /*expected_revision*/ 0)?;
+    registry.put_lease(second.clone(), /*expected_revision*/ 0)?;
     let before = registry.frontier()?;
     let original = registry.verifier();
     let nonwaiting_template = original.without_owner_waiting();
     let nonwaiting = nonwaiting_template.clone();
-    let held_token = original.verify_use("first", 1, &first.binding)?;
-    let dispatch_token = original.verify_use("first", 1, &first.binding)?;
-    let joint_first = original.verify_use("first", 1, &first.binding)?;
-    let joint_second = original.verify_use("second", 1, &second.binding)?;
-    let pinned_first = original.verify_use("first", 1, &first.binding)?;
-    let pinned_second = original.verify_use("second", 1, &second.binding)?;
+    let held_token = original.verify_use("first", /*expected_revision*/ 1, &first.binding)?;
+    let dispatch_token =
+        original.verify_use("first", /*expected_revision*/ 1, &first.binding)?;
+    let joint_first = original.verify_use("first", /*expected_revision*/ 1, &first.binding)?;
+    let joint_second =
+        original.verify_use("second", /*expected_revision*/ 1, &second.binding)?;
+    let pinned_first =
+        original.verify_use("first", /*expected_revision*/ 1, &first.binding)?;
+    let pinned_second =
+        original.verify_use("second", /*expected_revision*/ 1, &second.binding)?;
     let (entered_tx, entered_rx) = mpsc::channel();
     let (release_tx, release_rx) = mpsc::channel();
     let held_binding = first.binding.clone();
@@ -97,7 +101,7 @@ fn nonwaiting_reads_and_dispatch_refuse_while_another_lane_holds_the_original_ow
             (
                 "verify",
                 nonwaiting
-                    .verify_use("first", 1, &first.binding)
+                    .verify_use("first", /*expected_revision*/ 1, &first.binding)
                     .map(|_| ()),
             ),
             (
@@ -132,7 +136,7 @@ fn nonwaiting_reads_and_dispatch_refuse_while_another_lane_holds_the_original_ow
             (
                 "durable put",
                 contender_registry
-                    .try_put_lease(lease("must-stay-absent"), 0)
+                    .try_put_lease(lease("must-stay-absent"), /*expected_revision*/ 0)
                     .map(|_| ()),
             ),
         ];
@@ -171,21 +175,25 @@ fn nonwaiting_handle_preserves_same_owner_tokens_and_complete_current_record_che
     let (registry, _directory) = fixture()?;
     let (foreign, _foreign_directory) = fixture()?;
     let first = lease("first");
-    registry.put_lease(first.clone(), 0)?;
-    foreign.put_lease(first.clone(), 0)?;
+    registry.put_lease(first.clone(), /*expected_revision*/ 0)?;
+    foreign.put_lease(first.clone(), /*expected_revision*/ 0)?;
     let original = registry.verifier();
     let nonwaiting = original.without_owner_waiting();
-    let same_owner = original.verify_use("first", 1, &first.binding)?;
+    let same_owner = original.verify_use("first", /*expected_revision*/ 1, &first.binding)?;
     assert_eq!(
         nonwaiting.with_dispatch_boundary(same_owner, &first.binding, || 11),
         Ok(11)
     );
-    let foreign_token = foreign.verifier().verify_use("first", 1, &first.binding)?;
+    let foreign_token =
+        foreign
+            .verifier()
+            .verify_use("first", /*expected_revision*/ 1, &first.binding)?;
     assert_eq!(
         nonwaiting.with_dispatch_boundary(foreign_token, &first.binding, || ()),
         Err(AuthorityLeaseError::BindingMismatch)
     );
-    let wrong_binding_token = original.verify_use("first", 1, &first.binding)?;
+    let wrong_binding_token =
+        original.verify_use("first", /*expected_revision*/ 1, &first.binding)?;
     let mut wrong = first.binding.clone();
     wrong.payload_sha256 = [9; 32];
     assert_eq!(
@@ -193,11 +201,11 @@ fn nonwaiting_handle_preserves_same_owner_tokens_and_complete_current_record_che
         Err(AuthorityLeaseError::BindingMismatch)
     );
 
-    let stale = original.verify_use("first", 1, &first.binding)?;
+    let stale = original.verify_use("first", /*expected_revision*/ 1, &first.binding)?;
     let mut successor = first.clone();
     successor.revision = 2;
     successor.expires_at_unix_ms = 40_000;
-    registry.try_put_lease(successor.clone(), 1)?;
+    registry.try_put_lease(successor.clone(), /*expected_revision*/ 1)?;
     let entries = AtomicUsize::new(0);
     assert_eq!(
         nonwaiting.with_dispatch_boundary(stale, &first.binding, || {
@@ -205,8 +213,8 @@ fn nonwaiting_handle_preserves_same_owner_tokens_and_complete_current_record_che
         }),
         Err(AuthorityLeaseError::RevisionMismatch)
     );
-    let revoked = original.verify_use("first", 2, &successor.binding)?;
-    registry.revoke("first", 2, [7; 32])?;
+    let revoked = original.verify_use("first", /*expected_revision*/ 2, &successor.binding)?;
+    registry.revoke("first", /*expected_revision*/ 2, [7; 32])?;
     assert_eq!(
         nonwaiting.with_dispatch_boundary(revoked, &successor.binding, || {
             entries.fetch_add(1, Ordering::SeqCst);
@@ -221,20 +229,23 @@ fn nonwaiting_handle_preserves_same_owner_tokens_and_complete_current_record_che
 fn nonwaiting_put_uses_the_original_durable_cas_and_reopen_record() -> Result<(), Box<dyn Error>> {
     let (registry, directory) = fixture()?;
     let first = lease("durable");
-    let inserted = registry.try_put_lease(first.clone(), 0)?;
-    assert_eq!(registry.try_put_lease(first.clone(), 0)?, inserted);
+    let inserted = registry.try_put_lease(first.clone(), /*expected_revision*/ 0)?;
+    assert_eq!(
+        registry.try_put_lease(first.clone(), /*expected_revision*/ 0)?,
+        inserted
+    );
     let mut successor = first.clone();
     successor.revision = 2;
     successor.binding.payload_sha256 = [4; 32];
     assert_eq!(
-        registry.try_put_lease(successor.clone(), 0),
+        registry.try_put_lease(successor.clone(), /*expected_revision*/ 0),
         Err(AuthorityLeaseError::RevisionMismatch)
     );
     assert_eq!(
         registry.read_lease("durable")?.map(|read| read.lease),
         Some(first)
     );
-    let replaced = registry.try_put_lease(successor.clone(), 1)?;
+    let replaced = registry.try_put_lease(successor.clone(), /*expected_revision*/ 1)?;
     let frontier = registry.frontier()?;
     drop(registry);
     let reopened = AuthorityLeaseRegistry::open_state_dir_with_clock(

@@ -233,7 +233,7 @@ fn append_fact(
                 episode_id: id("episode"),
                 observer: signer(source).0.principal,
                 observed_at: Some(40),
-                value: Some(FixedQ32::from_raw(1)),
+                value: Some(FixedQ32::from_raw(/*raw*/ 1)),
                 unit_profile_digest: digest("units"),
                 support_digest: digest("outcome-support"),
                 watermark: OutcomeWatermarkV1 {

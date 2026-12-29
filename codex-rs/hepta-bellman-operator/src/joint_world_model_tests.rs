@@ -75,18 +75,21 @@ fn pairing_survives_when_mean_and_next_state_marginals_are_identical() {
 #[test]
 fn exact_duplicates_merge_with_sources_and_canonical_remainder_ties() {
     let rows = vec![
-        sample("s6", "next-b", 0),
-        sample("s2", "next-a", -1),
-        sample("s4", "next-a", 1),
-        sample("s1", "next-a", -1),
-        sample("s5", "next-b", 0),
-        sample("s3", "next-a", 1),
+        sample("s6", "next-b", /*outcome*/ 0),
+        sample("s2", "next-a", /*outcome*/ -1),
+        sample("s4", "next-a", /*outcome*/ 1),
+        sample("s1", "next-a", /*outcome*/ -1),
+        sample("s5", "next-b", /*outcome*/ 0),
+        sample("s3", "next-a", /*outcome*/ 1),
     ];
     let fit_rows = |rows| fit_joint_transition_model(id("model"), digest("dataset"), rows).unwrap();
     let model = fit_rows(rows.clone());
     let mut reversed = rows.clone();
     reversed.reverse();
-    let (control, _) = WorkControlV1::new(60_000, 7).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 7,
+    )
+    .unwrap();
     let controlled = fit_joint_transition_model_controlled_v1(
         id("model"),
         digest("dataset"),
@@ -130,10 +133,10 @@ fn exact_duplicates_merge_with_sources_and_canonical_remainder_ties() {
 
 #[test]
 fn known_state_action_pairs_do_not_share_atoms_or_dataset_identity() {
-    let first = sample("s1", "next-a", 0);
-    let mut second = sample("s2", "next-b", 1);
+    let first = sample("s1", "next-a", /*outcome*/ 0);
+    let mut second = sample("s2", "next-b", /*outcome*/ 1);
     second.action_id = id("other-action");
-    let mut third = sample("s3", "next-c", -1);
+    let mut third = sample("s3", "next-c", /*outcome*/ -1);
     third.state_id = id("other-state");
     let rows = vec![first, second, third];
     let model = fit_joint_transition_model(id("model"), digest("dataset"), rows.clone()).unwrap();
@@ -170,9 +173,9 @@ fn known_state_action_pairs_do_not_share_atoms_or_dataset_identity() {
 
 #[test]
 fn unsupported_pairs_and_reused_evidence_are_not_new_observations() {
-    let first = sample("s1", "next-a", 0);
+    let first = sample("s1", "next-a", /*outcome*/ 0);
     let fit_rows = |rows| fit_joint_transition_model(id("model"), digest("dataset"), rows);
-    let mut second = sample("s2", "next-a", 0);
+    let mut second = sample("s2", "next-a", /*outcome*/ 0);
     second.action_id = id("another-action");
     second.evidence_digest = first.evidence_digest;
     assert_eq!(
@@ -216,8 +219,11 @@ fn joint_support_cap_rejects_instead_of_coarsening_same_next_state() {
 
 #[test]
 fn controlled_fit_honors_cancellation_and_final_group_budget() {
-    let (control, cancel) = WorkControlV1::new(60_000, 1).unwrap();
-    let rows = vec![sample("s1", "next-a", 0)];
+    let (control, cancel) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 1,
+    )
+    .unwrap();
+    let rows = vec![sample("s1", "next-a", /*outcome*/ 0)];
     assert_eq!(
         fit_joint_transition_model_controlled_v1(
             id("model"),

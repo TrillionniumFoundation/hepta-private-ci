@@ -114,7 +114,7 @@ fn verified_provider_request(canonical: &CanonicalContextPayloadV2) -> VerifiedP
             ProviderRequestSegmentKindV2::TypedFraming {
                 framing_kind: id("provider:frame:prefix"),
             },
-            0,
+            /*start_offset*/ 0,
             prefix_end,
             &bytes,
         ) {
@@ -150,7 +150,7 @@ fn verified_provider_request(canonical: &CanonicalContextPayloadV2) -> VerifiedP
 
 #[test]
 fn canonical_serializer_has_complete_typed_byte_coverage() {
-    let profile = profile(100_000);
+    let profile = profile(/*maximum_context_tokens*/ 100_000);
     let serializer = match CanonicalContextSerializerV2::for_profile(&profile) {
         Ok(value) => value,
         Err(error) => panic!("serializer: {error:?}"),
@@ -186,7 +186,7 @@ fn canonical_serializer_has_complete_typed_byte_coverage() {
 
 #[test]
 fn canonical_coverage_rejects_any_payload_mutation() {
-    let profile = profile(100_000);
+    let profile = profile(/*maximum_context_tokens*/ 100_000);
     let serializer = match CanonicalContextSerializerV2::for_profile(&profile) {
         Ok(value) => value,
         Err(error) => panic!("serializer: {error:?}"),
@@ -207,7 +207,7 @@ fn canonical_coverage_rejects_any_payload_mutation() {
 
 #[test]
 fn provider_request_requires_contiguous_approved_framing() {
-    let profile = profile(100_000);
+    let profile = profile(/*maximum_context_tokens*/ 100_000);
     let serializer = match CanonicalContextSerializerV2::for_profile(&profile) {
         Ok(value) => value,
         Err(error) => panic!("serializer: {error:?}"),
@@ -252,7 +252,7 @@ fn provider_request_requires_contiguous_approved_framing() {
 
 #[test]
 fn final_request_tokenization_binds_provider_model_binary_vocab_and_normalization() {
-    let profile = profile(100_000);
+    let profile = profile(/*maximum_context_tokens*/ 100_000);
     let serializer = match CanonicalContextSerializerV2::for_profile(&profile) {
         Ok(value) => value,
         Err(error) => panic!("serializer: {error:?}"),
@@ -300,7 +300,7 @@ fn final_request_tokenization_binds_provider_model_binary_vocab_and_normalizatio
 
 #[test]
 fn final_request_tokenization_fails_closed_on_budget_overflow() {
-    let profile = profile(1);
+    let profile = profile(/*maximum_context_tokens*/ 1);
     let serializer = match CanonicalContextSerializerV2::for_profile(&profile) {
         Ok(value) => value,
         Err(error) => panic!("serializer: {error:?}"),
@@ -354,11 +354,11 @@ fn typed_snapshot_successor_rejects_reset_and_rollback() {
         id("snapshot:initial"),
         scope,
         authority,
-        100,
-        7,
+        /*observed_unix_ms*/ 100,
+        /*revocation_epoch*/ 7,
         vec![id("admission:revoked:one")],
-        true,
-        None,
+        /*revocation_set_complete*/ true,
+        /*predecessor_snapshot_digest*/ None,
     ) {
         Ok(value) => value,
         Err(error) => panic!("initial snapshot: {error:?}"),
@@ -371,10 +371,10 @@ fn typed_snapshot_successor_rejects_reset_and_rollback() {
         id("snapshot:successor"),
         scope,
         authority,
-        101,
-        8,
+        /*observed_unix_ms*/ 101,
+        /*revocation_epoch*/ 8,
         vec![id("admission:revoked:one"), id("admission:revoked:two")],
-        true,
+        /*revocation_set_complete*/ true,
         Some(initial.snapshot_digest()),
     ) {
         Ok(value) => value,
@@ -393,11 +393,11 @@ fn typed_snapshot_successor_rejects_reset_and_rollback() {
         id("snapshot:reset"),
         scope,
         authority,
-        102,
-        9,
+        /*observed_unix_ms*/ 102,
+        /*revocation_epoch*/ 9,
         vec![id("admission:revoked:one"), id("admission:revoked:two")],
-        true,
-        None,
+        /*revocation_set_complete*/ true,
+        /*predecessor_snapshot_digest*/ None,
     ) {
         Ok(value) => value,
         Err(error) => panic!("reset snapshot: {error:?}"),
@@ -408,10 +408,10 @@ fn typed_snapshot_successor_rejects_reset_and_rollback() {
         id("snapshot:rollback"),
         scope,
         authority,
-        99,
-        6,
+        /*observed_unix_ms*/ 99,
+        /*revocation_epoch*/ 6,
         vec![id("admission:revoked:one")],
-        true,
+        /*revocation_set_complete*/ true,
         Some(initial.snapshot_digest()),
     ) {
         Ok(value) => value,
@@ -424,7 +424,7 @@ fn typed_snapshot_successor_rejects_reset_and_rollback() {
 
 #[test]
 fn deterministic_generated_corpus_preserves_or_rejects_every_byte() {
-    let profile = profile(1_000_000);
+    let profile = profile(/*maximum_context_tokens*/ 1_000_000);
     let serializer = match CanonicalContextSerializerV2::for_profile(&profile) {
         Ok(value) => value,
         Err(error) => panic!("serializer: {error:?}"),
@@ -468,7 +468,7 @@ fn deterministic_generated_corpus_preserves_or_rejects_every_byte() {
 
 #[test]
 fn large_unicode_and_control_payload_stays_bounded_and_exact() {
-    let profile = profile(1_000_000);
+    let profile = profile(/*maximum_context_tokens*/ 1_000_000);
     let serializer = match CanonicalContextSerializerV2::for_profile(&profile) {
         Ok(value) => value,
         Err(error) => panic!("serializer: {error:?}"),

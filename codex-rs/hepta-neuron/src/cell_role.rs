@@ -68,7 +68,7 @@ pub struct RoleSeal {
     pub(crate) original: Digest32,
     pub(crate) bound: Digest32,
     family: CellFamilyV1,
-    role: CellDefinitionV2,
+    pub(crate) role: CellDefinitionV2,
     profile: CellRoleMetricProfileV1,
 }
 

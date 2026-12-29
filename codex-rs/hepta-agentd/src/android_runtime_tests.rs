@@ -20,7 +20,7 @@ use tokio::sync::Notify;
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 const RECEIVER_BYTES: &str = "{\"fixture_only\":\"中文😀\"}\n";
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub(crate) enum Fault {
     None,
     LostStart,
@@ -312,17 +312,30 @@ async fn android_runtime_unknown_start_and_lost_reply_never_repeat_effect_or_rec
         Handle::current().block_on(async {
             for fault in [Fault::LostStart, Fault::LateStart] {
                 let (inputs, client, calls) = inputs(fault, Duration::from_millis(120)).await?;
+                let original_deadline = inputs.deadline;
+                let preparing_at = Instant::now();
                 let (device, _) = AgentdAndroidTextDevice::new(inputs)?;
-                assert!(device.apply(&device.apply_request).is_err());
-                assert!(device.apply(&device.apply_request).is_err());
+                let entering_at = Instant::now();
+                let first_result = device.apply(&device.apply_request);
+                let returned_at = Instant::now();
+                assert!(first_result.is_err(), "{fault:?}: first call was accepted");
+                let repeated_result = device.apply(&device.apply_request);
+                assert!(repeated_result.is_err(), "{fault:?}: repeated call was accepted");
+                let phase = || format!(
+                    "{fault:?}: preparation={:?}, remaining_at_entry={:?}, first_call={:?}, first_result={first_result:?}, repeated_result={repeated_result:?}",
+                    entering_at.saturating_duration_since(preparing_at),
+                    original_deadline.saturating_duration_since(entering_at),
+                    returned_at.saturating_duration_since(entering_at),
+                );
                 let attempt = device.attempt()?;
-                assert_eq!((attempt.start_attempted, attempt.job_id), (true, None));
+                assert_eq!((attempt.start_attempted, attempt.job_id), (true, None), "{}", phase());
                 assert_eq!(
                     (
                         calls.requests.lock().expect("calls").len(),
                         calls.opens.load(Ordering::SeqCst)
                     ),
-                    (1, 1)
+                    (1, 1),
+                    "{}", phase()
                 );
                 require_healthy_fixture(&calls)?;
                 client.shutdown().await;

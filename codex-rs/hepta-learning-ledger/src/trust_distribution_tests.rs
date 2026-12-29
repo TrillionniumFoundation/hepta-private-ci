@@ -292,7 +292,7 @@ fn admitted_distribution_retains_activation_clock_and_strict_expiry_at_owner_use
             distribution_id: id("current-original-distribution"),
             generation: 1,
             effective_at: 20,
-            trust: trust(7, 1),
+            trust: trust(/*epoch*/ 7, /*seed*/ 1),
         },
     );
     assert!(
@@ -307,19 +307,19 @@ fn admitted_distribution_retains_activation_clock_and_strict_expiry_at_owner_use
     let admitted =
         activate_learning_trust(&root(&key), signed, /*previous*/ None, /*now*/ 50)?;
     assert_eq!(admitted.expires_at(), 90);
-    assert!(!admitted.is_current_at(91));
-    assert_eq!(admitted.revalidate_at(50), Ok(()));
-    assert_eq!(admitted.revalidate_at(89), Ok(()));
+    assert!(!admitted.is_current_at(/*now*/ 91));
+    assert_eq!(admitted.revalidate_at(/*now*/ 50), Ok(()));
+    assert_eq!(admitted.revalidate_at(/*now*/ 89), Ok(()));
     assert_eq!(
-        admitted.revalidate_at(49),
+        admitted.revalidate_at(/*now*/ 49),
         Err(LearningTrustDistributionError::ClockRegression)
     );
     assert_eq!(
-        admitted.revalidate_at(90),
+        admitted.revalidate_at(/*now*/ 90),
         Err(LearningTrustDistributionError::DistributionWindow)
     );
-    assert!(!admitted.is_current_at(49));
-    assert!(!admitted.is_current_at(90));
+    assert!(!admitted.is_current_at(/*now*/ 49));
+    assert!(!admitted.is_current_at(/*now*/ 90));
     Ok(())
 }
 
@@ -336,13 +336,15 @@ fn trust_distribution_cannot_outlive_scheduled_root_revocation()
             distribution_id: id("trust-crossing-root-revocation"),
             generation: 1,
             effective_at: 20,
-            trust: trust(7, 1),
+            trust: trust(/*epoch*/ 7, /*seed*/ 1),
         },
     );
     crossing.expires_at = 60;
     crossing.signature = root_key.sign(&crossing.signing_bytes()?).to_bytes();
     assert_eq!(
-        must_err(activate_learning_trust(&root, crossing, None, 50)),
+        must_err(activate_learning_trust(
+            &root, crossing, /*previous*/ None, /*now*/ 50
+        )),
         LearningTrustDistributionError::DistributionWindow
     );
 
@@ -352,15 +354,16 @@ fn trust_distribution_cannot_outlive_scheduled_root_revocation()
             distribution_id: id("trust-bounded-by-root-revocation"),
             generation: 1,
             effective_at: 20,
-            trust: trust(7, 1),
+            trust: trust(/*epoch*/ 7, /*seed*/ 1),
         },
     );
     bounded.expires_at = 59;
     bounded.signature = root_key.sign(&bounded.signing_bytes()?).to_bytes();
-    let activated = activate_learning_trust(&root, bounded, None, 50)?;
+    let activated =
+        activate_learning_trust(&root, bounded, /*previous*/ None, /*now*/ 50)?;
     assert_eq!(activated.expires_at(), 59);
-    assert!(activated.is_current_at(58));
-    assert!(!activated.is_current_at(59));
-    assert!(!activated.is_current_at(60));
+    assert!(activated.is_current_at(/*now*/ 58));
+    assert!(!activated.is_current_at(/*now*/ 59));
+    assert!(!activated.is_current_at(/*now*/ 60));
     Ok(())
 }

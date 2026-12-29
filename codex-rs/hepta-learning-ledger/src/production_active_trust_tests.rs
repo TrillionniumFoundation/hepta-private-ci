@@ -25,11 +25,17 @@ fn activated_trust_until(expires_at: u64, now: u64) -> ActivatedLearningTrustV1 
         signature: [0; 64],
     };
     signed.signature = root_key.sign(&must(signed.signing_bytes())).to_bytes();
-    must(activate_learning_trust(&root, signed, None, now))
+    must(activate_learning_trust(
+        &root, signed, /*previous*/ None, now,
+    ))
 }
 
 fn writer_with_trust(fixture: &Fixture, trust: ActivatedLearningTrustV1) -> LedgerWriter {
-    let ledger = must(DurableLedger::create(fixture.file("ledger"), binding(), 64));
+    let ledger = must(DurableLedger::create(
+        fixture.file("ledger"),
+        binding(),
+        /*max_records*/ 64,
+    ));
     let witness = must(LedgerWitnessStore::create(
         fixture.file("witness"),
         binding(),

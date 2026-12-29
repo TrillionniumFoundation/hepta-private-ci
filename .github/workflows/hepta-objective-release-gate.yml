@@ -92,21 +92,15 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Check out candidate as inert data
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          ref: ${{ inputs.candidate_sha }}
-          path: candidate
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Validate external receipt run identity
+      - name: Validate candidate and external receipt run identities
         shell: bash
         env:
           RECEIPT_RUN_ID: ${{ inputs.receipt_run_id }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
         run: |
           set -euo pipefail
           [[ "$RECEIPT_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
 
       - name: Download external receipts as inert data
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -124,14 +118,13 @@ jobs:
         run: |
           set -euo pipefail
           test "${#CANDIDATE_SHA}" = 40
-          python3 trusted/scripts/hepta-objective-protected-release-verify.py \
+          python3 -I trusted/scripts/hepta-objective-protected-release-verify.py \
             --trusted-root trusted \
-            --candidate-root candidate \
+            --candidate-git-objects \
             --candidate-sha "${CANDIDATE_SHA}" \
             --receipts-root "${RUNNER_TEMP}/objective-release-receipts" \
             --output "${RUNNER_TEMP}/objective-release-readiness.json"
           test -z "$(git -C trusted status --porcelain)"
-          test -z "$(git -C candidate status --porcelain)"
 
       - name: Retain protected release-readiness receipt
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0

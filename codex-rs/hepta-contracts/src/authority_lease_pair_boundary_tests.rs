@@ -26,7 +26,7 @@ impl Fixture {
         let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
             &root.path().join("original-registry"),
             "pair-owner".into(),
-            AuthorityLeaseFrontier::for_empty_epoch(1)?,
+            AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 1)?,
             clock.clone(),
         )?;
         let old = AuthorityLease {

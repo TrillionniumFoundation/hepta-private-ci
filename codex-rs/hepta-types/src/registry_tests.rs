@@ -42,7 +42,7 @@ fn immutable_registry_resolves_exact_definition_and_numeric_profile() {
     .unwrap_or_else(|error| panic!("registry fixture: {error}"));
 
     assert_eq!(
-        registry.resolve(RegistryKindV1::Schema, &schema_id, 1),
+        registry.resolve(RegistryKindV1::Schema, &schema_id, /*version*/ 1),
         Some(&schema)
     );
     assert_eq!(
@@ -106,13 +106,28 @@ fn registry_digest_is_insertion_order_independent_and_definition_sensitive() {
 
 #[test]
 fn exact_identity_lookup_respects_kind_id_and_version_after_canonical_sorting() {
-    let schema_v2 = definition(RegistryKindV1::Schema, "schema:z", 2, "field=z:u64;v=2");
-    let schema_a = definition(RegistryKindV1::Schema, "schema:a", 1, "field=a:u64");
-    let schema_v1 = definition(RegistryKindV1::Schema, "schema:z", 1, "field=z:u64;v=1");
+    let schema_v2 = definition(
+        RegistryKindV1::Schema,
+        "schema:z",
+        /*version*/ 2,
+        "field=z:u64;v=2",
+    );
+    let schema_a = definition(
+        RegistryKindV1::Schema,
+        "schema:a",
+        /*version*/ 1,
+        "field=a:u64",
+    );
+    let schema_v1 = definition(
+        RegistryKindV1::Schema,
+        "schema:z",
+        /*version*/ 1,
+        "field=z:u64;v=1",
+    );
     let normalization = definition(
         RegistryKindV1::Normalization,
         "normalization:z",
-        1,
+        /*version*/ 1,
         "identity",
     );
     let schema_z_id = schema_v1.id().clone();
@@ -126,23 +141,31 @@ fn exact_identity_lookup_respects_kind_id_and_version_after_canonical_sorting() 
     .unwrap_or_else(|error| panic!("registry fixture: {error}"));
 
     assert_eq!(
-        registry.resolve(RegistryKindV1::Schema, &schema_z_id, 1),
+        registry.resolve(RegistryKindV1::Schema, &schema_z_id, /*version*/ 1),
         Some(&schema_v1)
     );
     assert_eq!(
-        registry.resolve(RegistryKindV1::Schema, &schema_z_id, 2),
+        registry.resolve(RegistryKindV1::Schema, &schema_z_id, /*version*/ 2),
         Some(&schema_v2)
     );
     assert_eq!(
-        registry.resolve(RegistryKindV1::Normalization, &normalization_z_id, 1),
+        registry.resolve(
+            RegistryKindV1::Normalization,
+            &normalization_z_id,
+            /*version*/ 1
+        ),
         Some(&normalization)
     );
     assert_eq!(
-        registry.resolve(RegistryKindV1::Normalization, &schema_z_id, 1),
+        registry.resolve(
+            RegistryKindV1::Normalization,
+            &schema_z_id,
+            /*version*/ 1
+        ),
         None
     );
     assert_eq!(
-        registry.resolve(RegistryKindV1::Schema, &schema_z_id, 3),
+        registry.resolve(RegistryKindV1::Schema, &schema_z_id, /*version*/ 3),
         None
     );
 }

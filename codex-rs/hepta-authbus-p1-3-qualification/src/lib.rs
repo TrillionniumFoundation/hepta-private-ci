@@ -25,6 +25,13 @@ use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 
+mod source_bound;
+
+pub use source_bound::QualificationContext;
+pub use source_bound::SourceBoundQualificationError;
+pub use source_bound::SourceBoundQualificationReceipt;
+pub use source_bound::qualify_with_context;
+
 const REQUIRED_CASES: usize = 4;
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]

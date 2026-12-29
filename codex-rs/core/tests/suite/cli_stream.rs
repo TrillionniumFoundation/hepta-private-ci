@@ -360,7 +360,7 @@ async fn responses_mode_stream_cli_supports_openai_base_url_config_override() {
     cmd.env("CODEX_HOME", home.path())
         .env("OPENAI_API_KEY", "dummy");
 
-    let output = run_cli_command(&mut cmd).unwrap();
+    let output = run_cli_command_observed(&mut cmd).unwrap();
     assert!(output.status.success());
 
     let request = resp_mock.single_request();

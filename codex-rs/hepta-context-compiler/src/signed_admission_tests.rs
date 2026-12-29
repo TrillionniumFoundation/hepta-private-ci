@@ -33,11 +33,11 @@ fn signed_authority_verifies_only_registered_exact_objects() {
         id("snapshot-1"),
         digest("scope"),
         digest("authority-domain"),
-        100,
-        1,
+        /*observed_unix_ms*/ 100,
+        /*revocation_epoch*/ 1,
         Vec::new(),
-        true,
-        None,
+        /*revocation_set_complete*/ true,
+        /*predecessor_snapshot_digest*/ None,
     )
     .unwrap_or_else(|error| panic!("valid snapshot: {error:?}"));
     let record = ContextAdmissionRecordV2::new(
@@ -52,8 +52,8 @@ fn signed_authority_verifies_only_registered_exact_objects() {
             authority_domain_digest: digest("authority-domain"),
             contains_secret: false,
         },
-        90,
-        200,
+        /*issued_unix_ms*/ 90,
+        /*expires_unix_ms*/ 200,
     )
     .unwrap_or_else(|error| panic!("valid record: {error:?}"));
 
@@ -102,8 +102,8 @@ fn signed_authority_verifies_only_registered_exact_objects() {
             authority_domain_digest: digest("authority-domain"),
             contains_secret: false,
         },
-        90,
-        200,
+        /*issued_unix_ms*/ 90,
+        /*expires_unix_ms*/ 200,
     )
     .unwrap_or_else(|error| panic!("valid unknown record: {error:?}"));
     assert!(!verifier.verify_record(&unknown_record));
@@ -118,11 +118,11 @@ fn verifier_identity_does_not_depend_on_loaded_record_count() {
         id("snapshot-1"),
         digest("scope"),
         digest("authority-domain"),
-        100,
-        1,
+        /*observed_unix_ms*/ 100,
+        /*revocation_epoch*/ 1,
         Vec::new(),
-        true,
-        None,
+        /*revocation_set_complete*/ true,
+        /*predecessor_snapshot_digest*/ None,
     )
     .unwrap_or_else(|error| panic!("valid snapshot: {error:?}"));
     let signature = key

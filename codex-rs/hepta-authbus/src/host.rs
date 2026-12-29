@@ -761,3 +761,7 @@ mod lifecycle_tests;
 #[cfg(all(test, unix))]
 #[path = "host_ownership_tests.rs"]
 mod ownership_tests;
+
+#[cfg(all(test, unix))]
+#[path = "host_historical_reopen_tests.rs"]
+mod historical_reopen_tests;

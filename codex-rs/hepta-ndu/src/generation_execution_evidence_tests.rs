@@ -74,7 +74,7 @@ fn evidence(owner: &GenerationExecutionSessionV1) -> GenerationCompletionEvidenc
 
 #[test]
 fn readonly_plan_does_not_fabricate_an_event() {
-    let owner = GenerationExecutionSessionV1::new(config(), chain(2)).unwrap();
+    let owner = GenerationExecutionSessionV1::new(config(), chain(/*steps*/ 2)).unwrap();
     let initial = owner.snapshot();
     let a = owner.plan(initial).unwrap();
     let b = owner.plan(initial).unwrap();
@@ -92,7 +92,7 @@ fn readonly_plan_does_not_fabricate_an_event() {
 
 #[test]
 fn begin_records_the_returned_decision_and_actual_post_state() {
-    let mut owner = GenerationExecutionSessionV1::new(config(), chain(2)).unwrap();
+    let mut owner = GenerationExecutionSessionV1::new(config(), chain(/*steps*/ 2)).unwrap();
     let initial = owner.snapshot();
     let returned = owner.begin(initial).unwrap();
     let path = owner.observed_path();
@@ -114,7 +114,7 @@ fn begin_records_the_returned_decision_and_actual_post_state() {
 
 #[test]
 fn completed_handshake_retains_all_transitions_but_not_decoder_authority() {
-    let mut owner = GenerationExecutionSessionV1::new(config(), chain(2)).unwrap();
+    let mut owner = GenerationExecutionSessionV1::new(config(), chain(/*steps*/ 2)).unwrap();
     for next in 1..=2 {
         let d = owner.begin(owner.snapshot()).unwrap();
         assert_eq!(d.action, GenerationActionV1::Refine(0));
@@ -146,7 +146,7 @@ fn completed_handshake_retains_all_transitions_but_not_decoder_authority() {
 
 #[test]
 fn rejected_api_calls_do_not_become_success_events_or_erase_spending() {
-    let mut owner = GenerationExecutionSessionV1::new(config(), chain(1)).unwrap();
+    let mut owner = GenerationExecutionSessionV1::new(config(), chain(/*steps*/ 1)).unwrap();
     let mut wrong = owner.snapshot();
     wrong.version = 1;
     assert_eq!(
@@ -157,18 +157,22 @@ fn rejected_api_calls_do_not_become_success_events_or_erase_spending() {
     let d = owner.begin(owner.snapshot()).unwrap();
     let charged = owner.snapshot();
     assert_eq!(
-        owner.observe_refinement(d.version, 99, digest(b"unsupported")),
+        owner.observe_refinement(d.version, /*next_state*/ 99, digest(b"unsupported")),
         Err(GenerationExecutionError::UnsupportedSuccessor)
     );
     assert_eq!(
-        owner.observe_refinement(d.version + 1, 1, digest(b"wrong-version")),
+        owner.observe_refinement(
+            d.version + 1,
+            /*next_state*/ 1,
+            digest(b"wrong-version")
+        ),
         Err(GenerationExecutionError::SnapshotMismatch)
     );
     assert_eq!(owner.snapshot(), charged);
     assert_eq!(owner.observed_path().events().len(), 1);
     assert_eq!(owner.observed_path().spent_modeled_units(), 1);
     owner
-        .observe_refinement(d.version, 1, digest(b"supported"))
+        .observe_refinement(d.version, /*next_state*/ 1, digest(b"supported"))
         .unwrap();
     owner.begin(owner.snapshot()).unwrap();
     let mut wrong_evidence = evidence(&owner);
@@ -187,7 +191,7 @@ fn rejected_api_calls_do_not_become_success_events_or_erase_spending() {
 
 #[test]
 fn indeterminate_stop_preserves_begun_charge_and_has_no_completion() {
-    let mut owner = GenerationExecutionSessionV1::new(config(), chain(1)).unwrap();
+    let mut owner = GenerationExecutionSessionV1::new(config(), chain(/*steps*/ 1)).unwrap();
     let d = owner.begin(owner.snapshot()).unwrap();
     let charged = owner.snapshot();
     owner
@@ -210,7 +214,7 @@ fn indeterminate_stop_preserves_begun_charge_and_has_no_completion() {
 
 #[test]
 fn admitted_model_projection_preserves_float_words_and_separates_context() {
-    let mut plus = chain(0);
+    let mut plus = chain(/*steps*/ 0);
     plus.states[0].emission.as_mut().unwrap().utility = 0.0;
     let mut minus = plus.clone();
     minus.states[0].emission.as_mut().unwrap().utility = -0.0;
@@ -233,7 +237,7 @@ fn admitted_model_projection_preserves_float_words_and_separates_context() {
 
 #[test]
 fn maximum_admitted_horizon_has_exactly_66_successful_transitions() {
-    let mut owner = GenerationExecutionSessionV1::new(config(), chain(32)).unwrap();
+    let mut owner = GenerationExecutionSessionV1::new(config(), chain(/*steps*/ 32)).unwrap();
     for next in 1..=32 {
         let d = owner.begin(owner.snapshot()).unwrap();
         owner
@@ -254,7 +258,7 @@ fn maximum_admitted_horizon_has_exactly_66_successful_transitions() {
 
 #[test]
 fn one_realized_branch_never_becomes_counterfactual_support() {
-    let mut model = chain(1);
+    let mut model = chain(/*steps*/ 1);
     model.states.push(model.states[1].clone());
     model.states[0].refinements[0].outcomes = vec![
         GenerationOutcomeV1 {
@@ -269,7 +273,11 @@ fn one_realized_branch_never_becomes_counterfactual_support() {
     let mut owner = GenerationExecutionSessionV1::new(config(), model).unwrap();
     let d = owner.begin(owner.snapshot()).unwrap();
     owner
-        .observe_refinement(d.version, 1, digest(b"observed-one-branch"))
+        .observe_refinement(
+            d.version,
+            /*next_state*/ 1,
+            digest(b"observed-one-branch"),
+        )
         .unwrap();
     owner.begin(owner.snapshot()).unwrap();
     owner.observe_emission(evidence(&owner)).unwrap();

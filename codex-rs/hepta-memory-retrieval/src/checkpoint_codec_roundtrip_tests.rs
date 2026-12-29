@@ -38,7 +38,7 @@ fn restores_complete_selected_and_abstained_tick_receipts() {
 
 #[test]
 fn complete_graph_restores_populations_support_and_negative_synapses() {
-    let fixture = super::shadow_fixture(true);
+    let fixture = super::shadow_fixture(/*with_candidate*/ true);
     let populations = [
         EngramPopulationV1::SensoryTrace,
         EngramPopulationV1::EpisodicBinding,

@@ -25,7 +25,7 @@ fn both_desktop_actions_require_the_new_profile_and_keep_one_effect_budget() {
     .unwrap();
     let legacy = crate::decode_admission_profile_json_v1(legacy.as_bytes()).unwrap();
     let mut context = ObjectiveAdmissionContextV1 {
-        revision: Revision::new(1).unwrap(),
+        revision: Revision::new(/*value*/ 1).unwrap(),
         now_unix_micros: 1_788_861_601_000_000,
         selected_profile_digest: profile.digest().unwrap(),
         source_authentication: ObjectiveSourceAuthenticationV1::AuthorizedAdapter {

@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.gov02-receipt-correction.v1",
+  "original_receipt": {
+    "path": "VALIDATION_03.json",
+    "sha256": "aed9aa68a937a176e2e5cbb5a9a013a36b16901a3f46cbf394ef4595204eb799",
+    "git_blob_sha": "1a80f656b0432c01f936cf64e9cd2495a21594e7",
+    "preserved_byte_for_byte": true
+  },
+  "affected_field": "commands[label=03_full_python_ci].skipped",
+  "original_value": 0,
+  "corrected_value": 4,
+  "reason": "Runner 03 parsed skipped counts only from OK summaries. The retained raw FAILED summary states failures=3, skipped=4.",
+  "authoritative_log": {
+    "path": "03_full_python_ci.stderr",
+    "sha256": "3dc0ee00f45ea314b5d60b9653d52f3bc063f58dafed7f4ffccb1b027887c8af",
+    "git_blob_sha": "c281e4881287de8d47b8b3abc94bc21f2fa8ccb6"
+  },
+  "corrected_counts": {
+    "total": 806,
+    "passed": 799,
+    "failures": 3,
+    "skipped": 4
+  },
+  "final_formatted_counts": {
+    "total": 806,
+    "passed": 799,
+    "failures": 3,
+    "skipped": 4
+  },
+  "full_ci_green": false
+}

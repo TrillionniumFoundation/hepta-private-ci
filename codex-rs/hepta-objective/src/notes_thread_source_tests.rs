@@ -29,7 +29,7 @@ fn model_tool_source_uses_its_own_profile_and_cannot_masquerade_as_literal() {
     .unwrap();
     let profile = crate::decode_admission_profile_json_v1(profile.as_bytes()).unwrap();
     let mut context = ObjectiveAdmissionContextV1 {
-        revision: Revision::new(1).unwrap(),
+        revision: Revision::new(/*value*/ 1).unwrap(),
         now_unix_micros: 1_788_861_601_000_000,
         selected_profile_digest: profile.digest().unwrap(),
         source_authentication: ObjectiveSourceAuthenticationV1::AuthorizedAdapter {

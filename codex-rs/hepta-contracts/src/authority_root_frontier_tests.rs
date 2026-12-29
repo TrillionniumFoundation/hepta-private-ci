@@ -11,11 +11,11 @@ fn identity() -> RootPeerIdentity {
     let pid = std::process::id();
     RootPeerIdentity {
         pid,
-        boot_id: bounded_text("/proc/sys/kernel/random/boot_id", 128)
+        boot_id: bounded_text("/proc/sys/kernel/random/boot_id", /*limit*/ 128)
             .unwrap()
             .trim()
             .into(),
-        process_start_ticks: bounded_text(&format!("/proc/{pid}/stat"), 8192)
+        process_start_ticks: bounded_text(&format!("/proc/{pid}/stat"), /*limit*/ 8192)
             .unwrap()
             .rsplit_once(") ")
             .unwrap()
@@ -95,27 +95,36 @@ fn exact_original_load_cas_and_conflict_keep_order_without_automatic_retry() {
             receive(&mut server),
             json!({"schema_version":1,"operation":"runtime.final_use.frontier.load.v1","request_id":1})
         );
-        send(&mut server, response(1, "ack", Some(frontier(1))));
-        for (id, status, current) in [(2, "ack", frontier(2)), (3, "conflict", frontier(2))] {
+        send(
+            &mut server,
+            response(/*id*/ 1, "ack", Some(frontier(/*value*/ 1))),
+        );
+        for (id, status, current) in [
+            (2, "ack", frontier(/*value*/ 2)),
+            (3, "conflict", frontier(/*value*/ 2)),
+        ] {
             assert_eq!(
                 receive(&mut server),
-                json!({"schema_version":1,"operation":"runtime.final_use.frontier.cas.v1","request_id":id,"expected":frontier(1),"next":frontier(2)})
+                json!({"schema_version":1,"operation":"runtime.final_use.frontier.cas.v1","request_id":id,"expected":frontier(/*value*/ 1),"next":frontier(/*value*/ 2)})
             );
             send(&mut server, response(id, status, Some(current)));
         }
         assert_eq!(receive(&mut server)["request_id"], 4);
-        send(&mut server, response(4, "ack", Some(frontier(2))));
+        send(
+            &mut server,
+            response(/*id*/ 4, "ack", Some(frontier(/*value*/ 2))),
+        );
     });
-    assert_eq!(client.load("original"), Ok(frontier(1)));
+    assert_eq!(client.load("original"), Ok(frontier(/*value*/ 1)));
     assert_eq!(
-        client.compare_and_set("original", &frontier(1), &frontier(2)),
+        client.compare_and_set("original", &frontier(/*value*/ 1), &frontier(/*value*/ 2)),
         Ok(())
     );
     assert_eq!(
-        client.compare_and_set("original", &frontier(1), &frontier(2)),
+        client.compare_and_set("original", &frontier(/*value*/ 1), &frontier(/*value*/ 2)),
         Err(AuthorityTrustError::Conflict)
     );
-    assert_eq!(client.load("original"), Ok(frontier(2)));
+    assert_eq!(client.load("original"), Ok(frontier(/*value*/ 2)));
     worker.join().unwrap();
 }
 
@@ -124,36 +133,36 @@ fn lost_ack_after_remote_commit_is_permanently_unavailable() {
     let (client, mut server) = client(Duration::from_secs(2));
     let worker = std::thread::spawn(move || {
         let request = receive(&mut server);
-        assert_eq!(request["expected"], json!(frontier(1)));
+        assert_eq!(request["expected"], json!(frontier(/*value*/ 1)));
         let committed: FinalUseFrontier = serde_json::from_value(request["next"].clone()).unwrap();
         server.shutdown(Shutdown::Write).unwrap(); // commit happened; ACK was lost
         assert_closed(&mut server);
         committed
     });
     assert_eq!(
-        client.compare_and_set("original", &frontier(1), &frontier(2)),
+        client.compare_and_set("original", &frontier(/*value*/ 1), &frontier(/*value*/ 2)),
         Err(AuthorityTrustError::Unavailable)
     );
     assert_eq!(
-        client.compare_and_set("original", &frontier(1), &frontier(2)),
+        client.compare_and_set("original", &frontier(/*value*/ 1), &frontier(/*value*/ 2)),
         Err(AuthorityTrustError::Unavailable)
     );
     assert_eq!(
         client.load("original"),
         Err(AuthorityTrustError::Unavailable)
     );
-    assert_eq!(worker.join().unwrap(), frontier(2));
+    assert_eq!(worker.join().unwrap(), frontier(/*value*/ 2));
 }
 
 #[test]
 fn invalid_or_unknown_ack_never_reopens_the_lane() {
-    let mut extra = response(1, "ack", Some(frontier(2)));
+    let mut extra = response(/*id*/ 1, "ack", Some(frontier(/*value*/ 2)));
     extra["reset"] = json!(true);
     for reply in [
-        response(2, "ack", Some(frontier(2))),
-        response(1, "unknown", None),
-        response(1, "ack", None),
-        response(1, "ack", Some(frontier(3))),
+        response(/*id*/ 2, "ack", Some(frontier(/*value*/ 2))),
+        response(/*id*/ 1, "unknown", /*frontier*/ None),
+        response(/*id*/ 1, "ack", /*frontier*/ None),
+        response(/*id*/ 1, "ack", Some(frontier(/*value*/ 3))),
         extra,
     ] {
         let (client, mut server) = client(Duration::from_secs(2));
@@ -163,7 +172,7 @@ fn invalid_or_unknown_ack_never_reopens_the_lane() {
             assert_closed(&mut server);
         });
         assert_eq!(
-            client.compare_and_set("original", &frontier(1), &frontier(2)),
+            client.compare_and_set("original", &frontier(/*value*/ 1), &frontier(/*value*/ 2)),
             Err(AuthorityTrustError::Unavailable)
         );
         assert_eq!(
@@ -231,7 +240,10 @@ fn owner_mismatch_emits_nothing_and_concurrent_calls_never_interleave() {
         assert_eq!(receive(&mut server)["request_id"], 1);
         received.send(()).unwrap();
         wait.recv_timeout(Duration::from_secs(2)).unwrap();
-        send(&mut server, response(1, "ack", Some(frontier(1))));
+        send(
+            &mut server,
+            response(/*id*/ 1, "ack", Some(frontier(/*value*/ 1))),
+        );
     });
     let worker = std::thread::spawn(move || original.load("original"));
     ready.recv_timeout(Duration::from_secs(2)).unwrap();
@@ -240,7 +252,7 @@ fn owner_mismatch_emits_nothing_and_concurrent_calls_never_interleave() {
         Err(AuthorityTrustError::Unavailable)
     );
     release.send(()).unwrap();
-    assert_eq!(worker.join().unwrap(), Ok(frontier(1)));
+    assert_eq!(worker.join().unwrap(), Ok(frontier(/*value*/ 1)));
     peer.join().unwrap();
 }
 

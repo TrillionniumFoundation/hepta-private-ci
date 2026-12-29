@@ -44,7 +44,7 @@ fn resource_axis(name: &str, class: ConstraintClass) -> ObjectiveResourceAxisPro
         constraint_id: id(&format!("resource.{name}.ceiling")),
         axis: id(&format!("resource.{name}")),
         class,
-        q32_per_source_unit: FixedQ32::from_raw(1),
+        q32_per_source_unit: FixedQ32::from_raw(/*raw*/ 1),
         evidence_source: id("objective.resource.profile"),
     }
 }
@@ -52,7 +52,7 @@ fn resource_axis(name: &str, class: ConstraintClass) -> ObjectiveResourceAxisPro
 fn profile() -> ObjectiveAdmissionProfileV1 {
     ObjectiveAdmissionProfileV1 {
         profile_id: id("objective.profile.readonly.v1"),
-        profile_revision: Revision::new(1).expect("revision"),
+        profile_revision: Revision::new(/*value*/ 1).expect("revision"),
         expected_input_schema_digest: digest("schema-v1"),
         expected_normalization_profile_digest: digest("normalization-v1"),
         principal_scope_digest: digest("principal-scope"),
@@ -114,25 +114,25 @@ fn profile() -> ObjectiveAdmissionProfileV1 {
             class: ConstraintClass::Principal,
             risk_constraint_id: id("risk.class"),
             risk_axis: id("risk.class.value"),
-            low_value: FixedQ32::from_raw(0),
-            medium_value: FixedQ32::from_raw(1),
-            high_value: FixedQ32::from_raw(2),
-            critical_value: FixedQ32::from_raw(3),
+            low_value: FixedQ32::from_raw(/*raw*/ 0),
+            medium_value: FixedQ32::from_raw(/*raw*/ 1),
+            high_value: FixedQ32::from_raw(/*raw*/ 2),
+            critical_value: FixedQ32::from_raw(/*raw*/ 3),
             rollback_constraint_id: id("risk.rollback"),
             rollback_axis: id("risk.rollback.value"),
-            rollback_none_value: FixedQ32::from_raw(0),
-            rollback_reversible_value: FixedQ32::from_raw(1),
-            rollback_compensatable_value: FixedQ32::from_raw(2),
-            rollback_irreversible_value: FixedQ32::from_raw(3),
+            rollback_none_value: FixedQ32::from_raw(/*raw*/ 0),
+            rollback_reversible_value: FixedQ32::from_raw(/*raw*/ 1),
+            rollback_compensatable_value: FixedQ32::from_raw(/*raw*/ 2),
+            rollback_irreversible_value: FixedQ32::from_raw(/*raw*/ 3),
             compensation_constraint_id: id("risk.compensation"),
             compensation_axis: id("risk.compensation.value"),
-            compensation_false_value: FixedQ32::from_raw(0),
-            compensation_true_value: FixedQ32::from_raw(1),
+            compensation_false_value: FixedQ32::from_raw(/*raw*/ 0),
+            compensation_true_value: FixedQ32::from_raw(/*raw*/ 1),
             abstention_constraint_id: id("risk.abstention"),
             abstention_axis: id("risk.abstention.value"),
             abstention_rules: vec![ObjectiveAbstentionRuleProfileV1 {
                 source_rule: "ask".to_owned(),
-                value: FixedQ32::from_raw(1),
+                value: FixedQ32::from_raw(/*raw*/ 1),
             }],
         },
     }
@@ -218,7 +218,7 @@ fn context(
     source: &ObjectiveSourceEnvelopeV1,
 ) -> ObjectiveAdmissionContextV1 {
     ObjectiveAdmissionContextV1 {
-        revision: Revision::new(7).expect("revision"),
+        revision: Revision::new(/*value*/ 7).expect("revision"),
         now_unix_micros: NOW_MICROS,
         selected_profile_digest: profile.digest().expect("profile digest"),
         source_authentication: ObjectiveSourceAuthenticationV1::Principal {

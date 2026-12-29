@@ -78,7 +78,7 @@ const OWNER: &str = "local-host-authority";
 // directory or bypass the public root/ancestor checks in a deployed broker.
 fn test_directory(path: &Path) -> Arc<RootAuthorityDirectory> {
     std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700)).unwrap();
-    let directory = open_directory(None, path).unwrap();
+    let directory = open_directory(/*parent*/ None, path).unwrap();
     let owner_uid = rustix::process::geteuid().as_raw();
     check_directory(&directory, owner_uid, DirectoryAccess::Private).unwrap();
     Arc::new(RootAuthorityDirectory {
@@ -110,7 +110,9 @@ fn public_directory_rejects_unprotected_test_path() {
 fn register_cas_reopen_and_identity_checks() {
     let directory = tempfile::tempdir().unwrap();
     let root = test_directory(directory.path());
-    let store = HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), 1_u64).unwrap();
+    let store =
+        HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), /*initial*/ 1_u64)
+            .unwrap();
     assert_eq!(store.load(OWNER), Ok(1));
     assert_eq!(
         store.load("another-owner"),
@@ -121,7 +123,10 @@ fn register_cas_reopen_and_identity_checks() {
         store.compare_and_set(OWNER, &1, &3),
         Err(AuthorityTrustError::Conflict)
     );
-    assert!(HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), 0_u64).is_err());
+    assert!(
+        HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), /*initial*/ 0_u64)
+            .is_err()
+    );
     drop(store);
     let reopened = HostAuthorityFrontierStore::<u64>::open(root, OWNER.into()).unwrap();
     assert_eq!(reopened.load(OWNER), Ok(2));
@@ -173,7 +178,8 @@ fn actual_host_clock_reopens_and_refuses_a_retained_future_highwater() {
 fn stale_temporary_write_is_replaced_but_symlink_is_not_followed() {
     let directory = tempfile::tempdir().unwrap();
     let root = test_directory(directory.path());
-    let store = HostAuthorityFrontierStore::initialize(root, OWNER.into(), 1_u64).unwrap();
+    let store =
+        HostAuthorityFrontierStore::initialize(root, OWNER.into(), /*initial*/ 1_u64).unwrap();
     let temporary = directory.path().join(format!("{}.next", store.name));
     std::fs::write(&temporary, b"incomplete prior process write").unwrap();
     std::fs::set_permissions(&temporary, std::fs::Permissions::from_mode(0o600)).unwrap();
@@ -193,7 +199,9 @@ fn stale_temporary_write_is_replaced_but_symlink_is_not_followed() {
 fn malformed_or_aliased_frontier_is_not_repaired() {
     let directory = tempfile::tempdir().unwrap();
     let root = test_directory(directory.path());
-    let store = HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), 1_u64).unwrap();
+    let store =
+        HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), /*initial*/ 1_u64)
+            .unwrap();
     let path = directory.path().join(&store.name);
     std::fs::write(&path, b"{").unwrap();
     assert_eq!(store.load(OWNER), Err(AuthorityTrustError::Invalid));
@@ -209,7 +217,8 @@ fn malformed_or_aliased_frontier_is_not_repaired() {
 fn separate_processes_have_one_cas_winner() {
     let directory = tempfile::tempdir().unwrap();
     let root = test_directory(directory.path());
-    let store = HostAuthorityFrontierStore::initialize(root, OWNER.into(), 1_u64).unwrap();
+    let store =
+        HostAuthorityFrontierStore::initialize(root, OWNER.into(), /*initial*/ 1_u64).unwrap();
     let mut children = Vec::new();
     for id in [2_u64, 3] {
         children.push(
@@ -289,7 +298,7 @@ fn cas_process_child() {
 fn committed_frontier_survives_controlled_sigkill() {
     let directory = tempfile::tempdir().unwrap();
     let root = test_directory(directory.path());
-    HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), 1_u64).unwrap();
+    HostAuthorityFrontierStore::initialize(root.clone(), OWNER.into(), /*initial*/ 1_u64).unwrap();
     let mut child = Command::new(std::env::current_exe().unwrap())
         .arg("--exact")
         .arg("authority_host_store::tests::committed_frontier_child")

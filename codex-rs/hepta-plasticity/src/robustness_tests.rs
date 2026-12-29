@@ -91,8 +91,8 @@ fn profile() -> ParameterGeneratorProfileV3 {
             parameter_id: id(&format!("parameter:{name}")),
             layer_id: id("layer:1"),
             surface: ParameterMutationSurfaceV1::LearnableParameter,
-            minimum_delta: FixedQ32::from_raw(-1_000),
-            maximum_delta: FixedQ32::from_raw(1_000),
+            minimum_delta: FixedQ32::from_raw(/*raw*/ -1_000),
+            maximum_delta: FixedQ32::from_raw(/*raw*/ 1_000),
         })
         .collect();
     ParameterGeneratorProfileV3 {
@@ -110,26 +110,26 @@ fn profile() -> ParameterGeneratorProfileV3 {
             rules,
         )
         .expect("policy"),
-        update_scales: vec![FixedQ32::from_raw(1), FixedQ32::from_raw(2)],
+        update_scales: vec![FixedQ32::from_raw(/*raw*/ 1), FixedQ32::from_raw(/*raw*/ 2)],
         signals: vec![
             ParameterPlasticitySignalV3 {
                 layer_id: id("layer:1"),
                 parameter_id: id("parameter:b"),
-                eligibility: FixedQ32::from_raw(2),
-                modulator: FixedQ32::from_raw(3),
-                learning_rate: FixedQ32::from_raw(4),
-                lower_bound: FixedQ32::from_raw(-1_000),
-                upper_bound: FixedQ32::from_raw(1_000),
+                eligibility: FixedQ32::from_raw(/*raw*/ 2),
+                modulator: FixedQ32::from_raw(/*raw*/ 3),
+                learning_rate: FixedQ32::from_raw(/*raw*/ 4),
+                lower_bound: FixedQ32::from_raw(/*raw*/ -1_000),
+                upper_bound: FixedQ32::from_raw(/*raw*/ 1_000),
                 evidence_digest: digest(b"signal-b"),
             },
             ParameterPlasticitySignalV3 {
                 layer_id: id("layer:1"),
                 parameter_id: id("parameter:a"),
-                eligibility: FixedQ32::from_raw(5),
-                modulator: FixedQ32::from_raw(6),
-                learning_rate: FixedQ32::from_raw(7),
-                lower_bound: FixedQ32::from_raw(-1_000),
-                upper_bound: FixedQ32::from_raw(1_000),
+                eligibility: FixedQ32::from_raw(/*raw*/ 5),
+                modulator: FixedQ32::from_raw(/*raw*/ 6),
+                learning_rate: FixedQ32::from_raw(/*raw*/ 7),
+                lower_bound: FixedQ32::from_raw(/*raw*/ -1_000),
+                upper_bound: FixedQ32::from_raw(/*raw*/ 1_000),
                 evidence_digest: digest(b"signal-a"),
             },
         ],
@@ -158,7 +158,7 @@ fn generator_and_coverage_digests_bind_semantic_mutations() {
     .expect("complete current baseline coverage");
 
     let mut scale = baseline_profile.clone();
-    scale.update_scales[0] = FixedQ32::from_raw(3);
+    scale.update_scales[0] = FixedQ32::from_raw(/*raw*/ 3);
     let scale_generated = generate_parameter_candidates_v3(scale.clone()).expect("scale change");
     assert_ne!(
         baseline_generated.generator_digest,

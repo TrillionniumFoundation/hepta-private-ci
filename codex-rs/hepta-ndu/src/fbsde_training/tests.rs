@@ -225,7 +225,7 @@ fn publication_binds_registered_bytes_and_existing_stochastic_projection()
             digest("wrong-bytes"),
             &coefficient,
             &z,
-            1_700_000_300_000,
+            /*now_unix_ms*/ 1_700_000_300_000,
         ),
         Err(NduFbsdeTrainingError::ArtifactMismatch)
     );
@@ -235,7 +235,7 @@ fn publication_binds_registered_bytes_and_existing_stochastic_projection()
         candidate.artifact_bytes_digest(),
         &coefficient,
         &z,
-        1_700_000_300_000,
+        /*now_unix_ms*/ 1_700_000_300_000,
     )?;
     assert_eq!(
         binding.artifact_bytes_digest(),
@@ -321,7 +321,7 @@ fn quantized_metric_replay_uses_the_same_bounded_value_semantics() -> Result<(),
     let (policy, covariance, _) = profiles(&snapshot)?;
     let mut candidate = train_discrete_ndu_fbsde_v1(&snapshot, &policy, &covariance)?;
     for slice in &mut candidate.time_slices {
-        slice.value_weights_q24[0][0] = q24(100.0);
+        slice.value_weights_q24[0][0] = q24(/*value*/ 100.0);
     }
     let ordered = ordered_trajectory_indices(&snapshot)?;
     let train = ordered

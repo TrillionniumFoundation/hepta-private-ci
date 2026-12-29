@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -122,7 +123,9 @@ class ReleaseGateTests(unittest.TestCase):
             }
         raise AssertionError(kind)
 
-    def write_receipts(self, issuer_override=None, payload_override=None):
+    def write_receipts(
+        self, issuer_override=None, payload_override=None, *, commit=COMMIT, tree=TREE
+    ):
         issuer_override = issuer_override or {}
         payload_override = payload_override or {}
         policy_digest = gate.sha256_value(self.policy)
@@ -135,8 +138,8 @@ class ReleaseGateTests(unittest.TestCase):
                 "schemaVersion": 1,
                 "module": "objective.compiler",
                 "kind": kind,
-                "candidateCommit": COMMIT,
-                "candidateTree": TREE,
+                "candidateCommit": commit,
+                "candidateTree": tree,
                 "releasePolicyDigest": policy_digest,
                 "issuer": issuer_override.get(kind, f"issuer-{index}-{kind}"),
                 "issuedAt": f"2026-09-26T00:{index:02d}:00Z",
@@ -333,6 +336,156 @@ class ReleaseGateTests(unittest.TestCase):
                 protected.ProtectedReleaseError, "must not grant"
             ):
                 protected.verify(trusted, candidate, COMMIT, output, self.root)
+        self.assertFalse(output.exists())
+
+    @staticmethod
+    def local_git(root, *args):
+        result = subprocess.run(
+            [
+                "git",
+                "-C",
+                str(root),
+                "-c",
+                "user.name=Objective gate test",
+                "-c",
+                "user.email=objective-test@example.invalid",
+                "-c",
+                "commit.gpgsign=false",
+                "-c",
+                "core.hooksPath=/dev/null",
+                *args,
+            ],
+            check=True,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        return result.stdout.strip()
+
+    def object_inputs(self, mode="valid"):
+        trusted, _candidate, output = self.protected_inputs()
+        state_path = trusted / "docs/modules/objective.compiler/CURRENT_STATE.json"
+        state_path.write_text(json.dumps(self.state), encoding="utf-8")
+        self.local_git(trusted, "init", "-q")
+        self.local_git(trusted, "add", "--all")
+        self.local_git(trusted, "commit", "-q", "-m", "trusted verifier fixture")
+        trusted_sha = self.local_git(trusted, "rev-parse", "HEAD")
+        (trusted / "scripts/hepta-objective-release-gate.py").write_text(
+            "raise RuntimeError('candidate verifier must never execute')\n",
+            encoding="utf-8",
+        )
+        if mode == "symlink":
+            state_path.unlink()
+            state_path.symlink_to("RELEASE_POLICY.json")
+        elif mode == "missing":
+            state_path.unlink()
+        elif mode == "duplicate":
+            state_path.write_text('{"schema": "first", "schema": "second"}')
+        elif mode == "array":
+            state_path.write_text("[]")
+        elif mode == "policy":
+            policy_path = (
+                trusted / "docs/modules/objective.compiler/RELEASE_POLICY.json"
+            )
+            policy = dict(self.policy)
+            policy["module"] = "untrusted-policy"
+            policy_path.write_text(json.dumps(policy))
+        self.local_git(trusted, "add", "--all")
+        self.local_git(trusted, "commit", "-q", "-m", "candidate data fixture")
+        candidate_sha = self.local_git(trusted, "rev-parse", "HEAD")
+        candidate_tree = self.local_git(trusted, "rev-parse", "HEAD^{tree}")
+        self.local_git(trusted, "checkout", "-q", "--detach", trusted_sha)
+        return trusted, candidate_sha, candidate_tree, output
+
+    def test_git_object_candidate_is_verified_without_checkout_or_code_execution(self):
+        trusted, commit, tree, output = self.object_inputs()
+        self.write_receipts(commit=commit, tree=tree)
+        trusted_sha = self.local_git(trusted, "rev-parse", "HEAD")
+        result = protected.verify(trusted, None, commit, output, self.root)
+        self.assertEqual(result["candidateCommit"], commit)
+        self.assertEqual(result["candidateTree"], tree)
+        self.assertEqual(result["trustedVerifierCommit"], trusted_sha)
+        self.assertEqual(result["candidateDataSource"], "git_object_database")
+        self.assertFalse(result["candidateCodeExecuted"])
+        self.assertFalse(result["receiptAuthenticityVerified"])
+        self.assertFalse(result["releaseGranted"])
+        self.assertTrue(result["releaseReadiness"]["receiptChainConsistent"])
+        self.assertEqual(self.local_git(trusted, "rev-parse", "HEAD"), trusted_sha)
+        self.assertEqual(self.local_git(trusted, "status", "--porcelain"), "")
+        self.assertEqual(
+            (trusted / "scripts/hepta-objective-release-gate.py").read_text(),
+            SCRIPT.read_text(),
+        )
+
+    def test_git_object_candidate_rejects_symlink_and_missing_data(self):
+        for mode in ("symlink", "missing"):
+            with self.subTest(mode=mode):
+                # Each repository is independent; no candidate path is reused.
+                with tempfile.TemporaryDirectory() as temporary:
+                    original_root = self.root
+                    self.root = Path(temporary)
+                    try:
+                        trusted, commit, tree, output = self.object_inputs(mode)
+                        self.write_receipts(commit=commit, tree=tree)
+                        with self.assertRaisesRegex(
+                            protected.ProtectedReleaseError, "regular Git blob"
+                        ):
+                            protected.verify(trusted, None, commit, output, self.root)
+                        self.assertFalse(output.exists())
+                    finally:
+                        self.root = original_root
+
+    def test_git_object_candidate_preserves_strict_json_parsing(self):
+        for mode, message in (
+            ("duplicate", "duplicate JSON key"),
+            ("array", "JSON object"),
+        ):
+            with self.subTest(mode=mode):
+                with tempfile.TemporaryDirectory() as temporary:
+                    original_root = self.root
+                    self.root = Path(temporary)
+                    try:
+                        trusted, commit, tree, output = self.object_inputs(mode)
+                        self.write_receipts(commit=commit, tree=tree)
+                        with self.assertRaisesRegex(
+                            protected.ProtectedReleaseError, message
+                        ):
+                            protected.verify(trusted, None, commit, output, self.root)
+                        self.assertFalse(output.exists())
+                    finally:
+                        self.root = original_root
+
+    def test_git_object_candidate_cannot_replace_protected_policy(self):
+        trusted, commit, tree, output = self.object_inputs("policy")
+        self.write_receipts(commit=commit, tree=tree)
+        with self.assertRaisesRegex(
+            protected.ProtectedReleaseError, "differs from the protected"
+        ):
+            protected.verify(trusted, None, commit, output, self.root)
+        self.assertFalse(output.exists())
+
+    def test_git_object_candidate_receipts_must_bind_actual_commit_and_tree(self):
+        trusted, commit, _tree, output = self.object_inputs()
+        self.write_receipts()
+        with self.assertRaisesRegex(ValueError, "identity or acceptance mismatch"):
+            protected.verify(trusted, None, commit, output, self.root)
+        self.assertFalse(output.exists())
+
+    def test_git_object_mode_rejects_noncommit_and_nonhex_identity(self):
+        trusted, commit, _tree, output = self.object_inputs()
+        blob = self.local_git(
+            trusted, "rev-parse", commit + ":scripts/hepta-objective-release-gate.py"
+        )
+        with self.assertRaisesRegex(
+            protected.ProtectedReleaseError, "must identify a commit"
+        ):
+            protected.verify(trusted, None, blob, output, self.root)
+        with mock.patch.object(protected, "git") as command:
+            with self.assertRaisesRegex(
+                protected.ProtectedReleaseError, "full lowercase hexadecimal"
+            ):
+                protected.verify(trusted, None, "main", output, self.root)
+            command.assert_not_called()
         self.assertFalse(output.exists())
 
 

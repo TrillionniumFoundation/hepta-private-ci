@@ -264,7 +264,7 @@ fn capacity_snapshot_tracks_claims_revocations_and_epoch_rollover() {
     assert_eq!(empty.used_nonces, 0);
     assert_eq!(empty.revoked_grants, 0);
     assert_eq!(empty.remaining_claims(), empty.max_claims);
-    assert!(!empty.rollover_required_with_reserve(0));
+    assert!(!empty.rollover_required_with_reserve(/*reserve*/ 0));
 
     let token = authority.claim(&signed, &signed.grant.binding).unwrap();
     drop(token);
@@ -1004,8 +1004,8 @@ fn classical_revocation_capacity_matches_the_durable_owner_limit() {
     authority.update_revocations(head.clone()).unwrap();
     let almost_full = authority.capacity().unwrap();
     assert_eq!(almost_full.remaining_revocations(), 1);
-    assert!(!almost_full.rollover_required_with_reserve(0));
-    assert!(almost_full.rollover_required_with_reserve(1));
+    assert!(!almost_full.rollover_required_with_reserve(/*reserve*/ 0));
+    assert!(almost_full.rollover_required_with_reserve(/*reserve*/ 1));
 
     head.revision += 1;
     assert!(head.revoked_grant_ids.insert("revoked:last".into()));
@@ -1013,7 +1013,7 @@ fn classical_revocation_capacity_matches_the_durable_owner_limit() {
     let full = authority.capacity().unwrap();
     assert_eq!(full.revoked_grants, ceiling);
     assert_eq!(full.remaining_revocations(), 0);
-    assert!(full.rollover_required_with_reserve(0));
+    assert!(full.rollover_required_with_reserve(/*reserve*/ 0));
     let frontier = authority.frontier().unwrap();
     let snapshot_path = directory.path().join("authority.json");
     let snapshot = std::fs::read(&snapshot_path).unwrap();

@@ -48,7 +48,7 @@ impl Fixture {
             root.clone(),
             OWNER.into(),
             "local-key-1".into(),
-            1,
+            /*authority_epoch*/ 1,
             clock.clone(),
         )
         .unwrap();
@@ -69,7 +69,7 @@ impl Fixture {
             HostAuthorityFrontierStore::initialize(
                 root.clone(),
                 "leases".into(),
-                AuthorityLeaseFrontier::for_empty_epoch(1).unwrap(),
+                AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 1).unwrap(),
             )
             .unwrap(),
         );
@@ -132,14 +132,18 @@ impl Fixture {
                     issued_at_unix_ms: now,
                     expires_at_unix_ms: now + 60_000,
                 },
-                0,
+                /*expected_revision*/ 0,
             )
             .unwrap();
     }
 
     fn issue(&self, binding: &FinalUseBinding) -> Result<SignedFinalUseGrant, HostIssuerError> {
-        self.issuer
-            .issue(&self.leases.verifier(), "explicit-lease", 1, binding)
+        self.issuer.issue(
+            &self.leases.verifier(),
+            "explicit-lease",
+            /*lease_revision*/ 1,
+            binding,
+        )
     }
 }
 
@@ -151,7 +155,7 @@ fn real_issuer_key_is_retained_and_unsafe_or_missing_state_is_not_repaired() {
         fixture.root.clone(),
         OWNER.into(),
         "local-key-1".into(),
-        1,
+        /*authority_epoch*/ 1,
         fixture.clock.clone(),
     )
     .unwrap();
@@ -161,7 +165,7 @@ fn real_issuer_key_is_retained_and_unsafe_or_missing_state_is_not_repaired() {
             fixture.root.clone(),
             OWNER.into(),
             "local-key-1".into(),
-            1,
+            /*authority_epoch*/ 1,
             fixture.clock.clone()
         ),
         Err(AuthorityTrustError::Conflict)
@@ -171,7 +175,7 @@ fn real_issuer_key_is_retained_and_unsafe_or_missing_state_is_not_repaired() {
             fixture.root.clone(),
             OWNER.into(),
             "absent-key".into(),
-            1,
+            /*authority_epoch*/ 1,
             fixture.clock.clone()
         )
         .is_err()
@@ -202,7 +206,7 @@ fn real_issuer_key_is_retained_and_unsafe_or_missing_state_is_not_repaired() {
             fixture.root.clone(),
             OWNER.into(),
             "local-key-1".into(),
-            1,
+            /*authority_epoch*/ 1,
             fixture.clock.clone()
         )
         .is_err()
@@ -264,7 +268,10 @@ fn original_final_use_verifies_real_grant_and_rejects_replay_and_revocation() {
         fixture.authority.claim(&revoked, &fixture.binding),
         Err(FinalUseError::Revoked)
     ));
-    fixture.leases.revoke("explicit-lease", 1, [7; 32]).unwrap();
+    fixture
+        .leases
+        .revoke("explicit-lease", /*expected_revision*/ 1, [7; 32])
+        .unwrap();
     assert_eq!(
         fixture.issue(&fixture.binding),
         Err(HostIssuerError::Lease(
@@ -275,7 +282,7 @@ fn original_final_use_verifies_real_grant_and_rejects_replay_and_revocation() {
         fixture.issuer.issue(
             &fixture.leases.verifier(),
             "explicit-lease",
-            2,
+            /*lease_revision*/ 2,
             &fixture.binding
         ),
         Err(HostIssuerError::Lease(AuthorityLeaseError::Revoked))

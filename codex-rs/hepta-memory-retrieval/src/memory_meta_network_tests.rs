@@ -47,7 +47,7 @@ fn meta_spec(fixture: &ShadowFixture) -> crate::MemoryMetaCellTickSpecV1 {
 fn multi_cell_shadow_recall_uses_one_snapshot_and_returns_grounded_route() {
     use codex_hepta_cognitive_types::memory_meta_network::MemoryMetaRouteDispositionV1;
 
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let first = meta_spec(&fixture);
     let mut second = meta_spec(&fixture);
     second.manifest.cell_id = id("memory-cell:semantic:2");
@@ -87,7 +87,7 @@ fn multi_cell_shadow_recall_uses_one_snapshot_and_returns_grounded_route() {
 
 #[test]
 fn multi_cell_shadow_recall_abstains_on_empty_retrieval() {
-    let fixture = shadow_fixture(false);
+    let fixture = shadow_fixture(/*with_candidate*/ false);
     let result = crate::run_memory_meta_batch_shadow_v1(
         &meta_policy(&fixture),
         &fixture.cue,
@@ -108,7 +108,7 @@ fn multi_cell_shadow_recall_abstains_on_empty_retrieval() {
 
 #[test]
 fn multi_cell_parent_cycle_rejects_before_any_shadow_tick() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let mut first = meta_spec(&fixture);
     first.generated_input.batches.clear();
     let mut second = meta_spec(&fixture);
@@ -137,7 +137,7 @@ fn multi_cell_parent_cycle_rejects_before_any_shadow_tick() {
 
 #[test]
 fn multi_cell_shadow_preflight_rejects_stale_frontier_and_duplicates() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let mut spec = meta_spec(&fixture);
     spec.manifest.forget_frontier_digest = digest("old-forget");
     spec.tick_input.forget_frontier_digest = digest("old-forget");
@@ -180,7 +180,7 @@ fn multi_cell_shadow_preflight_rejects_stale_frontier_and_duplicates() {
 
 #[test]
 fn multi_cell_shadow_preflight_rejects_late_invalid_tick_before_first_retrieval() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let mut first = meta_spec(&fixture);
     // If the first tick ran, its empty generated source would fail as a Tick error.
     first.generated_input.batches.clear();
@@ -209,7 +209,7 @@ fn multi_cell_shadow_preflight_rejects_late_invalid_tick_before_first_retrieval(
 
 #[test]
 fn multi_cell_shadow_preflight_rejects_late_generation_and_cost_before_first_tick() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let mut first = meta_spec(&fixture);
     first.generated_input.batches.clear();
 
@@ -217,7 +217,7 @@ fn multi_cell_shadow_preflight_rejects_late_generation_and_cost_before_first_tic
     second.manifest.cell_id = id("memory-cell:semantic:2");
     second.manifest.role = MemoryCellRoleV1::Semantic;
     second.tick_input.cell_id = second.manifest.cell_id.clone();
-    second.tick_input.model_generation = generation(2);
+    second.tick_input.model_generation = generation(/*value*/ 2);
     let rejected = crate::run_memory_meta_batch_shadow_v1(
         &meta_policy(&fixture),
         &fixture.cue,
@@ -276,7 +276,7 @@ fn multi_cell_shadow_preflight_rejects_late_generation_and_cost_before_first_tic
 
 #[test]
 fn multi_cell_shadow_preflight_rejects_late_forged_cue_and_objective_before_any_tick() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let mut first = meta_spec(&fixture);
     // No early tick may run: the first Cell has an invalid generated source.
     first.generated_input.batches.clear();
@@ -325,7 +325,7 @@ fn multi_cell_shadow_preflight_rejects_late_forged_cue_and_objective_before_any_
 
 #[test]
 fn pre_tick_shadow_skips_non_admitted_cell_execution_and_is_order_independent() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let first = meta_spec(&fixture);
     let mut second = meta_spec(&fixture);
     second.manifest.cell_id = id("memory-cell:semantic:2");
@@ -401,7 +401,7 @@ fn pre_tick_shadow_skips_non_admitted_cell_execution_and_is_order_independent() 
 
 #[test]
 fn pre_tick_shadow_replays_complete_admission_and_rejects_forged_plans() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let first = meta_spec(&fixture);
     let mut second = meta_spec(&fixture);
     second.manifest.cell_id = id("memory-cell:semantic:2");
@@ -473,7 +473,7 @@ fn pre_tick_shadow_replays_complete_admission_and_rejects_forged_plans() {
 
 #[test]
 fn pre_tick_shadow_suppresses_conflicted_cells_without_running_their_tics() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let mut first = meta_spec(&fixture);
     let mut second = meta_spec(&fixture);
     second.manifest.cell_id = id("memory-cell:semantic:2");
@@ -503,7 +503,7 @@ fn pre_tick_shadow_suppresses_conflicted_cells_without_running_their_tics() {
 
 #[test]
 fn pre_tick_shadow_rejects_invalid_non_admitted_cue_and_stale_forget_frontier() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let first = meta_spec(&fixture);
     let mut second = meta_spec(&fixture);
     second.manifest.cell_id = id("memory-cell:semantic:2");
@@ -547,7 +547,7 @@ fn pre_tick_shadow_rejects_invalid_non_admitted_cue_and_stale_forget_frontier() 
 
 #[test]
 fn all_deferred_shadow_rejects_invalid_runtime_policies_before_any_verification() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let policy = meta_policy(&fixture);
     let mut deferred = meta_spec(&fixture);
     deferred.support_digest = None;
@@ -619,7 +619,7 @@ fn all_deferred_shadow_rejects_invalid_runtime_policies_before_any_verification(
 
 #[test]
 fn pre_tick_shadow_rejects_shared_generation_drift_even_if_every_cell_is_deferred() {
-    let mut fixture = shadow_fixture(true);
+    let mut fixture = shadow_fixture(/*with_candidate*/ true);
     let policy = meta_policy(&fixture);
     let mut deferred = meta_spec(&fixture);
     deferred.support_digest = None;
@@ -646,7 +646,7 @@ fn pre_tick_shadow_rejects_shared_generation_drift_even_if_every_cell_is_deferre
 
 #[test]
 fn empty_sparse_admission_plan_rejects_replay_for_a_different_cue() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let policy = meta_policy(&fixture);
     let initial =
         crate::plan_memory_meta_pre_ticks_shadow_v1(&policy, &fixture.cue, &fixture.snapshot, &[])
@@ -677,7 +677,7 @@ fn empty_sparse_admission_plan_rejects_replay_for_a_different_cue() {
 
 #[test]
 fn checked_pre_tick_rejects_late_ledger_denial_before_any_tick() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let first = meta_spec(&fixture);
     let mut second = meta_spec(&fixture);
     second.manifest.cell_id = id("memory-cell:semantic:2");
@@ -716,7 +716,7 @@ fn checked_pre_tick_rejects_late_ledger_denial_before_any_tick() {
 
 #[test]
 fn checked_pre_tick_binds_exact_ledger_snapshot_and_forget_frontier() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let policy = meta_policy(&fixture);
     let spec = meta_spec(&fixture);
     let mut verified = 0_usize;
@@ -748,7 +748,7 @@ fn checked_pre_tick_binds_exact_ledger_snapshot_and_forget_frontier() {
 
 #[test]
 fn checked_record_recall_binds_every_selected_record_to_source_cut() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let policy = meta_policy(&fixture);
     let spec = meta_spec(&fixture);
     let mut support_checks = 0_usize;
@@ -799,7 +799,7 @@ fn checked_record_recall_binds_every_selected_record_to_source_cut() {
 
 #[test]
 fn checked_record_recall_rechecks_support_after_record_callback_revokes_it() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let support_live = std::cell::Cell::new(true);
     let mut support_checks = 0_usize;
     let mut record_checks = 0_usize;
@@ -835,7 +835,7 @@ fn checked_record_recall_rechecks_support_after_record_callback_revokes_it() {
 
 #[test]
 fn checked_record_recall_rejects_one_revoked_record_and_discards_batch() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let mut record_calls = 0_usize;
     let rejected = crate::run_memory_meta_preselected_record_checked_shadow_v1(
         &meta_policy(&fixture),
@@ -863,7 +863,7 @@ fn checked_record_recall_rejects_one_revoked_record_and_discards_batch() {
 
 #[test]
 fn checked_record_recall_does_not_fabricate_deferred_provenance() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let mut deferred = meta_spec(&fixture);
     deferred.support_digest = None;
     deferred.generated_input.batches.clear();
@@ -889,7 +889,7 @@ fn checked_record_recall_does_not_fabricate_deferred_provenance() {
 
 #[test]
 fn checked_pre_tick_rejects_revocation_after_retrieval_before_result_delivery() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let mut second = meta_spec(&fixture);
     second.manifest.cell_id = id("memory-cell:semantic:2");
     second.manifest.role = MemoryCellRoleV1::Semantic;
@@ -923,7 +923,7 @@ fn checked_pre_tick_rejects_revocation_after_retrieval_before_result_delivery() 
 
 #[test]
 fn checked_pre_tick_does_not_claim_unverified_deferred_support() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let mut cell = meta_spec(&fixture);
     cell.support_digest = None;
     cell.generated_input.batches.clear();
@@ -949,7 +949,7 @@ fn checked_pre_tick_does_not_claim_unverified_deferred_support() {
 
 #[test]
 fn pre_tick_shadow_rejects_local_budget_overcommit_on_deferred_cell() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let mut first = meta_spec(&fixture);
     // A first tick would fail due to empty generated input; the later
     // local-budget mismatch must surface before retrieval starts.
@@ -980,7 +980,7 @@ fn pre_tick_shadow_rejects_local_budget_overcommit_on_deferred_cell() {
 
 #[test]
 fn shadow_generated_preflight_rejects_late_invalid_batch_before_first_recall() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let mut first = meta_spec(&fixture);
     // This first Cell's generated input is independently valid, but its
     // generation vector is not the cue's: running its recall would fail.
@@ -990,7 +990,7 @@ fn shadow_generated_preflight_rejects_late_invalid_batch_before_first_recall() {
         original.generator,
         codex_hepta_types::Digest32::of_bytes(b"memory-meta-wrong-generator-vector"),
         original.owner_generation_digest,
-        0,
+        /*candidate_count*/ 0,
         crate::RetrievalSourceCompletenessV1::Exhausted,
     )
     .unwrap_or_else(|error| panic!("valid mismatched-vector receipt: {error:?}"));
@@ -1029,7 +1029,7 @@ fn shadow_generated_preflight_rejects_late_invalid_batch_before_first_recall() {
 
 #[test]
 fn checked_pre_tick_rejects_late_invalid_generator_before_ledger_callback() {
-    let fixture = shadow_fixture(true);
+    let fixture = shadow_fixture(/*with_candidate*/ true);
     let first = meta_spec(&fixture);
     let mut second = meta_spec(&fixture);
     second.manifest.cell_id = id("memory-cell:semantic:2");

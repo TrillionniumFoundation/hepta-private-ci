@@ -233,7 +233,7 @@ async fn concurrent_mutations_publish_one_consistent_frontier() {
         .expect("orderly close");
     let reopened = fixture.reopen().await;
     for number in 0..24 {
-        reopened
+        let registration = reopened
             .read()
             .message_issuer(
                 &id(&format!("issuer:parallel-{number}")),
@@ -241,6 +241,7 @@ async fn concurrent_mutations_publish_one_consistent_frontier() {
             )
             .await
             .expect("same committed issuer after reopen");
+        assert!(!registration.revoked);
     }
     reopened.close().await.expect("close reopened");
 }

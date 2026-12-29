@@ -15,9 +15,9 @@ fn binding(class: ExecutionClass) -> ExecutionBinding {
         organ_id: None,
         operation_id: "op-1".into(),
         principal: "agent-1".into(),
-        objective_digest: digest(1),
-        policy_digest: digest(2),
-        candidate_digest: digest(3),
+        objective_digest: digest(/*index*/ 1),
+        policy_digest: digest(/*index*/ 2),
+        candidate_digest: digest(/*index*/ 3),
         host: "host-1".into(),
         generation: 1,
         idempotency_key: "idem-1".into(),
@@ -25,8 +25,8 @@ fn binding(class: ExecutionClass) -> ExecutionBinding {
         currentness: Currentness::Current,
         final_use: if class.needs_final_use() {
             FinalUse::Verified {
-                grant_digest: digest(4),
-                verifier_receipt_digest: digest(5),
+                grant_digest: digest(/*index*/ 4),
+                verifier_receipt_digest: digest(/*index*/ 5),
             }
         } else {
             FinalUse::NotGranted
@@ -85,12 +85,12 @@ fn prepared_with_binding(
         .append(ExecutionRecord::ExecutionIntent(ExecutionIntent {
             binding: original.clone(),
             class,
-            payload_digest: digest(6),
+            payload_digest: digest(/*index*/ 6),
         }))
         .unwrap();
     let reservation = ExecutionReservation {
         binding: successor(original.clone(), &head),
-        lease_digest: digest(7),
+        lease_digest: digest(/*index*/ 7),
         expires_at_unix_ms: 200,
     };
     let reservation_digest = ExecutionRecord::ExecutionReservation(reservation.clone())
@@ -124,15 +124,15 @@ fn read_only_chain_requires_verified_start_and_effect_observation() {
     let completed = ExecutionCompleted {
         binding: successor(binding.clone(), &head),
         status: CompletionStatus::Succeeded,
-        output_digest: digest(8),
+        output_digest: digest(/*index*/ 8),
     };
     let head = journal
         .append(ExecutionRecord::ExecutionCompleted(completed))
         .unwrap();
     let receipt = EffectReceipt {
         binding: successor(binding, &head),
-        effect_digest: digest(9),
-        verifier_receipt_digest: digest(10),
+        effect_digest: digest(/*index*/ 9),
+        verifier_receipt_digest: digest(/*index*/ 10),
     };
     assert_eq!(
         journal.append(ExecutionRecord::EffectReceipt(receipt.clone())),
@@ -164,8 +164,8 @@ fn mutating_action_rejects_missing_final_use_and_stale_generation() {
     let last = journal.events().last().unwrap().digest().unwrap();
     binding.currentness = Currentness::Stale;
     binding.final_use = FinalUse::Verified {
-        grant_digest: digest(4),
-        verifier_receipt_digest: digest(5),
+        grant_digest: digest(/*index*/ 4),
+        verifier_receipt_digest: digest(/*index*/ 5),
     };
     assert_eq!(
         journal.append_started(
@@ -189,7 +189,7 @@ fn privileged_action_requires_approval_and_checks_predecessor() {
     let started = ExecutionStarted {
         binding: successor(binding.clone(), &head),
         reservation_digest: reservation_digest.clone(),
-        approval_receipt_digest: Some(digest(11)),
+        approval_receipt_digest: Some(digest(/*index*/ 11)),
         started_at_unix_ms: 100,
     };
     assert_eq!(
@@ -199,7 +199,7 @@ fn privileged_action_requires_approval_and_checks_predecessor() {
     let head = journal
         .append(ExecutionRecord::ApprovalRequest(ApprovalRequest {
             binding: successor(binding.clone(), &head),
-            scope_digest: digest(12),
+            scope_digest: digest(/*index*/ 12),
         }))
         .unwrap();
     let mut bad = successor(binding.clone(), &head);
@@ -209,7 +209,7 @@ fn privileged_action_requires_approval_and_checks_predecessor() {
             ExecutionStarted {
                 binding: bad,
                 reservation_digest: reservation_digest.clone(),
-                approval_receipt_digest: Some(digest(11)),
+                approval_receipt_digest: Some(digest(/*index*/ 11)),
                 started_at_unix_ms: 100,
             },
             &Allow
@@ -221,7 +221,7 @@ fn privileged_action_requires_approval_and_checks_predecessor() {
             ExecutionStarted {
                 binding: successor(binding, &head),
                 reservation_digest,
-                approval_receipt_digest: Some(digest(11)),
+                approval_receipt_digest: Some(digest(/*index*/ 11)),
                 started_at_unix_ms: 100,
             },
             &Allow,
@@ -290,7 +290,7 @@ fn crash_after_start_reconciles_but_indeterminate_never_authorizes_effect() {
     let reconciled = ExecutionReconciled {
         binding: successor(binding.clone(), &head),
         status: ReconciliationStatus::Indeterminate,
-        observation_digest: digest(19),
+        observation_digest: digest(/*index*/ 19),
     };
     let head = journal
         .append(ExecutionRecord::ExecutionReconciled(reconciled))
@@ -299,8 +299,8 @@ fn crash_after_start_reconciles_but_indeterminate_never_authorizes_effect() {
         journal.append_effect_receipt(
             EffectReceipt {
                 binding: successor(binding, &head),
-                effect_digest: digest(20),
-                verifier_receipt_digest: digest(21),
+                effect_digest: digest(/*index*/ 20),
+                verifier_receipt_digest: digest(/*index*/ 21),
             },
             &Allow
         ),
@@ -365,7 +365,7 @@ fn output_chunk_cap_denies_extra_append_without_poisoning_terminal_transition() 
                     binding: successor(binding.clone(), &head),
                     sequence,
                     byte_count: 1,
-                    content_digest: digest(30),
+                    content_digest: digest(/*index*/ 30),
                 },
             ))
             .unwrap();
@@ -375,7 +375,7 @@ fn output_chunk_cap_denies_extra_append_without_poisoning_terminal_transition() 
         binding: successor(binding.clone(), &head),
         sequence: u32::try_from(MAX_EXECUTION_OUTPUT_CHUNKS + 1).unwrap(),
         byte_count: 1,
-        content_digest: digest(30),
+        content_digest: digest(/*index*/ 30),
     });
     assert_eq!(journal.append(rejected), Err(ExecutionError::Oversized));
     assert_eq!(journal.events(), accepted.as_slice());
@@ -383,7 +383,7 @@ fn output_chunk_cap_denies_extra_append_without_poisoning_terminal_transition() 
         .append(ExecutionRecord::ExecutionCompleted(ExecutionCompleted {
             binding: successor(binding, &head),
             status: CompletionStatus::Succeeded,
-            output_digest: digest(31),
+            output_digest: digest(/*index*/ 31),
         }))
         .unwrap();
 }
@@ -400,7 +400,7 @@ fn total_output_byte_cap_rejects_overflow_without_discarding_prior_receipts() {
                     binding: successor(binding.clone(), &head),
                     sequence,
                     byte_count: chunk_bytes,
-                    content_digest: digest(32),
+                    content_digest: digest(/*index*/ 32),
                 },
             ))
             .unwrap();
@@ -412,7 +412,7 @@ fn total_output_byte_cap_rejects_overflow_without_discarding_prior_receipts() {
                 binding: successor(binding.clone(), &head),
                 sequence: count + 1,
                 byte_count: 1,
-                content_digest: digest(32),
+                content_digest: digest(/*index*/ 32),
             }
         )),
         Err(ExecutionError::Oversized)
@@ -422,7 +422,7 @@ fn total_output_byte_cap_rejects_overflow_without_discarding_prior_receipts() {
         .append(ExecutionRecord::ExecutionCompleted(ExecutionCompleted {
             binding: successor(binding, &head),
             status: CompletionStatus::Succeeded,
-            output_digest: digest(33),
+            output_digest: digest(/*index*/ 33),
         }))
         .unwrap();
 }

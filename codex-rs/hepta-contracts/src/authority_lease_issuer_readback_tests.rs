@@ -6,7 +6,7 @@ use pretty_assertions::assert_eq;
 fn readback_preserves_each_invalid_parent_as_error_with_the_original_live_writer() {
     for mode in 0..6 {
         let f = Fixture::new().unwrap();
-        let parent = issuer(&f, 1_500).unwrap();
+        let parent = issuer(&f, /*expiry*/ 1_500).unwrap();
         let mut pin = (parent.lease_id.as_str(), parent.revision);
         let expected = match mode {
             0 => {
@@ -14,13 +14,17 @@ fn readback_preserves_each_invalid_parent_as_error_with_the_original_live_writer
                 AuthorityLeaseError::Expired
             }
             1 => {
-                f.registry.revoke(&parent.lease_id, 1, [8; 32]).unwrap();
+                f.registry
+                    .revoke(&parent.lease_id, /*expected_revision*/ 1, [8; 32])
+                    .unwrap();
                 // Original revoke advances the actual record revision. The
                 // unchanged original pin refuses that revision first.
                 AuthorityLeaseError::RevisionMismatch
             }
             5 => {
-                f.registry.revoke(&parent.lease_id, 1, [8; 32]).unwrap();
+                f.registry
+                    .revoke(&parent.lease_id, /*expected_revision*/ 1, [8; 32])
+                    .unwrap();
                 // Even a pin matching that new record cannot ignore revoke.
                 pin.1 = 2;
                 AuthorityLeaseError::Revoked
@@ -41,7 +45,7 @@ fn readback_preserves_each_invalid_parent_as_error_with_the_original_live_writer
                             issued_at_unix_ms: 1_001,
                             ..parent.clone()
                         },
-                        1,
+                        /*expected_revision*/ 1,
                     )
                     .unwrap();
                 pin.1 = 2;
@@ -95,7 +99,7 @@ fn readback_requires_exact_writer_and_never_uses_a_revoked_alias_as_history_auth
                 revision: 2,
                 ..f.old.clone()
             },
-            1,
+            /*expected_revision*/ 1,
         )
         .unwrap();
     assert_eq!(
@@ -109,7 +113,9 @@ fn readback_requires_exact_writer_and_never_uses_a_revoked_alias_as_history_auth
     );
     let f = Fixture::new().unwrap();
     let token = f.token(&f.old).unwrap();
-    f.registry.revoke(&f.old.lease_id, 1, [8; 32]).unwrap();
+    f.registry
+        .revoke(&f.old.lease_id, /*expected_revision*/ 1, [8; 32])
+        .unwrap();
     assert_eq!(
         f.registry
             .verifier()
@@ -126,7 +132,7 @@ fn readback_requires_exact_writer_and_never_uses_a_revoked_alias_as_history_auth
 #[test]
 fn readback_boundary_holds_original_mutex_through_the_local_parent_decision() {
     let f = Fixture::new().unwrap();
-    let parent = issuer(&f, 3_000).unwrap();
+    let parent = issuer(&f, /*expiry*/ 3_000).unwrap();
     let token = f.token(&f.old).unwrap();
     let (started_tx, started_rx) = mpsc::channel();
     let (done_tx, done_rx) = mpsc::channel();
@@ -136,7 +142,7 @@ fn readback_boundary_holds_original_mutex_through_the_local_parent_decision() {
         let revoke = scope.spawn(move || {
             started_rx.recv_timeout(Duration::from_secs(2)).unwrap();
             done_tx
-                .send(registry.revoke(parent_id, 1, [8; 32]))
+                .send(registry.revoke(parent_id, /*expected_revision*/ 1, [8; 32]))
                 .unwrap();
         });
         f.registry

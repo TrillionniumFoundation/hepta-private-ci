@@ -149,7 +149,11 @@ fn rewritten_proof_and_recomputed_chain_cannot_replace_acknowledged_history() {
         RunStartAdmissionProofV1::from_canonical_bytes(&bytes, Digest32::of_bytes(&bytes)),
     ));
     let mut forged = full[..HEADER_V2].to_vec();
-    forged.extend_from_slice(&must(encode_frame(&stored(changed, 1, Digest32::ZERO))));
+    forged.extend_from_slice(&must(encode_frame(&stored(
+        changed,
+        /*sequence*/ 1,
+        Digest32::ZERO,
+    ))));
     must(fs::write(fixture.path(), &forged));
     assert!(
         fixture

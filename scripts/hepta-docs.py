@@ -26,6 +26,7 @@ from collections import Counter, defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from hepta_legacy_documents import legacy_path_hits
 from hepta_workflow_commands import verify_owner_self_tests
 from hepta_workflow_commands import verify_synthetic_merge
 
@@ -889,33 +890,12 @@ def verify_document_inventory(system, required):
 
 
 def verify_legacy(system, paths):
-    rules = [
-        (x["id"], re.compile(x["regex"], re.I))
-        for x in system["forbiddenLegacyPathRules"]
+    hits = [
+        (hit["path"], hit["rule"])
+        for hit in legacy_path_hits(
+            ROOT, system, paths, pinned_receipts=PRESERVED_EXECUTION_RECEIPTS
+        )
     ]
-    hits = []
-    for path in paths:
-        if path in system["canonicalPaths"]:
-            continue
-        for name, rx in rules:
-            if rx.search(path):
-                if (
-                    name == "versioned-development-plan"
-                    and path in PRESERVED_EXECUTION_RECEIPTS
-                ):
-                    try:
-                        with (ROOT / path).open("rb") as stream:
-                            receipt = stream.read(
-                                PRESERVED_EXECUTION_RECEIPTS[path][0] + 1
-                            )
-                    except OSError:
-                        pass
-                    else:
-                        identity = (len(receipt), hashlib.sha256(receipt).hexdigest())
-                        if identity == PRESERVED_EXECUTION_RECEIPTS[path]:
-                            continue
-                hits.append((path, name))
-                break
     need(not hits, "legacy paths " + repr(hits[:20]))
     allowed = set(system["referenceScanPolicy"]["allowedReferenceFiles"])
     exts = set(system["referenceScanPolicy"]["scanExtensions"])
@@ -1597,17 +1577,9 @@ def generate():
 def inventory():
     s = load(FILES["system"])
     paths = tracked()
-    rules = [
-        (x["id"], re.compile(x["regex"], re.I)) for x in s["forbiddenLegacyPathRules"]
-    ]
-    hits = []
-    for path in paths:
-        if path in s["canonicalPaths"]:
-            continue
-        for name, rx in rules:
-            if rx.search(path):
-                hits.append({"path": path, "rule": name})
-                break
+    hits = legacy_path_hits(
+        ROOT, s, paths, pinned_receipts=PRESERVED_EXECUTION_RECEIPTS
+    )
     print(
         json.dumps(
             {

@@ -895,8 +895,8 @@ mod tests {
                 revision: 2,
                 revoked_grant_ids: BTreeSet::from([grant.grant.grant_id.clone()]),
             },
-            1_000,
-            31_000,
+            /*issued_at_unix_ms*/ 1_000,
+            /*expires_at_unix_ms*/ 31_000,
         );
         let signature = distributor
             .sign(&update.signing_bytes().unwrap())
@@ -908,7 +908,9 @@ mod tests {
             distributor.verifying_key().to_bytes(),
         )
         .unwrap();
-        let receipt = verifier.apply(&authority, &signed, 2_000).unwrap();
+        let receipt = verifier
+            .apply(&authority, &signed, /*now_unix_ms*/ 2_000)
+            .unwrap();
         assert_eq!(receipt.trust_key_id(), "single-key");
         assert_eq!(receipt.valid_until_unix_ms(), 31_000);
         assert_eq!(
@@ -916,7 +918,7 @@ mod tests {
             Err(FinalUseError::Revoked)
         );
         assert_eq!(
-            verifier.apply(&authority, &signed, 2_001),
+            verifier.apply(&authority, &signed, /*now_unix_ms*/ 2_001),
             Err(FinalUseControlError::Authority(
                 FinalUseError::StaleRevocationHead
             ))
@@ -933,8 +935,8 @@ mod tests {
                 revision: 2,
                 revoked_grant_ids: BTreeSet::from([grant.grant.grant_id]),
             },
-            1_000,
-            2_000,
+            /*issued_at_unix_ms*/ 1_000,
+            /*expires_at_unix_ms*/ 2_000,
         );
         let signed = SignedFinalUseRevocationUpdate {
             signature: distributor
@@ -949,11 +951,11 @@ mod tests {
         )
         .unwrap();
         assert_eq!(
-            verifier.apply(&authority, &signed, 999),
+            verifier.apply(&authority, &signed, /*now_unix_ms*/ 999),
             Err(FinalUseControlError::RevocationFeedNotYetValid)
         );
         assert_eq!(
-            verifier.apply(&authority, &signed, 2_000),
+            verifier.apply(&authority, &signed, /*now_unix_ms*/ 2_000),
             Err(FinalUseControlError::RevocationFeedStale)
         );
     }
@@ -978,7 +980,7 @@ mod tests {
                     revision,
                     revoked_grant_ids: BTreeSet::from(["revoked".into()]),
                 },
-                1_000,
+                /*issued_at_unix_ms*/ 1_000,
                 expiry,
             );
             let signature = key.sign(&update.signing_bytes()?).to_bytes().to_vec();
@@ -990,7 +992,7 @@ mod tests {
                 "security-owner".into(),
                 issuer.verifying_key().to_bytes(),
                 signed,
-                2_000,
+                /*now_unix_ms*/ 2_000,
             )
         };
         let forged = sign(&issuer, 2, 4_000)?;
@@ -1003,11 +1005,12 @@ mod tests {
         let first = sign(&distributor, 2, 4_000)?;
         let (authority, _) = open(&first)?;
         let fresher = sign(&distributor, 2, 5_000)?;
-        let receipt = feed.refresh_authority_from_feed(&authority, &fresher, 2_100)?;
+        let receipt =
+            feed.refresh_authority_from_feed(&authority, &fresher, /*now_unix_ms*/ 2_100)?;
         assert_eq!(receipt.valid_until_unix_ms(), 5_000);
         assert_eq!(authority.revocation_head()?, first.update.head);
         let next = sign(&distributor, 3, 5_000)?;
-        feed.refresh_authority_from_feed(&authority, &next, 2_100)?;
+        feed.refresh_authority_from_feed(&authority, &next, /*now_unix_ms*/ 2_100)?;
         drop(authority);
 
         assert!(matches!(
@@ -1078,8 +1081,8 @@ mod tests {
                 revision: 2,
                 revoked_grant_ids: BTreeSet::from([grant.grant.grant_id]),
             },
-            1_000,
-            31_000,
+            /*issued_at_unix_ms*/ 1_000,
+            /*expires_at_unix_ms*/ 31_000,
         );
         let signed_update = SignedFinalUseRevocationUpdate {
             signature: distributor
@@ -1094,7 +1097,7 @@ mod tests {
         )
         .unwrap();
         let applied_receipt = feed_verifier
-            .apply(&authority, &signed_update, 1_500)
+            .apply(&authority, &signed_update, /*now_unix_ms*/ 1_500)
             .unwrap();
         let verifier = FinalUseRevocationConvergenceVerifier::new([
             FinalUseRevocationNodeTrust {
@@ -1122,7 +1125,7 @@ mod tests {
             "node-a".into(),
             &signed_update,
             &applied_receipt,
-            2_000,
+            /*applied_at_unix_ms*/ 2_000,
         )
         .unwrap();
         let signed_a = SignedFinalUseRevocationAck {
@@ -1147,7 +1150,7 @@ mod tests {
             "node-b".into(),
             &signed_update,
             &applied_receipt,
-            2_050,
+            /*applied_at_unix_ms*/ 2_050,
         )
         .unwrap();
         let signed_b = SignedFinalUseRevocationAck {
@@ -1158,7 +1161,12 @@ mod tests {
             ack: ack_b,
         };
         let full = verifier
-            .verify(&feed_verifier, &signed_update, &[signed_a, signed_b], 2_100)
+            .verify(
+                &feed_verifier,
+                &signed_update,
+                &[signed_a, signed_b],
+                /*now_unix_ms*/ 2_100,
+            )
             .unwrap();
         assert!(full.converged());
         assert!(full.missing_nodes.is_empty());
@@ -1186,8 +1194,8 @@ mod tests {
                 revision: 2,
                 revoked_grant_ids: BTreeSet::from([grant.grant.grant_id]),
             },
-            1_000,
-            2_000,
+            /*issued_at_unix_ms*/ 1_000,
+            /*expires_at_unix_ms*/ 2_000,
         );
         let signed_update = SignedFinalUseRevocationUpdate {
             signature: distributor
@@ -1202,7 +1210,7 @@ mod tests {
         )
         .unwrap();
         let applied_receipt = feed_verifier
-            .apply(&authority, &signed_update, 1_200)
+            .apply(&authority, &signed_update, /*now_unix_ms*/ 1_200)
             .unwrap();
         let verifier = FinalUseRevocationConvergenceVerifier::new([FinalUseRevocationNodeTrust {
             node_id: "node-a".into(),
@@ -1218,7 +1226,7 @@ mod tests {
             "node-a".into(),
             &signed_update,
             &applied_receipt,
-            1_500,
+            /*applied_at_unix_ms*/ 1_500,
         )
         .unwrap();
         let signed = SignedFinalUseRevocationAck {
@@ -1230,7 +1238,7 @@ mod tests {
                 &feed_verifier,
                 &signed_update,
                 &[signed.clone(), signed.clone()],
-                1_600,
+                /*now_unix_ms*/ 1_600,
             ),
             Err(FinalUseControlError::InvalidRevocationAck)
         );
@@ -1238,7 +1246,7 @@ mod tests {
             "node-a".into(),
             &signed_update,
             &applied_receipt,
-            1_800,
+            /*applied_at_unix_ms*/ 1_800,
         )
         .unwrap();
         let future_signed = SignedFinalUseRevocationAck {
@@ -1249,7 +1257,12 @@ mod tests {
             ack: future_ack,
         };
         assert_eq!(
-            verifier.verify(&feed_verifier, &signed_update, &[future_signed], 1_600),
+            verifier.verify(
+                &feed_verifier,
+                &signed_update,
+                &[future_signed],
+                /*now_unix_ms*/ 1_600
+            ),
             Err(FinalUseControlError::InvalidRevocationAck)
         );
         assert_eq!(
@@ -1271,7 +1284,12 @@ mod tests {
             update,
         };
         assert_eq!(
-            verifier.verify(&feed_verifier, &forged_update, &[signed], 1_600),
+            verifier.verify(
+                &feed_verifier,
+                &forged_update,
+                &[signed],
+                /*now_unix_ms*/ 1_600
+            ),
             Err(FinalUseControlError::InvalidSignature)
         );
     }
@@ -1286,8 +1304,8 @@ mod tests {
                 revision: 2,
                 revoked_grant_ids: BTreeSet::from([grant.grant.grant_id.clone()]),
             },
-            1_000,
-            31_000,
+            /*issued_at_unix_ms*/ 1_000,
+            /*expires_at_unix_ms*/ 31_000,
         );
         let signed_applied = SignedFinalUseRevocationUpdate {
             signature: distributor
@@ -1302,7 +1320,7 @@ mod tests {
         )
         .unwrap();
         let receipt = feed_verifier
-            .apply(&authority, &signed_applied, 1_500)
+            .apply(&authority, &signed_applied, /*now_unix_ms*/ 1_500)
             .unwrap();
 
         let drifted = FinalUseRevocationUpdate::new(
@@ -1312,8 +1330,8 @@ mod tests {
                 revision: 2,
                 revoked_grant_ids: BTreeSet::from([grant.grant.grant_id, "other-grant".into()]),
             },
-            1_000,
-            31_000,
+            /*issued_at_unix_ms*/ 1_000,
+            /*expires_at_unix_ms*/ 31_000,
         );
         let signed_drifted = SignedFinalUseRevocationUpdate {
             signature: distributor
@@ -1327,7 +1345,7 @@ mod tests {
                 "node-a".into(),
                 &signed_drifted,
                 &receipt,
-                1_600,
+                /*applied_at_unix_ms*/ 1_600,
             ),
             Err(FinalUseControlError::InvalidRevocationAck)
         );
@@ -1343,8 +1361,8 @@ mod tests {
                 revision: 2,
                 revoked_grant_ids: BTreeSet::from([grant.grant.grant_id.clone()]),
             },
-            1_000,
-            31_000,
+            /*issued_at_unix_ms*/ 1_000,
+            /*expires_at_unix_ms*/ 31_000,
         );
         let attacker = SigningKey::from_bytes(&[91; 32]);
         let signed = SignedFinalUseRevocationUpdate {
@@ -1360,7 +1378,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(
-            verifier.apply(&authority, &signed, 2_000),
+            verifier.apply(&authority, &signed, /*now_unix_ms*/ 2_000),
             Err(FinalUseControlError::InvalidSignature)
         );
         assert!(authority.claim(&grant, &grant.grant.binding).is_ok());

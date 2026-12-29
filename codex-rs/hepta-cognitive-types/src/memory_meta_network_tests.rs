@@ -32,8 +32,8 @@ fn policy() -> MemoryMetaNetworkPolicyV1 {
         snapshot_digest: digest("snapshot"),
         source_frontier_digest: digest("source"),
         forget_frontier_digest: digest("forget"),
-        graph_generation: generation(1),
-        model_generation: generation(1),
+        graph_generation: generation(/*value*/ 1),
+        model_generation: generation(/*value*/ 1),
         maximum_selected_cells: 3,
         maximum_compute_units: 100,
         minimum_relevance_ppm: 100_000,
@@ -58,8 +58,8 @@ fn manifest(cell_id: &str, role: MemoryCellRoleV1) -> MemoryCellManifestV1 {
         lineage_digest: digest("lineage"),
         modalities: BTreeSet::from([ModalityKindV1::Text]),
         populations: BTreeSet::from([EngramPopulationV1::EpisodicBinding]),
-        graph_generation: generation(1),
-        model_generation: generation(1),
+        graph_generation: generation(/*value*/ 1),
+        model_generation: generation(/*value*/ 1),
         max_active_cells: 8,
         max_state_bytes: 32_768,
     }
@@ -70,8 +70,8 @@ fn candidate(cell_id: &str, role: MemoryCellRoleV1) -> MemoryMetaRoutingCandidat
     let tick_input = MemoryCellTickInputV1 {
         schema_version: 1,
         cell_id: manifest.cell_id.clone(),
-        graph_generation: generation(1),
-        model_generation: generation(1),
+        graph_generation: generation(/*value*/ 1),
+        model_generation: generation(/*value*/ 1),
         logical_sequence: 5,
         predecessor_checkpoint_digest: Some(digest("checkpoint-prior")),
         input_digest: digest("input"),
@@ -86,8 +86,8 @@ fn candidate(cell_id: &str, role: MemoryCellRoleV1) -> MemoryMetaRoutingCandidat
     let tick_receipt = MemoryCellTickReceiptV1 {
         schema_version: 1,
         cell_id: manifest.cell_id.clone(),
-        graph_generation: generation(1),
-        model_generation: generation(1),
+        graph_generation: generation(/*value*/ 1),
+        model_generation: generation(/*value*/ 1),
         logical_sequence: 5,
         status: MemoryCellStatusV1::Selected,
         predecessor_checkpoint_digest: Some(digest("checkpoint-prior")),
@@ -237,9 +237,9 @@ fn shared_encoder_and_model_generation_are_hard_fences() {
     ));
 
     let mut c = candidate("cell:a", MemoryCellRoleV1::Episodic);
-    c.manifest.model_generation = generation(2);
-    c.tick_input.model_generation = generation(2);
-    c.tick_receipt.model_generation = generation(2);
+    c.manifest.model_generation = generation(/*value*/ 2);
+    c.tick_input.model_generation = generation(/*value*/ 2);
+    c.tick_receipt.model_generation = generation(/*value*/ 2);
     assert!(matches!(
         route_memory_cells_v1(&policy(), &[c]),
         Err(HnmfContractError::Conflict(
@@ -499,10 +499,10 @@ fn evolution() -> MemoryCellNextSnapshotCandidateV1 {
         encoder_digest: digest("encoder"),
         source_frontier_digest: digest("source"),
         forget_frontier_digest: digest("forget"),
-        predecessor_graph_generation: generation(1),
-        next_graph_generation: generation(1),
-        predecessor_model_generation: generation(1),
-        next_model_generation: generation(2),
+        predecessor_graph_generation: generation(/*value*/ 1),
+        next_graph_generation: generation(/*value*/ 1),
+        predecessor_model_generation: generation(/*value*/ 1),
+        next_model_generation: generation(/*value*/ 2),
         replay_snapshot_digest: digest("replay-snapshot"),
         replay_receipt_digest: digest("replay-receipt"),
         candidate_adapter_artifact_digest: digest("adapter-next"),
@@ -526,7 +526,7 @@ fn replay_artifact_evaluation_enter_only_a_next_generation_candidate() {
     assert!(wrong.validate_against(&current).is_err());
 
     let mut wrong = proposal.clone();
-    wrong.next_model_generation = generation(1);
+    wrong.next_model_generation = generation(/*value*/ 1);
     assert!(wrong.validate_against(&current).is_err());
 
     let mut wrong = proposal.clone();
@@ -545,7 +545,7 @@ fn topology_must_bump_only_the_next_graph_generation() {
     let mut proposal = evolution();
     proposal.topology_proposal_digest = Some(digest("topology"));
     assert!(proposal.validate_against(&current).is_err());
-    proposal.next_graph_generation = generation(2);
+    proposal.next_graph_generation = generation(/*value*/ 2);
     assert!(proposal.validate_against(&current).is_ok());
 }
 
@@ -553,8 +553,8 @@ fn topology_must_bump_only_the_next_graph_generation() {
 fn three_generation_frozen_stem_chain_requires_distinct_replay_and_evaluation() {
     let first = evolution(); // G1 -> G2.
     let mut second = first.clone();
-    second.predecessor_model_generation = generation(2);
-    second.next_model_generation = generation(3);
+    second.predecessor_model_generation = generation(/*value*/ 2);
+    second.next_model_generation = generation(/*value*/ 3);
     second.replay_snapshot_digest = digest("replay-snapshot-g3");
     second.replay_receipt_digest = digest("replay-receipt-g3");
     second.independent_evaluation_digest = digest("independent-eval-g3");
@@ -562,8 +562,8 @@ fn three_generation_frozen_stem_chain_requires_distinct_replay_and_evaluation() 
     assert!(second.validate_after(&first).is_ok());
 
     let mut third = second.clone();
-    third.predecessor_model_generation = generation(3);
-    third.next_model_generation = generation(4);
+    third.predecessor_model_generation = generation(/*value*/ 3);
+    third.next_model_generation = generation(/*value*/ 4);
     third.replay_snapshot_digest = digest("replay-snapshot-g4");
     third.replay_receipt_digest = digest("replay-receipt-g4");
     third.independent_evaluation_digest = digest("independent-eval-g4");
@@ -584,7 +584,7 @@ fn three_generation_frozen_stem_chain_requires_distinct_replay_and_evaluation() 
         ))
     ));
     let mut wrong_generation = owner;
-    wrong_generation.model_generation = generation(3);
+    wrong_generation.model_generation = generation(/*value*/ 3);
     assert!(matches!(
         MemoryCellNextSnapshotCandidateV1::validate_chain_against(&wrong_generation, &valid_chain),
         Err(HnmfContractError::Conflict(
@@ -620,8 +620,8 @@ fn three_generation_frozen_stem_chain_requires_distinct_replay_and_evaluation() 
     assert!(MemoryCellNextSnapshotCandidateV1::validate_chain(&recycled_chain).is_err());
 
     let mut stale = second.clone();
-    stale.predecessor_model_generation = generation(1);
-    stale.next_model_generation = generation(2);
+    stale.predecessor_model_generation = generation(/*value*/ 1);
+    stale.next_model_generation = generation(/*value*/ 2);
     assert!(stale.validate_after(&first).is_err());
 
     let mut reused = second.clone();
@@ -650,12 +650,12 @@ fn three_generation_frozen_stem_chain_requires_distinct_replay_and_evaluation() 
 fn nonadjacent_topology_reuse_does_not_pass_a_frozen_stem_chain() {
     let mut first = evolution();
     first.topology_proposal_digest = Some(digest("one-time-topology"));
-    first.next_graph_generation = generation(2);
+    first.next_graph_generation = generation(/*value*/ 2);
     let mut second = first.clone();
-    second.predecessor_graph_generation = generation(2);
-    second.next_graph_generation = generation(2);
-    second.predecessor_model_generation = generation(2);
-    second.next_model_generation = generation(3);
+    second.predecessor_graph_generation = generation(/*value*/ 2);
+    second.next_graph_generation = generation(/*value*/ 2);
+    second.predecessor_model_generation = generation(/*value*/ 2);
+    second.next_model_generation = generation(/*value*/ 3);
     second.topology_proposal_digest = None;
     second.replay_snapshot_digest = digest("replay-snapshot-g3");
     second.replay_receipt_digest = digest("replay-receipt-g3");
@@ -664,9 +664,9 @@ fn nonadjacent_topology_reuse_does_not_pass_a_frozen_stem_chain() {
     assert!(second.validate_after(&first).is_ok());
 
     let mut third = second.clone();
-    third.predecessor_model_generation = generation(3);
-    third.next_model_generation = generation(4);
-    third.next_graph_generation = generation(3);
+    third.predecessor_model_generation = generation(/*value*/ 3);
+    third.next_model_generation = generation(/*value*/ 4);
+    third.next_graph_generation = generation(/*value*/ 3);
     third.topology_proposal_digest = first.topology_proposal_digest;
     third.replay_snapshot_digest = digest("replay-snapshot-g4");
     third.replay_receipt_digest = digest("replay-receipt-g4");

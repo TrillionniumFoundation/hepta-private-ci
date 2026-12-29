@@ -616,11 +616,18 @@ fn objective_bound_inputs_keep_the_existing_candidate_bound() {
 #[test]
 fn receipt_integrity_replay_rejects_tampered_fields() {
     let source = [
-        candidate("baseline", 0, 0, true),
-        candidate("direction", 80, 1, false),
+        candidate(
+            "baseline", /*utility*/ 0, /*risk_value*/ 0, /*is_no_change*/ true,
+        ),
+        candidate(
+            "direction",
+            /*utility*/ 80,
+            /*risk_value*/ 1,
+            /*is_no_change*/ false,
+        ),
     ];
     let state = context(source.len());
-    let limits = budget(2);
+    let limits = budget(/*max_selected*/ 2);
     let receipt = select_output_portfolio_v2(&state, &limits, &source)
         .expect("deterministic advisory receipt");
     assert_eq!(
@@ -662,11 +669,18 @@ fn receipt_integrity_replay_rejects_tampered_fields() {
 #[test]
 fn selection_digest_binds_every_displayed_advisory_component() {
     let source = [
-        candidate("baseline", 0, 0, true),
-        candidate("direction", 80, 1, false),
+        candidate(
+            "baseline", /*utility*/ 0, /*risk_value*/ 0, /*is_no_change*/ true,
+        ),
+        candidate(
+            "direction",
+            /*utility*/ 80,
+            /*risk_value*/ 1,
+            /*is_no_change*/ false,
+        ),
     ];
     let state = context(source.len());
-    let limits = budget(2);
+    let limits = budget(/*max_selected*/ 2);
     let receipt = select_output_portfolio_v2(&state, &limits, &source)
         .expect("deterministic advisory receipt");
     let canonical = canonical_candidates(&state, &source).expect("canonical candidates");

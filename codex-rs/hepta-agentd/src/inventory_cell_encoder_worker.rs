@@ -78,9 +78,26 @@ impl InventoryCellEncoderWorkerV1 {
             exchange_permit: Semaphore::new(/*permits*/ 1),
             counters: Counters::default(),
         };
-        let session = tokio::time::timeout(worker.config.startup_timeout, worker.spawn())
-            .await
-            .map_err(|_| "semantic encoder prewarm timed out")??;
+        let mut progress = SpawnProgress::default();
+        let session = match tokio::time::timeout(
+            worker.config.startup_timeout,
+            worker.spawn(&mut progress),
+        )
+        .await
+        {
+            Ok(result) => result?,
+            Err(_) => {
+                return Err(format!(
+                    "semantic encoder prewarm timed out: phase={}, child_id={:?}, readiness_bytes={}, python={}, elapsed_ns={}, startup_timeout={:?}",
+                    progress.phase,
+                    progress.child_id,
+                    progress.readiness.len(),
+                    worker.config.python.display(),
+                    nanos(started),
+                    worker.config.startup_timeout,
+                ));
+            }
+        };
         *worker
             .session
             .lock()
@@ -130,8 +147,10 @@ impl InventoryCellEncoderWorkerV1 {
             .map_err(|_| "semantic encoder request timed out".to_string())?
     }
 
-    async fn spawn(&self) -> Result<Session, String> {
+    async fn spawn(&self, progress: &mut SpawnProgress) -> Result<Session, String> {
+        progress.phase = "source-pin-verification";
         self.config.verify().await?;
+        progress.phase = "process-spawn";
         let mut child = Command::new(&self.config.python)
             .args(["-I", "-u", "-B"])
             .arg(&self.config.worker_script)
@@ -150,6 +169,7 @@ impl InventoryCellEncoderWorkerV1 {
             .kill_on_drop(true)
             .spawn()
             .map_err(|_| "cannot spawn semantic encoder worker")?;
+        progress.child_id = child.id();
         self.counters.starts.fetch_add(/*val*/ 1, Ordering::Relaxed);
         let stdin = child
             .stdin
@@ -167,17 +187,18 @@ impl InventoryCellEncoderWorkerV1 {
                 .take()
                 .ok_or("semantic encoder stderr unavailable")?,
         );
-        let mut raw = Vec::new();
+        progress.phase = "readiness-frame";
+        let raw = &mut progress.readiness;
         (&mut stderr)
             .take(/*limit*/ 4097)
-            .read_until(b'\n', &mut raw)
+            .read_until(b'\n', raw)
             .await
             .map_err(|_| "semantic encoder readiness failed")?;
         if raw.len() > 4096 || !raw.ends_with(b"\n") {
             return Err("semantic encoder readiness frame bound".to_string());
         }
         let ready: Ready =
-            serde_json::from_slice(&raw).map_err(|_| "invalid semantic encoder readiness")?;
+            serde_json::from_slice(raw).map_err(|_| "invalid semantic encoder readiness")?;
         if ready.schema != "hepta.memory.inventory-encoder-ready.v1"
             || ready.encoder_digest != self.config.encoder_digest
             || ready.worker_digest.digest() != self.config.worker_digest
@@ -221,7 +242,7 @@ impl InventoryCellEncoderWorkerV1 {
         // therefore kills exactly this exchange instead of returning its tail.
         let mut session = match parked {
             Some(session) => session,
-            None => self.spawn().await?,
+            None => self.spawn(&mut SpawnProgress::default()).await?,
         };
         if session
             .child
@@ -299,6 +320,13 @@ impl InventoryCellEncoderWorkerV1 {
             Some(response.features)
         })
     }
+}
+
+#[derive(Default)]
+struct SpawnProgress {
+    phase: &'static str,
+    child_id: Option<u32>,
+    readiness: Vec<u8>,
 }
 
 struct Session {

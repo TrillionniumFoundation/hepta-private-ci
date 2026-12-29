@@ -75,19 +75,19 @@ impl RootAuthorityDirectory {
         if rustix::process::geteuid().as_raw() != 0 || !path.is_absolute() {
             return Err(AuthorityTrustError::Invalid);
         }
-        let mut directory = open_directory(None, Path::new("/"))?;
-        check_directory(&directory, 0, DirectoryAccess::Ancestor)?;
+        let mut directory = open_directory(/*parent*/ None, Path::new("/"))?;
+        check_directory(&directory, /*owner*/ 0, DirectoryAccess::Ancestor)?;
         for component in path.components() {
             match component {
                 Component::RootDir => {}
                 Component::Normal(name) => {
                     directory = open_directory(Some(&directory), Path::new(name))?;
-                    check_directory(&directory, 0, DirectoryAccess::Ancestor)?;
+                    check_directory(&directory, /*owner*/ 0, DirectoryAccess::Ancestor)?;
                 }
                 _ => return Err(AuthorityTrustError::Invalid),
             }
         }
-        check_directory(&directory, 0, DirectoryAccess::Private)?;
+        check_directory(&directory, /*owner*/ 0, DirectoryAccess::Private)?;
         Ok(Arc::new(Self {
             directory,
             owner_uid: 0,

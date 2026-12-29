@@ -12,7 +12,8 @@ fn issuer(f: &Fixture, expiry: u64) -> Result<AuthorityLease, AuthorityLeaseErro
         },
         ..f.old.clone()
     };
-    f.registry.put_lease(lease.clone(), 0)?;
+    f.registry
+        .put_lease(lease.clone(), /*expected_revision*/ 0)?;
     Ok(lease)
 }
 
@@ -61,7 +62,9 @@ fn pinned_issuer_accepts_exact_alias_but_rejects_foreign_and_stale_full_tokens()
         },
         ..f.old.clone()
     };
-    f.registry.put_lease(changed, 1).unwrap();
+    f.registry
+        .put_lease(changed, /*expected_revision*/ 1)
+        .unwrap();
     assert_eq!(
         verifier.with_pinned_issuer_dispatch_boundary::<()>(
             (&f.old.lease_id, 2),
@@ -76,7 +79,7 @@ fn pinned_issuer_accepts_exact_alias_but_rejects_foreign_and_stale_full_tokens()
 #[test]
 fn pinned_issuer_joint_boundary_keeps_writer_and_effect_distinct() {
     let f = Fixture::new().unwrap();
-    let parent = issuer(&f, 3_000).unwrap();
+    let parent = issuer(&f, /*expiry*/ 3_000).unwrap();
     assert_eq!(
         f.registry
             .verifier()
@@ -93,7 +96,7 @@ fn pinned_issuer_joint_boundary_keeps_writer_and_effect_distinct() {
 #[test]
 fn pinned_issuer_deadline_revision_and_unknown_identity_refuse_at_entry() {
     let f = Fixture::new().unwrap();
-    let parent = issuer(&f, 1_500).unwrap();
+    let parent = issuer(&f, /*expiry*/ 1_500).unwrap();
     let token = f.token(&f.old).unwrap();
     f.clock.0.store(1_500, Ordering::SeqCst);
     assert_eq!(
@@ -134,7 +137,7 @@ fn pinned_issuer_deadline_revision_and_unknown_identity_refuse_at_entry() {
 #[test]
 fn pinned_issuer_joint_fence_blocks_parent_revocation_until_local_signature_returns() {
     let f = Fixture::new().unwrap();
-    let parent = issuer(&f, 3_000).unwrap();
+    let parent = issuer(&f, /*expiry*/ 3_000).unwrap();
     let first = f.token(&f.old).unwrap();
     let second = f.token(&f.new).unwrap();
     let (started_tx, started_rx) = mpsc::channel();
@@ -145,7 +148,7 @@ fn pinned_issuer_joint_fence_blocks_parent_revocation_until_local_signature_retu
         let revoke = scope.spawn(move || {
             started_rx.recv_timeout(Duration::from_secs(2)).unwrap();
             done_tx
-                .send(registry.revoke(parent_id, 1, [8; 32]))
+                .send(registry.revoke(parent_id, /*expected_revision*/ 1, [8; 32]))
                 .unwrap();
         });
         f.registry
@@ -181,10 +184,13 @@ fn pinned_issuer_joint_fence_blocks_parent_revocation_until_local_signature_retu
 fn pinned_issuer_administration_accepts_only_original_expired_or_pruned_floor() {
     for prune in [false, true] {
         let f = Fixture::new().unwrap();
-        let parent = issuer(&f, 2_000).unwrap();
+        let parent = issuer(&f, /*expiry*/ 2_000).unwrap();
         f.clock.0.store(2_000, Ordering::SeqCst);
         if prune {
-            assert_eq!(f.registry.prune_expired_leases(2).unwrap(), 2);
+            assert_eq!(
+                f.registry.prune_expired_leases(/*max_to_prune*/ 2).unwrap(),
+                2
+            );
         }
         let verifier = f.registry.verifier();
         let status = verifier
@@ -226,12 +232,17 @@ fn pinned_issuer_administration_accepts_only_original_expired_or_pruned_floor() 
 #[test]
 fn revoked_issuer_remains_vetoed_after_expiry_prune_and_original_disk_reopen() {
     let f = Fixture::new().unwrap();
-    let parent = issuer(&f, 2_000).unwrap();
-    f.registry.revoke(&parent.lease_id, 1, [8; 32]).unwrap();
+    let parent = issuer(&f, /*expiry*/ 2_000).unwrap();
+    f.registry
+        .revoke(&parent.lease_id, /*expected_revision*/ 1, [8; 32])
+        .unwrap();
     f.clock.0.store(2_000, Ordering::SeqCst);
     // Only the expired unrevoked predecessor is pruned. The issuer tombstone
     // and its actual revoked record remain in the same persisted owner state.
-    assert_eq!(f.registry.prune_expired_leases(2).unwrap(), 1);
+    assert_eq!(
+        f.registry.prune_expired_leases(/*max_to_prune*/ 2).unwrap(),
+        1
+    );
     assert!(
         f.registry
             .read_revocation(&parent.lease_id)
@@ -300,7 +311,9 @@ fn administrative_recovery_rejects_future_issuer_with_live_successor() {
         ..f.old
     };
     // The original registry intentionally permits advance registration.
-    f.registry.put_lease(parent.clone(), 0).unwrap();
+    f.registry
+        .put_lease(parent.clone(), /*expected_revision*/ 0)
+        .unwrap();
     f.clock.0.store(2_000, Ordering::SeqCst);
     let token = f.token(&f.new).unwrap();
     assert_eq!(

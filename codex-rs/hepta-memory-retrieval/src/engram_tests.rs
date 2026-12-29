@@ -1208,7 +1208,7 @@ fn indexed_fixture() -> EngramSnapshotV1 {
         let name = format!("cell:{i:03}");
         let mut supports = vec![support(u64::try_from(i + 1).expect("record"))];
         if i % 11 == 0 {
-            supports.push(support(700));
+            supports.push(support(/*number*/ 700));
             supports.sort();
         }
         let mut n = node(
@@ -1238,13 +1238,13 @@ fn indexed_fixture() -> EngramSnapshotV1 {
             &name,
             &other,
             SynapseRelationV1::Contradicts,
-            FixedQ32::from_raw(1),
+            FixedQ32::from_raw(/*raw*/ 1),
         ));
         edges.push(synapse(
             &other,
             &name,
             SynapseRelationV1::Contradicts,
-            FixedQ32::from_raw(1),
+            FixedQ32::from_raw(/*raw*/ 1),
         ));
     }
     nodes.reverse();
@@ -1267,7 +1267,7 @@ fn indexed_settling_matches_reference_across_hops_populations_and_limits() {
     );
     let cue = cue();
     let unit = FixedQ32::ONE.raw();
-    let retrieval = retrieval_policy(9);
+    let retrieval = retrieval_policy(/*maximum_results*/ 9);
     for count in [0, 1, 13, 77] {
         let candidates = (1..=count)
             .map(|n| {
@@ -1321,8 +1321,8 @@ fn indexed_validation_rejects_changes_and_preserves_error_priority() {
     let cue = cue();
     let union = build_candidate_union(
         &cue,
-        &retrieval_policy(1),
-        vec![candidate(1, FixedQ32::ONE.raw())],
+        &retrieval_policy(/*maximum_results*/ 1),
+        vec![candidate(/*number*/ 1, FixedQ32::ONE.raw())],
     )
     .expect("union");
     let policy = EngramDynamicsPolicyV1::product_default().expect("policy");
@@ -1378,7 +1378,7 @@ fn indexed_validation_rejects_changes_and_preserves_error_priority() {
 #[ignore = "target-host alternating reference and indexed full-ceiling recall"]
 fn target_host_hnmf_indexed_alternating_full_ceiling() {
     let (cue, candidates, snapshot, _) = structural_ceiling_fixture();
-    let retrieval = retrieval_policy(16);
+    let retrieval = retrieval_policy(/*maximum_results*/ 16);
     let policy = EngramDynamicsPolicyV1::product_default().expect("policy");
     let before = || {
         let t = std::time::Instant::now();
@@ -2151,7 +2151,8 @@ impl EngramRecallReceiptV1 {
 #[test]
 fn streamed_receipt_matches_flat_encoding_and_rechecks_the_tail() {
     for supports in [2, 127, 512] {
-        let (_, _, mut receipt) = ranking_fixture_with_outside_support(2, supports);
+        let (_, _, mut receipt) =
+            ranking_fixture_with_outside_support(/*nodes_per_population*/ 2, supports);
         assert_eq!(receipt.compute_receipt_digest(), receipt.flat_digest());
         assert_eq!(receipt.validate(), Ok(()));
         let tail = receipt
@@ -2162,7 +2163,7 @@ fn streamed_receipt_matches_flat_encoding_and_rechecks_the_tail() {
             .last_mut()
             .expect("last support");
         tail.record_id = id(&"z".repeat(128));
-        tail.record_revision = revision(17);
+        tail.record_revision = revision(/*value*/ 17);
         assert_eq!(receipt.compute_receipt_digest(), receipt.flat_digest());
         assert_eq!(
             receipt.validate(),
@@ -2194,7 +2195,8 @@ fn streamed_receipt_preserves_relation_and_support_framing() {
     let candidates = (1..=77)
         .map(|i| candidate(i, FixedQ32::ONE.raw()))
         .collect();
-    let union = build_candidate_union(&cue, &retrieval_policy(16), candidates).expect("union");
+    let union = build_candidate_union(&cue, &retrieval_policy(/*maximum_results*/ 16), candidates)
+        .expect("union");
     let snapshot = indexed_fixture();
     let mut receipt = settle_engram(&cue, &union, &snapshot, &policy).expect("settled");
     assert!(!receipt.activation_paths.is_empty());
@@ -2221,7 +2223,10 @@ fn streamed_receipt_preserves_relation_and_support_framing() {
 #[test]
 #[ignore = "alternating full receipt validation with out-of-cut support"]
 fn target_host_hnmf_receipt_alternating_outside_support() {
-    let (_, _, receipt) = ranking_fixture_with_outside_support(MAX_ACTIVE_PER_POPULATION, 512);
+    let (_, _, receipt) = ranking_fixture_with_outside_support(
+        MAX_ACTIVE_PER_POPULATION,
+        /*supports_per_node*/ 512,
+    );
     assert_eq!(receipt.active_nodes.len(), 448);
     let support_events: usize = receipt.active_nodes.iter().map(|n| n.support.len()).sum();
     assert_eq!(support_events, 229_376);

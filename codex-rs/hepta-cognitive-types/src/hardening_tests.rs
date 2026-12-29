@@ -73,9 +73,9 @@ fn snapshot(memory_frontier: u64) -> CognitiveSnapshotKeyV1 {
         knowledge_fact_frontier: 4,
         tombstone_frontier: 1,
         source_ledger_frontier: 7,
-        knowledge_graph_generation: generation(2),
-        compact_checkpoint_generation: generation(1),
-        prompt_registry_revision: revision(3),
+        knowledge_graph_generation: generation(/*value*/ 2),
+        compact_checkpoint_generation: generation(/*value*/ 1),
+        prompt_registry_revision: revision(/*value*/ 3),
         retrieval_profile_digest: digest("retrieval"),
         encoder_preprocessor_digest: digest("encoder"),
         authority_epoch: 2,
@@ -91,7 +91,7 @@ fn intent() -> LegacyMemoryWriteIntentV1 {
     LegacyMemoryWriteIntentV1 {
         intent_id: id("intent:1"),
         candidate_digest: digest("candidate"),
-        expected_snapshot: snapshot(10),
+        expected_snapshot: snapshot(/*memory_frontier*/ 10),
         writer_fence_digest: digest("writer-fence"),
         authorization_digest: digest("authorization"),
     }
@@ -105,14 +105,14 @@ fn committed_receipt_binds_full_intent_context() {
         record_id: id("record:1"),
         record_digest: digest("record"),
         committed_frontier: 11,
-        snapshot_key: snapshot(11),
+        snapshot_key: snapshot(/*memory_frontier*/ 11),
         disposition: LegacyMemoryWriteDisposition::Inserted,
         authority: AuthorityPosture::DENY_ALL,
     };
     let receipt = MemoryWriteReceiptV1::from_legacy_committed(
         &intent,
         "writer:cognitive-store",
-        1_000,
+        /*issued_at_unix_ms*/ 1_000,
         &legacy,
     )
     .unwrap_or_else(|error| panic!("valid committed receipt: {error}"));
@@ -136,10 +136,10 @@ fn rejected_receipt_has_no_fabricated_record_fields() {
     let receipt = MemoryWriteReceiptV1::rejected(
         &intent(),
         "writer:cognitive-store",
-        1_000,
+        /*issued_at_unix_ms*/ 1_000,
         MemoryWriteRejectionCodeV1::AuthorizationRejected,
-        None,
-        false,
+        /*observed_snapshot_digest*/ None,
+        /*retryable*/ false,
     )
     .unwrap_or_else(|error| panic!("valid rejection receipt: {error}"));
     let encoded = serde_json::to_string(&receipt)
@@ -154,10 +154,10 @@ fn registered_reader_accepts_known_receipt_and_rejects_unknown_schema() {
     let receipt = MemoryWriteReceiptV1::rejected(
         &intent(),
         "writer:cognitive-store",
-        1_000,
+        /*issued_at_unix_ms*/ 1_000,
         MemoryWriteRejectionCodeV1::SnapshotConflict,
         Some(digest("observed-snapshot")),
-        true,
+        /*retryable*/ true,
     )
     .unwrap_or_else(|error| panic!("valid rejection receipt: {error}"));
     let bytes = Validated::from_cognitive_contract(receipt.clone())
@@ -190,7 +190,7 @@ fn strict_synapse_validator_binds_relation_to_weight_sign() {
         plasticity_class: PlasticityClassV1::Fixed,
         eligibility_ppm: 0,
         support_manifest_sha256: contract_digest("support"),
-        snapshot_generation: contract_generation(1),
+        snapshot_generation: contract_generation(/*value*/ 1),
     };
     synapse
         .validate()

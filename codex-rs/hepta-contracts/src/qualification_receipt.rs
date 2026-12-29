@@ -275,13 +275,13 @@ mod tests {
         let receipt = QualificationGovernanceReceipt::new(
             "agent-a",
             "rollback_commit",
-            digest(1),
+            digest(/*seed*/ 1),
             "owner-a",
-            4,
-            5,
-            9,
-            Some(digest(2)),
-            digest(3),
+            /*expected_revision*/ 4,
+            /*committed_revision*/ 5,
+            /*authority_epoch*/ 9,
+            Some(digest(/*seed*/ 2)),
+            digest(/*seed*/ 3),
             QualificationReceiptStatus::Committed,
         )
         .expect("receipt");
@@ -299,13 +299,13 @@ mod tests {
         let receipt = QualificationGovernanceReceipt::new(
             "agent-a",
             "rollback_rejected",
-            digest(4),
+            digest(/*seed*/ 4),
             "owner-a",
-            7,
-            7,
-            9,
-            Some(digest(5)),
-            digest(6),
+            /*expected_revision*/ 7,
+            /*committed_revision*/ 7,
+            /*authority_epoch*/ 9,
+            Some(digest(/*seed*/ 5)),
+            digest(/*seed*/ 6),
             QualificationReceiptStatus::Rejected,
         )
         .expect("rejected receipt");

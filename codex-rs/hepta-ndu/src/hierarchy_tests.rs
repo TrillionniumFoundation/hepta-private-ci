@@ -9,7 +9,7 @@ fn id(value: &str) -> Result<StableId, Box<dyn StdError>> {
 fn snapshot() -> Result<HierarchySnapshotV1, Box<dyn StdError>> {
     Ok(HierarchySnapshotV1::try_new(
         id("hierarchy-a")?,
-        7,
+        /*revision*/ 7,
         vec![
             HierarchyNodeV1 {
                 subject_id: id("episode-a")?,
@@ -47,7 +47,7 @@ fn update(
     artifact: &str,
 ) -> Result<UpdateGeneration, Box<dyn StdError>> {
     Ok(UpdateGeneration {
-        generation: Generation::new(9)?,
+        generation: Generation::new(/*value*/ 9)?,
         subject_id: id(subject)?,
         parent_subject_id: parent.map(id).transpose()?,
         subject_class: class,
@@ -60,7 +60,7 @@ fn snapshot_rejects_non_immediate_and_missing_parent_edges() -> Result<(), Box<d
     assert!(matches!(
         HierarchySnapshotV1::try_new(
             id("bad")?,
-            1,
+            /*revision*/ 1,
             vec![
                 HierarchyNodeV1 {
                     subject_id: id("system")?,

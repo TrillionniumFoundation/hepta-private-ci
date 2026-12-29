@@ -954,7 +954,7 @@ fn stopped_preflight_does_not_construct_authority_future() {
                 &PanicTransport,
                 &PanicAuthority,
                 &FixtureControl::Stop(reason),
-                10,
+                /*now_unix_ms*/ 10,
                 query.clone(),
                 &lease(&query)
             )),
@@ -976,7 +976,7 @@ fn stopped_dispatch_does_not_construct_transport_future() {
                 &PanicTransport,
                 &current_authority(),
                 &control,
-                10,
+                /*now_unix_ms*/ 10,
                 query.clone(),
                 &lease(&query)
             )),
@@ -1002,7 +1002,7 @@ fn stop_during_ready_transport_poll_wins_over_nonterminal_result() {
                 &StoppingTransport { stopped },
                 &current_authority(),
                 &control,
-                10,
+                /*now_unix_ms*/ 10,
                 query.clone(),
                 &lease(&query)
             )),
@@ -1039,7 +1039,7 @@ fn stop_during_ready_authority_poll_wins_at_preflight_and_post_io() {
                     &transport,
                     &authority,
                     &control,
-                    10,
+                    /*now_unix_ms*/ 10,
                     query.clone(),
                     &lease(&query)
                 )),
@@ -1098,7 +1098,7 @@ fn stop_drops_an_already_polled_pending_transport_once() {
                 &transport,
                 &current_authority(),
                 &control,
-                10,
+                /*now_unix_ms*/ 10,
                 query.clone(),
                 &lease(&query)
             )),

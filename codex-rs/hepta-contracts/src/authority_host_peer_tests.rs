@@ -36,7 +36,7 @@ fn send(stream: &mut UnixStream, bytes: &[u8]) {
 
 #[test]
 fn purpose_bound_rejects_request_before_handler_and_is_permanently_closed() {
-    let (mut server, mut client) = channel(16);
+    let (mut server, mut client) = channel(/*bound*/ 16);
     send(&mut client, &[0; 17]);
     let called = AtomicBool::new(false);
     assert_eq!(
@@ -55,7 +55,7 @@ fn purpose_bound_rejects_request_before_handler_and_is_permanently_closed() {
 
 #[test]
 fn oversized_complete_response_emits_no_success_prefix() {
-    let (mut server, mut client) = channel(16);
+    let (mut server, mut client) = channel(/*bound*/ 16);
     send(&mut client, b"read");
     assert_eq!(
         server.exchange(|_| Ok(vec![0; 17])),
@@ -68,7 +68,7 @@ fn oversized_complete_response_emits_no_success_prefix() {
 
 #[test]
 fn ordinary_complete_denial_can_be_followed_by_a_bounded_response() {
-    let (mut server, mut client) = channel(32);
+    let (mut server, mut client) = channel(/*bound*/ 32);
     let peer = std::thread::spawn(move || {
         for expected in [b"denied".as_slice(), b"allowed".as_slice()] {
             send(&mut client, b"request");
@@ -87,7 +87,7 @@ fn ordinary_complete_denial_can_be_followed_by_a_bounded_response() {
 
 #[test]
 fn handler_finishing_after_total_deadline_cannot_emit_success() {
-    let (mut server, mut client) = channel(32);
+    let (mut server, mut client) = channel(/*bound*/ 32);
     send(&mut client, b"request");
     assert_eq!(
         server.exchange(|_| {
@@ -103,7 +103,7 @@ fn handler_finishing_after_total_deadline_cannot_emit_success() {
 
 #[test]
 fn pinned_client_preserves_complete_request_response_boundaries() {
-    let (mut client, mut peer) = channel(32);
+    let (mut client, mut peer) = channel(/*bound*/ 32);
     let server = std::thread::spawn(move || {
         for expected in [b"first".as_slice(), b"second".as_slice()] {
             let mut length = [0; 4];
@@ -122,7 +122,7 @@ fn pinned_client_preserves_complete_request_response_boundaries() {
 #[test]
 fn pinned_client_invalid_input_emits_nothing_and_closes() {
     for request in [Vec::new(), vec![0; 17]] {
-        let (mut client, mut peer) = channel(16);
+        let (mut client, mut peer) = channel(/*bound*/ 16);
         assert_eq!(
             client.request(&request),
             Err(HostIssuerTransportError::InvalidRequest)
@@ -140,7 +140,7 @@ fn pinned_client_invalid_input_emits_nothing_and_closes() {
 #[test]
 fn pinned_client_rejects_truncated_oversized_and_late_replies_without_retry() {
     for reply in [Vec::new(), vec![0, 0, 0, 4, 1, 2], vec![0, 0, 0, 33]] {
-        let (mut client, mut peer) = channel(32);
+        let (mut client, mut peer) = channel(/*bound*/ 32);
         let server = std::thread::spawn(move || {
             let mut request = [0; 8];
             peer.read_exact(&mut request).unwrap();
@@ -154,7 +154,7 @@ fn pinned_client_rejects_truncated_oversized_and_late_replies_without_retry() {
         );
         server.join().unwrap();
     }
-    let (mut client, _silent_peer) = channel(32);
+    let (mut client, _silent_peer) = channel(/*bound*/ 32);
     assert_eq!(
         client.request(b"once"),
         Err(HostIssuerTransportError::DeadlineElapsed)

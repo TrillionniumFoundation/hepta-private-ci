@@ -11,7 +11,13 @@ fn open_issuer(
     root: Arc<RootAuthorityDirectory>,
     clock: Arc<dyn AuthorityClock>,
 ) -> Result<HostFinalUseIssuer, AuthorityTrustError> {
-    HostFinalUseIssuer::open(root, OWNER.into(), "retained-key".into(), 1, clock)
+    HostFinalUseIssuer::open(
+        root,
+        OWNER.into(),
+        "retained-key".into(),
+        /*authority_epoch*/ 1,
+        clock,
+    )
 }
 
 #[test]
@@ -46,7 +52,7 @@ fn visible_key_rename_cannot_be_opened_before_publication_finishes() {
             writing,
             OWNER.into(),
             "retained-key".into(),
-            1,
+            /*authority_epoch*/ 1,
             publisher_clock,
         )
         .map(|issuer| issuer.trust_key());
@@ -88,7 +94,7 @@ fn failed_key_directory_sync_requires_an_independent_durable_open() {
             root.clone(),
             OWNER.into(),
             "retained-key".into(),
-            1,
+            /*authority_epoch*/ 1,
             clock.clone()
         ),
         Err(AuthorityTrustError::Unavailable)
@@ -127,7 +133,13 @@ fn failed_key_directory_sync_requires_an_independent_durable_open() {
     assert_eq!(actual_syncs.load(Ordering::SeqCst), 2);
     assert_eq!(again.trust_key(), reopened.trust_key());
     assert!(matches!(
-        HostFinalUseIssuer::initialize(root, OWNER.into(), "retained-key".into(), 1, clock),
+        HostFinalUseIssuer::initialize(
+            root,
+            OWNER.into(),
+            "retained-key".into(),
+            /*authority_epoch*/ 1,
+            clock
+        ),
         Err(AuthorityTrustError::Conflict)
     ));
 }

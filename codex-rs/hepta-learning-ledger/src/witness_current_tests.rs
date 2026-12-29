@@ -54,9 +54,11 @@ fn frontier(sequence: u64) -> LedgerWitnessFrontier {
 fn populated(fixture: &Fixture) -> LedgerWitnessStore {
     let mut store = LedgerWitnessStore::create(fixture.file(), binding()).unwrap();
     store
-        .advance(LedgerWitnessFrontier::empty(), frontier(1))
+        .advance(LedgerWitnessFrontier::empty(), frontier(/*sequence*/ 1))
         .unwrap();
-    store.advance(frontier(1), frontier(2)).unwrap();
+    store
+        .advance(frontier(/*sequence*/ 1), frontier(/*sequence*/ 2))
+        .unwrap();
     store
 }
 
@@ -70,13 +72,21 @@ fn current_reread_preserves_original_cursor_bytes_and_append_owner() {
     let mut store = populated(&fixture);
     let original = bytes(&mut store);
     store.file.seek(SeekFrom::Start(7)).unwrap();
-    assert_eq!(store.read_current_frontier().unwrap(), frontier(2));
+    assert_eq!(
+        store.read_current_frontier().unwrap(),
+        frontier(/*sequence*/ 2)
+    );
     assert_eq!(store.file.stream_position().unwrap(), 7);
     assert_eq!(bytes(&mut store), original);
-    store.advance(frontier(2), frontier(3)).unwrap();
+    store
+        .advance(frontier(/*sequence*/ 2), frontier(/*sequence*/ 3))
+        .unwrap();
     drop(store);
     let mut recovered = LedgerWitnessStore::recover(fixture.file(), binding()).unwrap();
-    assert_eq!(recovered.read_current_frontier().unwrap(), frontier(3));
+    assert_eq!(
+        recovered.read_current_frontier().unwrap(),
+        frontier(/*sequence*/ 3)
+    );
 }
 
 #[test]
@@ -113,7 +123,7 @@ fn current_refuses_physical_length_changes_without_repair_or_rearm() {
 fn current_detects_rehashed_history_even_with_unchanged_latest_frontier() {
     let fixture = Fixture::new();
     let mut store = populated(&fixture);
-    let mut historical = frontier(1);
+    let mut historical = frontier(/*sequence*/ 1);
     historical.anchor.chain_digest = Digest32::of_bytes(b"other-valid-history");
     let frame = encode_frontier(historical).unwrap();
     store.file.seek(SeekFrom::Start(HEADER as u64)).unwrap();
@@ -121,7 +131,7 @@ fn current_detects_rehashed_history_even_with_unchanged_latest_frontier() {
     let changed = bytes(&mut store);
     // Both frames remain well-formed, monotone and independently checksummed;
     // the latest frontier is still the retained frontier(2).
-    assert_eq!(store.frontier().unwrap(), frontier(2));
+    assert_eq!(store.frontier().unwrap(), frontier(/*sequence*/ 2));
     assert_eq!(
         store.read_current_frontier(),
         Err(DurableLedgerError::AnchorMismatch)

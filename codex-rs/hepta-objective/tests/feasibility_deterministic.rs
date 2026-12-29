@@ -29,8 +29,8 @@ fn registry(axis_count: usize) -> RegisteredGrammarV1 {
         RegisteredAxisV1 {
             unit: id("unit"),
             domain: RegisteredDomainV1::Scalar {
-                lower: FixedQ32::from_raw(-100),
-                upper: FixedQ32::from_raw(100),
+                lower: FixedQ32::from_raw(/*raw*/ -100),
+                upper: FixedQ32::from_raw(/*raw*/ 100),
             },
         },
     );
@@ -40,8 +40,8 @@ fn registry(axis_count: usize) -> RegisteredGrammarV1 {
             RegisteredAxisV1 {
                 unit: id("unit"),
                 domain: RegisteredDomainV1::Scalar {
-                    lower: FixedQ32::from_raw(-100),
-                    upper: FixedQ32::from_raw(100),
+                    lower: FixedQ32::from_raw(/*raw*/ -100),
+                    upper: FixedQ32::from_raw(/*raw*/ 100),
                 },
             },
         );
@@ -79,17 +79,20 @@ fn budget() -> DeterministicOracleBudgetV1 {
 
 #[test]
 fn native_seed_avoids_scanning_irrelevant_axes_during_core_minimization() {
-    let mut atoms = vec![atom("a", "x", 0, 1), atom("b", "x", 2, 3)];
+    let mut atoms = vec![
+        atom("a", "x", /*lower*/ 0, /*upper*/ 1),
+        atom("b", "x", /*lower*/ 2, /*upper*/ 3),
+    ];
     for index in 0..64 {
         atoms.push(atom(
             &format!("irrelevant-{index:03}"),
             &format!("z-{index:03}"),
-            -1,
-            1,
+            /*lower*/ -1,
+            /*upper*/ 1,
         ));
     }
 
-    let receipt = check_feasibility_deterministic_v1(&registry(64), atoms, budget());
+    let receipt = check_feasibility_deterministic_v1(&registry(/*axis_count*/ 64), atoms, budget());
     assert_eq!(
         receipt.outcome,
         FeasibilityOutcomeV1::Infeasible {
@@ -103,20 +106,20 @@ fn native_seed_avoids_scanning_irrelevant_axes_during_core_minimization() {
 #[test]
 fn deterministic_core_is_permutation_stable() {
     let left = check_feasibility_deterministic_v1(
-        &registry(1),
+        &registry(/*axis_count*/ 1),
         vec![
-            atom("b", "x", 2, 3),
-            atom("irrelevant", "z-000", -1, 1),
-            atom("a", "x", 0, 1),
+            atom("b", "x", /*lower*/ 2, /*upper*/ 3),
+            atom("irrelevant", "z-000", /*lower*/ -1, /*upper*/ 1),
+            atom("a", "x", /*lower*/ 0, /*upper*/ 1),
         ],
         budget(),
     );
     let right = check_feasibility_deterministic_v1(
-        &registry(1),
+        &registry(/*axis_count*/ 1),
         vec![
-            atom("a", "x", 0, 1),
-            atom("b", "x", 2, 3),
-            atom("irrelevant", "z-000", -1, 1),
+            atom("a", "x", /*lower*/ 0, /*upper*/ 1),
+            atom("b", "x", /*lower*/ 2, /*upper*/ 3),
+            atom("irrelevant", "z-000", /*lower*/ -1, /*upper*/ 1),
         ],
         budget(),
     );
@@ -129,8 +132,11 @@ fn deterministic_core_is_permutation_stable() {
 #[test]
 fn deterministic_work_exhaustion_never_claims_infeasibility() {
     let receipt = check_feasibility_deterministic_v1(
-        &registry(0),
-        vec![atom("a", "x", 0, 1), atom("b", "x", 2, 3)],
+        &registry(/*axis_count*/ 0),
+        vec![
+            atom("a", "x", /*lower*/ 0, /*upper*/ 1),
+            atom("b", "x", /*lower*/ 2, /*upper*/ 3),
+        ],
         DeterministicOracleBudgetV1 {
             max_calls: 257,
             max_work_units: 1,

@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.ndu-budget-rounding-prerun.v1",
+  "scope": "Rational downward budget conversion for the fixed complete-risk two-date four-process HCSN model. No new training, action enumeration, actual HIA run or production policy mutation.",
+  "policy_input_dir": "experiments/multimodal_output_portfolio/conditional_ndu_control_20261229/results_qualification_v1",
+  "conditional_freeze": "09b7548a4f91ec9cb556973c24aaa4bee686862799bf2f4ee0f49c43a75f3ed7",
+  "previous_policies": 60,
+  "random_policies": 32,
+  "random_seed": 2979,
+  "random_construction": "Use denominator1024; early four plus idle multinomial with seeded Dirichlet(ones5) probabilities; each late four plus idle draws independently from the exact remaining count. Profile index17*i mod60.",
+  "units": [
+    1,
+    2,
+    3,
+    12,
+    24,
+    255,
+    65535,
+    4294967295
+  ],
+  "plans": 736,
+  "baseline": "Unchanged prior largest_remainder quantize function; evaluate true absolute coordinate errors separately. Its reserve rescaling is not floor conversion and gets no floor 4/K bound.",
+  "numerical_tolerance": 2e-11,
+  "quality_gate": "All exact integer carry/entry constraints;12 admission cases;736 original/floor/baseline value-change observations satisfy their own rational Lipschitz bounds plus declared F64 tolerance. Floor need not beat baseline. All failures and negative differences remain.",
+  "rational_scope": "Input floats bound as exact binary rationals. Fraction arithmetic for floors, errors, P4 service-derivative upper bound and E. Display E is outward checked. NDU values/gradients remain F64 observations with no all-roundoff guarantee.",
+  "representation_repair": "Only late overspend up to2e-13 is scaled down and explicitly recorded. No negative values or early overspend accepted. Recompute observed full20D gap at canonical policy.",
+  "hia_policy_indices": [
+    0,
+    4,
+    32,
+    55,
+    59
+  ],
+  "hia_units": [
+    1,
+    12,
+    24,
+    4294967295
+  ],
+  "hia_cases": 100,
+  "hia_function": "remaining(budget:u32,text:u32,audio:u32,image:u32,video:u32)->u32",
+  "hia_export_only": true,
+  "hia_case_meaning": "Five pure calls per plan: early returns carry, four mutually exclusive late cases consume mathematical carry. This export does not establish that a host forwards the actual observed return.",
+  "execution_budget": {
+    "cpu_affinity_count": 1,
+    "blas_threads": 1,
+    "address_space_bytes": 536870912,
+    "timeout_seconds": 30,
+    "training_steps": 0,
+    "dynamic_program_calls": 0
+  },
+  "routing": "Normal available Colab first; already-authorized isolated CPU fallback when unavailable. Scientific execution only after parent source/protocol review. Actual HIA execution is a separately recorded later stage.",
+  "output_files": [
+    "QUALIFICATION.json",
+    "ROUNDING_POLICIES.npz",
+    "HIA_WORKLOAD.json",
+    "HIA_CASE_MAP.json"
+  ],
+  "new_outputs_only": true,
+  "preserve_partial_and_failures": true
+}

@@ -67,7 +67,7 @@ fn qualified_profile_binds_all_codec_revision_inputs() {
         digest("model"),
         digest("provider"),
         digest("provider-model"),
-        4096,
+        /*maximum_context_tokens*/ 4096,
         tokenizer.clone(),
         serializer.clone(),
     )
