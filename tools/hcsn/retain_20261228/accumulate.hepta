@@ -1,0 +1,32 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_retain
+fn accumulate(address:readbuf,difference:readbuf,field:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(address:readbuf,difference:readbuf,field:mutbuf)
+  start:usize = const() {"value":0}
+  jump loop(address,difference,field,start,start,start)
+block loop(src:readbuf,signs:readbuf,dst:mutbuf,i:usize,j:usize,k:usize)
+  step:usize = const() {"value":8}
+  first:usize = const() {"value":0}
+  packed:u64 = buffer.load.u64.le(src,i)
+  packed_sign:u64 = buffer.load.u64.le(signs,j)
+  previous:u64 = buffer.load.u64.le(dst,k)
+  key:i64 = int.cast(packed) {"mode":"wrap"}
+  sign:i64 = int.cast(packed_sign) {"mode":"wrap"}
+  initial:i64 = int.cast(previous) {"mode":"wrap"}
+  delta:i64 = int.mul.checked(key,sign)
+  total:i64 = int.add.checked(initial,delta)
+  encoded:u64 = int.cast(total) {"mode":"wrap"}
+  _ = buffer.store.u64.le(dst,k,encoded)
+  next:usize = int.add.checked(i,step)
+  after:usize = int.add.checked(j,step)
+  advance:usize = int.add.checked(k,step)
+  width:usize = buffer.len(src)
+  length:usize = buffer.len(dst)
+  newrow:bool = compare.eq(next,width)
+  pos:usize = select(newrow,first,next)
+  lane:usize = select(newrow,after,j)
+  done:bool = compare.eq(advance,length)
+  branch done finish() loop(src,signs,dst,pos,lane,advance)
+block finish()
+  status:u32 = const() {"value":0}
+  ret(status)
+end
