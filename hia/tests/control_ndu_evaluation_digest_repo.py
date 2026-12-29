@@ -267,18 +267,18 @@ def callers(spec, work, report, cases, digests):
     report["actual_captures_equal"] = True
     report["actual_admission_inputs_equal"] = True
     report["caller_scope"] = (
-        "The complete actual current planner::digest_grant_requests is compiled and "
+        "The complete actual current planner::digest_ndu_evaluation is compiled and "
         "executed in four variants: default/native with checked/optimized profiles. "
-        "Each whole 1355-list Digest32 output stream equals both frozen original Rust "
-        "profiles. Native capture preserves all original objects and their order, "
-        "executes real Begin/Grant/Finish frames using fresh private workspaces, and "
-        "passes actual replies to the unchanged production admit function. Coordinated "
-        "metadata mutations retain the original local expected context. Seven actual "
-        "native modules close the full current planner linkage; linking those modules "
-        "does not establish execution of six other operations or an owner suite. "
-        "No host canonical encoding, hash, result repair or fallback is used by the "
-        "native production path. No authentication of jointly forged digest and private "
-        "native hash state is claimed.")
+        "Each whole 2261-object NduPlanEvaluationV1 Digest32 output stream equals both "
+        "frozen original Rust profiles. Native capture preserves all three original "
+        "vector orders and duplicates, executes real Begin/ID/NextVector/Finish frames "
+        "using fresh private workspaces, and passes actual replies to the unchanged "
+        "production admit function. Coordinated metadata mutations retain the original "
+        "local expected context. Nine actual native modules close the full current "
+        "planner linkage; linking those modules does not establish execution of eight "
+        "other operations or an owner suite. No host canonical encoding, hash, result "
+        "repair or fallback is used by the native production path. No authentication "
+        "of jointly forged digest and private native hash state is claimed.")
 
 
 def run(args, execute):
