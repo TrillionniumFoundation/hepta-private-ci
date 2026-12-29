@@ -1,0 +1,241 @@
+diff --git a/open83.rs b/open97.rs
+rename from open83.rs
+rename to open97.rs
+--- a/open83.rs
++++ b/open97.rs
+@@ -9,7 +9,8 @@
+     Node, Packet, Settings,
+ };
+ 
+-const SOURCE: &str = "660e56ddb933c9a30740599d86ea932d07dc6f5e";
++const SOURCE: &str = "878b8f9bbdd03b642ff9745283126232fa83210e";
++const FIXTURE_SOURCE: &str = "660e56ddb933c9a30740599d86ea932d07dc6f5e";
+ const MANIFEST: &str = include_str!("manifest.sha256");
+ 
+ fn sha(bytes: &[u8]) -> String {
+@@ -30,7 +31,7 @@
+     assert_eq!(sha(&manifest), MANIFEST.trim());
+     let m: Value = serde_json::from_slice(&manifest).unwrap();
+     assert_eq!(m["schema"], "ordinary-pon-npq6-paired-material-v1");
+-    assert_eq!(m["chain_source"], SOURCE);
++    assert_eq!(m["chain_source"], FIXTURE_SOURCE);
+     assert_eq!(m["public_test_material"], true);
+     assert_eq!(m["production_activation"], false);
+     assert_eq!(m["target_admitted"], false);
+@@ -133,7 +134,7 @@
+     println!(
+         "{}",
+         json!({
+-            "source": SOURCE, "manifest_sha256": sha(&manifest),
++            "source": SOURCE, "fixture_source": FIXTURE_SOURCE, "manifest_sha256": sha(&manifest),
+             "task_sha256": sha(&task), "task_block": case["target_block"],
+             "prefix_sha256": sha(&prefix), "prefix_bytes": prefix.len(),
+             "prefix_block": hex::encode(tip), "fresh_tip": hex::encode(genesis),
+diff --git a/relay83.py b/relay97.py
+rename from relay83.py
+rename to relay97.py
+--- a/relay83.py
++++ b/relay97.py
+@@ -7,7 +7,7 @@
+ import stat
+ import time
+ 
+-_D13_CLIENT = "0fa59d999a45552ea90d1131b95289ff4988496d7b25c59b03a8ae78bf6f4f74"
++_D13_CLIENT = "fe3c5633cab000cc0cda4d37d4d28621edd8b27b1aa70e297d3faa65aa759fa9"
+ _D13_MANIFEST = "5c1cff9c48852a7f42d7e69a7dc7545f3d31579b4486a53d208a7cca184a1308"
+ _D13_CONFIG = "587164e594fbd9e10024e563671529886934c4c227035c72268cbd852327a002"
+ _D13_PACKET = "53279b321e4a1db820fec95b59daaadc720f9369a1ef27aee3c6bab34d51ad21"
+diff --git a/exchange83.py b/exchange97.py
+rename from exchange83.py
+rename to exchange97.py
+--- a/exchange83.py
++++ b/exchange97.py
+@@ -11,9 +11,9 @@
+ HERE = Path(__file__).resolve().parent
+ FIXTURE = HERE / "fixture"
+ CLI = HERE / "build/debug/trnm-pon-node"
+-HELPER = HERE / "open83"
+-CLI_PIN = "0fa59d999a45552ea90d1131b95289ff4988496d7b25c59b03a8ae78bf6f4f74"
+-HELPER_PIN = "167d3af8e087f36146d98af8c76fbbc6a5267e81af4d36ec3c57edd6b63a12c5"
++HELPER = HERE / "open97"
++CLI_PIN = "fe3c5633cab000cc0cda4d37d4d28621edd8b27b1aa70e297d3faa65aa759fa9"
++HELPER_PIN = "449aeb76f5ffd9c8bff55c14ebf6d9b4cab6bc78be7ba6bf1f4b07ac31c2a748"
+ INPUTS = {
+     "manifest.json": (1507, "5c1cff9c48852a7f42d7e69a7dc7545f3d31579b4486a53d208a7cca184a1308"),
+     "application.json": (28629, "587164e594fbd9e10024e563671529886934c4c227035c72268cbd852327a002"),
+@@ -26,7 +26,8 @@
+     (1904, "82389336191a3304fb31a0696588ee0d160da68dbacfdc585c7d72a3a3f504d7"),
+     (1663, "a5322b71679bfde94cd6dad0433904db17e2ef832376a4857137a6abcbc11c20"),
+ )
+-CHAIN = "660e56ddb933c9a30740599d86ea932d07dc6f5e"
++CHAIN = "878b8f9bbdd03b642ff9745283126232fa83210e"
++FIXTURE_CHAIN = "660e56ddb933c9a30740599d86ea932d07dc6f5e"
+ PREFIX = "55e1f64086744d99f84ef09df32636dec70331639d81d05d31662d0ee0677631"
+ BLOCK = "1db59e0f4ad4cebbbad427ddad9474b840a112b227d0bc2bb13b041c8dddd1ef"
+ ACTIONS = ("packet-status", "submit") + ("packet-status",) * 5
+@@ -57,7 +58,7 @@
+     return SimpleNamespace(**mod)
+ 
+ 
+-bridge = source("relay83.py", "6d65f0aa2a152440b50bd359d1c7fad97d8bf71eb5e858941d847498932fcc02")
++bridge = source("relay97.py", "6a4e0208641d38659edccba2962e262a6b6662b6009e1e5762bc699b0f76589c")
+ original = source("prime14.py", "8086c388a45878a23a9b1c799fc9c67622fd0240f8b66086a319a357a1eaa83d")
+ 
+ 
+@@ -72,6 +73,12 @@
+     proc = subprocess.run(cmd, cwd=root, input=payload, stdout=subprocess.PIPE,
+                           stderr=subprocess.PIPE, timeout=15,
+                           env={"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C", "TMPDIR": str(root)})
++    command = args[0] if args else "bootstrap"
++    save(root.parent / "process", name + ".json", dict(
++        program_sha256=HELPER_PIN if program == HELPER else CLI_PIN, command=command,
++        input_bytes=len(payload), input_sha256=sha(payload), output_bytes=len(proc.stdout),
++        output_sha256=sha(proc.stdout), exit=proc.returncode, development="--development" in args,
++        receiver_source=CHAIN, fixture_source=FIXTURE_CHAIN, production=False))
+     if proc.returncode:
+         save(root, name + ".failure.json", dict(exit=proc.returncode, stderr_sha256=sha(proc.stderr),
+                                                stdout_sha256=sha(proc.stdout)))
+@@ -81,7 +88,7 @@
+ 
+ def call(s, action, use_prefix, name, height, active, expected):
+     need(action in ("packet-status", "submit"), "local action")
+-    checked(CLI, CLI_PIN, 44878360)
++    checked(CLI, CLI_PIN, 44897912)
+     conf = s.prime / "application.json"
+     checked(conf, *INPUTS["application.json"][::-1])
+     pkt = "prefix.bin" if use_prefix else "task.bin"
+@@ -115,11 +122,12 @@
+     s = SimpleNamespace(root=root, prime=root / "prime", normal=root / "normal", actions=[])
+     s.prime.mkdir(mode=0o700)
+     s.normal.mkdir(mode=0o700)
++    (root / "process").mkdir(mode=0o700)
+     for name, (n, pin) in INPUTS.items():
+         raw = checked(FIXTURE / name, pin, n)
+         save(s.prime, "task.bin" if name == "task/packet.bin" else name, raw)
+     s.manifest = m = json.loads((s.prime / "manifest.json").read_bytes())
+-    need(m["chain_source"] == CHAIN and m["public_test_material"] is True and
++    need(m["chain_source"] == FIXTURE_CHAIN and m["public_test_material"] is True and
+          m["production_activation"] is False and m["target_admitted"] is False and
+          m["cases"][0]["name"] == "task" and m["cases"][0]["target_block"] == BLOCK, "fixture")
+     checked(HELPER, HELPER_PIN)
+@@ -128,6 +136,7 @@
+     x = json.loads(raw)
+     need(x["fresh_tip"] == m["genesis"] and x["admissions_by_helper"] == x["receiver_height"] == 0 and
+          x["decoded_prefix_height"] == 1 and x["production"] is False and x["source"] == CHAIN and
++         x["fixture_source"] == FIXTURE_CHAIN and
+          x["task_block"] == BLOCK and x["prefix_block"] == PREFIX and
+          x["manifest_sha256"] == INPUTS["manifest.json"][1] and
+          x["task_sha256"] == INPUTS["task/packet.bin"][1] and
+@@ -188,7 +197,7 @@
+ 
+ 
+ def prefix_status(s, label):
+-    checked(CLI, CLI_PIN, 44878360)
++    checked(CLI, CLI_PIN, 44897912)
+     conf = s.prime / "application.json"
+     checked(conf, *INPUTS["application.json"][::-1])
+     pkt = checked(s.prime / "prefix.bin", *INPUTS["prefix.bin"][::-1])
+@@ -217,7 +226,9 @@
+         raw = next_call(s, action)
+         records.append(dict(action=action, bytes=len(raw), sha256=sha(raw)))
+     first = prefix_status(s, "prefix")
+-    record = dict(calibration=True, hepta_test=False, deliveries=0, source=CHAIN,
++    again = call(s, "packet-status", False, "after-task", 2, True, bridge._D13_EXPECT[4])
++    record = dict(after_task_sha256=sha(again), after_task_bytes=len(again), fixture_source=FIXTURE_CHAIN,
++                  calibration=True, hepta_test=False, deliveries=0, source=CHAIN,
+                   outputs=records, cli_sha256=CLI_PIN, production=False,
+                   after_prefix_sha256=sha(first), after_prefix_bytes=len(first))
+     save(s.normal, "calibration.json", record)
+diff --git a/verify83.py b/verify97.py
+rename from verify83.py
+rename to verify97.py
+--- a/verify83.py
++++ b/verify97.py
+@@ -5,10 +5,13 @@
+ from pathlib import Path
+ import re
+ 
+-SOURCE = "660e56ddb933c9a30740599d86ea932d07dc6f5e"
+-TREE = "2cf04cbc100c84c59eb8c834532816dcbf116673"
+-CLI = "0fa59d999a45552ea90d1131b95289ff4988496d7b25c59b03a8ae78bf6f4f74"
+-HELPER = "167d3af8e087f36146d98af8c76fbbc6a5267e81af4d36ec3c57edd6b63a12c5"
++SOURCE = "878b8f9bbdd03b642ff9745283126232fa83210e"
++FIXTURE_SOURCE = "660e56ddb933c9a30740599d86ea932d07dc6f5e"
++PREFIX_INPUT = (53571, "3cac50459bfdc0c5684c588e71e4b83872f77cb0f949514f686f743c82c72278")
++TASK_INPUT = (57412, "53279b321e4a1db820fec95b59daaadc720f9369a1ef27aee3c6bab34d51ad21")
++TREE = "e8c27b7b1dc739044b3caece4ee346994e826513"
++CLI = "fe3c5633cab000cc0cda4d37d4d28621edd8b27b1aa70e297d3faa65aa759fa9"
++HELPER = "449aeb76f5ffd9c8bff55c14ebf6d9b4cab6bc78be7ba6bf1f4b07ac31c2a748"
+ REF = "38afba218685f3641feb64c8e50e1819876de1a1971134993514fa2991189422"
+ COLD = "b2822a442f6eb705c444cd959d939933687f2f6c8e4d237f29a653742ac6f8f6"
+ PRE = "a5322b71679bfde94cd6dad0433904db17e2ef832376a4857137a6abcbc11c20"
+@@ -48,20 +51,49 @@
+     return [dict(index=i, action=action(i), bytes=n, sha256=h) for i,(n,h) in enumerate(pins)]
+ 
+ 
++
++def direct_invocations(root):
++    p, q, d = root / "prime", root / "normal", root / "process"
++    targets = [("bootstrap", "bootstrap", p, (0, sha(b"")))]
++    for i in range(4):
++        targets.append(("init-" + str(i), action(i), p, PREFIX_INPUT if i != 3 else TASK_INPUT))
++    for i in range(7):
++        targets.append(("task-" + str(i), action(i), q, TASK_INPUT))
++    targets.extend([("after-prefix", "packet-status", q, PREFIX_INPUT),
++                    ("after-task", "packet-status", q, TASK_INPUT)])
++    need({child.name for child in d.iterdir()} == {n + ".json" for n, *_ in targets},
++         "exact helper and CLI command inventory")
++    for name, cmd, place, incoming in targets:
++        result = read(place / (name + ".json"))
++        wanted = dict(command=cmd, program_sha256=HELPER if cmd == "bootstrap" else CLI,
++                      input_bytes=incoming[0], input_sha256=incoming[1],
++                      output_bytes=len(result), output_sha256=sha(result),
++                      exit=0, development=cmd != "bootstrap", receiver_source=SOURCE,
++                      fixture_source=FIXTURE_SOURCE, production=False)
++        recorded = read(d / (name + ".json"))
++        need(recorded == (json.dumps(wanted, indent=2, sort_keys=True) + "\n").encode(), "process receipt")
++    need(not any(next(folder.glob("*.failure.json"), None) for folder in (p, q)), "no CLI failure")
++
++
+ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument("run", type=Path, help="Directory containing prime/ and normal/")
+     parser.add_argument("--linked", action="store_true", help="Require the 7-step relay and post-test cold reads")
+     root = Path(__file__).resolve().parent
+     args = parser.parse_args()
+-    build = json.loads(read(root / "built.json", (1542, "c14154e58ec4d2e398d0e78c8c3b5b5a3cce40939cb6ec7b33cb55f650d1f3f4")))
++    build = json.loads(read(root / "built.json", (1606, "9f9f1ab2572ef9f69770b99edcb9f385ee0c112cdf0c609f795992a54d6926be")))
+     need((build["source"], build["tree"], build["cli"]["sha256"]) == (SOURCE, TREE, CLI), "source")
+     p, q = args.run / "prime", args.run / "normal"
++    need(build["fixture_source"] == FIXTURE_SOURCE and build["helper"]["sha256"] == HELPER and
++         build["features"] == ["default", "pq-native-openssl"] and build["production"] is False, "receiver")
++    direct_invocations(args.run)
+     prime = json.loads(read(p/"prime.json"))
+     bootstrap = json.loads(read(p/"bootstrap.json"))
+     need(prime["bootstrap"] == bootstrap and bootstrap["receiver_height"] == 0 and
+          bootstrap["decoded_prefix_height"] == 1 and bootstrap["admissions_by_helper"] == 0 and
+-         bootstrap["source"] == SOURCE and bootstrap["task_block"] == TASK and
++         bootstrap["source"] == SOURCE and bootstrap["fixture_source"] == FIXTURE_SOURCE and
++         bootstrap["task_sha256"] == TASK_INPUT[1] and bootstrap["prefix_sha256"] == PREFIX_INPUT[1] and
++         bootstrap["manifest_sha256"] == build["manifest"]["sha256"] and bootstrap["task_block"] == TASK and
+          bootstrap["prefix_block"] == PREFIX and bootstrap["production"] is False, "genesis")
+     need(prime["cli_sha256"] == CLI and prime["helper_binary_sha256"] == HELPER and
+          prime["target_owner_copied"] is False and prime["production"] is False and
+@@ -99,10 +131,15 @@
+              for n,p,depth in zip(("prefix","task"), AFTER,(1,0),strict=True)], "post-run report")
+     else:
+         d = json.loads(read(q/"calibration.json"))
+-        need(d["calibration"] is True and d["hepta_test"] is False and d["deliveries"] == 0 and
++        need(read(q/"after-task.json", AFTER[1]) == packets[-1] and
++             (d["after_task_bytes"], d["after_task_sha256"]) == AFTER[1] and
++             (d["after_prefix_bytes"], d["after_prefix_sha256"]) == AFTER[0], "instrumented after")
++        need(d["fixture_source"] == FIXTURE_SOURCE and d["source"] == SOURCE and d["production"] is False and
++             d["calibration"] is True and d["hepta_test"] is False and d["deliveries"] == 0 and
+              d["cli_sha256"] == CLI and d["outputs"] == [dict(action=action(i), bytes=n, sha256=h)
+              for i,(n,h) in enumerate(OUTPUTS)],"CLI only")
+-    print(json.dumps(dict(source=SOURCE,tree=TREE,cli_sha256=CLI,relay_bindings_checked=args.linked,
++    print(json.dumps(dict(source=SOURCE,tree=TREE,cli_sha256=CLI,fixture_source=FIXTURE_SOURCE,
++                          relay_bindings_checked=args.linked,cli_exit_zeros=13,bootstrap_exit_zero=True,after_calls=2,
+                           prime_calls=4,task_calls=7,prefix_submits=1,task_submits=1,
+                           cold_output_repeats=5,prefix_depth=1,task_depth=0,
+                           hepta_exit_verified=False,external_adoption=False,production=False),
