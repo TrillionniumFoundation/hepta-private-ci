@@ -13,11 +13,11 @@ use codex_hepta_contracts::Sha256Digest;
 
 use super::pon_stage::Stage;
 
-const REFERENCE: &str = "38afba218685f3641feb64c8e50e1819876de1a1971134993514fa2991189422";
-const PRE: &str = "a5322b71679bfde94cd6dad0433904db17e2ef832376a4857137a6abcbc11c20";
-const SUBMIT: &str = "803d319037077f9cd420313a592fdaaee4715410441bfaa7ca0390bebdfa05c2";
-const COLD: &str = "b2822a442f6eb705c444cd959d939933687f2f6c8e4d237f29a653742ac6f8f6";
-const BLOCK: &str = "1db59e0f4ad4cebbbad427ddad9474b840a112b227d0bc2bb13b041c8dddd1ef";
+const REFERENCE: &str = "1fc7af8ec38b8b701660e010ca139e39920859d2f0562071f3f0221b2cb0c45f";
+const PRE: &str = "bc014b83e21284bf3175e0d19855494be17dd70eaa5a5ceffee2b9527e798634";
+const SUBMIT: &str = "13187e4e27d68bdb3b683dd85a5d0825fa48328cf1f2d80f44bdd9c83ae6d661";
+const COLD: &str = "fe69ea751f3c68b37bcadf5ac893facac0386967d767eca0a456a6b4e590f6c8";
+const BLOCK: &str = "40ad963127e512303afb7dcbdf2b1f33cf4fa20ad86c3d25e54d3029c187c767";
 
 pub(super) struct Exchange {
     root: PathBuf,
